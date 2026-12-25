@@ -233,12 +233,6 @@ def search_modes(engine: Any, actor: ActorState, target: ActorState | None = Non
     return modes
 
 
-def resolved_search_mode(engine: Any, actor: ActorState, target: ActorState | None = None) -> str:
-    """Cancel opposing modes once, including target-qualified protections."""
-    modes = search_modes(engine, actor, target)
-    return next(iter(modes)) if len(modes) == 1 else "NORMAL"
-
-
 def pending_search_modes(engine: Any, actor: ActorState, target: ActorState, source: str) -> set[str]:
     """The modes of a Search check that will actually roll (``source`` names the Search).
 
@@ -246,25 +240,6 @@ def pending_search_modes(engine: Any, actor: ActorState, target: ActorState, sou
     that roll keep using this name.
     """
     return search_modes(engine, actor, target)
-
-
-def search_roll_view(roll: Any, mode: str) -> Any:
-    """Single-check Search consumers reuse dice, never reroll for a different target.
-
-    A normal view uses the first die; Advantage/Disadvantage uses the max/min.
-    Preserve any total adjustment made by the shared d20 rewrite callback.
-    Consumers apply skill floors after selecting their view.
-    """
-    if mode == roll.mode:
-        return roll
-    natural = roll.dice[0] if mode == "NORMAL" else (max(roll.dice) if mode == "ADVANTAGE" else min(roll.dice))
-    original = roll.dice[0] if roll.mode == "NORMAL" else (max(roll.dice) if roll.mode == "ADVANTAGE" else min(roll.dice))
-    if roll.natural_result != original:
-        natural = int(roll.natural_result)  # a shared rewrite replaces the check, not just one target's view
-    delta = roll.total - int(roll.natural_result or 0) - roll.modifier
-    discarded = () if mode == "NORMAL" else (min(roll.dice) if mode == "ADVANTAGE" else max(roll.dice),)
-    return roll.model_copy(update={"mode": mode, "natural_result": natural,
-                                  "total": natural + roll.modifier + delta, "discarded": discarded})
 
 
 def search(engine: Any, actor: ActorState, bonus: int, source: str) -> list[str]:
@@ -331,9 +306,9 @@ INVISIBLE = "condition:typed.invisible"
 
 
 def apply(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for target in _default_subject(ctx, row, harmful=True):
+    for target in effect_subjects(ctx, row, harmful=True):
         if not target.active:
             continue
         benefits, against = str(row.get("benefits") or "hidden_or_invisible"), str(row.get("against") or "you")

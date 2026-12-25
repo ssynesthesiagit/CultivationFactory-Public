@@ -1,4 +1,4 @@
-// Deploy check (owner 2026-10-21). The server stamps every table module with its build id (?v=<build>) and sends the
+// Deploy check. The server stamps every table module with its build id (?v=<build>) and sends the
 // same id in X-Factory-Build on every response. A page whose modules are older than the server reloads itself once,
 // with a plain banner, so it never runs half-old and half-new code.
 const RELOAD_KEY = "factory-table-reloaded-build";

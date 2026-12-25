@@ -46,8 +46,8 @@ def resource_name(resource: str) -> str:
 
 
 def is_second_person(name: Any) -> bool:
-    """Whether a creature is addressed as "You": the table's control-mode label for the player's own fighter
-    (hunt 74), which through a fixed-verb sentence reads "You is about to take 5 damage"."""
+    """Whether a creature is addressed as "You": the table's control-mode label for the player's own fighter,
+    which through a fixed-verb sentence reads "You is about to take 5 damage"."""
     return str(name or "").strip().casefold() == "you"
 
 
@@ -128,7 +128,7 @@ def _cost_continues(tail: str) -> bool:
 def cost_as_charged(text: str, costs: Any) -> str:
     """State a printed cost as the cost the fight really charges, in the pool's own name.
 
-    Both halves of hunt 90's cost finding sit on one button. A composed augment -- the base ability
+    A composed augment -- the base ability
     with any number of augments on one use -- is charged its
     augments on top of the base ability, but its button showed the BASE ability's printed rules, so
     "Ye Yi spent 2 Resonance for Lightning-God Body + True Lightning-God Mantle" sat under a button
@@ -293,7 +293,7 @@ _ABILITIES = {"str": "Strength", "dex": "Dexterity", "con": "Constitution",
               "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
 _ROLL_EVENTS = {"save": "SAVE_ROLLED", "attack": "ATTACK_ROLLED", "check": "CHECK_ROLLED"}
 # A save against maintaining Concentration is a Constitution save in basic D&D, and the record
-# carries no ability for it, so the prompt names it in words. Owner 2026-10-02 (hunt DS12 #1).
+# carries no ability for it, so the prompt names it in words.
 _SYSTEM_SAVE = {"system:combat.concentration": ("Constitution", " to keep concentrating")}
 
 
@@ -326,7 +326,7 @@ def _roll_of_prompt(trigger: dict, recent: list[dict], kind: str, roller_id: Any
     the only record that can be right: the current roll is written to the journal after the prompt
     opens, so a search of the history can return a previous roll instead. The history is read only
     when the scope carries no roll at all, and then only for the roller's own roll from this source.
-    MMX71r review, owner 2026-10-02.
+    MMX71r review.
     """
     if trigger.get("roll_record_id"):
         return {"ability": trigger.get("roll_ability"), "dc": trigger.get("roll_dc"),
@@ -601,7 +601,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
         ability = _ability_name(trigger.get("save_ability"))
         if moment.startswith(("D20_REROLL", "D20_REWRITE")):
             # A reroll/retry prompt is only legal once the d20 is already rolled, so it must say which roll it is
-            # about, what came of it, and what caused it. Owner 2026-10-02 (hunt DS12 #1, review MMX71r): saying
+            # about, what came of it, and what caused it. Saying
             # "failed" of every such prompt called a successful roll a failure, and reading the history could
             # show a previous roll's ability and DC instead of this one's.
             this_roll = _roll_of_prompt(trigger, recent, roll_kind, target_id if roll_kind == "save" else actor_id)
@@ -638,11 +638,6 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
             else ("have made" if is_second_person(target) else "has made")
         article = "an" if roll.startswith(("attack", "ability")) else "a"
         return f"{target} {timing} {article} {roll}{_source_clause(target, actor, action, 'for')}."
-    if moment == "ANY_DROP_TO_ZERO":
-        dropped = next((e for e in recent if e.get("event_type") in ("ACTOR_DEFEATED", "LIFE_STATE_CHANGED")
-                        or (e.get("event_type") == "DAMAGE_APPLIED" and (e.get("payload") or {}).get("hp_after") == 0)), {})
-        fallen = actors.get(trigger.get("target_id"), "") or actors.get(next(iter(dropped.get("target_ids") or []), dropped.get("actor_id")), "")
-        return f"{fallen or target} dropped to 0 HP."
     if moment == "REACTION_USED":
         used = next((e for e in recent if e.get("event_type") == "REACTION_WINDOW_OPENED"), {})
         who = actors.get(trigger.get("actor_id") or used.get("actor_id"), "") or actor
@@ -661,8 +656,6 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
     if moment == "CONDITION_ABOUT_TO_APPLY":
         condition = str(trigger.get("condition_name") or "a condition").replace("_", " ")
         return f"{target} would become {condition}{_source_clause(target, actor, action)}."
-    if moment == "ENTERS_RANGE":
-        return f"{actor or target} moved into {reactor}'s {'range' if trigger.get('readied') else 'reach'}."
     read = _checkpoint_sentence(moment, target, actor, action, reactor)
     if read is not None:
         return read
@@ -701,7 +694,7 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         text = next((value for value in rules.values() if value.splitlines() and
                      re.sub(r"^#+\s*", "", value.splitlines()[0]).split(" - ")[0].casefold() == prompt["reaction"].casefold()), "")
     if not text:
-        # Constructed techniques may only carry their owner-approved evidence in the compiled effects.
+        # Constructed techniques may only carry their evidence in the compiled effects.
         evidence = []
         def collect(value):
             if isinstance(value, dict):

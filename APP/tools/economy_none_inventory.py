@@ -17,7 +17,7 @@ ACTOR = 'actor:factory.inventory'
 
 def kits():
     # The named fixture modules test_auto_tabik / test_auto_shi /
-    # test_setting_choices moved to reference/addons (STRIPALL); their sheet
+    # test_setting_choices moved to reference/addons; their sheet
     # and kit data live on in the live support modules below, and the
     # remaining record-id lists are spelled out here so this tool imports
     # no reference code. The sweep below additionally compiles every typed

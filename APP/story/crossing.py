@@ -39,7 +39,7 @@ def _worth(scene, way: dict) -> str:
 
 def _towns(scene) -> dict[str, dict]:
     """The other cities, and home for whoever is away from it. Whoever has the trial still ahead stays."""
-    if not standing.of(scene) or great.busy(scene) or scene.actor["data"].get("errand"):
+    if not standing.of(scene) or great.busy(scene) or scene.actor["data"].get("errand") or scene.stays:
         return {}
     land, now = scene.land, atlas.where(scene)
     home = {"title": land["map"]["town"], "at": land["map"]["home"], "by": now["by"], "about": ""} if now else {}
@@ -47,6 +47,8 @@ def _towns(scene) -> dict[str, dict]:
 
 
 def page(scene) -> str:
+    if scene.stays:
+        return f"NOBODY SETS OUT FROM HERE. {scene.stays}"
     name, sheet = scene.actor["name"], scene.land["map"]
     near = CITIES.format(names=atlas.nearest(scene, towns, MANY), map=(CHARTED if scene.land["key"] in atlas.maps(scene) else BARE).format(name=name, none=sheet["none"])) if (towns := _towns(scene)) else ""
     return "\n\n".join(filter(None, (near, _lands(scene))))
@@ -58,7 +60,7 @@ def _lands(scene) -> str:
 
 def meant(scene, words: str) -> dict:
     """What the player's own words can mean, for standing.meant."""
-    if great.busy(scene):
+    if great.busy(scene) or scene.stays:
         return {}
     home = lambda title: " home" * (title == scene.land["map"]["town"])
     return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(scene, way)) for title, way in every(scene).items()} | {

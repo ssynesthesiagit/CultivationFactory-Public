@@ -26,9 +26,6 @@ class PendingDamage:
     resources_before: tuple
     hp_before: int
 
-    def resource_before(self, actor_id, resource_id):
-        return dict(dict(self.resources_before).get(actor_id, ())).get(resource_id, 0)
-
 
 def resources(engine):
     return tuple((a.entity_id, tuple(sorted(a.resources.items()))) for a in engine.state.actors.values())

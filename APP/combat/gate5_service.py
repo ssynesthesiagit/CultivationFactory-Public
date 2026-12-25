@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 
 from .canonical import canonical_bytes, canonical_sha256
 from .choice_authority import canonicalize_option_selection, validate_option_selection
@@ -25,7 +25,7 @@ from .fight_host import state_revision
 from .footprint_registry import resolve_actor_footprint
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import ActionIntent, Position, ReactionDecision
-from .gate3_storage import Gate3MatchStore, saved_engine_inputs
+from .gate3_storage import Gate3MatchStore
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_decision_context, build_reaction_context
 from .gate4_controller import LocalDeterministicController
@@ -190,7 +190,7 @@ class CombatService:
             self, source_root: Path, userdata_root: Path, *,
             authority: Any | None = None,
             refresh_character: Callable[[str], None] | None = None):
-        self.authority = authority  # NonAspectAuthorityService; fights do not read it (FIGHTROUTE1)
+        self.authority = authority  # NonAspectAuthorityService; fights do not read it
         self._refresh_character = refresh_character  # brings an installed character up to the current rules
         started = time.perf_counter()
         self.source_root = Path(source_root).resolve()
@@ -215,9 +215,8 @@ class CombatService:
         self.combat_root = self.userdata_root / "Combat"
         self.matches_root = self.combat_root / "Matches"
         self.performance_path = self.combat_root / "Performance.ndjson"
-        self._definition_names = self._load_definition_names()
         self.matches_root.mkdir(parents=True, exist_ok=True)
-        self._catalog_cache = self._load_catalog()
+        self._training_court = json.loads((self.source_root / "combat_gate1/generated/Battlefield.json").read_text(encoding="utf-8"))
         self.startup_us = max(1, round((time.perf_counter() - started) * 1_000_000))
         self.startup_ms = max(1, round(self.startup_us / 1000))
         self._record_metric("service_startup", self.startup_us, threshold_ms=2000)
@@ -225,269 +224,6 @@ class CombatService:
     # ------------------------------------------------------------------
     # Diagnostics and timing
     # ------------------------------------------------------------------
-
-    @property
-    def journeys(self):
-        """Elapsed-time map travel; independent of match/turn persistence."""
-        from .journey import JourneyStore
-        return JourneyStore(self.combat_root / 'Journeys',
-                            encounter_loader=lambda match_id: self._load_session(match_id).engine)
-
-    def create_journey(self, *, project_ids, arena_id, positions, base_paces, control_modes=None, loaded_paces=None):
-        bundles = [self.compile_factory_actor(pid) for pid in project_ids]
-        return self.journeys.create(bundles, self.factory_arena(arena_id), positions, base_paces, control_modes, loaded_paces)
-
-    def journey_verify(self, journey_id):
-        """Replay the journaled commands and confirm the saved scene matches."""
-        return self.journeys.replay(journey_id)
-
-    def compile_factory_actor(self, project_id, *, sheet=None):
-        """Public compiler preserving native equipment and player Ask settings.
-
-        ``sheet``: an already-decorated owner sheet (a continued source
-        acquisition); the same installed equipment, powering, reaction and
-        summon settings are compiled with it.
-        """
-        from factory_authoring.owner_items import OwnerItemStore
-        from .tabletop import ButtonStore, TabletopError
-        try:
-            saved = ButtonStore(self.userdata_root / 'tabletop_buttons').get(project_id)
-        except (TabletopError, OSError, ValueError) as exc:
-            # Unreadable saved Ask settings fall back to defaults; log it rather than drop them silently.
-            import logging
-            logging.getLogger(__name__).warning("Saved Ask settings for %s unreadable, using defaults: %s", project_id, exc)
-            saved = {}
-        return self._compile_factory(project_id, sheet=sheet, actor_id=FACTORY_ACTOR_PREFIX + project_id,
-            owner_items=OwnerItemStore(self.userdata_root / 'owner_items').items(project_id),
-            powering=saved.get('powering') or {}, reaction_plan=saved.get('reactions') or None,
-            granted_aspects=saved.get('granted_aspects') or None, summon_plan=saved.get('summons') or None,
-            left_behind=saved.get('left_behind') or None,
-            attuned=saved.get('attuned') if isinstance(saved.get('attuned'), list) else None)
-
-    def journey_state(self, journey_id, viewer_id=None):
-        return self.journeys.view(self.journeys.load(journey_id).state, viewer_id)
-
-    def journey_admit(self, journey_id, revision, actor_id, kind, payload, *, gm=False, reason=''):
-        """Typed, revision-bound owner scene facts; never action success."""
-        return self.journeys.admit(journey_id, revision, actor_id, kind, payload, gm=gm, reason=reason)
-
-    def journey_replay(self, journey_id):
-        """Read-only mechanical replay of committed non-combat map commands."""
-        return self.journeys.replay(journey_id)
-
-    def journey_menu(self, journey_id, actor_id):
-        return self.journeys.load(journey_id).menu(actor_id)
-
-    def journey_act(self, journey_id, revision, actor_id, kind, payload=None):
-        return self.journeys.act(journey_id, revision, actor_id, kind, payload)
-
-    def journey_world_fact(self, journey_id, revision, payload):
-        """Explicit native GM/world-owner input; cannot provide a party's consent."""
-        return self.journeys.record_world_fact(journey_id, revision, payload)
-
-    def observer_readings(self, match_id, viewer_id):
-        """Return a single native viewer’s private, source-scoped information."""
-        from .observer_information import readings
-        engine = self._load_session(match_id).engine
-        return readings(engine, engine.state.actors[viewer_id])
-
-    def _compile_journey_owner_actor(self, actor_id, sheet):
-        return self.compile_factory_actor(actor_id[len(FACTORY_ACTOR_PREFIX):], sheet=sheet)
-
-    def journey_end_scene(self, journey_id, revision, reason):
-        """Native table-owner input ending a meaningful scene, with a replayable reason."""
-        return self.journeys.end_scene(journey_id, revision, reason)
-
-    def journey_acquire_source(self, journey_id, revision, actor_id, source, payload=None):
-        """Native source acquisition for a journey creature, using its owner's sealed sheet."""
-        from .journey import require
-        require(actor_id.startswith(FACTORY_ACTOR_PREFIX), 'Only a factory-owned creature can acquire a source.')
-        owner_sheet = self._factory_owner_sheet(actor_id[len(FACTORY_ACTOR_PREFIX):])
-        return self.journeys.acquire(journey_id, revision, actor_id, source, {} if payload is None else payload, owner_sheet,
-                                     compile_owner_actor=self._compile_journey_owner_actor)
-
-    def match_ambient(self, match_id, ambient):
-        """Trusted table-owner light change recorded as one AMBIENT_SET event.
-
-        The sealed arena is never written; the event log is the only record.
-        """
-        from .canonical import canonical_sha256
-        from .gate2_runtime_models import ActionIntent
-        from .journey import require
-        from .match_ambient import AMBIENT_DECISION, AMBIENT_KIND, normalize_ambient
-        session = self._load_session(match_id)
-        engine = session.engine
-        require(not (session.store.match_dir / 'Tabletop_Pending_Action.json').exists(),
-                'Finish the pending player decision before changing the light.')
-        payload = normalize_ambient(ambient)
-        binding = {'kind': AMBIENT_KIND, 'payload': payload}
-        identity = canonical_sha256(binding)
-        version = engine.state.state_version
-        intent = ActionIntent(intent_id=f'match-ambient:{version}:{identity[:16]}', decision_id=AMBIENT_DECISION,
-            candidate_id=identity, state_version=version, actor_id=engine.state.current_actor_id)
-        session.submit_intent(intent, primary_decision_record=None, reaction_provider=None, settings_binding=binding)
-        return {'state_version': engine.state.state_version, 'ambient': payload}
-
-    def world_fact(self, match_id, state_version, payload):
-        """Trusted table-owner source input using a durable versioned policy.
-
-        Reuses fact_consent_admission from 1be03085. Fighter candidates cannot
-        select this binding or declare consent/mechanical outcomes through it.
-        """
-        from .journey import require
-        from .canonical import canonical_sha256
-        from .gate2_runtime_models import ActionIntent
-        session = self._load_session(match_id)
-        engine = session.engine
-        require(type(state_version) is int and state_version == engine.state.state_version,
-                'Refresh the fight before recording a source declaration.')
-        require(not (session.store.match_dir / 'Tabletop_Pending_Action.json').exists(),
-                'Finish the pending player decision before recording source facts.')
-        require(False, 'This source does not admit a GM declaration during combat.')
-
-    def journey_auto_step(self, journey_id, revision, actor_id, option_id=None):
-        """One local choice from the complete personally visible journey menu."""
-        from .journey import require
-        session = self.journeys.load(journey_id)
-        actor = session.state['actors'][actor_id]
-        require(actor['control_mode'] == 'LOCAL_AUTO', 'This creature is under manual travel control.')
-        from .journey import block_auto
-        if block_auto(session, actor_id) is True:
-            require(revision == session.state['revision'], 'The journey changed; refresh before acting.')
-            return self.journeys.view(session.state, actor_id)
-        options = session.menu(actor_id)['options']
-        if option_id is not None:
-            # An explicit menu selection is authoritative; automatic policy is
-            # only for callers that ask the service to choose on their behalf.
-            offered = next((row for row in options if row['id'] == option_id), None)
-            require(offered is not None, 'Choose a currently offered journey option.')
-        else:
-            # Mapped basic Actions are chosen and settled by their documented
-            # automatic policy. A declared Action is always settled first, but
-            # a new Action never jumps ahead of an owned travel action or a
-            # player-owned consent prompt: it replaces only plain movement.
-            from .map_actions import KINDS as mapped_kinds, auto_choice as mapped_auto_choice
-            settling = mapped_auto_choice(session, actor_id, allow_declare=False)
-            if settling is not None:
-                return self.journey_act(journey_id, revision, actor_id, settling['kind'], settling['payload'])
-            # All participants are the admitted travel party; no enemy or
-            # hidden creature knowledge is supplied by this scene consumer.
-            ranks = {'carry_reply': 0, 'activate': 1, 'request_carry': 2, 'move': 3, 'set_down': 4}
-            from .journey import activity_auto_priority as activity_priority
-            from .journey import check_auto_priority as check_priority
-            def auto_key(row):
-                # Source-owned priorities (journey activities and checks) rank first; smaller values win.
-                priorities = [p for p in (activity_priority(session, actor_id, row), check_priority(session, actor_id, row))
-                              if p is not None]
-                return (min(priorities) if priorities else ranks.get(row['kind'], 5), row['id'])
-            offered = min((row for row in options if row.get('auto_select', 1)
-                           and row['kind'] not in mapped_kinds),
-                          key=auto_key, default=None)
-            if offered is not None and offered['kind'] == 'move':
-                choice = mapped_auto_choice(session, actor_id)
-                if choice is not None:
-                    return self.journey_act(journey_id, revision, actor_id, choice['kind'], choice['payload'])
-            if offered is None and options:
-                require(revision == session.state['revision'], 'The journey changed; refresh before acting.')
-                return self.journeys.view(session.state, actor_id)
-            require(offered is not None, 'This creature has no automatic journey action.')
-        return self.journey_act(journey_id, revision, actor_id, offered['kind'], offered['payload'])
-
-    def journey_start_combat(self, journey_id, revision, teams, *, maximum_rounds=20, positions=None):
-        """Bind a real match to this journey and carry its paid resource balances.
-
-        No travel benefit becomes combat Speed. Explicit setup squares allow
-        players to place a carried party rather than silently relocating anyone.
-        """
-        from .journey import require
-        from copy import deepcopy
-        with self.journeys.locked(journey_id):
-            session = self.journeys.load(journey_id)
-            require(session.state['phase'] == 'travel' and revision == session.state['revision'],
-                    'The journey changed or already entered combat; refresh before creating a fight.')
-            actors = session.state['actors']
-            require(set(teams) == set(actors) and len(set(teams.values())) >= 2, 'Choose a combat team for every journey creature.')
-            setup_positions = positions or {aid: a['position'] for aid, a in actors.items()}
-            require(set(setup_positions) == set(actors), 'Choose a combat setup square for every creature.')
-            if any(a.get('carried_by') for a in actors.values()):
-                require(positions is not None, 'Choose separate combat setup squares for the carrier and carried creature.')
-            bundles = []
-            for aid, actor in actors.items():
-                bundle = deepcopy(actor['bundle'])
-                for pool in bundle['actor_template']['resources']:
-                    pool['initial'] = actor['resources'].get(pool['resource_id'], pool['initial'])
-                bundle['journey_setup'] = {'incapacitated': actor['incapacitated'], 'exhaustion': actor['exhaustion']}
-                if 'encounter_snapshot' in actor:
-                    bundle['journey_setup']['encounter_snapshot'] = actor['encounter_snapshot']
-                # Journey effects still active on the creature travel into the fight bundle.
-                from .journey import export as export_journey_effects
-                bundle = export_journey_effects(bundle, session, aid) or bundle
-                bundles.append(bundle)
-            # Validate lifecycle mutations before creating any persisted match.
-            # The cold session is only saved after match creation succeeds.
-            session.command(next(iter(actors)), 'enter_combat', {})
-            result = self._finish_factory_match(
-                bundles, list(actors), teams, setup_positions,
-                session.state['battlefield'], list(actors), [],
-                control_modes={aid: a['control_mode'] for aid, a in actors.items()},
-                match_seed='JOURNEY-' + journey_id + '-' + str(revision),
-                display_name='Journey encounter', maximum_rounds=maximum_rounds)
-            session.state['match_id'] = result['match_id']
-            for aid, actor in actors.items():
-                actor['position'] = dict(setup_positions[aid])
-                actor.pop('carried_by', None)
-            session.state['revision'] += 1
-            self.journeys.save(session)
-            return result
-
-    def journey_resume(self, journey_id, revision, *, effect_resolutions=None):
-        """Resume after the bound fight ends, importing its verified balances.
-
-        This general checkpoint keeps ordinary resource recovery in the combat
-        rules that already own it; a Long Rest use never implies free Focus.
-        Optional actor_id -> nonempty reason records a GM adjudication that all
-        untransferable encounter effects on that creature have ended. It never
-        heals, recovers resources or changes the immutable terminal fight.
-        """
-        from .journey import require
-        from .typed_executor import level
-        with self.journeys.locked(journey_id):
-            session = self.journeys.load(journey_id)
-            require(session.state['phase'] == 'combat' and session.state.get('match_id')
-                    and revision == session.state['revision'], 'Refresh the journey bound to this fight.')
-            fight = self._load_session(session.state['match_id'])
-            require(fight.engine.state.terminal_result is not None, 'Finish the bound combat before resuming travel.')
-            resolutions = {} if effect_resolutions is None else effect_resolutions
-            require(isinstance(resolutions, dict) and set(resolutions) <= set(session.state['actors'])
-                    and all(isinstance(reason, str) and reason.strip() for reason in resolutions.values()),
-                    'Choose journey creatures and give a nonempty GM reason for each resolved encounter effect.')
-            from .journey import encounter_snapshot, encounter_incapacitated
-            from .journey import import_effects
-            for aid, actor in session.state['actors'].items():
-                creature = fight.engine.state.actors[aid]
-                actor['encounter_snapshot'] = encounter_snapshot(creature, effects_ended=aid in resolutions)
-                if bonus := actor['bundle'].get('equipment_hp_bonus'):
-                    actor['encounter_snapshot']['equipment_hp_bonus'] = bonus
-                actor['encounter_match_id'] = session.state['match_id']
-                if aid in resolutions:
-                    session.emit('ENCOUNTER_EFFECTS_RESOLVED', aid, reason=resolutions[aid],
-                                 previous_state=creature.model_dump_json(),
-                                 text=f"GM confirms {creature.display_name}’s timed conditions, modifiers, concentration, "
-                                 "transformation and maximum-HP adjustments have ended. Permanent conditions and "
-                                 "death-save progress remain; no healing or resource recovery is granted.")
-                actor['resources'] = {key: int(value) for key, value in creature.resources.items()}
-                actor['position'] = creature.position.model_dump(mode='json')
-                actor['exhaustion'] = level(creature)
-                actor['incapacitated'] = int(encounter_incapacitated(actor['encounter_snapshot']))
-                import_effects(session, aid, fight.engine, creature)
-            session.state['phase'] = 'travel'
-            session.state['revision'] += 1
-            session.emit('TRAVEL_RESUMED', next(iter(session.state['actors'])), match_id=session.state['match_id'])
-            self.journeys.save(session)
-            # Every journey response is the same projected view the GET serves:
-            # never the raw session, which still holds replay genesis, the
-            # command journal and each provider's private actor inputs.
-            return self.journeys.view(session.state)
 
     def _error(
         self,
@@ -543,51 +279,9 @@ class CombatService:
             box["duration_ms"] = max(1, round(box["duration_us"] / 1000))
             self._record_metric(operation, box["duration_us"], threshold_ms=threshold_ms)
 
-    def _load_definition_names(self) -> dict[str, str]:
-        path = self.source_root / "combat_gate2" / "generated" / "Gate2_Executable_Mechanics_Lock.json"
-        document = json.loads(path.read_text(encoding="utf-8"))
-        names: dict[str, str] = {}
-
-        def visit(value: Any) -> None:
-            if isinstance(value, dict):
-                stable_id = value.get("source_definition_id")
-                display_name = value.get("display_name")
-                if isinstance(stable_id, str) and isinstance(display_name, str):
-                    names.setdefault(stable_id, display_name)
-                for nested in value.values():
-                    visit(nested)
-            elif isinstance(value, list):
-                for nested in value:
-                    visit(nested)
-
-        visit(document)
-        return names
-
     # ------------------------------------------------------------------
     # Catalog and readiness
     # ------------------------------------------------------------------
-    def _load_catalog(self) -> dict[str, Any]:
-        with self._timed("catalog_load", threshold_ms=2000):
-            battlefield = json.loads((self.source_root / "combat_gate1/generated/Battlefield.json").read_text(encoding="utf-8"))
-            encounter = json.loads((self.source_root / "combat_gate1/generated/Encounter.json").read_text(encoding="utf-8"))
-            teams = []
-            for index, team in enumerate(encounter.get("teams") or []):
-                team_id = str(team["team_id"])
-                display_name = team_id.split(":", 1)[-1].replace("_", " ").title()
-                team_row = {
-                    "team_id": team_id,
-                    "display_name": display_name,
-                    "team_index": index,
-                    "participant_ids": list(team.get("participant_ids") or []),
-                }
-                teams.append(team_row)
-            return {
-                "schema": "TianxiaFactoryCombatCatalog.v1",
-                "projections": [],
-                "battlefields": [battlefield],
-                "encounters": [encounter],
-                "teams": teams,
-            }
 
     # ------------------------------------------------------------------
     # Integration metadata
@@ -659,9 +353,8 @@ class CombatService:
             "schema": INTEGRATION_SCHEMA,
             "integration_schema_version": "1.0.0",
             "match_id": match_id,
-            "display_name": self._catalog_cache["encounters"][0]["display_name"],
-            "encounter_id": self._catalog_cache["encounters"][0]["stable_id"],
-            "battlefield_id": self._catalog_cache["battlefields"][0]["stable_id"],
+            "display_name": "Standard fight",
+            "battlefield_id": self._training_court["stable_id"],
             "participant_control_modes": {actor.entity_id: "MANUAL" for actor in primary},
             "ui_preferences": {},
             "created_at": _utcnow(),
@@ -686,7 +379,7 @@ class CombatService:
     def _dao_policy_for_actor(self, actor_id: str) -> dict[str, Any] | None:
         """The combat AI policy for an installed Factory character, derived from its Dao.
 
-        Owner 2026-09-24: the Daos of a character's Aspects decide how its
+        The Daos of a character's Aspects decide how its
         built-in combat AI fights.  The Aspects and Talents come from the owner
         character sheet inside the installed portable package.
         """
@@ -765,9 +458,8 @@ class CombatService:
             "schema": INTEGRATION_SCHEMA,
             "integration_schema_version": "1.0.0",
             "match_id": match_id,
-            "display_name": self._catalog_cache["encounters"][0]["display_name"],
-            "encounter_id": self._catalog_cache["encounters"][0]["stable_id"],
-            "battlefield_id": self._catalog_cache["battlefields"][0]["stable_id"],
+            "display_name": "Standard fight",
+            "battlefield_id": self._training_court["stable_id"],
             "participant_control_modes": {actor_id: "MANUAL" for actor_id in primary_ids},
             "ui_preferences": {},
             "read_only_default": True,
@@ -833,22 +525,6 @@ class CombatService:
 
         catalog, typed_actions = self._catalog_with_factory_fighters(
             match_id, engine=session.engine, include_actions=include_candidates)
-        # Generic display-only condition hiding: private declarations and private information
-        # sources stay off the projected rows without mutating the rules state or its
-        # event-sourced condition instances.
-        from .fact_consent_admission import private_declarations
-        from .observer_information import private_information
-        from .gate2_runtime_models import ActorState
-        from .summons import never_entered_play
-        for actor in state.get("actors") or []:
-            if never_entered_play(actor):
-                continue  # off the map until summoned: nothing of it is shown, so nothing is hidden
-            actor_state = {key: value for key, value in actor.items() if key in ActorState.model_fields}
-            projected_actor = ActorState.model_validate(actor_state)
-            hidden_ids = {*private_declarations(session.engine, projected_actor),
-                          *private_information(session.engine, projected_actor)}
-            if hidden_ids:
-                actor["presentation_hidden_condition_ids"] = sorted(hidden_ids)
         try:
             projection = self.presenter.project(
                 match_id=match_id,
@@ -1008,7 +684,7 @@ class CombatService:
     def _candidate_for_click(self, session: Gate4PersistentSession, candidate_id: str, *,
                              decision_id: str | None = None, state_version: int | None = None,
                              actor_id: str | None = None, target_ids: tuple[str, ...] | None = None,
-                             destination: Any = None, progress_guard: bool = True):
+                             destination: Any = None):
         """The one row of the legal menu carrying ``candidate_id``, or None when the menu does not hold it.
 
         The single-candidate twin of ``_legal_candidates``: same cache keys
@@ -1026,7 +702,7 @@ class CombatService:
         for field.
         """
         key, candidate_key, availability_key, query_key, routes_key, table_routes, lazy = \
-            self._candidate_keys(session, progress_guard=progress_guard)
+            self._candidate_keys(session)
         engine = session.engine
         if key is not None:
             hit = self._derived_get(key, candidate_key)
@@ -1047,11 +723,9 @@ class CombatService:
                                                        target_ids=target_ids, destination=destination)
                 if row is None:
                     return None
-                if progress_guard:
-                    from .turn_progress import narrow
-                    if narrow(session, (row,), verified_records=session.mechanical._records,
-                              for_ai=False) != (row,):
-                        return None
+                from .turn_progress import narrow
+                if narrow(session, (row,), verified_records=session.mechanical._records) != (row,):
+                    return None
                 return row
         # No warm menu for this state: regenerate the one clicked candidate.
         # The table's route summaries are presentation rows, never legality;
@@ -1072,15 +746,13 @@ class CombatService:
             # exact rows keeps a cold click and the warm menu agreeing: a
             # vetoed End Turn is refused while another action stays legal,
             # and the rescue row is accepted only when the menu is empty.
-            return next((c for c in self._legal_candidates(session, progress_guard=progress_guard)
+            return next((c for c in self._legal_candidates(session)
                          if c.candidate_id == candidate_id
                          and (decision_id is None or c.decision_id == decision_id)
                          and (state_version is None or c.state_version == state_version)), None)
-        if progress_guard:
-            from .turn_progress import narrow
-            if narrow(session, (row,), verified_records=session.mechanical._records,
-                      for_ai=False) != (row,):
-                return None
+        from .turn_progress import narrow
+        if narrow(session, (row,), verified_records=session.mechanical._records) != (row,):
+            return None
         # The full menu distinguishes teleport heights by label only; the
         # clicked row carries the same identity, destination and metadata
         # either way, so no list-wide labelling is needed here.
@@ -1103,8 +775,7 @@ class CombatService:
             return None
         return row
 
-    def decision_header(self, match_id: str, session: Gate4PersistentSession, *,
-                        manual_identity: bool = False) -> dict[str, Any] | None:
+    def decision_header(self, match_id: str, session: Gate4PersistentSession) -> dict[str, Any] | None:
         """The table's identity-only decision document, or None when the full menu is required.
 
         Same value ``decision(..., table_header=True)`` returns for an
@@ -1128,7 +799,7 @@ class CombatService:
                 match_id=match_id,
                 status_code=409,
             )
-        return self._decision_header(match_id, session, manual_identity=manual_identity)
+        return self._decision_header(match_id, session, manual_identity=True)
 
     def _legal_candidates(self, session: Gate4PersistentSession, *, knowledge_only: bool = False,
                           progress_guard: bool = True) -> tuple[Any, ...]:
@@ -1242,7 +913,7 @@ class CombatService:
     def _load_waiting_for_lock(self, match_id: str, wait_s: float = 6.0) -> Gate4PersistentSession:
         """Open a fight, waiting while another request of this server holds its writer lock for a moment (the table's poll,
         a state read and an action land together; the lock is taken non-blocking, so the second used to be refused with
-        "Another local process currently owns this match directory" -- owner 2026-09-29)."""
+        "Another local process currently owns this match directory")."""
         import time
 
         deadline = time.monotonic() + wait_s
@@ -1416,78 +1087,36 @@ class CombatService:
 
         bundles = engine.typed_bundle_documents
         if not bundles:
-            return self._catalog_cache, {}
-        catalog = dict(self._catalog_cache)
+            return {"battlefield": self._training_court, "projections": []}, {}
         arena = engine.battlefield_document
-        if arena:
-            catalog["battlefields"] = [arena, *(catalog.get("battlefields") or [])]
         try:
             factory_match = self._read_metadata(match_id).get("factory_match") or {}
         except Exception:
             factory_match = {}
         side_a = {FACTORY_ACTOR_PREFIX + pid for pid in factory_match.get("project_ids") or []}
-        catalog["projections"] = list(catalog.get("projections") or []) + [
+        catalog = {"battlefield": arena or self._training_court, "projections": [
             {"runtime_entity_id": bundle["actor_id"], "display_name": bundle["actor_template"]["display_name"],
              **({"team_id": "team:factory", "team_display_name": "Your characters", "team_index": 0}
                 if bundle["actor_id"] in side_a or not side_a else
                 {"team_id": "team:opponents", "team_display_name": "Opponents", "team_index": 1}),
              "primary_combatant": True, "character_sheet_identity": f"character_mapping:{bundle['actor_id']}"}
             for bundle in bundles
-        ]
+        ]}
         actions = ({row["source_definition_id"]: ActionDefinition.model_validate(row)
                     for bundle in bundles for row in bundle["action_catalog"]} if include_actions else {})
         return catalog, actions
 
-    def acquire_source_feature(
-        self, project_id: str, *, feature_id: str, occurrence_id: str,
-        access_record: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        """Record explicit owner access through the native admission store.
-
-        Generic prerequisite for source-owned progressions and traditions. Only
-        records with a source-backed feature_admission contract are eligible;
-        this API neither infers access nor substitutes for a source procedure.
-        The installed package is immutable. Subsequent native compilations read
-        this overlay; already sealed journeys and fights keep their bundles and
-        paid balances. Duplicate admissions fail before replacing the receipt.
-        """
-        from copy import deepcopy
-        from .source_acquisition import FIELD, SourceAcquisitionStore
-
-        actor_id = FACTORY_ACTOR_PREFIX + project_id
-        admitted = SourceAcquisitionStore(self.userdata_root).acquire(
-            self._factory_owner_sheet(project_id), feature_id,
-            actor_id=actor_id, occurrence_id=occurrence_id, access_record=access_record,
-        )
-        return deepcopy(next(row for row in admitted[FIELD] if row["feature_id"] == feature_id))
-
-    def _factory_admission_sheet(self, project_id: str, sheet: dict[str, Any]) -> dict[str, Any]:
-        """Validate and overlay source admissions on a table-projected sheet.
-
-        Native compilation and proposed level undo share the same owner,
-        source, access and acquisition-level checks. The store is authoritative;
-        an invalid live entitlement must fail before growth is committed.
-        """
-        from .source_acquisition import SourceAcquisitionStore
-
-        return SourceAcquisitionStore(self.userdata_root).load_into(
-            sheet, actor_id=FACTORY_ACTOR_PREFIX + project_id,
-        )
-
     def _compile_factory(self, project_id: str, *, sheet: dict[str, Any] | None = None,
                          **kwargs: Any) -> dict[str, Any]:
-        """Compile a factory owner from its sheet.
+        """Compile a factory owner from the table projection of its sheet, or from ``sheet`` when it was read already.
 
-        ``sheet``: an already-decorated owner sheet (a continued source
-        acquisition); otherwise the table projection of the character's sheet.
         The sheet is the finished character. Its creation state is not routed through
         authority_projection: that bridge requires whole-creation readiness and recorded pools, which
-        finished Factory characters do not have, so it refused every fight for them (FIGHTROUTE1).
+        finished Factory characters do not have, so it refused every fight for them.
         """
         from .factory_compiler import compile_character
 
-        sheet = self._factory_owner_sheet(project_id) if sheet is None else sheet
-        return compile_character(sheet, **kwargs)
+        return compile_character(sheet or self._factory_owner_sheet(project_id), **kwargs)
 
     def require_factory_character(self, project_id: str) -> Path:
         """The sheet file of a finished character, or the standard "not installed" error.
@@ -1511,7 +1140,7 @@ class CombatService:
         sheet = json.loads(self.require_factory_character(project_id).read_text(encoding="utf-8"))
         renamed = self._table_name(project_id) if table_settings is None else table_settings.get("display_name")
         if renamed:
-            # The owner's name for it at the table (owner 2026-09-27); the sheet file is not rewritten.
+            # The owner's name for it at the table; the sheet file is not rewritten.
             sheet["identity"] = {**(sheet.get("identity") or {}), "display_name": renamed, "name": renamed}
         return sheet
 
@@ -1522,7 +1151,7 @@ class CombatService:
         Admissions are always validated at the current projected level. With
         ``apply_table=False``, return the base without saved growth or external
         admissions so history callers can apply growth exactly once. Ordinary
-        compilation receives both overlays; sealed journeys/fights are untouched.
+        compilation receives both overlays.
         """
         from .table_advance import memorized
 
@@ -1532,40 +1161,12 @@ class CombatService:
         advancement = self._table_advancement(project_id) if table_settings is None else table_settings.get("advancement")
         projected = sheet
         if advancement:
-            # Aspects, talents and Forged Techniques the table added (owner 2026-09-27, combat/table_advance.py).
+            # Aspects, talents and Forged Techniques the table added (combat/table_advance.py).
             from . import table_advance
 
             projected = table_advance.apply(sheet, advancement)
-        projected = self._factory_admission_sheet(project_id, projected)
         if apply_table:
             return memorized(projected)
-        return memorized(sheet)
-
-    def _factory_base_sheet(self, project_id: str) -> dict[str, Any]:
-        """Base for Grow recovery and deleting a broken feature row; validate admissions.
-
-        Replay all readable feature rows and all other growth at the current level.
-        Only feature access failures are omitted from this recovery projection.
-        """
-        from app.core import FoundryError
-        from . import table_advance, table_method
-        from .table_advance import memorized
-
-        sheet = self._factory_installed_sheet(project_id)
-        saved = table_advance.normalized(self._table_advancement(project_id))
-        feature_sheet = table_method.replay(sheet, saved["levels"], saved["method_changes"])
-        readable = []
-        for row in saved["features"]:
-            try:
-                feature_sheet = table_advance.apply_features(feature_sheet, [row])
-            except FoundryError as exc:
-                if exc.code != "TABLETOP_FEATURE_ACCESS":
-                    raise
-            else:
-                readable.append(row)
-        saved["features"] = readable
-        projected = table_advance.apply(sheet, saved)
-        self._factory_admission_sheet(project_id, projected)
         return memorized(sheet)
 
     def _table_overlay_key(self, project_id: str) -> str:
@@ -1697,7 +1298,7 @@ class CombatService:
                 bundles.append(self._compile_factory(
                     aid[len(FACTORY_ACTOR_PREFIX):], sheet=sheets[aid], actor_id=aid, equipment=kit, held_weapons=others,
                     powering=settings.get("powering") or {}, reaction_plan=settings.get("reactions") or None,
-                    granted_aspects=settings.get("granted_aspects") or None, summon_plan=settings.get("summons") or None,
+                    summon_plan=settings.get("summons") or None,
                 ))
         return sheets, bundles
 
@@ -1710,7 +1311,7 @@ class CombatService:
         starts: dict[str, dict[str, int]] | None = None,
         surprised: list[str] | None = None,
     ) -> dict[str, Any]:
-        """A fight with finished Factory characters (owner 2026-09-24: playtest combat).
+        """A fight with finished Factory characters (playtest combat).
 
         Each character is compiled from its current data, so edits to talents,
         rules or equipment show up in the next fight.  The compiled bundles are
@@ -1893,7 +1494,7 @@ class CombatService:
         return {**bundle, "actor_template": template}
 
     def _with_prefight(self, bundle: dict[str, Any], requested: dict[str, list[str]] | None) -> dict[str, Any]:
-        """Its buffs cast before the fight (owner 2026-09-29, combat/prefight.py): the player's picks (by actor or project
+        """Its buffs cast before the fight (combat/prefight.py): the player's picks (by actor or project
         id), else the AI's best two. The Meld it would otherwise have started with gives way to the chosen ones."""
         from . import concentration, prefight
 
@@ -1948,7 +1549,7 @@ class CombatService:
         bundle = self._compile_factory(project_id, actor_id=FACTORY_ACTOR_PREFIX + project_id,
                                    owner_items=OwnerItemStore(self.userdata_root / "owner_items").items(project_id),
                                    powering=saved.get("powering") or {}, reaction_plan=saved.get("reactions") or None,
-                                   granted_aspects=saved.get("granted_aspects") or None, summon_plan=saved.get("summons") or None,
+                                   summon_plan=saved.get("summons") or None,
                                    left_behind=saved.get("left_behind") or None,
                                    attuned=saved.get("attuned") if isinstance(saved.get("attuned"), list) else None)
         offered = (bundle.get("prefight") or {}).get("options") or []
@@ -1976,14 +1577,12 @@ class CombatService:
         if any(mode not in CONTROL_MODES for mode in modes.values()):
             raise self._error("COMBAT_CONTROL_MODE_INVALID", "A control mode is not supported.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Use one of the supported control modes.", details={"supported": list(CONTROL_MODES)})
-        accepted = self._catalog_cache["encounters"][0]
         names = [bundle["actor_template"]["display_name"] for bundle in bundles]
         metadata = {
             "schema": INTEGRATION_SCHEMA,
             "integration_schema_version": "1.0.0",
             "match_id": session.match_id,
             "display_name": (display_name or f"{' & '.join(names)} — test fight").strip()[:240],
-            "encounter_id": accepted["stable_id"],
             "battlefield_id": arena["stable_id"],
             "participant_control_modes": modes,
             "ui_preferences": {},
@@ -2059,7 +1658,7 @@ class CombatService:
                 metadata.setdefault("display_name", self._unreadable_save_name(row["match_id"]))
             else:
                 metadata.setdefault("display_name", row["match_id"])
-            rows.append({**row, **{k: metadata.get(k) for k in ("display_name", "encounter_id", "participant_control_modes",
+            rows.append({**row, **{k: metadata.get(k) for k in ("display_name", "participant_control_modes",
                                                                        "created_at", "updated_at")}, "last_played_at": self._last_played_at(row["match_id"], metadata)})
         return sort_matches_newest_first(rows)
 
@@ -2236,10 +1835,10 @@ class CombatService:
         choices as authority.
 
         ``ai_veto=False``: this context orders a person's own menu, so the built-in AI's restraint
-        (``ai_candidate_allowed``, combat/ext/ai_restraint.py) must not remove rows here. It removes rows
+        (``ai_candidate_allowed``, combat/ai_tactics.py) must not remove rows here. It removes rows
         from a genuine AI decision (``ai_decision_context``) only, which keeps the default.
 
-        Contract (STALEMATE1RB1): table scores share the built-in AI's observed projection, not its decision.
+        Contract: table scores share the built-in AI's observed projection, not its decision.
         They match the AI's candidates, options and scores except for the AI-only restraint, so the old
         promise that the two never disagree about a candidate, a score or an option no longer holds.
         """
@@ -2306,7 +1905,7 @@ class CombatService:
                 )
             actor_id = candidates[0].actor_id
             policy, fallback = self.policies.for_actor(actor_id)
-            # The player's menu, also read by an API or clipboard AI pilot: it may drop and pick up items (owner 2026-09-27).
+            # The player's menu, also read by an API or clipboard AI pilot: it may drop and pick up items.
             # The built-in AI's contexts (for_ai) never offer them: "the default in game ai doesnt need it".
             key = self._state_key(session)
             from . import movement_menu
@@ -2368,7 +1967,7 @@ class CombatService:
             "fallback_policy_used": fallback,
         }
 
-    def _intent_from_payload(self, context, payload: dict[str, Any], *, reactions: Iterable[ReactionDecision] = ()) -> ActionIntent:
+    def _intent_from_payload(self, context, payload: dict[str, Any]) -> ActionIntent:
         candidate = next((row for row in context.legal_candidates if row.candidate_id == payload.get("candidate_id")), None)
         if candidate is None:
             raise self._error(
@@ -2427,7 +2026,7 @@ class CombatService:
             "decision_id": context.decision_id,
             "candidate_id": candidate.candidate_id,
             "options": option_ids,
-            "reactions": [row.model_dump(mode="json") for row in reactions],
+            "reactions": [],
         }
         if payload.get('placement_destination') is not None:
             identity['placement_destination'] = Position.model_validate(payload['placement_destination']).model_dump(mode='json')
@@ -2442,7 +2041,7 @@ class CombatService:
             placement_destination=(Position.model_validate(payload['placement_destination'])
                                    if payload.get('placement_destination') is not None else None),
             option_ids=option_ids,
-            reaction_decisions=tuple(reactions),
+            reaction_decisions=(),
             movement_path=tuple(Position.model_validate(p) for p in payload['movement_path']) if payload.get('movement_path') is not None else None,
             movement_mode=(payload.get('movement_mode') or 'walk') if payload.get('movement_path') is not None else None,
         )
@@ -2875,7 +2474,6 @@ class CombatService:
         reaction_rows: list[dict[str, Any]],
         preview_id: str | None,
         *,
-        primary_record: DecisionRecord | None = None,
         session: Gate4PersistentSession | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
@@ -2951,7 +2549,7 @@ class CombatService:
             try:
                 exact = session.engine.candidates_for_intent(base_intent)
                 candidates = exact or self._legal_candidates(session)
-                record = primary_record or self._manual_record(context, base_intent)
+                record = self._manual_record(context, base_intent)
                 from .gate4_engine import recovery_provenance
 
                 selected = next((candidate for candidate in candidates
@@ -3026,8 +2624,7 @@ class CombatService:
                 diagnostic = getattr(exc, "diagnostic", None)
                 raise self._error(
                     "COMBAT_AI_INTENT_INVALID",
-                    (str(exc) if getattr(diagnostic, "code", None) == "GATE2_PAYMENT_DECLINED" else
-                     "The completed intent was rejected by the exact combat runtime."),
+                    "The completed intent was rejected by the exact combat runtime.",
                     subsystem="combat.gate5.commit",
                     retry_safe=True,
                     recommended_action="Refresh the match and preview a currently legal option combination before committing.",
@@ -3056,28 +2653,6 @@ class CombatService:
             }
             preview["preview_id"] = f"preview:{canonical_sha256(preview)[:32]}"
             return {"preview_id": preview["preview_id"], "match": self._match_view(session, metadata)}
-
-    def change_relations(self, match_id: str, *, change: dict[str, Any], expected_state_version: int) -> dict[str, Any]:
-        """Owner/GM-only service command for the table and future role-play.
-
-        change={kind: ACTOR_SIDE, subject: actor_id, other: team_id} joins a side.
-        TEAM_RELATION or ACTOR_RELATION additionally needs relation=ALLY/ENEMY/NEUTRAL.
-        SCENE_OPPOSITION needs two actor IDs and opposition=GENUINE/STAGED/UNKNOWN;
-        it records current-scene evidence, not allegiance or an actor's decision.
-        No automatic retaliation or actor/AI authorization is implied. The table
-        endpoint calling this method must use its ordinary owner session guard.
-        Commands cost no action and are accepted only between complete decisions.
-        """
-        from .relations import command_intent
-        session = self._load_session(match_id)
-        try:
-            intent = command_intent(session.engine, change, expected_state_version=expected_state_version)
-        except ValueError as exc:
-            raise self._error('COMBAT_UI_DATA_INVALID', str(exc), subsystem='combat.relations',
-                              retry_safe=True, recommended_action='Refresh the fight and choose its current creatures or teams.',
-                              match_id=match_id, status_code=409) from exc
-        session.submit_intent(intent, primary_decision_record=None, reaction_provider=None)
-        return self.get_match(match_id)
 
     def submit_intent(
         self,
@@ -3172,7 +2747,7 @@ class CombatService:
                     session.submit_intent(choice.intent, primary_decision_record=choice.record,
                                           reaction_provider=self._ai_step_provider(session.engine, answers))
             except _ReactionRequired as needed:
-                # A player's Ask me reaction came up (step 16): the step was taken back whole; the table asks and steps
+                # A player's Ask me reaction came up: the step was taken back whole; the table asks and steps
                 # again with the answer, and the AI, deterministic from this state, makes the same choice.
                 needed.menu_contexts = self._ai_step_menu(session, choice, answers, needed,
                                                           candidates if recovery is not None else None)

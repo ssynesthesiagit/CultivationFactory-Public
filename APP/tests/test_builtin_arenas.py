@@ -5,7 +5,6 @@ import pytest
 
 from combat import zones
 from combat.canonical import canonical_sha256
-from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, DEFAULT_FACTORY_ARENA, FACTORY_ACTOR_PREFIX
 from combat.tabletop import TabletopError, TabletopMapStore, map_warnings, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService

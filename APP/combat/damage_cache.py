@@ -4,11 +4,11 @@ Used by typed_executor, stars_insights, zz_dual_wielding and daemonic_augment.
 """
 
 
-def effect_cache_key(cache, effect, *, namespace=None):
+def effect_cache_key(cache, effect):
     """Return a stable effect key, retaining identity-keyed rows for the cache lifetime."""
-    group = effect.get("damage_bonus_group") if namespace is None else None
+    group = effect.get("damage_bonus_group")
     if group:
         return f"damage_bonus_roll:{group}"
     identity = id(effect)
     cache.setdefault(("effect_identity_refs",), {})[identity] = effect
-    return (namespace, identity) if namespace is not None else identity
+    return identity

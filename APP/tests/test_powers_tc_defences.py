@@ -296,9 +296,9 @@ def test_void_denies_temporary_hp_and_lower_costs():
 # Turbulence shakes a caster's Concentration.
 def test_turbulent_concentration():
     f = fight("TAL_QIWEAVING_TURBULENT_FIELD")
-    assert concentration.save_mode(f.e, f.foe) is None
+    assert not concentration.save_contributions(f.e, f.foe)
     f.e._apply_condition(f.foe, "condition:typed.turbulent", "test", ME, expires_on="END_OF_SCENE")
-    assert concentration.save_mode(f.e, f.foe) == "DISADVANTAGE"
+    assert concentration.save_contributions(f.e, f.foe) == {"DISADVANTAGE"}
 
 
 # Disadvantage on the "next" check waits for a check it names and is then used up.

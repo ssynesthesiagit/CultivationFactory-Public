@@ -16,6 +16,7 @@ from combat.factory_compiler import _target_kind, compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.gate4_engine import Gate4ControllerEngine
+from combat.temp_hp_terms import is_temp_hp_term
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.test_zones import SHEET
 
@@ -228,7 +229,7 @@ def test_split_terms_add_and_a_repeated_term_counts_once():
 def test_a_restated_total_and_flat_alternatives_are_not_summed():
     # the parser also leaves a row restating the whole printed line; it is a grant of its own, not a third term
     restated = {"type": "temp_hp", "applies_to": "target", "formula": "text: equal to your Proficiency Bonus + your Path key ability modifier"}
-    assert not ex._is_temp_hp_term(restated)
+    assert not is_temp_hp_term(restated)
     rows = [{"type": "temp_hp", "applies_to": "target", "formula": "pb"},
             {"type": "temp_hp", "applies_to": "target", "formula": "key_ability_modifier"}, restated]
     engine, actor = _run({"effects": rows, "numbers": NUMBERS, "duration": {"kind": "instant"}}, "SELF")

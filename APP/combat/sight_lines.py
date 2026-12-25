@@ -251,7 +251,7 @@ def hit(start, end, line, *, near_endpoint=False):
             # source lies across the face along the ray. Across-face source
             # cells (a thick wall's centre line on the seam between its front
             # and behind cells) mean the endpoint is behind an intervening
-            # cell, so the face segment itself blocks (MAINREDMUSE47).
+            # cell, so the face segment itself blocks.
             # The across-face cell is looked up along the ray's dominant axis
             # (both axes on an exactly diagonal ray), which is an
             # approximation for a diagonal ray against an L-shaped wall.
@@ -313,7 +313,7 @@ def clear(grid, start, end, *, physical=False, near_endpoint=False, screens=Fals
     near_endpoint is creature sight (an endpoint's own terrain is visible at its
     near surface). screens keeps that exemption for walk-through screens only:
     a screen never hides its own occupant, while a solid source's interior stays
-    exact (terrain_occlusion.segment_clear, MAINREDMISC7F2).
+    exact (terrain_occlusion.segment_clear).
     """
     lines = _lines(grid)
     if type(start.x) is type(start.y) is type(end.x) is type(end.y) is int:

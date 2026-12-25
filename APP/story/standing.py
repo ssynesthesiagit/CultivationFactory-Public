@@ -227,7 +227,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
-    if kind:
+    if kind and not scene.stays:
         every |= {road["title"]: ("errand", road["title"], f"{atlas.label(atlas.away(scene, road))} away") for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
     if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
         return None  # only what they have named can be meant, and "take" names nothing

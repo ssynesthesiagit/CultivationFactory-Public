@@ -895,7 +895,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
-            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "cities": crossing.cities(scene), "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "cities": crossing.cities(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),

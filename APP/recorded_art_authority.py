@@ -15,7 +15,6 @@ MANUAL_CHANNEL = "factory-constructed-lineage-manual"
 RECORDED_ART_CHANNEL = "factory-constructed-recorded-art"
 MANUAL_TRAINING_CHANNEL = "manual-training"
 RECORDED_ART_CONSTRUCTION_KIND = "creation_recorded_art_acquisition"
-MANUAL_ACCESS_MODE = "inherited_lineage_manual"
 MANUAL_OUTCOME_SCHEMA = "TianxiaFoundry.ConstructedRecordedArtOutcome.v1"
 MANUAL_OUTCOME = {
     "schema": MANUAL_OUTCOME_SCHEMA,
@@ -33,7 +32,6 @@ def manual_outcome() -> dict[str, object]:
 
 
 __all__ = [
-    "MANUAL_ACCESS_MODE",
     "MANUAL_CHANNEL",
     "MANUAL_OUTCOME",
     "MANUAL_OUTCOME_SCHEMA",

@@ -62,11 +62,6 @@ def gain_strain(engine: Any, actor: Any, amount: int, source: str, cl: int | Non
         engine._gain_resource(actor, STRAIN, amount, source)  # Ruin Backlash follows the event (after_strain_gained)
 
 
-def kinds(engine: Any, actor: Any) -> set[Any]:
-    """The Unmaking talents this actor owns, by their compiled "unmaking" block kind (public: combat/ext/unmaking_*.py)."""
-    return _kinds(engine, actor)
-
-
 def _kinds(engine: Any, actor: Any) -> set[Any]:
     from . import typed_reactions
 
@@ -150,21 +145,6 @@ def spend_cp(ctx: Any, amount: int, why: str) -> bool:
 
 def _can_pay_cp(actor: Any, amount: int) -> bool:
     return any(int(actor.resources.get(pool, 0)) >= amount for pool in ("resource:core.qi", "resource:core.stamina", "resource:core.resonance"))
-
-
-def optional_cp(ctx: Any, target: Any, name: str, amount: int, what: str) -> bool:
-    """"You may spend N CP": a player is asked; the built-in AI spends it when it can. True when paid."""
-    if not _can_pay_cp(ctx.actor, amount):
-        return False
-    from .choice_presentation import action_context
-    from .needle import CHOICE, ask, checkpoint_id
-
-    labels = {"use": f"Spend {amount} CP: {what}", "skip": f"Don't use {name}"}
-    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "UNMAKING_OPTION", name, ctx.source, target.entity_id), ctx.actor,
-                 CHOICE + "unmaking_option", ["use", "skip"], labels=labels, name=name,
-                 prompt=f"{name}: {ctx.action.display_name} hit {target.display_name}.",
-                 prompt_context=action_context(ctx.engine, ctx.actor, ctx.source, target))
-    return (picked or ["use"])[0] == "use" and spend_cp(ctx, amount, f"{ctx.source}.{name.lower().replace(' ', '_')}")
 
 
 def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:

@@ -103,7 +103,7 @@ def test_a_pool_no_trigger_generates_is_never_held():
 # ------------------------------------------------------------------------------- #2 a gain that gained nothing
 def _lines(raw_events):
     engine = factory_engine("MMX116-LOG")
-    rows = format_history_feed(raw_events, [], pre_state=None, post_state={},
+    rows = format_history_feed(raw_events, [], post_state={},
                                actor_names={ME: "Tester"}, definition_names={})
     return [row.get("summary", "") for row in rows or []]
 

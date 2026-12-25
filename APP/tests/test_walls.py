@@ -41,7 +41,7 @@ def test_a_lava_wall_stands_across_the_line_hides_and_can_be_entered():
     assert cells == {(8, y) for y in range(2, 10)}  # 40 feet long, across the line from the caster at (3,6)
     assert wall.trigger_profile["visual"]["material"] == "lava" and wall.trigger_profile["wall"]["height_ft"] == 10
     assert not cells & engine.grid.blocked  # "a creature that enters the wall ... starts its turn inside"
-    assert zones.attack_mode(engine, engine.state.actors[OWNER], engine.state.actors[FOE]) == "DISADVANTAGE"  # not seen through
+    assert zones.attack_modes(engine, engine.state.actors[OWNER], engine.state.actors[FOE]) == ("DISADVANTAGE",)  # not seen through
 
 
 def test_a_wall_of_smoke_hides_can_be_walked_through_gives_disadvantage_through_it_and_ends_with_its_concentration():
@@ -54,11 +54,11 @@ def test_a_wall_of_smoke_hides_can_be_walked_through_gives_disadvantage_through_
     cells = {(cell.x, cell.y) for cell in wall.affected_cells}
     assert not cells & engine.grid.blocked and not cells & engine.grid.opaque  # walk through it; attacks are still possible
     me, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
-    assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE" and zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
+    assert zones.attack_modes(engine, me, foe) == ("DISADVANTAGE",) and zones.attack_modes(engine, foe, me) == ("DISADVANTAGE",)
     wall.trigger_profile["wall"] = {"obscures": "hostile"}  # Monsoon Wall: only its creator's foes can't see through
-    assert zones.attack_mode(engine, me, foe) is None and zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
+    assert not zones.attack_modes(engine, me, foe) and zones.attack_modes(engine, foe, me) == ("DISADVANTAGE",)
     engine._end_concentration(engine.state.actors[OWNER], "TEST")
-    assert zones.attack_mode(engine, foe, me) is None
+    assert not zones.attack_modes(engine, foe, me)
 
 
 def test_a_saved_fight_gets_its_walls_back_when_the_grid_is_rebuilt():

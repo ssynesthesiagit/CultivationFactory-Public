@@ -163,7 +163,6 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
                                   "label": " + ".join(names.get(key, key) for key in picked) or "no augments"})
 
 
-# ---- folded from combat/ext/paid_hit.py ----
 from typing import Any
 
 from .display_text import one_paragraph, plain
@@ -306,7 +305,6 @@ def confirmed_paid_roll(engine, attacker, target, spec, intent, source):
     return paid_hit(ctx, target, kind, confirmed=True)
 
 
-# ---- folded from combat/ext/thrown_equipment.py ----
 import re
 from types import SimpleNamespace
 
@@ -452,7 +450,7 @@ def release(ctx, target, effect):
     ctx.engine._apply_condition(owner, carry.DROPPED, ctx.source, ctx.actor.entity_id,
         expires_on="UNTIL_REMOVED", data={"item_key": carried["key"], "item_name": carried["name"],
             "disables_action": base, "dropped_at": target.position.model_dump(mode="json")})
-    # The throw leaves the hand: a stowed grip frees it for the next weapon (SHEETHANDS1).
+    # The throw leaves the hand: a stowed grip frees it for the next weapon.
     # Only a drawn weapon is stowed, so legacy bundles (no managed readiness) keep their policy.
     from .carry import set_weapon_readiness
     if drawn:
@@ -468,7 +466,7 @@ def return_inscription(ctx, target, hit, effect):
     thrown = ctx.damage_cache.pop("thrown_copy", None)
     if thrown is None or not thrown[2]["returning_inscription"]:
         return
-    return_copy(ctx, thrown, "Returning Inscription", magical=True)
+    return_copy(ctx, thrown, "Returning Inscription")
 
 
 def _automated_rider(ctx, text):
@@ -477,7 +475,7 @@ def _automated_rider(ctx, text):
                              target_ids=tuple(t.entity_id for t in ctx.targets), payload={"automated": True, "rider": text})
 
 
-def return_copy(ctx, thrown, label, *, magical=False, clear_path=False):
+def return_copy(ctx, thrown, label):
     owner = ctx.engine.state.actors[thrown[0]]
     from .item_uses import is_destroyed
     if is_destroyed(owner, weapon=thrown[1]):
@@ -490,17 +488,12 @@ def return_copy(ctx, thrown, label, *, magical=False, clear_path=False):
     # Explicit area prohibitions deny the item's magical return.
     spot = owner.conditions[iid].data["dropped_at"]
     from .gate2_runtime_models import Position
-    if magical and ctx.engine.grid.distance_ft(ctx.actor.position, Position(**spot)) > carry.calls_within_ft(ctx.actor):
+    if ctx.engine.grid.distance_ft(ctx.actor.position, Position(**spot)) > carry.calls_within_ft(ctx.actor):
         return
-    if clear_path:
-
-        if not ctx.engine.grid.line_of_sight_between_cell_sets((Position(**spot),), ctx.engine._actor_cells(ctx.actor)):
-            _automated_rider(ctx, f"{label} is blocked by Total Cover: the weapon stays where it landed; pick it up before using it again.")
-            return
     for zone in ctx.engine.state.zones.values():
         rule = zone.trigger_profile.get("rule") or {}
         inside = any(cell.x == spot["x"] and cell.y == spot["y"] for cell in zone.affected_cells)
-        if magical and zone.active and (rule.get("no_teleport") or rule.get("no_extradimensional_movement")) and inside:
+        if zone.active and (rule.get("no_teleport") or rule.get("no_extradimensional_movement")) and inside:
             _automated_rider(ctx, "Returning Inscription is blocked: the weapon stays where it landed; pick it up before using it again.")
             return
     remove(ctx, owner, iid)

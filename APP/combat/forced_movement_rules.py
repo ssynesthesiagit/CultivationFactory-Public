@@ -1,6 +1,6 @@
 """Pure rules math for forced movement (typed_executor.block_forced_movement reads it).
 
-Owner-approved engine rule (2026-12-01): one pure function per piece of rules math. Nothing here
+One pure function per piece of rules math. Nothing here
 rolls dice, touches the engine or mutates a fight; each function answers one printed question.
 
   force_limit_cells(cultivation_level)      the Force Limit, the largest creature size a Force
@@ -64,7 +64,6 @@ def perpendicular_step(origin: tuple[int, int], aim: tuple[int, int], position: 
     step = max(_STEPS, key=lambda s: (s[0] * px + s[1] * py) / math.hypot(*s))
     return (step[0] * sign, step[1] * sign)
 
-# --- Folded from APP/combat/ext/push_lengthening.py (ENGINLIVE20).
 from typing import Any
 
 

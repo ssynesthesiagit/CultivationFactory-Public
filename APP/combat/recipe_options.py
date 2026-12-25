@@ -4,17 +4,6 @@ A recipe release is a base technique variant whose typed record carries a
 ``recipe_id``. The compiler owns IDs, base economy, payment, range, resource
 resolution and optional modifiers. Old stored bundles are not rebuilt.
 """
-from dataclasses import dataclass
-from typing import Any
-
-
-@dataclass(frozen=True)
-class RecipeOption:
-    base_id: str
-    recipe_id: str
-    effects: list[dict[str, Any]]
-    target_kind: str
-    area: dict[str, Any] | None = None
 
 
 def compose_payment_variants(base, payments, apply_modifier):

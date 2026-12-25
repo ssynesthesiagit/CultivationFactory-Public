@@ -53,7 +53,7 @@ def verified(combat, mid):
 
 def test_each_warm_commit_matches_a_verified_cold_load(tmp_path, monkeypatch):
     """SPEEDHOST1: compare every committed state from the speedbench operations."""
-    from combat.gate3_reducer import canonical_state_sha256
+    from combat.gate3_reducer import canonical_state_document
     from tools.speedbench_scenarios import build, operation
 
     def check(table, mid, fight):
@@ -63,7 +63,7 @@ def test_each_warm_commit_matches_a_verified_cold_load(tmp_path, monkeypatch):
         hot = warm.session.engine.state
         cold_key = (cold.state_version, cold.event_sequence, cold.roll_counter)
         hot_key = (hot.state_version, hot.event_sequence, hot.roll_counter)
-        if not (canonical_state_sha256(cold) == canonical_state_sha256(hot)
+        if not (canonical_state_document(cold) == canonical_state_document(hot)
                 and cold_key == warm.state_key == hot_key):
             cold_fields = cold.model_dump(mode="json")
             hot_fields = hot.model_dump(mode="json")
@@ -73,7 +73,6 @@ def test_each_warm_commit_matches_a_verified_cold_load(tmp_path, monkeypatch):
 
     data = tmp_path / "speedbench"
     bench, _ = build(data, records=0)
-    # mantis_native is not compared: journey.acquire refuses every source (combat/journey.py:890), so it has no commit.
     table = TabletopService(CombatService(ROOT, data), data)
     committed = table.fights.committed
     session = table.fights.session
@@ -233,7 +232,7 @@ def test_a_step_stopped_halfway_is_dropped_and_chosen_again(tmp_path):
     before = [path.read_bytes() for path in saved]
     choice = combat.controller.choose_primary_action(combat.ai_decision_context(session))
     with stopped_halfway():
-        session.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
+        session.submit_intent(choice.intent, primary_decision_record=choice.record, reaction_provider=combat._ai_step_provider(session.engine, {}))
     assert all(path.read_bytes() != old for path, old in zip(saved, before))
     fresh = CombatService(ROOT, tmp_path)
     table = TabletopService(fresh, tmp_path)

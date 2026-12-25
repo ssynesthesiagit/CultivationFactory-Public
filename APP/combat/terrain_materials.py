@@ -1,22 +1,13 @@
-"""Authored materials and opt-in material traversal, shared by maps and movement.
+"""Authored materials, shared by maps and movement.
 
 Materials describe matter, never sight, breath or a permission by themselves.
-Unknown/unlabelled obstacles and sealed regions remain obstacles. A capability
-publishes {mode, materials, difficult_materials}; search and execution use the
-same volume/edge law. All queries are pure and use observed occupancy in menus.
-Supported connections outside the granted medium, at any altitude, obey ordinary
-walking costs, including posture; flight.step_cost applies that law to preview
-and execution.
 """
 from __future__ import annotations
 
 import copy
-import heapq
-from itertools import combinations, product
 from typing import Any
 
 from .gate2_runtime_models import Position
-from .movement_history import willing_feet
 from .space import point
 
 # One mapping for existing editor ground kinds. Decorative artwork is not a
@@ -105,169 +96,13 @@ def source_in_range(engine, actor, _candidate, action):
     return None if bool(there) == drawn['there'] else False
 
 
-def profiles(engine, actor):
-    """Published material traversal capabilities.
-
-    Every material_traversal provider was an ability add-on (STRIPALL), so a
-    creature has none. flight._first_medium_steps iterates this list.
-    """
-    return ()
-
-
-def profile(engine, actor, mode):
-    return next((row for row in profiles(engine, actor) if row['mode'] == mode), None)
-
-
-def passable(engine, cell, capability):
-    grid = engine.grid
-    records = query(engine, cell)
-    if any(row['sealed'] for row in records):
-        return False
-    blocked = [row for row in records if row['terrain_type'] == 'BLOCKED']
-    if not grid.terrain_at(cell, 'BLOCKED'):
-        return True
-    if not blocked or any(row['material'] not in capability['materials'] for row in blocked):
-        return False
-    return True
-
-
-def supported(engine, actor, destination, capability=None):
-    """Matter that can carry this creature in a published swimming mode.
-
-    Used by falling and material route admission. This is support in the
-    medium, not Hover, a sight grant, or a way to swim through empty air.
-    """
-    capabilities = (capability,) if capability is not None else ()
-    return any(all(any(row['material'] in cap['materials'] for row in query(engine, cell))
-                   and passable(engine, cell, cap)
-                   for cell in engine._actor_volume(actor, destination)) for cap in capabilities)
-
-
-def step_allowed(engine, actor, previous, destination, mode, *, observed=False, occupied=None):
-    capability = profile(engine, actor, mode)
-    if capability is None:
-        return False
-    start, end = point(previous), point(destination)
-    axes = [i for i in range(3) if start[i] != end[i]]
-    if not axes or any(abs(start[i] - end[i]) > 1 for i in axes):
-        return False
-    from .creature_passage import volume_geometry
-    if occupied is None:
-        occupied = volume_geometry(engine, actor, observed=observed)[0]
-    footprint = engine._footprint(actor)
-    if engine.grid.roof_step_blocked(previous, destination, footprint):
-        return False
-    for count in range(1, len(axes) + 1):
-        for selected in combinations(axes, count):
-            anchor = tuple(end[i] if i in selected else start[i] for i in range(3))
-            position = Position(x=anchor[0], y=anchor[1], z=anchor[2])
-            if anchor[2] != start[2] and not supported(engine, actor, position, capability):
-                return False  # swimming grants vertical travel only inside its medium
-            if anchor[2] and anchor[2] == start[2]:
-                from .falling import supported as ordinary_support
-                if not supported(engine, actor, position, capability) and not ordinary_support(engine, actor, position):
-                    return False
-            if engine.grid.roof_geometry.volume_blocked(anchor, footprint):
-                return False
-            for cell in engine._actor_volume(actor, Position(x=anchor[0], y=anchor[1], z=anchor[2])):
-                if (not engine.grid.in_bounds(cell[:2]) or cell in occupied
-                        or not passable(engine, cell, capability)):
-                    return False
-    return True
-
-
-def placement_legal(engine, actor, destination, mode, *, observed=False):
-    """End in an owned medium with the shared, scoped endpoint permissions."""
-    capability = profile(engine, actor, mode)
-    footprint = engine._footprint(actor)
+def placement_legal(engine, actor, destination, *, observed=False):
+    """End in a free space with the shared, scoped endpoint permissions."""
     from .creature_passage import endpoint_volumes, own_grid
-    occupied = endpoint_volumes(engine, actor, observed=observed)
-    if capability is None:
-        return own_grid(engine, actor).volume_legal(destination, footprint=footprint, occupied_cells=occupied)
-    from .falling import supported as ordinary_support
-    return ((not destination.z or supported(engine, actor, destination, capability)
-             or ordinary_support(engine, actor, destination))
-            and not engine.grid.roof_geometry.volume_blocked(destination, footprint)
-            and all(engine.grid.in_bounds(cell[:2]) and cell not in occupied
-                    and passable(engine, cell, capability)
-                    for cell in engine._actor_volume(actor, destination)))
+    return own_grid(engine, actor).volume_legal(destination, footprint=engine._footprint(actor),
+                                                occupied_cells=endpoint_volumes(engine, actor, observed=observed))
 
 
-def difficult(engine, actor, previous, destination, mode):
-    capability = profile(engine, actor, mode)
-    if capability is None:
-        return False
-    from .motion import mover_exempt_cells, ignores_area_difficult, exempt_cells
-    exempt = mover_exempt_cells(engine, actor)
-    return any(row['material'] in capability.get('difficult_materials', ())
-               and ((not ignores_area_difficult(engine, actor) and cell[:2] not in exempt_cells(engine, actor, 'magical'))
-                    if row.get('magical') else (exempt is not None and cell[:2] not in exempt))
-               for cell in engine._actor_volume(actor, destination)
-               for row in query(engine, cell))
-
-
-def step_anchors(grid, origin, *, ceiling=None):
-    """Adjacent anchors for a material route before terrain and admission checks."""
-    x, y, z = point(origin)
-    for dx, dy, dz in product((-1, 0, 1), repeat=3):
-        if ((dx or dy or dz) and z + dz >= 0 and (ceiling is None or z + dz <= ceiling)
-                and grid.in_bounds((x + dx, y + dy))):
-            yield Position(x=x + dx, y=y + dy, z=z + dz)
-
-
-def routes(engine, actor, mode, *, grant_ft=None, path_selector=None):
-    """Every reachable endpoint in a material mode, without truncating options."""
-    from . import flight
-    from .voluntary_movement import edge_predicate
-    if profile(engine, actor, mode) is None or (mode != 'walk' and not flight.allowance(engine, actor, mode, grant_ft)):
-        return {}
-    budget, edge_limit = flight.route_limits(engine, actor, mode, grant_ft)
-    if not budget:
-        return {}
-    restriction = edge_predicate(engine, actor)
-    from .creature_passage import geometry
-    extra_difficult = geometry(engine, actor, observed=True)[2]
-    difficult_cells = engine._hostile_difficult_cells(actor) | extra_difficult
-    start = point(actor.position)
-    costs, paths, queue = {start: 0}, {start: (actor.position,)}, [(0, start)]
-    ceiling = start[2] + budget // engine.grid.square_size_ft
-    parents, predecessors = {}, {}
-    while queue:
-        cost, cell = heapq.heappop(queue)
-        if cost != costs[cell]:
-            continue
-        previous = paths[cell][-1]
-        for nxt in step_anchors(engine.grid, cell, ceiling=ceiling):
-            if (restriction is not None and not restriction(previous, nxt)) or not flight.step_allowed(engine, actor, previous, nxt, mode=mode, observed=True):
-                continue
-            price = cost + flight.step_cost(engine, actor, previous, nxt, mode,
-                                            difficult_cells)
-            if price > (edge_limit(previous, nxt) if edge_limit else budget):
-                continue
-            key = point(nxt)
-            if price == costs.get(key):
-                predecessors[key].add(cell)
-                continue
-            if price >= costs.get(key, budget + 1):
-                continue
-            costs[key], paths[key] = price, (*paths[cell], nxt)
-            parents[key], predecessors[key] = cell, {cell}
-            heapq.heappush(queue, (price, key))
-    if path_selector:
-        from types import MappingProxyType
-        selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
-                                 MappingProxyType(costs), MappingProxyType(parents))
-        for cell, chosen in selected.items():
-            if chosen[0] != start or chosen[-1] != cell or any(a not in predecessors.get(b, ()) for a, b in zip(chosen, chosen[1:])):
-                raise ValueError('Material route selection must use an equal-cost native path')
-            paths[cell] = tuple(Position(x=x, y=y, z=z) for x, y, z in chosen)
-    from .creature_passage import endpoint_volumes
-    occupied = endpoint_volumes(engine, actor, observed=True)
-    return {path[-1]: (path, costs[cell], mode) for cell, path in paths.items()
-            if cell != start and not set(engine._actor_volume(actor, path[-1])) & occupied}
-
-
-# ---- folded from combat/ext/docket_terrain.py (ENGINFINAL2) ----
 AURA_ACTIVE = "condition:typed.aura_active"   # data: feature_id, until_round -- an aura switched on by using its ability
 
 
@@ -419,7 +254,7 @@ def _on(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
     if row.get("while_stance"):
         from . import stances
 
-        slug = "condition:typed.stance." + stances._slug(row["while_stance"])
+        slug = "condition:typed.stance." + stances.slug(row["while_stance"])
         if not any(condition.condition_id == slug for condition in owner.conditions.values()):
             return False
     if row.get("while_active"):

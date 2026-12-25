@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .relation_models import RelationChange, Relations
+from .relation_models import Relations
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
 NEUTRAL_TEAM = 'team:neutral'
@@ -67,27 +67,6 @@ def enabled(engine):
     return has_allegiance or any(a.team_id == NEUTRAL_TEAM for a in actors)
 
 
-def scene_opposition(engine, a, b):
-    """The recorded GENUINE/STAGED/UNKNOWN evidence for this pair, or None when none was recorded."""
-    table = engine.state.relations
-    if table is None:
-        return None
-    left, right = sorted((a.entity_id, b.entity_id))
-    return table.opposition.get(left, {}).get(right)
-
-
-def genuinely_opposing(engine, a, b):
-    """Require explicit current-scene evidence as well as an enemy relation.
-
-    Used by timing/reward consumers that exclude staged hostility. An enemy
-    team, attack or display name is not evidence. Missing input stays unknown.
-    Evidence comes from the table question asked by Chimera Meridian Network
-    (beast_aspects.chimera_swap) or the owner/GM SCENE_OPPOSITION command; it is
-    symmetric, replayed, and scoped to this match, never inferred by AI.
-    """
-    return relation(engine, a, b) == ENEMY and scene_opposition(engine, a, b) == 'GENUINE'
-
-
 def bystander(engine, actor):
     """Default neutral/mortal noncombatants retreat and Dodge.
 
@@ -125,17 +104,6 @@ def command_candidate(engine, change):
         'candidate_id': 'candidate:' + canonical_sha256([candidate.candidate_id, document])[:24],
         'metadata': {'relation_change': document},
     })
-
-
-def command_intent(engine, change, *, expected_state_version):
-    from .gate2_runtime_models import ActionIntent
-    if expected_state_version != engine.state.state_version:
-        raise ValueError('The fight changed. Refresh it before changing sides.')
-    change = RelationChange.model_validate(change)
-    candidate = command_candidate(engine, change)
-    return ActionIntent(intent_id=f'relations:{candidate.candidate_id}',
-        candidate_id=candidate.candidate_id, decision_id=candidate.decision_id,
-        actor_id=candidate.actor_id, state_version=expected_state_version, relation_change=change)
 
 
 def team_label(engine, team_id, *, exclude=None):
@@ -213,8 +181,7 @@ def record_scene_opposition(engine, subject, other, opposition):
 
 
 # --------------------------------------------------------------------------------------------------------- charm bars
-# Moved from the former ext charm module (ENGINFINAL3); the text below is that module's docstring, verbatim.
-"""What a Charmed, Captivated or otherwise "barred" creature may not do, and what ends it early (rider lane 3, 2026-09-29).
+"""What a Charmed, Captivated or otherwise "barred" creature may not do, and what ends it early.
 
 The Bible's Beauty text (Core Beauty Rules): a Charmed creature cannot willingly attack you, and damaging it lets it repeat its Wisdom save.
 A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other
@@ -238,7 +205,7 @@ A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` i
                     the source, no Opportunity Attacks against anyone but the source, and ``toll``, the dice of Psychic damage it takes the first
                     time each turn it targets anyone else
   repeat_on_ally_harm  repeats its original save when the source's side damages its ally (Tears Like Pearls)
-  immune_on_save    grants immunity to this source ability after a successful repeated save (Beauty That Ends War)
+
   joins_side       true: the creature fights on the source's side, as one of its Beast Allies, until the condition ends
   ability          the id of one ability it cannot use (choose_effects ``options_from: {"used": ...}`` picks it)
   one_activity     only move OR Action OR Bonus Action on its turn (Overwhelmed by Splendor)
@@ -266,7 +233,7 @@ opportunity attacks alike -- because only this checkpoint can change a target be
 without the remedy, the ``before_attack`` answer turns this one attack into the documented ``{"force_miss": True}`` miss.  The
 loss is spent on the attack whose save failed, whoever that attack ends up facing.
 
-THE JUDGED WOUND (AUTO52).  Beauty That Judges: "While judged, the first time on each of its turns that it damages a
+THE JUDGED WOUND.  Beauty That Judges: "While judged, the first time on each of its turns that it damages a
 creature other than you, it takes Psychic damage equal to your Proficiency Bonus + your key ability modifier".  A bar's
 ``retaliate`` carries the amount already resolved by ``judged_wound`` (the caster's numbers at the time the condition
 landed, stored as an integer on the bar, so it survives a table commit and reload) and the damage type.  It is answered
@@ -290,7 +257,7 @@ def bars(actor: Any):
 
     Only a dict is a charm bar. Other conditions may use the same ``bar`` data key for a
     plain string (protection's Ward ``ward_apron`` stores "keep_out" / "no_closer"); those are
-    not charm bars and must not reach the ``.get`` calls below (MAINREDGT5)."""
+    not charm bars and must not reach the ``.get`` calls below."""
     for instance_id, held in actor.conditions.items():
         bar = (held.data or {}).get("bar")
         if isinstance(bar, dict) and bar and ".suppressed." not in held.condition_id:  # held down, it binds nobody
@@ -298,9 +265,9 @@ def bars(actor: Any):
 
 
 def creature_bar(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         if subject.active:
             ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
                                         expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
@@ -482,15 +449,6 @@ def _repeat(engine: Any, holder: Any, iid: str, held: Any) -> None:
                                "dc": int(save.get("dc") or 10)}, "ALLY_HARM")
 
 
-def _save_immunity(engine: Any, holder: Any, source: str) -> None:
-    from .effect_eligibility import resist_ability_CONDITION as RESIST, source_ability
-
-    for _, held, bar in list(bars(holder)):
-        if bar.get("immune_on_save") and held.source_definition_id == source:
-            engine._apply_condition(holder, RESIST, source, held.source_actor_id, expires_on="UNTIL_REMOVED",
-                data={"ability": source_ability(engine, source), "mode": "immune", "label": "Immune to Beauty That Ends War"})
-
-
 def _side_follows(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     """A creature under a "joins_side" bar changes sides as the bar begins and returns as it ends."""
     instance_id = kwargs["payload"].get("instance_id")
@@ -544,18 +502,6 @@ def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
         for instance_id, held, bar in list(bars(attacker)) if attacker is not None else ():
             if (bar.get("penalty") or {}).get("first") == "once":
                 _drop(engine, attacker, instance_id, held, "bar.spent")
-    elif event_type == "SAVE_ROLLED" and (kwargs.get("payload") or {}).get("success"):
-        holder = engine.state.actors.get(kwargs.get("actor_id") or "")
-        if holder is not None:
-            rolled = next((event for event in reversed(engine.events) if event.event_type == "SAVE_ROLLED" and event.actor_id == holder.entity_id
-                           and (event.payload or {}).get("roll_id") == (kwargs.get("payload") or {}).get("roll_id")), None)
-            from .typed_executor import active_save_pending
-
-            # Active saves already grant immunity in their typed on_success
-            # branch, after final outcome overrides. Only repeated/legacy saves
-            # need this event fallback; do not duplicate the active effect.
-            if rolled is not None and not active_save_pending(engine, rolled.source_definition_id, holder.entity_id):
-                _save_immunity(engine, holder, rolled.source_definition_id)
 
 
 def _toll(engine: Any, holder: Any, targets: set[str]) -> None:
@@ -774,8 +720,6 @@ def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
                                                  f"that attack against {defender.display_name}."})
             return None
         attacker.turn_flags[_flag(instance_id)] = f"saved@{key}"
-        if rule.get("immune_until") == "start_of_source_next_turn":
-            _immune(engine, attacker, held, rule, f"{label} until the start of its next turn", "START_OF_SOURCE_NEXT_TURN")
         if str(rule.get("on_success") or "") == "end_condition" and holder is attacker:
             _drop(engine, attacker, instance_id, held, "bar.declare_saved")
         if rule.get("passes"):
@@ -799,7 +743,7 @@ def declare_technique(ctx: Any) -> bool:
 
 
 def _owed_loss(attacker: Any, defender: Any, key: str) -> tuple[str, Any, dict[str, Any]] | None:
-    """The (instance id, bar, rule) this exact attack owes a loss to, matched on the recorded clock alone (AUTO52r3f1).
+    """The (instance id, bar, rule) this exact attack owes a loss to, matched on the recorded clock alone.
 
     The loss was decided at the attack's own declaration, where the printed predicate was true: this bar did
     ask this creature, with this attack, and the creature chose to lose it.  Re-deriving that predicate against

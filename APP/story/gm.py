@@ -553,6 +553,12 @@ class Scene:
         return atlas.here(self)
 
     @property
+    def stays(self) -> str:
+        """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
+        friend = next((one for one in self.living if one is not self.actor and {"errand", "ring", "war", "sale", "hall", "cave"} & one["data"].keys()), None)
+        return friend and f"{friend['name']} is in the middle of something here. The journey waits until that is over, or somebody goes on alone."
+
+    @property
     def out(self) -> bool:
         """Is this outside the land's towns and its sect, on the road or beyond it?"""
         return not self.city and self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}

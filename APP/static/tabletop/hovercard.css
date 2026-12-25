@@ -11,7 +11,7 @@
        box puts every line back within reach.
      - overscroll-behavior: contain, so scrolling to the end of the card does not carry on and zoom the map under
        the pointer. The wheel is also stopped in hovercard.js, which is what keeps the map's zoom handler out.
-   user-select: text lets the owner select and copy the rules. The scrollbar is styled and always visible, so an
+   user-select: text lets the reader select and copy the rules. The scrollbar is styled and always visible, so an
    overflowing card says so instead of looking like the whole of it. */
 .tt-hovercard {
   position: fixed;
@@ -59,8 +59,8 @@
 /* A card that also carries a look class (.tt-zone-tip, .tt-token-card) keeps that look: the page's stylesheet is
    linked after this one, so its fonts, colours and padding win, while the interactive rules above still apply. */
 
-/* Compact ability / Armor Class cards (SOL192, rules.js renderTipCard): what it does first, one facts row, outcome
-   lines, then the owner's complete printed rules once under "Full rules". */
+/* Compact ability / Armor Class cards (rules.js renderTipCard): what it does first, one facts row, outcome
+   lines, then the complete printed rules once under "Full rules". */
 .tt-hovercard.tt-tipcard { max-width: min(380px, calc(100vw - 16px)); padding: 8px 11px 9px; }
 .tt-hovercard .tc, .player-card { white-space: normal; }
 .player-card > p { white-space: pre-line; }

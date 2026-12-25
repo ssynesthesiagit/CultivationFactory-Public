@@ -1,7 +1,7 @@
 """A printed damage-type choice is made through the one chooser, from the one typed form.
 
 Every damage row that prints a choice ("Piercing or Necrotic", "Fire, Necrotic, or Psychic") stores its
-types in the ordinary ``damage_types`` list; combat/typed_executor._damage_roll reads that list with
+types in the ordinary ``damage_types`` list; combat/typed_executor.damage_roll reads that list with
 ``choose_damage_type``.  The old second marker ``type_choice`` said the same thing again as a boolean and
 no live code read it, so it is gone from the typed data and from the parser.
 
@@ -81,7 +81,7 @@ def _roll(monkeypatch, effect: dict) -> tuple[int, str, list[list[str]]]:
         actor=SimpleNamespace(conditions={}),
         critical_hit=False, numbers={}, dice=lambda *args, **kwargs: None,
     )
-    total, damage_type = executor._damage_roll(ctx, effect)
+    total, damage_type = executor.damage_roll(ctx, effect)
     return total, damage_type, asked
 
 

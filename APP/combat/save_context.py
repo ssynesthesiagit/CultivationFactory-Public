@@ -45,31 +45,6 @@ def damage_scope(ctx, subject):
         _DAMAGE_SAVE.reset(token)
 
 
-def damage_save(engine, target_id, source_id, source_actor_id):
-    """Pure exact-packet query; unrelated nested damage cannot borrow a save."""
-    frame = _DAMAGE_SAVE.get()
-    if frame is None or frame[0] is not engine:
-        return None
-    proposal = frame[1]
-    if proposal is not None and (proposal.target_id, proposal.source_id, proposal.actor_id) == (
-            target_id, source_id, source_actor_id):
-        return proposal
-    return None
-
-
-def damage_response_state(engine, proposal, source_id):
-    """A consumer's local budget/decline for this single recipient/save outcome.
-
-    Shared across its split damage rows, never across recipients or saves.
-    Equipment uses it to spend and roll once, and to carry only unused reduction.
-    The caller owns the namespaced contents; no state survives the action.
-    """
-    frame = _DAMAGE_SAVE.get()
-    if frame is None or frame[0] is not engine or frame[1] is not proposal:
-        raise ValueError("No matching damage-save scope")
-    return frame[2].setdefault(source_id, {})
-
-
 def spatial_context(ctx):
     """Freeze the actual typed origin, never an unrelated active intent's aim."""
     from .action_geometry import point, record_for
@@ -198,7 +173,6 @@ def target_choice(ctx: Any, subject: Any, effect: dict[str, Any], options: list[
     return selected[0] if selected else preferred
 
 
-# ---- folded from combat/ext/ongoing_effects.py ----
 
 
 import copy
@@ -207,12 +181,12 @@ from typing import Any
 
 
 def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
-    from .typed_executor import CONDITION_PREFIX, _default_subject, condition_immune, effect_expiry, mark_condition_id, parent_instance_id, rules
+    from .typed_executor import CONDITION_PREFIX, effect_subjects, condition_immune, effect_expiry, mark_condition_id, parent_instance_id, rules
     from . import typed_reactions
     from .cost_reductions import seal_cap
 
     # What its user gives to its own side reaches the user too, standing in the area.
-    for subject in _default_subject(ctx, effect, harmful=effect.get("applies_to") not in {"allies_in_area", "allies"}):
+    for subject in effect_subjects(ctx, effect, harmful=effect.get("applies_to") not in {"allies_in_area", "allies"}):
         name = str(effect.get("base_condition") or effect.get("condition") or "")
         # Immune creatures, and a Reaction answering "a condition is about to be gained", stop it (sw-lightning review).
         if not effect.get("base_condition") and name and (condition_immune(ctx.engine, subject, name) or
@@ -272,7 +246,7 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
 
 def ongoing_turn_start(engine: Any, actor: Any) -> None:
     from .typed_executor import Context, is_active_typed_condition, run_effects
-    from .typed_reactions import _generic_context
+    from .typed_reactions import generic_reaction_context
     from .damage_context import lasting
 
     for condition in list(actor.conditions.values()):
@@ -288,7 +262,7 @@ def ongoing_turn_start(engine: Any, actor: Any) -> None:
             effects = [{**effect, "flat": int(effect.get("flat") or 0) - less} if effect.get("type") == "damage" else effect for effect in effects]
         action = engine.action_catalog.get(condition.source_definition_id)
         if action is None:  # placed by something that happened, not by a button
-            action = _generic_context(engine, source, actor, {"feature_id": condition.source_definition_id}).action
+            action = generic_reaction_context(engine, source, actor, {"feature_id": condition.source_definition_id}).action
         typed = {"numbers": data["numbers"], "duration": {"kind": "instant"}, "effects": effects}
         # An accepted turn boundary can offer the same damage reactions as an action.
         with lasting(engine, condition.source_definition_id):
@@ -325,11 +299,6 @@ def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) ->
             if attacker is not None and (attacker.summon or {}).get("owner") == condition.source_actor_id and \
                     (attacker.summon or {}).get("source") in data.get("damage_save_exclude_summons", []):
                 continue
-            # "Another creature" refers to the damaging actor, including damage
-            # from that creature's ongoing effect. Ability identity is not a
-            # printed exception; explicit caster exclusions are handled above.
-            if when == "another_creature" and (attacker is None or attacker.entity_id == target_id):
-                continue
             roll = engine._roll_save(target, str(repeat["ability"]), int(repeat["dc"]),
                                      condition.source_definition_id, extra_mode=data.get("damage_save_mode") or "ADVANTAGE")
             if roll.total >= int(repeat["dc"]):
@@ -342,7 +311,6 @@ def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) ->
                                                   "instance_id": condition.instance_id, "repeat_save": True})
 
 
-# ---- folded from combat/ext/rider_repeat_groups.py ----
 
 from dataclasses import replace
 from typing import Any
@@ -439,7 +407,6 @@ def repeat_ended(engine: Any, actor: Any) -> None:
                             concentration.end_held(engine, caster, iid, "REPEAT_EFFECT_ENDED")
 
 
-# ---- folded from combat/ext/rider_choices.py ----
 from .needle import CHOICE, ask, checkpoint_id
 
 # The table's own acts, which have no catalog action to name them.
@@ -585,7 +552,6 @@ def step(engine: Any, mover: Any, key: str, name: str, subject: Any, feet: int, 
     return False
 
 
-# ---- folded from combat/ext/save_recipient_choices.py ----
 from dataclasses import replace
 from typing import Any
 

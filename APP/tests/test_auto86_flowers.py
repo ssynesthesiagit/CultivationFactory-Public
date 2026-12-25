@@ -177,7 +177,7 @@ def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next
     # ... and nothing else: this talent does not print a Concentration penalty. That penalty would ride on the
     # Drowsy condition's own rule, which combat/concentration.py reads through condition_rule_instances, so check
     # the save modes the engine would actually use for this creature, not only the separate condition's absence.
-    assert concentration.save_modes(engine, foe) == set()
+    assert concentration.save_contributions(engine, foe) == set()
     assert not [c for c in foe.conditions.values() if c.condition_id == "condition:typed.concentration_mode"]
     label = str((drowsy[0].data or {}).get("label") or "")
     assert "Speed -10" in label and "no Reactions" in label and "Perception" in label  # the printed While Drowsy list

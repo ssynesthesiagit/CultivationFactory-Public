@@ -10,30 +10,6 @@ from __future__ import annotations
 
 from typing import Any
 
-
-def immunity_result(modifier_ids, feature_ids, replies):
-    modifiers, features = set(modifier_ids), set(feature_ids)
-    selected_modifiers, selected_features = set(), set()
-    all_sources = False
-    for reply in replies:
-        if type(reply) is bool:
-            all_sources = all_sources or reply
-            continue
-        if not isinstance(reply, dict) or set(reply) - {'modifier_ids', 'feature_ids'}:
-            raise ValueError('Immunity conversion requires bool or source-qualified identifiers')
-        for key, selected in (('modifier_ids', selected_modifiers), ('feature_ids', selected_features)):
-            values = reply.get(key, [])
-            if not isinstance(values, list) or any(not isinstance(v, str) or not v for v in values):
-                raise ValueError('Immunity conversion identifiers must be nonempty strings')
-            selected.update(values)
-    if all_sources:
-        return False, bool(modifiers or features)
-    converted = bool(modifiers & selected_modifiers or features & selected_features)
-    remains = bool(modifiers - selected_modifiers or features - selected_features)
-    return remains, converted
-
-
-# ---- folded from combat/ext/resistance_bypass.py (ENGINEIN3B) ----
 CONDITION = "condition:typed.resistance_bypass"
 
 #: Whose damage may ignore the bypass.  Both are printed sentences; neither is the default by accident.

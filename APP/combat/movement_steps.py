@@ -1,6 +1,6 @@
 """Strict movement-step checkpoint with a scoped, read-only distance context.
 
-A hook that asks a player a question raises ext.ControllerPause, a BaseException, so it
+A hook that asks a player a question raises ControllerPause, a BaseException, so it
 unwinds the intent here rather than being reported as a failed checkpoint; the leave-reach
 Opportunity Attack asked mid-route uses the same control flow.
 """
@@ -26,16 +26,6 @@ def opportunity_policy(engine, actor, ignore_oa_from, path=()):
         engine._movement_ignore_oa = old_ignore
         engine._movement_step_oa = old_step
         engine._movement_route_context = old_route
-
-
-def opportunity_exempt(engine, mover, reactor_id):
-    """Pure query of the current willing step's snapshotted OA exemptions."""
-    step = getattr(engine, '_movement_step_oa', None) or {}
-    if step.get('actor_id') != mover.entity_id:
-        return False
-    return bool(step.get('disengaged') or step.get('free')
-                or reactor_id in (step.get('ignore') or ())
-                or mover.turn_flags.get('spark_step_ignore_oa_from') == reactor_id)
 
 
 def context(engine, actor):
@@ -303,7 +293,6 @@ def spend(engine, actor, feet):
     actor.movement_remaining_ft -= feet
     return True
 
-# ---- folded from combat/ext/approach_lock.py (ENGINLIVE9) ----
 CONDITION = "condition:typed.held_at_distance"
 MODES = ("closer", "farther", "both", "threshold")  # "threshold": across an area's edge, a door, a gate or a window
 

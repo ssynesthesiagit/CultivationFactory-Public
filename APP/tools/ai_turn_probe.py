@@ -248,7 +248,7 @@ def replay_request(action, human):
     required = ("candidate_id", "decision_id", "actor_id")
     if any(not binding.get(k) for k in required):
         raise NotRunnable("reference candidate_binding lacks candidate/decision/actor")
-    for key in ("placement_destination", "relation_change", "table_fact"):
+    for key in ("placement_destination", "relation_change"):
         if intent.get(key) is not None:
             raise NotRunnable(f"reference needs a non-act table command: {key}")
     body = {"candidate_id": binding["candidate_id"], "decision_id": binding["decision_id"],

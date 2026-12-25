@@ -27,10 +27,6 @@ def possessed(sheet: dict[str, Any]) -> bool:
     return bool(foundation.get("record_id") or foundation.get("foundation_id"))
 
 
-def available(sheet: dict[str, Any], cl: int) -> bool:
-    return cl >= fm.INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"] and not possessed(sheet)
-
-
 def status(record: dict[str, Any], paths: list[str], method_id: str, authority: Any) -> dict[str, Any]:
     """Use the builder's Path containment and the existing Method resolver."""
     from non_aspect_authority.service import COMPACT_TO_CANONICAL
@@ -52,28 +48,6 @@ def status(record: dict[str, Any], paths: list[str], method_id: str, authority: 
                     or result["state"] == "INCOMPATIBLE"):
                 reasons.append("This Foundation is incompatible with your Primary Method, " + method["name"] + ".")
     return {"legal": not reasons, "reasons": reasons}
-
-
-def menu(sheet: dict[str, Any], cl: int, paths: list[str], method_id: str, authority: Any) -> dict[str, Any] | None:
-    if not available(sheet, cl):
-        return None
-    rows = []
-    primary = sheet["ability_scores_and_statistics"].get("primary_resource") or {}
-    selected_pool = next((p for p in primary.get("definitions") or [] if p.get("name") == primary.get("name")), primary)
-    resource_id = primary.get("resource_id") or selected_pool.get("resource_id")
-    for key, record in fm.verified_foundation_records().items():
-        check = status(record, paths, method_id, authority)
-        previews = {}
-        if check["legal"]:
-            for stage in record["stage"].split(" or "):
-                mechanics = initial_mechanics(key, tuple(paths), stage, cl)
-                previews[stage] = {
-                    "hp": [m["formula"]["root"] for m in mechanics["hp_maximum_modifiers"]],
-                    "resource": [m["formula"]["root"] for m in mechanics["resource_modifiers"]
-                                 if m["resource_id"] == resource_id]}
-        rows.append({"id": key, "name": record["display_name"], "summary": fm.foundation_summary(record),
-                     "stage_options": record["stage"].split(" or "), "preview_by_stage": previews, **check})
-    return {"options": rows, "acquisition_cl": fm.INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]}
 
 
 def selection(sheet: dict[str, Any], cl: int, choices: dict[str, Any], paths: list[str],

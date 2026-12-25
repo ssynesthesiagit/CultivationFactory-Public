@@ -1,6 +1,6 @@
 // ATTACKLIST1 -- nested per-weapon attack groups for the Action list (presentation only).
 //
-// Owner-approved design (feedback desk FD-18): Long Tongling's ATTACKS section listed every weapon copy as its own flat
+// One group per weapon: Long Tongling's ATTACKS section listed every weapon copy as its own flat
 // row -- "Biao Qiang (Javelin) attack", "... thrown", "Batter: ... thrown", "Batter: ... thrown + Brutal Strike",
 // "Batter: ...", each "(one attack; choose the rest)" -- so a fighter with a Jian, a Xi Jian and four javelins produced
 // about fifty rows and no weapon could be found among them.
@@ -11,7 +11,7 @@
 // exact "act:" source id the server compiled, so the table still receives the same button it received before this file
 // existed. Presentation only -- no ids, legality or payments change here.
 //
-// The compiled ids this reads (combat/factory_compiler.py, combat/ext/thrown_equipment.py, combat/ext/special_attacks.py):
+// The compiled ids this reads (combat/factory_compiler.py):
 //   action:typed.<hash>.weapon.<item>                a weapon row; ".copy2"..".copyN" one per identical copy
 //   ...#thrown                                       the thrown delivery of the same weapon
 //   ....batter / ...#thrown.batter                   the Batter special attack (melee or thrown delivery)
@@ -19,7 +19,7 @@
 //   ...+free<n>                                      the same attack without its Action, while something grants that
 //   ...+<state>                                      the same attack as a form changes it, in place of the usual one
 //   ....rider.<hash>.on.toggle                       a talent that changes the attack (row.parent names its base)
-//   ....attack_action_rest                           one more attack of a started Attack action (combat/ext/special_attacks.py)
+//   ....attack_action_rest                           one more attack of a started Attack action
 //   ....attack_action_begin                          start the Attack action with one attack, choosing the rest as you go
 
 const ADD_ON = /\+([0-9a-f]{6,})(?=[.#]|$)/;
@@ -143,7 +143,7 @@ export function groupAttackRows(rows) {
 // plain attack (its reach is always worth reading, so the range is always there).
 export function chipLabel(group, chip) {
   if (chip.mode.variant) {
-    // A structured variant (VARIANTS26) names its own choices; the id token is only the fallback for a row compiled
+    // A structured variant names its own choices; the id token is only the fallback for a row compiled
     // before that identity existed, so a chip never shows a player a code name such as "integrated con".
     const chosen = (chip.rows[0]?.variant?.choices || []).map(part => part.label).filter(Boolean).join(" + ");
     if (chosen) return chosen;

@@ -2,7 +2,7 @@
 //
 // Space: each object kind has a footprint (combat/rules/objects.json "footprint_note"): tiny 1, small 2, medium and
 // large 4 out of a square's 4, so a square holds up to 4 tiny, 2 small, 1 small + 2 tiny, or 1 medium/large alone.
-// Look only: blocking, sight and cover still come from each object's own rules (combat/ext/objects.py).
+// Look only: blocking, sight and cover still come from each object's own rules (combat/objects.py).
 //
 // Arrangement: a lone object is drawn exactly as before (the whole square, no offset). Objects sharing a square are
 // laid out from a seed of the map and the square, so every viewer and every reload sees the same layout: bigger items

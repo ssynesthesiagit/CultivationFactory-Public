@@ -342,7 +342,7 @@ test('a clicked move waits on the token without moving it', () => {
   assert.ok(!node.classList.contains('is-pending'), 'the mark clears once the fight answers');
 });
 
-// RULER1 (FD-17): on the table the right button belongs to the ruler, so a right-drag must not pan the board. The map
+// On the table the right button belongs to the ruler, so a right-drag must not pan the board. The map
 // editor has no ruler, so with the option off (the default) a right-drag still pans as it always did.
 async function boardAfterRightDrag(options) {
   const host = document.createElement('div');

@@ -180,13 +180,6 @@ def serialize_prompt(instructions, frame, limit, primer=""):
     return instructions + "\n" + prefix[:-1] + "," + suffix[1:]
 
 
-def stable_prefix(prompt):
-    """Return cacheable bytes-as-text for offline prefix-fraction measurements."""
-    if "\nSituation:\n" in prompt:
-        return prompt.split("\nSituation:\n", 1)[0] + "\nSituation:\n"
-    return prompt.split(',"state":', 1)[0]
-
-
 def _without_trailing_commas(text):
     result, quoted, escaped = [], False, False
     for i, char in enumerate(text):

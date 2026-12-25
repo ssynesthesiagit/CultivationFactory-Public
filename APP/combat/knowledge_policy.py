@@ -36,7 +36,6 @@ def roster(engine, viewer):
     return list(engine.state.actors.values())
 
 
-# --- Folded from APP/combat/ext/ai_search_policy.py (ENGINEIN2D).
 from .ai_search import KEY as SEARCH_KEY, VERSION as SEARCH_VERSION, saved_policy as search_saved_policy
 
 

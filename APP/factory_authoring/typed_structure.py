@@ -1,4 +1,4 @@
-"""How an ability is delivered, and which abilities a talent modifies (owner 2026-09-25).
+"""How an ability is delivered, and which abilities a talent modifies.
 
 The typed mechanics authority started as flat effect lists.  Two things were wrong with that:
 
@@ -19,15 +19,12 @@ import copy
 import re
 from typing import Any, NamedTuple
 
-MODIFIER_SCHEMA = "TianxiaFoundry.TypedModifier.v1"
 _ATTACK_TEXT = re.compile(
     r"\bmake\s+(?:(one|a|an|two|three)\s+)?(?:(melee|ranged|thrown)\s+)?(?:[\w’'-]+\s+){0,3}?attack(?:s| rolls?)?\b"
     r"|\b(?:melee|ranged)\s+cultivation\s+attack\b|\bcultivation\s+attack\b", re.I)
 _COUNT = {"one": 1, "a": 1, "an": 1, "two": 2, "three": 3}
 _TARGET_HARM = {"damage", "extra_damage", "condition", "forced_movement", "reaction_denied", "save", "half_damage"}
 _HALF_TEXT = re.compile(r"\bhalf (?:as much )?(?:the )?damage\b|\bhalf damage\b", re.I)
-_OPTIONAL_TEXT = re.compile(r"\byou (?:may|can|can choose to)\b|\bchoose to\b", re.I)
-_EXTRA_CP = re.compile(r"\b(?:spend|pay|costs?)\s+(?:an additional\s+|an extra\s+|additional\s+|extra\s+)?(\d+)\s*(?:more\s+)?(?:CP|cultivation points?)\b", re.I)
 # "you may spend 1 CP, 1 Stamina, or expend Martial Focus" / "Cost: 3 CP or expend Martial Focus" / "... or expend Martial Focus and 1 CP/Stamina":
 # a choice of how to pay, not a price of all of them (see modifier_cost_alternatives).  "Spear Resource" is what the Spear talents print for
 # the CP their Path pool pays: the reviewed authority types "Cost: 3 Spear Resource" as ``cp 3`` (Dragon-Spear Charge, Spear Guard).
@@ -41,8 +38,6 @@ _PAY_ALTERNATIVES = re.compile(
 _PAY_CHOICE = re.compile(
     rf"\b(?:spend|pay|cost:)\s+\+?(\d+)\s*({_PAY_UNIT})((?:\s*(?:,\s*or\s+|,\s*|\s+or\s+)\+?(?:\d+\s*)?{_PAY_UNIT})+)", re.I)
 _PAY_MORE = re.compile(r"\s*(?:,\s*or\s+|,\s*|or\s+)\+?\d+\s*[A-Za-z]", re.I)
-_ONCE_TURN = re.compile(r"\bonce (?:per|each) turn\b", re.I)
-_ONCE_ROUND = re.compile(r"\bonce (?:per|each) round\b", re.I)
 
 
 def _harms_target(effect: dict[str, Any]) -> bool:
@@ -118,8 +113,8 @@ def normalize_dice(effects: list[Any]) -> list[Any]:
 
 def _restore_failed_save_damage(save: dict[str, Any]) -> None:
     """A save whose "half damage" success row carries the dice while its failure deals no damage (the model's
-    shorthand for "6d6 fire damage, half on a success"): the failure deals the full roll (owner 2026-09-26
-    merge review: Explosive Pill's Flame Pill dealt nothing on a failed save)."""
+    shorthand for "6d6 fire damage, half on a success"): the failure deals the full roll
+    (Explosive Pill's Flame Pill dealt nothing on a failed save)."""
     fail = save.get("on_fail") or []
     if any(isinstance(row, dict) and row.get("type") in ("damage", "extra_damage") for row in fail):
         return
@@ -158,18 +153,6 @@ def _normalize(effects: list[dict[str, Any]], origin: str) -> list[dict[str, Any
     return out
 
 
-def _damage_rows(effects: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    rows = []
-    for effect in effects or []:
-        if not isinstance(effect, dict):
-            continue
-        if effect.get("type") in ("damage", "extra_damage") and (effect.get("dice") or effect.get("weapon_damage") or effect.get("flat") or effect.get("formula") not in (None, "none")):
-            rows.append(effect)
-        for branch in ("on_hit", "on_fail"):
-            rows += _damage_rows(effect.get(branch) or [])
-    return rows
-
-
 def _all(effects: list[Any]):
     for effect in effects or []:
         if isinstance(effect, dict):
@@ -178,41 +161,7 @@ def _all(effects: list[Any]):
                 yield from _all(effect.get(branch) or [])
 
 
-def _signature(effect: dict[str, Any]) -> tuple:
-    return (effect.get("type"), str(effect.get("condition") or "").lower())
-
-
-def from_v2(result: dict[str, Any], prior_effects: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
-    """The effect tree the structured pass read, plus what the deterministic parser found that the model
-    missed (placed by delivery), and damage the model could not ground (CL and Realm tables)."""
-    tree = _from_v2(result, prior_effects, text)
-    if not any(True for _ in _all(tree)) and any(True for _ in _all(prior_effects)):
-        # The structured pass grounded nothing here: keep the earlier typing, structured.
-        return structure(prior_effects, text)
-    seen = {_signature(effect) for effect in _all(tree)}
-    has_damage = any(effect.get("type") in ("damage", "extra_damage") for effect in _all(tree))
-    missing = [dict(effect) for effect in _all(prior_effects)
-               if effect.get("origin") in ("parser", "model", "reviewed", "model_v2") and effect.get("type") not in ("attack", "save", "half_damage")
-               and not (effect.get("type") in ("damage", "extra_damage") and has_damage)
-               and _signature(effect) not in seen]
-    if not missing:
-        return tree
-    for effect in missing:
-        effect = {key: value for key, value in effect.items() if key not in ("on_hit", "on_miss", "on_fail", "on_success")}
-        if _signature(effect) in seen:
-            continue  # the earlier typing often states one effect several times (Wind Lash: five pushes)
-        seen.add(_signature(effect))
-        head = tree[0] if tree and isinstance(tree[0], dict) else None
-        if head and head.get("type") == "attack" and _harms_target(effect):
-            head.setdefault("on_hit", []).append(effect)
-        elif head and head.get("type") == "save" and _harms_target(effect):
-            head.setdefault("on_fail", []).append(effect)
-        else:
-            tree.append(effect)
-    return dedupe(normalize_dice(tree))
-
-
-# Buffs the parser types without "applies_to" land on the user (combat/typed_executor.py _default_subject).
+# Buffs the parser types without "applies_to" land on the user (combat/typed_executor.py effect_subjects).
 _SELF_BY_DEFAULT = {"ac_bonus", "temp_hp", "healing", "resistance", "immunity", "speed", "advantage"}
 
 
@@ -220,8 +169,7 @@ def _key(effect: dict[str, Any]) -> tuple:
     dice = effect.get("dice") if isinstance(effect.get("dice"), dict) else {}
     kind = "reaction_denied" if effect.get("type") == "reaction_denied" or effect.get("condition") == "reaction_denied" else effect.get("type")
     # distance_ft is usually a number, but block_movement's "speed" sentinel (combat/typed_executor.py:
-    # "Dash grants movement equal to your current Speed") is a string; pre-existing bug fixed in passing
-    # (owner 2026-09-26, found rebuilding the authority): int() must not crash the whole build over it.
+    # "Dash grants movement equal to your current Speed") is a string: int() must not crash the whole build over it.
     distance = effect.get("distance_ft")
     distance_key = int(distance) if isinstance(distance, (int, float)) else str(distance or 0)
     return (kind, str(effect.get("condition") or "").lower() if kind != "reaction_denied" else "", str(effect.get("ability") or "").lower(),
@@ -232,8 +180,8 @@ def _key(effect: dict[str, Any]) -> tuple:
 
 
 def dedupe(effects: list[Any]) -> list[Any]:
-    """One effect stated twice (by the parser and a model, or twice by a model) runs once (owner 2026-09-26
-    tournament check: Wind Lash pushed its target five times).  Branches are de-duplicated separately."""
+    """One effect stated twice (by the parser and a model, or twice by a model) runs once
+    (Wind Lash pushed its target five times).  Branches are de-duplicated separately."""
     out, seen = [], set()
     for effect in effects or []:
         if not isinstance(effect, dict):
@@ -260,7 +208,7 @@ def _evidence(effect: dict[str, Any]) -> str:
 
 def _restated(effect: Any, effects: list[Any]) -> bool:
     """A parser effect whose printed phrase a model effect of the same type and number quotes in full, with
-    its qualifiers (owner 2026-09-26 tournament: Domain Armament's "+2 AC" ran as an always-on self bonus
+    its qualifiers (Domain Armament's "+2 AC" ran as an always-on self bonus
     beside the model's "+2 AC against ranged attack rolls" for a protected creature)."""
     if not isinstance(effect, dict) or effect.get("origin") != "parser" or effect.get("type") in ("attack", "save"):
         return False
@@ -276,8 +224,8 @@ def _restated(effect: Any, effects: list[Any]) -> bool:
 # line with both.  ``from_v2`` re-adds a parser row whenever the model has not typed that (type, condition) -- but a model row says
 # condition "none" where the parser says nothing, so the two never matched -- and ``dedupe`` compares whole keys ("flat" against
 # "amount", a subject the parser never states).  The parser's copy outlived the model's row, and it has no duration: Furnace Step's
-# +10 Speed ran on every cast and never ended, Joint Seal's -10 Speed stayed on its target for the fight (fight audit 2026-09-29,
-# "parser duplicate rows").  ``drop_restated_parser_rows`` runs once at the end of the build, over whatever the earlier passes left.
+# +10 Speed ran on every cast and never ended, Joint Seal's -10 Speed stayed on its target for the fight
+# ("parser duplicate rows").  ``drop_restated_parser_rows`` runs once at the end of the build, over whatever the earlier passes left.
 _TYPED_ORIGINS = ("model", "model_v2", "model_options", "reviewed")
 _BRANCHES = ("on_hit", "on_miss", "on_fail", "on_success")
 # "You and allies of your choice gain ...": the caster is one of the recipients, so a parser row that lands on the caster may be the
@@ -348,7 +296,7 @@ def _when(effect: dict[str, Any]) -> str:
 
 
 def _subject(effect: dict[str, Any]) -> str:
-    """Whom an effect lands on, as combat/typed_executor.py's ``_default_subject`` reads it."""
+    """Whom an effect lands on, as combat/typed_executor.py's ``effect_subjects`` reads it."""
     applies = effect.get("applies_to")
     if applies:
         return "target" if applies in ("target", "enemies_in_area", "creatures_in_area", "attacker") else str(applies)
@@ -527,7 +475,7 @@ def drop_restated_parser_rows(mechanic: dict[str, Any], text: str = "") -> list[
 # A forced_movement row's ``direction`` is "away" or "toward" the caster, "away_center" or "toward_center" the centre of the area the
 # effect fills, or "choice"; combat/typed_executor.block_forced_movement moves a row that has none away from the caster.  The models'
 # row schema has no direction, so 567 of the authority's 573 forced_movement rows had none and every "pull" ran as a push away from the
-# caster (hunt 3, bug 1: Chain Counter, Chain Lash, Wind Lash, Cyclone Prison, Collapsing Gap, Gate of the Inner Sea).  The printed
+# caster (Chain Counter, Chain Lash, Wind Lash, Cyclone Prison, Collapsing Gap, Gate of the Inner Sea).  The printed
 # words say which way: the row's own quote when it names a direction, else the "toward" / "away from" phrase that follows the same push
 # or pull verb in the ability's text.  Words that do not settle it -- a row that reduces or ignores forced movement, "push or pull",
 # "toward the damaged creature", "perpendicular to the line" -- leave the row as it was; the build lists those rows.
@@ -634,8 +582,8 @@ def derive_forced_movement_directions(mechanic: dict[str, Any], text: str = "") 
 
 
 # ------------------------------------------------------------------ "reduce forced movement affecting you by 10 feet"
-# The model typed it as ``movement`` -- a free move for the character, which the executor grants as movement left this turn (hunt 3,
-# bug 7: Chain Armor, Deep Root Stance ...).  The engine reduces a push or pull in one place, the forced_moved / ally_forced_moved
+# The model typed it as ``movement`` -- a free move for the character, which the executor grants as movement left this turn
+# (Chain Armor, Deep Root Stance ...).  The engine reduces a push or pull in one place, the forced_moved / ally_forced_moved
 # reaction (combat/typed_reactions.on_forced_movement reads the reaction's forced_movement row); a standing reduction on a stance or
 # a passive has no place to run, so it stays what the printed text calls it, a GM line -- unless the same ability already types the
 # reduction as that forced_movement row (Gravity Anchor Stance's reaction), when the wrong row is simply dropped.
@@ -673,99 +621,12 @@ def movement_that_reduces_forced_movement(mechanic: dict[str, Any]) -> list[dict
     return taken
 
 
-def _from_v2(result: dict[str, Any], prior_effects: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
-    always = _normalize(result.get("effects"), "model_v2")
-    delivery = result.get("delivery")
-    carried = [copy.deepcopy(row) for row in _damage_rows(prior_effects)]
-    if delivery == "attack":
-        on_hit = _normalize(result.get("on_hit"), "model_v2")
-        if not any(row.get("type") in ("damage", "extra_damage") for row in on_hit) and carried:
-            on_hit = [carried[0], *on_hit]
-        # A save that only an attack's hit allows sits inside on_hit.
-        on_hit = nest_saves(on_hit + _normalize(result.get("on_fail"), "model_v2") if any(
-            row.get("type") == "save" for row in on_hit) else on_hit, text)
-        attack = {"type": "attack", "attack_kind": f"cultivation_{result.get('attack_kind') or 'ranged'}",
-                  "count": int(result.get("attack_count") or 1), "on_hit": on_hit,
-                  "on_miss": _normalize(result.get("on_miss"), "model_v2"), "origin": "model_v2"}
-        return normalize_dice([attack, *nest_saves(always, text)])
-    if delivery == "save":
-        on_fail = _normalize(result.get("on_fail"), "model_v2")
-        if not any(row.get("type") in ("damage", "extra_damage") for row in on_fail) and carried:
-            on_fail = [carried[0], *on_fail]
-        on_success = _normalize(result.get("on_success"), "model_v2")
-        if result.get("half_on_success") and not any(row.get("type") == "half_damage" for row in on_success):
-            on_success.append({"type": "half_damage", "origin": "model_v2"})
-        save = {"type": "save", "ability": result.get("save_ability"), "dc": "technique_save_dc",
-                "on_fail": nest_saves(on_fail, text), "on_success": on_success, "origin": "model_v2"}
-        return normalize_dice([save, *nest_saves([row for row in always if row.get("type") != "save"], text)])
-    effects = always + _normalize(result.get("on_hit"), "model_v2") + _normalize(result.get("on_fail"), "model_v2")
-    if not any(row.get("type") in ("damage", "extra_damage") for row in _damage_rows(effects)) and carried and delivery == "automatic":
-        effects = [carried[0], *effects]
-    return structure(effects, text)
-
-
 # ------------------------------------------------------------------ modifiers
-def _when_from_trigger(trigger: str) -> str:
-    lowered = (trigger or "").lower()
-    if re.search(r"\bmiss(?:es)?\b", lowered):
-        return "miss"
-    if re.search(r"\bhits?\b|\bdeals? damage\b|\bdamages?\b", lowered):
-        return "hit"
-    if re.search(r"\bfails?\b[^.]{0,30}\bsav", lowered) or "failed save" in lowered:
-        return "failed_save"
-    if re.search(r"\bsucceeds?\b", lowered):
-        return "success"
-    return "use"
-
-
-def modifier_from_v2(modifier: dict[str, Any], text: str) -> dict[str, Any]:
-    out = {"schema": MODIFIER_SCHEMA, "source": "model_v2", **{key: value for key, value in modifier.items() if key != "effects"}}
-    out["effects"] = normalize_dice(nest_saves(_normalize(modifier.get("effects"), "model_v2"), text))
-    return out
-
-
-def modifier_options(common_effects: list[dict[str, Any]], option_rows: list[dict[str, Any]], text: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """A modifier's printed menu (Daemonic Augment: add PB to one damage roll, or Disadvantage on one
-    Concentration save, or 5 more feet of movement), from tools/type_options.py --modifiers: (what it adds
-    whichever option is chosen, [{"label", "effects"}] per option) -- normalized like ``modifier_from_v2``.
-    Fewer than two grounded options gives no options (owner 2026-09-26)."""
-    options = [{"label": str(row.get("label") or "").strip(),
-                "effects": normalize_dice(nest_saves(_normalize([dict(effect) for effect in row.get("effects") or [] if isinstance(effect, dict)],
-                                                                "model_options"), text))}
-               for row in option_rows or [] if isinstance(row, dict)]
-    options = [option for option in options if option["label"] and option["effects"]]
-    common = normalize_dice(nest_saves(_normalize([dict(effect) for effect in common_effects or [] if isinstance(effect, dict)], "model_options"), text))
-    return (common, options) if len(options) >= 2 else (common, [])
-
-
-def modifier_from_text(name: str, text: str, modifies: str | None, trigger: str | None,
-                       effects: list[dict[str, Any]]) -> dict[str, Any] | None:
-    """A modifier record read deterministically from the v1 typing's ``modifies``/``trigger`` and the text."""
-    targets = [part.strip() for part in re.split(r",| or | and |/", modifies or "") if part.strip()]
-    targets = [target for target in targets if target.lower() != name.lower() and target.lower() in (text or "").lower()]
-    if not targets:
-        return None
-    cp = _EXTRA_CP.search(text or "")
-    out: dict[str, Any] = {
-        "schema": MODIFIER_SCHEMA, "source": "text_v1", "targets": targets, "scope": "named",
-        "when": _when_from_trigger(trigger or text[:200]), "optional": bool(_OPTIONAL_TEXT.search(text or "")),
-        "limit": "once_per_turn" if _ONCE_TURN.search(text or "") else "once_per_round" if _ONCE_ROUND.search(text or "") else "none",
-        "group": "", "precondition": "",
-        "effects": normalize_dice(nest_saves([{**row, "origin": row.get("origin") or "model"} for row in copy.deepcopy(effects)], text)),
-    }
-    if cp:
-        out["extra_cp"] = int(cp.group(1))
-    if re.search(r"\bexpend (?:your )?martial focus\b", text or "", re.I):
-        out["martial_focus"] = True
-    alternatives = modifier_cost_alternatives(text, out)
-    if alternatives:
-        out["cost"] = alternatives
-    return out
 
 
 def modifier_cost_alternatives(text: str, modifier: dict[str, Any] | None) -> list[list[dict[str, Any]]] | None:
     """How a modifier printed "you may spend 1 CP, 1 Stamina, or expend Martial Focus" is paid, in the shape of a mechanic's
-    ``cost``: a list of alternatives, each a list of parts (the user pays ONE of them; sw-athletics report 2026-09-28,
+    ``cost``: a list of alternatives, each a list of parts (the user pays ONE of them,
     "Modifier cost alternatives").  The modifier record only keeps two independent flags for this, ``extra_cp`` and
     ``martial_focus``, and the compiler used to charge both -- Hook the Giant's Knee ("spend 2 CP, 2 Stamina, or expend
     Martial Focus and 1 CP/Stamina") cost Stamina 2 *and* Martial Focus.  A printed "and" (Phasic Shot: "expend Martial Focus
@@ -776,7 +637,7 @@ def modifier_cost_alternatives(text: str, modifier: dict[str, Any] | None) -> li
     * ``martial_focus`` alone: "Cost: 2 Spear Resource or expend Martial Focus" (Army-Breaking Thrust, Pinning Strike), whose CP
       way the flags had dropped -- "Spear Resource" is CP, as the reviewed authority already types it;
     * ``extra_cp`` alone: "spend 1 Stamina or 1 CP" / "Cost: 2 CP or 2 Stamina" / "spend 5 CP or Stamina" (Body Resonance
-      Strike, Nullifying Strike; fight-audit 2026-09-29, action cost alternatives), whose Stamina way the one flag cannot say."""
+      Strike, Nullifying Strike, action cost alternatives), whose Stamina way the one flag cannot say."""
     if not modifier or not (modifier.get("extra_cp") or modifier.get("martial_focus")):
         return None
     text = text or ""
@@ -819,10 +680,10 @@ def modifier_adds_something(modifier: dict[str, Any] | None) -> bool:
                                                       "amount_plus", "turns_plus", "counter_disadvantage")))
 
 
-# ------------------------------------------------------------------ choose-one menu detection (owner 2026-09-26)
+# ------------------------------------------------------------------ choose-one menu detection
 # "Choose one" is also this ruleset's ordinary idiom for picking a TARGET ("Choose one creature...",
-# "choose one visible creature or object...") -- not the printed menu of alternative effects tonight's
-# tournament found running all at once. A menu nested inside one save outcome ("Failed Save: Choose
+# "choose one visible creature or object...") -- not the printed menu of alternative effects.
+# A menu nested inside one save outcome ("Failed Save: Choose
 # one: push the target 10 feet; knock it Prone; ...") is real, but this pass's flat common/options split
 # cannot represent it (the options would run whichever way the save went); left for a later pass.
 _CHOOSE_ONE_TARGET_RE = re.compile(
@@ -847,7 +708,7 @@ def has_choose_one_menu(text: str) -> bool:
     return False
 
 
-# ------------------------------------------------------------------ a menu inside one save outcome (fight audit 2026-09-28)
+# ------------------------------------------------------------------ a menu inside one save outcome
 # "Failed Save: Choose one: ..." (Court of the Ninth Grave, Dream Mirror, Fortress-Breaker's Denial, ...) is the ability's own
 # menu, but ``has_choose_one_menu`` leaves it out (above), so no split ever ran on it: the typing put every bullet in the
 # save's on_fail and a failed save applied all of them together (H1-11: Speed -10 and "cannot take Reactions" at once).
@@ -1058,7 +919,7 @@ def split_branch_menu(prior: list[Any], row: dict[str, Any], text: str, menu: di
             "options": [{"label": option["label"], "effects": option["effects"], "riders": [*shared, *option["lines"]]} for option in options]}
 
 
-# ------------------------------------------------------------------ choose-one options (owner 2026-09-26)
+# ------------------------------------------------------------------ choose-one options
 # 751 usable abilities print a menu ("Choose one:", "choose one of the following", "one of the following")
 # but were typed as one flat/structured effect list holding every option, so combat applied all of them at
 # once (tools/type_options.py finds and types them).  ``build_options`` turns the model's grounded
@@ -1080,8 +941,7 @@ def build_options(common_effects: list[dict[str, Any]], option_rows: list[dict[s
     # the whole menu, since an option-only damage or condition line can be the only harmful effect that
     # reveals "make an attack" wraps every option, not only whatever landed in common_effects.
     # Options that bring their own save or attack keep it, so only the others teach the shared delivery
-    # (Explosive Pill: Frost Pill is a Constitution save, not inside Flame Pill's Dexterity one; owner
-    # 2026-09-26 merge review).
+    # (Explosive Pill: Frost Pill is a Constitution save, not inside Flame Pill's Dexterity one).
     bare = [option for option in cleaned if not any(row.get("type") in ("attack", "save") for row in option["own"])]
     sample = copy.deepcopy(common_effects) + [effect for option in bare for effect in copy.deepcopy(option["own"])]
     learned = structure(sample, text)
@@ -1103,8 +963,7 @@ def build_options(common_effects: list[dict[str, Any]], option_rows: list[dict[s
             head["type"] == "attack" or str(row.get("ability") or "").lower() in ("", str(head.get("ability") or "").lower()))), None)
         if restated is not None:
             # The option restates the ability's own delivery (every Explosive Pill: "Each creature in the area
-            # makes a Dexterity saving throw"): one roll with the branches joined, not a save inside a save
-            # (owner 2026-09-26 merge review).
+            # makes a Dexterity saving throw"): one roll with the branches joined, not a save inside a save.
             for key in (("on_hit", "on_miss") if head["type"] == "attack" else ("on_fail", "on_success")):
                 head[key] = [*(head.get(key) or []), *(restated.get(key) or [])]
             own = [row for row in own if row is not restated]
@@ -1113,7 +972,7 @@ def build_options(common_effects: list[dict[str, Any]], option_rows: list[dict[s
     return ([shell, *common] if shell is not None else common), options
 
 
-# ------------------------------------------------------------------ area from text (owner 2026-09-26)
+# ------------------------------------------------------------------ area from text
 # 305 usable abilities name their area only in the printed rules text -- no typed "Area:" header
 # the parser could read (factory_authoring.typed_mechanics._area), or one it could not parse (e.g.
 # a cylinder's "10-foot-radius, 30-foot-high" pair).  Without area.size_ft, combat/factory_compiler
@@ -1213,7 +1072,7 @@ def _cl_table_from(text: str) -> dict[str, Any] | None:
 
 def infer_area_from_text(mechanic: dict[str, Any], source_text: str) -> dict[str, Any] | None:
     """The mechanic's area read from its printed text when no typed "Area:" header gave one.
-    Conservative (owner 2026-09-26): only for save- or automatic-delivery abilities, or text that
+    Conservative: only for save- or automatic-delivery abilities, or text that
     explicitly says each/all/every creature is affected -- never a splash line under an attack's
     hit, nor an object or terrain size that belongs to a later or conditional effect."""
     area = mechanic.get("area")
@@ -1252,7 +1111,7 @@ def infer_area_from_text(mechanic: dict[str, Any], source_text: str) -> dict[str
     return area
 
 
-# ------------------------------------------------------------------ marks (owner 2026-09-26)
+# ------------------------------------------------------------------ marks
 # Many Aspect talents place a named mark on a creature ("place a Faultline Mark on it", "the target
 # also gains a Faultline Mark", "plant a Dream Seed") and other talents key off "a creature bearing
 # your <Mark>" or "spend/consume the <Mark>". combat/typed_executor.py's block_mark/block_spend_mark/
@@ -1262,8 +1121,8 @@ _MARK_SUFFIXES = ("Mark", "Seal", "Seed", "Trace", "Point", "Imprint", "String",
                   "Rune", "Sigil", "Thread", "Scar", "Token", "Glyph")
 # Horizontal whitespace only ([^\S\n]): the source text's list/table layout puts an unrelated heading
 # and its body on separate lines, and re's default \s spans newlines -- without this a verb ending one
-# line could otherwise capture a Title-Case phrase that starts the next (owner 2026-09-26, found
-# rebuilding the authority: "Marks\nSpend Forge Marks" read as one bogus match).
+# line could otherwise capture a Title-Case phrase that starts the next
+# ("Marks\nSpend Forge Marks" read as one bogus match).
 _WS = r"[^\S\n]"
 _MARK_NAME = rf"(?:[A-Z][\w'-]*{_WS}+){{0,3}}(?:{'|'.join(_MARK_SUFFIXES)})s?"
 _MARK_PLACE_RE = re.compile(
@@ -1278,7 +1137,7 @@ _MARK_SPEND_RE = re.compile(rf"(?i:spends?|consumes?|expends?){_WS}+(?:a|an|your
 # A suffix word alone is common English, not a mark name; excluded by the whole matched phrase, lowercased.
 _MARK_NAME_EXCLUDE = {"hit point", "hit points", "action point", "action points",
                       "cultivation point", "cultivation points", "experience point", "experience points"}
-# "gains Temporary Hit Points", "gain PB Temporary Hit Points": a pool of Hit Points, never a mark (hunt 3, bug 3: 89 mechanics carried a
+# "gains Temporary Hit Points", "gain PB Temporary Hit Points": a pool of Hit Points, never a mark (89 mechanics carried a
 # "Temporary Hit Point" mark placed on the target, and a mark on the target made every self buff that grants some an ability aimed at a foe).
 _HIT_POINT_NAME = re.compile(r"\bhit points?$", re.I)
 
@@ -1293,7 +1152,7 @@ def _singular_mark(name: str) -> str:
 
 
 def _find_marks(text: str) -> list[dict[str, Any]]:
-    """Named marks this mechanic's printed text places on a target (owner 2026-09-26), each grounded
+    """Named marks this mechanic's printed text places on a target, each grounded
     by its matched span. Deduplicated by name: flavour text often repeats the same mark's name."""
     text = text or ""
     seen: set[str] = set()
@@ -1312,7 +1171,7 @@ def _find_marks(text: str) -> list[dict[str, Any]]:
 
 
 def _mark_delivery_branch(effects: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Where a newly found mark effect lands (owner 2026-09-26): on_hit for an attack delivery,
+    """Where a newly found mark effect lands: on_hit for an attack delivery,
     on_fail for a save, else top-level -- the same reading as ``_area_delivery``."""
     head = effects[0] if effects and isinstance(effects[0], dict) else None
     if head and head.get("type") == "attack":
@@ -1323,7 +1182,7 @@ def _mark_delivery_branch(effects: list[dict[str, Any]]) -> list[dict[str, Any]]
 
 
 def add_marks_from_text(effects: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
-    """Append a ``mark`` effect for each named mark the printed text places (owner 2026-09-26),
+    """Append a ``mark`` effect for each named mark the printed text places,
     grounded by evidence text; a mark already present anywhere in the tree is not added twice."""
     marks = _find_marks(text)
     if not marks:
@@ -1339,56 +1198,15 @@ def add_marks_from_text(effects: list[dict[str, Any]], text: str) -> list[dict[s
     return effects
 
 
-# "against a/the creature bearing your <Mark>" or "against a marked creature" (owner 2026-09-26): only
+# "against a/the creature bearing your <Mark>" or "against a marked creature": only
 # gates a pre-existing bonus "extra_damage" effect (never the ability's own base attack/save/damage),
 # and only when the text is this explicit -- a narrower automation than mark placement above.
 _MARK_GATE_RE = re.compile(rf"\bagainst (?:a|the|one) (?:creature )?(?:bearing (?:one of )?your ({_MARK_NAME})|marked creature)\b", re.I)
 
 
-_OPENED_SENTENCE = re.compile(r"[^.\n]*\b(?:already Opened|an? Opened creature|the Opened creature|(?:is|was) Opened)\b[^.\n]*[.\n]", re.I)
-
-
-def gate_on_opened(modifier: dict[str, Any], text: str) -> dict[str, Any]:
-    """Iron Fist's Openings (owner 2026-09-28): what a talent does "if the target was already Opened" runs only against a
-    creature bearing the actor's Opened mark (combat/typed_executor.py open_guard places it). A talent whose trigger itself
-    names an Opened creature ("When you hit an Opened creature ...") is gated whole; otherwise only the effects printed in
-    an Opened sentence are. The modifier-wide precondition text about it is then dropped: the gate carries it."""
-    sentences = [match.group(0).lower() for match in _OPENED_SENTENCE.finditer(text or "")]
-    if not sentences or not isinstance(modifier, dict):
-        return modifier
-    body = re.sub(r"^\s*#+[^\n]*\n", "", text or "")
-    body = re.sub(r"^\s*Prerequisite:[^\n]*\n", "", body.strip())
-    first = (re.split(r"(?<=[.!?])\s+|\n", body.strip(), maxsplit=1) or [""])[0].lower()
-    whole = bool(_OPENED_SENTENCE.search(first + "."))
-
-    def in_opened(row: dict[str, Any]) -> bool:
-        evidence = str(row.get("evidence") or "").lower().strip()
-        return bool(evidence) and any(evidence in sentence or evidence[:40] in sentence for sentence in sentences)
-
-    def wrap(rows: list[Any]) -> list[Any]:
-        out = []
-        for row in rows:
-            if not isinstance(row, dict) or row.get("type") == "if_marked":
-                out.append(row)
-                continue
-            for branch in ("on_hit", "on_miss", "on_fail", "on_success"):
-                if isinstance(row.get(branch), list):
-                    row[branch] = wrap(row[branch])
-            if whole or in_opened(row):
-                out.append({"type": "if_marked", "mark": "Opened", "effects": [row], "evidence": str(row.get("evidence") or ""), "origin": "structure"})
-            else:
-                out.append(row)
-        return out
-
-    out = {**modifier, "effects": wrap(copy.deepcopy(modifier.get("effects") or []))}
-    if re.search(r"\bopened\b", str(out.get("precondition") or ""), re.I):
-        out["precondition"] = ""
-    return out
-
-
 def gate_extra_damage_on_mark(effects: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
     """Wrap ``extra_damage`` effects in ``if_marked`` when the printed text ties them to a creature
-    bearing the actor's mark (owner 2026-09-26), e.g. "deal an extra 2d6 damage against a creature
+    bearing the actor's mark, e.g. "deal an extra 2d6 damage against a creature
     bearing your Stellar Mark." Leaves everything else untouched -- only where the text is clear."""
     match = _MARK_GATE_RE.search(text or "")
     if not match:
@@ -1415,7 +1233,7 @@ def gate_extra_damage_on_mark(effects: list[dict[str, Any]], text: str) -> list[
 
 def add_spend_mark_from_text(effects: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
     """Append a ``spend_mark`` effect when the printed text spends/consumes a named mark as part of
-    using this ability (owner 2026-09-26), e.g. "you may spend a Faultline Mark on the target to ...".
+    using this ability, e.g. "you may spend a Faultline Mark on the target to ...".
     Never added twice, and never for a mark this same text is also placing (a placement and a spend of
     the identical name in one ability reads as the mark's own limit text, not a use of it)."""
     match = _MARK_SPEND_RE.search(text or "")
@@ -1438,7 +1256,7 @@ _COST_LINE_RE = re.compile(r"^\W*cost\s*:", re.I)
 
 def drop_cost_restatement(effects: list[Any], cost: Any) -> list[Any]:
     """A typed ``spend_resource`` that quotes the header's "Cost:" line is the activation cost the compiler
-    already charges (owner 2026-09-26 tournament: Talisman Recall paid its 1 CP twice).  Kept when the
+    already charges (Talisman Recall paid its 1 CP twice).  Kept when the
     header cost was not read, since it is then the only charge."""
     if not cost:
         return effects
@@ -1459,7 +1277,7 @@ _DEFERRED_RE = re.compile(r"^\W*(?:(?:once (?:per|each) (?:turn|round),?\s*)?(?:
 def mark_deferred(effects: list[Any]) -> list[Any]:
     """An action's effect printed as a later trigger ("once per turn when you hit...", "when it drops to 0
     HP, gain 1 Devoured Essence") is not an effect of using the action: tagged ``deferred`` so the
-    executor does not run it on use (owner 2026-09-26 tournament: Demon Mark gained its Devoured Essence
+    executor does not run it on use (Demon Mark gained its Devoured Essence
     on every cast).  combat/typed_executor.py turns the "when you hit" extra damage into a bonus on later
     hits; the rest stays in the printed description."""
     for effect in _all(effects):
@@ -1479,7 +1297,7 @@ _LESSENS = re.compile(r"\b(?:reduc|less|halv|lower|becomes?|change|instead)|\bto
 
 
 def fix_misread_effects(effects: list[Any], *, adds_to_technique: bool) -> list[Any]:
-    """Two readings the model typing gets backwards (owner 2026-09-26 overnight bug hunt):
+    """Two readings the model typing gets backwards:
     - "ignore Resistance to Slashing" typed as a resistance effect would grant the target that resistance
       (Armor-Splitting Cut, Targeted Assault): it becomes ``ignore_resistance``, read when the damage lands;
       "the target loses Resistance to ..." (To the Hilt) becomes ``suppress_resistance`` on the target;
@@ -1498,7 +1316,7 @@ def fix_misread_effects(effects: list[Any], *, adds_to_technique: bool) -> list[
             if adds_to_technique and effect.get("type") == "damage_modifier" and _ADDS_DAMAGE.search(evidence) and not _LESSENS.search(evidence):
                 effect = {**effect, "type": "extra_damage", "applies_to": "target"}
             if effect.get("type") in ("healing", "temp_hp") and _REDUCES_HEALING.search(evidence):
-                # "Reduce the healing it receives" typed as healing healed the enemy (Astra's audit, 2026-09-26, Cinder
+                # "Reduce the healing it receives" typed as healing healed the enemy (Cinder
                 # Brand); combat has no healing reduction yet, so it is kept as rules text (a rider), never applied.
                 effect = {**effect, "type": "healing_reduction", "was": effect["type"]}
             effect = {**effect, **{branch: fix_misread_effects(effect[branch], adds_to_technique=adds_to_technique)
@@ -1512,7 +1330,7 @@ _ON_ANOTHER = re.compile(r"\b(?:target|creature|it|them|enemy|foe|ally|object|pl
 
 def _named_phrase(evidence: str, name: str) -> bool:
     """The whole capitalised phrase at the match is exactly ``name`` -- "Charge" is not "Thunder Charge"
-    or "Charge Momentum" (owner 2026-09-26 review of the first conversion)."""
+    or "Charge Momentum"."""
     for match in re.finditer(rf"((?:[A-Z][\w'-]*[ \t]+)*){re.escape(name)}s?((?:[ \t]+[A-Z][\w'-]*)*)", evidence):
         if not match.group(1).strip() and not match.group(2).strip():
             return True
@@ -1547,7 +1365,7 @@ _REMOVAL_LABEL = re.compile(r"^\s*(?:remove|end|cure|cleanse|suppress|purge|nega
 
 def removals_as_removals(effects: list[Any], label: str = "") -> list[Any]:
     """"End the Poisoned condition" or a menu option "Remove Blinded" typed as a ``condition`` effect would apply the
-    condition it removes (Astra's audit, 2026-09-26: Purify the Pulse's "Remove Poisoned" poisoned its target): it
+    condition it removes (Purify the Pulse's "Remove Poisoned" poisoned its target): it
     becomes ``remove_condition`` (combat/typed_executor.py block_remove_condition)."""
     by_label = bool(_REMOVAL_LABEL.match(label or ""))
     out = []
@@ -1567,8 +1385,8 @@ def removals_as_removals(effects: list[Any], label: str = "") -> list[Any]:
 
 
 def mandatory_core(prior: list[Any], options: list[dict[str, Any]]) -> list[Any]:
-    """The delivery and damage an ability deals whichever option is chosen, when the options leave it out (Astra's
-    audit, 2026-09-26: Ignite's split kept an empty attack and lost its Fire damage): the earlier typing's attack
+    """The delivery and damage an ability deals whichever option is chosen, when the options leave it out
+    (Ignite's split kept an empty attack and lost its Fire damage): the earlier typing's attack
     or save with only its damage. Nothing else is carried -- the earlier typing ran every option at once, so any
     other effect in it may belong to one option -- and nothing at all when an option has damage of its own."""
     head = prior[0] if prior and isinstance(prior[0], dict) and prior[0].get("type") in ("attack", "save") else None
@@ -1588,7 +1406,7 @@ def _substantive(effects: list[Any]) -> bool:
 
 
 def graft_options(core: list[Any], options: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
-    """Each option on top of the mandatory core (Astra's audit, 2026-09-26): inside the core's delivery branch
+    """Each option on top of the mandatory core: inside the core's delivery branch
     (on a hit, on a failed save), an option's own restatement of that delivery merged into it rather than nested."""
     head_of = lambda tree: tree[0] if tree and isinstance(tree[0], dict) and tree[0].get("type") in ("attack", "save") else None
     grafted = []
@@ -1616,8 +1434,8 @@ _REPEAT_SAVE = re.compile(r"repeats? the (?:saving throw|save)[^.]*?(?:at the (s
 
 
 def mark_repeat_saves(effects: list[Any], text: str | None) -> list[Any]:
-    """"The target repeats the saving throw at the end of each of its turns, ending the effect on a success" (owner
-    2026-09-26, 143 abilities): a condition a failed save gives carries ``repeat_save`` with that save's ability;
+    """"The target repeats the saving throw at the end of each of its turns, ending the effect on a success"
+    (143 abilities): a condition a failed save gives carries ``repeat_save`` with that save's ability;
     combat/gate2_engine.py rolls it at the end (or start) of the affected creature's turn."""
     match = _REPEAT_SAVE.search(text or "")
     if not match:
@@ -1643,7 +1461,7 @@ def mark_repeat_saves(effects: list[Any], text: str | None) -> list[Any]:
 
 _HEAL_BY_PB = re.compile(r"\b(?:reduc\w*)\b[^.]*\b(?:heal\w*|regain\w*)\b[^.]*\bproficiency bonus|\bheal\w*\b[^.]*\breduc\w*\b[^.]*\bproficiency bonus", re.I)
 _HEAL_HALF = re.compile(r"\bheal\w*\b[^.]*\bhalved\b|\bregains? only half\b|\bhalv(?:e|es|ing)\b[^.;]*\bheal\w*", re.I)
-# "cannot regain HP" too (Black Trace's Fray, roster playtest 2026-09-29: it was left a GM line).
+# "cannot regain HP" too (Black Trace's Fray: it was left a GM line).
 _HEAL_NONE = re.compile(r"\b(?:can't|can’t|cannot) regain (?:hit points|HP)\b", re.I)
 
 
@@ -1651,8 +1469,8 @@ _HEAL_PB_KEY = re.compile(r"proficiency bonus[^.]*\bkey\b|\bpb\b\s*\+\s*key\b", 
 
 
 def healing_reduction_amount(evidence: str) -> str | None:
-    """What a healing_reduction effect does when healing lands: "pb", "pb+key", "half" or "none" (owner 2026-09-26;
-    "pb+key" added for Bible reductions of PB + key modifier, e.g. Weak Pulse Point); None for a
+    """What a healing_reduction effect does when healing lands: "pb", "pb+key", "half" or "none"
+    ("pb+key" added for Bible reductions of PB + key modifier, e.g. Weak Pulse Point); None for a
     misread ("reduced to 0 HP") that stays rules text."""
     if _HEAL_NONE.search(evidence):
         return "none"
@@ -1666,7 +1484,7 @@ def healing_reduction_amount(evidence: str) -> str | None:
 
 
 
-# ------------------------------------------------------------------ weapon delivery (owner 2026-09-27)
+# ------------------------------------------------------------------ weapon delivery
 # "Make a melee weapon attack with an axe weapon. On a hit, the attack deals its normal weapon damage" (Hewing
 # Strike) is an attack with the character's own weapon -- its attack bonus, damage and reach -- not a damageless
 # Cultivation Attack (the playtest: "that attack did nothing"). The phrase must be the user's own attack: a
@@ -1701,7 +1519,7 @@ _ON_HIT_MENU = re.compile(r"\bmake (?:a|an|one) [^.]{0,60}attack[^.]{0,80}\.\s*(
 def options_ride_the_hit(effects: list[Any], options: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
     """"Make an attack. On a hit ... Then choose one rider" (Hewing Strike, Cast Axe, Black Trace): every option is
     part of that hit. An option typed without the attack (Hewing Strike's Hamper, only "reduce its Speed") gets it,
-    with its own effects on the hit -- otherwise it compiled as a buff for the user (owner 2026-09-27 playtest)."""
+    with its own effects on the hit -- otherwise it compiled as a buff for the user."""
     if not _ON_HIT_MENU.search(text or ""):
         return options
     head = next((row for row in effects or [] if isinstance(row, dict) and row.get("type") == "attack"), None)

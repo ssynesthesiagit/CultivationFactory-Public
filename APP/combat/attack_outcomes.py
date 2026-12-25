@@ -14,61 +14,10 @@ def correct_ac_defense(total, armor_class, natural, spec, correction):
     return changed, changed != total and hits(natural, changed, armor_class, spec.get('critical_threshold', 20))
 
 
-def hit_defense_reply(answer):
-    """Normalize hit_response replies without guessing why a defense missed.
-
-    Legacy (AC, hit) replies are terminal, and the number they carry is the AC that
-    attack really had to beat, so it is published as that attempt's outcome receipt
-    (``record_attack_outcome``). A mapping may explicitly identify an armor_class
-    miss, or carry a forced outcome and its replaced natural die. A forced outcome is
-    not a comparison against any AC at all -- an attack that strikes an afterimage, or
-    an attacker's own action that simply fails -- so it declares no armor_class
-    (``None``, or the key left out) and the fight then keeps the AC the roll was made
-    against. That is the whole point of saying so: nothing is read as a higher AC, so
-    no outcome receipt is published and no reader can mistake a forced miss for a roll
-    that a number beat. This result is transient; providers record any paid natural
-    change as usual.
-    """
-    if not isinstance(answer, dict):
-        ac, hit = answer
-        return ac, hit, 'terminal', None
-    ac, hit = answer.get('armor_class'), answer.get('hit')
-    reason, natural = answer.get('miss_reason'), answer.get('natural_result')
-    if (reason not in ('armor_class', 'forced', 'natural_replaced') or type(hit) is not bool
-            or natural is not None and (type(natural) is not int or not 1 <= natural <= 20)):
-        raise ValueError('invalid hit-defense outcome')
-    if reason == 'armor_class':
-        if type(ac) is not int:
-            raise ValueError('an armor_class miss names the AC the attack had to beat')
-    else:
-        ac = None            # a forced outcome, or a replaced natural, is never an AC deficit
-        if hit:
-            raise ValueError('a forced outcome cannot leave the attack landing')
-    return ac, hit, reason, natural
-
-
-def unconditional_miss():
-    """The ``hit_response`` reply for an attack that fails whatever it rolled, for a plug-in that made it fail.
-
-    Used by the abilities whose own text makes a hit miss without any AC being compared: an afterimage struck
-    (combat/ext/monkey.py, combat/ext/unwritten_footprint.py), a guard's body in the way
-    (combat/ext/shadow.py, combat/ext/soulstring_dancer.py), an attacker's action that fails or is slipped out of
-    (combat/ext/near_and_far.py, combat/ext/last_inch_palm.py, combat/ext/white_heron.py, combat/ext/protection.py),
-    a projectile turned or an array gate passed (combat/ext/air_currents.py, combat/ext/formation_riders.py) and a
-    punchline that ends the scene (combat/ext/jester_riders.py). Returning one of these instead of a made-up AC
-    keeps the printed rule honest: the fight keeps the AC the roll was made against, so nothing publishes an outcome
-    receipt for this attack and no ability can read the miss as one the roll lost to a number.
-    Numerical defenses instead return their real comparison threshold: Tusks uses
-    the replacement target's AC; One-Legged Guard's attack penalty is equivalent
-    to adding that penalty to the protected target's AC for this attack only.
-    """
-    return {'armor_class': None, 'hit': False, 'miss_reason': 'forced'}
-
-
 # ------------------------------------------------------------------- the outcome one attempt really got
 # Used by APP/combat/typed_reactions.py, which publishes it once for every way a defence can raise the AC a roll had to
 # beat, and read by any ability that must know what this one attack really faced. Laughing Theft of Timing
-# (APP/combat/ext/monkey.py) is the first: its printed "if the triggering roll fails because of this penalty" asks whether
+# is the first: its printed "if the triggering roll fails because of this penalty" asks whether
 # the fighter's own 1d6 is what made an attack miss, and the answer needs the AC the attack ended up facing -- which may
 # be raised by a typed reaction row, by an armor_class modifier, or by a plug-in's own hit_response (Perfect Breath,
 # Brace the Line, the Nine Star guard). Those three answer in shapes no single event covered, so they are read here, from

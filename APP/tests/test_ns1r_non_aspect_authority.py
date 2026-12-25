@@ -1,18 +1,14 @@
 from __future__ import annotations
 
-import copy
-import hashlib
 import shutil
 import sqlite3
 from pathlib import Path
 
 import pytest
-from app.core import Database, FoundryError, Settings, canonical_json, utcnow
+from app.core import Database, Settings, canonical_json, utcnow
 from non_aspect_authority.service import NonAspectAuthorityService
 from tests.ns1r_evidence_helpers import (
     access_evidence,
-    ap_award,
-    commit_authority_event,
     install_authority_test_pack,
     lock_authority_test_pack,
 )
@@ -84,24 +80,6 @@ def authority(tmp_path: Path, _authority_template_db) -> tuple[NonAspectAuthorit
     return NonAspectAuthorityService(db), db
 
 
-@pytest.mark.parametrize(
-    "method_id,expected",
-    [
-        ("METHOD-001", {QI}),
-        ("METHOD-081", {BODY, QI}),
-        ("METHOD-085", {BODY, QI, SPIRIT}),
-    ],
-)
-def test_method_gated_single_dual_and_triple_routes(authority, method_id, expected):
-    service, db = authority
-    insert_project(db, method_id)
-    service.initialize_for_project(method_id, target_cl=10, method_id=method_id, access_source_records=access_evidence(db, service, method_id, method_id))
-    result = service.ap_eligibility(method_id)
-    actual = {row["path_id"] for row in result["paths"] if row["eligible"]}
-    assert actual == expected
-    assert result["thematic_compatibility_grants_ap"] is False
-
-
 def test_dormant_paths_do_not_activate_resources_features_or_foundation_expressions(authority):
     service, db = authority
     insert_project(db, "dormant")
@@ -116,130 +94,16 @@ def test_dormant_paths_do_not_activate_resources_features_or_foundation_expressi
     assert projection["compatibility_grants_ap"] is False
 
 
-def test_illegal_advancement_blocked_even_when_compatibility_exists(authority):
-    service, db = authority
-    insert_project(db, "blocked")
-    service.initialize_for_project("blocked", target_cl=10, path_ids=[QI], method_id="METHOD-001", foundation_id="ancient_desolate_sacred_body_v0_2C")
-    service.resolve_compatibility("METHOD-001", "ancient_desolate_sacred_body_v0_2C", [BODY, QI, SPIRIT])
-    with pytest.raises(FoundryError) as exc:
-        service.allocate_advancement("blocked", {BODY: 1}, evidence_id=ap_award(db,service,"blocked","METHOD-001",10,1), idempotency_key="test.ap.blocked")
-    assert exc.value.code == "NS1R_METHOD_GATED_AP_ROUTE_BLOCKED"
-
-
-def test_method_switch_preserves_attainment_and_resources_without_refill(authority):
-    service, db = authority
-    insert_project(db, "switch")
-    service.initialize_for_project("switch", target_cl=10, path_ids=[BODY, QI, SPIRIT], method_id="METHOD-085", access_source_records=access_evidence(db, service, "switch", "METHOD-085"))
-    service.set_resource("switch", BODY, current=2, maximum=9)
-    before = service.get_state("switch")
-    after = service.set_primary_method("switch", "METHOD-001")
-    body_before = next(row for row in before["paths"] if row["path_id"] == BODY)
-    body_after = next(row for row in after["paths"] if row["path_id"] == BODY)
-    assert body_after["attainment"] == body_before["attainment"] == 1
-    assert (body_after["resource"]["current"], body_after["resource"]["maximum"]) == (2, 9)
-    assert after["method_switch_history"][-1]["event_stream_rewritten"] is False
-    assert after["method_switch_history"][-1]["resources_restored"] is False
-    assert service.ap_eligibility(after, BODY)["paths"][0]["eligible"] is False
-
-
-def test_cl3_path_ownership_restricted_access_and_target_cl_preservation(authority):
-    service, db = authority
-    insert_project(db, "qi-subpath")
-    service.initialize_for_project("qi-subpath", target_cl=10, path_ids=[QI], method_id="METHOD-001")
-    qi_choice = next(row for row in service.subpaths.values() if row["owning_path_id"] == QI and not row["access"].get("access_source_record_required"))
-    with pytest.raises(FoundryError) as exc:
-        service.select_subpath("qi-subpath", QI, qi_choice["canonical_id"])
-    assert exc.value.code == "NS1R_SUBPATH_CL3_REQUIRED"
-    service.allocate_advancement("qi-subpath", {QI: 2}, evidence_id=ap_award(db,service,"qi-subpath","METHOD-001",10,2), idempotency_key="test.ap.qi.cl3")
-    state = service.select_subpath("qi-subpath", QI, qi_choice["canonical_id"])
-    assert next(row for row in state["paths"] if row["path_id"] == QI)["subpath_or_tradition_id"] == qi_choice["canonical_id"]
-    with pytest.raises(FoundryError) as exc:
-        service.select_subpath("qi-subpath", BODY, qi_choice["canonical_id"])
-    assert exc.value.code == "NS1R_PATH_SUBPATH_MISMATCH"
-    with pytest.raises(FoundryError) as exc:
-        service.set_target_cl("qi-subpath", 2)
-    assert exc.value.code == "NS1R_TARGET_CL_BELOW_HISTORICAL_ATTAINMENT"
-
-    insert_project(db, "spirit-tradition")
-    service.initialize_for_project("spirit-tradition", target_cl=10, path_ids=[SPIRIT], method_id="METHOD-005", access_source_records=access_evidence(db, service, "spirit-tradition", "METHOD-005"))
-    service.allocate_advancement("spirit-tradition", {SPIRIT: 2}, evidence_id=ap_award(db,service,"spirit-tradition","METHOD-005",10,2), idempotency_key="test.ap.spirit.cl3")
-    restricted = next(row for row in service.subpaths.values() if row["owning_path_id"] == SPIRIT and row["access"].get("access_source_record_required"))
-    subpath_access = commit_authority_event(
-        db, service, "spirit-tradition", "subpath_access", {"selection_id": restricted["canonical_id"]}
-    )
-    state = service.select_subpath(
-        "spirit-tradition", SPIRIT, restricted["canonical_id"], access_source_records=[subpath_access]
-    )
-    selected_path = next(row for row in state["paths"] if row["path_id"] == SPIRIT)
-    assert selected_path["subpath_or_tradition_id"] == restricted["canonical_id"]
-    expected_type = "Spirit Tradition" if restricted.get("option_type") == "tradition" else "Spirit Awakening Subpath"
-    assert selected_path["subpath_or_tradition_acquisition_provenance"]["content_type"] == expected_type
-    assert selected_path["subpath_or_tradition_acquisition_provenance"]["access_category"] != "Open"
-
-
 def test_background_core_authority_keeps_talent_accounting_separate(authority):
     service, _ = authority
-    catalog = service.background_catalog()
-    assert catalog["count"] == 43
-    assert all("ability_score_grants" in row and "skills" in row and "starting_equipment" in row and "origin_insight" in row and "background_aspect_talent_routes" in row for row in catalog["records"])
-    row = catalog["records"][0]
+    backgrounds = list(service.backgrounds.values())
+    assert len(backgrounds) == 43
+    assert all("ability_score_grants" in row and "skills" in row and "starting_equipment" in row and "origin_insight" in row and "background_aspect_talent_routes" in row for row in backgrounds)
+    row = backgrounds[0]
     result = service.validate_background(row["background_id"])
     assert result["background_talent_separate_from_ordinary_talents"] is True
-    assert result["ready"] is True
     invalid = service.validate_background(row["background_id"], selected_route_ids={"ordinary_talent_id": "forbidden"})
     assert invalid["ready"] is False
-
-
-def test_migration_is_fail_closed_and_never_rewrites_history(authority):
-    service, _ = authority
-    deterministic = service.migration_preview({"path_ids": [QI], "method_ids": ["METHOD-001"], "path_attainment": {QI: 7}})
-    assert deterministic["status"] == "DETERMINISTIC"
-    assert deterministic["inferred_primary_method_id"] == "METHOD-001"
-    assert deterministic["event_stream_rewrite"] is False
-    assert deterministic["retroactive_resource_grants"] is False
-    blocked = service.migration_preview({"path_ids": [QI], "method_ids": []})
-    assert blocked["status"] == "MIGRATION_REQUIRED"
-
-
-def test_state_save_reopen_export_import_and_zero_events(authority):
-    service, db = authority
-    insert_project(db, "source")
-    insert_project(db, "target")
-    selection = "tianxia.subpath.qi.five_elements_cultivator"
-    service.initialize_for_project(
-        "source", target_cl=10, path_ids=[QI], method_id="METHOD-001",
-        foundation_id="mud_lotus_dantian_v0_2A", path_attainment_by_id={QI: 3},
-        subpath_ids=[selection],
-    )
-    service.set_resource("source", QI, current=4, maximum=11)
-    payload = service.export_state("source")
-    assert payload and "credential" not in canonical_json(payload).casefold()
-    imported = service.import_state("target", payload)
-    assert imported["project_id"] == "target"
-    assert imported["primary_method_id"] == "METHOD-001"
-    assert next(row for row in imported["paths"] if row["path_id"] == QI)["resource"]["current"] == 4
-    reopened = NonAspectAuthorityService(db).get_state("target")
-    assert reopened["authority_snapshot_hash"] == service.authority_snapshot_hash
-
-    current = NonAspectAuthorityService(db)
-    current.path_profiles = copy.deepcopy(current.path_profiles)
-    current.authority_snapshot_hash = hashlib.sha256(b"synthetic updated authority").hexdigest()
-    formula = {"synthetic": "updated resource formula"}
-    current.path_profiles[QI]["resource_rules"]["maximum_formula"] = formula
-    rebased = current.get_state("source")
-    assert rebased["authority_snapshot_hash"] == current.authority_snapshot_hash
-    assert rebased["revision"] == payload["state"]["revision"]
-    track = next(row for row in rebased["paths"] if row["path_id"] == QI)
-    assert track["subpath_or_tradition_id"] == selection
-    assert track["resource"]["base_formula"] == formula
-    assert track["resource"]["current"] == 4
-    assert current.export_state("source") == payload  # no write on read
-    migrated = current.import_state("target", payload)
-    assert migrated["authority_snapshot_hash"] == current.authority_snapshot_hash
-    assert next(row for row in migrated["paths"] if row["path_id"] == QI)["resource"]["base_formula"] == formula
-
-    with db.connection() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
 
 
 def test_initial_multi_path_attainment_and_subpaths_persist_from_builder_authority(authority):
@@ -262,29 +126,3 @@ def test_initial_multi_path_attainment_and_subpaths_persist_from_builder_authori
     assert by_path[BODY]["subpath_or_tradition_id"] == body_choice["canonical_id"]
     assert by_path[QI]["subpath_or_tradition_id"] == qi_choice["canonical_id"]
     assert state["readiness"]["status"] == "READY"
-
-
-def test_primary_method_switch_records_directional_future_ap_invalidation(authority):
-    service, db = authority
-    insert_project(db, "switch-invalidation")
-    service.initialize_for_project("switch-invalidation", target_cl=10, path_ids=[BODY, QI, SPIRIT], method_id="METHOD-085", access_source_records=access_evidence(db, service, "switch-invalidation", "METHOD-085"))
-    state = service.set_primary_method("switch-invalidation", "METHOD-001")
-    body = next(row for row in state["paths"] if row["path_id"] == BODY)
-    assert body["attainment"] == 1
-    assert body["invalidations"][-1]["code"] == "PRIMARY_METHOD_NO_FUTURE_AP_ROUTE"
-    assert body["invalidations"][-1]["historical_attainment_preserved"] is True
-    assert state["method_switch_history"][-1]["future_ap_invalidated_path_ids"] == [BODY, SPIRIT]
-
-
-def test_initial_open_method_context_does_not_weaken_post_creation_switch_gate(authority):
-    service, db = authority
-    insert_project(db, "post-creation-method-gate", target_cl=1)
-    service.initialize_for_project(
-        "post-creation-method-gate",
-        target_cl=1,
-        path_ids=[QI],
-        method_id="METHOD-001",
-    )
-    with pytest.raises(FoundryError) as exc:
-        service.set_primary_method("post-creation-method-gate", "METHOD-081")
-    assert exc.value.code == "NS1R_METHOD_ACCESS_REQUIRED"

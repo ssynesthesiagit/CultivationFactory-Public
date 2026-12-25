@@ -1,6 +1,6 @@
 // powering_picker.js
-// Optimistic, debounced, in-order batched saves for the "Which pool pays" sheet dropdowns
-// (owner 2026-09-25, Q19). Consumed by the character sheet's Set up tab (sheet-setup.js).
+// Optimistic, debounced, in-order batched saves for the "Which pool pays" sheet dropdowns.
+// Consumed by the character sheet's Set up tab (sheet-setup.js).
 //
 // A multi-Path character has more than one cultivation pool (Qi, Stamina, ...) and the player
 // picks which pool powers each choosable ability. The pool is baked into the ability's printed

@@ -95,17 +95,6 @@ def damage_bonus_available(ctx, effect):
     return selected is None or selected == damage_bonus_slot(ctx, effect)
 
 
-def normal_damage_available(ctx, effect):
-    """Current hit's replacement policy, shared by dispatch and registered hit bonuses.
-
-    The resolved attack spec belongs to one hit; no activation-wide cache marker
-    may suppress a later strike. Non-damage effects and explicit exceptions remain.
-    """
-    return not ((getattr(ctx, 'attack_defense_spec', None) or {}).get('normal_damage_replaced')
-                and effect.get('type') in ('damage', 'extra_damage', 'half_damage', 'weapon_damage')
-                and not effect.get('applies_without_normal_damage'))
-
-
 def _dealt_this_strike(ctx, damage_type):
     """Whether this strike dealt `damage_type` (>0, temporary HP included) to its subject(s).
 
@@ -140,8 +129,6 @@ def _dealt_this_strike(ctx, damage_type):
 
 
 def eligible(ctx, effect, *, include_deferred=False):
-    if not normal_damage_available(ctx, effect):
-        return False
     if not damage_bonus_available(ctx, effect):
         return False
     cl = int(ctx.numbers.get('cl') or 1)
@@ -166,12 +153,6 @@ def eligible(ctx, effect, *, include_deferred=False):
         return False
     if effect.get('while_state') and f"condition:typed.state.{effect['while_state']}" not in {held.condition_id for held in ctx.actor.conditions.values()}:
         return False
-    # Printed "if the target is concentrating" clauses (Needle Flick): the row names
-    # target_concentrating and runs only against a subject actually concentrating.
-    if effect.get('target_concentrating'):
-        pool = [ctx.target] if ctx.target is not None else list(ctx.targets or ())
-        if not any(subject is not None and getattr(subject, "concentration", None) is not None for subject in pool):
-            return False
     # Printed "deals <type> damage" preconditions (Cutting Wind): the compiler stamps
     # requires_dealt_damage_type on the modifier's rows; they run only when this strike
     # actually dealt that type to its target.
@@ -229,11 +210,11 @@ def contains_denied(value: Any, denied: set[str]) -> bool:
 
 
 def apply(ctx: Any, eff: dict) -> None:
-    from .typed_executor import _default_subject, effect_expiry, parent_instance_id
+    from .typed_executor import effect_subjects, effect_expiry, parent_instance_id
 
     if not ctx.typed.get("source") or not eff.get("effect_types"):
         return
-    for target in _default_subject(ctx, eff, harmful=True):
+    for target in effect_subjects(ctx, eff, harmful=True):
         parent = parent_instance_id(target, eff["parent_condition"], ctx.source, ctx.actor.entity_id) if eff.get("parent_condition") else None
         ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, eff, target, condition=True),
@@ -300,10 +281,10 @@ def source_ability(engine: Any, source: str) -> str:
 
 
 def resist_ability(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
     mode = str(row.get("mode") or "advantage").lower()
-    for subject in _default_subject(ctx, row, harmful=False):
+    for subject in effect_subjects(ctx, row, harmful=False):
         if subject.active:
             ctx.engine._apply_condition(
                 subject, resist_ability_CONDITION, ctx.source, ctx.actor.entity_id,
@@ -370,7 +351,7 @@ def is_bloodied(creature: Any, hp: int | None = None) -> bool:
 def hp_before_attack(ctx: Any, target: Any) -> int:
     """The target's HP when the attack that is resolving was rolled: its HP now plus what that attack's own damage took.
 
-    Read from the events like Batter's Exertion (combat/ext/gu_berserker.py); with no attack roll of this actor against this
+    Read from the events like Batter's Exertion; with no attack roll of this actor against this
     target in the window (the gate used outside an attack) its HP now is returned.
     """
     lost = 0
@@ -422,7 +403,7 @@ def if_condition(ctx: Any, eff: dict[str, Any]) -> None:
     run_effects(replace(ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None), nested)
 
 
-# Moved from combat/ext/menus.py (engine-in fold): choose-N menu helpers.
+# Choose-N menu helpers
 MENU = "condition:typed.menu"
 
 
@@ -443,7 +424,7 @@ def catalog(engine: Any) -> dict[str, dict[str, Any]]:
             for row in _walk(((action.parameters or {}).get("typed") or {}).get("effects")):
                 if row.get("type") == "menu" and row.get("id"):
                     cached.setdefault(str(row["id"]), row)
-            row = (action.parameters or {}).get("menu_row")  # a menu of a passive feature, carried by its own buttons (combat/ext/mantles.py)
+            row = (action.parameters or {}).get("menu_row")  # a menu of a passive feature, carried by its own buttons
             if row and row.get("id"):
                 cached.setdefault(str(row["id"]), row)
         for name in ("typed_passive_rows", "typed_reaction_rows"):  # a menu inside what a passive or a Reaction does

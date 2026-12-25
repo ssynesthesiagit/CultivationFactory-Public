@@ -91,7 +91,7 @@ test('a square whose kinds the catalog does not know says nothing rather than gu
   assert.equal(groundCard({x: 1, y: 1}, {style: 'marble', catalog: {}}), null);
 });
 
-// A named terrain painted on the map is a rule, not a texture (OC13: a Fire Terrain square read
+// A named terrain painted on the map is a rule, not a texture (a Fire Terrain square read
 // "Graveyard floor -- the material itself changes nothing", and every terrain:* reading the server
 // publishes was unreachable). The card names it and says what it does, in the server's own words.
 const TERRAIN_CATALOG = {

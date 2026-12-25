@@ -9,7 +9,6 @@ from __future__ import annotations
 from typing import Any
 import logging
 import json
-import threading
 
 _log = logging.getLogger(__name__)
 _logged_display_formula_errors: set[str] = set()
@@ -48,9 +47,6 @@ def effective_movement(engine: Any, actor: Any) -> int:
     """Return the engine's current walking Speed, including load and active effects."""
     return int(engine._effective_speed(actor))
 
-_AC_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
-_AC_CACHE_LOCK = threading.Lock()
-
 
 def armor_class_display(owner_sheet: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     """Return the compiled AC and an owner-readable explanation without changing combat state."""
@@ -71,34 +67,6 @@ def armor_class_display(owner_sheet: dict[str, Any], bundle: dict[str, Any]) -> 
             "breakdown": {**(baseline_row if isinstance(baseline_row, dict) else {}),
                           "worn_note": (bundle.get("carrying") or {}).get("armor_note") or (baseline_row.get("worn_note") if isinstance(baseline_row, dict) else None),
                           "effective_value": value, "combat_terms": bundle.get("armor_terms") or []}}
-
-
-def compiled_armor_class(project_id: str, tabletop: Any) -> dict[str, Any]:
-    """Return compiled AC for a Factory character, cached by its sheet and table inputs.
-
-    The sheet's digest plus owner item/button inputs form the character revision key. The
-    full combat bundle is compiled only on a cache miss; this display seam is safe for sheet GETs.
-    """
-    from app.core import sha256_file, sha256_json
-
-    sheet_hash = sha256_file(tabletop.combat.characters_root / f"{project_id}.json")
-    buttons = tabletop.buttons.get(project_id)
-    from factory_authoring.owner_items import OwnerItemStore
-
-    items = OwnerItemStore(tabletop.combat.userdata_root / "owner_items").items(project_id)
-    revision = sha256_json({"sheet": sheet_hash, "buttons": buttons, "owner_items": items})
-    cache_key = (project_id, revision)
-    with _AC_CACHE_LOCK:
-        cached = _AC_CACHE.get(cache_key)
-    if cached is not None:
-        return dict(cached)
-    owner_sheet, bundle, _summary = tabletop._bundle_and_summary(project_id)
-    value = armor_class_display(owner_sheet, bundle)
-    with _AC_CACHE_LOCK:
-        if len(_AC_CACHE) >= 128:
-            _AC_CACHE.pop(next(iter(_AC_CACHE)))
-        _AC_CACHE[cache_key] = dict(value)
-    return value
 
 
 def type_choice(kinds) -> str:

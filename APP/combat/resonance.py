@@ -6,7 +6,6 @@ or an inferred universal floor. Liquid cells name occupied volumes. A missing
 declaration is unknown. Blocked cells explicitly suppress vibration; removing
 one also disconnects transmission through it. Geometry is sealed with the map.
 """
-from collections import deque
 
 
 def normalize_media(rows, width, height):
@@ -52,46 +51,3 @@ def normalize_media(rows, width, height):
         result.append({'id': key, 'material': row['material'], 'cells': encode(cells),
                        **({'blocked_cells': encode(blocked_keys)} if blocked_keys else {})})
     return result
-
-
-def connected_performance(engine, performer, recipient):
-    """Whether this performance enters a shared, unblocked physical medium.
-
-    Both endpoints must touch the same connected component now. Querying has no
-    effects and consumes no uses. Movement naturally changes contact; sealed map
-    geometry and native conditions survive commit/reload without cached receipts.
-    """
-    from .typed_executor import condition_rules
-    from .falling import supported
-    if any(rule.get('vibration_blocked') for actor in (performer, recipient)
-           for rule in condition_rules(actor)):
-        return False
-    for row in engine.grid.resonant_media:
-        cells = {(c['x'], c['y'], c['z']) for c in row['cells']}
-        cells -= {(c['x'], c['y'], c['z']) for c in row.get('blocked_cells', [])}
-        def contacts(actor):
-            if row['material'] == 'solid':
-                if not supported(engine, actor):
-                    return set()
-                return {(x, y, actor.position.z) for x, y in engine._actor_cells(actor)} & cells
-            return set(engine._actor_volume(actor)) & cells
-        starts, ends = contacts(performer), contacts(recipient)
-        if not starts or not ends:
-            continue
-        pending, seen = deque(starts), set(starts)
-        while pending:
-            point = pending.popleft()
-            if point in ends:
-                return True
-            x, y, z = point
-            for neighbor in ((x+1,y,z),(x-1,y,z),(x,y+1,z),(x,y-1,z),(x,y,z+1),(x,y,z-1)):
-                if neighbor in cells and neighbor not in seen:
-                    seen.add(neighbor)
-                    pending.append(neighbor)
-    return False
-
-
-def receives_performance(engine, performer, recipient, source=''):
-    """Audible performance, otherwise explicitly conducted physical vibration."""
-    from .speech import can_hear_from
-    return can_hear_from(engine, performer, recipient, source) or connected_performance(engine, performer, recipient)

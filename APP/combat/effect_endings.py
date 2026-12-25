@@ -19,23 +19,13 @@ from typing import Any
 
 from .history_feed import note
 from .needle import ask, checkpoint_id, CHOICE
-from .gate2_engine import suppress
-from .observer_information import stored_power, protected_power, catalog_action, is_secret_inheritance
+from .observer_information import catalog_action, is_secret_inheritance
 
 ENDING_EVENTS = frozenset({
     "CONDITION_REMOVED", "MODIFIER_REMOVED", "ZONE_REMOVED",
     "CONCENTRATION_ENDED", "SUMMON_DISMISSED",
 })
 MAX_ENDING_DEPTH = 64
-# Gate2Engine.short_rest is the sole rest ending path. Journey short rests load
-# the saved encounter's engine and call it too, preserving subscribers and events.
-SHORT_REST_EXPIRY = "UNTIL_SHORT_REST"
-
-
-def ends_at_short_rest(expires_on: Any) -> bool:
-    """Whether a recorded condition/modifier lifetime ends at a Short Rest (see SHORT_REST_EXPIRY)."""
-    return expires_on == SHORT_REST_EXPIRY
-
 
 _ORIGINAL_ACTOR = object()
 
@@ -113,14 +103,6 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
             pending.discard(identity)
     # Capture provenance before callbacks can alter or replace retained rows.
     ended_effect = row.model_dump(mode="json")
-    if kind == "condition":
-        from .fact_consent_admission import private_declarations
-        from .observer_information import private_information
-
-        hidden = (private_declarations(None, holder), private_information(None, holder))
-        concealed = any(str(key) in {str(instance_id) for instance_id in (answer or ())} for answer in hidden)
-    else:
-        concealed = False
     del rows[key]
     if kind == "condition" and (row.data or {}).get("returns_to"):
         from .flight import return_to_body  # before the removal event, so nothing falls from where the projection was
@@ -137,8 +119,6 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
         payload = {**payload, identity_key: key}
     if kind == "condition":
         payload["gate3_condition_before"] = ended_effect
-        if concealed:
-            payload["concealed"] = True
     engine._append_event(
         "CONDITION_REMOVED" if kind == "condition" else "MODIFIER_REMOVED", source,
         actor_id=row.source_actor_id if actor_id is _ORIGINAL_ACTOR else actor_id,
@@ -203,7 +183,7 @@ def dispatch(engine: Any, event: Any, ended_effect: dict[str, Any] | None = None
         engine._ext_event_depth = ordinary_depth
         engine._ext_in_event = in_event
         engine._ext_recorded_event = previous_event
-    # EVENTSEAM2: on_event rows hear the ending after its subscribers finished.
+    # On_event rows hear the ending after its subscribers finished.
     from .typed_executor import CONDITION_PREFIX
     from .typed_reactions import on_event
     actors = engine.state.actors
@@ -249,64 +229,22 @@ def _finish_dependents(engine: Any, event: Any) -> None:
         zones.sync_inside(engine, event.source_definition_id, removals_only=True)
 
 
-# ---- W3-L3 named_condition_suppression: folded from reference/addons/combat/ext/named_condition_suppression.py ----
 # Choose and temporarily suppress one represented ordinary named affliction.
 #
 # No condition is created or guessed. Protected source categories and explicit
 # nonordinary instances are excluded. Old rows without this effect are inert.
 
-def eligible(engine, holder, names):
-    rows = []
-    for item in holder.conditions.values():
-        if item.condition_id not in {'condition:typed.' + name for name in names}:
-            continue
-        data = item.data or {}
-        if data.get('ordinary') is False or any(data.get(k) for k in ('legendary', 'secret', 'artifact', 'realm_defining')):
-            continue
-        power = stored_power(engine, item.source_definition_id)
-        action = catalog_action(engine, item.source_definition_id)
-        typed = ((getattr(action, 'parameters', None) or {}).get('typed') or {})
-        categories = {str(typed.get(key) or '').lower().replace('_', ' ').replace('-', ' ')
-                      for key in ('source_category', 'pattern_category', 'authority_tier')}
-        if typed.get('ordinary') is False or categories.intersection({'legendary', 'secret', 'secret inheritance', 'artifact', 'realm defining', 'restricted'}):
-            continue
-        if protected_power(*(power or (typed, ''))):
-            continue
-        rows.append(item)
-    return rows
-
 
 def apply_suppression(ctx, eff):
+    """What this very ability laid on the creature stops working until its next turn starts."""
     from .typed_executor import effect_subjects
-    from .source_expressions import source_label
     for holder in effect_subjects(ctx, eff, harmful=False):
-        if eff.get('own'):  # what this very ability laid on it stops working until its next turn starts
-            for iid, item in list(holder.conditions.items()):
-                if item.source_definition_id == ctx.source and item.condition_id.rsplit('.', 1)[-1] in eff['conditions']:
-                    suppress(holder, 'condition', iid, item, engine=ctx.engine, boundary='start')
-            continue
-        rows = eligible(ctx.engine, holder, eff.get('conditions') or [])
-        labels = {c.instance_id: f"{c.condition_id.removeprefix('condition:typed.').replace('_', ' ').title()} "
-                  f"from {source_label(ctx.engine, c.source_definition_id)} "
-                  f"— suppress until {ctx.actor.display_name}'s next turn starts" for c in rows}
-        totals = {label: list(labels.values()).count(label) for label in labels.values()}
-        seen = {}
-        for key, label in list(labels.items()):
-            seen[label] = seen.get(label, 0) + 1
-            if totals[label] > 1:
-                labels[key] += f' (copy {seen[label]} of {totals[label]})'
-        if not labels:
-            note(ctx.engine, ctx.source, ctx.actor, f'{ctx.action.display_name}: {holder.display_name} has no eligible ordinary affliction.', (holder,))
-            continue
-        chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'named_suppression', holder.entity_id),
-                     ctx.actor, CHOICE + 'named_suppression', list(labels), labels=labels,
-                     name=ctx.action.display_name, target_id=holder.entity_id,
-                     prompt=f'{ctx.action.display_name}: choose one ordinary affliction on {holder.display_name}. '
-                            'Its effects pause until your next turn starts; its original duration keeps running.')
-        if chosen:
-            suppress(ctx.engine, ctx.actor, holder, 'condition:' + chosen[0], 'owner_turn', ctx.source,
-                     label=f'{ctx.action.display_name}: {labels[chosen[0]]}')
-# --- Effect durations, moved from combat/ext/effect_durations.py (ENGINLIVE12) ---
+        for iid, item in list(holder.conditions.items()):
+            if item.source_definition_id == ctx.source and item.condition_id.rsplit('.', 1)[-1] in eff['conditions']:
+                suppress(holder, 'condition', iid, item, engine=ctx.engine, boundary='start')
+
+
+# --- Effect durations ---
 """Shared duration API for typed_executor, barrage_hits, needle, needle_footwork, shield_faces,
 senses and docket_terrain.
 
@@ -314,7 +252,7 @@ senses and docket_terrain.
 condition at the holder's turn start. It does not replace the slot-aware expiry tokens below or manage Concentration;
 senses handles Concentration before consulting this helper.
 
-Expiry names for "until the start / end of <that creature's> next turn" (hunt 2026-09-29, bug 1: effect-level durations were
+Expiry names for "until the start / end of <that creature's> next turn" (effect-level durations were
 ignored -- Thunder That Answers First's "cannot take Reactions until the end of its next turn" ended with the turn it was
 cast in, World as Canvas's "Speed reduced by 10 feet until the start of its next turn" never ended).
 
@@ -334,7 +272,7 @@ to end on the triggering turn, including off-turn Opportunity Attacks.
 N is the creature's turn counter (ActorState.turns_started) plus one when the effect was applied, so "its next turn" is
 the same turn whether or not it is the one acting.
 
-Durations counted in rounds (expiry-clock fix 2026-09-28: "for 1 minute" on anything but a Concentration technique had no
+Durations counted in rounds ("for 1 minute" on anything but a Concentration technique had no
 clock -- conditions fell back to the end of the holder's next turn, modifiers stayed for the fight) take one more name:
 
   START_OF_SLOT_AT:<round>:<slot>   -- ends when the turn slot <slot> of round <round> starts (or is already past)
@@ -353,7 +291,7 @@ start of your next turn" only when the owner has already taken its turn this rou
                                   (combat/zones.py place_zone); swept below on turn_end.
   start_of_owner_turn: <N>    -- ends at the START of the owner's Nth turn. next_owner_turn() below writes it, for a
                                   printed "until the start of your next turn" a plug-in lays the area down itself: the
-                                  Living Wax Form's bright candlelight (combat/ext/wax_reactions.py).
+                                  Living Wax Form's bright candlelight.
 
 Both hold one integer turn counter, so they survive a table commit and a reload, and neither a float nor an object. A zone
 with neither keeps its ordinary round-count clock.
@@ -419,7 +357,7 @@ def custom_turn_due(actor: Any, deadline: int, storage: dict, key: str, *, nomin
 
 
 def stored_token_due(engine: Any, name: Any, storage: dict, key: str, *,
-                     actor: Any = None, checkpoint: str | None = None, ending_id: str | None = None) -> bool:
+                     actor: Any = None, checkpoint: str | None = None) -> bool:
     """Read a custom stored token (placed zones/summon records), including omissions.
 
     Nominal subscribers pass actor/checkpoint; ordinary readers omit both.
@@ -430,7 +368,7 @@ def stored_token_due(engine: Any, name: Any, storage: dict, key: str, *,
     if parsed and actor is not None and parsed[1] == actor.entity_id and checkpoint == (
             "START_OF_TURN" if parsed[0] == "start" else "END_OF_TURN"):
         storage[clock] = int(storage.get(clock, 0)) + 1
-    ended = actor.entity_id if checkpoint == "END_OF_TURN" else ending_id
+    ended = actor.entity_id if checkpoint == "END_OF_TURN" else None
     result = due(engine, name, ended, skipped=int(storage.get(clock, 0)))
     if result:
         storage.pop(clock, None)
@@ -496,7 +434,7 @@ def continuing_expiry(holder: Any, previous: Any, name: str | None, source_actor
 def apply_condition_preserving_clock(engine: Any, holder: Any, previous: Any,
                                      condition_id: str, source_id: str, source_actor_id: str,
                                      *, expires_on: str | None, data: dict | None = None,
-                                     previous_holder: Any = None, skipped_slots: int | None = None) -> None:
+                                     skipped_slots: int | None = None) -> None:
     """Apply an explicitly lifetime-preserving replacement through normal events.
 
     Arguments after previous mirror _apply_condition. previous=None means a
@@ -509,7 +447,7 @@ def apply_condition_preserving_clock(engine: Any, holder: Any, previous: Any,
     """
     applied_sequence = engine.state.event_sequence + 1
     before = set(holder.conditions)
-    origin = previous_holder if previous_holder is not None else holder
+    origin = holder
     if previous is None:
         skipped = 0
     else:
@@ -565,25 +503,23 @@ def nominal_slot(engine: Any, actor: Any) -> None:
             from . import zones
             zones.expire_owned_zones(engine, actor)
             zones.close_openings(engine, actor)
-        from .gate2_engine import nominal_benefits
         from .senses import nominal_senses_end
         from .terrain_materials import nominal_aura_expires
         from .zones import patch_nominal_end
         from .life_state import nominal_soul_expiry
-        from .object_rules import nominal_expiry
         from .zones import nominal_placements
         from .prefight import nominal_suppression
         from .gate2_engine import nominal_summons
 
-        for _rule in (nominal_benefits, nominal_senses_end, nominal_aura_expires,
-                      nominal_return, patch_nominal_end, nominal_soul_expiry, nominal_expiry,
+        for _rule in (nominal_senses_end, nominal_aura_expires,
+                      nominal_return, patch_nominal_end, nominal_soul_expiry,
                       nominal_placements, nominal_suppression, nominal_summons, nominal_hidden_lifetimes):
             _rule(engine, actor, checkpoint)
         if engine.state.terminal_result is not None:
             return
 
 
-def until_round(engine: Any, duration: dict[str, Any], numbers: dict[str, Any] | None = None) -> int | None:
+def until_round(engine: Any, duration: dict[str, Any]) -> int | None:
     """Docket deadline: next round for turns, shared counted units, None for explicit fight-long durations.
 
     Preserve the existing default/minimum of one for missing or nonpositive amounts. This is a round counter query,
@@ -595,7 +531,7 @@ def until_round(engine: Any, duration: dict[str, Any], numbers: dict[str, Any] |
         return now + 1
     from .typed_executor import duration_round_count
 
-    counted = duration_round_count(kind, amount, numbers)
+    counted = duration_round_count(kind, amount)
     return now + counted if counted is not None else None
 
 
@@ -604,7 +540,7 @@ def token(edge: str, actor_id: str, turn: int) -> str:
     return f"{START_AT if edge == 'start' else END_AT}:{actor_id}:{int(turn)}"
 
 
-def holder_next_turn(actor: Any, edge: str = "start") -> str:
+def holder_next_turn(actor: Any) -> str:
     """The expiry name for "until the start (or end) of the affected creature's next turn".
 
     The general answer to a printed duration that waits on the *holder's* next turn, for any plug-in putting
@@ -614,21 +550,10 @@ def holder_next_turn(actor: Any, edge: str = "start") -> str:
     ``_expire_for_checkpoint`` sweeps those at the start of the *applier's* next turn or the holder's, whichever
     comes first, so a restriction put on during the holder's own turn -- a zone that fires as its turn starts, a
     Reaction, an entry trigger -- ended with the applier's turn instead of waiting for the holder's next one
-    (bug 3, tests/test_expiry_names.py). This names the holder's own turn counter explicitly, so an intervening
+    (tests/test_expiry_names.py). This names the holder's own turn counter explicitly, so an intervening
     turn of the caster's cannot take it off early, and a table commit and reload keep the same integer clock.
     """
-    return token(edge, actor.entity_id, int(getattr(actor, "turns_started", 0) or 0) + 1)
-
-
-def next_owner_turn(actor: Any) -> int:
-    """The turn counter for "until the start of your next turn" on an area this creature just laid down.
-
-    Written into ``ZoneState.trigger_profile['start_of_owner_turn']`` by the caller that places the area; the sweep in
-    turn_started below takes it off at the start of that turn. The round-count clock a zone carries instead
-    (``duration_rounds``, combat/zones.py on_turn_start) answers the same printed sentence only when the owner has already
-    taken its turn this round, so an area made before the owner's own slot outlives its own turn start by one round.
-    """
-    return int(getattr(actor, "turns_started", 0) or 0) + 1
+    return token('start', actor.entity_id, int(getattr(actor, "turns_started", 0) or 0) + 1)
 
 
 def parse(name: Any) -> tuple[str, str, int] | None:
@@ -788,7 +713,7 @@ def _end_owned_zones(engine: Any, actor: Any, edge: str) -> None:
             zones.remove(engine, zone, "DURATION_ENDED")
 
 
-# --- Ending effects, moved from combat/ext/end_effect.py (ENGINLIVE12) ---
+# --- Ending effects ---
 """Shared effect-instance API for effect_transfer, halo_eater, end_effect and path_numbers (combat/path_numbers.py).
 
 found lists source-qualified stored effects; source_action and condition_rule
@@ -796,13 +721,13 @@ inspect their represented provenance; combat/effect_removal.remove_instance
 eventfully removes only the selected instance. cultivation_dc and suppress
 also serve effect_transfer.
 
-End (or suppress) an ongoing effect on a creature with a check against the effect's own save DC (lane 1 automation,
-2026-09-29): Silence-Breaking Note ("Make a Music Check against the opposing effect's Cultivation Save DC. Success: End the
+End (or suppress) an ongoing effect on a creature with a check against the effect's own save DC:
+Silence-Breaking Note ("Make a Music Check against the opposing effect's Cultivation Save DC. Success: End the
 effect ... If no opposing DC exists, use DC 15.") and Wound Memory Suturing ("Make a Cultivation Check against the effect's
 save DC. Success: The effect ends on the target. Failure: The effect is suppressed until the end of the target's next
 turn.") -- both were GM lines because nothing let one creature take a hostile effect off another with a roll.
 
-System G (sys/resources-states 2026-09-29) widened it to the other owner-text suppressions that name conditions or modifiers:
+System G widened it to the other owner-text suppressions that name conditions or modifiers:
 Reopen the Living Meridian ("Choose one ongoing effect that blocks, suppresses, scrambles, seals, or damages the target's
 ability to spend CP, use an Aspect talent, maintain Concentration, speak, breathe, or move normally. Make a Cultivation Check
 against the effect's save DC. Success: The effect is suppressed for 1 minute. Failure: ... until the end of the target's next
@@ -835,15 +760,11 @@ Effect type "end_effect" (an ability's typed effect):
    "failed": [typed rows],                       # run when the check fails; an end_effect among them with "tried" is about that same effect
    "restored_by": {"ability": "WIS", "successes": 2},   # held down, it comes back early after that many saves, one at the end of each turn
    "until": "holder" | "holder_start" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
-                                          # user's -- "actor_start": until the START of the user's next turn (rider lane C11,
-                                          # Formation-Piercing Point), restored by turn_start instead of turn_end
+                                          # user's -- "actor_start": until the START of the user's next turn
+                                          (# Formation-Piercing Point), restored by turn_start instead of turn_end
    "failure_advantage": {"against": ["turbulent"]}}   # a failed check gives the holder Advantage on saves against these conditions
                                                        # until the start of the user's next turn (Calm the Wild Meridian)
-Categories ``speed`` and ``movement`` additionally select live positive
-``condition.data.speed_penalty_group`` / ``speed_penalty_ft`` contributions via
-``motion.grouped_speed_penalty``. Each source-qualified instance is a separate
-choice, including weaker contributions in the same group. Suppressed or
-Speed-floor-ignored contributions are not current reductions. The narrow speed
+Categories ``speed`` and ``movement``: the narrow speed
 category retains held_fast/no_dash and speed_ft/speed_halved; movement retains
 its broader movement locks. Source/team and declared eligibility filters still
 apply, and removing one instance never removes the rest of its penalty group.
@@ -912,7 +833,7 @@ CATEGORIES: dict[str, dict[str, tuple[str, ...]]] = {
     "armor_class": {"conditions": (), "modifiers": ("armor_class",)},
     # A cultivation restraint is an ordinary typed condition, so any printed effect that "severs cultivation bindings"
     # names this category (or the two condition names) and the shared row ends it. Consumers: Heaven-Binding Chain
-    # Body's Meridian Tether and Prison Tether (combat/ext/chain_tethers.py).
+    # Body's Meridian Tether and Prison Tether.
     "cultivation_binding": {"conditions": ("meridian_tether", "prison_tether"), "modifiers": ()},
 }
 # What counts as a helpful effect on its own bearer (Internal Hammer's stance, guard, body enhancement, mobility technique or
@@ -1117,7 +1038,6 @@ def _named(engine: Any, item: Any, words: Any) -> bool:
 
 def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str, Any]]:
     """(kind, key, item) for each effect of the kinds ``eff`` names that ``select`` allows on ``holder``."""
-    from .motion import grouped_speed_penalty
     from .typed_executor import is_active_typed_condition
 
     conditions, fields = _kinds(eff)
@@ -1126,7 +1046,6 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     marks = tuple(f"{CONDITION_PREFIX}mark.{name.removeprefix(CONDITION_PREFIX + 'mark:').replace(' ', '_')}." for name in conditions if name.startswith(CONDITION_PREFIX + "mark:"))
     categories = eff.get("categories") or []
     # Semantic categories match live condition data as well as condition names.
-    grouped_speed = bool({"speed", "movement"}.intersection(categories))
     ongoing_harm = "ongoing_damage_or_forced_movement" in categories
     select = str(eff.get("select") or "hostile")
     of_kinds = eff.get("kinds") or ()
@@ -1134,12 +1053,11 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     every = not categories and not conditions and not fields and not of_kinds and not words  # "all effects" of whoever ``select`` allows
     out = []
     for key, condition in holder.conditions.items():
-        grouped_match = grouped_speed and grouped_speed_penalty(engine, holder, condition) > 0
         ongoing_match = (ongoing_harm and is_active_typed_condition(condition)
                          and _has_ongoing_harm((condition.data or {}).get("ongoing_effects")))
         if (every and not (condition.data or {}).get("zone_id") or condition.condition_id in conditions or marks and condition.condition_id.startswith(marks)
                 or any(fnmatchcase(condition.condition_id, name) for name in patterns)
-                or grouped_match or ongoing_match
+                or ongoing_match
                 or _hampers(holder, condition, categories) or words and _named(engine, condition, words)
                 or any(of_kind(engine, holder, condition, kind) for kind in of_kinds)) \
                 and _sources_ok(engine, holder, condition, select) \
@@ -1452,8 +1370,6 @@ def _effect_description(item: Any, kind: str, source: Any = None) -> str:
             return f"Speed {value:+} feet"
         return f"{field.title()}: {value}"
 
-    if (item.data or {}).get("speed_penalty_group"):
-        return f"Speed reduced by {item.data['speed_penalty_ft']} feet"
     raw_name = str(item.condition_id).removeprefix(CONDITION_PREFIX)
     name = raw_name.replace("_", " ").replace(".", " ")
     rule = condition_rule(item, raw_name)
@@ -1658,7 +1574,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1) + int(eff.get("source_cl_over") or 0) - bool(eff.get("source_cl_below_mine"))}
     check = eff.get("check")
     all_instances = eff.get("count") == "all"
-    holders = list(ctx.engine.state.actors.values()) if eff.get("of_technique") else typed_executor._default_subject(ctx, eff, harmful=False)
+    holders = list(ctx.engine.state.actors.values()) if eff.get("of_technique") else typed_executor.effect_subjects(ctx, eff, harmful=False)
     for holder in holders:
         if holder is None or not holder.active:
             continue
@@ -1878,7 +1794,6 @@ def nominal_return(engine: Any, actor: Any, checkpoint: str) -> None:
     _return_at(engine, actor, "start" if checkpoint == "START_OF_TURN" else "end", nominal=True)
 
 
-# ---- folded from combat/ext/suppressed_effects.py (ENGINLIVE9) ----
 _HIDDEN = "hidden_expiry_round_skipped:"
 
 
@@ -1964,9 +1879,9 @@ def ability_of(engine: Any, source: str) -> str:
 def fades(ctx: Any, row: dict[str, Any]) -> None:
     """What this ability does to its target now ends after ``duration`` instead."""
     from .state_events import record_instance_update
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for holder in _default_subject(ctx, row, harmful=False):
+    for holder in effect_subjects(ctx, row, harmful=False):
         for kind, instances in (("condition", holder.conditions), ("modifier", holder.modifiers)):
             for key, model in list(instances.items()):
                 if ability_of(ctx.engine, model.source_definition_id) == ability_of(ctx.engine, ctx.source) and model.source_actor_id == ctx.actor.entity_id:

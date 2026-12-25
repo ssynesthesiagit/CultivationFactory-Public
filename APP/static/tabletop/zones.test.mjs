@@ -1,5 +1,5 @@
 // node --test APP/static/tabletop/zones.test.mjs
-// Zones on the table (owner 2026-09-27): the pure parts of zones.js, and that every material,
+// Zones on the table: the pure parts of zones.js, and that every material,
 // layer, tile and floor paints deterministically without Math.random (zonepaint.js, textures.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -109,7 +109,7 @@ function paintAll(material, seed) {
   return {logs, images: base.images};
 }
 
-// ---------------------------------------------------------------- walls (owner 2026-09-27)
+// ---------------------------------------------------------------- walls
 const line = (x0, y0, w, h) => { const out = []; for (let y = y0; y < y0 + h; y += 1) for (let x = x0; x < x0 + w; x += 1) out.push({x, y}); return out; };
 const wallZone = (id, material, cells, rule, extra = {}) => ({
   zone_id: id, source_definition_id: `action:typed.x.${id}`, owner_id: 'actor:a', center: cells[0], radius_cells: 0, affected_cells: cells,
@@ -161,7 +161,7 @@ test('wallAxis follows the long side', () => {
   assert.equal(wallAxis([[4, 4]]), 'x');
 });
 
-test('see-through walls, walls that hide only from foes, and openings (owner 2026-09-27)', () => {
+test('see-through walls, walls that hide only from foes, and openings', () => {
   const force = wallZone('force', 'glass', line(20, 2, 1, 6), {blocks_movement: true, see_through: true});
   const monsoon = wallZone('monsoon', 'water', line(24, 2, 1, 6), {obscures: 'hostile', difficult: 'hostile'});
   const puzzle = {...wallZone('puzzle', 'stone', line(28, 2, 1, 3), {blocks_movement: true}), trigger_profile: {
@@ -173,7 +173,7 @@ test('see-through walls, walls that hide only from foes, and openings (owner 202
   assert.deepEqual(wallSightCells([puzzle]), [[28, 2], [28, 4]]);  // the opened section is clear
 });
 
-test('the tooltip says what the ground does to you (owner 2026-09-27)', () => {
+test('the tooltip says what the ground does to you', () => {
   const ash = {zone_id: 'ash', active: true, owner_id: 'a', affected_cells: [{x: 1, y: 1}], trigger_profile: {
     kind: 'TYPED', name: 'Ashfall', terrain: ['ash terrain'], difficult: 'hostile', obscured: 'light', visual: {material: 'ash'},
     numbers: {save_dc: 16, pb: 4, cl: 10},
@@ -194,7 +194,7 @@ test('the tooltip says what the ground does to you (owner 2026-09-27)', () => {
   assert.equal(effectText([{type: 'damage', formula: 'pb', damage_types: ['slashing']}], {pb: 4}), '4 slashing damage');
 });
 
-// ---------------------------------------------------------------- rendering (owner 2026-09-29, natural terrain)
+// ---------------------------------------------------------------- rendering (natural terrain)
 // The tests above read sources.  These drive the real renderer: a board is built, the
 // fixtures are handed to it as presentation.zones, and the DOM it produces is inspected.
 // board.js owns the painting, so "map scenery has no outline" is a claim about board.js.

@@ -1,4 +1,4 @@
-// Model seats at the table (owner 2026-10-06/07): a fighter can be played by you, the built-in game AI, or a model
+// Model seats at the table: a fighter can be played by you, the built-in game AI, or a model
 // the owner configured (API, local server or signed-in CLI; APP/agent_seats/README.md). The server runs model turns
 // and answers model-owned reactions; this file only shows who plays whom and what the model decided.
 
@@ -92,7 +92,7 @@ export function styleHtml(provider, currentStyle) {
   return `<fieldset><legend>How the model plays</legend><div class="tt-tiles">${rows}</div></fieldset>`;
 }
 
-// Fight setup "Who plays" dropdown (owner 2026-10-08): You, AI, then each installed model as "MODEL:<provider id>".
+// Fight setup "Who plays" dropdown: You, AI, then each installed model as "MODEL:<provider id>".
 // Create keeps model fighters manual and pauses playback while their seats are installed.
 export const MODEL_PREFIX = "MODEL:";
 
@@ -101,7 +101,7 @@ export function setupControlHtml(providers) {
   return `<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI, following their Dao</option>${models}`;
 }
 
-// Re-renders one "Who plays" menu after the model list changes (SEATLIST1), keeping the chosen mode when it still exists.
+// Re-renders one "Who plays" menu after the model list changes, keeping the chosen mode when it still exists.
 export function refreshSetupControl(select, providers) {
   const chosen = select.value;
   select.innerHTML = setupControlHtml(providers);

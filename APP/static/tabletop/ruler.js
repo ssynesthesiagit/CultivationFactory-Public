@@ -1,4 +1,4 @@
-// Map ruler (feedback desk FD-17).
+// Map ruler.
 //
 // It is client-side only: it writes nothing to the fight, spends no action and works while anyone
 // is taking their turn, the AI included.

@@ -7,7 +7,6 @@ The printed text is the display source.
 from __future__ import annotations
 
 import re
-import hashlib
 from html import escape
 
 AUTHORING = re.compile(r"(?:\*\*)?\b(Talent Type|Prerequisite|Action Type|Trigger|Effect)\s*:(?:\*\*)?", re.I)
@@ -205,25 +204,23 @@ def _display_labels(text: str, *, legacy_fields: bool) -> str:
 def card_layout_input(printed: str) -> str:
     """The exact display prose before card layout.
 
-    The printed (Bible) text is the display source (OLDDATAOD10B).
+    The printed (Bible) text is the display source.
     """
     return display_prose(printed, legacy_fields=True)
 
 
-def build_player_text(texts: dict[str, str], edits: dict | None = None) -> dict:
+def build_player_text(texts: dict[str, str]) -> dict:
     """Build display text alongside, rather than over, the source authority.
 
     The printed text is projected losslessly. No rule is inferred from a
-    header or an internal identifier. ``edits`` is accepted for existing
-    callers and ignored: no stored wording is applied.
+    header or an internal identifier.
     """
-    del edits
     records = {key: format_card(card_layout_input(raw))
                for key, raw in texts.items()}
     return {"schema": "player_text.v1", "records": records, "evidence": {}}
 
 
-# CLARITY5 is an explicit card surface. Keep full-text/log callers on their
+# An explicit card surface. Keep full-text/log callers on their
 # existing API; they must not receive HTML or lose a sentence to a summary.
 CARD_FACTS = ('Action', 'Ritual', 'Range', 'Duration', 'Cost', 'Use limit')
 CARD_GROUPS = ('Effect', 'Choices', 'Limits')
@@ -280,12 +277,7 @@ def player_safe_rules(printed: str) -> str:
     return CARD_AUTHORING_NOTE.sub('', printed)
 
 
-def card_sha(text: str) -> str:
-    """Bind a reviewed overview to the exact clarified text it summarizes."""
-    return hashlib.sha256(text.encode('utf-8')).hexdigest()
-
-
-def project_player_card(clarified: str, printed: str, edit: dict | None = None) -> dict:
+def project_player_card(clarified: str, printed: str) -> dict:
     """Project a presentation-only card; never infer mechanics or truncate choices.
 
     A caller-supplied ``player_card`` edit contains a reviewed summary and optional
@@ -321,45 +313,15 @@ def project_player_card(clarified: str, printed: str, edit: dict | None = None) 
                 metadata_ended = True
             body.append(line.removeprefix('- '))
     facts.sort(key=lambda pair: CARD_FACTS.index(pair[0]))
-    overview = (edit or {}).get('player_card')
-    if overview is not None:
-        if overview.get('source_sha256') != card_sha(clarified):
-            raise ValueError(f'Stale player_card overview: {title}')
-        if overview.get('rules_sha256') != card_sha(printed):
-            raise ValueError(f'Stale player_card printed Rules: {title}')
-        summary = overview['summary']
-        groups = overview.get('groups', {})
-        choices = overview.get('choice_names', [])
-        if not isinstance(choices, list) or not all(isinstance(v, str) and v for v in choices):
-            raise ValueError('player_card choice_names requires nonempty text names')
-        if (not isinstance(summary, str) or not isinstance(groups, dict)
-                or set(groups) - set(CARD_GROUPS)
-                or any(not isinstance(items, list) or not all(isinstance(v, str) for v in items)
-                       for items in groups.values())):
-            raise ValueError('player_card requires a text summary and Effect/Choices/Limits lists')
-        # Reviewed cards can lay out nested metadata explicitly. Hash binding
-        # above prevents these display fields from outliving their source.
-        if 'facts' in overview:
-            facts = overview['facts']
-            if (not isinstance(facts, list) or any(
-                    not isinstance(pair, list) or len(pair) != 2
-                    or pair[0] not in CARD_FACTS
-                    or not isinstance(pair[1], str) for pair in facts)):
-                raise ValueError('player_card facts require supported label/value pairs')
-            facts = [tuple(pair) for pair in facts]
-        reviewed = True
-    else:
-        choices = []
-        summary_at = next((i for i, line in enumerate(body)
-                           if not re.match(r'^[\w /-]+:', line)
-                           and not line.startswith(('|', '“', '"'))), None)
-        summary = body.pop(summary_at) if summary_at is not None else ''
-        groups = {'Effect': body} if body else {}
-        reviewed = False
+    summary_at = next((i for i, line in enumerate(body)
+                       if not re.match(r'^[\w /-]+:', line)
+                       and not line.startswith(('|', '“', '"'))), None)
+    summary = body.pop(summary_at) if summary_at is not None else ''
+    groups = {'Effect': body} if body else {}
     return {'title': title, 'summary': summary, 'facts': facts,
             'groups': {name: list(groups[name]) for name in CARD_GROUPS if groups.get(name)},
-            'rules': printed, 'clarified': clarified, 'reviewed': reviewed,
-            'choice_names': list(choices)}
+            'rules': printed, 'clarified': clarified, 'reviewed': False,
+            'choice_names': []}
 
 
 def card_default_text(card: dict) -> str:

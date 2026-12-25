@@ -127,7 +127,7 @@ def test_startup_deletes_exact_project_independent_oracle_and_restore(fresh_db):
     assert project_state(fresh_db, PID)[0] == {}
     assert PID in hidden_project_ids(fresh_db)  # retained fights stay hidden
     assert_preserved(fresh_db, preserved)
-    store.restore_project_permanently(fresh_db.settings.data_dir / result["backup"])
+    PermanentProjectDeletion(fresh_db).restore(fresh_db.settings.data_dir / result["backup"])
     assert project_state(fresh_db, PID) == before
     assert PID not in hidden_project_ids(fresh_db)
     assert_preserved(fresh_db, preserved)

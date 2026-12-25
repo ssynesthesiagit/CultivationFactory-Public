@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from .canonical import canonical_sha256
-from .gate2_runtime_models import ActionIntent, LegalCandidate, ReactionDecision
+from .gate2_runtime_models import ActionIntent, ReactionDecision
 from .gate4_models import (
     CandidateScore, ComponentScore, ControllerChoice, DecisionContext,
     DecisionRecord, ReactionChoice, ReactionContext,
@@ -36,7 +36,7 @@ class ManualControllerAdapter:
             controller_id=self.controller_id,controller_version=self.controller_version,
             policy_id=context.policy.policy_id,policy_version=context.policy.policy_version,
             decision_id=context.decision_id,actor_id=candidate.actor_id,state_version=context.state_version,
-            decision_kind="PRIMARY",legal_alternatives=tuple(sorted(c.candidate_id for c in context.legal_candidates)),
+            decision_kind="PRIMARY",
             scored_alternatives=(score,),selected_candidate_id=candidate_id,selected_option_ids=option_ids,
             deterministic_tie_break="manual selection",explanation="Manual adapter submitted an engine-issued candidate.",
             fallback_policy_used=context.policy.generic_fallback,
@@ -52,7 +52,7 @@ class ManualControllerAdapter:
             controller_id=self.controller_id,controller_version=self.controller_version,
             policy_id=context.policy.policy_id,policy_version=context.policy.policy_version,
             decision_id=context.decision_id,actor_id=context.reactor_id,state_version=context.state_version,
-            decision_kind="REACTION",legal_alternatives=("DECLINE","USE"),scored_alternatives=(),
+            decision_kind="REACTION",scored_alternatives=(),
             selected_candidate_id=f"reaction:{decision.reaction_source_id}:{decision.selection}",
             selected_option_ids=decision.option_ids,selected_reaction=decision,
             deterministic_tie_break="manual selection",explanation="Manual reaction adapter submitted a legal checkpoint decision.",

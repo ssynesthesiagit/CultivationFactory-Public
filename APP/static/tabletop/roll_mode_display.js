@@ -1,5 +1,4 @@
-/** Visible Advantage/Disadvantage label and its per-source hover (owner 2026-10-15 04:39Z:
- *  "it should say 'advantage' or 'disadvantage' and have why underneath it when hovering over it").
+/** Visible Advantage/Disadvantage label and its per-source hover.
  *
  * Shared by the table feed, the dice-court chip and the pre-commit target previews so every roll
  * surface explains its mode the same way. `sources` is the roll's `mode_sources` payload the server

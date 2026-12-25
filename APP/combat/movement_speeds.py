@@ -5,7 +5,7 @@ declare the walking contribution already included, so Focus and restrictions
 are not frozen in an activation snapshot or applied a second time. A snapshot's
 other components retain their source's existing snapshot semantics.
 Consumers: speed_contributions.effective_speed, flight.profile,
-roof_movement.profile, mounts and JourneySession.
+roof_movement.profile and mounts.
 
 The walking contribution is Afflictions plus the mounted base replacement
 (see _compose); main's deleted `speed` hooks have no provider left.
@@ -31,23 +31,8 @@ def grant_basis(engine, actor):
         _GRANT_BASIS.reset(token)
 
 
-
-
-def terrain_supports(battlefield, position, mode):
-    """Explicit mapped water/substrate facts, never scenery-name inference.
-
-    Native map travel_regions validate coordinates and whole altitude bounds.
-    Burrowable describes a traversable substrate; solid BLOCKED cells remain
-    walls. This contract does not grant tunnelling through arbitrary objects.
-    """
-    kind = {'swim': 'water', 'burrow': 'burrowable'}.get(mode)
-    return any(row.get('kind') == kind and [position.x, position.y] in row.get('cells', ())
-               and row.get('min_z', 0) <= position.z <= row.get('max_z', 0)
-               for row in (battlefield or {}).get('travel_regions', ()))
-
-
 def walking_bonus(engine, actor):
-    """All-Speeds contribution to walking: no provider remains (STRIPALL), so none."""
+    """All-Speeds contribution to walking: no provider remains, so none."""
     return 0
 
 
@@ -90,7 +75,7 @@ def has_swim_speed(engine, actor):
     return actor.swim_speed_ft > 0 or any('swim_speed_ft' in row for row in _mapped_rows(engine, actor))
 
 
-def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
+def speed(engine, actor, mode, *, native=None, rows=None,
           include_all_movement_bonus=True, prior_overloaded=None):
     """The one mode-Speed reader used by walking, flight, climbing and mounts.
 
@@ -117,7 +102,7 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
             capability = profile(engine, actor)
             with grant_basis(engine, actor):
                 mobile = engine._effective_speed(actor) > 0
-            return 0 if capability.disabled or not mobile else capability.speed_ft
+            return 0 if not mobile else capability.speed_ft
         with grant_basis(engine, actor):
             if engine._effective_speed(actor) <= 0:
                 return 0
@@ -126,7 +111,7 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
 
     apply_keyed = (id(engine), id(actor)) not in _GRANT_BASIS.get() or mode != 'walk'
     if mode != 'walk':
-        return _compose(engine, actor, mode, native=native, rows=rows, route_speed=route_speed,
+        return _compose(engine, actor, mode, native=native, rows=rows,
                         apply_keyed=apply_keyed)
     reentry = (id(engine), actor.entity_id) in composing()
     # No Speed rule reads the square the creature is on.
@@ -147,7 +132,7 @@ def can_move(engine, actor):
         speed(engine, actor, mode) > 0 for mode in MODES[1:])
 
 
-def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
+def _compose(engine, actor, mode, *, native=None, rows=None,
              include_all_movement_bonus=True, prior_overloaded=None, apply_keyed=True):
     """One final composer. A modifier with no mode key has WALK scope: walking,
     and every grant derived from walking, exactly as today. Keyed rows affect
@@ -185,7 +170,7 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
                     if value is not None:
                         feet += int(value)
                         sources.extend(getattr(value, 'sources', ()))
-            # include_all_movement_bonus is inert: no all-Speeds provider remains (STRIPALL).
+            # include_all_movement_bonus is inert: no all-Speeds provider remains.
             halves = {m.movement_mode for m in actor.modifiers.values()
                       if m.target_field == 'speed_halved' and not m.consumed}
             if halved_by_state(engine, actor):
@@ -202,8 +187,7 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
             return SpeedReading(carry.prior_speed_limit(engine, actor, feet, prior_overloaded), sources,
                                 keyed_zero=before_keyed > 0 and feet == 0)
 
-        bonus = 0
-        grants = [native + bonus] if native > 0 else []
+        grants = [native] if native > 0 else []
         for row in rows:
             amount = row.get(mode + '_speed_ft', 0)
             included = row.get(mode + '_speed_bonus_included_ft', 0)
@@ -213,29 +197,19 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
                     or walk_bonus not in (0, 1)):
                 raise ValueError('Movement grants require nonnegative integer feet and included bonus provenance')
             if amount > 0:
-                grants.append(max(0, amount - included + (walking_bonus(engine, actor) if walk_bonus else bonus)))
+                grants.append(max(0, amount - included + (walking_bonus(engine, actor) if walk_bonus else 0)))
         feet = carry.speed_limit(engine, actor, max(grants, default=0))
         if mode == 'fly':
-            added, percent, reductions = 0, 100, {}
-            zeroed = False
-            for index, row in enumerate(rows):
+            percent = 100
+            for row in rows:
                 value = row.get('fly_speed_percent', 100)
-                reduction = row.get('fly_speed_reduction_ft', 0)
-                extra = row.get('fly_speed_bonus_ft', 0)
                 if type(value) is not int or not 1 <= value <= 100:
                     raise ValueError('fly_speed_percent must be an integer percentage of Fly Speed')
-                if type(reduction) is not int or reduction < 0 or type(extra) is not int or extra < 0:
-                    raise ValueError('Fly Speed bonuses/reductions require nonnegative integer feet')
                 percent = min(percent, value)
-                added += extra
-                group = ('named', row['fly_speed_reduction_key']) if row.get('fly_speed_reduction_key') else ('row', index)
-                reductions[group] = max(reductions.get(group, 0), reduction)
-                zeroed |= bool(row.get('fly_speed_zero', 0))
-            feet = 0 if zeroed or feet <= 0 else max(0, (feet + added) * percent // 100 - sum(reductions.values()))
+            feet = feet * percent // 100
             with grant_basis(engine, actor):
                 if engine._effective_speed(actor) <= 0:
                     feet = 0
-        feet = max(feet, carry.speed_limit(engine, actor, route_speed))
         before_keyed = feet
         if apply_keyed:
             feet = max(0, feet + motion.speed_adjustment(engine, actor, movement_mode=mode)) if feet > 0 else 0
@@ -268,26 +242,3 @@ def choose_mode(ctx, row, chooser):
                required=True, name=ctx.action.display_name,
                prompt=(f'{ctx.action.display_name}: choose one movement mode for {subject.display_name} '
                        f'before its saving throw. {row.get("choice_prompt", "")}'))
-
-
-def step_restriction(engine, actor, mode, *, ascending=False):
-    """Live capability limits combat applies to one movement step.
-
-    Consumers: JourneySession.step_profile (route validation and its menu
-    generation share one check). Combat's flight and roof step admission call
-    the same capability queries there; mapped noncombat travel consults this
-    helper so a fixture cannot do what the creature cannot do outside a
-    fight, without importing combat geometry or journey terrain pricing.
-    Speed-zero and carrying limits stay in speed(); only the capability
-    restrictions Speed cannot see are answered here. Returns a plain reason
-    the menu can refuse, or None when the step is unrestricted.
-    """
-    if mode == 'climb':
-        from .roof_movement import profile as climb_profile
-        if climb_profile(engine, actor).physical_disabled:
-            return 'Climbing needs a free hand; set a held item down or stow it before climbing.'
-    if ascending and mode in ('climb', 'fly'):
-        from .flight import profile as flight_profile
-        if not flight_profile(engine, actor).can_ascend:
-            return 'This creature cannot gain altitude right now.'
-    return None

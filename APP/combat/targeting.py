@@ -1,4 +1,4 @@
-"""Owner's 2026-10-06 targeting ruling, shared by recipients and attacks.
+"""The targeting rule, shared by recipients and attacks.
 
 Sight delegates to target_knowledge/senses (the tabletop fog policy). Effect
 paths reuse effect_cover.rays' physical geometry, ignoring visual obscurement.
@@ -20,7 +20,6 @@ def rules():
 
 
 POLICY_KEYS = ('concealment_miss_percent', 'total_concealment_miss_percent')
-LEGACY_POLICY = {'concealment_miss_percent': 20, 'total_concealment_miss_percent': 50}
 
 
 def policy(engine):
@@ -42,7 +41,7 @@ def remembered_square_label(engine, actor, target):
     """General candidate wording; an optional percentage follows fight policy."""
     percent = policy(engine).get('total_concealment_miss_percent', 0)
     from .attack_modes import presentation_modes
-    modes = presentation_modes(engine, actor, target, ranged=True)
+    modes = presentation_modes(engine, actor, target)
     if modes == {'ADVANTAGE', 'DISADVANTAGE'}:
         mode = 'normal roll: your Advantage cancels it'
     elif modes == {'DISADVANTAGE'}:
@@ -64,12 +63,8 @@ def line_of_effect(engine, actor, *, target=None, destination=None):
     starts = engine._effect_volume(actor)
     ends = engine._actor_volume(target) if target is not None else (destination,)
     if target is not None:
-        from .shot_geometry import route, valid
+        from .shot_geometry import route
         routed = route(engine, actor, target)
-        if routed and routed.get('surface_contacts'):
-            # The route validator owns declared projectile surface contacts;
-            # ordinary routes still require clear sight on every segment.
-            return valid(engine, actor, target, routed)
         if routed:
             from .gate2_runtime_models import Position
             path = [Position(**p) for p in routed['path']]
@@ -125,7 +120,7 @@ def activation_geometry(engine, actor, target, action, *, destination=None):
 def reason(engine, actor, target, action):
     """Pure recipient denial; self and area recipients are unaffected."""
     from .target_knowledge import perceives_target, is_attack, knowledge, sight_bypassed
-    if target is actor or action.target_kind in {'SELF', 'SELF_OR_CELL', 'CELL'}:
+    if target is actor or action.target_kind in {'SELF', 'CELL'}:
         return None
     bypassed = sight_bypassed(engine, actor, target, action, include_hooks=False)
     if not is_attack(action) and not bypassed and not perceives_target(engine, actor, target, action):
@@ -295,7 +290,7 @@ def attack_line_of_effect(engine, actor, target, source):
     self emanations and directional areas originate at the acting source.
     """
     action = engine.action_catalog.get(source)
-    if action is not None and action.target_kind in {'SELF', 'SELF_OR_CELL', 'CELL'}:
+    if action is not None and action.target_kind in {'SELF', 'CELL'}:
         area = (action.parameters.get('typed') or {}).get('area') or {}
         if area.get('size_ft') or action.radius_ft is not None:
             from .action_geometry import point
@@ -332,7 +327,7 @@ def attack_missed(engine, actor, target, source, index=1, *, spec=None):
     return missed
 
 
-# --- Willing-target consent (moved from combat/ext/willing_targets.py, ENGINLIVE7) ---
+# --- Willing-target consent ---
 
 def willing_non_allies(info):
     """Opt-in any-willing-creature targeting, preserving the ally/self action."""
@@ -343,27 +338,11 @@ def willing_non_allies(info):
                 if row.get("type") == "choose_willing" and row.get("target_only") and row.get("allow_hostile_target")]
         if action.target_kind != "ALLY_OR_SELF" or not rows:
             continue
-        suffix = next((str(row["variant_suffix"]) for row in rows if row.get("variant_suffix")), " (willing creature)")
-        # Some printed "one willing creature" records also admit neutrals.
-        # Opt in explicitly: old consumers retain their enemy-only variant.
-        neutral = any(row.get('allow_neutral_target') for row in rows)
         actions.append(action.model_copy(update={
             "source_definition_id": action.source_definition_id + "#willing_non_ally",
-            "display_name": action.display_name + suffix,
-            "target_kind": "ANY_CREATURE" if neutral else "HOSTILE_ENTITY",
-            "parameters": {**action.parameters, **({'willing_non_allies_only': True} if neutral else {})}}))
+            "display_name": action.display_name + " (willing creature)",
+            "target_kind": "HOSTILE_ENTITY", "parameters": dict(action.parameters)}))
     return actions or None
-
-
-def nonally_willing_candidates(engine, actor, candidate, action):
-    """Filter only the neutral-inclusive clone; preserve the original ally row."""
-    if action is None or not action.parameters.get('willing_non_allies_only'):
-        return None
-    if not candidate.target_ids:
-        return None  # native lazy target/menu roots keep their complete expansion
-    from .relations import relation, ALLY
-    return all(
-        relation(engine, actor, engine.state.actors[aid]) != ALLY for aid in candidate.target_ids)
 
 
 def willing_options(engine, intent, checkpoint, reactor_id, choice_id, context):
@@ -409,7 +388,7 @@ def asks_consent(engine, intent, subject, ability, prompt, *, prefer_accept, ask
     ``asker`` is the creature making the offer; it rides the question as its subject so the table names who is
     asking, and defaults to ``subject`` itself.
 
-    Used by combat/ext/thread_correction.py for Puppet-Line Correction ("If the creature is willing, it adds your
+    Used for Puppet-Line Correction ("If the creature is willing, it adds your
     Proficiency Bonus to the roll. If the creature is unwilling, it makes a Wisdom saving throw.") and for Borrow
     the Ally's Arm ("A willing ally connected to one of your Thread Lines...").
     """

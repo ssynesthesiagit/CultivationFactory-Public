@@ -1,5 +1,4 @@
-"""Holding Concentration techniques by Realm (owner ruling 2026-11-25, "the bibles rules on cencetration is
-correct"; it replaces the earlier unlimited ruling of 2026-09-29). The default capacity is cultivation_level:
+"""Holding Concentration techniques by Realm. The default capacity is cultivation_level:
 the Bible's count by CL (1 to 10 techniques, from combat/rules/concentration.json). Starting a new technique at
 the limit ends the oldest. Unlimited remains an explicitly selectable rules mode (capacity "unlimited"), not the default.
 
@@ -18,8 +17,7 @@ The same technique may be held more than once. Every copy has its own start (Con
 started_sequence, the sequence of its CONCENTRATION_STARTED event), and what a copy made is told apart from another copy's
 of the same technique by when it was made -- an effect belongs to the newest copy that had begun by then -- so ending one
 copy takes its own zone, conditions, modifiers and no other's (a Darkness that is still up keeps its own). A buff on a
-creature does not stack across copies: the newer one's effect replaces the older's same effect on that creature (supersede,
-called from combat/ext/concentration_copies.py); copies aimed at different creatures or areas all stay.
+creature does not stack across copies: the newer one's effect replaces the older's same effect on that creature (supersede); copies aimed at different creatures or areas all stay.
 """
 
 from __future__ import annotations
@@ -284,8 +282,8 @@ def _same_effect(row: Any, new: Any) -> bool:
 
 
 def supersede(engine: Any, event: Any) -> None:
-    """A newer copy's effect replaces an older copy's same effect on the same creature: the same buff does not stack (owner
-    ruling 2026-09-29). Called for each MODIFIER_APPLIED / CONDITION_APPLIED event; only an effect that lasts as long as its
+    """A newer copy's effect replaces an older copy's same effect on the same creature: the same buff does not stack.
+    Called for each MODIFIER_APPLIED / CONDITION_APPLIED event; only an effect that lasts as long as its
     Concentration (CONCENTRATION_END) of a technique held more than once is looked at. The older copy stays held: it may
     still hold other creatures or an area."""
     holder = engine.state.actors.get(event.target_ids[0]) if event.target_ids else None
@@ -460,40 +458,20 @@ def resume_latest(engine: Any, actor: Any) -> None:
 MODE = "condition:typed.concentration_mode"
 
 
-def support_sources(engine: Any, actor: Any) -> list[dict[str, str]]:
-    """Freeze actual helpful save providers before one-use conditions are consumed.
-
-    Native Concentration mode conditions store their creator and source.
-    Nothing is inferred from a source name/aspect.
-    Consumers include final Concentration settlement and Foundation support.
-    """
-    from .typed_executor import condition_rules, is_active_typed_condition
-
-    if any('CON' in (rule.get('no_save_advantage') or []) for rule in condition_rules(actor)):
-        return []
-    return [dict(actor_id=c.source_actor_id, source_id=c.source_definition_id)
-            for c in actor.conditions.values()
-            if is_active_typed_condition(c)
-            and ((c.data or {}).get('rule') or {}).get('concentration_mode') == 'ADVANTAGE'
-            and c.source_actor_id and c.source_definition_id]
-
-
-def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, reasons=None,
-                       owed_sequence: int | None = None, damage_packet=None) -> tuple[set[str], int]:
+def save_contributions(engine: Any, actor: Any, *, reasons=None,
+                       owed_sequence: int | None = None) -> set[str]:
     """Collect unsimplified Concentration save contributions, consuming 'next' rows.
 
     The native save caller passes this set through roll_context.save_modes to
     cancel opposing modes only after ordinary conditions and checkpoints contribute.
     No contributions returns an empty set and preserves ordinary save behavior.
-    Mode-only compatibility callers disable resolve_bonus: matching next-mode
-    rows are still consumed, but no numeric support is selected or spent.
 
     ``owed_sequence`` is the event sequence at which this save became due (the
     damage that caused it). A one-use ("next") mode applied later belongs to the
     next save, so it is neither applied nor consumed here; ongoing modes are not
     affected. None keeps the historical behaviour for callers with no such clock.
     """
-    modes, used, sources = set(), [], []
+    modes, used = set(), []
 
     def after_the_save(condition: Any, rule: dict[str, Any]) -> bool:
         if owed_sequence is None or not rule.get("next"):
@@ -517,8 +495,6 @@ def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, r
                 continue
             modes.add(rule["concentration_mode"])
             describe(condition, rule["concentration_mode"])
-            if rule['concentration_mode'] == 'ADVANTAGE':
-                sources.append((condition.source_actor_id, condition.source_definition_id))
             if rule.get("next"):
                 used.append(instance_id)
     for instance_id in used:
@@ -547,14 +523,7 @@ def save_contributions(engine: Any, actor: Any, *, resolve_bonus: bool = True, r
         modes.add(mode)
         if reasons is not None:
             describe(condition, mode)
-    bonus = 0
-    if resolve_bonus and 'ADVANTAGE' in modes and not any('CON' in (rule.get('no_save_advantage') or []) for rule in condition_rules(actor)):
-        from .support_values import resolve_save_bonus
-        for provider_id, source_id in dict.fromkeys(sources):
-            provider = engine.state.actors.get(provider_id)
-            if provider is not None:
-                bonus += resolve_save_bonus(engine, provider, actor, source_id, 'concentration')
-    return modes, bonus
+    return modes
 
 
 def steady(actor: Any, kinds: list[Any]) -> bool:
@@ -562,21 +531,6 @@ def steady(actor: Any, kinds: list[Any]) -> bool:
     from .typed_executor import condition_rules
 
     return any({str(kind).lower() for kind in kinds} <= set(rule.get("unshaken_by") or ()) for rule in condition_rules(actor))
-
-
-def save_modes(engine: Any, actor: Any) -> set[str]:
-    """Consume mode grants without selecting/spending a numeric support bonus."""
-    return save_contributions(engine, actor, resolve_bonus=False)[0]
-
-
-def save_mode(engine: Any, actor: Any) -> str | None:
-    """Legacy standalone query; collect/consume once and cancel opposing modes.
-
-    Numeric support is not spent here. Native saves use save_contributions and
-    carry its unresolved modes and bonus to the actual roll.
-    """
-    modes = save_modes(engine, actor)
-    return next(iter(modes)) if len(modes) == 1 else None
 
 
 def end_all_held(engine: Any, actor: Any, reason: str) -> None:
@@ -660,7 +614,7 @@ def limit_duration(ctx: Any, effect_row: dict[str, Any]) -> None:
         return
     ctx.engine._apply_condition(ctx.actor, DEADLINE, ctx.source, ctx.actor.entity_id,
                                 expires_on=deadline, data={"started_sequence": int(current.started_sequence),
-                                "hidden": True, "journey_transient": 1})
+                                "hidden": True})
 
 
 def timed_copy(ctx: Any) -> None:

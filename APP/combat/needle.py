@@ -1,58 +1,16 @@
-"""Shared engine seams that grew up in the Piercing Needle add-on: Martial Focus spending and regaining, the
+"""Shared engine seams: Martial Focus spending and regaining, the
 choice transport (ask / ask_movement / answered / checkpoint_id / asked_options), actor numbers and Save DC readers, timed conditions, grid cell options and free evented
 steps and the fencer's melee weapon action.
-
-The old add-on (Exploits, Martial Domains, Parry and Riposte, Bleed Air and the other Piercing Needle talents) is kept
-read-only in reference/addons/combat/ext/needle.py (STRIPALL 2026-12-07).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-
-FOCUS = "resource:core.martial_focus"
 CHOICE = "choice:needle."
 
 
 # ------------------------------------------------------------------------------------------------ ownership and Focus
-def focus(actor: Any) -> int:
-    return int(actor.resources.get(FOCUS, 0))
-
-
-def say(engine: Any, source: str, actor: Any, text: str, target_ids: tuple[str, ...] = (), *,
-        details: dict[str, Any] | None = None) -> None:
-    """Shared Needle-family log helper; optional primitive details correlate a trigger with its packet."""
-    engine._append_event("PASSIVE_TRIGGERED", source, actor_id=actor.entity_id, target_ids=target_ids,
-                         payload={**(details or {}), "trigger": text, "text": text})
-
-
-# Internal spelling retained; sibling plug-ins import the public API.
-_say = say
-
-
-def spend_focus(engine: Any, actor: Any, source: str, why: str, amount: int = 1) -> bool:
-    """Expend Martial Focus (not an Action); False (nothing spent) when the actor does not hold enough."""
-    if amount <= 0:
-        return True
-    if focus(actor) < amount:
-        return False
-    engine._spend_resource(actor, FOCUS, amount, source)
-    _say(engine, source, actor, f"{actor.display_name} expends Martial Focus ({why}).")
-    return True
-
-
-def regain_focus(engine: Any, actor: Any, source: str, why: str) -> bool:
-    """"Regain it only if it is currently absent" -- a one-point resource."""
-    if FOCUS not in actor.resources or actor.resources.get(FOCUS, 0) >= actor.resource_maximums.get(FOCUS, 1):
-        return False
-    engine._gain_resource(actor, FOCUS, 1, source)
-    _say(engine, source, actor, f"{actor.display_name} regains Martial Focus ({why}).")
-    return True
-
-
-def condition(actor: Any, condition_id: str) -> Any | None:
-    return next((c for c in actor.conditions.values() if c.condition_id == condition_id), None)
 
 
 def incapacitated(actor: Any) -> bool:
@@ -90,22 +48,6 @@ def numbers_of(engine: Any, actor: Any) -> dict[str, Any]:
         if numbers:
             return dict(numbers)
     return {"pb": int(actor.proficiency_bonus), "save_dc": save_dc(engine, actor)}
-
-
-def pb_rounds(engine: Any, actor: Any, rounds: int) -> str:
-    from .effect_endings import round_token
-
-    return round_token(engine, max(1, int(rounds)))
-
-
-def timed_condition(engine: Any, actor: Any, condition_id: str, source: str, source_actor_id: str, expires: str,
-                    data: dict[str, Any]) -> None:
-    """Put (or refresh: the same one again replaces the old) a condition, evented -- never edit a condition in place."""
-    for iid, existing in list(actor.conditions.items()):
-        if existing.condition_id == condition_id and existing.source_actor_id == source_actor_id:
-            engine._remove_condition(actor, condition_id, source)
-            break
-    engine._apply_condition(actor, condition_id, source, source_actor_id, expires_on=expires, data=data)
 
 
 # ------------------------------------------------------------------------------------------------ the choice transport
@@ -292,12 +234,9 @@ def ask(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
 
 def ask_movement(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
                  routes: dict[Any, tuple[list[Any], int]], *, prompt: str, name: str = "",
-                 route_labels: dict[Any, str] | None = None, allow_decline: bool = True,
-                 target_id: str | None = None, preferred: list[str] | None = None,
-                 automatic: bool = True, default: str = "first", feature_id: str = "",
-                 prompt_context: dict[str, str] | None = None, maximum: int = 1,
-                 minimum: int = 1, option_ids: dict[Any, str] | None = None,
-                 stay_position: Any = None) -> list[str]:
+                 allow_decline: bool = True,
+                 target_id: str | None = None, default: str = "first", feature_id: str = "",
+                 option_ids: dict[Any, str] | None = None) -> list[str]:
     """Ask for a reachable movement route through the map picker.
 
     ``routes`` maps each legal endpoint to its (path, movement cost). The stable
@@ -307,7 +246,7 @@ def ask_movement(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice
     an explicitly supplied stay route remains a selectable route.
     """
     available = dict(routes)
-    stay_position = stay_position or chooser.position
+    stay_position = chooser.position
     injected_stay = stay_position not in available
     if stay_position not in available:
         available[stay_position] = ([stay_position], 0)
@@ -319,14 +258,13 @@ def ask_movement(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice
         ids.append(option_id)
         cells[option_id] = {"x": int(destination.x), "y": int(destination.y), "z": int(getattr(destination, "z", 0))}
         if destination == stay_position:
-            labels[option_id] = (route_labels or {}).get(destination) or "Stay put"
+            labels[option_id] = "Stay put"
         else:
-            labels[option_id] = (route_labels or {}).get(destination) or f"Move up to {int(feet)} feet"
+            labels[option_id] = f"Move up to {int(feet)} feet"
     selected = ask(engine, intent, checkpoint, chooser, choice_id, ids, labels=labels, prompt=prompt,
-               name=name, feature_id=feature_id, prompt_context=prompt_context,
-               allow_decline=allow_decline, target_id=target_id, preferred=preferred,
-               minimum=minimum, maximum=maximum,
-               automatic=automatic, default=default, space_cells=cells,
+               name=name, feature_id=feature_id,
+               allow_decline=allow_decline, target_id=target_id,
+               default=default, space_cells=cells,
                space_stay={"x": int(stay_position.x), "y": int(stay_position.y),
                            "z": int(getattr(stay_position, "z", 0))})
     if injected_stay and selected == [(option_ids or {}).get(stay_position) or cell_id(stay_position)]:
@@ -399,18 +337,6 @@ def checkpoint_id(engine: Any, name: str, *parts: Any) -> str:
     return ":".join(["NEEDLE", name, str(engine.state.event_sequence), *[str(p) for p in parts]])
 
 
-def melee_weapon_action(engine: Any, actor: Any) -> Any | None:
-    """The fencer's own best melee weapon attack (the one its Opportunity Attack is made with), as the action a riposte or a
-    charge attacks with: the real weapon action, not the synthesized "Opportunity Attack" (whose typed data marks the attack as an
-    opportunity one and whose hooks would treat it so)."""
-    from . import typed_reactions
-
-    row, action, _ = typed_reactions.opportunity_profile(engine, actor)
-    if row is None:
-        return None
-    return engine.action_catalog.get(str((action.parameters.get("typed") or {}).get("opportunity_of") or "")) or action
-
-
 # ------------------------------------------------------------------------------------------------ movement helpers
 def cell_id(position: Any, *, include_altitude: bool = False) -> str:
     """Shared movement option ID; preserve altitude and optionally spell out ground height."""
@@ -441,7 +367,7 @@ def free_cells(engine: Any, actor: Any, feet: int) -> dict[Any, int]:
     return cells
 
 
-def step_to(engine: Any, actor: Any, destination: Any, source: str, *, forced: bool = True) -> None:
+def step_to(engine: Any, actor: Any, destination: Any, source: str) -> None:
     """Free, evented movement without Opportunity Attacks (Needle and Evasion).
 
     ``forced=False`` preserves willing-movement terrain triggers independently of
@@ -457,10 +383,10 @@ def step_to(engine: Any, actor: Any, destination: Any, source: str, *, forced: b
                                   "path": [start.model_dump(mode="json"), destination.model_dump(mode="json")]})
     from . import zones
 
-    zones.on_moved(engine, actor, start, destination, forced=forced)
+    zones.on_moved(engine, actor, start, destination, forced=True)
 
 
-def cell_options(engine: Any, actor: Any, cells: dict[Any, int], reach_of: Any | None = None, cap: int = 16) -> tuple[list[str], dict[str, str]]:
+def cell_options(engine: Any, actor: Any, cells: dict[Any, int], cap: int = 16) -> tuple[list[str], dict[str, str]]:
     """Shared cell labels for Needle, Force, Shadow and Monkey movement choices."""
     ordered = sorted(cells, key=lambda cell: (cells[cell], cell.z, cell.y, cell.x))[:cap]
     labels = {cell_id(cell): f"Step to {cell.x},{cell.y}" + (f", {cell.z * engine.grid.square_size_ft} feet high" if cell.z else "") + (f" ({cells[cell]} ft)" if cells[cell] else " — stay where you are") for cell in ordered}

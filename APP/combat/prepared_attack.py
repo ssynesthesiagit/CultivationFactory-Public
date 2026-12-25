@@ -214,8 +214,8 @@ def resume_put_off(engine: Any, actor: Any) -> None:
     intent = ActionIntent(intent_id=f"put-off:{engine.state.event_sequence}", reaction_decisions=ending.reaction_decisions if ending else (),
                           **{key: getattr(candidate, key) for key in ("decision_id", "candidate_id", "state_version", "actor_id", "target_ids", "destination")})
     action = engine.action_catalog[candidate.source_definition_id]
-    with activation(engine, actor, action, candidate, intent) as (action, candidate, canceled):
-        if not canceled and engine._resolve_action(actor, action, candidate, intent) is not False:
+    with activation(engine, actor, action, candidate, intent):
+        if engine._resolve_action(actor, action, candidate, intent) is not False:
             engine._run_final_riders("resolution_final", engine, actor, action, candidate, intent)
 
 

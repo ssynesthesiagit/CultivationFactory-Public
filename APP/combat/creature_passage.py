@@ -41,14 +41,6 @@ def grants(engine, mover, occupant, *, preview=False):
     return out
 
 
-def permission(engine, mover, occupant):
-    """Best cost any provider grants through this occupant, or None."""
-    costs = [cost for cost, _ in grants(engine, mover, occupant)]
-    if not costs:
-        return None
-    return 'free' if 'free' in costs else 'difficult'
-
-
 def _ground(cell):
     """The map projection of an occupied voxel, for ground pathfinding."""
     return (cell[0], cell[1])
@@ -161,7 +153,7 @@ def endpoint_volumes(engine, mover, *, observed=False):
     return engine._occupied_volumes_except(mover.entity_id, observed=observed)
 
 
-def finish(engine, mover, traversed, intent, *, mode='walk'):
+def finish(engine, mover, traversed, intent):
     """A reaction stopping transit cannot leave overlapping creatures on the map.
 
     Return along the already traversed path to its last unoccupied placement,
@@ -176,14 +168,14 @@ def finish(engine, mover, traversed, intent, *, mode='walk'):
         return
     from . import phasing
     from .terrain_materials import placement_legal
-    if placement_legal(engine, mover, mover.position, mode):
+    if placement_legal(engine, mover, mover.position):
         return
     if phasing.ejected(engine, mover):
         traversed.append(mover.position)
         return
     for i in range(len(traversed) - 2, -1, -1):
         cell = traversed[i]
-        if placement_legal(engine, mover, cell, mode):
+        if placement_legal(engine, mover, cell):
             traversed.extend(reversed(traversed[i:-1]))
             mover.position = cell
             engine._append_event('PASSIVE_TRIGGERED', 'system:combat.move', actor_id=mover.entity_id,
@@ -220,17 +212,6 @@ def entered(engine, mover, previous, intent):
 
 MARK = 'condition:typed.creature_passage'
 NAMED = 'condition:typed.named_creature_passage'
-
-
-def grant_named(ctx, target):
-    """Grant one difficult-terrain crossing of this creature this turn."""
-    from .roll_modifiers import remove_instance
-    for c in list(ctx.actor.conditions.values()):
-        if c.condition_id == NAMED and c.data.get('target_id') == target.entity_id:
-            remove_instance(ctx.engine, ctx.actor, c.instance_id, ctx.source)
-    ctx.engine._apply_condition(ctx.actor, NAMED, ctx.source, ctx.actor.entity_id,
-        expires_on='END_OF_CURRENT_TURN', data={'target_id': target.entity_id, 'entered': 0,
-            'label': f'Cross {target.display_name} once this turn; its space costs double movement. Stop in a free space.'})
 
 
 def named_permission(engine, mover, occupant):
@@ -275,7 +256,7 @@ def start(ctx, row):
         data['requires_mark'] = requires
     if row.get('solid'):
         data.update(solid=True, label='Move through creatures and solid objects as difficult terrain. A Force Barrier still stops you.')
-    for mover in default_subjects(ctx, row, harmful=False):
+    for mover in default_subjects(ctx, row):
         ctx.engine._apply_condition(mover, MARK, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, row, mover, condition=True), data=data)
 

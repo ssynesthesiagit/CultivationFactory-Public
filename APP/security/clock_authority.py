@@ -41,20 +41,7 @@ class RuntimeProcessEpochProvider:
             return ProcessEpoch(self.__class__._epoch_id, process_id)
 
 
-class DeterministicTestProcessEpochProvider:
-    """Explicit deterministic provider restricted to tests and sealed probes."""
-
-    def __init__(self, epoch_id: str, process_id: int = 424242):
-        if not epoch_id.startswith("test-process-epoch:"):
-            raise ValueError("Deterministic process epochs must use the TEST-only prefix.")
-        self._epoch = ProcessEpoch(epoch_id=epoch_id, process_id=int(process_id))
-
-    def current_epoch(self) -> ProcessEpoch:
-        return self._epoch
-
-
 __all__ = [
-    "DeterministicTestProcessEpochProvider",
     "ProcessEpoch",
     "ProcessEpochProvider",
     "RuntimeProcessEpochProvider",

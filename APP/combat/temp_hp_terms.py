@@ -23,7 +23,7 @@ def is_temp_hp_term(effect: dict[str, Any]) -> bool:
 
 def fold_temp_hp(effects: list[dict[str, Any]], anchor: dict[str, Any], folded: set[int], *, eligible) -> dict[str, Any]:
     """The typing splits "Temporary HP equal to your Proficiency Bonus + your Path key ability modifier" into a row
-    per term, and the engine keeps only the largest grant, so Coagulate gave 4 where it printed 4 + 4 (hunt 3, bug 5).
+    per term, and the engine keeps only the largest grant, so Coagulate gave 4 where it printed 4 + 4.
     The anchor row carries every term of the same grant as ``parts`` and the other rows are skipped.  Rows that
     repeat one term (a model and a model_v2 row for the same "PB") count once."""
     if not is_temp_hp_term(anchor):

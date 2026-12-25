@@ -108,7 +108,7 @@ def record_instance_update(engine: Any, holder: Any, kind: str, key: str, item: 
     # becomes active again, without replaying activation, costs or expiry.
 
 
-# Printed zero-HP notifications, moved from ext/zero_hp_triggers.py, independent
+# Printed zero-HP notifications
 # of dying, death or map removal. Uses pending_damage's immutable HP-before
 # receipt and the executor's existing chain deduplication. No owned
 # watch/reaction means no events or state changes.

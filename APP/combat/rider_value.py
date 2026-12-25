@@ -142,7 +142,7 @@ def _condition_rule(effect: dict[str, Any]) -> dict[str, Any]:
 
 
 def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, Any]) -> int:
-    from .typed_executor import _SKILLS
+    from factory_authoring.roll_targets import _SKILLS
 
     # These are executable flags. Presentation-only pill_tone/effect_kind and
     # the prose _rule do not demonstrate an implemented combat benefit.
@@ -538,9 +538,6 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                 # The executor's text qualifier can narrow this to opportunity
                 # attacks only, so score only that conservative floor.
                 family, value = "condition_or_mode", 1 if _useful(effect, aimed, harmful=True) else 0
-            elif kind == "expose" and _useful(effect, aimed, harmful=True):
-                amount = numbers.get("pb", 0) if effect.get("bonus") == "pb" else _integer(effect.get("bonus"))
-                family, value, opportunity = "next_bonus", 2 * max(0, amount), True
             elif kind == "next_damage_taken_bonus" and _useful(effect, aimed, harmful=True):
                 amount = _integer(effect.get("amount")) + _formula(effect.get("formula"), numbers)
                 family, value, opportunity = "next_bonus", max(0, amount), True

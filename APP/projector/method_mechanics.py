@@ -34,7 +34,7 @@ def validate_initial_method_mechanics(
     from non_aspect_authority.service import project_locked_method_catalog_records_from_authority
 
     expected = next((row for row in project_locked_method_catalog_records_from_authority(
-        root_dir / "non_aspect_authority/authority", project_root=root_dir, mechanical=True,
+        root_dir / "non_aspect_authority/authority", project_root=root_dir,
     ) if row["record_id"] == record.get("record_id")), None)
     if expected is None or canonical_json(record) != canonical_json(expected):
         invalid("source_record_mismatch")

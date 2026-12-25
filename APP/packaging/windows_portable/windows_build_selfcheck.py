@@ -54,9 +54,6 @@ def main() -> None:
         "static/app.js",
         "combat/history_feed.py",
         "combat_gate1/generated/Battlefield.json",
-        "combat_gate1/generated/Encounter.json",
-        "combat_gate2/generated/Gate2_Executable_Mechanics_Lock.json",
-        "combat_gate2/generated/Gate2_Universal_Combat_Defaults_Lock.json",
         "combat_gate4/policies/generic_fallback_policy.json",
         "non_aspect_authority/authority/NS1R_AUTHORITY_IDENTITIES.json",
         "projector/contracts/C2AR1_Stage2_v3_Projection_Contract.json",
@@ -127,9 +124,6 @@ def main() -> None:
             portable / "Runtime" / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
             portable / "Runtime" / "app" / "core.py",
             portable / "Runtime" / "combat_gate1" / "generated" / "Battlefield.json",
-            portable / "Runtime" / "combat_gate1" / "generated" / "Encounter.json",
-            portable / "Runtime" / "combat_gate2" / "generated" / "Gate2_Executable_Mechanics_Lock.json",
-            portable / "Runtime" / "combat_gate2" / "generated" / "Gate2_Universal_Combat_Defaults_Lock.json",
             portable / "Runtime" / "combat_gate4" / "policies" / "generic_fallback_policy.json",
         ]
         missing = [str(x) for x in required if not x.exists()]

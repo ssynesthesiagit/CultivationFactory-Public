@@ -9,8 +9,6 @@ from non_aspect_authority import NonAspectAuthorityService
 from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from tests.ns1r_evidence_helpers import (
     access_evidence,
-    ap_award,
-    commit_authority_event,
     install_authority_test_pack,
     lock_authority_test_pack,
 )
@@ -81,37 +79,6 @@ def test_restricted_method_rejected_in_initialization_and_raw_save(authority):
     assert any(row["code"] == "METHOD_ACQUISITION_EVIDENCE_REQUIRED" for row in exc.value.details["blockers"])
 
 
-def test_subpath_cl_and_access_invalidation(authority):
-    service, db = authority
-    insert_project(db, "cl-invalidation")
-    open_choice = next(row for row in service.subpaths.values() if row["owning_path_id"] == QI and not row["access"].get("access_source_record_required"))
-    state = service.initialize_for_project(
-        "cl-invalidation", target_cl=5, path_ids=[QI], method_id="METHOD-001",
-        path_attainment_by_id={QI: 3}, subpath_ids=[open_choice["canonical_id"]],
-    )
-    assert state["readiness"]["status"] == "READY"
-    state = service.set_path_attainment(
-        "cl-invalidation", QI, 2, operation_mode="ADMINISTRATIVE_PRESERVATION",
-        source_record_id="admin.cl.correction",
-    )
-    row = next(item for item in state["paths"] if item["path_id"] == QI)
-    assert row["subpath_or_tradition_id"] is None
-    assert row["invalidations"][-1]["cause"]["code"] == "SUBPATH_MINIMUM_CL_NO_LONGER_MET"
-    assert state["readiness"]["status"] == "BLOCKED"
-
-    insert_project(db, "access-invalidation")
-    restricted = next(row for row in service.subpaths.values() if row["owning_path_id"] == SPIRIT and row["access"].get("access_source_record_required"))
-    records = access_evidence(db,service,"access-invalidation","METHOD-005") + [commit_authority_event(db,service,"access-invalidation","subpath_access",{"selection_id":restricted["canonical_id"]})]
-    service.initialize_for_project(
-        "access-invalidation", target_cl=5, path_ids=[SPIRIT], method_id="METHOD-005", access_source_records=records,
-        path_attainment_by_id={SPIRIT: 3}, subpath_ids=[restricted["canonical_id"]],
-    )
-    state = service.set_access_sources("access-invalidation", access_evidence(db,service,"access-invalidation","METHOD-005"))
-    row = next(item for item in state["paths"] if item["path_id"] == SPIRIT)
-    assert row["subpath_or_tradition_id"] is None
-    assert row["invalidations"][-1]["cause"]["code"] == "SUBPATH_EXACT_ACCESS_NO_LONGER_PRESENT"
-
-
 def complete_background_routes(service: NonAspectAuthorityService, background_id: str) -> dict[str, str]:
     authority = service.background_route_authority[background_id]
     route = authority["route_options"][0]
@@ -131,11 +98,11 @@ def test_background_routes_exact_fail_closed(authority):
     service, db = authority
     open_background = next(iter(service.backgrounds.values()))
     exact = complete_background_routes(service, open_background["background_id"])
-    result = service.validate_background(open_background["background_id"], selected_route_ids=exact, require_complete=True)
+    result = service.validate_background(open_background["background_id"], selected_route_ids=exact)
     assert result["ready"] is True
     assert result["background_talent_separate_from_ordinary_talents"] is True
     fake = dict(exact, background_route_record_id="fake.route")
-    assert service.validate_background(open_background["background_id"], selected_route_ids=fake, require_complete=True)["ready"] is False
+    assert service.validate_background(open_background["background_id"], selected_route_ids=fake)["ready"] is False
 
 
 def compatibility_samples(service: NonAspectAuthorityService) -> dict[str, dict]:
@@ -188,46 +155,3 @@ def test_dual_and_triple_method_burdens(authority, method_id, paths, multiplier)
     state = service.initialize_for_project(method_id, target_cl=10, path_ids=paths, method_id=method_id, access_source_records=access_evidence(db,service,method_id,method_id))
     assert service.method_burden_multiplier(service.methods[method_id]) == multiplier
     assert state["ap_transaction_history"][0]["ap_spent"] == len(paths) * multiplier
-
-
-def test_all_five_allocation_rule_classes(authority):
-    service, db = authority
-    # ALL_METHOD_AP_TO_GRANTED_PATH and 1x.
-    insert_project(db, "single")
-    service.initialize_for_project("single", target_cl=10, path_ids=[QI], method_id="METHOD-001")
-    state = service.allocate_advancement("single", {QI: 1}, evidence_id=ap_award(db,service,"single","METHOD-001",10,1), idempotency_key="ap.single")
-    assert next(row for row in state["paths"] if row["path_id"] == QI)["attainment"] == 2
-
-    # EQUAL_SPLIT: METHOD-082 and METHOD-085 cannot persist inequality.
-    for pid, method_id, paths, spend in [
-        ("equal-two", "METHOD-082", [BODY, QI], 3),
-        ("equal-three", "METHOD-085", [BODY, QI, SPIRIT], 5),
-    ]:
-        insert_project(db, pid)
-        service.initialize_for_project(pid, target_cl=10, path_ids=paths, method_id=method_id, access_source_records=access_evidence(db,service,pid,method_id))
-        with pytest.raises(FoundryError) as exc:
-            service.allocate_advancement(pid, {paths[0]: 1}, evidence_id=ap_award(db,service,pid,method_id,10,spend), idempotency_key=f"ap.{pid}.bad")
-        assert exc.value.code == "NS1R_METHOD_ALLOCATION_RULE_VIOLATION"
-        balanced = {path: 1 for path in paths}
-        state = service.allocate_advancement(pid, balanced, evidence_id=ap_award(db,service,pid,method_id,10,len(paths)*spend), idempotency_key=f"ap.{pid}.good")
-        assert len({next(row for row in state["paths"] if row["path_id"] == path)["attainment"] for path in paths}) == 1
-
-    # PRIMARY_WITH_SECONDARY_MINIMUM.
-    insert_project(db, "ratio")
-    service.initialize_for_project("ratio", target_cl=10, path_ids=[BODY, SPIRIT], method_id="METHOD-083", access_source_records=access_evidence(db,service,"ratio","METHOD-083"))
-    service.allocate_advancement("ratio", {BODY: 1}, evidence_id=ap_award(db,service,"ratio","METHOD-083",10,3), idempotency_key="ap.ratio.good")
-    with pytest.raises(FoundryError):
-        service.allocate_advancement("ratio", {BODY: 1}, evidence_id=ap_award(db,service,"ratio","METHOD-083",10,3), idempotency_key="ap.ratio.bad")
-
-    # MILESTONE_LOCKED.
-    insert_project(db, "milestone")
-    service.initialize_for_project("milestone", target_cl=10, path_ids=[QI, SPIRIT], method_id="METHOD-084", access_source_records=access_evidence(db,service,"milestone","METHOD-084"))
-    service.allocate_advancement("milestone", {QI: 1}, evidence_id=ap_award(db,service,"milestone","METHOD-084",10,3), idempotency_key="ap.milestone.good")
-    with pytest.raises(FoundryError):
-        service.allocate_advancement("milestone", {QI: 1}, evidence_id=ap_award(db,service,"milestone","METHOD-084",10,3), idempotency_key="ap.milestone.bad")
-
-    # OWNER_DISTRIBUTED printed Realm minimum.
-    insert_project(db, "owner")
-    service.initialize_for_project("owner", target_cl=10, path_ids=[BODY, QI], method_id="METHOD-081", access_source_records=access_evidence(db,service,"owner","METHOD-081"))
-    with pytest.raises(FoundryError):
-        service.allocate_advancement("owner", {BODY: 4}, evidence_id=ap_award(db,service,"owner","METHOD-081",10,12), idempotency_key="ap.owner.bad")

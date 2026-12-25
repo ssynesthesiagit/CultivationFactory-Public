@@ -1,4 +1,4 @@
-/* Tianxia appearance (owner 2026-10-04, OPUSUI1): the player's chosen style, saved on this device.
+/* Tianxia appearance: the player's chosen style, saved on this device.
  *
  * Load as a plain (non-module) script in <head>, AFTER /static/themes.css and before page CSS:
  *   <link rel="stylesheet" href="/static/themes.css?v=ui1">

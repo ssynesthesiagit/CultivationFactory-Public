@@ -11,7 +11,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
 from tests.lock2_support import act
-from tests.persistence_support import replays
+from tests.persistence_support import last_events, replays
 
 QI_ARMOR = "tianxia.path.qi_cultivation.feature.qi_armor"
 QI = "resource:core.qi"
@@ -73,16 +73,16 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     assert modifier.expires_on == "START_OF_SELF_NEXT_TURN"
     assert loaded.engine._ac_modifier(defender) == bonus
     assert defender.resources[QI] == qi - cost and not defender.reaction_available
-    boundary = fresh.persistence.history_boundaries(mid)["boundaries"][-1]
-    [reaction] = [e["payload"] for e in boundary["events"]
+    events = last_events(fresh.persistence, mid)
+    [reaction] = [e["payload"] for e in events
                   if e["event_type"] == "REACTION_RESOLVED" and e["source_definition_id"] == QI_ARMOR]
-    [attack] = [e["payload"] for e in boundary["events"] if e["event_type"] == "ATTACK_ROLLED"]
+    [attack] = [e["payload"] for e in events if e["event_type"] == "ATTACK_ROLLED"]
     assert attack["provisional_hit"] and attack["total"] - attack["target_ac"] == bonus - 1
     assert {key: reaction[key] for key in ("ac_bonus", "new_ac", "hit_after_recheck")} == {
         "ac_bonus": bonus, "new_ac": attack["target_ac"] + bonus, "hit_after_recheck": False}
     assert defender.current_hp == hp
     assert not any(e["event_type"] == "DAMAGE_COMMITTED" and DEFENDER in e["target_ids"]
-                   for e in boundary["events"])
+                   for e in events)
 
     # End the attacker turn through the table, then reload the committed expiry.
     fresh_table = TabletopService(fresh, tmp_path)

@@ -13,32 +13,18 @@ missing classifications establish nothing. The existing native condition
 producer/reducer/expiry own persistence; this query creates no fact ledger.
 """
 
-
-def exclusion(engine, subject):
-    for condition in subject.conditions.values():
-        if (condition.data or {}).get('recovery_support_exclusion') != 'preserves_corruption':
-            continue
-        action = engine.action_catalog.get(condition.source_definition_id)
-        if action is None or action.owner_id != condition.source_actor_id:
-            continue
-        typed = (action.parameters or {}).get('typed') or {}
-        if source_declares_exclusion(typed.get('effects') or [], condition.condition_id):
-            return condition
-    return None
-
-
 CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
 
 
 def bonus(ctx, row: dict) -> None:
-    from .typed_executor import _default_subject, block_healing
+    from .typed_executor import effect_subjects, block_healing
 
     event = getattr(ctx.engine, "_yang_recovery_event", None) or {}
     if event.get("kind") != "temp_hp_gained":
         block_healing(ctx, {**row, "type": "healing"})
         return
     amount = int(ctx.numbers.get("pb") or 0) + int(ctx.numbers.get("key_mod") or 0)
-    for subject in _default_subject(ctx, row, harmful=False):
+    for subject in effect_subjects(ctx, row, harmful=False):
         if subject.entity_id == event.get("subject"):
             ctx.engine._grant_temp_hp(subject, max(0, subject.temporary_hp + amount), ctx.source, ctx.actor.entity_id)
 
@@ -67,18 +53,3 @@ def recovery(engine, event_type: str, kwargs: dict) -> None:
                                               source_id=engine._ext_recorded_event.source_definition_id)
     finally:
         engine._yang_recovery_event = prior
-
-
-def source_declares_exclusion(effects, condition_id):
-    """Validate the literal semantic declaration against its real source effect."""
-    for effect in effects:
-        if not isinstance(effect, dict):
-            continue
-        if (effect.get('type') == 'condition'
-                and 'condition:typed.' + str(effect.get('condition')) == condition_id
-                and (effect.get('condition_data') or {}).get('recovery_support_exclusion') == 'preserves_corruption'):
-            return True
-        for value in effect.values():
-            if isinstance(value, list) and source_declares_exclusion(value, condition_id):
-                return True
-    return False

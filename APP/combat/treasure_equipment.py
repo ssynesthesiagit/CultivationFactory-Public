@@ -46,7 +46,6 @@ def project_ability_equipment(sheet, treasures, worn):
     return recompute_from_abilities(sheet, base, scores, equipment=True)
 
 
-# --- Folded from APP/combat/ext/forged_treasure.py (ENGINEIN2D).
 
 
 

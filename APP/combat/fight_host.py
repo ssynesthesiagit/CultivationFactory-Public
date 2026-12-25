@@ -1,4 +1,4 @@
-"""One warm fight session per match, shared by every table request in this process (SPEEDHOST1, plan S1).
+"""One warm fight session per match, shared by every table request in this process.
 
 Before, each table command loaded the fight from disk (a full replay), and only SeatRunner kept its engine
 across its own AI steps (ExecutionSession, deleted). Now the table keeps one session per match for every act and
@@ -12,7 +12,7 @@ auto_step, the human's clicks and the seat runner's steps alike. The journal sta
   the revision is the whole-state hash's cheap stand-in: sealing and checking it never walk the state.
 - ``committed()`` seals the engine a command just committed, if the presentation path takes it (it is the last saved step);
   otherwise the warm session is dropped.
-- At most ``CAP`` fights stay warm; a fight unused for ``IDLE_S`` is dropped (lead rulings 2026-11-16 section 3).
+- At most ``CAP`` fights stay warm; a fight unused for ``IDLE_S`` is dropped.
 """
 from __future__ import annotations
 

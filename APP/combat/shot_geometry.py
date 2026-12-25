@@ -38,21 +38,6 @@ def attack_scope(engine, actor, source_id):
             engine._shot_geometry=old
 
 
-def contact_path(row):
-    """Exact transient endpoints shared by validation, cover and travel distance.
-
-    Accepted routes store only integer waypoints and adjacent surface cells.
-    Callers validate that record before consuming its derived face midpoints.
-    Routes without contacts retain their original integer centre endpoints.
-    """
-    from .space import surface_point
-    points=[Position(**p) for p in row['path']]
-    for contact in row.get('surface_contacts', []):
-        index=contact['path_index']
-        points[index]=surface_point(points[index], contact['cell'])
-    return points
-
-
 def valid(engine, actor, target, row):
     path=[Position(**p) for p in row['path']]
     from .action_geometry import point
@@ -60,49 +45,9 @@ def valid(engine, actor, target, row):
         return False
     if row.get('ignore_sight'):
         return True  # the owning provider must enforce its printed barrier exceptions
-    contacts=row.get('surface_contacts',[])
-    if not isinstance(contacts,list):
-        return False
-    from .terrain_occlusion import segment_clear
-    indices=set()
-    for contact in contacts:
-        if not isinstance(contact,dict) or set(contact)!={'path_index','cell'}:
-            return False
-        index,cell=contact['path_index'],contact['cell']
-        if (type(index) is not int or not 0<index<len(path)-1 or not isinstance(cell,dict)
-                or set(cell)!={'x','y'} or any(type(cell[k]) is not int for k in ('x','y'))):
-            return False
-        waypoint=path[index]
-        if abs(waypoint.x-cell['x'])+abs(waypoint.y-cell['y'])!=1:
-            return False
-        position=(cell['x'],cell['y'])
-        if position not in engine.grid.blocked and position not in engine.grid.opaque:
-            return False
-        if index in indices:
-            return False
-        indices.add(index)
-        spans=engine.grid.terrain_spans.get('BLOCKED',{}).get(position,
-              [(0,engine.grid.terrain_heights.get('BLOCKED',{}).get(position))])
-        if position not in engine.grid.blocked or not any(
-                bottom<=waypoint.z*5 and (top is None or waypoint.z*5<top) for bottom,top in spans):
-            return False
-    segment_points=contact_path(row)
-    for index in indices:
-        before,at,after=segment_points[index-1:index+2]
-        incoming=tuple(b-a for a,b in zip((before.x,before.y,before.z),(at.x,at.y,at.z)))
-        outgoing=tuple(b-a for a,b in zip((at.x,at.y,at.z),(after.x,after.y,after.z)))
-        collinear=all(incoming[a]*outgoing[b]==incoming[b]*outgoing[a] for a,b in ((0,1),(0,2),(1,2)))
-        if collinear and sum(a*b for a,b in zip(incoming,outgoing))>=0:
-            return False
     if any(engine.grid.terrain_at(p, 'BLOCKED') or engine.grid.terrain_at(p, 'SIGHT_BLOCKED')
            for p in path[1:-1]):
         return False
-    if contacts:
-        # Contact changes only the exact endpoint of its two adjoining legs.
-        # The shared sight/effect slabs retain every wall and overlapping span.
-        return all(segment_clear(engine.grid,a,b)
-                   and segment_clear(engine.grid,a,b,physical=True)
-                   for a,b in zip(segment_points,segment_points[1:]))
     return all(engine.grid.line_of_sight(a,b) for a,b in zip(path,path[1:]))
 
 
@@ -186,7 +131,7 @@ def bent(engine, actor, target, action):
 def length(engine,row):
     """Chebyshev travel in feet, rounding up once after summing exact legs."""
     from math import ceil
-    points=contact_path(row)
+    points=[Position(**p) for p in row['path']]
     return ceil(sum(engine.grid.distance_ft(a,b) for a,b in zip(points,points[1:])))
 
 
@@ -231,7 +176,7 @@ def source_cells(engine,actor,target):
     row=route(engine,actor,target)
     if row:
         # Invalid accepted geometry never becomes a straight shot for cover.
-        last = contact_path(row)[-2]
+        last = [Position(**p) for p in row['path']][-2]
         return ((last.x,last.y,last.z),) if last.z else ((last.x,last.y),)
     from .action_geometry import point
     if point(engine, actor).z or target.position.z or engine.grid.finite_heights:

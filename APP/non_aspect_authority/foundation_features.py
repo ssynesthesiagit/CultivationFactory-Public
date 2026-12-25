@@ -1,4 +1,4 @@
-"""Foundation Feature blocks by stage, from the playable Foundations catalog (owner 2026-09-25).
+"""Foundation Feature blocks by stage, from the playable Foundations catalog.
 
 A finished character's owner sheet carries ``foundation.mechanics.source_passives``
 (numeric bonuses already applied at creation, see ``foundation_mechanics.py``) but

@@ -12,11 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from app.core import Database, FoundryError, canonical_json, sha256_json, utcnow
-from app.foundation_cl_gate import refuse_foundation_below_acquisition_cl
 from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
-from catalog_choice_authority import committed_catalog_grant_plan
 from .semantic_validator import NonaspectsemanticStateValidator
-from .foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
 from .owner_subpaths import load_owner_subpaths
 from .subpath_excerpts import resolve_bible
 
@@ -301,44 +298,6 @@ class NonAspectAuthorityService:
                 "tools_languages_trades_authority_id": f"{background_id}.tools_languages_trades",
             }
         return result
-
-    def authority_status(self) -> dict[str, Any]:
-        return {
-            "ready": True,
-            "status": self.AUTHORITY_STATUS,
-            "authority_snapshot_hash": self.authority_snapshot_hash,
-            "method_count": len(self.methods),
-            "exact_override_count": len(self.overrides),
-            "path_count": len(self.path_profiles),
-            "subpath_tradition_count": len(self.subpaths),
-            "orthodox_foundation_count": len(self.foundations),
-            "theoretical_chakra_foundation_count": len(self.theoretical_foundations),
-            "background_count": len(self.backgrounds),
-            "operative_pairwise_authority_rows": 0,
-            "cross_catalog_audit_runtime_consumed": False,
-            "compatibility_resolver": "open_ended_provenance_gated_v0_6",
-            "semantic_validator": "Tianxia.NonaspectsemanticValidation.v1",
-            "ap_allocation_contract": "Tianxia.MethodAPAllocationTransaction.v1",
-        }
-
-    def path_catalog(self) -> dict[str, Any]:
-        records = []
-        for _, canonical, name, _, _ in PATH_ORDER:
-            profile = deepcopy(self.path_profiles[canonical])
-            records.append({
-                "path_id": canonical,
-                "compact_path_id": CANONICAL_TO_COMPACT[canonical],
-                "display_name": name,
-                "path_profile": profile["path_profile"],
-                "resource_rules": profile["resource_rules"],
-                "progression": profile["progression"],
-                "features": profile["features"],
-                "source_cl_rules": profile["source_cl_rules"],
-                # The Path's chapter: its title is the first line of the file.
-                "source": {"corpus_path": profile["source"]["corpus_path"], "line_start": 1},
-                "ap_authority": "Primary Method explicit_ap_grants and typed allocation transaction only",
-            })
-        return {"schema": "Tianxia.NonAspectPathCatalog.v1", "records": records, "count": 3}
 
     def method_owner_route_options(self) -> list[dict[str, Any]]:
         """The four owner-facing learning-route choices; every Method offers the same four."""
@@ -812,99 +771,6 @@ class NonAspectAuthorityService:
             pack_hash=self.authority_snapshot_hash,
         )
 
-    def method_catalog(self, state: dict[str, Any] | None = None, *, initial_creation: bool | None = None) -> dict[str, Any]:
-        """Project the one typed Method authority for the requested workflow.
-
-        Initial character creation has a deliberately separate access surface:
-        Methods whose typed access tier is an open sect offering are creator
-        choices.  The normal ``state`` projection remains strict so a later
-        Method switch still requires the immutable post-creation evidence path.
-        """
-        initial_creation = state is None if initial_creation is None else initial_creation
-        known = set((state or {}).get("known_method_ids") or [])
-        primary = (state or {}).get("primary_method_id")
-        access = list((state or {}).get("access_source_records") or [])
-        rows = []
-        for method in self.methods.values():
-            initial_legal = self.method_initial_creation_satisfied(method)
-            disposition = self._method_disposition(method, known, primary, access)
-            acquisition = deepcopy(method.get("acquisition") or {})
-            method_id = method["method_id"]
-            exact_access_present = self.has_exact_access_record(access, "method_access", method_id=method_id)
-            route_options = self.method_owner_route_options()
-            direct_access = bool(initial_legal)
-            route_configurable = bool(route_options)
-            access_authorized = bool(direct_access or exact_access_present)
-            currently_acquired = initial_legal if initial_creation else self.method_acquisition_satisfied(method, access)
-            method_planning = {
-                "schema": "TianxiaFoundry.MethodPlanningAuthority.v1",
-                "method_id": method_id,
-                "display_name": method["name"],
-                "access_tier": acquisition.get("access_tier") or "UNRESOLVED",
-                 "owner_route_options": route_options,
-                "access_text": (method.get("owner_readable") or {}).get("full_description") or "",
-                "currently_acquired": bool(currently_acquired),
-                "direct_selection_allowed": bool(initial_legal),
-                "direct_initial_acquisition_available": bool(initial_legal),
-                "preference_allowed": True,
-                "planning_preference_available": True,
-                # A hard lock is a complete-plan requirement, not an assertion
-                # that this Method is already acquired. Non-open Methods remain
-                # gated by an exact owner-supplied route at local compilation.
-                "hard_lock_allowed": True,
-                "hard_lock_available": True,
-                 "exact_selection_available": bool(initial_legal or route_configurable),
-                 "owner_unavailable_reason": None if (initial_legal or route_configurable) else "This Method cannot be used during initial character creation.",
-                "auto_allowed": True,
-                "automatic_planning_available": True,
-                "required_access_record_type": "method_access",
-                "required_typed_access_fields": ["method_id", "access_tier", "route_type", "source_name", "source_reference"],
-                 "required_record": {
-                    "authority_type": "method_access",
-                    "required_target_fields": {"method_id": method_id},
-                     "exact_access_record_present": exact_access_present,
-                 },
-                 "route_configurable": route_configurable,
-                 "access_authorized": access_authorized,
-                 "exact_access_record_present": exact_access_present,
-                "unavailable_code": None,
-                "unavailable_reason": None,
-                "source_reference": {
-                    "registry_schema": self.method_registry.get("schema"),
-                    "registry_version": self.method_registry.get("version"),
-                    "method_record_sha256": sha256_json(method),
-                    "source_evidence": deepcopy(method.get("source_evidence") or []),
-                },
-            }
-            if initial_creation:
-                disposition = {
-                    "state": "INITIAL_CREATION_AVAILABLE" if initial_legal else "INITIAL_CREATION_ACCESS_REQUIRED",
-                    "selectable_as_primary": initial_legal,
-                    "reason": (
-                        "Available as a trusted initial-creation Method choice; later switching still requires exact acquisition evidence."
-                        if initial_legal
-                        else self._access_needed(method)
-                    ),
-                }
-            rows.append({
-                "method_id": method["method_id"], "name": method["name"],
-                "attainment_scope": method["attainment_scope"], "ap_routing_mode": method["ap_routing_mode"],
-                "allocation_rule": method["allocation_rule"], "ap_cost_multiplier_authority": method["ap_cost_multiplier_authority"],
-                "explicit_ap_grants": deepcopy(method["explicit_ap_grants"]),
-                "per_path_resource_profiles": deepcopy(method["per_path_resource_profiles"]),
-                "per_path_breakthrough_profiles": deepcopy(method["per_path_breakthrough_profiles"]),
-                "acquisition": deepcopy(method["acquisition"]),
-                 "initial_creation_selectable": initial_legal,
-                "initial_creation_unavailable_reason": None if initial_legal else disposition["reason"],
-                 "method_planning": method_planning,
-                 "direct_access": direct_access,
-                 "route_configurable": route_configurable,
-                 "access_authorized": access_authorized,
-                 "exact_access_record_present": exact_access_present,
-                 "disposition": disposition,
-            })
-        return {"schema": "Tianxia.NonAspectMethodCatalog.v1", "count": len(rows), "records": rows}
-
     @staticmethod
     def method_initial_creation_satisfied(method: dict[str, Any]) -> bool:
         """Return whether typed access makes a Method legal in the trusted wizard."""
@@ -916,66 +782,6 @@ class NonAspectAuthorityService:
         if tier == "OPEN_SECT_BASIC":
             return True
         return self.has_exact_access_record(records, "method_access", method_id=method["method_id"])
-
-    @staticmethod
-    def _access_needed(method: dict[str, Any]) -> str:
-        tier = str(method.get("acquisition", {}).get("access_tier") or "not stated").replace("_", " ").lower()
-        return f"The character must first gain access to this Method. Access: {tier}."
-
-    def _method_disposition(self, method: dict[str, Any], known: set[str], primary: str | None, access_records: list[dict[str, Any]]) -> dict[str, Any]:
-        method_id = method["method_id"]
-        acquired = self.method_acquisition_satisfied(method, access_records)
-        if primary == method_id:
-            return {"state": "PRIMARY" if acquired else "PRIMARY_BLOCKED_MISSING_ACQUISITION", "selectable_as_primary": acquired, "reason": "Current Primary Method; acquisition evidence is enforced."}
-        if method_id in known:
-            return {"state": "KNOWN_NOT_PRIMARY" if acquired else "KNOWN_BLOCKED_MISSING_ACQUISITION", "selectable_as_primary": acquired, "reason": "Known Method; exact acquisition evidence remains required."}
-        if acquired:
-            return {"state": "AVAILABLE_NOW", "selectable_as_primary": True, "reason": "Exact Method acquisition authority is satisfied."}
-        return {"state": "ACCESS_EVIDENCE_REQUIRED", "selectable_as_primary": False, "reason": self._access_needed(method)}
-
-    def foundation_catalog(self) -> dict[str, Any]:
-        from non_aspect_authority.foundation_mechanics import foundation_summary
-
-        orthodox = []
-        for row in sorted(self.foundations.values(), key=lambda x: x["catalog_number"]):
-            projected = deepcopy(row)
-            projected["summary"] = foundation_summary(row)
-            projected["owner_description"] = self.foundation_owner_description(row)
-            orthodox.append(projected)
-        return {
-            "schema": "Tianxia.NonAspectFoundationCatalog.v1",
-            "orthodox": orthodox,
-            "theoretical_chakra": deepcopy(sorted(self.theoretical_foundations, key=lambda x: x["catalog_number"])),
-            "orthodox_count": 30, "theoretical_chakra_count": len(self.theoretical_foundations),
-        }
-
-    @staticmethod
-    def foundation_owner_description(foundation: dict[str, Any]) -> str:
-        """Project canonical Foundation mechanics into concise owner-facing text.
-
-        The authoritative summary remains available in the full/advanced
-        surfaces.  Only implementation-process wording is removed from the
-        normal dropdown projection; no mechanics are inferred or rewritten.
-        """
-        description = str(foundation.get("summary") or "").strip()
-        if not description:
-            from non_aspect_authority.foundation_mechanics import foundation_summary
-
-            description = foundation_summary(foundation).strip()
-        description = description or str(foundation.get("display_name") or "")
-        description = re.sub(r"\s+without creating (?:a|an) [^.]*\.", ".", description, flags=re.IGNORECASE)
-        description = re.sub(r"\s+without creating (?:a|an) [^.]*$", "", description, flags=re.IGNORECASE)
-        description = re.sub(r"\s+", " ", description).strip()
-        return description.rstrip() or str(foundation.get("display_name") or "Foundation")
-
-    def background_catalog(self) -> dict[str, Any]:
-        rows = []
-        for row in sorted(self.backgrounds.values(), key=lambda x: x["display_name"]):
-            projected = deepcopy(row)
-            projected["exact_route_authority"] = deepcopy(self.background_route_authority[row["background_id"]])
-            projected["creator_ready"] = True
-            rows.append(projected)
-        return {"schema": "Tianxia.NonAspectBackgroundCatalog.v2", "count": len(rows), "records": rows}
 
     def _subpath_catalog_rows(self, path_id: str | None = None) -> list[dict[str, Any]]:
         if path_id is not None and path_id not in CANONICAL_TO_COMPACT:
@@ -1945,38 +1751,10 @@ class NonAspectAuthorityService:
             state.pop("mutation_disposition", None)
         return self._persist_state(project_id, state)
 
-    def set_target_cl(self, project_id: str, target_cl: int) -> dict[str, Any]:
-        state = self.get_state(project_id)
-        if not isinstance(target_cl, int) or not 1 <= target_cl <= 20:
-            raise FoundryError("NS1R_TARGET_CL_INVALID", "Target CL must be from 1 through 20.")
-        highest = max(int(row["attainment"]) for row in state["paths"])
-        if target_cl < highest:
-            raise FoundryError("NS1R_TARGET_CL_BELOW_HISTORICAL_ATTAINMENT", "Target CL cannot be lowered below preserved Path attainment.", details={"target_cl": target_cl, "highest_path_attainment": highest})
-        if state.get("foundation_id") and target_cl < INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]:
-            # Same rule as creation, the lock path and select_foundation: a
-            # Foundation is never held below the published acquisition CL
-            # (INITIAL_FOUNDATION_MECHANICS_POLICY).
-            refuse_foundation_below_acquisition_cl(
-                target_cl=target_cl,
-                acquisition_cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"],
-                foundation_ids=[state.get("foundation_id")],
-                keeps_foundation=True,
-                details={"foundation_id": state.get("foundation_id")},
-            )
-        state["target_cl"] = target_cl
-        return self.save_state(project_id, state, operation="set_target_cl")
-
     EVIDENCE_TYPES = {
         "method_access", "subpath_access", "ap_award", "compatibility_adjudication", "repair_completion",
         "transformation_completion", "background_choice", "talent_acquisition_provenance", "equipment_authority",
     }
-
-    def _project_revision(self, project_id: str) -> int:
-        with self.db.connection() as conn:
-            row = conn.execute("SELECT revision FROM projects WHERE project_id=?", (project_id,)).fetchone()
-        if row is None:
-            raise FoundryError("PROJECT_NOT_FOUND", "Project not found.", details={"project_id": project_id}, status_code=404)
-        return int(row["revision"])
 
     AUTHORITY_EVENT_SCHEMA = "TianxiaFoundry.AdvancementEvent.v3"
     AUTHORITY_EVENT_KINDS = {
@@ -2622,14 +2400,11 @@ class NonAspectAuthorityService:
 
     def commit_authority_event(
         self, project_id: str, authority_type: str, targets: dict[str, Any], *,
-        amount_awarded: int | None = None, creation_authority: str | None = None,
-        idempotency_key: str,
+        amount_awarded: int | None = None, idempotency_key: str,
     ) -> dict[str, Any]:
         """Commit exact non-Aspect authority through the registered canonical v3 event family."""
         from contracts.canonical import ZERO_HASH, canonical_event_hash
         from project_store.service import ProjectStore
-        if creation_authority not in (None, "PROJECT_AUTHORITY_SERVICE", "TEST_COMMITTED_EVENT"):
-            raise FoundryError("NS1R_CALLER_AUTHORITY_FORBIDDEN", "Creation authority is derived from the authenticated commit operation.")
         targets=self._validate_authority_targets(authority_type, targets)
         if (
             authority_type in {"talent_acquisition_provenance", "equipment_authority"}
@@ -2821,54 +2596,6 @@ class NonAspectAuthorityService:
              semantic.get("creation_authority"), evidence_hash, utcnow()))
         return evidence_id
 
-    def commit_evidence(self, project_id: str, *, authority_type: str | None = None, targets: dict[str, Any] | None = None,
-                        source_kind: str, source_identity: str, creation_authority: str | None = None,
-                        amount_awarded: int | None = None) -> dict[str, Any]:
-        """Materialize immutable evidence strictly from committed source semantics.
-
-        Caller fields are assertions only. They never create or broaden authority.
-        """
-        with self.db.transaction() as conn:
-            source = self._source_authority_semantics(conn, project_id, source_kind, source_identity)
-            semantic = source["authority"]
-            derived_type = semantic.get("authority_type")
-            derived_targets = semantic.get("targets")
-            derived_amount = semantic.get("amount_awarded")
-            derived_creation = semantic.get("creation_authority") or "COMMITTED_SOURCE"
-            if derived_type not in self.EVIDENCE_TYPES or not isinstance(derived_targets, dict):
-                raise FoundryError("NS1R_EVIDENCE_SOURCE_SEMANTICS_INVALID", "Committed authority semantics are invalid.")
-            if authority_type is not None and authority_type != derived_type:
-                raise FoundryError("NS1R_EVIDENCE_TYPE_MISMATCH", "Caller authority type differs from the committed source.")
-            if targets is not None and targets != derived_targets:
-                raise FoundryError("NS1R_EVIDENCE_TARGET_MISMATCH", "Caller targets differ from the committed source.")
-            if creation_authority is not None and creation_authority != derived_creation:
-                raise FoundryError("NS1R_EVIDENCE_CREATION_AUTHORITY_MISMATCH", "Caller creation authority differs from the committed source.")
-            if derived_type == "ap_award":
-                if source_kind != "PROJECT_EVENT" or not isinstance(derived_amount, int) or derived_amount <= 0:
-                    raise FoundryError("NS1R_AP_AWARD_SOURCE_INVALID", "AP amount and scope must come from an exact AP-award project event.")
-                if amount_awarded is not None and amount_awarded != derived_amount:
-                    raise FoundryError("NS1R_AP_AWARD_AMOUNT_MISMATCH", "Caller AP amount differs from the committed award event.")
-            elif derived_amount is not None or amount_awarded is not None:
-                raise FoundryError("NS1R_EVIDENCE_AMOUNT_FORBIDDEN", "Only AP-award evidence may carry an amount.")
-            if source_kind == "PROJECT_EVENT":
-                source_row = conn.execute("SELECT event_json FROM events WHERE project_id=? AND event_id=?", (project_id, source_identity)).fetchone()
-                revision = int(json.loads(source_row["event_json"])["project_revision"])
-            else:
-                revision = self._project_revision(project_id)
-            payload = {"project_id": project_id, "authority_type": derived_type, "targets": derived_targets,
-                       "source_kind": source_kind, "source_identity": source_identity, "source_hash": source["source_hash"],
-                       "project_revision": revision, "event_sequence": source["event_sequence"], "amount_awarded": derived_amount,
-                       "creation_authority": derived_creation}
-            evidence_hash = sha256_json(payload)
-            evidence_id = "nse_" + evidence_hash[:32]
-            conn.execute("""INSERT OR IGNORE INTO non_aspect_authority_evidence
-                (evidence_id,project_id,authority_type,targets_json,source_kind,source_identity,source_hash,project_revision,event_sequence,
-                 amount_awarded,amount_consumed,creation_authority,valid,revoked_at,evidence_hash,created_at)
-                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,NULL,?,?)""",
-                (evidence_id, project_id, derived_type, canonical_json(derived_targets), source_kind, source_identity, source["source_hash"],
-                 revision, source["event_sequence"], derived_amount, 0, derived_creation, evidence_hash, utcnow()))
-        return self.resolve_evidence(project_id, evidence_id)
-
     def resolve_evidence(self, project_id: str, evidence_id: str, *, authority_type: str | None = None,
                          targets: dict[str, Any] | None = None, require_available_ap: int | None = None) -> dict[str, Any]:
         if not isinstance(evidence_id, str) or not evidence_id:
@@ -2923,14 +2650,6 @@ class NonAspectAuthorityService:
         record.pop("targets_json", None)
         return record
 
-    def available_evidence(self, project_id: str) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            rows=[dict(r) for r in conn.execute("SELECT * FROM non_aspect_authority_evidence WHERE project_id=? AND valid=1 AND revoked_at IS NULL ORDER BY authority_type,evidence_id",(project_id,))]
-        items=[]
-        for r in rows:
-            r["targets"]=json.loads(r.pop("targets_json")); r["remaining_amount"]=None if r["amount_awarded"] is None else int(r["amount_awarded"])-int(r["amount_consumed"]); items.append(r)
-        return {"schema":"Tianxia.NonAspectAvailableEvidence.v1","project_id":project_id,"evidence":items}
-
     def _resolve_access_records(self, project_id: str, records: list[Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         resolved, blockers = [], []
         if not isinstance(records, list):
@@ -2963,55 +2682,6 @@ class NonAspectAuthorityService:
 
     _has_access_record = has_exact_access_record
 
-    def set_access_sources(self, project_id: str, records: list[dict[str, Any]]) -> dict[str, Any]:
-        records, blockers = self._resolve_access_records(project_id, records)
-        if blockers:
-            raise FoundryError("NS1R_ACCESS_SOURCE_INVALID", "Access-source records must be exact typed objects.", details={"blockers": blockers})
-        state = self.get_state(project_id)
-        state["access_source_records"] = deepcopy(records)
-        return self.save_state(project_id, state, operation="set_access_sources")
-
-    def set_primary_method(self, project_id: str, method_id: str, access_source_records: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-        if method_id not in self.methods:
-            raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "The selected Method ID is not accepted authority.", details={"method_id": method_id})
-        state = self.get_state(project_id)
-        records = deepcopy(state.get("access_source_records") or [])
-        if access_source_records:
-            added, added_blockers = self._resolve_access_records(project_id, deepcopy(access_source_records))
-            if added_blockers:
-                raise FoundryError("NS1R_ACCESS_SOURCE_INVALID", "Primary Method mutation contains invalid evidence.", details={"blockers": added_blockers})
-            records.extend(added)
-        blockers = self.validate_access_source_records([row["evidence_id"] for row in records], project_id)
-        if blockers:
-            raise FoundryError("NS1R_ACCESS_SOURCE_INVALID", "Primary Method mutation contains invalid evidence.", details={"blockers": blockers})
-        if not self.method_acquisition_satisfied(self.methods[method_id], records):
-            raise FoundryError("NS1R_METHOD_ACCESS_REQUIRED", "This Method cannot become Primary without exact acquisition evidence.", details={"method_id": method_id, "access_tier": self.methods[method_id]["acquisition"].get("access_tier")})
-        previous = state.get("primary_method_id")
-        if previous and previous != method_id and state.get("initial_creation_method_ids"):
-            state["initial_creation_method_active"] = False
-        if method_id not in state["known_method_ids"]:
-            state["known_method_ids"].append(method_id)
-            state["known_method_ids"].sort()
-        state["access_source_records"] = records
-        state["primary_method_id"] = method_id
-        grants = {row["path_id"] for row in self.methods[method_id]["explicit_ap_grants"] if row.get("grants_attainment_points")}
-        invalidated_paths = []
-        for path in state["paths"]:
-            if path.get("attainment", 0) > 0 and CANONICAL_TO_COMPACT[path["path_id"]] not in grants:
-                record = {"code": "PRIMARY_METHOD_NO_FUTURE_AP_ROUTE", "method_id": method_id, "path_id": path["path_id"], "historical_attainment_preserved": True, "subpath_or_tradition_preserved": bool(path.get("subpath_or_tradition_id")), "resource_values_preserved": True}
-                if record not in path.setdefault("invalidations", []):
-                    path["invalidations"].append(record)
-                invalidated_paths.append(path["path_id"])
-        state.setdefault("method_switch_history", []).append({"from_method_id": previous, "to_method_id": method_id, "at": utcnow(), "historical_attainment_preserved": True, "event_stream_rewritten": False, "resources_restored": False, "future_ap_invalidated_path_ids": invalidated_paths})
-        state.setdefault("ap_transaction_history", []).append({
-            "schema": "Tianxia.MethodAPAllocationTransaction.v1", "kind": "METHOD_SWITCH_BASELINE",
-            "method_id": method_id, "allocations": {row["path_id"]: int(row.get("attainment") or 0) for row in state["paths"]}, "attainment_points_allocated": 0,
-            "burden_multiplier": self.method_burden_multiplier(self.methods[method_id]), "ap_spent": 0,
-            "source_record_id": f"method_switch:{previous or 'none'}->{method_id}", "at": utcnow(),
-            "historical_attainment_preserved": True, "resources_restored": False,
-        })
-        return self.save_state(project_id, state, operation="set_primary_method")
-
     def method_burden_multiplier(self, method: dict[str, Any]) -> int:
         match = re.search(r"(\d+)×", str(method.get("ap_cost_multiplier_authority") or ""))
         if not match:
@@ -3021,22 +2691,6 @@ class NonAspectAuthorityService:
         if multiplier != expected:
             raise FoundryError("NS1R_AP_BURDEN_AUTHORITY_MISMATCH", "Method burden does not match accepted attainment scope.", details={"method_id": method["method_id"], "multiplier": multiplier, "expected": expected})
         return multiplier
-
-    def ap_eligibility(self, state_or_project: dict[str, Any] | str, path_id: str | None = None) -> dict[str, Any]:
-        state = self.get_state(state_or_project) if isinstance(state_or_project, str) else state_or_project
-        method_id = state.get("primary_method_id")
-        if not method_id:
-            return {"eligible": False, "blocker": {"code": "PRIMARY_METHOD_REQUIRED", "message": "Choose one acquired Primary Method before future Path AP can be routed."}}
-        method = self.methods[method_id]
-        targets = [path_id] if path_id else [row["path_id"] for row in state["paths"]]
-        rows = []
-        for canonical in targets:
-            if canonical not in CANONICAL_TO_COMPACT:
-                raise FoundryError("NS1R_PATH_ID_UNKNOWN", "The requested Path ID is not canonical.", details={"path_id": canonical})
-            compact = CANONICAL_TO_COMPACT[canonical]
-            grant = next(row for row in method["explicit_ap_grants"] if row["path_id"] == compact)
-            rows.append({"path_id": canonical, "compact_path_id": compact, "eligible": bool(grant["grants_attainment_points"]), "grant": deepcopy(grant), "compatibility_can_grant_ap": False})
-        return {"schema": "Tianxia.MethodGatedAPEligibility.v2", "primary_method_id": method_id, "allocation_rule": method["allocation_rule"], "attainment_scope": method["attainment_scope"], "ap_cost_multiplier_authority": method["ap_cost_multiplier_authority"], "numeric_burden_multiplier": self.method_burden_multiplier(method), "paths": rows, "thematic_compatibility_grants_ap": False}
 
     def _method_allocation_values(self, state: dict[str, Any], method: dict[str, Any]) -> dict[str, int]:
         values = {row["path_id"]: 0 for row in method["explicit_ap_grants"] if row.get("grants_attainment_points")}
@@ -3116,199 +2770,6 @@ class NonAspectAuthorityService:
         else:
             blockers.append({"code": "METHOD_ALLOCATION_RULE_UNSUPPORTED", "method_id": method["method_id"], "allocation_rule": rule})
         return blockers
-
-    def allocate_advancement(self, project_id: str, allocations: dict[str, int], *, evidence_id: str, idempotency_key: str) -> dict[str, Any]:
-        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
-            raise FoundryError("NS1R_AP_IDEMPOTENCY_REQUIRED", "AP allocation requires an idempotency key.")
-        if not isinstance(allocations, dict) or not allocations or any(path_id not in CANONICAL_TO_COMPACT or not isinstance(amount, int) or amount < 0 for path_id, amount in allocations.items()):
-            raise FoundryError("NS1R_AP_ALLOCATION_INVALID", "AP allocations must map canonical Path IDs to nonnegative integers.")
-        with self.db.transaction() as conn:
-            row=conn.execute("SELECT state_json,state_hash FROM non_aspect_character_states WHERE project_id=?",(project_id,)).fetchone()
-            if row is None: raise FoundryError("NS1R_STATE_NOT_FOUND","No NS1R state exists for this project.")
-            state=json.loads(row["state_json"]); before_hash=row["state_hash"]
-            if sha256_json(state)!=before_hash: raise FoundryError("NS1R_STATE_HASH_MISMATCH","The persisted non-Aspect state failed its integrity check.")
-            method_id=state.get("primary_method_id")
-            if not method_id: raise FoundryError("PRIMARY_METHOD_REQUIRED","A Primary Method is required for AP allocation.")
-            if method_id not in self.methods:
-                raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "A known Method ID is not accepted authority.", details={"method_id": method_id})
-            method=self.methods[method_id]; total=sum(allocations.values()); multiplier=self.method_burden_multiplier(method); required_spend=total*multiplier
-            operation_core={"evidence_id":evidence_id,"method_id":method_id,"target_cl":state["target_cl"],"allocations":allocations,"burden_multiplier":multiplier,"ap_spent":required_spend}
-            operation_hash=sha256_json(operation_core)
-            prior=conn.execute("SELECT operation_hash,transaction_json FROM non_aspect_ap_consumptions WHERE project_id=? AND idempotency_key=?",(project_id,idempotency_key)).fetchone()
-            if prior:
-                if prior["operation_hash"]!=operation_hash: raise FoundryError("NS1R_AP_RETRY_CONFLICT","An idempotency key cannot be replayed for another award, Method, target CL, or allocation.")
-                return json.loads(prior["transaction_json"])["state"]
-            erow=conn.execute("SELECT * FROM non_aspect_authority_evidence WHERE project_id=? AND evidence_id=?",(project_id,evidence_id)).fetchone()
-            if not erow: raise FoundryError("NS1R_EVIDENCE_NOT_FOUND","Evidence is missing or belongs to another project.")
-            targets=json.loads(erow["targets_json"]); remaining=int(erow["amount_awarded"] or 0)-int(erow["amount_consumed"] or 0)
-            if erow["authority_type"]!="ap_award" or targets!={"method_id":method_id,"target_cl":state["target_cl"]} or not erow["valid"] or erow["revoked_at"] or remaining<required_spend:
-                raise FoundryError("NS1R_AP_AWARD_INSUFFICIENT","The AP award is invalid, mismatched, or exhausted.")
-            source=self._source_authority_semantics(conn,project_id,erow["source_kind"],erow["source_identity"])
-            if source["source_hash"]!=erow["source_hash"] or source["authority"].get("amount_awarded")!=erow["amount_awarded"]: raise FoundryError("NS1R_EVIDENCE_SOURCE_STALE","The AP award source no longer matches.")
-            before={r["path_id"]:r["attainment"] for r in state["paths"]}; eligibility={r["path_id"]:r for r in self.ap_eligibility(state)["paths"]}
-            for path_id,amount in allocations.items():
-                if amount and not eligibility[path_id]["eligible"]: raise FoundryError("NS1R_METHOD_GATED_AP_ROUTE_BLOCKED","The Primary Method does not grant AP to this Path.",details=eligibility[path_id])
-                prow=next(r for r in state["paths"] if r["path_id"]==path_id)
-                if prow["attainment"]+amount>state["target_cl"]: raise FoundryError("NS1R_PATH_ATTAINMENT_EXCEEDS_TARGET_CL","Allocated AP would exceed target CL.")
-                prow["attainment"]+=amount
-            tx={"schema":"Tianxia.MethodAPAllocationTransaction.v1","kind":"ADVANCEMENT","method_id":method_id,"allocations":deepcopy(allocations),"attainment_points_allocated":total,"burden_multiplier":multiplier,"ap_spent":required_spend,"evidence_id":evidence_id,"source_record_id":erow["source_identity"],"idempotency_key":idempotency_key,"operation_hash":operation_hash,"before_state_hash":before_hash,"before":before,"after":{r["path_id"]:r["attainment"] for r in state["paths"]},"at":utcnow(),"compatibility_granted_ap":False,"resources_restored":False}
-            state.setdefault("ap_transaction_history",[]).append(tx); blockers=self.validate_allocation_state(state,method)
-            if blockers: raise FoundryError("NS1R_METHOD_ALLOCATION_RULE_VIOLATION","The AP transaction violates exact Method allocation authority.",details={"blockers":blockers})
-            state["revision"]=int(state.get("revision") or 0)+1; state["updated_at"]=utcnow(); state=self._derive_state(state,operation="allocate_advancement"); state_hash=sha256_json(state)
-            cur=conn.execute("UPDATE non_aspect_authority_evidence SET amount_consumed=amount_consumed+? WHERE project_id=? AND evidence_id=? AND amount_awarded-amount_consumed>=?",(required_spend,project_id,evidence_id,required_spend))
-            if cur.rowcount!=1: raise FoundryError("NS1R_AP_AWARD_INSUFFICIENT","Concurrent AP consumption exhausted this award.")
-            cur=conn.execute("UPDATE non_aspect_character_states SET state_json=?,state_hash=?,updated_at=?,authority_snapshot_hash=? WHERE project_id=? AND state_hash=?",(canonical_json(state),state_hash,state["updated_at"],state["authority_snapshot_hash"],project_id,before_hash))
-            if cur.rowcount!=1: raise FoundryError("NS1R_STATE_CONCURRENT_MODIFICATION","The advancement state changed concurrently; retry with a new operation.")
-            conn.execute("INSERT INTO non_aspect_ap_consumptions(project_id,evidence_id,idempotency_key,operation_hash,amount,transaction_json,created_at) VALUES(?,?,?,?,?,?,?)",(project_id,evidence_id,idempotency_key,operation_hash,required_spend,canonical_json({"state":state,"transaction":tx}),utcnow()))
-        return deepcopy(state)
-
-    def set_path_attainment(
-        self, project_id: str, path_id: str, attainment: int, *,
-        operation_mode: str = "ADMINISTRATIVE_PRESERVATION", source_record_id: str = "validated_administrative_attainment_reduction",
-    ) -> dict[str, Any]:
-        state = self.get_state(project_id)
-        if path_id not in CANONICAL_TO_COMPACT:
-            raise FoundryError("NS1R_PATH_ID_UNKNOWN", "The requested Path ID is not canonical.", details={"path_id": path_id})
-        if not isinstance(attainment, int) or not 0 <= attainment <= state["target_cl"]:
-            raise FoundryError("NS1R_PATH_ATTAINMENT_INVALID", "Path attainment must be from 0 through target CL.")
-        row = next(item for item in state["paths"] if item["path_id"] == path_id)
-        delta = attainment - row["attainment"]
-        if delta > 0:
-            raise FoundryError(
-                "NS1R_RAW_ATTAINMENT_ADVANCEMENT_FORBIDDEN",
-                "Normal advancement must use the typed AP allocation operation so Method routing and burden cannot be bypassed.",
-                details={"path_id": path_id, "current": row["attainment"], "requested": attainment},
-            )
-        if operation_mode not in {"ADMINISTRATIVE_PRESERVATION", "MIGRATION_PRESERVATION"}:
-            raise FoundryError("NS1R_ATTAINMENT_OPERATION_MODE_INVALID", "Raw attainment reduction is restricted to deterministic administrative or migration preservation.")
-        if not isinstance(source_record_id, str) or not source_record_id.strip():
-            raise FoundryError("NS1R_AP_SOURCE_RECORD_REQUIRED", "Administrative attainment preservation requires exact source-record identity.")
-        before = row["attainment"]
-        row["attainment"] = attainment
-        state.setdefault("administrative_attainment_history", []).append({
-            "path_id": path_id, "before": before, "after": attainment, "kind": operation_mode,
-            "source_record_id": source_record_id, "at": utcnow(), "event_stream_rewritten": False,
-            "resources_restored": False, "normal_advancement_bypass": False,
-        })
-        return self.save_state(project_id, state, operation="set_path_attainment")
-
-    def set_resource(self, project_id: str, path_id: str, *, current: int | None, maximum: int | None) -> dict[str, Any]:
-        state = self.get_state(project_id)
-        if path_id not in CANONICAL_TO_COMPACT:
-            raise FoundryError("NS1R_PATH_ID_UNKNOWN", "The requested Path ID is not canonical.")
-        row = next(item for item in state["paths"] if item["path_id"] == path_id)
-        before = deepcopy(row["resource"])
-        row["resource"]["current"] = current
-        row["resource"]["maximum"] = maximum
-        state.setdefault("resource_change_history", []).append({"path_id": path_id, "before": before, "after": {"current": current, "maximum": maximum}, "conversion": False, "substitution": False, "automatic_refill": False})
-        return self.save_state(project_id, state, operation="set_resource")
-
-    def select_subpath(self, project_id: str, path_id: str, selection_id: str, access_source_records: list[dict[str, Any]] | None = None,
-                       *, acquisition_choices: dict[str, str] | None = None,
-                       aspects: list[str] | None = None) -> dict[str, Any]:
-        from non_aspect_authority.prerequisites import required_aspects
-        from character_creation.acquisition_choices import definitions as choice_definitions, validate as validate_acquisition_choices
-
-        state = self.get_state(project_id)
-        if path_id not in CANONICAL_TO_COMPACT:
-            raise FoundryError("NS1R_PATH_ID_UNKNOWN", "The requested Path ID is not canonical.")
-        choice = self.subpaths.get(selection_id)
-        if not choice:
-            raise FoundryError("NS1R_SUBPATH_ID_UNKNOWN", "The selected Subpath or Tradition is not accepted authority.", details={"selection_id": selection_id})
-        if choice["owning_path_id"] != path_id:
-            raise FoundryError("NS1R_PATH_SUBPATH_MISMATCH", "That Subpath or Tradition belongs to a different Path.", details={"path_id": path_id, "selection_id": selection_id, "owning_path_id": choice["owning_path_id"]})
-        row = next(item for item in state["paths"] if item["path_id"] == path_id)
-        minimum_cl = self.subpath_minimum_cl(choice)
-        if row["attainment"] < minimum_cl:
-            raise FoundryError("NS1R_SUBPATH_CL3_REQUIRED", "The choice requires its exact minimum Path attainment.", details={"path_id": path_id, "attainment": row["attainment"], "minimum_cl": minimum_cl})
-        required = required_aspects(selection_id)
-        if required:
-            # The character's own Aspects are owner input like its evidence; a
-            # name, tag or loose row is not acquisition. No equivalent Secret
-            # principle of absence is certified by this build.
-            supplied_aspects = {key for key in (aspects or []) if isinstance(key, str)}
-            supplied_aspects |= set(row.get("subpath_acquired_aspects") or [])
-            if not (supplied_aspects & required):
-                raise FoundryError(
-                    "NS1R_SUBPATH_PREREQUISITE_UNMET",
-                    "This Subpath requires the Way of the Void (or an equivalent Secret principle of absence) before it can be acquired.",
-                    details={"selection_id": selection_id, "required_aspects": sorted(required)},
-                )
-        records = deepcopy(state.get("access_source_records") or [])
-        if access_source_records:
-            added, added_blockers = self._resolve_access_records(project_id, deepcopy(access_source_records))
-            if added_blockers:
-                raise FoundryError("NS1R_ACCESS_SOURCE_INVALID", "Primary Method mutation contains invalid evidence.", details={"blockers": added_blockers})
-            records.extend(added)
-        blockers = self.validate_access_source_records([row["evidence_id"] for row in records], project_id)
-        if blockers:
-            raise FoundryError("NS1R_ACCESS_SOURCE_INVALID", "Subpath mutation contains invalid evidence.", details={"blockers": blockers})
-        access = choice.get("access") or {}
-        if access.get("access_source_record_required") and not self.has_exact_access_record(
-            records,
-            "subpath_access",
-            selection_id=selection_id,
-            path_id=path_id,
-        ):
-            raise FoundryError(
-                "NS1R_RESTRICTED_TRADITION_ACCESS_REQUIRED",
-                "The restricted Subpath or Spirit Tradition requires its exact access-source record.",
-                details={"selection_id": selection_id, "content_type": "Spirit Tradition" if choice.get("option_type") == "tradition" else f"{choice.get('owning_path_name') or 'Path'} Subpath"},
-            )
-        definitions = {key: definition for key, definition in choice_definitions().items()
-                       if definition["parent_id"] == selection_id}
-        required_choices = any(definition.get("native_admission") for definition in definitions.values())
-        permanent = (state.get("permanent_acquisition_choices") or {}).get(selection_id) or {}
-        same_selection = row.get("subpath_or_tradition_id") == selection_id
-        supplied = acquisition_choices
-        if supplied is None and permanent:
-            supplied = permanent
-        if supplied is None and same_selection:
-            supplied = row.get("acquisition_choices")
-        selected_choices = validate_acquisition_choices([selection_id], supplied,
-                                                        require_complete=required_choices)
-        if any(selected_choices.get(key) != value for key, value in permanent.items()):
-            raise FoundryError("ACQUISITION_CHOICE_ALREADY_ESTABLISHED",
-                               "This permanent acquisition choice is already established. Changing it requires its source procedure.")
-        if same_selection and row.get("acquisition_choices") and row["acquisition_choices"] != selected_choices:
-            raise FoundryError("ACQUISITION_CHOICE_ALREADY_ESTABLISHED",
-                               "This permanent acquisition choice is already established. Changing it requires its source procedure.")
-        state["access_source_records"] = records
-        row["subpath_or_tradition_id"] = selection_id
-        row["acquisition_choices"] = selected_choices
-        if required:
-            row["subpath_acquired_aspects"] = sorted(required)
-        retained = {key: value for key, value in selected_choices.items()
-                    if definitions[key].get("permanent")}
-        if retained:
-            state.setdefault("permanent_acquisition_choices", {})[selection_id] = retained
-        row["subpath_or_tradition_acquisition_provenance"] = {
-            "schema": "TianxiaFactory.AcquisitionProvenance.v1",
-            "canonical_content_id": selection_id,
-            "content_type": "Spirit Tradition" if choice.get("option_type") == "tradition" else f"{choice.get('owning_path_name') or 'Path'} Subpath",
-            "access_category": access.get("canonical_category") or access["tier"].capitalize(),
-            "source": "post-creation-authority-selection",
-            "recorded": True,
-        }
-        return self.save_state(project_id, state, operation="select_subpath")
-
-    def select_foundation(self, project_id: str, foundation_id: str | None) -> dict[str, Any]:
-        state = self.get_state(project_id)
-        if foundation_id is not None and foundation_id not in self.foundations:
-            if any(row["foundation_id"] == foundation_id for row in self.theoretical_foundations):
-                raise FoundryError("THEORETICAL_CHAKRA_FOUNDATION_NONPLAYABLE", "Theoretical Chakra concepts cannot be selected, exported, or used in tournament play.")
-            raise FoundryError("NS1R_FOUNDATION_ID_UNKNOWN", "The selected Foundation is not orthodox authority.")
-        if foundation_id is not None:
-            # Same rule as creation and the lock path: Foundations open at the
-            # published acquisition CL (INITIAL_FOUNDATION_MECHANICS_POLICY).
-            refuse_foundation_below_acquisition_cl(
-                target_cl=state.get("target_cl"),
-                acquisition_cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"],
-                foundation_ids=[foundation_id],
-                details={"foundation_id": foundation_id},
-            )
-        state["foundation_id"] = foundation_id
-        return self.save_state(project_id, state, operation="select_foundation")
 
     def _foundation_projection(self, state: dict[str, Any]) -> dict[str, Any] | None:
         from non_aspect_authority.foundation_mechanics import foundation_compatibility_text
@@ -3391,7 +2852,7 @@ class NonAspectAuthorityService:
             blockers.append({"code": "COMPATIBILITY_STATE_UNSUPPORTED", "state": state})
         return {"blockers": blockers, "warnings": warnings}
 
-    def validate_background(self, background_id: str, *, selected_route_ids: dict[str, Any] | None = None, require_complete: bool = False) -> dict[str, Any]:
+    def validate_background(self, background_id: str, *, selected_route_ids: dict[str, Any] | None = None) -> dict[str, Any]:
         row = self.backgrounds.get(background_id)
         if not row:
             raise FoundryError("NS1R_BACKGROUND_ID_UNKNOWN", "The selected Background is not accepted authority.")
@@ -3417,11 +2878,10 @@ class NonAspectAuthorityService:
         for field in ("equipment_authority_id", "skills_authority_id", "tools_languages_trades_authority_id"):
             if routes.get(field) and routes[field] != authority[field]:
                 blockers.append({"code": "BACKGROUND_AUTHORITY_ROUTE_MISMATCH", "field": field, "expected": authority[field], "actual": routes[field]})
-        if require_complete:
-            required = {"background_route_record_id", "background_aspect_choice_id", "background_talent_choice_id", "origin_insight_choice_id", "ability_grant_mode_id", "equipment_authority_id", "skills_authority_id", "tools_languages_trades_authority_id"}
-            for field in sorted(required):
-                if field not in routes:
-                    blockers.append({"code": "BACKGROUND_ROUTE_SELECTION_REQUIRED", "field": field})
+        required = {"background_route_record_id", "background_aspect_choice_id", "background_talent_choice_id", "origin_insight_choice_id", "ability_grant_mode_id", "equipment_authority_id", "skills_authority_id", "tools_languages_trades_authority_id"}
+        for field in sorted(required):
+            if field not in routes:
+                blockers.append({"code": "BACKGROUND_ROUTE_SELECTION_REQUIRED", "field": field})
         return {
             "schema": "Tianxia.BackgroundGrantValidation.v2", "background": deepcopy(row),
             "exact_route_authority": deepcopy(authority), "selected_routes": routes,
@@ -3432,30 +2892,6 @@ class NonAspectAuthorityService:
     def readiness(self, state_or_project: dict[str, Any] | str) -> dict[str, Any]:
         state = self.get_state(state_or_project) if isinstance(state_or_project, str) else self._derive_state(state_or_project, operation="readiness")
         return deepcopy(state["readiness"])
-
-    def migration_preview(self, legacy: dict[str, Any]) -> dict[str, Any]:
-        path_ids = _unique_strings(list(legacy.get("path_ids") or []), code="NS1R_DUPLICATE_PATH_ID", field="legacy Path")
-        method_ids = _unique_strings(list(legacy.get("method_ids") or []), code="NS1R_DUPLICATE_METHOD_ID", field="legacy Method")
-        blockers: list[dict[str, Any]] = []
-        inferred = None
-        records = list(legacy.get("access_source_records") or [])
-        blockers.extend(self.validate_access_source_records(records))
-        for path_id in path_ids:
-            if path_id not in CANONICAL_TO_COMPACT:
-                blockers.append({"code": "LEGACY_PATH_MAPPING_REQUIRED", "path_id": path_id})
-        if len(method_ids) == 1 and method_ids[0] in self.methods:
-            candidate = self.methods[method_ids[0]]
-            if not self.method_acquisition_satisfied(candidate, records):
-                blockers.append({"code": "LEGACY_METHOD_ACQUISITION_EVIDENCE_REQUIRED", "method_id": method_ids[0]})
-            active_compact = {CANONICAL_TO_COMPACT[path] for path in path_ids if path in CANONICAL_TO_COMPACT}
-            granted = {row["path_id"] for row in candidate["explicit_ap_grants"] if row["grants_attainment_points"]}
-            if not active_compact <= granted:
-                blockers.append({"code": "LEGACY_PRIMARY_METHOD_ROUTE_CONFLICT", "method_id": method_ids[0], "active_path_ids": path_ids})
-            if not blockers:
-                inferred = method_ids[0]
-        else:
-            blockers.append({"code": "PRIMARY_METHOD_MIGRATION_REQUIRED", "message": "Exactly one accepted historical Method is required for deterministic inference."})
-        return {"schema": "Tianxia.NS1RMigrationPreview.v2", "status": "DETERMINISTIC" if not blockers else "MIGRATION_REQUIRED", "inferred_primary_method_id": inferred, "persistent_path_tracks": [{"path_id": canonical, "attainment": int((legacy.get("path_attainment") or {}).get(canonical, 0))} for _, canonical, *_ in PATH_ORDER], "event_stream_rewrite": False, "retroactive_resource_grants": False, "blockers": blockers}
 
     def export_state(self, project_id: str) -> dict[str, Any] | None:
         with self.db.connection() as conn:
@@ -3658,16 +3094,11 @@ class NonAspectAuthorityService:
             raise FoundryError("NS1R_IMPORTED_FINAL_STATE_SEMANTIC_MISMATCH","Imported final state differs from shared semantic derivation.")
         return state, sha256_json(state), deepcopy(ledger)
 
-    def import_state(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-        state, _, _ = self.validate_import_payload(project_id, payload)
-        return self.save_state(project_id, state, operation="import_state")
-
 
 def project_locked_method_catalog_records_from_authority(
     authority_root: str | Path,
     *,
     project_root: str | Path | None = None,
-    mechanical: bool = False,
 ) -> list[dict[str, Any]]:
     """Project the authenticated Method registry without constructing a DB.
 
@@ -3735,7 +3166,7 @@ def project_locked_method_catalog_records_from_authority(
     context.method_registry_commitment_sha256 = _hash_file(registry_path)
     context.methods = {method["method_id"]: method for method in methods}
     context.authority_snapshot_hash = sha256_json({name: meta["sha256"] for name, meta in sorted(identity["files"].items())})
-    records = [context.project_locked_method_catalog_record(method_id, mechanical=mechanical) for method_id in sorted(context.methods)]
+    records = [context.project_locked_method_catalog_record(method_id, mechanical=True) for method_id in sorted(context.methods)]
 
     return records
 

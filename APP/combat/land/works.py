@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import math
 
-from .nature import between, chambers
+from .nature import chambers
 from .parts import BUSY, PROPS, centre, corner, corners, fields, grow, hazards, heaps, house, huts, inside, lamps, patches, planks, road, shores, walkway
 from .rooms import furnish
 from .shapes import away, blob, normals, rectangle, ribbon, smooth, trace
-from .site import CLIFF, DATA, DRESS, LANE, PAVED, ROOM, SOLID, STANDING, START, WATER
+from .site import DATA, DRESS, LANE, PAVED, ROOM, STANDING, START, WATER
 
 
 def edge(s, line, gaps, look, ft=4, half=1.3, steps=None):

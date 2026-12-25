@@ -792,6 +792,13 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     seen = play.act(who, "It is over.", "Paid.", "TIME | 1 hour")
     assert f"stands before {keeper} at Xiazhou" in play.asked[-2] and (seen["place"]["name"], seen["standing"]["merit"], seen["standing"]["heat"]) == ("Xiazhou", 2, 0)
     assert seen["you"]["coin"] == before + int(job["pay"].split()[0]) * 100 and job["title"] not in str(seen["standing"]["board"])
+    friend, _ = disciple(play, party=who["party"])  # nobody takes a friend away from what they are in the middle of
+    play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=play.game.view(who["party"], who["player"])["standing"]["board"][0]["title"])
+    scene, name = gm.Scene(world, who["party"], friend["player"]), world.thing(who["player"])["name"]
+    assert play.game.view(friend["party"], friend["player"])["stays"] == scene.stays and scene.stays.startswith(f"{name} is in the middle of") and scene.stays in crossing.page(scene)
+    assert not crossing.meant(scene, "I travel to Xiazhou and sail to Yamato.") and not roads.page(scene)
+    assert not play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")["stays"]
+    assert play.act(friend, "The barge, for two.", "TIME | 1 hour", kind="travel", text="Xiazhou")["place"]["name"] == "Xiazhou"
 
 
 def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):

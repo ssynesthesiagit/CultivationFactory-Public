@@ -56,7 +56,7 @@ def test_activity_tracks_browser_polls_and_finished_matches_without_side_effects
             assert row["seconds_since_change"] == row["seconds_since_event"]   # only committed changes count
 
         # A non-poll match endpoint also stamps activity.
-        response = client.get(f"/api/tabletop/matches/{mid}/summary")
+        response = client.get(f"/api/tabletop/matches/{mid}/seat-decisions")
         assert response.status_code == 200, response.text
         [row] = client.get("/api/tabletop/activity").json()
         assert 0 <= row["seconds_since_request"] < 5

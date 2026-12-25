@@ -16,7 +16,7 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
 from tests.tabletop_support import MAP
-from tests.persistence_support import replays
+from tests.persistence_support import replays, snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -121,7 +121,7 @@ def test_manual_answer_reuses_its_engine_without_changing_the_feed(tmp_path, mon
     fresh_table = TabletopService(counter.watch(fresh), tmp_path)
     # Cover the played journal with a valid checkpoint, so the presentation
     # loader can answer without running recovery's genesis replay.
-    fresh._load_session(match_id).mechanical.explicit_snapshot()
+    snapshot(fresh._load_session(match_id).mechanical)
     counter.reset()
     assert fresh_table.events(match_id, after) == result["events"]
     assert counter.loads == 0

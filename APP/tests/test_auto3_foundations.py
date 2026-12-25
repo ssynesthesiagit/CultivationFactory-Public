@@ -106,9 +106,9 @@ def test_body_tempering_in_play_halves_mundane_slashing_but_not_cultivation_slas
         "effects": [{"type": "attack", "attack_kind": "weapon"}], "range_ft": None, "mundane": True}})
     engine.action_catalog["src.palm"] = SimpleNamespace(parameters={"typed": {
         "effects": [{"type": "save"}]}})
-    assert typed_reactions.resists(engine, me, "SLASHING", "src.blade")
-    assert not typed_reactions.resists(engine, me, "SLASHING", "src.palm")
-    assert not typed_reactions.resists(engine, me, "FIRE", "src.blade")
+    assert typed_reactions._defenses(engine, me, "SLASHING", "src.blade", None)["resist"]
+    assert not typed_reactions._defenses(engine, me, "SLASHING", "src.palm", None)["resist"]
+    assert not typed_reactions._defenses(engine, me, "FIRE", "src.blade", None)["resist"]
 
     hp = me.current_hp
     engine._commit_damage(me, 10, "SLASHING", "src.blade", foe.entity_id, None, reaction_depth=0)

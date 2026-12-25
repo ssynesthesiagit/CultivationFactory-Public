@@ -146,16 +146,6 @@ def goes(engine, way, start, end, point):
     return {'approached': gain <= -5, 'orbited': abs(gain) <= 5, 'departed': gain >= 5}[way]
 
 
-def willing_squares(payload):
-    """Squares of willing movement in a MOVEMENT_COMMITTED receipt (the forced separation leg is not counted)."""
-    return max(0, len(willing_route(payload or {})) - 1)
-
-
-def willing_feet(engine, payload):
-    """Feet of willing movement in a MOVEMENT_COMMITTED receipt; every willing-distance reader uses this one count."""
-    return willing_squares(payload) * engine.grid.square_size_ft
-
-
 def approached_ft(engine: Any, actor: Any, target: Any) -> int:
     moves = []
     for event in reversed(engine.events):

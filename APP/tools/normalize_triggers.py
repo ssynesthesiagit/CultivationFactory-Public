@@ -1,4 +1,4 @@
-"""Normalize every reaction/triggered-feature trigger into one shared canonical grammar (owner 2026-09-26).
+"""Normalize every reaction/triggered-feature trigger into one shared canonical grammar.
 
 The owner made these Aspects over many sessions; trigger wording drifted ("targets you with an
 attack" vs "makes an attack roll against you" vs "is targeted by an attack"). This tool asks DeepSeek
@@ -8,8 +8,7 @@ combat/reaction_triggers.py's classify_mechanic overlay (combat/trigger_overlay.
 agent's new engine hooks -- while keeping the owner's intent. It does NOT edit the rulebook sources,
 the catalog, or character creation: it only appends rows to
 authority/typed_mechanics/trigger_normalization.jsonl, resumed by (mechanic_id, text_sha256), so a
-run can stop and pick back up. See docs/rules/TRIGGER_NORMALIZATION_REVIEW.md for the grammar's owner
--facing write-up and the current review queue.
+run can stop and pick back up.
 
 Scope (three groups, de-duplicated by mechanic_id -- printed by --scope before any call):
   1. every mechanic whose activation.economy is "reaction";
@@ -41,7 +40,7 @@ from type_resources import _call  # noqa: E402  (reuse the owner's Command Code 
 AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 OUT = APP / "authority/typed_mechanics/trigger_normalization.jsonl"
 SCHEMA = "TianxiaFoundry.TriggerNormalization.v1"
-COMMANDCODE_MODEL = "deepseek/deepseek-v4.1-flash"  # the only model to run through Command Code (owner 2026-09-26)
+COMMANDCODE_MODEL = "deepseek/deepseek-v4.1-flash"  # the only model to run through Command Code
 
 EVENTS = [
     "attacked", "hit", "missed", "damaged", "drop_to_zero", "bloodied",
@@ -291,8 +290,8 @@ def main() -> int:
                 continue
             checked, rejected = validate(result, key, mechanic.get("name") or "", trigger)
             approved = checked["confidence"] in ("high", "medium") and not checked["intent_changed"]
-            # Stored rows are typed fields only, keyed by the printed source text hash
-            # (OLDDATAALL5): the overlay parser reads no stored phrase, and a row whose
+            # Stored rows are typed fields only, keyed by the printed source text hash:
+            # the overlay parser reads no stored phrase, and a row whose
             # trigger carries a condition the typed fields cannot state is GM handling.
             if checked["condition"] or checked["extra_conditions"]:
                 checked = {**checked, "event": "other"}

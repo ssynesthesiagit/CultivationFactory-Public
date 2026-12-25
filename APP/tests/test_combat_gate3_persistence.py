@@ -10,7 +10,6 @@ from combat.gate2_runtime_models import ActionIntent
 from combat.gate3_reducer import (
     GATE2_EVENT_TYPES,
     Gate3EventReducer,
-    reducer_coverage_document,
 )
 from combat.gate3_storage import Gate3MatchStore, Gate3Persistence
 from combat.saved_fight_format import UnsupportedSavedFight
@@ -72,19 +71,6 @@ def play_to_terminal(persistence: Gate3Persistence):
 def diagnostic_code(exc: BaseException) -> str | None:
     diagnostic = getattr(exc, "diagnostic", None)
     return getattr(diagnostic, "code", None)
-
-
-def test_replay_completeness_declares_every_gate2_event_type() -> None:
-    doc = reducer_coverage_document()
-    assert doc["status"] == "PASS"
-    # Track the declared schema as other lanes add events; the old constant 53
-    # was already stale against the integrated base's 60 event types.
-    assert doc["declared_gate2_event_type_count"] == len(GATE2_EVENT_TYPES)
-    assert doc["handled_event_type_count"] == len(GATE2_EVENT_TYPES)
-    assert {'RELATION_CHANGED', 'ACTOR_SIDE_CHANGED'} <= GATE2_EVENT_TYPES
-    assert doc["missing_event_types"] == []
-    assert Gate3EventReducer().handled_event_types == GATE2_EVENT_TYPES
-    assert doc["generic_state_patch_supported"] is False
 
 
 def test_concurrent_writer_is_rejected(tmp_path: Path) -> None:

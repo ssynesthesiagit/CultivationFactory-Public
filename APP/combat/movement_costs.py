@@ -65,7 +65,6 @@ def walk_edge_surcharge(engine, actor):
     return price
 
 
-# --- Folded from combat.ext.general_combat_riders (ENGINLIVE16).
 _DIRECTION = ContextVar("directed_forced_movement", default=None)
 BURDEN = "condition:typed.standing_burden"
 DIRECTIONS = {"north": (0, -1), "northeast": (1, -1), "east": (1, 0),

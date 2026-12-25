@@ -53,7 +53,7 @@
     return lines.join("\n\n");
   }
 
-  // The compact Armor Class card (owner 2026-10-08, SOL192): one equation a basic-D&D player reads at a glance,
+  // The compact Armor Class card: one equation a basic-D&D player reads at a glance,
   // e.g. "AC 17 = 10 + 2 Dex + 5 Shield spell (this fight)", the conditional bonuses in a line, and the complete
   // calculation above (armorBreakdown) under "Full calculation". Same numbers as armorBreakdown; nothing recomputed
   // beyond the sums it already prints.

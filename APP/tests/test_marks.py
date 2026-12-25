@@ -121,7 +121,7 @@ def test_block_mark_applies_a_condition_and_the_feed_names_it():
 
     applied = [e.model_dump(mode="json") for e in engine.events if e.event_type == "CONDITION_APPLIED"
               and e.payload.get("condition_id") == condition_id]
-    feed = format_history_feed(applied, [], pre_state=None, post_state={"actors": {}},
+    feed = format_history_feed(applied, [], post_state={"actors": {}},
                                actor_names={actor_id: "Lianhui", target.entity_id: "Tang Zhenfeng"}, definition_names={})
     # fix/log1 (merge cac068a1) deliberately calls the named condition a mark;
     # keep the exact owner, printed mark name and affected creature assertion.
@@ -134,7 +134,7 @@ def test_an_effect_the_rules_do_not_name_is_told_by_what_caused_it():
            "payload": {"condition_id": "condition:typed.save_against", "instance_id": "i",
                        "gate3_condition_after": {"source_definition_id": "action:src", "data": {}}}}
     end = {**row, "event_type": "CONDITION_REMOVED", "event_sequence": 2, "payload": {"condition_id": "condition:typed.save_against", "instance_id": "i"}}
-    feed = format_history_feed([row, end], [], pre_state=None, post_state={"actors": {}}, actor_names={"a": "Lianhui", "b": "Tang"},
+    feed = format_history_feed([row, end], [], post_state={"actors": {}}, actor_names={"a": "Lianhui", "b": "Tang"},
                                definition_names={"action:src": "Dream Refinement"})
     assert [line["summary"].split(";")[0].rstrip(".") for line in feed] == ["Tang is affected by Dream Refinement", "Dream Refinement no longer affects Tang"]
 

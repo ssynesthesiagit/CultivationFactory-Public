@@ -11,5 +11,5 @@ def test_printed_cl_prerequisites_are_enforced_gates():
                 "tianxia.talent.sand.glass_burial_mirage_arts#sand_burrow_step"):
         assert mechanics[key]["min_cl"] == 5
         assert not mechanics[key]["riders"]
-    assert min_cl_ready(None, {"min_cl": 5, "numbers": {"cl": 4}}) is False
-    assert min_cl_ready(None, {"min_cl": 5, "numbers": {"cl": 5}}) is None
+    assert min_cl_ready({"min_cl": 5, "numbers": {"cl": 4}}) is False
+    assert min_cl_ready({"min_cl": 5, "numbers": {"cl": 5}}) is None

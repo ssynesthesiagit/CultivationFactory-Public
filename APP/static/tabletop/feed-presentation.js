@@ -33,7 +33,7 @@ export function mapObjectFeed(rows) {
   return result;
 }
 
-// The default Combat log: one entry per action (owner 2026-11-13, FEEDSUMMARY1). Each row's `brief`
+// The default Combat log: one entry per action. Each row's `brief`
 // (combat/feed_brief.py) names its group -- one action, with everything inside it, or one turn change --
 // and what it adds: a headline, a turn header, a sentence, or nothing new. Consecutive rows of one group
 // fold into one entry, starting from `last` (the entry already at the bottom of the log), so an action whose

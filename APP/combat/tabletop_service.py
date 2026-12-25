@@ -1,4 +1,4 @@
-"""Tabletop API behaviour on top of the combat service (owner 2026-09-25).
+"""Tabletop API behaviour on top of the combat service.
 
 The table asks for one compact ``state`` (the presentation, the map's vectors and
 the current fighter's action menu grouped into buttons), submits a chosen candidate
@@ -21,11 +21,10 @@ from typing import Any
 
 from app.core import FoundryError
 import path_keys
-from rule_files import rule_json
 
 from . import ground_text
 from . import busy, fight_stream, immortal, journal_feed
-from .history_feed import format_history_feed, concealed_condition_instances
+from .history_feed import format_history_feed
 from .status_text import printed_rules as _rules_texts
 from .tabletop import (
     ButtonStore,
@@ -220,7 +219,7 @@ def _uses_phrase(action: str, affected: str, actor_name: str, preposition: str =
     """"uses <ability> [on <creature>]": the clause an Ask-me question uses to name what happened.
 
     A self-only ability has no second creature to name, and "Song Sheruo uses Stomping Step on
-    Song Sheruo" read as if the ability landed on somebody else (OC13; Stomping Step, a mantles
+    Song Sheruo" read as if the ability landed on somebody else (Stomping Step, a mantles
     or teleport step choice, and any plug-in that records ``affected_id`` as the actor). The target
     is therefore named only when it is a creature other than the one acting, compared by the
     trigger's own ids (see :func:`_acts_on_itself`), never by the two printed names. The ability,
@@ -291,7 +290,7 @@ class TabletopService:
         # Geometry only: no engine, candidate ids or mutable menu rows retained.
         self._area_previews: OrderedDict[tuple, tuple[tuple[int, int], ...]] = OrderedDict()
         self._area_previews_lock = threading.Lock()
-        # Creature ids each viewer has been shown (GHOSTMARK1BF9). Bounded to 256 viewers; in-process only, so a
+        # Creature ids each viewer has been shown. Bounded to 256 viewers; in-process only, so a
         # restart forgets them and the browser then purges its unconfirmed marks (no state is written to disk).
         self._shown_ids_lock = threading.Lock()
         self._shown_ids: OrderedDict[tuple, frozenset[str]] = OrderedDict()
@@ -314,7 +313,7 @@ class TabletopService:
 
     def record_request(self, match_id: str, command: bool = False) -> None:
         """Remember an HTTP request for an existing match, in process memory only. COMMAND: a player's command (any
-        non-GET request), as opposed to the page polling state (FIGHTACTIVE1, Ino 2026-10-31: a frozen fight's open tab,
+        non-GET request), as opposed to the page polling state (a frozen fight's open tab,
         polling every 3 s, read as a live fight for 40 min, holding exports and deploys)."""
         if (self._match_dir(match_id) / "Manifest.json").is_file():
             with self._activity_lock:
@@ -341,7 +340,7 @@ class TabletopService:
             try:
                 manifest = json.loads(path.read_text(encoding="utf-8"))
                 # The manifest is rewritten at every committed transaction, by anyone (AI seats too), never by a read:
-                # its mtime is the fight's last change (FIGHTACTIVE1, Ino: an AI-vs-AI fight being watched changes).
+                # its mtime is the fight's last change (an AI-vs-AI fight being watched changes).
                 event = max(0.0, time.time() - path.stat().st_mtime)
             except FileNotFoundError:
                 continue
@@ -536,24 +535,6 @@ class TabletopService:
             if len(self._names) > 64:
                 self._names.pop(next(iter(self._names)))
         return self._names[match_id]
-
-    @_one_at_a_time
-    def set_match_ambient(self, match_id: str, ambient: dict[str, Any]) -> dict[str, Any]:
-        """Set the table owner's light for this fight: one recorded AMBIENT_SET event, never a file (combat/match_ambient.py).
-
-        Fog and light are keyed on the fight's state_version, which the event advances, so the next read recomputes
-        both from the new light; nothing is dropped by hand.
-        """
-        from .match_ambient import normalize_ambient
-
-        if not (self._match_dir(match_id) / "Arena_Battlefield.json").is_file():
-            raise TabletopError("TABLETOP_MATCH_NOT_FOUND", "That fight does not exist.", 404)
-        try:
-            normalized = normalize_ambient(ambient)
-        except ValueError as exc:
-            raise TabletopError("TABLETOP_AMBIENT_INVALID", str(exc), 400) from exc
-        result = self.combat.match_ambient(match_id, normalized)
-        return {"ambient": result["ambient"], "state_version": result["state_version"]}
 
     def _map_section(self, match_id: str) -> dict[str, Any] | None:
         path = self._match_dir(match_id) / "Arena_Battlefield.json"
@@ -969,7 +950,7 @@ class TabletopService:
                 self.combat._derived_put(layer_key, 'lazy_table_layers', encoded)
                 layers = json.loads(encoded)
                 menu, shapes = layers['menu'], layers['shapes']
-        # EMBEDMENU seam (owner 2026-10-13): presentation-only ranking/trimming of
+        # EMBEDMENU seam: presentation-only ranking/trimming of
         # whatever _menu already built above -- never changes which candidates are
         # offered. Menu CONSTRUCTION (how many groups/options exist per turn) is a
         # separate concern owned by MENUBLOAT (perf/menu-lazy-targets); this is the
@@ -977,11 +958,11 @@ class TabletopService:
         unavailable = self._unavailable_reasons(engine, menu, presentation=presentation)
         self._rank_menu(menu, engine, combat=self.combat, session=session, refused=unavailable)
         if engine is not None:
-            # Named terrain painted on the map (owner 2026-09-28; combat/zones.py map_zones): read from the arena, not the
+            # Named terrain painted on the map (combat/zones.py map_zones): read from the arena, not the
             # fight's state, so it is added here for the table to draw and describe like any other area.
             from .zones import _hooked_zones, map_zones
 
-            # ... and auras worked out from where their owners stand (docket 2026-09-28, combat/terrain_materials.py).
+            # ... and auras worked out from where their owners stand (combat/terrain_materials.py).
             # (A door or pillar that fills its square is a hooked wall zone for the engine only; the table draws it as an object.)
             painted = [zone.model_dump(mode="json") for zone in [*map_zones(engine), *_hooked_zones(engine)]
                        if not (zone.trigger_profile or {}).get("object")]
@@ -1052,13 +1033,13 @@ class TabletopService:
                                   "actor_id": presentation.get("current_actor_id")}}
                if not include_menu and not presentation.get("terminal") else {}),
             "items": self._dropped_items(match_id, engine) if engine is not None else [],
-            # Destructible objects and structures standing on the map (combat/ext/objects.py): what the table draws and
+            # Destructible objects and structures standing on the map (combat/objects.py): what the table draws and
             # lets the fighter aim at, with their hit points and rules on hover.
             "objects": self._objects(engine),
-            # What each Factory fighter carries now, and the fighter's Drop / Pick up choices (owner 2026-09-27;
-            # combat/carry.py).
+            # What each Factory fighter carries now, and the fighter's Drop / Pick up choices
+            # (combat/carry.py).
             "carrying": carrying,
-            # The talents each fighter's next area of a kind will carry, and its choices (owner 2026-09-27: Numbing
+            # The talents each fighter's next area of a kind will carry, and its choices (Numbing
             # Darkness, Pure Darkness with Pitch Black; combat/zones.py _shaped).
             "shapes": shapes,
             # Snapshot reads carry no choice-derived button flags; the full read keeps them.
@@ -1071,7 +1052,7 @@ class TabletopService:
             # all-seat snapshot or another automatic controller's context.
             "private_information": self._private_information(engine, fog_actor_ids)
                 if fog and fog_view == 'own' else {},
-            # The rules decision used by the tabletop light (owner FD-19, docs/specs/LIGHTING_SPEC.md §5.4, §7.1): one
+            # The rules decision used by the tabletop light (docs/specs/LIGHTING_SPEC.md §5.4, §7.1): one
             # compact per-viewer answer for the same eyes the fog above answered for, versioned with the fight, so the
             # browser composites a light mask instead of inferring light from the areas it drew.
             "light": self._light_payload(match_id, engine, fog_perception),
@@ -1079,7 +1060,7 @@ class TabletopService:
             "fog_geometry": self._fog_geometry(engine, fog_perception) if fog else None,
             # Retain the exact preview request for refresh recovery.
             "pending_action": self._pending_action(match_id, menu),
-            # Each Factory character's circle token (owner 2026-09-27, combat/portraits.py), and one for each summoned
+            # Each Factory character's circle token (combat/portraits.py), and one for each summoned
             # creature from its kind's pool.
             "tokens": {**(self._summon_tokens(match_id, engine) if engine is not None else {}),
                        **self._tokens_for([str(actor.get("entity_id")) for actor in (presentation.get("actors") or [])
@@ -1196,23 +1177,13 @@ class TabletopService:
             return {key: component[key] for key in ("rotation", "mount_axis", "mount_line", "nudge", "width_cells", "length_cells") if key in component}
 
         rows = []
-        for obj in sorted((*engine.state.objects.values(), *engine.state.map_images.values()), key=lambda row: row.object_id):
+        for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
             component = obj.component or {}
             if obj.destroyed:
                 if obj.object_id.startswith("object:map."):   # what stood on the map lies there broken
                     rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y, "name": object_rules.label(obj), "kind": obj.object_kind,
                                  "altitude_ft": obj.position.z * 5, "height_ft": 0, "hp": 0, "max_hp": obj.maximum_hp, "ac": obj.ac, "blocks": False,
                                  "detail": "Broken", "footprint": "tiny", **object_rules.sight(obj.object_kind), **placement(component)})
-                continue
-            # General opt-in for nonphysical map markers: retain native object
-            # geometry/perception, without inventing damageable-object stats or
-            # publishing private source/condition provenance to observers.
-            if component.get("map_marker") == 1:
-                rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y,
-                    "name": component.get("name") or "Image", "kind": obj.object_kind,
-                    "altitude_ft": obj.position.z * 5, "height_ft": obj.height_ft,
-                    "hp": None, "max_hp": None, "ac": None, "blocks": False,
-                    "map_marker": 1, "detail": str(component.get("description") or ""), "footprint": "medium"})
                 continue
             if obj.current_hp is None:
                 continue
@@ -1283,7 +1254,7 @@ class TabletopService:
                 key = (geometry, shape, plan, int(aim["x"]), int(aim["y"]), int(aim.get("z", 0)))
                 points = cache.get(key)
                 if points is None:
-                    if wall:  # the wall it would raise there, through the points its user laid out (docket 2026-09-28)
+                    if wall:  # the wall it would raise there, through the points its user laid out
                         from .zones import wall_cells_for
 
                         cells = wall_cells_for(engine, actor, Position.model_validate(aim), int(area["size_ft"]), int(area.get("thick_ft") or 5))
@@ -1300,7 +1271,7 @@ class TabletopService:
     @staticmethod
     def _shapes(menu: dict[str, Any] | None, engine: Any) -> dict[str, Any]:
         """{actor id: [{"base", "zone", "name", "current", "options": [...], "augments": [...], "augments_label"}]} -- for each
-        ability with choices, the talent its next area carries (owner 2026-09-27: Numbing Darkness; Pure Darkness with
+        ability with choices, the talent its next area carries (Numbing Darkness; Pure Darkness with
         Pitch Black; combat/zones.py _shaped) and the augments its next use carries (any number; combat/loadout.py), with,
         on the fighter's own turn, the free candidates that change them. Each `choices` row's `activation` flag
         distinguishes a real family activation from a storage-only setting, even when its candidate is unavailable;
@@ -1475,7 +1446,7 @@ class TabletopService:
                     # A button with no rules entry of its own: the engine's built-in actions, a plug-in's
                     # "Feature: option" toggle or a standing choice. It used to reach the table with no rule
                     # text at all, and a Core Tempering Expression button silently applied a whole-fight
-                    # condition (HUNT108). Same shared text the sheet's buttons already show.
+                    # condition. Same shared text the sheet's buttons already show.
                     if owned is None:
                         owned = {"action_catalog": [{"source_definition_id": key} for key in engine.action_catalog]}
                         owned_ids = frozenset(str(key).split(".", 2)[-1] for key in engine.action_catalog)
@@ -1619,13 +1590,6 @@ class TabletopService:
                          "number of that Karmic's Imprints up to their Proficiency Bonus. Grace protects: talents such as Grace Repaid, Invoke "
                          "the Ledger and Settle Minor Account spend it, and the Court of Cause and Effect reads it. It is never used to punish.",
     }
-
-    def _explain_marks(self, presentation: dict[str, Any], engine: Any, actors: dict[str, str], definitions: dict[str, str]) -> dict[str, Any]:
-        """Compatibility entry point; table state uses the shared status builder."""
-        from .status_text import explain_marks_compat
-
-        return explain_marks_compat(presentation, engine, actors, definitions, self.MARK_READINGS)
-
 
     @staticmethod
     def _owned_observers(engine: Any, owner_ids: tuple[str, ...]) -> set[str]:
@@ -1801,8 +1765,8 @@ class TabletopService:
 
         So a picture drawn *for this creature* is always used in preference to a catch-all
         silhouette, even when a ``generic`` folder exists in the owner's own art -- otherwise one
-        shared file would flatten every creature that already has a face of its own (MMX91 review
-        finding 1). Within each pair the owner's art still wins, which is how an owner replaces the
+        shared file would flatten every creature that already has a face of its own.
+        Within each pair the owner's art still wins, which is how an owner replaces the
         face of a particular creature: put it in a folder named after that creature. ``None`` means
         even the generic pool is missing, and that creature is drawn with its initials as before.
         One seam every summon kind shares; no kind is named here.
@@ -1857,7 +1821,7 @@ class TabletopService:
         raise TabletopError("TABLETOP_TOKEN_NONE", "No such token.", 404)
 
     def _dropped_items(self, match_id: str, engine: Any = None) -> list[dict[str, Any]]:
-        """Weapons a Disarm knocked away, where they lie until picked up (owner 2026-09-26)."""
+        """Weapons a Disarm knocked away, where they lie until picked up."""
         if engine is None:
             try:
                 engine = self.combat._load_session(match_id).engine
@@ -1868,7 +1832,7 @@ class TabletopService:
             for condition in actor.conditions.values():
                 spot, weapon = condition.data.get("dropped_at"), condition.data.get("disables_action")
                 if isinstance(spot, dict) and not weapon and condition.data.get("item_name"):
-                    # Anything it dropped (owner 2026-09-27, combat/carry.py).
+                    # Anything it dropped (combat/carry.py).
                     items.append({"id": f"item:{condition.instance_id}", "x": int(spot["x"]), "y": int(spot["y"]),
                                   "name": f"{condition.data['item_name']} (dropped by {actor.display_name})", "owner_id": actor.entity_id})
                     continue
@@ -1892,10 +1856,6 @@ class TabletopService:
         events, rolls, last, _commits = journal_since(self._match_dir(match_id), int(after))
         if engine is None:
             engine = self.combat.read_presentation_session(match_id).engine
-        from .private_information import event_audience
-        # This is the shared public feed. Actor-authorized facts are delivered
-        # by the existing own-view private-information projection instead.
-        events = [event for event in events if event_audience(engine, event) is None]
         actors, definitions = self._names_for(match_id, engine)
         roll_ids = {str((event.get("payload") or {}).get("roll_id")) for event in events}
         # Completed checks journal their dice on the two sides, rather than
@@ -1906,24 +1866,14 @@ class TabletopService:
         own_rolls = [roll for roll in rolls if str(roll.get("roll_id")) in roll_ids]
         profiles = {key: (row.parameters.get("typed") or {}) for key, row in engine.action_catalog.items()}
         economies = {key: getattr(row.economy, "value", str(row.economy)) for key, row in engine.action_catalog.items()}
-        feed = format_history_feed(events, own_rolls, pre_state=None, post_state={}, actor_names=actors, definition_names=definitions,
-                                   action_profiles=profiles, action_economies=economies,
-                                   concealed_condition_instance_ids=concealed_condition_instances(engine.state.model_dump(mode="json")))
+        feed = format_history_feed(events, own_rolls, post_state={}, actor_names=actors, definition_names=definitions,
+                                   action_profiles=profiles, action_economies=economies)
         for row in feed:  # the stream has no pre-move state; the table animates the path instead
             # Expose the journal cursor under both the canonical and display keys.
             # All writers (including model seats) share this committed sequence.
             row["sequence"] = row["event_sequence"]
             row["summary"] = str(row.get("summary") or "").replace(" moved from unknown cell to ", " moved to ")
-        # Keep a check's anonymous presentation identity on its defending die
-        # as well as its history line; raw journal actor IDs remain provenance.
-        anonymous_rolls = {(event.get('payload', {}).get('target') or {}).get('roll_id'):
-                           event['payload']['check_metadata']['opponent_display_name']
-                           for event in events if event.get('event_type') == 'CHECK_ROLLED'
-                           and (event.get('payload', {}).get('check_metadata') or {}).get('opponent_display_name')}
         dice = dice_rows(own_rolls, actors, definitions)
-        for row in dice:
-            if row['roll_id'] in anonymous_rolls:
-                row['label'] = anonymous_rolls[row['roll_id']] + ' · ' + row['kind'].title()
         return {"events": feed, "dice": dice, "last_sequence": last,
                 "state_version": engine.state.state_version}
 
@@ -2055,7 +2005,7 @@ class TabletopService:
         # the full decision exactly as before. Guard, control-mode,
         # stale-decision, pending-request, single-row and movement-route
         # checks then run in the same order with the same error codes.
-        decision = self.combat.decision_header(match_id, session, manual_identity=True)
+        decision = self.combat.decision_header(match_id, session)
         if decision is None:
             decision = self.combat.decision(match_id, session=session, table_header=True)
         context = decision["context"]
@@ -2405,7 +2355,7 @@ class TabletopService:
         return result
 
     def _reaction_prompt_fields(self, match_id: str, context: dict[str, Any], *, engine: Any = None) -> dict[str, Any]:
-        """What the table shows for an Ask me reaction (step 16), with the exact context to answer."""
+        """What the table shows for an Ask me reaction, with the exact context to answer."""
         # The live roster wins over the lifetime cache, so a creature that joined the fight after the
         # cache was filled is named rather than shown as an actor id (change standard item 13).
         cached, definitions = self._names_for(match_id)
@@ -2473,7 +2423,7 @@ class TabletopService:
             said = str(trigger.get("prompt") or f"choose {name}")
             # A choice riding this transport is the reactor's own decision about their own state, so the recent-event
             # `action` above is the OUTER turn's action and often another creature's: Lian Feng was told their Aspect
-            # choice was caused by their warhorse's Disengage (HUNT108). Only the trigger's own named action describes
+            # choice was caused by their warhorse's Disengage. Only the trigger's own named action describes
             # this question, so `action` and the clause below are re-derived from it and never from the outer turn.
             action = str(trigger.get("action_name") or definitions.get(trigger.get("source_definition_id") or trigger.get("source_id"), ""))
             if action and affected and attacker_id and action not in said:
@@ -2484,7 +2434,7 @@ class TabletopService:
                 "reactor": actors.get(context.get("reactor_id"), context.get("reactor_id")),
                 "reaction": name, "moment": said,
                 # "by" keeps its meaning for the page ("<ability> on <by>": the creature the choice is about); the triggering
-                # creature travels separately and is named in "moment" (F4 review: the heading read as if it were the target).
+                # creature travels separately and is named in "moment" (the heading read as if it were the target).
                 "by": affected or "",
                 "trigger_actor": actors.get(attacker_id or "", "") if attacker_id else "",
                 "action": action,
@@ -2495,7 +2445,7 @@ class TabletopService:
                            **({"cost": choice_cost, "paying_pool": paying_pool} if choice_cost else {})},
                 **({"cost": choice_cost, "paying_pool": paying_pool} if choice_cost else {}),
             }
-        # Which action and how much damage the question is about (owner playtest 2026-09-30: a bare "takes damage"
+        # Which action and how much damage the question is about (a bare "takes damage"
         # prompt read as if it belonged to whatever the log showed next), from the probe's latest events.
         amount = context.get("pending_damage")
         damaged_id = context.get("damaged_target_id") or context.get("protected_target_id")
@@ -2522,8 +2472,8 @@ class TabletopService:
             said = f"takes {amount} damage"
         if moment == "DAMAGE_APPLICATION" and damaged_id != reactor_id:
             said = f"{actors.get(damaged_id, damaged_id)} {said}"
-        # Change standard item 9: a prompt names the creature it is about, not only the one that acted.
-        # This is the shared builder, so one resolution serves every reaction family -- hunt 90 found
+        # A prompt names the creature it is about, not only the one that acted.
+        # This is the shared builder, so one resolution serves every reaction family -- there were
         # 73 of 106 recorded prompts with no usable "affected" (absent in 50, blank in 23) across whole
         # families, because this return carried no such field at all. It is resolved from the same
         # trigger ids trigger_text reads (combat/decision_text.py), so the field and the sentence a
@@ -2551,7 +2501,7 @@ class TabletopService:
 
     @_one_at_a_time
     def delete_match(self, match_id: str) -> None:
-        """Remove a saved fight (owner 2026-09-25: clear out test fights from the table's list)."""
+        """Remove a saved fight (clear out test fights from the table's list)."""
         import shutil
 
         match_dir = self._match_dir(match_id).resolve()
@@ -2585,7 +2535,7 @@ class TabletopService:
         saved = self.buttons.get(project_id)
         bundle = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id, owner_items=given.items(project_id),
                                    powering=saved.get("powering") or {}, reaction_plan=saved.get("reactions") or None,
-                                   granted_aspects=saved.get("granted_aspects") or None, summon_plan=saved.get("summons") or None,
+                                   summon_plan=saved.get("summons") or None,
                                    left_behind=saved.get("left_behind") or None,
                                    attuned=saved["attuned"] if isinstance(saved.get("attuned"), list) else None)
         return sheet, bundle, sheet_summary(sheet, bundle=bundle)
@@ -2663,20 +2613,20 @@ class TabletopService:
             "summary": {**summary, "armor_note": armor_display["tooltip"], "armor_breakdown": armor_display["breakdown"]},
             "buttons": presented,
             "layout": custom.get("layout") or {"hidden": [], "pinned": []},
-            # Which Path pool pays each choosable ability (owner 2026-09-25, Q19); empty "choices" for
+            # Which Path pool pays each choosable ability; empty "choices" for
             # a single-Path character.
             "powering": bundle.get("powering") or {"pools": [], "choices": {}},
-            # Which reactions the character uses and in what order (owner 2026-09-26): Auto or its own order.
+            # Which reactions the character uses and in what order: Auto or its own order.
             "reaction_plan": bundle.get("reaction_plan") or {"mode": "auto", "order": [], "off": [], "choices": []},
-            # 2024 Carrying Capacity (owner 2026-09-26): what the kit weighs against 15 x Strength.
+            # 2024 Carrying Capacity: what the kit weighs against 15 x Strength.
             "carrying": bundle.get("carrying"),
-            # Summoned creatures and companions it brings (owner 2026-09-27, combat/summons.py).
+            # Summoned creatures and companions it brings (combat/summons.py).
             "summons": bundle.get("summon_options") or {"groups": [], "tamer": False},
             # Its circle token, and how it looks: the player's words for Anima, or what its Path, Background and Dao give.
             "token_url": self._tokens_for([FACTORY_PREFIX + project_id]).get(FACTORY_PREFIX + project_id),
             "picture_url": self._picture_store().url(project_id),
             "token_look": custom.get("token_look") or described(_sheet),
-            # Everything the character owns, and what it leaves behind for fights (owner 2026-09-27, the Items tab).
+            # Everything the character owns, and what it leaves behind for fights (the Items tab).
             "equipment": self._equipment(_sheet, project_id, custom.get("left_behind") or [],
                                          custom["attuned"] if isinstance(custom.get("attuned"), list) else None),
             "token_circle": custom.get("token_circle"),
@@ -2685,12 +2635,12 @@ class TabletopService:
                 "automated_reactions": [value for value in reactions if value],
                 "gm_passives": list(skipped.get("passive") or []),
                 "gm_reactions": list(skipped.get("reaction") or []),
-                # Choices made when the character was built, and what happens only outside fights (owner 2026-09-28).
+                # Choices made when the character was built, and what happens only outside fights.
                 "build_features": list(skipped.get("build") or []),
                 "outside_fights": list(skipped.get("outside") or []),
                 "definitions": list(skipped.get("definition") or []),
                 "table_limits": list(skipped.get("table") or []),
-                # Talents that change other abilities (owner 2026-09-25) and what happened to each.
+                # Talents that change other abilities and what happened to each.
                 "modifiers": [{key: row.get(key) for key in ("id", "name", "status", "optional", "when", "precondition", "targets",
                                                              "not_automated_targets", "applied")} | {"variants": len(row.get("variants") or [])}
                               for row in bundle.get("modifiers") or []],
@@ -2703,7 +2653,7 @@ class TabletopService:
         return self.buttons.save(project_id, document, known)
 
     def save_reactions(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
-        """The reaction order (owner 2026-09-26); applies to fights started after this is saved."""
+        """The reaction order; applies to fights started after this is saved."""
         _sheet, bundle, _summary = self._bundle_and_summary(project_id)
         choices = (bundle.get("reaction_plan") or {}).get("choices") or []
         holdable = {row["id"] for row in choices}
@@ -2733,7 +2683,7 @@ class TabletopService:
                 "items": [{**item, "left_behind": item["key"] in chosen, "text": rules(treasures.get(item["key"]))} for item in listing["items"]]}
 
     def save_attunement(self, project_id: str, keys: list[str] | None) -> dict[str, Any]:
-        """Attune to these treasures (owner 2026-09-28): at most four slots; an unattuned treasure fights as its base
+        """Attune to these treasures: at most four slots; an unattuned treasure fights as its base
         item. None returns to the creation plan."""
         from factory_authoring.owner_items import OwnerItemStore
         from .factory_compiler import equipment_list
@@ -2747,7 +2697,7 @@ class TabletopService:
         return self.sheet(project_id)
 
     def save_left_behind(self, project_id: str, keys: list[str]) -> dict[str, Any]:
-        """What the character leaves behind for its next fights (owner 2026-09-27); worn armour stays on."""
+        """What the character leaves behind for its next fights; worn armour stays on."""
         from factory_authoring.owner_items import OwnerItemStore
 
         from .factory_compiler import equipment_list
@@ -2762,11 +2712,11 @@ class TabletopService:
         return self.sheet(project_id)
 
     def save_display_name(self, project_id: str, name: str | None) -> dict[str, Any]:
-        """Rename a finished character for the table and combat (owner 2026-09-27)."""
+        """Rename a finished character for the table and combat."""
         self.combat._factory_owner_sheet(project_id)  # the character must exist
         return self.buttons.save_display_name(project_id, name)
 
-    # ------------------------------------------------------------ advancing a finished character (owner 2026-09-27)
+    # ------------------------------------------------------------ advancing a finished character
     # "the character sheets be updated with new Aspects etc so when the player is playing theres a way to interact
     # with the sheets"; rules-checked, with a GM override (combat/table_advance.py). app/api.py hands in the canonical
     # catalog.
@@ -2781,7 +2731,7 @@ class TabletopService:
 
     def _catalog_insights(self) -> list[dict[str, Any]]:
         if getattr(self, "_insights_cache", None) is None:
-            self._insights_cache = (list(self.canonical_catalog.list_insights(include_full=True).get("records") or [])
+            self._insights_cache = (list(self.canonical_catalog.list_insights().get("records") or [])
                                     if self.canonical_catalog is not None else [])
         return self._insights_cache
 
@@ -2792,56 +2742,22 @@ class TabletopService:
             self._aspects_cache = {row["canonical_aspect_id"]: row["display_name"] for row in self.canonical_catalog.list_aspects().get("records") or []}
         return self._aspects_cache
 
-    def table_manuals(self, project_id: str) -> list[dict[str, Any]]:
-        """The manuals given at the table, as the owner sheet shows a Lineage Manual with its Recorded Arts (owner
-        2026-09-29: Tabik's Clearsight manual is in his fights but was on no sheet). Display only: the sealed package is
-        never rewritten, and combat reads the same record through table_advance.apply."""
-        from . import table_advance
-        from .factory_compiler import TYPED_AUTHORITY
-
-        manuals = table_advance.normalized(self.buttons.get(project_id).get("advancement"))["manuals"]
-        if not manuals:
-            return []
-        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
-        texts = _rules_texts()
-        rows = []
-        for manual in manuals:
-            manual_id = str(manual.get("id") or manual.get("name") or "table.manual")
-            arts = [{"record_id": talent_id, "display_name": (mechanics.get(talent_id) or {}).get("name") or talent_id,
-                     "parent_manual_record_id": manual_id, "content_type": "Recorded Art", "status": "Learned",
-                     "full_description": texts.get(talent_id) or ""}
-                    for talent_id in manual.get("talents") or []]
-            given = str(manual.get("at") or "")[:10]
-            rows.append({"record_id": manual_id, "display_name": str(manual.get("name") or manual_id), "content_type": "Lineage Manual",
-                         "status": "Given at the table", "recorded_arts": arts,
-                         "summary": f"Given at the table{' on ' + given if given else ''}; its Recorded Arts are learned: "
-                                    f"{', '.join(art['display_name'] for art in arts)}."})
-        return rows
-
     def advancement(self, project_id: str, *, primary_method_id: str = "") -> dict[str, Any]:
         """What this character may learn now, what the table has added, and what it forged itself."""
         from character_creation.constructed_arts.forging_authority import realm_for_cl
 
         from . import table_advance, table_levelup, table_method
         from character_creation import feature_choices
-        from .feature_access import display_name
 
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        acquisitions = [{**row, "name": display_name(row["id"]),
-                         "attainment": (row.get("source", {}).get("attainments") or [{}])[-1].get("stage", "Awakened"),
-                         "reference": row.get("source", {}).get("reference", "")} for row in saved["features"]]
         try:
             sheet = self.combat._factory_owner_sheet(project_id)
         except FoundryError as exc:
             if exc.code == "FOUNDATION_CORPUS_RELEASE_INVALID":
                 # The rules release cannot be verified; deleting a table gain cannot
                 # repair it, so do not offer changes to an unvalidated character.
-                return {"recovery_error": "The Foundation rules could not be verified, so this character cannot be safely opened. Keep the character and ask the GM for help, or delete it from Character Sheets.",
-                        "added": {"acquisitions": []}}
-            if exc.code != "TABLETOP_FEATURE_ACCESS":
-                raise
-            self.combat._factory_base_sheet(project_id)
-            return {"recovery_error": exc.message, "added": {"acquisitions": acquisitions}}
+                return {"recovery_error": "The Foundation rules could not be verified, so this character cannot be safely opened. Keep the character and ask the GM for help, or delete it from Character Sheets."}
+            raise
         have = table_advance.known(sheet)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         names = self._aspect_names()
@@ -2873,7 +2789,6 @@ class TabletopService:
                               "minimum_cl": record.get("minimum_cl"), "prerequisite": record.get("raw_prerequisite_text"),
                               "summary": str(record.get("short_description") or "")[:240], **table_advance.talent_status(record, have)})
         for row in [*aspects, *learnable]:
-            row["learning_choices"] = []
             row["feature_choices"] = feature_choices.acquisition_menu(sheet, row["id"])
             reason = feature_choices.unavailable_reason(row["feature_choices"])
             if reason:
@@ -2895,7 +2810,6 @@ class TabletopService:
                          "history": table_levelup.gained_levels(saved), "built": table_levelup.built_levels(base)},
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
-            "source_learning": [],
             "insights": insights, "immortal": self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
             "ability_panel": {"scores": scores, "key_ability": key_ability, "default_spread": table_advance.default_spread(key_ability),
                               "respec_bonuses": history["bonuses"],
@@ -2906,7 +2820,7 @@ class TabletopService:
                                                  "current_cl": have["cl"], "available_now": have["cl"] in allowed and have["cl"] not in history["recorded_cls"],
                                                  "next_cl": next((c for c in allowed if c > have["cl"]), None)},
                               "sources": table_advance.score_sources(base, saved)},
-            "added": {"acquisitions": acquisitions, "abilities": abilities,
+            "added": {"abilities": abilities,
                       "feature_choices": [{"index": i, "name": feature_choices.answer_label(row)}
                                           for i, row in enumerate(saved["feature_choices"])],
                       "insights": [{**row, "index": i} for i, row in enumerate(saved["insights"])],
@@ -2916,67 +2830,6 @@ class TabletopService:
                       "designs": [{**forge.shown(design, forged), "gm": row["gm"], "source": row["source"]} for design, row in zip(forged, saved["forged"])]},
         }
         return result
-
-    @serialized_write
-    def acquire_feature(self, project_id: str, feature_id: str, source: dict[str, Any]) -> dict[str, Any]:
-        """Owner records a source through its registered Path/CL/access policy.
-
-        Reuses the public feature_access/table_advance contract. The stored row is the
-        owner's recorded evidence, replayed through the feature's own policy and projection
-        on every cold read (table_advance.apply_features); this endpoint supplies no
-        generic approval and no automatic grant. The whole proposed overlay is projected
-        against the sealed sheet before it is saved, so an acquisition that would break
-        earlier attainments or unrelated advancement is refused instead of stored.
-        The caller must hold the owner/GM session; this only records owner-provided
-        access evidence and never grants an Aspect by itself.
-        """
-        from . import table_advance
-        from .feature_access import acquire
-        sheet = self.combat._factory_owner_sheet(project_id)
-        try:
-            acquire(sheet, feature_id, source)
-        except ValueError as exc:
-            raise TabletopError('TABLETOP_FEATURE_ACCESS', str(exc), 422) from exc
-        saved = table_advance.normalized(self.buttons.get(project_id).get('advancement'))
-        proposed = dict(saved)
-        proposed['features'] = [*[r for r in saved['features'] if r.get('id') != feature_id],
-                                {'id': feature_id, 'source': dict(source), 'at': table_advance.now()}]
-        base = self.combat._factory_owner_sheet(project_id, apply_table=False)
-        try:
-            table_advance.apply(base, proposed)
-        except FoundryError as exc:
-            raise TabletopError('TABLETOP_FEATURE_ACCESS', str(exc), 422) from exc
-        self.buttons.save_advancement(project_id, proposed)
-        return {'status': 'ACQUIRED', 'feature_id': feature_id}
-
-    @_one_at_a_time
-    def record_fact(self, match_id: str, document: dict[str, Any], *, expected_state_version: int) -> dict[str, Any]:
-        """Owner/GM authoring; actor/model decision payloads cannot record facts.
-
-        Reuses the public Read the Thread journal contract (5d7bea34).
-        Corrections retain record_id; inactive records withdraw their source.
-        This is an owner/GM-only campaign observation producer, persisted as a
-        native intent; actor and model submissions cannot supply this command.
-        """
-        from .table_facts import command_intent
-        if self._pending_action_path(match_id).exists():
-            raise TabletopError('TABLETOP_PENDING', 'Finish the saved choice before recording facts.', 409)
-        session = self.combat._load_session(match_id)
-        try:
-            intent = command_intent(session.engine, document, expected_state_version)
-        except ValueError as exc:
-            raise TabletopError('TABLETOP_FACT_INVALID', str(exc),
-                409 if expected_state_version != session.engine.state.state_version else 422) from exc
-        session.submit_intent(intent, primary_decision_record=None, reaction_provider=None)
-        return {'status': 'COMMITTED', 'state_version': session.engine.state.state_version}
-
-    def learning_preview(self, project_id: str, aspect_id: str, draft: dict[str, str]) -> dict[str, Any]:
-        """Re-evaluate later owner choices after an earlier planned free grant.
-
-        No sheet, receipt, proficiency or ownership changes until acquisition.
-        No engine rule offers a learning choice, so there is nothing to re-evaluate.
-        """
-        return {"learning_choices": []}
 
     @serialized_write
     def set_variant_key_ability(self, project_id: str, aspect_id: str, ability: str) -> dict[str, Any]:
@@ -3007,33 +2860,15 @@ class TabletopService:
 
     @serialized_write
     def add_advancement(self, project_id: str, kind: str, record_id: str, *, gm: bool = False, source: str = "campaign",
-                        learning_choices: dict[str, str] | None = None, learning: dict[str, Any] | None = None,
                         feature_choices: dict[str, str] | None = None) -> dict[str, Any]:
-        return self._add_advancement(project_id, kind, record_id, gm=gm, source=source,
-                                     learning_choices=learning_choices, learning=learning, feature_choices=feature_choices)
-
-    def _add_advancement(self, project_id: str, kind: str, record_id: str, *, gm: bool = False, source: str = "campaign",
-                         learning_choices: dict[str, str] | None = None, learning: dict[str, Any] | None = None,
-                         feature_choices: dict[str, str] | None = None) -> dict[str, Any]:
-        """Learn an Aspect or talent at the table; past the rules only with the GM override, and then marked so.
-
-        An Aspect may carry a source-learning choice; its provider validates it before the row is saved.
-        """
+        """Learn an Aspect or talent at the table; past the rules only with the GM override, and then marked so."""
         from . import table_advance
 
         from character_creation import feature_choices as build_choices
         sheet = self.combat._factory_owner_sheet(project_id)
         have = table_advance.known(sheet)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        if kind != "aspect" and learning is not None:
-            raise TabletopError("TABLETOP_LEARNING_UNKNOWN", "Only an Aspect takes a learning choice.", 400)
         existing = next((row for row in saved.get(f"{kind}s", []) if row.get("id") == record_id), None)
-        if kind == "aspect" and existing is not None and learning is not None:
-            if not existing.get("learning"):
-                raise TabletopError("TABLETOP_LEARNING_CONFLICT",
-                                    "This Aspect was recorded without a learning choice, so it cannot take one now.", 409)
-            raise TabletopError("TABLETOP_LEARNING_CONFLICT",
-                                "This Aspect is already recorded with a learning choice; the saved choice stands.", 409)
         if kind == "feature":
             offered = build_choices.acquisition_menu(sheet)
             if record_id not in {row["feature_id"] for row in offered}:
@@ -3062,19 +2897,12 @@ class TabletopService:
         if source not in ("campaign", "manual", "jade tablet"):
             raise TabletopError("TABLETOP_ADVANCE_SOURCE", "Choose campaign, manual, or jade tablet as the learning source.", 400)
         rows = saved[f"{kind}s"]
-        prepared = None
-        if existing is None and kind == "aspect" and learning is not None:
-            raise TabletopError("TABLETOP_LEARNING_UNKNOWN", "This Aspect has no such learning choice.", 400)
-        answers = []
         if build_choices.repeatable(record_id) or existing is None:
             if build_choices.pending_for_acquisition(sheet, record_id):
                 raise TabletopError("FEATURE_CHOICE_REQUIRED", "Record the earlier learning choice in Grow before learning another option.", 409)
             answers = build_choices.resolve_acquisition(sheet, record_id, feature_choices or {})
-            if learning_choices:
-                raise TabletopError("LEARNING_CHOICES_WRONG_OWNER", "These learning choices do not belong to this acquisition.", 422)
             rows.append({"id": record_id, "source": source, "cl": have["cl"], "gm": not status["legal"], **({"reasons": status["reasons"]} if not status["legal"] else {}),
-                         "at": table_advance.now(), **({"learning": prepared} if prepared is not None else {}),
-                         **({"feature_choices": answers} if answers else {})})
+                         "at": table_advance.now(), **({"feature_choices": answers} if answers else {})})
             self.buttons.save_advancement(project_id, saved)
         return self.advancement(project_id)
 
@@ -3122,16 +2950,6 @@ class TabletopService:
         return self.advancement(project_id, primary_method_id=restored_method_id)
 
     @serialized_write
-    def level_up(self, project_id: str, choices: dict[str, Any]) -> dict[str, Any]:
-        """The next level of somebody in the Story: every choice is checked before the one growth record is saved."""
-        from . import table_advance, table_levelup
-        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        proposed = table_levelup.prepare(self.combat._factory_owner_sheet(project_id), saved, choices, self._catalog_talents(), self._catalog_insights())
-        table_advance.apply(self.combat._factory_owner_sheet(project_id, apply_table=False), proposed)
-        self.buttons.save_advancement(project_id, proposed)
-        return self.advancement(project_id)
-
-    @serialized_write
     def set_feature_picks(self, project_id: str, picks: dict[str, str], *, primary_method_id: str = "") -> dict[str, Any]:
         """Record the build pick for owned features that have none (gained before the pick existed). The same option
         list and resolver as level-up; anything not pending, or not an offered option, is rejected before saving."""
@@ -3157,9 +2975,7 @@ class TabletopService:
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         proposed = table_levelup.undo(saved)
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)
-        # A live source receipt may have been acquired at the removed level.
-        # Reject the proposed projection before changing saved growth.
-        self.combat._factory_admission_sheet(project_id, table_advance.apply(base, proposed))
+        table_advance.apply(base, proposed)
         self.buttons.save_advancement(project_id, proposed)
         return self.advancement(project_id, primary_method_id=primary_method_id)
 
@@ -3302,17 +3118,15 @@ class TabletopService:
             del saved["insights"][index]
             self._save_campaign_growth(project_id, saved)
             return self.advancement(project_id)
-        key = {"aspect": "aspects", "talent": "talents", "forged": "forged", "acquisition": "features"}.get(kind)
+        key = {"aspect": "aspects", "talent": "talents", "forged": "forged"}.get(kind)
         if key is None:
-            raise TabletopError("TABLETOP_ADVANCE_KIND", "Choose an Aspect, a talent, a feature, a Forged Technique or an ability.", 400)
+            raise TabletopError("TABLETOP_ADVANCE_KIND", "Choose an Aspect, a talent, a Forged Technique or an ability.", 400)
         if any(row.get("id") == record_id and row.get("source") == "level" for row in saved[key]):
             raise TabletopError("TABLETOP_LEVEL_GAIN", "Use Undo last level to remove a talent learned during level up.", 409)
         saved[key] = [row for row in saved[key] if (row.get("technique") or {}).get("technique_id", row.get("id")) != record_id]
         # Validate before saving: otherwise removing the gain that earned a
         # missing-choice answer would leave an unreadable growth record on disk.
-        base = (self.combat._factory_base_sheet(project_id) if kind == "acquisition"
-                else self.combat._factory_owner_sheet(project_id, apply_table=False))
-        table_advance.apply(base, saved)
+        table_advance.apply(self.combat._factory_owner_sheet(project_id, apply_table=False), saved)
         self.buttons.save_advancement(project_id, saved)
         return self.advancement(project_id)
 
@@ -3344,7 +3158,7 @@ class TabletopService:
 
         return smithy(sheet, self._catalog_talents(), FACTORY_PREFIX + project_id, gm=gm)
 
-    # ------------------------------------------------------------ notes (owner 2026-10-17)
+    # ------------------------------------------------------------ notes
     # Free-text notes the player or GM keeps on a character. They sit in the character's table record beside its
     # advancement (combat/table_advance.py "notes"), never in the sealed install, and change no rules.
     def _notes_document(self, project_id: str) -> dict[str, Any]:
@@ -3428,7 +3242,7 @@ class TabletopService:
         self.buttons.save_notes(project_id, document["notes"], None)
         return self.notes(project_id)
 
-    # ------------------------------------------------------------ tokens (owner 2026-09-27, combat/portraits.py)
+    # ------------------------------------------------------------ tokens (combat/portraits.py)
     def _token_store(self):
         from .portraits import TokenStore
 
@@ -3446,7 +3260,7 @@ class TabletopService:
         return path
 
     def save_picture(self, project_id: str, data_base64: str) -> dict[str, Any]:
-        """Keep the character's full picture (owner 2026-09-27); the token is cut from it by the dialog."""
+        """Keep the character's full picture; the token is cut from it by the dialog."""
         import base64
         import binascii
 
@@ -3508,7 +3322,7 @@ class TabletopService:
 
     def token_urls(self, project_ids: list[str]) -> dict[str, str]:
         """Each character's saved round token -- the picture its table token shows -- by project id (the fighter
-        picker's cards, owner 2026-10-04).  Characters without one are left out."""
+        picker's cards).  Characters without one are left out."""
         urls = self._tokens_for([FACTORY_PREFIX + project_id for project_id in project_ids])
         return {actor_id[len(FACTORY_PREFIX):]: url for actor_id, url in urls.items()}
 
@@ -3526,23 +3340,15 @@ class TabletopService:
         return out
 
     def save_summons(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
-        """Which creatures the character brings (owner 2026-09-27); applies to fights started after this is saved."""
+        """Which creatures the character brings; applies to fights started after this is saved."""
         from .factory_compiler import compile_character
 
         sheet = self.combat._factory_owner_sheet(project_id)
         options = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id).get("summon_options") or {}
         return self.buttons.save_summons(project_id, document, options)
 
-    def save_granted_aspects(self, project_id: str, aspects: list[str]) -> dict[str, Any]:
-        """Aspects granted for combat (owner 2026-09-26); applies to fights started after this is saved."""
-        from .factory_compiler import TYPED_AUTHORITY
-
-        known = set(rule_json(TYPED_AUTHORITY)["aspect_names"])
-        self._bundle_and_summary(project_id)  # the character must exist
-        return self.buttons.save_granted_aspects(project_id, list(aspects), known)
-
     def save_powering(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
-        """Owner 2026-09-25 (Q19): which Path pool pays each choosable ability; applies to fights
+        """Which Path pool pays each choosable ability; applies to fights
         started after this is saved (a running fight keeps the bundle it was created with)."""
         _sheet, bundle, _summary = self._bundle_and_summary(project_id)
         powering = bundle.get("powering") or {"pools": [], "choices": {}}

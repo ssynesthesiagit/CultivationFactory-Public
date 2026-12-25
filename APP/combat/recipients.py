@@ -47,16 +47,16 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     if (remembered and not allow_remembered) or (not target.active and not remembered):
         return reject('TARGET_INACTIVE', 'This action requires an active, currently observed target.')
     kind = action.target_kind
-    hostile = kind in {'HOSTILE_ENTITY', 'HOSTILE_ENTITY_OR_SELF'}
+    hostile = kind == 'HOSTILE_ENTITY'
     if hostile:
-        if relation(engine, actor, target) != ENEMY and not (kind == 'HOSTILE_ENTITY_OR_SELF' and target is actor):
+        if relation(engine, actor, target) != ENEMY:
             return reject('TARGET_RELATION', 'This action requires an enemy target.')
     elif kind == 'ALLY_OR_SELF':
         if relation(engine, actor, target) != ALLY:
             return reject('TARGET_RELATION', 'This action requires you or an ally as its target.')
     elif kind == 'ANY_CREATURE':
         pass  # team-neutral printed creature domain; ordinary restrictions still apply
-    elif kind in {'SELF', 'SELF_OR_CELL'}:
+    elif kind == 'SELF':
         if target is not actor:
             return reject('SELF_ONLY', 'This action affects only you.')
     else:
@@ -68,7 +68,6 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
         return reject('TARGET_RANGE', plain or 'No eligible target is within the action’s current reach or clear path.')
     harmful = hostile or action.parameters.get('harmful') is True
     if harmful and any(c.condition_id == 'condition:typed.charmed' and c.source_actor_id == target.entity_id
-                       and (c.data or {}).get('allows_harming_source') is not True
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
     from .condition_requirements import condition_rules

@@ -42,10 +42,10 @@ def release(engine: Any, source: str) -> None:
 
 def round_image(ctx: Any, row: dict[str, Any]) -> None:
     """The creature's space, Hit Points and conditions as they are now, kept for ``round_return``; a newer image replaces the older."""
-    from .typed_executor import _default_subject
+    from .typed_executor import effect_subjects
 
     engine = ctx.engine
-    for target in _default_subject(ctx, row, harmful=False):
+    for target in effect_subjects(ctx, row, harmful=False):
         for held in [held for held in target.conditions.values() if held.condition_id == IMAGE]:
             engine._remove_condition_instance(target, held.instance_id, ctx.source)
         engine._apply_condition(target, IMAGE, ctx.source, ctx.actor.entity_id, expires_on=row["expires_on"], unavoidable=True,

@@ -25,7 +25,7 @@ import urllib.request
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable, Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
 ENDPOINT = "http://127.0.0.1:11448/v1/embeddings"
 MODEL = "embeddinggemma-2"

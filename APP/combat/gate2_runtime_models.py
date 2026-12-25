@@ -255,12 +255,7 @@ class ActorState(RuntimeModel):
             raise ValueError("negative temporary HP or movement")
         for rid, value in self.resources.items():
             maximum = self.resource_maximums.get(rid)
-            # Explicit capacity-retention sources preserve held points across
-            # cold reload without raising the live generation capacity.
-            retained = self.turn_flags.get('resource_round_retained_excess:' + rid, 0)
-            if type(retained) is not int or retained < 0:
-                raise ValueError(f"invalid retained resource bound: {rid}")
-            if maximum is None or not 0 <= value <= max(maximum, retained):
+            if maximum is None or not 0 <= value <= maximum:
                 raise ValueError(f"resource out of bounds: {rid}")
         return self
 
@@ -364,12 +359,12 @@ class FightSetupTask(StrictModel):
 
 
 class MatchState(RuntimeModel):
+    # An open fight saved before a field was taken out still loads.
+    model_config = ConfigDict(extra="ignore")
+
     schema_name: Literal["TianxiaGate2MatchState.v1"] = Field(default="TianxiaGate2MatchState.v1", alias="schema")
     match_id: str
     match_seed: str
-    gate1_registry_snapshot_sha256: str
-    mechanics_lock_sha256: str
-    universal_defaults_lock_sha256: str
     round_number: int = Field(default=1, ge=1)
     initiative_order: list[str]
     current_slot_index: int = Field(default=0, ge=0)
@@ -378,9 +373,6 @@ class MatchState(RuntimeModel):
     rules: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
     relations: Relations | None = Field(default=None, exclude_if=lambda value: value is None)
     objects: dict[str, RuntimeObjectState] = Field(default_factory=dict, exclude_if=lambda value: not value)
-    # Nonphysical image/decoy markers share native object records and events,
-    # but never enter physical-object occupancy, damage or inventory consumers.
-    map_images: dict[str, RuntimeObjectState] = Field(default_factory=dict, exclude_if=lambda value: not value)
     zones: dict[str, ZoneState] = Field(default_factory=dict)
     pending_resolution: PendingResolution | None = None
     setup_tasks: tuple[FightSetupTask, ...] = Field(default=(), exclude_if=lambda value: not value)
@@ -460,7 +452,6 @@ class ActionIntent(StrictModel):
     movement_path: tuple[Position, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
     movement_mode: str | None = Field(default=None, exclude_if=lambda value: value is None)
     relation_change: RelationChange | None = Field(default=None, exclude_if=lambda value: value is None)
-    table_fact: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     intent_id: str
     decision_id: str
     candidate_id: str
@@ -482,24 +473,6 @@ class ActionIntent(StrictModel):
         if value is None:
             return None
         return tuple(p if isinstance(p, Position) else Position.model_validate(p, strict=True) for p in value)
-
-
-class ScriptStep(StrictModel):
-    actor_id: str
-    kind: CandidateKind
-    source_definition_id: str
-    target_ids: tuple[str, ...] = ()
-    destination: Position | None = None
-    option_ids: tuple[str, ...] = ()
-    reaction_decisions: tuple[ReactionDecision, ...] = ()
-    note: str = ""
-
-
-class ScriptedFight(StrictModel):
-    fight_schema: Literal["TianxiaGate2ScriptedFight.v1"] = Field(default="TianxiaGate2ScriptedFight.v1", alias="schema")
-    match_seed: str
-    maximum_rounds: int = 20
-    steps: tuple[ScriptStep, ...]
 
 
 class RuntimeExport(StrictModel):

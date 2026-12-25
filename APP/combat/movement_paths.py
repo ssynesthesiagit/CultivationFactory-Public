@@ -51,8 +51,6 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
     if not actor.active or min(feet, maximum) < engine.grid.square_size_ft:
         return 0
     from . import typed_reactions
-    from .technique_interception import forced_distance, movement_committed
-    feet = forced_distance(engine, source_actor_id, source, feet, actor.entity_id)
     from .reaction_trigger import trigger_scope
     with trigger_scope(engine, 'FORCED_MOVEMENT', actor_id=source_actor_id,
                        target_id=actor.entity_id, source_id=source, roll_kind=''):
@@ -64,7 +62,6 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
         return 0
     actual, blocked = forced_steps(engine, actor, path[1:count+1], source, intent, count, report_contact=True,
                                   source_actor_id=source_actor_id)
-    movement_committed(engine, source_actor_id, source, actor.entity_id, (len(actual)-1) * engine.grid.square_size_ft)
     return (len(actual)-1) * engine.grid.square_size_ft
 
 
@@ -178,7 +175,7 @@ def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None)
     spaces = sorted((start.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
                     key=lambda cell: (engine.grid.distance_ft(near or start, cell), cell != (near or start), cell.x, cell.y))
     spot = next((cell for cell in spaces if not avoid & {(c[0], c[1]) for c in engine._actor_cells(actor, cell)}
-                 and placement_legal(engine, actor, cell, 'walk')), start)
+                 and placement_legal(engine, actor, cell)), start)
     if spot == start:
         return
     actor.position = spot

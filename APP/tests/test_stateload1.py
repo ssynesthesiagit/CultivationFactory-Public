@@ -15,7 +15,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.async_support import run_asgi
 from tests.test_stateload1_core import setup
-from tests.persistence_support import replays
+from tests.persistence_support import replays, snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +24,7 @@ def test_http_snapshot_has_zero_candidate_generation_and_full_menu_is_unchanged(
     monkeypatch.setenv('CF_EMBED_MENU', '0')  # Choice completeness, no live ranking/model transport.
     combat, session = setup(tmp_path)
     mid = session.match_id
-    session.mechanical.explicit_snapshot()
+    snapshot(session.mechanical)
     app = create_app(Settings.from_env(ROOT, tmp_path))
     app.state.agent_seats.background = False
     table = app.state.agent_seats.table
@@ -69,7 +69,7 @@ def test_http_snapshot_has_zero_candidate_generation_and_full_menu_is_unchanged(
 def test_http_events_return_while_same_match_menu_build_is_blocked(tmp_path, monkeypatch):
     monkeypatch.setenv('CF_EMBED_MENU', '0')
     combat, session = setup(tmp_path)
-    session.mechanical.explicit_snapshot()
+    snapshot(session.mechanical)
     mid = session.match_id
     app = create_app(Settings.from_env(ROOT, tmp_path))
     app.state.agent_seats.background = False

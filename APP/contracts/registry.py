@@ -27,16 +27,6 @@ _COMPILED_CACHE: dict[
 ] = {}
 
 
-def clear_schema_registry_cache() -> None:
-    """Drop every compiled schema set.  Intended for tests."""
-
-    with _COMPILED_CACHE_LOCK:
-        _COMPILED_CACHE.clear()
-    # Freed validators may reuse an id; forget every remembered success.
-    with _VALID_MEMO_LOCK:
-        _VALID_MEMO.clear()
-
-
 @dataclass(frozen=True)
 class ContractDiagnostic:
     pointer: str
@@ -90,30 +80,13 @@ class SchemaRegistry:
         "TianxiaFoundry.ContentPackManifest.v1": "Content_Pack_Manifest.schema.json",
         "TianxiaFoundry.ContentPackSignature.v1": "Content_Pack_Signature.schema.json",
         "TianxiaFoundry.FoundationReplacementMap.v1": "Foundation_Replacement_Map.schema.json",
-        "TianxiaFoundry.AIClipboard.v1": "AI_Stage_Response.schema.json",
-        "TianxiaFoundry.ServiceContracts.v1": "Service_API_Contracts.schema.json",
-        "TianxiaFoundry.ServiceError.v1": "Service_Error.schema.json",
-        "TianxiaFoundry.Stage1PromptEnvelope.v1": "Stage1_Prompt_Envelope.schema.json",
-        "TianxiaFoundry.AIClipboard.Stage1.v1": "Stage1_Clipboard_Response.schema.json",
-        "TianxiaFoundry.Stage1ClipboardExchange.v1": "Stage1_Clipboard_Exchange.schema.json",
-        "TianxiaFoundry.Stage1PromptEnvelope.v2": "Stage1_Prompt_Envelope_v2.schema.json",
-        "TianxiaFoundry.AIClipboard.Stage1.v2": "Stage1_Clipboard_Response_v2.schema.json",
-        "TianxiaFoundry.Stage1ClipboardExchange.v2": "Stage1_Clipboard_Exchange_v2.schema.json",
-        "TianxiaFoundry.BlueprintDecision.v1": "Blueprint_Decision.schema.json",
-        "TianxiaFoundry.BlueprintDecisionBatch.v1": "Blueprint_Decision_Batch.schema.json",
-        "TianxiaFoundry.BlueprintIntentState.v1": "Blueprint_Intent_State.schema.json",
-        "TianxiaFoundry.Stage2AdvancementProposal.v1": "Stage2_Advancement_Proposal.schema.json",
-        "TianxiaFoundry.Stage2AdvancementProposal.v2": "Stage2_Advancement_Proposal_v2.schema.json",
         "TianxiaFoundry.LevelingLedger.v1": "Leveling_Ledger_v1.schema.json",
         "TianxiaFoundry.LevelingLedger.v2": "Leveling_Ledger_v2.schema.json",
-        "TianxiaFoundry.Stage2TrainingTransaction.v1": "Stage2_Training_Transaction_v1.schema.json",
         "TianxiaFoundry.Stage2TrainingTransaction.v2": "Stage2_Training_Transaction.schema.json",
         "TianxiaFoundry.SafeFormula.v1": "Stage2_Safe_Formula.schema.json",
-        "TianxiaFoundry.ProjectForgedTechnique.v1": "Project_Scoped_Forged_Technique.schema.json",
         "TianxiaFoundry.Stage2BlockerReport.v1": "Stage2_Blocker_Report.schema.json",
         "TianxiaFoundry.Stage2ReconciliationReport.v1": "Stage2_Reconciliation_Report.schema.json",
         "TianxiaFoundry.Stage2FieldProvenanceMap.v1": "Stage2_Field_Provenance_Map.schema.json",
-        "TianxiaFoundry.CultivationInsightStage2Authority.v1": "Cultivation_Insight_Stage2_Authority_v1.schema.json",
         "TianxiaFoundry.AspectAutomaticComponentAuthority.v1": "Aspect_Automatic_Component_Authority_v1.schema.json",
     }
 
@@ -165,25 +138,6 @@ class SchemaRegistry:
             # shares one instance.
             _COMPILED_CACHE.setdefault(key, compiled)
             return _COMPILED_CACHE[key]
-
-    def versions(self) -> list[str]:
-        return sorted(self._schemas)
-
-    def status(self) -> dict[str, Any]:
-        return {
-            "registry_version": "TianxiaFoundry.SchemaRegistry.v1",
-            "network_resolution": False,
-            "schema_count": len(self._schemas),
-            "schemas": [
-                {
-                    "schema_version": version,
-                    "file": self.VERSION_TO_FILE[version],
-                    "$id": self._schemas[version].get("$id"),
-                    "title": self._schemas[version].get("title"),
-                }
-                for version in self.versions()
-            ],
-        }
 
     def schema(self, version: str) -> dict[str, Any]:
         if version not in self._schemas:

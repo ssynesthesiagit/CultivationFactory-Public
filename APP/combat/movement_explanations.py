@@ -12,10 +12,6 @@ def label(engine, source, fallback):
     return action.display_name if action is not None else fallback
 
 
-def describe(engine, actor_id, destination=None):
-    return describer(engine, actor_id)(destination)
-
-
 def describer(engine, actor_id):
     """Every fact that is the same for all squares, worked out once; the answer takes one destination (or None)."""
     from .typed_executor import condition_rules
@@ -68,21 +64,6 @@ def describer(engine, actor_id):
             name = label(engine,m.source_definition_id,'A movement effect'); causes.append(name)
             affected = 'Walking Speed' if m.movement_mode == 'walk' else 'Speed'
             add('SPEED_HALVED', f'{name} halves {affected}.', source_id=m.source_definition_id)
-    # Grouped condition penalties use maximum-per-group semantics. Explain the
-    # live contribution once per group, using the winning instance as provenance.
-    from .motion import grouped_speed_penalty
-    grouped = {}
-    for condition in actor.conditions.values():
-        amount = grouped_speed_penalty(engine, actor, condition)
-        group = (condition.data or {}).get('speed_penalty_group')
-        if amount and isinstance(group, str) and (group not in grouped or amount > grouped[group][0]):
-            grouped[group] = (amount, condition)
-    for amount, condition in grouped.values():
-        name = str((condition.data or {}).get('label') or
-                   label(engine, condition.source_definition_id, 'A movement effect'))
-        causes.append(name)
-        add('SPEED_PENALTY', f'{name} reduces Speed by {amount} feet.', delta_ft=-amount,
-            source_id=condition.source_definition_id)
     from .condition_text import speed as affliction_speed
     from .mounts import mounted_speed
     for contribution in (affliction_speed(engine, actor), mounted_speed(engine, actor)):

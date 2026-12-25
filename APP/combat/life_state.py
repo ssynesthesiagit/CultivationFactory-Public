@@ -1,7 +1,7 @@
 """Shared life-and-death helpers: add_failed_death_save is used by Candlemaker
 to record Borrowed Final Breath without recreating lifecycle state.
 
-Dying, Stable and death: the lock round's ``zero_hp`` hook, death saving throws, and soul-return (auto/H3, 2026-09-30).
+Dying, Stable and death: the lock round's ``zero_hp`` hook, death saving throws, and soul-return (auto/H3).
 Shared helper: parasite_vessel.py reads ``wants_dying`` and ``UNCONSCIOUS`` (its own zero_hp answer must not double this one's).
 Shared is_deceased lets post-hit riders distinguish unconscious creatures from the dead.
 Echo Scribe uses failed_death_saves and erase_failed_death_save to inspect/remove
@@ -56,7 +56,6 @@ from __future__ import annotations
 from .paid_relocation import activation
 
 from typing import Any, Callable
-from contextlib import contextmanager
 
 from .history_feed import note
 from . import typed_executor
@@ -120,18 +119,6 @@ def _record(actor: Any) -> dict[str, int]:
 
 def _set_record(actor: Any, ok: int, bad: int) -> None:
     actor.turn_flags[RECORD] = {"ok": ok, "bad": bad}
-
-
-def encounter_death_saves(actor: Any) -> dict[str, int]:
-    """Journey continuation's public, integer-only death-save snapshot contract."""
-    return _record(actor)
-
-
-def restore_encounter_death_saves(actor: Any, record: dict[str, int]) -> None:
-    """Restore a sealed journey record without healing or changing life state."""
-    if set(record) != {"ok", "bad"} or any(type(n) is not int or n < 0 for n in record.values()):
-        raise ValueError("Death-save progress must contain nonnegative whole counts.")
-    _set_record(actor, record["ok"], record["bad"])
 
 
 def reduce_to_dying(engine: Any, target: Any, source_id: str, actor_id: str, *, failures: int = 0) -> None:
@@ -590,8 +577,6 @@ def restore_hp(engine: Any, target: Any, amount: int, source_id: str, actor_id: 
     This sets HP back rather than receiving ordinary healing; it neither contests
     healing restrictions nor pays deferred damage. Keep the existing event shape.
     """
-    from .support_values import healing_offer
-    amount = healing_offer(engine, target, source_id, actor_id, amount)
     before = target.current_hp
     target.current_hp = min(target.maximum_hp, target.current_hp + amount)
     _healing_event(engine, target, amount, source_id, actor_id, before)
@@ -823,50 +808,11 @@ def _was_critical(engine: Any, target_id: str, intent_id: str) -> bool:
     return False
 
 
-def massive_threshold(maximum_hp: int, passive_rows: Any) -> int:
-    """The damage that kills outright, from the owner's typed passive rows (Deathless: three times the maximum).
-
-    Shared by combat (engine rows) and the journey adapter (bundle rows) so both read one rule.
-    """
-    found = {str(row.get("kind")): row for row in (passive_rows or []) if row.get("block") == BLOCK and row.get("kind")}
-    return int(maximum_hp) * int((found.get("death_mode") or {}).get("massive_multiplier") or 1)
-
-
 def massive(engine: Any, target: Any) -> int:
     """The damage that kills outright: the creature's Hit Point maximum (Deathless: three times it)."""
-    return massive_threshold(target.maximum_hp, (getattr(engine, "typed_passive_rows", {}) or {}).get(target.entity_id, []))
-
-
-@contextmanager
-def additional_hit_component(engine, target, hp_before, hp_damage):
-    """Censure and other typed hit components share the first packet's HP outcome.
-
-    Called during the first packet's DAMAGE_COMMITTED notification, after that
-    packet's own zero-HP settlement. Additional defended HP damage contributes to
-    that hit's massive-damage excess; it never creates another death-save failure.
-    One damaging hit is one death: when the first packet's death was already answered
-    by an owned rule that kept the creature alive (Funeral Candle Shelter spends its
-    once-per-rest benefit on that hit), the component reuses that answer instead of
-    resolving death again. The record of that answer belongs to the hit, not to the
-    component: only a tagged component of the enclosing hit inherits its record.
-    An independent packet opening its own component scope carries its own scratch,
-    even inside another hit's scope, without disturbing that hit's record. Transient, nested-safe
-    integers. Callers tag only the additional packet with HIT_COMPONENT_FLAG in
-    source_flags; unrelated nested damage retains its ordinary lifecycle, even on this
-    target.
-    """
-    from .pending_damage import current, packet_scratch
-    previous = getattr(engine, HIT_SCOPE, None)
-    packet = current(engine)
-    belongs_to_enclosing_hit = (previous is not None and packet is not None
-                               and previous[0] == packet.target_id == target.entity_id
-                               and HIT_COMPONENT_FLAG in packet.source_flags)
-    held = previous[3] if belongs_to_enclosing_hit and previous[3] is not None else packet_scratch(engine)
-    engine._life_hit_component = (target.entity_id, int(hp_before), int(hp_damage), held)
-    try:
-        yield
-    finally:
-        engine._life_hit_component = previous
+    rows = (getattr(engine, "typed_passive_rows", {}) or {}).get(target.entity_id, [])
+    found = {str(row.get("kind")): row for row in rows if row.get("block") == BLOCK and row.get("kind")}
+    return target.maximum_hp * int((found.get("death_mode") or {}).get("massive_multiplier") or 1)
 
 
 def _on_damage(engine: Any, kwargs: dict[str, Any]) -> None:
@@ -1100,14 +1046,14 @@ def soul_return(ctx: Any, eff: dict[str, Any]) -> None:
 
 def stabilize_effect(ctx: Any, eff: dict[str, Any]) -> None:
     """"If the target has 0 Hit Points ... the target becomes stable" (Borrowed Breath, Coagulate, ...): a Dying creature turns Stable."""
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject is not None and stabilize(ctx.engine, subject, ctx.source):
             ctx.rider(f"{subject.display_name} is stable.")
 
 
 def unstable(ctx: Any, eff: dict[str, Any]) -> None:
     """Whoever is Stable is Dying again and rolls its death saves anew."""
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject.life_state == "STABLE":
             ctx.engine._remove_condition(subject, RECOVERY, ctx.source)
             ctx.engine._set_life_state(subject, "DYING", ctx.source)
@@ -1116,7 +1062,7 @@ def unstable(ctx: Any, eff: dict[str, Any]) -> None:
 def soul_seal(ctx: Any, eff: dict[str, Any]) -> None:
     """Yellow-Spring Refusal Seal: "A creature can benefit from only one Yellow-Spring Refusal Seal at a time"; it lasts until the
     target finishes a long rest, so for the fight."""
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject is None or not subject.active or is_dead(subject):
             continue
         for iid, held in list(subject.conditions.items()):
@@ -1131,7 +1077,7 @@ def soul_seal(ctx: Any, eff: dict[str, Any]) -> None:
 def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
     """Quiet Burial: "let one dying creature within reach immediately make a death saving throw with Advantage". ``result``:
     "failure": it fails one without a roll; "erase": its latest failure is ignored; "success": the save it just failed succeeds instead. ``plain``: without the Advantage."""
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject is not None and eff.get("result"):
             if eff["result"] == "failure":
                 add_failed_death_save(ctx.engine, subject, ctx.source)
@@ -1163,7 +1109,7 @@ def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
     condition may refuse it: "slain")."""
     from . import typed_reactions
 
-    for subject in typed_executor._default_subject(ctx, eff, harmful=True):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=True):
         if subject is None or not subject.active or is_dead(subject):
             continue
         if eff.get("dies") and typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, "slain"):
@@ -1180,7 +1126,7 @@ def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first:
     from .roll_mode_semantics import roll_words
 
     area = (ctx.typed.get("area") or {}).get("size_ft")
-    for subject in typed_executor._default_subject(ctx, effect_row, harmful=mode == "DISADVANTAGE"):
+    for subject in typed_executor.effect_subjects(ctx, effect_row, harmful=mode == "DISADVANTAGE"):
         if subject is None:
             continue
         if mode == "ADVANTAGE" and effect_row.get("applies_to") == "creatures_in_area" and subject.team_id != ctx.actor.team_id:
@@ -1190,11 +1136,6 @@ def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first:
                                     data={"rule": {"death_save_mode": {"mode": mode, "first": first}},
                                           "death_save_area": area,
                                           "label": f"{mode.title()} on {roll_words(effect_row)}"})
-
-
-def failed_death_saves(actor: Any) -> int:
-    """Recorded failures available to an explicit restoration procedure."""
-    return _record(actor)["bad"] if actor.active and not is_dead(actor) else 0
 
 
 def erase_failed_death_save(engine: Any, actor: Any, source: str, owner_id: str) -> bool:

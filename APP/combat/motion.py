@@ -10,10 +10,10 @@ rows existed has none, so it replays unchanged.
                     Focus; Silent Step, while obscured) -- the map's own difficult squares and painted terrain, never an
                     area made by an ability; with ``"magical": true`` (Juggernaut: "ignore difficult terrain", no
                     "nonmagical" in the text) an area's difficult ground costs it nothing extra either
-  difficult_exempt  an AREA-scoped benefit publishes the squares it ignores here (the ext hook of the same name, ext/
-                    formations' Court of the Ninefold Array, Sand Step, Death's Court of the Ninth Grave), so a servant
+  difficult_exempt  an AREA-scoped benefit publishes the squares it ignores here (Formations'
+                    Court of the Ninefold Array, Sand Step, Death's Court of the Ninth Grave), so a servant
                     that walked out of the area pays again on its next step
-  terrain_immunity  ext/field_rules.py reads named terrain exemptions and their owner and parts
+  terrain_immunity  named terrain exemptions and their owner and parts
   oa_disadvantage   opportunity attacks against it have Disadvantage
   no_oa_unseen      no opportunity attack against it from a creature that can't see it (Silent Step)
   no_oa_marked      no opportunity attack against it from a creature bearing its "mark"
@@ -67,8 +67,8 @@ def obscured(engine: Any, actor: Any) -> bool:
         if (profile.get("obscured") in ("light", "heavy") or visual.get("darkness") or visual.get("material") in ("darkness", "smoke", "fog")) \
                 and zones._inside(engine, actor, zone):
             return True
-    # An unlit square is obscurity too: Dim Light is lightly obscured and Dark is heavily obscured (FD-19,
-    # docs/specs/LIGHTING_SPEC.md §2.4, §5.2 row 6). With no light data on the map every square is Bright, so these
+    # An unlit square is obscurity too: Dim Light is lightly obscured and Dark is heavily obscured
+    # (docs/specs/LIGHTING_SPEC.md §2.4, §5.2 row 6). With no light data on the map every square is Bright, so these
     # rows answer exactly as they did before.
     return lighting.obscured(engine, actor, actor.position)
 
@@ -91,23 +91,13 @@ def obscured_at(engine: Any, position: Any) -> bool:
 
 
 def resource_gate(row: dict[str, Any], resources: dict[str, int]) -> bool | None:
-    """Shared combat/journey motion gate; None requires encounter context.
-
-    Pure query over compiled ownership and current resources. Travel must not
-    treat obscurity or a combat condition it cannot establish as satisfied.
-    """
+    """Whether the resources allow this motion; None when it asks for something else than a resource."""
     need = row.get("while")
     if not need:
         return True
     if need == "martial_focus":
         return resources.get(FOCUS, 0) >= 1
     return None
-
-
-def resource_motion_rows(rows, resources, kind):
-    """Owned motion rows usable without encounter context (journey consumer)."""
-    return [row for row in rows if row.get("block") == "motion" and row.get("kind") == kind
-            and resource_gate(row, resources) is True]
 
 
 def _holds(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
@@ -139,31 +129,6 @@ def _active(engine: Any, actor: Any, kind: str) -> list[dict[str, Any]]:
     return [row for row in _rows(engine, actor, kind) if _holds(engine, actor, row)]
 
 
-def grouped_speed_penalty(engine: Any, actor: Any, condition: Any) -> int:
-    """One live grouped Speed contribution, before the group's maximum is taken.
-
-    Shared by speed_adjustment and end_effect's speed/movement selectors. A
-    weaker live contribution remains selectable: removing a stronger instance
-    must leave it intact. Suppressed conditions and contributions ignored by a
-    live ordinary Speed floor contribute zero and are not eligible reductions.
-    No ability identity, mutation, rolls or Speed hooks are consulted.
-    """
-    from .typed_executor import is_active_typed_condition
-
-    data = condition.data
-    group = data.get("speed_penalty_group")
-    if group is None:
-        return 0
-    feet = data.get("speed_penalty_ft")
-    if not isinstance(group, str) or not group or type(feet) is not int or feet < 0:
-        raise ValueError("Speed penalty groups require a name and nonnegative integer feet")
-    if not is_active_typed_condition(condition):
-        return 0
-    if data.get("suppress_speed_penalty_if_floor") and floors_speed(engine, actor):
-        return 0
-    return feet
-
-
 def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = None,
                      movement_mode: str | None = None) -> int:
     """Live fixed Speed adjustments, before zero floors, halving and passive bonuses.
@@ -172,10 +137,7 @@ def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = 
     Speed. movement_mode selects only that mode's keyed modifiers; None selects
     legacy WALK-scoped rows and conditions. ADD speed_ft modifiers and condition speed_delta sum normally. Negative
     Speed rows from one activation combine; across activations only that
-    source's strongest (most negative) application contributes. Named
-    speed_penalty_group conditions contribute only their strongest unsuppressed
-    speed_penalty_ft; distinct groups add. A contribution opting into ordinary
-    Speed-floor suppression is ignored while that floor is active.
+    source's strongest (most negative) application contributes.
 
     A setting effect may pass replacing_source to omit the integer ADD modifiers
     its first effect is about to refresh. Conditions still count. This query does
@@ -217,18 +179,9 @@ def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = 
                 if int(m.value) >= 0) + sum(source_penalties.values())
     if movement_mode is not None:
         return delta  # keyed rows never borrow WALK-scoped condition adjustments
-    penalties = {}
-    for condition in actor.conditions.values():
-        data = condition.data
-        delta += int(data.get("speed_delta", 0))
-        group = data.get("speed_penalty_group")
-        if group is None:
-            continue
-        feet = grouped_speed_penalty(engine, actor, condition)
-        if feet:
-            penalties[group] = max(penalties.get(group, 0), feet)
+    delta += sum(int(condition.data.get("speed_delta", 0)) for condition in actor.conditions.values())
     delta -= 5 * (typed_executor.counted_level(actor) - typed_executor.level(actor))  # its own levels stand in "speed_delta"
-    return delta - sum(penalties.values())
+    return delta
 
 
 def speed_bonus(engine: Any, actor: Any) -> int:
@@ -249,10 +202,6 @@ def firm_ground(engine: Any, actor: Any, material: str | None) -> bool:
 def ignores_difficult(engine: Any, actor: Any) -> bool:
     if _active(engine, actor, "ignore_difficult"):
         return True
-    # Echoing Step: "Until the end of your turn: ignore nonmagical difficult terrain" (combat/ext/echoing_step.py).
-    if actor.turn_flags.get("echoing_step") and engine.state.current_actor_id == actor.entity_id:
-        return True
-
     # A temporary effect ("until the end of your turn, ignore nonmagical difficult terrain": Lotus Step) is a typed condition
     # whose rule carries ``ignore_difficult`` (combat/rules/typed_conditions.json).  The engine is passed so an ability
     # that RETIRED such a condition may keep a stale saved instance from granting it: a save written during the actor's own
@@ -454,7 +403,7 @@ _TERRAIN_PRICE: ContextVar[TerrainPrice | None] = ContextVar('movement_terrain_p
 def terrain_cost(grid: Any, cell: tuple[int, int]) -> int:
     """Price one map cell under the current mover's input, defaulting to map cost.
 
-    Used by SquareGrid movement multipliers and journey pricing. Movement-only
+    Used by SquareGrid movement multipliers. Movement-only
     OpeningGrid projections retain their original grid's price input too.
     """
     price = _TERRAIN_PRICE.get()
@@ -508,7 +457,7 @@ def unimpeded(costs: dict, cells: frozenset | None = None, preserved: dict | Non
     # Only a square the exemption actually covers is repriced.  A square outside ``cells`` keeps exactly the price the map
     # built, which is already the greater of its ground and its wall (combat/zones.py sync_walls): a cheap wall overlapping
     # dearer ground must not make an UNCOVERED square cheaper merely by being underfoot -- x2 ground under a Humble Wall's
-    # x4 stays x2 out here, and x4 ground under a Humble Wall's x2 stays x4 (AUTO22r4 review finding 1).
+    # x4 stays x2 out here, and x4 ground under a Humble Wall's x2 stays x4.
     return {cell: (kept[cell] if cell in kept else 1) if cell in cells else cost for cell, cost in costs.items()}
 
 
@@ -561,7 +510,6 @@ def opportunity_disadvantage(engine: Any, attacker: Any, target: Any) -> list[di
     return _active(engine, target, "oa_disadvantage") if opportunity_trigger(engine, attacker, target) else []
 
 
-# ---- folded from combat/ext/move_attack.py (ENGINLIVE9) ----
 _SCOPE = ContextVar("move_attack_traits", default=None)
 
 

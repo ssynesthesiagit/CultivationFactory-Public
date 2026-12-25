@@ -57,7 +57,7 @@ document.querySelectorAll("button[data-screen]").forEach(btn => btn.addEventList
   if (btn.dataset.screen === "items") await loadItemsScreen().catch(error => itemsStatus(plainAPIError(error, "Items could not load."), true));
 }));
 
-// Items (owner 2026-09-24): make treasures and give them to characters.
+// Items: make treasures and give them to characters.
 let itemsCatalog = null;
 const itemsDraft = {kind: "weapon", chassis_id: "", grade: "", material_id: "", chosen: [], item_name: "", name: "", source: "catalog", custom_id: ""};
 let itemsChoices = null;
@@ -430,8 +430,7 @@ async function loadStatus() {
       ["Rules source", data.producer_corpus || data.readiness?.producer_corpus],
       ["Core catalog", data.catalog],
       ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
-      ["Native Windows acceptance", data.native_windows || {status: "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"}],
-      ["Optional AI provider", data.ai_provider]
+      ["Native Windows acceptance", data.native_windows || {status: "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"}]
     ];
     const cards = document.getElementById("statusCards"); clearNode(cards);
     for (const [title, value] of entries) {

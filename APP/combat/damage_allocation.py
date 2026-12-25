@@ -44,8 +44,8 @@ def lethal_threshold(engine, target, amount, source_actor_id, *, source_id=None,
     return max(0, amount - min(temporary, max(0, amount)))
 
 
-def maximum_packet_before_hp_floor(engine, target, amount, floor, source_actor_id, *, source_id=None, damage_type=''):
+def maximum_packet_before_hp_floor(engine, target, amount, floor, source_actor_id):
     """Maximum packet size that leaves the target at ``floor`` HP."""
     temporary = available_temporary_hp(engine, target, amount,
-                                       source_actor_id, source_id=source_id, damage_type=damage_type)
+                                       source_actor_id)
     return min(max(0, amount), temporary) + max(0, target.current_hp - floor)

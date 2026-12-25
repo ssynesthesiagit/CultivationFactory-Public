@@ -38,33 +38,6 @@ def consume(engine, event_type, kwargs):
             remove_instance(engine, actor, iid, source)
 
 
-def descent(ctx, row):
-    """Resolve the printed safe descent to a supported surface beneath a flyer."""
-    from .flight import profile
-    from .falling import supported
-    from .movement_routes import volume_route
-    from .typed_executor import run_effects
-    target = ctx.target
-    if target is None or target.position.z <= 0:
-        return
-    capability = profile(ctx.engine, target)
-    if capability.hover or capability.speed_ft <= 0:
-        return
-    surface = next((target.position.model_copy(update={'z': z})
-                    for z in range(target.position.z - 1, max(-1, target.position.z - 7), -1)
-                    if supported(ctx.engine, target, target.position.model_copy(update={'z': z}))), None)
-    path = ([target.position] + [target.position.model_copy(update={'z': z})
-            for z in range(target.position.z - 1, surface.z - 1, -1)]) if surface is not None else []
-    if not path or not volume_route(ctx.engine, target, path, ctx.source):
-        ctx.engine._append_event('PASSIVE_TRIGGERED', ctx.source, actor_id=ctx.actor.entity_id,
-            target_ids=(target.entity_id,), payload={'log':
-                f'{target.display_name} needs a manual safe descent ruling: the complete route and landing could not be completed. Choose a legal landing within 30 feet; do not apply falling damage.'})
-        return
-    if target.position == surface:
-        run_effects(ctx, [{'type': 'condition', 'condition': 'prone', 'duration': 'instant'}])
-
-
-
 from typing import Any
 
 from .typed_executor import CONDITION_PREFIX, is_active_typed_condition
@@ -72,15 +45,6 @@ from .typed_executor import CONDITION_PREFIX, is_active_typed_condition
 CONDITION = CONDITION_PREFIX + "opportunity_attack_mode"
 MAKER = "maker"
 TARGET = "target"
-
-
-def apply_next_opportunity_attack_mode(engine: Any, holder: Any, mode: str, *, side: str, source_definition_id: str,
-                                       source_actor_id: Any, expires_on: str, label: str, source_ability: str = "Opportunity Attack",
-                                       origin_save: dict[str, Any] | None = None) -> None:
-    """Give `holder` one "next Opportunity Attack" mode (side MAKER or TARGET) until `expires_on`."""
-    data = {"rule": {"opportunity_attack_mode": {"mode": mode, "next": True, "side": side, "source_ability": source_ability}},
-            "label": label, **({"origin_save": origin_save} if origin_save else {})}
-    engine._apply_condition(holder, CONDITION, source_definition_id, source_actor_id, expires_on=expires_on, data=data)
 
 
 def _in_opportunity_attack_window(engine: Any, actor_id: Any) -> bool:

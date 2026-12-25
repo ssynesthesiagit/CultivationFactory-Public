@@ -13,7 +13,7 @@ from combat.history_feed import format_history_feed
 
 ROOT = Path(__file__).resolve().parents[1]
 BARRAGE, STRIKE, BURST, PARRY = "action:test.barrage+shot", "action:test.strike", "action:test.burst", "reaction:test.parry"
-NAMES = {"a": "Aster Vale", "t": "Bram Holt", "c": "Cai Lin", "img": "Decoy Image"}
+NAMES = {"a": "Aster Vale", "t": "Bram Holt", "c": "Cai Lin"}
 DEFS = {BARRAGE: "Test Barrage + Test Shot", STRIKE: "Test Strike", BURST: "Test Burst", PARRY: "Test Parry",
         "resource:core.qi": "Qi", "resource:core.stamina": "Stamina"}
 
@@ -45,12 +45,9 @@ def _fight_events():
                       "dice": [total - 5], "modifier": 5, "total": total, "mode": mode})
 
     ev("turn-a", "TURN_STARTED", "a", source="system:turn", round=3)
-    # Aster's Test Barrage: the arrow hits Bram's Decoy Image instead, the image is gone, and the variant's rider.
+    # Aster's Test Barrage: Bram's Decoy Image is gone, and the variant's rider.
     ev("t1", "INTENT_ACCEPTED", "a", ["t"])
     ev("t1", "RESOURCE_SPENT", "a", resource_id="resource:core.qi", amount=2, remaining=5)
-    ev("t1", "PASSIVE_TRIGGERED", "a", ["img"], kind="attack_target_intercepted", attack_source_id=BARRAGE,
-       original_target_id="t", recipient_object_id="img", text="Decoy Image: rolled 1 on a d2 — Aster Vale's Test Barrage + Test Shot hit "
-                                    "Bram Holt's decoy image instead (the image is gone).")
     ev("t1", "CONDITION_REMOVED", "t", ["t"], condition_id="condition:typed.afterimage",
        gate3_condition_before={"condition_id": "condition:typed.afterimage", "data": {"label": "Decoy Image"}})
     ev("t1", "GM_RIDER", "a", ["t"], automated=True,
@@ -79,15 +76,15 @@ def _fight_events():
     ev("t4", "CONDITION_APPLIED", "t", ["a"], source=BURST, condition_id="condition:typed.prone", instance_id="p1",
        expires_on="UNTIL_REMOVED")
     ev("t4", "CONDITION_APPLIED", "t", ["a"], source=BURST, condition_id="condition:typed.whisper", instance_id="secret",
-       gate3_condition_after={"condition_id": "condition:typed.whisper", "data": {"label": "Test Hidden Curse"}})
+       gate3_condition_after={"condition_id": "condition:typed.whisper", "data": {"label": "Test Hidden Curse", "hidden": True}})
     # A record the feed has no breakdown for.
     ev("t5", "MYSTERY_RECORD", "t", source=BURST)
     return events, rolls
 
 
 def _feed(events, rolls, names=NAMES, definitions=DEFS):
-    return format_history_feed(events, rolls, pre_state=None, post_state={}, actor_names=names,
-                               definition_names=definitions, concealed_condition_instance_ids={"secret"})
+    return format_history_feed(events, rolls, post_state={}, actor_names=names,
+                               definition_names=definitions)
 
 
 VOLLEY, TAX, CORE, KNUCKLE, MERCY = ("action:test.volley", "reaction:test.grave_tax", "passive:test.core",
@@ -187,8 +184,7 @@ def test_default_log_is_one_entry_per_action_with_every_row_behind_it():
     assert texts[0] == "Round 3 · Aster Vale's turn"
     barrage = texts[1]
     assert barrage == ("Test Barrage + Test Shot → Bram Holt.\nSpent 2 Qi (5 left).\n"
-                       "Aster Vale hit Decoy Image instead of Bram Holt.\nBram Holt lost Decoy Image.")
-    assert any("decoy image instead (the image is gone)." in line for line in entries[1]["lines"])
+                       "Bram Holt lost Decoy Image.")
     assert "Test Shot: the primary attack had Advantage; the Test Barrage follow-up was forgone." in entries[1]["lines"]
     assert texts[2] == "Round 3 · Bram Holt's turn"
     assert texts[3] == "Bram Holt moved 15 ft."

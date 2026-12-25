@@ -2,15 +2,15 @@
 
 The table already paints a map's materials onto squares (floor patches from the map editor, named
 terrain areas, arena terrain cells, walls and trees) but only ever *drew* them: hovering a floor,
-a patch of difficult ground or a wall showed nothing. The owner asked (2026-09-30) that resting
-the pointer on a ground square for a couple of seconds bring up the material's name and what it
+a patch of difficult ground or a wall showed nothing. Resting
+the pointer on a ground square for a couple of seconds brings up the material's name and what it
 does. This module is the one place that turns a material kind into that name-and-effect reading,
 so the server, the map editor and the tabletop all say the same thing and no rule is guessed in
 the browser.
 
 Every entry is ``{"name": <what the player calls it>, "lines": [<what it does>, ...]}``. The text is
 written for someone who knows only basic D&D: it says what the ground does (movement, cover,
-damage, saves), never an internal id, never an owner citation, and never a bare "see its source".
+damage, saves), never an internal id and never a bare "see its source".
 The rule source for a named terrain is ``combat/rules/terrain.json`` -- only its *player-facing*
 fields are read (difficult/obscured/enter_start/move_through); the ``evidence`` citation beside
 them is deliberately not surfaced.
@@ -124,7 +124,7 @@ def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
     if isinstance(enter, dict):
         outcome = _effects(enter.get("on_fail"))
         # What a creature that makes the save gets is part of what the ground does, so it is named
-        # too (OC13: Fire Terrain's card said only what a failure did, and nothing at all about a
+        # too (Fire Terrain's card said only what a failure did, and nothing at all about a
         # success).
         success = f"; on a success, {_effects(enter['on_success'])}" if enter.get("on_success") else ""
         harm = ("; ".join(map(_effect, enter["effects"])) if enter.get("effects") else
@@ -220,9 +220,3 @@ def catalog() -> dict[str, dict[str, Any]]:
     for name, rule in (terrain_rules().get("terrains") or {}).items():
         out[f"terrain:{name}"] = terrain_reading(name, rule if isinstance(rule, dict) else {})
     return out
-
-
-def reading(material: str) -> dict[str, Any] | None:
-    """The name-and-effect reading for one material kind, or None when the kind is unknown (the
-    table then stays quiet rather than inventing a rule)."""
-    return catalog().get(str(material or ""))

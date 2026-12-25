@@ -30,7 +30,7 @@ def typed_contribution(reply):
     return None
 
 
-def presentation_modes(engine, actor, target, ranged=None):
+def presentation_modes(engine, actor, target):
     """Read-only actor/target contributions for targeting menu presentation.
 
     Reuse the resolver's condition/modifier query and strict owned removals,
@@ -44,7 +44,7 @@ def presentation_modes(engine, actor, target, ranged=None):
     from . import zones
     tokens = removed(engine, actor, target)
     modes = set()
-    engine._attack_mode(actor, target, removed=tokens, contributions=modes, ranged=ranged)
+    engine._attack_mode(actor, target, removed=tokens, contributions=modes, ranged=True)
     modes.update(mode for mode in zones.attack_modes(engine, actor, target)
                  if {'DISADVANTAGE': 'DISADVANTAGE:obscured', 'ADVANTAGE': 'ADVANTAGE:unseen'}[mode] not in tokens)
     if 'ADVANTAGE' in tokens:
@@ -216,7 +216,7 @@ def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     return tuple(result)
 
 
-def condition_rows(actor, tokens, *, incoming, engine=None, masked=(), with_sources=False):
+def condition_rows(actor, tokens, *, incoming, engine=None, masked=()):
     """Remove only the named mode field; preserve all other condition rules.
 
     with_sources retains each (condition, row) pair for display attribution;
@@ -248,7 +248,7 @@ def condition_rows(actor, tokens, *, incoming, engine=None, masked=(), with_sour
             row = {key: value for key, value in row.items() if not (key.startswith('attacked') and value == 'ADVANTAGE')}
         if field and row.get(field) == 'DISADVANTAGE':
             row = {key: value for key, value in row.items() if key != field}
-        result.append((condition, row) if with_sources else row)
+        result.append((condition, row))
     return result
 
 

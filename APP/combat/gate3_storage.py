@@ -22,7 +22,7 @@ from .gate3_models import (
     Gate3MatchLock,
     Gate3Snapshot,
 )
-from .gate3_reducer import Gate3EventReducer, canonical_state_document, enrich_committed_events
+from .gate3_reducer import Gate3EventReducer, enrich_committed_events
 from .saved_fight_format import UNSUPPORTED_MESSAGE, UnsupportedSavedFight, read_saved_json, read_saved_model
 
 # Compiled Factory characters (combat/factory_compiler.py) saved with the match.
@@ -394,41 +394,6 @@ class Gate3Persistence:
                 commanded = bool(control["commanded_cui_this_turn"])
         return state, events, rolls, commanded
 
-    def history_boundaries(self, match_id: str) -> dict[str, Any]:
-        """The state after every step of the fight, for the battle timeline; writes nothing."""
-        store = Gate3MatchStore(self.userdata_root, match_id)
-        lock, genesis = self._load_lock_genesis(store)
-        records, _trailing = store.read_journal()
-        state = genesis.state.model_copy(deep=True)
-        boundaries: list[dict[str, Any]] = [{
-            "boundary_index": 0,
-            "boundary_kind": "GENESIS",
-            "record_sequence": 0,
-            "transaction_id": "txn:match-creation",
-            "intent": None,
-            "events": list(genesis.initial_events),
-            "rolls": list(genesis.initial_rolls),
-            "state": canonical_state_document(state),
-        }]
-        for record in self._commit_records(records):
-            self._apply_commit(state, record)
-            boundaries.append({
-                "boundary_index": len(boundaries),
-                "boundary_kind": record["record_type"],
-                "record_sequence": record["record_sequence"],
-                "transaction_id": record["transaction_id"],
-                "intent": record["intent"],
-                "events": record["events"],
-                "rolls": record["rolls"],
-                "state": canonical_state_document(state),
-            })
-        return {
-            "match_id": lock.match_id,
-            "journal_record_count": len(records),
-            "commit_count": sum(row["boundary_kind"] == "COMMIT" for row in boundaries),
-            "boundaries": boundaries,
-        }
-
     def _engine_from_loaded(
         self,
         state: MatchState,
@@ -532,9 +497,6 @@ class Gate3Persistence:
         )
         atomic_write_bytes(store.manifest_path, canonical_bytes(manifest.model_dump(mode="json", by_alias=True)) + b"\n")
 
-    def match_directory(self, match_id: str) -> Path:
-        return Gate3MatchStore(self.userdata_root, match_id).match_dir
-
     def list_matches(self) -> list[dict[str, Any]]:
         matches_root = self.userdata_root / "Combat" / "Matches"
         rows: list[dict[str, Any]] = []
@@ -558,14 +520,6 @@ class Gate3Persistence:
     def _validate_intent_binding(
         engine: Gate2Engine, intent: ActionIntent, candidate_binding: dict[str, Any]
     ) -> None:
-        from .fact_consent_admission import WORLD_KIND, validate_world_binding
-        if candidate_binding.get('kind') == WORLD_KIND:
-            validate_world_binding(engine, intent, candidate_binding)
-            return
-        from .match_ambient import AMBIENT_KIND, validate_ambient_binding
-        if candidate_binding.get('kind') == AMBIENT_KIND:
-            validate_ambient_binding(engine, intent, candidate_binding)
-            return
         from .settings_service import validate_batch
         validate_batch(engine, intent, candidate_binding)
 
@@ -604,14 +558,6 @@ class Gate3Persistence:
 
     @staticmethod
     def _dispatch_recorded_intent(engine, intent, binding):
-        from .fact_consent_admission import WORLD_KIND, validate_world_binding
-        if binding.get('kind') == WORLD_KIND:
-            validate_world_binding(engine, intent, binding)
-            return
-        from .match_ambient import AMBIENT_KIND, execute_ambient_binding
-        if binding.get('kind') == AMBIENT_KIND:
-            execute_ambient_binding(engine, intent, binding)
-            return
         from .settings_service import BATCH_KINDS, execute_batch
         if binding.get("kind") in BATCH_KINDS:
             execute_batch(engine, intent, binding)
@@ -759,13 +705,3 @@ class PersistentMatchSession:
                 # The refusal receipt is now durable. Surface the failed action
                 # only after publication; callers must not report it resolved.
                 raise refused
-
-    def explicit_snapshot(self) -> Path:
-        # Publishing a retained state is a write: use the same durable-tail
-        # check and reservation as commands, including nested owned calls.
-        with self.command_boundary():
-            return self.store.write_snapshot(
-                self.engine.state,
-                commanded_cui_this_turn=bool(self.engine._commanded_cui_this_turn),
-                journal_record_sequence=len(self._records),
-            )

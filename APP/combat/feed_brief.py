@@ -1,4 +1,4 @@
-"""One glanceable Combat log entry per action (owner 2026-11-13, FEEDSUMMARY1).
+"""One glanceable Combat log entry per action.
 
 ``format_history_feed`` gives every display row a ``brief``: the action it belongs to and what it
 adds to that action's compact summary. The table (static/tabletop/feed-presentation.js
@@ -93,15 +93,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
     if event_type == "ATTACK_LOCATION_MISSED":
         return summary  # The receipt supplies the words for the lost target or empty square.
     if event_type == "PASSIVE_TRIGGERED":
-        if payload.get("kind") == "attack_target_intercepted":
-            # No attack roll was made against the original creature.
-            recipient = actor_names.get(payload.get("recipient_object_id")) or "a stand-in"
-            original = actor_names.get(payload.get("original_target_id")) or "the original target"
-            return f"{actor} hit {recipient} instead of {original}"
         if payload.get("miss_chance_percent") and payload.get("missed") is True:
             return f"{actor} missed because {targets or 'the target'} was hard to see"
-        if payload.get("hit_after_correction") is True or payload.get("attack_outcome_replaced") == "miss_to_hit":
-            return f"The attack hit after {source}"
     if event_type == "ATTACK_FORCED_MISS":
         return f"{source} made the attack miss"
     if event_type == "REACTION_RESOLVED":

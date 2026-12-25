@@ -1,7 +1,6 @@
 """Light on the fight map: one level per cell, and one resolved level per viewer.
 
-Owner FD-19 ("i would like to add lighting into the game though", "rules and visuals together, ai should be using
-darkness if it is part of the dao of the user"). The contract is docs/specs/LIGHTING_SPEC.md; this module is its S1
+The contract is docs/specs/LIGHTING_SPEC.md; this module is its S1
 slice: the model, and the queries every other seam asks.
 
 Three levels, in the engine's own words (combat/status_text.py), so the table never explains two kinds of dim:
@@ -52,7 +51,7 @@ Public surface (spec §4):
     summary(engine, viewer)                the compact 2-bit per-viewer payload of spec §7.1
     level_name(level), radii(row)          small shared conversions for callers and the editor
 
-Printed abilities' lasting lights come from combat/ext/printed_light.printed_light_sources, called directly: it returns
+Printed abilities' lasting lights come from printed_light_sources, called directly: it returns
 further LightSource rows, or None when no creature holds such a state.
 """
 
@@ -68,10 +67,9 @@ from .read_queries import pure
 #: The three light levels (spec §2.2).
 BRIGHT, DIM, DARK = 2, 1, 0
 LEVELS = {"bright": BRIGHT, "dim": DIM, "dark": DARK}
-NAMES = {BRIGHT: "bright", DIM: "dim", DARK: "dark"}
 #: Time of day is a setting, not a clock (spec §2.9): a fight lasts a minute and the sky does not move.
 TIME_OF_DAY = {"day": BRIGHT, "dawn": DIM, "dusk": DIM, "night": DARK, "underground": DARK}
-#: Under a roof when the map and the fight declare no indoor level (owner ruling 2026-11-02, spec §3.2): the day's light
+#: Under a roof when the map and the fight declare no indoor level (spec §3.2): the day's light
 #: still reaches a roofed hall as Dim; at dawn, dusk, night and underground a roof leaves it Dark.
 INDOOR_TIME_OF_DAY = {"day": DIM, "dawn": DARK, "dusk": DARK, "night": DARK, "underground": DARK}
 #: Where a carried or worn light lives (spec §3.4): a condition already saves, expires, and shows on the sheet.
@@ -117,11 +115,6 @@ class LightSource:
             raise ValueError("a light's dim radius is its outer radius: dim_ft >= bright_ft >= 0 (spec §2.3)")
         if self.level is not None and self.level not in (BRIGHT, DIM, DARK):
             raise ValueError("a painted light level is 0, 1 or 2 (spec §2.2)")
-
-
-def level_name(level: int) -> str:
-    """The stored name of a level: 'bright', 'dim' or 'dark'."""
-    return NAMES.get(level, "bright")
 
 
 def radii(row: dict[str, Any]) -> tuple[int, int]:
@@ -191,21 +184,11 @@ def ambient(engine: Any) -> dict[str, Any]:
     (INDOOR_TIME_OF_DAY). An absent ambient section is a day map, so its roofs are Dim."""
     row = _tabletop(engine).get("ambient")
     row = row if isinstance(row, dict) else {}
-    # The table owner's recorded settings (AMBIENT_SET events) win field by field; an unset field keeps the arena's
-    # authored value. A recorded time of day with no recorded level takes the level that time gives, even when the
-    # arena stored its own level (every saved map does): a day map must not stay Bright once the GM says night.
-    # The arena's level is used only when the fight recorded no time of day.
-    override = _override(engine)
-    recorded_time = override.get("time_of_day")
-    time_of_day = str(recorded_time or row.get("time_of_day") or "day")
-    level = _level(override.get("level"))
-    if level is None and recorded_time is None:
-        level = _level(row.get("level"))
+    time_of_day = str(row.get("time_of_day") or "day")
+    level = _level(row.get("level"))
     if level is None:
         level = TIME_OF_DAY.get(time_of_day, BRIGHT)
-    indoor = _level(override.get("indoor_level"))
-    if indoor is None:
-        indoor = _level(row.get("indoor_level"))
+    indoor = _level(row.get("indoor_level"))
     if indoor is None:
         indoor = INDOOR_TIME_OF_DAY.get(time_of_day)
     return {"time_of_day": time_of_day, "level": level, "indoor_level": indoor}
@@ -331,23 +314,6 @@ def base(engine: Any, x: int, y: int) -> int:
     return _base_bytes(engine)[y * width + x]
 
 
-def base_without_projected_zones(engine: Any, x: int, y: int) -> int:
-    """Base light excluding plug-in projected zones, for a zone hook deriving its own projection.
-
-    A projected-zone hook may need the underlying light to derive its result. Reading the ordinary base here would
-    re-enter that hook through typed_zones; this retains map, carried and stored-zone lights without recursion.
-    """
-    x, y = int(x), int(y)
-    width, height = int(engine.grid.width), int(engine.grid.height)
-    if not (0 <= x < width and 0 <= y < height):
-        return ambient(engine)["level"]
-    from .read_queries import shared_query
-
-    cells = shared_query(engine, ("lighting.bytes_without_projected_zones",),
-                         lambda: _paint(engine, include_projected_zones=False))
-    return cells[y * width + x]
-
-
 def _base_bytes(engine: Any) -> bytes:
     """The base field as one byte per square, row-major: computed once per pass and shared by every viewer (§6.1)."""
     from .read_queries import shared_query
@@ -355,7 +321,7 @@ def _base_bytes(engine: Any) -> bytes:
     return shared_query(engine, ("lighting.bytes",), lambda: _paint(engine))
 
 
-def _paint(engine: Any, *, include_projected_zones: bool = True) -> bytes:
+def _paint(engine: Any) -> bytes:
     """The whole base field, one byte per square (spec §4.1 steps 2-3); the same lamps between the same walls give the
     same field, so it is painted once (combat/sight_lines.py answers)."""
     from .sight_lines import answers
@@ -365,9 +331,9 @@ def _paint(engine: Any, *, include_projected_zones: bool = True) -> bytes:
     width, height = int(engine.grid.width), int(engine.grid.height)
     # Ambient declarations (notably indoor_level under sealed roofs) remain
     # meaningful even when the scene has no emitters or projected zones.
-    if not declared(engine, include_projected_zones=include_projected_zones):
+    if not declared(engine, include_projected_zones=True):
         return bytes([floor]) * (width * height)  # no light data anywhere: every square keeps the ambient level
-    found = sources(engine) if include_projected_zones else _sources(engine, include_projected_zones=False)
+    found = sources(engine)
     painted = tuple((source.cells, source.level) for source in found if source.level is not None)
     # Two lights of the same size on the same squares add up to one: composition is a maximum, never a sum (spec §2.4.3).
     lamps = frozenset((source.cells, source.bright_ft, source.dim_ft) for source in found if source.level is None)
@@ -396,19 +362,6 @@ def _dimming(engine: Any) -> list[Any]:
     """The areas that take one step off the light inside them (their ``visual`` says ``"light": {"dims": true}``)."""
     return [zone for zone in engine.state.zones.values() if zone.active and
             isinstance(light := (zone.trigger_profile.get("visual") or {}).get("light"), dict) and light.get("dims")]
-
-
-def illuminated(engine: Any, source: LightSource) -> frozenset[tuple[int, int]]:
-    """Squares receiving this source's bright light, through the same wall-aware rays as the full field."""
-    if source.level is not None:
-        return frozenset()
-    if source.bright_ft <= 0:
-        return frozenset()
-    width, height = int(engine.grid.width), int(engine.grid.height)
-    cells = bytearray(width * height)
-    _emit(engine, source.cells, source.bright_ft, source.dim_ft, cells)
-    return frozenset((x, y) for y in range(height) for x in range(width)
-                     if cells[y * width + x] == BRIGHT)
 
 
 def _field(engine: Any) -> dict[tuple[int, int], int]:
@@ -779,17 +732,6 @@ def obscured(engine: Any, viewer: Any, position: Any) -> bool:
     return seen_level(engine, viewer, position) < BRIGHT
 
 
-def attack_modes(engine: Any, viewer: Any, target: Any) -> tuple[str, ...]:
-    """The light contributions to one attack, uncancelled and in the engine's order (spec §2.5).
-
-    A square the attacker cannot see into makes the target unseen (Disadvantage); an attacker standing in one is
-    unseen itself (Advantage); both cancel, exactly as the areas already do (combat/zones.py attack_modes).
-    """
-    return tuple(mode for mode, applies in
-                 (("DISADVANTAGE", creature_heavily_obscured(engine, viewer, target)),
-                  ("ADVANTAGE", creature_heavily_obscured(engine, target, viewer))) if applies)
-
-
 def perception_mode(engine: Any, actor: Any) -> str:
     """DISADVANTAGE for a sight check made from Dim Light, else NORMAL (spec §2.6).
 
@@ -809,18 +751,6 @@ def perception_mode(engine: Any, actor: Any) -> str:
 def _probe_of(position: Any) -> Any:
     from . import senses
     return senses.cell_probe(_position_of(position))
-
-
-def views(engine: Any, viewers: Iterable[Any]) -> list[dict[tuple[int, int], int]]:
-    """The resolved field for a whole table of viewers in one pass (spec §6.3), painting the base field once.
-
-    One viewer's answer is a pure query; the table's answer is twelve of them, and the expensive part - the base field
-    and its occlusion - is shared. The answers are copies, one per viewer, and nothing survives the call.
-    """
-    from .read_queries import read_frame
-
-    with read_frame(engine):
-        return [seen_field(engine, viewer) for viewer in viewers]
 
 
 def summaries(engine: Any, viewers: Iterable[Any]) -> list[dict[str, Any]]:
@@ -872,7 +802,6 @@ def summary(engine: Any, viewer: Any) -> dict[str, Any]:
             "cells": base64.b64encode(_pack(_view_bytes(engine, viewer))).decode("ascii"), "level_at": {}}
 
 
-# ---- folded from combat/ext/lighting.py (ENGINEIN3B) ----
 def darkness_maker(engine: Any, actor: Any, action: Any) -> dict[str, bool] | None:
     """Whether an owned ability makes Darkness (spec §9, §11 S4): its own typed data says the area it makes is darkness.
 

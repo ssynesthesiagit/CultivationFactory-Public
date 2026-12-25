@@ -1,10 +1,10 @@
-"""Normalized-trigger overlay lookup (owner 2026-09-26): a reversible layer over
+"""Normalized-trigger overlay lookup: a reversible layer over
 combat/reaction_triggers.py's free-text classifier.
 
 Built by tools/normalize_triggers.py (or, while Command Code usage was exhausted, hand-normalized
 by the agent -- see each row's "model" field) from
 authority/typed_mechanics/trigger_normalization.jsonl. Each row rewrites one mechanic's trigger into
-the shared canonical grammar (docs/rules/TRIGGER_NORMALIZATION_REVIEW.md) and records the
+the shared canonical grammar and records the
 agent-assigned canonical event id, grounded in that mechanic's own trigger text (no invented
 numbers, marks, or events -- see tools/normalize_triggers.py's validator).
 
@@ -13,7 +13,7 @@ combat/reaction_triggers.py's classify_mechanic prefers an approved row here, ke
 back to the old free-text path until it is renormalized. Rows carry typed fields only
 (event/subject/range/mark); a row the typed fields cannot honour is event "other" (GM handling).
 Rows with confidence "low" or
-intent_changed=True are kept in the file (for the owner's review doc) but never used automatically:
+intent_changed=True are kept in the file but never used automatically:
 "approved" is only true for confidence high/medium with intent_changed False.
 """
 from __future__ import annotations
@@ -33,12 +33,11 @@ def from_model(row: dict[str, Any]) -> bool:
 import re
 
 # The reactor's own action ("When you hit ...", "After you miss ..."): not an attack on the reactor
-# (owner 2026-09-26 check: the rewrite mapped 15 of these to "an attack hits you").
+# (the rewrite mapped 15 of these to "an attack hits you").
 # Rows carry typed fields only (event, subject, range_ft, attack_filter, mark_name): the stored
-# trigger phrase is gone (OLDDATAALL5), so enforceability is decided once here from those fields.
+# trigger phrase is gone, so enforceability is decided once here from those fields.
 # A row whose event/subject pair maps to no kind is GM handling, never a wider firing.
 _MARK_RE = re.compile(r"\bbearing your\b|\ba marked\b|\bwith a mark\b", re.I)
-_MARK_KINDS = frozenset({"attacked", "hit", "missed", "technique_used"})
 
 
 def own_action(row: dict[str, Any]) -> bool:
@@ -57,8 +56,8 @@ def enforceable(row: dict[str, Any]) -> bool:
 
 def usable(row: dict[str, Any]) -> bool:
     """A rule-based row needs its own approval; a model row is used at high or medium confidence even
-    when it says it simplified the wording (the owner asked for normalized wording that keeps the
-    intent; the review doc lists those first)."""
+    when it says it simplified the wording (the normalized wording keeps the
+    intent)."""
     if row.get("event") in (None, "", "other"):
         return False  # the grammar's catch-all: nothing for combat to key off
     if not enforceable(row):
@@ -131,7 +130,7 @@ def model_row(mechanic_id: str | None, source_text_sha256: str | None) -> dict[s
 
 
 def kind_for_event(event: str, subject: str | None = "you") -> str:
-    """The runnable kind for a normalized trigger.  The subject matters (owner 2026-09-26 merge review):
+    """The runnable kind for a normalized trigger.  The subject matters:
     "an ally takes damage" is the ally hook, not the reactor taking damage; triggers about other,
     unidentified creatures stay unsupported. A creature "bearing your Mark" or "marked" is tracked now
     (combat/typed_executor.py's block_mark) for the four kinds whose triggering creature is a single
@@ -143,7 +142,7 @@ def kind_for_event(event: str, subject: str | None = "you") -> str:
         return _ALLY_KINDS.get(event, "unsupported")
     if event in ("attacked", "hit", "missed") and _MARK_RE.search(who):
         return EVENT_TO_KIND[event]
-    # Step 8 (owner 2026-09-26): any creature in range -- typed_reactions offers a harmful reaction only against a
+    # Step 8: any creature in range -- typed_reactions offers a harmful reaction only against a
     # hostile creature and a helpful one only for you or an ally.
     creature = who in _GENERIC_CREATURES or who.startswith("a creature within") or who.startswith("one creature within")
     if creature and event in _ALLY_KINDS:

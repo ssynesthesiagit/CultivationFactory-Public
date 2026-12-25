@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import Any
 
 
-def can_target(engine, actor, target, source_id, *, action=None, typed=None, effect=None, index=1, typed_profile=None, range_ft=None):
+def can_target(engine, actor, target, source_id, *, action=None, effect=None, typed_profile=None, range_ft=None):
     """Voluntary attack-recipient query for Challenge and reaction consumers.
 
     Supply the actual typed profile for generic reactions; the catalog entry may
@@ -25,8 +25,6 @@ def can_target(engine, actor, target, source_id, *, action=None, typed=None, eff
             return False
         action = ActionDefinition(source_definition_id=source_id, display_name='Reaction attack',
             owner_id=actor.entity_id, economy=EconomyKind.REACTION, resolution_kind='TYPED', target_kind='HOSTILE_ENTITY')
-    if typed is not None:
-        action = action.model_copy(deep=True, update={'parameters': {**deepcopy(action.parameters), 'typed': deepcopy(typed)}})
     actual_typed = typed_profile if typed_profile is not None else action.parameters.get('typed') or {}
     effect = effect or {}
     if range_ft is None:
@@ -38,8 +36,6 @@ def can_target(engine, actor, target, source_id, *, action=None, typed=None, eff
             reach = action.range_ft if action.range_ft is not None else action.reach_ft
             if reach is not None:
                 range_ft = max(int(reach), int(actual_typed.get('range_ft') or 0), int(actual_typed.get('long_range_ft') or 0))
-        if index > 1 and effect.get('later_reach_ft') is not None:
-            range_ft = int(effect['later_reach_ft'])
     if typed_profile is not None:
         # The attack payload, not the reaction activation's SELF/ALLY descriptor.
         action = action.model_copy(deep=True, update={'target_kind': 'HOSTILE_ENTITY', 'resolution_kind': 'TYPED',
@@ -157,7 +153,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
         if not reactions._consent(engine, row, bystander, "ATTACK_DECLARED", trigger={
                 "actor_id": attacker.entity_id, "target_id": ally.entity_id, "source_id": context.get("source_id")}):
             continue
-        with reactions._reaction_activation(engine, bystander, attacker, row, range_subject=ally) as permitted:
+        with reactions._reaction_activation(engine, bystander, attacker, row) as permitted:
             if not permitted:
                 continue
             reactions._open(engine, row, bystander, (attacker.entity_id, ally.entity_id), "ATTACK_DECLARED", {"protects": ally.entity_id})

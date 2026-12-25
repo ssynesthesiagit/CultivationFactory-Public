@@ -1,6 +1,6 @@
 // node --test APP/static/tabletop/powering_picker.test.mjs
 //
-// POOLPICK regression (owner 2026-09-25, Q19): clicking each "Which pool pays" dropdown used to
+// Regression: clicking each "Which pool pays" dropdown used to
 // reload the whole sheet per change, blocking the next. The fix lives in powering_picker.js: an
 // optimistic, debounced, in-order batched save with rollback on rejection. These tests pin that
 // contract with a fake clock and a manually-controlled `post`, so no network or real timers run.
@@ -172,7 +172,7 @@ test("adopt() re-seeds from a fresh sheet and clears pending edits", () => {
   assert.equal(clock.pending, 0, "a pending debounce timer is cancelled");
 });
 
-test("flush waits for a second edit queued during an in-flight save (POOLPICKR)", async () => {
+test("flush waits for a second edit queued during an in-flight save", async () => {
   const clock = fakeClock();
   const calls = [];
   const first = deferred();

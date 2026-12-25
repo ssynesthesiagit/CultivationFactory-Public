@@ -14,7 +14,7 @@ from typing import Any
 from .catalog_queries import owned_actions
 from .condition_text import condition_table, mechanics
 from .display_text import printed_headers
-from .display_text import one_paragraph, plain as _plain, source_plain as _source_plain
+from .display_text import one_paragraph, plain as _plain
 from . import hover_text
 from rule_files import rule_json
 
@@ -99,11 +99,6 @@ def plain(text: Any) -> str:
     return _plain(text)
 
 
-def source_plain(text: Any) -> str:
-    """``plain`` for a printed quote: the owner's words without a player-card reflow."""
-    return _source_plain(printed_headers(text))
-
-
 def markup(text: Any) -> str:
     """Printed text with its ``**Label:**`` fields and line structure intact.
 
@@ -125,29 +120,18 @@ _CL_SCALE = re.compile(r"(\d+)\s*[x×]\s*CL\b")
 _CL_ABBREVIATION = re.compile(r"\bCL\b")
 
 
-def area_wording(text: Any, cultivation_level: Any = None) -> str:
+def area_wording(text: Any) -> str:
     """A shaped area's own printed text, in words a player who knows only basic D&D can act on.
 
-    Used for the inside-clauses the zone card shows (MMX114). The print scales a few of them by Cultivation Level
-    ("You may move objects weighing up to 5 x CL pounds"): the area's owner, whose Cultivation Level ``cultivation_level``
-    is, gets the actual weight ("weighing up to 100 pounds"); anything read about a character whose level this view does
-    not carry gets the full phrase instead of the abbreviation ("weighing up to 5 x your Cultivation Level in pounds").
+    Used for the inside-clauses the zone card shows. The print scales a few of them by Cultivation Level
+    ("You may move objects weighing up to 5 x CL pounds"): they get the full phrase instead of the abbreviation
+    ("weighing up to 5 x your Cultivation Level in pounds").
     Keys on the printed abbreviation, never on a talent id, and is inert on text without one.
     """
-    text = plain(text)
-    try:
-        level = int(cultivation_level or 0)
-    except (TypeError, ValueError):
-        level = 0
-
-    def scaled(match: re.Match[str]) -> str:
-        return str(int(match.group(1)) * level) if level > 0 else f"{match.group(1)} x your Cultivation Level in"
-
-    return _CL_ABBREVIATION.sub("Cultivation Level", _CL_SCALE.sub(scaled, text))
+    return _CL_ABBREVIATION.sub("Cultivation Level", _CL_SCALE.sub(r"\1 x your Cultivation Level in", plain(text)))
 
 
-def printed_excerpt(record: str, label: str = "", *, with_markup: bool = False,
-                    source: bool = False) -> str:
+def printed_excerpt(record: str, label: str = "", *, with_markup: bool = False) -> str:
     """Use the selected printed section, preserving all its rules and exceptions.
 
     A source record already scoped to a talent is left intact. For larger records,
@@ -160,7 +144,7 @@ def printed_excerpt(record: str, label: str = "", *, with_markup: bool = False,
     audit API: it skips the reviewed projection that reorders and relabels the record.
     Runtime card surfaces use record_display rather than this audit path.
     """
-    flatten = markup if with_markup else (source_plain if source else plain)
+    flatten = markup if with_markup else plain
     text = printed_rules().get(record, "")
     headings = list(re.finditer(r"(?m)^(#{2,})\s+(.+)$", text))
     wanted = label.split(": ", 1)[-1]
@@ -311,8 +295,8 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
             # checks read, and for some marks it is the only rule text there is.
             readers_text = f"{source_name}'s abilities that use it: {', '.join(readers[:8])}."
             parts.append(readers_text)
-            # The hover shows the same fact as a labelled line (owner 2026-10-03:
-            # it opened the Edict Seal card and read like an engine note).
+            # The hover shows the same fact as a labelled line
+            # (it opened the Edict Seal card and read like an engine note).
             readers_line = f"Used by: {', '.join(readers[:8])}."
     if not any(parts) and info.get("reading"):
         parts.append(plain(info["reading"]))
@@ -374,7 +358,7 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         parts = [part for part in parts if plain(part) != reference]
     # The paying resource is resolved once and by the same source-aware lookup for
     # every channel, so a stored "Spend 1 CP" reading is explained wherever it is
-    # displayed -- not only in ``rule_text`` (review finding 3).
+    # displayed -- not only in ``rule_text``.
     _resolved: list[str | None] = [None]
 
     def expanded(text: str) -> str:
@@ -398,7 +382,7 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         elif typed.get("riders") and not typed.get("effects"):
             handling = "GM line: the table records this status; the GM applies its printed rule."
         elif mark:
-            # Plain words, not engine wording (owner 2026-10-03: the hover must
+            # Plain words, not engine wording (the hover must
             # read for a player who knows only basic D&D).
             handling = MARK_HANDLING
         elif typed.get("effects"):
@@ -529,34 +513,6 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
     return presentation
 
 
-def explain_marks_compat(presentation: dict[str, Any], engine: Any, actors: dict[str, str],
-                         definitions: dict[str, str], mark_readings: dict[str, str]) -> dict[str, Any]:
-    """Preserve the old mark-summary entry point using the same rule builder.
-
-    Existing integrations/tests use its placer's-next-turn lead sentence. Only
-    formatting differs; source text and reader discovery have one implementation.
-    """
-    if engine is None:
-        return presentation
-    ends = {"END_OF_MARKER_NEXT_TURN": "until the end of its placer's next turn",
-            "START_OF_MARKER_NEXT_TURN": "until the start of its placer's next turn",
-            "START_OF_SOURCE_NEXT_TURN": "until the start of its placer's next turn",
-            "UNTIL_REMOVED": "until it is spent or removed"}
-    for actor in presentation.get("actors") or []:
-        for row in actor.get("conditions") or []:
-            cid = str(row.get("condition_id") or "")
-            if not cid.startswith("condition:typed.mark.") or row.get("detail"):
-                continue
-            kind, _, owner = cid.removeprefix("condition:typed.mark.").partition(".")
-            name, placer = kind.replace("_", " ").title(), actors.get(owner, "someone")
-            source = definitions.get(str(row.get("source_definition_id") or ""), "")
-            text = describe(engine, None, row, {}, actors, definitions, mark_readings=mark_readings)
-            row["detail"] = (f"{name} mark from {placer}" + (f" ({source})" if source else "")
-                             + f", {ends.get(str(row.get('expires_on')), 'while it lasts')}. " + text["rule_text"])
-    return presentation
-
-
-# ---- folded from combat/ext/setting_status_text.py (ENGINEIN3B) ----
 def setting_status_description(engine, holder, row, data):
     from .settings_service import is_setting_action
     action = engine.action_catalog.get(row.get("source_definition_id"))
@@ -571,7 +527,6 @@ def setting_status_description(engine, holder, row, data):
             "source_ability": action.display_name.partition(":")[0]}
 
 
-# ---- folded from combat/ext/turn_words.py (ENGINEIN3B) ----
 _FILED_UNDER_ACTOR = {"START_OF_SOURCE_NEXT_TURN": "start"}
 _FILED_UNDER_HOLDER = {"END_OF_HOLDER_NEXT_TURN": "end"}
 
@@ -608,8 +563,7 @@ def _words(edge: str, who: Any) -> str:
     name = str(getattr(who, "display_name", "") or "")
     return f"until the {'start' if edge == 'start' else 'end'} of {name}'s next turn" if name else ""
 
-# ---- folded from combat/ext/escape_dc_text.py (ENGINLIVE9) ----
-# Owner 2026-10-04, authority/typed_mechanics/rules_text.json
+# authority/typed_mechanics/rules_text.json
 # WRESTLING_BASE_WRESTLING_SAVE_DC_AND_ESCAPE_DC: "Your default Wrestling Save DC and
 # grapple escape DC are: 8 + Strength modifier + Proficiency Bonus", and the same row allows
 # "a Path synergy, Insight, or other feature may explicitly replace Strength for Wrestling
@@ -633,7 +587,7 @@ def ability_name(ability: str) -> str:
     return ABILITY_NAMES.get(code, code.title())
 
 
-def escape_sentence(data: dict[str, Any], *, subject: str = "it") -> str:
+def escape_sentence(data: dict[str, Any]) -> str:
     """One plain sentence naming *this hold's* escape, its check or save, and the DC stored on it.
 
     ``data`` is a hold's stored data. Returns "" when the hold states no escape Difficulty
@@ -645,7 +599,7 @@ def escape_sentence(data: dict[str, Any], *, subject: str = "it") -> str:
         return ""
     ability = str(data.get("escape_save") or "").upper()
     what = f"repeat the {ability_name(ability)} saving throw" if ability else f"make a {ESCAPE_CHECK} check"
-    return (f"To get free, {subject} uses its Action to {what} against DC {dc}, "
+    return (f"To get free, it uses its Action to {what} against DC {dc}, "
             f"the number this hold sets.")
 
 
@@ -663,7 +617,7 @@ def held_conditions(holder: Any) -> tuple[list[Any], list[Any]]:
     return _holds_of(holder, PINNED), _holds_of(holder, GRAPPLED)
 
 
-def escape_set_advice(holder: Any, data: dict[str, Any], *, subject: str = "it") -> str:
+def escape_set_advice(holder: Any, data: dict[str, Any]) -> str:
     """Default set advice and the individual-selection exception for grapple/Pin pills.
 
     Describes the default in ``typed_executor.block_escape_grapple``: the set is every Pin when the creature
@@ -677,14 +631,14 @@ def escape_set_advice(holder: Any, data: dict[str, Any], *, subject: str = "it")
     escapes = [condition.data for condition in (pins or grapples) if isinstance(getattr(condition, "data", None), dict)]
     notes: list[str] = []
     if len(escapes) > 1:
-        notes.append(f"Several creatures are holding {subject}: by default, one roll must reach the highest of those DCs, "
-                     f"and a success frees {subject} from all of them at once")
+        notes.append(f"Several creatures are holding it: by default, one roll must reach the highest of those DCs, "
+                     f"and a success frees it from all of them at once")
     if pins and grapples:
         notes.append("a Pin is broken first, so this roll ends the Pin and the grapple still needs its own escape")
     if not data.get("escape_save"):
         other = next((str(row.get("escape_save") or "").upper() for row in escapes if row.get("escape_save")), "")
         if other:
-            notes.append(f"one of those holds asks {subject} to repeat the {ability_name(other)} saving throw instead, "
+            notes.append(f"one of those holds asks it to repeat the {ability_name(other)} saving throw instead, "
                          f"so by default the roll is that saving throw rather than a check")
     if len(escapes) > 1:
         notes.append("if an ability lets you choose an individual hold, use only the chosen hold's DC and "

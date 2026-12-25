@@ -13,7 +13,7 @@ in this module). What each sense does here:
   Spiritual Sense   works as Blindsight against living creatures (Spirit Awakening).
   Tremorsense, Spiritual Truesight   pinpoint (not sight): a Search finds a hidden creature in range with no roll
                     (proposed ruling, combat/rules/senses.json).
-  Bloodsense        observer-only authored blood facts (combat/ext/bloodsense.py); never grants targeting sight.
+  Bloodsense        observer-only authored blood facts; never grants targeting sight.
   Scent, Qi Sensing, Wicksight   kept and shown; no fight rule of their own.
 Pure Darkness halves every sense but Darkvision for a creature inside it or looking at one inside it. No sense sees
 through a wall that blocks sight (Total Cover): line of sight is still the grid's.
@@ -64,28 +64,7 @@ def object_subject(obj: Any) -> Subject:
     return Subject("object", str(getattr(obj, "object_id", "")), obj)
 
 
-def effect_subject(key: str, source: Any, *, host: Any = None) -> Subject:
-    """Describe an existing active technique without copying it into a registry."""
-    return Subject("effect", str(key), source, host)
-
-
-def mark_subject(key: str, source: Any, *, host: Any = None) -> Subject:
-    """Describe a mark by its existing source instance and optional host."""
-    return Subject("mark", str(key), source, host)
-
-
-def signal_subject(key: str, source: Any, *, host: Any = None) -> Subject:
-    """Describe a signal receipt/source; audibility remains a separate permission."""
-    return Subject("signal", str(key), source, host)
-
-
-def cell_subject(position: Any) -> Subject:
-    return Subject("cell", f"{position.x},{position.y},{position.z}",
-                   cell_probe(position))
-
-
-def assess(engine: Any, observer: Any, subject: Subject, *, purpose: str = "combat_sight",
-           sight_only: bool = False) -> dict[str, Any]:
+def assess(engine: Any, observer: Any, subject: Subject, *, purpose: str = "combat_sight") -> dict[str, Any]:
     """Evaluate only the requested permission through existing public adapters.
 
     The result keeps sight, exact location and presentation independent. It
@@ -99,14 +78,14 @@ def assess(engine: Any, observer: Any, subject: Subject, *, purpose: str = "comb
         # A manifestation must provide its own perception probe. Never reveal
         # a concealed effect/mark merely because its caster or host is visible.
         probe = getattr(source, "perception_subject", None)
-        sight = bool(probe is not None and perceives(engine, observer, probe, sight_only=sight_only))
+        sight = bool(probe is not None and perceives(engine, observer, probe))
         location = sight
     elif subject.kind == "cell":
-        sight = perceives(engine, observer, source, sight_only=sight_only)
+        sight = perceives(engine, observer, source)
         location = sight
     elif subject.kind == "creature":
         sight = perceives(engine, observer, source, locate_concealed=(purpose != "visual_sight"),
-                          sight_only=sight_only or purpose == "visual_sight")
+                          sight_only=purpose == "visual_sight")
         location = (sight or observer is source or pinpoints(engine, observer, source)
                     or getattr(observer, "team_id", None) == getattr(source, "team_id", object()))
     else:
@@ -220,20 +199,16 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     return out
 
 
-def _pure(zone: Any) -> bool:
-    return (rules().get("pure") or {}).get("talent", "Pure Darkness") in (zone.trigger_profile.get("talents") or [])
-
-
 def pure_zone(zone: Any) -> bool:
     """Whether this area is Pure Darkness, which plain Darkvision does not see through at all (public: the light model
     asks it to decide whether a Darkvision range has to be measured square by square, combat/lighting.py _pure_zones)."""
-    return _pure(zone)
+    return (rules().get("pure") or {}).get("talent", "Pure Darkness") in (zone.trigger_profile.get("talents") or [])
 
 
 def _pure_around(engine: Any, *creatures: Any) -> list[Any]:
     from . import zones
 
-    return [zone for zone in zones.typed_zones(engine) if _pure(zone) and any(zones._inside(engine, row, zone) for row in creatures)]
+    return [zone for zone in zones.typed_zones(engine) if pure_zone(zone) and any(zones._inside(engine, row, zone) for row in creatures)]
 
 
 def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
@@ -252,7 +227,7 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
     if row.get("against_conditions") and not any(condition.condition_id in row["against_conditions"] for condition in seen.conditions.values()):
         return 0
     feet = int(row["range_ft"])
-    pure = [zone] if zone is not None and _pure(zone) else ([] if zone is not None else _pure_around(engine, viewer, seen))
+    pure = [zone] if zone is not None and pure_zone(zone) else ([] if zone is not None else _pure_around(engine, viewer, seen))
     if pure:
         from .zones import unharmed_by
 
@@ -282,19 +257,6 @@ def sees_true_body(engine: Any, viewer: Any, who: Any) -> bool:
 
 def _within(engine: Any, viewer: Any, seen: Any, feet: int) -> bool:
     return feet > 0 and engine._distance_actor_to_actor(viewer, seen) <= feet
-
-
-def sees_through_unconditionally(engine: Any, viewer: Any, obstruction: str) -> bool:
-    """Whether a live sense sees through an obstruction without a creature-only qualification.
-
-    Effect-immunity readers (currently Dark's Blindfold) use this shared query for
-    sight through an environmental obstruction, rather than sight of a particular
-    afflicted creature. Require positive effective reach, including local Pure
-    Darkness and sense-range modifiers. No events or fight state are changed.
-    """
-    return any(obstruction in (_kinds().get(sense, {}).get("through") or ())
-               and reach(engine, viewer, sense, viewer, unrestricted_only=True) > 0
-               for sense in of(engine, viewer, unrestricted_only=True))
 
 
 def _kinds() -> dict[str, dict[str, Any]]:
@@ -554,7 +516,7 @@ def _sight_ray(engine: Any, viewer: Any, seen: Any) -> bool:
             and not getattr(seen, 'near_side', False)):
         # An airborne floor/surface probe sees the actual surface, rather than
         # the near face of an obstacle occupying its target square: a wall's or
-        # object's interior stays unlit (MAINREDMISC7F2). A walk-through screen
+        # object's interior stays unlit. A walk-through screen
         # is not an interior - a creature can stand in it - so screens=True
         # keeps the near-face exemption for those spans only, the same answer
         # grid.line_of_sight gives the ground fog. Creature rays retain their
@@ -600,10 +562,6 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
         return True
     kinds = [sense for sense in of(engine, viewer) if (_kinds().get(sense) or {}).get("pinpoints")]
     return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
-
-
-#: The exact fields the square probe below carries. A per-probe plug-in hook may rely on these and nothing else.
-PROBE_FIELDS = ("entity_id", "position", "active", "conditions", "summon", "perception_cell")
 
 
 def cell_probe(position: Any) -> Any:
@@ -812,7 +770,7 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
             result['surface_limits'] = limits
     # All viewers receive object-body visibility, including ground-level viewers.
     # A visible floor is not proof that a temporary image/object is visible.
-    result['objects'] = [obj.object_id for obj in (*engine.state.objects.values(), *engine.state.map_images.values())
+    result['objects'] = [obj.object_id for obj in engine.state.objects.values()
                          if not obj.destroyed and not obj.suppressed
                          and assess(engine, viewer, object_subject(obj), purpose="visual_sight")["allowed"]]
     from .information_results import for_observer, describe
@@ -845,7 +803,7 @@ def plugin_condition_masks(engine: Any, attacker: Any, target: Any, *, sight_onl
 
     Innate sense masks are derived separately, because they query perception.
     The masks come from exposure (combat/stealth.masked) and visible residue
-    (combat/ext/field_rules.visible_residue), in that order. Answers are visual by
+    (field rules), in that order. Answers are visual by
     default; an answer may be ``{"conditions": {entity_id: {condition_ids}}, "visual": False}``
     when a nonvisual sense lets its owner ignore concealment. Sight-only presentation
     skips those masks; combat queries retain them. Empty answers are inert and

@@ -170,7 +170,6 @@ def on_event(engine, event):
         after_damage(engine, lambda: on_event(engine, event))
 
 
-# ---- folded from combat/ext/martial_focus_action.py ----
 from .history_feed import note
 
 REGAIN = 'system:martial_focus.regain'

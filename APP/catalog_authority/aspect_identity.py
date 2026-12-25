@@ -13,10 +13,6 @@ from tools.aspect_terms import TERMS, aspect_terms
 _APP = Path(__file__).resolve().parents[1]
 _ASPECTS = "catalog_authority/cat1/data/canonical_aspects.v1.json"
 _ALIASES = "catalog_authority/cat1/data/aspect_aliases_and_labels.v1.json"
-_BACKGROUND_ROUTES = "catalog_authority/cat1/data/background_origin_talent_routes.v1.json"
-ASPECT_ID_PREFIX = "tianxia.aspect."
-_BACKGROUND_ASPECT_PREFIX = "tianxia.background_aspect."
-_BACKGROUND_TALENT_PREFIX = "tianxia.background_talent."
 _NEW_HEADING = re.compile(r"^Way of\s+\S", re.I)
 _CURRENT_SUFFIXES = ("*(Forbidden Apex Aspect)*", "*(Restricted / Forbidden Apex Aspect)*", "*(Secret Consequence Aspect)*")
 _MARKER_SUFFIX = re.compile(r"\s+(?:Aspect)$", re.I)
@@ -108,81 +104,3 @@ def resolve_aspect_id(label: str, *, root: Path = _APP) -> str:
         return labels[key]
     except KeyError:
         raise UnknownAspectLabel(f"Unknown Aspect label: {label!r}") from None
-
-
-_old_entry_names = {
-    _key(new): old for old, new in TERMS["entry_names_that_changed"].items()
-}
-
-
-def talent_identity_name(display_name: str) -> str:
-    """Use the prior entry name as the join key, without changing display text."""
-    return _old_entry_names.get(_key(display_name), display_name)
-
-
-@lru_cache(maxsize=1)
-def background_route_ids() -> tuple[dict[str, str], dict[tuple[str, str], str]]:
-    """Read existing supplement IDs keyed by canonical Aspect and Talent label.
-
-    Background IDs are a separate namespace: the historical Harvest routes
-    spell their suffix differently from the ordinary Aspect record.
-    """
-    aspects: dict[str, str] = {}
-    talents: dict[tuple[str, str], str] = {}
-    for row in _records(_APP, _BACKGROUND_ROUTES):
-        label = row["canonical_aspect_name"]
-        canonical = row.get("canonical_aspect_id") or resolve_aspect_id(label)
-        talent_id = row["background_route_record_id"]
-        suffix, sep, _ = talent_id.removeprefix(_BACKGROUND_TALENT_PREFIX).partition(".")
-        if not sep:
-            raise ValueError(f"Malformed Background Talent identity: {talent_id!r}")
-        aspect_id = _BACKGROUND_ASPECT_PREFIX + suffix
-        if aspects.setdefault(canonical, aspect_id) != aspect_id:
-            raise ValueError(f"Conflicting Background Aspect identities for {canonical}")
-        name = row["display_name"].removesuffix(f" ({label})")
-        key = canonical, background_talent_key(name)
-        if talents.setdefault(key, talent_id) != talent_id:
-            raise ValueError(f"Conflicting Background Talent identities for {key!r}")
-    return aspects, talents
-
-
-@lru_cache(maxsize=1)
-def _background_talent_owners() -> dict[str, str]:
-    return {talent_id: aspect_id for (aspect_id, _), talent_id in background_route_ids()[1].items()}
-
-
-def projected_talent_aspect_id(talent_id: str | None, owner_id: str | None, label: str | None) -> str | None:
-    """Resolve a selected Talent's Aspect, including historical Background routes."""
-    if isinstance(talent_id, str) and (aspect_id := _background_talent_owners().get(talent_id)):
-        return aspect_id
-    return projected_aspect_id(owner_id, label)
-
-
-def background_talent_key(name: str) -> str:
-    return _key(talent_identity_name(name))
-
-
-@lru_cache(maxsize=1)
-def _acquisition_ids() -> dict[str, str]:
-    canonical = set(_aspect_labels(_APP).values())
-    return {
-        **{aspect_id: aspect_id for aspect_id in canonical},
-        **{background: aspect_id for aspect_id, background in background_route_ids()[0].items()},
-    }
-
-
-def acquired_aspect_id(record_id: str | None) -> str | None:
-    """Return the creator choice ID for a canonical or Background acquisition."""
-    return _acquisition_ids().get(record_id) if isinstance(record_id, str) else None
-
-
-def projected_aspect_id(record_id: str | None, label: str | None) -> str | None:
-    """Read a saved display link without inventing IDs for unlinked rows."""
-    if aspect_id := acquired_aspect_id(record_id):
-        return aspect_id
-    if isinstance(label, str) and label.strip():
-        try:
-            return resolve_aspect_id(label)
-        except UnknownAspectLabel:
-            pass
-    return None

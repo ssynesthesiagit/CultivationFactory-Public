@@ -19,24 +19,6 @@ class AttackNotice:
     opportunity_trigger: str = ""
 
 
-def is_melee_hit(ctx):
-    """Read settled delivery metadata; distance never turns a ranged hit into melee.
-
-    Native/portable notices state delivery explicitly. Typed profiles use no
-    range_ft for melee (including reach weapons); ranged profiles retain range
-    even when their selected target is adjacent. Unknown profiles return False.
-    """
-    notice = getattr(ctx, "attack_notice", None)
-    if notice is not None:
-        return bool(notice.hit and notice.melee)
-    if not getattr(ctx, "attack_result", None):
-        return False
-    effect = getattr(ctx, "attack_effect", None) or {}
-    if effect.get("attack_kind") == "ranged":
-        return False
-    return "range_ft" in ctx.typed and ctx.typed["range_ft"] is None
-
-
 def finish(ctx, target, kind, spec, *, point="hit_final"):
     """Deliver a hit phase with copied receipts, restoring context even on pause.
 

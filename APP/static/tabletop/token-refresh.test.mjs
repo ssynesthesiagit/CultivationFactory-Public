@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';
 import {createBoard} from './board.js';
-import {afterimageGhostArt} from './afterimage-ghost.js';
 
 const normalArt = value => value.replace(/ttwo\d+/g, 'WALL_ID').replace(/tto\d+/g, 'OBJECT_ID');
 const prop = (extra = {}) => ({id: 'prop', object: true, kind: 'chest', name: 'Chest',
@@ -49,19 +48,17 @@ test('unchanged art keeps its mounted nodes while live state and hover data adva
   assert.match(document.querySelector('.tt-hovercard').innerHTML, /Current rules, not the old description/);
 });
 
-test('portraits, glyphs, labels and afterimages transition without retaining old content', () => {
+test('portraits, glyphs and labels transition without retaining old content', () => {
   const {board} = table();
   const cases = [prop({kind: 'unregistered', label: 'One'}), prop({kind: 'unregistered', label: 'Two'}),
     prop({kind: 'unregistered', image: '/portrait-a.png'}), prop({kind: 'unregistered', image: '/portrait-b.png'}),
-    prop({kind: 'unregistered', image: null, name: 'Unknown Thing'}), prop({afterimage: true}),
-    prop({afterimage: false}), {id: 'prop', x: 1, y: 1, name: 'New Fighter', hp: 10, maxHp: 10},
+    prop({kind: 'unregistered', image: null, name: 'Unknown Thing'}),
+    prop({}), {id: 'prop', x: 1, y: 1, name: 'New Fighter', hp: 10, maxHp: 10},
     {id: 'prop', x: 1, y: 1, name: 'Renamed Fighter', hp: 10, maxHp: 10}];
   for (const row of cases) {
     board.setTokens([row]);
     const token = board.tokenNode('prop'), face = token.querySelector('.tt-token-face');
     assert.equal(face.style.backgroundImage, row.image ? `url("${row.image}")` : '');
-    assert.equal(token.classList.contains('is-afterimage'), !!row.afterimage);
-    if (row.afterimage) assert.equal(face.innerHTML, afterimageGhostArt());
     if (!row.object) assert.equal(face.textContent, row.name === 'New Fighter' ? 'NF' : 'RF');
   }
 });

@@ -5,7 +5,7 @@
 //   DRAWN FOG is the continuous visibility polygon. Its edge is where the dark
 //   meets the wall line, and a doorway gap is a continuous wedge, so the mask is
 //   NOT clipped to whole squares: clipping to the service's cells quantises the
-//   sloping edge of a doorway back into the square staircase the owner rejected.
+//   sloping edge of a doorway back into a square staircase.
 //   A viewer the service limits (Blinded, darkness) is painted from the same
 //   geometry, so the floor a fighter cannot actually perceive is shown as bare
 //   terrain: no floor detail is ever invented, and the mask is the map's own art
@@ -20,7 +20,7 @@
 //   module lights no square on its behalf. Targeting is likewise unchanged, so
 //   the drawing can never show a creature the rules refuse as a target.
 //
-//   KNOWN DIFFERENCE (MAINREDMISC7F2): the engine lets a creature target a solid
+//   KNOWN DIFFERENCE: the engine lets a creature target a solid
 //   BLOCKED wall or object cell at its near face (combat/sight_lines.py,
 //   near_endpoint). This module draws a solid wall as its lit edge and does not
 //   light that cell's interior, so the masks may disagree only on wall cells

@@ -46,29 +46,6 @@ def observation_scope():
 
 
 @contextmanager
-def sharing_off():
-    """Run every sharing layer off: no primitive returns a stored value.
-
-    Clears any frame already open for the duration and stops new frames opening.
-    Because the switch is read where a frame opens, a consumer that bound a
-    primitive at import time (``from .read_queries import memo``) obeys it too:
-    ``memo`` finds no frame and ``enumeration_cache`` returns None. Used to compare one decision with and
-    without sharing; never wraps execution or a recorded choice.
-    """
-    off = _SHARING_OFF.set(True)
-    frame = _FRAME.set(None)
-    pass_token = _PASS.set(None)
-    presentation = _PRESENTATION.set(None)
-    try:
-        yield
-    finally:
-        _PRESENTATION.reset(presentation)
-        _PASS.reset(pass_token)
-        _FRAME.reset(frame)
-        _SHARING_OFF.reset(off)
-
-
-@contextmanager
 def presentation_pass(engine):
     """Share pure answers during one read-only snapshot projection.
 
@@ -273,7 +250,7 @@ def enumeration_cache(engine):
     return cache
 
 
-def invariant_memo(engine, key, compute, *, observation=True):
+def invariant_memo(engine, key, compute):
     """Memoize one explicitly invariant query within candidate_pass only.
 
     The answer is scoped to the observation view it was asked in (see
@@ -286,8 +263,7 @@ def invariant_memo(engine, key, compute, *, observation=True):
     cache = enumeration_cache(engine)
     if cache is None:
         return compute()
-    if observation:
-        key = (_OBSERVATION.get(), key)
+    key = (_OBSERVATION.get(), key)
     if key not in cache:
         cache[key] = compute()
     return cache[key]

@@ -1,4 +1,4 @@
-"""More creatures than the one aimed at, "up to N creatures of your choice" (rider lane 3, 2026-09-29).
+"""More creatures than the one aimed at, "up to N creatures of your choice".
 
   extra_targets  {"count": "pb" | "double_pb" | 3, "count_by_cl": [[lo, hi, n]], "sight": true, "range_ft": 60, "range_ft_by_cl": [[lo, hi, ft]], "bearing_mark": "<mark>", "in_my_zone": true, "within_ft_of_first": 10, "within_ft_of_first_by_cl": [[lo, hi, ft]], "effects": [...]}
 
@@ -264,7 +264,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         default = "first" if preferred else "decline"
         default_count = len(preferred)  # no-answer fallback takes the preferred hostiles, up to count
     if row.get("prefer") in ("all_hostile", "all"):  # "all": everyone the row reaches ("healing allies within 15 feet")
-        # "Make saber attacks against up to your Proficiency Bonus creatures within reach" (Circle-Cleaving Saber, rider lane C5): with
+        # "Make saber attacks against up to your Proficiency Bonus creatures within reach" (Circle-Cleaving Saber): with
         # no answer the user takes every hostile creature it may, the aimed one first.
         preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if row["prefer"] == "all" or other.team_id != actor.team_id]]))[:count]
         default_count = len(preferred)

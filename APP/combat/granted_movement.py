@@ -97,7 +97,7 @@ def granted_pool(engine, actor, feet):
     example -- and the grant itself is discarded. It never restores a stale
     snapshot over those changes. Used by :func:`resolve_candidate` here and by
     the extension grant path (Reeling Step, Swaying Guard, Court) in
-    ``combat/ext/granted_movement.py``.
+    ``this module``.
     """
     previous = getattr(engine, '_granted_movement_budget', None)
     grant = int(feet)
@@ -199,8 +199,7 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
     movement modes and native route metadata, with the same independent cap.
     The default keeps the existing walking/flying grant query and option IDs.
     Callers committing full candidates can also opt into the native traversal
-    routes (``native_modes``: climbing, the one native traversal set left after
-    STRIPALL removed material traversal) through the same route seam the native
+    routes (``native_modes``: climbing, the one native traversal set) through the same route seam the native
     menu uses. Path-only and scoped crossing callers retain their existing
     route contract, so a ``crossing`` or ``edge_allowed`` grant stays bounded.
     """
@@ -248,14 +247,14 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
     return out
 
 
-def path_cost(engine, actor, path, *, mode=None):
+def path_cost(engine, actor, path):
     """Granted movement remains limited to walking/flying, never native jumps.
 
     A quote only: the caller supplies the grant's own distance, so the ordinary
     allowance of each step is not an admission limit here.
     """
     _validate_origin(actor, path)
-    return native_path_cost(engine, actor, path, mode=movement_mode(engine, actor, path, mode),
+    return native_path_cost(engine, actor, path, mode=movement_mode(engine, actor, path),
                             check_budget=False)
 
 
@@ -280,13 +279,11 @@ def native_path_cost(engine, actor, path, *, mode, check_budget=True, grant_ft=N
     _, _, extra_difficult, _ = geometry(engine, actor, observed=True)
     difficult = engine._hostile_difficult_cells(actor) | extra_difficult
     footprint = engine._footprint(actor)
-    from .terrain_materials import profile as material_profile
-    material = material_profile(engine, actor, mode)
     from .terrain_materials import placement_legal
-    if not placement_legal(engine, actor, path[-1], mode, observed=True):
+    if not placement_legal(engine, actor, path[-1], observed=True):
         raise ValueError('Movement must end in a free legal space')
     from . import flight
-    if mode not in {'walk', 'fly', 'impulse', 'jump', 'climb', 'jump_down'} and material is None:
+    if mode not in {'walk', 'fly', 'impulse', 'jump', 'climb', 'jump_down'}:
         raise ValueError('Movement requires walking, flying or jumping')
     from .posture import allows_jumping
     if mode == 'jump' and (not allows_jumping(actor) or not flight.valid_jump(engine, actor, path, preview=True)):
@@ -351,38 +348,6 @@ def resolve_path(engine, actor, path, source, *, feet, intent=None, provokes=Tru
     return _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, ignore_oa_from, use_movement)
 
 
-def resolve_candidate(engine, actor, candidate, source, *, feet, intent, provokes=True, ignore_oa_from=()):
-    """Commit an already offered native movement mode with a separate grant.
-
-    Pursuit and future movement-grant consumers can retain native jump/climb
-    metadata instead of flattening a selected candidate to a walk/fly path.
-    Like resolve_path, this can exempt named creatures' Opportunity Attacks
-    while still allowing all others. No caller means no state change.
-    """
-    if (type(feet) is not int or feet < 0 or type(provokes) is not bool
-            or not isinstance(source, str) or not source or intent is None):
-        raise ValueError('Native granted movement requires its source, intent, budget and provoking rule')
-    if candidate.kind != 'MOVE' or candidate.actor_id != actor.entity_id:
-        raise ValueError('Native granted movement requires the moving creature\'s candidate')
-    path = tuple(candidate.canonical_path)
-    mode = candidate.metadata.get('movement_mode', 'walk')
-    from .movement_speeds import can_move
-    if len(path) < 2 or not actor.active or not can_move(engine, actor):
-        return 0
-    ignore_oa_from = tuple(ignore_oa_from)
-    if any(not isinstance(a, str) or a not in engine.state.actors for a in ignore_oa_from):
-        raise ValueError('Granted movement names an unknown exempt creature')
-    cost = native_path_cost(engine, actor, path, mode=mode, check_budget=True, grant_ft=feet)
-    candidate = candidate.model_copy(update={'movement_cost_ft': cost, 'source_definition_id': source})
-    # Native movement consumers still consult the actor's live allowance while
-    # resolving individual steps, even though the grant is independently capped
-    # by ``granted_ft``. The shared grant accounting exposes the grant for this
-    # accepted movement and keeps any movement the mover gains while it
-    # resolves (a completed Bearing's award, for example) in the ordinary pool.
-    with granted_pool(engine, actor, feet):
-        return _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, ignore_oa_from, False)
-
-
 def _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, ignore_oa_from, use_movement):
     """Shared settlement for path grants and full native candidate grants."""
     exempt = tuple(ignore_oa_from) if provokes else tuple(engine.state.actors)
@@ -404,9 +369,9 @@ CONDITION = "condition:typed.deny_teleport"
 
 
 def deny_teleport(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry, parent_instance_id
+    from .typed_executor import effect_subjects, effect_expiry, parent_instance_id
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         if subject.active:
             data = {"label": "Cannot teleport"}
             if row.get("parent_condition"):
@@ -632,8 +597,7 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     picked = needle.ask_movement(engine, intent, needle.checkpoint_id(engine, "quiet_step", ctx.source), actor,
                         needle.CHOICE + "move_without_provoking",
                         {moves[key].destination: (moves[key].canonical_path, moves[key].movement_cost_ft) for key in ordered},
-                        option_ids={moves[key].destination: key for key in ordered}, maximum=1,
-                        allow_decline=bool(spec.get("optional")), default="decline" if spec.get("optional") else "first",
+                        option_ids={moves[key].destination: key for key in ordered}, allow_decline=bool(spec.get("optional")), default="decline" if spec.get("optional") else "first",
                         prompt=f"{ctx.action.display_name}: {actor.display_name} may step up to {feet} feet"
                                + (f" without provoking an opportunity attack from {spared}" if spared else "") + ".",
                         target_id=exempt[0] if len(exempt) == 1 else None,
@@ -643,7 +607,7 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     from .movement_routes import checkpoint_step
 
     checkpoint_step(engine, actor, moves[picked[0]].canonical_path, ctx.source, distance=feet,
-                    intent=intent, provokes=True, ignore_oa_from=tuple(exempt))
+                    intent=intent, ignore_oa_from=tuple(exempt))
 
 
 from dataclasses import replace
@@ -924,7 +888,6 @@ def reposition(ctx, row):
     return True
 
 
-# ---- folded from combat/ext/rider_step.py ----
 from typing import Any
 
 from .typed_executor import effect_rows
@@ -1112,7 +1075,7 @@ def step_after_a_finishing_hit(ctx: Any, target: Any, kind: str) -> None:
             ctx.damage_cache.setdefault('_rider_pending_steps', []).append((target.entity_id, row))
 
 
-# --- Shared immediate granted movement (moved from combat/ext/granted_movement.py, ENGINLIVE7) ---
+# --- Shared immediate granted movement ---
 
 def choices(engine: Any, actor: Any, feet: int) -> list[Any]:
     """Native legal paths using only the caller's printed grant; listing is read-only.

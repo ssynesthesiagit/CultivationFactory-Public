@@ -8,33 +8,7 @@ from .state_events import is_retained_update
 from .feed_brief import brief
 from .unmaking import NO_REACTIONS_AGAINST
 
-
-def concealed_condition_instances(state: dict[str, Any] | None) -> set[str]:
-    """Condition instance ids hidden from the viewer-facing prose feed.
-
-    Uses the same private-declaration and private-information readers as the
-    condition list (gate5_service.presentation), so a concealed row is absent
-    from both. Display only: the rules state is not changed.
-    """
-    from .fact_consent_admission import private_declarations
-    from .observer_information import private_information
-    from .gate2_runtime_models import ActorState
-
-    hidden: set[str] = set()
-    actors = (state or {}).get("actors") or {}
-    rows = actors.values() if isinstance(actors, dict) else actors
-    for actor in rows:
-        actor_state = {key: value for key, value in (actor or {}).items() if key in ActorState.model_fields}
-        if not actor_state:
-            continue
-        actor_row = ActorState.model_validate(actor_state)
-        for answer in (private_declarations(None, actor_row), private_information(None, actor_row)):
-            hidden.update(str(instance_id) for instance_id in (answer or ()))
-    return hidden
-
-
-
-# Items and the load (owner 2026-09-27, combat/carry.py): said plainly, not as conditions.
+# Items and the load (combat/carry.py): said plainly, not as conditions.
 _CARRY = (".dropped_item", ".stored_item", ".encumbered", ".unburdened")
 
 # Records that open a new action. A damage roll is committed by the action that declared it, so
@@ -65,7 +39,7 @@ _STEALTH = (".hidden", ".zone_effect", ".shaping", ".augments")
 
 
 def _stealth_line(payload: dict[str, Any], applied: bool, who: str) -> str | None:
-    """Hiding, what an area does to those inside, and an area's chosen talents (owner 2026-09-27; combat/stealth.py,
+    """Hiding, what an area does to those inside, and an area's chosen talents (combat/stealth.py,
     combat/zones.py). None when there is nothing worth a line (leaving an area)."""
     kind = str(payload.get("condition_id") or "").rsplit(".", 1)[-1]
     data = (payload.get("gate3_condition_after") or {}).get("data") or {}
@@ -79,26 +53,10 @@ def _stealth_line(payload: dict[str, Any], applied: bool, who: str) -> str | Non
     if kind == "shaping":
         return f"{who} will shape their {data.get('zone_name') or 'area'}: {data.get('label') or 'plain'}." if applied else None
     if kind == "zone_effect" and applied and data.get("name"):
-        # w4-spirit 2026-09-28: pre-existing syntax error here (an f-string nested inside an f-string reusing the
-        # same quote character three levels deep, which not even Python 3.12's relaxed f-string grammar accepts)
-        # broke every import of combat/gate5_service.py -> combat/history_feed.py, including char_fight.py and
-        # verify.sh's AI round-robin. Fixed by building the optional ": <reading>" suffix separately.
         reading = data.get("reading")
         suffix = f": {reading}" if reading else ""
         return f"{who} is inside {data['name']}{suffix}"
     return None
-
-
-def _all_strikes_intercepted(events: list[dict[str, Any]], actor_id: str | None, source_id: str | None, intent_id: str | None) -> bool:
-    """True when this use's strikes were all intercepted: at least one receipt and no strike rolled against a creature."""
-    def same_use(e: dict[str, Any]) -> bool:
-        return e.get("actor_id") == actor_id and e.get("trigger_or_intent_id") == intent_id
-    intercepted = any(same_use(e) and e.get("event_type") == "PASSIVE_TRIGGERED"
-                      and (e.get("payload") or {}).get("kind") == "attack_target_intercepted"
-                      and (e.get("payload") or {}).get("attack_source_id") == source_id for e in events)
-    struck = any(same_use(e) and e.get("event_type") == "ATTACK_ROLLED" and e.get("source_definition_id") == source_id
-                 for e in events)
-    return intercepted and not struck
 
 
 def _name(stable_id: str | None, names: dict[str, str]) -> str:
@@ -108,7 +66,7 @@ def _name(stable_id: str | None, names: dict[str, str]) -> str:
 _MARK_CONDITION_PREFIX = "condition:typed.mark."
 
 #: The recorded default behaviours a creature or fighter falls back on, in the words of the printed
-#: rule (owner 2026-09-30: say what it does, who it affects and why; no code names).
+#: rule (say what it does, who it affects and why; no code names).
 _COMPANION_DEFAULTS = {
     "DODGE": "{actor} was not commanded this round, so it takes the Dodge action.",
     "DODGE_AND_HOLD": "{actor} received no command, so it holds its ground and takes the Dodge action.",
@@ -118,8 +76,8 @@ _COMPANION_DEFAULTS = {
 
 
 def _mark_name_from_condition(condition_id: str | None) -> str | None:
-    """The printed mark name for a ``condition:typed.mark.<slug>.<owner>`` condition id (owner
-    2026-09-26), read back from its slug (e.g. "dream_seed" -> "Dream Seed") -- good enough for the
+    """The printed mark name for a ``condition:typed.mark.<slug>.<owner>`` condition id,
+    read back from its slug (e.g. "dream_seed" -> "Dream Seed") -- good enough for the
     fight feed without threading the original display name through the condition record itself."""
     if not condition_id or not condition_id.startswith(_MARK_CONDITION_PREFIX):
         return None
@@ -144,7 +102,7 @@ def _object_name(record: dict[str, Any]) -> str:
 
 
 def _object_line(payload: dict[str, Any], actor: str, actor_id: str | None, source: str, source_id: str | None) -> str:
-    """A map object (combat/ext/objects.py) placed, damaged or destroyed, in plain words. The record is the object after the
+    """A map object (combat/objects.py) placed, damaged or destroyed, in plain words. The record is the object after the
     event; "damage" (when an attack or effect dealt some) says what happened to it."""
     record = payload.get("object") or {}
     name, damage = _object_name(record), payload.get("damage")
@@ -197,7 +155,7 @@ def _named_causes(names: Iterable[str]) -> str:
 
     A damage packet can be answered by more than one reaction (Bone Armor after Stamina Guard, a
     bystander's guard after the target's own), so they are all named. An unnamed reducer adds
-    nothing rather than printing a blank or a code (owner 2026-09-30: no internal names).
+    nothing rather than printing a blank or a code (no internal names).
     """
     seen = [name for name in dict.fromkeys(str(n).strip() for n in names) if name]
     if not seen:
@@ -274,7 +232,7 @@ def _route_origin(payload: dict[str, Any]) -> dict[str, Any] | None:
     """The square a movement record says the mover stood on first.
 
     ``path`` is "the whole route the mover actually stood on, as integer {x, y}
-    squares" (combat/ext/__init__.py, "Movement record contract"), so its first
+    squares", so its first
     square is the origin. A reader that never sees a pre-move state -- the table's
     incremental feed, combat/tabletop_service.py events() -- has no other way to
     name where a teleport came from, and used to print the literal "unknown cell"
@@ -287,7 +245,7 @@ def _route_origin(payload: dict[str, Any]) -> dict[str, Any] | None:
 
 
 # Why an area ended, said in the same plain words the rest of the feed uses. An unknown
-# reason is left out rather than printed as a code (owner 2026-09-30: no internal names).
+# reason is left out rather than printed as a code (no internal names).
 _ZONE_END_REASON = {
     "DURATION_ENDED": "its time was up",
     "REPLACED": "its creator made another one instead",
@@ -328,13 +286,13 @@ def _zone_life(zone: dict[str, Any]) -> str:
 
     ``duration_rounds`` is a ceiling and not a promise: an area can end sooner when its
     creator stops concentrating on it, when a newer one replaces it, or at a moment its
-    own ability chooses. The CL 20 road seal (combat/ext/seal.py) carries no
+    own ability chooses. The CL 20 road seal carries no
     ``duration_rounds`` at all and is dropped at the end of its creator's next turn, so a
     record that states neither a duration nor a Concentration is not evidence of any
     lifetime -- the line then says nothing rather than "until the fight ends", which was
-    a promise the record could not keep (owner 2026-10-03: a line must not say an area
+    a promise the record could not keep (a line must not say an area
     lasts longer than it does).  Concentration uses the same words the rules already
-    print ("while you concentrate on it", combat/ext/karma_riders.py).
+    print ("while you concentrate on it").
     """
     rounds = zone.get("duration_rounds")
     ceiling = f"up to {rounds} round{'s' if rounds != 1 else ''}" if isinstance(rounds, int) and rounds > 0 else ""
@@ -344,15 +302,14 @@ def _zone_life(zone: dict[str, Any]) -> str:
     return f" It lasts {ceiling}." if ceiling else ""
 
 
-def _state_zones(*states: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+def _state_zones(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """The areas a state snapshot knows about, read back by zone id."""
     found: dict[str, dict[str, Any]] = {}
-    for state in states:
-        rows = (state or {}).get("zones")
-        for key, zone in (rows.items() if isinstance(rows, dict) else
-                          ((row.get("zone_id"), row) for row in rows or [] if isinstance(row, dict))):
-            if isinstance(zone, dict) and zone.get("zone_id"):
-                found[str(zone["zone_id"])] = zone
+    rows = state.get("zones")
+    for key, zone in (rows.items() if isinstance(rows, dict) else
+                      ((row.get("zone_id"), row) for row in rows or [] if isinstance(row, dict))):
+        if isinstance(zone, dict) and zone.get("zone_id"):
+            found[str(zone["zone_id"])] = zone
     return found
 
 
@@ -360,32 +317,27 @@ def format_history_feed(
     events: Iterable[dict[str, Any]],
     rolls: Iterable[dict[str, Any]],
     *,
-    pre_state: dict[str, Any] | None,
     post_state: dict[str, Any],
     actor_names: dict[str, str],
     definition_names: dict[str, str],
     action_profiles: dict[str, dict[str, Any]] | None = None,
     action_economies: dict[str, str] | None = None,
-    concealed_condition_instance_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Format recorded mechanics without recalculating any outcome.
 
     Roll linkage is by recorded ``payload.roll_id`` only. State-dependent text
-    reads the reducer-produced pre/post states. ``concealed_condition_instance_ids``
-    filters only viewer prose; it never removes or rewrites authoritative events.
+    reads the reducer-produced state after the events.
     Unknown or older records are surfaced visibly instead of being guessed.
     """
     roll_by_id = {str(row.get("roll_id")): row for row in rolls if row.get("roll_id")}
     events = list(events)
     # Pair reaction spending with its recorded payment, rather than guessing CP's pool.
     payments: dict[tuple[Any, Any], dict[str, Any]] = {}
-    actor_states = (pre_state or {}).get("actors") or {}
-    states = actor_states.values() if isinstance(actor_states, dict) else actor_states
-    modifiers = {key: row for state in states for key, row in (state.get("modifiers") or {}).items()}
+    modifiers: dict[str, dict[str, Any]] = {}
     # Which area is which: any area the caller's state still knows, then every creation
     # event in this window as it is read (see the ZONE_* branches below).
-    zones: dict[str, dict[str, Any]] = _state_zones(pre_state, post_state)
-    conditions = {key: row for state in states for key, row in (state.get("conditions") or {}).items()}
+    zones: dict[str, dict[str, Any]] = _state_zones(post_state)
+    conditions: dict[str, dict[str, Any]] = {}
     # A map object reads by its printed name ("Wooden door"), not "Map 1": its name is in the record its events carry.
     actor_names = {**{str(row["object"]["object_id"]): _object_name(row["object"]) for row in (event.get("payload") or {} for event in events)
                       if isinstance(row.get("object"), dict) and row["object"].get("object_id")}, **actor_names}
@@ -405,21 +357,14 @@ def format_history_feed(
     # resolved against it lands in between. Purely read-side: nothing here changes an outcome.
     packet_reductions: dict[Any, list[str]] = {}
     speakers: dict[str, dict[str, Any]] = {}  # each action's headline, for its rows' short summary (feed_brief)
-    dead_entities = {state.get("entity_id"): {row.get("condition_id")
-                     for row in (state.get("conditions") or {}).values() if row.get("condition_id") in death_markers}
-                     for state in states}
+    dead_entities: dict[Any, set[Any]] = {}
     from .concentration import deadline_history
-    from .table_facts import owner_source_history
     for event in events:
         payload = event.get("payload") or {}
 
         # Pure engine adapters supply display metadata for older saved records.
         # Persisted metadata wins; neither path recalculates fight outcomes.
-        adapted = {}
-        for metadata in (deadline_history(event, events), owner_source_history(event, events)):
-            if metadata is not None:
-                adapted.update(metadata)
-        payload = {**adapted, **payload}
+        payload = {**(deadline_history(event, events) or {}), **payload}
         if payload.get("history_hidden"):
             continue
         event_type = str(event.get("event_type") or "UNKNOWN_EVENT")
@@ -559,7 +504,6 @@ def format_history_feed(
             else:
                 summary = str(payload.get("log") or f"{actor} can move again this turn.")
         elif event_type == "MOVEMENT_COMMITTED":
-            before = _position(pre_state, actor_id)
             after = _position(post_state, actor_id) or payload.get("destination")
             distance = payload.get("distance_ft")
             distance_text = f" ({distance} ft)" if type(distance) is int else ""
@@ -578,7 +522,7 @@ def format_history_feed(
                 came_from = f" from {_pos_text(origin)}" if origin else ""
                 summary = f"{actor} teleported{came_from} to {_pos_text(after)}."
             else:
-                summary = f"{actor} moved from {_pos_text(before)} to {_pos_text(after)}"
+                summary = f"{actor} moved from unknown cell to {_pos_text(after)}"
                 summary += distance_text + "."
         elif event_type == "RESOURCE_SPENT":
             resource = _name(payload.get("resource_id"), definition_names)
@@ -599,11 +543,6 @@ def format_history_feed(
         elif event_type == "RESOURCE_TRIGGERED":
             summary = f"{actor} triggered {_name(payload.get('resource_id'), definition_names)} through {source}."
         elif event_type == "CONDITION_APPLIED":
-            # Some effects conceal an applied condition until a later mechanical
-            # reveal. The original receipt remains authoritative; this is only a
-            # viewer-facing omission from the prose feed.
-            if str(payload.get("instance_id") or "") in (concealed_condition_instance_ids or set()):
-                continue
             record = payload.get("gate3_condition_after") or {}
             conditions[str(payload.get("instance_id"))] = record  # so the line for its end can name it
             data = record.get("data") or {}
@@ -650,15 +589,15 @@ def format_history_feed(
                     condition_line = f"{targets or actor} is hidden"
             elif data.get("label") and not data.get("companion_of"):
                 # A condition that recorded a player-facing label is *named* by that label, exactly as the
-                # condition pills on the sheet already name it (owner 2026-10-04, MMX118: the log printed raw
+                # condition pills on the sheet already name it (the log printed raw
                 # condition ids because the label channel above was gated on a docket wall's "points"). The
                 # branches above keep their own richer sentences; only the id fallback is left to reach here.
                 # A label is a name, not a whole sentence: who applied it, what applied it and how long it
                 # lasts are still said, in the same shape as the id branch below. Dropping them left players
-                # unable to tell when a labelled condition ends or who put it there (MMX118f1 review #1).
+                # unable to tell when a labelled condition ends or who put it there.
                 # A label is the condition's pill: often what it does ("Its next attack roll deals 8 less
-                # damage"). A producer that also records the condition's ``name`` (combat/ext/oni_blood.py,
-                # gate4_engine.py's next-attack damage) is named by it, and its label follows as what it does.
+                # damage"). A producer that also records the condition's ``name``
+                # (gate4_engine.py's next-attack damage) is named by it, and its label follows as what it does.
                 condition_name = str(data.get("name") or data["label"])
                 effect = f" {str(data['label']).rstrip('.')}." if condition_name != data["label"] else ""
                 summary = (f"{actor} applied the {condition_name} condition to "
@@ -681,7 +620,7 @@ def format_history_feed(
             record = (payload.get("gate3_condition_before") or payload.get("gate3_condition_after")
                       or conditions.get(str(payload.get("instance_id"))) or {})
             data = record.get("data") or {}
-            if data.get("hidden") or payload.get("concealed"):
+            if data.get("hidden"):
                 continue
             condition_id = payload.get("condition_id") or record.get("condition_id")
             mark = _mark_name_from_condition(condition_id)
@@ -753,7 +692,7 @@ def format_history_feed(
                        f"{_zone_cover(zone)}{_zone_life(zone)}")
         elif event_type == "ZONE_REMOVED":
             # The removal record holds only the zone's id, so which area this was is read
-            # back from its creation record (owner 2026-10-03: with two areas of one kind,
+            # back from its creation record (with two areas of one kind,
             # "the Smoke Veil zone ended" says nothing about which one).
             zone = zones.get(str(payload.get("zone_id"))) or {}
             owner = _actor_name(zone["owner_id"], actor_names) if zone.get("owner_id") else actor
@@ -779,8 +718,8 @@ def format_history_feed(
         elif event_type == "INTENT_ACCEPTED":
             if str(source_id or "").startswith("system:"):
                 continue
-            # Say which turn slot the use spent, so "what spent my action?" is answerable from the log alone
-            # (owner 2026-10-15). A use that spends no slot (No action, Free, Movement) keeps the plain line.
+            # Say which turn slot the use spent, so "what spent my action?" is answerable from the log alone.
+            # A use that spends no slot (No action, Free, Movement) keeps the plain line.
             from .action_economy import spend_clause
             spent = spend_clause((action_economies or {}).get(source_id, ""))
             summary = f"{actor} — {source} ({spent})." if spent else f"{actor} — {source}."
@@ -832,7 +771,7 @@ def format_history_feed(
             summary = _COMPANION_DEFAULTS.get(str(payload.get("behavior") or ""),
                                                "{actor} took no action, so it takes the Dodge action.").format(actor=actor)
         elif event_type == "ONCE_PER_TURN_CLAIMED":
-            # Owner 2026-10-02 (hunt DS12 #2): this used to fall through to the dead-placeholder
+            # This used to fall through to the dead-placeholder
             # else. An internal once-per-turn guard changed nothing a player can see, so it is
             # hidden; an ability's claim says plainly that it is spent until the next turn.
             scope = str(payload.get("scope") or "")
@@ -841,41 +780,26 @@ def format_history_feed(
             spent = source if source not in ("System", "Unnamed effect") else "an effect"
             summary = f"{actor} used {spent} this turn; it can happen again on their next turn."
         elif event_type == "AMBIENT_SET":
-            # The table owner's light change (combat/match_ambient.py): said plainly, in the fight's own words.
-            changed = payload.get("ambient") or {}
-            names = {0: "dark", 1: "dim", 2: "bright"}
-            roof = names.get(changed.get("indoor_level"))
-            if changed.get("put_out"):
-                summary = "A light goes out." if len(changed["put_out"]) == 1 else f"{len(changed['put_out'])} lights go out."
-            elif changed.get("time_of_day") or changed.get("level") in names:
-                what = changed.get("time_of_day") or names[changed["level"]]
-                summary = f"The table owner set the light to {what}"
-                summary += f"; under a roof it is {roof}." if roof else "."
-            else:
-                summary = f"The table owner set the light under a roof to {roof}."
+            out = payload["ambient"]["put_out"]
+            summary = "A light goes out." if len(out) == 1 else f"{len(out)} lights go out."
         elif event_type == "EQUIPMENT_READINESS_SET":
             summary = str(payload.get("log") or "")
             if not summary:
                 detailed = False
                 continue
         elif event_type == "FIGHT_SETUP_COMPLETED":
-            # Owner 2026-10-02 (hunt DS12 #2): the setup step records its own plain line.
+            # The setup step records its own plain line.
             summary = str(payload.get("log") or "Fight setup is complete; the first turn begins.")
         # Typed Factory abilities (combat/typed_executor.py).
         elif event_type == "PASSIVE_TRIGGERED" and payload.get("text"):
-            summary = str(payload["text"])  # a plug-in's plain line for something that happened (combat/ext/placed.py note)
+            summary = str(payload["text"])  # a plug-in's plain line for something that happened (combat/zones.py note)
         elif event_type == "PASSIVE_TRIGGERED" and payload.get("zone_id"):
             zone_name = _name(payload.get("trigger"), definition_names) if payload.get("trigger") else source
             moment = payload.get("moment")
             timing = {"start": "starts its turn in", "end": "ends its turn in", "enter": "enters"}.get(moment, "is affected by")
             summary = f"{targets or 'A creature'} {timing} {actor}'s {zone_name}; the area's effects resolve below."
-        elif event_type == "PASSIVE_TRIGGERED" and payload.get("kind") == "attack_target_intercepted":
-            # Generic line for any interception provider that wrote no sentence of its own: no creature was rolled
-            # against, so the strike is narrated against the stand-in it actually hit.
-            original = _name(payload.get("original_target_id"), actor_names) if payload.get("original_target_id") else "its target"
-            summary = f"{actor}'s {source} struck a stand-in instead of {original}; no attack was made against {original}."
         elif event_type == "PASSIVE_TRIGGERED" and payload.get("log"):
-            summary = str(payload["log"])  # a plug-in's own plain line (combat/ext note())
+            summary = str(payload["log"])  # a plug-in's own plain line (combat/zones.py note)
         elif event_type == "PASSIVE_TRIGGERED":
             summary = passive_text(payload, actor, source,
                                    [_actor_name(target, actor_names) for target in target_ids], definition_names)
@@ -883,12 +807,6 @@ def format_history_feed(
                 detailed = False
                 summary = "Detailed breakdown was not recorded for this event."
         elif event_type == "GM_RIDER":
-            # A "not automated" reminder is one line per use, so it stays whenever any strike of that use
-            # resolved against a creature. It is hidden only when every strike was intercepted (its on-hit
-            # effects never happened); the journal keeps it in full either way.
-            if "not automated" in str(payload.get("rider_display_text") or payload.get("rider") or "") and _all_strikes_intercepted(
-                    events, actor_id, source_id, event.get("trigger_or_intent_id")):
-                continue
             profile = (action_profiles or {}).get(source_id)
             if profile is not None:
                 payload = {"selected_augments": profile.get("augments") or [], **payload}
@@ -914,9 +832,6 @@ def format_history_feed(
         elif event_type == "MOVEMENT_GRANTED":
             summary = f"{actor} gained {payload.get('distance_ft', 'extra')} ft of movement from {source}."
         elif event_type == "CHECK_ROLLED":
-            # An explicit presentation identity never replaces mechanical
-            # actor/target provenance in the journal or raw feed record.
-            targets = (payload.get('check_metadata') or {}).get('opponent_display_name') or targets
             roll = payload.get("actor") or {}
             outcome = "success" if payload.get("success") else "failure"
             total = f"{roll.get('total', '?')} vs DC {payload.get('dc', '?')}"
@@ -982,7 +897,7 @@ def format_history_feed(
 
 
 def note(engine: Any, source: str, actor: Any, text: str, targets: Any = (), **payload: Any) -> None:
-    """One plain log line for the table's history (sys-resources-states 2026-09-29): a PASSIVE_TRIGGERED event whose
+    """One plain log line for the table's history: a PASSIVE_TRIGGERED event whose
     payload carries the sentence, which combat/history_feed.py shows as it is. The reducer treats the event as
     non-mutating, so it is safe in a saved fight."""
     engine._append_event("PASSIVE_TRIGGERED", source, actor_id=getattr(actor, "entity_id", actor),

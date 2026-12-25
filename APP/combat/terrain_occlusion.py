@@ -214,11 +214,10 @@ def segment_clear(grid, start, end, *, physical=False, obscured_cells=(), screen
     the exact geometry it ends in. screens=True is the perception probe of a
     creature standing somewhere: a walk-through screen never hides its own
     occupant at that square's near face (the creature near-endpoint rule), while
-    a solid span keeps this exact policy, so a wall's interior stays unlit
-    (MAINREDMISC7F2). Physical queries check solid line/cross spans; sight also
+    a solid span keeps this exact policy, so a wall's interior stays unlit.
+    Physical queries check solid line/cross spans; sight also
     checks visual blockers and obscurement. Independent overlapping sources
-    remain barriers. Fractional endpoints are transient points from
-    space.surface_point.
+    remain barriers.
     """
     if obscured_cells:
         return _segment_clear(grid, start, end, physical=physical, obscured_cells=obscured_cells, screens=screens)

@@ -112,11 +112,11 @@ def test_delete_attempt_history_backup_restore_and_other_projects_identical(fres
     with zipfile.ZipFile(backup) as archive:
         assert archive.testzip() is None
         assert "character_creation_attempt_history" in json.loads(archive.read("manifest.json"))["rows"]
-    assert store.restore_project_permanently(backup) == {"project_id": "00000000-0000-4000-8000-000000000001", "restored": True}
+    assert PermanentProjectDeletion(db).restore(backup) == {"project_id": "00000000-0000-4000-8000-000000000001", "restored": True}
     assert project_state(db, "00000000-0000-4000-8000-000000000001") == before
     assert everything_else(db, "00000000-0000-4000-8000-000000000001") == others
     with pytest.raises(FoundryError):
-        store.restore_project_permanently(backup)
+        PermanentProjectDeletion(db).restore(backup)
 
 
 def test_restore_preserves_library_revision_and_future_trigger_updates(fresh_db):
@@ -126,7 +126,7 @@ def test_restore_preserves_library_revision_and_future_trigger_updates(fresh_db)
         conn.execute("UPDATE project_library_source_revision SET revision=37 WHERE project_id=?", (pid,))
     before = project_state(fresh_db, pid)
     result = store.delete_project_permanently(pid)
-    store.restore_project_permanently(fresh_db.settings.data_dir / result["backup"])
+    PermanentProjectDeletion(fresh_db).restore(fresh_db.settings.data_dir / result["backup"])
     assert project_state(fresh_db, pid) == before
     with fresh_db.transaction() as conn:
         conn.execute("UPDATE projects SET project_id=project_id WHERE project_id=?", (pid,))

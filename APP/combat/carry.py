@@ -39,7 +39,7 @@ def carrying_owner(engine: Any, actor_id: str) -> Any | None:
     """The actor whose conditions retire items from its inventory, or None.
 
     Retirement records are conditions on the inventory owner, so they are read through the actor state
-    of a live fight. An engine that holds only compiled bundles (a saved-journey snapshot, a compiled
+    of a live fight. An engine that holds only compiled bundles (a compiled
     inventory under test) has no such state and nothing retired: the recorded rows are the inventory.
     """
     actors = getattr(getattr(engine, "state", None), "actors", None)
@@ -245,7 +245,7 @@ def refresh(engine: Any, actor: Any, source: str) -> None:
 
 def _adjust_this_turn(engine: Any, actor: Any, change: int, source: str) -> None:
     """Dropping or picking up gear during its own turn changes the movement it has left by the difference in Speed at once
-    (docket 2026-09-28: "adjust the movement left this turn by the difference"), never below none."""
+    ("adjust the movement left this turn by the difference"), never below none."""
     from .movement_budget import speed_changed
     speed_changed(engine, actor, change, source, reason='load')
 
@@ -417,7 +417,6 @@ def encumbered_applied(engine, event):
         speed_changed(engine, actor, change, event.source_definition_id, reason='load')
 
 
-# ---- folded from combat/ext/equipment_hands.py ----
 
 from typing import Any
 
@@ -756,7 +755,7 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
     from .unmaking import cultivation_level
 
     engine = ctx.engine
-    for subject in default_subjects(ctx, row, harmful=False):
+    for subject in default_subjects(ctx, row):
         choices = handling(engine, subject, row)
         if not choices:
             continue
@@ -841,7 +840,6 @@ def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None
     engine._apply_condition(actor, DROPPED, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
 
-# ---- folded from combat/ext/hand_occupancy.py ----
 
 import re
 from typing import Any
@@ -1137,7 +1135,6 @@ def weapon_allowed(engine: Any, actor: Any, action: Any, *, effect: dict[str, An
     return weapon_capacity(engine, actor, identity, occupied=occupied) >= (1 if flexible else count)
 
 
-# ---- folded from combat/ext/scoundrel_riders.py ----
 from typing import Any
 
 from . import needle
@@ -1585,36 +1582,3 @@ def _rehome(engine: Any, owner: Any, iid: str | None, data: dict[str, Any], *, s
         engine._append_event("CONDITION_REMOVED", source, actor_id=actor_id, target_ids=(owner.entity_id,),
                              payload={"condition_id": old.condition_id, "instance_id": iid})
     engine._apply_condition(owner, condition_id, source, actor_id, expires_on="UNTIL_REMOVED", data=data)
-
-
-def relocate_possession(ctx, holder, item, path):
-    """Public source-authorized physical relocation of one real carried identity.
-
-    Soul-contract foreclosure and other item movers supply an adjacent-space
-    route. The helper rechecks exact live possession and native full-volume
-    geometry, moves the existing transfer record, and updates encumbrance.
-    It grants no authority or reach itself, consumes no action, creates no item,
-    and does nothing without an explicit caller. Source providers own artifact,
-    authority, seal, distance and consent requirements before calling.
-    """
-    from . import carry
-    from .gate2_runtime_models import Position
-    engine=ctx.engine
-    identity=str(item.get('object') or '')
-    current=next((i for i in possessions(engine,holder) if i.get('object')==identity),None)
-    if current is None or not path or path[0]!=holder.position:return False
-    if any(not isinstance(p,Position) for p in path):raise ValueError('Item movement requires native positions.')
-    occupied={cell for a in engine.state.actors.values() if a.active and a.entity_id!=holder.entity_id for cell in engine._actor_volume(a)}
-    if any(not engine.grid.volume_step_legal(a,b,occupied_cells=occupied) for a,b in zip(path,path[1:])):
-        return False
-    if not engine.grid.volume_legal(path[-1],occupied_cells=occupied):return False
-    key=str(current['key']);filed,iid=_transfer_record(engine,identity,key,holder)
-    data={'item_key':key,'item_name':current.get('name') or 'Pledged item','owner':filed.entity_id,
-          'object_id':identity,'dropped_at':path[-1].model_dump(mode='json')}
-    if current.get('weapon_action'):data['disables_action']=current['weapon_action']
-    _rehome(engine,filed,iid,data,source=ctx.source,actor_id=ctx.actor.entity_id,condition_id=carry.DROPPED)
-    for actor in engine.state.actors.values():carry.refresh(engine,actor,ctx.source)
-    # GM_RIDER (non-mutating, reducer-handled) keeps the saved journal reloadable; the kind travels in the payload.
-    engine._append_event('GM_RIDER',ctx.source,actor_id=ctx.actor.entity_id,target_ids=(holder.entity_id,),
-        payload={'plugin_event':'POSSESSION_RELOCATED','object_id':identity,'path':[p.model_dump(mode='json') for p in path],'item_name':data['item_name']})
-    return True

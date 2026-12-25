@@ -1,9 +1,0 @@
-"""Tianxia combat version names."""
-
-from .version import COMBAT_MODULE_VERSION, ENGINE_API_VERSION, PROJECTION_COMPILER_VERSION
-
-__all__ = [
-    "COMBAT_MODULE_VERSION",
-    "ENGINE_API_VERSION",
-    "PROJECTION_COMPILER_VERSION",
-]

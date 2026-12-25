@@ -3,26 +3,11 @@ import io
 import json
 import urllib.error
 import urllib.request
-from pathlib import Path
 
-import httpx
 import pytest
 
 from agent_seats import d1
 from agent_seats.providers import complete
-from ai_provider.service import AIProviderService
-from app.core import Database, FoundryError, Settings
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-@pytest.fixture(scope="module")
-def provider_db(tmp_path_factory):
-    """One migrated scratch database per module: these tests only use it as storage, never assert on rows."""
-    settings = Settings.from_env(ROOT, tmp_path_factory.mktemp("provider") / "data")
-    db = Database(settings)
-    db.migrate()
-    return db
 
 
 @pytest.mark.parametrize("protocol", ["chat", "d1"])
@@ -94,50 +79,3 @@ def test_seat_transport_errors_propagate_without_retry(monkeypatch, protocol, fa
                       "model": "fake", "timeout_s": 2}, "prompt")
     assert error.value is failure
     assert len(calls) == 1 and calls[0][1] == 2
-
-
-@pytest.mark.parametrize("failure_type", [None, httpx.ReadTimeout, httpx.ConnectError])
-def test_creation_egress_deadline_and_redacted_network_error(provider_db, monkeypatch, failure_type):
-    client_options, requests = [], []
-    real_client = httpx.Client
-    failure = failure_type("synthetic-private-diagnostic") if failure_type else None
-
-    def client(**kwargs):
-        client_options.append(kwargs)
-        return real_client(**kwargs)
-
-    def handler(request):
-        requests.append(request)
-        if failure:
-            raise failure
-        return httpx.Response(307, headers={"Location": "https://other.test/completion"},
-                              content=b"redirect body")
-
-    # Invalid environment proxies must not replace creation's explicit transport.
-    monkeypatch.setenv("HTTPS_PROXY", "http://unused-proxy.test:9999")
-    monkeypatch.setattr(httpx, "Client", client)
-    transport = httpx.MockTransport(handler)
-    service = AIProviderService(provider_db, transport=transport)
-    arguments = dict(endpoint="https://unit.test/completion", key="synthetic-secret",
-                     request_bytes=b'{"request":true}', timeout_seconds=3)
-    if failure:
-        with pytest.raises(FoundryError) as error:
-            service._provider_call(**arguments)
-        assert error.value.code == "AI_PROVIDER_NETWORK_ERROR"
-        assert error.value.status_code == 502
-        assert error.value.details == {"exception_type": failure_type.__name__}
-        assert error.value.__cause__ is failure
-        assert "synthetic" not in json.dumps(error.value.to_dict())
-    else:
-        assert service._provider_call(**arguments) == (307, b"redirect body")
-    assert len(requests) == 1
-    assert str(requests[0].url) == arguments["endpoint"]
-    assert requests[0].content == arguments["request_bytes"]
-    assert requests[0].headers["Authorization"] == "Bearer synthetic-secret"
-    assert requests[0].extensions["timeout"] == {
-        "connect": 3, "read": 3, "write": 3, "pool": 3,
-    }
-    assert len(client_options) == 1
-    assert client_options[0]["transport"] is transport
-    assert client_options[0]["follow_redirects"] is False
-    assert client_options[0]["trust_env"] is False

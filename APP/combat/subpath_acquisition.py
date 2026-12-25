@@ -19,7 +19,7 @@ def progression_index(app):
     return {row['canonical_id']: row for row in [*rows, *additions]}
 
 
-def acquired_features(sheet, app, *, include_unavailable=False):
+def acquired_features(sheet, app):
     """Feature -> {cl, min_cl} for authenticated native selections.
 
     NS1R admission supplies recorded acquisition provenance; connected sheets
@@ -60,6 +60,5 @@ def acquired_features(sheet, app, *, include_unavailable=False):
             raise ValueError("Effective Cultivation Level must be between 1 and the acquired level")
         level = min(level, effective_cl)
         for feature in source['feature_progression']:
-            if include_unavailable or int(feature['granted_at_cl']) <= level:
-                grants[feature['canonical_id']] = {'cl': level, 'min_cl': int(feature['granted_at_cl'])}
+            grants[feature['canonical_id']] = {'cl': level, 'min_cl': int(feature['granted_at_cl'])}
     return grants

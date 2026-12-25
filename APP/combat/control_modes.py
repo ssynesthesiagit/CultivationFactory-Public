@@ -1,6 +1,5 @@
 """Who runs a creature at the table: the match's recorded control modes.
 
-Moved unchanged from combat/ext/__init__.py (the deleted hook framework).
 "ai_controlled" reads only saved match facts on the engine, so this module
 imports nothing and any module may import it without a cycle.
 """

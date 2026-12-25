@@ -7,16 +7,15 @@ from tests.test_p4_void_needle import cast
 def test_hit_riders_have_named_sources_after_table_reload(tmp_path, monkeypatch):
     # Reproduce the playtest's Advantage qualification; resolve the actual Exploit/save normally.
     monkeypatch.setattr(Gate4ControllerEngine, "_attack_mode", lambda *args, **kwargs: "ADVANTAGE")
-    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality", hidden=True, ruin=True)
-    events = boundary["events"]
+    events, _, after = cast(tmp_path, monkeypatch, "Empty Vitality", hidden=True, ruin=True)
     rolls = [e["payload"].get("display_source_id", e["source_definition_id"]) for e in events if e["event_type"] == "DAMAGE_ROLLED"]
     assert any("second_ruin_form_black_palm_vessel" in source for source in rolls)
     assert "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike" in rolls
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED"]
     assert [e["source_definition_id"] for e in saves] == [
         "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]
-    feed = format_history_feed(events, [], pre_state=None, post_state=boundary["state"], definition_names={},
-                               actor_names={key: actor["display_name"] for key, actor in boundary["state"]["actors"].items()})
+    feed = format_history_feed(events, [], post_state=after, definition_names={},
+                               actor_names={key: actor["display_name"] for key, actor in after["actors"].items()})
     assert any("save against Nullifying Strike" in e["summary"] for e in feed)
     assert any("Second Ruin Form" in e["summary"] and "damage against" in e["summary"] for e in feed)
     assert not any("Not automated" in e["summary"] and "Second Ruin Form" in e["summary"] for e in feed)
@@ -38,7 +37,7 @@ def test_legacy_complete_prose_marks_and_zone_names():
     ]
     for seq, event in enumerate(events, 1):
         event.update(sequence=seq, actor_id="tabik", target_ids=["spirit"], source_definition_id="attack")
-    feed = format_history_feed(events, [], pre_state=None, post_state={"actors": {}},
+    feed = format_history_feed(events, [], post_state={"actors": {}},
                                actor_names={"tabik": "Tabik", "spirit": "Spirit"}, definition_names={})
     assert feed[0]["summary"] == "Tabik applies Exploit: Chest Strike to Spirit."
     assert "placed the Opened mark on Spirit" in feed[1]["summary"]
@@ -53,7 +52,7 @@ def test_unautomated_rider_is_preserved_without_a_matching_recorded_outcome():
                "payload": {"rider": "Open the Gate: Centerline Impact"}},
               {"sequence": 1, "event_type": "DAMAGE_COMMITTED", "actor_id": "tabik", "target_ids": ["spirit"],
                "source_definition_id": "attack.open_the_gate", "trigger_or_intent_id": "other-hit", "payload": {"hp_damage": 4}}]
-    feed = format_history_feed(events, [], pre_state=None, post_state={"actors": {}},
+    feed = format_history_feed(events, [], post_state={"actors": {}},
                                actor_names={}, definition_names={})
     assert "Resolve only effects that the recorded outcomes have not already applied." in feed[0]["summary"]
     assert "Rule reminder: Open the Gate: Centerline Impact." in feed[0]["summary"]

@@ -170,10 +170,10 @@ def ray_bonus(engine, ray, *, deep=False):
     return max(terrain, roof)
 
 
-def terrain_bonus(engine, origins, targets, *, purpose='attack', deep=False):
+def terrain_bonus(engine, origins, targets, *, deep=False):
     raised = faces(engine)
     return min((max(ray_bonus(engine, ray, deep=deep), behind_face(raised, a, b) if raised else 0) for a, b, ray in
-                rays(engine, origins, targets, purpose=purpose)), default=0)
+                rays(engine, origins, targets)), default=0)
 
 
 def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', target_cells=None):
@@ -205,10 +205,10 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     return {'bonus': bonus, 'blocked': not physical}
 
 
-# --- Moved from combat/ext/docket_walls.py (ENGINLIVE13): destructible walls ---
+# --- Destructible walls ---
 """Shared destructible walls (consumers: Force second pass and native wall attacks).
 
-Walls you can break, walls you lay out, and walls the built-in AI raises (docket 2026-09-28). The walls themselves are combat/zones.py's; their numbers are combat/rules/terrain.json's "walls".
+Walls you can break, walls you lay out, and walls the built-in AI raises. The walls themselves are combat/zones.py's; their numbers are combat/rules/terrain.json's "walls".
 
   Attack a wall section   an Action: its best weapon's attacks (Extra Attack included) against a solid wall's
                           5-foot section within its reach or range. The wall's AC and hit points come from its text,
@@ -273,7 +273,7 @@ def stats(zone: Any) -> dict[str, Any] | None:
             "holds_once": bool(rule.get("holds_once")),  # the first time it would be destroyed it stands at 1 instead
             "vulnerable": [str(kind).upper() for kind in rule.get("vulnerable") or []],
             "resist_mundane": [str(kind).upper() for kind in rule.get("resist_mundane") or []],
-            **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall; rider lane 10)
+            **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall)
 
 
 def panel(zone: Any, section: Any) -> tuple[Any, ...]:
@@ -871,7 +871,7 @@ def interpose(ctx, row):
             from .objects import technique_damage_row
 
             first = technique_damage_row(flight["context"].typed.get("effects"))
-            amount, kind = typed_executor._damage_roll(flight["context"], first) if first else (0, "UNTYPED")
+            amount, kind = typed_executor.damage_roll(flight["context"], first) if first else (0, "UNTYPED")
         section = WallSection(zone, cells[0])
         taken = object_rules.work_out([(int(amount), str(kind).upper())], section)
         stands = taken["total"] < numbers["hp"]

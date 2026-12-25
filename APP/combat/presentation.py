@@ -7,7 +7,6 @@ from typing import Any, Literal
 
 from pydantic import Field, model_validator
 
-from .canonical import sha256_file
 from . import condition_tone
 from .gate2_runtime_content import ACTIONS
 from .footprint_registry import resolve_actor_footprint
@@ -57,7 +56,7 @@ def _condition_name(condition_id: str) -> str:
 
     A condition may be stored as ``condition:typed.<name>[.<owner>]:<state>:<n>``, so
     :func:`_humanize` -- which reads the last ``:`` segment -- answered with the counter
-    alone and a chip could read "3" (owner 2026-10-03: a chip has to say what the condition
+    alone and a chip could read "3" (a chip has to say what the condition
     is). The counter is kept as a plain number that tells several of one kind apart, and
     the name is read from the id ahead of it: "condition:typed.qi_storage_talisman:prepared:3"
     -> "Qi Storage Talisman 3". Ids without a counter are left to :func:`_humanize` unchanged.
@@ -79,9 +78,9 @@ def _condition_name(condition_id: str) -> str:
     return name if not name.isdigit() else "Effect"
 
 
-def _condition_label(condition_id: str, data: Any = None) -> str:
+def condition_label(condition_id: str, data: Any = None) -> str:
     """A typed mark is stored as ``condition:typed.mark.<name>.<owner id>`` (combat/typed_executor.mark_condition_id):
-    shown by its name ("Waning Mark"), not the owner's id (owner 2026-09-26: resources placed on characters). What an
+    shown by its name ("Waning Mark"), not the owner's id (resources placed on characters). What an
     area does to those inside is shown by the talent's name ("Numbing Darkness"); Hidden with its Stealth total.
     A mark's explicit data.label overrides its short name, and history repeats that explanation.
     Marks without a label keep their existing display; this contract is ability-independent."""
@@ -96,18 +95,8 @@ def _condition_label(condition_id: str, data: Any = None) -> str:
     if condition_id == "condition:typed.hidden" and data.get("stealth_total") is not None:
         return f"Hidden (Stealth {data['stealth_total']})"
     if data.get("label"):
-        return str(data["label"])  # what it is in this fight ("Meld: Clearsight", "Disadvantage on ...": owner 2026-09-29)
+        return str(data["label"])  # what it is in this fight ("Meld: Clearsight", "Disadvantage on ...")
     return _condition_name(condition_id) or "Effect"
-
-
-def condition_label(condition_id: str, data: Any = None) -> str:
-    """The words the table puts on a condition pill, for anything else that has to name a condition in play.
-
-    Public entry point over ``_condition_label`` so an ability that offers a choice among conditions (Meridian Regulation
-    in combat/ext/qi_path.py) labels its options exactly as the table already shows them, instead of a plug-in reaching
-    for a private name or inventing a second spelling. Pure: reads nothing but its two arguments.
-    """
-    return _condition_label(condition_id, data)
 
 
 def _condition_detail(data: Any) -> str | None:
@@ -123,15 +112,15 @@ def _initials(display_name: str) -> str:
     return "".join(piece[0] for piece in pieces[:2]).upper() or "?"
 
 
-def _source_category(identifier: str, fallback: str = "ACTION") -> str:
-    prefix = identifier.split(":", 1)[0].upper() if ":" in identifier else fallback
+def _source_category(identifier: str) -> str:
+    prefix = identifier.split(":", 1)[0].upper() if ":" in identifier else 'ACTION'
     return {
         "ACTION": "ACTION",
         "TALENT": "ASPECT_TALENT",
         "REACTION": "REACTION",
         "SYSTEM": "BASIC_ACTION",
         "CREATURE": "COMPANION_ACTION",
-    }.get(prefix, fallback)
+    }.get(prefix, 'ACTION')
 
 
 class PresentationFinding(StrictModel):
@@ -164,8 +153,8 @@ class ConditionProjection(StrictModel):
     detail: str | None = None  # what this one does, when the condition carries it (an area's talent: Numbing Darkness)
     source_actor_id: str | None = None  # who it came from (a rider's Mounted is sourced from its mount: the table draws it on top)
     hidden: bool = False
-    # How this condition reads at a glance, by what it does to the creature carrying it (owner 2026-09-30:
-    # "debuffs shouldnt be green"): "harmful" red, "beneficial" green, "neutral" grey. Worked out once here by
+    # How this condition reads at a glance, by what it does to the creature carrying it:
+    # "harmful" red, "beneficial" green, "neutral" grey. Worked out once here by
     # combat/condition_tone.py so the map's hover card, the character panel and the pop-out sheet agree.
     tone: str = "harmful"
 
@@ -262,7 +251,6 @@ class BattlefieldGeometryProjection(StrictModel):
     cover_cells: tuple[dict[str, int], ...]
     hazard_cells: tuple[dict[str, int], ...]
     difficult_cells: tuple[dict[str, int], ...]
-    mechanical_source_sha256: str
 
 
 class CombatPresentationProjection(StrictModel):
@@ -320,15 +308,6 @@ class CombatPresentationProjector:
 
     def __init__(self, source_root: Path):
         self.source_root = Path(source_root).resolve()
-        self.battlefield_path = self.source_root / "combat_gate1" / "generated" / "Battlefield.json"
-
-    @staticmethod
-    def _team_lookup(catalog: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-        projection_by_actor = {
-            str(row["runtime_entity_id"]): row for row in catalog.get("projections", [])
-        }
-        team_by_id = {str(row["team_id"]): row for row in catalog.get("teams", [])}
-        return projection_by_actor, team_by_id
 
     @staticmethod
     def _visual(actor: dict[str, Any]) -> VisualSnapshotProjection:
@@ -491,14 +470,9 @@ class CombatPresentationProjector:
         # Compiled Factory characters' actions (saved with the match).
         typed_actions = typed_actions or {}
         candidate_index = self._candidate_index(candidates)
-        projection_by_actor, team_by_id = self._team_lookup(catalog)
+        projection_by_actor = {row["runtime_entity_id"]: row for row in catalog["projections"]}
         presentation_findings: list[PresentationFinding] = []
-        battlefield = next(
-            (row for row in catalog.get("battlefields", []) if row.get("stable_id") == metadata.get("battlefield_id")),
-            (catalog.get("battlefields") or [None])[0],
-        )
-        if not isinstance(battlefield, dict):
-            raise ValueError("battlefield projection unavailable")
+        battlefield = catalog["battlefield"]
         terrain_regions = tuple(dict(row) for row in battlefield.get("terrain_regions", []))
         blocked: list[dict[str, int]] = []
         cover: list[dict[str, int]] = []
@@ -526,7 +500,6 @@ class CombatPresentationProjector:
             cover_cells=tuple(cover),
             hazard_cells=tuple(hazard),
             difficult_cells=tuple(difficult),
-            mechanical_source_sha256=sha256_file(self.battlefield_path),
         )
 
         actor_rows = list(state.get("actors") or [])
@@ -556,19 +529,14 @@ class CombatPresentationProjector:
             row_catalog = projection_by_actor.get(row_id)
             if row_catalog is None and row.get("owner_id"):
                 row_catalog = projection_by_actor.get(str(row["owner_id"]))
-            if row_catalog is None:
-                team_index_by_actor[row_id] = 99
-            else:
-                row_team = str(row_catalog.get("team_id") or "team:unassigned")
-                team_index_by_actor[row_id] = int(
-                    row_catalog.get("team_index", team_by_id.get(row_team, {}).get("team_index", 99)))
+            team_index_by_actor[row_id] = 99 if row_catalog is None else row_catalog["team_index"]
 
         for actor in actor_rows:
             actor_id = str(actor["entity_id"])
             catalog_row = projection_by_actor.get(actor_id)
             if catalog_row is None and actor.get("owner_id"):
                 owner_catalog = projection_by_actor.get(str(actor["owner_id"]))
-                catalog_row = projection_by_actor.get(actor_id) or owner_catalog
+                catalog_row = owner_catalog
             actor_findings: list[PresentationFinding] = []
             if catalog_row is None:
                 actor_findings.append(PresentationFinding(
@@ -581,9 +549,7 @@ class CombatPresentationProjector:
                 team_display = _humanize(team_id) or "Unassigned"
                 team_index = 99
             else:
-                team_id = str(catalog_row.get("team_id") or "team:unassigned")
-                team_display = str(catalog_row.get("team_display_name") or team_by_id.get(team_id, {}).get("display_name") or _humanize(team_id))
-                team_index = int(catalog_row.get("team_index", team_by_id.get(team_id, {}).get("team_index", 99)))
+                team_id, team_display, team_index = catalog_row["team_id"], catalog_row["team_display_name"], catalog_row["team_index"]
             team_runtime_ids[team_id].add(str(actor.get("team_id") or team_id))
             team_actor_ids[team_id].append(actor_id)
 
@@ -620,19 +586,18 @@ class CombatPresentationProjector:
                         condition_id = str(value.get("condition_id") or key)
                         conditions.append(ConditionProjection(
                             condition_id=condition_id,
-                            display_name=_condition_label(condition_id, value.get("data")),
+                            display_name=condition_label(condition_id, value.get("data")),
                             detail=_condition_detail(value.get("data")),
                             stacks=int(value.get("stacks", 1)),
                             source_definition_id=value.get("source_definition_id"),
                             expires_on=value.get("expires_on"),
                             source_actor_id=value.get("source_actor_id"),
-                            hidden=bool((value.get("data") or {}).get("hidden") or
-                                        key in (actor.get("presentation_hidden_condition_ids") or [])),
+                            hidden=bool((value.get("data") or {}).get("hidden")),
                             tone=_tone(condition_id, value),
                         ))
             if not conditions and actor.get("condition_ids"):
                 conditions = [
-                    ConditionProjection(condition_id=str(value), display_name=_condition_label(str(value)),
+                    ConditionProjection(condition_id=str(value), display_name=condition_label(str(value)),
                                        tone=_tone(str(value), {}))
                     for value in actor.get("condition_ids") or []
                 ]
@@ -760,13 +725,11 @@ class CombatPresentationProjector:
             TeamPresentation(
                 team_id=team_id,
                 runtime_team_ids=tuple(sorted(team_runtime_ids[team_id])),
-                display_name=str(team_by_id.get(team_id, {}).get("display_name") or next((actor.team_display_name for actor in actors if actor.team_id == team_id), _humanize(team_id))),
-                team_index=int(team_by_id.get(team_id, {}).get("team_index", next((actor.team_index for actor in actors if actor.team_id == team_id), 99))),
+                display_name=next(actor.team_display_name for actor in actors if actor.team_id == team_id),
+                team_index=next(actor.team_index for actor in actors if actor.team_id == team_id),
                 actor_ids=tuple(team_actor_ids[team_id]),
             )
-            for team_id in sorted(team_actor_ids, key=lambda value: (
-                int(team_by_id.get(value, {}).get("team_index", 99)), value
-            ))
+            for team_id in sorted(team_actor_ids)
         )
         return CombatPresentationProjection(
             match_id=match_id,

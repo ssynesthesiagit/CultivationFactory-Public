@@ -70,24 +70,6 @@ def seeded_roll(seed: str, label: str, sides: int) -> int:
     return int.from_bytes(digest[:8], "big") % sides + 1
 
 
-def wealth_multiplier(background_id: str, seed: str) -> dict[str, Any]:
-    """Background wealth tier x seeded 1d20 fortune roll, applied to the CL treasure budget."""
-
-    kits = _authorities().kits
-    tier = background_kit(background_id)["wealth_tier"]
-    roll = seeded_roll(seed, f"fortune:{background_id}", 20)
-    fortune = [row for row in kits["wealth"]["fortune_roll"] if row["min_roll"] <= roll][-1]
-    tier_multiplier = kits["wealth"]["tiers"][tier]
-    return {
-        "wealth_tier": tier,
-        "tier_multiplier": tier_multiplier,
-        "fortune_roll": roll,
-        "fortune": fortune["label"],
-        "fortune_multiplier": fortune["multiplier"],
-        "multiplier": round(tier_multiplier * fortune["multiplier"], 4),
-    }
-
-
 def wealth_tier_multipliers() -> dict[str, float]:
     kits = _authorities().kits
     return dict(kits["wealth"]["tiers"])
@@ -112,12 +94,6 @@ def background_kit(background_id: str) -> dict[str, Any]:
     if kit is None:
         raise _invalid("The Background has no printed starting kit.", background_id=background_id)
     return deepcopy(kit)
-
-
-def printed_background_items(background_id: str) -> list[str]:
-    """The printed kit entries, verbatim and in printed order."""
-
-    return [entry["printed"] for entry in background_kit(background_id)["entries"]]
 
 
 def _path_entries(path_id: str, path_option: str) -> tuple[list[dict[str, Any]], int]:
@@ -462,49 +438,6 @@ def _option_item_ids(option: Mapping[str, Any]) -> set[str]:
     if option["kind"] == "bundle":
         return set().union(*(_option_item_ids(part) for part in option["items"])) if option["items"] else set()
     return {option["item_id"]} if option["kind"] == "item" else set()
-
-
-def kit_choice_item_ids(background_id: str, path_id: str, path_option: str) -> set[str]:
-    """Return fixed and selectable mundane gear IDs in one printed kit option."""
-    result: set[str] = set()
-    for entries in (background_kit(background_id)["entries"], _path_entries(path_id, path_option)[0]):
-        for entry in entries:
-            if entry["kind"] == "choice":
-                for option in _options(entry):
-                    result |= _option_item_ids(option)
-            elif entry["kind"] in {"item", "bundle"}:
-                result |= _option_item_ids(entry)
-    return result
-
-
-def feasible_kit_item_ids(background_id: str, path_id: str, seed: str) -> set[str]:
-    """Return gear the owner can select from either printed kit option.
-
-    Character creation uses this when deciding whether named equipment is
-    genuinely unavailable.  The set includes closed-choice items from both
-    options and any catalog item Option B can buy with its seeded starting coin.
-    """
-    catalog = _authorities().catalog
-    # This is a budget query, not a weapon-selection decision.
-    coin_cc = _path_entries(path_id, "option_b")[1]
-
-    def rolled_coin(entry):
-        if entry["kind"] == "choice":
-            return rolled_coin(_options(entry)[0]) if not any(_weapon_option(option, catalog) for option in _options(entry)) else 0
-        if entry["kind"] == "bundle":
-            return sum(rolled_coin(part) for part in entry["items"])
-        if entry["kind"] != "coin":
-            return 0
-        dice = entry["roll"]
-        return sum(seeded_roll(seed, f"coin:{background_id}:{entry.get('printed')}:{index}", dice["sides"])
-                   for index in range(dice["count"])) * _UNIT_CC[entry["unit"]]
-
-    coin_cc += sum(rolled_coin(entry) for entry in background_kit(background_id)["entries"])
-    return (
-        kit_choice_item_ids(background_id, path_id, "option_a")
-        | kit_choice_item_ids(background_id, path_id, "option_b")
-        | {item_id for item_id, row in catalog.items() if int(row.get("price_cc") or 0) <= coin_cc}
-    )
 
 
 def deterministic_kit_coin_cc(

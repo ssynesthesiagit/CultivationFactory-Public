@@ -1,15 +1,7 @@
 """Default-inert transport for opt-in choices, including choices costing no Reaction."""
 from __future__ import annotations
 
-from .control_flow import ControllerPause
 from .gate4_models import ExtensionChoice
-
-
-class ChoicePause(ControllerPause):
-    """A provider needs a player answer; unwind preview/transaction, never treat
-    this control flow as malformed reaction data or commit a partial effect.
-    Shared by service previews and generic reaction exception handlers.
-    """
 
 
 class InvalidChoiceOptions(ValueError):
@@ -40,7 +32,6 @@ def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=
     if spec_override is not None:
         specs = [spec_override]
     else:
-        from .typed_executor import parent_options
         from .needle import asked_options
         from .effect_kinds import options as paid_options
         from .save_adjustments import repeat_choices
@@ -48,7 +39,7 @@ def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=
         from .targeting import willing_options
         args = (engine, intent, checkpoint, reactor_id, reaction_id, trigger)
         specs = [spec for spec in (
-            asked_options(engine, reactor_id, trigger), parent_options(*args), paid_options(*args),
+            asked_options(engine, reactor_id, trigger), paid_options(*args),
             repeat_choices(*args), spend_options(*args), willing_options(*args)) if spec is not None]
     if not specs:
         return False, None

@@ -1,4 +1,4 @@
-// Installed-model list for the fight setup "Who plays" menus (SEATLIST1, owner 2026-10-18).
+// Installed-model list for the fight setup "Who plays" menus.
 // A failed fetch is not the same as "no models configured": keep the last good list when there is one; when there
 // is none, say so (state.unavailable) and retry after 2 s, 5 s, then every 10 s until a fetch succeeds.
 // A successful empty list is final: no models, no warning, no retry.

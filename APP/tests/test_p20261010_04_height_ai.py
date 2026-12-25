@@ -137,7 +137,7 @@ def _choose(service, session):
 
 
 def _commit(service, session, choice, data):
-    session.execute_controller_choice(choice, controller=service.controller, policy_library=service.policies)
+    session.submit_intent(choice.intent, primary_decision_record=choice.record, reaction_provider=service._ai_step_provider(session.engine, {}))
     return _cold(data, session.match_id)
 
 

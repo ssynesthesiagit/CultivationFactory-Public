@@ -1,6 +1,6 @@
 // node --test APP/static/tabletop/rules_overlay.test.mjs
-// The "Show rules on map" control, driven the way a player drives it (owner 2026-09-30,
-// checklist 7): a real click on the real button, and a real Shift+R keypress, both handled by the
+// The "Show rules on map" control, driven the way a player drives it:
+// a real click on the real button, and a real Shift+R keypress, both handled by the
 // real tabletop.js and mapeditor.js code -- not by calling the board directly, and not by reading
 // the sources.  The pages below are loaded for real, so a handler that quietly stopped working
 // (an empty body, a shortcut aimed at the wrong button) fails here instead of in a browser.

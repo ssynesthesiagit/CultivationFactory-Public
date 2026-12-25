@@ -1,4 +1,4 @@
-"""Tabletop support for human-played combat (owner 2026-09-25: a MapTool/Roll20-style local table).
+"""Tabletop support for human-played combat (a MapTool/Roll20-style local table).
 
 Four pieces, all owner-editable data on disk:
 
@@ -65,7 +65,7 @@ def wall_sight_class(wall: dict) -> str:
 
     A filled circle is a round object standing on the floor -- a boulder, pillar, brazier or well -- and is
     drawn as one (static/scene/map.js). It keeps every movement cell but
-    blocks sight through the shared centre plus, so its rock stays readable (owner 2026-10-23). Every other wall,
+    blocks sight through the shared centre plus, so its rock stays readable. Every other wall,
     round or not, keeps its footprint; an authored ``occluder: 'cell'`` or ``sight_class: 'wall'`` says so
     explicitly (a round tower). This resolved field is what the table and the editor read; neither looks at shape,
     name or description text.
@@ -173,7 +173,6 @@ def _seed(value: Any) -> int:
 
 def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
     """Validate and clamp an owner map; raises TabletopError with a readable message."""
-    from .journey import normalize_travel_regions
     if not isinstance(document, dict):
         raise TabletopError("MAP_INVALID", "A map must be a JSON object.")
     name = str(document.get("display_name") or "").strip()[:120] or "Untitled map"
@@ -249,7 +248,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         except (TypeError, ValueError):
             return default
 
-    # Ground drawn as shapes (owner 2026-11-13): each feature expands here into ordinary floor and terrain cell rows,
+    # Ground drawn as shapes: each feature expands here into ordinary floor and terrain cell rows,
     # marked from_features, and everything after this reads cells only. Rows marked so are dropped from the input and
     # made again, so a saved map round-trips unchanged.
     features = _features(document.get("features"), width, height)
@@ -282,11 +281,6 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
                 normalized['material'] = material_tag(region['material'])
             if region.get('sealed'):
                 normalized['sealed'] = True
-            if region.get('travel_kind') is not None:
-                from .journey import TRAVEL_KINDS
-                if region['travel_kind'] not in TRAVEL_KINDS:
-                    raise TabletopError('MAP_TRAVEL_INVALID', 'Choose a known travel terrain kind.')
-                normalized['travel_kind'] = region['travel_kind']
             look = region.get("look")
             if isinstance(look, str) and look in TERRAIN_LOOKS:
                 normalized["look"] = look
@@ -306,7 +300,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
     except ValueError as error:
         raise TabletopError("MAP_ROOF_INVALID", str(error)) from error
     numbers = document.get("terrain_numbers") or {}
-    # Trees (owner 2026-09-28): a trunk of one square, or two by two for a great tree, inside the map.
+    # Trees: a trunk of one square, or two by two for a great tree, inside the map.
     trees = []
     for value in [*own("trees"), *standing["trees"]]:
         if not isinstance(value, dict):
@@ -331,12 +325,6 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         world_sources = normalize_world_sources(document.get('world_sources'), width, height)
     except ValueError as exc:
         raise TabletopError('MAP_WORLD_SOURCE_INVALID', str(exc)) from exc
-    try:
-        travel_regions = normalize_travel_regions(document.get('travel_regions', []), width, height)
-        from .route_environment import normalize as normalize_routes
-        route_regions = normalize_routes(document.get('route_regions', []), width, height)
-    except ValueError as exc:
-        raise TabletopError('MAP_TRAVEL_INVALID', str(exc)) from exc
     from .resonance import normalize_media
     try:
         resonant_media = normalize_media(document.get('resonant_media', []), width, height)
@@ -370,21 +358,19 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         **({"props": props} if props else {}),
         "starts": starts,
         "terrain": terrain,
-        **({"travel_regions": travel_regions} if travel_regions else {}),
         **({'resonant_media': resonant_media} if resonant_media else {}),
-        **({"route_regions": route_regions} if route_regions else {}),
         # Materials painted onto squares:
         # a floor texture (look only) and a named terrain (look and rules in a fight: combat/zones.py map_zones),
         # at most one of each per square; the map's own save DC and Proficiency Bonus for its terrain (it has no creator).
         "materials": materials,
         **({"features": features} if features else {}),
         **({"roofs": roofs} if roofs else {}),
-        # Light on the map (FD-19, docs/specs/LIGHTING_SPEC.md §3, §7.3): the ambient section, painted ambient regions
+        # Light on the map (docs/specs/LIGHTING_SPEC.md §3, §7.3): the ambient section, painted ambient regions
         # and placed sources. These keys appear only when the map declares them, so a map saved before lighting existed
         # carries no light data and every square it has stays Bright, exactly as it played.
         **normalize_lighting(document, width, height),
         "terrain_numbers": {"save_dc": _whole(numbers.get("save_dc"), 13, 5, 30), "pb": _whole(numbers.get("pb"), 2, 2, 9)},
-        # Destructible objects and structures placed on squares (owner 2026-09-29, task O): a preset kind (door, gate, crate, ...)
+        # Destructible objects and structures placed on squares: a preset kind (door, gate, crate, ...)
         # and any of the numbers the placement may override; combat/object_rules.py says what each becomes in a fight.
         "objects": objects,
         **({"world_sources": world_sources} if world_sources else {}),
@@ -396,7 +382,7 @@ MAX_AMBIENT_REGIONS = 400
 
 
 def normalize_lighting(document: dict[str, Any], width: int, height: int) -> dict[str, Any]:
-    """The map's light section, validated (FD-19, docs/specs/LIGHTING_SPEC.md §3, §7.3).
+    """The map's light section, validated (docs/specs/LIGHTING_SPEC.md §3, §7.3).
 
     Returns only the keys the map declares -- ambient, lights, ambient_regions -- so a map with no light data stays
     exactly as it was and every square on it answers Bright (combat/lighting.py).
@@ -738,7 +724,7 @@ def _materials(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
 
 
 def _features(rows: Any, width: int, height: int) -> list[dict[str, Any]]:
-    """Ground drawn as shapes (owner 2026-11-13). Each row is one shape with its look and its rule together:
+    """Ground drawn as shapes. Each row is one shape with its look and its rule together:
     {"floor": <floor style>, "terrain": <terrain type> (optional), "look": <terrain look> (optional, drawn only),
     "path": [[x, y], ...], "width": w} (a band with round ends and joins) or {"area": [[x, y], ...]} (a closed
     outline) in squares, fractions allowed. Later rows lie on top of earlier ones."""
@@ -806,7 +792,7 @@ def _feature_spans(feature: dict[str, Any], y: float, width: int) -> list[list[f
 
 
 def feature_coverage(features: list[dict[str, Any]], width: int, height: int) -> dict[tuple[str, Any], set[tuple[int, int]]]:
-    """The one rule for partial squares (owner 2026-11-13): a square counts as a kind when MORE than half of its area
+    """The one rule for partial squares: a square counts as a kind when MORE than half of its area
     is that kind; exactly half does not count, and with no kind over half it has none.
 
     At any point the topmost (latest) feature covering it decides; a feature without terrain puts none there (a
@@ -840,7 +826,7 @@ def feature_coverage(features: list[dict[str, Any]], width: int, height: int) ->
 
 
 def map_warnings(document: dict[str, Any]) -> list[str]:
-    """What the map editor warns about on a normalized map (MAPSURVEY1 #5, #6, owner 2026-11-13); never a load error,
+    """What the map editor warns about on a normalized map (#6); never a load error,
     so an older map still opens. tests/test_map_materials.py holds every shipped map to none."""
     width, height = document["width_squares"], document["height_squares"]
     warnings = []
@@ -1173,8 +1159,6 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
         "base_ground": (document.get("background") or {}).get("style"),
         "grounds": [*({"name": row["material"].partition(":")[2], "cells": row["cells"]} for row in document.get("materials") or []),
                     *({"name": "tree", "cells": [[tree["x"], tree["y"]]]} for tree in document.get("trees") or [])],
-        **({"travel_regions": document['travel_regions']} if document.get('travel_regions') else {}),
-        **({"route_regions": document['route_regions']} if document.get('route_regions') else {}),
         "stable_id": MAP_PREFIX + document["map_id"],
         "kind": "BATTLEFIELD",
         "source": "Tabletop map (owner-drawn)",
@@ -1198,7 +1182,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
                          "natural_haze": bool(document.get("natural_haze")),
                          **(document.get("terrain_numbers") or {"save_dc": 13, "pb": 2})}
                         for row in document.get("materials") or [] if row["material"].startswith("terrain:")],
-        # Placed objects and structures (combat/ext/objects.py makes them real when a fight starts).
+        # Placed objects and structures (combat/objects.py makes them real when a fight starts).
         **({"world_sources": document["world_sources"]} if document.get("world_sources") else {}),
         "map_objects": [{**row, **_scenery_span(row, "object"),
                          **({'height_ft': roof_heights[(row['x'], row['y'])]}
@@ -1225,7 +1209,7 @@ def table_section(document: dict[str, Any]) -> dict[str, Any]:
         **({'openings': [{key: obj[key] for key in ('kind', 'x', 'y', 'mount_axis', 'mount_line')}
                          for obj in document.get('objects', []) if 'mount_axis' in obj]}
            if any('mount_axis' in obj for obj in document.get('objects', [])) else {}),
-        # Light the table draws and the rules read (FD-19, docs/specs/LIGHTING_SPEC.md §3, §7.1): whole feet, whole
+        # Light the table draws and the rules read (docs/specs/LIGHTING_SPEC.md §3, §7.1): whole feet, whole
         # levels, no floats, and only the keys this map declares.
         **({"ambient": document["ambient"]} if document.get("ambient") else {}),
         **({"lights": [dict(row) for row in document["lights"]]} if document.get("lights") else {}),
@@ -1276,8 +1260,6 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
         if kind in {"SIMPLE_COVER", "QI_HAZARD", "DIFFICULT"}:
             terrain.append({"type": kind, "cells": [[cell["x"], cell["y"]] for cell in region.get("cells") or []]})
     return normalize_map({
-        'route_regions': arena.get('route_regions', []),
-        'travel_regions': arena.get('travel_regions', []),
         "map_id": str(arena.get("stable_id", "arena")).split(":")[-1].replace(".", "-").replace("_", "-")[:64],
         "display_name": arena.get("display_name") or "Arena",
         "width_squares": arena["width_squares"], "height_squares": arena["height_squares"],
@@ -1476,7 +1458,7 @@ class TabletopMapStore:
         if not path.is_file():
             raise TabletopError("MAP_NOT_FOUND", "Unknown map.", 404)
         document = normalize_map(json.loads(path.read_text(encoding="utf-8")))
-        # The rules squares follow the current rules (bamboo stands block sight since 2026-09-29), not the ones it was
+        # The rules squares follow the current rules (bamboo stands block sight), not the ones it was
         # saved under.
         blocked, sight = rasterize(document)
         document["cells"] = {"blocked": sorted(list(cell) for cell in blocked), "sight": sorted(list(cell) for cell in sight)}
@@ -1561,7 +1543,7 @@ def _dice_groups(roll: dict[str, Any]) -> list[dict[str, int]]:
 
 
 # Roll reason heads whose die decides something the table should say, instead of the bare "1d2".
-# Generic: any interception provider names its die TARGET_INTERCEPT (contract in combat/ext/__init__.py).
+# Generic: any interception provider names its die TARGET_INTERCEPT.
 _ROLL_PURPOSES = {"TARGET_INTERCEPT": "Which target do you hit?"}
 
 
@@ -1796,7 +1778,7 @@ def attack_to_hit(typed: dict[str, Any]) -> int:
 def damage_text(typed: dict[str, Any], cl: int) -> str:
     """Compiled damage for tabletop buttons and combat.action_text; presentation only.
 
-    A composer's first-hit damage bonus (combat/ext/pre_roll_attack.py: "Hit: Deal +10 damage" from Brutal Strike)
+    A composer's first-hit damage bonus ("Hit: Deal +10 damage" from Brutal Strike)
     belongs in the same line as the weapon dice, not in a second packet: add it once, to the first damage this
     action deals on a hit. Its source is on the row's name and its pre-roll row; the number here must match what
     the executor rolls, which is why the fold is read from the same compiled attack.
@@ -1881,7 +1863,7 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
     return " + ".join(texts)
 
 
-# Hover text for buttons with no rules entry of their own (owner 2026-09-25).
+# Hover text for buttons with no rules entry of their own.
 BASIC_DESCRIPTIONS = {
     "Dash": "Gain extra movement equal to your speed for the rest of this turn.",
     "Dodge": "Until the start of your next turn, attack rolls against you have disadvantage if you can see the attacker, "
@@ -1935,7 +1917,7 @@ def _shape_button(row: dict[str, Any]) -> dict[str, Any]:
 
 def _augment_button(row: dict[str, Any], loadouts: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """An augment as a sheet row under its ability ("+ Greater Darkness"): turned on or off for the ability's next uses,
-    any number together (owner 2026-09-27; combat/loadout.py)."""
+    any number together (combat/loadout.py)."""
     parameters = row.get("parameters") or {}
     base, key = parameters["augment_toggle"], parameters["augment_key"]
     from factory_authoring.record_display import record_display
@@ -1955,7 +1937,7 @@ def _augment_button(row: dict[str, Any], loadouts: dict[str, dict[str, Any]]) ->
 
 def _variant_fields(typed: dict[str, Any]) -> dict[str, Any]:
     """A choice made by an optional modifier ("Water Lash + Water Whip") points at the ability it
-    changes; one option of a "Choose one" ability (owner 2026-09-26) carries ``option_of`` instead --
+    changes; one option of a "Choose one" ability carries ``option_of`` instead --
     there is no single base action for it to be a variant of, since the all-options action is never
     compiled (combat/factory_compiler.py)."""
     out: dict[str, Any] = {}
@@ -2193,7 +2175,7 @@ def _toggle_owner(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str
     names = _mechanic_names()
     index = _authority_index()
     # The table rebuilds every button on every refresh; answering this from scratch scanned the whole authority
-    # against every owned id per button (~150 million checks per refresh in a 15-creature fight, 2026-10-06).
+    # against every owned id per button (~150 million checks per refresh in a 15-creature fight).
     # The answer depends only on the button name, the owned ids and the authority files, so remember it.
     owned_key = frozenset(owned)
     from .factory_compiler import TYPED_AUTHORITY
@@ -2310,7 +2292,7 @@ def untyped_button_text(row: dict[str, Any], bundle: dict[str, Any] | None = Non
                         owned_ids: frozenset[str] | None = None) -> str:
     """The printed rule text of a button that has no rules entry of its own.
 
-    Three kinds reach a player with nothing at all (HUNT108: 140 labels, including the four universal actions):
+    Three kinds reach a player with nothing at all (140 labels, including the four universal actions):
     the engine's built-in actions, a plug-in's "Feature: option" toggle, and a standing choice the player keeps
     until they change it. Each takes its text from the owner-facing source that already exists -- BASIC_DESCRIPTIONS /
     SYSTEM_ACTION_DESCRIPTIONS, the owning feature's authority entry, or the plug-in's own setting_description.
@@ -2444,7 +2426,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
                     "description": str(_rules_text().get(setting["modifier"]) or ""), "precondition": ""}})
             continue
         if (row.get("parameters") or {}).get("item_action"):
-            continue  # Drop / Pick up an item: the table's Items panel (owner 2026-09-27)
+            continue  # Drop / Pick up an item: the table's Items panel
         if (row.get("parameters") or {}).get("zone_shape"):
             shapes.append(_shape_button(row))
             continue
@@ -2484,7 +2466,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             # Nothing of its own: the engine's built-in action, or a plug-in's "Feature: option" toggle.
             description = untyped_button_text(row, bundle)
         if typed.get("option_label"):
-            # Hover text leads with the chosen option and its own printed words (owner 2026-09-26): the shared
+            # Hover text leads with the chosen option and its own printed words: the shared
             # rules text alone would not say which of the ability's printed choices this button is.
             own = dict.fromkeys(" ".join(str(effect.get("evidence") or "").split()) for effect in _all_effects(effects)
                                 if effect.get("origin") == "model_options" and effect.get("evidence"))
@@ -2571,7 +2553,7 @@ def normalize_custom_buttons(document: dict[str, Any], known_ids: set[str]) -> d
 
 
 def normalize_powering(document: dict[str, Any], choosable: dict[str, list[str]]) -> dict[str, str]:
-    """Validate an owner's Powering Path choices (owner 2026-09-25, Q19): action id -> pool name,
+    """Validate an owner's Powering Path choices: action id -> pool name,
     restricted to the character's actual choosable abilities and their available pools."""
     if not isinstance(document, dict) or not isinstance(document.get("choices"), dict):
         raise TabletopError("POWERING_INVALID", "Powering choices must be a JSON object: {\"choices\": {action id: pool}}.")
@@ -2647,10 +2629,6 @@ class ButtonStore:
     def __init__(self, root: Path):
         self.root = Path(root)
 
-    def write_lock(self, project_id: str) -> threading.RLock:
-        """The reentrant thread lock that guards this record's writes (see button_write_lock)."""
-        return button_write_lock(self._path(project_id).with_suffix(".transaction.lock").resolve())
-
     def transaction(self, project_id: str):
         return path_write_transaction(self._path(project_id).with_suffix(".transaction.lock"))
 
@@ -2666,7 +2644,6 @@ class ButtonStore:
         document = json.loads(path.read_text(encoding="utf-8"))
         document.setdefault("powering", {})
         document.setdefault("reactions", {})
-        document.setdefault("granted_aspects", [])
         document.setdefault("summons", {})
         return document
 
@@ -2676,7 +2653,6 @@ class ButtonStore:
         current = self.get(project_id)
         normalized["powering"] = current.get("powering") or {}
         normalized["reactions"] = current.get("reactions") or {}
-        normalized["granted_aspects"] = current.get("granted_aspects") or []
         normalized["summons"] = current.get("summons") or {}
         if current.get("display_name"):
             normalized["display_name"] = current["display_name"]
@@ -2688,7 +2664,7 @@ class ButtonStore:
 
     @serialized_write
     def save_attunement(self, project_id: str, keys: list[str] | None) -> None:
-        """The treasures the character is attuned to (owner 2026-09-28); None returns to the creation plan."""
+        """The treasures the character is attuned to; None returns to the creation plan."""
         current = self.get(project_id)
         if keys is None:
             current.pop("attuned", None)
@@ -2698,7 +2674,7 @@ class ButtonStore:
 
     @serialized_write
     def save_left_behind(self, project_id: str, keys: list[str]) -> None:
-        """Items the character leaves behind for its fights (owner 2026-09-27)."""
+        """Items the character leaves behind for its fights."""
         current = self.get(project_id)
         if keys:
             current["left_behind"] = list(keys)
@@ -2708,7 +2684,7 @@ class ButtonStore:
 
     @serialized_write
     def save_token_look(self, project_id: str, look: str, circle: dict[str, float] | None = None) -> None:
-        """The owner's words for the character's Anima picture, and where the token's circle sits on it (owner 2026-09-27)."""
+        """The owner's words for the character's Anima picture, and where the token's circle sits on it."""
         current = self.get(project_id)
         if look:
             current["token_look"] = look
@@ -2721,7 +2697,7 @@ class ButtonStore:
     @serialized_write
     def save_advancement(self, project_id: str, advancement: dict[str, Any]) -> dict[str, Any]:
         """What the table has added to a finished character (combat/table_advance.py): Aspects, talents and Forged
-        Techniques, each marked when the GM granted it past the rules (owner 2026-09-27)."""
+        Techniques, each marked when the GM granted it past the rules."""
         from .table_advance import normalized as table_normalized
 
         current = self.get(project_id)
@@ -2741,20 +2717,8 @@ class ButtonStore:
         _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
 
     @serialized_write
-    def save_granted_aspects(self, project_id: str, aspects: list[str], known: set[str]) -> dict[str, Any]:
-        """Aspects the owner grants a finished character for combat (owner 2026-09-26: the Way of Weapons for the
-        characters whose treasure weapon they could not use); the printed sheet is unchanged."""
-        unknown = [aspect for aspect in aspects if aspect not in known]
-        if unknown:
-            raise TabletopError("TABLETOP_ASPECT_UNKNOWN", "That is not an Aspect in the rules.", 400)
-        current = self.get(project_id)
-        current["granted_aspects"] = sorted(dict.fromkeys(aspects))
-        _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
-        return current
-
-    @serialized_write
     def save_display_name(self, project_id: str, name: str | None) -> dict[str, Any]:
-        """The name a finished character goes by at the table and in combat (owner 2026-09-27: a rename saved while it
+        """The name a finished character goes by at the table and in combat (a rename saved while it
         was being finalized never reached the character); empty goes back to the sheet's own name."""
         cleaned = " ".join(str(name or "").split())
         if len(cleaned) > 80:
@@ -2769,7 +2733,7 @@ class ButtonStore:
 
     @serialized_write
     def save_summons(self, project_id: str, document: dict[str, Any], options: dict[str, Any]) -> dict[str, Any]:
-        """How many of each creature the character brings and which beasts (owner 2026-09-27, combat/summons.py)."""
+        """How many of each creature the character brings and which beasts (combat/summons.py)."""
         most = {row["group"]: int(row["max"]) for row in options.get("groups") or []}
         counts = {str(key): int(value) for key, value in (document.get("counts") or {}).items()}
         if any(key not in most or not 0 <= value <= most[key] for key, value in counts.items()):
@@ -2803,13 +2767,13 @@ class ButtonStore:
     def save_reactions(self, project_id: str, document: dict[str, Any], holdable: set[str],
                        menus: dict[str, int] | None = None) -> dict[str, Any]:
         """Which reactions the character uses, most important first, and which never. {"mode": "auto"} clears the order; the first
-        version's {"hold": id} is still read. ``options`` picks a "Choose one" reaction's option ({id: index},
-        step 14; ``menus`` is each such reaction's option count) and is kept in either mode."""
+        version's {"hold": id} is still read. ``options`` picks a "Choose one" reaction's option ({id: index};
+        ``menus`` is each such reaction's option count) and is kept in either mode."""
         if document.get("hold") and not document.get("order"):
             document = {"mode": "custom", "order": [document["hold"]], "off": sorted(holdable - {document["hold"]})}
         plan: dict[str, Any] = {}
         if document.get("mode") == "ask":
-            plan = {"ask": True}  # Ask me (step 16): the player answers each reaction while playing this character
+            plan = {"ask": True}  # Ask me: the player answers each reaction while playing this character
         elif document.get("mode") == "custom":
             order = [str(key) for key in dict.fromkeys(document.get("order") or [])]
             off = [str(key) for key in dict.fromkeys(document.get("off") or []) if key not in order]
@@ -2830,9 +2794,8 @@ class ButtonStore:
         return current
 
 
-# ---------------------------------------------------------------- ability library (owner 2026-09-25)
-# "The character sheets should have all the Aspects on it, so the player can search through
-# their stuff and think about what they want to do, reading about what their abilities do."
+# ---------------------------------------------------------------- ability library
+# Every Aspect is on the sheet, so a player can search and read what their abilities do.
 def _authority_index() -> dict[str, dict[str, Any]]:
     from .factory_compiler import TYPED_AUTHORITY
     return _authority_index_of(TYPED_AUTHORITY)
@@ -2961,7 +2924,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     # A finished character can learn an Aspect at the table (Grow's add-talents section), which the applied
     # sheet records in ``aspects_and_talents`` but the sealed build's ``selected_record_sections`` cannot
     # carry. List every Aspect the character now has, not only the build's, so the Abilities tab matches
-    # the buttons and Features tab (owner 2026-10-21).
+    # the buttons and Features tab.
     from . import table_advance
 
     known = table_advance.known(sheet) if sections else {"aspects": set(), "talents": set()}
@@ -3026,7 +2989,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     path += sorted((entry(row, "Path feature") for row in (sections.get("path_features") or []) + (sections.get("advancement_features") or [])),
                    key=lambda item: (item["cl"] or 0, item["name"]))
     # The sheet's own "Foundation" row (above) only carries the short description; list its
-    # printed features too, cumulative by stage (owner 2026-09-25, non_aspect_authority/foundation_features.py).
+    # printed features too, cumulative by stage (non_aspect_authority/foundation_features.py).
     from non_aspect_authority.foundation_features import owned_features
 
     foundation_features = [

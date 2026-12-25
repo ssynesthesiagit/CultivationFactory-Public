@@ -19,7 +19,6 @@ MANUAL_SCHEMA = "TianxiaFoundry.LineageManual.v1"
 MANUAL_REQUEST_SCHEMA = "TianxiaFoundry.LineageManualRequest.v1"
 RECORDED_ART_SCHEMA = "TianxiaFoundry.RecordedArt.v1"
 from recorded_art_authority import (
-    MANUAL_ACCESS_MODE,
     MANUAL_CHANNEL,
     MANUAL_OUTCOME_SCHEMA,
     MANUAL_PACK_ID,
@@ -353,10 +352,6 @@ def _school_name(aspect_name: str, seed: str) -> str:
     return _SCHOOL_PATTERNS[value % len(_SCHOOL_PATTERNS)].format(aspect=aspect_name)
 
 
-def _pack_hash(pack_id: str, record_id: str) -> str:
-    return sha256_json({"schema": MANUAL_SCHEMA, "pack_id": pack_id, "pack_version": MANUAL_PACK_VERSION, "record_id": record_id})
-
-
 def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
     """Build a Manual plus its complete, deterministic three-art bundle.
 
@@ -500,27 +495,7 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
     return {"manual": manual, "recorded_arts": arts}
 
 
-def reconstruct_lineage_manual_from_record(record: Mapping[str, Any]) -> dict[str, Any]:
-    """Rebuild the semantic bundle from any Manual/Recorded Art record."""
-    contract = ((record.get("compatibility") or {}).get("factory") or {}).get("constructed_art") if isinstance(record, Mapping) else None
-    if not isinstance(contract, Mapping):
-        raise FoundryError("LINEAGE_MANUAL_RECORD_INVALID", "The record has no constructed Manual contract.")
-    bundle = contract.get("bundle")
-    if not isinstance(bundle, Mapping):
-        raise FoundryError("LINEAGE_MANUAL_RECORD_INVALID", "The constructed Manual contract has no complete bundle.")
-    manual = bundle.get("manual")
-    arts = bundle.get("recorded_arts")
-    if not isinstance(manual, Mapping) or not isinstance(arts, list):
-        raise FoundryError("LINEAGE_MANUAL_RECORD_INVALID", "The constructed Manual bundle is incomplete.")
-    construction = manual.get("construction")
-    if not isinstance(construction, Mapping) or not isinstance(construction.get("request"), Mapping):
-        raise FoundryError("LINEAGE_MANUAL_RECORD_INVALID", "The Manual bundle has no normalized request.")
-    rebuilt = construct_lineage_manual(construction["request"])
-    return rebuilt
-
-
 __all__ = [
-    "MANUAL_ACCESS_MODE",
     "MANUAL_CHANNEL",
     "MANUAL_DC_RULE_ID",
     "MANUAL_COLLECTION_POLICY_ID",
@@ -543,5 +518,4 @@ __all__ = [
     "validate_manual_collection_roll",
     "normalize_lineage_manual_request",
     "recorded_art_id",
-    "reconstruct_lineage_manual_from_record",
 ]

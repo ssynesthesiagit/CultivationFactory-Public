@@ -15,11 +15,8 @@ from .gate3_storage import (
     Gate3Persistence, Gate3MatchStore, PersistentMatchSession,
     LocalMatchWriterLock, drop_last_record,
 )
-from .gate4_context import build_reaction_context
-from .gate4_controller import LocalDeterministicController
 from .gate4_engine import Gate4ControllerEngine, ReactionProvider
-from .gate4_models import ControllerChoice, DecisionRecord
-from .gate4_policy import PolicyLibrary
+from .gate4_models import DecisionRecord
 
 
 CONTROLLER_JOURNAL_SCHEMA = "TianxiaGate4ControllerJournal.v1"
@@ -156,24 +153,6 @@ class Gate4PersistentSession:
             "reaction_decision_records": self.engine.gate4_reaction_decision_records,
         })
 
-    def execute_controller_choice(
-        self,
-        choice: ControllerChoice,
-        *,
-        controller: LocalDeterministicController,
-        policy_library: PolicyLibrary,
-    ) -> None:
-        def provider(request: dict[str, Any]):
-            policy, _ = policy_library.for_actor(str(request["reactor_id"]))
-            context = build_reaction_context(self.engine, policy, request)
-            reaction = controller.choose_reaction(context)
-            return reaction.decision, reaction.record.model_dump(mode="json", by_alias=True)
-        self.submit_intent(
-            choice.intent,
-            primary_decision_record=choice.record,
-            reaction_provider=provider,
-        )
-
 
 class Gate4Persistence(Gate3Persistence):
     engine_type = Gate4ControllerEngine
@@ -214,12 +193,9 @@ class Gate4Persistence(Gate3Persistence):
     @staticmethod
     def _open_settings_audits(rows):
         from .settings_service import BATCH_KINDS
-        from .fact_consent_admission import WORLD_KIND
-        from .match_ambient import AMBIENT_KIND
-        policies = {*BATCH_KINDS, WORLD_KIND, AMBIENT_KIND}
-        closed = {r["transaction_id"] for r in rows if r["record_type"] in {"CONTROLLER_COMMIT", "CONTROLLER_ABORT"}}
+        closed = {r["transaction_id"] for r in rows if r["record_type"] == "CONTROLLER_COMMIT"}
         return (r for r in rows if r["record_type"] == "CONTROLLER_PREPARE"
-                and r["transaction_id"] not in closed and (r.get("settings_policy") or {}).get("kind") in policies)
+                and r["transaction_id"] not in closed and (r.get("settings_policy") or {}).get("kind") in BATCH_KINDS)
 
     def _closable_settings_audits(self, rows, records):
         for row in self._open_settings_audits(rows):

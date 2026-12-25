@@ -3,8 +3,7 @@
 Order: chassis -> Primary Material -> finished grade (Refinement
 Bonus, enchantment capacity) -> enchantments -> final entry.  The finished grade
 is set by the server from the CL treasure budget, the Background wealth
-multiplier and the Realm cap (owner-approved draft §4; owner ruling 2026-09-24:
-a CL15+ character carries at least a Saint weapon).  Chassis, material and
+multiplier and the Realm cap (a CL15+ character carries at least a Saint weapon).  Chassis, material and
 enchantments are closed menus the local model picks from.
 """
 
@@ -23,7 +22,7 @@ AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
 AUTHORITY_SHA256 = "dd79821ed1896721d6c89693cc5c0291d1a94d3b9fbf1cb5cdeee7cf6723d804"
 # Share of the character's treasure budget the signature weapon may take.
 WEAPON_BUDGET_SHARE = 0.6
-# Owner ruling 2026-09-24: from Nascent Soul (CL15) the weapon is at least Saint.
+# From Nascent Soul (CL15) the weapon is at least Saint.
 SAINT_FLOOR_CL = 15
 
 
@@ -141,7 +140,7 @@ def aspect_fit_chassis(known_aspect_ids: Sequence[str] | set[str], path_id: str 
     weapon Aspect every weapon stays open.  With several, weapons more of them
     accept come first; with Dual Wielding only one-handed melee weapons count,
     Light ones first.  If no weapon satisfies both, the weapon Aspects win.  A Heavy weapon the character's
-    ``scores`` would attack with at Disadvantage comes last (owner 2026-09-26: the picker ignored Heavy).
+    ``scores`` would attack with at Disadvantage comes last (the picker ignored Heavy).
     """
     known = set(known_aspect_ids)
     rows = chassis_options()
@@ -150,7 +149,7 @@ def aspect_fit_chassis(known_aspect_ids: Sequence[str] | set[str], path_id: str 
     fitting = [row for row in rows if any(row["item_id"] in ids for ids in sets)] if sets else list(rows)
     trained = _path_trained(path_id)
     if not sets and trained is not None:
-        # Owner 2026-09-26: with no weapon Aspect, a weapon the character's Path trains (13 finished characters got a
+        # With no weapon Aspect, a weapon the character's Path trains (13 finished characters got a
         # treasure weapon they could not use); every weapon only if none fits.
         from factory_authoring.starting_kits import _authorities
 

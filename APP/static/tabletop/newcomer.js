@@ -2,7 +2,7 @@
 import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
 import {suppressNativeTooltip} from "./hovercard.js?v=barheight-4";
 
-// Summaries of owner rules_text.json: source ids below are documentation, not
+// Summaries of rules_text.json: source ids below are documentation, not
 // dispatch keys. Variants retain their own printed effect/cost/target/duration.
 const bibleText = name => (RESOURCE_RULES[name] || []).map(row => row.text).join("\n\n");
 export const GLOSSARY = [
@@ -102,13 +102,13 @@ export function installGlossary(doc = document) {
     const current = svgTitle ? svgTitle.textContent : target.getAttribute("title") || "";
     if (enriched.get(target) === current) return; // done, and not re-rendered since
     enriched.set(target, current);
-    // Only a control or a bare text label: a title on a container shows on every control inside it (owner 2026-09-30:
-    // a prompt's "2 Stamina" put the Stamina definition on each option button). SVG shapes only show a <title> child.
+    // Only a control or a bare text label: a title on a container shows on every control inside it
+    // (a prompt's "2 Stamina" put the Stamina definition on each option button). SVG shapes only show a <title> child.
     if ((!anchor && !current && (target.children.length || target.textContent.length > 80))
         || (!svgTitle && target.namespaceURI === "http://www.w3.org/2000/svg")) return;
     const counters = !current.includes("current /") && !current.includes("This counter changes only");
     let text = current;
-    // A dropdown's text is every option in it: read only the chosen option (owner 2026-09-30: the fighter picker showed
+    // A dropdown's text is every option in it: read only the chosen option (the fighter picker showed
     // Resonance's definition because one listed fighter was a Spirit Awakener).
     let shown = target.textContent;
     const select = target.closest?.("select");

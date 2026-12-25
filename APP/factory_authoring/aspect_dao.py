@@ -4,8 +4,8 @@ Owner doctrine (Dao-Yijing Mapping Engine): an Aspect is the truth of reality
 the cultivator is sensitive to; the Yijing layer is the configuration of change
 that places it under pressure; the Dao is the pattern that appears over time.
 The Daos of the Aspects are the building blocks of personality and action:
-each Aspect adds a layer, weighted by investment (owner ruling 2026-09-24:
-sqrt(talents in the Aspect + 1); knowing the Aspect is its first mark).
+each Aspect adds a layer, weighted by investment
+(sqrt(talents in the Aspect + 1); knowing the Aspect is its first mark).
 
 From the layers this derives the character's trigram posture (where their Dao
 moves naturally, what tests it, where it distorts), their hexagram (outer

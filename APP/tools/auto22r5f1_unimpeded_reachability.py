@@ -1,4 +1,4 @@
-"""AUTO22r5f1: exactly where can commit 9aa59948's changed line in combat/motion.py unimpeded() differ from the line
+"""Exactly where can commit 9aa59948's changed line in combat/motion.py unimpeded() differ from the line
 it replaced?  Both expressions are evaluated verbatim, over every price combination the SHIPPED content can produce.
 
 The reviewed head 7a941f91:

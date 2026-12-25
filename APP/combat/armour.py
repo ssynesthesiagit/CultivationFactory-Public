@@ -220,7 +220,7 @@ def shield_ac_bonus(kit: dict[str, Any], owner_items: list[dict[str, Any]] | Non
 # losing the shield mid-fight cannot change the compiled template: it is taken back through the ``ac`` hook.
 # The three questions below are the single source for that, and the one place the numbers come from.
 
-#: The condition a broken Shield puts on its owner (``combat/ext/shield_riders.py``, Sacrificial Shield).  Named
+#: The condition a broken Shield puts on its owner (Sacrificial Shield).  Named
 #: here so the plug-in that owns the Shield Bonus and the rider that breaks the shield cannot disagree about it.
 BROKEN_SHIELD = "condition:typed.shield_broken"
 
@@ -470,7 +470,7 @@ def alternate_ac_calculations(passives: Iterable[dict[str, Any]] | None, mods: d
     """The Armor Class calculations a character's compiled "defense" rows offer besides the sheet's own.
 
     A feature that prints "while you are wearing no armor and not using a shield, your Armor Class equals
-    10 + your Dexterity modifier + ..." states an alternate calculation, not a bonus: owner amendment R1
+    10 + your Dexterity modifier + ..." states an alternate calculation, not a bonus
     ("Alternate AC calculations replace rather than stack. Use one applicable AC calculation."), so it
     must not be added to whatever calculation the sheet already chose. Each such row carries the constant
     it starts from (``ac_base``), the ability modifier it reads (``ac_ability``) and the number its own
@@ -509,7 +509,7 @@ def armor_class(base_ac: int, kit: dict[str, Any], mods: dict[str, int], *,
     qualifies for while unarmored -- a feature printing "your Armor Class equals
     10 + your Dexterity modifier + ..." -- from
     :func:`alternate_ac_calculations`.  One applicable calculation is used and the
-    alternates replace rather than stack (owner amendment R1), so the highest of
+    alternates replace rather than stack, so the highest of
     the sheet's own calculation and these applies; an explicit bonus
     (``always_on``) still applies after the calculation is chosen.  Worn body
     armour replaces them all, exactly as it replaces the unarmored calculation.
@@ -721,7 +721,6 @@ __all__ = [
     "worn_armor_category",
 ]
 
-# --- Folded from combat.ext.shield_training (ENGINEIN2D).
 # Shield Training's permission and Utilize actions, using ordinary item
 # locations. One equipped Shield occupies one free hand and adds its compiled
 # bonus; doffing keeps it carried, so it can be donned again.
@@ -866,7 +865,6 @@ def place_shield(engine, actor, key, mode, source):
               'label': 'Shield equipped' if mode == 'don' else 'Shield carried (no Shield Bonus)'})
 
 
-# ---- folded from combat/ext/guard_broken.py ----
 from typing import Any
 
 
@@ -878,7 +876,7 @@ def break_guard(ctx: Any, row: dict[str, Any]) -> None:
     """``lends_guard_break`` (rule on the user, naming the ability): the user may open the guard for the next attack of one
     ally instead of its own, after a made save only until the turn ends."""
     from .save_context import pick
-    from .typed_executor import _default_subject, condition_rules, effect_expiry
+    from .typed_executor import effect_subjects, condition_rules, effect_expiry
 
     if any(rule.get("lends_guard_break") == row.get("source_modifier") for rule in condition_rules(ctx.actor) if rule.get("lends_guard_break")):
         allies = {one.entity_id: one.display_name for one in ctx.engine.state.actors.values()
@@ -889,7 +887,7 @@ def break_guard(ctx: Any, row: dict[str, Any]) -> None:
             row = {**row, "beneficiary_id": chosen[0], "next": True, "axe": False, "by": allies[chosen[0]],
                    **({"duration": "until_end_of_turn"} if row.get("next") else {})}
     parts = " and ".join(name for name, on in (("Shield AC", row.get("shield", True)), ("cover", row.get("cover"))) if on)
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         if subject.active:
             profile = dict(row)
             beneficiary = ctx.engine.state.actors.get(str(profile.get("beneficiary_id") or ""))

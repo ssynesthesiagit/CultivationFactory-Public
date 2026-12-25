@@ -1,4 +1,4 @@
-"""Mounted combat (sysv2/mounts 2026-09-29): a mount is a larger token; its rider's token shares the space and sits on
+"""Mounted combat: a mount is a larger token; its rider's token shares the space and sits on
 top ... mounting and dismounting, controlled vs independent mounts, the rider moves with the mount, falling off when the mount
 is knocked prone.
 
@@ -25,11 +25,6 @@ Rules and where each comes from
   * The mount's own actions (5.5e): under its rider's control it Dash, Disengages or Dodges once per turn, offered as
     Your mount: Dash / Your mount: Disengage / Your mount: Dodge; the rider's own Dash and Disengage stand down while so mounted.
 
-The STRIPALL cut removed this module's Beastmastery/Rider-Package ability behaviour (Skillful Riding, Mounted
-Maneuvers, Skirmish Rider, Run Down/Overrun, Trampling Line, Shared Saddle Rhythm, Mounted Offense, Acrobatic
-Mount, One Rider One Beast, Beastback Relay, Great Beast Charge). Their old code and tests live read-only in
-reference/addons/combat/ext/mounts.py and reference/addons/tests/test_mounts.py until the family is rebuilt as data.
-
 What stays a reading (the sources are silent): the mounts a rider may pick are the four Large beasts in summons.json; an opportunity
 attack aimed at a mounted pair is made against the rider only (5.5e lets the attacker choose either); a mount's route over
 difficult terrain costs its rider's own path cost.
@@ -37,9 +32,7 @@ difficult terrain costs its rider's own path cost.
 
 from __future__ import annotations
 
-from .paid_relocation import activation
 
-import copy
 from dataclasses import replace
 from typing import Any, Sequence
 
@@ -280,7 +273,7 @@ def dismount(engine: Any, rider: Any, mount: Any, *, fall: bool = False, why: st
     _say(engine, rider, why or f"{rider.display_name} dismounts from {mount.display_name}.")
 
 
-def _move(engine: Any, actor: Any, destination: Any, *, why: str, cost: int = 0, extra: dict[str, Any] | None = None,
+def _move(engine: Any, actor: Any, destination: Any, *, why: str, extra: dict[str, Any] | None = None,
           forced: bool = True, path: Sequence[Any] | None = None) -> None:
     """Place a creature (evented: the replay reducer sets ``position`` from MOVEMENT_COMMITTED).
 
@@ -288,7 +281,7 @@ def _move(engine: Any, actor: Any, destination: Any, *, why: str, cost: int = 0,
     go through here. These calls reconcile the
     moved creature's areas. Without it an aura the rider or mount owns stayed on the square it was cast
     on when the pair moved as a unit; normal movement gets the same call from
-    ``combat/typed_reactions.on_moved_geometry`` (owner 2026-10-02). ``forced`` keeps the printed
+    ``combat/typed_reactions.on_moved_geometry``. ``forced`` keeps the printed
     distinction: a pushed/placed creature enters zones but does not make a "moving more than 10 feet
     through" save, while movement the creature chose (mounting, dismounting, a step taken as
     a Reaction) is willing movement and both counts towards that threshold and asks the save.
@@ -298,12 +291,11 @@ def _move(engine: Any, actor: Any, destination: Any, *, why: str, cost: int = 0,
     ``forced``: a mount walking where its rider directed it moved by choice, exactly as its rider did."""
     from . import zones
 
-    start = _relocate(engine, actor, destination, why=why, cost=cost, extra=extra, forced=forced, path=path)
+    start = _relocate(engine, actor, destination, why=why, extra=extra, forced=forced, path=path)
     zones.on_moved(engine, actor, start, destination, forced=forced)
 
 
-def _relocate(engine: Any, actor: Any, destination: Any, *, why: str, cost: int = 0,
-              extra: dict[str, Any] | None = None, forced: bool = True,
+def _relocate(engine: Any, actor: Any, destination: Any, *, why: str, extra: dict[str, Any] | None = None, forced: bool = True,
               path: Sequence[Any] | None = None) -> Any:
     """Record placement and return the old square; the caller must reconcile zone movement.
 
@@ -315,7 +307,7 @@ def _relocate(engine: Any, actor: Any, destination: Any, *, why: str, cost: int 
     engine._append_event("MOVEMENT_COMMITTED", why, actor_id=actor.entity_id,
                          payload={"destination": destination.model_dump(mode="json"),
                                   "path": [point.model_dump(mode="json") for point in route],
-                                  "cost_ft": cost, "forced": forced, **(extra or {})})
+                                  "cost_ft": 0, "forced": forced, **(extra or {})})
     return start
 
 
@@ -333,12 +325,6 @@ def _shifted(anchor: Any, dx: int, dy: int) -> Any | None:
 
     x, y = _tup(anchor, dx, dy)
     return Position(x=x, y=y) if x >= 0 and y >= 0 else None
-
-
-def _pos(cell: tuple[int, int]) -> Any:
-    from .gate2_runtime_models import Position
-
-    return Position(x=cell[0], y=cell[1])
 
 
 def _delta(payload: dict[str, Any], mover: Any) -> tuple[int, int]:

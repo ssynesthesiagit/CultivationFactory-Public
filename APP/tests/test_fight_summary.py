@@ -118,7 +118,6 @@ def test_recorded_metrics_and_corrections_without_engine_calls():
     record("ATTACK_ROLLED", roll_id="r2", provisional_hit=True, natural_result=19)
     record("REACTION_RESOLVED", actor="b", hit_after_recheck=False)
     record("ATTACK_ROLLED", roll_id="r3", provisional_hit=False, natural_result=19)
-    record("PASSIVE_TRIGGERED", roll_id="r3", hit_after_correction=True)
     record("ATTACK_ROLLED", roll_id="r4", provisional_hit=True, natural_result=20)
     record("ATTACK_FORCED_MISS", roll_id="r4")
     record("PASSIVE_TRIGGERED", miss_chance_percent=50, missed=True)
@@ -129,7 +128,7 @@ def test_recorded_metrics_and_corrections_without_engine_calls():
     a, b, s = [row["metrics"] for row in result["actors"]]
     assert a == {**metrics(), "damage_dealt": {"total": 20, "by_type": {"FIRE": 20}},
                  "healing_done": 10, "healing_received": 10, "temporary_hp_granted": 3,
-                 "attacks": {"made": 5, "hits": 2, "misses": 3, "critical_hits": 1, "concealment_misses": 1},
+                 "attacks": {"made": 5, "hits": 1, "misses": 4, "critical_hits": 1, "concealment_misses": 1},
                  "saves_forced": {"total": 1, "failed": 1}, "saves_made": {"passed": 1, "failed": 0},
                  "creatures_downed": ["b"], "resources_spent": {"Stamina": 2, "CP": 3, "Focus": 1},
                  "reactions_used": 1, "turns_taken": 1, "conditions_applied_to_enemies": {"prone": 1}}
@@ -234,17 +233,6 @@ def test_terminal_table_commit_reload_and_warm_refresh(tmp_path, monkeypatch):
     assert RIGHT in rows[LEFT]["metrics"]["creatures_downed"]
     assert rows[LEFT]["metrics"]["damage_taken"]["rolled"] > rows[LEFT]["metrics"]["damage_taken"]["applied"]
     assert rows[LEFT]["metrics"]["damage_taken"]["temporary_hp_absorbed"] == 5
-    from app.api import create_app
-    from app.core import Settings
-    from tests.async_support import run_asgi
-    import httpx
-    app = create_app(Settings.from_env(ROOT, tmp_path))
-    async def get_summary():
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8000") as client:
-            response = await client.get(f"/api/tabletop/matches/{mid}/summary")
-            assert response.status_code == 200, response.text
-            assert response.json() == result
-    run_asgi(get_summary())
 
 
 @pytest.mark.parametrize("case", ["defense", "auto_save", "qualified_critical"])

@@ -31,7 +31,7 @@ def _effect_sources():
     return json.loads((Path(__file__).parent / "rules/option_text_sources.json").read_text())
 
 
-def setting_display(row, record=None):
+def setting_display(row):
     """Resolve ONE option record, preferring explicit provenance to unique headings.
 
     No ownership, selection, execution or AI candidate is changed. A missing
@@ -48,8 +48,7 @@ def setting_display(row, record=None):
     rules = printed_rules()
     candidates = [f"printed_option:{option}", *list(params.get("shape_talents") or []),
                   params.get("augment_key"), (params.get("attack_modifier_setting") or {}).get("modifier"),
-                  typed.get("option_from"), typed.get("forged_from"), typed.get("source"), typed.get("option_of"),
-                  record]
+                  typed.get("option_from"), typed.get("forged_from"), typed.get("source"), typed.get("option_of")]
     candidates += [(_effect_sources().get(effect.get("type")) or {}).get("record")
                    for effect in typed.get("effects") or []]
     for key in candidates:
@@ -76,8 +75,7 @@ def setting_context(row, own=""):
     else:
         if params.get("zone_shape") and not params.get("shape_talents"):
             parts.append(f"Use {params.get('zone_name') or 'this area'} without any optional area talents.")
-        lifetime = params.get("setting_lifetime") or ""
-        parts.append("Choosing this option takes no action and costs nothing. " + lifetime if lifetime else CHOICE_LINE)
+        parts.append(CHOICE_LINE)
     return "\n\n".join(dict.fromkeys(part for part in parts if part))
 
 

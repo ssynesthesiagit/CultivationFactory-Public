@@ -1,4 +1,4 @@
-/* Tianxia Table (owner 2026-09-25): one layout, several skins via CSS variables. */
+/* Tianxia Table: one layout, several skins via CSS variables. */
 /* Colours and fonts follow the app style chosen in Settings > Appearance (/static/themes.css, --cf-*
    tokens on <html>). The table keeps its own short names for them. Map art (floors, walls, team and
    sight colours, token faces, zone marks) stays fixed so the battlefield reads the same in every style. */
@@ -261,7 +261,7 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-token.is-selected .tt-token-ring { outline: 3px dashed #fff; outline-offset: 3px; }
 .tt-token.is-targetable .tt-token-ring { box-shadow: 0 0 0 4px var(--danger), 0 0 18px 6px rgba(224,100,90,.6); animation: tt-pulse 1s ease-in-out infinite; }
 .tt-token.is-down { filter: grayscale(1) brightness(.6); }
-/* A creature bigger than a square (a 2x2 mount) and the rider sitting on top of it (combat/ext/mounts.py). */
+/* A creature bigger than a square (a 2x2 mount) and the rider sitting on top of it (combat/mounts.py). */
 .tt-token.is-large { z-index: 1; }
 .tt-token.is-large .tt-token-face { font-size: 34px; }
 .tt-token.is-riding { z-index: 3; }
@@ -412,17 +412,17 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-token-face { letter-spacing: -.04em; }
 .tt-token-face:is([data-long]) { font-size: clamp(17px, calc(10px / var(--tt-zoom, 1)), 23px); }
 
-/* A weapon knocked away by a Disarm (owner 2026-09-26): a small marker under the fighters; clicks pass through to the square. */
+/* A weapon knocked away by a Disarm: a small marker under the fighters; clicks pass through to the square. */
 .tt-token.is-item { pointer-events: none; z-index: 0; }
 .tt-token.is-item .tt-token-ring { inset: 20px; border-width: 2px; border-style: dashed; box-shadow: none; }
 .tt-token.is-item .tt-token-face { inset: 22px; font-size: 13px; background: rgba(40, 44, 52, .85); }
 .tt-token.is-item .tt-token-hp, .tt-token.is-item .tt-token-badge { display: none; }
 
 
-/* ---------- zones and lights (owner 2026-09-27) */
+/* ---------- zones and lights */
 .tt-zone-halo { fill: none; stroke: rgba(0,0,0,.55); stroke-width: .14; stroke-linejoin: miter; }
 .tt-zone-outline { fill: none; stroke-width: .055; stroke-linejoin: miter; }
-/* Walls raised by abilities (owner 2026-09-27): a hard dark rim where no one walks through, a broken
+/* Walls raised by abilities: a hard dark rim where no one walks through, a broken
    edge where the wall only hides (long dashes) or only shelters and slows (short dashes). */
 .tt-zone-halo.is-wall-solid { stroke: rgba(14, 10, 8, .95); stroke-width: .09; }
 .tt-zone-halo.is-wall-screen { stroke: rgba(0, 0, 0, .4); }
@@ -478,7 +478,7 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-items-list li.is-dropped { color: var(--cf-muted); }
 .tt-items-list li .tt-tool { min-height: 28px; padding: 0 var(--space-2); font-size: var(--text-xs); }
 .tt-items-list li.is-active { box-shadow: inset 3px 0 var(--cf-accent); padding-left: var(--space-2); }
-/* A move on its way: the path and a pulsing outline at the destination until the fight answers (owner 2026-09-28). */
+/* A move on its way: the path and a pulsing outline at the destination until the fight answers. */
 .tt-mark-path.is-pending { stroke-dasharray: 0.18 0.12; opacity: 0.95; }
 .tt-mark-pending { fill: none; stroke: var(--accent); stroke-width: 0.07; stroke-dasharray: 0.22 0.12; animation: tt-pending 0.9s ease-in-out infinite; }
 @keyframes tt-pending { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -486,7 +486,7 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 /* An Invisible or Hidden fighter, where the view still shows it (GM view, its own side, or someone who perceives it) */
 .tt-token.is-unseen { opacity: 0.45; }
 
-/* An action being worked out by the fight (owner 2026-09-29: clicks during a slow step looked cancelled) */
+/* An action being worked out by the fight (clicks during a slow step looked cancelled) */
 body.is-working, body.is-working * { cursor: progress !important; }
 
 /* Working (AI step / pending action): a subtle cue, not a curtain. */
@@ -504,7 +504,7 @@ body.is-working.is-map-pick #ttHint button { cursor: pointer !important; }
 body.is-working.is-ability-choice :is(#ttViewport, #ttHint) { pointer-events: auto; }
 body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 
-/* A door, gate, pillar or crate standing on the map (combat/ext/objects.py): a square token with hit points; it is only ever aimed at. */
+/* A door, gate, pillar or crate standing on the map (combat/objects.py): a square token with hit points; it is only ever aimed at. */
 .tt-token.is-object .tt-token-ring { border-radius: 6px; border-style: solid; }
 .tt-token.is-object .tt-token-face { border-radius: 4px; font-size: 20px; background: rgba(78, 62, 40, .9); }
 .tt-token.is-object .tt-token-ring, .tt-token.is-object .tt-token-hp, .tt-token.is-object .tt-token-name, .tt-token.is-object .tt-token-conds { display: none; }
@@ -520,18 +520,6 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
    waits (BLINK_FADE_MS in board.js) before it puts the creature on the committed square. */
 .tt-token.is-blinking { opacity: 0; transition: transform 0s, opacity .18s ease; }
 .tt-token.is-object .tt-token-name { max-width: 84px; }
-/* An Afterimage (afterimage-ghost.js): a translucent humanoid ghost with a soft cool glow and a faint shimmer. No ring,
-   HP bar, name plate or height badge, so it reads as a picture left behind, not a creature or an object. */
-.tt-token.is-afterimage .tt-token-ring, .tt-token.is-afterimage .tt-token-hp, .tt-token.is-afterimage .tt-token-name,
-.tt-token.is-afterimage .tt-token-badge, .tt-token.is-afterimage .tt-token-conds, .tt-token.is-afterimage .tt-token-height { display: none; }
-.tt-token.is-afterimage .tt-token-face { inset: 0; border: 0; border-radius: 0; background: none; font-size: 0; overflow: visible;
-  filter: drop-shadow(0 0 3px rgba(170, 215, 255, .8)) drop-shadow(0 0 9px rgba(120, 180, 255, .45));
-  animation: tt-afterimage-shimmer 2.6s ease-in-out infinite; }
-.tt-afterimage-ghost { display: block; width: 100%; height: 100%; overflow: visible; opacity: .5; }
-.tt-afterimage-ghost .tt-afterimage-body { fill: rgba(200, 228, 255, .85); }
-.tt-afterimage-ghost .tt-afterimage-trail { fill: rgba(150, 200, 255, .45); }
-@keyframes tt-afterimage-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .tt-token.is-afterimage .tt-token-face { animation: none; } }
 
 
 /* ---------- choosing a fighter (fighter-picker.js) */

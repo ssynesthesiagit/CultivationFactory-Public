@@ -9,7 +9,6 @@ outcome without inventing a roll or an observed-play record.
 from __future__ import annotations
 
 from copy import deepcopy
-from hashlib import sha256
 from typing import Any, Callable, Mapping
 
 
@@ -201,16 +200,6 @@ def _record_route(record: Mapping[str, Any]) -> dict[str, Any] | None:
     return None
 
 
-def _band_counts(power_band: str | None, target_cl: int | None, seed: str) -> dict[str, int] | None:
-    if power_band not in {"rival/boss", "supporting"}:
-        return None
-    return {
-        str(cl): CREATION_TRAINING_MAX_PER_CL if power_band == "rival/boss" else
-        1 + (sha256(f"creation-training:{seed}:{cl}".encode()).digest()[0] & 1)
-        for cl in range(1, (target_cl or 0) + 1)
-    }
-
-
 def required_choices(contract: Mapping[str, Any], cl: int) -> int | None:
     """Read the frozen per-level count, including legacy scalar contracts."""
     if "required_choices_by_cl" in contract:
@@ -223,9 +212,7 @@ def build_creation_training_contract(
     records: Mapping[str, Mapping[str, Any]] | list[Mapping[str, Any]],
     *,
     target_cl: int | None,
-    power_band: str | None,
     canonical_talent_resolver: Callable[[str], str | None] | None = None,
-    seed: str = "",
 ) -> dict[str, Any]:
     """Build the sealed, source-bound construction authority projection.
 
@@ -253,14 +240,13 @@ def build_creation_training_contract(
         ):
             continue
         routes[record["record_id"]] = route
-    required = _band_counts(power_band, target_cl, seed)
     return {
         "schema": CREATION_TRAINING_CONTRACT_SCHEMA,
         "version": CREATION_TRAINING_CONTRACT_VERSION,
         "target_cl": target_cl,
-        "power_band": power_band,
+        "power_band": None,
         "max_choices_per_cl": CREATION_TRAINING_MAX_PER_CL,
-        "required_choices_by_cl": required,
+        "required_choices_by_cl": None,
         "bonus_rule": "new_aspect_one_same_aspect_talent_without_slot_cost",
         "construction_mode": "published_route_success_without_rolls",
         "records": {key: routes[key] for key in sorted(routes)},

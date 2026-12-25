@@ -1,4 +1,4 @@
-"""Voluntary passage through creatures the rules let a mover pass (MOVEPASS1).
+"""Voluntary passage through creatures the rules let a mover pass.
 
 Printed rule: during your move you can pass through the space of an ally, a
 creature that has the Incapacitated condition, a Tiny creature, or a creature
@@ -11,7 +11,7 @@ ordinary 'difficult' whole-footprint grant, so pathfinding, execution, flight
 and the menu all price and block the same way. The stop rule is enforced by
 creature_passage.geometry (end_blocked), so no move can end in these spaces.
 Hostile talents that allow more are plug-ins: they answer the documented
-movement_pass_through hook (combat/ext/__init__.py), which is default-inert.
+movement_pass_through hook, which is default-inert.
 """
 from . import relations
 from .dynamic_size import CATEGORIES, current_category
@@ -62,9 +62,3 @@ def free_through(engine, mover, other):
     """True when a trait of the mover takes it through this enemy's space at no extra cost."""
     return relations.relation(engine, mover, other) != relations.ALLY and any(
         row.get("hostile") == "free" for row in _traits(engine, mover, "crosses_creatures"))
-
-
-def passable_occupants(engine, mover):
-    """Entity ids of every active creature the built-in rule lets ``mover`` pass."""
-    return {other.entity_id for other in engine.state.actors.values()
-            if other.active and passable(engine, mover, other)}

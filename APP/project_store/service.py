@@ -12,33 +12,16 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 from app.power_band import DEFAULT_POWER_BAND
-from app.core import (
-    Database,
-    FoundryError,
-    canonical_json,
-    sha256_file,
-    sha256_json,
-    utcnow,
-)
+from app.core import Database, FoundryError, canonical_json, sha256_json, utcnow
 from contracts.canonical import (
     ZERO_HASH,
     canonical_record_hash,
-    canonical_event_from_draft,
     canonical_event_hash,
     canonical_project_document,
     canonical_project_hash,
 )
 from contracts.registry import SchemaRegistry
 from security.integrity import IntegrityService
-
-ALLOWED_DRAFT_EVENT_TYPES = {
-    "acquire", "evolve", "replace", "retire", "author_metadata", "lock_change", "migration",
-    # Legacy UI aliases. They are transformed into schema-authorized v1 events.
-    "reversal", "supersede",
-}
-ALLOWED_ACTORS = {"human", "ai-planner", "system", "migration"}
-RESERVED_GENERIC_DRAFT_ACTORS = {"ai-planner", "system", "migration"}
-RESERVED_GENERIC_DRAFT_CHANNELS = {"fixture-reconstruction", "deterministic-projection-migration"}
 
 # Canonical validation still runs everywhere it ran before; only the durable
 # audit row is opt-in.  Set this to 1/true/yes/on to record successful write
@@ -127,12 +110,6 @@ class ProjectStore:
         from project_store.permanent_deletion import PermanentProjectDeletion
 
         return PermanentProjectDeletion(self.db).delete(project_id)
-
-    def restore_project_permanently(self, backup_path: str | Path) -> dict[str, Any]:
-        """Restore a deleted-project backup without overwriting existing data."""
-        from project_store.permanent_deletion import PermanentProjectDeletion
-
-        return PermanentProjectDeletion(self.db).restore(backup_path)
 
     def __init__(self, db: Database, *, integrity: IntegrityService | None = None):
         self.db = db
@@ -449,8 +426,6 @@ class ProjectStore:
         working_name: str,
         quality_target: str = DEFAULT_POWER_BAND,
         user_locks: list[dict[str, Any]] | None = None,
-        source_evidence: list[dict[str, Any]] | None = None,
-        builder_persistence_state: str | None = None,
     ) -> dict[str, Any]:
         project_id = str(uuid.uuid4())
         now = utcnow()
@@ -471,7 +446,6 @@ class ProjectStore:
                 catalog_build_id=build_id,
                 pack_locks=resolved,
                 user_locks=user_locks,
-                source_inputs=source_evidence,
                 event_count=0,
                 head_hash=None,
             )
@@ -491,10 +465,9 @@ class ProjectStore:
                     "NOT_RUN_NO_COMPILED_CHARACTER", project_hash, project["schema_version"], "valid",
                 ),
             )
-            if builder_persistence_state is not None:
-                self._set_builder_lifecycle(
-                    conn, project_id, builder_persistence_state, source="guided_builder_create"
-                )
+            self._set_builder_lifecycle(
+                conn, project_id, 'temporary', source="guided_builder_create"
+            )
         return self.get_project(project_id)
 
     def list_projects(self) -> list[dict[str, Any]]:
@@ -527,21 +500,6 @@ class ProjectStore:
                 row["builder_persistence_state"] = lifecycle["persistence_state"]
             return rows
 
-    def compile_statuses(self, project_ids: list[str]) -> dict[str, str | None]:
-        """Read the compile status for the given project ids in one query.
-
-        list_projects deliberately reads no column stored after project_json,
-        so a caller that needs compile_status for a bounded set of projects
-        uses this single query instead of per-project get_project reads.
-        """
-        if not project_ids:
-            return {}
-        placeholders = ",".join("?" for _ in project_ids)
-        sql = "SELECT project_id, compile_status FROM projects WHERE project_id IN (" + placeholders + ")"
-        with self.db.connection() as conn:
-            rows = conn.execute(sql, tuple(project_ids)).fetchall()
-        return {str(row["project_id"]): row["compile_status"] for row in rows}
-
     def get_project(self, project_id: str) -> dict[str, Any]:
         with self.db.connection() as conn:
             row = conn.execute("SELECT * FROM projects WHERE project_id=?", (project_id,)).fetchone()
@@ -556,72 +514,6 @@ class ProjectStore:
             result["event_count"] = conn.execute("SELECT COUNT(*) FROM events WHERE project_id=?", (project_id,)).fetchone()[0]
             result["draft_event_count"] = conn.execute("SELECT COUNT(*) FROM draft_events WHERE project_id=?", (project_id,)).fetchone()[0]
             return result
-
-    @staticmethod
-    def _refuse_early_foundation_locks(*, old_locks: list[Any], new_locks: list[dict[str, Any]]) -> None:
-        """Refuse a Foundation lock below the published acquisition CL before freezing.
-
-        Runs before any lock is written, so the owner can still change the
-        target level or Foundation.  Unfreezing after a prompt is impossible.
-        The rule itself lives in ``app.foundation_cl_gate`` so every entry point
-        shares one implementation.
-        """
-        from app.foundation_cl_gate import refuse_early_foundation_locks
-        from non_aspect_authority.foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
-
-        refuse_early_foundation_locks(
-            old_locks=old_locks,
-            new_locks=new_locks,
-            acquisition_cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"],
-        )
-
-    def append_user_locks(
-        self,
-        project_id: str,
-        locks: list[dict[str, Any]],
-    ) -> dict[str, Any]:
-        """Append immutable Stage 1 user locks before a prompt is generated.
-
-        Existing locks are never edited or removed. A new prompt must be generated after
-        this operation because the canonical project revision changes.
-        """
-        if not locks:
-            raise FoundryError("USER_LOCKS_REQUIRED", "At least one user lock is required.")
-        with self.db.transaction() as conn:
-            row = conn.execute("SELECT * FROM projects WHERE project_id=?", (project_id,)).fetchone()
-            if not row:
-                raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            prompt_count = conn.execute("SELECT COUNT(*) FROM stage1_prompt_exchanges WHERE project_id=?", (project_id,)).fetchone()[0]
-            if prompt_count:
-                raise FoundryError("USER_LOCKS_ALREADY_ENVELOPED", "User locks cannot be changed after a Stage 1 prompt has been generated. Create a new project or retain the existing prompt audit trail.")
-            self._refuse_early_foundation_locks(old_locks=json.loads(row["project_json"]).get("user_locks") or [], new_locks=locks)
-            old = json.loads(row["project_json"])
-            existing = list(old.get("user_locks") or [])
-            existing_ids = {x.get("lock_id") for x in existing}
-            existing_fields = {x.get("field") for x in existing}
-            new_revision = int(row["revision"]) + 1
-            additions: list[dict[str, Any]] = []
-            for index, item in enumerate(locks, start=1):
-                if not isinstance(item, dict) or not isinstance(item.get("field"), str) or not item["field"].strip():
-                    raise FoundryError("USER_LOCK_INVALID", "Each user lock requires a non-empty field.", details={"index": index - 1, "pointer": f"/locks/{index-1}/field"})
-                lock_id = str(item.get("lock_id") or f"lock.stage1.{new_revision}.{index}")
-                if lock_id in existing_ids:
-                    raise FoundryError("USER_LOCK_ID_DUPLICATE", "A lock with that immutable ID already exists.", details={"lock_id": lock_id})
-                if item["field"] in existing_fields:
-                    raise FoundryError("USER_LOCK_FIELD_IMMUTABLE", "An existing immutable lock already controls that field.", details={"field": item["field"]})
-                additions.append({"lock_id": lock_id, "field": item["field"], "value": item.get("value"), "created_revision": new_revision, "source": str(item.get("source") or "local-user")})
-                existing_ids.add(lock_id); existing_fields.add(item["field"])
-            updated = canonical_project_document(
-                project_id=project_id, name=old["name"], revision=new_revision, status="stage_1",
-                created_at=old["created_at"], updated_at=utcnow(), catalog_build_id=old["content_lock"]["catalog_build_id"],
-                pack_locks=old["content_lock"]["packs"], user_locks=existing + additions, source_inputs=old["source_inputs"],
-                event_count=old["event_stream"]["count"], head_hash=old["event_stream"].get("head_hash"), active_stage=1,
-                stage_commits=old["stage_commits"], generated_artifacts=old["generated_artifacts"], candidates=old["candidates"], acceptance=old["acceptance"],
-            )
-            self._validate_or_raise(updated, boundary="stage1_user_lock_append", family="character_project", key=project_id, conn=conn)
-            conn.execute("UPDATE projects SET working_name=?,status=?,revision=?,updated_at=?,project_json=?,canonical_project_hash=?,canonical_schema_version=?,contract_status='valid' WHERE project_id=?",
-                         (updated["name"], updated["status"], new_revision, updated["updated_at"], canonical_json(updated), canonical_project_hash(updated), updated["schema_version"], project_id))
-        return self.get_project(project_id)
 
     def materialize_server_derived_user_lock(
         self,
@@ -715,104 +607,6 @@ class ProjectStore:
                     ),
                 )
         return self.get_project(project_id)
-
-    def append_owner_fixture_locks(self, project_id: str, *, fixture_contract: Path) -> dict[str, Any]:
-        """Append the explicit owner-approved C2A-R.1 fixture choices.
-
-        This is a bounded canonical project-lock operation, not a product default.
-        It preserves the committed event stream and may run only when the project
-        matches the contract's immutable historical prefix.
-        """
-        contract_path = Path(fixture_contract).resolve()
-        try:
-            contract = json.loads(contract_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise FoundryError("OWNER_FIXTURE_CONTRACT_INVALID", "The owner fixture-selection contract is unreadable.", details={"path": str(contract_path), "error": str(exc)}) from exc
-        supplied_seal = contract.get("seal_sha256")
-        unsigned = {key: value for key, value in contract.items() if key != "seal_sha256"}
-        if supplied_seal != sha256_json(unsigned):
-            raise FoundryError("OWNER_FIXTURE_CONTRACT_HASH_MISMATCH", "The owner fixture-selection contract seal does not match its canonical bytes.")
-        if contract.get("schema_version") != "TianxiaFoundry.OwnerFixtureSelections.v1" or contract.get("product_default") is not False:
-            raise FoundryError("OWNER_FIXTURE_CONTRACT_INVALID", "Only a sealed non-default owner fixture-selection contract is accepted.")
-        selections = contract.get("selections") or {}
-        allowed = contract.get("allowed_sets") or {}
-        skills = selections.get("qi_cultivation_skills")
-        street = selections.get("street_hardened")
-        language = selections.get("language")
-        if not isinstance(skills, list) or len(skills) != 2 or len(set(skills)) != 2 or any(x not in allowed.get("qi_cultivation_skills", []) for x in skills):
-            raise FoundryError("OWNER_FIXTURE_QI_SKILLS_INVALID", "Exactly two distinct authenticated Qi Cultivation skill options are required.")
-        if street not in allowed.get("street_hardened", []):
-            raise FoundryError("OWNER_FIXTURE_STREET_HARDENED_INVALID", "The Street-Hardened choice is outside the sealed legal set.")
-        if language not in allowed.get("languages", []):
-            raise FoundryError("OWNER_FIXTURE_LANGUAGE_INVALID", "The language choice is outside the sealed campaign binding.")
-        if selections.get("title") is not None:
-            raise FoundryError("OWNER_FIXTURE_TITLE_FABRICATION", "The approved fixture omits its optional title.")
-        display_name = selections.get("display_name")
-        if not isinstance(display_name, str) or not display_name.strip():
-            raise FoundryError("OWNER_FIXTURE_DISPLAY_NAME_INVALID", "The fixture display name must be explicit and non-empty.")
-        prefix = contract.get("required_prefix") or {}
-        with self.db.transaction() as conn:
-            row = conn.execute("SELECT * FROM projects WHERE project_id=?", (project_id,)).fetchone()
-            if not row:
-                raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            old = json.loads(row["project_json"])
-            count = conn.execute("SELECT COUNT(*) FROM events WHERE project_id=?", (project_id,)).fetchone()[0]
-            head = conn.execute("SELECT event_hash FROM events WHERE project_id=? ORDER BY sequence_no DESC LIMIT 1", (project_id,)).fetchone()
-            actual_head = head[0] if head else ZERO_HASH
-            if int(row["revision"]) != int(prefix.get("revision", -1)) or count != int(prefix.get("event_count", -1)) or actual_head != prefix.get("event_head"):
-                raise FoundryError("OWNER_FIXTURE_PREFIX_MISMATCH", "The project does not match the sealed immutable prefix required by this fixture contract.", details={"revision": row["revision"], "event_count": count, "event_head": actual_head})
-            if old.get("active_stage") != 2:
-                raise FoundryError("OWNER_FIXTURE_STAGE_INVALID", "C2A-R.1 fixture locks require a sealed Stage 2 project.")
-            lock_fields = {
-                "character.identity.display_name": display_name,
-                "character.choices.qi_cultivation_skills": list(skills),
-                "character.choices.street_hardened": street,
-                "character.choices.language": language,
-            }
-            existing = list(old.get("user_locks") or [])
-            existing_fields = {x.get("field") for x in existing}
-            collision = sorted(set(lock_fields) & existing_fields)
-            if collision:
-                raise FoundryError("OWNER_FIXTURE_LOCK_ALREADY_APPLIED", "One or more owner fixture locks already exist.", details={"fields": collision})
-            new_revision = int(row["revision"]) + 1
-            contract_sha256 = sha256_file(contract_path)
-            additions = [
-                {"lock_id": f"lock.c2ar1.{index}", "field": field, "value": value, "created_revision": new_revision, "source": f"owner-ratified:{contract['fixture_id']}:{contract_sha256}"}
-                for index, (field, value) in enumerate(lock_fields.items(), start=1)
-            ]
-            updated = canonical_project_document(
-                project_id=project_id, name=display_name, revision=new_revision, status=old["status"],
-                created_at=old["created_at"], updated_at=utcnow(), catalog_build_id=old["content_lock"]["catalog_build_id"],
-                pack_locks=old["content_lock"]["packs"], user_locks=existing + additions, source_inputs=old["source_inputs"],
-                event_count=old["event_stream"]["count"], head_hash=old["event_stream"].get("head_hash"), active_stage=old.get("active_stage"),
-                stage_commits=old["stage_commits"], generated_artifacts=old["generated_artifacts"], candidates=old["candidates"], acceptance=old["acceptance"],
-            )
-            self._validate_or_raise(updated, boundary="owner_fixture_lock_append", family="character_project", key=project_id, conn=conn)
-            conn.execute("UPDATE projects SET working_name=?,revision=?,updated_at=?,project_json=?,canonical_project_hash=?,contract_status='valid' WHERE project_id=?",
-                         (updated["name"], new_revision, updated["updated_at"], canonical_json(updated), canonical_project_hash(updated), project_id))
-        return self.get_project(project_id)
-
-    def record_stage_commit(self, project_id: str, *, prompt_id: str, response_id: str, event_ids: list[str], state_hash: str) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            row = conn.execute("SELECT * FROM projects WHERE project_id=?", (project_id,)).fetchone()
-            if not row:
-                raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            old = json.loads(row["project_json"])
-            if any(prompt_id in (x.get("prompt_packet_ids") or []) for x in old.get("stage_commits", [])):
-                return old
-            commits = list(old.get("stage_commits") or [])
-            commits.append({"stage": 1, "revision": int(row["revision"]), "status": "sealed", "state_hash": state_hash, "prompt_packet_ids": [prompt_id], "response_ids": [response_id], "event_ids": list(event_ids)})
-            updated = canonical_project_document(
-                project_id=project_id, name=old["name"], revision=int(row["revision"]), status="stage_1",
-                created_at=old["created_at"], updated_at=utcnow(), catalog_build_id=old["content_lock"]["catalog_build_id"],
-                pack_locks=old["content_lock"]["packs"], user_locks=old["user_locks"], source_inputs=old["source_inputs"],
-                event_count=old["event_stream"]["count"], head_hash=old["event_stream"].get("head_hash"), active_stage=1,
-                stage_commits=commits, generated_artifacts=old["generated_artifacts"], candidates=old["candidates"], acceptance=old["acceptance"],
-            )
-            self._validate_or_raise(updated, boundary="stage1_commit_record", family="character_project", key=project_id, conn=conn)
-            conn.execute("UPDATE projects SET status=?,updated_at=?,project_json=?,canonical_project_hash=? WHERE project_id=?",
-                         (updated["status"], updated["updated_at"], canonical_json(updated), canonical_project_hash(updated), project_id))
-            return updated
 
     def _resolve_locked_record(
         self,
@@ -1422,254 +1216,6 @@ class ProjectStore:
             memo[memo_key] = deepcopy(record)
         return record
 
-    @staticmethod
-    def _reserved_generic_draft_markers(draft: dict[str, Any]) -> list[str]:
-        """Identify authority claims that a public/generic caller cannot confer.
-
-        Actor labels, migration channels, and stage markers are data supplied by
-        the caller; none is a capability.  Deterministic migrations and stage
-        orchestration use their dedicated services and never enter through the
-        generic draft mutation boundary.
-        """
-        markers: list[str] = []
-        actor = draft.get("actor_type")
-        if actor in RESERVED_GENERIC_DRAFT_ACTORS:
-            markers.append(f"reserved_actor:{actor}")
-        channel = draft.get("acquisition_channel")
-        if channel in RESERVED_GENERIC_DRAFT_CHANNELS:
-            markers.append(f"reserved_channel:{channel}")
-        if draft.get("planner_response_id"):
-            markers.append("planner_response_id")
-        payload = draft.get("payload") if isinstance(draft.get("payload"), dict) else {}
-        if payload.get("projection_operations") is not None:
-            markers.append("payload:projection_operations")
-        for key in ("stage_id", "stage_owner"):
-            if isinstance(payload.get(key), str) and payload[key]:
-                markers.append(f"payload:{key}")
-        return markers
-
-    def _reject_reserved_generic_draft(self, draft: dict[str, Any], *, operation: str, draft_id: str | None = None) -> None:
-        markers = self._reserved_generic_draft_markers(draft)
-        if markers:
-            raise FoundryError(
-                "GENERIC_DRAFT_RESERVED_AUTHORITY_FORBIDDEN",
-                "Generic draft mutations cannot claim planner, stage, system, fixture, or migration authority.",
-                details={"operation": operation, "draft_id": draft_id, "markers": markers},
-            )
-
-    def append_draft(self, project_id: str, draft: dict[str, Any]) -> dict[str, Any]:
-        self._reject_reserved_generic_draft(draft, operation="append_draft")
-        self.get_project(project_id)
-        draft_id = str(uuid.uuid4())
-        now = utcnow()
-        internal = {
-            "schema_version": "TianxiaFoundry.DraftEventInternal.v1",
-            "draft_id": draft_id,
-            "event_type": draft.get("event_type"),
-            "effective_point": draft.get("effective_point"),
-            "actor_type": draft.get("actor_type", "human"),
-            "actor_identifier": draft.get("actor_identifier"),
-            "content_pack_references": draft.get("content_pack_references", []),
-            "stable_rule_ids": draft.get("stable_rule_ids", []),
-            "acquisition_channel": draft.get("acquisition_channel"),
-            "prerequisite_evidence": draft.get("prerequisite_evidence", []),
-            "payload": draft.get("payload", {}),
-            "planner_response_id": draft.get("planner_response_id"),
-            "approval_state": "draft",
-            "superseded_event_reference": draft.get("superseded_event_reference"),
-            "rationale": draft.get("rationale", ""),
-        }
-        with self.db.connection() as conn:
-            conn.execute(
-                "INSERT INTO draft_events(draft_id,project_id,created_at,updated_at,status,event_json) VALUES(?,?,?,?,?,?)",
-                (draft_id, project_id, now, now, "draft", canonical_json(internal)),
-            )
-        return {"draft_id": draft_id, "project_id": project_id, "status": "draft", "event": internal}
-
-    def _draft_issues(self, conn, project_id: str, draft: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any] | None, list[str], dict[str, Any] | None]:
-        issues: list[dict[str, Any]] = []
-        event_type = draft.get("event_type")
-        if event_type not in ALLOWED_DRAFT_EVENT_TYPES:
-            issues.append({"code": "EVENT_TYPE_INVALID", "pointer": "/event_type"})
-        if draft.get("actor_type") not in ALLOWED_ACTORS:
-            issues.append({"code": "ACTOR_TYPE_INVALID", "pointer": "/actor_type"})
-        planner_response_id = draft.get("planner_response_id")
-        if planner_response_id is not None:
-            planner = conn.execute(
-                "SELECT response_id,project_id,project_revision,validation_json FROM ai_stage_responses WHERE response_id=?",
-                (planner_response_id,),
-            ).fetchone()
-            if not planner:
-                issues.append({"code": "PLANNER_RESPONSE_NOT_ACCEPTED", "pointer": "/planner_response_id", "response_id": planner_response_id})
-            elif planner["project_id"] != project_id:
-                issues.append({"code": "PLANNER_RESPONSE_PROJECT_MISMATCH", "pointer": "/planner_response_id", "response_id": planner_response_id})
-            elif not json.loads(planner["validation_json"]).get("valid"):
-                issues.append({"code": "PLANNER_RESPONSE_INVALID", "pointer": "/planner_response_id", "response_id": planner_response_id})
-        stable_ids = draft.get("stable_rule_ids")
-        if not isinstance(stable_ids, list) or any(not isinstance(x, str) for x in stable_ids):
-            issues.append({"code": "STABLE_RULE_IDS_INVALID", "pointer": "/stable_rule_ids"})
-            stable_ids = []
-        target_event: dict[str, Any] | None = None
-        if event_type in {"reversal", "supersede"}:
-            target = (draft.get("payload") or {}).get("target_event_id") or draft.get("superseded_event_reference")
-            row = conn.execute("SELECT event_json FROM events WHERE project_id=? AND event_id=?", (project_id, target)).fetchone() if target else None
-            if not row:
-                issues.append({"code": "TARGET_EVENT_NOT_FOUND", "pointer": "/payload/target_event_id", "target_event_id": target})
-            else:
-                target_event = json.loads(row[0])
-                stable_ids = [target_event["subject"]["record_id"]]
-        if event_type in {"acquire", "evolve", "replace", "retire"} and not stable_ids:
-            issues.append({"code": "STABLE_RULE_ID_REQUIRED", "pointer": "/stable_rule_ids"})
-        subject: dict[str, Any] | None = None
-        channel = draft.get("acquisition_channel")
-        for rid in stable_ids:
-            record = self._resolve_locked_record(conn, project_id, rid)
-            if not record:
-                issues.append({"code": "UNKNOWN_OR_UNLOCKED_STABLE_ID", "pointer": "/stable_rule_ids", "record_id": rid})
-                continue
-            if subject is None:
-                subject = record
-            channels = record.get("legality", {}).get("acquisition_channels", [])
-            if channel and channels and channel not in channels and event_type not in {"reversal", "supersede"}:
-                issues.append({"code": "INVALID_ACQUISITION_CHANNEL", "pointer": "/acquisition_channel", "record_id": rid, "channel": channel, "allowed": channels})
-        projection_operations = (draft.get("payload") or {}).get("projection_operations")
-        if projection_operations is not None:
-            if event_type != "migration":
-                issues.append({"code": "PROJECTION_OPERATIONS_REQUIRE_MIGRATION", "pointer": "/payload/projection_operations"})
-            if draft.get("actor_type") not in {"system", "migration"}:
-                issues.append({"code": "PROJECTION_OPERATIONS_ACTOR_INVALID", "pointer": "/actor_type"})
-            if channel not in {"fixture-reconstruction", "deterministic-projection-migration"}:
-                issues.append({"code": "PROJECTION_OPERATIONS_CHANNEL_INVALID", "pointer": "/acquisition_channel"})
-            if not isinstance(projection_operations, list) or not projection_operations:
-                issues.append({"code": "PROJECTION_OPERATIONS_INVALID", "pointer": "/payload/projection_operations"})
-            else:
-                for index, operation in enumerate(projection_operations):
-                    pointer = f"/payload/projection_operations/{index}"
-                    if not isinstance(operation, dict):
-                        issues.append({"code": "PROJECTION_OPERATION_INVALID", "pointer": pointer})
-                        continue
-                    if operation.get("target") not in {"ledger", "rules_selection_packets"}:
-                        issues.append({"code": "PROJECTION_TARGET_INVALID", "pointer": pointer + "/target"})
-                    if operation.get("op") not in {"set", "append", "merge"}:
-                        issues.append({"code": "PROJECTION_OPERATION_INVALID", "pointer": pointer + "/op"})
-                    path = operation.get("path")
-                    if not isinstance(path, str) or (path and not path.startswith("/")):
-                        issues.append({"code": "PROJECTION_POINTER_INVALID", "pointer": pointer + "/path"})
-                    if "value" not in operation:
-                        issues.append({"code": "PROJECTION_VALUE_MISSING", "pointer": pointer + "/value"})
-        return issues, subject, stable_ids, target_event
-
-    def _canonical_event_preview(self, conn, draft_row, draft: dict[str, Any], subject: dict[str, Any], target_event: dict[str, Any] | None) -> dict[str, Any]:
-        project_id = draft_row["project_id"]
-        project_row = conn.execute("SELECT revision,catalog_build_hash FROM projects WHERE project_id=?", (project_id,)).fetchone()
-        last = conn.execute("SELECT sequence_no,event_hash FROM events WHERE project_id=? ORDER BY sequence_no DESC LIMIT 1", (project_id,)).fetchone()
-        sequence = (last[0] + 1) if last else 1
-        previous = last[1] if last else ZERO_HASH
-        current = self._replay_events(conn, project_id)
-        legacy_type = draft["event_type"]
-        canonical_type = legacy_type
-        supersedes: list[str] = []
-        migration: dict[str, Any] | None = None
-        if legacy_type == "reversal":
-            canonical_type = "retire"
-            supersedes = [target_event["event_id"]] if target_event else []
-            migration = {"operation": "reversal", "legacy_event_type": "reversal", "target_event_id": supersedes[0] if supersedes else None}
-        elif legacy_type == "supersede":
-            canonical_type = "replace"
-            supersedes = [target_event["event_id"]] if target_event else []
-            migration = {"operation": "supersession", "legacy_event_type": "supersede", "target_event_id": supersedes[0] if supersedes else None}
-        elif legacy_type == "migration" and (draft.get("payload") or {}).get("projection_operations"):
-            migration = {
-                "operation": (draft.get("payload") or {}).get("migration_operation", "golden_fixture_reconstruction"),
-                "projection_operations": deepcopy((draft.get("payload") or {})["projection_operations"]),
-                "fixture_authority": deepcopy((draft.get("payload") or {}).get("fixture_authority")),
-            }
-        provisional = canonical_event_from_draft(
-            event_id=draft_row["draft_id"], project_id=project_id, project_revision=project_row["revision"] + 1,
-            sequence=sequence, draft=draft, subject_record=subject, catalog_build_id=project_row["catalog_build_hash"] or "catalog.unbuilt",
-            previous_event_hash=previous, state_before_hash=current["state_hash"], state_after_hash=ZERO_HASH,
-            created_at=draft_row["created_at"], idempotency_key=draft_row["draft_id"], supersedes_event_ids=supersedes,
-            canonical_event_type=canonical_type, migration=migration,
-        )
-        prefix = self._event_rows(conn, project_id)
-        after_state = self._reduce_events(prefix + [provisional], project_id)
-        provisional["state_after_hash"] = sha256_json(after_state)
-        provisional["event_hash"] = canonical_event_hash(provisional)
-        return provisional
-
-    def validate_draft(self, draft_id: str) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            row = conn.execute("SELECT * FROM draft_events WHERE draft_id=?", (draft_id,)).fetchone()
-            if not row:
-                raise FoundryError("DRAFT_EVENT_NOT_FOUND", "No draft event has that ID.", status_code=404)
-            draft = json.loads(row["event_json"])
-            issues, subject, _stable_ids, target = self._draft_issues(conn, row["project_id"], draft)
-            canonical_event = None
-            if not issues and subject is not None:
-                canonical_event = self._canonical_event_preview(conn, row, draft, subject, target)
-                report = self.registry.report(canonical_event)
-                if not report["valid"]:
-                    issues.extend({"code": "CANONICAL_EVENT_SCHEMA", **d} for d in report["diagnostics"])
-            valid = not issues
-            validation = {"valid": valid, "issues": issues, "validated_at": utcnow(), "canonical_event": canonical_event}
-            conn.execute(
-                "UPDATE draft_events SET status=?,updated_at=?,validation_json=? WHERE draft_id=?",
-                ("validated" if valid else "invalid", utcnow(), canonical_json(validation), draft_id),
-            )
-            return {"draft_id": draft_id, **validation}
-
-    def _stage_owned_draft_evidence(self, conn, draft_id: str, draft: dict[str, Any]) -> dict[str, Any] | None:
-        """Return durable evidence that a draft belongs to an orchestrated stage.
-
-        Stage-owned drafts are batch artifacts, not independently approvable
-        advancement choices.  Earlier Phase 3B builds identified Stage 1 drafts
-        primarily through ``planner_response_id``.  The database link and payload
-        markers are also checked so legacy or partially migrated rows cannot evade
-        the boundary merely because that field is absent.
-        """
-        markers = self._reserved_generic_draft_markers(draft)
-        linked = conn.execute(
-            "SELECT attempt_id,ordinal,slot_id FROM stage1_response_draft_links WHERE draft_id=?",
-            (draft_id,),
-        ).fetchone()
-        if linked:
-            markers.append("stage1_response_draft_link")
-        if not markers:
-            return None
-        return {
-            "draft_id": draft_id,
-            "markers": markers,
-            "stage1_attempt_id": linked["attempt_id"] if linked else None,
-            "stage1_ordinal": linked["ordinal"] if linked else None,
-            "stage1_slot_id": linked["slot_id"] if linked else None,
-        }
-
-    def _reject_generic_stage_draft(self, conn, draft_id: str, draft: dict[str, Any], *, operation: str) -> None:
-        evidence = self._stage_owned_draft_evidence(conn, draft_id, draft)
-        if evidence:
-            raise FoundryError(
-                "GENERIC_DRAFT_RESERVED_AUTHORITY_FORBIDDEN",
-                "Generic draft mutations cannot claim planner, stage, system, fixture, or migration authority.",
-                details={"operation": operation, **evidence},
-            )
-
-    def approve_draft(self, draft_id: str, approved_by: str, *, stage1_attempt_id: str | None = None) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            row = conn.execute("SELECT status,validation_json,event_json FROM draft_events WHERE draft_id=?", (draft_id,)).fetchone()
-            if not row:
-                raise FoundryError("DRAFT_EVENT_NOT_FOUND", "No draft event has that ID.", status_code=404)
-            if row["status"] != "validated":
-                raise FoundryError("DRAFT_NOT_VALIDATED", "Only a valid draft event can be approved.")
-            internal = json.loads(row["event_json"])
-            # ``stage1_attempt_id`` is retained only for call compatibility with
-            # pre-HF1 code.  It is deliberately not a capability token: Stage 1
-            # decisions no longer become draft advancement events at all.
-            self._reject_generic_stage_draft(conn, draft_id, internal, operation="approve_draft")
-            validation = json.loads(row["validation_json"])
-            self._validate_or_raise(validation["canonical_event"], boundary="draft_approve", family="advancement_event", key=draft_id, conn=conn)
-            conn.execute("UPDATE draft_events SET status='approved',approved_by=?,updated_at=? WHERE draft_id=?", (approved_by, utcnow(), draft_id))
-            return {"draft_id": draft_id, "status": "approved", "approved_by": approved_by}
-
     def _event_rows(self, conn, project_id: str) -> list[dict[str, Any]]:
         return [json.loads(r["event_json"]) for r in conn.execute("SELECT event_json FROM events WHERE project_id=? ORDER BY sequence_no", (project_id,))]
 
@@ -1819,108 +1365,6 @@ class ProjectStore:
         )
         return updated
 
-    def commit_draft(self, draft_id: str) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            draft_row = conn.execute("SELECT * FROM draft_events WHERE draft_id=?", (draft_id,)).fetchone()
-            if not draft_row:
-                raise FoundryError("DRAFT_EVENT_NOT_FOUND", "No draft event has that ID.", status_code=404)
-            draft = json.loads(draft_row["event_json"])
-            self._reject_generic_stage_draft(conn, draft_id, draft, operation="commit_draft")
-            if draft_row["status"] != "approved":
-                raise FoundryError("DRAFT_NOT_APPROVED", "Only an approved draft event can be committed.")
-            # Revalidate against current head so concurrent commits cannot stale the preview.
-            issues, subject, _stable_ids, target = self._draft_issues(conn, draft_row["project_id"], draft)
-            if issues or subject is None:
-                raise FoundryError("DRAFT_REVALIDATION_FAILED", "The approved draft is no longer valid.", details=issues)
-            event = self._canonical_event_preview(conn, draft_row, draft, subject, target)
-            self._validate_or_raise(event, boundary="event_commit_before_insert", family="advancement_event", key=event["event_id"], conn=conn)
-            duplicate = conn.execute("SELECT event_json FROM events WHERE project_id=? AND event_id=?", (event["project_id"], event["event_id"])).fetchone()
-            if duplicate:
-                existing = json.loads(duplicate[0])
-                if existing["event_hash"] == event["event_hash"]:
-                    return {"committed": True, "idempotent": True, "draft_id": draft_id, "event": existing, "replay": self._replay_events(conn, event["project_id"])}
-                raise FoundryError("IDEMPOTENCY_CONFLICT", "The draft ID is already bound to different event bytes.")
-            conn.execute(
-                """INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,
-                legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                (event["project_id"], event["sequence"], event["event_id"], event["event_hash"], event["previous_event_hash"], event["created_at"], canonical_json(event), None, event["schema_version"], "valid"),
-            )
-            for rid in sorted(set(event["created_records"] + event["updated_records"] + event["retired_records"] + [event["subject"]["record_id"]])):
-                record = self._resolve_locked_record(conn, event["project_id"], rid)
-                if not record:
-                    raise FoundryError("UNKNOWN_OR_UNLOCKED_STABLE_ID", "A committed event references content outside the project lock.", details={"record_id": rid})
-            conn.execute("UPDATE draft_events SET status='committed',updated_at=? WHERE draft_id=?", (utcnow(), draft_id))
-            replayed = self._replay_events(conn, event["project_id"])
-            project = self._update_project_after_commit(conn, event["project_id"], replayed)
-            conn.execute(
-                "INSERT OR REPLACE INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)",
-                (event["project_id"], event["sequence"], replayed["state_hash"], canonical_json(replayed["state"]), utcnow()),
-            )
-        return {"committed": True, "idempotent": False, "draft_id": draft_id, "event": event, "project": project, "replay": replayed}
-
-    def commit_drafts_atomic(self, draft_ids: list[str]) -> dict[str, Any]:
-        """Commit an ordered group of approved drafts in one SQLite transaction.
-
-        Stage 1 responses can produce several causal events. This method prevents a
-        mid-batch failure from leaving a partially committed planner decision.
-        """
-        if not draft_ids:
-            raise FoundryError("DRAFT_BATCH_EMPTY", "At least one approved draft is required.")
-        if len(set(draft_ids)) != len(draft_ids):
-            raise FoundryError("DRAFT_BATCH_DUPLICATE", "A draft ID appears more than once in the commit batch.")
-        committed: list[dict[str, Any]] = []
-        with self.db.transaction() as conn:
-            project_id: str | None = None
-            replayed: dict[str, Any] | None = None
-            project: dict[str, Any] | None = None
-            for draft_id in draft_ids:
-                draft_row = conn.execute("SELECT * FROM draft_events WHERE draft_id=?", (draft_id,)).fetchone()
-                if not draft_row:
-                    raise FoundryError("DRAFT_EVENT_NOT_FOUND", "No draft event has that ID.", status_code=404)
-                if draft_row["status"] != "approved":
-                    raise FoundryError("DRAFT_NOT_APPROVED", "Every draft in an atomic batch must be approved.", details={"draft_id": draft_id, "status": draft_row["status"]})
-                draft = json.loads(draft_row["event_json"])
-                self._reject_generic_stage_draft(conn, draft_id, draft, operation="commit_drafts_atomic")
-                if project_id is None:
-                    project_id = draft_row["project_id"]
-                elif draft_row["project_id"] != project_id:
-                    raise FoundryError("DRAFT_BATCH_PROJECT_MISMATCH", "All drafts in an atomic batch must belong to one project.")
-                issues, subject, _stable_ids, target = self._draft_issues(conn, draft_row["project_id"], draft)
-                if issues or subject is None:
-                    raise FoundryError("DRAFT_REVALIDATION_FAILED", "An approved draft is no longer valid.", details={"draft_id": draft_id, "issues": issues})
-                event = self._canonical_event_preview(conn, draft_row, draft, subject, target)
-                self._validate_or_raise(event, boundary="event_atomic_commit_before_insert", family="advancement_event", key=event["event_id"], conn=conn)
-                duplicate = conn.execute("SELECT event_json FROM events WHERE project_id=? AND event_id=?", (event["project_id"], event["event_id"])).fetchone()
-                if duplicate:
-                    existing = json.loads(duplicate[0])
-                    if existing["event_hash"] != event["event_hash"]:
-                        raise FoundryError("IDEMPOTENCY_CONFLICT", "A draft ID is already bound to different event bytes.")
-                    committed.append(existing)
-                    continue
-                conn.execute(
-                    """INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,
-                    legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                    (event["project_id"], event["sequence"], event["event_id"], event["event_hash"], event["previous_event_hash"], event["created_at"], canonical_json(event), None, event["schema_version"], "valid"),
-                )
-                for rid in sorted(set(event["created_records"] + event["updated_records"] + event["retired_records"] + [event["subject"]["record_id"]])):
-                    record = self._resolve_locked_record(conn, event["project_id"], rid)
-                    if not record:
-                        raise FoundryError("UNKNOWN_OR_UNLOCKED_STABLE_ID", "A committed event references content outside the project lock.", details={"record_id": rid})
-                conn.execute("UPDATE draft_events SET status='committed',updated_at=? WHERE draft_id=?", (utcnow(), draft_id))
-                replayed = self._replay_events(conn, event["project_id"])
-                project = self._update_project_after_commit(conn, event["project_id"], replayed)
-                committed.append(event)
-            assert project_id is not None
-            replayed = self._replay_events(conn, project_id)
-            if project is None:
-                row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
-                project = json.loads(row[0])
-            conn.execute(
-                "INSERT OR REPLACE INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)",
-                (project_id, replayed["event_count"], replayed["state_hash"], canonical_json(replayed["state"]), utcnow()),
-            )
-        return {"committed": True, "atomic": True, "events": committed, "project": project, "replay": replayed}
-
     def replay(self, project_id: str) -> dict[str, Any]:
         # One replay resolves the same locked rows and owner locks for every
         # event; the operation scope memoizes them (release ran without one:
@@ -1944,35 +1388,6 @@ class ProjectStore:
             for event in events:
                 self._validate_or_raise(event, boundary="event_timeline", family="advancement_event", key=event["event_id"], conn=conn)
             return events
-
-    def rebuild_read_models(self, project_id: str, *, delete_snapshots: bool = True) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            if delete_snapshots:
-                conn.execute("DELETE FROM snapshots WHERE project_id=?", (project_id,))
-            replay = self._replay_events(conn, project_id)
-            conn.execute(
-                "INSERT OR REPLACE INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)",
-                (project_id, replay["event_count"], replay["state_hash"], canonical_json(replay["state"]), utcnow()),
-            )
-            return {"rebuilt": True, **replay}
-
-    def read_models(self, project_id: str) -> dict[str, Any]:
-        wrapper = self.get_project(project_id)
-        project = wrapper["project"]
-        replay = self.replay(project_id)
-        with self.db.connection() as conn:
-            findings = [dict(r) for r in conn.execute("SELECT * FROM validation_findings WHERE project_id=? ORDER BY created_at", (project_id,))]
-        return {
-            "project_summary": {"project_id": project_id, "name": project["name"], "status": project["status"], "revision": project["revision"], "created_at": project["created_at"], "updated_at": project["updated_at"]},
-            "content_locks": wrapper["content_locks"],
-            "event_timeline": self.timeline(project_id),
-            "current_selections": replay["state"]["selections"],
-            "unresolved_questions": [f for f in findings if not f["resolved"]],
-            "validation_findings": findings,
-            "compatibility_versions": {"factory": project["factory_target"]["producer"], "candidate_schema": project["factory_target"]["candidate_schema"]},
-            "event_chain_health": self.verify_chain(project_id),
-            "state_hash": replay["state_hash"],
-        }
 
     _TABLE_FILES = ("tabletop_buttons", "owner_items")  # <folder>/<project_id>.json: levels gained, settings and items
 

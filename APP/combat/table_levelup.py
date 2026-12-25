@@ -62,12 +62,12 @@ def _is_path_key(key: str) -> bool:
     return key in published_path_records() and key.count(".") == 2
 
 
-def _recorded_primary_method(sheet: dict[str, Any], fallback: str = "") -> str:
+def _recorded_primary_method(sheet: dict[str, Any]) -> str:
     from .table_method import primary_id
-    return primary_id(sheet, fallback)
+    return primary_id(sheet)
 
 
-def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int, method_id: str = "") -> str:
+def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int) -> str:
     """Why this Path cannot be added at this level, or an empty string when it can."""
     pid = add["path_id"]
     if not _is_path_key(pid):
@@ -79,7 +79,7 @@ def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int, method_id:
         return "Record the access source for the new Path: Primary Method grant, Cultivator's Handbook source, or GM override."
     if not str(add.get("source_id") or "").strip():
         return "Name the access source for the new Path."
-    recorded = str(add.get("method_id") or _recorded_primary_method(sheet, method_id))
+    recorded = str(add.get("method_id") or _recorded_primary_method(sheet))
     if access == "primary_method" and (not recorded or add["source_id"] != recorded):
         return "The Primary Method grant does not match this character's recorded Primary Method."
     if access == "primary_method" and (sheet.get("method") or {}).get("table_acquired") and not add.get("method_id"):
@@ -154,18 +154,6 @@ def authority(sheet: dict[str, Any], cl: int, add: str = "") -> dict[str, Any]:
             "path_records": records}
 
 
-def _published_known(sheet: dict[str, Any]) -> dict[str, Any]:
-    """What the sheet already has, including owned Subpaths and Insights, so an existing record counts as a prerequisite on load."""
-    from . import table_growth
-    have = ta.known(sheet)
-    have["subpaths"] = set(entered_subpaths(sheet).values())
-    have["insights"] = set(table_growth.insight_ids(sheet))
-    return have
-
-
-KNOWN_KEYS = ("talents", "aspects", "paths", "subpaths", "insights")
-
-
 def entered_subpaths(sheet: dict[str, Any]) -> dict[str, str]:
     block = sheet.get("path_and_subpath") or {}
     ids = list(block.get("subpath_record_ids") or [])
@@ -236,7 +224,7 @@ def _feature_rows(sheet: dict[str, Any], cl: int, selected: dict[str, str], add:
     return kept
 
 
-def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, preview: bool = False, primary_method_id: str = "") -> dict[str, Any]:
+def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, preview: bool = False) -> dict[str, Any]:
     """Reproject level-derived values from the sealed baseline; no saved totals.
 
     Formula components preserve fixed equipment/Method/Foundation additions and
@@ -255,7 +243,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
         add = _level_add(level)
         if add:
             # Access is required to commit; a preview may still show the Path's options.
-            problem = "" if preview else _add_problem(out, add, cl, primary_method_id)
+            problem = "" if preview else _add_problem(out, add, cl)
             if problem:
                 reject(problem)
             _grant_path(out, add["path_id"], cl, _add_key(add))
@@ -386,162 +374,6 @@ def built_levels(sheet: dict[str, Any]) -> list[dict[str, Any]]:
 def gained_levels(saved: dict[str, Any]) -> list[dict[str, Any]]:
     """The levels gained since the character was built, without what undo needs."""
     return [{key: value for key, value in row.items() if key not in ("before", "after_key")} for row in saved["levels"]]
-
-
-def menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: dict[str, Any], insights: list[dict[str, Any]] = ()) -> dict[str, Any]:
-    """What the next level brings, and what it lets somebody of the Story choose."""
-    cl = ta.known(sheet)["cl"] + 1
-    if cl > 20:
-        reject("Cultivation level 20 is the highest published level.")
-    plan = authority(sheet, cl)
-    preview = ta.memorized(advance_sheet(sheet, [{"cl": cl}], preview=True))
-    have = _published_known(preview)
-    choices = [{"id": row["canonical_talent_id"], "name": row["display_name"],
-                "aspect_id": row.get("owning_canonical_aspect_id"),
-                "aspect": row.get("owning_canonical_aspect_name") or str(row.get("owning_canonical_aspect_id") or "").split(".")[-1].title(),
-                "summary": row.get("short_description") or row.get("full_description") or "",
-                "feature_choices": build_choices.acquisition_menu(preview, row["canonical_talent_id"]),
-                **ta.talent_status(row, have)} for row in talents
-               if (row.get("canonical_talent_id") not in have["talents"] or build_choices.repeatable(row["canonical_talent_id"]))
-               and row.get("owning_canonical_aspect_id") in have["aspects"]
-               and not row.get("automatic_grant") and not row.get("background_only")]
-    for row in choices:
-        reason = build_choices.unavailable_reason(row["feature_choices"])
-        if reason:
-            row.update(legal=False, gm=False, reasons=[*row["reasons"], reason])
-    subpaths = []
-    for milestone in plan["milestones"]:
-        if milestone["feature_kind"] == "subpath_selection":
-            owner = milestone["path_id"]
-            due = lambda f: f["granted_at_cl"] == cl
-            subpaths.append({"path_id": owner, "name": published_path_records()[owner]["display_name"],
-                "options": [{"id": row["canonical_id"], "name": row["display_name"],
-                             "minimum_cl": row["minimum_cl"], "legal": cl >= row["minimum_cl"],
-                             "requires_confirmation": bool(row["access"].get("access_source_record_required")
-                                                           or row["prerequisites"].get("explicit")),
-                             "features": [f["display_name"] for f in row["feature_progression"] if due(f)],
-                             "feature_rows": [{"id": f["canonical_id"], "name": f["display_name"],
-                                 "text": subpath_excerpt(f["canonical_id"]) or ""}
-                                 for f in row["feature_progression"] if due(f)],
-                             "build_choices": feature_menu(
-                                 [f for f in row["feature_progression"] if due(f)])}
-                            for row in source().subpath_catalog(owner)["records"]]})
-    advancement = any(row["feature_kind"] == "advancement_choice" for row in plan["milestones"])
-    features = _feature_rows(sheet, cl, entered_subpaths(sheet))
-    return {"cl": cl, "feature_choices": feature_menu(features, _built(sheet)), "scores": ta.current_scores(preview),
-            "features": [{"id": r["canonical_id"], "name": r["display_name"], "text": _feature_text(r["canonical_id"])} for r in features],
-            "talent_count": plan["talent_count"], "talents": choices, "subpaths": subpaths,
-            "foundation": table_foundation.menu(sheet, cl, ta.known(preview)["paths"], _recorded_primary_method(sheet), source()),
-            "advancement_choice": advancement, "ability_rule": ta.level_increase_rule(preview),
-            "insights": insight_menu(preview, insights) if advancement else []}
-
-
-def insight_menu(sheet: dict[str, Any], insights: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The Insights, with what each raises and whether the character may take it."""
-    from . import table_growth
-    from stage2.insight_authority import compile_insight_stage2_authority
-    result = []
-    resource = sheet["ability_scores_and_statistics"].get("primary_resource") or {}
-    resources = {str(r.get("name") or "").lower() for r in resource.get("definitions") or []}
-    resources.add(str(resource.get("name") or "").lower())
-    for record in insights:
-        key = record["canonical_insight_id"]
-        rule = compile_insight_stage2_authority(record, key)
-        status = table_growth.insight_status(record, sheet)
-        choice_options = [{"id": v, "name": v.title(), "summary": "Use your " + v.title() + " pool."}
-                          for v in sorted(resources & {"qi", "stamina", "resonance"})] if key in table_growth.choice_rules() else []
-        result.append({"id": key, "name": record["display_name"], "summary": record.get("full_description") or "",
-            "ability_rule": rule["ability_change"], "choice_options": choice_options, **status})
-    return result
-
-
-def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any],
-            talents: list[dict[str, Any]], insights: list[dict[str, Any]] = ()) -> dict[str, Any]:
-    """Build one atomic acquisition. Caller must project before saving."""
-    options = menu(sheet, talents, saved, insights)
-    cl = options["cl"]
-    if choices.get("cl") != cl:
-        reject("The character changed. Reload Level up and review the next level.")
-    foundation = table_foundation.selection(sheet, cl, choices, ta.known(sheet)["paths"], _recorded_primary_method(sheet), source())
-    selected = choices.get("subpaths") or {}
-    if set(selected) != {row["path_id"] for row in options["subpaths"]}:
-        reject("Choose exactly one Subpath for each Path offered at this level.")
-    for group in options["subpaths"]:
-        row = next((r for r in group["options"] if r["id"] == selected[group["path_id"]]), None)
-        if row is None or not row["legal"]:
-            reject("Choose a Subpath belonging to the offered Path and available at this cultivation level.")
-        if row["requires_confirmation"] and not choices.get("access_confirmed"):
-            reject("Ask the Game Master to confirm access to the selected Subpath.")
-    features = _feature_rows(sheet, cl, {**entered_subpaths(sheet), **selected})
-    feature_choices = dict(choices.get("feature_choices") or {})
-    picked = choices.get("talent_ids") or []
-    if len(picked) != options["talent_count"] or len(set(picked)) != len(picked):
-        reject(f"Choose exactly {options['talent_count']} new level talent.")
-    by_id = {r["id"]: r for r in options["talents"]}
-    if any(key not in by_id or not by_id[key]["legal"] for key in picked):
-        reject("Choose a legal, unlearned talent from an Aspect you know.")
-    talent_answers = {}
-    for key in picked:
-        offered = build_choices.acquisition_menu(sheet, key)
-        if build_choices.pending_for_acquisition(sheet, key):
-            reject("Record the earlier learning choice in Grow before learning another option.")
-        selected_build = {r["feature_id"]: feature_choices.pop(r["feature_id"])
-                          for r in offered if r["feature_id"] in feature_choices}
-        talent_answers[key] = build_choices.resolve_acquisition(sheet, key, selected_build)
-    resolve_feature_choices(features, feature_choices, existing=_built(sheet))
-    out = copy.deepcopy(saved)
-    before = {key: copy.deepcopy(value) for key, value in saved.items() if key not in ("levels", "notes")}
-    row = {"cl": cl, "subpaths": dict(selected), "access_confirmed": bool(choices.get("access_confirmed")),
-           "feature_choices": dict(feature_choices),
-           "at": ta.now(), "source": "level",
-           "path_progression_by_cl": {str(cl): authority(sheet, cl)["entries"][0]["path_id"]},
-           "path_progression_entries_by_cl": {str(cl): [e["path_id"] for e in authority(sheet, cl)["entries"]]},
-           **({"foundation": foundation} if foundation else {})}
-    out["talents"] += [{"id": key, "cl": cl, "source": "level", "gm": False, "at": row["at"],
-                        **({"feature_choices": talent_answers[key]} if talent_answers[key] else {})} for key in picked]
-    if options["advancement_choice"]:
-        if choices.get("advancement") == "ability":
-            entry = {"reason": "level_increase", "cl": cl, "changes": choices.get("changes") or {}, "at": row["at"]}
-            preview = advance_sheet(sheet, [{"cl": cl, "subpaths": selected, "feature_choices": feature_choices}])
-            status = ta.ability_status(entry, preview)
-            if not status["legal"]:
-                reject("; ".join(status["reasons"]))
-            out["abilities"].append(ta._ability_entry(entry))
-        elif choices.get("advancement") == "insight":
-            from . import table_growth
-            from stage2.insight_authority import compile_insight_stage2_authority
-            record = next((r for r in insights if r["canonical_insight_id"] == choices.get("insight_id")), None)
-            if record is None:
-                reject("Choose an Insight from the offered list.")
-            preview = ta.memorized(advance_sheet(sheet, [{"cl": cl, "subpaths": selected, "feature_choices": feature_choices}]))
-            preview.setdefault("aspects_and_talents", {}).setdefault("learned_talent_record_ids", []).extend(picked)
-            status = table_growth.insight_status(record, preview, choice=choices.get("insight_choice") or "")
-            if not status["legal"] and not (status["gm"] and choices.get("access_confirmed")):
-                reject("; ".join(status["reasons"]))
-            rule = compile_insight_stage2_authority(record, record["canonical_insight_id"])["ability_change"]
-            ability = choices.get("insight_ability")
-            changes = {ability: rule["amount"]} if rule and ability in rule["allowed_abilities"] else {}
-            if not changes or ta.current_scores(preview)[ability] + rule["amount"] > rule["cap"]:
-                reject("Choose one of this Insight's listed ability increases below its score limit.")
-            if choices.get("changes"):
-                reject("An Insight replaces the normal ability-score increase.")
-            out["insights"].append({"id": record["canonical_insight_id"], "name": record["display_name"],
-                "text": record.get("full_description") or "", "cl": cl, "source": "level", "note": "Level up",
-                "choice": choices.get("insight_choice") or "", "parameters": status["parameters"],
-                "gm": status["gm"], "at": row["at"]})
-            out["abilities"].append(ta._ability_entry({"reason": "insight_selection", "changes": changes, "cl": cl,
-                "insight_rule": rule, "at": row["at"]}))
-        else:
-            reject("Choose ability scores or a Cultivation Insight.")
-    elif choices.get("advancement") or choices.get("changes") or choices.get("insight_id"):
-        reject("This level does not offer an ability-score or Insight selection.")
-    row["features"] = [{"id": r["canonical_id"], "name": r["display_name"]}
-                       for r in _feature_rows(sheet, cl, {**entered_subpaths(sheet), **selected})]
-    row["talents"] = [{"id": key, "name": by_id[key]["name"]} for key in picked]
-    row["before"] = before
-    out["levels"].append(row)
-    row["after_key"] = ta.overlay_key({key: value for key, value in out.items() if key != "levels"})
-    return out
 
 
 def undo(saved: dict[str, Any]) -> dict[str, Any]:

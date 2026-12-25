@@ -39,9 +39,9 @@ def began_turn_at(engine: Any, actor: Any) -> Any:
 
 def answer_harm(ctx: Any, row: dict[str, Any]) -> None:
     """"It takes damage equal to all the damage it dealt to others": ``most`` limits it, the user picks one of the types it dealt."""
-    from .typed_executor import _default_subject, run_effects
+    from .typed_executor import effect_subjects, run_effects
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         dealt = harm_done(ctx.engine, subject)
         if dealt:
             run_effects(ctx, [{**row, "type": "damage", "flat": sum(dealt.values()), "damage_types": [kind for kind, _ in dealt.most_common()], "owner_chooses_type": True}])
@@ -50,10 +50,10 @@ def answer_harm(ctx: Any, row: dict[str, Any]) -> None:
 def return_stolen(ctx: Any, row: dict[str, Any]) -> None:
     """What the creature took from others goes back to them; ``own``: what others took from it comes back."""
     from . import carry
-    from .typed_executor import _default_subject
+    from .typed_executor import effect_subjects
 
     actors = ctx.engine.state.actors
-    for subject in _default_subject(ctx, row, harmful=not row.get("own")):
+    for subject in effect_subjects(ctx, row, harmful=not row.get("own")):
         for owner in [subject] if row.get("own") else list(actors.values()):
             for iid, held in list(owner.conditions.items()):
                 holder = (held.data or {}).get("held_by")

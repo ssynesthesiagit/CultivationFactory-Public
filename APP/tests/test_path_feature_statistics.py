@@ -11,7 +11,7 @@ import pytest
 import path_keys
 from app.core import FoundryError
 from combat import table_advance, table_levelup
-from combat.factory_compiler import body_key_name, compile_character, constitution_typed, constitution_variants
+from combat.factory_compiler import body_key_name, compile_character, constitution_typed
 from combat.typed_numbers import authority_mechanics
 from non_aspect_authority.service import NonAspectAuthorityService
 from projector.path_feature_statistics import (
@@ -227,26 +227,6 @@ def test_cold_table_dex_body_uses_dex_for_numbers_ac_and_integrated_weapons(tmp_
     assert body_key_name(info) == "Dexterity"
 
 
-def test_dex_keyed_body_offers_one_dexterity_integrated_weapon_option():
-    # The "(Dexterity)" option comes once: when the recorded Body key is DEX, the key variant
-    # already is the Dexterity choice, so the #integrated_dex swap must not repeat it.
-    from combat.gate2_runtime_models import ActionDefinition, EconomyKind
-
-    sheet = _sheet([BODY], "DEX", DEX=16, CON=12, STR=8)
-    row = "tianxia.path.body_refining.feature.chain_body_integration"
-    typed = {"source": "weapon.jian", "proficient": True, "effects": [{"type": "attack"}],
-             "numbers": {"attack_bonus": 4}, "weapon": {"ability_modifier": 2, "damage": {"modifier": 2}}, "magic_bonus": 0}
-    base = ActionDefinition(source_definition_id="action:weapon.jian", display_name="Jian", owner_id="actor:dex_body",
-                            economy=EconomyKind.ACTION, resolution_kind="ATTACK", target_kind="CREATURE",
-                            parameters={"typed": typed})
-    info = {"owner_sheet": sheet, "owned_ids": [row],
-            "mechanics": {row: {"effects": [{"type": "path_passive", "kind": "integrated_weapon", "group": "blade", "dex": True}]}},
-            "actions": [base], "mods": {"DEX": 3, "CON": 1, "STR": -1}, "numbers": {"attack_bonus": 5}}
-    variants = constitution_variants(info)
-    assert [v.display_name for v in variants] == ["Jian (Dexterity)"]
-    assert [c.label for v in variants for c in v.variant.choices] == ["Dexterity"]
-
-
 def test_cold_table_cha_qi_pool_and_attack_use_cha(tmp_path):
     pid = "0badc0de-0000-4000-8000-0000000000c3"
     sheet = _cold_sheet(tmp_path, _sheet([QI], "CHA", CHA=18, INT=8), pid)
@@ -407,8 +387,6 @@ def _record_dice(record: dict) -> set[tuple[int, int]]:
                 elif isinstance(attack.get("dice"), str):
                     texts.append(attack["dice"])
                 texts.extend((attack.get("dice_by_cl") or {}).values())
-                if isinstance(attack.get("bloodied_dice"), str):
-                    texts.append(attack["bloodied_dice"])
                 for text in texts:
                     match = re.fullmatch(r"(\d+)d(\d+)", str(text).strip().lower())
                     if match:

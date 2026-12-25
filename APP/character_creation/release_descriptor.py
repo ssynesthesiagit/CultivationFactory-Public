@@ -25,8 +25,6 @@ from app.core import FoundryError, sha256_json
 from non_aspect_authority.subpath_excerpts import bible_sections
 from . import release_projection as projection
 
-APP_ROOT = Path(__file__).resolve().parents[1]
-
 
 def freeze(value):
     if isinstance(value, dict):

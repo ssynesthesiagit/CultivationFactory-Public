@@ -30,7 +30,7 @@ def test_acquired_subpath_uses_validated_identity_effective_level(monkeypatch, t
             "subpaths": [{"subpath_id": SUBPATH, "owning_path_id": PATH}],
         },
     }
-    assert acquired_features(sheet, tmp_path) == {}
+    assert acquired_features(sheet, tmp_path)[FERRY] == {"cl": 3, "min_cl": 6}
 
     sheet["identity"]["effective_cultivation_level"] = 6
     assert acquired_features(sheet, tmp_path)[FERRY] == {"cl": 6, "min_cl": 6}

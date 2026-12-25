@@ -60,7 +60,7 @@ def _mechanics():
     return rule_json(APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
 
 
-def owned_weapon_requirements(owned=(), aspects=(), *, mechanics=None):
+def owned_weapon_requirements(owned=(), aspects=()):
     """One alternative-kind requirement per owned maneuver or delivered talent.
 
     Different abilities are separate requirements, not a union that lets a melee
@@ -69,8 +69,7 @@ def owned_weapon_requirements(owned=(), aspects=(), *, mechanics=None):
     info = {"owned": owned, "aspects": aspects}
     requirements = [{"name": spec["name"], "kinds": list(spec["kinds"])}
                     for spec in maneuver_specs() if owns_maneuver(spec, info)]
-    if mechanics is None:
-        mechanics = _mechanics()
+    mechanics = _mechanics()
     for record_id in sorted(set(owned)):
         row = mechanics.get(record_id) or {}
         delivery = row.get("weapon_delivery") or (row.get("range") or {}).get("weapon_delivery")

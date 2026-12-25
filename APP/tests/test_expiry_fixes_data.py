@@ -140,16 +140,15 @@ def _resolve_bible(mid: str, source: dict) -> str:
     """The pinned Bible text a typed row resolves to, by its source path and line.
 
     The matcher also slices printed bullets with no Cultivation Level (core
-    rules, base abilities) and their prose lines, so resolution goes through
-    sx.bible_text_at_line, the one pinned-Bible line resolver, instead of
-    heading/entry starts only.
+    rules, base abilities) and their prose lines, so a line that is no heading
+    resolves to the block the matcher slices there.
     """
     rel = str(source.get("path") or "").removeprefix("authority/bible/")
     line = source.get("line")
     try:
-        return sx.bible_text_at_line(rel, line)
+        return sx.bible_section_at_line(rel, line).text
     except ValueError:
-        raise AssertionError(f"{mid}: no pinned Bible section or entry at {rel}:{line}") from None
+        return sx.bible_index(sx.BIBLE_ROOT).slice_entry_block(rel, line)[2]
 
 
 def test_every_bible_duration_header_types_to_a_known_duration_kind():

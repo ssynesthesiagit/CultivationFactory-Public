@@ -245,7 +245,7 @@ test('the wheel scrolls the long card itself, and never reaches the map undernea
   // The map's wheel handler zooms; if the event escaped the card the map would zoom under the pointer.
   assert.equal(card.node.listeners.filter(r => r.type === 'wheel').length, 1, 'the card owns the wheel while it is open');
 
-  // This is the owner's actual request: hover, wait, move onto the card, and roll the wheel down the text.
+  // The real use: hover, wait, move onto the card, and roll the wheel down the text.
   card.node.fire('wheel', {deltaY: 120});
   assert.equal(card.node.scrollTop, 120, 'the wheel scrolls the card down by its own amount');
   card.node.fire('wheel', {deltaY: -60});
@@ -494,7 +494,7 @@ test('reaching the card does not move it: it is placed once, where it opened', (
     assert.equal(`${card.node.style.left},${card.node.style.top}`, where,
                  `the card must not slide while the pointer travels to ${point.x},${point.y}`);
   }
-  // And the pointer is still on the card it reached, which is the whole point of the owner's request.
+  // And the pointer is still on the card it reached, which is the whole point.
   assert.equal(card.ownsPointer({x: box.left + box.width / 2, y: box.top + 40}), true,
                'the card is still under the pointer that reached it');
 });

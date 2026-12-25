@@ -1,4 +1,4 @@
-// SOL201 (owner 2026-10-08): several objects sharing one 5-foot square, laid out naturally and identically everywhere.
+// Several objects sharing one 5-foot square, laid out naturally and identically everywhere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {arrangeObjects, arrangeSquare, layoutTokenFields, nudgeFor, squareRoom} from './object-arrange.js?v=sol201';

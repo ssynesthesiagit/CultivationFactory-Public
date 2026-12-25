@@ -14,37 +14,7 @@ malformed sheet rather than a silent fallback.
 """
 from __future__ import annotations
 
-from proficiency_bonus import proficiency_bonus
 
-from .ability_scores import ability_modifiers
-import path_keys
-
-PATH = "tianxia.path.qi_cultivation"
-
-
-def numbers_for_compile(info, path_id=PATH):
-    """The owning Path's own numbers, or the compiled numbers when it has no row."""
-    numbers = dict(info["numbers"])
-    sheet = info.get("owner_sheet") or {}
-    rows = (sheet.get("path_and_subpath") or {}).get("paths") or []
-    matches = [row for row in rows if isinstance(row, dict) and row.get("path_id") == path_id]
-    if not matches:
-        return numbers
-    if len(matches) != 1 or type(matches[0].get("effective_cl")) is not int:
-        raise ValueError("An explicit owning Path requires one integer effective CL profile")
-    path = matches[0]
-    cl = path["effective_cl"]
-    if not 0 <= cl <= 20:
-        raise ValueError("The owning Path effective CL must be from 0 through 20")
-    numbers["cl"] = cl
-    numbers["pb"] = proficiency_bonus(cl)
-    key = path_keys.sheet_key(sheet, path_id)
-    mods = ability_modifiers(sheet)
-    if key in mods:
-        numbers["key_mod"] = mods[key]
-        numbers["attack_bonus"] = numbers["pb"] + numbers["key_mod"]
-        numbers["save_dc"] = 8 + numbers["attack_bonus"]
-    return numbers
 
 """Source-bound passive riders for Path, Subpath and Tradition features.
 
@@ -63,7 +33,7 @@ Other defensive benefits remain automated. All resource and limit changes use
 evented methods.
 ``path_results`` rows may carry ``name`` (the feature named in the prompt; the triggering action's name when absent) and
 ``prompt`` (a whole prompt, "{target}" replaced by the creature's name, for results chosen outside a hit).
-``path_next_unarmed_damage`` (rider lane C7) records "your next unarmed strike
+``path_next_unarmed_damage`` records "your next unarmed strike
 before the end of your next turn deals an additional <dice> <type>": the next
 unarmed strike the owner resolves uses it up, and on a hit the target takes the
 extra dice as its own packet right after the strike (the post-hit/pre-damage

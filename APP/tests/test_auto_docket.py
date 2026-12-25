@@ -72,10 +72,10 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
     _do(engine, "Darkness", at=(10, 6))
     assert zones.hidden_from(engine, foe, me) is False  # it sees out
     assert zones.hidden_from(engine, me, foe) is False  # Darkvision sees in: "A creature with Darkvision can see through this Darkness"
-    assert zones.attack_mode(engine, me, foe) is None
+    assert not zones.attack_modes(engine, me, foe)
     _move(engine, me, (9, 6))  # both inside: it still sees the foe, the foe can't see it
-    assert zones.attack_mode(engine, me, foe) == "ADVANTAGE"
-    assert zones.attack_mode(engine, foe, me) == "DISADVANTAGE"
+    assert zones.attack_modes(engine, me, foe) == ("ADVANTAGE",)
+    assert zones.attack_modes(engine, foe, me) == ("DISADVANTAGE",)
     # The same Darkness made Pure: Darkvision reaches 5 feet inside it.
     engine2 = _fight(_sheet([*DARK, "TAL_DARK_DARKVISION", "tianxia.talent.dark.pure_darkness_pitch_black", "tianxia.talent.dark.pure_darkness_pitch_black"]))
     me2, foe2 = engine2.state.actors[ME], engine2.state.actors[FOE]
@@ -84,7 +84,7 @@ def test_darkvision_sees_through_plain_darkness_but_only_five_feet_into_pure_dar
     _do(engine2, "Shape Darkness: Pure Darkness")
     _do(engine2, "Darkness", at=(10, 6))
     assert zones.hidden_from(engine2, me2, foe2) is True
-    assert zones.attack_mode(engine2, me2, foe2) == "DISADVANTAGE"
+    assert zones.attack_modes(engine2, me2, foe2) == ("DISADVANTAGE",)
     _move(engine2, me2, (9, 6))  # 5 feet away, both inside
     assert zones.hidden_from(engine2, me2, foe2) is False and zones.hidden_from(engine2, foe2, me2) is True
 
@@ -94,7 +94,7 @@ def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.of(engine, me) == {}
     _do(engine, "Darkness", at=(10, 6))
-    assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE"
+    assert zones.attack_modes(engine, me, foe) == ("DISADVANTAGE",)
 
 
 def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness_and_ends_next_turn():

@@ -1,7 +1,7 @@
 """A damage row whose printed text names a damage type commits that type (hunt 84 finding 1, MMX70).
 
 A row whose print names a type was committed as UNTYPED:
-``typed_executor._damage_roll`` reads an empty ``damage_types`` as "no type", so the committed packet had no type
+``typed_executor.damage_roll`` reads an empty ``damage_types`` as "no type", so the committed packet had no type
 for resistances, immunities or type-triggered riders to see. The same rows in "Ruin Wave" and "Severing Wave" left
 *target* damage UNTYPED even though the Unmaking aspect's own rule is that Ruin damage lands as Force.
 

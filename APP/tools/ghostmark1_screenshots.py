@@ -1,4 +1,4 @@
-"""Lead-only GHOSTMARK1 desktop viewport screenshots. Not a test: it launches Chromium, so run it outside the sandbox.
+"""Desktop viewport screenshots. Not a test: it launches Chromium, so run it outside the sandbox.
 
 Usage (lead):
     GHOSTMARK1_BASELINE_BOARD=/path/to/board_before.js python APP/tools/ghostmark1_screenshots.py

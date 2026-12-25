@@ -104,15 +104,6 @@ def operation(data, mid, name, *, table=None):
     if table is None:
         table = TabletopService(CombatService(ROOT, data), data)
     combat = table.combat
-    if name == 'mantis_native':
-        from tests.mantis_native_support import candidate, FOE
-        from tests.table_act_support import act
-        selected = candidate(combat, mid, 'Eye of the Mantis', target=FOE)
-        def mantis_action():
-            result = act(table, mid, selected.candidate_id)
-            assert result['status'] == 'COMMITTED', result
-            return result
-        return mantis_action
     if name.startswith('cold_'):
         return lambda: combat.get_match(mid)
     if name == 'events':
@@ -128,7 +119,7 @@ def operation(data, mid, name, *, table=None):
         if action is None:
             return False
         if name == 'toggle':
-            # 'Adrenaline: Berserk' was a stripped add-on toggle (STRIPALL);
+            # 'Adrenaline: Berserk' was a stripped add-on toggle;
             # the live free toggle these fighters always offer is weapon
             # grip (draw/stow), marked by the equipment_grip parameter.
             return action.economy == 'NONE' and bool((action.parameters or {}).get('equipment_grip'))
@@ -193,36 +184,7 @@ def sample(source, scratch, mid, name, *, counted):
         shutil.rmtree(scratch)
 
 
-def mantis_fixture(data):
-    from tests.mantis_native_support import native
-    # Journey ids seed the native fixture's dice. Bind that public random seam
-    # during fixture creation only; do not replace dice or action outcomes.
-    with patch('combat.journey.secrets.token_hex', return_value='170160'*4):
-        _, _, mid = native(data)
-    return mid
-
-
-class MantisCounts:
-    """Pytest call-phase counters for the existing whole native file."""
-    def __init__(self):
-        self.rows = []
-
-    @staticmethod
-    def plugin():
-        import pytest
-        owner = MantisCounts()
-        class Plugin:
-            @pytest.hookimpl(hookwrapper=True)
-            def pytest_runtest_call(self, item):
-                with counters() as (counts, hooks):
-                    outcome = yield
-                owner.rows.append({'test': item.nodeid, **dict(counts),
-                    'dispatches': counts['dispatches'], 'subscriber_calls': counts['subscriber_calls'], 'hooks': hooks,
-                    'passed': outcome.excinfo is None})
-        return owner, Plugin()
-
-
-def measure(root, *, mantis_tests=True):
+def measure(root):
     import os
     os.environ['CF_EMBED_MENU'] = '0'
     root = Path(root)
@@ -239,10 +201,6 @@ def measure(root, *, mantis_tests=True):
             counts = sample(source, tmp/'sample', mid, name, counted=True)
             rows.append({'scenario': name, 'records': records, 'median_ms': statistics.median(values),
                          'p90_ms': sorted(values)[-1], **counts})
-        mantis = tmp/'mantis'
-        mantis_mid = mantis_fixture(mantis)
-        counts = sample(mantis, tmp/'sample', mantis_mid, 'mantis_native', counted=True)
-        rows.append({'scenario': 'mantis_native', 'records': 0, 'median_ms': None, 'p90_ms': None, **counts})
         report = {'label': 'base', 'seed': 'SPEEDBENCH1', 'actors': 7, 'benchmark_records': 300,
                   'p90_method': 'nearest rank, n=5', 'response': 'compact JSON service body, not HTTP framing',
                   'subscriber_calls': 'actual invoke calls plus run_strict registered-subscriber estimate (A1 convention)',
@@ -265,13 +223,6 @@ def measure(root, *, mantis_tests=True):
     for row in rows:
         table += '| '+' | '.join(f'{row[k]:.3f}' if isinstance(row[k],float) else str(row[k]) for k in columns)+' |\n'
     (root/'base.md').write_text(table)
-    if mantis_tests:
-        import pytest
-        owner, plugin = MantisCounts.plugin()
-        rc = pytest.main(['-vv', '--basetemp', str(root/'mantis-test-scratch'),
-                         str(ROOT/'tests/test_mgr_mantis_native.py')], plugins=[plugin])
-        (root/'mantis-tests.json').write_text(json.dumps(owner.rows, indent=2)+'\n')
-        assert rc == 0, f'Mantis per-test count run failed: {rc}'
     return report
 
 

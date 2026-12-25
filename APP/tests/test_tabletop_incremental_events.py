@@ -89,7 +89,7 @@ def played(tmp_path: Path, steps: int):
 
 def cold(cursor, call):
     """The same request answered with nothing remembered from earlier reads."""
-    journal_feed.clear_caches()
+    journal_feed._JOURNALS.clear()
     return call(cursor)
 
 
@@ -101,7 +101,7 @@ def test_a_poll_returns_only_the_events_committed_since_the_cursor(tmp_path):
 
     whole = cold(0, lambda after: table.events(mid, after))
     assert whole["events"], "a played fight has a history"
-    assert journal_feed.read_stats(match_dir)["records_parsed"] == records(match_dir)
+    assert journal_feed._JOURNALS[str(match_dir)].records_parsed == records(match_dir)
 
     before = records(match_dir)
     for _ in range(3):
@@ -110,7 +110,7 @@ def test_a_poll_returns_only_the_events_committed_since_the_cursor(tmp_path):
     assert grew > 0
 
     poll = table.events(mid, whole["last_sequence"])
-    stats = journal_feed.read_stats(match_dir)  # what the poll itself had to read
+    stats = journal_feed._JOURNALS[str(match_dir)]  # what the poll itself had to read
     # The answer must be the one a full read of the same request gives, and the feed prints
     # only some of the journal's events (decision plumbing and repeated records are dropped),
     # so the feed is compared against a full read at the same cursor, not against the journal.
@@ -120,11 +120,11 @@ def test_a_poll_returns_only_the_events_committed_since_the_cursor(tmp_path):
     assert poll["last_sequence"] == table.events(mid, 0)["last_sequence"]
     assert {row["roll_id"] for row in poll["dice"]} <= {row["roll_id"] for row in whole["dice"]}
     # The whole point: the poll decoded the records committed since the cursor, not the fight.
-    assert stats["records_parsed"] <= grew, stats
-    assert stats["restarted"] is True
+    assert stats.records_parsed <= grew
+    assert stats.restarted is True
     # Fewer bytes than the whole journal. (On a fight this short the fraction is coarse;
     # test_poll_cost_does_not_grow_with_the_fight pins the strong version on a long one.)
-    assert stats["record_bytes"] < (match_dir / "Journal.ndjson").stat().st_size
+    assert stats.record_bytes < (match_dir / "Journal.ndjson").stat().st_size
 
 
 def test_the_feed_is_identical_whether_it_read_the_fight_or_only_what_is_new(tmp_path):
@@ -157,13 +157,13 @@ def test_the_feed_survives_reloading_the_table_from_disk(tmp_path):
     assert reloaded.state(mid)["last_sequence"] == poll["last_sequence"]
     # What is remembered lives in the module, so a rebuilt service over the same journal
     # keeps reading incrementally: it is still the same file on the same disk. Only a
-    # restart, clear_caches() or dropping the match forgets it.
+    # restart, clearing it or dropping the match forgets it.
     match_dir = Path(table._match_dir(mid))
-    journal_feed.clear_caches()
+    journal_feed._JOURNALS.clear()
     cleared = reloaded.events(mid, poll["last_sequence"])
-    assert journal_feed.read_stats(match_dir)["records_parsed"] == records(match_dir), "nothing remembered"
+    assert journal_feed._JOURNALS[str(match_dir)].records_parsed == records(match_dir), "nothing remembered"
     warm = reloaded.events(mid, poll["last_sequence"])
-    assert journal_feed.read_stats(match_dir)["records_parsed"] == 0, "the poll read nothing new"
+    assert journal_feed._JOURNALS[str(match_dir)].records_parsed == 0, "the poll read nothing new"
     assert warm == cleared
 
 
@@ -201,7 +201,7 @@ def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):
     """A reopened long fight must bound idle work as well as decoded records."""
     written = 20_000
     _synthetic(tmp_path, written)
-    journal_feed.clear_caches()
+    journal_feed._JOURNALS.clear()
     assert journal_feed.journal_since(tmp_path, 0) == full_parse(tmp_path, 0)
     cursor = 2 * written
     for appended in (0, 1, 700):
@@ -209,7 +209,7 @@ def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):
             _append(tmp_path, written, appended)
             written += appended
         assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor)
-        assert journal_feed.read_stats(tmp_path)["records_parsed"] == appended
+        assert journal_feed._JOURNALS[str(tmp_path)].records_parsed == appended
         marks = _marks(tmp_path)
         assert len(marks) <= journal_feed._MAX_MARKS
         assert marks[0] == journal_feed.ORIGIN
@@ -217,7 +217,7 @@ def test_large_cold_read_idle_and_append_keep_bounded_checkpoints(tmp_path):
         assert marks[-1].tail == (tmp_path / "Journal.ndjson").read_bytes()[-journal_feed._TAIL_BYTES:]
         cursor = 2 * written
         assert journal_feed.journal_since(tmp_path, cursor) == full_parse(tmp_path, cursor)
-        assert journal_feed.read_stats(tmp_path)["records_parsed"] == 0
+        assert journal_feed._JOURNALS[str(tmp_path)].records_parsed == 0
         assert _marks(tmp_path) == marks
     # Sparse checkpoints still return every unseen event for a reopened/lagging page.
     for cursor in (0, 2001, 39_999):

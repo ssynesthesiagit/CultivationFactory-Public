@@ -44,7 +44,7 @@ def test_hidden_condition_removal_is_omitted_with_and_without_snapshot_metadata(
         rows = format_history_feed([{
             "event_type": "CONDITION_REMOVED", "actor_id": "a", "target_ids": ["a"],
             "source_definition_id": "action:typed.smoke.court", "sequence": 2, "payload": payload,
-        }], [], pre_state=None, post_state={}, actor_names={"a": "Lingfeng Ironclad"},
+        }], [], post_state={}, actor_names={"a": "Lingfeng Ironclad"},
             definition_names={"action:typed.smoke.court": "Court of Hidden Witnesses"})
         assert rows == []
 
@@ -62,4 +62,4 @@ def test_transient_deadline_history_is_hidden_without_changing_replay_enrichment
     # The saved-fight reducer is restored: transient data stays empty. The
     # plug-in's history adapter hides the timer without changing replay bytes.
     assert events[0]["payload"]["gate3_condition_after"]["data"] == {}
-    assert format_history_feed(events, [], pre_state=None, post_state={}, actor_names={}, definition_names={}) == []
+    assert format_history_feed(events, [], post_state={}, actor_names={}, definition_names={}) == []

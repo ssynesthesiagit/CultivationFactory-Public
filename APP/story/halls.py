@@ -50,7 +50,7 @@ def _shut(scene, hall: dict) -> str:
         return "You lost there. You may ask again once you have come a level further."
     if hall["level"] // 5 > level // 5:
         return "It is a whole realm above you. They would give you tea and send you home."
-    return great.FIRST if great.waits(scene) else ""
+    return scene.stays or (great.FIRST if great.waits(scene) else "")
 
 
 def _there(scene, hall: dict) -> dict:

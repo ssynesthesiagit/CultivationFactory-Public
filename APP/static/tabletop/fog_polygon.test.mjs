@@ -88,7 +88,7 @@ test('only service-perceived token squares override a polygon edge', () => {
   assert.equal(fogPointVisible(5.05, 5.05, 10, 10, seen, [], [], true), true, 'old square debug view');
 });
 
-// Darkness regression: the owner screenshot's dark cells and viewer (6.5,5.5).
+// Darkness regression: a screenshot's dark cells and viewer (6.5,5.5).
 // Main's presentation lit (3.03,6.03) inside dark cell (3,6); the shadow pass
 // simplified the ray hits along the darkness face away.
 function litInPresentation(pres, x, y) {

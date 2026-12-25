@@ -18,7 +18,7 @@ import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
-from factory_authoring.typed_structure import modifier_cost_alternatives, modifier_from_text
+from factory_authoring.typed_structure import modifier_cost_alternatives
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,16 +189,6 @@ def test_a_martial_focus_only_or_and_an_extra_cp_only_or_are_read():
     assert modifier_cost_alternatives("Cost: 2 CP or 2 Stamina", {"extra_cp": 1}) is None
     assert modifier_cost_alternatives("Cost: 1 CP, 1 Stamina, or 1 Mystery Pool", {"extra_cp": 1}) is None
     assert modifier_cost_alternatives("you may spend 2 CP or 2 Stamina", {}) is None
-
-
-def test_the_parser_attaches_the_alternatives_only_when_the_text_prints_an_or():
-    hook = modifier_from_text("Synthetic Hook", "Practice Strike hit: pay 2 CP, 2 Stamina or expend Martial Focus "
-                              "and 1 CP/Stamina.\nThe target makes a Strength saving throw.",
-                              "Practice Strike", "On a hit", [])
-    assert (hook["extra_cp"], hook["martial_focus"], hook["cost"]) == (2, True, HOOK_WAYS)
-    phasic = modifier_from_text("Phasic Shot", "Snipe Shot: expend Martial Focus and spend 2 CP.",
-                                "Snipe Shot", "Expend Martial Focus", [])
-    assert (phasic["extra_cp"], phasic["martial_focus"]) == (2, True) and "cost" not in phasic
 
 
 # ------------------------------------------------------------------------------------------- what the compiler builds

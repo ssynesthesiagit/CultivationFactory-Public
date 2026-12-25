@@ -298,7 +298,6 @@ def _distance(a, b):
     return SquareGrid.distance_cells(a, b) * 5
 
 
-# ---- folded from combat/ext/ai_restraint.py (ENGINEIN3B) ----
 _MEMO = "_ai_close_in_memo"  # on the engine, not in the game: what the last decision worked out (see _close_in)
 _STRIKE_MEMO = "_ai_strike_memo"  # likewise, for whether the summon has an attack to make (see _can_strike)
 _FREE_SETTING = "ai_restraint_setting:"  # turn-scoped declaration history; values are persisted integers
@@ -346,7 +345,7 @@ def _self_only(action: Any) -> bool:
     """Cast on itself, touching no enemy now: a retaliation it carries (Sand Shell hurts an attacker) or a bonus to its own
     damage (Battle Cadence) is part of the buff, not an attack. An action that targets SELF has no other target, so an effect
     aimed at "the target" is aimed at the actor: a damage rider that fires on a later hit (Lightning-God Body's
-    extra_damage) is part of the buff too, and re-casting it while it lasts only spent the pool (hunt 74)."""
+    extra_damage) is part of the buff too, and re-casting it while it lasts only spent the pool."""
     if getattr(action, "target_kind", "") != "SELF":
         return False
     return not any(e.get("type") in ("attack", "save") or

@@ -25,7 +25,7 @@ def _vocabulary() -> dict[str, str]:
 
 
 #: Engine-owned sources whose own id reads as a code name, and the plain words a player reads
-#: instead (owner 2026-09-30: no internal ids or unexplained jargon in a player-facing line).  The
+#: instead (no internal ids or unexplained jargon in a player-facing line).  The
 #: values are the reason the effect happened, not a label for it, because they are read inside
 #: "X applied Dodge to X (<here>)".  Add an entry here rather than special-casing a caller.
 SYSTEM_SOURCE_NAMES = {
@@ -186,18 +186,13 @@ def rider_text(payload: dict[str, Any], actor: str, source: str, targets: str) -
     """
     from .display_text import display_text, log_plain
 
-    text = str(payload.get("rider_display_text", payload.get("rider")) or "")
+    text = str(payload.get("rider") or "")
     # Preserve the legacy "reminder / copied card" boundary before resolving a
     # complete authoring block. Raw journal payloads remain untouched.
-    if not (payload.get("automated") is True or payload.get("adjudication_text") is True) and re.search(r"\s+/\s+#{2,}", text):
+    if not payload.get("automated") is True and re.search(r"\s+/\s+#{2,}", text):
         text = re.split(r"\s+/\s+#{2,}", text, maxsplit=1)[0]
     text = display_text(text)
     if payload.get("automated") is True:
-        return log_plain(text)
-    # Some plug-ins record completed outcomes and explicit adjudication rules,
-    # not an unapplied reminder. Keep that distinction in event structure so
-    # ordinary words such as "GM" never decide whether a clause is discarded.
-    if payload.get("adjudication_text") is True:
         return log_plain(text)
     # A compiled base action with no chosen augments cannot ask the GM to apply
     # the optional augment copied from its source card. Unknown legacy profiles
@@ -401,8 +396,6 @@ effect on the character; those rows stay in raw events, outside the visible log.
         effect = f"{str(value).lower()} on {label}"
     elif field.startswith("damage_") or field in ("condition_immunity", "resistance_suppressed"):
         effect = f"{label} {history_name(str(value), {})}"
-    elif operation == "SUBTRACT_DIE" and re.fullmatch(r"\d+d\d+", str(value)):
-        effect = f"subtract {value} from {label}"
     else:
         return f"{source} affects {who}'s {label}{duration_clause(duration)}."
     return f"{who}: {effect} from {source}{duration_clause(duration)}."

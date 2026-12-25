@@ -3,7 +3,6 @@ from __future__ import annotations
 from .relations import relation, ALLY, ENEMY
 
 from math import ceil
-from typing import Iterable
 
 from .canonical import canonical_sha256
 from .choice_authority import expand_option_selections
@@ -635,7 +634,6 @@ class LocalDeterministicController:
             policy_id=decision_context.policy.policy_id, policy_version=decision_context.policy.policy_version,
             decision_id=decision_context.decision_id, actor_id=candidate.actor_id,
             state_version=decision_context.state_version, decision_kind="PRIMARY",
-            legal_alternatives=tuple(sorted(c.candidate_id for c in candidates)),
             scored_alternatives=tuple(scored), selected_candidate_id=candidate.candidate_id,
             selected_option_ids=selected.option_ids, selected_reaction=None,
             deterministic_tie_break="highest integer total, then non-movement choices, then candidate_id, then option_ids",
@@ -651,22 +649,13 @@ class LocalDeterministicController:
     def choose_reaction(self, reaction_context: ReactionContext) -> ReactionChoice:
         from .ai_tactics import dao_note
         rid = reaction_context.reaction_source_id
-        rule = reaction_context.policy.reaction_rules.get(rid, {})
         pending = int(reaction_context.pending_damage or 0)
-        # No printed generic reaction has an eight-damage minimum. An explicit
-        # character policy may reserve a reaction; otherwise score every legal
-        # trigger, including non-damage reactions such as opportunity attacks.
-        minimum = int(rule.get("minimum_packet", 0))
-        use = pending >= minimum
+        use = True
         spend = 0
-        if reaction_context.spend_options and use:
+        if reaction_context.spend_options:
             spend = min(max(1, ceil(pending / 6)), max(reaction_context.spend_options))
             spend = min(reaction_context.spend_options, key=lambda x: (abs(x-spend), x))
-        selected_reaction_options: tuple[str, ...] = ()
-        if use and reaction_context.legal_option_ids:
-            # Current reactions expose bounded exact option IDs. The policy uses
-            # every offered exact modifier; the validator remains authoritative.
-            selected_reaction_options = tuple(reaction_context.legal_option_ids)
+        selected_reaction_options: tuple[str, ...] = tuple(reaction_context.legal_option_ids)
         if reaction_context.extension_choice is not None:
             spec = reaction_context.extension_choice
             use = spec.automatic_use or not spec.allow_decline
@@ -674,16 +663,9 @@ class LocalDeterministicController:
             selected_reaction_options = tuple(ordered[:spec.maximum_selections]) if use else ()
             spend = 0
         use_score = pending * 10 + (1000 if use and pending else 0)
-        decline_score = 0 if pending < minimum else -pending * 3
+        decline_score = -pending * 3
         if not use:
-            # Explicit reservations, resource requirements and extension vetoes
-            # belong in the recorded score too, never a hidden final override.
             use_score = min(use_score, decline_score - 1)
-        if reaction_context.extension_choice is None:
-            use = use_score >= decline_score
-        if not use:
-            spend = 0
-            selected_reaction_options = ()
         decision = ReactionDecision(
             checkpoint=reaction_context.checkpoint,
             reactor_id=reaction_context.reactor_id,
@@ -702,7 +684,6 @@ class LocalDeterministicController:
             policy_id=reaction_context.policy.policy_id, policy_version=reaction_context.policy.policy_version,
             decision_id=reaction_context.decision_id, actor_id=reaction_context.reactor_id,
             state_version=reaction_context.state_version, decision_kind="REACTION",
-            legal_alternatives=(f"reaction:{rid}:DECLINE", f"reaction:{rid}:USE"),
             scored_alternatives=scored, selected_candidate_id=selected_id,
             selected_option_ids=selected_reaction_options or ((str(spend),) if spend else ()), selected_reaction=decision,
             deterministic_tie_break="highest integer score with typed policy constraints, USE on ties, then minimum sufficient legal spend",

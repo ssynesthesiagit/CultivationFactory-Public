@@ -1,5 +1,5 @@
 // node --test APP/static/tabletop/tabletop_map_pick.test.mjs
-// MMX108: a teleport's destination is clicked on the main map. This drives the real tabletop.js code out of
+// A teleport's destination is clicked on the main map. This drives the real tabletop.js code out of
 // tabletop.test.mjs's own harness: the highlighted squares, the click that answers, Esc that cancels, and the
 // fall back to the old dialog for a choice the engine did not mark.
 import test from 'node:test';
@@ -197,7 +197,7 @@ test('an unmarked spatial pending choice uses the map instead of a coordinate li
   assert.deepEqual(await pending, {selection: 'USE', option_ids: ['cell:4,8']});
 });
 
-// A real lazy placement pause (combat/ext/placement_picker.py) carries the ability's own concise
+// A real lazy placement pause carries the ability's own concise
 // square line AND the shared context fields; the picker must show them beside it, not instead of
 // it: the player still needs to know whose square this is, what the choice does and what it spends.
 const bloomPrompt = () => {

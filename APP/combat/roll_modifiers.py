@@ -177,8 +177,7 @@ def _fold_armed(ctx: Any, target: Any, *, commit: bool) -> int:
 def _shared_roll(ctx: Any) -> list[str]:
     """The creature ids sharing one roll, or ``[]`` when this roll reaches one creature alone.
 
-    The shared query lives below in this module (area_recipients, folded from
-    combat/ext/rider_support.py), for the same "one roll, several creatures" case.
+    The shared query lives below in this module (area_recipients), for the same "one roll, several creatures" case.
     """
     return area_recipients(ctx)
 
@@ -515,7 +514,7 @@ def _harmful(row: dict[str, Any]) -> bool:
 def apply(ctx: Any, row: dict[str, Any]) -> None:
     """Hold one roll-modifier record on its subject for its printed deadline."""
     from .typed_amounts import effect_flat
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
     if row.get("formula"):
         row = {**row, "amount": ctx.formula(row["formula"])}
@@ -526,7 +525,7 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
         record["scope"]["target"] = ctx.damage_cache["_first_target"] if row["vs"] == "first" else ctx.actor.entity_id
     if row.get("vs") == "others":  # "attacking creatures other than you"
         record["scope"] = {**record["scope"], "not_target": ctx.actor.entity_id, "target": None}
-    for subject in _default_subject(ctx, row, harmful=_harmful(row)):
+    for subject in effect_subjects(ctx, row, harmful=_harmful(row)):
         if row.get("vs") and row["vs"] != "others":  # only between these two: "the next attack roll it makes against you", "one save you make against it"
             record["scope"]["target"] = (ctx.target if subject is ctx.actor or row["vs"] == "target" else ctx.actor).entity_id
         expires = effect_expiry(ctx, row, subject, condition=True)
@@ -623,7 +622,7 @@ DEFENSE_RECORD = "condition:typed.held_defense"
 
 
 def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
-    """Hold one flat damage reduction on its subject for its printed deadline (Karpal 2026-12-11).
+    """Hold one flat damage reduction on its subject for its printed deadline.
 
     Serves both effect types: ``held_defense`` (``amount`` in roll_modifiers'
     vocabulary) and ``damage_reduction`` (``flat`` plus ``formula`` in
@@ -633,7 +632,7 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     lands the reduction in typed_reactions' pre-Resistance bucket. ``duration: "triggering_attack"`` protects against the
     attack being answered only.
     """
-    from .typed_executor import _default_subject, _effect_dice, _roll, effect_expiry
+    from .typed_executor import effect_subjects, _effect_dice, _roll, effect_expiry
 
     amount = (_amount(ctx.engine, ctx.actor, None, row.get("amount"))
               + int(row.get("flat") or 0) + int(ctx.formula(row.get("formula"))))
@@ -645,7 +644,7 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     data = {"amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
-    for subject in _default_subject(ctx, row, harmful=False):
+    for subject in effect_subjects(ctx, row, harmful=False):
         before = set(subject.conditions)
         ctx.engine._apply_condition(subject, DEFENSE_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data=data)
@@ -664,8 +663,6 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
             for data in [held.data or {}] if not data.get("damage_types") or kind in data["damage_types"]]
 
 
-# ---- folded from combat/ext/rider_support.py ----
-from .history_feed import note
 
 
 def cp_pool(actor: Any) -> str | None:
@@ -690,21 +687,6 @@ def pour_cp(ctx: Any, eff: dict[str, Any]) -> None:
                           {"type": "gain_resource", "applies_to": "target", "resource_id": theirs, "flat": amount}])
 
 
-def refund(engine: Any, actor: Any, why: str, source: str) -> None:
-    pool = cp_pool(actor)
-    if pool is not None and actor.resources.get(pool, 0) < actor.resource_maximums.get(pool, 0):
-        engine._gain_resource(actor, pool, 1, source)
-        note(engine, source, actor, f"{why} (1 CP back).")
-
-
-def occupant(engine: Any, cell: Any) -> Any | None:
-    def squares(actor: Any) -> set[tuple[int, int]]:
-        return {(c.x, c.y) if hasattr(c, "x") else (int(c[0]), int(c[1]))
-                for c in engine.grid.footprint_cells(actor.position, engine._footprint(actor.entity_id))}
-    return next((actor for actor in engine.state.actors.values()
-                 if actor.active and (cell.x, cell.y) in squares(actor)), None)
-
-
 def remove_instance(engine: Any, holder: Any, iid: str, source: str) -> None:
     """Remove exactly the selected condition; preserve other casters/copies."""
     condition = holder.conditions.pop(iid, None)
@@ -719,9 +701,8 @@ def area_recipients(ctx: Any) -> list[str]:
 
     Shared by the riders that fold a printed bonus into one named creature's damage: an area rolls once
     for every creature in it, so a bonus that names one of them is not part of the shared roll and is
-    added at delivery instead (``deal_bonus``). Users: combat/roll_modifiers.py and
-    combat/ext/death_riders.py. The executor records the subjects under ``_area_targets`` (see
-    ``typed_executor._save_each`` and ``_damage_roll``), the same signal the damage-type choice uses to
+    added at delivery instead (``deal_bonus``). The executor records the subjects under ``_area_targets`` (see
+    ``typed_executor._save_each`` and ``damage_roll``), the same signal the damage-type choice uses to
     keep an area's roll shared.
     """
     subjects = [subject for subject in (ctx.damage_cache.get("_area_targets") or []) if subject is not None]

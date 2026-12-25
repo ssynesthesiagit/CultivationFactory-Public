@@ -25,16 +25,11 @@ def as_dict(cost: Any) -> dict[str, Any]:
     resource, amount = parts(cost)
     return {"resource_id": resource, "amount": amount}
 
-# --- Folded from combat.ext.cp_pools (ENGINEIN2D).
 # Shared helpers for the pool a printed "CP" belongs to, at build time and in a
 # live fight. "CP" is the game's Path pool, and it is not always Qi: a Body
 # Refining fighter's is Stamina, a Spirit Awakening fighter's is Resonance.
 # In a fight ask the fighter (of/restore_pool); while compiling there is no
 # fighter yet, so build_pool returns None rather than guessing.
-
-QI = "resource:core.qi"
-STAMINA = "resource:core.stamina"
-RESONANCE = "resource:core.resonance"
 
 
 def path_pool_ids() -> tuple[str, ...]:
@@ -59,27 +54,6 @@ def of(actor: Any, *, at_least: int = 0) -> str | None:
     return all_of(actor)[0] if all_of(actor) else None
 
 
-def restore_pool(actor: Any, recorded: Any) -> str | None:
-    """Where a "regain CP" gain belongs: a saved catalog's recorded pool when the fighter has it,
-    else the fighter's own Path pool, else None (the caller declines; it must not invent a pool)."""
-    pool = str(recorded or "")
-    if pool and (pool in (getattr(actor, "resources", None) or {}) or pool in (getattr(actor, "resource_maximums", None) or {})):
-        return pool
-    return of(actor)
-
-
-def build_pool(info: dict[str, Any] | None) -> str | None:
-    """A Path pool the character sheet declares, or None (never a guess)."""
-    from .factory_compiler import RESOURCE_IDS
-
-    pools = (info or {}).get("pools") or {}
-    for name, resource_id in RESOURCE_IDS.items():
-        if name in pools and resource_id in path_pool_ids():
-            return resource_id
-    return None
-
-
-# --- Folded from combat.ext.pool_spend (ENGINEIN2D).
 # Spend from a named pool and scale an ability's dice by everything spent:
 # {"type": "spend_pool_scaled", "resource_id": ..., "counted_cost": 3,
 # "per_unit": {"count": 1, "sides": 10}, "effects": [...]}. Inert for any other action.
@@ -148,7 +122,6 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spent}}), rows)
 
 
-# --- Folded from combat.ext.resource_capacity (ENGINEIN2D).
 # Temporary represented-pool capacity, bound to an explicit condition anchor.
 
 STATE = 'condition:typed.resource_capacity'

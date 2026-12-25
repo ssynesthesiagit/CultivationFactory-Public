@@ -108,8 +108,7 @@ def test_bone_guard_one_minute_expires_through_table_commit_reload_and_replay(tm
     boundary = next(event for event in loaded.engine.events[dismissal.sequence:] if event.event_type == "TURN_STARTED")
     assert (boundary.payload["round"], boundary.payload["slot"]) == deadline
     from combat.history_feed import format_history_feed
-    feed = format_history_feed([dismissal.model_dump(mode="json")], [], pre_state=None,
-        post_state=loaded.engine.state.model_dump(mode="json"), actor_names={guard.entity_id: "Bone Guard"}, definition_names={})
+    feed = format_history_feed([dismissal.model_dump(mode="json")], [], post_state=loaded.engine.state.model_dump(mode="json"), actor_names={guard.entity_id: "Bone Guard"}, definition_names={})
     assert feed[0]["summary"] == "Bone Guard's 1 minute is up; it disappears."
     assert replays(loaded)
 

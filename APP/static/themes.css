@@ -1,4 +1,4 @@
-/* Tianxia app styles (owner 2026-10-04, OPUSUI1).
+/* Tianxia app styles.
  *
  * The ONE place colours and font roles are defined. Every page (Factory, Table, pop-out sheet,
  * map editor) loads this file and reads these --cf-* custom properties; no other stylesheet

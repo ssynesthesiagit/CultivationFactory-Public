@@ -178,10 +178,6 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
                 own["attacks"]["made"] += 1
                 own["attacks"]["misses"] += 1
                 own["attacks"]["concealment_misses"] += 1
-            if "hit_after_correction" in p:
-                attack = attacks.get(str(p.get("roll_id")))
-                if attack is not None:
-                    attack["hit"] = p["hit_after_correction"] is True
             if "hit_after_recheck" in p:
                 # Typed self-defense targets the attacker; native self-defense
                 # targets the defender. Ally defense explicitly records protects.
