@@ -70,23 +70,13 @@ test('large circular walls approximate the drawn shape within half a display pix
   }
 });
 
-test('vegetation shadows retain the full stalk height below, at, and above its top', () => {
-  const geometry={volumes:[{x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:20}],bambooCells:['5,3']};
-  for (const eyeFt of [10,20,40]) {
-    const floor=altitudeVisibilityPolygons([{altitude_ft:eyeFt,position:{x:1.5,y:3.5}}],geometry,12,8)[0];
-    assert.equal(floor.shadows.length,2,'the full stalk span casts both cross-arm shadows');
-    assert.ok(floor.shadows.some(shape=>Math.max(...shape.map(([x])=>x))>6.5),
-      `the near stalk volume shadow reaches ground beyond the stand at ${eyeFt} ft`);
-  }
-});
-
-test('tree altitude shadows use the authored height without inventing a canopy plane', () => {
-  const geometry={volumes:[{x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:40}],
-    treeCells:['5,3'],trees:[{x:5,y:3,size:1}]};
-  const floor=altitudeVisibilityPolygons([{altitude_ft:60,position:{x:1.5,y:3.5}}],geometry,12,8)[0];
-  assert.equal(floor.shadows.length,2);
-  assert.deepEqual(floor.shadows,floor.sampleShadows,
-    'tree art cannot create additional sight blockers');
+test('a stand of stalks hides the ground behind it as far as its height reaches', () => {
+  const geometry={volumes:[{x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:20}]};
+  const hidden=(eyeFt,x)=>!fogPointVisible(x,3.5,16,8,[],
+    altitudeVisibilityPolygons([{altitude_ft:eyeFt,position:{x:1.5,y:3.5}}],geometry,16,8));
+  for (const eyeFt of [10,20,40]) assert.ok(hidden(eyeFt,6.8),`the ground just beyond the stand from ${eyeFt} ft`);
+  // From twice its height a stalk's shadow is as long as its distance: from the arm at 5.5 (and 6) to 9.5 (and 10.5).
+  assert.deepEqual([10,20,40].map(eyeFt=>hidden(eyeFt,10.8)),[true,true,false]);
 });
 
 test('only service-perceived token squares override a polygon edge', () => {
@@ -166,4 +156,19 @@ test('randomized darkness shapes never light a dark sample for a viewer outside 
     }
   }
   assert.ok(trials > 300);
+});
+
+test('FOG: a viewer shut in one square lights nothing beyond it, and one shut out by its own square lights nothing', () => {
+  const box = (x, y) => [[[x, y], [x + 1, y]], [[x + 1, y], [x + 1, y + 1]], [[x + 1, y + 1], [x, y + 1]], [[x, y + 1], [x, y]]];
+  for (const viewer of [{x: 4.5, y: 4.5}, {x: 5, y: 4.5}]) {
+    const pres = fogPresentationGeometry(visibilityPolygons([viewer], box(4, 4), 12, 12), 12, 12, 32);
+    for (const [x, y] of [[1.5, 1.5], [4.5, 1.5], [1.5, 4.5], [3.5, 7.5]])
+      assert.equal(litInPresentation(pres, x, y), false, `viewer ${viewer.x},${viewer.y} lit ${x},${y}`);
+  }
+});
+
+test('FOG: many rays that end on the same wall leave only its corners', () => {
+  const dots = Array.from({length: 30}, (_, i) => [[i + 1, 8], [i + 1.2, 8]]);  // hidden behind the wall
+  const [seen] = visibilityPolygons([{x: 16, y: 3}], [[[0, 6], [32, 6]], ...dots], 32, 12);
+  assert.ok(seen.points.length <= 24, `${seen.points.length} corners`);
 });

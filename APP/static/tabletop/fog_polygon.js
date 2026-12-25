@@ -36,44 +36,112 @@
 //
 // This module only draws. It re-implements no sense, range, light, or blindness
 // rule, and it is never on the path that decides who can act, target, or be hit.
-import {cellSegments, boundSegments, viewerSegments, rayVisible, surfaceEdges} from './sight-lines.js?v=loslines3f8';
+import {cellSegments, boundSegments, viewerSegments, splitCell, rayVisible, surfaceEdges} from './sight-lines.js?v=loslines3f8';
 const EPSILON = 1e-5;
 
-function intersectRay(origin, angle, a, b) {
-  const dx = Math.cos(angle), dy = Math.sin(angle), sx = b[0] - a[0], sy = b[1] - a[1];
-  const cross = dx * sy - dy * sx;
-  if (Math.abs(cross) < 1e-10) return null;
-  const qx = a[0] - origin[0], qy = a[1] - origin[1];
-  const t = (qx * sy - qy * sx) / cross, u = (qx * dy - qy * dx) / cross;
-  return t >= 0 && u >= -1e-10 && u <= 1+1e-10 ? [origin[0] + t * dx, origin[1] + t * dy, t] : null;
+const around = 2 * Math.PI;
+const upTo = angle => (angle % around + around) % around;
+
+// Calls visit(index, segment) for every ray a segment can meet: those between its two ends as seen from the origin.
+// `angles` ascend within 0..2π.
+function eachMeeting(origin, angles, segments, visit) {
+  const from = angle => {
+    let low = 0, high = angles.length;
+    while (low < high) { const mid = (low + high) >> 1; if (angles[mid] < angle) low = mid + 1; else high = mid; }
+    return low;
+  };
+  const at = ([x, y]) => x === origin.x && y === origin.y;
+  for (const segment of segments) {
+    const [a, b] = segment, start = Math.atan2(a[1] - origin.y, a[0] - origin.x);
+    let span = Math.atan2(b[1] - origin.y, b[0] - origin.x) - start;
+    span -= around * Math.round(span / around);
+    const low = upTo(Math.min(start, start + span) - 1e-6), high = low + Math.abs(span) + 2e-6;
+    // The origin on the segment itself: every ray starts there.
+    const ranges = Math.abs(span) > Math.PI - 1e-3 || at(a) || at(b) ? [[0, angles.length]]
+      : high > around ? [[from(low), angles.length], [0, from(high - around)]] : [[from(low), from(high)]];
+    for (const [first, end] of ranges) for (let i = first; i < end; i++) visit(i, segment);
+  }
 }
 
-// Returns the hit points and, when dynamic (darkness/smoke) segments exist, a
+// How far along the ray (dx, dy) from the origin the segment is met, or -1. One whose top is level with the eye is
+// not met at the eye itself.
+function rayDistance(origin, dx, dy, segment) {
+  const [a, b] = segment, sx = b[0] - a[0], sy = b[1] - a[1];
+  const cross = dx * sy - dy * sx;
+  if (Math.abs(cross) < 1e-10) return -1;
+  const qx = a[0] - origin.x, qy = a[1] - origin.y;
+  const t = (qx * sy - qy * sx) / cross, u = (qx * dy - qy * dx) / cross;
+  return t >= (segment.between?.[0] === 0 ? 1e-10 : 0) && u >= -1e-10 && u <= 1+1e-10 ? t : -1;
+}
+
+// Returns the corners of the visible area and, when dynamic (darkness/smoke) segments exist, a
 // parallel flag per point: true when that hit lies on a dynamic segment. Flags
 // travel to fogPresentationGeometry, which must not simplify such a face away.
 function rayPolygon(viewer, segments, tagDynamic = false) {
-  const angles = [0, Math.PI / 2, Math.PI, Math.PI * 1.5];
-  for (const [a, b] of segments) for (const [x, y] of [a, b]) {
-    const angle = Math.atan2(y - viewer.y, x - viewer.x);
-    angles.push(angle - EPSILON, angle, angle + EPSILON);
-  }
+  const aimed = new Set([0, Math.PI / 2, Math.PI, Math.PI * 1.5]);
   // atan2 returns negative angles; cardinal rays must share the same 0..2π
   // interval or the closing edge crosses the polygon and erases lit wedges.
-  const ordered = angles.map(angle => (angle + 2 * Math.PI) % (2 * Math.PI)).sort((a, b) => a - b);
+  for (const ends of segments) for (const [x, y] of [ends[0], ends[1]]) {
+    const angle = Math.atan2(y - viewer.y, x - viewer.x);
+    for (const near of [angle - EPSILON, angle, angle + EPSILON]) aimed.add(upTo(near));
+  }
+  const angles = Float64Array.from(aimed).sort(), dx = angles.map(Math.cos), dy = angles.map(Math.sin);
+  const nearest = new Float64Array(angles.length).fill(Infinity), dark = nearest.slice(), hit = new Array(angles.length);
+  eachMeeting(viewer, angles, segments, (i, segment) => {
+    const t = rayDistance(viewer, dx[i], dy[i], segment);
+    if (t < 0) return;
+    if (t < nearest[i]) { nearest[i] = t; hit[i] = segment; }
+    if (tagDynamic && segment.dynamic && t < dark[i]) dark[i] = t;
+  });
   const points = [], pinned = [];
-  for (const angle of ordered) {
-    let nearest = null, dynamicT = Infinity;
-    for (const seg of segments) {
-      const hit = intersectRay([viewer.x, viewer.y], angle, seg[0], seg[1]);
-      if (hit && (!nearest || hit[2] < nearest[2])) nearest = hit;
-      if (tagDynamic && hit && seg.dynamic && hit[2] < dynamicT) dynamicT = hit[2];
-    }
-    if (!nearest) continue;
-    points.push([nearest[0], nearest[1]]);
-    pinned.push(dynamicT <= nearest[2] + 1e-9);
+  for (let i = 0; i < angles.length; i++) {
+    // A ray between two others that end on the same segment adds no corner.
+    if (!hit[i] || (hit[i] === hit[i - 1] && hit[i] === hit[i + 1])) continue;
+    points.push([viewer.x + nearest[i] * dx[i], viewer.y + nearest[i] * dy[i]]);
+    pinned.push(dark[i] <= nearest[i] + 1e-9);
   }
   return {points, pinned};
 }
+
+// The squares of walk-through screens whose centre the viewer sees. The visible area ends at a screen's boundary, but
+// whoever stands in one of its squares is seen through that square's own part of it; every other blocker still counts.
+function seenScreenCells(origin, segments) {
+  const cells = new Map();
+  for (const list of new Set(segments.map(segment => segment.screenCells).filter(Boolean))) for (const cell of list) {
+    const key = `${cell[0]},${cell[1]}`;
+    if (!cells.has(key)) cells.set(key, {cell, screens: new Set(), target: [cell[0] + .5, cell[1] + .5]});
+    cells.get(key).screens.add(list);
+  }
+  const rows = [...cells.values()];
+  for (const row of rows) row.angle = upTo(Math.atan2(row.target[1] - origin.y, row.target[0] - origin.x));
+  rows.sort((a, b) => a.angle - b.angle);
+  eachMeeting(origin, rows.map(row => row.angle), segments, (i, segment) => {
+    const row = rows[i];
+    if (!row.hidden) row.hidden = !rayVisible(origin, row.target,
+      row.screens.has(segment.screenCells) ? splitCell(segment, row.cell).outside : [segment]);
+  });
+  return rows.filter(row => !row.hidden).map(row => row.cell);
+}
+
+// The segments of one of the service's sight sources. Each plus arm remembers its own square, so the exact sampler can
+// apply the engine's endpoint exemption (a target inside an occluder cell is seen through that cell's own cross) without
+// exempting its neighbours; a walk-through screen's segments share the list of its squares.
+export function sourceSegments(row) {
+  const ownerCell = (segment, cells) => cells.find(([x,y]) => {
+    const mx=(segment[0][0]+segment[1][0])/2, my=(segment[0][1]+segment[1][1])/2;
+    return mx>=x-1e-9 && mx<=x+1+1e-9 && my>=y-1e-9 && my<=y+1+1e-9;
+  });
+  return boundSegments(row).map(segment => {
+    if (row.occluder==='centerline' && row.cells?.length) {
+      const cell=ownerCell(segment,row.cells);
+      if (cell) segment.occluderCell=cell;
+    }
+    return row.kind==='SIGHT_BLOCKED' ? Object.assign(segment,{screenCells:row.cells}) : segment;
+  });
+}
+// The centre plus of one square.
+export const crossArms = (x, y) => [Object.assign([[x,y+.5],[x+1,y+.5]],{occluderCell:[x,y]}),
+  Object.assign([[x+.5,y],[x+.5,y+1]],{occluderCell:[x,y]})];
 
 export function blockerSegments({walls = [], trees = [], objects = [], blockedCells = [], dynamicCells = [], centerlineCells = [], sources, width, height}) {
   const out = [], wallCellKeys = new Set(), treeCellKeys = new Set();
@@ -88,27 +156,12 @@ export function blockerSegments({walls = [], trees = [], objects = [], blockedCe
   };
   if (sources) {
     const groundSources = sources.filter(r=>r.bottom_ft<=0 && (r.top_ft==null || r.top_ft>0));
-    // Each plus arm remembers its own square, so the exact sampler can apply the engine's endpoint exemption
-    // (a target inside an occluder cell is seen through that cell's own cross) without exempting its neighbours.
-    const ownerCell = (segment, cells) => cells.find(([x,y]) => {
-      const mx=(segment[0][0]+segment[1][0])/2, my=(segment[0][1]+segment[1][1])/2;
-      return mx>=x-1e-9 && mx<=x+1+1e-9 && my>=y-1e-9 && my<=y+1+1e-9;
-    });
-    for (const row of groundSources) for (const segment of boundSegments(row)) {
-      if (row.occluder==='centerline' && row.cells?.length) {
-        const cell=ownerCell(segment,row.cells);
-        if (cell) segment.occluderCell=cell;
-      }
-      if (row.kind==='SIGHT_BLOCKED') Object.assign(segment,{screenCells:row.cells});
-      out.push(segment);
-    }
+    for (const row of groundSources) out.push(...sourceSegments(row));
     // Bound physical geometry omits obscures-only ability walls. With bound
     // sources, callers supply only these supplemental, observer-selected cells.
     // Keep independent sources even when they overlap sparse physical scenery.
     out.push(...dynamic);
-    for(const [x,y] of centerlineCells) out.push(
-      Object.assign([[x,y+.5],[x+1,y+.5]],{occluderCell:[x,y]}),
-      Object.assign([[x+.5,y],[x+.5,y+1]],{occluderCell:[x,y]}));
+    for(const [x,y] of centerlineCells) out.push(...crossArms(x,y));
     return withDarkCells(out);
   }
   const addRect = (x, y, w = 1, h = 1) => {
@@ -202,25 +255,31 @@ export function blockerSegments({walls = [], trees = [], objects = [], blockedCe
   return withDarkCells([...unique.values()]);
 }
 
+// What is seen from one point past these segments: the outline of the lit area, and the screen squares seen in it.
+export function sightFrom(origin, segments, width, height, tagDynamic = false) {
+  const bounds = [[0, 0], [width, 0], [width, height], [0, height]];
+  // The outline is drawn from what blocks the whole way; what is lower than the eye only casts a shadow.
+  const whole = segments.filter(({between}) => !between || (between[0] <= 0 && between[1] === 1));
+  const {points, pinned} = rayPolygon(origin, [...whole, ...bounds.map((a, i) => [a, bounds[(i + 1) % 4]])], tagDynamic);
+  return {origin: {x: origin.x, y: origin.y}, raySegments: segments, screenCells: seenScreenCells(origin, segments), points,
+    solidSegments: whole.filter(s => !s.occluderCell), ...(tagDynamic ? {pinned} : {})};
+}
+
+// Without the parts a viewer standing among them sees past: the arms of its own square, and its own square of a screen.
+export function segmentsAround(origin, segments) {
+  const x = Math.floor(origin.x), y = Math.floor(origin.y);
+  return viewerSegments(origin, segments.filter(({occluderCell: own}) => !own || own[0] !== x || own[1] !== y));
+}
+
 // One polygon per viewer; callers union them in the fog mask. Inputs are map-square coordinates.
 export function visibilityPolygons(viewers, blockers, width, height) {
-  const segments = [...blockers];
-  const bounds = [[0, 0], [width, 0], [width, height], [0, height]];
-  for (let i = 0; i < 4; i++) segments.push([bounds[i], bounds[(i + 1) % 4]]);
-  const tagDynamic = segments.some(s => s.dynamic);
+  const tagDynamic = blockers.some(s => s.dynamic);
   const darkCells = blockers.darkCells || new Set();
   return viewers.map(viewer => {
     const origin=viewer.position || viewer;
-    const usable=viewerSegments(origin,segments.filter(s=>!s.occluderCell || s.occluderCell[0]!==Math.floor(origin.x) || s.occluderCell[1]!==Math.floor(origin.y)));
     // Viewers inside darkness keep the untagged (main) presentation path.
     const insideDark=darkCells.has(`${Math.floor(origin.x)},${Math.floor(origin.y)}`);
-    const {points, pinned}=rayPolygon(origin,usable,tagDynamic && !insideDark);
-    const polygon={viewer:viewer.entity_id,origin:{x:origin.x,y:origin.y},
-      raySegments:usable.slice(0,usable.length-4),
-      solidSegments:blockers.filter(s=>!s.occluderCell),points};
-    // Only scenes with darkness/smoke carry the flags, so walls-only output is unchanged.
-    if (tagDynamic && !insideDark) polygon.pinned=pinned;
-    return polygon;
+    return {viewer:viewer.entity_id, ...sightFrom(origin, segmentsAround(origin, blockers), width, height, tagDynamic && !insideDark)};
   });
 }
 
@@ -265,26 +324,13 @@ export function roofPresentationPolygons(polygons, openCells) {
 // those exact sight barriers as a two-device-pixel strip instead: one pixel
 // on either side makes an aligned sample fully dark, not half-antialiased.
 // This is a raster policy, not extra wall thickness in the numerical/server
-// sight rule. Exclusive endpoints retreat by one pixel, retaining clear tops.
-// Applied to every closed line shadow, regardless of its scenery source.
+// sight rule.
 function canvasShadow(shadow, scale) {
   if (shadow.length !== 2 || !shadow.closed) return shadow;
-  const [a,b] = shadow, dx=b[0]-a[0], dy=b[1]-a[1];
-  const length=Math.hypot(dx,dy), pixel=1/scale;
+  const [a,b] = shadow, dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy), pixel=1/scale;
   if (!length) return [];
-  const ux=dx/length, uy=dy/length, inset=shadow.openEnds ? pixel : 0;
-  if (length<=2*inset) return [];
-  const start=[a[0]+ux*inset,a[1]+uy*inset], end=[b[0]-ux*inset,b[1]-uy*inset];
-  const nx=-uy*pixel, ny=ux*pixel;
-  const raster=[[start[0]+nx,start[1]+ny],[end[0]+nx,end[1]+ny],
-    [end[0]-nx,end[1]-ny],[start[0]-nx,start[1]-ny]];
-  raster.screenCells=shadow.screenCells;
-  return raster;
-}
-
-// True when a shadow carries a screen-cell exemption for cell (x,y).
-function exemptsCell(shadow, x, y) {
-  return (shadow.screenCells || []).some(([cx, cy]) => cx === x && cy === y);
+  const nx=-dy/length*pixel, ny=dx/length*pixel;
+  return [[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
 }
 
 // The canvas renderer and static render checks use this same mask drawing path.
@@ -295,90 +341,53 @@ function exemptsCell(shadow, x, y) {
 // authority, and the only place `seen` decides the drawn pixels is the
 // squareFog diagnostic below (?fogSquares=1, and the map editor's own visibility
 // preview, which passes cells without viewer geometry).
-export function paintFogMask(context, width, height, seen, {polygons = [], tokenCells = [], squareFog = false, opacity = 1} = {}, scale = 64) {
-  context.fillStyle = opacity === 1 ? '#fff' : `rgba(255,255,255,${opacity})`;
-  if (squareFog) {
-    for (let index = 0; index < seen.length; index++) if (seen[index])
-      context.fillRect((index % width) * scale, Math.floor(index / width) * scale, scale, scale);
-  } else {
-    for (const {points, origin, raySegments, shadows: holes = [], covered = [], clips} of polygons) {
-      const shadows=[...holes,...covered];
-      if (points.length < 3) continue;
-      const path = rows => {
-        context.beginPath();
-        for (const row of rows) {
-          context.moveTo(row[0][0]*scale,row[0][1]*scale);
-          for (const [x,y] of row.slice(1)) context.lineTo(x*scale,y*scale);
-          context.closePath();
-        }
-      };
-      if (shadows.length || clips) {
-        context.save();
-        if (clips) { path(clips); context.clip(); }
-        // Intersect the complements individually; even/odd filling all holes
-        // at once would wrongly relight overlaps between obstacle shadows.
-        for (const shadow of shadows) {
-          const raster=canvasShadow(shadow,scale);
-          if (!raster.length) continue;
-          // A target in an occupied screen cell sees that cell's own part of
-          // the screen. Toggle those squares back into this shadow's clip only;
-          // other overlapping shadows still independently obscure them.
-          const exemptions=(raster.screenCells || []).map(([x,y])=>[
-            [x,y],[x+1,y],[x+1,y+1],[x,y+1],
-          ]);
-          path([[[0,0],[width,0],[width,height],[0,height]],raster,...exemptions]);
-          context.clip('evenodd');
-        }
-      }
-      context.beginPath(); context.moveTo(points[0][0] * scale, points[0][1] * scale);
-      for (let i = 1; i < points.length; i++) context.lineTo(points[i][0] * scale, points[i][1] * scale);
-      context.closePath(); context.fill();
-      if (shadows.length || clips) context.restore();
-      // Screen-cell exemptions are additive, not another even/odd contour:
-      // they may extend outside their own projected shadow. Restore each
-      // exempt cell inside this viewer polygon and surface footprint, still
-      // clipped by every other independent shadow.
-      for (let own=0; own<shadows.length; own++) {
-        const raster=canvasShadow(shadows[own],scale);
-        for (const [x,y] of raster.screenCells || []) {
-          context.save();
-          if (clips) { path(clips); context.clip(); }
-          path([points]); context.clip();
-          // Another shadow that exempts this same cell does not block it; the
-          // sampler (fogPointVisible) skips every shadow whose screenCells hold
-          // the sampled cell. Only the other shadows still block it.
-          for (let other=0; other<shadows.length; other++) if (!exemptsCell(shadows[other],x,y)) {
-            const blocker=canvasShadow(shadows[other],scale);
-            if (!blocker.length) continue;
-            path([[[0,0],[width,0],[width,height],[0,height]],blocker]);
-            context.clip('evenodd');
-          }
-          context.fillRect(x*scale,y*scale,scale,scale);
-          context.restore();
-        }
-      }
-      // The continuous polygon ends at a sight-blocked screen's boundary,
-      // while its occupied cell is itself visible to a target inside it.
-      // Paint only cells whose center passes the same ray exception used by
-      // fogPointVisible; independent blockers still win.
-      const screenCells=new Map();
-      for (const segment of raySegments || []) for (const [x,y] of segment.screenCells || [])
-        screenCells.set(`${x},${y}`,[x,y]);
-      for (const [x,y] of screenCells.values())
-        if (raySegments && rayVisible(origin,[x+.5,y+.5],viewerSegments({x:x+.5,y:y+.5},raySegments)))
-          context.fillRect(x*scale,y*scale,scale,scale);
+export function paintFogMask(context, width, height, seen, {polygons = [], tokenCells = [], squareFog = false} = {}, scale = 64) {
+  const squares = (pen, cells) => { for (const [x, y] of cells) pen.fillRect(x * scale, y * scale, scale, scale); };
+  const trace = (pen, rows) => {
+    pen.beginPath();
+    for (const row of rows) {
+      row.forEach(([x, y], i) => i ? pen.lineTo(x * scale, y * scale) : pen.moveTo(x * scale, y * scale));
+      pen.closePath();
     }
+  };
+  // Rubs shadows out of a sheet. All turn the same way, so that it stays dark where two of them overlap.
+  const darken = (pen, rows) => {
+    const shapes = rows.map(row => canvasShadow(row, scale)).filter(row => row.length);
+    if (!shapes.length) return;
+    pen.globalCompositeOperation = 'destination-out';
+    trace(pen, shapes.map(row => area(row) < 0 ? [...row].reverse() : row)); pen.fill();
+    pen.globalCompositeOperation = 'source-over';
+  };
+  let sheet = null;
+  context.fillStyle = '#fff';
+  if (squareFog) seen.forEach((lit, index) => { if (lit) squares(context, [[index % width, Math.floor(index / width)]]); });
+  else for (const {points, screenCells = [], cast = [], shadows = [], covered = [], clips} of polygons) {
+    if (points.length < 3) continue;
+    if (!cast.length && !shadows.length && !covered.length && !clips) {
+      trace(context, [points]); context.fill(); squares(context, screenCells);
+      continue;
+    }
+    // One viewer's sight is drawn on a sheet of its own, then added to what the others see.
+    sheet ||= Object.assign(document.createElement('canvas'), {width: width * scale, height: height * scale});
+    const pen = sheet.getContext('2d');
+    pen.clearRect(0, 0, sheet.width, sheet.height);
+    pen.fillStyle = '#fff';
+    pen.save();
+    if (clips) { trace(pen, clips); pen.clip(); }
+    trace(pen, [points]); pen.fill();
+    darken(pen, [...cast, ...shadows]);
+    squares(pen, screenCells);
+    darken(pen, covered);
+    pen.restore();
+    context.drawImage(sheet, 0, 0);
   }
-  for (const [x, y] of tokenCells) if (x >= 0 && y >= 0 && x < width && y < height)
-    context.fillRect(x * scale, y * scale, scale, scale);
+  squares(context, tokenCells.filter(([x, y]) => x >= 0 && y >= 0 && x < width && y < height));
 }
 
 function inPolygon(x, y, points, boundary = false) {
   const onSegment=([xi,yi],[xj,yj])=>Math.abs((x-xi)*(yj-yi)-(y-yi)*(xj-xi))<1e-9
     && x>=Math.min(xi,xj)-1e-9 && x<=Math.max(xi,xj)+1e-9
     && y>=Math.min(yi,yj)-1e-9 && y<=Math.max(yi,yj)+1e-9;
-  if (points.openEdges?.some(([a,b])=>onSegment(a,b))) return false;
-  if (points.openEnds && points.some(([px,py])=>Math.abs(x-px)<1e-9 && Math.abs(y-py)<1e-9)) return false;
   let inside = false;
   for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
     const [xi, yi] = points[i], [xj, yj] = points[j];
@@ -460,11 +469,12 @@ export function unionFogOutlines(input) {
   const polygons=input.filter(p=>p.length>=3).map(p=>area(p)<0?p.slice().reverse():p);
   if (polygons.length<2) return polygons;
   const boxes=polygons.map(p=>[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0])),Math.max(...p.map(v=>v[1]))]);
-  const edges=polygons.flatMap((p,owner)=>p.map((a,i)=>({a,b:p[(i+1)%p.length],owner,cuts:[0,1]})));
-  for (let i=0;i<edges.length;i++) for (let j=i+1;j<edges.length;j++) {
-    const e=edges[i],f=edges[j]; if(e.owner===f.owner) continue;
-    if(Math.max(e.a[0],e.b[0])<Math.min(f.a[0],f.b[0])-1e-8 || Math.max(f.a[0],f.b[0])<Math.min(e.a[0],e.b[0])-1e-8 ||
-       Math.max(e.a[1],e.b[1])<Math.min(f.a[1],f.b[1])-1e-8 || Math.max(f.a[1],f.b[1])<Math.min(e.a[1],e.b[1])-1e-8) continue;
+  const edges=polygons.flatMap((p,owner)=>p.map((a,i)=>{const b=p[(i+1)%p.length];
+    return {a,b,owner,cuts:[0,1],left:Math.min(a[0],b[0])-1e-8,right:Math.max(a[0],b[0]),top:Math.min(a[1],b[1])-1e-8,bottom:Math.max(a[1],b[1])};}));
+  // From left to right, so that an edge meets only those that begin before it ends.
+  edges.sort((e,f)=>e.left-f.left);
+  for (let i=0;i<edges.length;i++) for (let j=i+1;j<edges.length && edges[j].left<=edges[i].right;j++) {
+    const e=edges[i],f=edges[j]; if(e.owner===f.owner || e.bottom<f.top || f.bottom<e.top) continue;
     const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],fx=f.b[0]-f.a[0],fy=f.b[1]-f.a[1];
     const cross=dx*fy-dy*fx,qx=f.a[0]-e.a[0],qy=f.a[1]-e.a[1];
     if(Math.abs(cross)>1e-10) {
@@ -478,7 +488,21 @@ export function unionFogOutlines(input) {
       }
     }
   }
-  const inside=(x,y)=>polygons.some((p,i)=>x>=boxes[i][0] && x<=boxes[i][2] && y>=boxes[i][1] && y<=boxes[i][3] && inPolygon(x,y,p));
+  // The polygons over each column of squares.
+  const columns=new Map();
+  boxes.forEach(([left,,right],i)=>{for(let x=Math.floor(left);x<=right;x++) columns.has(x) ? columns.get(x).push(i) : columns.set(x,[i]);});
+  const covered=(x,y,owner)=>{
+    for(const i of columns.get(Math.floor(x)) || []) {
+      if(i===owner || x<boxes[i][0] || x>boxes[i][2] || y<boxes[i][1] || y>boxes[i][3]) continue;
+      const p=polygons[i];let odd=false;
+      for(let k=0,l=p.length-1;k<p.length;l=k++) {
+        const a=p[k],b=p[l];
+        if((a[1]>y)!==(b[1]>y) && x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) odd=!odd;
+      }
+      if(odd) return true;
+    }
+    return false;
+  };
   const key=p=>p.map(v=>Math.round(v*1e7)).join(',');
   const pieces=new Map();
   for(const e of edges) {
@@ -486,8 +510,9 @@ export function unionFogOutlines(input) {
     for(let i=1;i<e.cuts.length;i++) {
       const at=t=>[e.a[0]+t*(e.b[0]-e.a[0]),e.a[1]+t*(e.b[1]-e.a[1])];
       const a=at(e.cuts[i-1]),b=at(e.cuts[i]),length=distance(a,b);if(length<1e-7) continue;
+      // Its own polygon lies to the left of every edge; to the right there may be another one.
       const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,nx=-(b[1]-a[1])/length*1e-7,ny=(b[0]-a[0])/length*1e-7;
-      if(inside(mx+nx,my+ny) && !inside(mx-nx,my-ny)) pieces.set(`${key(a)}>${key(b)}`,{a,b});
+      if(!covered(mx-nx,my-ny,e.owner)) pieces.set(`${key(a)}>${key(b)}`,{a,b});
     }
   }
   const starts=new Map();
@@ -544,10 +569,20 @@ function wideShadowRegion(points,origin) {
   return out;
 }
 
+// Does the shape reach one of these squares?
+function touches(shape,squares) {
+  const xs=shape.map(p=>p[0]),ys=shape.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+  return squares.some(([[x,y]])=>left<x+1 && right>x && top<y+1 && bottom>y);
+}
+
 export function fogPresentationGeometry(polygons,width,height,scale=32) {
   polygons=polygons.map(p=>{
-    if(!p.origin || p.shadows?.length || p.covered?.length || p.clips || p.pinned?.some(Boolean)) return p;
+    if(!p.origin || p.pinned?.some(Boolean)) return p;
     const points=simplifyFogOutline(p.points,false,p.origin,p.pinned),o=p.origin;
+    // In a space no wider than the tolerance an edge can end up on or behind the viewer, and casts no shadow then.
+    const casts=(a,b)=>{const angle=Math.atan2(turn([o.x,o.y],a,b),(a[0]-o.x)*(b[0]-o.x)+(a[1]-o.y)*(b[1]-o.y));
+      return angle>0 && angle<Math.PI-1e-3;};
+    if(!points.every((a,i)=>casts(a,points[(i+1)%points.length]))) return p;
     const shadows=[];
     for(let i=0;i<points.length;i++) {
       const a=points[i],b=points[(i+1)%points.length];
@@ -561,28 +596,32 @@ export function fogPresentationGeometry(polygons,width,height,scale=32) {
         shadows.push(hole);
       }
     }
-    return {...p,points:[[0,0],[width,0],[width,height],[0,height]],shadows};
+    return {...p,points:[[0,0],[width,0],[width,height],[0,height]],shadows:[...shadows,...(p.shadows || [])]};
   });
   // Darkness/smoke faces are solid barriers: their exact ray outline is the
   // presentation, so no simplification or shadow union can drop a dark wedge.
-  const exact=polygons.filter(p=>p.pinned?.some(Boolean) && !p.shadows?.length && !p.covered?.length && !p.clips);
-  const plain=polygons.filter(p=>!p.shadows?.length && !p.covered?.length && !p.clips && !exact.includes(p));
+  const shaded=p=>p.cast?.length || p.shadows?.length || p.covered?.length || p.clips;
+  const exact=polygons.filter(p=>p.pinned?.some(Boolean) && !shaded(p));
+  const plain=polygons.filter(p=>!shaded(p) && !exact.includes(p));
   const out=[...exact.map(p=>({points:p.points.map(q=>q.slice())})),
     ...unionFogOutlines(plain.map(p=>p.points)).map(points=>({points:simplifyFogOutline(points,false,plain.length===1?plain[0].origin:null)}))];
-  for(const p of polygons.filter(p=>!plain.includes(p) && !exact.includes(p))) {
-    const all=[],wide=[];
-    for(const hole of [...(p.shadows || []),...(p.covered || [])]) {
+  for(const p of polygons.filter(shaded)) {
+    const all=[],wide=[],seen=new Set();
+    for(const hole of [...(p.cast || []),...(p.shadows || [])]) {
       const clipped=boardClip(canvasShadow(hole,scale),width,height);
-      if(clipped.length<3) continue;
-      all.push(clipped);
-      // Covered surfaces/limits and walls remain solid. Only genuinely narrow
-      // cast wedges receive dappled shade, never a broad wall's pointed corner.
-      const broad=(p.covered || []).includes(hole) || (p.origin && !(hole.dappled ?? hole.closed));
-      const solid=broad ? clipped : wideShadowRegion(clipped,p.origin);
+      if(clipped.length<3 || (p.clips && !touches(clipped,p.clips))) continue;
+      // A tree stands in the service's lines and in its squares: one shadow is enough.
+      const name=clipped.join(' ');
+      if(seen.has(name)) continue;
+      seen.add(name); all.push(clipped);
+      // Limits and walls remain solid. Only genuinely narrow cast wedges
+      // receive dappled shade, never a broad wall's pointed corner.
+      const solid=p.origin && !(hole.dappled ?? hole.closed) ? clipped : wideShadowRegion(clipped,p.origin);
       if(solid.length>=3) wide.push(solid);
     }
-    const simplify=rows=>unionFogOutlines(rows).map(r=>simplifyFogOutline(r,true));
-    out.push({...p,points:simplifyFogOutline(p.points),shadows:simplify(all),covered:[],wideShadows:simplify(wide)});
+    // Hundreds of thin shadows lie so close that joining their outlines shows nothing, and takes seconds.
+    const simplify=rows=>(rows.length>300 ? rows : unionFogOutlines(rows)).map(r=>simplifyFogOutline(r,true));
+    out.push({...p,points:simplifyFogOutline(p.points),cast:[],shadows:simplify(all),wideShadows:simplify(wide)});
   }
   return out;
 }

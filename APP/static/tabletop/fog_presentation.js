@@ -97,9 +97,12 @@ export function softFogCut(mask, cell, owner, remembered = false) {
 // No full-resolution readback, threshold, inset, or per-tree blur. Blur the
 // SHADOW complement once, so clear board edges do not gain an artificial border.
 export function fogPresentationCut(sight,width,height,seen,cell,owner) {
-  const key=JSON.stringify([width,height,cell,sight, sight.squareFog ? [...seen] : null],(_name,value)=>
-    Array.isArray(value) && (value.closed!==undefined || value.openEnds || value.openEdges || value.dappled!==undefined)
-      ? {points:Array.from(value),closed:value.closed,openEnds:value.openEnds,openEdges:value.openEdges,dappled:value.dappled} : value);
+  // The segments behind the outlines are not drawn themselves.
+  const {blockerGeometry,blockerHeights,polygons=[],...rest}=sight;
+  const drawn=polygons.map(({raySegments,solidSegments,...polygon})=>polygon);
+  const key=JSON.stringify([width,height,cell,rest,drawn, sight.squareFog ? [...seen] : null],(_name,value)=>
+    Array.isArray(value) && (value.closed!==undefined || value.dappled!==undefined)
+      ? {points:Array.from(value),closed:value.closed,dappled:value.dappled} : value);
   let hash=2166136261;
   for(let i=0;i<key.length;i++) hash=Math.imul(hash^key.charCodeAt(i),16777619);
   if(owner.currentPresentation?.hash===hash && owner.currentPresentation.key===key) return owner.currentPresentation.cut;

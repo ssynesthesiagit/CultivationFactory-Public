@@ -6,10 +6,9 @@ import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "../static/tabletop/limits.js
 import {playerError} from "../static/tabletop/error-text.js";
 import {setupControlHtml, splitSetupControl, MODEL_PREFIX} from "../static/tabletop/seats.js";
 
-test("fight setup caps each side at ten and disables the add button", async () => {
-  assert.equal(MAX_FIGHTERS_PER_SIDE, 10);
-  assert.equal(canAddFighter(9), true);
-  assert.equal(canAddFighter(10), false);
+test("fight setup caps each side and disables the add button", async () => {
+  assert.equal(canAddFighter(MAX_FIGHTERS_PER_SIDE - 1), true);
+  assert.equal(canAddFighter(MAX_FIGHTERS_PER_SIDE), false);
   const source = await readFile(new URL("../static/tabletop/tabletop.js", import.meta.url), "utf8");
   // Execute the real builder and its event handlers with an in-process DOM.
   // This is an interaction regression, not a browser/rendering claim.
@@ -37,7 +36,7 @@ test("fight setup caps each side at ten and disables the add button", async () =
   const host = new Element("div");
   const sides = [];
   const context = vm.createContext({
-    builderBuilt: false, canAddFighter, app: {providers: []}, loadProviders: async () => {}, setupControlHtml, splitSetupControl, MODEL_PREFIX,
+    builderBuilt: false, canAddFighter, MAX_FIGHTERS_PER_SIDE, app: {providers: []}, loadProviders: async () => {}, setupControlHtml, splitSetupControl, MODEL_PREFIX,
     // The builder reads the model list's retry state (provider-list.js, SEATLIST1) for its "retrying" note.
     providerList: {state: {unavailable: false}},
     document: {createElement: tag => new Element(tag)}, $: () => host,
@@ -56,20 +55,20 @@ test("fight setup caps each side at ten and disables the add button", async () =
   assert.equal(sides.length, 2);
   for (const side of sides) {
     const add = side.host.parent.querySelector("button");
-    for (let i = 1; i < 10; i++) add.click();
-    assert.equal(side.slots.length, 10);
+    for (let i = 1; i < MAX_FIGHTERS_PER_SIDE; i++) add.click();
+    assert.equal(side.slots.length, MAX_FIGHTERS_PER_SIDE);
     assert.equal(add.disabled, true);
-    assert.equal(add.title, "Up to 10 fighters per side");
+    assert.equal(add.title, `Up to ${MAX_FIGHTERS_PER_SIDE} fighters per side`);
     add.click();
     side.addSlot(); // programmatic/preset additions share the same guard
-    assert.equal(side.slots.length, 10);
+    assert.equal(side.slots.length, MAX_FIGHTERS_PER_SIDE);
     side.slots[4].slot.children.find(element => element["aria-label"] === "Remove fighter").click();
-    assert.equal(side.slots.length, 9);
+    assert.equal(side.slots.length, MAX_FIGHTERS_PER_SIDE - 1);
     assert.equal(add.disabled, false);
     add.click();
-    assert.equal(side.slots.length, 10);
+    assert.equal(side.slots.length, MAX_FIGHTERS_PER_SIDE);
     assert.equal(add.disabled, true);
-    assert.equal(side.host.children.length, 10);
+    assert.equal(side.host.children.length, MAX_FIGHTERS_PER_SIDE);
   }
 });
 

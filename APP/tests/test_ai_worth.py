@@ -10,6 +10,7 @@ from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
 from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
+from combat.target_knowledge import personal_memory
 from combat.work_budget import WorkBudget
 from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
@@ -174,9 +175,10 @@ def test_what_it_saw_is_saved_with_the_last_event_of_a_fight(tmp_path):
             candidate_id=end.candidate_id, state_version=end.state_version, actor_id=end.actor_id),
             primary_decision_record=None, reaction_provider=None)
     ended = session.engine.events[-1]
-    assert ended.event_type == "MATCH_ENDED" and ended.payload["personal_observations"][OWNER]
+    assert ended.event_type == "MATCH_ENDED" and "personal_observations" in ended.payload
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert replays(loaded)
+    assert personal_memory(loaded.engine) == personal_memory(session.engine) and personal_memory(loaded.engine)[1][OWNER]["creatures"]
 
 
 # ---- how it works

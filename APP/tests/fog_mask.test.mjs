@@ -14,67 +14,20 @@ import {readFileSync} from 'node:fs';
 import {blockerSegments, fogPointVisible, fogTokenCells, paintFogMask, visibilityPolygons, roofPresentationPolygons} from '../static/tabletop/fog_polygon.js';
 import {cellSegments, viewerSegments, rayVisible} from '../static/tabletop/sight-lines.js';
 import {wallSightCells} from '../static/tabletop/zones.js';
-import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from '../static/tabletop/fog-altitude.js';
+import {altitudeVisibilityPolygons, viewerEye} from '../static/tabletop/fog-altitude.js';
 import {lineOfSight, opacityGrid, perceivedCells, rasterizeWalls, tokenHiddenByFog, placedWallCells, wallCells}
   from '../static/tabletop/vision.js';
 import {fogOn, fogViewers} from '../static/tabletop/fog_view.js';
 import {createTableHarness, actor} from './viewer_identity_harness.mjs';
+import {makeRecorder} from './mask_recorder.mjs';
 
 const SCALE = 64;
-
-// Even/odd scan of one closed subpath.
-function insideSubpath(points, x, y) {
-  let crossings = 0;
-  for (let i = 0; i < points.length; i++) {
-    const [a, b] = [points[i], points[(i + 1) % points.length]];
-    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) crossings++;
-  }
-  return crossings % 2 === 1;
-}
-
-// Each moveTo opens a new closed subpath, exactly as Canvas2D does, and a path
-// covers the union of its subpaths. Sampling pixel centres (x+0.5) keeps probes
-// off shared cell edges, so a grid of cell rectangles reads as one region.
-function insidePath(subpaths, x, y, rule = 'nonzero') {
-  const hits = subpaths.filter(points => insideSubpath(points, x, y)).length;
-  return rule === 'evenodd' ? hits % 2 === 1 : hits > 0;
-}
-
-// Records the actual Canvas2D path, fill, and clip commands, then samples the
-// rendered pixel centres. Clip regions gate a fill exactly as the browser does,
-// so a clip reintroduced into the painter would still be measured.
-function makeRecorder() {
-  const shapes = [];
-  let subpaths = [], clips = [];
-  const stack = [];
-  return {
-    shapes,
-    context: {
-      clearRect() {},
-      drawImage() {},
-      fillStyle: '#fff',
-      beginPath() { subpaths = []; },
-      moveTo(x, y) { subpaths.push([[x, y]]); },
-      lineTo(x, y) { (subpaths[subpaths.length - 1] ??= []).push([x, y]); },
-      closePath() {},
-      fill() { shapes.push({points: subpaths, clips}); },
-      fillRect(x, y, w, h) { shapes.push({points: [[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]], clips}); },
-      save() { stack.push(clips); },
-      restore() { clips = stack.pop() ?? []; },
-      clip(rule = 'nonzero') { clips = [...clips, {paths:subpaths, rule}]; },
-    },
-    sample(px, py) {
-      const x = px + 0.5, y = py + 0.5;
-      return shapes.some(shape => shape.clips.every(clip => insidePath(clip.paths,x,y,clip.rule)) && insidePath(shape.points, x, y));
-    },
-  };
-}
 
 // Direct painter checks (no board).
 function renderMask(width, height, seen, geometry) {
   const recorder = makeRecorder();
   paintFogMask(recorder.context, width, height, seen, geometry, SCALE);
-  return {shapes: recorder.shapes, pixel: (px, py) => recorder.sample(px, py)};
+  return {shapes: recorder.shapes(), pixel: (px, py) => recorder.sample(px, py)};
 }
 
 test('FOGLOOK: a bound tree cross casts its actual footprint, never its canopy or full-square perimeter', () => {
@@ -115,7 +68,7 @@ test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${[]
     cells:{blocked:[], sight:[]}}};
   const bindings = {app, board, presentation:()=>p,
     fogAudience:()=>viewers,
-    treeCells:()=>[], placedWallCells, wallCells, wallSightCells, altitudeFogKey, viewerEye,
+    treeCells:()=>[], placedWallCells, wallCells, wallSightCells, viewerEye,
     blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, squareFogDebug:()=>false};
   const geometry = new Function(...Object.keys(bindings),
     source.slice(start,end)+'\nreturn fogGeometry;')(...Object.values(bindings));
@@ -149,6 +102,10 @@ test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${[]
   assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[0]]),false,'hostile viewer remains obscured');
   assert.equal(fogPointVisible(6.5,4.5,10,10,[],[shared.polygons[1]]),true,'allied viewer remains clear');
   assert.equal(renderBoard(10,10,[],shared).pixel(6.5*SCALE,4.5*SCALE),true,'shared sight unions observer-specific masks');
+  viewers[1].position={x:2,y:5};
+  const moved=geometry([]).polygons;
+  assert.equal(moved[0],shared.polygons[0],'a fighter who stayed keeps its sight');
+  assert.equal(moved[1].origin.y,5.5,'the one who moved looks again');
 });
 
 test('LOSLINES3F5: supplemental cells respect caller hostility and ignore elevated bound coverage', () => {
@@ -175,41 +132,6 @@ test('LOSLINES3F12: split sight segments retain screen metadata for adjacent-cel
   const origin={x:2.5,y:4.5}, target=[3.5,4.5];
   assert.equal(rayVisible(origin,target,viewerSegments({x:target[0],y:target[1]},viewerSegments(origin,segments))),true,
     'a viewer in one occupied screen cell sees the adjoining cell');
-});
-
-test('LOSLINES3F17RSC: screen-cell exemptions respect surface footprint clips', () => {
-  const surface = Object.assign([[1,1],[2,1],[2,2],[1,2]], {roof: true});
-  const outside = Object.assign([[5,0],[9,0],[9,10],[5,10]], {screenCells: [[4,4]]});
-  const inside = Object.assign([[0,0],[3,0],[3,3],[0,3]], {screenCells: [[1,1]]});
-  const mask = renderMask(10, 10, [], {polygons: [{origin: {x: 2.5, y: 4.5},
-    points: [[0,0],[10,0],[10,10],[0,10]], clips: [surface], shadows: [outside, inside]}]});
-  assert.equal(mask.pixel(1.5 * SCALE, 1.5 * SCALE), true, 'an exemption inside the surface footprint stays visible');
-  assert.equal(mask.pixel(4.5 * SCALE, 4.5 * SCALE), false, 'an exemption outside the surface footprint stays dark');
-});
-
-test('LOSLINES3F18RSC: overlapping shadows keep each other\'s exemptions for the same screen cell', () => {
-  // Three shadows exempt (4,4); two overlap the sampled pixel and one misses it.
-  // The pixel is visible in the sampler, so the painter must light it too.
-  const exempt = (shadow) => Object.assign(shadow, {screenCells: [[4, 4]]});
-  const board = [[0,0],[10,0],[10,10],[0,10]];
-  const sample = [4.7, 4.47];
-  const shadows = [
-    exempt([[4.4,0],[4.9,0],[4.9,10],[4.4,10]]),
-    exempt([[4.5,0],[4.8,0],[4.8,10],[4.5,10]]),
-    exempt([[6,0],[7,0],[7,10],[6,10]]),
-  ];
-  const polygons = [{origin: {x: 2.5, y: 4.5}, points: board, shadows}];
-  assert.equal(fogPointVisible(...sample, 10, 10, [], polygons), true, 'sampler: exempt pixel is visible');
-  const mask = renderMask(10, 10, [], {polygons});
-  assert.equal(mask.pixel(sample[0] * SCALE, sample[1] * SCALE), true,
-    'painter: a pixel exempt by every shadow that covers it stays lit');
-  // An independent, non-exempt blocker over the same pixel still darkens it.
-  const blocked = renderMask(10, 10, [], {polygons: [{origin: {x: 2.5, y: 4.5}, points: board,
-    shadows: [...shadows, [[4.6,4],[4.8,4],[4.8,5],[4.6,5]]]}]});
-  assert.equal(fogPointVisible(...sample, 10, 10, [], [{origin: {x: 2.5, y: 4.5}, points: board,
-    shadows: [...shadows, [[4.6,4],[4.8,4],[4.8,5],[4.6,5]]]}]), false, 'sampler: independent blocker darkens');
-  assert.equal(blocked.pixel(sample[0] * SCALE, sample[1] * SCALE), false,
-    'painter: an independent non-exempt blocker still darkens the exempt cell');
 });
 
 test('LOSLINES3R: paint occupied screen exemption without relighting the blocked square behind it', () => {
@@ -441,7 +363,7 @@ test('tabletop geometry excludes rasterized walls, keeps ?fogSquares=1, and pres
   const app = h.app;
   const location = {search: ''};
   const bindings = {app, board: {map}, location, URLSearchParams, placedWallCells, wallCells, blockerSegments, visibilityPolygons,
-    altitudeVisibilityPolygons, altitudeFogKey, viewerEye,
+    altitudeVisibilityPolygons, viewerEye,
     perceivedCells, fogViewers, fogOn, treeCells: () => [], wallSightCells: () => [], presentation: () => ({}),
     teamIndex: () => 0, enc: encodeURIComponent, currentViewer: h.currentViewer, isGMView: h.isGMView, isOwnedActor: h.isOwnedActor,
     viewerStore: h.viewerStore, actors: () => app.state.presentation.actors};

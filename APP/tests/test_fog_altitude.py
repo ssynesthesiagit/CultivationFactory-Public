@@ -167,11 +167,11 @@ def test_collinear_finite_cross_uses_its_whole_height_interval():
 def test_twenty_foot_scenery_shadow_length_tracks_viewer_altitude():
     script = """
 import {altitudeVisibilityPolygons} from './static/tabletop/fog-altitude.js';
+import {fogPointVisible} from './static/tabletop/fog_polygon.js';
 const geometry={volumes:[{x:5,y:3,mode:'centerline',bottom_ft:0,top_ft:20}]};
 console.log(JSON.stringify([20,40,80].map(altitude_ft=>{
-  const floor=altitudeVisibilityPolygons([{altitude_ft,position:{x:1.5,y:3.5}}],geometry,20,8)
-    .find(p=>p.surface_ft===0);
-  return Math.max(...floor.shadows.flatMap(p=>p.map(([x])=>x)));
+  const planes=altitudeVisibilityPolygons([{altitude_ft,position:{x:1.5,y:3.5}}],geometry,20,8);
+  return Math.max(...Array.from({length:200},(_,i)=>i/10+.05).filter(x=>!fogPointVisible(x,3.5,20,8,[],planes)));
 })));
 """
     result = subprocess.run(['node','--input-type=module','-e',script],cwd=APP,
@@ -180,9 +180,9 @@ console.log(JSON.stringify([20,40,80].map(altitude_ft=>{
     top = json.loads(result.stdout)
     # At eye height equal to the blocker top, its shadow is unbounded. Above
     # it, the far edge follows d * H / (H - h) from the viewer.
-    assert top[0] > 10000
-    assert top[1] == pytest.approx(10.5)  # d=4.5 cells, 20 ft blocker, H=40
-    assert top[2] == pytest.approx(7.5)   # d=4.5 cells, 20 ft blocker, H=80
+    assert top[0] == pytest.approx(19.95)
+    assert top[1] == pytest.approx(10.45)  # up to 10.5: d=4.5 cells, 20 ft blocker, H=40
+    assert top[2] == pytest.approx(7.45)   # up to 7.5: d=4.5 cells, 20 ft blocker, H=80
 
 
 def test_fog_geometry_uses_default_tree_height_when_map_omits_height():

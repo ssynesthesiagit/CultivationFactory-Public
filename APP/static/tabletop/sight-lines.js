@@ -60,8 +60,10 @@ export const boundSegments = row => row.segments.map(s=>s.map(p=>p.map(n=>n/(row
 // these per-viewer segments; never mutate the shared source geometry.
 export function viewerSegments(origin, segments) {
   const cell = [Math.floor(origin.x), Math.floor(origin.y)];
-  return segments.flatMap(segment => segment.screenCells?.some(c => c[0]===cell[0] && c[1]===cell[1])
-    ? splitCell(segment, cell).outside : [segment]);
+  // All parts of one screen share its list of squares.
+  const lists = new Set(segments.map(segment => segment.screenCells).filter(Boolean));
+  for (const list of lists) if (!list.some(c => c[0]===cell[0] && c[1]===cell[1])) lists.delete(list);
+  return segments.flatMap(segment => lists.has(segment.screenCells) ? splitCell(segment, cell).outside : [segment]);
 }
 // The parts of one segment inside and outside a single cell. Occupied-screen
 // exemptions use only the inside part; the outside parts keep blocking.
@@ -78,29 +80,32 @@ export function splitCell(segment, cell) {
   }
   if (lo>hi) return {inside:null, outside:[segment]};
   const at=t=>[a[0]+d[0]*t,a[1]+d[1]*t], outside=[];
-  // Keep the source's screen metadata on each surviving piece: altitude
-  // projection and later viewer clipping still need to identify its exemption.
-  const piece=(start,end)=>Object.assign([start,end],{screenCells:segment.screenCells});
+  // Each surviving piece still belongs to its screen and stands as high as before.
+  const piece=(start,end)=>Object.assign([start,end],{screenCells:segment.screenCells,between:segment.between});
   if (lo>1e-10) outside.push(piece(a,at(lo)));
   if (hi<1-1e-10) outside.push(piece(at(hi),b));
   return {inside:[at(lo),at(hi)], outside};
 }
 // Closed tips match integer server intersections. A destination on a barrier
 // sees its near face; an intersection strictly before it blocks the ray.
+// `between` is set for a ray that slants down from an airborne eye: the parts of
+// the way at which it sinks below the segment's top and below its foot. It does
+// not block level with its top, but does hide the floor it stands on.
 export function rayVisible(origin, target, segments) {
   const dx=target[0]-origin.x,dy=target[1]-origin.y;
-  for(const [a,b] of segments) {
+  for(const segment of segments) {
+    const [a,b]=segment,[after,until]=segment.between || [-1,1-2e-10];
     const sx=b[0]-a[0],sy=b[1]-a[1],qx=a[0]-origin.x,qy=a[1]-origin.y;
     const cross=dx*sy-dy*sx;
     if(Math.abs(cross)>1e-10) {
       const t=(qx*sy-qy*sx)/cross,u=(qx*dy-qy*dx)/cross;
-      if(t>=-1e-10 && t<1-1e-10 && u>=-1e-10 && u<=1+1e-10) return false;
+      if(t>=-1e-10 && t>after+1e-10 && t<=until+1e-10 && u>=-1e-10 && u<=1+1e-10) return false;
     } else if(Math.abs(qx*dy-qy*dx)<1e-10) {
       const axis=Math.abs(dx)>=Math.abs(dy)?0:1,d=axis===0?dx:dy;
       if(!d) continue;
       const p=axis===0?origin.x:origin.y;
       const lo=Math.min((a[axis]-p)/d,(b[axis]-p)/d),hi=Math.max((a[axis]-p)/d,(b[axis]-p)/d);
-      if(hi>=0 && lo<1-1e-10) return false;
+      if(hi>=0 && hi>after+1e-10 && lo<=until+1e-10) return false;
     }
   }
   return true;
