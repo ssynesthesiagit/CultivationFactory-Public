@@ -2082,7 +2082,7 @@ def engine_button_description(row: dict[str, Any]) -> str:
     typed = (row.get('parameters') or {}).get('typed') or {}
     names = _AuthorityNames(_authority_index())
     usage = usage_explanations(typed, names, row.get('display_name') or 'This action')
-    return ' '.join(part for part in (_text_only_sentence(row), text, _variant_cost_sentence(row, typed), usage) if part)
+    return ' '.join(part for part in (typed.get('inward_line'), _text_only_sentence(row), text, _variant_cost_sentence(row, typed), usage) if part)
 
 
 def text_only(row: dict[str, Any]) -> bool:
@@ -2163,7 +2163,7 @@ def engine_button_layout(row: dict[str, Any], *, fallback_text: str = "") -> dic
     names = _AuthorityNames(_authority_index())
     usage = usage_explanations(typed, names, row.get('display_name') or 'This action')
     return layout_action(row, fallback=lambda item: _compiled_description(item) or fallback_text,
-                         extra=[part for part in (_text_only_sentence(row), _variant_cost_sentence(row, typed), usage) if part])
+                         extra=[part for part in (typed.get("inward_line"), _text_only_sentence(row), _variant_cost_sentence(row, typed), usage) if part])
 
 
 def _toggle_description(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str] | None = None) -> str:

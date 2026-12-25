@@ -67,7 +67,7 @@ def _sheet(aspect: str, talents: list[str], *, dc: int = 16) -> dict:
             "primary_resource": {"name": "Stamina", "maximum": 60}, "armor_class": {"base_value": 14}, "hit_points": {"maximum": 80},
             "speed": {"walking_ft": 30}, "technique_save_dc": dc, "technique_attack_bonus": 8,
         },
-        "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]},
+        "path_and_subpath": {"path_record_ids": ["tianxia.path.qi_cultivation"]},
         "equipment": [KIT],
         "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": list(talents),
                                 "automatic_aspect_component_record_ids": []},

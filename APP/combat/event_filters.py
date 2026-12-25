@@ -134,7 +134,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   on_foot (no Fly or Swim Speed), in_metal (metal armour or a Shield), bears_metal (that, or a metal weapon),
                   bears_wood (a weapon that is not metal),
                   grounded (on firm ground; "grounded 10": at most that many feet above it), "beside 2" (that many of its enemies stand
-                  next to it), "from dreams" (it bears a condition that an ability of this Aspect gave it),
+                  next to it), "on ground ash,fire" / "beside ground ash,fire" (it stands on ground of such a kind, or in or next to it), "holding harm" (damage waits in its Held Harm), "from dreams" (it bears a condition that an ability of this Aspect gave it),
                   fooled (cannot tell the owner from its false images), misled (no Truesight or Blindsight of it reaches the owner),
                   spent (no Cultivation Points left), sealed (one of its cultivation systems is suppressed), "lower 6" (that many
                   Cultivation Levels below the owner), "holds 10 corruption" (at least that many points of this pool), "int 7" (an Intelligence score of 7 or lower; "str 12" likewise),
@@ -812,6 +812,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return who.position.z > 0 and remains_aloft(engine, who)
     if state == "grounded" or state.startswith("grounded "):  # "grounded 10": at most that many feet above firm ground
         return who.position.z * 5 <= int(state[9:] or 0) and not _in_state(engine, owner, who, "in_water|incorporeal")
+    if state.startswith(("beside ground ", "on ground ")):  # "beside ground fire,smoke": in or next to ground of one of these kinds
+        where, _, kinds = state.partition(" ground ")
+        return _on_ground(engine, who, set(kinds.split(",")), 1 if where == "beside" else 0)
     if state.startswith("beside "):  # "beside 2": at least that many of its enemies stand next to it
         return sum(other.active and other.team_id != who.team_id and engine._distance_actor_to_actor(other, who) <= 5
                    for other in engine.state.actors.values()) >= int(state[7:])
@@ -927,6 +930,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return len(used) >= int(state.split(" ")[1])
     if state == "conducting":
         return bool((engine._event_told.get("typed") or {}).get("carried_by"))
+    if state == "holding harm":
+        from .deferred_damage import capacity, held
+
+        return held(who, capacity(engine, who)[0]) > 0
     if state.startswith("holding "):
         _, count, pool = state.split(" ")
         return int(who.resources.get(pool) or 0) >= int(count)
@@ -1112,8 +1119,6 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("near "):
         feet, _, area = state[5:].partition(" ")
         return near(engine, owner, who, area, int(feet)) if feet.isdigit() else near(engine, owner, who, state[5:])
-    if state.startswith("beside ground "):  # "beside ground fire,smoke": in or next to ground of one of these kinds
-        return _beside_ground(engine, who, set(state[14:].split(",")))
     if state.startswith("natural "):  # "natural 60 water": such ground of the map itself is that close, not what somebody made
         feet, kind = state[8:].split(" ")
         return natural_ground(engine, who.position, kind, int(feet))
@@ -1366,9 +1371,9 @@ def near(engine: Any, owner: Any, who: Any, area: str, feet: int | None = None) 
         bears_mark(one, owner.entity_id, area) and engine._distance_actor_to_actor(one, who) <= feet for one in engine.state.actors.values())
 
 
-def _beside_ground(engine: Any, who: Any, kinds: set[str]) -> bool:
-    """Whether an area or map ground of one of these kinds is where it stands or next to it: by the name of its terrain, by its
-    material, or by the damage type the area deals."""
+def _on_ground(engine: Any, who: Any, kinds: set[str], beside: int) -> bool:
+    """Whether an area or map ground of one of these kinds is where it stands, or up to that many squares beside it: by the name of
+    its terrain, by its material, or by the damage type the area deals."""
     from . import terrain_materials, zones
 
     def dealt(rows: Any) -> set[str]:
@@ -1382,10 +1387,10 @@ def _beside_ground(engine: Any, who: Any, kinds: set[str]) -> bool:
         named = [*(profile.get("terrain") or ()), *(str((profile.get(part) or {}).get("material")) for part in ("wall", "visual"))]
         return dealt(profile).union(*(name.split() for name in named))
 
-    if touches(engine, who, [zone for zone in zones.typed_zones(engine) if kinds & words(zone)]):
+    if touches(engine, who, [zone for zone in zones.typed_zones(engine) if kinds & words(zone)], beside * engine.grid.square_size_ft):
         return True
     x, y, z = who.position.x, who.position.y, who.position.z
-    return any(kinds & {row["material"]} for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+    return any(kinds & {row["material"]} for dx in range(-beside, beside + 1) for dy in range(-beside, beside + 1)
                for row in terrain_materials.query(engine, (x + dx, y + dy, z)))
 
 

@@ -2646,6 +2646,9 @@ class TabletopService:
                                 {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])})
         from factory_authoring.record_display import record_display
 
+        typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]
+        inward = {row["source"]: row["inward_line"] for row in reversed(typed) if row.get("inward_line")}
+
         def present_entry(item):
             display = record_display(str(item.get("id") or "").split("#", 1)[0])
             item["hover"] = ({"text": display["text"], "player_card": display} if display else
@@ -2653,6 +2656,9 @@ class TabletopService:
                     "parameters": {"description": item.get("text") or item.get("summary") or ""}}))
             if display:
                 item["text"] = display["text"]
+            if line := inward.get(item.get("id")):
+                item["text"] = f"{line}\n{item['text']}"
+                item["hover"]["context"] = line
             for entry in item.get("entries") or []:
                 present_entry(entry)
         for group in library.get("groups") or []:

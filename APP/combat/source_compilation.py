@@ -113,7 +113,7 @@ _FIELDS = {
 }
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
 # "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
-_OPTIONAL = {"forced_movement_reduction": frozenset({"stops_lower_cl", "aspects"}), "crosses_creatures": frozenset({"hostile"}),
+_OPTIONAL = {"forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
              "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"}),
              "fall_damage_less": frozenset({"per_cl", "amount"}), "slam_damage_less": frozenset({"per_cl", "amount"})}
 _ROLES = frozenset({"act", "resist"})
@@ -225,7 +225,7 @@ def _compile_passive_traits(passives: list[dict[str, Any]], info: dict[str, Any]
         seen: set[tuple[str | None, ...]] = set()
         for value in traits:
             trait = _validated_trait(value, feature_id)
-            one = (trait["kind"], str(trait.get("self")), trait.get("mode"), *trait.get("purposes", ()))
+            one = (trait["kind"], str(trait.get("self")), trait.get("mode"), trait.get("from_cl"), *trait.get("purposes", ()))
             if one in seen:
                 raise ValueError(f"Invalid passive traits for {feature_id}: repeated kind {trait['kind']}")
             seen.add(one)

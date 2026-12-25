@@ -27,6 +27,8 @@ POINTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 BUDGET = 27
 CAP = 20
 RISE_LEVELS = (4, 8, 12, 16, 19)
+INWARD = ("An Aspect teaches you its base arts at once, and opens the rest of its arts to you. A Body Refiner's Qi stays in the body: arts that others "
+          "send out work by touch or around you, and most Aspects strengthen your body in return.")
 
 Option = dict[str, Any]
 Why = Callable[[str], str | None]
@@ -213,7 +215,8 @@ class Walk:
             held.update({name: path_keys.path_name(path_id) for name in picked})
 
     def dao(self) -> None:
-        aspect = self.slot("dao", "aspect", "First Aspect", self.menus.aspects, why=lambda key: self.why_aspect(key, known_is_fine=True), shared="aspects")
+        body = {"line": INWARD} if self.have["paths"] == [path_access.BODY] else {}
+        aspect = self.slot("dao", "aspect", "First Aspect", self.menus.aspects, why=lambda key: self.why_aspect(key, known_is_fine=True), shared="aspects", **body)
         if aspect:
             self.learn_aspect(aspect[0])
             self.talent_slot("arts", "aspect_talent", f"First talent of {self.menus.names[aspect[0]]}", 1, aspect[0])

@@ -1,12 +1,7 @@
-"""Which Paths may learn which Aspects, and Body Refining's external projection.
+"""Which Paths may learn which Aspects (what a body's Qi may reach: combat/body_variants.py).
 
 authority/Tianxia_Aspect_Path_Access_R1.json holds each Aspect's printed Primary / Secondary / Rare Path lines. A Path
 not listed cannot learn the Aspect (Ash lists Qi Cultivation and Spirit Awakening only). Conditional routes map a Path id to true for an un-gated printed route, or to a gate dict carrying any_owned_record_ids (the Venom Body Method/Scripture unlock); can_learn treats every non-dict route as a free route.
-
-The Path rules (Cultivator's Handbook Chapter 3, Path Identity Boundaries): "Body Refining normally acts through the cultivator's own
-body, a natural bodily weapon, an integrated weapon ... Every external projection requires a printed exception." A
-character whose only Path is Body Refining is therefore not offered a ranged technique (a Cultivation Attack or area
-beyond reach, not a weapon attack) from an Aspect Body Refining is not primary in.
 """
 
 from __future__ import annotations
@@ -26,9 +21,7 @@ BODY = "tianxia.path.body_refining"
 @lru_cache(maxsize=1)
 def _mechanics() -> dict[str, dict[str, Any]]:
     rows = rule_json(TYPED)["mechanics"]
-    return {key: {"aspect_id": row.get("aspect_id"), "economy": (row.get("activation") or {}).get("economy"),
-                  "range": row.get("range"), "area": row.get("area"), "weapon": bool(row.get("weapon_delivery")),
-                  "name": row.get("name")} for key, row in rows.items()}
+    return {key: {"aspect_id": row.get("aspect_id")} for key, row in rows.items()}
 
 
 def access() -> dict[str, Any]:
@@ -52,16 +45,6 @@ def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = (
                for path, route in entry["conditional"].items())
 
 
-def _projects(row: dict[str, Any]) -> bool:
-    if row.get("weapon") or row.get("economy") not in ("action", "bonus_action"):
-        return False
-    rng = row.get("range") or {}
-    feet = rng.get("feet") if isinstance(rng, dict) else None
-    area = row.get("area") or {}
-    ranged = isinstance(feet, (int, float)) and feet > 10
-    return ranged or bool(area.get("size_ft")) and not area.get("centered_on_self") and isinstance(feet, (int, float)) and feet > 5
-
-
 def blocked(choice_id: str, paths: Iterable[str], aspect_of_route: dict[str, str] | None = None,
             owned_ids: Iterable[str] = ()) -> str | None:
     """Why this choice is not for a character of these Paths, or None."""
@@ -74,7 +57,4 @@ def blocked(choice_id: str, paths: Iterable[str], aspect_of_route: dict[str, str
         aspect_id = row.get("aspect_id")
     if aspect_id and not can_learn(aspect_id, paths, owned_ids):
         return f"{access()[aspect_id]['name']} is not an Aspect your Path can learn"
-    entry = access().get(aspect_id or "") or {}
-    if row is not None and paths == {BODY} and entry.get("power", True) and BODY not in entry.get("primary", [BODY]) and _projects(row):
-        return f"{row.get('name')} projects Qi beyond the body (Body Refining needs a printed exception)"
     return None

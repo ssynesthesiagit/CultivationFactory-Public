@@ -225,7 +225,7 @@ def test_a_aspect_does_not_reach_a_creature_behind_a_wall():
 
 # ------------------------------------------------------------------------------------------------ 3. walls
 WEAPON = {"equipment": [{"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao"}, {"item_id": "tianxia.mortal.weapon.shortbow"}]}}],
-          "path_and_subpath": {"path_record_ids": ["tianxia.path.body_refining"]}}
+          "path_and_subpath": {"path_record_ids": ["tianxia.path.qi_cultivation"]}}
 
 
 def _earth_fight(**kw):

@@ -157,8 +157,8 @@ def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
     assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14  # the needle has three buttons
     both = _ways(_bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, cl=15), "")
     assert both["Demon Seed"] == [("qi", 1)] and both["Demon Seed (1 Stamina)"] == [("stamina", 1)]
-    assert both["Demon Seed + Daemonic Augment: Add +PB damage"] == [("qi", 2)]
-    assert both["Demon Seed (1 Stamina) + Daemonic Augment: Add +PB damage"] == [("stamina", 2)]
+    assert both["Demon Seed + Daemonic Augment: Gain PB Temporary HP"] == [("qi", 2)]
+    assert both["Demon Seed (1 Stamina) + Daemonic Augment: Gain PB Temporary HP"] == [("stamina", 2)]
     assert both["Hunger-Refining Breath (2 Stamina)"] == [("stamina", 2)]
 
 

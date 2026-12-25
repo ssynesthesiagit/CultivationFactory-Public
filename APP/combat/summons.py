@@ -21,6 +21,7 @@ from typing import Any
 
 from rule_files import rule_json
 from .gate2_runtime_models import ActionDefinition, ActorState, ActorTemplate, EconomyKind, Position
+from .body_variants import REACH
 from .creature_types import from_record as printed_creature_types
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "summons.json"
@@ -302,6 +303,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     for source_id, source in (table.get("sources") or {}).items():
         if source_id in ("tamer", "rider") or (source.get("ability") or source_id) not in owned or not all(need in owned for need in source.get("requires") or []):
             continue
+        if (mechanics.get(source_id) or {}).get("inward"):  # combat/body_variants.py: it rises within reach
+            source = {**source, "range_ft": REACH}
         key = source.get("group") or source["creature"]  # a "group" reuses a creature's stats under its own name (Legion's formations)
         creature = table["creatures"][source["creature"]]
         if source.get("name"):

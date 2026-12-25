@@ -53,7 +53,9 @@
         }
        ]
       }
-     ]
+     ],
+     "about": "attacker",
+     "within_ft": 60
     }
    ],
    "modifier": null,

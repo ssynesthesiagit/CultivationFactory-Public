@@ -399,14 +399,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Debt Imprint": [
     {
+      "source": "synergy.body.karma",
+      "name": "Karmic Body",
+      "text": "- Body Refining — Karmic Body (Requires Insight): Use your Body Refining key ability and Stamina; express Way of Karma through scars/tattoos; melee attackers hitting you automatically receive 1 Debt Imprint (no Reaction, 1/round)."
+    },
+    {
       "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds",
       "name": "Burden of Deeds",
       "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 3d8 Psychic plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
-    },
-    {
-      "source": "TAL_KARMA_RECORD_THE_DEED",
-      "name": "Record the Deed",
-      "text": "Record the Deed\nReaction\nRange: 60 ft (120 ft in Court, 300 ft Incarnation)\nTrigger: Witness a meaningful Cause within range\nUse Limit: Once per round\nPlace 1 Debt Imprint (harm, betrayal, oath-breaking, theft, cruelty) or 1 Grace Imprint (healing, protection, rescue, loyalty, mercy) on the responsible creature."
     }
   ],
   "Demon Mark": [
