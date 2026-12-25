@@ -507,7 +507,7 @@ class Scene:
                 if row["id"] in shown or row["kind"] in ("party", "promise", "cache") or row["kind"] == "player" and kind == "t" or row["holder"] and where["kind"] == "player":
                     continue  # what a player's character carries stands on their own sheet
                 if (where or row)["region"] not in (None, self.party["region"]) and not named(row["name"], action):
-                    continue  # over the sea, unless they speak of it
+                    continue  # in another land, unless they speak of it
                 state = f", {row['state']}" if row["state"] else f", with {where['name']}" if row["holder"] else f", at {where['name']}" if where else ""
                 found[row["id"]] = f"{row['name']} (played by someone else):" if row["kind"] == "player" else f"{row['name']} ({row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
                 known.setdefault(row["id"], []).extend([fact["text"]] if kind == "n" else world.notes(number, "fact", 3))

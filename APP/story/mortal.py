@@ -13,7 +13,7 @@ from weapon_requirements import owned_weapon_requirements
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
-LANDS = ("empire", "yamato", "jambudvipa")  # where somebody can be born; everybody counts the years by the first of them
+LANDS = ("empire", "yamato", "jambudvipa", "steppe")  # where somebody can be born; everybody counts the years by the first of them
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",
@@ -96,8 +96,8 @@ def plain(rows: list[list[str]]) -> str:
 
 
 def regions() -> list[dict]:
-    """For the front page: the lands that are open, and those that nobody has written yet."""
-    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "open", "sect")} for land in LANDS] + json.loads((REGIONS / "others.json").read_text(encoding="utf-8"))
+    """For the front page: the lands where one can be born."""
+    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "sect")} for land in LANDS]
 
 
 def rank(one: dict, land: dict) -> str:

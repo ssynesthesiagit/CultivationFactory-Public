@@ -90,11 +90,9 @@ function threshold() {
     el("section", { className: "doors" },
       el(living.length ? "h2" : "h1", {}, living.length ? "Begin another" : "Where are you born?"),
       el("div", { className: "door-row" },
-        home.regions.filter(one => one.open).map(one => el("article", { className: "door open" }, el("div", { className: `gate ${one.key}`, ariaHidden: "true" }),
+        home.regions.map(one => el("article", { className: "door" }, el("div", { className: `gate ${one.key}`, ariaHidden: "true" }),
           el("div", { className: "door-text" }, el("h3", {}, `${one.name}, ${one.native}`), el("p", {}, one.line),
-            el("p", { className: "muted" }, `Its trial belongs to the ${one.sect}.`), el("ul", { className: "worlds" }, home.worlds.map(each => world(each, one.key)))))),
-        home.regions.filter(one => !one.open).map(one => el("article", { className: "door" }, el("p", { className: "hanzi", lang: "zh-Hant" }, el("span", {}, one.hanzi)),
-          el("div", { className: "door-text" }, el("h3", {}, one.name), el("p", {}, one.line), el("p", { className: "muted" }, "Opens later")))))),
+            el("p", { className: "muted" }, `Its trial belongs to the ${one.sect}.`), el("ul", { className: "worlds" }, home.worlds.map(each => world(each, one.key)))))))),
     ...(dead.length ? [el("section", { className: "lives the-dead" }, el("h2", {}, "The dead"), el("ul", {}, dead.map(life)))] : []));
   scrollTo(0, 0);
 }
@@ -116,7 +114,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
     home.lives.filter(one => one.world === world.number && one.region === land && one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
   const kinds = el("select", { id: "background", onchange: event => birth({ world, land, background: event.target.value, spent, past, who: own() }) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
-  const lands = el("select", { id: "land", onchange: event => birth({ world, land: event.target.value, background: kinds.value, spent, past, who: own() }) }, home.regions.filter(one => one.open).map(one => el("option", { value: one.key, selected: one.key === land }, one.name)));
+  const lands = el("select", { id: "land", onchange: event => birth({ world, land: event.target.value, background: kinds.value, spent, past, who: own() }) }, home.regions.map(one => el("option", { value: one.key, selected: one.key === land }, one.name)));
   const sex = el("select", { id: "sex" }, [["f", "Woman"], ["m", "Man"]].map(([value, text]) => el("option", { value, selected: value === life.lean }, text)));
   const told = el("textarea", { id: "who", rows: 6, maxLength: 3000, value: who || life.who || "", placeholder: "Looks, temper, habits, history. A few words are enough.", oninput: () => { write.textContent = offer(); } });
   const untouched = () => before && told.value === life.who;
@@ -670,7 +668,7 @@ function map() {
     el("p", {}, `What can be found there is of the ${one.grade} grade.${one.walked ? " You have come through it before." : ""}`),
     on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out for it who has the trial still ahead.") : storm || document.querySelector("#composer").hidden ? null : button("Set out", () => send("errand", one.title), "primary")),
     el("p", { className: "muted" }, "The number is the level of a place, and it stays what it is, however far you come. Gold is above you. Red is a whole realm above you."),
-    group("Over the sea", crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. The fare is ${way.fare}${way.works ? ", and whoever has not got it works for it on board" : ""}. What you are here counts for nothing there, and it waits for you until you come back.`),
+    group("The other lands", crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. The fare is ${way.fare}${way.works ? ", and whoever has not got it works for it on the way" : ""}. What you are here counts for nothing there, and it waits for you until you come back.`),
       on || storm || document.querySelector("#composer").hidden ? null : button(way.title, () => send("cross", way.title)))))];
 }
 

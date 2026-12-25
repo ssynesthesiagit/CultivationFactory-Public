@@ -1,18 +1,18 @@
-"""The way from one land to another: days on the water, a fare, and a shore where nobody knows whoever comes.
+"""The way from one land to another: days on the way, a fare, and a place where nobody knows whoever comes.
 
 What somebody is at home stays there (gm.Scene.stands): a disciple's robe, a price on their head and what they owe wait until they come back.
-What the way is like stands in ``regions/*.json`` under "crossings", and what people want of a stranger who has just landed under "Ashore" in ``*_matters.md``.
+What the way is like stands in ``regions/*.json`` under "crossings", and what people want of a stranger who has just come under "Ashore" in ``*_matters.md``.
 """
 from __future__ import annotations
 
 from . import mortal, pace
 from .world import DAY, HOUR, clock_label, listed
 
-OVERSEAS = "OVER THE SEA: {ways}. Whoever wants to go says so, and then the game takes them there."
+ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
 GOES = """({who} {goes} {leaves}, {by}: {days} days on the way. {fare} It is {when} when they arrive. Tell the passage first, in three or four sentences: {about} One thing from it close up: {sight} \
-Then where they land: {place}. {looks} {eyes} {hand})"""
+Then where they arrive: {place}. {looks} {eyes} {hand})"""
 FIRST = """{name} has never been in {land}. Show it as somebody from {home} sees, hears and smells it for the first time, and say in plain words what each strange thing is, and what the people there mean by it. \
-They hear at the first word that {name} comes from over the sea, and treat them so."""
+They hear at the first word that {name} comes from another land, and treat them so."""
 AGAIN = "{name} has been here before: show what is still the same and one thing that has changed."
 
 
@@ -21,16 +21,16 @@ def every(scene) -> dict[str, dict]:
 
 
 def _worth(way: dict) -> str:
-    return f"{way['days']} days away, costs {mortal.coins(way['fare'])}, or work on board"
+    return f"{way['days']} days away, costs {mortal.coins(way['fare'])}, or work on the way"
 
 
 def page(scene) -> str:
-    return "" if scene.actor["data"].get("errand") or not (ways := every(scene)) else OVERSEAS.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(way)}, {way['by']}" for way in ways.values()))
+    return "" if scene.actor["data"].get("errand") or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(way)}, {way['by']}" for way in ways.values()))
 
 
 def meant(scene) -> dict:
     """What the player's own words can mean, for standing.meant."""
-    return {title: ("cross", f"{title} {mortal.region(way['to'])['native']} ship sail sea overseas passage", _worth(way)) for title, way in every(scene).items()}
+    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(way)) for title, way in every(scene).items()}
 
 
 def view(scene) -> list[dict]:
@@ -40,7 +40,7 @@ def view(scene) -> list[dict]:
 
 
 def go(scene, marks: list[dict], title: str) -> str:
-    """Take everybody in the party over the sea. Returns what the game master is told."""
+    """Take everybody in the party to another land. Returns what the game master is told."""
     world, one, way, leaves, broke = scene.world, scene.actor, every(scene)[title], scene.land, []
     land = scene.land = mortal.region(way["to"])
     scene.passes((world.now // DAY + way["days"]) * DAY + 9 * HOUR)
@@ -54,7 +54,7 @@ def go(scene, marks: list[dict], title: str) -> str:
             scene.on_coin(marks, each["name"], f"-{way['fare']} CC", "for the passage")
     who, start = listed(scene.living), world.named(land["start"], "place")
     been = world.one("SELECT 1 FROM knows WHERE who=? AND thing=?", one["id"], start["id"])
-    world.happened(f"{who} left on a ship for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - way["days"] * DAY)
+    world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - way["days"] * DAY)
     scene.party["region"], scene.party["data"]["ashore"] = land["key"], scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
