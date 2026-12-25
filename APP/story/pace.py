@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, mysteries, standing
+from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, mysteries, signs, standing
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -69,15 +69,6 @@ SETTLED = """This is the end of the matter, and a moment that counts. What {name
 BESIDE = """{name} has turned to {other}, and {other}'s own player answers that. 60 words at most, in one paragraph: what {name} does, how it looks to the people around them, and what goes on there meanwhile. Stop before {other} has answered."""
 OTHERS = """ {other} is there as well and belongs to somebody else at this table: tell where {other} stands and what happens to them, and leave it to their player what {other} says, does, wants or decides."""
 WILL = "{who} has wanted something in this all along, and now they {how}"
-TURNS = (
-    "somebody who was not meant to hear of it has heard, and stands there", "the price goes up, and it is no longer only about money",
-    "it comes out that one of them has lied to {name} from the start", "somebody else wants the same thing, has more to offer, and is already here",
-    "somebody with an office takes notice, and asks {name} first", "what {name} was after is not to be had any more, and something dearer is",
-    "it has to be now, much sooner than anybody said", "the blame for it falls on {name}, and the others let it",
-    "the weakest one there stops giving way", "what it is really about comes out, and it is much older than today",
-    "something gives way that everybody trusted: a floor, a rope, a door, somebody's temper", "something is there that only looks like a person, and it has been listening",
-    "the weather, the water or the dark gets there first", "a body decides it: somebody bleeds, faints, is sick or strikes out",
-    "somebody offers {name} something to look away", "somebody who had nothing to do with it is hurt over it")
 HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
 BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
@@ -124,13 +115,13 @@ def beat(scene, words: str, ask, away: bool = False) -> dict:
     if away or left and (words == scene.offered().get("away") or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
-        return {"order": SETTLED.format(name=name), "ends": True, **_onward(scene, words)}
+        return {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True, **_onward(scene, words)}
     if left == 2:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them
         scene.party["data"]["behind"] = ""
     behind = scene.party["data"].get("behind")
-    return {"order": (ANSWERED if left else START).format(name=name) + (HIDDEN.format(name=name, behind=behind) if behind else ""), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
+    return {"order": (ANSWERED.format(name=name) if left else START.format(name=name) + signs.shape(scene)) + (HIDDEN.format(name=name, behind=behind) if behind else ""), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
 
 
 def others(scene) -> list[dict]:
@@ -160,15 +151,16 @@ def _turned(scene, words: str, ask) -> dict | None:
 
 
 def _turn(scene, words: str) -> str:
-    """What the matter turns on: what is behind it, what somebody there is like, or something from outside."""
+    """What the matter turns on: what is behind it, what somebody there is like, or nothing but the hour of the day. That gives each of them its shape."""
+    way = signs.turn(scene)
     if behind := scene.party["data"].pop("behind", ""):
-        return BEHIND.format(name=scene.actor["name"], behind=behind.rstrip("."))  # the sentence it stands in has its own full stop
+        return f"{BEHIND.format(name=scene.actor['name'], behind=behind.rstrip('.'))}, and {way}"  # the sentence it stands in has its own full stop
     if (around := mind.around(scene, words)) and mortal.chance.random() < 2 / 3:
         one = mortal.chance.choice(around)
         if (how := mind.will(scene, one, words)) == mind.HOW[0]:
             scene.party["data"].setdefault("threat", {"who": one["id"]})
-        return WILL.format(who=one["name"], how=how)
-    return mortal.chance.choice(TURNS).format(name=scene.actor["name"])
+        return f"{WILL.format(who=one['name'], how=how)}, and {way}"
+    return way
 
 
 # From one matter to the next
@@ -208,7 +200,7 @@ def _onward(scene, words: str) -> dict:
     text, place, more = hidden.corner(scene) or _matter(scene, words, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
-    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text)
+    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + signs.shape(scene, at)
     return {"left": mortal.chance.choice((2, 3, 3)) * len(scene.living), "leap": {"at": at, "night": (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY, "place": place, "head": f"◇ {when}, {place['name']}", "ask": ask, **more}}
 
 

@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, voice, war
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, signs, souls, standing, stones, treasures, trial, voice, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -304,6 +304,8 @@ class Table:
                     began = scene.place["id"]
                     if leap:
                         self._marks(party_id, pace.go(scene, leap))
+                    if day := signs.dawns(scene):
+                        self._line(party_id, "sign", player_id, day["name"], day)
                     if kind == "ask":  # a mistake is put right at once
                         self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT", "DONE")]))
                     else:  # the game has already settled the time, and nobody has paid for anything or gone anywhere before their first turn
@@ -903,7 +905,7 @@ class Table:
             old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone to another land has left all that behind
             if old or len(scene.lines) > gm.ENOUGH:
                 old = old or scene.lines[:-gm.KEEP]
-                text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
+                text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note", "sign"))], limit=220, heat=0.3)
                 with self.world.saving():
                     row = self.world.db.execute("INSERT INTO summary(party,upto,at,text) VALUES(?,?,?,?)",
                                                 (scene.party["id"], old[-1]["id"], old[0]["at"], text.strip())).lastrowid
@@ -941,6 +943,7 @@ class Table:
             "place": {"id": place["id"], "name": place["name"], "about": place["about"], "in": inside and inside["name"]},
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
+            "sign": signs.view(world, one),
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
             "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),

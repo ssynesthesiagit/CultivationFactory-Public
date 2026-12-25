@@ -177,6 +177,16 @@ dt { color: var(--cf-muted); }
 .hexagram { display: grid; gap: 5px; align-content: start; width: 52px; padding-top: 4px; color: var(--cf-faint); }
 .hexagram i { height: 6px; background: currentColor; }
 .hexagram .broken { background: linear-gradient(90deg, currentColor 41%, transparent 41% 59%, currentColor 59%); }
+.hexagram .moves { color: var(--cf-gold-text); }
+.hexagram .hour { color: var(--cf-accent); }
+.omen { display: grid; gap: var(--space-4); }
+.omen.dawns { padding-block: var(--space-4); border-block: 1px solid var(--cf-line); }
+.sign { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.sign .hexagram { gap: 4px; width: 40px; color: var(--cf-muted); }
+.sign .hexagram i { height: 5px; }
+.sign strong { font: 700 var(--text-lg)/1.2 var(--cf-font-display); }
+.sign p { margin-top: var(--space-1); color: var(--cf-muted); line-height: 1.5; }
+.sign + .sign .hexagram { opacity: .7; }
 .refused { display: grid; justify-items: start; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); }
 .pick { display: grid; gap: var(--space-2); }
 .pick span:last-child { max-width: 70ch; color: var(--cf-muted); line-height: 1.5; white-space: pre-line; max-height: 40vh; overflow-y: auto; }
