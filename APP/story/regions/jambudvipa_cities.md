@@ -253,7 +253,7 @@ A black city on a plateau of iron. In its gates one feels what one has on one's 
 ## Vaishali
 12 | 57.9 23.7 | by river boat, far up the middle river
 Witness Ambika | A small sharp woman of 56 with a string of nine hundred knots, who repeats what people say under her breath. | An oath sworn by her grandmother founded the wealth of six houses. It was a false one. The city has believed it, and that is worse than if it had noticed.
-The republic of ten thousand oaths. It has no king, and nobody has missed one. The city's pattern holds to whatever has been sworn aloud before three witnesses, and so everything is sworn: loans, marriages, the price of eggs.
+A republic held together by sworn words. It has no king, and nobody has missed one. The city's pattern holds to whatever has been sworn aloud before three witnesses, and so everything is sworn: loans, marriages, the price of eggs.
 - In the great ring anybody may speak who can keep on his feet. Votes are taken with coloured sticks, and people lie about the colour.
 - Before the south gate wait those who have no witness yet. Some of them were born there.
 - Enemies come here to sign, and sit in the same tea house afterwards, and are civil.
@@ -353,3 +353,83 @@ The city of three calendars: one for taxes, one for the gods and one for the sea
 - One buys a good hour here, for a wedding, a voyage or a murder. In a side street they are sold second hand.
 - Workers fear the days that are put in, since rent is due on them and wages are not.
 - Everybody is late by one calendar and early by another, and has an excuse ready in writing.
+
+## Suvarnapura
+13 | 23.5 41.3 | by coast boat to the gilded mole, and in through the weighing shed
+Weigher Hema | A woman of 64 with gold leaf on both thumbs, who holds whatever she is handed a moment too long. | She lays her thumb on the scale, and always for the poorer side. In forty years it has cost the princes one palace, and they have begun to count.
+A city of merchant princes round one golden scale. It weighs anything that is laid on it: pepper, a grudge, eleven years of somebody's life. What has been weighed can be sold, and is.
+- Once the debts there became catching, and went from hand to hand like a cough. Since then accounts are done in whispers, in houses with felt on the doors.
+- Years of life are traded before noon. The sellers are young, and sit on a bench with a view of the sea.
+- The princes have themselves weighed in public each New Year. Whoever has got lighter is no longer greeted.
+
+## Matrika-Nagara
+10 | 52.9 30.5 | on foot, past milestones that one should not read aloud
+Signwriter Ekakshara | A man of 47 with ink up to his elbows and a bandage over his mouth, who answers on a slate. | He has learned one word that he should not know. It is under the bandage, and it wants to be said.
+A city of scribes, where a sign that the right hand has written in the right place does what it says. SHUT will keep a door shut against an army. Spelling is a matter for the watch.
+- Most of the people there cannot read. They pay somebody to tell them what is written on their own house.
+- One can hire a name for an afternoon, if one has to go to court and would sooner send somebody else.
+- A mistake that the archive has copied becomes true. There is a queue of people at the side door with suggestions.
+
+## Karunapura
+7 | 56.1 39.6 | by pilgrims' boat, and the helpers are standing on the bank already
+Almoner Dayavati | A round, radiant woman of 58 with a ladle in one hand and a ledger in the other. | She owes more than anybody in the city. A boy pulled her out of the river when she was six, and he has become a very hard man.
+Nobody may be left lying in Karunapura. The pattern under the city closes wounds, and helping is the law. Whatever has been given is written down, and is owed.
+- The houses in which the debts are kept are called Mercy Ledgers. They have bars on the windows and fresh flowers in front.
+- People with the fever hide in the reeds, so that they will not be saved.
+- One pays by carrying soup, by mending the road, or by saving somebody else. Strangers who look pale are much sought after.
+
+## Mandapika
+5 | 40.1 41.5 | by ox cart, with half of the land on the same road
+Fair-Warden Bahu | A man of 52 with a very long stick and a very short temper, who knows every stall by its smell. | He feels each stall that has not been declared as an itch in his left foot. There has been one under his own bed since the spring.
+For most of the year it is an empty field with a wall round it, and five times a city: for cattle in spring, for pilgrims in the heat, for menders in the rains, for grain in autumn and for books in winter.
+- The ground holds a thief by the ankles, if the stall had been declared. The others are behind the wells, and are cheaper.
+- The book fair is held at night with the lamps covered. Half of the schools of the land come to buy back their own secrets.
+- Between the fairs eleven people live there, and each of them is the mayor.
+
+## Jalasreni
+6 | 24.0 31.5 | on foot from well to well, and one brings one's own bucket
+Well-Keeper Trisha | A lean woman of 61 with a rope burn round each palm, who listens at the well before she lets anybody drink. | The seventh well has been dry for two years. She fills it herself at night, out of the first.
+A dry city on seven public wells that are joined deep down. The water remembers who drew too much, and comes up more slowly for their grandchildren.
+- One drinks by rank, from the first well down to the seventh, and people have married for a better rope.
+- Whoever comes in from the drought waits outside the wall with an empty jar. Some of the jars have been standing there longer than the houses.
+- Each well has a family of keepers, and each family a song for letting down the bucket. To sing somebody else's is theft.
+
+## Muktadwipa
+9 | 60.5 85.2 | by pearl boat between the reefs, with everything on board written down beforehand
+Reckoner Ganita | A tall person of 70 with a string of grey pearls between their fingers, who finishes counting before they say good day. | There is a spirit in one of the pearls. It saw a murder and will swear to it. The Reckoner was paid to lose it, and has grown fond of it.
+An island city on a reef, in which everything has its value set down: cargo, eyesight, a good name. The sum hangs beside each front door and is corrected in chalk.
+- Traders leave a child there as a pledge. The children go to school together, and by now they own a third of the harbour.
+- Pearls are heard as witnesses. They are laid in a saucer of milk beforehand, to calm them.
+- Whoever thinks that they have been valued too low may appeal. It is done by diving.
+
+## Vidyagrama
+4 | 37.7 55.3 | on foot, along a road with rules of grammar cut into the milestones
+Examiner Pandu the Lenient | A man of 55 with cotton in both nostrils, who has let nobody through since the rains. | He sat the examination thirty-one times himself, and passed by a mistake in the lists. He has been looking all his life for whoever was struck off in his place.
+The cheap town for examinations. Whoever cannot pay for Tasila learns there, nine to a room, in halls that sharpen the memory until it hurts.
+- Cheating brings on a nosebleed. One can tell from the washing on the roofs how the term is going.
+- Nothing that was learned in those halls is ever forgotten. Old pupils come back after forty years on account of a borrowed pen.
+- The soup sellers have listened at the wall for so long that they know all of the answers. They sit the examination for others, and charge by the bowl.
+
+## Bhadrika
+4 | 84.9 39.6 | with the seed carts, and one has one's pockets turned out for weevils
+Bell-Keeper Godhuma | A woman of 44 with flour in her eyebrows, who stops in the middle of a word when a bell rings. | The ninth bell has been ringing softly for a month and nobody else seems to hear it. It is the one for seed that will come up as something else.
+Nineteen granaries with a bell under each. They ring by themselves: one for rats, one for damp, one for floods, one for a false measure, and at each of them the whole town runs.
+- Seed is kept there that is older than the kings. A handful of each sort is sown every year, so that it stays in practice.
+- After the harvest the sects send for grain, with a polite letter and forty men.
+- The children are named after sorts of millet. Some matches are advised against, since the two would not keep in one jar.
+
+## Jalabandha
+8 | 74.5 20.0 | by barge, through fourteen gates, and at each of them somebody has to be asked
+Lock-Mother Setu | A broad woman of 66 with a crank over her shoulder, before whom the judges get up. | In her first year she left a gate shut for an hour, out of spite, and there was a village below it. It still sends her a basket every spring, and the note says only that they are thinking of her.
+A city of locks. The river climbs through it in fourteen chambers, and whoever has the crank ranks above the magistrate, the tax office and the bride's father.
+- On some nights a gate opens by itself and the water goes uphill. The keepers stand beside it with their caps in their hands.
+- Boats wait for days. There are people in the third chamber who were born there.
+- If two families cannot agree they are put into an empty lock together, and the water is let in slowly.
+
+## Sindurapura
+6 | 44.9 15.7 | on foot, by the red road, on which brides have the right of way
+Judge Kumkuma | A woman of 59 with a red parting and three knives in her belt, who lets people finish speaking. | She cut herself loose from a husband who does not know it. He writes to her every month from some war, and she answers.
+The ground there knows what binds two people: a marriage mark, a child taken in at the fire, a widow's claim. Whoever lies about it gets red soles.
+- In the Severance Yard one can be cut loose from anybody, a husband, a mother, a lord, a twin. The knife is blunt on purpose.
+- On market days children without parents are carried round the fire, and people who have only stopped to look go home with one.
+- The judges are women and the clerks are widowers. Men of rank make a detour of three days round the city.

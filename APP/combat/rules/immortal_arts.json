@@ -1574,7 +1574,10 @@
         "duration": "one_minute",
         "rule": {
          "no_invisible": true,
-         "hiding_denied": true
+         "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+         ]
         }
        }
       ]
@@ -1656,7 +1659,10 @@
          "reading": "no hiding, no invisibility",
          "rule": {
           "no_invisible": true,
-          "hiding_denied": true
+          "hiding_denied": [
+           "visual_concealment",
+           "sound_reliance"
+          ]
          }
         }
        ]
@@ -1687,7 +1693,10 @@
         "duration": "one_minute",
         "rule": {
          "no_invisible": true,
-         "hiding_denied": true
+         "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+         ]
         }
        },
        {
@@ -7873,7 +7882,10 @@
         "duration": "one_minute",
         "rule": {
          "no_invisible": true,
-         "hiding_denied": true
+         "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+         ]
         }
        }
       ]

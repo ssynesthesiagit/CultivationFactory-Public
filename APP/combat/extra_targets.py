@@ -281,7 +281,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         # the printed count with the nearest remaining creatures, the user
         # themself included); a player chooser keeps the full pool.
         automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
-    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, *(other.entity_id for other in reached)), actor,
+    nth = ctx.damage_cache["_picks"] = ctx.damage_cache.get("_picks", 0) + 1  # one use may ask twice with nothing happening in between
+    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, nth), actor,
                      "choice:needle.beauty_targets", options, labels={other.entity_id: other.display_name for other in others},
                      prompt=(str(row["choice_prompt"]).format(action=ctx.action.display_name, actor=actor.display_name,
                               first=first.display_name if first else "the original creature") if row.get("choice_prompt") else

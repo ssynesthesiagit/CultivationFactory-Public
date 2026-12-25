@@ -98,3 +98,19 @@ Eight hundred gods came out of the sea there, say the shrines, before there was 
 - It is being made ready. All over the islands shrines are standing empty, and the tracks lead here, and there are places for people too.
 - They were running from something. Whoever puts an ear to the hull can hear that it has followed them, and that it is a good swimmer.
 - The boat came to fetch them, and never to bring them, and it has been waiting all this time for somebody to come down and say no.
+
+## The Valley in the Tea Jar
+7 | 29.0 80.6 | by ferry to a tea house without a roof, and then in by the lid
+Tea Master Kuchiki | A man of 77 with a cracked bowl in his sleeve, who speaks low so as to cause no weather. | His lord had the valley folded into the jar with everybody in it, to hide it from the Shogun's surveyors, and he was to let them out after ten years. That was a hundred and sixty years ago. He has not found the right words yet.
+On a shelf in a tea house by the sea stands a brown jar with paper over its mouth. There is a valley inside: rice terraces, four hundred people, a small war, and a storm that goes round and round because it cannot find the way out.
+- The jar has a crack. It is raining into the tea house, and from far below one can hear people setting up ladders.
+- The people in there have found out where they live. They have made a jar of their own, and something is in it.
+- The shelf is empty. A merchant's porter is carrying the valley to Hakata on his back, and he has started to run.
+
+## The Street Behind the Mirror
+11 | 86.5 36.0 | by ship to the snow country, and then backwards through a gate
+Left-Hand Master Arimichi | A sword teacher of 50 whose coat is closed on the wrong side, and who bows a moment before one does. | He came in forty years ago after a thief, and caught himself. One of the two went home. He has never been certain which.
+In the snow stands a town in which every sign is written the wrong way round. A very large mirror was broken there once, and the streets have kept what was in it. In each alley the same sword form is being taught, and in each a little differently.
+- All of the alleys have begun to teach it the same way, and the pupils look a good deal like the guests.
+- There is one real house in among the others. It has a light on, and is older than the town.
+- The reflections have packed. They stand at the gate with their bundles, in the travellers' clothes, and say goodbye.

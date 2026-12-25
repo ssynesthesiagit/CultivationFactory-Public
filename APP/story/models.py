@@ -15,8 +15,6 @@ QWEN = {"chat_template_kwargs": {"enable_thinking": False}, "dry_multiplier": 0.
         "logit_bias": [[" user", False], [248069, False]]}  # with this word, or the mark that ends its thinking, it now and then begins to think aloud in the middle of a passage
 
 DEFAULTS = [
-    {"id": "inkling", "name": "Inkling", "about": "Local, on Tabik", "url": "http://127.0.0.1:11447/v1", "model": "inkling-dm",
-     "options": {"cache_prompt": True}},
     {"id": "qwen4-tabik", "name": "Qwen 4", "about": "Local, on Tabik", "url": "http://127.0.0.1:11449/v1", "model": "qwen4-35b-a3b",
      "options": QWEN},
     {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
@@ -68,7 +66,7 @@ def ready(row: dict) -> bool:
 
 def helper(folder: Path) -> dict:
     """Who designs characters and maps: the Qwen 4 that is running, on Tabik or on Swarmlord, otherwise the game master one has chosen."""
-    return next((row for row in DEFAULTS[1:3] if ready(row)), None) or chosen(folder)
+    return next((row for row in DEFAULTS[:2] if ready(row)), None) or chosen(folder)
 
 
 def silent(row: dict) -> str:

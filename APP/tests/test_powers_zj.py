@@ -2,7 +2,7 @@
 each with what must not happen."""
 import pytest
 
-from combat import life_state, objects
+from combat import life_state, needle, objects
 from combat.effect_cover import WallSection
 from tests.foundation_fight import *
 from tests.test_cost_alternatives import SWORD_KIT
@@ -59,6 +59,16 @@ def test_cut_healing_cuts_pools_and_temporary_hit_points_too(die, healed, shield
     f.e._gain_resource(f.foe, "resource:core.stamina", 10, "test")
     f.temp(FOE, 20)
     assert (f.foe.resources["resource:core.stamina"], f.foe.temporary_hp) == (healed, shield)
+
+
+def test_two_questions_of_one_use_stay_apart(monkeypatch):
+    """Catches: Twofold Waning's second pick given the answer to its first, which the table refuses ("End turn" too)."""
+    f, keys, ask = fight("#twofold_waning"), [], needle.ask
+    f.ally.team_id = f.foe.team_id
+    press(f, "Twofold Waning", FOE)
+    monkeypatch.setattr(needle, "ask", lambda engine, intent, key, *rest, **more: keys.append(key) or ask(engine, intent, key, *rest, **more))
+    f._give(FOE, {"type": "spend_mark", "mark": "Waning Mark", "applies_to": "target"})
+    assert len(keys) == len(set(keys)) == 2
 
 
 @pytest.mark.parametrize("amount", [30, 50])

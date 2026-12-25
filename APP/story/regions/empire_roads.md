@@ -154,3 +154,11 @@ West of the mountains lies a white desert to which people went to face the light
 - A tribulation is standing over the middle of the desert. It has been waiting for somebody for nine hundred years, and is in no mood to be particular.
 - The bones have found out that they can finish together what each of them could not do alone. They are short of one.
 - It has gone quiet. Nobody has ever heard it quiet, and the sand is running towards one place.
+
+## The Field of the Black Bell
+15 | 34.5 55.5 | with a caravan until the animals stop, and then on towards the sound
+Sergeant Without Orders | A soldier of 40 in the armour of no known dynasty, who salutes every guest and then looks to see whose side they are on. | He ran away an hour before the end. Each stroke gives him that hour once more, and he has never yet stayed.
+In the western emptiness a black bell hangs from a frame of spears. At each stroke an hour of some war begins again all round it, with everybody in it. The Empire's histories know of no such war, and there is a fine for asking.
+- Two hours have been struck at the same time. The dead of the one are fighting the dead of the other, and both sides are calling for more people.
+- A great family has sent somebody to find its founder in the field and to see which flag he is holding. They have found him, and he is waving to them.
+- It has struck the hour before the war. Two old friends are sitting at a table, everybody is still alive, and somebody has just come in with a letter.

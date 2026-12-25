@@ -1,5 +1,6 @@
 """Immortal Arts (Bible 07 "Immortal Arts and the Great Path"): what a design costs, and what it does once it is an ability of its owner."""
-from combat import immortal
+from combat import condition_text, immortal
+from combat.typed_executor import condition_rules
 from tests.foundation_fight import FOE, ME, Fight
 from tests.h1_support import mechanics, script
 
@@ -51,6 +52,10 @@ def test_an_art_is_an_ability_of_its_own_in_a_fight():
     assert any(event.payload.get("condition_id") == "condition:typed.restrained" for event in fight.e.events[start:])
     button = next(action for action in fight.e.action_catalog.values() if action.display_name == "The Art")
     assert "One idea." in button.parameters["typed"]["text"]
+    seen = Fight([IGNITE.partition("@")[0]], cl=20, score=30, qi=30, arts=[art(IGNITE, "REVELATION", ["exposure_mark"])])
+    script(seen.e, [19, 19, *[1] * 12])
+    seen.me_uses("The Art", FOE)
+    assert "It can't Hide" in [line for rule in condition_rules(seen.foe) for line in condition_text.mechanics(rule)]
 
 
 def test_an_art_that_answers_is_a_reaction():

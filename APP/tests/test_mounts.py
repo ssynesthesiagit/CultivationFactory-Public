@@ -13,7 +13,7 @@ import pytest
 
 from combat import typed_executor
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
+from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from combat import mounts
 from tests import review_sw_beastmastery_support as bm
 from tests.generic_reactions_support import FOE, foe_bundle
@@ -114,6 +114,9 @@ def test_the_rider_starts_on_a_2x2_mount_sharing_its_space(plain_bundle):
     assert mounts.mount_of(e, me) is mount and mounts.rider_of(e, mount) is me and mounts.controlled(mount)
     e._assert_invariants()
     assert not failed_lines(e)
+    # Seen from a square where the mount would hang over the map's edge, the rider stands on its own feet.
+    mount.position = Position(x=me.position.x - 1, y=me.position.y - 1)
+    assert set(e._actor_cells(me, Position(x=0, y=3))) == {(0, 3)}
 
 
 def test_a_riderless_character_has_no_mount():

@@ -130,3 +130,27 @@ A rose-apple tree on a bare plain, from which the land has its name. Its fruits 
 - It has flowered for the first time. Bees are coming, and they are coming from the outside, and each of them is as large as a temple.
 - Someone sits in the crown and saws. He has very good reasons, and he has written them down, and most of the wise people who have read them have stayed to help.
 - She has put down the jar. She has only sat down for a moment. In sixty cities the wells are at the last hand's breadth.
+
+## The Steps on the Plain
+9 | 38.1 25.2 | on foot, and one sees them for four days before one is there
+Step-Sweeper Laghu | A man of 36 with a broom and bad knees, who never looks up. | He has counted them: four hundred and six, and the last one was his brother. Since the winter his own name has been scratched on the underside of the next, which is still lying in the grass.
+A flight of steps stands in the plain, free on every side, and leads up to nothing. Pilgrims climb it and pray on the topmost. When one of them dies on the way home there is a new step in the morning.
+- Nine steps have been added in one night. The pilgrims are standing at the foot and counting one another.
+- It has reached something. A light is coming down, one step at a time, and it stops on each of them for as long as a person takes to say their name.
+- The lowest steps have gone, up to the height of a house, and there are four hundred people on the others.
+
+## The House Without a Door
+16 | 83.3 15.7 | on foot into the empty north-east, and then one waits for the sun to go out
+The One at the Window | A pale hand and half of a friendly face, in a window as narrow as a book, asking what year it is. | There are thirty people in there, or one who has been alone for long enough to have become thirty. They took the door in with them, so that something should stay outside. It has been standing beside the road ever since, and is good at looking like a milestone.
+A square of black wall, with windows that a cat would not get through. It has no door. When the sun is eaten there is the shadow of one on the east side, and it stands ajar.
+- The shadow of the door has stayed, in broad daylight, and it is wide open.
+- For a month the hand has been passing out notes to whoever goes by, and each of them is in the reader's own writing.
+- Somebody is knocking from inside. The wall has come nearer to the road since it began, and nobody has seen it move.
+
+## The Granary That Went Hungry
+17 | 21.6 35.3 | on foot, through fields that stand ripe and that nobody cuts
+Abbess Tandula of the Empty Bowl | A woman of 120, thin as a rake and very cheerful, who never turns her back on the sacks. | Her order taught the rice to live on ghosts. It has eaten all of her dead, and she has promised that it may have her too, if it keeps quiet until then.
+An order of cooks ended a famine there once, in nine days, by teaching the rice to eat ghosts. The famine is long over and the rice goes on growing. For a week's walk round about there is no grave in which anybody still lies.
+- A city in the drought has sent carts for seed. The first sacks are on the road already, and they are humming.
+- All of the ears have turned to one side. Somebody is walking there who died last year and has not noticed, with a child by the hand.
+- The ancestors of four cities have come to put an end to it, in rows, with sickles, and the rice is getting to its feet.

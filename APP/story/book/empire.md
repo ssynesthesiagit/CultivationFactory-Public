@@ -20,16 +20,16 @@ Nobody has seen the Emperor in forty years. Edicts still arrive on time, sealed,
 - The edicts come from a rival who already rules and waits to be thanked.
 
 ## Correct Qi Theory and the Five Phases
-Doctrine sorts all qi into five phases. Wood is growth, Fire is brightness, Earth is order, Metal is law, Water is hidden. Wood feeds Fire, Fire makes Earth, Earth bears Metal, Metal condenses Water, Water feeds Wood. Children chant it with a switch behind them. It serves well for medicine, weather and rice. An art that fits no phase is unclassified, and people have burned for teaching one.
+Doctrine sorts all qi into five phases. Whatever grows is Wood, whatever shines is Fire, whatever stays where it was put is Earth, whatever cuts and judges is Metal, and whatever keeps out of sight is Water. Each is mother to the next, and Water in the end is mother to Wood. Children chant it with a switch behind them. It serves well for medicine, weather and rice. An art that fits no phase is unclassified, and people have burned for teaching one.
 
 ## The phases in daily life
 Names, wedding days, door colours and medicines are chosen by phase. A Fire child gets a Wood name to feed it. Nobody signs on a Water day, since Water hides. Beds never point west. A child born with the wrong phase for the house may be sold to a family that lacks it. People call this a kindness, and the price is fixed.
 
 ## Sayings of the Empire
-"Qi without phase is smoke before law." "A root untaxed is a fire unbanked." "What Heaven gives as vapour, the Empire records as law." "The unregistered scripture is a grave with fresh ink." "Hidden currents serve the river or drown the village." Clerks quote them while they take the grain. Under the breath people say: "The law is a comb. It passes over the lice and pulls the hair."
+"Qi that will not say its phase has something to hide." "Tax the root and the tree stands straight." "Heaven rains; the Empire owns the barrel." "Who reads an unlisted book reads at his own funeral." "A stream that wants no name wants your village." Clerks quote them while they take the grain. Under the breath people say: "The law is a comb. It passes over the lice and pulls the hair."
 
 ## The Vermilion Audit
-The census, the tax and the register: red pillars, red ink, red sleeves. It counts births, debts, roots, barges and the dead, and keeps it all in the red archive halls. Its creed is that Heaven becomes merciful only when all debts are recorded. Auditors are courteous and never in a hurry. A village that cannot pay in grain pays in people. Secret: its rites feed a sleeping edict that can strike a family from memory. In one erased province people have found that they no longer owe anything to anyone.
+The census, the tax and the register: red pillars, red ink, red sleeves. It counts births, debts, roots, barges and the dead, and keeps it all in the red archive halls. Its creed is that Heaven will be kind to everybody on the day the books are complete. Auditors are courteous and never in a hurry. A village that cannot pay in grain pays in people. Secret: its rites feed a sleeping edict that can strike a family from memory. In one erased province people have found that they no longer owe anything to anyone.
 
 - The Audit has found this town's true debt, and is deciding whom to bill. > The Registry has opened a fourth window. Nobody has seen a clerk in it. > People are getting receipts for taxes that they never paid. > An auditor asked the way to a street that was drowned sixty years ago.
 - The Audit has lost a ledger, and will empty the town sooner than say so. > Registry clerks have been going through the paper makers' vats. > Every pawnshop was searched on one morning, with apologies. > A bookbinder of the Audit has hanged himself in a room locked from outside.
@@ -289,7 +289,7 @@ Outer disciples haul, sweep and copy, and live in dormitories. Inner disciples h
 Sectless cultivators learn from scraps: a found manual, a dying stranger, a book bought by weight. They sell charms, guard caravans, hunt spirit beasts and move on when noticed. Sects call them loose, stray or wild. Most die young and alone of something a sect physician could have mended in an afternoon. A few are very old, and those are worth fearing.
 
 ## The Cloud Granary
-The great sect above the town. Doctrine: "Civilisation is the art of feeding bodies without feeding monsters." It grows rice and medicine on terraces that float, and feeds nine cities at fair prices. Its people are mild, practical and never late. It has never needed to threaten anyone. A city that crossed it was sent no grain for one winter, politely, with a letter of regret.
+The great sect above the town. Doctrine: "Anybody can fill a belly. Look what else comes to the table." It grows rice and medicine on terraces that float, and feeds nine cities at fair prices. Its people are mild, practical and never late. It has never needed to threaten anyone. A city that crossed it was sent no grain for one winter, politely, with a letter of regret.
 
 ## Granary disciples
 Undyed grey robes, straw sandals, a rice-measure at the belt that shows rank: wood for outer, brass for inner, white jade for core. They bow to food before eating and finish every grain. They speak softly and look at how thin people are. New ones leave the terraces only on duty for the first year, and their letters are held "until the harvest".
@@ -655,3 +655,9 @@ Whoever laughs at the grid should go to a village that has none. There the well 
 
 ## Those who think otherwise
 The Empire does not deny that people breathe differently abroad. It has a register for it, in three volumes: errors, regional errors, and customs that one tolerates for the sake of trade. The body schools of the islands are in the second volume, under Metal, misunderstood. The south is there under Earth, with much sauce. About the riders it says that they mistake motion for breath. Now and then a real heretic is caught, and brought before a board of three. He may show what he can do. If it fails he goes home with a fine. If it works, the board rises, thanks him, draws the curtains, and he is from then on a customer of the Water office.
+
+## The Zhen of the Glass Tide
+A noble family of the eastern coast, whose houses are built out over still water. They know people by their reflection and cannot remember a face, and so a guest is asked to lean over a bowl before dinner. They marry by writing the contract with a wet finger on a full bowl in front of witnesses, and no such contract has ever been disputed. They deal in mirrors, dreams and other people's secrets, and the Jade Curtain is a good customer. None of them has a mirror in the bedroom. Secret: a reflection can be kept when its owner has gone. The family has a cellar with eleven hundred bowls in it, each with a cloth over it, and at night some of them talk.
+
+## Folds that pay tax
+The Empire keeps a list of its folds, ninety-one of them, and taxes them as farmland. The Study of the Ninth Secretary is on it: the inside of a painting in an inn at Sanhui, with a hut, a pine and a lake, where an official has been hiding from his superiors for two hundred years and still works through his files. The Orchard Behind Noon opens in a wall in Wufeng when the shadows are shortest, and shuts when they are as long as a hand. The Spare Palace was made for an emperor who trusted nobody. It is heated, furnished and guarded, and every emperor since has gone there once to look, and has come back and said nothing. A fold that is missing from the list belongs to whoever finds it and can hold their tongue. Secret: the list has ninety-two entries. The clerks have orders to count again until it is right.
