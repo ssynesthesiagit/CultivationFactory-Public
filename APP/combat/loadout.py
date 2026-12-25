@@ -242,7 +242,7 @@ def paid_hit(ctx: Any, target: Any, kind: str, *, confirmed=False):
         return
     owners = {row.get("feature_id") for row in
               (getattr(ctx.engine, "typed_passive_rows", {}) or {}).get(ctx.actor.entity_id, [])
-              if row.get("block") == "paid_hit" and row.get("choice_owner")}
+              if row.get("block") == "paid_hit"}
     if not owners:
         return
     from .roll_modifiers import is_roll_modifier, fold_confirmed_rows

@@ -756,6 +756,858 @@
      }
     }
    ]
+  },
+  "synergy.qi.ash": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.ash"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.beauty": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.beauty"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.blacksmith": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain",
+      "tianxia.talent.blacksmith.incarnation_of_the_living_forge_craft_engine_apex"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.blood": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.blood"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.chains": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.chains"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.daemonic_cultivation": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.dark": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "TAL_DARK_PERSISTENT_DARKNESS",
+      "TAL_DARK_PERSISTENT_MELD",
+      "TAL_DARK_THICK_DARKNESS",
+      "tianxia.talent.dark.darkness_augments_utility#clinging_darkness",
+      "tianxia.talent.dark.darkness_augments_utility#directional_darkness",
+      "tianxia.talent.dark.darkness_augments_utility#extinguish",
+      "tianxia.talent.dark.darkness_augments_utility#greater_darkness",
+      "tianxia.talent.dark.darkness_augments_utility#obfuscation",
+      "tianxia.talent.dark.darkness_augments_utility#rolling_blackout",
+      "tianxia.talent.dark.darkness_augments_utility#wall_of_darkness",
+      "tianxia.talent.dark.eclipse_of_the_black_sun_midnight",
+      "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#midnight",
+      "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness",
+      "tianxia.talent.dark.pure_darkness_pitch_black"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.death": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.death"
+     ],
+     "amount": 1,
+     "minimum": 1,
+     "self": "corpse 10"
+    }
+   ]
+  },
+  "synergy.qi.destruction": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY",
+      "tianxia.talent.destruction.blast_shapes#calamity_form",
+      "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+      "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+      "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+      "tianxia.talent.destruction.blast_shapes#returning_calamity",
+      "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+      "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.dreams": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.dreams"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.fate": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.fate"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.fire": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.fire"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.flowers": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.flowers"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.force": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp",
+      "tianxia.talent.force.clinging_anchor_anchor_augment_1_cp_conc_1_min",
+      "tianxia.talent.force.hammerfall_impact_augment_1_cp",
+      "tianxia.talent.force.returning_impact_counter_augment",
+      "tianxia.talent.force.sundering_pressure_impact_augment_1_cp"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.glass": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#bitter_edge",
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#break_the_line",
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#refracted_step",
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#shatter_the_seam",
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#turn_the_angle",
+      "GLASS_BASE_GLASS_SHARD",
+      "tianxia.talent.glass.heaven_reveals_the_single_faultline_shattering_counter_miracle",
+      "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft",
+      "tianxia.talent.glass.living_pane_sutra_spell_line_crack#spell_line_crack",
+      "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon",
+      "tianxia.talent.glass.projected_panes_mobility_study#glass_road",
+      "tianxia.talent.glass.projected_panes_mobility_study#hidden_crack_study",
+      "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp",
+      "tianxia.talent.glass.shattering_prism_volley",
+      "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#flaw_within_the_golden_technique",
+      "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.gravity": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts",
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field",
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression",
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well",
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain",
+      "tianxia.talent.gravity.field_arts#falling_line",
+      "tianxia.talent.gravity.field_arts#gravitic_pull",
+      "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push",
+      "tianxia.talent.gravity.field_arts#gravitic_push",
+      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip",
+      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down",
+      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#singularity_seed"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.ice": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.ice"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.illusion": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.illusion"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.imbuement": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "IMBUEMENT_BASE_COUNTER_MANDATE",
+      "IMBUEMENT_BASE_FRAY_MANDATE",
+      "IMBUEMENT_BASE_PLACE_MANDATE",
+      "tianxia.talent.imbuement.court_of_ten_thousand_mandates_domain",
+      "tianxia.talent.imbuement.layered_mandate",
+      "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field",
+      "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#mass_mandate",
+      "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#referential_mandate",
+      "tianxia.talent.imbuement.paired_mandate_families",
+      "tianxia.talent.imbuement.qi_written_mandate_automatic_realm_evolution_at_cl_5",
+      "tianxia.talent.imbuement.touch_carried_mandate_1_cp_on_weapon_unarmed_spell_hit"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.ink": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.ink"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ],
+   "also": [
+    {
+     "block": "mark_caps",
+     "keeps_compiling": true,
+     "more": {
+      "ink mark": "pb"
+     }
+    }
+   ]
+  },
+  "synergy.qi.lightning": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.lightning"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.magma": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.magma"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.metal": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.metal"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.monkey_style": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.monkey_style"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.music": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.music"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.the_piercing_needle": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.the_piercing_needle"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.poison": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+      "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose",
+      "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose",
+      "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose",
+      "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.protection": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.protection"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.radiance": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance",
+      "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.shadow": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.shadow"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.source": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "SOURCE_BASE_SOURCE_PULSE",
+      "SOURCE_BASE_SOURCE_SEAL",
+      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare",
+      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_lock"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.space": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "TAL_SPACE_FOLD_STEP"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.spear": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.spear.charges_nets_spear_light#penetrating_rainbow",
+      "tianxia.talent.spear.charges_nets_spear_light#spear_light_infusion",
+      "tianxia.talent.spear.core_piercing_supremacy#heaven_piercing_spear_light",
+      "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.stars": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.stars"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.sword": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp",
+      "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step",
+      "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent",
+      "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation",
+      "tianxia.talent.sword.sword_qi_infusion_sword_qi_bonus_action_conc_1_min_1_cp"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.thread": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.thread"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.wax": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.wax"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.qi.weather": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE",
+      "WEATHER_BASE_GATHER_WEATHER"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "synergy.qi.yin": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.yin.core_receptive_suppression#incomplete_departure",
+      "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition",
+      "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",
+      "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#twofold_waning",
+      "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#yin_sinking_step",
+      "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+      "tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "synergy.spirit.axes": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Ancestral Execution Axe",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "against": [
+      "frightened",
+      "tianxia.path.spirit_awakening.feature.domain_pressure"
+     ],
+     "roller": "marked execution mark"
+    }
+   ]
+  },
+  "synergy.spirit.barrage": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Intent-Piercing Shot",
+     "rolls": [
+      "attack"
+     ],
+     "who": "self",
+     "when": "before",
+     "op": "bonus",
+     "bonus": [
+      2
+     ],
+     "weapon": [
+      "ranged"
+     ],
+     "spend_mark": "Intent Read"
+    }
+   ]
+  },
+  "synergy.spirit.beastmastery": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Beast-Heart Resonance",
+     "rolls": [
+      "save"
+     ],
+     "who": "beast_ally",
+     "range_ft": 30,
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "key_mod"
+     ],
+     "limit": "round"
+    }
+   ]
+  },
+  "synergy.spirit.ink": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Soul Ink",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "of": [
+      "tianxia.talent.ink.marks_corrections#revealing_script",
+      "tianxia.talent.ink.seals_scripts#soul_staining_ink"
+     ]
+    }
+   ]
+  },
+  "synergy.spirit.lightning": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Thunder-Omen Shock",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "against": [
+      "aspect:lightning"
+     ],
+     "concentration": true
+    }
+   ]
+  },
+  "synergy.spirit.magma": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Furnace-Soul Awakening",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "concentration": true,
+     "roller": "on ground molten,lava"
+    },
+    {
+     "name": "Furnace-Soul Awakening",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "against": [
+      "frightened"
+     ],
+     "roller": "on ground molten,lava"
+    }
+   ]
+  },
+  "synergy.spirit.monkey_style": {
+   "block": "condition_immunity",
+   "keeps_compiling": true,
+   "conditions": [
+    "frightened",
+    "charmed"
+   ],
+   "self": "monkey_chain"
+  },
+  "synergy.spirit.music": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Soul-Resonance Art",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "penalty",
+     "bonus": [
+      2
+     ],
+     "of": [
+      "MUSIC_BASE_RESONANT_NOTE",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace",
+      "tianxia.talent.music.court_of_resonant_measure_domain",
+      "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+      "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song",
+      "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp",
+      "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
+      "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally",
+      "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude",
+      "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell",
+      "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
+      "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex"
+     ]
+    }
+   ]
+  },
+  "synergy.spirit.wax": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Memory in the Wax",
+     "rolls": [
+      "save"
+     ],
+     "who": "enemy",
+     "op": "disadvantage",
+     "roller": "marked impressed",
+     "of": [
+      "path_feature"
+     ]
+    }
+   ]
+  },
+  "synergy.spirit.yin": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Receptive Soul",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "advantage",
+     "abilities": [
+      "WIS"
+     ],
+     "against": [
+      "frightened",
+      "charmed",
+      "dream"
+     ],
+     "other": "marked waning mark"
+    }
+   ]
   }
  }
 }

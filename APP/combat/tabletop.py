@@ -2987,7 +2987,9 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     # Table-added and manual-memorized records have no build row: take the printed name and rules text
     # from the same typed authority the build rows resolve against, so the badge logic stays identical.
     extra_rows: list[tuple[dict[str, Any], str]] = []
-    for record_id in sorted(known["talents"]):
+    # What an Aspect gives somebody of this character's Path is listed with the Aspect.
+    path_bonuses = {key for key in automated if (index.get(key) or {}).get("kind") == "path_synergy"}
+    for record_id in sorted(known["talents"] | path_bonuses):
         if record_id in present_records:
             continue
         info = index.get(record_id)
@@ -2997,7 +2999,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             # its canonical id). Listing it would repeat one printed talent or show a bare id.
             continue
         kind = "Background talent" if record_id == background_id else (
-            "Base ability" if info.get("kind") == "base_ability" else "Talent")
+            {"base_ability": "Base ability", "path_synergy": "Path bonus"}.get(info.get("kind"), "Talent"))
         extra_rows.append(({"record_id": record_id, "display_name": info.get("name") or record_id,
                             "full_description": info.get("description") or "", "one_line_description": "",
                             "acquisition_cl": added_cls.get(record_id), "parent_aspect_id": info.get("aspect_id")}, kind))

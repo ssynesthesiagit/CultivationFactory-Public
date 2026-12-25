@@ -2992,15 +2992,6 @@ def visible_residue(engine, attacker, target):
     return out or None
 
 
-def step_choice_owner(engine, actor, condition):
-    """The active grant belongs to its bearer, including off-turn choices."""
-    from .typed_executor import is_active_typed_condition
-    if (is_active_typed_condition(condition) and
-            int(((condition.data or {}).get('rule') or {}).get('step_after_enemy_miss_ft') or 0) > 0):
-        return True
-    return None
-
-
 def field_step(ctx, target):
     from .typed_executor import condition_rules
     if target is None or not target.active or target.team_id == ctx.actor.team_id:

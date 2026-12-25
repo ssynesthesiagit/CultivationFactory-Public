@@ -759,5 +759,9 @@ def mount_do(ctx: Any, eff: dict[str, Any]) -> None:
         engine._remove_condition(mount, "condition:core.dodge", ctx.source)
         engine._apply_condition(mount, "condition:core.dodge", ctx.source, mount.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
         notice(ctx, f"{mount.display_name} takes the Dodge action.")
+    if what != "attack":
+        from .typed_reactions import on_own_event
+
+        on_own_event(engine, mount, None, "own_action", action=what)
 
 

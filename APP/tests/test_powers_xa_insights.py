@@ -3,6 +3,7 @@ event or changes its number is caught by a real fight."""
 import pytest
 
 from combat import needle
+from combat.factory_compiler import PATH_POOLS
 from tests.foundation_fight import *
 from tests.test_powers_path_insights import fight, status, walked
 
@@ -122,3 +123,22 @@ def test_avalanche_shoulder_after_a_run():
     walked(f, 2)
     f.me_hits()
     assert f.pool("stamina") == 2 and "prone" in status(f.foe)
+
+
+# A Path's line that makes a technique cheaper does so for the turn's first one only (cost_reductions.quote).
+def test_a_path_synergy_makes_one_technique_a_turn_cheaper():
+    f = Fight(["TAL_SPACE_FOLD_STEP", "synergy.qi.space"], cl=10, qi=9)
+    step = next(a for a in f.e.action_catalog.values() if a.owner_id == ME and "TAL_SPACE_FOLD_STEP" in a.source_definition_id and a.costs)
+    before = f.me.resources["resource:core.qi"]
+    for _ in range(2):
+        f.e._spend_costs(f.me, step.costs, step.source_definition_id)
+    price = dict(step.costs)["resource:core.qi"]
+    assert before - f.me.resources["resource:core.qi"] == 2 * price - 1
+    rows = {row["path_id"] for row in mechanics().values() if row.get("kind") == "path_synergy"}
+    assert rows == set(PATH_POOLS)  # the names characters carry
+
+
+# "+30 ft range" on a Reaction: its trigger is heard as far away as it reaches.
+def test_a_longer_range_reaches_what_a_reaction_answers():
+    f = Fight(["TAL_FATE_TWIST_OF_FATE", "synergy.spirit.fate"], cl=10)
+    assert {row["range_ft"] for row in f.e.typed_reaction_rows[ME] if row["feature_id"] == "TAL_FATE_TWIST_OF_FATE"} == {60}

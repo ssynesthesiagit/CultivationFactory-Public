@@ -39,6 +39,7 @@ def _written() -> list[tuple[str, str, str]]:
             for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)]
 
 
+@lru_cache(maxsize=1)
 def pages() -> dict[str, str]:
     """Every page by its reference, as it reads today, without the answers to its mysteries."""
     return {ref(file, title): f"{title}. {' '.join(ANSWERS.sub('', text).split())}" for file, title, text in _written()}

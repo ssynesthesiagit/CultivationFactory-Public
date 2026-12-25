@@ -113,8 +113,6 @@ def compile_passives(info: dict[str, Any]) -> None:
                 continue
             row = {**copy.deepcopy(spec), "block": BLOCK, "feature_id": mid, "name": mech.get("name"),
                    "pb": info["pb"], "cl": info["numbers"].get("cl"), "save_dc": info["numbers"].get("save_dc")}
-            if spec.get("kind") == "paid_hit":
-                row["choice_owner"] = True
             info["passives"].append(row)
             if spec.get("kind") == "unarmed_types":
                 for action in info.get("actions") or []:

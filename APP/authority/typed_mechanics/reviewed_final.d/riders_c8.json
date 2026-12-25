@@ -2566,8 +2566,7 @@
          "no_opportunity_attacks": true,
          "optional": true
         }
-       ],
-       "choice_owner": "target"
+       ]
       }
      ]
     },
@@ -33252,8 +33251,7 @@
          "origin": "reviewed",
          "disadvantage_if_marked": "Dream-Spore Mark"
         }
-       ],
-       "choice_owner": "source"
+       ]
       }
      ],
      "obscured": "light"

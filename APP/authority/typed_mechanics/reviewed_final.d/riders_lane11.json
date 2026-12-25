@@ -51463,7 +51463,6 @@
         "start"
        ],
        "who": "hostile",
-       "choice_owner": "source",
        "per_turn": true,
        "effects": [
         {

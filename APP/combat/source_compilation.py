@@ -101,6 +101,7 @@ _FIELDS = {
     "opportunity_reach": frozenset({"kind", "ft", "group"}),
     "turn_reach": frozenset({"kind", "ft", "group"}),  # its melee attacks with these weapons reach this much farther on its own turn
     "range_reach": frozenset({"kind", "ft", "group"}),  # its ranged attacks with these weapons have this much more range
+    "technique_cheaper": frozenset({"kind", "of", "amount", "minimum"}),  # one technique a turn costs less (cost_reductions.cheaper)
     "effective_size": frozenset({"kind", "steps", "roles", "purposes"}),
     "grapple_escape_mode": frozenset({"kind", "mode", "checks", "saves"}),
     "movement_speed_grant": frozenset({"kind", "mode", "basis", "numerator", "denominator"}),
