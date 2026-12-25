@@ -112,7 +112,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -720,6 +720,19 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     play.act(who, "It is done.", "She has come.", "TIME | 1 minute")
     assert world.thing(kuang)["place"] == world.thing(who["player"])["place"]
     assert "the time is up for a promise. you to Senior Sister Kuang: sweep the terrace" in play.asked[-2] and world.now >= promised
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (pace.UNASKED, pace.ECHOES))  # the next matter asks for nobody, and comes from something that they did days ago
+    monkeypatch.setattr(danger, "hard", lambda *_: 1)
+    one = world.thing(who["player"])
+    with world.saving():
+        world.happened(f"{one['name']} sold a bell that was not theirs.", place=one["place"], region="empire", about=[one["id"]], at=world.now - 9 * gm.DAY)
+    scene_is(play, who, 1)
+    play.act(who, "It is over.", "Two people haggle.", "AWAY | I go home.", "TIME | 1 minute")
+    assert f"comes upon something that goes on without them: 9 days ago this happened: {one['name']} sold a bell" in play.asked[-3] and pace.STEPS_IN.format(name=one["name"]) in play.asked[-2]
+    scene_is(play, who, 3)
+    seen = play.act(who, "Insight | easy | time | nobody | plain | whose bell it is", "You know that bell.", "TIME | 1 minute", text="I look at the bell from close by.")
+    assert "before anybody tells them: it goes back to something" in play.asked[-2] and ("You have found out what is behind it", who["player"]) in [(line["text"], line["who"]) for line in seen["lines"]]
+    play.act(who, "They stop talking.", "TIME | 1 minute")
+    assert "has found that out by themselves" in play.asked[-2] and not world.thing(who["party"])["data"].get("behind")
 
 
 def test_a_wanderer_begins_on_the_road_with_qi_of_their_own(play):

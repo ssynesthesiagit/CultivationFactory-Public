@@ -23,6 +23,7 @@ HOW TO WRITE
 - Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. Riddles and wise sayings are rare.
 - One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
 - The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
+- Nobody hands the player a chance, and nobody calls something a chance. What there is to gain lies in what people want, hide, drop and get wrong; show that, and leave it to the player to see it and to make something of it.
 - Leave the player's words, choices, thoughts and feelings to the player, and what kind of person they are: that is theirs to find out, and neither you nor anybody in the story tells them. Go straight to what happens; do not retell their action.
 - The player's past is settled as well. Their home, their family and what they did before stand in the RECORDS, and nobody in the story knows of any other.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.

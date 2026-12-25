@@ -6,6 +6,10 @@ turns, then it is settled for good, and the story goes on hours or days later wi
 about it and what lies between two people come from the world: its people, their minds and bonds, its great days and the promises
 that are open. Whoever walks away from a matter begins one of their own.
 
+Half of the matters ask nothing of the character. They go on between other people a few steps away, and some of those have grown out
+of what a player's character did days ago, this one or another. Whether there is anything in it for them is for the player to see, and to make. Behind each
+matter lies something that nobody says. It comes out when the matter turns, or before, to whoever has looked for it and found it.
+
 ``party["data"]["scene"]`` is how many more moves the matter before the player has; at 0 their next words begin one.
 Players who go together have as many for each of them, and what they say to each other costs none.
 """
@@ -69,6 +73,9 @@ SETTLED = """This is the end of the matter, and a moment that counts. What {name
 BESIDE = """{name} has turned to {other}, and {other}'s own player answers that. 60 words at most, in one paragraph: what {name} does, how it looks to the people around them, and what goes on there meanwhile. Stop before {other} has answered."""
 OTHERS = """ {other} is there as well and belongs to somebody else at this table: tell where {other} stands and what happens to them, and leave it to their player what {other} says, does, wants or decides."""
 WILL = "{who} has wanted something in this all along, and now they {how}"
+SEES = ("Investigation", "Perception", "Insight")
+FOUND = " By that {name} finds out what is behind it all, with their own eyes and wits and before anybody tells them: {behind} Show what gives it away, and then say in plain words what {name} knows by it. Nobody there suspects that they know."
+KNOWS = "what is behind it decides it now: {behind}. {name} has found that out by themselves and nobody there suspects it, so for once they know more than everybody they have before them"
 HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
 TESTED = "it puts to the test what {name} has understood about themselves, which nobody there has ever heard: {said} If they stay true to it now, it costs them something dear"
 BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
@@ -83,6 +90,12 @@ NEW = "It has nothing to do with {name}'s home and family, or with anything that
 FORCE = " {who} is {is_}, and will take it by force. Whoever refused them before has paid for it with blood, and {name} sees or hears that now, and how strong they are. Nobody strikes yet."
 HUNTED = "{who}, {is_}, has come for {name}. This lies between them: {why}. They want no money and no apology for it.{more} Nobody here will step in between, and it is plain how strong they are. Nobody strikes yet."
 BRINGS = " This time they have brought somebody: {new}, {is_}."
+UNASKED, ECHOES, SINCE = 1 / 2, 1 / 3, 5 * DAY  # how often a matter goes on without {name}, how often one of those has grown out of something that a player's character did, and how long ago that was
+SEEN = """Then {name} comes upon something that goes on without them: {matter} It lies between {who} and {other}, and neither of the two has noticed {name}. Write it as it looks and sounds from a few steps away, so that a stranger can follow it: who they are, what they do, and what they say to each other, outright and loudly. One small thing there does not fit in, because of something that {name} does not know: {behind} Let {name} see or hear that small thing in passing, without a word about what it means. Nobody turns to {name}, needs them, or says what somebody could gain by this. 120 words at most, in two paragraphs. Stop while it is still open between the two; {name}, who is "you", has done nothing yet.
+{record}"""
+ECHO = """{ago} days ago this happened: {event} It has gone on since then without {doer}. Somebody has lost by it, or lives on it, or has done the same after them, and out of that has come one thing that {who} wants of {other} right now. Make it something definite, with a price for {other} on either side. Neither of the two says where it comes from."""
+ROOTS = "it goes back to something that {doer} was in {ago} days ago. {event}"
+STEPS_IN = """Nobody there has asked for {name} or waits for them. So the lines are ways of {name}'s own to step in between, to make use of what they have seen, or to get something out of it. No line says what there is to gain."""
 BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a profit."
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
@@ -121,8 +134,18 @@ def beat(scene, words: str, ask, away: bool = False) -> dict:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them
         scene.party["data"]["behind"] = ""
-    behind = scene.party["data"].get("behind")
-    return {"order": (ANSWERED.format(name=name) if left else START.format(name=name) + signs.shape(scene)) + (HIDDEN.format(name=name, behind=behind) if behind else ""), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
+    return {"order": ANSWERED.format(name=name) if left else START.format(name=name) + signs.shape(scene), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
+
+
+def secret(scene, beat: dict, rolls: list[dict]) -> str:
+    """What the game master is told of the thing behind the matter, before it turns: whoever has looked, with the dice on their side, finds it by themselves, and from everybody else it is kept back."""
+    data, name = scene.party["data"], scene.actor["name"]
+    if not (behind := data.get("behind")) or data.get("known") or "left" not in beat or "next" in beat:
+        return ""
+    if rolls and rolls[0]["passed"] and rolls[0]["skill"] in SEES:
+        data["known"] = scene.actor["id"]
+        return FOUND.format(name=name, behind=behind)
+    return HIDDEN.format(name=name, behind=behind)
 
 
 def others(scene) -> list[dict]:
@@ -155,7 +178,8 @@ def _turn(scene, words: str) -> str:
     """What the matter turns on: what is behind it, what somebody there is like, or nothing but the hour of the day. That gives each of them its shape."""
     way = signs.turn(scene)
     if behind := scene.party["data"].pop("behind", ""):
-        return f"{BEHIND.format(name=scene.actor['name'], behind=behind.rstrip('.'))}, and {way}"  # the sentence it stands in has its own full stop
+        found = scene.party["data"].get("known")
+        return f"{(KNOWS if found else BEHIND).format(name=scene.world.thing(found or scene.actor['id'])['name'], behind=behind.rstrip('.'))}, and {way}"  # the sentence it stands in has its own full stop
     if (said := scene.actor["data"].get("dao")) and mortal.chance.random() < 1 / 3:
         return f"{TESTED.format(name=scene.actor['name'], said=said)}, and {way}"
     if (around := mind.around(scene, words)) and mortal.chance.random() < 2 / 3:
@@ -183,9 +207,9 @@ def whispered(scene) -> dict:
 
 
 def begins(scene, more: dict) -> None:
-    """A new matter lies before the character: keep that it has been told, what is behind it, and what lies between two people."""
+    """A new matter lies before the character: keep that it has been told, what is behind it, whether anybody has asked for them, and what lies between two people."""
     world = scene.world
-    scene.party["data"]["behind"] = more.get("behind", "")
+    scene.party["data"].update(behind=more.get("behind", ""), known=0, unasked="unasked" in more)
     scene.party["data"].pop("threat", None)
     if "threat" in more:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
@@ -242,6 +266,18 @@ def _due(scene, at: int) -> dict | None:
     return min((one for one in scene.promises() if scene.world.now < one["data"].get("due", 0) <= at), key=lambda one: one["data"]["due"], default=None)
 
 
+def _echo(scene, who: str, other: str) -> dict | None:
+    """Something that this character or another player's did days ago, and what has come of it since."""
+    world, used = scene.world, scene.actor["data"].setdefault("echoes", [])
+    old = [row for row in world.rows("SELECT e.id,e.at,e.text,t.name doer FROM event e JOIN part p ON p.event=e.id JOIN thing t ON t.id=p.thing WHERE t.kind='player' AND e.region=? AND e.at<? AND instr(e.text,t.name)", scene.party["region"], world.now - SINCE) if row["id"] not in used]
+    if not old:
+        return None
+    was = max(mortal.chance.sample(old, min(4, len(old))), key=lambda row: len(row["text"]))  # the longest tells of a deed, and the shortest only that they came or went
+    used.append(was["id"])
+    told = {"doer": was["doer"], "who": who, "other": other, "ago": LATER.get(ago := (world.now - was["at"]) // DAY, str(ago)), "event": was["text"].rstrip(".") + "."}
+    return {"text": ECHO.format(**told), "own": False, "behind": ROOTS.format(**{**told, "ago": told["ago"].lower()})}
+
+
 def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     """What comes up then: the text for the game master, the place, and what else the world has to keep of it."""
     world, dice, one, data = scene.world, mortal.chance, scene.actor, scene.party["data"]
@@ -265,7 +301,14 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
         who = dice.choices(there, known)[0] if there and dice.random() < min(4, len(there)) / 5 else None
     new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
     called = who["name"] if who else new.partition(",")[0]
-    more = first[1] if first else drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
+    here = "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town"
+    if not promise and not first and hidden.falls(UNASKED):  # the same matter, with somebody else in the character's place
+        other = next(row for row in scene.strangers() if row.partition(",")[0] != called).rpartition(", ")[0]
+        whom = other.partition(",")[0]
+        more = hidden.falls(ECHOES) and _echo(scene, called, whom) or drawn(world, scene.land["key"], whom, called, "Anywhere", here)
+        people = [scene.person(who, True) if who else f"- {new}", f"- {other}"]
+        return SEEN.format(name=name, matter=more["text"], who=called, other=whom, behind=more["behind"], record="\n".join(people)), who and world.thing(who["place"]) or spot, {**more, "unasked": True, **({"who": who["id"]} if who else {})}
+    more = first[1] if first else drawn(world, scene.land["key"], name, called, "Anywhere", PAST, here)
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     did = mind.does(who, mind.before(who, one), world.bond(who["id"], one["id"])) if who else dice.randrange(len(mind.HOW))
     how, level = mind.HOW[did], fight.level(who) if who else dice.choices(*danger.FORCED)[0]
