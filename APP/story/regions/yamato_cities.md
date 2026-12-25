@@ -3,7 +3,7 @@ the painted map (percent of the picture, from the left and from the top; how man
 Then that person: their name, what one sees of them, and what only the game master is told. Then what the place is, and what one finds there.
 
 ## Kamisaki
-2 | 53.7 73.8 | on foot, inland, along the ditches
+2 | 53.7 73.8 | inland, along the ditches
 Rice-Warden Otsune | A woman of 58 with mud to the knee and a tally cord round her neck, who smells at every handful. | A third of each harvest goes to a creditor whose name the castle does not want to hear. She writes it down as mice.
 A day inland from Sabiura: terraces, frogs, and four hundred people who grow the castle's white rice and eat barley.
 - At noon a horn is blown, and everybody straightens their back at the same moment and groans.
@@ -11,7 +11,7 @@ A day inland from Sabiura: terraces, frogs, and four hundred people who grow the
 - When ash falls the whole village runs out with brooms of rice straw and sweeps the fields leaf by leaf, grandmothers too.
 
 ## Tsuruno
-5 | 54.7 76.2 | on foot over the first ridge
+5 | 54.7 76.2 | over the first ridge
 Door-Warden Yahei | A polite man of 63 in the livery of a house that has no people any more, with a very clean key. | He puts the petitions under the gate in the evening and picks up the answers in the morning. Once he looked through the crack. All the rooms were lit, and the tea was steaming, and he was asked in.
 The valley with the castle whose clan has died out. The banners are put out each morning, the lamps are lit each evening, the rent is lower than anywhere else, and people walk past the wall a little more quietly.
 - The villagers speak with warmth of "the house", and nobody has ever been inside.
@@ -51,7 +51,7 @@ The great shrine by the southern sea, in a wood of trees that nobody has ever co
 - No one speaks of money within the outer gate. They hold up fingers.
 
 ## Shirasu
-2 | 55.7 81.9 | on foot over the ridge to the southern shore
+2 | 55.7 81.9 | over the ridge to the southern shore
 Net-Boss Gonta | A man of 49, burnt dark, with a towel round his head and hands that cannot close. | The whale that they took last spring had a clan's crest branded on its back. He has cut out the piece and keeps it under his mat, and would like to know whom he has to apologise to.
 White Shoals, a whalers' town between white sand and black rocks. When a whale is sighted a drum is beaten, and the barber runs off with the razor in his hand.
 - Each whale has a grave here, with a name, and a day on which somebody brings it flowers.
@@ -99,7 +99,7 @@ Black Iron, a smelters' valley. The stream runs red, the hills have been dug awa
 - The children play with magnets and lead each other around by the buttons.
 
 ## Kitamori
-5 | 73.0 54.9 | on foot up the western coast, where the snow comes sideways
+5 | 73.0 54.9 | up the western coast, where the snow comes sideways
 Snow-Mother Fuki | A woman of 71 in straw from head to foot, of whom one sees two eyes and a pipe. | Every winter one person too many comes in to the fire, and she counts and says nothing. It has always been a stranger so far. This time it was her husband.
 Northwood, a town that lies under the snow for five months. People go from house to house through tunnels, and there are street names below and different ones above.
 - In the winter they make everything that the south believes to be made in Kyoto: combs, dolls, lacquer, paper.
@@ -107,7 +107,7 @@ Northwood, a town that lies under the snow for five months. People go from house
 - On the longest night masked men go round and ask in a roar whether there are any lazy children here. There have been families who said yes.
 
 ## Saihate
-6 | 77.7 49.2 | on foot to where the road stops
+6 | 77.7 49.2 | to where the road stops
 Medium Osore | A blind woman of 60 with a string of black beads as long as a fishing line, who smells of cold stone. | The dead speak through her, and she does not hear what they say. People have been coming out of her hut very pale lately, all with the same answer.
 At the End, the last town of the big island. Behind it lie a lake that nothing lives in, and hills of yellow stone from which steam comes, and that is where the dead go, on foot, through the main street.
 - One keeps to the left here, in the evenings, so that there is room.

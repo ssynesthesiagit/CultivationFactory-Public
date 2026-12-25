@@ -263,7 +263,7 @@ button.row:hover:not(:disabled) { background: none; }
 button.row:hover strong { color: var(--cf-link-hover); }
 .group > ul:not(.plain) > li:last-child > .row, .group > ul > .row:last-child { border-bottom: 1px solid var(--cf-line); }
 /* The painted map. It is pushed about in its pane, and what is laid on it keeps its size. */
-.lands { display: flex; gap: var(--space-2); }
+.lands, .ways { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .lands .quiet { min-height: 44px; padding-inline: var(--space-4); }
 .lands .quiet[aria-pressed="true"] { color: var(--cf-text); }
 .land { position: relative; margin: 0 calc(-1 * var(--space-5)); border-block: 1px solid var(--cf-line); }

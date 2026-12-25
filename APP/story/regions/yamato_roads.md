@@ -4,7 +4,7 @@ the place: their name, what one sees of them, and what only the game master is t
 wrong there. One of those is drawn for each journey, and the next journey finds another.
 
 ## The Bamboo Sea
-1 | 55.7 69.7 | on foot, and then sideways
+1 | 55.7 69.7 | straight on, and then sideways
 The Cutter's Bride | A girl of 20 in a wedding kimono stained green to the knee, with a very good knife. | She lost her groom in there on the way to the wedding. She has found him since, several times.
 A bamboo forest a day wide, in which one hears nothing but creaking. It flowers once in a hundred years and dies of it, and since this spring it has been in flower.
 - It is hungry, as everything is that is about to die, and has moved its edge past the last two villages without cutting off a single light.
@@ -28,7 +28,7 @@ The village lay between two lords' maps, and one of them had it burned. It has b
 - One child does remember. She has begun to dig a way out, and has got as far as the well, and what she has met there has been digging toward her.
 
 ## The Inn of the Hundred Candles
-4 | 61.0 70.3 | on foot, over the pass, by evening if possible
+4 | 61.0 70.3 | over the pass, by evening if possible
 The Landlord With the Fan | A round man of no particular age who laughs before the end of every story and has no reflection in the sake. | He needs the hundredth story. He has heard ninety-nine of everything, and is fading a little with each one that he knows already.
 An inn on the pass where one pays with a ghost story and blows a candle out for it. There are always ninety-nine out already. Nobody has said who tells the last one.
 - All the guests are out of the stories that have been told there, and they know that they last only as long as the light does.
@@ -36,7 +36,7 @@ An inn on the pass where one pays with a ghost story and blows a candle out for 
 - It is one candle. It has been burning for three hundred years, and what sits in the dark around it is very patient and quite large.
 
 ## The Village Without a Funeral
-5 | 63.7 77.3 | by cart to the last toll bar, then on foot through terraces
+5 | 63.7 77.3 | by cart to the last toll bar, and then through terraces
 Carver Unshin | A man of 70 with shavings in his beard and nine fingers, who greets people by the joints. | He carved the first one for a mother who would not stop crying. He has not been able to refuse anybody since, and nobody there has been alive for eleven years.
 A tidy village with full barns, where nobody has died for eleven years. The people are friendly and a little stiff. The tax collector has stopped going there and will not say why.
 - They have understood it now, and somebody has asked whether the carver is one too.
@@ -44,7 +44,7 @@ A tidy village with full barns, where nobody has died for eleven years. The peop
 - They are kept moving by strings, and the strings all go up into the same fog.
 
 ## The Lake on Every Map
-6 | 67.7 64.6 | on foot, against the advice of everybody one asks
+6 | 67.7 64.6 | against the advice of everybody one asks
 The Mushroom Couple | A man and a woman of 60 with baskets, who finish each other's sentences and stand so that one cannot see both. | One of the two is not the original. Neither has told the other, and each thinks that they are the only one who knows.
 Every map gives a lake in that valley, deep and without fish. There are two hundred roofs in it, dry ones, and a school. Whoever comes back from there has forgotten to mention it.
 - They are holding their final examination, and the visitors have been in it since the last toll bar.
@@ -76,7 +76,7 @@ A whale has lain in the western sea for two hundred years without going under or
 - It is a mother. The calf has come up from below to see what is keeping her, and it is much larger.
 
 ## The Bed Under the Cedars
-12 | 77.3 53.2 | on foot into the high forest, until somebody takes one's hand
+12 | 77.3 53.2 | into the high forest, until somebody takes one's hand
 Grandmother Nemuri | A tiny woman of 100 with a lullaby on her lips and a spear three times her length. | She has sung for sixty years without a pause, and her voice is going. Her granddaughter has the voice and has run away.
 In the high cedar forest, where no axe has ever been, a clan is said to live that has no crest and speaks in whispers. They have one bell without a clapper, and one thing to do.
 - It has turned over in its sleep. All the trees on one side of the valley are lying flat, and the birds have not come back.
@@ -84,7 +84,7 @@ In the high cedar forest, where no axe has ever been, a clan is said to live tha
 - What sleeps there is the last one who kept watch. What he was watching has been gone for a long time, on foot, toward the coast.
 
 ## The Mouth of the Old Woman
-13 | 57.7 66.5 | on foot, from the topmost wall uphill, and nobody comes along
+13 | 57.7 66.5 | from the topmost wall uphill, and nobody comes along
 The Lord Who Went | A man in court dress, burnt through to the bones on one side and perfectly courteous on the other. | He was Lord Haikage sixty years ago, and gave her the name of his brother. She buried half the town over it that night. Since then he has been standing up there, saying his own name, and she is letting him say it until she believes him.
 The mountain is called that because she mutters. Every lord of the House has to go up once in his life, alone, and say his name into the fire. What the fire answers has never been told by one of them.
 - She has woken with an empty stomach, and is asking, crater by crater, who has been knocking all this time on the lower door.
@@ -92,7 +92,7 @@ The mountain is called that because she mutters. Every lord of the House has to 
 - She has begun to believe him. He has put on his sandals to go home, and in the town below his great-grandson is the lord.
 
 ## The Beach Where They Landed
-18 | 89.3 23.5 | by ship to the last island, and then over the ice, on foot
+18 | 89.3 23.5 | by ship to the last island, and then over the ice
 The One Who Stayed Behind | A person made of driftwood and white rags, as tall as a mast, who looks out to sea with one hand over the eyes. | The rest of them went inland to become the gods of the islands. This one was told to look after the boat, and nobody has ever come to relieve it.
 Eight hundred gods came out of the sea there, say the shrines, before there was a Yamato, in one boat. The boat is still lying on the beach. It has been tarred this year.
 - It is being made ready. All over the islands shrines are standing empty, and the tracks lead here, and there are places for people too.

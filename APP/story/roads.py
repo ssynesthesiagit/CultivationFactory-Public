@@ -18,7 +18,7 @@ from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
 WORTH = 200  # attainment points for coming through, times the level of the place
-FAR = "FAR PLACES that people here speak of, and nobody goes there without need: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
+FAR = "FAR PLACES that people here speak of, and nobody goes there without need, with the days on horses and boats and the days on foot: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
 MANY = 8  # as many of them do people speak of
 
 
@@ -87,6 +87,6 @@ def _said(words: str) -> set[str]:
 def view(scene) -> list[dict]:
     """For the map."""
     one = scene.actor
-    return [{key: road[key] for key in ("title", "about", "by", "level", "at", "days", "away")} | {
+    return [{key: road[key] for key in ("title", "about", "by", "level", "at", "days", "walk", "fare", "poor")} | {
         "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
-        "grade": treasures.GRADES[treasures.carried(road["level"])], "walked": road["title"] in one["data"].get("walked", [])} for road in atlas.known(scene, every(scene.land["key"]))]
+        "grade": treasures.GRADES[treasures.carried(road["level"])], "walked": road["title"] in one["data"].get("walked", [])} for road in atlas.known(scene, every(scene.land["key"]), 2)]

@@ -28,7 +28,7 @@ Hekou ran out of ore, and its people went away in one summer. The lift still goe
 - The lift goes one level deeper than the shaft was dug, and down there the bell is rung from the other side.
 
 ## The Voice Woods
-4 | 60.5 74.3 | on foot, into the hills
+4 | 60.5 74.3 | into the hills
 The One Who Answers | It stands as far off as one can just make out, and has borrowed a coat. | It has learned to speak from the dying, and so it knows only what the dying say. It would give a great deal for an ordinary conversation.
 The hill people stop their ears with wax before the first trees. Something in there calls by name, in the voice of whoever one has buried.
 - The voice has been right about everything so far, and it has begun to talk about next year.
@@ -36,7 +36,7 @@ The hill people stop their ears with wax before the first trees. Something in th
 - Everybody who ever answered is still in there, well fed and glad, and will hear nothing of going home without the one who called.
 
 ## The Stopped Falls
-5 | 54.6 75.4 | on foot over two passes
+5 | 54.6 75.4 | over two passes
 Mother Level | A woman of no age, who sits on the lip of the falls with a fishing line let down into the still water. | She stopped it herself, in the middle of somebody's fall. It holds until she has thought of a way to catch them.
 A river goes over a cliff there, and since the spring it has hung in the air, drop by drop, with the fish in it. Behind the water one can see a stair.
 - Somebody hangs halfway down in the still water, and their lips have moved since yesterday.
@@ -44,7 +44,7 @@ A river goes over a cliff there, and since the spring it has hung in the air, dr
 - The stair leads down into a valley with a stopped falls in it, and from there one can see two people coming, very small.
 
 ## Ironwood Arbor
-5 | 66.7 73.4 | on foot along the coast, and one leaves the axe at home
+5 | 66.7 73.4 | along the coast, and one leaves the axe at home
 Forester Old Tie | A man of 70 as brown and split as bark, who apologises when he sits down on something. | He was sent here as a young man to fell the first tree. It took him eleven years, and it told him things meanwhile. He has nailed it up again.
 A wood of black trees whose timber sinks in water and blunts every axe. The Empire has wanted a fleet of it for two hundred years, and owns, so far, one door.
 - Somebody has found a way to cut it. The stumps bleed at night, and the trees at the edge have taken a step towards the camp.
@@ -92,7 +92,7 @@ Behind the last fort of the Sun family the jungle opens on a gate that is on no 
 - Somebody goes in ahead of them, with their walk and their voice, and is greeted as the one who was expected.
 
 ## The Golden Forge
-11 | 23.9 38.4 | by post cart to where the road ends, and on foot after the smoke
+11 | 23.9 38.4 | by post cart to where the road ends, and then after the smoke
 Smith Without a Mark | A one-armed woman of 60 who hammers with the arm that is not there. | Every blade from here has wanted something before it was made. She asks the wishes first, writes them down, and has for some time been making only what refuses.
 In a gorge of the western mountains a river of gold runs out of the rock, glowing, and hardens before it reaches the plain. Smiths have worked at it for a thousand years, and each has left one thing there that they did not dare to finish.
 - The unfinished things have begun to finish each other. They need hands for it.
@@ -132,7 +132,7 @@ An island in the northern sea that is not always there, with white roofs, peach 
 - One peach a year is ripe. This year it has been bitten already, and everybody in the white houses has been locked in.
 
 ## Jade Cloud Peak
-17 | 17.8 33.1 | on foot over the last pass, and then breathing through a wet cloth
+17 | 17.8 33.1 | over the last pass, and then breathing through a wet cloth
 The Lady Who Is Not at Home | A tall woman of no age with frost on her lashes, who opens the door herself and says that nobody is in. | She was the last pupil of a sect that rose to Heaven in one night, all of it, with the kitchens. She had been sent out for water.
 A peak of green stone above the clouds of the far west, so clear that one sees the roots of the mountain through it. On the top lie the foundations of a great sect, swept clean, with the shoes still in rows.
 - The shoes have been moved. They point down the mountain now.
@@ -140,7 +140,7 @@ A peak of green stone above the clouds of the far west, so clear that one sees t
 - It is raining upwards, and in each drop there is a word from the lessons. The last lesson had a mistake in it.
 
 ## Where Heaven Struck
-18 | 25.3 49.3 | on foot, and the last week without a path
+18 | 25.3 49.3 | into the hills, and the last week without a path
 The One Who Almost | A figure that sits upright in the eye of the storm, burnt through like a wick, with open eyes. | They have held one breath for two hundred years. If they let it go, they rise or they die, and they would like to be told which.
 Two hundred years ago somebody out there reached for the Immortal Realm, and Heaven answered. The storm has stood over the place ever since, and whoever has seen it from a week away remembers the silence best.
 - The storm has one question left, and puts it to everybody who comes near enough to be heard.
