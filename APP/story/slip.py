@@ -15,7 +15,7 @@ SEX | woman or man, or none if the words do not tell
 AGE | a number that fits the words, also where they only say young or old, or none if they do not tell
 TRADE | the one that the words call for, or none if they do not tell: {trades}
 FROM | the place they come from, or what kind of place it is, or none if the words do not tell
-REASON | why they climb, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
+REASON | why they came for the trial, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
 FAMILY | every relative of theirs that the words tell of, called by their name where the words give one, a short sentence for each, and also if they have none; or none if the words tell of no family
 NAMES | the own name of each of these relatives, without title and without the places and houses they belong to, with commas between; or none"""
 SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)* | "none") "\\nNAMES | " cell
@@ -37,8 +37,8 @@ def drawn(world, region: str, background: str | None = None) -> dict:
 
 def _comes(life: dict) -> str:
     sect = mortal.region(life["region"])["sect"]
-    return {"trial": f"comes to climb in the trial of the {sect}", "town": f"came for the trial of the {sect}, will not climb in it after all, and asks in a low voice for another way to qi",
-            "road": f"set out for the trial of the {sect} once and never climbed, and who has come by a little qi on the road since and wanders"}[life["start"]]
+    return {"trial": f"comes to take the trial of the {sect}", "town": f"came for the trial of the {sect}, will not take it after all, and asks in a low voice for another way to qi",
+            "road": f"set out for the trial of the {sect} once and never took it, and who has come by a little qi on the road since and wanders"}[life["start"]]
 
 
 def _filled(model: dict, life: dict, text: str, world) -> dict:

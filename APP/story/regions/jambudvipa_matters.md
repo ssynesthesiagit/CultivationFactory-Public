@@ -44,7 +44,7 @@ drawn, and comes out when the matter turns.
 - He was asked it himself forty years ago, and he drowned a friend with his answer. He sells everybody the same one, and it is the one that he did not give.
 - The turtles know all his answers. They have an arrangement, and he gets a silver for each one who goes under.
 
-## The river has risen a hand since noon, and tomorrow's climbers have been told to sleep in their clothes. {who}, who has the bed beside {name}'s, cannot swim. They have told nobody but the pillar, and {name} was sitting behind it. They offer half of everything that they will ever earn, aloud, with two people passing by, so it counts. For that {name} is to be next to them on every back tomorrow. They have already tied a cloth to {name}'s bed frame so that they do not lose each other in the dark.
+## The river has risen a hand since noon, and tomorrow's candidates have been told to sleep in their clothes. {who}, who has the bed beside {name}'s, cannot swim. They have told nobody but the pillar, and {name} was sitting behind it. They offer half of everything that they will ever earn, aloud, with two people passing by, so it counts. For that {name} is to be next to them on every back tomorrow. They have already tied a cloth to {name}'s bed frame so that they do not lose each other in the dark.
 - They can swim quite well. They have seen in a dream who drowns tomorrow, and have decided to be close to that person.
 - Half of everything that they will ever earn has already been promised to two others.
 

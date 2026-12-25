@@ -29,7 +29,6 @@ LEAVES = """You read what is going on around somebody in a story and what they d
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I go and find whoever signed", "NO"),
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I shrug and go to the market for a knife", "YES")))
 ASKS = re.compile(r"\?|\bask", re.I)
-CLIMBS = re.compile(r"\b(climb\w*|stairs?|steps?|trial|go up)\b", re.I)
 NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit)\b.*\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
 SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or waiting for the morning, YES or NO?
 
@@ -37,12 +36,14 @@ SLEEPS = """You read what somebody in a story does next and answer one question:
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
     ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
-STARTS = """Somebody has come to take a sect's trial, which is a climb up a long stair. You read what they do and answer one question: do they start the climb with it, YES or NO?
+TRIES = "The trial: {is_}\nWhat they do: {does}\nAnswer:"
+STARTS = """Somebody has come to take a sect's trial. You read what it is and what they do, and answer one question: do they begin the trial with it, YES or NO?
 
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I climb", "YES"), ("I ask the porter what is at the top of the stair", "NO"), ("I sleep under the wall and go up with the first of them when the bell is struck", "YES"),
-    ("I climb onto the wall to see better", "NO"), ("I start up the Stair beside the girl with the burnt hand", "YES"), ("I tell him that nobody comes back from the trial", "NO"),
-    ("I set my foot on the first step", "YES"), ("I go up to my bunk and count my money", "NO")))
+""" + "\n\n".join(f"{TRIES.format(is_=is_, does=does)} {answer}" for is_, does, answer in (
+    ("a climb up a long stair", "I climb", "YES"), ("a climb up a long stair", "I ask the porter what is at the top of the stair", "NO"),
+    ("a day's ride on a strange horse", "I sleep by the fire and go out to the horses with the first of them when the bell is struck", "YES"), ("a climb up a long stair", "I climb onto the wall to see better", "NO"),
+    ("a day and a night on a square of sand", "I step over the rope beside the girl with the burnt hand", "YES"), ("a day's ride on a strange horse", "I tell him that nobody comes back from the trial", "NO"),
+    ("questions that are asked in a river", "I walk down into the water and take my place in the row", "YES"), ("a day's ride on a strange horse", "I ride out to the well and count my money", "NO")))
 
 MEANT = "Also there: {there}\nHow it stands: {stands}\nWhat they do: {does}\nTo whom:"
 TEA, LOCK = "Wen Daiyu, woman of 20, Tea Picker. Small and quick, a scarf over her hair.", "Hu Tao, man of 33, Lock Diver. Broad and always wet, a rope over his shoulder."
@@ -92,17 +93,17 @@ BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a 
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
-BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among those who have come to climb. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start up. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
-LAST = """That is over as well. The others have gone up, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 70 words at most, in one paragraph. Stop before {name}, who is "you", answers."""
+BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among the others who have come for the trial, {trial}. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
+LAST = """That is over as well. The others have gone ahead, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 70 words at most, in one paragraph. Stop before {name}, who is "you", answers."""
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
-OFFER = "The bell has been struck. The FIRST line is that they start the climb."
+OFFER = "The bell has been struck. The FIRST line is that they begin the trial, {is_}, and it says so."
 
 AFTER = {"open": 3, "sleep": 3, "cross": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
-    """Whether the player's own words start the climb. Whoever has companions leaves them by the button at the gate."""
-    if (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    """Whether the player's own words begin the trial. Whoever has companions leaves them by the button at the gate."""
+    if (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], does=words), 'root ::= "YES" | "NO"') == "YES":
         return "climb", ""
 
 
@@ -182,7 +183,7 @@ def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "") -> d
 
 
 def whispered(scene) -> dict:
-    """The first evening of somebody who will not climb: somebody there knows of another way to qi, and wants something."""
+    """The first evening of somebody who will not take the trial: somebody there knows of another way to qi, and wants something."""
     way, new, name = standing.board(scene)[0], mortal.chance.choice(scene.strangers()).rpartition(", ")[0], scene.actor["name"]
     first = drawn(scene.world, scene.land["key"], name, new.partition(",")[0], "Another way", way=f"{way['title']}, at {way['place']}{', with ' * bool(way['who'])}{way['who']}. {way['about']}")
     return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}
@@ -216,12 +217,12 @@ def sets_out(scene) -> dict:
 
 
 def bell(scene) -> dict:
-    """The way to the dawn of the trial: the others who climb, and then the last chance to join them."""
+    """The way to the dawn of the trial: the others who take it, and then the last chance to join them."""
     now, name, gate = scene.world.now, scene.actor["name"], scene.world.named(scene.land["gate"], "place")
     if scene.place["id"] == gate["id"] and now % DAY // HOUR == 5:
         return {"at": now + HOUR, "night": False, "place": gate, "head": "", "ask": LAST.format(name=name, gate=gate["name"])}
     at = now - now % DAY + 5 * HOUR
-    return {"at": at + DAY * (at <= now), "night": True, "place": gate, "head": f"◇ At dawn, {gate['name']}", "ask": BELL.format(name=name, gate=gate["name"], about=gate["about"], other=mortal.chance.choice(scene.strangers()))}
+    return {"at": at + DAY * (at <= now), "night": True, "place": gate, "head": f"◇ At dawn, {gate['name']}", "ask": BELL.format(name=name, gate=gate["name"], about=gate["about"], trial=scene.land["trial"]["is"], other=mortal.chance.choice(scene.strangers()))}
 
 
 def _when(scene) -> tuple[int, str]:

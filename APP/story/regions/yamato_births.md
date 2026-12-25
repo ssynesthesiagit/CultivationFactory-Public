@@ -1,5 +1,5 @@
-Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
+Where a life comes from, why it takes the trial and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
 home | Kamisaki, a rice village on Haikage land that eats barley
@@ -14,9 +14,9 @@ home | a silk house in Hoshigura, four floors of worms chewing
 home | a ferry landing on the Black River, with one boat and one rope
 reason | Has inherited a debt of two hundred notches, and an outer disciple's rice is worth thirty a year.
 reason | A small brother is losing his skin, patch by patch, and the House of Ash is said to grow skin. || The brother is {boy}, eight, wrapped in lard and linen, who makes jokes about it. Mother, {woman}, alive, sits with him. Father, {man}, dead of the same thing, was not told what it was. || The brother is {boy}, five, who has stopped being touched by the other children. Both parents died in the ash winter. An aunt, {woman}, alive, keeps him for two notches a month.
-reason | Struck an officer who had earned it, and was allowed to choose between the stair and the rope.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this climb.
-reason | A grandmother wore the line of ash on her wrist and would never say what for. || The grandmother was {girl}, dead three years, who slept sitting up with her back to the wall. Mother, {woman}, alive, burned her jacket the same night. No father to speak of, no brothers, no sisters. || The grandmother was {girl}. When she was dying she asked everybody in the house for their names, twice. Father, {man}, alive, her son, forbade the climb. Mother, {woman}, alive, helped to pack.
+reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
+reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
+reason | A grandmother wore the line of ash on her wrist and would never say what for. || The grandmother was {girl}, dead three years, who slept sitting up with her back to the wall. Mother, {woman}, alive, burned her jacket the same night. No father to speak of, no brothers, no sisters. || The grandmother was {girl}. When she was dying she asked everybody in the house for their names, twice. Father, {man}, alive, her son, forbade the trial. Mother, {woman}, alive, helped to pack.
 reason | Lost a game of shells, and this was the stake.
 reason | The village owes the castle one pair of arms a year, and the straw was short.
 reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
@@ -40,12 +40,12 @@ kin | Father, {man}, and mother, {woman}, both alive, with seven at one pot. The
 kin | A twin, {boy}, dead at nine, who is still served at every meal. Father, {man}, and mother, {woman}, both alive, ask the empty place for its opinion.
 kin | Mother, {woman}, alive, keeps a noodle stall. Father, {man}, dead four years, comes past it on certain evenings and does not look in. A younger brother, {boy}, waves to him.
 kin | Father, {man}, alive, has one eye and one story, and they do not agree with each other. Mother, {woman}, dead so long that only a comb and a way of folding cloth are left of her. No brothers, no sisters.
-kin | An older brother, {boy}, climbed the same stair two years ago. His sword is still in the rack at the foot of it. Father, {man}, alive, has forbidden anybody to look for it. Mother, {woman}, alive, has asked for it in secret.
+kin | An older brother, {boy}, stood on the same sand two years ago. His sword is still in the rack beside it. Father, {man}, alive, has forbidden anybody to look for it. Mother, {woman}, alive, has asked for it in secret.
 kin | There was a betrothal, with sake and both families, and the other one left in the night by boat. Father, {man}, and mother, {woman}, both alive, go out only after dark now. One sister, {girl}, younger, whose turn it would be next.
 kin | Grandmother, {woman}, alive, ninety, who did the raising with a bamboo spoon, both kinds. Parents dead in the same bad summer. No brothers, no sisters.
 against | Will not have anybody's line in the wrist.
 against | Has an old cut on the forearm that the House would ask about in the Skin Room.
-against | Sat among the others on the Slag Stair before dawn, and was the only one who got up again and went down.
+against | Stood among the others at the rope before dawn, and when the bell was struck went the other way.
 against | The House of Ash took a friend last year, and sent back the sword.
 against | Owes somebody who passed, and that somebody is waiting up there to be paid.
 against | Has heard the people who passed cough, in the bath, through two walls.
@@ -147,7 +147,7 @@ kin | Father, {man}, went out with two hundred against House Shiomi, and the pea
 home | the Shogun's horse meadow outside Hoshigura, in a felt tent that the grooms go round
 home | a stranded trader's camp on the black beach north of Sabiura, four people and nine horses
 reason | The horses were a present from a khan to the Shogun, and nobody has said a word yet about sending the riders home.
-reason | Swore over a dead horse to find the man who sold it lame, and he went up this stair.
+reason | Swore over a dead horse to find the man who sold it lame, and he went up the Slag Stair.
 reason | The herd got loose on a lord's rice, and the lord counts blades of grass.
 reason | Wants to go back over the sea with something that will make an uncle get up from his seat.
 reason | The shaman looked into the smoke of this mountain and covered his drum.
@@ -170,7 +170,7 @@ kin | Father, {man}, a puppeteer, was buried with his hand still in one of them 
 ## Shinobi Apprentice
 home | a mountain village that every map gives as a lake
 home | a medicine seller's house in Hoshigura, with floors that sing when one steps on them wrongly
-reason | Was told to be somebody else for ten years, and this climb is in that person's life.
+reason | Was told to be somebody else for ten years, and this trial is in that person's life.
 reason | Was sent to carry something out of the castle, and has been told to wait for the word what.
 reason | Fell in love with the one who was on the list, and warned them.
 reason | Left the village in the grey hour, and what it cuts off runaways is always sent on to the family.
@@ -228,7 +228,7 @@ home | an iron-sand sluice on the Black River, standing in water since the age o
 reason | Trod the bellows of the great furnace for one winter, and heard it cough up a word.
 reason | The black sand has gone dull this year, and the washers are being blamed for it.
 reason | A master smith said that those shoulders were wasted on charcoal, and then died, and nobody else heard it.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this climb.
+reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
 reason | Wants for once in this life to have a clean arm.
 
 ## Herb-Gatherer
@@ -258,7 +258,7 @@ home | a crab boat in the bay of Sabiura, five people and an awning
 reason | Took a passenger over at night who weighed nothing, and he paid with a coin that is still wet.
 reason | The Salt Crows want the boat, and have begun by wanting an oar.
 reason | A net came up with a bell clapper in it, as long as a leg, and since then the fish keep to one side.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this climb.
+reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
 reason | Dug the rest of the family out of the mud when the river moved, and had nowhere to go afterwards. || Nobody is left. Father, {man}, mother, {woman}, and a small brother, {boy}, were in the boat, and the boat was found in a tree.
 
 ## Sect Servant
@@ -287,7 +287,7 @@ reason | Wrote the strips for the straw rope at the Shut Gate, and was told afte
 reason | The master sold wards against a thing that he had let out himself, and it has come home.
 reason | A paper doll that was made for a client has got up and left, and it has the client's temper.
 reason | Can draw the sign for shut, and has never been able to draw its other half.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this climb.
+reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
 
 ## Wandering Healer
 home | the Ridge Road, and a corner of the bath in Sabiura when it snows
@@ -304,7 +304,7 @@ home | the boat sheds at Sabiura, a row of families behind hanging nets
 reason | House Haikage burned the village and House Shiomi was paid for it, and the peace has a feast day now.
 reason | The sheds are wanted for boats again, and the House feeds whoever passes.
 reason | Saw the face of the one who gave the order, and he was reading it from a paper.
-reason | Carried a dying retainer three days, and he left behind a name to be said at the foot of this stair.
+reason | Carried a dying retainer three days, and he left behind a name to be said at the foot of the Slag Stair.
 reason | Wants for once in this life to have a clean arm.
 kin | Nobody is left. Father, {man}, mother, {woman}, and a small sister, {girl}, had been told that the riders were friends.
 kin | Mother, {woman}, alive, behind the third net, ties the same knot all day. Father, {man}, went back for the seed rice. A brother, {boy}, was taken along by the riders and is said to look well.
@@ -352,7 +352,7 @@ reason | Counted the fires in the Shiomi camp, reported it, and was told to coun
 reason | Has seen a light move on the top wall of the castle at an hour when no guard goes there, forty nights running.
 reason | Followed tracks up the mountain that were a man's at the bottom.
 reason | Met a scout of the other side every evening for a year, and one evening somebody else came.
-reason | Struck an officer who had earned it, and was allowed to choose between the stair and the rope.
+reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
 
 ## Ancestral Shrine Keeper
 home | the shrine of a drowned clan, dry at low water
@@ -366,7 +366,7 @@ reason | Has heard a bell since childhood that nobody else hears, always from th
 ## Traveling Performer
 home | the Ridge Road between two festivals, with a drum on the back
 home | a troupe's winter quarters in a dry fish store at Sabiura
-reason | Told the ballad of the Slag Stair in every town, and was asked in one of them how it ended.
+reason | Told the ballad of the Seven on the Sand in every town, and was asked in one of them how it ended.
 reason | Swallows swords for a living, and one of them has been claimed by its owner's family.
 reason | Danced for a lord behind a blind, and the applause came a moment too late, from two different pairs of hands.
 reason | The troupe owes the Salt Crows for a stage, and they are fond of music.
@@ -379,7 +379,7 @@ reason | A sack broke on the pier, and what came out had fingers.
 reason | The gang boss sold the gang's song to another gang, and people have been hurt.
 reason | Can pull what four pull, and has been told that there is a house where they feed you for it.
 reason | Has inherited a debt of two hundred notches, and an outer disciple's rice is worth thirty a year.
-reason | Struck an officer who had earned it, and was allowed to choose between the stair and the rope.
+reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
 
 ## Registry Debtor
 home | the debtors' beach at Sabiura, inside a rope that anybody could step over
@@ -405,7 +405,7 @@ kin | Grandfather, {man}, alive, retired, bows to a list of names every morning 
 ## Corpse Carrier
 home | a shed at the end of the Ridge Road, with a bell on a stick at the door
 home | the burning ground of Mizuki, a warm place in winter
-reason | Has carried nineteen people down from this stair, and three of them had been smiling.
+reason | Has carried nineteen people off this sand, and three of them had been smiling.
 reason | A body was lighter at every inn, and on the last day it was only the clothes.
 reason | Carried a retainer home whose belly had been opened from the inside.
 reason | People throw salt after carriers, and in the House of Ash they throw it after nobody.
@@ -466,7 +466,7 @@ reason | The lowest stones of the castle wall are older than the castle, and all
 reason | Set a garden for a lady, eleven stones, and she has not been able to find her way out of it.
 reason | One of the seven walls has moved, and the master has forbidden anybody to measure the others.
 reason | A child was walled in, once, for the sake of the wall. It was a grandfather's work, and she has begun to knock.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this climb.
+reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
 
 ## Fire-Temple Tender
 home | a foreign temple behind the harbour of Sabiura, one room, one flame, brought over in a pot

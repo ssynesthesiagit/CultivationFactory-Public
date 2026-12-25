@@ -69,6 +69,7 @@ class Table:
             if not world.setting("clock"):
                 days.begin(world, land)
             world.db.execute("UPDATE setting SET key=key||' empire' WHERE key IN ('lived','spirits')")  # from when there was one land
+            world.db.execute("UPDATE thing SET name='The Last Hitching Post' WHERE kind='place' AND name='Foot of the Grass Stair'")
             world.db.execute("UPDATE thing SET data=json_set(data,'$.sect',region) WHERE kind='player' AND json_extract(data,'$.sect') IS NULL")
             world.db.execute("UPDATE thing SET data=json_set(data,'$.heat',json_object((SELECT region FROM thing AS party WHERE party.id=json_extract(thing.data,'$.party')),json_extract(data,'$.heat'))) WHERE kind='player' AND json_type(data,'$.heat')='integer'")
             if not world.thing(self.number * SPAN):
@@ -103,7 +104,7 @@ class Table:
             if life["start"] == "road":  # they have woken long ago, by one of the land's other ways to qi
                 way = mortal.chance.choice(list(standing.errands(land["key"], "ways").values()))
                 stands = {"trial": "weighing", "road": True, "way": way["title"], "climb": {"from": 0}}
-            elif life["start"] == "town":  # they will not climb, and look for such a way
+            elif life["start"] == "town":  # they will not take it, and look for such a way
                 stands = {"trial": "refused", "against": life["against"], "climb": {"from": 0}}
             start = world.named(mortal.chance.choice(mortal.outside(land)) if way else land["start"], "place")
             party = world.thing(party_id) if party_id else None
@@ -171,7 +172,7 @@ class Table:
         threading.Thread(target=self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
 
     def _apart(self, party_id: int, player_id: int) -> int:
-        """The trial is climbed alone. Whoever leaves companions behind goes on as a party of one, with the story so far."""
+        """The trial is taken alone. Whoever leaves companions behind goes on as a party of one, with the story so far."""
         world, scene = self.world, gm.Scene(self.world, party_id, player_id)
         if len(scene.living) == 1:
             return party_id
@@ -345,7 +346,7 @@ class Table:
         four, shape = dao.four(one, not (asker or tried or owed["errand"] or great.busy(scene)))
         passage = scene.last
         question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
-            "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene)
+            "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER.format(is_=scene.land["trial"]["is"]) if pace.rung(scene)
             else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "")
         if "◇" in passage:
             question += "\n" + gm.SINCE.format(text=passage.rpartition("◇ ")[2])
@@ -464,7 +465,7 @@ class Table:
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just {'begun to breathe again' if reborn else 'arrived'}.)" if kind == "open" else text
         if acts:  # the player's own words come last, so that they weigh most
             action = acts + "\n" + action
-        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **(souls.words(scene) if reborn else {})}
+        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "trial": scene.land["trial"]["is"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **(souls.words(scene) if reborn else {})}
 
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
@@ -673,12 +674,12 @@ class Table:
         one, world, marks = scene.actor, self.world, []
         if not pace.rung(scene):
             world.set("clock", world.now + gm.minutes("until dawn", world.now))
-        world.happened(f"{one['name']} climbed for the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
+        world.happened(f"{one['name']} went to take the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
         trial.begin(self.world, one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}), scene.land)
-        first = scene.land["trial"][0]
+        first = scene.land["trial"]["stages"][0]
         scene.on_go(marks, first["place"], first["about"], scene.land["sect"])
         self._marks(party_id, marks)
-        return f"(The dawn bell is struck and {one['name']} starts to climb.)"
+        return f"(The dawn bell is struck. {trial.begun(scene)})"
 
     def _vow(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """The way, the path, its scripture, the starting kit and the first arts the character chose, and the waking that opens them: by the sect's pill, or without a sect."""
@@ -891,6 +892,7 @@ class Table:
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
             "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
+                    "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["body"]["scores"].items()},
                     "items": [card(item) for item in scene.items(one["id"])]},

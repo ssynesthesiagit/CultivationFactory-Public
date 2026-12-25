@@ -1,5 +1,5 @@
-Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
+Where a life comes from, why it takes the trial and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
 home | Xiazhou, a salt town two days down the canal

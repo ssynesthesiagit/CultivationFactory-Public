@@ -243,7 +243,7 @@ def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int)
 
 
 def needed(world: World, land: dict, one: dict) -> bool:
-    """Whoever takes in the climbers, keeps the books, or is out on an errand with a player does not die on the side."""
+    """Whoever takes in the candidates, keeps the books, or is out on an errand with a player does not die on the side."""
     keep = [land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())]
     return one["name"] in keep or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
 

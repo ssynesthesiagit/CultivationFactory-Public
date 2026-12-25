@@ -32,7 +32,7 @@ A rich boy with four tutors. He would like to be lost for one night. Bring him b
 
 ## Bribe a turtle
 Foot of the River Stair | 4 | 2
-The fifth in the row. A client's daughter is climbing tomorrow. It likes figs, and it likes to be asked nicely.
+The fifth in the row. A client's daughter is taking the trial tomorrow. It likes figs, and it likes to be asked nicely.
 - It says yes at once, to everybody. It has never kept to it in three hundred years, and it enjoys the figs.
 - It would like something else: the shrine on its back is to a man who was unkind, and nobody has ever asked it whether it wanted that.
 - The daughter has been here before with more figs, and has asked for the opposite.

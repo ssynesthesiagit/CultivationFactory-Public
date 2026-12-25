@@ -111,7 +111,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.RISKED, "DICE", "DICE" if coming == "CHECK" else "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (gm.RISKED, "DICE", "DICE" if coming == "CHECK" else "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -147,8 +147,8 @@ def play(tmp_path, monkeypatch):
         game = table.Table(tmp_path, Sheets())
         asked, left = prompts, script
 
-        def born(self, *answers, party=None, past=None):
-            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, "empire"), party, past))
+        def born(self, *answers, party=None, past=None, land="empire"):
+            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
 
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
@@ -493,7 +493,7 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
 def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1)
     slipped, fall = (["CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute"] for told in (["You slip.", "The next step."], ["You fall."]))
-    for climb, hour in (([slipped, slipped, fall], 20), ([["DOWN", "You leave her there.", "The next step.", "TIME | 1 minute"], ["DOWN", "DOWN", "You go down.", "TIME | 1 minute"]], 14)):
+    for climb, hour in (([slipped, slipped, fall], 20), ([["OUT", "You leave her there.", "The next step.", "TIME | 1 minute"], ["OUT", "OUT", "You go down.", "TIME | 1 minute"]], 14)):
         who = play.born()
         play.act(who, "The first step.", "TIME | 1 minute\nPERSON | Old Bo | a porter, sixty | | here\nFACT | The Four Thousand Steps | the rope is torn", kind="climb")
         assert "Old Bo" not in play.asked[-2] and "the rope is torn" not in play.asked[-2]  # nobody waits there from the climb before
@@ -502,6 +502,22 @@ def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(pla
         assert "has failed it" in play.asked[-1] and (seen["you"]["trial"], seen["place"]["name"], seen["gate"]) == ("refused", "Foot of the Cloud Stair", False)
         assert play.game.world.now % 1440 == hour * 60  # as far as they came, so late it is
         assert play.act(who, "Rain.", "TIME | 1 hour")["you"]["state"] == ""
+
+
+def test_each_land_tries_people_in_its_own_way(play):
+    for key, places, word, sees in (
+            ("steppe", ["The Horse Line", "The Drive", "The Ford", "The Tent of Grudges", "The Open Eye", "The Wheel Track"], False, lambda *_: ""),
+            ("yamato", ["The Forty Paces"] * 2 + ["The Bellows", "The Skin Room", "The Shut Gate", "The Forty Paces"], False, lambda number, _: f"Of the forty who began, {['forty', 'thirty-one', 'twenty-two', 'sixteen', 'twelve', 'nine'][number]} are still in it."),
+            ("jambudvipa", ["The Backs"] * 2 + ["The Pit of Questions"] * 3 + ["The Sleeping Hall"], True, lambda _, along: f"Your leaf asks: “{along}”")):
+        who = play.born(land=key)
+        seen = play.act(who, "It begins.", "TIME | 1 minute", kind="climb")
+        along = play.game.world.thing(who["player"])["data"]["climb"]["along"]
+        for number, place in enumerate(places):
+            assert (seen["place"]["name"], seen["you"]["tells"]) == (place, sees(number, along)) and along in play.asked[-2]  # whoever or whatever goes along does so to the end
+            dice = number == len(places) - 1
+            seen = play.act(who, *["WORD"] * (word == dice), "Outcome.", "Event.", "TIME | 1 minute")
+            assert ("CHECK line" in play.asked[-3]) == dice  # they are for the body in the one land and for the word in the other
+        assert seen["you"]["trial"] == "weighing"
 
 
 def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
@@ -757,7 +773,7 @@ def test_whoever_will_not_climb_wakes_another_way_and_lives_off_work(play, monke
     who = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin(life))
     first, second, _ = play.game.view(who["party"], who["player"])["standing"]["board"]
     scene = gm.Scene(world, who["party"], who["player"])
-    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}" in play.asked[1] and "has never climbed" in play.asked[1]  # the first evening brings word of a way that they can take
+    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}" in play.asked[1] and "has never taken it" in play.asked[1]  # the first evening brings word of a way that they can take
     assert pace.climbs(scene, "I climb after all.", lambda *_: "YES") and scene.place["name"] == mortal.region("empire")["start"]
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])

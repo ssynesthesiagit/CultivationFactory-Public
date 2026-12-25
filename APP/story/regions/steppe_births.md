@@ -1,5 +1,5 @@
-Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
+Where a life comes from, why it takes the trial and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
 home | a winter camp of the White Ewes in the lee of a cliff, forty tents and one good dog
@@ -18,7 +18,7 @@ reason | Bought a horse, and it turned round after three days and walked home, a
 reason | A black braid was inherited along with the kettle, and it has a stranger's name on it, and the stranger turns out to be a rider of the City.
 reason | The uncle has arranged a marriage. The other family are lovely people, everybody says so, and look at the ground while they do. || Uncle, {man}, alive, has already been given the camels. Mother, {woman}, alive, has packed a bag and put it in front of the tent without a word. || Uncle, {man}, alive, means it well. A sister, {girl}, was married there two years ago and writes that all is well, each time in the same words.
 reason | Nobody in the camp has ever got through. That is all there is in the way of a reason, and they have bet a sheep on it.
-reason | The horse wanted to. It walked to the foot of the Grass Stair and stopped, and has not been persuaded since.
+reason | The horse wanted to. It walked to the Last Hitching Post and stopped, and has not been persuaded since.
 reason | Was a guest somewhere on a third evening and slept too long. Somebody else was in the furs in the morning. That must be paid back somehow.
 reason | Whoever wears the blue sash gets meat every day. It has been said so often in the camp that it has a tune.
 reason | Heard a drum under the ground, as a child, lying with one ear on the floor, and has not slept really well since.
@@ -105,7 +105,7 @@ home | a county school south of the wall that was closed for lack of a county
 reason | Failed the examination for the second time and was offered a post in the north, which is the same thing.
 reason | Wanted to write the first correct description of the Steppe and has burned it nine times, each time because it had moved.
 reason | Was sent to count the people of the Late Ones, and has come back with a number and a date, and both of them lie in the future.
-reason | The envoy has asked them to climb and to write to him what they see, since his own figures, he says, and then he always stops.
+reason | The envoy has asked them to ride and to write to him what they see, since his own figures, he says, and then he always stops.
 reason | Found in an old tax roll a village that is now walking about up here, and it owes for three hundred years.
 kin | Father, {man}, alive, a district clerk, sends the same letter of advice every year and changes the date. Mother, {woman}, alive, writes the real one on the inside of the envelope.
 kin | Father, {man}, alive, came to the Steppe as a hostage of the forts and stayed for the air. Mother, {woman}, alive, of the Cranes, taught him to read clouds. A sister, {girl}, corrects both.
@@ -286,7 +286,7 @@ reason | Has washed blue sashes for six years and knows by the stains which of t
 reason | Carried the bowl to the white horse one evening, when the rider was ill, and it looked at nobody else after that.
 reason | Fell off, at night, and ran behind the City for four days. It was then that they noticed that they were not tired.
 reason | Found one of the black arrows while sweeping out the Arrow Rack, and there was a name on it, quite faint, their own.
-reason | Whoever serves the City for ten years may climb once without being laughed at. Tomorrow it is ten years.
+reason | Whoever serves the City for ten years may ride for it once without being laughed at. Tomorrow it is ten years.
 kin | Mother, {woman}, alive, has been stirring the third kettle since before the child was born, and bore it between two ladles. Father, {man}, alive, is one of eleven thousand, she says, and leaves it at that.
 kin | Father, {man}, alive, oils axles, lying on his back, and knows the City only from below, and thinks nothing of it. Mother, {woman}, dead under the sixth wheel. A sister, {girl}, sews flags.
 kin | An old cook, {man}, alive, feeds them on what the riders leave, and calls it a training diet.
@@ -450,7 +450,7 @@ kin | A brother, {boy}, alive, works off the debt at the ninth fort and will be 
 ## Executioner's Child
 home | a very clean tent, a bowshot from the others, with a good carpet for rolling people into
 home | the third tent beside the Hostage Tents, where those live who have a certain duty
-reason | Father is one of the three who would have to do it, if it came to that, and plays knucklebones with the hostages. The child is to climb so that somebody can take the duty away.
+reason | Father is one of the three who would have to do it, if it came to that, and plays knucklebones with the hostages. The child is to get into the City, so that somebody can take the duty away.
 reason | On the Steppe noble blood may not touch the ground. They know seven ways to see to that, and have dreamed of an eighth.
 reason | Was invited by one who had been condemned to be at least friendly, and it has become a friendship, and the day is set for new moon.
 reason | The carpet was lighter after the last one than before.
@@ -466,7 +466,7 @@ reason | Drives without turning round until the body falls off by itself. That i
 reason | The birds have stopped coming. They sit round about in a circle and wait for something better.
 reason | Found a blue sash on one of them who should have been in the City on that day, and was there, too, in good health.
 reason | The horse of a dead man has been following the cart since the spring, and it looks at the carrier as if there had been a mistake.
-reason | Has carried so many away from the foot of the Grass Stair that one would like to see the upper end.
+reason | Has carried so many home from the Last Hitching Post that one would like to see where they were going.
 kin | Father, {man}, alive, tells the dead the news on the way, since they are the only ones who let him finish. Mother, {woman}, alive, has one ear left. No brothers, no sisters.
 kin | Mother, {woman}, alive, sings behind the cart, and has sung for people who then sat up and asked her to stop. Father, {man}, alive, was one of them.
 kin | An old carrier, {man}, dead, rode along on his last journey in the usual place, and the child had the reins. He fell off exactly where he had always said that it was nice.

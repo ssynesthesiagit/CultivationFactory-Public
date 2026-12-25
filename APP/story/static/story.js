@@ -62,9 +62,9 @@ async function showMasters() {
 
 /** The ways to begin a life, and what the paper is called that each one carries. */
 const STARTS = {
-  trial: { name: "Take the trial", slip: "Trial candidate slip", seal: "准考", reason: "Reason for climbing", head: "You are born a mortal", text: "Nobody chooses where they are born." },
-  road: { name: "Wander", slip: "Road pass", seal: "路引", reason: "Reason for leaving", head: "You are on the road", text: "You never climbed for a sect. Some months ago a little qi came to you by another way, and nobody owns you." },
-  town: { name: "Find your own way", slip: "Lodging slip", seal: "投宿", reason: "Reason for coming", head: "You have a mat and a question", text: "You have no qi, and you will not climb for it. People in this town know of other ways, and none of them is allowed." },
+  trial: { name: "Take the trial", slip: "Trial candidate slip", seal: "准考", reason: "Reason for coming", head: "You are born a mortal", text: "Nobody chooses where they are born." },
+  road: { name: "Wander", slip: "Road pass", seal: "路引", reason: "Reason for leaving", head: "You are on the road", text: "You never took a sect's trial. Some months ago a little qi came to you by another way, and nobody owns you." },
+  town: { name: "Find your own way", slip: "Lodging slip", seal: "投宿", reason: "Reason for coming", head: "You have a mat and a question", text: "You have no qi, and you will not take the trial for it. People in this town know of other ways, and none of them is allowed." },
 };
 const day = world => world.clock.split(",")[0];
 
@@ -216,7 +216,7 @@ async function play(player) {
   page.replaceChildren(
     el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
       el("div", { className: "act folded", id: "act" }, el("div", { id: "reader", hidden: true }), el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
-        el("div", { className: "act-row" }, el("button", { type: "button", id: "fold", ariaLabel: "Open the box to write in", onclick: () => document.querySelector(".folded") ? box.focus() : fold(true) }, icon("back")), button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
+        el("div", { className: "act-row" }, el("button", { type: "button", id: "fold", ariaLabel: "Open the box to write in", onclick: () => document.querySelector(".folded") ? box.focus() : fold(true) }, icon("back")), button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Take the trial at dawn"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
   scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
@@ -594,11 +594,11 @@ function composer() {
   document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
-  const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
-  climb.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
-  climb.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
+  const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
+  tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
+  tried.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
     : storm ? [el("strong", {}, `Heaven's storm, the ${["", "first", "second", "last"][storm.part]} of three. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse.", storm.failed ? " One answer has not held. If another fails, the gate shuts." : ""]
-    : [el("strong", {}, `The trial, ${event} of 6. `), "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent down.` : ""]);
+    : [el("strong", {}, `The trial, ${event} of 6. `), you.tells ? `${you.tells} ` : "", "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent away.` : ""]);
   instead.replaceChildren(...(inside || []));
 }
 

@@ -271,20 +271,11 @@ class Gate4ControllerEngine(Gate2Engine):
             # Placement roots bind through their source, under the placeholder query.
             for row in self._placement_root_candidates(hint, actor, accept=matches):
                 return row
-            # Movement endpoints: the clicked destination is not quoted on this
-            # path, so the reachable endpoints are the rows to match against.
-            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")), \
-                    movement_menu.suspend():
-                move_rows = self._movement_candidates(actor, intent=hint if destination is not None else None)
-            for row in move_rows:
-                if matches(row) and self._candidate_survives_gate4_filters(row):
-                    return row
             from .typed_executor import condition_rules
-            if any(row.get("no_actions") for row in condition_rules(actor)):
-                return None
             hidden = loadout.hidden(self, actor)
             own = set(actor.action_ids)
-            sources = [s for s in self.action_sources(actor) if not (s in hidden and s in own)]
+            sources = ([] if any(row.get("no_actions") for row in condition_rules(actor))
+                       else [s for s in self.action_sources(actor) if not (s in hidden and s in own)])
             non_cell = [s for s in sources if self.action_catalog[s].target_kind != 'CELL']
             cell = [s for s in sources if self.action_catalog[s].target_kind == 'CELL']
             # One source at a time, concrete rows, stopping at the hit.
@@ -297,6 +288,14 @@ class Gate4ControllerEngine(Gate2Engine):
                     for row in self._generate_legal_candidates(sources=frozenset((source,))):
                         if matches(row):
                             return row
+            # Movement endpoints: the clicked destination is not quoted on this
+            # path, so every reachable endpoint is laid out; asked last, an ability never waits for it.
+            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")), \
+                    movement_menu.suspend():
+                move_rows = self._movement_candidates(actor, intent=hint if destination is not None else None)
+            for row in move_rows:
+                if matches(row) and self._candidate_survives_gate4_filters(row):
+                    return row
             if cell and candidate_id.startswith('candidate:') and (target_ids is None or tuple(target_ids) == ()):
                 return self._cell_candidate_for_click(actor, cell, hint, matches)
         return None
@@ -557,7 +556,10 @@ class Gate4ControllerEngine(Gate2Engine):
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self):
             return [lazy_menu.header(self, actor, action, kind)]
-        from .candidate_knowledge import aim_allowed
+        from .action_legality import action_vetoed
+        from .candidate_knowledge import active as knowledge_query, aim_allowed
+        if intent is None and knowledge_query(self) and action_vetoed(self, actor, action):
+            return []  # refused whatever it is aimed at: the computer looks at no square for it
         out = []
         from .placement_menu import axes
         xs, ys, _ = axes(self.grid, intent, (0,))
