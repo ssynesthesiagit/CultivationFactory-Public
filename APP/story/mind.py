@@ -7,13 +7,15 @@ ways, and this person's own mind takes one, so the past fits whoever they are.
 
 When the player acts, the same mind settles how one of the people there acts too. It is a small network (mind.json, made by
 tools/story_mind.py) that reads the meanings of a life in order and knows then how much this person takes, yields, goes
-around or refuses, depending on who stands before them. It keeps a person as 32 numbers (``being``), so only what is new has
-to be read. The dice have the last word, so nobody is ever sure of anyone. The game master only writes what it looks like.
+around or refuses, depending on who stands before them. A person is kept as 32 numbers, so only what is new has to be read:
+who their background, their Dao and their years have made them (``root``) hardly changes any more, and the last few things that
+happened to them (``late``) lie on top of it. ``being`` is both together. The dice have the last word, so nobody is ever sure
+of anyone. The game master only writes what it looks like.
 """
 from __future__ import annotations
 
 from bisect import bisect
-from functools import lru_cache
+from functools import lru_cache, reduce
 import json
 from math import exp, sumprod, tanh
 from pathlib import Path
@@ -34,6 +36,7 @@ RANKS = (  # what is said of somebody who cultivates, and their level; 0 is by t
     (re.compile(r"\bsenior (?:brother|sister|disciple)\b", re.I), 4),
     (re.compile(r"\bnew disciple\b", re.I), 1),
     (re.compile(r"\b(?:disciple|cultivator)\b(?!')", re.I), 0))
+FEW, TRACE = 4, .02  # how many of the last things weigh on somebody, and how much of a thing is left in them for good after that
 FELT = .15  # how much each point of liking or hatred weighs
 COMMON = .5  # how much of what everybody tends to do is left in a choice; the rest is the person's own
 
@@ -93,6 +96,7 @@ def begin(one: dict, embed, others: list[str]) -> None:
             did = _alone(own["being"])
             own["older"].append(f"{when} {every[when]['met'][did]}")
             own["being"] = live(own["being"], every[when]["heard"][did])
+    own.update(root=own["being"], late=[])
     others += own["older"]
 
 
@@ -105,7 +109,8 @@ def _begin_spirit(one: dict, embed, others: list[str]) -> None:
         every = dict(spirits.years(stage))
         for case in _new(every, count, others):
             own["older"].append(f"{case} {every[case][_alone(own['being'])]}")
-            lives([(one, own["older"][-1])], embed)
+            own["being"] = live(own["being"], *map(hear, meanings(own["older"][-1:], embed)))
+    own.update(root=own["being"], late=[])
     others += own["older"]
 
 
@@ -186,14 +191,30 @@ def acts(scene, words: str) -> str:
 
 
 def lives(happened: list[tuple[dict, str]], embed) -> None:
-    """This has happened to these people, one thing after the other, and they are a little different after it."""
+    """This has happened to these people, one thing after the other, and they are a little different after it. If every scene went
+    into who they are, each would take a piece of the person, and after forty of them everybody would choose alike."""
     for (one, _), meant in zip(happened, meanings([line for _, line in happened], embed)):
-        one["data"]["being"] = live(one["data"]["being"], hear(meant))
+        own = one["data"]
+        if "root" not in own:
+            _rooted(own, embed)
+        own["late"].append([round(x, 3) for x in hear(meant)])
+        if len(own["late"]) > FEW:
+            own["root"] = [round(was + TRACE * (now - was), 5) for was, now in zip(own["root"], live(own["root"], own["late"].pop(0)))]
+        own["being"] = reduce(live, own["late"], own["root"])
+
+
+def _rooted(own: dict, embed) -> None:
+    """Whoever comes from a world saved before there was a root gets back who they were made as, from what is written of them."""
+    net = network()
+    made = [net["raised"][own["background"]]["heard"]] if own["background"] in net["raised"] else []
+    made += [net["daos"][dao.aspects()[own["dao"]]["key"]][own["wrong"]], *map(hear, meanings(own["older"], embed))]
+    own.update(root=reduce(live, made, [0.0] * len(net["hear.bias"])), late=[])
 
 
 def grow(scene, passage: str, embed) -> list[dict]:
     """After a passage: whoever was in it has lived through it. Returns those who changed."""
-    seen = [(one, part) for one in scene.people() for part in passage.split("\n\n") if named(one["name"], part)]
+    parts = passage.split("\n\n")
+    seen = [(one, "\n\n".join(told)) for one in scene.people() if (told := [part for part in parts if named(one["name"], part)])]
     if seen:
         lives(seen, embed)
-    return list({one["id"]: one for one, _ in seen}.values())
+    return [one for one, _ in seen]
