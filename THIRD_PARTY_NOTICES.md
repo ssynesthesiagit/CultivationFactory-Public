@@ -11,6 +11,7 @@ vendor their source distributions:
 - pytest 9.0.2 — MIT
 - Playwright for Python 1.61.0 — Apache-2.0
 - cryptography 49.0.0 — Apache-2.0 OR BSD-3-Clause
+- NumPy 2.5.5 — BSD-3-Clause
 
 GitHub Actions used by workflows are pinned to verified full commit SHAs. Their
 upstream licenses and notices remain authoritative. No third-party dependency is

@@ -39,6 +39,11 @@
       "license": "Apache-2.0 OR BSD-3-Clause",
       "name": "cryptography",
       "version": "49.0.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "numpy",
+      "version": "2.5.5"
     }
   ]
 }
