@@ -884,12 +884,12 @@ class Table:
         """Everything that somebody chooses when they wake, and what people in this land make of the ``odd`` paths."""
         ways = [{**dao.aspects()[way["name"]], **way} for way in data["offer"]["ways"]]
         first = self.world.bodies.offer(data["background"], [way["name"] for way in ways])
-        opens = [*(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
+        opens = [[home["art"] for home in first["homes"]], *(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"dao": data["offer"]["dao"], "odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
                 "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in first["ways"][way["name"]]}} for way in ways],
-                "homes": [{"id": home["id"], "way": home["way"], "art": {**arts.art(home["art"]), "name": home["name"]}, "arts": home["arts"]} for home in first["homes"]],
-                "arts": {key: arts.art(key) for key in {key for keys in opens for key in keys}},
+                "homes": [{"id": home["id"], "way": home["way"], "art": home["art"], "name": home["name"], "arts": home["arts"]} for home in first["homes"]],
+                "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
                 "kits": {path: mortal.kits(path) for path in dao.PATHS}}
 
     def about(self) -> dict:

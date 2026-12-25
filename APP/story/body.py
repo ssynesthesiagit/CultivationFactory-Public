@@ -65,7 +65,7 @@ class Bodies:
         learned = [held["background_talent_record_id"], *held["learned_talent_record_ids"]]
         return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": 12 if one["data"]["path"] == "Body Refining" else 8,
                 "pool": stats["primary_resource"]["name"], "most": stats["primary_resource"]["maximum"], "key": sheet_key(sheet), "scores": table_advance.current_scores(sheet),
-                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned),
+                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned), "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
                 "arts": [*sheet["path_and_subpath"]["path_feature_record_ids"], *held["automatic_aspect_component_record_ids"], *learned],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
                 "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
@@ -160,7 +160,7 @@ class Bodies:
         walk, sheet = self._climb(project, level, {}), self._sheet(project)
         rows = {row["slot"].partition(":")[0]: row["options"] for row in walk.rows}
         grows, insight = [row["id"] for row in rows.get("rise", ())], walk.menus.insight_rise
-        return {"arts": [arts.art(row["id"]) | {"asks": _asks(feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows["talent"]],
+        return {"arts": [arts.art(row["id"], *one["body"]["walks"]) | {"asks": _asks(feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows["talent"]],
                 "schools": self._schools(one, walk, rows["subpath"]) if "subpath" in rows else [],
                 "scores": [key[:3] for key in grows if key.endswith(":2")],
                 "insights": [{"id": key, "name": walk.menus.names[key], "text": arts.plain(walk.menus.text(key)["text"]), "scores": insight(key)["allowed_abilities"]} for key in grows if ":" not in key and insight(key)],
