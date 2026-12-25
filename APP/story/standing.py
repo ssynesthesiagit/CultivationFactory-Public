@@ -46,6 +46,7 @@ PARTS = (
     "This passage settles it: whatever {name} does now, tell it through to its end, with what each of them has won or lost by it. Stop there; you will be asked for the rest.")
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
+AGAIN = """({name} tries a way to qi once more that has shut to them for good: {title}, at {place}. {about} Take up exactly what {name} does now, and tell how they do it with all they have left. The body stays shut, plainly and for good, and nobody is hurt by it.)"""
 THEN = "Now the end of it, 60 words at most: {end}."
 BACK = "Now the end of it, 80 words at most. It is {when}, and {name} and {mate} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
@@ -77,6 +78,9 @@ TAKES = """You read what a player says their character does and answer one quest
     ("The Glass Marsh (4 days away); The Hanged Bridge (9 days away)", "I pack rice for a week and set out for the marsh", "The Glass Marsh"),
     ("The Glass Marsh (4 days away); The Hanged Bridge (9 days away)", "Has anybody ever come back from the bridge, I ask", "NOTHING"),
     ("Go to the Stone Yard", "I want to try my luck with a stone", "Go to the Stone Yard"),
+    ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I crawl back to the pit and lie down in it again", "Be counted among the dead"),
+    ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I drag my dead leg to the window and push at the shutter again", "NOTHING"),
+    ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I ask the ferrywoman whom the mud has killed", "NOTHING"),
     ("Go to the Stone Yard", "I ask the porter who has made money at the Stone Yard", "NOTHING"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "Open it. All the way through", "Cut on"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
@@ -166,6 +170,16 @@ def offers(scene) -> str:
     return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
 
 
+def closed(scene) -> list[dict]:
+    """The ways to qi that somebody has tried and that are shut to them for good."""
+    return [one for title, one in errands(scene.land["key"], "ways").items() if scene.rank == "refused" and title in scene.actor["data"].get("served", [])]
+
+
+def _way(kind: str, one: dict) -> tuple[str, str, str]:
+    """A way to qi has a riddle for a title: what it is, and which words mean it, stands in what people say of it."""
+    return kind, f"{one['title'].partition(' ')[2]} {one['place']} {one['who']} {one['about']}", f"{one['place']}: {one['about']}"
+
+
 def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is: the kind of turn it is, and its name.
     Told as a story alone, nothing would come of it."""
@@ -173,7 +187,8 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     if scene.actor["data"].get("errand"):
         return None
     if at_home := kind and home(scene):
-        every |= {one["title"]: ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
+        every |= {one["title"]: ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board", f"pays {_worth(kind, one)}") if "pay" in kind else _way("errand", one) for one in board(scene)}
+        every |= {one["title"]: _way("again", one) for one in closed(scene)}
     if at_home and "unit" in kind:
         every |= {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if one["cost"] <= has(scene)}
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
@@ -189,6 +204,13 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
 
 
 # An errand
+
+def again(scene, marks: list[dict], title: str) -> str:
+    """They try a way to qi once more that has shut to them. Returns what the game master is told."""
+    name, way = scene.actor["name"], errands(scene.land["key"], "ways")[title]
+    scene.on_go(marks, way["place"])
+    return AGAIN.format(name=name, **way)
+
 
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told."""
@@ -299,14 +321,14 @@ def teacher(scene) -> str:
     return errands(scene.land["key"], scene.land["standing"]["refused"]["errands"])[scene.actor["data"]["way"]]["who"]
 
 
-def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
-    """Move the errand on by the passage just recorded, and settle it after the last."""
+def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dict]:
+    """Move the errand on by the passage just recorded, and settle it after the last. ``fell``: the passage left them dying."""
     one, world, marks, kind = scene.actor, scene.world, [], of(scene)
     data, on = one["data"], one["data"]["errand"]
     on["failed"] += stumbles
     scene.sought = on["part"] >= 2 and on.get("find")
-    if "dying" in data:
-        return marks  # this one is over when they have come to
+    if fell or "dying" in data:
+        return marks  # this one is over when they have come to, and its end is still to be told, also if somebody saved them at once
     on["part"] += 1
     errand = _open(scene)[on["title"]]
     back = errand.get("days", 0) * DAY
