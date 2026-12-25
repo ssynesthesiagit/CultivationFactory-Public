@@ -896,30 +896,13 @@
        ]
       }
      ]
-    }
-   ],
-   "provenance": {
-    "method": "typed-mechanics-parser.v1"
-   },
-   "typing_status": "model_v2_unchecked",
-   "structure_source": "model_v2",
-   "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
-   "modifier": null,
-   "automation_coverage": "FULL",
-   "answers": [
+    },
     {
-     "activation": {
-      "economy": "no_action",
-      "trigger": "At the end of each of your turns",
-      "trigger_reading": {
-       "kind": "turn_end",
-       "where": {
-        "while": "Unblinking Phantom Omniscience"
-       }
-      }
-     },
-     "free": true,
-     "use_limit": null,
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "while": "Unblinking Phantom Omniscience",
+     "optional": true,
      "effects": [
       {
        "type": "rider_step",
@@ -935,6 +918,14 @@
      ]
     }
    ],
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "text_sha256": "133e9a1beddda2771aaf86aaf887396e2b9415d8f6942a514d1c08a5f6d51af7",
+   "modifier": null,
+   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

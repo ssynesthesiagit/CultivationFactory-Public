@@ -989,7 +989,10 @@
        "type": "condition",
        "condition": "stunned",
        "applies_to": "target",
-       "duration": "one_round"
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       },
       {
        "type": "remove_condition",

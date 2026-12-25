@@ -467,7 +467,7 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
     tokens = [token for row in _live(engine, attacker, target, ranged, (attack or (None,))[0]) for token in row.get('remove') or ()]
     if ((attack or ('', {}))[1] or {}).get('ignores_disadvantage'):  # this one attack says so itself
         tokens.append('DISADVANTAGE')
-    if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
+    if target is not None and any(row.get('no_advantage') or row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
                                   for held, row in condition_rule_instances(attacker)):
         tokens.append('ADVANTAGE')
     if target is not None and any(row.get('no_unseen_advantage') and held.source_actor_id in engine.state.actors

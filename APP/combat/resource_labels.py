@@ -1,4 +1,5 @@
 """Player-facing resource labels shared by engine notices and payment errors."""
+from string import capwords
 
 
 def exhausted_uses_reason() -> str:
@@ -18,7 +19,7 @@ def resource_name(resource_id: str) -> str:
     if resource_id.rsplit('.', 1)[-1] == 'cp':
         return 'Cultivation Points (CP)'
     label = resource_id.rsplit(':', 1)[-1].rsplit('.', 1)[-1]
-    return label.replace('_', ' ').replace('-', ' ').strip().title() or 'this resource'
+    return capwords(label.replace('_s_', "'s ").replace('_', ' ').replace('-', ' ')) or 'this resource'
 
 
 import re

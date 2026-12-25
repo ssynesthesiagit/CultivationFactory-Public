@@ -274,18 +274,6 @@ def walked_ft(engine: Any, actor: Any, state: str = "") -> int:
 
 
 def straight_ft(engine: Any, actor: Any) -> int:
-    """The longest straight run it has walked since its latest turn began."""
-    best = run = 0
-    heading = last = None
-    for route in reversed(walked_routes(engine, actor)):
-        for before, after in zip(route, route[1:]):
-            step = (after.x - before.x, after.y - before.y, after.z - before.z)
-            run = run + 1 if step == heading and before == last else 1
-            heading, last, best = step, after, max(best, run)
-    return best * engine.grid.square_size_ft
-
-
-def straight_ft(engine: Any, actor: Any) -> int:
     """The longest straight stretch of its latest walk since its latest turn began."""
     from .movement_history import willing_route
 
@@ -851,10 +839,16 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return who.reaction_available and not reaction_denied(who) and not any(rule.get("no_reactions") for rule in condition_rules(who))
     if state == "linked":
         return linked(engine, who)
-    if state in ("armored", "metal_armor", "heavy_armor"):
+    if state in ("armored", "heavy_armor"):
         from .armour import wears_body_armor
 
-        return wears_body_armor(engine, who, *([("medium", "heavy")] if state == "metal_armor" else [("heavy",)] if state == "heavy_armor" else []))
+        return wears_body_armor(engine, who, *([("heavy",)] if state == "heavy_armor" else []))
+    if state == "metal_armor":  # the body armour it wears is metal (hide and padding are not)
+        from .armour import is_worn_body_armor
+        from .carry import _not_metal, carrying_of, is_metal, item_location
+
+        return any(is_worn_body_armor(item) and is_metal(item.get("item_id")) and item.get("material_id") not in _not_metal()
+                   and item_location(engine, who, item) == (who.entity_id, "worn") for item in (carrying_of(engine, who.entity_id) or {}).get("items") or ())
     if state == "unacted":  # the first round, and it has not had a turn yet
         return engine.state.round_number == 1 and not who.turns_started
     if state == "dashed":  # it has used a Dash this turn
@@ -915,10 +909,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "down":
         return who.current_hp <= 0
     if state.startswith("alike "):
-        from .pool_types import alike
+        from .kept_kinds import kept
 
         _, count, pool = state.split(" ")
-        return alike(who, pool) >= int(count)
+        kinds = kept(engine, who, pool)
+        return max(map(kinds.count, kinds), default=0) >= int(count)
     if state.startswith("kept "):
         from .kept_kinds import kept
 
@@ -1082,6 +1077,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return any(zone.owner_id == who.entity_id for zone in zones.typed_zones(engine))
     if state == "acting":  # it is its turn
         return engine.state.current_actor_id == who.entity_id
+    if state.startswith("neared "):  # "neared 20": the owner has ended this many feet closer to it than it began its turn
+        from .movement_history import turn_start_cell
+
+        return engine.grid.distance_ft(turn_start_cell(engine, owner), who.position) - engine.grid.distance_ft(owner.position, who.position) >= int(state[7:])
     if state.startswith(("approached ", "orbited ", "departed ")):
         from . import zones
         from .movement_history import goes, turn_start_cell
@@ -1528,6 +1527,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         arm = _typed(engine, getattr(engine, "_struck_with", {}).get(event.get("source_id"))) or typed
         attack = WEAPON_ATTACKS & _source_attack_kinds(arm)
         if line.get("technique") and (not typed or typed.get("weapon") and not typed.get("delivered_by")):
+            return False
+        if line.get("dealt_aspects") and _typed(engine, event.get("dealt_by")).get("aspect") not in line["dealt_aspects"]:  # the aspect of what dealt the damage
             return False
         if line.get("weapon") and not attack \
                 or line.get("aspects") and not (aspect and line["aspects"] == ["any"] or aspect in line["aspects"] or any(with_aspect_weapon(typed, own) for own in line["aspects"])) \

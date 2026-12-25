@@ -1736,81 +1736,11 @@
      "subject": "marked Witness Note",
      "effects": [
       {
-       "type": "menu",
-       "id": "spiritual_pressure",
-       "name": "Spiritual Pressure",
-       "label": "Choose one Spiritual Pressure effect",
-       "count": 1,
-       "cast_only": true,
-       "options": [
-        "Heavy Soul",
-        "Stilled Intent",
-        "Shaken Purpose",
-        "Repelled Heart",
-        "Opened Spirit"
-       ],
-       "default": [
-        "Heavy Soul"
-       ]
-      },
-      {
-       "type": "speed",
+       "type": "state",
+       "name": "revealed_disturbance",
        "applies_to": "target",
-       "flat": -10,
-       "on": "walk",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "option": "Heavy Soul",
-       "menu": "spiritual_pressure"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "option": "Stilled Intent",
-       "menu": "spiritual_pressure"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "on": "its next attack roll",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "option": "Shaken Purpose",
-       "menu": "spiritual_pressure"
-      },
-      {
-       "type": "held_at_distance",
-       "applies_to": "target",
-       "mode": "closer",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "option": "Repelled Heart",
-       "menu": "spiritual_pressure"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "abilities": [
-         "INT",
-         "WIS",
-         "CHA"
-        ],
-        "against": [
-         "category:spirit_feature"
-        ]
-       },
-       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "option": "Opened Spirit",
-       "menu": "spiritual_pressure"
+       "duration": "until_start_of_your_next_turn",
+       "label": "Revealed Disturbance: its surface emotion and spiritual afflictions are known"
       }
      ],
      "limit": "once_per_turn",
@@ -2366,7 +2296,6 @@
     {
      "type": "piercing_area",
      "object_multiplier": 2,
-     "ignore_partial_cover": true,
      "all_creatures": true,
      "effects": [
       {
@@ -2425,7 +2354,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "ignores_cover": true
   },
   "tianxia.tradition.spirit.black_current_walker.feature.enter_the_black_current": {
    "text_sha256": "b971640511f45332cbad7ad37913712a51176cff391f50c412429be9ea9214a6",
@@ -3054,7 +2984,6 @@
          "duration": {
           "kind": "until_start_of_your_next_turn"
          },
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "harmful": true
         }
        ],
@@ -3835,7 +3764,6 @@
            "duration": {
             "kind": "until_start_of_your_next_turn"
            },
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "harmful": true
           }
          ],
@@ -12049,7 +11977,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "expires_on": "START_OF_HOLDER_NEXT_TURN"
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
             }
            ]
           }

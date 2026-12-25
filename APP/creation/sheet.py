@@ -15,7 +15,6 @@ from combat.resource_labels import resource_name
 from combat.tabletop import auto_buttons, collapse_weapon_copies, sheet_summary
 from combat.table_levelup import ROOT
 from factory_authoring.starting_kits import highest_path
-from factory_authoring.treasure_weapons import CAPACITY_RULES_CURRENT
 from non_aspect_authority.method_mechanics import compile_method_mechanics
 from proficiency_bonus import proficiency_bonus
 from projector.path_feature_statistics import resolve_armor_class
@@ -77,7 +76,7 @@ def starting_kit(draft: dict[str, Any], seed: str) -> dict[str, Any]:
     def treasure(slot: str, extras: str) -> dict[str, Any] | None:
         if not choices.get(slot) or not choices.get(f"{slot}_material"):
             return None
-        return {**bought, "chassis_id": choices[slot][0], "material_id": choices[f"{slot}_material"][0], f"{extras[:-1]}_ids": choices.get(f"{slot}_{extras}", []), "capacity_rules": CAPACITY_RULES_CURRENT}
+        return {**bought, "chassis_id": choices[slot][0], "material_id": choices[f"{slot}_material"][0], f"{extras[:-1]}_ids": choices.get(f"{slot}_{extras}", [])}
 
     held = choices.get("wielded")
     shopping = {"wondrous_ids": choices.get("wondrous", []), "consumable_ids": choices.get("consumables", [])}

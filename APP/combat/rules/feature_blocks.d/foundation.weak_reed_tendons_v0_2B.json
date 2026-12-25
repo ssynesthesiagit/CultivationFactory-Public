@@ -18,7 +18,19 @@
    "rules": [
     {
      "kind": "speed_bonus",
-     "ft": 10
+     "ft": 5
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "min_cl": 10,
+     "rules": [
+      {
+       "kind": "speed_bonus",
+       "ft": 5
+      }
+     ]
     }
    ]
   },

@@ -50,7 +50,10 @@
        "condition": "silenced",
        "distance_ft": 0,
        "on": "",
-       "duration": "one_round",
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       },
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:209",
        "origin": "reviewed"
       }
@@ -308,7 +311,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": {
     "kind": "feet",

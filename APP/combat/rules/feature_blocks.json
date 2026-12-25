@@ -932,15 +932,6 @@
     }
    ]
   },
-  "tianxia.talent.athletics.afterimage_motion": {
-   "block": "motion",
-   "rules": [
-    {
-     "kind": "afterimage",
-     "min_ft": 20
-    }
-   ]
-  },
   "TAL_IRON_FIST_IRON_FIST_TRAINING": {
    "block": "opening"
   },

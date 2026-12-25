@@ -11,13 +11,6 @@ export const MARK_DURATIONS = {
 };
 
 export const CONDITION_READINGS = {
-  "afterimage": [
-    "Afterimage (Motion).",
-    "Requires: CL 5+.",
-    "Moving 20+ feet leaves a crisp martial afterimage until the start of your next turn.",
-    "The first attack or targeted technique against you rolls 1d2: on a 1, it strikes the afterimage and misses completely (destroying the afterimage).",
-    "At CL 10+, leave two afterimages (1–2 on 1d3 hits an image)."
-  ],
   "aimed_line": [
     "You hold an Aimed Line whenever you have Advantage, used Perfect Shot, moved ≤ 5 feet this turn with sight on the target, or use a spotter/mark."
   ],

@@ -3226,6 +3226,31 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "of": [
+      "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "parts": [
+        {
+         "formula": "half_trigger_damage"
+        },
+        {
+         "formula": "pb"
+        }
+       ]
+      }
+     ],
+     "dealt_aspects": [
+      "tianxia.aspect.yang"
+     ]
     }
    ],
    "typing_status": "checked",

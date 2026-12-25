@@ -187,7 +187,7 @@ def test_buttons(ability):
         ids = ["BRUTE_BASE_OVERRUN"] + ([BR + ability] if ability != "overrun" else [])
         for dice, won in (((1, 20, 4, 4), True), ((20, 1, 4, 4), False)):
             f = Fight(ids, cl=5)
-            lost = press(f, "Overrun: Overrun", dice)
+            lost = press(f, "Overrun", dice)
             assert has(f.me, "creature_passage") is won and (lost > 0) is (won and ability != "overrun")
     elif ability == "twin_tie_up":
         f = Fight([WR + "twin_tie_up_action_expend_focus"], focus=1, cl=5)

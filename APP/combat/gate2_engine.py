@@ -451,6 +451,9 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("inside"):  # only to a square of the owner's area of this name
         ground = {(cell.x, cell.y) for area in zones.owned(engine, owner, eff["inside"]) for cell in area.affected_cells}
         cells = [cell for cell in cells if (cell.x, cell.y) in ground]
+    if eff.get("free"):  # only to an unoccupied square; nobody is better off for it, so by itself it stays
+        taken = {cell for body in engine.state.actors.values() if body.active for cell in engine._actor_cells(body)}
+        cells = [cell for cell in cells if (cell.x, cell.y) not in taken]
     if not cells:
         ctx.rider(f"{ctx.action.display_name}: there is nowhere within {feet} feet to move that area to.")
         return
@@ -461,7 +464,7 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     best = _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
     chosen = pick(engine, owner, key, str(eff.get("label") or ctx.action.display_name),
                   options, subject=owner, labels=labels,
-                  preferred=[needle.cell_id(best)] if best is not None else None, optional=True,
+                  preferred=[needle.cell_id(best)] if best is not None else None, optional=True, automatic=not eff.get("free"),
                   prompt=f"{ctx.action.display_name}: move {label} up to {feet} feet.",
                   prompt_context={"action_name": ctx.action.display_name})
     if not chosen:
@@ -667,16 +670,7 @@ def heal_to_half(ctx: Any, eff: dict[str, Any]) -> None:
 
 def ac_now(engine: Any, subject: Any) -> int:
     """The AC a creature has at this moment, with everything that raises or lowers it."""
-    from .condition_text import ac as affliction_ac
-    from .armour import guard_broken_armor_class as broken_ac
-    from .item_uses import refinement_ac
-    from .penalty_instances import armor_class as next_ac
-    from .path_numbers import ac as path_ac
-    from .armour import shield_ac_take_back
-
-    return int(subject.armor_class) + int(engine._ac_modifier(subject)) + sum(
-        int(v) for v in (own(engine, subject) for own in (affliction_ac, broken_ac, refinement_ac, next_ac, path_ac, shield_ac_take_back))
-        if isinstance(v, int))
+    return int(subject.armor_class) + int(engine._ac_modifier(subject))
 
 
 def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
@@ -1856,6 +1850,8 @@ class Gate2Engine:
     def _dragged_by(self, actor: ActorState) -> list[tuple[ActorState, int]]:
         """Creatures a typed grapple lets this actor drag, with the grapple's reach (2024 Grappled: "Movable")."""
         out = []
+        if actor.turn_flags.get("steps_alone"):  # a granted step too short to drag anyone (granted_movement._rider_step)
+            return out
         for _, other in self._actor_event_items():
             if other.entity_id != actor.entity_id and other.active:
                 grip = next((c for _, c in self._event_items(other.conditions) if c.condition_id == "condition:typed.grappled"
@@ -3136,11 +3132,16 @@ class Gate2Engine:
             if origin:
                 self._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                     payload={'effect_origin': origin, 'log': f"{actor.display_name} uses {action.display_name} from {origin['label']}. No extra movement is used."})
-            if origin and origin.get('moves_ft') and (action.parameters.get('typed') or {}).get('weapon') \
+            typed, waits = action.parameters.get('typed') or {}, False
+            if origin and origin.get('moves_ft') and typed.get('weapon') \
                     and (struck := self.state.actors.get((candidate.target_ids or ("",))[0])):
                 from .action_geometry import travel
-                travel(self, actor, struck, action.source_definition_id)  # a weapon that hovers flies to what it strikes
+                waits = not travel(self, actor, struck, action.source_definition_id)  # a weapon that hovers flies to what it strikes
             done = self._resolve_action_at_origin(actor, action, candidate, intent)
+            if waits:  # or it flies on after the strike
+                from .typed_executor import Context
+                move_typed_area(Context(self, actor, action, intent, typed, [actor], actor, {}),
+                                {"area": "here", "free": True, "distance_ft": origin['moves_ft'], "choice": "hovering_weapon", "label": f"Move the {origin['label']}"})
             if origin and origin.get('lent') in actor.conditions:
                 spend_lent(self, actor, action, origin, intent)
         return done
@@ -3998,7 +3999,7 @@ class Gate2Engine:
         self._append_event("RESOURCE_SPENT",source_id,actor_id=actor.entity_id,payload={"resource_id":resource_id,"amount":amount,"remaining":actor.resources[resource_id]})
         from .typed_executor import empties_pool, pool_emptied
         if empties_pool(resource_id, current, current - amount):
-            pool_emptied(self, actor, source_id)
+            pool_emptied(self, actor, resource_id, source_id)
 
     def _set_resource_maximum(self, actor: ActorState, resource_id: str, maximum: int, source_id: str,
                               *, retain_excess: bool = False) -> None:

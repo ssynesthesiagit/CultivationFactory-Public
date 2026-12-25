@@ -977,8 +977,7 @@
    "text_sha256": "a36b8f536a658bd4a6e9d3e3abb377baf3919eeb2b0adddedba3f8a80103385e",
    "effects": [
     {
-     "type": "release_grapple",
-     "applies_to": "target"
+     "type": "release_grapple"
     },
     {
      "type": "damage",
@@ -1721,7 +1720,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs_target": "not larger 2"
    },
    "range": null,
    "area": null,
@@ -2021,7 +2021,8 @@
          "sand",
          "rubble"
         ],
-        "there": true
+        "there": true,
+        "ground": "sand_source"
        }
       },
       {
@@ -2040,7 +2041,8 @@
          "sand",
          "rubble"
         ],
-        "there": false
+        "there": false,
+        "ground": "sand_source"
        }
       }
      ]
@@ -2067,7 +2069,8 @@
          "sand",
          "rubble"
         ],
-        "there": true
+        "there": true,
+        "ground": "sand_source"
        },
        "economy": "bonus_action"
       },
@@ -2087,7 +2090,8 @@
          "sand",
          "rubble"
         ],
-        "there": false
+        "there": false,
+        "ground": "sand_source"
        },
        "economy": "bonus_action"
       }
@@ -3144,9 +3148,24 @@
             "acid"
            ],
            "dice": {
-            "bonus_formula": "key_ability_modifier"
+            "count": 1,
+            "sides": 6
            },
-           "formula": "pb"
+           "dice_by_cl": [
+            [
+             1,
+             9,
+             1,
+             6
+            ],
+            [
+             10,
+             40,
+             2,
+             6
+            ]
+           ],
+           "at_least": "pb+key"
           }
          ]
         }
@@ -4444,9 +4463,24 @@
               "acid"
              ],
              "dice": {
-              "bonus_formula": "key_ability_modifier"
+              "count": 1,
+              "sides": 6
              },
-             "formula": "pb"
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               40,
+               2,
+               6
+              ]
+             ],
+             "at_least": "pb+key"
             }
            ]
           }

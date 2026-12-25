@@ -92,7 +92,7 @@
         "kind": "incoming_attack"
        },
        "shared_next_attack": true,
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     },
@@ -111,7 +111,7 @@
         "kind": "incoming_attack"
        },
        "shared_next_attack": true,
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     }
@@ -21099,7 +21099,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_target_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         },
@@ -24752,7 +24752,7 @@
          "type": "condition",
          "condition": "stunned",
          "applies_to": "target",
-         "duration": "until_end_of_target_next_turn"
+         "duration": "until_end_of_next_turn"
         },
         {
          "type": "fail_act"
@@ -25884,8 +25884,9 @@
          ]
         },
         {
-         "type": "dismiss_summon",
-         "applies_to": "target"
+         "type": "sever_calls",
+         "applies_to": "target",
+         "of": "target"
         }
        ]
       }
@@ -30939,7 +30940,7 @@
             "type": "speed",
             "applies_to": "target",
             "flat": -10,
-            "duration": "until_end_of_target_next_turn"
+            "duration": "until_end_of_next_turn"
            }
           ]
          }
@@ -33739,19 +33740,30 @@
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#qi_infusion_pill_stamina_boiling_pill": {
    "text_sha256": "e58540ec3dd11340f35758bc60b00da3dff10aa9607d0fe05e45a50ae7bc869b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "formula": "pb",
+     "resource_id": "cp"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed"
    },
    "range": {
     "kind": "self"
    },
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_short_rest",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -34742,7 +34754,7 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "stunned",
-       "duration": "until_end_of_its_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
@@ -36088,7 +36100,100 @@
   },
   "tianxia.talent.weather.the_sky_answers_one_breath": {
    "text_sha256": "74920752ac22f8ff3caa3bdb722f3ad1515f1fcfcaeac9236ec0b6c7da7befbb",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone"
+    },
+    {
+     "type": "save",
+     "applies_to": "enemies_in_area",
+     "ability": "con_or_dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning",
+        "cold",
+        "fire",
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 18,
+        "sides": 10
+       },
+       "damage_types": [
+        "lightning",
+        "cold",
+        "fire",
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 30,
+       "direction": "away"
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      },
+      {
+       "type": "condition",
+       "condition": "deafened",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "blinded",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ],
+     "worse": true
+    },
+    {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": 80,
+     "hover": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "type": "immunity",
+     "applies_to": "self",
+     "damage_types": [
+      "lightning",
+      "thunder",
+      "cold",
+      "fire"
+     ],
+     "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "sovereign_sky",
+     "applies_to": "self",
+     "duration": "concentration"
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -36137,200 +36242,7 @@
    },
    "target": null,
    "automation_coverage": "FULL",
-   "options": [
-    {
-     "label": "Constitution saves",
-     "effects": [
-      {
-       "type": "zone"
-      },
-      {
-       "type": "save",
-       "applies_to": "enemies_in_area",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "ignore_resistance",
-         "applies_to": "target",
-         "damage_types": [
-          "lightning",
-          "cold",
-          "fire",
-          "bludgeoning"
-         ]
-        },
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 18,
-          "sides": 10
-         },
-         "damage_types": [
-          "lightning",
-          "cold",
-          "fire",
-          "bludgeoning"
-         ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 30,
-         "direction": "away"
-        },
-        {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target"
-        },
-        {
-         "type": "condition",
-         "condition": "deafened",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
-        },
-        {
-         "type": "condition",
-         "condition": "blinded",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      },
-      {
-       "type": "general_flight",
-       "applies_to": "self",
-       "speed_ft": 80,
-       "hover": true,
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
-      },
-      {
-       "type": "immunity",
-       "applies_to": "self",
-       "damage_types": [
-        "lightning",
-        "thunder",
-        "cold",
-        "fire"
-       ],
-       "duration": "concentration"
-      },
-      {
-       "type": "state",
-       "name": "sovereign_sky",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Dexterity saves",
-     "effects": [
-      {
-       "type": "zone"
-      },
-      {
-       "type": "save",
-       "applies_to": "enemies_in_area",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "ignore_resistance",
-         "applies_to": "target",
-         "damage_types": [
-          "lightning",
-          "cold",
-          "fire",
-          "bludgeoning"
-         ]
-        },
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 18,
-          "sides": 10
-         },
-         "damage_types": [
-          "lightning",
-          "cold",
-          "fire",
-          "bludgeoning"
-         ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 30,
-         "direction": "away"
-        },
-        {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target"
-        },
-        {
-         "type": "condition",
-         "condition": "deafened",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
-        },
-        {
-         "type": "condition",
-         "condition": "blinded",
-         "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      },
-      {
-       "type": "general_flight",
-       "applies_to": "self",
-       "speed_ft": 80,
-       "hover": true,
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
-      },
-      {
-       "type": "immunity",
-       "applies_to": "self",
-       "damage_types": [
-        "lightning",
-        "thunder",
-        "cold",
-        "fire"
-       ],
-       "duration": "concentration"
-      },
-      {
-       "type": "state",
-       "name": "sovereign_sky",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    }
-   ],
+   "options": null,
    "while_active": [
     {
      "name": "Stormlord's Finger (storm)",
@@ -37306,13 +37218,19 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 2,
+            "count": 3,
             "sides": 8
            },
            "damage_types": [
             "poison",
             "acid"
            ]
+          },
+          {
+           "type": "condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -42268,35 +42186,10 @@
      "event": "own_hit",
      "by": "self",
      "of": [
-      "paired_lead"
-     ],
-     "limit": "once_per_turn",
-     "once_group": "court_of_twin_moons.paired_lead",
-     "while": "court_of_twin_moons",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 8
-       },
-       "damage_types": [
-        "force"
-       ],
-       "on_hit_bonus": null
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
-     "of": [
+      "paired_lead",
       "paired_strike"
      ],
-     "limit": "once_per_turn",
-     "once_group": "court_of_twin_moons.paired_strike",
+     "limit": "once_per_turn_per_weapon",
      "while": "court_of_twin_moons",
      "effects": [
       {
@@ -44753,7 +44646,7 @@
          "type": "condition",
          "condition": "disarmed",
          "applies_to": "target",
-         "duration": "until_end_of_its_next_turn"
+         "duration": "until_end_of_next_turn"
         }
        ],
        "on_success": []
@@ -44766,7 +44659,7 @@
         "kind": "attack",
         "next": true
        },
-       "duration": "until_end_of_its_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ]
     }
@@ -54228,18 +54121,14 @@
      },
      {
       "label": "Tighter line",
-      "effects": [
-       {
-        "type": "piercing_area",
-        "ignore_partial_cover": true
-       }
-      ],
+      "effects": [],
       "modifier": {
        "area_width_ft": 5,
        "target_requires": {
         "qi_powered": true,
         "shape": "line"
-       }
+       },
+       "ignores_cover": true
       }
      }
     ]
@@ -55087,7 +54976,7 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "reviewed_final"
    },
    "range": null,
    "area": null,
@@ -55103,7 +54992,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "72dc1743ab54ef4b5ec086d9d5dad535a2d0afe27dab96d5df31241f5f0aa66d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.body-as-cauldron": {
    "effects": [],
@@ -87771,7 +87660,7 @@
      "centered_on_self": true,
      "at_once": 1,
      "centre_object": {
-      "ac": "technique_save_dc",
+      "ac": "12+pb",
       "hp": "3*cl",
       "label": "Tea Anchor"
      },
@@ -94243,8 +94132,9 @@
        ],
        "effects": [
         {
-         "type": "dismiss_summon",
-         "applies_to": "target"
+         "type": "sever_calls",
+         "applies_to": "target",
+         "of": "target"
         }
        ],
        "otherwise": [
@@ -94270,8 +94160,9 @@
            ],
            "otherwise": [
             {
-             "type": "dismiss_summon",
-             "applies_to": "target"
+             "type": "sever_calls",
+             "applies_to": "target",
+             "of": "target"
             }
            ]
           }
@@ -139785,7 +139676,7 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "poisoned",
-       "duration": "until_end_of_target_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ]
     }
@@ -142596,7 +142487,7 @@
             "kind": "attack",
             "next": true
            },
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         }
@@ -153819,7 +153710,7 @@
          "ignore_difficult": true
         },
         "speeds": {
-         "fly_speed_ft": 50
+         "fly_speed_ft": "speed"
         },
         "is": [
          "sky_mantle",
@@ -157881,7 +157772,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.formations.hidden_nodes_triggered_array_borrowed_geometry_prepared": {
    "text_sha256": "ee6a4ef9d52d9fbccf7b493306d061578d9522b7bd67e3d9aceb2f02e6e1f932",
@@ -157948,7 +157839,50 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.formations.line_array_node"
+     ],
+     "set": {
+      "modifier": {
+       "targets": [
+        "Set Array"
+       ],
+       "scope": "named",
+       "when": "use",
+       "optional": true,
+       "area_shape": "line",
+       "area_size_ft": 60,
+       "area_width_ft": 5
+      }
+     }
+    }
+   ],
+   "modifier": {
+    "targets": [
+     "Set Array"
+    ],
+    "scope": "named",
+    "when": "use",
+    "optional": true,
+    "area_shape": "cube",
+    "area_size_ft": 10,
+    "row_set": [
+     {
+      "type": "zone",
+      "set": {
+       "second_area": {
+        "size_ft": 10,
+        "within_ft": 60,
+        "apart_ft": 10,
+        "in_all": 4
+       }
+      }
+     }
+    ]
+   }
   },
   "tianxia.talent.formations.node_mastery_sect_infrastructure": {
    "text_sha256": "0716ad565a7ce6616b90d3bc570d2310f31464f2a2699faa320ba6c03ada20fd",
@@ -158049,7 +157983,8 @@
      },
      "profile": {
       "counts_as": "array"
-     }
+     },
+     "at_once": "array_load"
     },
     {
      "type": "state",
@@ -159582,6 +159517,7 @@
        "area_grows": {
         "line": 0,
         "wall": 0,
+        "cone": 0,
         "other": 5
        },
        "target_requires": {
@@ -166836,7 +166772,7 @@
        "flat": 10,
        "max_cl": 10,
        "duration": "until_end_of_turn",
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       },
       {
        "type": "speed",
@@ -166844,7 +166780,7 @@
        "flat": 15,
        "min_cl": 11,
        "duration": "until_end_of_turn",
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       },
       {
        "type": "spend_mark",
@@ -168628,7 +168564,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 120
+    "feet": 60
    },
    "area": null,
    "cost": [],
@@ -192315,7 +192251,7 @@
     }
    ],
    "activation": {
-    "economy": "bonus_action",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
@@ -196788,7 +196724,7 @@
     }
    ],
    "activation": {
-    "economy": "action",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required",
@@ -203076,7 +203012,10 @@
         }
        }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203128,7 +203067,10 @@
        }
       }
      ],
-     "difficult": null
+     "difficult": null,
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203179,7 +203121,10 @@
         "sees_through_illusions": true
        }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203230,7 +203175,10 @@
         "forced_movement_half": true
        }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203283,7 +203231,10 @@
         }
        ]
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203342,6 +203293,9 @@
       "kinds": [
        "cloud"
       ]
+     },
+     "profile": {
+      "counts_as": "trigram gate"
      }
     }
    ],
@@ -203402,7 +203356,10 @@
         }
        }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -203479,7 +203436,10 @@
         }
        ]
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": "trigram gate"
+     }
     }
    ],
    "activation": {
@@ -212726,7 +212686,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Ignite the Grand Boundary",
@@ -212770,6 +212730,19 @@
            "ability": "CHA",
            "dc": 19,
            "across": true
+          }
+         }
+        },
+        {
+         "id": "trigram_doubt",
+         "who": "hostile",
+         "name": "Eight-Trigram Grand Boundary: Formations saves",
+         "rule": {
+          "save_against": {
+           "mode": "DISADVANTAGE",
+           "against": [
+            "aspect:formations"
+           ]
           }
          }
         }
@@ -213264,6 +213237,79 @@
       }
      ],
      "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Trigram Boundary",
+     "economy": "no_action",
+     "needs": [
+      "2 of standing heaven gate|standing earth gate|standing fire gate|standing water gate|standing thunder gate|standing wind gate|standing mountain gate|standing lake gate"
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "name": "Trigram Ward Line",
+       "duration": "until_end_of_scene",
+       "at_once": 1,
+       "along": "trigram gate",
+       "difficult": "hostile"
+      }
+     ],
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Trigram Court",
+     "economy": "bonus_action",
+     "needs": [
+      "4 of standing heaven gate|standing earth gate|standing fire gate|standing water gate|standing thunder gate|standing wind gate|standing mountain gate|standing lake gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 60,
+      "centered_on_self": false
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Trigram Court",
+       "duration": "until_end_of_scene",
+       "at_once": 1,
+       "facets": {
+        "name": "Polarity",
+        "count": 2,
+        "of_areas": "trigram gate"
+       }
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.treasure.wondrous.216.heaven_gate",
+      "tianxia.treasure.wondrous.217.earth_gate",
+      "tianxia.treasure.wondrous.218.fire_gate",
+      "tianxia.treasure.wondrous.219.water_gate",
+      "tianxia.treasure.wondrous.220.thunder_gate",
+      "tianxia.treasure.wondrous.221.wind_gate",
+      "tianxia.treasure.wondrous.222.mountain_gate",
+      "tianxia.treasure.wondrous.223.lake_gate"
+     ],
+     "zone": {
+      "joins": {
+       "feet": 120
+      }
+     }
     }
    ]
   },

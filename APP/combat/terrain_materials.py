@@ -93,11 +93,15 @@ def source_in_range(engine, actor, _candidate, action):
     reach, here, wanted = int(action.range_ft or 5) // 5, actor.position, set(drawn['of'])
 
     def found():
+        from .event_filters import natural_ground
+
+        if drawn.get('ground') and natural_ground(engine, here, drawn['ground'], reach * 5):  # a floor that is the source
+            return True
         return any(row['material'] in wanted
                    for x in range(max(0, here.x - reach), min(engine.grid.width, here.x + reach + 1))
                    for y in range(max(0, here.y - reach), min(engine.grid.height, here.y + reach + 1))
                    for row in query(engine, (x, y, 0)))
-    there = drawn.get('carried') or memo(engine, ('source_in_range', here.x, here.y, reach, *sorted(wanted)), found)
+    there = drawn.get('carried') or memo(engine, ('source_in_range', here.x, here.y, reach, drawn.get('ground'), *sorted(wanted)), found)
     return None if bool(there) == drawn['there'] else False
 
 
@@ -387,9 +391,10 @@ def aura_block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: d
     # ``radius_ft``: feet, or "reach" (its owner's melee reach now). ``while``: only in this state (of combat/event_filters.py);
     # ``radius_while`` [[state, feet], ...]: wider in that one; ``around_summon``: around each of the owner's creatures of that
     # group instead of around the owner; ``centre``: an own area of this name is the aura instead.
-    # ``inside``: what it does to those in it, as an area's own "inside" rows (combat/zones.py).
+    # ``inside``: what it does to those in it, as an area's own "inside" rows (combat/zones.py). ``squares``: its owner's square
+    # and that many minus one beside it.
     return [{**row, "block": "aura", "radius_ft": spec.get("radius_ft", 10), "difficult": spec.get("difficult"),
-             **{key: copy.deepcopy(spec[key]) for key in ("while", "radius_while", "inside", "keeps_compiling", "around_summon", "centre") if spec.get(key)},
+             **{key: copy.deepcopy(spec[key]) for key in ("while", "radius_while", "inside", "keeps_compiling", "around_summon", "centre", "squares") if spec.get(key)},
              "while_stance": spec.get("while_stance"), "while_active": bool(spec.get("while_active")),
              "ally_cover": copy.deepcopy(spec.get("ally_cover")), "name": spec.get("name") or row.get("name")}]
 
@@ -464,6 +469,10 @@ def aura_zones(engine: Any) -> list[Any]:
             if zone is None:
                 cells = around.affected_cells if around else tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
                                                                    if engine._distance_actor_to_cell(seat, Position(x=x, y=y)) <= reach)
+                if row.get("squares"):  # "your body counts as 3 contiguous spaces": its own square and the ones beside it
+                    x, y = seat.position.x, seat.position.y
+                    cells += tuple([Position(x=a, y=b) for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+                                    if 0 <= a < engine.grid.width and 0 <= b < engine.grid.height][:row["squares"] - 1])
                 zone = ZoneState(
                     zone_id=f"zone:aura:{seat.entity_id}:{row.get('feature_id')}:{n}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
                     center=around.center if around else seat.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,

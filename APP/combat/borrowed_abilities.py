@@ -17,6 +17,9 @@ where they deal none but physical ones, and a menu's option with ``each_nature``
 ``prepare_technique`` (an effect; ``name``, ``who`` "ally": it may give it to one of its side): the user picks one of its own
 techniques, and its bearer may use it once with the user's numbers and without its Cultivation Points.
 
+``holds`` (a field of a record, with a build choice of the same id): the character knows the chosen technique too and pays
+it in Qi (:func:`held_record`).
+
 ``cast_technique`` (an effect; ``attack``: only one that attacks): the acting creature uses one of its own techniques now, out of
 its turn: it aims as on its turn and pays what the technique costs, but no action.
 
@@ -29,6 +32,7 @@ Which techniques: ``max_cp``, ``economies``, and ``longest`` "minute" (none that
 from __future__ import annotations
 
 import copy
+import json
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -68,8 +72,10 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
-    """The Qi techniques of its own that this row lets the actor set aside."""
+    """The techniques of its own that this row lets the actor set aside: Qi ones of up to ``max_cp``, or (``realms``) a base
+    ability or a talent of those realms, whatever it costs."""
     from .observer_information import is_secret_inheritance
+    from .typed_numbers import authority_mechanics
 
     out = []
     for key in actor.action_ids:
@@ -81,7 +87,13 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
             if any(source == name or name == "consumable" and source.startswith("consumable.") for name in row["of"]) and not action.parameters.get("inert"):
                 out.append(action)
             continue
-        if typed.get("weapon") or not typed.get("effects") or not typed.get("aspect") or not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or costs.get(QI, 0) > row["max_cp"] \
+        if row.get("realms"):  # "a Mortal talent or base Cultivation Attack"
+            record = authority_mechanics().get(str(typed.get("source") or "")) or {}
+            if not record.get("aspect_id") or _realm(record) not in row["realms"]:
+                continue
+        elif not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or costs.get(QI, 0) > row["max_cp"]:
+            continue
+        if typed.get("weapon") or not typed.get("effects") or not typed.get("aspect") \
                 or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key \
                 or action.parameters.get("inert") or is_secret_inheritance(action) or any("trap" in effect or effect.get("type") == "summon" for effect in typed["effects"]):
             continue
@@ -92,7 +104,7 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     return out
 
 
-def _pick(ctx: Any, options: list[Any], name: str) -> Any:
+def _pick(ctx: Any, options: list[Any], name: str, *, automatic: bool = True) -> Any:
     from .save_context import pick
 
     if not options:
@@ -100,7 +112,7 @@ def _pick(ctx: Any, options: list[Any], name: str) -> Any:
     by_id = {action.source_definition_id: action for action in options}
     ranked = sorted(by_id, key=lambda key: -sum(amount for _pool, amount in by_id[key].costs))
     chosen = pick(ctx.engine, ctx.actor, "choice:set_aside", name, ranked, subject=ctx.actor, preferred=ranked[:1], optional=True,
-                  labels={key: action.display_name for key, action in by_id.items()}, trigger=f"{name}: which technique?")
+                  labels={key: action.display_name for key, action in by_id.items()}, trigger=f"{name}: which technique?", automatic=automatic)
     return by_id[chosen[0]] if chosen else None
 
 
@@ -116,20 +128,32 @@ def set_aside(ctx: Any, row: dict[str, Any], name: str) -> str | None:
 
 
 def prepare(ctx: Any, row: dict[str, Any]) -> None:
+    from .d20_rewrite import pool_id
     from .prefight import pick_creature
     from .typed_executor import run_effects
 
-    engine, holder = ctx.engine, ctx.actor
-    action = _pick(ctx, techniques(engine, holder, row), row["name"])
-    if action is None:
-        return
-    if row.get("who") == "ally":
-        holder = pick_creature(engine, ctx.intent, holder, [one for one in engine.state.actors.values() if one.active and one.team_id == holder.team_id],
-                               checkpoint=f"prepared:{row['name']}", choice_id="choice:prepared_holder", prompt=f"{row['name']}: who carries it?",
-                               name=row["name"], feature_id=ctx.source, preferred=holder)
-    run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
-        "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
-            "label": f"{row['name']}: {action.display_name}", "ability": _prepared(row, holder.entity_id, action)}}])
+    engine, owner = ctx.engine, ctx.actor
+    pool, price = pool_id(owner, "cp"), row.get("price_cp") or 0
+    # "max 1 active per half your Proficiency Bonus" (``count``): that many are made, each for another creature
+    for number in range(max(1, ctx.numbers["pb"] // 2) if row.get("count") == "half_pb" else 1):
+        if price and owner.resources.get(pool, 0) < price:
+            return
+        holder = owner
+        action = _pick(ctx, techniques(engine, owner, row), row["name"] + (f" ({number + 1})" if number else ""),
+                       automatic=not price)  # a computer keeps its CP for the fight
+        if action is None:
+            return
+        if row.get("who") == "ally":
+            free = [one for one in engine.state.actors.values() if one.active and one.team_id == owner.team_id and _bearing(row) not in _borne(one)]
+            if not free:
+                return
+            holder = pick_creature(engine, ctx.intent, owner, free, checkpoint=f"prepared:{row['name']}:{number}", choice_id="choice:prepared_holder",
+                                   prompt=f"{row['name']}: who carries it?", name=row["name"], feature_id=ctx.source, preferred=free[0])
+        if price:
+            engine._spend_resource(owner, pool, price, ctx.source)
+        run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
+            "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
+                "label": f"{row['name']}: {action.display_name}", "ability": _prepared(row, holder.entity_id, action)}}])
 
 
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
@@ -155,6 +179,10 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
               labels={key: engine.state.actors[key].display_name for key in ids}, trigger=f"{action.display_name}: at whom?")[0]
     engine._spend_costs(actor, action.costs, action.source_definition_id)
     go_off(ctx, action, actor.position, [engine.state.actors[at]], reach[at])
+
+
+def _borne(actor: Any) -> set[str]:
+    return {held.condition_id.removeprefix("condition:typed.") for held in actor.conditions.values()}
 
 
 def _bearing(row: dict[str, Any]) -> str:
@@ -265,11 +293,21 @@ def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:
                                                                *action.parameters["typed"]["effects"]]}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "owner_id": holder.entity_id, "display_name": f"{action.display_name} ({row['name']})", "variant": None,
-                "costs": tuple(cost for cost in action.costs if cost[0] != QI), "parameters": {**action.parameters, "typed": typed}})
+                "costs": () if row.get("realms") else tuple(cost for cost in action.costs if cost[0] != QI), "parameters": {**action.parameters, "typed": typed}})
 
 
 def offered(engine: Any, actor: Any) -> list[str]:
     return [held.data["ability"] for held in actor.conditions.values() if held.condition_id.startswith(HELD)]
+
+
+def held_record(record: dict[str, Any], how: dict[str, Any]) -> dict[str, Any]:
+    """A technique known for a while (a record's ``holds``): its Cultivation Points are Qi; ``state``: only in that state; ``limit``: that often."""
+    made = json.loads(json.dumps(record).replace('"resource": "cp"', '"resource": "qi"'))
+    if how.get("state"):
+        made["activation"] = {**made["activation"], "requires_state": how["state"]}
+    if how.get("limit"):
+        made["use_limit"] = how["limit"]
+    return made
 
 
 def _button_of_its_own(record: dict[str, Any], kind: str = "talent") -> bool:

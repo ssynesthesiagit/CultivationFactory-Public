@@ -4164,7 +4164,34 @@
           "count": 1,
           "sides": 8
          },
-         "duration": "instant"
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           20,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
         },
         {
          "type": "reaction_denied",

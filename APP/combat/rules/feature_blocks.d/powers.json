@@ -1,5 +1,6 @@
 {
  "features": {
+  "TAL_AXES_HEWING_STRIKE": {"block": "mark_caps", "caps": {"Bite": "pb"}},
   "insight.legacy-iron-bones": {
    "block": "defense",
    "keeps_compiling": true,
@@ -78,6 +79,12 @@
      ]
     }
    ]
+  },
+  "insight.guardian-body-adept": {
+   "block": "soak_for_ally",
+   "within_ft": 5,
+   "extra_dice": 1,
+   "free_each_scene": true
   },
   "GUARDIAN_BASE_INTERPOSE": {
    "block": "held_harm",
@@ -4693,39 +4700,6 @@
      ]
     }
    ]
-  },
-  "TAL_WRESTLING_SLIP_AND_STRIKE": {
-   "block": "granted_action",
-   "action": {
-    "name": "Slip and Strike: release and strike",
-    "economy": "bonus_action",
-    "range": {
-     "kind": "feet",
-     "feet": 5
-    },
-    "target": {
-     "requires_condition": "grappled",
-     "text": "a creature you are Grappling"
-    },
-    "effects": [
-     {
-      "type": "release_grapple",
-      "applies_to": "target"
-     },
-     {
-      "type": "attack",
-      "attack_kind": "cultivation_melee",
-      "count": 1,
-      "on_hit": [
-       {
-        "type": "damage",
-        "weapon_damage": true
-       }
-      ],
-      "on_miss": []
-     }
-    ]
-   }
   },
   "insight.burden-mark-adept": {
    "block": "mark_caps",
@@ -11008,6 +10982,7 @@
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#mountain_root_body": {
    "block": "aura",
    "radius_ft": 0,
+   "squares": 3,
    "name": "Set Foundation",
    "difficult": "hostile",
    "inside": [
@@ -12413,7 +12388,7 @@
    "with": [
     "axe"
    ],
-   "keeps_compiling": true
+   "keeps_compiling": true, "also": [{"block": "mark_caps", "more": {"Bite": 2}}]
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter": {
    "block": "object_damage",
@@ -15939,6 +15914,20 @@
      "kind": "speed_bonus",
      "ft": 10,
      "while": "holds 1 thunder_charge"
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "resistance",
+       "damage_types": [
+        "LIGHTNING",
+        "THUNDER"
+       ]
+      }
+     ]
     }
    ]
   },

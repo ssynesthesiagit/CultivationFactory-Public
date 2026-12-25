@@ -835,7 +835,7 @@
          "mark": "Carried",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_current_turn"
+          "kind": "until_end_of_turn"
          }
         }
        ],
@@ -10885,6 +10885,10 @@
          "within_ft": 5,
          "ends": true
         }
+       ],
+       "needs": [
+        "with 5 quicksilver_body",
+        "grappled|restrained"
        ]
       }
      ]

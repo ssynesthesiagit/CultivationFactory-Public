@@ -1404,7 +1404,7 @@ def _advance(session, aid, window) -> bool:
     return True
 
 
-def command(session, aid, kind, payload):
+def roll_command(session, aid, kind, payload):
     if kind == "roll_check":
         return _roll_check(session, aid, payload)
     if kind != "roll_decide":
@@ -1429,7 +1429,7 @@ def command(session, aid, kind, payload):
     return True
 
 
-def options(session, aid):
+def roll_options(session, aid):
     pending = session.state["actors"][aid].get("pending_roll")
     if pending is None:
         return None
@@ -1444,7 +1444,7 @@ def options(session, aid):
     return rows
 
 
-def view(state, viewer_id):
+def roll_view(state, viewer_id):
     """Redact this plug-in's private check facts.
 
     A check whose DC its owner does not know is that owner's business: the recorded task
@@ -1551,9 +1551,6 @@ def check_options(session, aid):
             for tid, task in sorted(actor.get("check_tasks", {}).items())
             if not task["done"]]
 
-roll_command = command
-roll_options = options
-roll_view = view
 
 
 # Native Path resource consequences, moved from ext/journey_path_resources.py.
@@ -1887,7 +1884,7 @@ def collect(session, aid, kind, payload):
     return True
 
 
-def options(session, aid):
+def material_options(session, aid):
     if session.state['phase'] != 'travel' or session.state['actors'][aid]['incapacitated']:
         return None
     return [{'id': 'collect:' + sid, 'kind': 'collect_material',
@@ -1913,4 +1910,3 @@ def project(state, viewer_id):
                        or e['actor_id'] == viewer_id]
     return state
 
-material_options = options

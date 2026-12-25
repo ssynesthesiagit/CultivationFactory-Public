@@ -155,6 +155,7 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     """Whether this effect of ``actor`` on ``subject`` can change nothing now: it ends something the subject does not bear, takes
     a weapon from an empty hand, moves a summoned creature that is not there, changes places with oneself, gives one's own Hit
     Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, is for another kind of creature, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
+    from . import traps
     from .chosen_system import _choices
     from .effect_endings import _FILTER_KEYS, eligibility, found
     from .paid_relocation import paid
@@ -183,6 +184,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return all(idle(engine, actor, subject, row) for row in effect.get("effects") or [])
     if kind == "if_marked" and effect.get("applies_to", "target") == "target":
         return not bears_mark(subject, actor.entity_id, effect["mark"]) or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if kind == "rig_trap":
+        return not traps.owned(engine, actor)
     if kind == "if_lower_cl":
         return all(idle(engine, actor, subject, row) for row in [*effect["effects"], *(effect.get("otherwise") or [])])
     if kind == "if_creature_kind":

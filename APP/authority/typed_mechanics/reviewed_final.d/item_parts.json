@@ -960,7 +960,11 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "item_profile": {
+    "weight_times": 0,
+    "strength": ""
+   }
   },
   "tianxia.treasure.armor_material.world_turtle_shell": {
    "text_sha256": "718a254c529598d64a2afc644dca768bed231d9a5f896468d7f6e8a7f843bf54",
@@ -1271,6 +1275,10 @@
    "effects": [
     {
      "type": "redirect_attack"
+    },
+    {
+     "type": "swap_places",
+     "applies_to": "ally"
     }
    ],
    "activation": {
@@ -1292,7 +1300,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.armor_enhancement.shield_link_inscription": {
    "text_sha256": "f737412910e76b985b72551c2202aa379b3d3f6408549cd8701f3a346ef45ee0",
@@ -2063,7 +2071,10 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "item_profile": {
+    "protected": true
+   }
   },
   "tianxia.treasure.armor_enhancement.mountain_pattern_fortress": {
    "text_sha256": "f408e091d581ecbb1ceecef9badce947d0109bc1a43fd3616d72b662b6aba69b",
@@ -2244,7 +2255,34 @@
   },
   "tianxia.treasure.armor_enhancement.formation_guard_stitching": {
    "text_sha256": "22b3744647d3dd27b58b0f6427eb53c04d9aa6f221d4c37a67a47c262af92272",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "formation_guard",
+       "label": "Formation-Guard Stitching: Advantage against a nearby Formation",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "aspect:formations"
+         ],
+         "source_area": {
+          "area": "array|trigram gate",
+          "within_ft": 30
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -2257,7 +2295,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.armor_enhancement.meridian_clear_underlayer": {
    "text_sha256": "ef4dced079bce34ce7d0bb04881d697ff34252cfc52a5fbe01d2fd117baba5fb",
@@ -2376,7 +2414,11 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "item_profile": {
+    "weight_times": 0.5,
+    "strength": ""
+   }
   },
   "tianxia.treasure.armor_enhancement.hidden_plates_glamour": {
    "text_sha256": "24a2ac767193adc7f198e54a55414cf8152a9511f65139ad8672ac50c93bf58a",
@@ -2410,7 +2452,10 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "item_profile": {
+    "stealth": ""
+   }
   },
   "tianxia.treasure.armor_enhancement.sound_dampening_felt": {
    "text_sha256": "a0840f1813ed5bd88e588fc97dc750f811c0af15deb21f0ec69b9942fe3103b6",
@@ -2912,7 +2957,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "reroll_ones": true
    }
   },
@@ -2932,7 +2977,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "weight_times": 2
    }
   },
@@ -2952,7 +2997,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "weight_times": 0.5
    }
   },
@@ -2972,7 +3017,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "ranged_add_ft": 10
    }
   },
@@ -3222,7 +3267,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "weight_times": 0.5
    }
   },
@@ -3318,7 +3363,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "thrown_times": 2
    }
   },
@@ -3429,7 +3474,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "ranged_add_ft": 30
    }
   },
@@ -3775,7 +3820,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "weight_times": 0,
     "protected": true
    }
@@ -3989,7 +4034,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "thrown_times": 3
    }
   },
@@ -5550,14 +5595,14 @@
       "lightning"
      ],
      "dice": {
-      "count": 6,
+      "count": 8,
       "sides": 8
      }
     },
     {
      "type": "reaction_denied",
      "applies_to": "target",
-     "duration": "until_start_of_your_next_turn"
+     "duration": "until_start_of_its_next_turn"
     },
     {
      "type": "extra_targets",
@@ -5586,7 +5631,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
@@ -6290,24 +6335,84 @@
    "text_sha256": "70382b0061b9fbfde40b98d9fea3095ccba823842981ada21052f543b75a8eeb",
    "effects": [
     {
-     "type": "teleport",
-     "applies_to": "self",
-     "distance_ft": 20
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "self": "not cut_ahead",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 20
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "self": "cut_ahead",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.cut_ahead"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "self": "not cut_ahead",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 20
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "self": "cut_ahead",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.cut_ahead"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "no_action",
-    "trigger": "You make an attack with the weapon",
+    "trigger": null,
     "requirement": null,
     "source": "manual_review_required",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "where": {
-      "with": [
-       "$item"
-      ]
-     }
-    }
+    "button": true
    },
    "range": {
     "kind": "self"
@@ -6317,8 +6422,32 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Cut ahead (before an attack)",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "needs": [
+      "not acted",
+      "not cut_ahead"
+     ],
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 20
+      },
+      {
+       "type": "state",
+       "name": "cut_ahead",
+       "label": "Cut ahead: no step after the next attack",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.treasure.enchantment.cloud_riding_inscription": {
    "text_sha256": "0a904d204b7732419b0ce5902123e2cfbe070d5f609e6de2c8ff3f7b5fad28c4",
@@ -6449,7 +6578,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "returns": true
    }
   },
@@ -6498,7 +6627,7 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL",
-   "weapon_profile": {
+   "item_profile": {
     "protected": true
    }
   },
@@ -7515,6 +7644,553 @@
    "duration": null,
    "target": null,
    "automation_coverage": "FULL"
+  },
+  "tianxia.mortal.gear.acid": {
+   "text_sha256": "4177412f747415eb04e269cdae904b79064a42c43125c0abba482ac7a360c9c0",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 20
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "basis": "dexterity",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "acid"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:91",
+   "origin": "reviewed",
+   "replaces_attack": true
+  },
+  "tianxia.mortal.gear.alchemist_s_fire": {
+   "text_sha256": "19ab6d71d167be1e2c761db0276e74483d7ec40713045186f47c86b5f0c8af82",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 20
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "basis": "dexterity",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "burning"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:92",
+   "origin": "reviewed",
+   "replaces_attack": true
+  },
+  "tianxia.mortal.gear.oil": {
+   "text_sha256": "68470f5b2396342aa3b2c6eb8288687b28e30be80097f73b1cee7475a23a81cb",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 20
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "basis": "dexterity",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Oiled",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "watcher": "marked",
+     "mark": "Oiled",
+     "damage_type": "fire",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "flat": 5
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Oiled",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:138",
+   "origin": "reviewed",
+   "replaces_attack": true
+  },
+  "tianxia.mortal.gear.ball_bearings": {
+   "text_sha256": "54c89f3d4710c90beec66e11c059a3773ad2e21791962dc401a79d66e2849afb",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 10
+   },
+   "area": {
+    "shape": "square",
+    "size_ft": 10
+   },
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Ball Bearings",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "per_turn": true,
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": 10,
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:96",
+   "origin": "reviewed"
+  },
+  "tianxia.mortal.gear.healer_s_kit": {
+   "text_sha256": "3946fb0129f4e2416db43bdf1b1cd1fd17d62da4eb8675b991ee55811100294d",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "ally"
+   },
+   "effects": [
+    {
+     "type": "stabilize",
+     "applies_to": "target"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:122",
+   "origin": "reviewed",
+   "charges": 10
+  },
+  "tianxia.mortal.gear.caltrops": {
+   "text_sha256": "d84f0371f8e86b31179765ec73de3da98d12ad1123c320c8a89e405af4d34ea7",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "square",
+    "size_ft": 5
+   },
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Caltrops",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "per_turn": true,
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": 15,
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing"
+           ],
+           "flat": 1
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "becomes": 0,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:108",
+   "origin": "reviewed"
+  },
+  "tianxia.mortal.gear.net": {
+   "text_sha256": "c0403410d818c82fcdd466894217700470f9f4ac210167758c4003a138279103",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 15
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "basis": "dexterity",
+     "applies_to": "target",
+     "max_size_cells": 2,
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "until_escape": true,
+       "action_escape": {
+        "ability": "STR",
+        "dc": 10,
+        "name": "Net"
+       }
+      }
+     ]
+    },
+    {
+     "type": "bound_object",
+     "name": "Net",
+     "kind": "net",
+     "material": "rope",
+     "ac": 10,
+     "hp": 5,
+     "immune": [
+      "BLUDGEONING"
+     ],
+     "guards": [
+      "restrained"
+     ],
+     "applies_to": "target",
+     "native_lifecycle": true
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:137",
+   "origin": "reviewed",
+   "replaces_attack": true
+  },
+  "tianxia.mortal.gear.chain": {
+   "text_sha256": "e20057b3b08bbacceeac988153f5059965d9f021d9ac9031e7783c667823413f",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy",
+    "requires_condition": [
+     "grappled",
+     "incapacitated",
+     "restrained"
+    ]
+   },
+   "effects": [
+    {
+     "type": "skill_check",
+     "skill": "Athletics",
+     "ability": "STR",
+     "dc": 13,
+     "applies_to": "self",
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "until_escape": true,
+       "action_escape": {
+        "ability": "DEX",
+        "dc": 18,
+        "or": {
+         "ability": "STR",
+         "dc": 20
+        },
+        "name": "Chain"
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:112",
+   "origin": "reviewed"
+  },
+  "tianxia.mortal.gear.manacles": {
+   "text_sha256": "877e58395e14f3932b88d2251527a2d0a5316588033e5d4f73a2cc118a1910d2",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy",
+    "requires_condition": [
+     "grappled",
+     "incapacitated",
+     "restrained"
+    ]
+   },
+   "effects": [
+    {
+     "type": "skill_check",
+     "skill": "Sleight of Hand",
+     "ability": "DEX",
+     "dc": 13,
+     "applies_to": "self",
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "until_escape": true,
+       "action_escape": {
+        "ability": "DEX",
+        "dc": 20,
+        "or": {
+         "ability": "STR",
+         "dc": 25
+        },
+        "name": "Manacles"
+       },
+       "max_size_cells": 1
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:133",
+   "origin": "reviewed"
+  },
+  "tianxia.mortal.gear.rope": {
+   "text_sha256": "7d94c5e68d1948142b255f0c849435b07b5c60202b5a07917cb7fc30413fb7ae",
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy",
+    "requires_condition": [
+     "grappled",
+     "incapacitated",
+     "restrained"
+    ]
+   },
+   "effects": [
+    {
+     "type": "skill_check",
+     "skill": "Sleight of Hand",
+     "ability": "DEX",
+     "dc": 10,
+     "applies_to": "self",
+     "on_success": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "restrained",
+       "until_escape": true,
+       "action_escape": {
+        "ability": "DEX",
+        "dc": 15,
+        "or": {
+         "ability": "STR",
+         "dc": 20
+        },
+        "name": "Rope"
+       }
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md:150",
+   "origin": "reviewed"
   }
  }
 }

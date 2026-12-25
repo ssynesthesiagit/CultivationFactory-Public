@@ -78,7 +78,8 @@
      "duration": "concentration",
      "profile": {
       "counts_as": "array"
-     }
+     },
+     "at_once": "array_load"
     },
     {
      "type": "state",
@@ -248,7 +249,7 @@
       {
        "type": "condition",
        "condition": "restrained",
-       "duration": "until_end_of_target_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
@@ -256,7 +257,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "duration": "until_end_of_target_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ]
     },
@@ -367,7 +368,8 @@
      "duration": "concentration",
      "profile": {
       "counts_as": "array"
-     }
+     },
+     "at_once": "array_load"
     },
     {
      "type": "state",
@@ -3143,7 +3145,8 @@
      ],
      "profile": {
       "counts_as": "array"
-     }
+     },
+     "at_once": "array_load"
     },
     {
      "type": "ac_bonus",
@@ -5785,7 +5788,10 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_round",
+     "duration": {
+      "kind": "rounds",
+      "amount": 1
+     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:114",
      "origin": "model_v2"
     }
@@ -5856,7 +5862,10 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_round",
+     "duration": {
+      "kind": "rounds",
+      "amount": 1
+     },
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:48",
      "origin": "model_v2"
     }
@@ -15162,7 +15171,7 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "frightened",
-       "duration": "until_end_of_its_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": []

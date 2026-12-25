@@ -68,20 +68,15 @@ def test_purchases_respect_budget_signature_grade_and_attunement():
         resolve_treasure_catalog(target_cl=18, background_id=ORPHAN, path_id=BODY, wondrous_ids=wondrous, consumable_ids=[])
 
 
-def test_heaven_mark_capacity_bonus_applies_only_to_new_capacity_rules():
-    from factory_authoring.treasure_weapons import CAPACITY_RULES_CURRENT
-
+def test_heaven_mark_holds_one_more():
     heaven_mark = "tianxia.treasure.material.heaven_mark_violet_gold"
     grade = weapon_grade(18, HEIR)["grade"]
     chosen: list[str] = []
     while options := enchantment_options(JIAN, heaven_mark, grade, chosen):
         chosen.append(max(options, key=lambda row: row["equivalent_bonus"])["enchantment_id"])
     new = resolve_treasure_weapon(target_cl=18, background_id=HEIR, chassis_id=JIAN, material_id=heaven_mark,
-                                  enchantment_ids=chosen, capacity_rules=CAPACITY_RULES_CURRENT)
+                                  enchantment_ids=chosen)
     assert new["enchantment_capacity"] == 11
-    # Kits built before the rule keep re-deriving with grade capacity only.
-    with pytest.raises(FoundryError):
-        resolve_treasure_weapon(target_cl=18, background_id=HEIR, chassis_id=JIAN, material_id=heaven_mark, enchantment_ids=chosen)
 
 
 def test_treasure_weapon_menu_follows_the_weapon_aspects():

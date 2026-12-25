@@ -189,6 +189,17 @@ def _gather_sources() -> list[dict]:
                 rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": text, "aspect_id": None, "bible": True,
                              "source": {"path": book["path"], "line": start, "end_line": end, "file_sha256": book["sha256"],
                                         "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
+    # Mundane gear with a reviewed use: its record cites its own row of the printed gear table.
+    gear = json.loads((APP / "authority/Tianxia_Mundane_Equipment_Catalog_R1.json").read_bytes())
+    book = gear["sources"]["bible_book6_mundane"]
+    lines = (APP / book["path"]).read_text(encoding="utf-8").split("\n")
+    reviewed = load_finals()
+    for item in gear["items"]:
+        if item["item_id"] in reviewed:
+            line, text = next((n, row) for n, row in enumerate(lines, 1) if row.startswith(f"| **{item['name']}** |"))
+            rows.append({"id": item["item_id"], "name": item["name"], "kind": TREASURE_KIND, "text": text, "aspect_id": None, "bible": True,
+                         "source": {"path": book["path"], "line": line, "end_line": line, "file_sha256": book["sha256"],
+                                    "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
     # Base abilities the catalog read from the wrong heading or left out (docket 2026-09-28: Dreamscape, the Flower Aspect's
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}

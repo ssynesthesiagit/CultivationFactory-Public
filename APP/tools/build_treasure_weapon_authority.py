@@ -38,6 +38,12 @@ sys.path.insert(0, str(APP))
 
 from factory_authoring.treasure_grades import GRADES, treasure_grade_table  # noqa: E402
 
+def extra_capacity(text: str) -> int:
+    """"The weapon's enchantment capacity increases by +1 Equivalent Bonus"."""
+    found = re.search(r"enchantment capacity increases by \+(\d+)", text)
+    return int(found[1]) if found else 0
+
+
 # Refinement Bonus from the pinned Bible's grade table; enchantment capacity
 # and Commercial Appraisal base values kept in the one shared table.
 GRADE_TABLE = treasure_grade_table()
@@ -203,6 +209,7 @@ def main() -> None:
                 "opposed_keywords": OPPOSED_KEYWORDS.get(row["name"], []),
                 "property_name": prop.group(1).strip(),
                 "property_text": property_text,
+                "extra_capacity": extra_capacity(property_text),
                 "source": row["source"],
             })
     if len(materials) != 38:

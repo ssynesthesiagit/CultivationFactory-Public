@@ -149,7 +149,7 @@ def test_sundering_pressure():
 def test_modulations_one_a_use_and_on_forged_techniques():
     """One Modulation a use; Twin-Aspect allows two on a two-Aspect Forged Technique, Shared Cost Scripture takes 1 CP off it."""
     q = T + "qiweaving."
-    forged = {"technique_id": "test.gale", "name": "Gale", "action_type": "action", "base_form": {"form_id": "cone"},
+    forged = {"technique_id": "test.gale", "name": "Gale", "action_type": "action", "base_form": {"form_id": "burst"},
               "primary_aspect_effect": {"talent_id": "FIRE_BASE_CONFLAGRATION"}, "secondary_aspect_effects": [{"talent_id": "AIR_BASE_WIND_LASH"}],
               "cp_cost": {"final": 3}}
     e = duel([q + "gentle_modulation_1_cp", q + "distant_modulation_1_cp", q + "shared_cost_scripture_harmonic",

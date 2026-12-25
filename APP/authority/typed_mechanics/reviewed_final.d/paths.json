@@ -5005,74 +5005,6 @@
     "feet": 60
    },
    "effects": [],
-   "options": [
-    {
-     "label": "Move 5 feet",
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
-      }
-     ]
-    },
-    {
-     "label": "Move Domain Armament 10 feet",
-     "effects": [
-      {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-       "distance_ft": 10,
-       "choice": "domain_armament",
-       "label": "Move your Domain Armament"
-      }
-     ]
-    },
-    {
-     "label": "Temporary Hit Points",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "pb"
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next Read the Treasure",
-     "effects": [
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "ability checks",
-       "duration": "until_start_of_your_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "roll_target": {
-        "kind": "check",
-        "next": true,
-        "checks": [
-         "Cultivation"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Draw or stow one weapon, Shield or implement",
-     "effects": [
-      {
-       "type": "handle_item",
-       "applies_to": "self",
-       "ways": [
-        "draw",
-        "stow"
-       ]
-      }
-     ]
-    }
-   ],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -5094,7 +5026,133 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "per_item": {
+    "options": [
+     {
+      "label": "$name",
+      "needs": [
+       "not full of $item",
+       "not surge_used_$item|treasury_overdrive"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:item.$item",
+        "flat": 1
+       },
+       {
+        "type": "state",
+        "name": "surge_held_$item",
+        "label": "Surge Charge: $name",
+        "applies_to": "self",
+        "duration": "until_end_of_scene"
+       },
+       {
+        "type": "state",
+        "name": "surge_used_$item",
+        "label": "Already surged: $name",
+        "applies_to": "self",
+        "duration": "until_end_of_scene"
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "paid",
+      "by": "self",
+      "spent": "resource:item.$item",
+      "while": "surge_held_$item",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Resonant Discharge",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move 5 feet",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true
+           }
+          ]
+         },
+         {
+          "label": "Move Domain Armament 10 feet",
+          "effects": [
+           {
+            "type": "move_typed_area",
+            "applies_to": "self",
+            "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+            "distance_ft": 10,
+            "choice": "domain_armament",
+            "label": "Move your Domain Armament"
+           }
+          ]
+         },
+         {
+          "label": "Temporary Hit Points",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "self",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "label": "Advantage on your next Read the Treasure",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "on": "ability checks",
+            "duration": "until_start_of_your_next_turn",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "roll_target": {
+             "kind": "check",
+             "next": true,
+             "checks": [
+              "Cultivation"
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "label": "Draw or stow one weapon, Shield or implement",
+          "effects": [
+           {
+            "type": "handle_item",
+            "applies_to": "self",
+            "ways": [
+             "draw",
+             "stow"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "state.surge_held_$item"
+        ],
+        "select": "any",
+        "count": "all"
+       }
+      ]
+     }
+    ]
+   }
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.qi_mirror": {
    "text_sha256": "395be93ecc7a2f019db5a7ee9543333970f544f2a0a0aa3452acabd3e6aae5ae",

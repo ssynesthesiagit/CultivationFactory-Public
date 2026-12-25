@@ -285,6 +285,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("immunity_as_resistance"):
         named = rule["immunity_as_resistance"]
         lines.append("Its damage Immunities count as Resistance" if named is True else f"Its Immunity to {_listed(named)} damage counts as Resistance")
+    if rule.get("no_advantage"):
+        lines.append("It can't have Advantage on attack rolls")
     if rule.get("no_advantage_against_source"):
         lines.append("It can't have Advantage on attack rolls against whoever caused this")
     companions = {"no_temp_hp": "It can't gain Temporary Hit Points", "no_invisible": "It can't turn Invisible"}

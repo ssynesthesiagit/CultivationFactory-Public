@@ -237,6 +237,7 @@ def test_consume_fear(monkeypatch, talents, gained):
         f = Fight(ids, cl=9, qi=9)
         f.me.resource_maximums.setdefault(ESSENCE, 9)
         f.me.resources[ESSENCE] = 2
+        press(f, "Demon Seed", target=ME)
         press(f, "Dread Appetite", dice=[1] * 8)
         return f
 

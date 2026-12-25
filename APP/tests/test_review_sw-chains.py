@@ -40,6 +40,8 @@ def _compiled(aspect, talents, dc=FAILS, cl=17):
 
 
 def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6)):
+    if aspect == 'daemonic_cultivation':
+        talents = (*talents, 'TAL_DAEMONIC_CULTIVATION_DEMON_SEED')
     bundle = copy.deepcopy(_compiled(aspect, talents, dc, cl))
     engine = _engine(bundle, foe_at=foe_at)
     engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = TOUGH
@@ -57,6 +59,13 @@ def _cast(engine, prefix, *contains, cost=None):
     engine.execute_intent(ActionIntent(intent_id='review', decision_id=candidate.decision_id,
         candidate_id=candidate.candidate_id, state_version=candidate.state_version, actor_id=ME,
         target_ids=candidate.target_ids, destination=candidate.destination))
+
+
+def _wake(engine):
+    """The Demon Seed, awake, with the Bonus Action still to use: the Daemonic talents need it."""
+    _cast(engine, 'Demon Seed')
+    me = engine.state.actors[ME]
+    me.bonus_action_available, me.temporary_hp = True, 0
 
 
 def _events(engine, *kinds):
@@ -126,6 +135,8 @@ def test_sustained_restraint_can_end_on_the_printed_turn_end_save(talent, name):
 ])
 def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_cast(aspect, talent, name, speed, flight):
     _, engine = _fight(aspect, talent)
+    if aspect == 'daemonic_cultivation':
+        _wake(engine)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     hp, position = me.current_hp, foe.position
     _cast(engine, name)
@@ -155,6 +166,8 @@ def test_transformation_sets_its_printed_speed_without_damage_or_enemy_saves_at_
 ])
 def test_domains_resolve_saves_on_turn_start_not_on_creation(aspect, talent, name, option):
     _, engine = _fight(aspect, talent, dc=PASSES)
+    if aspect == 'daemonic_cultivation':
+        _wake(engine)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     resources = {k: v for k, v in me.resources.items() if 'core.qi' not in k and 'uses.' not in k}
     _cast(engine, name, option)
@@ -250,6 +263,7 @@ def test_restraining_hook_changes_only_the_movement_still_available(dc, remainin
 
 def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step')
+    _wake(engine)
     foe = engine.state.actors[FOE]
     # The printed teleport must land adjacent to a marked, Frightened, or below-half-HP creature.
     foe.current_hp = foe.maximum_hp // 2 - 1
@@ -263,7 +277,7 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
         'on_hit': [{'type': 'damage', 'flat': 1, 'damage_types': ['bludgeoning']}]}])
     attack.parameters['typed']['numbers']['attack_bonus'] = 100
     _use(engine, ME, attack, FOE)
-    for hits in (1, 1):  # the next melee hit, not the one after it
+    for hits in (2, 2):  # the next melee hit, not the one after it (one is the Seed's own die, once a turn)
         assert sum(e.payload.get('damage_type') in ('NECROTIC', 'PSYCHIC') for e in _events(engine, 'DAMAGE_COMMITTED')) == hits
         me.action_available = True
         _use(engine, ME, attack, FOE)
@@ -271,6 +285,7 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
 
 def test_dread_appetite_lasts_through_the_caster_next_turn():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite')
+    _wake(engine)
     foe = engine.state.actors[FOE]
     _cast(engine, 'Dread Appetite')
     assert 'frightened' in _conditions(foe)
@@ -294,6 +309,7 @@ def test_inner_incarnation_activates_demon_seed_without_its_extra_cost():
 
 def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw')
+    _wake(engine)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     # The Maw asks the player which creatures inside are affected. Answer with the
     # tough foe only: nobody answering falls back to the whole area, which includes

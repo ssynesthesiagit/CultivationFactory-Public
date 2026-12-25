@@ -2798,7 +2798,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "poisoned",
-           "duration": "until_end_of_target_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         },
@@ -2808,8 +2808,8 @@
           {
            "type": "speed",
            "applies_to": "target",
-           "halved": true,
-           "duration": "until_end_of_target_next_turn"
+           "flat": -10,
+           "duration": "until_end_of_next_turn"
           }
          ]
         },
@@ -2904,7 +2904,7 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "no_cp_regain",
-       "duration": "until_start_of_target_next_turn",
+       "duration": "until_start_of_its_next_turn",
        "condition_data": {
         "label": "Cannot regain CP; techniques cost 1 more",
         "rule": {
@@ -3024,7 +3024,8 @@
          "type": "exhaustion",
          "applies_to": "self",
          "amount": -1,
-         "origin": "model_options"
+         "origin": "model_options",
+         "spares_empty_pool": true
         }
        ]
       }
@@ -4587,7 +4588,7 @@
        "type": "speed",
        "applies_to": "target",
        "halved": true,
-       "duration": "until_start_of_target_next_turn",
+       "duration": "until_start_of_its_next_turn",
        "menu": "five_venom_formula",
        "option": "Tendon-Rot"
       }

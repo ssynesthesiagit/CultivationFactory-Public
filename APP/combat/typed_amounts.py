@@ -61,7 +61,7 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return name, None  # "count": 1
     if not name or name == 'none':
         return 0, None
-    if name in {'pb', 'cl'}:
+    if name in {'pb', 'cl', 'array_load'}:
         return int(numbers.get(name, 0)), None
     if name == 'half_pb':
         return int(numbers.get('pb', 0)) // 2, None

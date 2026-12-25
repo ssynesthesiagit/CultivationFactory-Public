@@ -10,6 +10,7 @@ import re
 from functools import lru_cache
 from typing import Any
 
+from . import resource_labels
 from .resource_costs import parts as cost_parts
 
 
@@ -41,7 +42,7 @@ def plain(text: Any) -> str:
 def resource_name(resource: str) -> str:
     if resource.startswith("resource:uses.") or resource.startswith("resource:typed."):
         return "use"
-    return resource.rsplit(".", 1)[-1].removeprefix("resource:").replace("_", " ").title()
+    return resource_labels.resource_name(resource)
 
 
 def is_second_person(name: Any) -> bool:

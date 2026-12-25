@@ -192,3 +192,20 @@ def test_the_nascent_soul_keeps_concentration(monkeypatch):
     before = fight.me.resources[QI]
     fight.save(ME, "con", condition="poisoned")
     assert fight.me.resources[QI] == before
+
+
+# A technique held without its Aspect: the chosen one is paid in Qi, and the Master Expression is there only in its State.
+def test_a_held_technique_is_paid_in_qi_and_the_master_only_in_its_state():
+    from tests.h1_support import duel, ready as turn, use
+
+    held, master = ("tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature." + name for name in ("nine_arts_curriculum", "transcendent_synthesis"))
+    e = duel([held, master], cl=18, picks={held: "FIRE_BASE_CONFLAGRATION", master: "tianxia.talent.fire.firebird_avatar"})
+    names = lambda: {row.display_name.partition(" at ")[0] for row in e.legal_candidates()}
+    before = e.state.actors[ME].resources[QI]
+    use(e, "Conflagration at 4,6")
+    assert before - e.state.actors[ME].resources[QI] == 2
+    turn(e)
+    assert "Firebird Avatar" not in names()
+    use(e, "Transcendent Synthesis")
+    turn(e)
+    assert "Firebird Avatar" in names()

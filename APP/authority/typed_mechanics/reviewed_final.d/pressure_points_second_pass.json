@@ -3,67 +3,78 @@
  "mechanics": {
   "tianxia.talent.pressure_points.core_meridian_arts#life_gate_touch": {
    "text_sha256": "a2fbdc6b035cde48d0a11d4e33442f63ff032b8bb930530355fc45b34b3c6649",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "choose_willing",
-     "applies_to": "target",
-     "range_ft": 5,
-     "target_only": true,
-     "allow_hostile_target": true,
+     "label": "Spend 1 Hit Die",
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Life Gate Touch",
-       "count": 1,
-       "result": "is touched",
-       "options": [
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 5,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "effects": [
         {
-         "label": "Spend 1 Hit Die",
-         "effects": [
-          {
-           "type": "healing",
-           "applies_to": "target",
-           "hit_dice": 1,
-           "formula": "key_ability_modifier"
-          }
-         ]
-        },
-        {
-         "label": "End Poisoned, Frightened or Paralyzed",
-         "effects": [
-          {
-           "type": "remove_condition",
-           "condition": "poisoned",
-           "applies_to": "target"
-          },
-          {
-           "type": "remove_condition",
-           "condition": "frightened",
-           "applies_to": "target"
-          },
-          {
-           "type": "remove_condition",
-           "condition": "paralyzed",
-           "applies_to": "target"
-          }
-         ]
-        },
-        {
-         "label": "Drop 1 Exhaustion Level",
-         "effects": [
-          {
-           "type": "exhaustion",
-           "amount": -1,
-           "applies_to": "target"
-          }
-         ]
+         "type": "healing",
+         "applies_to": "target",
+         "hit_dice": 1,
+         "formula": "key_ability_modifier"
         }
        ]
       }
      ]
+    },
+    {
+     "label": "End Poisoned, Frightened or Paralyzed",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 5,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "poisoned",
+         "applies_to": "target"
+        },
+        {
+         "type": "remove_condition",
+         "condition": "frightened",
+         "applies_to": "target"
+        },
+        {
+         "type": "remove_condition",
+         "condition": "paralyzed",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Drop 1 Exhaustion Level",
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "target",
+       "range_ft": 5,
+       "target_only": true,
+       "allow_hostile_target": true,
+       "effects": [
+        {
+         "type": "exhaustion",
+         "amount": -1,
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "use_limit": "once_per_long_rest"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",

@@ -24,8 +24,6 @@ rows existed has none, so it replays unchanged.
   hide_kept         an attack does not give it away: ``on`` "drop" (it dropped the target) or "miss" (once a turn), ``of`` these abilities only
   hidden_also       what its Stalker talents count beside Hidden (combat/stealth.py stalks)
   found_worse       a searcher bearing its ``mark`` has Disadvantage to find it
-  afterimage        compiled ownership consumed by ext.athletics at committed movement steps; shared condition
-                    queries/removal remain here. The legacy moved_ft total is bookkeeping, not image production.
   speed_floor       ordinary effects cannot reduce its Speed below its normal value (Juggernaut): a typed Speed penalty or
                     "halve its Speed" is not applied to it (typed_executor _modifier); an effect that sets its Speed to 0,
                     and the Grappled / Restrained conditions, still work
@@ -48,7 +46,6 @@ from .source_compilation import has_trait
 from .space import point
 
 FOCUS = "resource:core.martial_focus"
-AFTERIMAGE = "condition:typed.afterimage"
 ACTIONS = {"system:combat.dash": "dash", "system:combat.disengage": "disengage", "system:combat.dodge": "dodge"}
 
 
@@ -368,6 +365,22 @@ def mover_exempt_cells(engine: Any, actor: Any) -> frozenset[tuple[int, int]] | 
     return frozenset(exempt_cells(engine, actor))
 
 
+def ignore_loss(ctx: Any, effect: dict[str, Any]) -> None:
+    """Nerve Circuit, "ignore up to 10 feet of Speed loss": the loss it just suffered takes that much less, for as long as it lasts."""
+    from .movement_budget import speed_changed
+
+    engine, who = ctx.engine, ctx.actor
+    for key, row in reversed(list(who.modifiers.items())):
+        if row.target_field == "speed_halved" or row.target_field == "speed_ft" and row.value < 0:
+            before = engine._effective_speed(who)
+            del who.modifiers[key]
+            keep = engine._effective_speed(who) - before - int(effect["feet"])
+            if keep > 0:
+                who.modifiers[key] = row.model_copy(update={"target_field": "speed_ft", "value": -keep})
+            speed_changed(engine, who, engine._effective_speed(who) - before, ctx.source)
+            return
+
+
 def floors_speed(engine: Any, actor: Any) -> bool:
     """Whether ordinary effects cannot reduce ``actor``'s Speed below its normal value (Juggernaut, while Adrenaline)."""
     return bool(_active(engine, actor, "speed_floor"))
@@ -538,24 +551,6 @@ def after_action(engine: Any, actor: Any, economy: str, source_definition_id: st
     source = focus_regain_source(_rows(engine, actor, "regain_focus"), actor.resources, economy, source_definition_id)
     if source is not None:
         engine._gain_resource(actor, FOCUS, 1, source)
-
-
-def after_move(engine: Any, mover: Any, moved_ft: int) -> None:
-    """After a willing move has been recorded.  Runs for any creature, summoned or not."""
-    rows = _rows(engine, mover, "afterimage")
-    if not rows or moved_ft <= 0:
-        return
-    mover.turn_flags["moved_ft"] = int(mover.turn_flags.get("moved_ft") or 0) + int(moved_ft)
-    # Threshold creation belongs to the owned committed-step provider. Keep
-    # this historical whole-route total for readers, without a second dispatch.
-
-
-def has_afterimage(target: Any) -> bool:
-    return any(condition.condition_id == AFTERIMAGE for condition in target.conditions.values())
-
-
-def strike_afterimage(engine: Any, target: Any, source: str) -> None:
-    engine._remove_condition(target, AFTERIMAGE, source)
 
 
 def opportunity_disadvantage(engine: Any, attacker: Any, target: Any) -> list[dict[str, Any]]:

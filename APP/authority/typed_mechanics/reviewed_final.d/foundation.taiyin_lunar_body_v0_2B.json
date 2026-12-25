@@ -104,6 +104,47 @@
         }
        },
        "reading": "Advantage on saving throws against cold, necrotic drain, corpse-qi, stilling pressure and anti-healing"
+      },
+      {
+       "id": "true_moon_yin_palace_dark_fear",
+       "who": "ally",
+       "name": "True Moon Yin Palace",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "aspect:dark",
+          "aspect:shadow",
+          "aspect:death",
+          "aspect:ice"
+         ],
+         "and": [
+          "frightened"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against being Frightened by darkness, death or cold"
+      },
+      {
+       "id": "true_moon_yin_palace_dead_fear",
+       "who": "ally",
+       "name": "True Moon Yin Palace",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ],
+         "kinds": [
+          "undead"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saving throws against being Frightened by the undead"
       }
      ]
     },

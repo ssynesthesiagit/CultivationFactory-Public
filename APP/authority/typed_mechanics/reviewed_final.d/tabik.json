@@ -1801,7 +1801,7 @@
          "kind": "attack",
          "next": true
         },
-        "expires_on": "START_OF_HOLDER_NEXT_TURN"
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ],
       "on_success": [

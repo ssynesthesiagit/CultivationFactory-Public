@@ -2409,6 +2409,22 @@
      ]
     }
    ]
+  },
+  "tianxia.talent.air.wind_sense_whisper_carrying_wind_breath_current#wind_sense": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Wind-Sense",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "perception"
+     ],
+     "other": "within 30"
+    }
+   ]
   }
  }
 }

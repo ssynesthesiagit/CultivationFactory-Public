@@ -135,7 +135,7 @@ def test_only_a_blow_cut_to_half_feeds_the_vessel():
 def test_certainty_turns_a_miss_into_a_hit():
     f = fight(Q + "divination_cultivator.feature.inevitable_strike", KIAI)
     f.next_round()
-    f.me_uses("Inevitable Strike: Inevitable Strike: your next attack hits")
+    f.me_uses("Inevitable Strike: your next attack hits")
     f.me_misses()
     assert f.foe.current_hp < 2000 and f.pool("qi") == 15
 

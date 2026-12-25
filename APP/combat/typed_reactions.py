@@ -68,7 +68,7 @@ def _merged_rules(path: Path) -> dict[str, Any]:
 # ability (combat/typed_executor.py maps its type to a no-op). It names one engine event and the effects
 # that run after it; the field names are the ones combat/reaction_triggers.py already reads for a trigger
 # (event, mark, range_ft, once) plus ``watcher`` and the existing effect list.
-_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round", "once_per_scene": "scene", "fight": "scene", "once_per_turn_per_target": "turn", "once_per_turn_per_weapon": "turn"}
+_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round", "once_per_scene": "scene", "fight": "scene", "once_per_turn_per_target": "turn", "once_per_turn_per_weapon": "turn", "once_per_use": "use"}
 
 
 def _on_event_rows(effects: list[Any]) -> list[dict[str, Any]]:
@@ -341,7 +341,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                                          record or {}))
         elif block == "held_harm":
             passives.append({**row, **spec, "cl": cl})  # combat/deferred_damage.py
-        elif block in ("follow_up_attack", "paired_strike", "pair_weapons", "magical_attacks"):
+        elif block in ("follow_up_attack", "paired_strike", "pair_weapons", "magical_attacks", "soak_for_ally"):
             passives.append({**row, **spec})  # one more attack, or another use of the Paired Strike (combat/factory_compiler.py)
         elif block == "weapon_method":
             passives.append({**row, "grants": spec["grants"]})  # Weapon Methods any weapon may use (combat/factory_compiler.py)
@@ -2234,7 +2234,7 @@ def _once_key(row: dict[str, Any]) -> str | None:
     generator has no Reaction to cap it)."""
     once, group = row.get("once"), row.get("once_group") or row["feature_id"]
     return {"turn": f"typed_once_turn:{group}", "round": f"once_per_round:typed.{group}",
-            "scene": f"once_per_round:scene.{group}"}.get(once)  # the engine keeps "once_per_round:" flags from turn to turn
+            "scene": f"once_per_round:scene.{group}", "use": f"typed_once_use:{group}"}.get(once)  # the engine keeps "once_per_round:" flags from turn to turn
 
 
 def _once_left(engine: Any, actor: Any, row: dict[str, Any]) -> str | None:
@@ -3659,7 +3659,7 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
         before, engine._typed_trigger_damage = getattr(engine, "_typed_trigger_damage", 0), pending - reduced  # "damage equal to the damage prevented"
         on_event(engine, {"kind": "damage_reduced", "actor": actor, "subject": protected, "amount": pending - reduced, "left": reduced,
                           "accepted": any(isinstance(e, dict) and e.get("type") == "redirect_damage_to_self" for e in row.get("effects") or []),
-                          "source_id": row["feature_id"], "attacker": attacker,
+                          "source_id": row["feature_id"], "attacker": attacker, "dealt_by": getattr(engine, "_typed_pending_damage_by", None),
                           "damage_type": getattr(engine, "_typed_pending_damage_type", None)})
         engine._typed_trigger_damage = before
     return reduced, rest
@@ -4044,7 +4044,7 @@ def _damage_reduced(engine, target, attacker, pending, reduced, source_definitio
     dealt_by = engine.action_catalog.get(source_definition_id)
     on_event(engine, {"kind": "damage_reduced", "actor": target, "subject": target, "amount": pending - reduced,
                       "attacker": attacker, "ranged": dealt_by is None or not _is_melee(dealt_by),
-                      "left": reduced, "damage_type": getattr(engine, "_typed_pending_damage_type", None), "source_id": row["feature_id"]})
+                      "left": reduced, "damage_type": getattr(engine, "_typed_pending_damage_type", None), "source_id": row["feature_id"], "dealt_by": source_definition_id})
 
 
 def _zero_damage_move(engine, target, attacker, row):
@@ -4086,6 +4086,7 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
         return 0  # what it does deals no damage for now
     previous = getattr(engine, "_typed_pending_damage_type", None)
     engine._typed_pending_damage_type = damage_type or previous  # what every reduction and grant here reads
+    engine._typed_pending_damage_by = source_definition_id  # the action that deals it: a damage_reduced line's "dealt_aspects"
     try:
         return _damage_window(engine, target, pending, reaction_depth, source_definition_id, source_actor_id,
                               damage_type=damage_type, defer_zero_hp=defer_zero_hp)
@@ -4177,41 +4178,10 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
             # A free response (no Reaction) still answers the same damage (Astra's audit, 2026-09-26: Diminish Force).
             return _generic_damage_responses(engine, target, attacker, reduced, reaction_depth, source_actor_id, damage_info, free_only=True)[0]
     for row in _rows(engine, target.entity_id, "damage_soak"):
-        if not _subject_ok(engine, target, attacker, row):
-            continue  # not answerable (denied, Silenced, mark, reach), or kept for a marked creature (step 15)
-        available = int(target.resources.get(row["resource_id"], 0) or 0) if _holds(engine, target, row["resource_id"], 1) else 0
-        if pending < row["minimum_damage"] or available < 1 or not _can_react(engine, target, row):
-            continue
         if _outranked(engine, target, attacker, row, 2, damage_info):
             continue  # the owner's order: a more important reaction answers this damage
-        count, die = soak_dice(engine, target, row)
-        spend = max(1, min(row["max_spend"], available, math.ceil(pending / (count * (die + 1) / 2))))
-        from .alternative_payments import choose_spend
-
-        spend = choose_spend(engine, row, target, "DAMAGE_APPLICATION", min(row["max_spend"], available), spend,
-                             {"actor_id": source_actor_id, "target_id": target.entity_id,
-                              "source_id": source_definition_id, "damage_amount": pending})
-        if not spend:
-            continue  # "Ask me" (step 16): the player passed
-        from .paid_relocation import activation as relocation_activation
-
-        with reaction_dispatch(), reaction_resolution(engine, target, row["feature_id"], independent=True):
-            _open(engine, row, target, (target.entity_id,), "DAMAGE_APPLICATION", {"pending_damage": pending})
-            engine._spend_resource(target, row["resource_id"], spend, row["feature_id"])
-            if not reaction_completed(engine, target, row["feature_id"]):
-                continue
-            spend_reaction(engine, target, row)
-            roll = engine.roller.roll(DiceSpec(count=spend * count, sides=die, modifier=0), actor_id=target.entity_id, reason=f"DAMAGE_SOAK:{row['feature_id']}")
-            engine._record_roll(roll)
-            soaked = _soaked(engine, target, roll, die, row["feature_id"])
-            soaked = reaction_defense_amount(engine, target, row, soaked)
-            reduced = max(0, pending - soaked)
-            reduced = remember(engine, target, pending, reduced, [(soaked, ())], feature=row["feature_id"])
-            engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(target.entity_id,),
-                                 payload={"checkpoint": "DAMAGE_APPLICATION", "spend": spend, "reduction": soaked, "pending_before": pending,
-                                          "pending_after": reduced, "reaction_depth": reaction_depth})
-            if reduced < pending:
-                _damage_reduced(engine, target, attacker, pending, reduced, source_definition_id, row)
+        reduced = _soak(engine, target, target, attacker, row, pending, source_actor_id, source_definition_id, reaction_depth=reaction_depth)
+        if reduced is not None:
             # Stamina Guard and free damage responses reduce damage before HP is
             # applied. Recheck zero-HP features against that final packet so a
             # response such as Blood Pump is not skipped by the soak early return.
@@ -4223,7 +4193,66 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
     if fired:
         return pending
     pending = _offer_drop_to_zero_or_bloodied(engine, target, attacker, pending, reaction_depth, source_actor_id, source_definition_id, defer_zero_hp=defer_zero_hp)
+    for guardian in _ally_candidates(engine, target):
+        for guard in _rows(engine, guardian.entity_id, "soak_for_ally"):
+            if guardian.team_id != target.team_id or engine._distance_actor_to_actor(guardian, target) > guard["within_ft"]:
+                continue
+            for row in _rows(engine, guardian.entity_id, "damage_soak"):
+                reduced = _soak(engine, guardian, target, attacker, row, pending, source_actor_id, source_definition_id, guard,
+                                reaction_depth=reaction_depth)
+                if reduced is not None:
+                    return reduced
     return _offer_ally_damaged(engine, target, attacker, pending, reaction_depth, source_actor_id)
+
+
+def _soak(engine: Any, reactor: Any, target: Any, attacker: Any, row: dict[str, Any], pending: int, source_actor_id: str | None,
+          source_definition_id: str, guard: dict[str, Any] | None = None, *, reaction_depth: int = 0) -> int | None:
+    """One damage_soak reaction (Stamina Guard) of ``reactor`` against the damage ``target`` is about to take; what is left,
+    or None when it is not used. ``guard``: the reactor's "soak_for_ally" row, for another creature's damage -- its
+    ``extra_dice`` are rolled and the lowest dropped, and ``free_each_scene`` once a scene keeps the Reaction."""
+    from .activation_payments import reaction_completed
+    from .gate2_runtime_models import DiceSpec
+
+    free = f"once_per_round:scene.{guard['feature_id']}" if guard and guard.get("free_each_scene") else None
+    if free and not reactor.turn_flags.get(free):
+        row = {**row, "free": True}
+    else:
+        free = None
+    if not _subject_ok(engine, reactor, attacker, row):
+        return None  # not answerable (denied, Silenced, mark, reach), or kept for a marked creature (step 15)
+    available = int(reactor.resources.get(row["resource_id"], 0) or 0) if _holds(engine, reactor, row["resource_id"], 1) else 0
+    if pending < row["minimum_damage"] or available < 1 or not _can_react(engine, reactor, row, free=bool(row.get("free"))):
+        return None
+    count, die = soak_dice(engine, reactor, row)
+    extra = int(guard.get("extra_dice") or 0) if guard else 0
+    spend = max(1, min(row["max_spend"], available, math.ceil(pending / (count * (die + 1) / 2))))
+    from .alternative_payments import choose_spend
+
+    spend = choose_spend(engine, row, reactor, "DAMAGE_APPLICATION", min(row["max_spend"], available), spend,
+                         {"actor_id": source_actor_id, "target_id": target.entity_id,
+                          "source_id": source_definition_id, "damage_amount": pending})
+    if not spend:
+        return None  # "Ask me" (step 16): the player passed
+    with reaction_dispatch(), reaction_resolution(engine, reactor, row["feature_id"], independent=True):
+        _open(engine, row, reactor, (target.entity_id,), "DAMAGE_APPLICATION", {"pending_damage": pending})
+        engine._spend_resource(reactor, row["resource_id"], spend, row["feature_id"])
+        if not reaction_completed(engine, reactor, row["feature_id"]):
+            return None
+        spend_reaction(engine, reactor, row)
+        if free:
+            reactor.turn_flags[free] = True
+        roll = engine.roller.roll(DiceSpec(count=spend * count + extra, sides=die, modifier=0), actor_id=reactor.entity_id, reason=f"DAMAGE_SOAK:{row['feature_id']}")
+        engine._record_roll(roll)
+        soaked = _soaked(engine, reactor, roll, die, row["feature_id"], drop=extra)
+        soaked = reaction_defense_amount(engine, reactor, row, soaked)
+        reduced = max(0, pending - soaked)
+        reduced = remember(engine, target, pending, reduced, [(soaked, ())], feature=row["feature_id"], reactor_id=reactor.entity_id)
+        engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=reactor.entity_id, target_ids=(target.entity_id,),
+                             payload={"checkpoint": "DAMAGE_APPLICATION", "spend": spend, "reduction": soaked, "pending_before": pending,
+                                      "pending_after": reduced, "reaction_depth": reaction_depth, "protects": target.entity_id})
+        if reduced < pending:
+            _damage_reduced(engine, reactor, attacker, pending, reduced, source_definition_id, row)
+        return reduced
 
 
 def soak_dice(engine: Any, actor: Any, row: dict[str, Any]) -> tuple[int, int]:
@@ -4236,7 +4265,7 @@ def soak_dice(engine: Any, actor: Any, row: dict[str, Any]) -> tuple[int, int]:
     return max([(1, die), *better], key=lambda dice: dice[0] * (dice[1] + 1))
 
 
-def _soaked(engine: Any, actor: Any, roll: Any, sides: int, source: str) -> int:
+def _soaked(engine: Any, actor: Any, roll: Any, sides: int, source: str, *, drop: int = 0) -> int:
     """What the dice of a damage_soak roll add up to, with what the actor's states say of them: ``soak_twice`` (the first
     die is rolled twice, the higher counts, and the state is used up), ``soak_top`` (the lowest die counts as its highest; used up) and ``soak_least`` (no die counts for less)."""
     from .gate2_runtime_models import DiceSpec
@@ -4251,7 +4280,7 @@ def _soaked(engine: Any, actor: Any, roll: Any, sides: int, source: str) -> int:
         values[values.index(min(values))] = sides
         engine._remove_condition_instance(actor, held.instance_id, source)
     least = max((int((held.data or {}).get("soak_least") or 0) for held in actor.conditions.values()), default=0)
-    return sum(max(value, min(least, sides)) for value in values)
+    return sum(sorted(max(value, min(least, sides)) for value in values)[drop:])  # ``drop``: the lowest dice discarded
 
 
 def _save_damage_scale_effect(row: dict[str, Any]) -> dict[str, Any] | None:
@@ -5223,9 +5252,6 @@ def on_creature_event(engine: Any, subject: Any, kind: str, *, moved_ft: int = 0
     ``by`` is who did it (the caster of a save, the healer) and ``details`` what else is known (event_filters)."""
     if subject is None:
         return
-    if kind == "moved":
-
-        motion.after_move(engine, subject, moved_ft)  # Afterimage
     event = {"kind": kind, "actor": by or subject, "subject": target or subject, "amount": moved_ft, "source_id": source_id, **details}
     dispatch_creature_reactions(engine, subject, kind, moved_ft=moved_ft, accept=accept,
                                 target=target, source_id=source_id, at_step=at_step, event=event)
@@ -5582,6 +5608,9 @@ def on_turn_start(engine: Any, actor: Any) -> None:
     zones.on_turn_start(engine, actor)  # zones whose rounds ran out end; starting a turn inside one (owner 2026-09-27)
     if victory.decided(engine):
         return  # the zone's own damage decided the fight
+    from .concentration import upkeep
+
+    upkeep(engine, actor)
     if engine.state.round_number == 1 and engine.state.current_slot_index == 0 and actor.turns_started == 1:
         from .gate2_runtime_models import ActionIntent
         for fighter in list(engine.state.actors.values()):

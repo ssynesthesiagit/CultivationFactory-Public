@@ -1215,7 +1215,7 @@
        "type": "speed",
        "applies_to": "target",
        "becomes": 0,
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     }

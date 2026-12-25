@@ -151,7 +151,8 @@
        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
        "only": true
       }
-     ]
+     ],
+     "called": "bow on its Platform"
     }
    ],
    "while_active": [
@@ -2701,8 +2702,8 @@
              "loses_action": true
             }
            },
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_TARGET_TURN"
+           "duration": "until_end_of_turn",
+           "expires_on": "END_OF_CURRENT_TURN"
           }
          ]
         },
@@ -2713,8 +2714,8 @@
            "type": "condition",
            "condition": "no_bonus_actions",
            "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_TARGET_TURN"
+           "duration": "until_end_of_turn",
+           "expires_on": "END_OF_CURRENT_TURN"
           },
           {
            "type": "reaction_denied",
@@ -2731,8 +2732,8 @@
            "type": "speed",
            "applies_to": "target",
            "becomes": 0,
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_TARGET_TURN"
+           "duration": "until_end_of_turn",
+           "expires_on": "END_OF_CURRENT_TURN"
           }
          ]
         }

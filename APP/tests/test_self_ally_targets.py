@@ -33,7 +33,7 @@ RADIANT_AEGIS = ("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_
 def _bundle(pair, *, cl=10):
     talent, aspect = pair
     sheet = {**SHEET, "identity": {**SHEET["identity"], "cultivation_level": cl}, "equipment": [],
-             "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}
+             "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent, *(["TAL_DAEMONIC_CULTIVATION_DEMON_SEED"] if pair == DEMON_EMPEROR else [])]}}
     return compile_character(sheet, actor_id=ME)
 
 
@@ -71,6 +71,9 @@ def _cast(pair, name, *, cl=10):
     engine = _engine(_bundle(pair, cl=cl))
     if pair == COAGULATE:
         _thread(engine, ME)
+    if pair == DEMON_EMPEROR:  # only with the Demon Seed awake
+        _use(engine, _candidates(engine, 'Demon Seed')[0])
+        engine.state.actors[ME].bonus_action_available = True
     (candidate,) = _candidates(engine, name)
     assert candidate.target_ids == (ME,)
     before = len(engine.events)

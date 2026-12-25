@@ -170,13 +170,19 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "blinded",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "mark",
@@ -280,13 +286,19 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "blinded",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "mark",
@@ -1033,7 +1045,7 @@
          "type": "condition",
          "condition": "restrained",
          "applies_to": "target",
-         "duration": "until_end_of_your_next_turn"
+         "duration": "until_start_of_your_next_turn"
         }
        ],
        "on_success": []

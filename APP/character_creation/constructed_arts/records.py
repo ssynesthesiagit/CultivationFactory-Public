@@ -1106,8 +1106,6 @@ def construct_starting_kit(
             "enchantment_ids": list(treasure_weapon["enchantment_ids"]),
             "target_cl": int(treasure_weapon["target_cl"]),
             "authority_sha256": TREASURE_AUTHORITY_SHA256,
-            # Absent on the first kits (capacity rules 1); see treasure_weapons.
-            **({"capacity_rules": int(treasure_weapon["capacity_rules"])} if "capacity_rules" in treasure_weapon else {}),
         }
     if treasure_armor:
         from factory_authoring.treasure_armor import AUTHORITY_SHA256 as ARMOR_AUTHORITY_SHA256
@@ -1118,7 +1116,6 @@ def construct_starting_kit(
             "enhancement_ids": list(treasure_armor["enhancement_ids"]),
             "target_cl": int(treasure_armor["target_cl"]),
             "authority_sha256": ARMOR_AUTHORITY_SHA256,
-            **({"capacity_rules": int(treasure_armor["capacity_rules"])} if "capacity_rules" in treasure_armor else {}),
         }
     if treasure_purchases:
         from factory_authoring.treasure_catalog import AUTHORITY_SHA256 as CATALOG_AUTHORITY_SHA256
@@ -1142,7 +1139,6 @@ def construct_starting_kit(
                 chassis_id=weapon["chassis_id"],
                 material_id=weapon["material_id"],
                 enchantment_ids=weapon["enchantment_ids"],
-                capacity_rules=weapon.get("capacity_rules", 1),
             )
         if "treasure_armor" in inputs:
             from factory_authoring.treasure_armor import resolve_treasure_armor
@@ -1155,7 +1151,6 @@ def construct_starting_kit(
                 chassis_id=armor["chassis_id"],
                 material_id=armor["material_id"],
                 enhancement_ids=armor["enhancement_ids"],
-                capacity_rules=armor.get("capacity_rules", 1),
             )
         if "treasure_purchases" in inputs:
             from factory_authoring.treasure_catalog import resolve_treasure_catalog

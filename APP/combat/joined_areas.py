@@ -9,9 +9,12 @@
   zone field "line": true            the area is itself such a line: a creature stepping onto it crosses it.
   A mark named in rules/typed_conditions.json "mark_lines" is a line from its maker to its bearer: "line_crossed" for anyone else.
   zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
+  zone field "along": "<area>"       this area is the squares those lines run over, likewise.
   zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
                                      what its maker chooses for this one area; a chosen label is also one of the area's
-                                     names. The effect "change_facets" {"area", "count": 1 | "all"} chooses again.
+                                     names. The effect "change_facets" {"area", "count": 1 | "all"} chooses again. With
+                                     "of_areas": "<area>" instead of "of", the choices are what the maker's areas of that name
+                                     do for their own side.
 """
 from __future__ import annotations
 
@@ -57,13 +60,28 @@ def ground_within(engine: Any, owner: Any, name: str) -> list[Any]:
             for y in range(min(e.y for e in ends), max(e.y for e in ends) + 1) if _closes(joined, cell := Position(x=x, y=y, z=ends[0].z))]
 
 
+def line_ground(engine: Any, owner: Any, name: str) -> list[Any]:
+    """Every square the lines run over."""
+    from .gate2_runtime_models import Position
+
+    return [Position(x=x, y=y, z=z) for x, y, z in dict.fromkeys(
+        (x, y, one.center.z) for one, two in lines(engine, owner, name) for x, y in engine.grid.ray_cells(one.center, two.center))]
+
+
+def followed(engine: Any, owner_id: str, spec: dict[str, Any]) -> list[Any] | None:
+    """The ground an area that follows lines covers now; None for any other area (a map's own areas have no actor)."""
+    if spec.get("closed_in"):
+        return ground_within(engine, engine.state.actors[owner_id], spec["closed_in"])
+    return line_ground(engine, engine.state.actors[owner_id], spec["along"]) if spec.get("along") else None
+
+
 def redraw(engine: Any) -> None:
-    """An area that is the ground some lines close in ("closed_in") follows them, and ends when they are broken."""
+    """An area that follows lines ("closed_in", "along") changes with them and ends when they are broken."""
     from . import zones
 
     for zone in list(zones.typed_zones(engine)):
-        if zone.trigger_profile.get("closed_in") and zone.active:
-            cells = ground_within(engine, engine.state.actors[zone.owner_id], zone.trigger_profile["closed_in"])
+        cells = followed(engine, zone.owner_id, zone.trigger_profile) if zone.active else None
+        if cells is not None:
             if not cells:
                 zones.remove(engine, zone, "BROKEN")
             elif {(c.x, c.y) for c in cells} != {(c.x, c.y) for c in zone.affected_cells}:
@@ -189,7 +207,20 @@ def dress(ctx: Any, zone: Any, spec: dict[str, Any]) -> None:
     """A new area's facets are chosen as it is made."""
     profile = zone.trigger_profile
     facets = {**copy.deepcopy(spec["facets"]), "base": {part: profile.get(part) for part in ("inside", "triggers", "difficult", "visual")}}
+    if facets.get("of_areas"):
+        facets["of"] = _borrowed(ctx.engine, ctx.actor, facets["of_areas"])
     _dress(profile, facets, _choose(ctx, facets, f"{profile['name']} at {zone.center.x},{zone.center.y}", "new"))
+
+
+def _borrowed(engine: Any, owner: Any, name: str) -> list[dict[str, Any]]:
+    """What the owner's areas of this name do for their side, each as a choice. A borrowed rule keeps whose it is ("of"),
+    so a creature also standing in that area has it once."""
+    from . import concentration, zones
+
+    return [{"label": zone.trigger_profile["name"],
+             **{part: [{**row, "of": concentration.technique_of(engine, zone.source_definition_id)}
+                       for row in zone.trigger_profile.get(part) or [] if row.get("who") == "ally"] for part in ("inside", "triggers")}}
+            for zone in zones.owned(engine, owner, name)]
 
 
 def change_facets(ctx: Any, row: dict[str, Any]) -> None:

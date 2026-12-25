@@ -423,7 +423,10 @@
            "type": "healing_reduction",
            "amount": "none",
            "applies_to": "target",
-           "duration": "one_round"
+           "duration": {
+            "kind": "rounds",
+            "amount": 1
+           }
           }
          ]
         }
@@ -542,7 +545,10 @@
            "type": "healing_reduction",
            "amount": "none",
            "applies_to": "target",
-           "duration": "one_round"
+           "duration": {
+            "kind": "rounds",
+            "amount": 1
+           }
           }
          ]
         }
@@ -1101,7 +1107,11 @@
         "count": 5,
         "sides": 8
        },
-       "damage_types": [],
+       "damage_types": [
+        "necrotic",
+        "poison",
+        "psychic"
+       ],
        "duration": "instant",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:99"
       },

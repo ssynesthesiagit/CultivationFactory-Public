@@ -9,7 +9,7 @@
      "event": "own_hit",
      "by": "self",
      "scoped": true,
-     "self": "beside_ally"
+     "subject": "beside_ally"
     },
     {
      "event": "own_hit",

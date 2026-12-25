@@ -867,7 +867,8 @@
            ],
            "bars_features": [
             "field"
-           ]
+           ],
+           "no_incorporeal": true
           }
          }
         },

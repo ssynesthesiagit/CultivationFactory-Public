@@ -18793,7 +18793,8 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "rule": {
-            "no_phasing": true
+            "no_phasing": true,
+            "no_incorporeal": true
            }
           },
           {
@@ -27504,7 +27505,7 @@
        "condition": "heaven_divided_cut",
        "label": "Cut by Heaven Divided",
        "rule": {},
-       "expires_on": "END_OF_TURN"
+       "expires_on": "END_OF_CURRENT_TURN"
       }
      ]
     },
@@ -28923,7 +28924,6 @@
     {
      "type": "piercing_area",
      "object_multiplier": 2,
-     "ignore_partial_cover": true,
      "effects": [
       {
        "type": "save",
@@ -28997,7 +28997,8 @@
    "text_sha256": "1668652ec8cc648804143c96bba5e86c014fe8f485b46e63db503eb010b529ea",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "ignores_cover": true
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.internal_brood": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

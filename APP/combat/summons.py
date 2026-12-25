@@ -65,7 +65,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
     scores = {ability: int((creature.get("scores") or {}).get(ability, 10)) for ability in ABILITIES}
     mods = {ability: _mod(score) for ability, score in scores.items()}
     # "owner": its summoner's own AC, which factory_compiler fills in once that is worked out.
-    ac = 10 if creature["ac"] == "owner" else _value(creature["ac"], names) + sum(int(row.get("ac") or 0) for row in extra)
+    ac = 10 if creature["ac"] == "owner" else _value(source.get("ac", creature["ac"]), names) + sum(int(row.get("ac") or 0) for row in extra)  # a source's own "ac" wins
     hp = max(1, _value(creature["hp"], names) + sum(_value(row.get("hp") or 0, names) for row in extra))
     tag = f"{short}.summon.{entity_id.rsplit('.summon.', 1)[-1]}"
     actions: list[ActionDefinition] = []

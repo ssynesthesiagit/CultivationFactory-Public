@@ -38,7 +38,7 @@ from typing import Any
 from .sheet_fields import published_total
 
 # The printed names a typed row may use for a target check. Unknown names read as "own Save DC".
-BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb", "strength", "passive_perception")
+BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb", "strength", "dexterity", "passive_perception")
 DEFAULT = "save_dc"
 
 
@@ -66,8 +66,8 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
         return max(passive_score(ordinary_check_bonus(engine, actor, "WIS", "Perception", numbers=sealed) or 0), *lent, 0)  # an ally's roll in its place
     if str(basis) == "ten_plus_pb":
         return 10 + pb
-    if str(basis) == "strength":
-        return 8 + pb + ability_modifier(actor, "STR", engine=engine, numbers=sealed)
+    if str(basis) in ("strength", "dexterity"):
+        return 8 + pb + ability_modifier(actor, str(basis)[:3].upper(), engine=engine, numbers=sealed)
     formula = 8 + pb + key_modifier(engine, actor, numbers=sealed)
     if str(basis) in ("cultivation", "aspect"):
         return formula

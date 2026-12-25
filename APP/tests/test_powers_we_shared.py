@@ -52,7 +52,7 @@ def test_a_raised_wall_takes_the_printed_damage(ability, button, near, dealt):
     """A wall raised by a power is a Barrier and a structure to areas, aimed techniques, piercing lines and fists alike."""
     f = fight(ability, WALL, *(["TAL_MAGMA_MAGMA_INITIATION"] if ".magma." in ability else []))
     f.foe.position = Position(x=12, y=9)
-    press(f, "Great Character: Great Character of Mountain", at=(6, 6))
+    press(f, "Great Character of Mountain", at=(6, 6))
     wall = zones.typed_zones(f.e)[-1]
     wall.trigger_profile = {**wall.trigger_profile, "wall": {**wall.trigger_profile["wall"], "object": {"ac": 2, "hp": 999, "scope": "wall"}}}
     if near:

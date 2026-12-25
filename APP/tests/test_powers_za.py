@@ -70,7 +70,7 @@ def test_an_area_that_grew_counts_who_stands_in_the_new_part():
 def test_what_is_decided_before_a_roll_ignores_the_die_and_is_used_up():
     """d20_rewrite "before": an attack that cannot miss and a save that cannot succeed, once each."""
     f = fight("divination_cultivator", "demon_prison_seal_cultivator")
-    press(f, "Inevitable Strike: Inevitable Strike")
+    press(f, "Inevitable Strike: your")
     f.foe.armor_class = 60
     hits = []
     for _ in range(2):

@@ -60,7 +60,7 @@ def test_option_reads_only_its_own_printed_section():
 def test_wall_stands_and_ignores_damage_under_its_threshold():
     """A wall nobody can hit, or one that chips below its threshold, is wrong in a normal fight."""
     f = fight("calligraphy_cultivator.feature.great_character")
-    press(f, "Great Character: Great Character of Mountain")
+    press(f, "Great Character of Mountain")
     wall = zones.typed_zones(f.e)[0]
     section, hp = wall.affected_cells[0], effect_cover.stats(wall)["hp"]
     effect_cover.damage_section(f.e, wall, section, 3, "test", "FORCE")
@@ -72,7 +72,7 @@ def test_wall_stands_and_ignores_damage_under_its_threshold():
 def test_line_push_moves_the_target():
     """The push and pull readings share one line and differ only in movement."""
     f = fight("calligraphy_cultivator.feature.great_character")
-    press(f, "Great Character: Great Character of River (push)", " at 4,6")
+    press(f, "Great Character of River (push)", " at 4,6")
     assert hurt(f) == 8 and actor(f, FOE).position.x == 7
 
 

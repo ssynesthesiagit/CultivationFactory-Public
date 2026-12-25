@@ -1564,7 +1564,8 @@
         }
        ]
       }
-     ]
+     ],
+     "limit": "once_per_use"
     }
    ],
    "range": {

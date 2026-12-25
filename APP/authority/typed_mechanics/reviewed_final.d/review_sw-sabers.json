@@ -120,7 +120,7 @@
             {
              "type": "advantage",
              "applies_to": "self",
-             "duration": "until_start_of_target_next_turn",
+             "duration": "until_start_of_its_next_turn",
              "roll_target": {
               "kind": "attack",
               "vs": true,
@@ -2575,7 +2575,10 @@
        "type": "condition",
        "condition": "blinded",
        "applies_to": "target",
-       "duration": "one_round"
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       },
       {
        "type": "ac_bonus",

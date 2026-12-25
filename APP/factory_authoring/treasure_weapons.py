@@ -20,21 +20,11 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
-AUTHORITY_SHA256 = "6378a4e962075157376d0cd411f5b9f670922156f4f4573cb8bb6ef80d2c88fe"
+AUTHORITY_SHA256 = "dd79821ed1896721d6c89693cc5c0291d1a94d3b9fbf1cb5cdeee7cf6723d804"
 # Share of the character's treasure budget the signature weapon may take.
 WEAPON_BUDGET_SHARE = 0.6
 # Owner ruling 2026-09-24: from Nascent Soul (CL15) the weapon is at least Saint.
 SAINT_FLOOR_CL = 15
-# Capacity rules version.  1: grade capacity only (the first kits).  2: a
-# Primary Material that states "enchantment capacity increases by +1"
-# (Heaven-Mark Violet Gold, Natural Dao Surface) adds it.  Records keep the
-# version they were built with, so earlier kits re-derive unchanged.
-CAPACITY_RULES_CURRENT = 2
-MATERIAL_CAPACITY_BONUS = {"tianxia.treasure.material.heaven_mark_violet_gold": 1}
-
-
-def material_capacity_bonus(material_id: str, capacity_rules: int) -> int:
-    return MATERIAL_CAPACITY_BONUS.get(material_id, 0) if capacity_rules >= 2 else 0
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -201,7 +191,7 @@ def _chassis_ok(chassis: Mapping[str, Any], enchantment: Mapping[str, Any], chos
 
 
 def enchantment_options(
-    chassis_id: str, material_id: str, grade: str, chosen_ids: Sequence[str], capacity_rules: int = CAPACITY_RULES_CURRENT,
+    chassis_id: str, material_id: str, grade: str, chosen_ids: Sequence[str],
 ) -> list[dict[str, Any]]:
     """Enchantments still legal for this weapon and within its remaining capacity (Chapter 2C)."""
     data = authority()
@@ -210,7 +200,7 @@ def enchantment_options(
     enchantments = _by_id("enchantments", "enchantment_id")
     order = data["grade_order"]
     chosen = [enchantments[value] for value in chosen_ids]
-    capacity = data["grades"][grade]["enchantment_capacity"] + material_capacity_bonus(material_id, capacity_rules)
+    capacity = data["grades"][grade]["enchantment_capacity"] + material["extra_capacity"]
     remaining = capacity - sum(row["equivalent_bonus"] for row in chosen)
     chosen_names = {row["name"] for row in chosen}
     result = []
@@ -234,7 +224,6 @@ def resolve_treasure_weapon(
     chassis_id: str,
     material_id: str,
     enchantment_ids: Sequence[str],
-    capacity_rules: int = 1,
 ) -> dict[str, Any]:
     """Validate the choices and compile the final weapon entry (Chapter 2A Step 5)."""
     grade_info = weapon_grade(target_cl, background_id)
@@ -251,7 +240,7 @@ def resolve_treasure_weapon(
         raise _invalid("An enchantment is repeated.")
     chosen: list[str] = []
     for enchantment_id in enchantment_ids:
-        legal = {row["enchantment_id"] for row in enchantment_options(chassis_id, material_id, grade, chosen, capacity_rules)}
+        legal = {row["enchantment_id"] for row in enchantment_options(chassis_id, material_id, grade, chosen)}
         if enchantment_id not in legal:
             raise _invalid("An enchantment is not legal for this weapon.", enchantment_id=enchantment_id)
         chosen.append(enchantment_id)
@@ -267,7 +256,7 @@ def resolve_treasure_weapon(
         "chassis": {key: chassis[key] for key in ("item_id", "name", "damage", "properties", "weapon_family")},
         "material": {key: material[key] for key in ("material_id", "name", "grade", "affinities", "property_name", "property_text")},
         "refinement_bonus": refinement,
-        "enchantment_capacity": grade_info["enchantment_capacity"] + material_capacity_bonus(material_id, capacity_rules),
+        "enchantment_capacity": grade_info["enchantment_capacity"] + material["extra_capacity"],
         "enchantments": [
             {key: row[key] for key in ("enchantment_id", "name", "equivalent_bonus", "family", "text")}
             for row in enchantments

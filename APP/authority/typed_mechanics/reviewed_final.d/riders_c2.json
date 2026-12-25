@@ -4064,16 +4064,23 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When you deal damage to one creature with a weapon attack",
     "requirement": null,
-    "source": "model_v2"
+    "source": "reviewed",
+    "trigger": null,
+    "needs": "not empty_handed",
+    "needs_target": "hit this round"
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "duration": {
     "kind": "instant",
     "amount": null,

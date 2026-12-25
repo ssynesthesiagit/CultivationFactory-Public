@@ -294,9 +294,24 @@
               "acid"
              ],
              "dice": {
-              "bonus_formula": "key_ability_modifier"
+              "count": 1,
+              "sides": 6
              },
-             "formula": "pb"
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               40,
+               2,
+               6
+              ]
+             ],
+             "at_least": "pb+key"
             }
            ]
           }
@@ -890,9 +905,24 @@
               "acid"
              ],
              "dice": {
-              "bonus_formula": "key_ability_modifier"
+              "count": 1,
+              "sides": 6
              },
-             "formula": "pb"
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               40,
+               2,
+               6
+              ]
+             ],
+             "at_least": "pb+key"
             }
            ]
           }
@@ -1589,9 +1619,24 @@
               "acid"
              ],
              "dice": {
-              "bonus_formula": "key_ability_modifier"
+              "count": 1,
+              "sides": 6
              },
-             "formula": "pb"
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               40,
+               2,
+               6
+              ]
+             ],
+             "at_least": "pb+key"
             }
            ]
           }

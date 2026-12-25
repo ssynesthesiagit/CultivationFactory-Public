@@ -257,7 +257,8 @@
         "force"
        ]
       }
-     ]
+     ],
+     "unarmed": "too"
     },
     {
      "type": "advantage",
@@ -284,7 +285,8 @@
         "force"
        ]
       }
-     ]
+     ],
+     "unarmed": "too"
     }
    ],
    "activation": {
@@ -298,7 +300,7 @@
      "self_only": true
     }
    },
-   "use_limit": "once_per_long_rest",
+   "use_limit": "once_per_week",
    "duration": {
     "amount": null,
     "concentration": false,
@@ -378,6 +380,17 @@
    ],
    "tags": [
     "Nascent Soul"
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "TAL_ATHLETICS_THE_STEP_TAKEN_BEFORE_INTENTION"
+     ],
+     "from_cl": 20,
+     "set": {
+      "use_limit": "once_per_long_rest"
+     }
+    }
    ]
   },
   "tianxia.talent.athletics.unbroken_pursuit_motion": {

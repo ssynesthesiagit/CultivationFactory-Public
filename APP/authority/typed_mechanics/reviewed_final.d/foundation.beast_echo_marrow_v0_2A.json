@@ -366,7 +366,6 @@
      "event": "own_hit",
      "by": "self",
      "scoped": true,
-     "self": "beside_ally",
      "limit": "once_per_round",
      "effects": [
       {
@@ -398,6 +397,52 @@
         }
        ]
       }
+     ],
+     "subject": "beside_ally",
+     "once_group": "predator_answer"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Predator Answer",
+       "count": 1,
+       "result": "was hit",
+       "options": [
+        {
+         "label": "Gain temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet, no Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "predator_answer",
+     "kinds": [
+      "beast",
+      "monstrosity",
+      "spirit beast",
+      "demon beast"
      ]
     }
    ],

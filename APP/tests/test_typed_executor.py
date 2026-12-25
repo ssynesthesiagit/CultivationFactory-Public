@@ -6910,13 +6910,12 @@ def test_retyped_life_meridian_unbinding_ends_petrified_and_restrained():
 
 def test_retyped_life_deep_root_ends_all_base_conditions_only():
     row = _life_end_row("tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#deep_root_restoration")
-    assert row["conditions"] == ["blinded", "deafened", "paralyzed", "poisoned"] and row["count"] == "all"
+    assert {"blinded", "frightened", "charmed", "stunned", "restrained"} <= set(row["conditions"]) and "cursed" not in row["conditions"] and row["count"] == "all"
     engine, ctx, me, foe = _life_ctx()
-    _life_plant(engine, foe, me, ("blinded", "poisoned", "charmed"))
+    _life_plant(engine, foe, me, ("blinded", "poisoned", "charmed", "cursed"))
     typed_executor.run_effects(ctx, [row])
-    assert not _held(foe, "condition:typed.blinded") and not _held(foe, "condition:typed.poisoned")
-    # Charmed is removable only through the owned Mind-Cooling talent; Deep Root's row does not include it (GM rider).
-    assert _held(foe, "condition:typed.charmed")
+    assert not any(_held(foe, f"condition:typed.{name}") for name in ("blinded", "poisoned", "charmed"))
+    assert _held(foe, "condition:typed.cursed")  # curses have their own, dearer cure
 
 
 def test_retyped_life_restorative_mend_purifies_one_condition():

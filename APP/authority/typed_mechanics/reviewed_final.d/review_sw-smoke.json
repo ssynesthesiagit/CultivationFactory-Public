@@ -994,7 +994,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "held_fast",
-           "duration": "until_end_of_its_next_turn"
+           "duration": "until_end_of_next_turn"
           },
           {
            "type": "deny_teleport",
@@ -1011,7 +1011,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "silenced",
-           "duration": "until_end_of_its_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         },
@@ -1022,7 +1022,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "blinded",
-           "duration": "until_end_of_its_next_turn"
+           "duration": "until_end_of_next_turn"
           },
           {
            "type": "deny_invisible",
@@ -1054,7 +1054,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_end_of_its_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         },
@@ -1066,7 +1066,7 @@
            "mark": "Line Through the Escape",
            "applies_to": "target",
            "duration": {
-            "kind": "until_end_of_its_next_turn"
+            "kind": "until_end_of_next_turn"
            }
           }
          ]
@@ -1128,7 +1128,7 @@
              "type": "condition",
              "applies_to": "target",
              "condition": "held_fast",
-             "duration": "until_end_of_its_next_turn"
+             "duration": "until_end_of_next_turn"
             },
             {
              "type": "deny_teleport",
@@ -1154,7 +1154,7 @@
              "type": "condition",
              "applies_to": "target",
              "condition": "silenced",
-             "duration": "until_end_of_its_next_turn"
+             "duration": "until_end_of_next_turn"
             }
            ],
            "on_success": []
@@ -1174,7 +1174,7 @@
              "type": "condition",
              "applies_to": "target",
              "condition": "blinded",
-             "duration": "until_end_of_its_next_turn"
+             "duration": "until_end_of_next_turn"
             },
             {
              "type": "deny_invisible",
@@ -1215,7 +1215,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_end_of_its_next_turn"
+             "duration": "until_end_of_next_turn"
             }
            ],
            "on_success": []
@@ -1230,7 +1230,7 @@
            "mark": "Line Through the Escape",
            "applies_to": "target",
            "duration": {
-            "kind": "until_end_of_its_next_turn"
+            "kind": "until_end_of_next_turn"
            }
           }
          ]

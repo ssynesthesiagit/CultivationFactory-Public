@@ -76,7 +76,17 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 30,
+    "feet_by_cl": [
+     [
+      15,
+      20,
+      120
+     ]
+    ],
+    "feet_by_path": {
+     "qi": 60
+    }
    },
    "area": null,
    "cost": [

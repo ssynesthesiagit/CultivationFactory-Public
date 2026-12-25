@@ -90,7 +90,10 @@
          "type": "condition",
          "condition": "blinded",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         }
        ],
        "on_success": []
@@ -110,7 +113,10 @@
          "type": "condition",
          "condition": "silenced",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         }
        ],
        "on_success": []

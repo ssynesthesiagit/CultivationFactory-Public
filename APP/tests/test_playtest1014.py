@@ -112,6 +112,7 @@ def test_own_breath_does_not_damage_caster_or_offer_own_guard_after_reload(tmp_p
     from combat.area_projection import cells
     assert origin not in cells(before, origin, aim, area)
     assert origin in cells(before, origin, aim, {**area, 'include_origin': True})
+    commit(cast_sender(combat, table, mid, 'Demon Seed'))
     send = cast_sender(combat, table, mid, 'Hunger-Refining Breath', at=(8, 4), contains='Add +PB damage')
     prompts = commit(send, lambda p: ('cell:8,4,0', True) if p.get('choice') and 'square' in p['context']['reaction_source_id'] else (None, False))
     _, _, e = cold(tmp_path, mid)

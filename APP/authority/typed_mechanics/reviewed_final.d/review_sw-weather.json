@@ -486,7 +486,35 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Slip and Strike: release and strike",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "reach",
+      "feet": 5
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_condition": "grappled",
+      "text": "A creature you are Grappling"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "release_grapple"
+      },
+      {
+       "type": "granted_weapon_attack",
+       "at": "target",
+       "unarmed": "too"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wrestling.court_of_the_closed_distance_domain": {
    "text_sha256": "0dabdc318a0b7c09902dba67bcf3c18f1fd6ccbcc7967ffc68d03cb349f72d28",
@@ -655,13 +683,13 @@
   "tianxia.talent.wrestling.sovereign_throws_soul_seizing#heaven_lifting_throw": {
    "text_sha256": "e26375a265d690146e6cf0bdee4e086ea6bfbbf91f2d146b8a4f861a234213e1",
    "target": {
+    "kind": "enemy",
     "text": "One creature Grappled by you",
     "requires_condition": "grappled"
    },
    "effects": [
     {
-     "type": "release_grapple",
-     "applies_to": "target"
+     "type": "release_grapple"
     },
     {
      "type": "forced_movement",
@@ -766,7 +794,10 @@
    "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
-   ]
+   ],
+   "range": {
+    "kind": "touch"
+   }
   },
   "tianxia.talent.wrestling.grandstanding_slam_expend_focus": {
    "text_sha256": "ec35edbd60b00122a9d95d21bb52ce93434e60c44a2bfd6415b0192eba584272",
@@ -850,8 +881,7 @@
      "second_while": "sovereign_grappling"
     },
     {
-     "type": "release_grapple",
-     "applies_to": "target"
+     "type": "release_grapple"
     },
     {
      "type": "directed_forced_movement",
@@ -948,25 +978,18 @@
       }
      ],
      "on_success": [],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "applies_to": "target"
     }
    ],
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
-    "modifies": "Hold",
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "after hitting with a two-handed weapon",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "melee_only": true,
-     "where": {
-      "with": [
-       "two-handed"
-      ]
-     }
-    }
+    "source": "reviewed",
+    "trigger": null,
+    "needs": "wielding two-handed",
+    "needs_target": "hit this round"
    },
    "cost": [],
    "duration": {
@@ -974,7 +997,14 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
+   "target": {
+    "kind": "enemy"
+   }
   },
   "tianxia.talent.wrestling.twin_tie_up_action_expend_focus": {
    "text_sha256": "621e5f1ae202f1d89bbc7dd97e5176ef687a09d62391ae9f086f3cd66a14d4af",

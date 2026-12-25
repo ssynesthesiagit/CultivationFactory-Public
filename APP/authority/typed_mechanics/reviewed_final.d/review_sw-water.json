@@ -1068,14 +1068,13 @@
            "limit": 3
           },
           {
-           "type": "condition",
-           "condition": "silenced",
+           "type": "speed",
            "applies_to": "target",
+           "flat": -10,
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           },
           {
-           "type": "condition",
-           "condition": "restrained",
+           "type": "reaction_denied",
            "applies_to": "target",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
           }
@@ -4396,8 +4395,8 @@
                "type": "speed",
                "applies_to": "target",
                "halved": true,
-               "duration": "until_start_of_holder_next_turn",
-               "expires_on": "START_OF_HOLDER_NEXT_TURN"
+               "duration": "until_start_of_its_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
              "on_success": [

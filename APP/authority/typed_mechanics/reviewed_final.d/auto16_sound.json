@@ -906,7 +906,10 @@
          "condition": "deafened",
          "distance_ft": 0,
          "on": "",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         }
        ],
        "origin": "model_options"
@@ -1052,7 +1055,10 @@
          "condition": "deafened",
          "distance_ft": 0,
          "on": "",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         }
        ],
        "origin": "model_options"
@@ -1193,23 +1199,23 @@
        "result": "failed its Wisdom saving throw",
        "options": [
         {
-         "label": "Frightened of you until the end of your next turn",
+         "label": "Frightened of you until the start of your next turn",
          "effects": [
           {
            "type": "condition",
            "applies_to": "target",
            "condition": "frightened",
-           "duration": "until_end_of_your_next_turn"
+           "duration": "until_start_of_your_next_turn"
           }
          ]
         },
         {
-         "label": "No Reactions until the end of your next turn",
+         "label": "No Reactions until the start of your next turn",
          "effects": [
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_end_of_your_next_turn"
+           "duration": "until_start_of_your_next_turn"
           }
          ]
         }
