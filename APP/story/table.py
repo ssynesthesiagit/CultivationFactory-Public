@@ -56,6 +56,8 @@ class Table:
         self._begun()
         for land in mortal.LANDS:
             self.settle(land)
+        if number:
+            self.world.shares(folder / "world.db")
         threading.Thread(target=self._wake, daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
@@ -571,7 +573,7 @@ class Table:
         sides = [[{**one, "data": {**one["data"]}} for one in fight.fighters(scene, side)] for side in sides]
         others, place = [one for side in sides for one in side if one["kind"] == "person"], self.world.thing(scene.place["id"])
         if "ground" not in place["data"] and place["id"] not in self.made:
-            self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(map(len, sides)))
+            self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(map(len, sides)), self.model())
         days.born(self.world, others, self._embed)  # a sheet is made from a life
         for one in others:
             if one["id"] not in self.made:

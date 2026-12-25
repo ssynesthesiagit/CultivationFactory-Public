@@ -5,15 +5,27 @@ from (combat/land). The place keeps it, so it looks the same whenever somebody f
 """
 from __future__ import annotations
 
-from combat.land.plan import PLACES, ask
+import json
 
-from . import days
+from combat.busy import busy
+from combat.land.plan import CHOICES, PLACES, grammar, question
+
+from . import days, models
 from .world import DAY, HOUR
 
+FORM = question() + """
 
-def laid(place: dict, many: int) -> dict:
-    """What the form says of this place, for a fight of so many."""
-    return {"ground": {**ask(f"{place['name']}. {place['about']}\nA fight of {many}."), "name": place["name"]}}
+Every field is there, in this order. These take one of their own words and no other:
+""" + "\n".join(f"{key}: {' | '.join(words)}" for key, words in CHOICES.items()) + """
+An answer, all in one line, looks like this:
+{"name": "The Salt Stair", "description": "Wet stone steps go down to a pier, with nets on poles and a shut warehouse.", "place": "market_street", "size": "medium", "space": "mixed", "time": "day", "weather": "clear", "water": "none", "crossing": "ford", "road": "path", "growth": "bare", "cliffs": "some", "centre": "none", "hazard": "none", "lights": "few", "buildings": [{"kind": "store", "count": 1, "ruined": false}], "clutter": ["wares", "harbour"]}"""
+
+
+def laid(place: dict, many: int, model: dict) -> dict:
+    """What the form says of this place, for a fight of so many. Where the model has a word of its own, the dice decide when the map is made."""
+    with busy():
+        said = json.loads(models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {many}."], heat=.6, shape=grammar()))
+    return {"ground": {key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]} | {"name": place["name"]}}
 
 
 def now(place: dict, land: dict, at: int) -> dict:
@@ -22,4 +34,4 @@ def now(place: dict, land: dict, at: int) -> dict:
     time = "night" if hour < 5 or hour > 20 else "dawn" if hour < 7 else "day" if hour < 18 else "dusk"
     kind = PLACES[form["place"]]
     inside = kind.get("indoors") or kind.get("dark")
-    return {"seed": place["id"], "plan": {**form, "time": time, "weather": "clear" if inside else days.season(land, at)["weather"], "lights": "many" if time == "night" else form["lights"]}}
+    return {"seed": place["id"], "plan": {**form, "time": time, "weather": "clear" if inside else days.season(land, at)["weather"]} | ({"lights": "many"} if time == "night" else {})}

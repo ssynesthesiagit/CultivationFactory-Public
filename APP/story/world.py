@@ -6,7 +6,7 @@ kept as a note. All characters in a world share its one clock.
 from __future__ import annotations
 
 import array
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import json
 from pathlib import Path
 import re
@@ -290,6 +290,12 @@ class World:
             for ref, text in pages.items():
                 if kept.get(ref) != text:
                     self._index(ref, text)
+
+    def shares(self, other: Path) -> None:
+        """The book and the lands read the same in every world: what ``other`` has the meaning of need not be read again."""
+        with closing(sqlite3.connect(f"file:{other}?mode=ro", uri=True)) as there, self.saving():
+            known = dict(there.execute("SELECT text,v FROM words JOIN vector USING(ref)"))
+            self.db.executemany("INSERT INTO vector VALUES(?,?)", [(row["ref"], known[row["text"]]) for row in self.unread(-1) if row["text"] in known])
 
     def unread(self, limit: int = 8) -> list[dict]:
         """Records that have no meaning vector yet."""
