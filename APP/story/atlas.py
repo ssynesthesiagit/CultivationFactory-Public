@@ -66,8 +66,7 @@ def here(scene, kind: str = "cities") -> dict:
 
 def found(scene) -> dict[str, dict]:
     """The places on no map that somebody in this world has stumbled on so far, with the spot where that was, and what else ``roads.marked`` has kept."""
-    now = scene.world.setting("found", {})
-    return {title: one | now[title] for title, one in read(scene.land["key"], "hidden").items() if title in now}
+    return {title: one for title, one in scene.world.setting("found", {}).items() if one["land"] == scene.land["key"]}
 
 
 def where(scene) -> dict:

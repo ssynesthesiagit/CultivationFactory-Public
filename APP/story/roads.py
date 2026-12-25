@@ -40,9 +40,10 @@ def found(scene) -> dict[str, dict]:
 
 
 def alone(scene) -> dict[str, dict]:
-    """Those of them that the character knows of and nobody has come through."""
+    """Those of them that the character knows of, nobody has come through, and nobody is in."""
+    taken = {row["title"] for row in scene.world.rows("SELECT json_extract(data,'$.errand.title') title FROM thing WHERE kind='player' AND state='' AND json_extract(data,'$.errand') IS NOT NULL")}
     knows = {row["name"] for row in scene.world.rows("SELECT name FROM thing WHERE kind='place' AND id IN (SELECT thing FROM knows WHERE who=?)", scene.actor["id"])}
-    return {title: road for title, road in found(scene).items() if title in knows and "shut" not in road}
+    return {title: road for title, road in found(scene).items() if title in knows - taken and "shut" not in road}
 
 
 def marked(scene, road: dict, **more) -> None:
@@ -78,12 +79,8 @@ def harm(level: int, one: dict) -> str:
 
 
 def wrong(world, road: dict) -> str:
-    """What is wrong there this time: something that nobody in this world has walked into yet, as long as there is any."""
-    been = world.setting("walked") or {}
-    new = [one for one in road["wrongs"] if one not in been.get(road["title"], [])] or road["wrongs"]
-    one = mortal.chance.choice(new)
-    world.set("walked", been | {road["title"]: [*(set(road["wrongs"]) - set(new)), one]})
-    return one
+    """What is wrong there this time: something that nobody has ever walked into."""
+    return world.fresh.unheard(road["wrongs"]) or f"{mortal.any_of('Strange')}, and {mortal.any_of('Turns')}"
 
 
 def grade(road: dict) -> int:

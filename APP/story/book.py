@@ -30,6 +30,24 @@ def cases(file: Path) -> list[tuple[str, str, list[str]]]:
             for case, ways in re.findall(r"^## (.+)\n((?:- .+\n?)+)", text, re.M)]
 
 
+@lru_cache(maxsize=8)
+def matters(key: str) -> list[tuple[str, str, list[str]]]:
+    """What people want of a character in this land, and everywhere: where it fits, the matter, and what may be behind it."""
+    out = []
+    for land in mortal.lands(key):
+        own = cases(REGIONS / f"{land}_matters.md")
+        out = [row for row in out if row[0] not in {part for part, *_ in own}] + own
+    return out + cases(REGIONS / "everywhere_matters.md")
+
+
+@lru_cache(maxsize=None)
+def errands(region: str, kind: str) -> dict[str, dict]:
+    """The work that is given out in a land: its "duties", its "jobs", the "ways" to qi and the "openings". Those of a "town" are "jobs" too."""
+    text = (REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
+    return {title: {"title": title, "place": place, "hours": int(hours), "danger": int(danger), "who": who, "about": about, "wrongs": re.findall(r"^- (.+)$", wrongs, re.M)}
+            for title, place, hours, danger, who, about, wrongs in re.findall(r"^## (.+)\n(.+?) \| (\d+) \| (\d)(?: \| (.+))?\n(.+)\n((?:- .+\n?)+)", text, re.M)}
+
+
 def ref(book: str, title: str) -> str:
     return f"p:{book}:{title}"
 

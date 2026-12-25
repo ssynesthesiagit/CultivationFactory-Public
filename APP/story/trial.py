@@ -59,7 +59,7 @@ OFFER = """This is the trial. Each of the four settles the moment: something don
 
 
 @lru_cache(maxsize=8)
-def _events(key: str) -> dict[str, list[tuple[str, str]]]:
+def events(key: str) -> dict[str, list[tuple[str, str]]]:
     """What the trial's file has under each title: what may happen in a stage, with a + if it is about the candidate's own past, and who or what may go along."""
     return {place: re.findall(r"^([-+]) (.+)$", body, re.M) for place, body in re.findall(r"^## (.+)\n((?:[-+] .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)}
 
@@ -67,7 +67,7 @@ def _events(key: str) -> dict[str, list[tuple[str, str]]]:
 def begin(world, one: dict, line: int, land: dict) -> None:
     """``line`` is where the trial starts in the story; everything after it is read at the end.
     Its places are empty: whoever others met in theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
-    every, stages, along = _events(land["key"]), land["trial"]["stages"], land["trial"].get("along")
+    draw, stages, along = lambda lot: world.fresh.take(land["key"], f"trial {lot}"), land["trial"]["stages"], land["trial"].get("along")
     for place in (found for spot in stages for found in world.things("kind='place' AND name=?", spot["place"])):
         world.forget(place["id"])
         for each in world.things("kind='person' AND state='' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
@@ -75,8 +75,8 @@ def begin(world, one: dict, line: int, land: dict) -> None:
     one["data"].pop("against", None)  # whoever would not take it has thought better of it
     called = lambda lean: mortal.called(land, mortal.chance, lean)["name"]
     one["data"].update(trial="climbing", climb={
-        "event": 0, "stumbles": 0, "from": line, "events": [each for spot in stages for each in mortal.chance.sample(every[spot.get("lot", spot["place"])], spot["events"])],
-        "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for _, each in mortal.chance.sample(every[along["lot"]], along["count"])) if along else ""})
+        "event": 0, "stumbles": 0, "from": line, "events": [draw(spot.get("lot", spot["place"])) for spot in stages for _ in range(spot["events"])],
+        "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for _, each in (draw(along["lot"]) for _ in range(along["count"]))) if along else ""})
 
 
 def true(scene, coming: int) -> list[str]:

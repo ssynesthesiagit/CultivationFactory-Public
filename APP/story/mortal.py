@@ -174,11 +174,21 @@ def _born(land: dict, fits: dict, own: str) -> dict:
     return {"home": home, "reason": reason, "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text], "against": chance.choice(fits["against"])[0]}
 
 
+@lru_cache(maxsize=1)
+def tables() -> dict[str, list[str]]:
+    """What new events and strangers are made of."""
+    return {title: rows.split("\n") for title, rows in re.findall(r"^# ([^\n]+)\n(.+?)(?=\n\n|\s*\Z)", Path(__file__).with_name("fresh.md").read_text(encoding="utf-8"), re.M | re.S)}
+
+
+def any_of(*names: str) -> str:
+    return "; ".join(chance.choice(tables()[name]) for name in names)
+
+
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
     """Somebody nobody has met: a name, and what one sees of them and what they want."""
     lean, kin = dice.choice("fm"), {name.split()[0] for name in taken[-12:]}  # those who come together are not all of one family
     name = next(name for name in iter(lambda: called(land, dice, lean, taken, ("classic", "double", "double"))["name"], None) if name.split()[0] not in kin)
-    return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'])}, {dice.choice(land['wants'])}"
+    return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'] + tables()['Quirks'])}, {dice.choice(land['wants'] + tables()['Wants'])}"
 
 
 def raised_by(data: dict) -> str:

@@ -14,7 +14,7 @@ from pathlib import Path
 import random
 import re
 
-from . import book, mind, mortal, roads, spirits, treasures, war
+from . import book, mind, mortal, mysteries, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -81,6 +81,7 @@ def go_on(world: World, land: dict, embed) -> None:
         for day in since:
             spirits.arrive(world, land, day)
             _comes(world, land, day * DAY, town)
+            mysteries.goes_on(world, land, day * DAY)
     born(world, people(world, land), embed)
     with world.saving():
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps
@@ -247,9 +248,9 @@ def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int)
 
 
 def needed(world: World, land: dict, one: dict) -> bool:
-    """Whoever takes in the candidates, keeps the books, or is out on an errand with a player does not die on the side."""
+    """Whoever takes in the candidates, keeps the books, is suspected of what nobody can explain, or is out on an errand with a player does not die on the side."""
     keep = [land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())]
-    return one["name"] in keep or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
+    return one["name"] in keep or "riddle" in one["data"] or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
 
 
 def deal(world: World, one: dict, other: dict) -> dict:
