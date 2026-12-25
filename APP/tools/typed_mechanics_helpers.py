@@ -28,7 +28,7 @@ CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
 REVIEWED_FINAL = APP / "authority/typed_mechanics/reviewed_final.json"
 
 
-BASE_ABILITY_SOURCES = APP / "authority/typed_mechanics/base_ability_sources.json"  # docket 2026-09-28: Dreamscape, Fragrance
+BASE_ABILITY_SOURCES = APP / "authority/typed_mechanics/base_ability_sources.json"  # Dreamscape, Fragrance
 
 
 _FINAL_FIELDS = ("effects", "options", "modifier", "activation", "range", "area", "cost", "use_limit", "duration", "target", "after", "min_cp_cost",
@@ -48,7 +48,7 @@ _DELIVERY_TYPES = {"attack", "save", "half_damage", "spend_resource"}
 
 
 def split_reaction_menu(mechanic: dict, row: dict, text: str) -> None:
-    """A reaction's printed "Choose one" menu as one option each (owner 2026-09-26, step 14): the reaction row
+    """A reaction's printed "Choose one" menu as one option each: the reaction row
     runs its common effects plus the one option picked (combat/factory_compiler.py _generic_reaction) instead of
     every option at once. The options came up short of the earlier typing in about half the reactions (Flowing
     Response lost its AC bonus), so an earlier-typed top-level effect no option accounts for is kept as common,
@@ -81,7 +81,7 @@ def split_reaction_menu(mechanic: dict, row: dict, text: str) -> None:
     # the common part in it); the kept earlier-typed effects go into every option too.
     mechanic["effects"] = tidy([*common, *copy.deepcopy(carried)])
     mechanic["options"] = [{**option, "effects": tidy([*option["effects"], *copy.deepcopy(carried)])} for option in options]
-    for tree in [mechanic, *mechanic["options"]]:  # the printed CL table again (audit F4)
+    for tree in [mechanic, *mechanic["options"]]:  # the printed CL table again
         apply_cl_scaling(tree, text)
     for option in mechanic["options"]:
         area = option_area(option, mechanic)
@@ -91,8 +91,8 @@ def split_reaction_menu(mechanic: dict, row: dict, text: str) -> None:
 
 
 def split_branch_menu_record(mechanic: dict, row: dict, text: str) -> None:
-    """A "Choose one" menu printed inside one save or attack outcome ("Failed Save: Choose one: ...") as one option each (fight
-    audit 2026-09-28; Court of the Ninth Grave applied Speed -10 and "cannot take Reactions" together). ``has_choose_one_menu``
+    """A "Choose one" menu printed inside one save or attack outcome ("Failed Save: Choose one: ...") as one option each
+    (Court of the Ninth Grave applied Speed -10 and "cannot take Reactions" together). ``has_choose_one_menu``
     leaves that menu to nobody, so no split above ever ran on it and the typing put every bullet in the one outcome. Each option is
     the whole tree that runs when it is picked, as for the top-level menus, with only its own bullet in the menu's place
     (factory_authoring/typed_structure.py split_branch_menu). Left as typed: a record the options proposals or the earlier typing
@@ -113,7 +113,7 @@ def split_branch_menu_record(mechanic: dict, row: dict, text: str) -> None:
     mechanic["effects"] = tidy(split["effects"])
     mechanic["options"] = [{"label": option["label"], "effects": tidy(option["effects"]), "riders": option["riders"]} for option in split["options"]]
     mechanic["riders"] = split["riders"]
-    for tree in [mechanic, *mechanic["options"]]:  # the printed CL table again (audit F4)
+    for tree in [mechanic, *mechanic["options"]]:  # the printed CL table again
         apply_cl_scaling(tree, text)
     for option in mechanic["options"]:
         area = option_area(option, mechanic)
@@ -200,11 +200,11 @@ def _gather_sources() -> list[dict]:
             rows.append({"id": item["item_id"], "name": item["name"], "kind": TREASURE_KIND, "text": text, "aspect_id": None, "bible": True,
                          "source": {"path": book["path"], "line": line, "end_line": line, "file_sha256": book["sha256"],
                                     "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
-    # Base abilities the catalog read from the wrong heading or left out (docket 2026-09-28: Dreamscape, the Flower Aspect's
+    # Base abilities the catalog read from the wrong heading or left out (Dreamscape, the Flower Aspect's
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}
     for record_id, fix in fixes.items():
-        # The printed text comes from the pinned Bible (OLDDATATEXT3E: the stored
+        # The printed text comes from the pinned Bible (the stored
         # copy in this file was deleted); the fix row keeps only its locator.
         resolved = _position_entry({"source": fix["source"]}) or resolve_bible(record_id, "")
         if resolved is not None:
@@ -243,7 +243,7 @@ def _gather_sources() -> list[dict]:
     if {row["id"] for row in rows} & {row["id"] for row in additions}:
         raise ValueError("Owner-authored Subpath feature collides with a sealed mechanic")
     rows.extend(additions)
-    # Foundation features (owner 2026-09-25): the 30 playable Foundations' printed features,
+    # Foundation features: the 30 playable Foundations' printed features,
     # by stage (non_aspect_authority/foundation_features.py reads the same verified catalog
     # records foundation_mechanics.py uses for initial/passive mechanics).
     from non_aspect_authority import foundation_features as ff

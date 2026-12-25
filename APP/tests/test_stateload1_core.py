@@ -8,6 +8,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop import normalize_map, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import snapshot
 
 ME = 'actor:factory.a0000000-0000-4000-8000-000000000001'
 FOE = 'actor:factory.a0000000-0000-4000-8000-000000000002'
@@ -40,7 +41,7 @@ def setup(tmp_path):
 
 def test_checkpoint_suffix_matches_full_load(tmp_path, monkeypatch):
     combat, session = setup(tmp_path)
-    checkpoint = session.mechanical.explicit_snapshot()
+    checkpoint = snapshot(session.mechanical)
     before = session.engine.state.state_version
     execute(session, next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN'))
     table = TabletopService(combat, tmp_path)

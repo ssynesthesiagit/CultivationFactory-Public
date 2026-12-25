@@ -71,7 +71,7 @@ def prize(scene, road: dict, place: dict) -> int:
 
 
 def page(scene) -> str:
-    return "" if scene.actor["data"].get("errand") else FAR.format(names=atlas.nearest(scene, every(scene.land["key"]), MANY))
+    return "" if scene.actor["data"].get("errand") or scene.stays else FAR.format(names=atlas.nearest(scene, every(scene.land["key"]), MANY))
 
 
 def called(title: str, words: str) -> bool:

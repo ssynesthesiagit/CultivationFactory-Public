@@ -40,7 +40,7 @@ def plain(text):
 
 
 def build_data():
-    # Pin text only, through the existing readers (OLDDATAALL5E): the printed
+    # Pin text only, through the existing readers: the printed
     # rules come from combat.status_text.printed_rules (the typed builder
     # writes that file from Bible passages), and the Foundation resource
     # sections come from the pinned Bible through bible_section_at_line.

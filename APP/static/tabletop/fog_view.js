@@ -1,6 +1,5 @@
-// Which creatures' eyes the table shows you (owner 2026-10-04, live round 25: "I want the
-// default vision mode to not share vision with your allies, but keep that as an option as
-// allies view").
+// Which creatures' eyes the table shows you.
+//
 //
 // The engine decides what each creature perceives (TabletopService.state's fog_perception,
 // built from combat/senses.perception); nothing here decides a rule, a square or a token.

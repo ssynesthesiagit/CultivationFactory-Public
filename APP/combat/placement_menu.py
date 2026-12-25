@@ -23,7 +23,7 @@ def foes_only():
 @contextmanager
 def _searching(action):
     parameters = action.parameters if action is not None else {}
-    may_stand_empty = (action is None or parameters.get('ai_allow_empty_area') or not parameters.get('ai_empty_area_filter', True)
+    may_stand_empty = (action is None or not parameters.get('ai_empty_area_filter', True)
                        or ((parameters.get('typed') or {}).get('zone_spec') or {}).get('wall'))  # effect_cover.tactical
     token = _FOES_ONLY.set(not may_stand_empty)
     try:
@@ -172,36 +172,6 @@ def cells(engine, root, *, origins=None):
             yield row
 
 
-def native_rows(engine, candidates):
-    """Expand an issued complete observed query for exact presentation scoring.
-
-    Reuses all non-CELL candidates and expands each square-picker root with
-    the same exhaustive native geometry/veto path used by the player picker.
-    No AI placement sample or recommendation substitutes for a legal square.
-    The caller must retain the query's observed-knowledge scope. Terrain is
-    scoped exactly as in Gate4 native generation; source-level loadout/cost
-    gates already admitted the root. Returns native candidate order, granting
-    no cached execution authority.
-    """
-    from .movement_routes import ordered_candidates
-    from .read_queries import candidate_pass
-    from . import motion
-    actor = engine.state.actors.get(engine.state.current_actor_id)
-    rows, roots = [], {}
-    for candidate in candidates:
-        if candidate.metadata.get('placement_picker'):
-            roots.setdefault(candidate.source_definition_id, []).append(candidate)
-        else:
-            rows.append(candidate)
-    with candidate_pass(engine), motion.terrain_for(engine, actor):
-        for batch in roots.values():
-            # _action_candidates already visits all origins. Expand a source
-            # once, rather than regenerate every origin for each root.
-            rows.extend(cells(engine, batch[0],
-                origins=tuple(root.metadata.get('effect_origin') for root in batch)))
-    return ordered_candidates(rows)
-
-
 def search(engine, root, context, *, budget=None, exact_cache=None):
     """Score every known creature's square and a rotating, well-spread sample, then the best one's neighbours.
 
@@ -230,8 +200,7 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
         # no perceived/remembered enemy there can be no admissible hit. Avoid
         # rebuilding an exhaustive menu to rediscover that fact. Explicit
         # terrain/setup opt-ins and every cells()/exact() aim remain untouched.
-        if (not action.parameters.get("ai_allow_empty_area") and not any(
-                a.active and relation(context, actor, a) == ENEMY for a in context.actors)):
+        if not any(a.active and relation(context, actor, a) == ENEMY for a in context.actors):
             return None
     levels = sorted({0, actor.position.z} | {a.position.z for a in context.actors})
     width, height = engine.grid.width, engine.grid.height
@@ -272,7 +241,7 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
         # of the decision identity (gate2_engine._candidate_identity embeds
         # decision_id and state_version), so the same board scored at the menu and
         # again at its execution checkpoint ranked the same tied squares in a
-        # different order and recommended a different one (CLICKSTATE1: click play
+        # different order and recommended a different one (click play
         # and engine play placed the zone on different squares).
         return min(safe or scored, key=lambda item: (
             -item[0], item[2].destination.x, item[2].destination.y, item[2].destination.z))[2] if scored else None
@@ -289,7 +258,7 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
         from .gate2_engine import ai_candidate_vetoed
         action = engine.action_catalog[root.source_definition_id]
         if (ai_candidate_vetoed(engine, actor, row, action)
-                or (row.metadata.get('empty_area') and not action.parameters.get('ai_allow_empty_area'))):
+                or row.metadata.get('empty_area')):
             return
         row = row.model_copy(update={'metadata': {**shared, **row.metadata}})
         scores = [controller._score_candidate(context, row, options, strike_available=strike_available)
@@ -520,10 +489,8 @@ def map_pick(engine, choice, context):
         areas = json.loads((context.get('choice_trigger') or {}).get('space_areas') or '{}')
         ids = {option['id'] for option in choice.get('options') or []}
         trigger = context.get('choice_trigger') or {}
-        action = engine.action_catalog.get(trigger.get('source_definition_id'))
         label = trigger.get('action_name') or 'This ability'
-        return {'prompt': (action.parameters.get('placement_prompt') if action else None)
-                         or f'{label}: choose a square.',
+        return {'prompt': f'{label}: choose a square.',
                 'instruction': 'Click any highlighted legal square for this ability.',
                 'areas': {key: value for key, value in areas.items() if key in ids}}
     return None

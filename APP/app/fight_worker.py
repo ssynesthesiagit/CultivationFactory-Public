@@ -22,7 +22,7 @@ def serve(match_id, settings, withheld, sock):
     db = Database(settings)
     authority = NonAspectAuthorityService(db)
     catalog = CanonicalCatalogAuthorityService(settings.root_dir, evidence_resolver=authority.resolve_evidence)
-    catalog.aspect_display_names(())  # Authenticate and load the compiled CAT3 store.
+    catalog._load()  # Authenticate and load the compiled CAT3 store.
     app = FastAPI(openapi_url=None)
     register_error_handlers(app, db)
     prefix = f'/api/tabletop/matches/{match_id}'

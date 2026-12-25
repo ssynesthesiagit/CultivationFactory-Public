@@ -80,7 +80,6 @@ def _deliver(engine, notice, intent):
     finally:
         engine._attack_completion_active = old
 
-# --- Folded from combat.ext.weapon_hit_chain (ENGINEIN2D).
 # Opt-in weapon follow-ups: choose a new enemy after every settled hit.
 
 def marker(ctx, row):

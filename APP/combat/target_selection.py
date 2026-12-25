@@ -1,7 +1,7 @@
-"""One target selector for printed target filters and counts (TARGETSEL1, 2026-12-08).
+"""One target selector for printed target filters and counts.
 
-Shared by ``extra_targets`` (combat/ext/extra_targets.py) and the save recipient
-pick in typed_executor._default_subject (block_save). A row names a filter with
+Shared by ``extra_targets`` (combat/extra_targets.py) and the save recipient
+pick in typed_executor.effect_subjects (block_save). A row names a filter with
 data keys instead of a per-ability effect type:
 
   who                 relation to the user: "hostile", "ally", "self", "servant" or "any"

@@ -1,4 +1,4 @@
-"""Destructible objects and structures on the map (task O, per D&D 5.5e): placeable on the map, attackable, with the abilities whose text damages objects/structures/barriers using them.
+"""Destructible objects and structures on the map (per D&D 5.5e): placeable on the map, attackable, with the abilities whose text damages objects/structures/barriers using them.
 
 What an object is and how damage works on it is combat/object_rules.py (the numbers: combat/rules/objects.json). This plug-in
 is everything that touches the fight:
@@ -72,9 +72,6 @@ from .footprints import ActorFootprintDefinition
 BLOCK = "object_damage"
 SOURCE = "system:battlefield.object"
 _AXE_WORDS = ("axe", "hatchet", "francisca", "tomahawk")
-CREATED_BY = "created_by"   # component key: the source_definition_id of the ability that put this object on the map
-
-
 # ------------------------------------------------------------------------------------------------ the map's objects
 def rectangular_footprint(obj: Any, *, grid: Any = None) -> Any:
     """The sealed body footprint a map object's explicit dimensions describe, or ``None``.
@@ -142,30 +139,6 @@ def ignite(engine: Any, object_id: str, source_id: str, actor_id: str) -> None:
     )
 
 
-def created_by(obj: Any) -> str:
-    """The source_definition_id of the ability that made this object, when its maker recorded one in
-    ``component[CREATED_BY]``; otherwise "". Only the maker knows: the arena's own furniture, and anything put on the
-    map by nothing the table tracks, has no maker and returns "".
-
-    This names the ability, not the moment: two casts of one technique leave two objects with the same value, so a
-    consumer must not read it as "the object this cast of that ability is creating right now" and offer it as that
-    cast's effect. Nothing here records which single activation of an ability made an object, so a consumer that needs
-    that distinction has to add it to its own data; see combat/ext/unmaking_forms.py (_answer_damage), which deals the
-    printed 5d10 to the creature making the effect and tells the Game Master how to move it to the effect instead.
-    """
-    return str((getattr(obj, "component", None) or {}).get(CREATED_BY) or "")
-
-
-def record_creator(component: dict[str, Any] | None, source_id: str) -> dict[str, Any]:
-    """The ``component`` to hand ``engine._update_object`` when an ability puts a damageable object of its own on the map,
-    stamped with ``source_id`` (a string, so a saved fight keeps it) so ``created_by`` can name that one object's maker.
-    Returns a new dict and keeps the caller's own keys; this says who made it, nothing about how it fights.
-
-    Stamping names the ability that made the object. It does not, and cannot, say which one of that ability's several
-    uses made it: a reader that needs that distinction has to record its own activation identity alongside this one."""
-    return {**(component or {}), CREATED_BY: str(source_id or "")}
-
-
 def seed(engine: Any) -> None:
     """Journal any missing placed objects and make their geometry available immediately."""
     if engine.__dict__.get("_objects_seeding"):
@@ -184,8 +157,6 @@ def seed(engine: Any) -> None:
                 continue
             numbers = object_rules.stats(row)
             door = object_rules.simple_door_state(row)
-            from .object_rules import validate_profile
-            spiritual = validate_profile(row["spiritual_profile"]) if "spiritual_profile" in row else None
             if door is not None:
                 numbers["blocks"] = not bool(door["door_open"])
             # Generic sealed property providers own their schema; conflicting
@@ -214,7 +185,6 @@ def seed(engine: Any) -> None:
                            **{key: row[key] for key in ('width_cells', 'length_cells')
                               if type(row.get(key)) is int and row[key] >= 1},
                            **({"cover": row["cover"]} if "cover" in row else {}),
-                           **({"spiritual_profile": spiritual} if spiritual is not None else {}),
                            **(door or {})}
             # A property provider owns new component keys only: the reading,
             # blocking, extents and door state above stay core truth.
@@ -281,7 +251,7 @@ def _object_zone(engine: Any, obj: Any) -> ZoneState:
     from .object_rules import sight as object_sight
 
     # combat/object_rules.py sight: the preset's sight shape and stroke kind, so the table never has to guess
-    # from a name (owner 2026-10-23: the centre plus is the default; a square-filling kind says otherwise).
+    # from a name (the centre plus is the default; a square-filling kind says otherwise).
     # One source for the kind: the state's object_kind, the field tabletop_service.py also reads (never component.kind).
     sight = object_sight(obj.object_kind)
     component = obj.component or {}
@@ -577,7 +547,7 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     damage modifier and is never persisted. A caller may also pass
     ``ignore_resistance_types``: the named damage kinds ignore their ordinary
     Resistance for this one instance (e.g. Scouring Erosion's bludgeoning,
-    piercing and slashing bypass, combat/ext/water_second_pass.py)."""
+    piercing and slashing bypass)."""
     from . import effect_cover, object_interaction, object_rules, zones
     from .event_filters import _in_state
     from .needle import numbers_of
@@ -682,7 +652,7 @@ def _mine(row: dict[str, Any], obj: Any, actor: Any, typed: dict[str, Any]) -> b
     if row.get("needs_focus") and not int((actor.resources or {}).get("resource:core.martial_focus", 0)):
         return False
     if row.get("needs_condition") and not any(c.condition_id == row["needs_condition"] for c in actor.conditions.values()):
-        return False  # only while a timed state is on (rider lane C14: Mountain-Felling Axe Body's form)
+        return False  # only while a timed state is on (Mountain-Felling Axe Body's form)
     return allows(obj, row)
 
 
@@ -994,7 +964,7 @@ def object_beside(ctx: Any, eff: dict[str, Any]) -> None:
                  labels={key: object_rules.label(thing) for key, thing in near.items()}, name=ctx.action.display_name, maximum=1,
                  prompt=f"{ctx.action.display_name}: which Barrier or object beside {ctx.target.display_name} takes the blow too?")
     amount, kind = (dealt_since(engine, ctx.actor, ctx.target, "ATTACK_ROLLED", ctx.actor), typed_executor._inherited_damage_type(ctx, ctx.target)) \
-        if eff.get("dealt") else typed_executor._damage_roll(ctx, eff)
+        if eff.get("dealt") else typed_executor.damage_roll(ctx, eff)
     for key in chosen or ():
         deal(engine, ctx.actor, near[key], [(int(amount), str(kind).upper())], ctx.source)
 
@@ -1023,7 +993,7 @@ def _all_inside(ctx: Any, eff: dict[str, Any]) -> None:
                for section in effect_cover.sections_of(zone) if (section.x, section.y) in cells]
     for obj in things:
         if allows(obj, eff) and not obj.destroyed:
-            amount, kind = typed_executor._damage_roll(ctx, eff)
+            amount, kind = typed_executor.damage_roll(ctx, eff)
             deal(engine, ctx.actor, obj, [(int(amount), str(kind).upper())], ctx.source)
 
 
@@ -1050,7 +1020,7 @@ def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
         return
     natural = 0
     if eff.get("attack_roll"):
-        # "Make a Sound Cultivation Attack against the object's AC" (riders lane 5, 2026-09-29: Shatter Vessel, Bell That Breaks the
+        # "Make a Sound Cultivation Attack against the object's AC" (Shatter Vessel, Bell That Breaks the
         # Formation): the ability's own attack roll against the object, then its damage on a hit (a natural 20 rolls the dice twice).
         hit, natural = attack_object_roll(ctx, obj, 0)
         if not hit:
@@ -1065,7 +1035,7 @@ def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
         amount = int(eff.get("flat") or 0)
         kind = str(named).upper() if named else (typed_executor.choose_damage_type(ctx, kinds, []) if kinds else "UNTYPED")
     else:
-        amount, kind = typed_executor._damage_roll(ctx, eff)
+        amount, kind = typed_executor.damage_roll(ctx, eff)
     if natural == 20:
         from .gate2_runtime_models import DiceSpec
 
@@ -1208,23 +1178,6 @@ def attack_roll_bonus(ctx: Any) -> int:
     return bonus + sum(int(value) for value in (_exhaustion_attack_penalty(ctx, ctx.actor),
                                                 refinement_attack(ctx, ctx.actor),
                                                 exposed_bonus(ctx, ctx.actor)) if isinstance(value, int))
-
-
-def prepare_damage_dice(ctx: Any, dice: Any, effect: dict[str, Any] | None = None,
-                        kinds: list[str] | None = None) -> Any:
-    """Fold the shared damage-roll modifiers into one packet's dice before it is rolled.
-
-    The general seam for a route that builds and rolls its own damage instead of letting
-    ``combat/typed_executor`` dispatch it: every ``damage_roll_bonus`` subscriber (Turning
-    Wheel's attack face, a printed "add your Proficiency Bonus to one damage roll") reaches
-    this packet too, at the same fold point the native path uses -- after dice selection,
-    before defenses. The caller still owns its own shaping (a confirmed-hit extra die, native
-    critical doubling), so this returns the same dice untouched when nothing is folded and
-    never re-queries a subscriber the caller has already applied.
-    """
-    from .typed_executor import _damage_dice
-
-    return _damage_dice(ctx, dice, effect, kinds or [])
 
 
 def object_attack_damage_bonus(ctx: Any, obj: Any, attack_kind: str, dice: Any) -> int:
@@ -1373,7 +1326,7 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
         kinds = typed_executor.damage_choices(damage)
         damage = {**damage, "damage_types": kinds}
     if damage is not None:
-        amount, kind = typed_executor._damage_roll(ctx, damage)
+        amount, kind = typed_executor.damage_roll(ctx, damage)
         dice = ctx.dice(typed_executor._effect_dice(ctx, damage))
         if row.get("maximum"):
             amount = dice.count * dice.sides + dice.modifier
@@ -1381,12 +1334,12 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
             amount += typed_executor._roll(ctx, DiceSpec(count=dice.count, sides=dice.sides, modifier=0), "DAMAGE")
         for one in attack.get("on_hit") or []:  # the dice an augment adds
             if one is not damage and one.get("type") == "extra_damage" and not one.get("on_hit_bonus") and eligible(ctx, one):
-                amount += typed_executor._damage_roll(ctx, one)[0]
+                amount += typed_executor.damage_roll(ctx, one)[0]
         more = _upgrades(ctx, lambda one: allows(obj, one))
         amount += _added(ctx, more, dice)
         double = any(one.get("double") for one in (row, *more)) or any(object_rules.has_tag(obj, tag) for tag in row.get("double_for") or [])
         if any(_matches_group(obj, group) for group in _groups(row)):
-            amount += int(ctx.numbers.get("pb") or 0)  # Resonant Note: "add your Proficiency Bonus to the damage" (riders lane 5, 2026-09-29)
+            amount += int(ctx.numbers.get("pb") or 0)  # Resonant Note: "add your Proficiency Bonus to the damage"
         if row.get("add_pb"):
             amount += int(ctx.numbers.get("pb") or 0)  # Black Trace's Crack: "If the target is an object ... additional Ruin damage equal to your PB"
         result = deal(ctx.engine, ctx.actor, obj, [(int(amount), str(kind).upper())], ctx.source, ignore_threshold=any(one.get("ignore_threshold") for one in (row, *more)),
@@ -1450,7 +1403,7 @@ def _paid(ctx: Any, row: dict[str, Any]) -> bool:
 
 def _direct_after(ctx: Any, row: dict[str, Any]) -> None:
     """A direct row's "after_effects": the ability's own top-level rows of those types, run once the attack at the object resolved,
-    hit or miss (Unbound Trace: "After the attack resolves, whether it hits or misses, choose one" price, rider lane C5)."""
+    hit or miss (Unbound Trace: "After the attack resolves, whether it hits or misses, choose one" price)."""
     from . import typed_executor
 
     wanted = set(row.get("after_effects") or ())
@@ -1550,7 +1503,7 @@ def technique_used(ctx: Any) -> None:
         return
     packets = [value for key, value in ctx.damage_cache.items() if isinstance(key, int) and isinstance(value, tuple) and len(value) == 2
                and isinstance(value[0], int) and isinstance(value[1], str)]
-    if row.get("dice"):  # its own number for objects ("Objects ... in the line take 24d10 Ruin damage automatically", rider lane C5)
+    if row.get("dice"):  # its own number for objects ("Objects ... in the line take 24d10 Ruin damage automatically")
         first = _first_damage(typed.get("effects")) or {}
         rolled = engine.roller.roll(DiceSpec(count=int(row["dice"]["count"]), sides=int(row["dice"]["sides"]), modifier=0),
                                     actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:object", critical=False)
@@ -1569,7 +1522,7 @@ def technique_used(ctx: Any) -> None:
         first = _first_damage(typed.get("effects"))
         if first is None:
             return
-        amount, kind = typed_executor._damage_roll(ctx, first)
+        amount, kind = typed_executor.damage_roll(ctx, first)
         packets = [(int(amount), str(kind))]
     if row.get("packet_types"):
         allowed_types = {str(kind).upper() for kind in row["packet_types"]}
@@ -1593,7 +1546,7 @@ def technique_used(ctx: Any) -> None:
             engine._record_roll(extra)
             each.append((int(extra.total), each[0][1]))
         for one in own:
-            each[0] = (each[0][0] + typed_executor._damage_roll(ctx, one)[0], each[0][1])
+            each[0] = (each[0][0] + typed_executor.damage_roll(ctx, one)[0], each[0][1])
         upgrades = _upgrades(ctx, lambda one: not one.get("needs_any") or any(tagged(tag) for tag in one["needs_any"]), asks=False)
         if upgrades:
             each[0] = (each[0][0] + _added(ctx, upgrades, DiceSpec(count=1, sides=max(2, sides), modifier=0)), each[0][1])
@@ -1631,8 +1584,3 @@ def _yields(ctx: Any, obj: Any) -> bool:
 def technique_damage_row(effects):
     """First ordinary damage row in a technique's selected effect tree."""
     return _first_damage(effects)
-
-
-def roll_technique_attack(ctx, obj, index=0):
-    """Use the shared object AC/d20/event path; return (hit, natural result)."""
-    return attack_object_roll(ctx, obj, index)

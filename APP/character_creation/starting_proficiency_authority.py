@@ -685,17 +685,6 @@ def _origin_entry(origin_id: str, row: Any) -> dict[str, Any] | None:
     return entry
 
 
-def origin_starting_proficiency_unresolved(origin_id: str, row: Any) -> bool:
-    """True when an Origin would be rejected by the validator if selected.
-
-    Mirrors ``unresolved_origin_proficiency_ids``: the frozen text states
-    proficiency mechanics but the Origin grammar cannot resolve them into a
-    typed skill choice. Stage 1 uses this to keep such Origins out of the
-    presented set instead of letting a lock or a pick fail at validation.
-    """
-    return _origin_entry(origin_id, row) is None and _origin_proficiency_mechanics_present(row)
-
-
 def _origin_proficiency_mechanics_present(row: Any) -> bool:
     """Detect only explicit proficiency mechanics in frozen Origin text.
 

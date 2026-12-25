@@ -1,4 +1,4 @@
-// RULER1 (owner feedback desk FD-17): a right-press on a square, dragged to another square, draws
+// A right-press on a square, dragged to another square, draws
 // a measuring line and a length tag, and never disagrees with the engine about the distance.
 // None of this touches the fight, so it is plain JavaScript and runs without a browser.
 //

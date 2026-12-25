@@ -6,7 +6,6 @@ Tool-check effects opt in with tool_item_key; without that explicit provenance a
 check does not claim to use an inventory tool. No ability ids occur here.
 """
 from . import armour, carry
-from .attack_provenance import describe
 from .weapon_delivery import physical_weapon_id
 
 
@@ -25,35 +24,6 @@ def carried_item(engine, owner_id, key):
             'name': str(item.get('name') or 'Carried item'), 'item': dict(item)}
 
 
-def inventory(engine):
-    return [found for owner in engine.state.actors.values()
-            for item in (carry.carrying_of(engine, owner.entity_id) or {}).get('items', [])
-            if (found := carried_item(engine, owner.entity_id, item['key'])) is not None]
-
-
-def attack_item(engine, actor, spec):
-    """Bind the shared resolving weapon descriptor to its original inventory row.
-
-    Explicit unarmed packets never borrow identity from a held weapon. Derived
-    and borrowed attacks use the same ancestry contract as other weapon riders.
-    """
-    packet = describe(engine, actor, spec)
-    if packet['delivery'] != 'weapon':
-        return None
-    source = packet['weapon_source_id']
-    # Native borrowed actions keep an actor-local catalogue/grip identity.
-    # Their possession binding names the original inventory weapon instead.
-    # Apply that binding only here, after shared packet ancestry has resolved;
-    # changing global weapon identity would invalidate the borrower's grip keys.
-    weapon = engine.action_catalog.get(source)
-    required = (weapon.parameters if weapon else packet['parameters']).get('requires_held_weapon')
-    if required:
-        source = physical_weapon_id(required)
-    return next((found for found in inventory(engine)
-                 if found['carrier'] == actor.entity_id and found['kind'] == 'weapon'
-                 and (found['item'].get('weapon_action') or '').split('#')[0] == source), None)
-
-
 def tool_use(engine, actor, effect):
     """Native consumer's opt-in exact tool identity, only while actually carried."""
     key = effect.get('tool_item_key')
@@ -67,7 +37,6 @@ def tool_use(engine, actor, effect):
 
 
 
-import json
 from typing import Any
 
 from .catalog_queries import owned_actions
@@ -136,15 +105,6 @@ def carrying_view(carrying: dict[str, Any] | None, actor: Any) -> dict[str, Any]
     weight = max(0, pounds(carrying.get("weight_lb")) - sum(pounds(item.get("weight_lb")) for item in retired))
     return {**carrying, "items": [item for item in carrying.get("items") or [] if item.get("key") not in keys],
             "weight_lb": f"{weight:g}", "over": weight > int(carrying.get("capacity_lb") or 0)}
-
-
-def journey_carrying(actor: dict[str, Any]) -> dict[str, Any] | None:
-    """Journey readers use the same snapshot record, not the original bundle."""
-    from types import SimpleNamespace
-    from .gate2_runtime_models import ConditionInstance
-    conditions = {key: ConditionInstance.model_validate(json.loads(row))
-                  for key, row in actor.get("encounter_snapshot", {}).get("conditions", {}).items()}
-    return carrying_view(actor["bundle"].get("carrying"), SimpleNamespace(conditions=conditions))
 
 
 def destroy(engine: Any, owner: Any, *, source: str, key: str = "",
@@ -343,17 +303,6 @@ def destroyed_opportunity(engine: Any, reactor: Any, mover: Any) -> bool | None:
     return None
 
 
-def journey_inventory(state: dict[str, Any], viewer_id: str | None) -> dict[str, Any] | None:
-    """Project inventory in journey.py's disposable view copy, not persisted state."""
-    for actor in state["actors"].values():
-        if actor.get("encounter_snapshot"):
-            current = journey_carrying(actor)
-            if current is not actor["bundle"].get("carrying"):
-                actor["bundle"]["carrying"] = current
-    return state
-
-
-# ---- folded from combat/ext/item_cultivation.py ----
 from .treasure_equipment import given_item_key
 
 HOLLOWED_ITEM = "condition:typed.hollowed_item"

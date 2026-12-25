@@ -1,5 +1,5 @@
 import {unsealShapes} from './unseal-shapes.js';
-// Tianxia Table (owner 2026-09-25): human-played and AI combat on one grid.
+// Tianxia Table: human-played and AI combat on one grid.
 //
 // The engine decides every rule.  The table shows the state, offers the engine's legal
 // choices for the fighter whose turn it is as buttons, sends back the chosen candidate
@@ -82,7 +82,7 @@ const app = {
   targeting: null, mapPick: null, showMoves: true, sheets: new Map(), docks: new Map(), chips: new Map(), shown: {}, picked: null, hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
   // One open choice for the whole table, shared by the main window and every pop-out sheet. The
   // sheet asks the table to act, so the choice lives here and both windows see the same one
-  // (owner playtest 2026-10-03 23:01: a sheet click was refused as "not your turn" while the table
+  // (a sheet click was refused as "not your turn" while the table
   // was waiting for the player to choose where to centre a Darkness).
   pendingChoice: null,
   // Model seats (seats.js): installed providers and this fight's saved seats / "is deciding" status.
@@ -133,7 +133,7 @@ phone = createPhone({app, board, actors: () => actors(), actorById: id => actorB
   tapCell: cell => onCellClick(cell), tapToken: (id, event) => onTokenClick(id, event), hoverCell: cell => onCellHover(cell),
   choices: group => expandGroup(group), press: (row, node) => app.docks.get(app.menu.actor_id).press(row, node)});
 
-// RULER1 (feedback desk FD-17). The ruler reads the same squares the
+// The ruler reads the same squares the
 // engine measures from, using the engine's own distance rule (ruler.js), and writes nothing.
 function wireMapRuler(viewport) {
   return createMapRuler({
@@ -415,13 +415,13 @@ function mapFromState(state) {
     openings: table.openings || [],
     objects: table.objects || [],  // authored layout, independent of breaches/fog
     roofs: table.roofs,
-    floors: table.floors || [],  // floor patches painted in the map editor (owner 2026-09-28)
+    floors: table.floors || [],  // floor patches painted in the map editor
     features,
     ruleTerrain: table.terrain || [],
     terrainRegions: regions,
     materials: table.materials || [],
     // What every ground material and named terrain is called and what it does, so hovering a square
-    // can name its material (owner 2026-09-30; combat/ground_text.py on the state payload).
+    // can name its material (combat/ground_text.py on the state payload).
     ground: state.ground || {},
     trees: table.trees || [],  // trees planted in the map editor (their trunks are in blocked_cells)
     props,  // what they do in the fight is already in the walls, trees and terrain marked from_props
@@ -657,7 +657,7 @@ function render(state, {fit = false} = {}) {
   }
   // Ambient changes redraw in place without resetting explored fog or the view.
   if (map.ambient?.time_of_day !== board.map?.ambient?.time_of_day) board.setMap(map);
-  // What hides sight: the map's walls and screens, and the walls fighters have raised (owner 2026-09-27),
+  // What hides sight: the map's walls and screens, and the walls fighters have raised,
   // rebuilt when the map changes or a wall rises, falls or has a fighter step into or out of it.
   const owners = new Map((p.actors || []).map(actor => [actor.entity_id, actor]));
   const walls = wallSightCells(p.zones || [], {occupied: (p.actors || []).filter(actor => actor.active && actor.position).map(actor => actor.position),
@@ -937,7 +937,7 @@ function rememberFog(seen, displayedActors, perceivedObjectIds) {
   return {cells: next.cells, ghosts};
 }
 
-// Invisible or Hidden (owner 2026-09-29): with fog on, a fighter off the viewing side is left off the map unless one of the
+// Invisible or Hidden: with fog on, a fighter off the viewing side is left off the map unless one of the
 // viewers perceives it according to the server's shared perception result.
 function viewerIds() {
   if (isGMView()) return null;
@@ -1024,7 +1024,7 @@ function renderTokens() {
         stacks: row.stacks || 1, until: row.expires_on || null, player_card: row.hover?.player_card, text: conditionText(row, conditionInfo.rows), tone: conditionTone(row)}))
         .concat((actor.roll_effects || []).map(text => ({name: "Roll effect", text, stacks: 1}))),
       temp: actor.hit_points.temporary || 0,
-      // Its circle token (owner 2026-09-27: combat/portraits.py), else a token image the fight carries.
+      // Its circle token (combat/portraits.py), else a token image the fight carries.
       image: tokenImage(actor),
       // A fighter that sheds light ({radius_ft, color, level}, e.g. a Ghost Lantern) glows on the floor.
       light: actor.light || null,
@@ -1052,7 +1052,7 @@ function renderTokens() {
   document.body.classList.toggle("is-viewer-pending", !currentViewer().ready);
 }
 
-// Lasting zones (owner 2026-09-27): each drawn with its own material, haze, darkness or light,
+// Lasting zones: each drawn with its own material, haze, darkness or light,
 // edged in its owner's team colour.  The engine decides what a zone does; this only shows it.
 function renderZones() {
   const p = presentation();
@@ -1259,7 +1259,7 @@ function playedBy(actor) {
   return PLAYERS[actor.controller === "SUGGESTED" ? "SUGGESTED" : isManualActor(actor) ? "MANUAL" : "LOCAL_AUTO"];
 }
 
-// Installed models for the setup "Who plays" menus. A failed fetch keeps the last list and retries (provider-list.js, SEATLIST1).
+// Installed models for the setup "Who plays" menus. A failed fetch keeps the last list and retries (provider-list.js).
 const providerList = createProviderList({fetchProviders: () => api("/api/tabletop/providers"), onChange: refreshSetupProviders});
 let renderedProviderKey = null;
 async function loadProviders() { await providerList.load(); }
@@ -1408,7 +1408,7 @@ function renderActionBar() {
     const result = p.terminal_result || {};
     bar.innerHTML = `<div class="tt-ab-who"><strong>Fight over</strong><span class="tt-muted"></span></div><div class="tt-ab-auto"><button class="tt-tool" type="button" data-summary>Fight summary</button><button class="tt-tool tt-primary" type="button" data-lobby>New fight</button></div>`;
     bar.querySelector("[data-summary]").addEventListener("click", openFightSummary);
-    // Shown once when a fight ends (owner 2026-10-06); the button reopens it.
+    // Shown once when a fight ends; the button reopens it.
     maybeOpenFightSummary();
     bar.querySelector(".tt-muted").textContent = `${result.reason || ""} ${result.winning_team_id ? `Winner: ${(p.teams || []).find(team => team.runtime_team_ids?.includes(result.winning_team_id) || team.team_id === result.winning_team_id)?.display_name || "Winning team"}` : ""}`;
     bar.querySelector("[data-lobby]").addEventListener("click", openLobby);
@@ -1661,7 +1661,7 @@ function hint(text, onCancel = () => cancelAbilityChoice(), label = "Cancel (Esc
 
 // Close the table's open choice and tell every window. Every way a choice ends -- answered, cancelled,
 // replaced, or thrown away with the fight -- comes through here, so no window is ever left telling the
-// player to press Cancel for a placement that is already gone (owner playtest 2026-10-03 23:01).
+// player to press Cancel for a placement that is already gone.
 function closeChoice() {
   if (!app.pendingChoice) return;
   app.pendingChoice = null;
@@ -2171,7 +2171,7 @@ function pickObjectInSquare(object, clickedId) {
 // under it, so a click on the token and a click on the square are the same aim and must answer the same way:
 // an area centre first (the square belongs to the area even when a creature stands there), then a legal
 // creature, then a legal object in the square, then a destination square. Both click handlers call this one
-// function so the two answers cannot drift apart (Shatter Earth on a character's square, 2026-10-20).
+// function so the two answers cannot drift apart (Shatter Earth on a character's square).
 function targetChoiceAt(cell) {
   const targeting = app.targeting;
   const area = targeting.areas.find(option => option.area.center.x === cell.x && option.area.center.y === cell.y);
@@ -2363,7 +2363,7 @@ function onTokenPointerDown(id, event) {
 }
 
 // ------------------------------------------------------------------ doing things
-// Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the
+// Ask me reactions: a mode where manual reactions stop when a reaction can happen and hand priority over to the
 // player, who then hits something to keep going. Nothing is committed until every prompt is answered; the same call
 // is sent again with the answers so far.
 // Nothing is said about the cost of an answer that costs nothing.
@@ -3373,7 +3373,7 @@ async function setControl(actorId, mode) {
   } catch (error) { toast(error.message, true); }
 }
 
-// Owner playtest 2026-10-03 23:01: the pop-out sheet was told "It is not Tabik Damu's turn to act."
+// The pop-out sheet was told "It is not Tabik Damu's turn to act."
 // while the table was waiting for that same fighter to choose where to centre a Darkness. This
 // window's cached state cannot tell a finished turn from an open prompt, a window that is simply
 // behind, or a fight still loading, so name the real reason in plain words.
@@ -3511,7 +3511,7 @@ function feedLine(row) {
   } else item.textContent = text;
   if (row.hover) item.title = row.hover;
   if (/_ROLLED$/.test(row.event_type)) {
-    // Owner 2026-10-15 04:39Z: a visible Advantage/Disadvantage label whose hover
+    // A visible Advantage/Disadvantage label whose hover
     // lists the reasons underneath, one line per source, cancellation explained.
     const payload = row.raw?.payload || {};
     const sources = Array.isArray(payload.mode_sources) ? payload.mode_sources : null;
@@ -3525,7 +3525,7 @@ function feedLine(row) {
   return item;
 }
 
-// Owner 2026-11-13: the default log is a glanceable summary, one entry per action. Rows of the action at the bottom
+// The default log is a glanceable summary, one entry per action. Rows of the action at the bottom
 // of the log extend that entry, so an action that arrives in two fetches stays one entry.
 function appendSummary(feed, rows) {
   let added = 0;
@@ -3679,7 +3679,7 @@ async function playEventBatch(result, {finalizePause = false} = {}) {
     strike(row);
     if (row.event_type === "MOVEMENT_COMMITTED" && Array.isArray(payload.path)) {
       // The fight has committed this move, so it is drawn once along the path it recorded: a steady walk, or a blink
-      // for a teleport. Nothing moves before this, so there is no jump and no replay (owner 2026-10-03).
+      // for a teleport. Nothing moves before this, so there is no jump and no replay.
       // Hold the event's destination until an equally recent state arrives. Board
       // animation owns intermediate frames; selection/hover renders cannot rewind it.
       app.movePositions ||= new Map();
@@ -4001,7 +4001,7 @@ async function loadPrefight(entry, host, saved = null) {
   const box = document.createElement("details");
   box.open = true;
   const summary = document.createElement("summary");
-  const holds = data.max_concentration || 1;  // Concentrations held at once, by CL (owner 2026-09-29)
+  const holds = data.max_concentration || 1;  // Concentrations held at once, by CL
   const label = () => { summary.textContent = `Cast before the fight (${entry.prefight.size}/${data.max}, ${holds === 1 ? "one" : `up to ${holds}`} with Concentration)`; };
   label();
   box.appendChild(summary);
@@ -4110,7 +4110,7 @@ async function buildFightBuilder() {
       const slot = document.createElement("div");
       slot.className = "tt-slot";
       // The slot's fighter is still this dropdown's value (saves, presets and Create read it); the fighter picker
-      // (fighter-picker.js, owner 2026-10-04) sets it, and the face button shows the token and opens the picker.
+      // (fighter-picker.js) sets it, and the face button shows the token and opens the picker.
       const who = document.createElement("select");
       who.innerHTML = `<option value="">— choose —</option>` + characters.map(row => `<option value="${escapeHtml(row.project_id)}">${escapeHtml(row.display_name)} · ${escapeHtml(row.path || "")} ${row.cultivation_level ? `CL ${row.cultivation_level}` : ""}</option>`).join("");
       who.hidden = true;

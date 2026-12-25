@@ -160,7 +160,7 @@ def test_yang_kindled_mark_completes_your_force_and_overkindled_mark_overheats_a
 
 def test_a_mark_on_a_token_reads_as_its_name():
     """A mark's condition id ends in its owner's id; the table showed "96d51dc3 A04c ..." (owner 2026-09-26)."""
-    from combat.presentation import _condition_label
+    from combat.presentation import condition_label
 
-    assert _condition_label("condition:typed.mark.waning_mark.actor:factory.96d51dc3-a04c-424c-8c41-a52dcdcebff8") == "Waning Mark"
-    assert _condition_label("condition:typed.prone") == "Prone"
+    assert condition_label("condition:typed.mark.waning_mark.actor:factory.96d51dc3-a04c-424c-8c41-a52dcdcebff8") == "Waning Mark"
+    assert condition_label("condition:typed.prone") == "Prone"

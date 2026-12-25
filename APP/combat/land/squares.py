@@ -1,12 +1,11 @@
 """Places laid out with a measuring cord: straight walls round a square, and everything inside in rows."""
 from __future__ import annotations
 
-import math
 
 from .shapes import rectangle, smooth
 from .parts import BUSY, centre, corner, grow, lamps, outcrops, patches, road
 from .rooms import house
-from .site import DATA, LANE, PAVED, ROOM, SOLID, STANDING, START, WATER
+from .site import DATA, LANE, PAVED, ROOM, SOLID, STANDING, START
 
 
 def rampart(s, box, gates, look, ft=10):

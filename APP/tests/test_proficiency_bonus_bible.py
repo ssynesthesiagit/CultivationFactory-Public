@@ -9,7 +9,6 @@ from __future__ import annotations
 import re
 
 from combat.factory_compiler import compile_character
-from combat.path_numbers import PATH, numbers_for_compile
 from non_aspect_authority.subpath_excerpts import bible_section
 from proficiency_bonus import proficiency_bonus
 
@@ -52,24 +51,6 @@ def test_proficiency_bonus_matches_the_printed_bible_table_for_cl_0_to_40() -> N
     assert set(printed) == set(range(41))
     for cl in range(41):
         assert proficiency_bonus(cl) == printed[cl], f"CL {cl}"
-
-
-def test_path_numbers_give_a_cl0_profile_pb_zero() -> None:
-    info = {
-        "numbers": {},
-        "owner_sheet": {
-            "path_and_subpath": {
-                "paths": [{"path_id": PATH, "effective_cl": 0, "key_ability": "INT"}],
-            },
-            "ability_scores_and_statistics": {
-                "abilities": [{"ability": "INT", "score": 14}],
-            },
-        },
-    }
-    numbers = numbers_for_compile(info)
-    assert numbers["pb"] == 0
-    assert numbers["attack_bonus"] == 2
-    assert numbers["save_dc"] == 10
 
 
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")

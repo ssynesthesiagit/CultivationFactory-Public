@@ -115,7 +115,7 @@ def attacks_of(view, actor, *, own):
     for source in sorted(set(actor.action_ids) - set(hidden)):
         action = view.action_catalog.get(source)
         if (action is None or action.target_kind not in
-                {'HOSTILE_ENTITY', 'HOSTILE_ENTITY_OR_SELF', 'ANY_CREATURE'}
+                {'HOSTILE_ENTITY', 'ANY_CREATURE'}
                 or not _damaging(action)):
             continue
         if action.parameters.get('inert') or action.parameters.get('player_only'):

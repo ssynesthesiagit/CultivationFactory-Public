@@ -61,20 +61,19 @@ def level_increase_rule(sheet: dict[str, Any]) -> dict[str, Any]:
 
 
 NOTES_SCHEMA = "TianxiaCharacterNotes.v1"
-NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (owner 2026-10-17: a sane cap)
+NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (a sane cap)
 
 
 def empty() -> dict[str, Any]:
-    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "features": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "notes": []}
+    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "notes": []}
 
 
 def normalized(document: Any) -> dict[str, Any]:
     out = empty()
     if isinstance(document, dict):
-        for key in ("aspects", "talents", "forged", "manuals", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_choices"):
+        for key in ("aspects", "talents", "forged", "manuals", "levels", "insights", "immortal_arts", "method_changes", "feature_choices"):
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
-        out["features"] = [_feature_entry(row) for row in document.get("features") or [] if isinstance(row, dict)]
         out["notes"] = [row for row in document.get("notes") or []
                         if isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("text"), str)]
         picks = document.get("feature_picks")
@@ -84,18 +83,6 @@ def normalized(document: Any) -> dict[str, Any]:
             out["variant_key_abilities"] = {str(aspect): str(ability).upper() for aspect, ability in choices.items()
                                             if isinstance(aspect, str) and isinstance(ability, str)}
     return out
-
-
-def _feature_entry(row: dict[str, Any]) -> dict[str, Any]:
-    """One recorded acquisition: which feature, the owner's explicit source, and when.
-
-    The source is the owner's recorded evidence (combat/feature_access.py); it is
-    replayed through the feature's own projection on every cold read, never trusted
-    as a stored grant. Rows without an id or a source object are dropped by the caller.
-    """
-    source = row.get("source")
-    return {"id": str(row.get("id") or ""), "source": copy.deepcopy(source) if isinstance(source, dict) else {},
-            "at": str(row.get("at") or "")}
 
 
 def _ability_entry(row: dict[str, Any]) -> dict[str, Any]:
@@ -752,13 +739,11 @@ def _earned_ability_deltas(sheet: dict[str, Any]) -> dict[str, int]:
     return {a: sum(delta.get(a, 0) for _, delta in _earned_ability_events(sheet)) for a in ABILITIES}
 
 
-def respec_bonuses(sheet: dict[str, Any], document: Any = None) -> dict[str, int]:
+def respec_bonuses(sheet: dict[str, Any]) -> dict[str, int]:
     """Earned increases retained by a base-score reset, for application, validation
     and the Grow preview. Pass the sealed sheet and the preceding table record;
     score resets never themselves grant another increase."""
-    if document is None:
-        return _earned_ability_deltas(sheet)
-    return validate_ability_history(sheet, document)["bonuses"]
+    return _earned_ability_deltas(sheet)
 
 
 def recorded_ability_increase_cls(sheet: dict[str, Any], document: Any = None) -> list[int]:
@@ -927,40 +912,11 @@ def require_ability_history(history: dict[str, Any]) -> None:
                            status_code=409)
 
 
-def apply_features(sheet: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Replay every recorded acquisition onto a cold sheet, in recorded order.
-
-    Each row is re-validated by the feature's own access policy and projection
-    (combat/feature_access.py); a row whose source no longer validates is reported
-    rather than silently dropped, so an unopenable character is never handed back.
-    Later acquisitions see earlier ones, so a stage recorded after an installation
-    still builds on the state the installation produced.
-    """
-    out = sheet
-    for row in rows:
-        feature_id = row.get("id")
-        if not feature_id:
-            continue
-        from .feature_access import acquire
-        try:
-            out = acquire(out, feature_id, row.get("source") or {})
-        except ValueError as exc:
-            from .feature_access import display_name
-            label = display_name(feature_id)
-            raise FoundryError(
-                "TABLETOP_FEATURE_ACCESS",
-                f"Recorded feature “{label}” can no longer be read: {exc} "
-                f"The table has kept the record. In Grow, under Added at the table, remove this acquisition and record it again if appropriate.",
-                status_code=409,
-            ) from exc
-    return out
-
-
 def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None = None) -> dict[str, Any]:
-    """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents, Forged
-    Techniques and recorded feature acquisitions. The input sheet is not changed."""
+    """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
+    Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "features", "feature_picks", "feature_choices")) \
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices")) \
             and not table["variant_key_abilities"]:
         return sheet
     from .table_method import replay
@@ -972,11 +928,6 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         # never a change to the sheet's own identity key ability.
         out["body_refining_key_abilities"] = {**dict(out.get("body_refining_key_abilities") or {}), **dict(table["variant_key_abilities"])}
     feature_choices.normalize_acquisition_occurrences(out)
-    # Recorded acquisitions (combat/feature_access.py) are replayed through their own
-    # policy and projection on every cold read, after table levels so the CL the policy
-    # checks is the CL this character actually has. The stored row is the owner's
-    # evidence, never a stored grant.
-    out = apply_features(out, table["features"])
     block = out.setdefault("aspects_and_talents", {})
     aspects = list(block.get("aspect_record_ids") or [])
     automatic = list(block.get("automatic_aspect_component_record_ids") or [])
@@ -1017,18 +968,10 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         picks = {key: value for key, value in table["feature_picks"].items() if key in owed}
         built.update(resolve_feature_choices([{"canonical_id": key, "display_name": key} for key in owed], picks,
                                              required=False, existing=built))
-    out.setdefault("table_advancement", {})["applied"] = {"aspects": [row["id"] for row in table["aspects"]],
-                                                         "talents": [row["id"] for row in table["talents"]],
-                                                         "forged": [row["technique"].get("technique_id") for row in table["forged"]],
-                                                         "manuals": [row.get("name") for row in table["manuals"]],
-                                                         "abilities": [{"reason": row.get("reason"), "cl": row.get("cl")} for row in table["abilities"]],
-                                                         "insights": [row["id"] for row in table["insights"]],
-                                                         "immortal_arts": [row["design"]["name"] for row in table["immortal_arts"]],
-                                                         "features": [row["id"] for row in table["features"] if row.get("id")]}
     if table["talents"]:
         # The CL each talent was added at, so the sheet's Abilities tab can badge table additions like
         # build ones (combat/tabletop.py sheet_library). Integers only, so it survives a table save/reload.
-        out["table_advancement"]["talent_cls"] = {row["id"]: row.get("cl") for row in table["talents"] if row.get("id")}
+        out.setdefault("table_advancement", {})["talent_cls"] = {row["id"]: row.get("cl") for row in table["talents"] if row.get("id")}
     # General source-bound acquisition seam: creation and table gains share the
     # menu/resolver and project only the fields named by the source contract.
     answers = [*table["feature_choices"], *(answer for kind in ("aspects", "talents")
@@ -1037,7 +980,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
 
 
 def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: Iterable[dict[str, Any]], *, project_id: str,
-                  gm: bool = False, mechanics: dict[str, Any] | None = None) -> dict[str, Any]:
+                  mechanics: dict[str, Any] | None = None) -> dict[str, Any]:
     """The Forge constructor's request for this character: its known Aspects and talents with their published source
     bindings (``talent_rows``: catalog records), and the owner's design. The GM override lifts the known-technique
     limit and lets a talent the character does not know supply an effect."""
@@ -1053,7 +996,7 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     for record in talent_rows:  # canonical catalog talents (/api/catalog/canonical/talents)
         talent_id = record.get("canonical_talent_id")
         parts = (mechanics.get(talent_id) or {}).get("split_into") or []
-        if talent_id not in have["talents"] and not (gm and wanted & {talent_id, *parts}):
+        if talent_id not in have["talents"]:
             continue
         aspect_id = record.get("owning_canonical_aspect_id")
         source = record.get("source_reference") or {}
@@ -1073,7 +1016,7 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     return {"seed": f"table:{project_id}:{design.get('name') or ''}", "project_id": project_id, "cl": have["cl"], "pb": have["pb"],
             "path_id": have["path_id"] or "tianxia.path.qi_cultivation", "key_ability": path_keys.sheet_key(sheet, have["path_id"]),
             "known_aspects": [{"aspect_id": key, "display_name": value} for key, value in sorted(aspects.items())],
-            "known_talents": rows, "known_forged_technique_count": 0 if gm else len(have["forged"]),
+            "known_talents": rows, "known_forged_technique_count": len(have["forged"]),
             "concept": {"name": design.get("name"), "intent": design.get("intent"), "base_form": design.get("base_form"),
                         "primary_talent_id": design.get("primary_talent_id"),
                         "secondary_talent_ids": list(design.get("secondary_talent_ids") or []),

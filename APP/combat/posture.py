@@ -126,7 +126,6 @@ def stand_up(engine, actor, *, source_id=SOURCE, cost=None, ignore_speed=False):
     return True
 
 
-# --- Folded from combat.ext.hold_escapes (ENGINLIVE16).
 def escape_stage(grips: list[tuple[str, Any]]) -> list[tuple[str, Any]]:
     """Return the current layer of holds an escape attempt can end.
 
@@ -140,8 +139,6 @@ def escape_stage(grips: list[tuple[str, Any]]) -> list[tuple[str, Any]]:
 
 HOLDS = ("grappled", "restrained", "pinned", "bound", "chains_spatial_lock")
 PHYSICAL, SPIRITUAL = {"STR", "DEX", "CON"}, {"INT", "WIS", "CHA"}
-WORDS = {"physical": "by physical effort", "spiritual": "by spiritual escape", "teleportation": "by teleporting away",
-         "forced_movement": "by being moved out of it", "outside_assistance": "with outside help"}
 
 
 def is_hold(condition_id: str) -> bool:
@@ -243,8 +240,6 @@ def _repeat_save(engine: Any, event_type: str, kwargs: Any) -> None:
             by=holder, source=applied.source_definition_id, way="repeat_save")
 
 
-# --- Folded from combat.ext.grapple_parts (ENGINLIVE16).
-GRAPPLED = "condition:typed.grappled"
 BODY_PART_PREFIX = "body:"
 
 
@@ -252,17 +247,12 @@ def _physical_grapple(ctx: Any, effect: dict[str, Any]) -> bool:
     if effect.get("grappling_part") or (effect.get("condition_data") or {}).get("grappling_part"):
         return True
     typed = getattr(ctx, "typed", {}) or {}
-    return typed.get("unarmed_option") == "grapple" or typed.get("physical_grapple") is True
+    return typed.get("unarmed_option") == "grapple"
 
 
 def _holds(engine: Any, actor: Any) -> list[tuple[Any, Any]]:
     from .carry import physical_holds
     return physical_holds(engine, actor)
-
-
-def _is_physical_row(engine: Any, row: Any) -> bool:
-    from .carry import physical_row
-    return physical_row(engine, row)
 
 
 def _parts(engine: Any, actor: Any) -> list[dict[str, str]]:
@@ -314,7 +304,7 @@ def hide_grapple_without_part(engine: Any, actor: Any, candidate: Any, action: A
     if action is None:
         return None
     typed = (action.parameters or {}).get("typed") or {}
-    if typed.get("unarmed_option") != "grapple" and typed.get("physical_grapple") is not True:
+    if typed.get("unarmed_option") != "grapple":
         return None
     return False if not _free_parts(engine, actor) else None
 
@@ -368,10 +358,10 @@ def reconcile_body_eligibility(engine: Any, event_type: str, kwargs: dict[str, A
             reconcile_feature_parts(engine, actor)
 
 
-def reconcile_feature_parts(engine: Any, actor: Any, released: tuple[str, ...] = ()) -> None:
+def reconcile_feature_parts(engine: Any, actor: Any) -> None:
     eligible = {part["id"] for part in _eligible_parts(engine, actor)}
     held_body_parts = {(row.data or {}).get("grappling_part") for _, row in _holds(engine, actor)}
     _remove_part_holds(engine, actor, {part for part in held_body_parts
                                       if isinstance(part, str) and part.startswith(BODY_PART_PREFIX)
-                                      and (part not in eligible or part in released)},
+                                      and part not in eligible},
                        "MAINTAINING_PART_UNAVAILABLE")

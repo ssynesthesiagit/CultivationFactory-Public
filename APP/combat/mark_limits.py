@@ -25,7 +25,6 @@ def reserve_mark_slot(engine, condition_ids, capacity, source):
     for _, bearer, oldest in placed[:max(0, len(placed) - int(capacity) + 1)]:
         engine._remove_condition_instance(bearer, oldest.instance_id, source)
 
-# --- Folded from combat.ext.elements_marks (ENGINEIN2D).
 # Generic mark-count caps: "a number of Faultline Marks equal to your Proficiency
 # Bonus". block_mark reads the cap from the mark_caps block; this compile hook
 # resolves "pb"/"key_mod" against the character's own numbers.
@@ -58,7 +57,6 @@ def raised(engine: Any, owner: Any, subject: Any, name: str) -> int:
                and (not row.get("within_ft") or engine._distance_actor_to_actor(owner, subject) <= row["within_ft"]))
 
 
-# --- Folded from combat.ext.mark_choices (ENGINEIN2D).
 # Owner-selected replacement for marks explicitly opting into cap_replacement.
 # Smoke Trace uses this native mark_apply adapter; other mark effects may opt in
 # with cap_replacement='owner'. Expiry, cap numbers and ownership stay the typed
@@ -104,7 +102,6 @@ def choose_replacement(ctx, effect, subject, expires, data):
     return True
 
 
-# --- Folded from combat.ext.stacking_marks (ENGINEIN2D), kept at main's counted-mark table.
 # Shared counted marks: count and lifetime live together.
 #
 # A typed `mark` row that stacks says so in its own data: `"stacking"` is absent for an

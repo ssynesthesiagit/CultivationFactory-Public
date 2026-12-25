@@ -71,7 +71,6 @@ retain it for old saves as well as current Initiative checkpoints.
 
 
 from typing import Any
-from .hook_queries import actor_action
 
 CONDITION = 'condition:typed.response_round'
 
@@ -221,11 +220,11 @@ def choose_cleave_target(ctx: Any, effect: dict[str, Any], eligible_targets: lis
     return picked[0] if picked else ""
 
 
-# A benefit "a creature can receive once per Long Rest" (riders lane 4, 2026-09-29: Meridian Stitch's CP restoration, Life-Line
+# A benefit "a creature can receive once per Long Rest" (Meridian Stitch's CP restoration, Life-Line
 # Stitch): the ability's typed effects carry a ``mark`` row flagged ``"once_per_creature": true`` that lasts until removed
 # (the fight); a creature that already bears that mark, from anyone, is not a legal target of the ability again.
 #
-# The engine has no rests between fights, so the Long Rest is the fight -- the same reading combat/ext/qi_instability.py takes
+# The engine has no rests between fights, so the Long Rest is the fight -- the same reading as
 # for Regulated Breathing's "once per short rest".  The mark is an ordinary condition (block_mark), so a saved fight replays it.
 # Hooks: candidate_allowed (an action) and reaction_subject_allowed (a reaction row), which never turn a benefit on.
 # ``once_per_caster`` scopes the same record to the acting cultivator instead of
@@ -279,18 +278,18 @@ def action_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool
 def once_reaction_allowed(engine: Any, reactor: Any, other: Any, row: dict[str, Any]) -> bool | None:
     return False if other is not None and _used(other, row.get("effects"), reactor) else None
 
-# --- Free uses, moved from combat/ext/free_uses.py (ENGINLIVE12) ---
-"""Use an ability "without an action" while a talent's state is on (rider lane 1, 2026-09-29: "i want everything we can automated").
+# --- Free uses ---
+"""Use an ability "without an action" while a talent's state is on.
 
 "Once on each of your turns, you may use Gather Charge without an action" (Court of Charged Paths), "... Lightning Lash or Gather
 Charge without an action" (Lightning Sovereign Incarnation): a free copy of the ability that is offered while the state is running
-and once used is gone for the turn (or the round).  It is declared on the talent's own ``state`` effect (combat/ext/typed_executor.py):
+and once used is gone for the turn (or the round).  It is declared on the talent's own ``state`` effect:
 
   {"type": "state", "name": "court_of_charged_paths", "duration": "one_minute",
    "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # "once": "turn" (default), "round" or "fight"
 
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
-Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (rider lane C4: Void's Court of the Empty
+Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (Void's Court of the Empty
 Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". ``"economy": "bonus_action"`` makes the copy that ("use Dirty Trick as a Bonus Action"), and
 ``"once": null`` leaves it unlimited, and ``"cp": 2`` is what the copy costs instead, ``"less": 2`` takes that much off its cost (at least 1 is paid). ``range_for`` also sets how far a teleport goes.
 ``"techniques": 4`` in place of ``of`` means every Aspect technique of a base cost of 1 to 4 that takes an Action or a Bonus Action, and
@@ -315,30 +314,9 @@ from typing import Any
 # ``source_record`` is required; ``declarations`` adds the ``origin`` tag, not the provider.
 # ``always`` means the grant belongs to an owned feature rather than a running
 # state; ``available`` is an optional pure gate (for example "after the Attack
-# action"). Consumers: combat/ext/br_variants.py. No new hook point is added.
+# action").
 PROVIDERS: list = []
 PREDICATES: dict = {}
-
-
-def register(provider) -> None:
-    """Register a declaration provider (called once at plug-in import)."""
-    if provider not in PROVIDERS:
-        PROVIDERS.append(provider)
-
-
-def register_predicate(name: str, predicate) -> None:
-    """Register a pure availability gate by name; ``predicate(engine, actor) -> bool``."""
-    PREDICATES[name] = predicate
-
-
-def free_use_available(engine: Any, actor: Any, rule: dict[str, Any]) -> bool:
-    """Public read: is a compiled free-use declaration offered right now? No state change."""
-    return _available_grant(engine, actor, rule) is not None
-
-
-def mark_spent(engine: Any, actor: Any, grant: dict[str, Any]) -> None:
-    """Public: record that this declaration's once-per-turn/round use is spent."""
-    actor.turn_flags[_flag(engine, grant)] = True
 
 
 def provider_origin(provider) -> str:
@@ -502,7 +480,7 @@ def _spend_the_free_use(ctx: Any) -> None:
 def grant_label(grant: dict) -> str:
     """Player-facing source name for a grant: its declared title, else its state name in plain words.
 
-    The compiled declaration carries the printed ability name (combat/ext/br_variants.py compiles the
+    The compiled declaration carries the printed ability name (the
     variant's picker label as ``title``), so combat reads the name from its own data and never resolves
     an internal state key against the authoring files (BRS1F25 lead review). The state key itself is an
     engine identifier (``br_variant:<authority id>``), so it is never shown raw: a grant without a title
@@ -521,5 +499,5 @@ def grant_label(grant: dict) -> str:
 
 
 # Persisted in saved fights as reaction_source_id; keep the pre-move literal
-# so recorded funding answers still match after the module move (ENGINLIVE12F1).
+# so recorded funding answers still match after the module move.
 CHOICE = 'choice:free_uses.funding'

@@ -90,62 +90,7 @@ def consume_next_mode(engine, roll):
             remove_instance(engine, actor, held.instance_id, held.source_definition_id)
 
 
-def relief_options(ctx, subject, row):
-    from .effect_endings import source_cl
-    from .save_adjustments import save_of
-    names = set(row.get('conditions') or [])
-    categories = set(row.get('categories') or [])
-    mine = int(ctx.numbers.get('cl') or 1)
-    result = []
-    for iid, held in subject.conditions.items():
-        name = held.condition_id.removeprefix('condition:typed.')
-        if not held.condition_id.startswith('condition:typed.'):
-            continue
-        tags = set(held.data.get('categories') or [])
-        if name not in names and name not in categories and not tags.intersection(categories):
-            continue
-        if held.data.get('secret') or held.data.get('permanent'):
-            continue
-        level = source_cl(ctx, held)
-        if row.get('operation') == 'repeat':
-            if save_of(held) is not None and (not row.get('higher_only') or level > mine):
-                result.append((iid, held))
-        elif level <= mine:
-            result.append((iid, held))
-    return result
-
-
-def condition_relief(ctx, row):
-    from .needle import ask, checkpoint_id, CHOICE
-    from .effect_removal import remove_instance
-    from .save_adjustments import save_of
-    for subject in subjects(ctx):
-        options = relief_options(ctx, subject, row)
-        if not options:
-            continue
-        labels = {iid: held.data.get('label') or held.condition_id.rsplit('.', 1)[-1].replace('_', ' ').title()
-                  for iid, held in options}
-        chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'source_relief', ctx.source, subject.entity_id),
-            ctx.actor, CHOICE + 'source_relief', list(labels), labels=labels, minimum=1, maximum=1,
-            preferred=list(labels)[:1], target_id=subject.entity_id,
-            prompt=f'{ctx.action.display_name}: choose one effect on {subject.display_name} to '
-                   + ('repeat its saving throw with Advantage.' if row.get('operation') == 'repeat' else 'end.'))
-        for iid, held in options:
-            if iid not in chosen or iid not in subject.conditions:
-                continue
-            if row.get('operation') == 'repeat':
-                save = save_of(held)
-                roll = ctx.engine._roll_save(subject, str(save['ability']).upper(), int(save['dc']), ctx.source,
-                    'ADVANTAGE', roll_context={'source_actor_id': held.source_actor_id,
-                        'named': [held.condition_id.removeprefix('condition:typed.')]})
-                if roll is None or roll.total < int(save['dc']):
-                    continue
-            remove_instance(ctx, subject, 'condition', iid, held)
-
-
-
-
-# ---- folded from combat/ext/d20_floor.py (ENGINEIN4B): A floor under a d20 roll (sys-resources-states 2026-09-29: Complete Mandala Auspice, TAL_FATE_COMPLETE_MANDALA_AUSPICE). ----
+# ---- A floor under a d20 roll (Complete Mandala Auspice, TAL_FATE_COMPLETE_MANDALA_AUSPICE) ----
 from .paid_relocation import activation
 
 import re
@@ -222,7 +167,7 @@ def _source_name(engine: Any, condition: Any, rule: dict[str, Any]) -> str:
     (tests/test_sys_resources_states.py) requires its rule to stay exactly ``{"floor": 10, "release_range_ft": 30}``.
     A row saved before the name existed reads it from inside the rule if it is there, and otherwise from the action
     catalog, which is the table's own record of what the feature is called; a feature id nothing in the catalog
-    knows names nothing, so a player is never shown an internal id (AUTO20r1f1, AUTO20r2f1)."""
+    knows names nothing, so a player is never shown an internal id."""
     stored = str((condition.data or {}).get("source_name") or rule.get("source_name") or "").strip()
     if stored:
         return stored
@@ -236,7 +181,7 @@ def _skill_of(engine: Any, roll: Any) -> str:
 
     The roll's own d20 scope names it ("Insight"), which is where every check the engine raises carries it. The roll's
     reason is only a fallback, and only when its tail is plainly a name: a check rolled against an action carries that
-    action's id there, and an internal id is never player text (AUTO20r1f1)."""
+    action's id there, and an internal id is never player text."""
     try:
         skill = str((engine.d20_context(roll) or {}).get("skill") or "").strip()
     except Exception:  # pragma: no cover - a plug-in never reads player text off a broken engine
@@ -263,7 +208,7 @@ def _check_label(engine: Any, rule: dict[str, Any], roll: Any) -> str:
 
 def _scope_label(rule: dict[str, Any]) -> str:
     """What the floor still covers after the roll it just raised: the printed "one *such* ability check" scope,
-    not the skill that happened to trigger it (AUTO20r2f1).
+    not the skill that happened to trigger it.
 
     A Wisdom Clarify stores ``abilities: ["WIS"]``, so keeping it alive for an Insight check also keeps it for the
     next Perception check. Saying "the next low Insight (Wisdom) roll" would promise the payer a narrower benefit
@@ -288,7 +233,7 @@ def grant(ctx: Any, eff: dict[str, Any]) -> None:
     keep = _keep_cost(eff)
     abilities = _scope_abilities(eff)
     payer = ctx.actor if str(eff.get("keep_payer") or "bearer").lower() == "caster" else None
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject is None or not subject.active:
             continue
         for iid, condition in list(subject.conditions.items()):  # a second Auspice of the kind replaces the first
@@ -298,7 +243,7 @@ def grant(ctx: Any, eff: dict[str, Any]) -> None:
         what = (f"an ability check using {' or '.join(code.title() for code in abilities)}" if abilities
                 else "an ability check using a skill or tool proficiency")
         # "The next time" belongs to a printed single replacement; a row with no ``once`` keeps working on
-        # every roll, and must not tell the player it is spent after the first one (AUTO20r1f1).
+        # every roll, and must not tell the player it is spent after the first one.
         reading = ((f"The next time {subject.display_name} makes {what}, " if eff.get("once")
                     else f"Each time {subject.display_name} makes {what}, ")
                    + f"a d20 roll of {floor - 1} or lower counts as a {floor}.")
@@ -327,8 +272,8 @@ def grant(ctx: Any, eff: dict[str, Any]) -> None:
             rule["keep_payer"] = "caster"
         data = {"rule": {"d20_floor": rule},
                 "label": f"A roll of {floor - 1} or lower counts as a {floor} on {what}", "reading": reading}
-        # The ability's own name, so a later question can name the ability that asked (AUTO20r1f1). It is player
-        # text, so it is stored beside the printed rule rather than inside it (AUTO20r2f1): every granted floor's
+        # The ability's own name, so a later question can name the ability that asked. It is player
+        # text, so it is stored beside the printed rule rather than inside it: every granted floor's
         # rule dictionary is read by its own regression, and Complete Mandala Auspice's is required to hold nothing
         # but its two printed numbers.
         granted_by = str(getattr(ctx, "action", None).display_name or "").strip() if getattr(ctx, "action", None) else ""
@@ -383,7 +328,7 @@ def _release(engine: Any, actor: Any, roll: Any, dc: int | None) -> int | None:
 
 def _ranked(own: list[tuple[Any, dict[str, Any]]]) -> list[tuple[Any, dict[str, Any]]]:
     """The floors that could cover this roll, best first: the highest floor, and a floor that applies on its
-    own before one that has to spend a replacement its bearer may decline (AUTO20r1f1).
+    own before one that has to spend a replacement its bearer may decline.
 
     With two Auspices of floor 10 on one bearer, an unconditional one is used without asking anything,
     and the optional Clarify that would have to be spent to reach the same number is never asked.
@@ -403,7 +348,7 @@ def check_floor(engine: Any, actor: Any, roll: Any, dc: int | None) -> int | Non
         if rule.get("optional") and not _accepted(engine, actor, condition, rule, roll):
             # "it may treat a roll lower than 10 as a 10": a decline leaves the roll as rolled and this
             # effect alive -- but another floor this roll really does qualify for may still raise it
-            # (AUTO20r1f1: declining one Mandate used to silence an unrelated Auspice on the same bearer).
+            # (declining one Mandate used to silence an unrelated Auspice on the same bearer).
             continue
         note(engine, "d20_floor", actor, f"{actor.display_name}'s roll of {roll.natural_result} counts as {floor}.")
         if rule.get("once"):

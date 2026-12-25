@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory action/ability cards whose body renders empty (owner feedback desk FD-16).
+"""Inventory action/ability cards whose body renders empty.
 
 The table and the character sheet both draw a card from an action row: the row's
 own text, then the shared built-in/setting/toggle fallback, then the printed
@@ -272,7 +272,7 @@ def _add_cards(rows: dict[str, dict], bundle: dict, sources: tuple, listed_only:
 
 
 def _card_text(enabled: bool) -> None:
-    """No-op since the hook framework was deleted (HOOKCUT5A).
+    """No-op since the hook framework was deleted.
 
     The card-text seam used to be taken in and out of the button_description
     registry to reproduce the pre-FD-16 table. combat/action_text.py now calls

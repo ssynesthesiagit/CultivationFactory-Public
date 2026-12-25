@@ -160,21 +160,6 @@ class FileIntegrityKeyProvider:
 _TEST_CAPABILITY = object()
 
 
-class DeterministicTestIntegrityKeyProvider:
-    production_safe = False
-    platform_status = "deterministic_test_only"
-
-    def __init__(self, key: bytes = b"Tianxia-R4-deterministic-test-key"):
-        self._key = hashlib.sha256(key).digest()
-        self._key_id = "test-integrity-key:" + hashlib.sha256(self._key).hexdigest()
-
-    def load_existing(self) -> tuple[str, bytes]:
-        return self._key_id, self._key
-
-    def load_or_create(self) -> tuple[str, bytes]:
-        return self._key_id, self._key
-
-
 @dataclass(frozen=True)
 class IntegrityEnvelope:
     integrity_version: str
@@ -248,11 +233,7 @@ class IntegrityService:
             raise FoundryError("INTEGRITY_MAC_INVALID", "The keyed integrity MAC is invalid.", status_code=409)
 
 
-def create_test_integrity_service(key: bytes = b"Tianxia-R4-deterministic-test-key") -> IntegrityService:
-    return IntegrityService(DeterministicTestIntegrityKeyProvider(key), _test_capability=_TEST_CAPABILITY)
-
-
 __all__ = [
     "ALGORITHM", "INTEGRITY_VERSION", "IntegrityEnvelope", "IntegrityKeyProvider", "IntegrityService",
-    "FileIntegrityKeyProvider", "DeterministicTestIntegrityKeyProvider", "create_test_integrity_service",
+    "FileIntegrityKeyProvider", 
 ]

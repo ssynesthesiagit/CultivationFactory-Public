@@ -300,7 +300,7 @@ export function summarizeRoll(groups, meta = {}) {
   if (modifier) text += modifier > 0 ? ` + ${modifier}` : ` − ${-modifier}`;
   if (showTotal) text += ` = ${total}`;
   if (label) text = `${label} · ${text}`;
-  // The owner's roll-mode label (2026-10-15 04:39Z) travels with the same summary the
+  // The roll-mode label travels with the same summary the
   // log and previews use, so the dice tray can show and explain the mode too.
   return { label, dice, dropped, modifier, total, showTotal, crit: !!crit, fumble: !!fumble, text,
     mode: meta.mode || 'NORMAL', sources: meta.mode_sources || [] };

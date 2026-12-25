@@ -23,7 +23,7 @@ def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
     # A temporary cost reduction is an ordinary modifier on the payer; it is read
     # here so every native and plug-in quote (availability and payment alike) agrees,
     # including a proposal the caller has already discounted itself.
-    # No engine discount, surcharge or floor provider remains (STRIPALL).
+    # No engine discount, surcharge or floor provider remains.
     return quote(engine, actor, source_id, proposed)[0]
 
 
@@ -37,11 +37,6 @@ def permitted_refund(engine, actor, source_id, listed_costs, resource, refund, *
     paid = sum(amount for rid, amount in listed if rid == resource)
     already = 0
     for event in reversed(engine.events):
-        if (event.event_type == 'ALTERNATIVE_PAYMENT_COMMITTED' and event.actor_id == actor.entity_id
-                and event.payload.get('technique_source_id') == source_id):
-            # Substituted HP/other pools were never spent as this resource: a
-            # later discount must not turn that substitution into free CP.
-            paid = min(paid, event.payload['resources_paid'].get(resource, 0))
         if event.actor_id != actor.entity_id or event.payload.get('resource_id') != resource:
             continue
         if event.event_type == 'RESOURCE_SPENT' and event.source_definition_id == source_id:

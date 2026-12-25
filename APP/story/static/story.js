@@ -782,20 +782,20 @@ const laid = (mark, [left, top]) => { mark.style.left = `${left}%`; mark.style.t
 /** The land with its cities, far places and schools, or all of Tianxia with the lands one can go to: painted, for whoever has earned the map, and otherwise the names that they have heard. Each place has the level it has, whoever comes; the colour says what that means for this character. */
 let road = "", abroad = false;
 function map() {
-  const { roads, halls, cities, crossings, region, map: sheet, standing, you: { level, max_hp, storm } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0), busy = storm || document.querySelector("#composer").hidden;
+  const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, storm } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0), busy = storm || document.querySelector("#composer").hidden;
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
   const fare = one => `The way costs ${one.fare}${one.works ? ", and whoever has not got it works for it on the way" : ""}.`;
   if (abroad) {
     const ways = crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. ${fare(way)} What you are here counts for nothing there, and it waits for you until you come back.`),
-      on || busy ? null : button(way.title, () => send("cross", way.title))));
+      on || busy || stays ? null : button(way.title, () => send("cross", way.title))));
     return [which, sheet.world_charted ? chart("world", [1444, 1076], sheet.world, [laid(el("span", { className: "town" }, region.name), sheet.world), ...crossings.map((way, number) => laid(button(way.name, () => ways[number].scrollIntoView({ behavior: "smooth", block: "center" }), "town"), way.at))])
-      : el("p", {}, "You have never seen a map with all the lands on it. They are painted, and dear, and most of them are wrong."), group("The other lands", ways)];
+      : el("p", {}, "You have never seen a map with all the lands on it. They are painted, and dear, and most of them are wrong."), stays && el("p", {}, stays), group("The other lands", ways)];
   }
   const about = el("section", { className: "group", id: "place" }), painted = new Set(sheet.painted);
   const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
     className: one.level === undefined ? `city ${one.here ? "here" : ""}` : `stamp ${one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.level ?? "");
   const every = [...cities, ...roads, ...halls], marks = new Map(every.map(one => [one, mark(one)]));
-  const goes = one => one.here ? el("p", { className: "muted" }, "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.")
+  const goes = one => one.here ? el("p", { className: "muted" }, "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
     : busy || one.shut ? null : one.level === undefined ? button("Travel there", () => send("travel", one.title), "primary") : one.board ? button("Ask for the signboard", () => send("hall", one.title), "primary") : button("Set out", () => send("errand", one.title), "primary");
   const tells = one => one.level === undefined ? [one.here ? null : el("p", { className: "muted" }, `${fare(one)}${one.been ? " You have been there before." : ""}`)] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
     el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),

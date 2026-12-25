@@ -49,13 +49,6 @@ def legal(engine, actor, action, position, *, placement=None, preview=False):
                      and known.mode == 'DIRECT') for cell in engine._actor_volume(other)}
     if not engine.grid.volume_legal(position, footprint=footprint, occupied_cells=occupied):
         return False
-    rule = action.parameters['cell_placement']
-    if rule.get('asset_anchor'):
-        from .asset_anchor_runtime import legal_placement
-        cells = [type(position)(x=position.x + dx, y=position.y + dy, z=position.z)
-                 for dx in range(footprint.width_cells) for dy in range(footprint.height_cells)]
-        return legal_placement(engine, cells, 5, require_support=True,
-                               preview=preview, viewer=actor if preview else None)
     return True
 
 

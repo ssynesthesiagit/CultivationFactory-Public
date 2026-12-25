@@ -13,7 +13,7 @@ from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.on_hit_data import seal_on_hit
 from factory_authoring.typed_mechanics import cl_dice_table
-from factory_authoring.typed_structure import from_v2, modifier_from_text, nest_saves, structure
+from factory_authoring.typed_structure import nest_saves, structure
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,29 +42,12 @@ def test_a_saving_throw_gates_the_effects_after_it():
     assert before[0]["type"] == "damage" and before[1]["on_fail"][0]["condition"] == "poisoned"
 
 
-def test_the_structured_pass_keeps_damage_it_could_not_ground():
-    result = {"delivery": "attack", "attack_kind": "ranged", "attack_count": 1, "on_hit": [], "effects": []}
-    prior = [{"type": "damage", "dice": "1d10", "formula": "key_ability_modifier", "origin": "model"},
-             {"type": "condition", "condition": "reaction_denied", "origin": "parser"}]
-    tree = from_v2(result, prior, "Make a ranged Cultivation Attack. On hit, Ruin damage based on your Realm; it cannot take Reactions.")
-    assert tree[0]["type"] == "attack"
-    assert {row["type"] for row in tree[0]["on_hit"]} == {"damage", "condition"}
-
-
 def test_cl_and_realm_damage_tables_are_read():
     cl = "| Cultivation Level | Damage |\n| --- | ---: |\n| CL 1-4 | 1d8 Psychic |\n| CL 5-10 | 2d8 Psychic |\n| CL 11-16 | 3d8 |"
     assert cl_dice_table(cl) == [[1, 4, 1, 8], [5, 10, 2, 8], [11, 16, 3, 8]]
     realm = ("| Realm | Safe |\n|---|---:|\n| Mortal | 1d10 + mod |\n| Foundation | 2d10 + mod |\n| Core Formation | 3d10 |\n"
              "| Realm | Unbound |\n| Mortal | 2d10 |\n| Foundation | 4d10 |")
     assert cl_dice_table(realm) == [[1, 4, 1, 10], [5, 9, 2, 10], [10, 14, 3, 10]]  # the first (safe) table
-
-
-def test_a_modifier_is_read_from_the_earlier_typing():
-    text = "When Water Lash hits, you may spend 1 CP to wrap the target. It must succeed on a Strength saving throw or become Grappled."
-    modifier = modifier_from_text("Water Whip", text, "Water Lash", "When Water Lash hits",
-                                  [{"type": "save", "ability": "str"}, {"type": "condition", "condition": "grappled"}])
-    assert modifier["targets"] == ["Water Lash"] and modifier["when"] == "hit" and modifier["optional"] and modifier["extra_cp"] == 1
-    assert modifier["effects"][0]["on_fail"][0]["condition"] == "grappled"
 
 
 def _mechanic(key, name, economy, effects, modifier=None, cost=None):

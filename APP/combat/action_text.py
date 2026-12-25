@@ -179,7 +179,7 @@ def action_display(row):
     # Native stat-block actions carry the summoning ability as provenance, not
     # as their own record. Their button provider describes the creature's use.
     # A forged technique is the same: forged_from credits the talent it was forged from, whose card describes a
-    # different delivery (MMX107); the forged-technique provider writes this button's own rule and names the source.
+    # different delivery; the forged-technique provider writes this button's own rule and names the source.
     if (compiled.startswith("summon.") or typed.get("own_card_text")
             or typed.get("typing_status") == "forged" or typed.get("forged_from")):
         # own_card_text: the row names its own printed Basic Pattern in its words, which must not be replaced by the shared Set/Pulse card.
@@ -213,7 +213,6 @@ def _layout_resolved(subject: str, markup: str, extra: tuple[str, ...]) -> dict[
         extra=([plain(markup)] if not retain_markup and markup.strip() else []) + list(extra))
 
 
-# ---- folded from combat/ext/action_help.py (ENGINEIN3B) ----
 def control_help(row: dict[str, Any]) -> str | None:
     from .tabletop import attack_to_hit, damage_text, saving_throw_text
 
@@ -227,7 +226,7 @@ def control_help(row: dict[str, Any]) -> str | None:
         check = f"{eff['check_skill']}" if eff.get("check_skill") else "Strength (Athletics) or Dexterity (Acrobatics), using your better bonus"
         from .status_text import DEFAULT_FORMULA
         # The button cannot see who is holding the reader, so it states the ordinary default
-        # and the ways a hold may differ instead of promising a number (MMX115f1 review: the
+        # and the ways a hold may differ instead of promising a number (the
         # owner's default is a default, and some holds set their own DC or repeat a save).
         return (f"Action: escape a grapple or pin affecting you. Check {check} "
                 f"(1d20{bonus:+d}) against the escape Difficulty Class (DC) that hold was created with. "
@@ -329,7 +328,6 @@ def control_help(row: dict[str, Any]) -> str | None:
     return None
 
 
-# ---- folded from combat/ext/forged_ability_text.py (ENGINEIN3B) ----
 _ECONOMY = {"ACTION": "Action", "BONUS_ACTION": "Bonus Action", "REACTION": "Reaction",
             "NONE": "No action needed"}
 _SHAPES = {"sphere": "radius", "burst": "radius", "cone": "cone", "line": "line",
@@ -382,18 +380,6 @@ def _stated_turn(effect: dict[str, Any], holder: str) -> str:
                 return "until the end of the current turn"
             owner = "your" if whose == "your" else holder
             return f"until the {edge} of {owner} next turn"
-    return ""
-
-
-def _own_header(record: str) -> str:
-    """The source talent's printed NAME (its first heading), never a row id."""
-    from .status_text import printed_rules
-
-    for line in (printed_rules().get(record) or "").splitlines():
-        stripped = line.strip()
-        if stripped.startswith("#"):
-            name = stripped.lstrip("#").strip()
-            return name.split(" - ", 1)[0].strip() or record
     return ""
 
 
@@ -1034,7 +1020,6 @@ def forged_ability_text(row: dict[str, Any]) -> str | None:
     return technique_text(row) or None
 
 
-# ---- folded from combat/ext/replacement_variants.py (ENGINEIN3B) ----
 def _walk(effects: list[Any]):
     for effect in effects or []:
         if isinstance(effect, dict):
@@ -1098,8 +1083,7 @@ def _identity(effect: dict[str, Any]) -> str:
     removed, and again among the subset a *failed save* used to grant. They are matched by
     content rather than by object identity, because a button reads them back from serialized
     data. The split is what keeps a ``replace_healing`` trade -- which removes ordinary healing
-    that no failed save ever provided -- from being described as a lost failed-save benefit
-    (review LUNA74r2 finding 3).
+    that no failed save ever provided -- from being described as a lost failed-save benefit.
     """
     return json.dumps(effect, sort_keys=True, default=str)
 
@@ -1220,7 +1204,6 @@ def replacement_choice_help(row: dict[str, Any]) -> str | None:
     return "\n\n".join(lines)
 
 
-# ---- folded from combat/ext/summon_ability_costs.py (ENGINEIN3B) ----
 SUMMON_ENTITY = ".summon."
 PRINTS_COST = re.compile(r"\bCost:\s*\S")
 
@@ -1310,8 +1293,6 @@ def _damage_choices(typed: dict[str, Any]) -> str:
     if len(kinds) < 2:
         return ""
     listed = type_choice(kinds)
-    if typed.get("creation_damage_choice"):
-        return f" It deals the {listed} damage type its creator chose when creating it; that choice lasts until this painting ends."
     return f" It may deal any one of {listed} damage; whichever of them lands hardest is what it deals."
 
 
@@ -1356,7 +1337,6 @@ def summon_action_cost(row: dict[str, Any]) -> str | None:
             f"not a new use of the ability that calls it out. That ability's printed cost {paid}")
 
 
-# ---- folded from combat/ext/summon_command.py (ENGINEIN3B) ----
 COST_WORD = {"BONUS_ACTION": "Bonus action", "ACTION": "Action",
              "REACTION": "Reaction", "NONE": "Free"}
 COST_CLAUSE = {"BONUS_ACTION": "It uses your Bonus action, costs no Qi, Stamina or other resource, and lasts only for this round.",
@@ -1397,7 +1377,7 @@ def command_help(row: dict[str, Any]) -> str | None:
             f"any that is out of range, or that you do not order, takes the Dodge action instead. {clause}")
 
 
-# --- Moved from combat/ext/help_policy.py and combat/ext/escape_options.py (ENGINLIVE13): escape options ---
+# --- Escape options ---
 """Shared acceptance policy for effects explicitly delivered by a Help action.
 
 Default-inert; ordinary buffs are not Help. Producers check this before offering
@@ -1411,7 +1391,7 @@ def allowed(engine, helper, recipient):
     return True
 
 
-"""Ways out that an effect gives the creature it holds (rider lane C12, 2026-09-30 -- shared system).
+"""Ways out that an effect gives the creature it holds (shared system).
 
 Printed holds often give the held creature (or a creature next to it) its own Action to end them: "A Restrained creature can use
 its Action to repeat the saving throw" (Frozen Meridian Bind), "A creature may use an Action to make a Strength (Athletics)
@@ -1450,7 +1430,7 @@ when the hold ends some other way. The roll is the shared ability-check path (ab
 check floors); skill proficiency is not added, as for every other escape check on this table. Nothing is offered to a creature
 that holds no record, and no ability without an ``escape_option`` row is affected.
 
-Impaling Garden's older single-ability escape (combat/ext/restraint_riders.py, "Escape source restraint", data inside its
+Impaling Garden's older single-ability escape ("Escape source restraint", data inside its
 Restrained) is left as it is so its saved fights replay unchanged; it could move onto this record later.
 """
 
@@ -1506,11 +1486,6 @@ def _describe(data: dict[str, Any], action_cost: str = "Action", include_extras:
     if include_extras and data.get("end_of_turn"):
         text += " You may also choose a free try at the end of each of your turns."
     return text
-
-
-def attempt_description(data: dict[str, Any], action_cost: str = "Action") -> str:
-    """Describe only the roll a caller is offering, at that caller's action cost."""
-    return _describe(data, action_cost=action_cost, include_extras=False)
 
 
 def escape_option(ctx: Any, row: dict[str, Any]) -> None:

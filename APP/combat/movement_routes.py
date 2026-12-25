@@ -32,9 +32,7 @@ def merge_modes(preferred, incoming, alternatives):
 def traversal_routes(engine, actor, *, grant_ft=None, path_selector=None):
     """Yield the native climb route set for ordinary or granted movement.
 
-    Material traversal capabilities were stripped with the add-ons STRIPALL
-    removed (``terrain_materials.profile`` now publishes no capability), so
-    climbing is the one native traversal set a position offers beyond its
+    Climbing is the one native traversal set a position offers beyond its
     walk/flight reach. An independent grant replaces the movement allowance,
     not the capabilities, terrain costs or geometry. Scoped crossing searches
     must not merge this set: their own transit progress and edge constraints
@@ -74,8 +72,7 @@ def native_selector(engine, actor):
 
 def validate_path(engine, actor, path, mode):
     from .granted_movement import native_path_cost
-    from .terrain_materials import profile as material_profile
-    if mode not in {'walk', 'fly', 'jump', 'climb', 'jump_down'} and material_profile(engine, actor, mode) is None:
+    if mode not in {'walk', 'fly', 'jump', 'climb', 'jump_down'}:
         raise ValueError('Choose walking, flying, climbing or jumping for this route')
     if len(path) < 2:
         raise ValueError('Choose at least one adjacent space to move to')
@@ -408,7 +405,7 @@ def step(engine, actor, path, source):
             break
 
 
-def checkpoint_step(engine, actor, path, source, *, distance=None, provokes=False, ignore_oa_from=(), intent=None):
+def checkpoint_step(engine, actor, path, source, *, distance=None, ignore_oa_from=(), intent=None):
     """Commit through native per-step checkpoints, preserving ordinary movement.
 
     The route owns only its extra passage permission. Native execution rechecks
@@ -423,57 +420,4 @@ def checkpoint_step(engine, actor, path, source, *, distance=None, provokes=Fals
     with crossing(engine, actor, occupant_id, path.passage_cost if isinstance(path, PassageRoute) else 'difficult'):
         feet = path_cost(engine, actor, path) if distance is None else distance
         return resolve_path(engine, actor, path, source, feet=feet,
-                            provokes=provokes, ignore_oa_from=ignore_oa_from, intent=intent)
-
-
-def forced_route(engine, actor, path, source, source_actor):
-    """Commit a legal forced path after reactions; never overwrite interrupted movement."""
-    from . import typed_reactions, zones
-
-    if len(path) < 2 or not actor.active or actor.position != path[0]:
-        return
-    distance = sum(int(engine.grid.distance_ft(a, b)) for a, b in zip(path, path[1:]))
-    remaining = typed_reactions.on_forced_movement(engine, actor, source_actor, distance)
-    if not actor.active or actor.position != path[0] or engine.state.terminal_result is not None:
-        return
-    for cell in path[1:]:
-        previous = actor.position
-        cost = int(engine.grid.distance_ft(previous, cell))
-        if cost > remaining or not engine.grid.step_legal(previous, cell,
-                occupied_cells=engine._occupied_cells_except(actor.entity_id), footprint=engine._footprint(actor)):
-            break
-        remaining -= cost
-        actor.position = cell
-        engine._append_event("MOVEMENT_COMMITTED", source, actor_id=actor.entity_id,
-            payload={"destination": cell.model_dump(mode="json"), "cost_ft": 0, "forced": True,
-                     "path": [previous.model_dump(mode="json"), cell.model_dump(mode="json")]})
-        zones.on_moved(engine, actor, previous, cell, forced=True)
-        if not actor.active or actor.position != cell or engine.state.terminal_result is not None:
-            break
-
-
-def volume_route(engine, actor, path, source):
-    """Free forced placement: reject an initially blocked route before any movement.
-
-    The caller authorizes the path and exemption from movement payment and OAs.
-    Preflight includes every segment and the full destination volume. Zone entry,
-    leave and following geometry run per segment through the shared placement seam.
-    Effects can interrupt travel; never overwrite their relocation or removal.
-    """
-    from .needle import step_to
-
-    if len(path) < 2 or not actor.active or actor.position != path[0]:
-        return False
-    def legal(start, end):
-        occupied = engine._occupied_volumes_except(actor.entity_id)
-        return (engine.grid.volume_legal(end, footprint=engine._footprint(actor), occupied_cells=occupied)
-                and engine.grid.volume_step_legal(start, end, footprint=engine._footprint(actor), occupied_cells=occupied))
-    if not all(legal(start, end) for start, end in zip(path, path[1:])):
-        return False
-    for start, end in zip(path, path[1:]):
-        if not actor.active or engine.state.terminal_result is not None or actor.position != start or not legal(start, end):
-            return False
-        step_to(engine, actor, end, source, forced=True)
-        if not actor.active or actor.position != end:
-            return False
-    return actor.position == path[-1]
+                            ignore_oa_from=ignore_oa_from, intent=intent)

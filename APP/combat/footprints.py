@@ -78,14 +78,6 @@ class ActorFootprintDefinition(StrictModel):
             source_definition_id=source_definition_id,
         )
 
-    @property
-    def is_single_cell(self) -> bool:
-        return (
-            self.width_cells == 1
-            and self.height_cells == 1
-            and tuple((cell.x, cell.y) for cell in self.occupied_relative_cells) == ((0, 0),)
-        )
-
     def occupied_cells(self, anchor: Position | tuple[int, int]) -> tuple[tuple[int, int], ...]:
         ax, ay = (anchor.x, anchor.y) if isinstance(anchor, Position) else anchor
         return tuple(sorted((ax + cell.x, ay + cell.y) for cell in self.occupied_relative_cells))

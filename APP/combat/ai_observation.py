@@ -1,6 +1,6 @@
 """Personal, immutable inputs for analytic movement evaluation.
 
-Used by ext.ai_movement and the menu destination provider. Opponents expose
+Used by combat/target_knowledge.py and the menu destination provider. Opponents expose
 only personally located positions/names and uncertainty, never HP, defenses,
 resources or features. Journal receipts preserve personal memory on reload.
 Unknown terrain and incomplete area boundaries remain explicitly unknown.

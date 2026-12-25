@@ -1,6 +1,6 @@
 """Typed combat mechanics for Aspect talents and base abilities, read from their printed rules.
 
-Owner rulings 2026-09-24: combat runs the typed core of every talent (rolls,
+Combat runs the typed core of every talent (rolls,
 damage, conditions, movement, zones, buffs) and hands whatever cannot be typed
 to the GM as a rider; typing is done at compile time (the engine never reads
 prose), first by this deterministic parser, then by the local model for what
@@ -48,16 +48,16 @@ _HEADER_KEYS = {
     "time": "preparation_time",
     "talent type": "talent_type", "limit": "use_limit", "uses": "use_limit",
     # Foundation catalog rows label the action type "Type:" instead of a bare economy
-    # line (owner 2026-09-25); no other typed source uses this key.
+    # line; no other typed source uses this key.
     "type": "action_type",
 }
 # "Available At" (a Foundation stage gate) and "Attack or Save" (a Foundation category
-# note) are Foundation-catalog-only fields (owner 2026-09-25): recognized so they don't
+# note) are Foundation-catalog-only fields: recognized so they don't
 # end the header early, but not stored -- stage lives in the Foundation feature record
 # (non_aspect_authority/foundation_features.py), and delivery is inferred from the
 # effect text like every other source.
 #
-# Bookkeeping and label lines the catalogs print among the real fields (hunt 3, 2026-09-29: Ember Talisman's "Range: 60
+# Bookkeeping and label lines the catalogs print among the real fields (Ember Talisman's "Range: 60
 # feet" was typed as no range, so its reactions were classed as melee): a talisman formula prints Rank / Family /
 # Activation / Consumed above its Range, a base ability prints Classification / Tag and the Factory split-review notes,
 # a recipe prints Rarity. None is a field the typing reads, but each one used to end the header (or eat the few lines a
@@ -323,7 +323,7 @@ def parse_header(lines: list[str], prose_economy: bool = False, shared: dict[str
             continue  # epigraph
         # A header field printed after an intro sentence ("When you learn the Way of Blood, you learn
         # Coagulate automatically." then "Action Type:", "Range:", "Cost: 1 CP") still belongs to the
-        # header (owner 2026-09-26 tournament: 344 usable abilities lost their printed cost and ran free).
+        # header (344 usable abilities lost their printed cost and ran free).
         if not in_header and match and key in _HEADER_KEYS and _HEADER_KEYS[key] not in header and match.group(2).strip() and prose <= 3:
             header[_HEADER_KEYS[key]] = match.group(2).strip()
             continue
@@ -514,7 +514,7 @@ _NO_REACTIONS_RE = re.compile(r"\bcannot take Reactions\b", re.I)
 _ADVANTAGE_RE = re.compile(r"\b(Advantage|Disadvantage) on ([^.;]+)", re.I)
 
 
-# CL-scaled dice (playtest 2026-09-24: Mind Spike's "listed dice" were never
+# CL-scaled dice (Mind Spike's "listed dice" were never
 # typed, so at CL 10 it dealt only the Wisdom modifier).  Two printed forms:
 # a table "| 5–10 | `2d8 + Wisdom modifier` |" and "increases by 1d8 at CL 5,
 # CL 11, and CL 17".
@@ -585,7 +585,7 @@ def dice_for_cl(table: list[list[int]] | None, cl: int | None) -> dict[str, int]
 # Disadvantage on your greatbow attacks" is not a disadvantage, "the target cannot gain Temporary HP" grants no
 # temp HP, "does not fall Prone" inflicts no condition.  The regexes below match keywords wherever they appear on
 # the line, so each match is checked against the clause that governs it (the text back to the last clause break --
-# a period, semicolon, colon or bullet).  PARSENEG1.
+# a period, semicolon, colon or bullet).
 _NEGATION_RE = re.compile(
     r"\b(?:do not|does not|did not|doesn't|don't|is not|are not|isn't|aren't|cannot|can't|can not|never|no longer|"
     r"without|not|nor|neither|fails? to|failed to|unable to)\b", re.I)
@@ -630,7 +630,7 @@ def _negated(line: str, index: int) -> bool:
 def _line_effects(line: str) -> list[dict[str, Any]]:
     """Every typed effect a single rules line states, each with its evidence.
 
-    A match a negation governs is skipped (PARSENEG1): the clause stays a rider for the model-reviewed rows and
+    A match a negation governs is skipped: the clause stays a rider for the model-reviewed rows and
     the GM, and no positive effect is invented from its absence.  The one true negation effect, "cannot take
     Reactions", is emitted by its own pattern, which is itself a negation.
     """
@@ -746,9 +746,9 @@ def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str], list[s
         save = _SAVE_RE.search(text)
         attack = _ATTACK_RE.search(text)
         if save and _negated(text, save.start()):
-            save = None  # "does not make a saving throw" opens no save (PARSENEG1)
+            save = None  # "does not make a saving throw" opens no save
         if attack and _negated(text, attack.start()):
-            attack = None  # "Quiet Modulation does not make an attack" is no attack delivery (PARSENEG1)
+            attack = None  # "Quiet Modulation does not make an attack" is no attack delivery
         if save:
             current = {"type": "save", "ability": ABILITIES[save.group(1).lower()], "dc": "technique_save_dc",
                        "on_fail": [], "on_success": [], "evidence": save.group(0)}

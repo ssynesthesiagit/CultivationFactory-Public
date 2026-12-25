@@ -90,14 +90,6 @@ def _fit(engine, actor, wanted):
     raise ValueError('No legal space can contain the creature at its normal size.')
 
 
-def fitting_category(engine, actor, wanted):
-    """Pure local preview; return ``None`` when even the current size is blocked."""
-    try:
-        return _fit(engine, actor, wanted)[0]
-    except ValueError:
-        return None
-
-
 def apply_growth(engine, actor, wanted, source, *, source_actor_id, expires_on, functional_steps=0):
     """Apply/refresh one source's growth, clamped to the nearest fitting size.
 
@@ -171,7 +163,6 @@ def sync(engine, source):
     finally:
         engine._syncing_size = False
 
-# --- Folded from combat.ext.effective_size (ENGINEIN2D).
 # Effective size for size comparisons: "count as one size larger". Printed lines
 # change only the size a creature counts as, never its footprint. Native growth
 # owns the footprint; this adds the functional steps only.
@@ -189,8 +180,6 @@ def purposes_of(effects):
             found |= {"forced", "shove"}
         elif kind == "brutal_shove":
             found |= {"shove", "brutal_shove"}
-        elif kind == "brute_overrun":
-            found.add("overrun")
         elif kind in ("condition", "ongoing"):
             name = str(row.get("base_condition") or row.get("condition") or "").lower()
             if name == "prone":
@@ -229,7 +218,6 @@ def rank(engine, actor, role, purposes):
     return actual + steps(engine, actor, role, purposes)
 
 
-# --- Folded from combat.ext.size_changes (ENGINEIN2D).
 # Source-owned temporary growth; geometry and event persistence live above.
 
 def grow(ctx, row):
@@ -243,8 +231,7 @@ def grow(ctx, row):
         steps_ = row.get("steps", 0)
         if type(steps_) is not int or steps_ < 0:
             raise ValueError("Growth requires nonnegative whole size steps.")
-        cap = CATEGORIES.index(row.get("maximum_size", "Gargantuan"))
-        wanted = CATEGORIES[min(cap, rank_ + steps_)]
+        wanted = CATEGORIES[min(CATEGORIES.index("Gargantuan"), rank_ + steps_)]
     expiry = effect_expiry(ctx, row, who, condition=True)
     if expiry is None:
         raise ValueError("A size change must have a recognized duration.")
@@ -263,7 +250,6 @@ def functional_size(engine, actor, role, purposes):
     return {"additional": extra} if extra else None
 
 
-# --- Folded from combat.ext.size_gate (ENGINEIN2D).
 # An effect that depends on how big its subject is next to its source:
 #   {"type": "size_gate", "larger_by": 1, "if_larger": [...], "otherwise": [...]}
 

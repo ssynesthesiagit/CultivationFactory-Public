@@ -114,9 +114,6 @@ def test_multicell_distance_los_cover_and_radius_use_cell_sets() -> None:
 
     assert grid.distance_between_cell_sets_ft(large_cells, target_cells) == 10
     assert grid.line_of_sight_between_cell_sets(large_cells, target_cells)
-    # One exposed sight line from the lower-right occupied cell avoids the
-    # typed cover, so the deterministic best legal line has no cover bonus.
-    assert grid.cover_bonus_between_cell_sets(large_cells, target_cells) == 0
 
     radius = {(p.x, p.y) for p in grid.cells_in_radius_of_cells(large_cells, 1)}
     assert (2, 2) in radius

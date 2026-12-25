@@ -1,6 +1,6 @@
 """The printed Save DCs a creature defends a check with, and nothing else.
 
-Owner 2026-10-05 (AUTO16f1 review, finding 1): "Make a Sound Check against the triggering
+"Make a Sound Check against the triggering
 creature's Save DC, Cultivation Save DC, or named Aspect Save DC" is a comparison with a
 number. Rolling a defending saving throw instead (what ``kind: save`` does) uses a stat the
 printed line never names and adds a second die. This module is the one place that answers
@@ -10,10 +10,10 @@ for one another again.
 Who uses it:
   * combat/typed_executor.resolve_opposed_check -- the ``kind: "dc"`` branch of a target check
     (any printed "your check against X's <name> Save DC").
-  * combat/ext/contests.py -- ``select_check``, so a defender picking between several printed
-    DC alternatives ranks them, and combat/ext/contests.py's own prompt names the one used.
+  * combat/ability_checks.py -- ``select_check``, so a defender picking between several printed
+    DC alternatives ranks them, and combat/ability_checks.py's own prompt names the one used.
 
-Five bases, all read from the defender's own sealed numbers (``combat/ext/needle.numbers_of``
+Five bases, all read from the defender's own sealed numbers (``combat/needle.numbers_of``
 -- the compiled numbers that survive a table commit and reload):
   ``save_dc``      the creature's own Save DC: the Save DC its sheet records, else
                    8 + Proficiency Bonus + Key Ability modifier.
@@ -27,7 +27,7 @@ Five bases, all read from the defender's own sealed numbers (``combat/ext/needle
   ``passive_perception``  10 + Wisdom (Perception): what a creature that does not notice the attempt answers with.
 
 A creature with no compiled numbers falls back to Proficiency Bonus + 2, the same default
-combat/ext/needle.py uses. This is a pure query: it reads no state, writes none, and rolls
+combat/needle.py uses. This is a pure query: it reads no state, writes none, and rolls
 nothing, so a saved fight reloads to the same number.
 """
 
@@ -37,8 +37,6 @@ from typing import Any
 
 from .sheet_fields import published_total
 
-# The printed names a typed row may use for a target check. Unknown names read as "own Save DC".
-BASES = ("save_dc", "cultivation", "aspect", "ten_plus_pb", "strength", "dexterity", "passive_perception")
 DEFAULT = "save_dc"
 
 
@@ -53,7 +51,7 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
     """The number a check is compared against for this printed basis (see the module docstring)."""
     from .ability_checks import ability_modifier, key_modifier
 
-    # No engine provider names a per-Aspect Save DC (STRIPALL); ``aspect_id``
+    # No engine provider names a per-Aspect Save DC; ``aspect_id``
     # stays accepted, and every basis uses the historical formula.
     sealed = numbers(engine, actor)
     pb = published_total(sealed.get("pb") if sealed.get("pb") is not None else getattr(actor, "proficiency_bonus", None), default=2)

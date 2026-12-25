@@ -158,7 +158,7 @@ def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
         s.add_insight(PID, key, note="Another lesson", choice="Stamina", gm=True)
     multi = sheet()
     multi["ability_scores_and_statistics"]["primary_resource"]["definitions"] = [{"name": "Stamina", "max": 20}]
-    record = s.canonical_catalog.get_insight(key)
+    record = next(row for row in s.canonical_catalog.list_insights()["records"] if row["canonical_insight_id"] == key)
     assert growth.insight_status(record, multi)["needs_choice"]
     assert growth.insight_status(record, multi, choice="Stamina")["parameters"] == {"resource_pool": "stamina"}
 

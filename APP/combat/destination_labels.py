@@ -8,10 +8,6 @@ that already passed legality: where one square has more than one legal level,
 the label names it plainly ("ground" or "10 ft up") so a player can tell the
 landings apart. Candidate identity, option ids, order, destinations and
 metadata are never changed here, and a single-level square keeps its label.
-
-The height wording is a lead decision for clarity, not a rules change: Ino
-recorded 2026-10-21 07:35Z and approved it 2026-10-21 13:10Z, so reviewers
-should not treat the labels as an unapproved UI change.
 """
 
 SEPARATOR = " — "

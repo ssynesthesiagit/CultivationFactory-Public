@@ -1038,7 +1038,7 @@
          ]
         },
         {
-         "type": "lightning_link"
+         "type": "rider"
         }
        ],
        "on_success": [

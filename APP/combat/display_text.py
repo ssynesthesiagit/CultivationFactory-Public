@@ -221,8 +221,8 @@ _INTERNAL_NAME = r"\b\w+_[\w.]+\b"
 # A build date, with or without the worker or lane stamp in front of it.
 _BUILD_DATE = r"\b20\d\d-\d\d-\d\d\b"
 
-# Printed text keeps the Bible's own words: PB and CP stay as printed
-# (OLDDATAALL5WORD). No shorthand expansion happens in this cleaner.
+# Printed text keeps the Bible's own words: PB and CP stay as printed.
+# No shorthand expansion happens in this cleaner.
 
 # A capitalised word pair that cannot be a field label, so it ends an internal
 # factory field without swallowing the prose that follows it.
@@ -232,7 +232,7 @@ _LABELLED_PROSE = r"(?=[A-Z][a-z]+\s+[a-z]+[,.;])"
 def _drop_build_stamp(text: str) -> str:
     """Remove a build stamp in place, keeping whatever else the note said.
 
-    "(Space, worker w2-support 2026-09-28)" is an Aspect name plus build noise,
+    "(Space)" is an Aspect name plus build noise,
     so only the stamp goes; a note left with nothing but punctuation goes whole.
     """
     text = re.sub(rf",?\s*{_WORKER_STAMP}", "", text, flags=re.I)
@@ -459,19 +459,6 @@ def _clean_string(out: str) -> str:
     return _clean_body(display_text(out))
 
 
-@lru_cache(maxsize=4096)
-def _source_string(out: str) -> str:
-    """The same cleanup without a reviewed whole-record display replacement.
-
-    A condition chip's catalogue entry must quote the owner's printed rule. The
-    reviewed cards reorder and relabel that rule for a button, so
-    resolving the whole record through them here would make the hover drift from
-    the text it says it quotes. Owner evidence replacements are still resolved by
-    their own callers; this path only removes build detail from the printed text.
-    """
-    return _clean_body(out)
-
-
 def _clean_body(out: str) -> str:
     """Clean one already-resolved string; shared by ``_clean_string``/``_source_string``."""
     from factory_authoring.player_rules import drop_markup
@@ -529,22 +516,6 @@ def plain(text: Any) -> str:
 @lru_cache(maxsize=4096)
 def _plain_string(text: str) -> str:
     return one_paragraph(_clean_string(text))
-
-
-def source_plain(text: Any) -> str:
-    """``plain`` for a printer's quote: the owner's printed words, not a player card.
-
-    Used where a surface promises to quote the printed source (a condition chip's
-    catalogue entry), so a reviewed card projection cannot silently reorder or
-    relabel the rule. The same build-detail cleanup applies; only the whole-record
-    reviewed-card replacement is skipped.
-    """
-    return _source_plain_string(str(text or ""))
-
-
-@lru_cache(maxsize=4096)
-def _source_plain_string(text: str) -> str:
-    return one_paragraph(_source_string(text))
 
 
 def log_text(text: Any) -> str:

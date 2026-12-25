@@ -1,4 +1,4 @@
-// Line of sight and fog of war for the tabletop (owner 2026-09-25).
+// Line of sight and fog of war for the tabletop.
 //
 // The editor's ground-preview ray is the engine's own (combat/gate2_grid.py SquareGrid.ray_cells, Bresenham) and
 // a cell is seen when no cell strictly between the viewer and it blocks sight — exactly
@@ -273,7 +273,7 @@ export function wallCells(wall, width, height) {
 // {blocked: [[x, y]], sight: [[x, y]]} for a map's walls (sight-only cells exclude blocked ones).
 // Squares painted with bamboo that grow together into one large stand, found as the
 // server's combat/tabletop.py bamboo_stands does: every whole 3x3 block, then every whole 2x2 block, top-left
-// corners in reading order.  [[x, y, size], ...].  A stand blocks sight (owner 2026-09-29).
+// corners in reading order.  [[x, y, size], ...].  A stand blocks sight.
 export function bambooStands(materials) {
   const cells = (materials || []).filter(row => row.material === "terrain:bamboo thicket").flatMap(row => row.cells)
     .sort((a, b) => a[1] - b[1] || a[0] - b[0]);

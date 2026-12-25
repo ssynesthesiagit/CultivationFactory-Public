@@ -11,7 +11,7 @@ from project_store.service import ProjectStore
 
 
 def _temporary_project(db: Database, name: str) -> dict:
-    return ProjectStore(db).create_project(working_name=name, builder_persistence_state="temporary")
+    return ProjectStore(db).create_project(working_name=name)
 
 
 def _project_exists(db: Database, project_id: str) -> bool:

@@ -1,7 +1,6 @@
 """Reuse a built table state between reads while nothing it was built from has changed.
 
-Used by ``TabletopService.state`` only (SPEEDREUSE2, owner 2026-10-18 after a 10-creature playtest: "it just shows we
-are still not there with speed"). A big fight takes seconds to build and an idle browser re-reads it every few seconds,
+Used by ``TabletopService.state`` only. A big fight takes seconds to build and an idle browser re-reads it every few seconds,
 so the last answer to each exact request is kept and handed out again, but only while every input it was built from is
 provably unchanged. A stale table is worse than a slow one: an input this module cannot identify exactly is identified
 conservatively (every file of the fight), so an unrelated change costs one

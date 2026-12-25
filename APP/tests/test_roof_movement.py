@@ -51,36 +51,6 @@ def condition(actor, condition_id, *, data=None, expires_on=None, source_actor_i
     return row
 
 
-@pytest.mark.parametrize('virtual', [False, True])
-def test_scoped_climbing_aid_and_virtual_walls_coexist_without_leaking(virtual):
-    engine, actor = engine_at_wall()
-    engine.grid.roof_surfaces = ()
-    actor.position = Position(x=1, y=1)
-    if virtual:
-        condition(actor, 'condition:core.test_virtual_wall', data={
-            'climb_virtual_wall': True, 'climb_hold_virtual': True,
-            'climb_ceiling': True, 'climb_physical_disabled': True,
-        })
-    start = actor.position
-    end = Position(x=start.x + 1, y=start.y, z=1)
-    path = (start, end)
-    other = next(a for a in engine.state.actors.values() if a is not actor)
-    with roof_movement.climb_route_capability(engine, actor, path, 30):
-        capability = roof_movement.profile(engine, actor)
-        assert capability.speed_ft == 30
-        assert capability.virtual_wall is virtual
-        assert capability.ceiling is virtual
-        assert capability.physical_disabled is virtual
-        assert roof_movement.eligible(engine, actor)
-        assert roof_movement.step_allowed(engine, actor, start, end)
-        assert roof_movement.valid_climb(engine, actor, path)
-        assert not roof_movement.eligible(engine, other)
-    assert roof_movement.profile(engine, actor).speed_ft == 0
-    assert roof_movement.eligible(engine, actor) is virtual
-    assert roof_movement.step_allowed(engine, actor, start, end) is virtual
-    assert not roof_movement.eligible(engine, other)
-
-
 def test_climb_speed_cannot_fund_an_overlong_walking_approach():
     engine, actor = engine_at_wall(wall_x=10, climb_speed=60)
     actor.position = Position(x=0, y=5)
@@ -98,7 +68,6 @@ def test_slow_climb_can_finish_with_faster_supported_roof_walking():
             Position(x=4, y=5, z=2), Position(x=5, y=5, z=2), Position(x=6, y=5, z=2))
     assert native_path_cost(engine, actor, path, mode='climb') == 25
     assert roof_movement.routes(engine, actor)[path[-1]][1] == 25
-    assert roof_movement.max_remaining(engine, actor) == 30
     assert roof_movement.Climber(engine, actor).climbs(path[2], path[3])
     assert not roof_movement.Climber(engine, actor).climbs(path[3], path[4])
     assert explicit_candidate(engine, actor.entity_id, path, 'climb').movement_cost_ft == 25
@@ -121,8 +90,7 @@ def test_climbing_after_walking_allowance_is_spent_remains_native_and_restrictab
 @pytest.mark.parametrize('water_x,expected', [(2, 30), (1, 10)])
 def test_swim_allowance_counts_only_when_a_first_step_can_swim(water_x, expected):
     # Swim 30 exceeds Walk 10, so budget takes the swim branch in
-    # flight._medium_budget, which enumerates first steps through
-    # terrain_materials.profiles. Adjacent WATER spends Swim; WATER two
+    # flight._medium_budget, which tries the first steps. Adjacent WATER spends Swim; WATER two
     # squares away cannot be reached by a first step, so only Walk counts.
     engine, actor = engine_at_wall(water_cells=[(water_x, 5)])
     actor.speed_ft = actor.movement_remaining_ft = 10
@@ -137,7 +105,6 @@ def test_swim_allowance_counts_only_when_a_first_step_can_swim(water_x, expected
     ('condition:core.prone', {}, 'STAND_UP'),
     ('condition:typed.prone', {}, 'STAND_UP'),
     ('condition:typed.incapacitated', {'rule': {'no_actions': True}}, None),
-    ('condition:typed.roof_climbing_disabled', {'climbing_disabled': True}, None),
     ('condition:typed.roof_speed_zero', {'rule': {'speed_zero': True}}, None),
 ])
 def test_climbing_posture_and_capability_gate_is_shared(condition_id, data, expires_on):
@@ -171,9 +138,9 @@ def test_climbing_capability_is_read_once_per_pass_and_never_outlives_it_or_a_re
         assert set(roof_movement.routes(engine, actor)) == set(first) and len(reads) == 1
         # A recorded change inside the pass is read afresh, never served from the earlier answer.
         reads.clear()
-        condition(actor, 'condition:typed.roof_climbing_disabled', data={'climbing_disabled': True})
+        condition(actor, 'condition:typed.roof_climb_speed', data={'climb_speed_ft': 45})
         engine.state.event_sequence += 1
-        assert roof_movement.profile(engine, actor).disabled and len(reads) == 1
+        assert roof_movement.profile(engine, actor).speed_ft == 45 and len(reads) == 1
     # Outside a pass every ask reads the providers.
     reads.clear()
     roof_movement.profile(engine, actor)
@@ -215,7 +182,7 @@ def test_climb_routes_price_difficult_ground_like_validation(grip):
     engine, actor = engine_at_wall(climb_speed=30 if grip == 'climb_speed' else 0)
     if grip == 'virtual_wall':
         condition(actor, 'condition:core.test_virtual_wall', data={
-            'climb_virtual_wall': True, 'climb_hold_virtual': True,
+            'climb_virtual_wall': True,
             'climb_ceiling': True, 'climb_physical_disabled': True,
         })
     ground = [(x, y) for x in range(1, 7) for y in range(3, 8)]

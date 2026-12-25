@@ -17,7 +17,7 @@ from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin
 from non_aspect_authority.foundation_features import expression_choice
 from non_aspect_authority.foundation_mechanics import initial_foundation_options, stage_at, verified_foundation_records
 from proficiency_bonus import proficiency_bonus
-from stage2.ability_changes import ability_change_rule, published_path_records
+from stage2.ability_changes import published_path_records
 
 from .dice import Dice
 from .menus import SCORE_RISES, kit_label, line, weapon_line

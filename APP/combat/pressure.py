@@ -17,10 +17,6 @@ from typing import Any
 CLOCK = "pressure_round_clock"  # a turn flag: kept across turns ("_round_") and restored when a saved fight is reloaded
 
 
-def _rows(engine: Any, actor: Any, block: str) -> list[dict[str, Any]]:
-    return [row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, []) if row.get("block") == block]
-
-
 def _clock(engine: Any, actor: Any) -> dict[str, Any]:
     """Per-resource bookkeeping kept on the fighter. It lives in a turn flag whose key survives turn resets: a fight
     reloads by replaying its events, which restore turn flags but not a condition's data changed in place."""

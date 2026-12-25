@@ -58,8 +58,8 @@ def later_source(engine, row):
 
     Declaration checkpoints and accepted Reactions add roll modes after the
     masked attack-mode query ran; each contribution must also be recorded so a
-    later cancelling answer explains the final mode (review 2026-10-16
-    finding 2). A dict row naming itself with effect and why keeps that
+    later cancelling answer explains the final mode.
+    A dict row naming itself with effect and why keeps that
     attribution; a bare ``{'mode': ...}`` row stays visible with a plain,
     newcomer-readable choice label instead of silently disappearing.
     """
@@ -122,7 +122,7 @@ def standing(engine, actor):
               'attacked_with': 'Attacks against you', 'attacked_with_if_attacker_visible': 'Attacks against you when you see the attacker',
               'attacked_within_5ft': 'Attacks against you from within 5 feet',
               'attacked_beyond_5ft': 'Attacks against you from beyond 5 feet'}
-    for condition, rule in roll_rules(engine, actor, with_sources=True):
+    for condition, rule in roll_rules(engine, actor):
         for key, scope in fields.items():
             if rule.get(key) in MODES:
                 rows.append(scope + ': ' + text(rule[key], [condition_source(engine, actor, rule, rule[key], 'while this effect lasts', condition=condition)]))
@@ -152,7 +152,7 @@ def standing(engine, actor):
                     # Resolution keeps this modifier restricted to its named
                     # target (engine _attack_mode matches the suffix), so the
                     # standing text must say the same thing instead of reading
-                    # as a benefit on every attack (review 2026-10-16 finding 4).
+                    # as a benefit on every attack.
                     target = engine.state.actors.get(target_id) if engine is not None else None
                     name = getattr(target, 'display_name', '') or ''
                     scope = (f'Your attacks against {name} only' if name
@@ -213,11 +213,3 @@ def described_d20(engine: Any, *, description: str, **kwargs: Any) -> Any:
         return engine.roller.d20(**kwargs)
     finally:
         _description.reset(token)
-
-
-def roll_description(engine: Any, roll: Any) -> str | None:
-    """Return the current matching description, or None for an ordinary roll."""
-    current = _description.get()
-    if current is not None and current[0] is engine and current[1:3] == (roll.actor_id, roll.reason):
-        return current[3]
-    return None

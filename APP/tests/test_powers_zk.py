@@ -61,7 +61,7 @@ def test_harm_to_the_body_left_behind_calls_the_spirit_home():
 
 
 def effect(f, by, who, row):
-    run = typed_reactions._generic_context(f.e, f.e.state.actors[by], f.e.state.actors[who],
+    run = typed_reactions.generic_reaction_context(f.e, f.e.state.actors[by], f.e.state.actors[who],
                                            {"feature_id": P + "mind_spike", "effects": [row], "numbers": {"cl": 18, "save_dc": 18, "pb": 5}})
     typed_executor.run_effects(run, [row])
 

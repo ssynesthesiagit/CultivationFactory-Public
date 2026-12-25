@@ -18,7 +18,6 @@ datas = [
     (str(ROOT / "app" / "core.py"), "app"),
     (str(ROOT / "content_packs" / "trusted_publishers.json"), "content_packs"),
     (str(ROOT / "combat_gate1" / "generated"), "combat_gate1/generated"),
-    (str(ROOT / "combat_gate2" / "generated"), "combat_gate2/generated"),
     (str(ROOT / "combat_gate4" / "policies"), "combat_gate4/policies"),
 ]
 

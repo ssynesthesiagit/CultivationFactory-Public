@@ -66,7 +66,7 @@ def fill(row, pick, grants=None):
 def _printed_prompt(feature_id: str, name: str) -> str:
     """The feature's own pinned Bible line, for the choice heading.
 
-    The stored prompt sentences are gone (OLDDATAALL5E); the heading now
+    The stored prompt sentences are gone; the heading now
     reads the same entry through the existing printed-rules/Bible readers.
     A feature with no Bible passage keeps a plain name label.
     """
@@ -288,16 +288,16 @@ def resolve_acquisition(sheet, record_id, selections):
     return [{"feature_id": row["feature_id"], "choice": selections[row["feature_id"]]} for row in rows]
 
 
-def _resolve_menu(rows, selections, *, error_code=None):
+def _resolve_menu(rows, selections):
     if set(selections) != {r["feature_id"] for r in rows}:
-        raise FoundryError(error_code or "FEATURE_CHOICE_REQUIRED", "Choose each required learning option before recording this gain.", status_code=409)
+        raise FoundryError("FEATURE_CHOICE_REQUIRED", "Choose each required learning option before recording this gain.", status_code=409)
     out = {}
     for row in rows:
         if not row["options"]:
-            raise FoundryError(error_code or "FEATURE_CHOICE_INVALID", row["exhausted_reason"], status_code=409)
+            raise FoundryError("FEATURE_CHOICE_INVALID", row["exhausted_reason"], status_code=409)
         option = next((o for o in row["options"] if o["id"] == selections[row["feature_id"]]), None)
         if option is None:
-            raise FoundryError(error_code or "FEATURE_CHOICE_INVALID", "Choose an offered, different option for " + row["name"] + ".", status_code=409)
+            raise FoundryError("FEATURE_CHOICE_INVALID", "Choose an offered, different option for " + row["name"] + ".", status_code=409)
         out[row["feature_id"]] = {"choice": option["id"], **copy.deepcopy(option["grants"])}
     return out
 

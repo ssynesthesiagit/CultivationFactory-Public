@@ -1,4 +1,4 @@
-"""Classify a reaction's printed trigger text into a canonical kind (owner 2026-09-25).
+"""Classify a reaction's printed trigger text into a canonical kind.
 
 Reviewed reactions carry canonical ``activation.trigger_events`` and
 ``activation.trigger_qualifiers`` sealed by the builder against their exact source trigger. Presentation changes never alter those
@@ -40,38 +40,38 @@ SUMMONS_PATH = RULES_PATH.parent / "summons.json"
 # team (combat/typed_reactions.py's on_attacked/on_attack_hit/on_attack_missed/on_damage);
 # drop_to_zero/bloodied fire from the damage hook, condition_gained from block_condition,
 # technique_targets/technique_used from resolve_typed, and critical_hit/natural_1 from the
-# attack-hit/miss hooks (owner 2026-09-26). "moved" has no hook and stays non-runnable.
+# attack-hit/miss hooks. "moved" has no hook and stays non-runnable.
 RUNNABLE_KINDS = frozenset({
     "attacked", "hit", "missed", "damaged", "save",
     "ally_hit", "ally_attacked", "ally_missed", "ally_damaged", "ally_critical_hit",
     "drop_to_zero", "bloodied", "condition_gained", "critical_hit", "natural_1",
     "technique_targets", "technique_used",
-    # The character's own acts (owner 2026-09-26): typed_reactions.on_own_event, mostly resource generation.
+    # The character's own acts: typed_reactions.on_own_event, mostly resource generation.
     "own_hit", "own_kill", "own_save_failed",
     # A foe is struck by you or an ally ("where": who struck it); the striker is the reaction's "ally".
     "creature_hit",
-    # R2 (owner 2026-09-26: pushes and throws): being pushed or pulled -- yourself or an ally -- and an ally gaining a condition.
+    # R2 (pushes and throws): being pushed or pulled -- yourself or an ally -- and an ally gaining a condition.
     "forced_moved", "ally_forced_moved", "ally_condition_gained",
     "push_stopped",  # what always holds it firm left nothing of a push or pull
-    # R3-R5 (owner 2026-09-26): actions, reactions and rolls of creatures in range; turn starts, initiative, moving into or
+    # Actions, reactions and rolls of creatures in range; turn starts, initiative, moving into or
     # out of range and reach; grapples; an ally about to drop to 0; one effect damaging several creatures; own follow-ups.
     "creature_acted", "reaction_used", "own_ability", "creature_d20", "creature_nat", "own_d20_fail", "own_save_succeeded",
     "creature_attack_missed", "creature_turn_start", "ally_turn_start", "own_turn_start", "enters_range", "leaves_reach",
     "moves_in_reach",  # from one square within reach to another
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "strength_contest_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
-    # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
+    # Step 8: another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
     "moved", "teleported", "stood_up", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
-    # Riders lane 2 (2026-09-29): a creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
+    # A creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "became_hidden",
     # A creature opens a lasting area; {"walled": true} reads a Barrier with Hit Points only (zones.place_zone).
     "area_made",
     "temp_hp_gained", "cp_restored", "benefit_gained",
     "teleported_another", "stole",  # the actor teleported somebody else, took an object from somebody. on_event rows only.
-    # EVENTSEAM1 (owner 2026-12-08): a mark is spent. combat/typed_executor.block_spend_mark emits it
+    # A mark is spent. combat/typed_executor.block_spend_mark emits it
     # after the mark is removed, so an on_event rider can read "when you spend X Mark".
     "spend_mark",
-    # EVENTSEAM2 (Karpal 2026-12-11): a turn ends (a Reaction may answer it too), a mark is placed, an effect ends.
+    # A turn ends (a Reaction may answer it too), a mark is placed, an effect ends.
     "turn_start", "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
@@ -121,7 +121,7 @@ RUNNABLE_KINDS = frozenset({
     "losing_concentration", "shield_breaking",
     # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.
     "pattern_unwoven", "technique_countered",
-    # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones._fire).
+    # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones.fire_trigger).
     "enters_hazard",
 })
 
@@ -129,7 +129,7 @@ _SIGHT_RE = re.compile(r"\b(?:that )?you can (?:see|perceive|hear)\b|\byou are a
 _RANGE_RE = re.compile(r"within (\d+) feet(?: of (?:you|yourself|one of your \w+))?")
 _LEADING_WHEN = re.compile(r"^when\s+", re.I)
 
-# Owner 2026-09-26 ("make sure the mechanics aren't damaged"): checkable limits parsed from the
+# Checkable limits parsed from the
 # ORIGINAL printed trigger, alongside its kind -- combat/rules/reaction_trigger_phrases.json's "limits".
 _SAVE_ABILITY_CLAUSE_RE = re.compile(
     r"((?:strength|dexterity|constitution|intelligence|wisdom|charisma)"
@@ -160,7 +160,7 @@ def _save_abilities(core: str) -> frozenset[str]:
 
 
 def _damage_types(core: str) -> frozenset[str]:
-    """Named damage types anywhere in the trigger (owner 2026-09-26): enforced only for
+    """Named damage types anywhere in the trigger: enforced only for
     damaged/ally_damaged/drop_to_zero/bloodied, where the incoming type is actually known."""
     return frozenset(word.upper() for word in rules()["limits"]["damage_types"] if re.search(rf"\b{word}\b", core))
 
@@ -171,7 +171,7 @@ def _conditions(core: str) -> frozenset[str]:
 
 
 def _requires_resource(trigger: str) -> str | None:
-    """The printed name of a resource/state the reactor must hold (owner 2026-09-26), or None. Just the
+    """The printed name of a resource/state the reactor must hold, or None. Just the
     name as printed -- combat/factory_compiler.py resolves it to a real resource id per character."""
     stripped = _LEADING_CONNECTOR_RE.sub("", trigger.strip())
     for pattern in (_RESOURCE_PREFIX_RE, _RESOURCE_AVAILABLE_RE, _RESOURCE_ACTIVE_RE):
@@ -181,7 +181,7 @@ def _requires_resource(trigger: str) -> str | None:
     return None
 
 
-# A "bearing your <Mark>"/"a marked creature" subject (owner 2026-09-26): the triggering creature must
+# A "bearing your <Mark>"/"a marked creature" subject: the triggering creature must
 # carry a mark this reactor placed (combat/typed_executor.py's block_mark). Parsed from the ORIGINAL
 # printed trigger, same layer as the limits above -- combat/factory_compiler.py hands the name straight
 # to combat/typed_reactions.py's bears_mark, no per-character resolution needed.
@@ -264,7 +264,7 @@ class TriggerMatch:
     natural_reach: bool = False
     melee_reach: bool = False               # the range is how far the reactor's melee attack reaches
     crosses: str | None = None              # whoever triggers it is in, or steps into or out of (moved, at_step), the reactor's own area of this name
-    # Owner 2026-09-26 ("make sure the mechanics aren't damaged"): limits parsed from the printed
+    # Limits parsed from the printed
     # trigger that combat can actually check. save_abilities/damage_types/conditions empty means the
     # trigger named none, so the row is unrestricted on that axis (unchanged behavior).
     # requires_resource is the printed NAME only; combat/factory_compiler.py resolves it per character.
@@ -272,7 +272,7 @@ class TriggerMatch:
     damage_types: frozenset[str] = frozenset()
     conditions: frozenset[str] = frozenset()
     requires_resource: str | None = None
-    # Owner 2026-09-26: a specific printed mark name, "*" for any of the reactor's own marks (a bare
+    # A specific printed mark name, "*" for any of the reactor's own marks (a bare
     # "marked creature"), or None -- combat/typed_reactions.py's attacked/hit/missed/technique_used
     # hooks enforce it (only kinds where the triggering creature is a fixed, single other actor).
     requires_mark: str | None = None
@@ -351,7 +351,7 @@ def classify_trigger(trigger: str | None) -> TriggerMatch:
                "requires_resource": _requires_resource(trigger), "requires_mark": _requires_mark(trigger),
                "requires_zone_los": (re.sub(r"\s+", " ", zone.group(1)).strip() if (zone := _ZONE_LOS_RE.search(trigger)) else None),
                "subject_summon_groups": _subject_summon_groups(trigger),
-               # "A creature within your reach misses you" (Hammer Rebuke, Counter Palm; owner playtest 2026-09-29: they
+               # "A creature within your reach misses you" (Hammer Rebuke, Counter Palm: they
                # answered attacks from across the map): the triggering creature must be within the reactor's reach.
                "source_within_reach": bool(_SOURCE_IN_REACH.match(core))}
     gains = _gain_kinds(core)
@@ -396,7 +396,7 @@ def trigger_qualifiers(trigger: str | None, printed: str | None, use_limit: str 
 
 def _both(match: TriggerMatch, trigger: str | None) -> TriggerMatch:
     """"You or an ally ..." is the ally kind, whose row also answers the reactor's own event
-    (includes_self, combat/factory_compiler.py) -- so it covers both (owner 2026-09-26 review)."""
+    (includes_self, combat/factory_compiler.py) -- so it covers both."""
     if match.kind in ("attacked", "hit", "missed", "damaged") and _YOU_OR_ALLY.search(trigger or ""):
         return replace(match, kind=f"ally_{match.kind}")
     return match
@@ -543,14 +543,14 @@ def classify_mechanic(mechanic: dict[str, Any]) -> TriggerMatch:
         return next((match for match in typed if match.runnable), typed[0])
     readings = readings_for(mechanic)
     if readings is not None:
-        # A reading (owner 2026-09-26) is deliberate: its first runnable event stands for the reaction.
+        # A reading is deliberate: its first runnable event stands for the reaction.
         return next((match for match in readings if match.runnable), readings[0] if readings else TriggerMatch(kind="unsupported"))
     trigger = (mechanic.get("activation") or {}).get("trigger")
     result = _both(_classify_mechanic(mechanic, trigger), trigger)
     sanity = _CREATURE_KIND_TEXT.get(result.kind)
     if sanity is not None and (not sanity[0].search(trigger or "") or (sanity[1] is not None and sanity[1].search(trigger or ""))
                                or _UNCHECKED_STATE.search(trigger or "")):
-        # Step 8 (owner 2026-09-26): the printed trigger must say it ("forces you to fail a saving throw" is not another
+        # Step 8: the printed trigger must say it ("forces you to fail a saving throw" is not another
         # creature's failed save) and name no state combat cannot check ("a creature that is Off-Rhythm from you").
         return replace(result, kind="unsupported")
     return result
@@ -560,12 +560,12 @@ def _classify_mechanic(mechanic: dict[str, Any], trigger: str | None) -> Trigger
     base = classify_trigger(trigger)
     if base.kind in {"temp_hp_gained", "benefit_gained"}:
         return base  # explicit gain vocabulary wins over stale normalization
-    # Owner 2026-09-26 ("make sure the mechanics aren't damaged"): the reactor's own hit or miss
+    # The reactor's own hit or miss
     # ("After you hit ...") is never an attack on the reactor, whatever the phrase classifier matched.
     reading = _overlay_model_row(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
     if reading is not None and _overlay_own_action(reading) and not base.kind.startswith("own_"):
         return replace(base, kind="unsupported")
-    # Owner 2026-09-26: the normalized-trigger overlay (tools/normalize_triggers.py), matched to this
+    # The normalized-trigger overlay (tools/normalize_triggers.py), matched to this
     # mechanic's *current* trigger text.
     row = _overlay_lookup(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
     if row is None:
@@ -576,25 +576,8 @@ def _classify_mechanic(mechanic: dict[str, Any], trigger: str | None) -> Trigger
     if kind == "unsupported" or (base.kind != "unsupported" and not _overlay_from_model(row)):
         return base
     # "A creature within reach misses you" is the reactor's own event: the model reading must not widen it to any ally
-    # (owner playtest 2026-09-29: Counter Palm answered a miss on a teammate; Iron Forearm Guard had the same reading).
+    # (Counter Palm answered a miss on a teammate; Iron Forearm Guard had the same reading).
     if base.kind in ("attacked", "hit", "missed", "damaged") and kind == f"ally_{base.kind}" and _SELF_OBJECT.search(trigger or "") \
             and not _OTHERS_TOO.search(trigger or ""):
         return base
     return replace(base, kind=kind)
-
-
-def distribution(mechanics: dict[str, Any]) -> dict[str, int]:
-    """How many reactions in the authority fall into each trigger kind (owner report)."""
-    data = rules()
-    counts = {kind: 0 for kind in [*data["kind_order"], "unsupported"]}
-    for mechanic in mechanics.values():
-        if (mechanic.get("activation") or {}).get("economy") != "reaction" or mechanic.get("compiled_by_plugin"):
-            continue
-        # Owner 2026-09-26: the overlay above can return a kind outside this module's fixed kind_order
-        # (a canonical event with no engine hook yet, e.g. "drop_to_zero"); count it too rather than
-        # raise, so this report stays the owner's source for which new kinds are worth wiring next.
-        match = classify_mechanic(mechanic)
-        # A reading whose moment exists but needs an effect combat lacks (Intercepting Strike's attack-off) is not run.
-        kind = match.kind if match.runnable or match.kind not in RUNNABLE_KINDS else "unsupported"
-        counts[kind] = counts.get(kind, 0) + 1
-    return counts

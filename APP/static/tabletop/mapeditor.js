@@ -1,4 +1,4 @@
-// Tabletop map editor (owner 2026-09-25): grid size, background, walls drawn as rectangles,
+// Tabletop map editor: grid size, background, walls drawn as rectangles,
 // circles, straight and freeform lines (blocking sight and movement, or sight only),
 // team start spots and terrain.  The server converts walls to rules squares on save; the
 // preview uses the same conversion (vision.js rasterizeWalls, parity-tested).
@@ -575,11 +575,11 @@ function propDown(point) {
   return true;
 }
 
-// ------------------------------------------------------------------ objects (owner 2026-09-29, task O: destructible objects and
+// ------------------------------------------------------------------ objects (destructible objects and
 // structures "placeable on the map"): a door, gate, pillar, crate ... on one square.  Its armor class and hit points come from the
 // 2024 object tables by material and size (combat/object_rules.py); the boxes below override them for this one object.
 // Names, descriptions and picker groups all come from OBJECT_DEFAULTS (combat/object_rules.editor_defaults), never a
-// second hand-kept list here -- 59+ kinds is too many to keep two copies of in sync (owner 2026-10-08 catalog).
+// second hand-kept list here -- 59+ kinds is too many to keep two copies of in sync.
 let OBJECT_KINDS = {};
 const OBJECT_GROUP_ORDER = ["structure", "container", "decor", "temple", "village", "fortress", "workshop", "nature", "water", "interior"];
 

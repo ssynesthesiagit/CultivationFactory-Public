@@ -348,8 +348,7 @@ def _ordinal(count: int, label: str) -> str:
 def projectile_requirement(typed: dict[str, Any]) -> dict[str, Any] | None:
     """The printed whole-ability projectile cost on ``typed``, or None when the ability prints none.
 
-    ``pieces`` is a flat count, ``per_ft`` a count per that many feet of the printed shape with ``minimum`` as its floor
-    ("one per 10 feet of line, minimum 10"), and ``targets`` reads as one piece per creature the ability reaches
+    ``pieces`` is a flat count, ``minimum`` its floor, and ``targets`` reads as one piece per creature the ability reaches
     ("one projectile or thrown weapon per target"). Every number is an integer, so the charge survives a commit and a
     reload like the rest of this module's counts.
     """
@@ -360,11 +359,7 @@ def projectile_requirement(typed: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _required_pieces(row: dict[str, Any], targets: int) -> int:
-    per_ft = int(row.get("per_ft") or 0)
-    length = int(row.get("length_ft") or 0)
     needed = int(row.get("pieces") or 0)
-    if per_ft > 0 and length > 0:
-        needed = max(needed, -(-length // per_ft))  # whole pieces, rounded up
     needed = max(needed, int(row.get("minimum") or 0))
     if row.get("targets"):
         needed = max(needed, int(targets))

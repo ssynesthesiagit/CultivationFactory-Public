@@ -67,7 +67,7 @@ def art_sources(document):
                     if plant_blocks_sight(p,row['height_ft']):
                         out.append((f'cover bamboo {i+1} at {x},{y} stalk {j+1}', trunk_cross(p)))
             else:
-                # A tall scenery square is seen through the shared centre plus (owner 2026-10-23; the
+                # A tall scenery square is seen through the shared centre plus (the
                 # same answer combat/scenery_sight.py gives the fight), unless its look fills the square.
                 if terrain_occluder(row) == 'cell':
                     out.append((f'tall terrain {i+1} at {x},{y}',
@@ -113,7 +113,7 @@ def audit_maps(root=APP/'combat/maps', *, compiler=to_battlefield):
             cells=[(p.x,p.y) for p in target_cells(engine,obj)]
             object_cells.update(cells)
             if (obj.component or {}).get('blocks') and obj.height_ft != 0:
-                # Placed objects take their sight shape from combat/object_rules.py sight (owner 2026-10-23).
+                # Placed objects take their sight shape from combat/object_rules.py sight.
                 sight = object_rules.sight((obj.component or {}).get('kind') or obj.object_kind)
                 row = (source(cells,'BLOCKED',segments=cross_segments(cells)) if sight['occluder'] == 'centerline'
                        else source(cells,'BLOCKED'))

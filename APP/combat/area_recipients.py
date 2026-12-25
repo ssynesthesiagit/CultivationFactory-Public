@@ -12,8 +12,8 @@ import re
 from .effect_harm import rows, children, classify_effect
 
 
-def _harmful(row, *, saving_throw=False, source_id=None):
-    return classify_effect(row, saving_throw=saving_throw, ignore_self=True, source_id=source_id) is True
+def _harmful(row, *, source_id=None):
+    return classify_effect(row, ignore_self=True, source_id=source_id) is True
 
 
 def effect_recipient_scope(row, inherited=None):
@@ -148,7 +148,7 @@ def _unlabelled(value):
 def _payload_key(row):
     """Stable identity of immutable compiled payload data, including its branches.
 
-    `name_damage_effects` (combat/ext/damage_labels.py) adds `damage_label` to extra and deferred
+    `name_damage_effects` adds `damage_label` to extra and deferred
     damage rows at compile time, after the authority is sealed. A name never changes who is hit,
     so it is excluded from the identity; otherwise those rows lose their seal entry.
     """
@@ -490,7 +490,7 @@ def scoped_area(area, effects, text="", *, typed=None):
         # Generic creatures include allies outside the martial exception, but
         # changing the ally roster must not change the user's own exposure.
         cues = seal["cues"] if seal is not None else _phrase_cues(_tail_phrase(effects, text, area))
-        # Printed choice keeps main's enemies-only scope until BIBLECHOICE1 wires the chooser.
+        # Printed choice keeps main's enemies-only scope: there is no chooser yet.
         scope = "hostile" if cues["enemy"] or cues["choice"] else "other_creatures"
         return {**area, "recipients": "all" if beneficial_payload or scope != "hostile" else "hostile",
                 "harmful_recipients": "all" if scope != "hostile" else scope,

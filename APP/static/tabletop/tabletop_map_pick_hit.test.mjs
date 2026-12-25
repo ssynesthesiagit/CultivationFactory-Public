@@ -1,5 +1,5 @@
 // node --test APP/static/tabletop/tabletop_map_pick_hit.test.mjs
-// MMX108f1: a teleport's landing square has to be *clickable* on the real page while the fight is working the action
+// A teleport's landing square has to be *clickable* on the real page while the fight is working the action
 // that asked for it. The first version of this picker passed its tests and still could not be played: askChoice armed
 // the squares correctly, onCellClick answered correctly, and the action that raised the question held body.is-working
 // for the whole request -- which tabletop.css turns into pointer-events: none on the board and on the hint. The
@@ -117,7 +117,7 @@ function harness(prompts) {
     toast() {}, renderActionBar() {}, render() {
       // This clickability fixture commits no movement and leaves the original
       // positions in place. Model arrival of that final snapshot: real render()
-      // discards pause overlays when no pending_action remains (SOL156).
+      // discards pause overlays when no pending_action remains.
       for (const [id, move] of app.movePositions || []) if (move.pause) app.movePositions.delete(id);
       client.renderTokens();
     }, gmNotice() {}, async refresh() {}, renderRoster() {}, renderInspector() {},

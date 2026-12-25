@@ -54,9 +54,6 @@ class Events(RulesCausalStage2Service):
     def _trusted_initial_talent_selection(self, *args, **kwargs):
         return True
 
-    def _creator_proof_policy_active(self, conn, project_id):
-        return True
-
     def write(self, conn, project_id: str, choices: list[dict[str, Any]]) -> None:
         """Compile the ordered choices into the character's event stream."""
         project_row, project = self._project_row(conn, project_id)
@@ -152,7 +149,7 @@ def learn_method(rules: Rules, project_id: str, plan: dict[str, Any]) -> str:
         "source_route_sha256", "route_commitment_sha256", "method_registry_commitment_sha256",
     )}
     return rules.authority.commit_authority_event(
-        project_id, "method_access", targets, creation_authority="PROJECT_AUTHORITY_SERVICE", idempotency_key=f"creation:{project_id}:method",
+        project_id, "method_access", targets, idempotency_key=f"creation:{project_id}:method",
     )["evidence_id"]
 
 
@@ -174,7 +171,7 @@ def _pack(table: Any, project_id: str) -> None:
 def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
     projects = app_state.projects
     access = rules.authority.resolve_initial_method_access(draft["choices"]["method"][0], route_choice="route-personal-teacher", owner_annotation=None)
-    project = projects.create_project(working_name=draft.get("name") or "Unnamed", quality_target=draft["power"], user_locks=locks(draft, access), builder_persistence_state="temporary")
+    project = projects.create_project(working_name=draft.get("name") or "Unnamed", quality_target=draft["power"], user_locks=locks(draft, access))
     try:
         _build(app_state, rules, draft, project, access)
     except Exception:  # a character is there whole or not at all; its draft stays

@@ -47,7 +47,7 @@ def recovery(engine, actor, candidate, action, *, cache=None):
         effects = prepare(engine, actor, action)
     if effects is None:
         return None
-    from .typed_executor import Context, _default_subject, _area_targets, stored_healing_reductions, condition_rules
+    from .typed_executor import Context, effect_subjects, _area_targets, stored_healing_reductions, condition_rules
     from .life_state import is_dead
     typed = action.parameters.get('typed') or {}
     targets = [engine.state.actors[aid] for aid in candidate.target_ids if aid in engine.state.actors]
@@ -57,7 +57,7 @@ def recovery(engine, actor, candidate, action, *, cache=None):
     ctx = Context(engine, actor, action, None, typed, targets, target)
     remaining, temps, values = {}, {}, {}
     for effect, amount in effects:
-        for subject in _default_subject(ctx, effect, harmful=False):
+        for subject in effect_subjects(ctx, effect, harmful=False):
             if not subject.active or subject.team_id != actor.team_id or is_dead(subject):
                 continue
             aid = subject.entity_id

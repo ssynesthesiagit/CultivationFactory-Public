@@ -1,6 +1,6 @@
 """Forging design policy, shared by construction, combat assembly and offline audit.
 
-Owner 2026-10-15: one initial resolution buys the payoff. Cultivator's Handbook ch.18 still
+One initial resolution buys the payoff. Cultivator's Handbook ch.18 still
 requires a save for hostile conditions, so such designs replace the attack
 with a save; they never grant automatic hostile conditions on a hit.
 Source rows and existing character records are never edited in place.

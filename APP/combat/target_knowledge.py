@@ -337,15 +337,8 @@ def recent_events(engine: Any, viewer: Any, events: Any) -> tuple[dict, ...]:
     opponent_ids = {target.entity_id for target in engine.state.actors.values() if target.team_id != viewer.team_id}
     unknown_ids = {target.entity_id for target in engine.state.actors.values()
                    if target.entity_id in opponent_ids and knowledge(engine, viewer, target) is None} if restricted else set()
-    from .private_information import event_audience
     result = []
-    from .table_facts import SOURCE as table_fact_source
     for event in events:
-        audience = event_audience(engine, event)
-        if audience is not None and viewer.entity_id not in audience:
-            continue
-        if event.event_type == 'TABLE_FACT_RECORDED' or event.source_definition_id == table_fact_source:
-            continue  # protected provenance is never an actor/model observation
         # Owner-only learned observations use observer_information. Even their
         # owner receives that permitted projection, never internal source/toxin
         # identity through a model's recent-events context.
@@ -451,7 +444,7 @@ def location_missed(engine: Any, actor: Any, target: Any, source_id: str, index:
     aimed = candidate is not None and candidate.metadata.get('target_knowledge') == 'LAST_OBSERVED' and target.entity_id in candidate.target_ids
     destination = candidate.destination if aimed else None
     if (not aimed and action is not None and is_attack(action)
-            and action.target_kind not in {'SELF', 'SELF_OR_CELL', 'CELL'}
+            and action.target_kind not in {'SELF', 'CELL'}
             and not located(engine, actor, target)):
         # A visible declaration can become unseen during a reaction. Never
         # follow the new hidden position; use the last committed observation.
@@ -468,7 +461,6 @@ def location_missed(engine: Any, actor: Any, target: Any, source_id: str, index:
     return True
 
 
-# --- Folded from APP/combat/ext/ai_movement.py (ENGINEIN2D).
 import os
 from .ai_observation import (OwnKnowledgeFrame, KnownCreature, KnownSquare,
                               ObservedHarm)
@@ -706,32 +698,6 @@ def movement_hazards(engine, viewer, candidates, frame):
         exposure = zone_exposure or any(engine._footprint_intersects(viewer, hazards, position=p) for p in path)
         result[candidate.candidate_id] = {'hazard_exposure': exposure, 'zone_hazard_exposure': zone_exposure}
     return result
-
-
-def destination_details(context):
-    """Public EMBEDMENU adapter: all ids with perceived square text and value.
-
-    Pass destination_provider(context) as menu_rank.rank_menu's documented
-    destination_provider(moves). This layer never ranks UI or calls embeddings.
-    """
-    frame = context.own_knowledge
-    if frame is None:
-        return {}
-    squares = {s.position: s for s in frame.squares}
-    return {c.candidate_id: {
-        'description': f'Move using {c.movement_cost_ft} feet of movement. ' + squares[point(c.destination)].description(),
-        'score': sum(movement_features(frame, c).values()),
-        'features': movement_features(frame, c)} for c in context.legal_candidates
-        if c.kind == 'MOVE' and c.destination is not None}
-
-
-def destination_provider(context):
-    details = destination_details(context)
-    def scores(moves):
-        return {row['candidate_id']: details.get(row['candidate_id'], {}).get('score', 0)
-                for row in moves}
-    scores.descriptions = {cid: row['description'] for cid, row in details.items()}
-    return scores
 
 
 def walk_attack_order(context, rows):

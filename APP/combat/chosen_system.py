@@ -46,7 +46,7 @@ def _choices(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
         from .factory_compiler import _DAMAGE_TYPES
         from .typed_reactions import target_immune
 
-        return {kind: kind.title() for kind in _DAMAGE_TYPES if target_immune(engine, actor, kind, {}, None)}
+        return {kind: kind.title() for kind in _DAMAGE_TYPES if target_immune(engine, actor, kind, {})}
     names = {typed["source"].split("#")[0]: action.display_name.split(":")[0] for action in engine.action_catalog.values()
              if action.owner_id == actor.entity_id and (typed := (action.parameters or {}).get("typed") or {}).get("source")}
     return {ability: names[ability] for ability in _used(engine, actor, lambda ability: ability.split("#")[0]) if ability in names
@@ -64,9 +64,9 @@ def _filled(value: Any, picked: str, name: str) -> Any:
 
 def choose(ctx: Any, row: dict[str, Any]) -> None:
     from .needle import CHOICE, ask, checkpoint_id
-    from .typed_executor import _default_subject, run_effects
+    from .typed_executor import effect_subjects, run_effects
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         systems = _choices(ctx.engine, subject, row)
         if not systems:
             continue

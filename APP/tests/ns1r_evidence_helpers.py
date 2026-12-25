@@ -1,9 +1,13 @@
 from __future__ import annotations
-from copy import deepcopy
+import json
+import sqlite3
 import uuid
+from copy import deepcopy
+from typing import Any, Iterable
 
-from app.core import canonical_json, sha256_json, utcnow
-from content_packs.membership import create_direct_install_receipt, verify_pack_seal
+from app.core import FoundryError, canonical_json, sha256_json, utcnow
+from content_packs.identity import normalized_record_bytes
+from content_packs.membership import PackSeal, _direct_receipt, _insert_membership, semantic_hash, verify_pack_seal
 from contracts.canonical import (
     canonical_project_document,
     canonical_project_hash,
@@ -14,6 +18,114 @@ from security.integrity import IntegrityService
 
 TEST_PACK_ID = "test.ns1r.authority"
 TEST_PACK_VERSION = "1"
+
+
+def canonical_membership_rows(
+    records: Iterable[tuple[str, dict[str, Any]]],
+) -> tuple[list[dict[str, Any]], str, str]:
+    """Return immutable membership rows and deterministic record/payload hashes.
+
+    This helper is used for explicitly isolated TEST-only
+    authorities that are installed directly by test/catalog tooling rather than
+    through a portable Content Pack archive.  Portable Content Packs retain the
+    exact hashes computed by ``compute_payload_identity``.
+    """
+    rows: list[dict[str, Any]] = []
+    entries: list[dict[str, Any]] = []
+    record_set: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for path, record in sorted(records, key=lambda item: (item[1]["record_id"], item[0])):
+        rid = record["record_id"]
+        if rid in seen:
+            raise FoundryError(
+                "PACK_MEMBERSHIP_DUPLICATE_RECORD_ID",
+                "A sealed pack membership may contain only one exact record per stable ID.",
+                details={"record_id": rid},
+            )
+        seen.add(rid)
+        body = json.loads(canonical_json(record))
+        expected_hash = canonical_record_hash(body)
+        if body.get("record_hash") != expected_hash:
+            raise FoundryError(
+                "PACK_MEMBERSHIP_RECORD_HASH_INVALID",
+                "A record cannot enter immutable membership with a mismatched canonical hash.",
+                details={"record_id": rid, "stored": body.get("record_hash"), "expected": expected_hash},
+            )
+        sem = semantic_hash(body)
+        semantic_bytes, _, _ = normalized_record_bytes(canonical_json(body).encode("utf-8"))
+        row = {
+            "record_id": rid,
+            "record_hash": body["record_hash"],
+            "record_path": path,
+            "semantic_hash": sem,
+            "record_json": canonical_json(body),
+        }
+        rows.append(row)
+        entries.append({
+            "path": path,
+            "kind": "rules_catalog_record",
+            "semantic_bytes": len(semantic_bytes),
+            "semantic_sha256": sem,
+        })
+        record_set.append({"record_id": rid, "path": path, "semantic_sha256": sem})
+    return rows, sha256_json(entries), sha256_json(record_set)
+
+
+def create_direct_install_receipt(
+    conn: sqlite3.Connection,
+    *,
+    pack_id: str,
+    version: str,
+    pack_hash: str,
+    authority: str,
+    trust_state: str,
+    records: Iterable[tuple[str, dict[str, Any]]],
+    installed_at: str | None = None,
+    integrity: IntegrityService,
+) -> PackSeal:
+    """Seal a TEST-only direct installation.
+
+    It creates the same immutable receipt and member relation required of
+    archive-installed packs before any project may lock the authority.
+    """
+    created_at = installed_at or utcnow()
+    rows, payload_files_hash, record_set_hash = canonical_membership_rows(records)
+    receipt = _direct_receipt(
+        pack_id=pack_id, version=version, pack_hash=pack_hash, payload_files_hash=payload_files_hash,
+        record_set_hash=record_set_hash, package_bytes=sum(len(row["record_json"].encode("utf-8")) for row in rows),
+        trust_state=trust_state, authority=authority, installed_at=created_at,
+    )
+    install_projection = {
+        "schema_version": "TianxiaFoundry.ContentPackInstallIntegrity.v1",
+        "receipt": receipt,
+        "authority_disposition": receipt["authority_disposition"],
+        "approval_projection_hash": None,
+        "record_membership": [
+            {"record_id": row["record_id"], "path": row["record_path"], "semantic_sha256": row["semantic_hash"]}
+            for row in rows
+        ],
+    }
+    install_projection_json = canonical_json(install_projection)
+    install_projection_hash = sha256_json(install_projection)
+    envelope = integrity.sign("tianxia.foundry.content_pack.install.v1", install_projection)
+    conn.execute(
+        """INSERT INTO content_pack_install_receipts(
+           pack_id,version,canonical_content_hash,payload_files_hash,record_set_hash,
+           archive_sha256,package_identity_sha256,package_bytes,trust_state,signer_key_id,
+           signature_sidecar_sha256,human_approved_by,human_approval_hash,receipt_json,
+           receipt_hash,installed_at,authority_disposition,install_projection_json,install_projection_hash,
+           integrity_version,integrity_key_id,integrity_domain,integrity_mac)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (
+            pack_id, version, pack_hash, payload_files_hash, record_set_hash,
+            None, receipt["package_identity_sha256"], receipt["package_bytes"],
+            trust_state, None, None, None, None, canonical_json(receipt), receipt["receipt_hash"], created_at,
+            receipt["authority_disposition"],install_projection_json,install_projection_hash,
+            envelope.integrity_version,envelope.key_id,envelope.domain,envelope.mac,
+        ),
+    )
+    _insert_membership(conn, rows, pack_id=pack_id, version=version, pack_hash=pack_hash, receipt=receipt)
+    return verify_pack_seal(conn, pack_id=pack_id, version=version, expected_pack_hash=pack_hash, integrity=integrity)
 
 
 def install_authority_test_pack(db, service, *, include_exact_records: bool = True) -> None:
@@ -274,11 +386,8 @@ def commit_authority_event(db, service, project_id: str, authority_type: str, ta
     targets = dict(targets)
     if authority_type == 'subpath_access' and 'path_id' not in targets and targets.get('selection_id') in service.subpaths:
         targets['path_id'] = service.subpaths[targets['selection_id']]['owning_path_id']
-    return service.commit_authority_event(project_id, authority_type, targets, amount_awarded=amount_awarded, creation_authority=creation_authority, idempotency_key=f"test.{authority_type}.{uuid.uuid4().hex}")["evidence_id"]
+    return service.commit_authority_event(project_id, authority_type, targets, amount_awarded=amount_awarded, idempotency_key=f"test.{authority_type}.{uuid.uuid4().hex}")["evidence_id"]
 
 def access_evidence(db, service, project_id: str, method_id: str):
     if method_id=='METHOD-001': return []
     return [commit_authority_event(db,service,project_id,'method_access',{'method_id':method_id})]
-
-def ap_award(db, service, project_id: str, method_id: str, target_cl: int, amount: int) -> str:
-    return commit_authority_event(db,service,project_id,'ap_award',{'method_id':method_id,'target_cl':target_cl},amount)

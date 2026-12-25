@@ -88,8 +88,7 @@ def flanks(engine, attacker, target, *, allies=None):
 def flanking_squares(engine, attacker, target, squares, *, allies=None):
     """Which of these squares would let the attacker flank the target now."""
     if (not senses.is_creature(target) or not _eligible(engine, attacker)
-            or relations.relation(engine, attacker, target) != relations.ENEMY
-            or any((c.data or {}).get('cannot_be_flanked') for c in target.conditions.values())):
+            or relations.relation(engine, attacker, target) != relations.ENEMY):
         return []
 
     enemy_space = frozenset(engine._actor_volume(target))

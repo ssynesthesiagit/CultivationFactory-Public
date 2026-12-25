@@ -38,7 +38,7 @@ from tests.test_carry import KIT
 from tests.lock2_support import act as _lock2_act
 from tests.test_unarmed_strike_options import fight as _unarmed_fight
 from tests.test_zones import SHEET
-from tests.persistence_support import replays
+from tests.persistence_support import last_events, replays
 
 ROOT = Path(__file__).resolve().parents[1]
 FOE2 = "actor:factory.foe2"
@@ -209,8 +209,8 @@ def test_a_fixed_amount_with_no_dice_does_not_crash():
     assert any(e.event_type == "DAMAGE_COMMITTED" for e in engine.events if e.source_definition_id == "action:typed.test")
 
 
-def test_healing_flat_by_cl_picks_the_cl_band_and_not_at_zero_skips_zero_hp():
-    """BYCL1 (DUETKIND1): a printed "at <Realm> it becomes ..." flat heal, and no regain from 0 Hit Points."""
+def test_healing_flat_by_cl_picks_the_cl_band():
+    """BYCL1 (DUETKIND1): a printed "at <Realm> it becomes ..." flat heal."""
     mend = {"effects": [{"type": "healing", "applies_to": "self", "flat_by_cl": [[1, 20, 3]]}],
             "numbers": {"cl": 5, "pb": 2}, "duration": {"kind": "instant"}}
     engine, actor_id = _engine_with(mend, "DUETKIND1-HEAL")
@@ -222,17 +222,6 @@ def test_healing_flat_by_cl_picks_the_cl_band_and_not_at_zero_skips_zero_hp():
     candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
     engine.execute_intent(_intent(candidate))
     assert actor.current_hp == before + 3
-
-    # The same row with not_at_zero on a subject at 0 Hit Points gains nothing.
-    engine, actor_id = _engine_with(mend, "DUETKIND1-ZERO")
-    action = engine.action_catalog["action:typed.test"]
-    actor = engine.state.actors[actor_id]
-    foe = next(a for a in engine.state.actors.values() if a.entity_id != actor_id)
-    foe.current_hp = 0
-    ctx = typed_executor.Context(engine, actor, action, None, {"numbers": {"cl": 5, "pb": 2}}, [foe], target=foe)
-    typed_executor.block_healing(ctx, {"type": "healing", "applies_to": "target",
-                                       "flat_by_cl": [[1, 20, 3]], "not_at_zero": True})
-    assert foe.current_hp == 0
 
 
 def test_if_target_state_in_my_zone_runs_only_inside_the_actors_zone():
@@ -329,7 +318,7 @@ def test_the_history_feed_spells_out_typed_ability_events():
         {"event_type": "SAVE_AUTO_FAILED", "actor_id": "b", "target_ids": [], "source_definition_id": "action:typed.x.palm",
          "payload": {"ability": "DEX"}, "sequence": 3},
     ]
-    rows = format_history_feed(events, [], pre_state=None, post_state={}, actor_names={"a": "Lian Feng", "b": "Wu Yun"},
+    rows = format_history_feed(events, [], post_state={}, actor_names={"a": "Lian Feng", "b": "Wu Yun"},
                                definition_names={"action:typed.x.palm": "Mountain Palm", "action:typed.x.mend": "Mend"})
     text = [row["summary"] for row in rows]
     # Every expected word comes from this synthetic event and the renderer's
@@ -595,8 +584,8 @@ def test_parry_meets_only_melee_weapon_hits_and_body_tempering_only_mundane_weap
     assert 6 <= left <= 13 and not target.reaction_available
 
     engine.typed_passive_rows[target.entity_id] = [{"feature_id": "f.tempering", "block": "resistance", "damage_types": ["SLASHING"], "mundane_only": True}]
-    assert typed_reactions.resists(engine, target, "SLASHING", "src.blade")
-    assert not typed_reactions.resists(engine, target, "SLASHING", "src.palm") and not typed_reactions.resists(engine, target, "FIRE", "src.blade")
+    assert typed_reactions._defenses(engine, target, "SLASHING", "src.blade", None)["resist"]
+    assert not typed_reactions._defenses(engine, target, "SLASHING", "src.palm", None)["resist"] and not typed_reactions._defenses(engine, target, "FIRE", "src.blade", None)["resist"]
     hp = target.current_hp
     engine._commit_damage(target, 10, "SLASHING", "src.blade", attacker.entity_id, None, reaction_depth=0)
     assert hp - target.current_hp == 5
@@ -858,7 +847,7 @@ def test_thread_through_the_crowd_row_passes_through_as_difficult_without_opport
     # Unmarked: no passage grant at all, and a crossing recorded for another
     # reason does not deny the foe its Opportunity Attack (the grant's scope
     # gates remember_crossing/protection, not only through).
-    assert creature_passage.permission(engine, mover, foe) is None
+    assert not creature_passage.grants(engine, mover, foe)
     creature_passage.remember_crossing(engine, mover, foe, None)
     assert creature_passage.protection(engine, foe, mover) is None
     # Marked with the mover's Thread Line: difficult passage, and crossing
@@ -896,7 +885,7 @@ def test_yin_sinking_step_passes_only_marked_creatures_without_their_opportunity
     marks = [c for c in mover.conditions.values() if c.condition_id == creature_passage.MARK]
     assert len(marks) == 1 and marks[0].data["requires_mark"] == "Waning Mark" and marks[0].data["no_oa"] == "all"
     assert marks[0].expires_on == "END_OF_CURRENT_TURN"
-    assert creature_passage.permission(engine, mover, foe) is None
+    assert not creature_passage.grants(engine, mover, foe)
     assert creature_passage.protection(engine, foe, mover) is None
     engine._apply_condition(foe, mark_condition_id("Waning Mark", LEFT), "fixture:waning-mark", LEFT,
                             expires_on="UNTIL_REMOVED")
@@ -1146,10 +1135,10 @@ def test_retyped_rider_rows_do_what_the_bible_prints_in_play():
     assert len(night_passage) == 1 and night_passage[0].get("duration") == "concentration"
     engine = _move_engine()
     mover, foe = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
-    assert creature_passage.permission(engine, mover, foe) is None
+    assert not creature_passage.grants(engine, mover, foe)
     typed_executor.run_effects(_move_context(engine, mover), night_passage)
     assert "condition:typed.creature_passage" in {c.condition_id for c in mover.conditions.values()}
-    assert creature_passage.permission(engine, mover, foe) == "difficult"
+    assert {cost for cost, _ in creature_passage.grants(engine, mover, foe)} == {"difficult"}
 
     # Sumo Strike: a target no more than one size larger is pushed the printed 10 feet.
     gate = _rider_rows(SUMO_STRIKE, "if_size_at_most", larger=1)
@@ -2248,88 +2237,6 @@ def _probe_r15_karma_relief_ends_frightened():
     typed_executor.run_effects(ctx, rows)
     held = {c.condition_id for c in foe.conditions.values()}
     assert "condition:typed.prone" in held and "condition:typed.frightened" not in held
-
-
-def test_reapply_ended_hands_the_removed_condition_to_self():
-    # REMOVED1: "you gain the condition you removed" (life_take_affliction) --
-    # the condition the end_effect row ends is handed straight to the user.
-    engine = duel([])
-    ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
-    engine._apply_condition(foe, "condition:typed.grappled", "test:removed1", me.entity_id,
-                            expires_on="UNTIL_REMOVED", data={})
-    typed_executor.run_effects(ctx, [
-        {"type": "end_effect", "applies_to": "target", "conditions": ["grappled"]},
-        {"type": "reapply_ended", "applies_to": "self"},
-    ])
-    assert not any(c.condition_id == "condition:typed.grappled" for c in foe.conditions.values())
-    assert any(c.condition_id == "condition:typed.grappled" for c in me.conditions.values())
-
-
-def test_reapply_ended_hands_on_the_ended_affliction_not_its_companion():
-    # REMOVED1F1: ending an affliction also ends the companion it supplied
-    # (afflictions.remove_companions, on CONDITION_REMOVED). The hand-on must
-    # carry the affliction the row ended, not that companion.
-    engine = duel([])
-    ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
-    engine._apply_condition(foe, "condition:typed.affliction", "test:removed1", me.entity_id,
-                            expires_on="UNTIL_REMOVED",
-                            data={"rule": {}, "speed": 0, "ac": 0, "periodic": [], "menu": "test_menu",
-                                  "picks": [], "parts": {}, "pb": 2, "name": "Test Affliction",
-                                  "label": "Test Affliction"})
-    engine._apply_condition(foe, "condition:typed.silenced", "test:removed1", me.entity_id,
-                            expires_on="UNTIL_REMOVED",
-                            data={"companion_of": "affliction", "companion_menu": "test_menu"})
-    typed_executor.run_effects(ctx, [
-        {"type": "end_effect", "applies_to": "target", "conditions": ["affliction"]},
-        {"type": "reapply_ended", "applies_to": "self"},
-    ])
-    held_foe = {c.condition_id for c in foe.conditions.values()}
-    held_me = {c.condition_id for c in me.conditions.values()}
-    assert "condition:typed.affliction" not in held_foe
-    assert "condition:typed.silenced" not in held_foe
-    assert "condition:typed.affliction" in held_me
-    assert "condition:typed.silenced" not in held_me
-
-
-def test_relation_link_records_a_symmetric_two_creature_link():
-    # FORMN2 (ENGPREP1 section 6): a relation_link row writes the durable two-creature
-    # record on EACH partner (never in Relations side state), and the pure readers
-    # answer from those records alone.
-    from combat import relation_link
-
-    engine = duel([], ally_mids=[])
-    ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
-    ally = engine.state.actors[ALLY]
-    typed_executor.run_effects(ctx, [{
-        "type": "relation_link", "name": "jester_foil", "partners": "actor_target",
-        "duration": {"kind": "minutes", "amount": 1},
-        "payload": {"proposition": "Strike the Fool"}}])
-    for holder, other in ((me, foe), (foe, me)):
-        held = [c for c in holder.conditions.values()
-                if c.condition_id == "condition:typed.relation_link.jester_foil"]
-        assert len(held) == 1
-        assert held[0].data["partner_id"] == other.entity_id
-        assert held[0].data["link"] == "jester_foil"
-        assert held[0].data["proposition"] == "Strike the Fool"
-        assert held[0].expires_on  # the printed duration resolves; never fight-long by accident
-    assert relation_link.linked(engine, me, foe, "jester_foil")
-    assert relation_link.linked(engine, foe, me, "jester_foil")
-    assert relation_link.linked(engine, me, foe)
-    assert not relation_link.linked(engine, me, foe, "lightning_link")
-    assert relation_link.partner(engine, me, "jester_foil") is foe
-    assert relation_link.partner(engine, foe, "jester_foil") is me
-    assert relation_link.partner(engine, me, "lightning_link") is None
-
-    pair_ctx = typed_executor.Context(engine, me, ctx.action, None, ctx.typed, [foe, ally], foe, {})
-    typed_executor.run_effects(pair_ctx, [{
-        "type": "relation_link", "name": "lightning_link", "partners": "two_targets",
-        "duration": "until_start_of_your_next_turn"}])
-    assert relation_link.linked(engine, foe, ally, "lightning_link")
-    assert relation_link.partner(engine, ally, "lightning_link") is foe
-    assert not relation_link.linked(engine, me, foe, "lightning_link")
-    held = [c for c in foe.conditions.values()
-            if c.condition_id == "condition:typed.relation_link.lightning_link"]
-    assert held and held[0].expires_on
 
 
 def _probe_r15_dust_erode_ac_bonus():
@@ -4120,8 +4027,8 @@ def test_spiritual_pressure_buttons_carry_the_menu_cl_gate():
 
     typed = menus.toggles(info)[0].parameters["typed"]
     assert typed["min_cl"] == 5
-    assert min_cl_ready(None, typed) is False
-    assert min_cl_ready(None, {**typed, "numbers": {"cl": 5}}) is None
+    assert min_cl_ready(typed) is False
+    assert min_cl_ready({**typed, "numbers": {"cl": 5}}) is None
 
 
 def _pulse_of_fear_candidate(table, mid):
@@ -5230,8 +5137,7 @@ def test_unarmed_fixed_damage_is_not_sent_to_dice_tray(tmp_path, monkeypatch):
     assert roll["total"] == 5
     assert roll["dice"] == []
     assert roll["expression"] == "5+0"
-    rows = format_history_feed([event.model_dump(mode="json")], [roll], pre_state=None,
-                               post_state={"actors": {}}, actor_names={_FIX12_ME: "Fighter", _FIX12_FOE: "Foe"},
+    rows = format_history_feed([event.model_dump(mode="json")], [roll], post_state={"actors": {}}, actor_names={_FIX12_ME: "Fighter", _FIX12_FOE: "Foe"},
                                definition_names={strike.source_definition_id: "Unarmed Strike"})
     assert "Unarmed Strike damage" in rows[0]["summary"]
     assert "5+0" in rows[0]["summary"] and "1d2" not in rows[0]["summary"]
@@ -5376,8 +5282,8 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
     assert table.act(mid, candidate.candidate_id, state['menu']['decision_id'], state['menu']['state_version'],
                      state['last_sequence'], [])['status'] == 'COMMITTED'
     fresh = CombatService(ROOT, tmp_path)
-    boundary = fresh.persistence.history_boundaries(mid)['boundaries'][-1]
-    rolls = [e['payload'] for e in boundary['events'] if e['event_type'] == 'DAMAGE_ROLLED']
+    events = last_events(fresh.persistence, mid)
+    rolls = [e['payload'] for e in events if e['event_type'] == 'DAMAGE_ROLLED']
     dice_count = count * (2 if critical else 1)
     assert [roll['expression'] for roll in rolls] == [f'{dice_count}d8{modifier:+d}']
     reloaded = fresh._load_session(mid).engine.state
@@ -7582,24 +7488,11 @@ def _probe_mountain_felling_axe_body(mechanic_id, monkeypatch):
     assert reach_bonus.current_reach(engine, actor, variant) == 5
 
 
-def _probe_thread_net_flight(mechanic_id, monkeypatch):
-    from combat import flight
-
-    engine = factory_engine("MOVEPERM-FLY")
-    actor = engine.state.actors[engine.state.current_actor_id]
-    actor.fly_speed_ft = 30
-    assert flight.profile(engine, actor).speed_ft == 30
-    engine._apply_condition(actor, mechanic_id, "test:net", actor.entity_id,
-                            expires_on="START_OF_SOURCE_NEXT_TURN", data={"fly_speed_reduction_ft": 20})
-    assert flight.profile(engine, actor).speed_ft == 10
-
-
 MOVEPERM1_ROWS = (
     ("tianxia.talent.earth.deep_root_stance_body_bonus_action", _probe_deep_root_stance),
     ("test:bundle", _probe_bundle_forced_movement),
     ("test:plain", _probe_plain_creature_moves_as_today),
     ("tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation", _probe_mountain_felling_axe_body),
-    ("condition:typed.thread_net_flight", _probe_thread_net_flight),
 )
 
 

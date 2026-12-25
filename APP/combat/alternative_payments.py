@@ -3,7 +3,7 @@
 This is substitution, not a resource grant/refund or damage packet. Ability
 consumers own their rate, eligibility, usage limits and automatic-use policy.
 
-Option admission payments also live here (formerly the ext option_payments module):
+Option admission payments also live here:
 a top-level spend_resource with a resolved resource, positive integer flat
 amount and no formula is a price, not a contingent effect. It moves into
 ActionDefinition.costs at compile time so normal manual/AI admission refuses
@@ -14,19 +14,8 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from .diagnostics import error, RecoveryDisposition
 from .rule_help import printed_rule_text
 from .source_expressions import mechanic_of
-
-
-@dataclass(frozen=True)
-class PaymentAlternative:
-    source_id: str
-    label: str
-    covered: tuple[tuple[str, int], ...]
-    costs: tuple[tuple[str, int], ...] = ()
-    hp_cost: int = 0
-    minimum_hp: int = 1
 
 
 def totals(rows):
@@ -109,7 +98,7 @@ def choose_spend(engine, row, reactor, checkpoint, maximum, automatic, trigger):
     return int(decision.option_ids[0]) if decision is not None and decision.selection == "USE" else 0
 
 
-# ---- folded from combat/ext/option_payments.py (ENGINEIN4B): Admission costs for unconditional, fixed self-payment in typed options. ----
+# ---- Admission costs for unconditional, fixed self-payment in typed options ----
 
 from .history_feed import note
 
@@ -228,7 +217,7 @@ def legacy_option_start(engine, actor, action):
     return None
 
 
-# ---- folded from combat/ext/choice_costs.py (ENGINEIN4B): One price, one wording, one payment: the shared cost quote for choice prompts. ----
+# ---- One price, one wording, one payment: the shared cost quote for choice prompts ----
 # Trigger keys the choice transport already carries to the table.
 COST = "cost"
 POOL = "paying_pool"
@@ -305,14 +294,3 @@ def separating(action_cost: str, own_cost: str) -> str:
     if not action_cost:
         return own_cost
     return f"{own_cost} to answer this choice; the action you are already paying for costs {action_cost} separately"
-
-
-def covering(costs: Any) -> str:
-    """What a payment menu has to cover, phrased so it cannot be read as the price paid.
-
-    The options of that menu each name their own price in their label, and the
-    price actually paid is the option chosen -- HP, or a different pool. So the
-    header names the amount being covered and points at the options.
-    """
-    text = quote(costs)
-    return f"{text} to cover; each option below states what paying it costs you" if text else ""

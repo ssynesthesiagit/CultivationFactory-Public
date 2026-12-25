@@ -54,22 +54,3 @@ def grid_with_minimum(engine,minimum):
         permitted={c for c in potential-barred if not static.terrain_at(c,'BLOCKED')}
         return OpeningGrid(engine.grid,permitted) if permitted else engine.grid
     return memo(engine,('opening_passage_geometry',minimum),calculate)
-
-
-def solid_grid(engine):
-    """Settlement geometry also counts walls temporarily omitted under occupants."""
-    from . import zones
-    from copy import deepcopy
-    doc=deepcopy(engine.battlefield_document)
-    for zone in zones.typed_zones(engine):
-        wall=zone.trigger_profile.get('wall') or {}
-        if not zone.active or not wall.get('blocks_movement'):continue
-        row={'region_id':zone.zone_id,'terrain_type':'BLOCKED','movement_cost':0,
-             'cells':[{'x':p.x,'y':p.y} for p in zone.affected_cells
-                      if (p.x,p.y) not in {tuple(o['cell']) for o in zone.trigger_profile.get('openings') or ()}]}
-        if wall.get('height_ft') is not None:
-            row.update(height_ft=wall['height_ft'],base_altitude_ft=wall.get('base_altitude_ft',0))
-        doc['terrain_regions'].append(row)
-    return SquareGrid(doc)
-
-

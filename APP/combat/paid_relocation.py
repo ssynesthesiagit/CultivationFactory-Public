@@ -15,23 +15,6 @@ from typing import Any
 from .control_flow import CheckpointError, ControllerPause
 
 
-class RelocationVeto(CheckpointError):
-    """A paid relocation is illegal; even observational hooks must roll back."""
-
-
-@dataclass(frozen=True)
-class Restriction:
-    reason: str
-    resource_ids: frozenset[str]
-
-    def __post_init__(self):
-        if not isinstance(self.reason, str) or not self.reason.strip():
-            raise CheckpointError("A relocation restriction needs a readable reason.")
-        if (not isinstance(self.resource_ids, frozenset) or not self.resource_ids
-                or any(not isinstance(value, str) or not value for value in self.resource_ids)):
-            raise CheckpointError("A relocation restriction needs a nonempty frozenset of resource IDs.")
-
-
 @dataclass(frozen=True)
 class ActivationView:
     actor_id: str | None
@@ -173,13 +156,13 @@ def technique_completed(ctx):
         tracker.completed_techniques.append((ctx, tracker.owner))
 
 
-def settle_techniques(engine, *, current_only=False):
+def settle_techniques(engine):
     """Drain the just-completed queue (no technique_resolved consumer remains)."""
     tracker = _tracker(engine)
     if tracker is None:
         return
     tracker.completed_techniques = [(ctx, owner) for ctx, owner in tracker.completed_techniques
-                                    if current_only and owner is not tracker.owner]
+                                    if (owner is not tracker.owner)]
 
 
 def settle_activation(engine, source_id, intent):
@@ -194,21 +177,7 @@ def settle_activation(engine, source_id, intent):
         return
     from .falling import settle
     settle(engine, source_id, intent)
-    settle_techniques(engine, current_only=True)
-
-
-@contextmanager
-def completion_scope(engine, receipt, source_id, intent=None):
-    """Resume a deferred technique's owner through its final event phase.
-
-    Callers retain capture(engine) beside their existing deferred effect using
-    retain/take; receipts stay transient. Pauses/errors propagate.
-    """
-    owner = getattr(receipt, "owner", None)
-    with engine._response_consequence(owner.actor if owner is not None else None,
-                                      source_id, "technique completion"), causal_scope(engine, receipt):
-        yield
-        settle_activation(engine, source_id, intent)
+    settle_techniques(engine)
 
 
 def capture(engine):
@@ -224,17 +193,6 @@ def retain(engine, key, receipt):
         if receipt is not None and (not isinstance(receipt, _CapturedOwner) or receipt.tracker is not tracker):
             raise CheckpointError("A deferred effect belongs to a different transaction.")
         tracker.retained[key] = receipt
-
-
-def take(engine, key):
-    tracker = _tracker(engine)
-    return tracker.retained.pop(key, None) if tracker is not None else None
-
-
-def retained_owner(engine, key):
-    """Read a retained owner shared by several aftermath callbacks."""
-    tracker = _tracker(engine)
-    return tracker.retained.get(key) if tracker is not None else None
 
 
 def preserve_pending(engine, attribute):
@@ -273,15 +231,6 @@ def take_effect(engine, effect):
     if tracker is None:
         return None
     saved = tracker.retained.pop(("effect_owner", id(effect)), None)
-    return saved[1] if saved is not None and saved[0] is effect else None
-
-
-def effect_owner(engine, effect):
-    """Read an exact retained effect's owner without consuming its receipt."""
-    tracker = _tracker(engine)
-    if tracker is None:
-        return None
-    saved = tracker.retained.get(("effect_owner", id(effect)))
     return saved[1] if saved is not None and saved[0] is effect else None
 
 
@@ -459,7 +408,6 @@ def refund(engine, actor, resource_id, amount, cost_source_id):
             owner.refunded_sources[key] = owner.refunded_sources.get(key, 0) + actual
             owner.refunds[resource_id] = owner.refunds.get(resource_id, 0) + actual
 
-# --- Folded from APP/combat/ext/teleport_steps.py (ENGINLIVE20).
 from typing import Any, NamedTuple
 
 from .destination_labels import destination_label, same_square_heights
@@ -660,7 +608,7 @@ def standing_levels(engine: Any) -> range:
 
 
 def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any = None,
-                    action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
+                    action: Any = None, viewer: Any = None, requires_sight: bool = True,
                     volume_checked: bool = False, anchors_checked: bool = False) -> bool:
     """Pure geometry/perception query, without dispatching candidate hooks.
 
@@ -678,14 +626,10 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
             and (cell.x, cell.y, cell.z) not in anchors:
         return False
     if not volume_checked:
-        if occupied_cells is None:
-            from .candidate_knowledge import active as observed_query
-            legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor),
-                                             occupied_cells=engine._occupied_volumes_except(
-                                                 actor.entity_id, observed=observed_query(engine)))
-        else:
-            legal = engine.grid.placement_legal(cell, footprint=engine._footprint(actor),
-                                                occupied_cells=occupied_cells)
+        from .candidate_knowledge import active as observed_query
+        legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor),
+                                         occupied_cells=engine._occupied_volumes_except(
+                                             actor.entity_id, observed=observed_query(engine)))
         if not legal:
             return False
     # A free volume is not yet a standing place: an aerial square needs support or a
@@ -737,17 +681,6 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
     return True
-
-
-def destination_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any = None,
-                        action: Any = None, occupied_cells=None, viewer: Any = None, requires_sight: bool = True,
-                        volume_checked: bool = False) -> bool:
-    """Single-cell picker query: pure landing rules plus owning candidate restrictions."""
-    if not landing_allowed(engine, actor, cell, feet, where=where, action=action,
-                           occupied_cells=occupied_cells, viewer=viewer, requires_sight=requires_sight,
-                           volume_checked=volume_checked):
-        return False
-    return _candidate_allows(engine, actor, cell, action)
 
 
 def _candidate_allows(engine: Any, actor: Any, cell: Any, action: Any) -> bool:
@@ -915,7 +848,7 @@ def map_pick(engine: Any, choice: dict, context: dict) -> dict | None:
 
 
 def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter: Any = None,
-                    payment_on_accept: bool = False, where: Any = None) -> "Destination":
+                    where: Any = None) -> "Destination":
     """Ask who is asking where to land; ``Destination`` says the square and whether anyone was asked.
 
     Shared by every self-teleport: combat/typed_executor.py ``block_movement`` calls it when a self-scoped
@@ -963,7 +896,7 @@ def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter:
                  prompt=(f"{label}: {actor.display_name} chooses a highlighted, unoccupied square up to {reach} feet "
                          f"away that meets this ability's destination rules, and teleports there, or stays where it is. "
                          f"A teleport costs no movement; "
-                         f"{'declining spends nothing' if payment_on_accept else payment_text(ctx)}."))
+                         f"{payment_text(ctx)}."))
     answer = Destination(position_of(chosen[0]) if chosen else None, answered(engine, checkpoint, actor, choice_id))
     if isinstance(hops, dict):
         hops[key] = answer
@@ -1001,7 +934,7 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     name = str(row.get("name") or ctx.action.display_name)
     # A hop granted by a Reaction names what set it off, in the printed words, so the question names the
     # ability, the triggering action and the creature.  The row's own ``trigger`` is kept when it has one.
-    # combat/ext/trigger_source names the action actually in flight and the creature that used it, so the
+    # The action actually in flight and the creature that used it are named, so the
     # question says "after Mo Ruo's Sever the Standard" instead of the row's own generic phrase.  A row with
     # no ``trigger`` is still named by the real action in flight; without one in flight the row keeps its
     # own words exactly as before.

@@ -17,16 +17,6 @@ class SurfacePoint(NamedTuple):
     z: int
 
 
-def surface_point(waypoint, cell):
-    """Midpoint of the face between adjacent grid centres, in grid units.
-
-    Projectile routes store the integer waypoint and surface cell; sight and
-    physical effect validation derive this same exact endpoint from them.
-    """
-    return SurfacePoint(Fraction(waypoint.x + cell['x'], 2),
-                        Fraction(waypoint.y + cell['y'], 2), waypoint.z)
-
-
 def point(cell):
     if isinstance(cell, Position):
         return cell.x, cell.y, cell.z

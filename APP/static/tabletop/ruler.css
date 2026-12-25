@@ -1,4 +1,4 @@
-/* The map ruler (owner feedback desk FD-17): right-press a square and drag to another one to read
+/* The map ruler: right-press a square and drag to another one to read
    the distance. The overlay lives in the viewport's pixels, not the map's, so the length tag keeps
    the same readable size at every zoom. Only the table loads this file; the map editor has no ruler. */
 .tt-ruler-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }

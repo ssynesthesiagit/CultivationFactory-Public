@@ -43,41 +43,6 @@ _DEPTH = "_prior_event_depth"
 _WINDOWS = ("INTENT_ACCEPTED", "ATTACK_ROLLED")
 
 
-def prior_generated_units(engine: Any, actor_id: str, resource_id: str, producer_id: str,
-                          *, before_sequence: int, transaction_id: str) -> int:
-    """Return guaranteed unspent credit from an exact prior native producer.
-
-    Heart-Ash's Cautery value provider consumes this public, read-only ledger.
-    It supplements (never replaces) native affordability and same-event holds.
-    Initial/unknown/other-source balances confer no credit. Every spend and
-    expiry consumes credited units first; mixed multi-unit pools therefore
-    return a conservative lower bound, while Funeral Ash's one-unit pool is
-    exact. Query before the candidate payment, then let its native owner pay.
-    No resource is granted, reserved or mutated by a preview.
-    """
-    credit = 0
-    for event in engine.events:
-        if event.sequence >= before_sequence:
-            break
-        if event.actor_id != actor_id:
-            continue
-        payload = event.payload or {}
-        if (payload.get('resource_id') or event.source_definition_id) != resource_id:
-            continue
-        if event.event_type == 'RESOURCE_GAINED':
-            if event.source_definition_id == producer_id and event.transaction_id != transaction_id:
-                credit += max(0, int(payload.get('gained') or 0))
-            credit = min(credit, max(0, int(payload.get('current') or 0)))
-        elif event.event_type == 'RESOURCE_SPENT':
-            credit = min(max(0, credit - int(payload.get('amount') or 0)),
-                         max(0, int(payload.get('remaining') or 0)))
-        elif event.event_type == 'RESOURCE_EXPIRED':
-            credit = min(credit, max(0, int(payload.get('after') or 0)))
-        elif event.event_type == 'RESOURCE_MAXIMUM_CHANGED':
-            credit = min(credit, max(0, int(payload.get('current') or 0)))
-    return credit
-
-
 def _window(engine: Any) -> int:
     return int(engine.__dict__.get(_WINDOW) or 0)
 

@@ -89,7 +89,6 @@ def require_on_hit(effect: dict[str, Any], source: str) -> dict[str, Any] | None
     return value
 
 
-# ---- folded from combat/ext/riders_shared.py (ENGINFINAL2) ----
 # Shared helpers used by riders_metal, next_damage_bonus and thread_lines.
 EXPOSED = "condition:typed.exposed"
 
@@ -312,14 +311,6 @@ def attack_target(engine: Any) -> Any:
 
 
 # ------------------------------------------------------------------------------------------------ expose
-def expose(ctx: Any, eff: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
-
-    bonus = ctx.numbers.get("pb", 2) if str(eff.get("bonus")) == "pb" else int(eff.get("bonus") or 0)
-    for subject in _default_subject(ctx, eff, harmful=True):
-        ctx.engine._apply_condition(subject, EXPOSED, ctx.source, ctx.actor.entity_id,
-                                    expires_on=effect_expiry(ctx, eff, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
-                                    data={"bonus": int(bonus), "next": bool(eff.get("next", True)), "label": f"Exposed (+{bonus} to the next attack against it)"})
 
 
 def exposed_bonus(ctx: Any, actor: Any) -> int | None:

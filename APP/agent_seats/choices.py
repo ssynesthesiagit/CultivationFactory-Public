@@ -189,7 +189,7 @@ def option_description(row, legal):
 
 
 def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
-                 choices_bytes=None, max_options=6, *, experiment=None):
+                 choices_bytes=None, max_options=6):
     """Distinct ranked plans with a protected tactical move and neutral End.
 
     Each candidate ends the turn after its ranked action and, when possible,
@@ -197,15 +197,8 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
     Legality is deliberately checked again after the first step, rather than
     predicting a hit, hidden creature, or reaction. Smaller plan limits apply.
     Sparse menus offer fewer choices instead of inventing actions.
-    Only explicit experiment="menuprune1", max_options="all" removes display
-    shortlisting; provider registries never accept this experiment setting.
     """
-    full = max_options == "all" and experiment == "menuprune1"
-    if max_options == "all" and not full:
-        raise ValueError("Full menus require the explicit menuprune1 experiment")
     choices_bytes = PROMPT_BYTES if choices_bytes is None else choices_bytes
-    if full:
-        max_options = max(12, len(legal) * 6 + 1)
     end = next((k for k, v in legal.items() if v["action"] == "End turn"), None)
     if end is None:
         names = perceived_names(view)
@@ -257,12 +250,12 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
         signature = (row["action"], row.get("source"), tuple(row.get("targets", [])),
                      tuple(sorted((row.get("destination") or {}).items())) if moving else (),
                      tuple(row.get("options", [])))
-        if not full and (signature in seen or (moving and key not in tactics and key != builtin)):
+        if signature in seen or (moving and key not in tactics and key != builtin):
             continue
         family = row["action"].partition(": ")[0]
         family_limit = (1 if row.get("economy") in {"NONE", "FREE", "Free"}
                         else 3 if max_options > 6 else 2)
-        if not full and not moving and key != builtin and families.get(family, 0) >= family_limit:
+        if not moving and key != builtin and families.get(family, 0) >= family_limit:
             continue
         seen.add(signature)
         if not moving:
@@ -293,7 +286,7 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
         effect = "; ".join(dict.fromkeys(
             option_description(legal[k], legal) for k in plan[:-1]))
         label = ", then ".join(step(k) for k in plan[:-1])
-        if not full and any(o.label == label and o.effect == effect for o in options):
+        if any(o.label == label and o.effect == effect for o in options):
             continue  # opaque option variants must not become identical letters
         options.append(Option({"plan": plan}, label, reason, effect))
         # Larger budgets earn genuinely different compositions, including
@@ -322,7 +315,7 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
                 combined = [*active, end]
                 options.append(Option({"plan": combined}, ", then ".join(step(k) for k in active),
                                       reason, "; ".join(dict.fromkeys(option_description(legal[k], legal) for k in active))))
-        if not full and len(options) >= max_options * 6:
+        if len(options) >= max_options * 6:
             break
     # Composition is used only to prioritize diversity, never to declare
     # reordered execution equivalent. Offer a reorder only when no different
@@ -333,8 +326,8 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
         different = [o for o in options[1:] if composition(o) != primary_composition]
         reorders = [o for o in options[1:] if composition(o) == primary_composition]
         pool = []
-        for option in (options if full else [options[0], *(different if different else reorders[:1])]):
-            if full or not any(o.label == option.label and o.effect == option.effect for o in pool):
+        for option in [options[0], *(different if different else reorders[:1])]:
+            if not any(o.label == option.label and o.effect == option.effect for o in pool):
                 pool.append(option)
         # Movement gets a slot even if optional action combinations came first.
         tactical_option = next((o for o in pool if len(o.answer["plan"]) == 2
@@ -379,7 +372,7 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
             for o in pool:
                 take(o)
             pool = selected
-        options = pool if full else pool[:max_options - 1]
+        options = pool[:max_options - 1]
     safe_end = Option({"plan": [end]}, "End turn here", "", "take no further action")
     if builtin == end:
         options.insert(0, safe_end)
@@ -392,13 +385,12 @@ def turn_options(view, legal, builtin, ranked=(), scores=None, limit=32,
     return TurnOptions(options, tactics, flight_keys)
 
 
-def reaction_options(legal, builtin, *, experiment=None):
+def reaction_options(legal, builtin):
     """Complete responses; mechanics are never shortened to fit a menu.
 
     The prompt shares ability/summary once and can remove alternatives/context.
     Labels, descriptions and spend amounts belong to the executable choice.
     """
-    full = experiment == "menuprune1"
     options = []
     choice = legal.get("choice") or {}
     rows = {o["id"]: o for o in choice.get("options", [])}
@@ -431,17 +423,15 @@ def reaction_options(legal, builtin, *, experiment=None):
         options.append(Option(answer, label, reason, effect))
     add(builtin, "controller's pick")
     maximum = min(choice.get("maximum", 0), len(rows))
-    # Live enumeration is bounded. The explicit offline experiment enumerates
-    # every eligible response; it must never silently substitute a shortlist.
     for count in range(choice.get("minimum", 0), maximum + 1):
-        for ids in (itertools.combinations(rows, count) if full else itertools.islice(itertools.combinations(rows, count), 6)):
+        for ids in itertools.islice(itertools.combinations(rows, count), 6):
             for spend in legal.get("spend_options", [0]):
-                if not full and len(options) >= 5:
+                if len(options) >= 5:
                     break
                 add({"selection": "USE", "option_ids": list(ids), "spend": spend}, "use an offered response")
-            if not full and len(options) >= 5:
+            if len(options) >= 5:
                 break
-        if not full and len(options) >= 5:
+        if len(options) >= 5:
             break
     if choice.get("allow_decline", True):
         add({"selection": "DECLINE", "option_ids": [], "spend": 0}, "save the reaction")
@@ -449,7 +439,7 @@ def reaction_options(legal, builtin, *, experiment=None):
 
 
 def build_prompt(view, options, kind, legal, repair=None,
-                 choices_bytes=None, max_options=6, guidance="", *, experiment=None):
+                 choices_bytes=None, max_options=6, guidance=""):
     """Return bounded text and the exact letter-to-answer mapping offered.
 
     Own HP/position and all perceived actor positions remain mandatory, as do
@@ -458,12 +448,9 @@ def build_prompt(view, options, kind, legal, repair=None,
     retained mechanics are complete. Required overflow fails before dispatch.
     """
     choices_bytes = PROMPT_BYTES if choices_bytes is None else choices_bytes
-    full = max_options == "all" and experiment == "menuprune1"
-    if max_options == "all" and not full:
-        raise ValueError("Full menus require the explicit menuprune1 experiment")
-    max_options = len(options) if full else shortlist_limit(choices_bytes, max_options)
+    max_options = shortlist_limit(choices_bytes, max_options)
     def token(i):
-        return chr(65 + i) if i < 26 else f"P{i + 1}"
+        return chr(65 + i)
     own = next(a for a in view["actors"] if a["entity_id"] == view["fighter"])
     dao = dao_line(view)
     p = own.get("position")
@@ -557,11 +544,8 @@ def build_prompt(view, options, kind, legal, repair=None,
     flight_keys = getattr(options, "flight_keys", ()) if not reaction else ()
     while True:
         # Advertise the actual packed range, never removed alternatives.
-        letters = ("one offered option ID" if full and len(selected) > 26 else
-                   "A" if len(selected) == 1 else "A-" + token(len(selected) - 1))
+        letters = "A" if len(selected) == 1 else "A-" + token(len(selected) - 1)
         instructions = SYSTEM.replace("Choose one complete plan; End is implicit.", "Choose one follow-up to resolve the current action.") if follow_up else SYSTEM
-        if full and len(selected) > 26:
-            instructions = instructions.replace("one offered letter", "one offered option ID")
         prefix = instructions + "\n" + guidance + "Fighter: " + action_label(own.get("display_name")) + "\n" + dao + "\nSituation:\n"
         # Reasons are optional; mechanics and situation are complete or fail closed.
         for reasons in ((False,) if reaction else (True, False)):
@@ -583,8 +567,6 @@ def build_prompt(view, options, kind, legal, repair=None,
                     prompt = guidance + "Reply " + letters + "\n" + dao_line(view, width) + "\nSituation:\n" + "\n".join(context + facts + option_lines(selected, compact=True))
                     if len(selected) <= max_options and fits(prompt, minimum=True):
                         return prompt, {token(i): o.answer for i, o in enumerate(selected)}
-        if full:
-            raise ValueError("Full experiment menu exceeds prompt budget; no options removed")
         # Keep the built-in plan (first) and safe End/Pass (last). Long complete
         # plans or mandatory reactions may need fewer than four choices; never
         # hide a step by chopping its label to meet the byte budget.

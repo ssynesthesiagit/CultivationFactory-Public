@@ -313,7 +313,7 @@ def _rest_reason(engine: Any, actor: Any, action: Any) -> str | None:
 
 
 def rest_left_explained(engine: Any, actor: Any, candidate: Any, action: Any) -> str | None:
-    """The reason beside a refused rest-of-the-Attack expansion (combat/ext/__init__.py availability hooks)."""
+    """The reason beside a refused rest-of-the-Attack expansion."""
     return _rest_reason(engine, actor, action)
 
 

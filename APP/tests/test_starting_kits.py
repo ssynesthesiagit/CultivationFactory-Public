@@ -85,13 +85,6 @@ def test_performer_may_choose_any_instrument() -> None:
         assert instrument["selected"] == menu["options"][0]
 
 
-def test_wealth_varies_widely_by_background_and_fortune() -> None:
-    orphan = [starting_kits.wealth_multiplier("tianxia.background.abandoned_orphan", f"s{i}")["multiplier"] for i in range(200)]
-    heir = [starting_kits.wealth_multiplier("tianxia.background.clan_heir", f"s{i}")["multiplier"] for i in range(200)]
-    assert max(orphan) <= 0.75 and min(heir) >= 0.4 and max(heir) == 12.0
-    assert sum(heir) / len(heir) > 10 * sum(orphan) / len(orphan)
-
-
 def test_purchases_require_option_b_and_affordable_catalog_items() -> None:
     with pytest.raises(FoundryError):
         resolve_starting_kit("tianxia.background.forest_hermit", "tianxia.path.body_refining", path_option="option_a", picks={"background:1": 0, "path:1": 0, "path:2": 0}, seed="s", purchases=["tianxia.mortal.weapon.jian"])

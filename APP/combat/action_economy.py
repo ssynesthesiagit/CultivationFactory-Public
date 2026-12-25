@@ -20,11 +20,6 @@ def group_for(economy: str) -> str:
     return GROUPS.get(str(economy), "actions")
 
 
-def economy_label(economy: str) -> str:
-    """The plain slot words for one use ("Bonus Action"), falling back to the section label."""
-    return SPEND.get(str(economy)) or LABELS.get(str(economy), "Action")
-
-
 def spend_clause(economy: str) -> str:
     """'used your Bonus Action', or '' when a use spends no turn slot (No action, Free, Movement)."""
     label = SPEND.get(str(economy))

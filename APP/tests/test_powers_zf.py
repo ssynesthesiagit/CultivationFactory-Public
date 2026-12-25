@@ -180,10 +180,10 @@ def test_a_death_save_without_advantage_and_an_erased_failure():
     f.ally.current_hp, f.ally.life_state = 0, "DYING"
     life_state.add_failed_death_save(f.e, f.ally, "test")
     run(f, ALLY, {"type": "death_save_now", "applies_to": "target", "result": "erase"})
-    assert life_state.failed_death_saves(f.ally) == 0
+    assert life_state._record(f.ally)["bad"] == 0
     script(f.e, [3, 17, 17])  # with Advantage the 17 would count
     run(f, ALLY, {"type": "death_save_now", "applies_to": "target", "plain": True})
-    assert life_state.failed_death_saves(f.ally) == 1
+    assert life_state._record(f.ally)["bad"] == 1
 
 
 def test_an_overdraw_goes_deeper():

@@ -5,7 +5,7 @@ One table, so a printed light is named once and never guessed from prose. Two co
     combat/factory_compiler.py::_zone_visual   the zone an ability leaves carries the row's printed radii; the
                                                radius the compiler used to read out of the rules text is kept only
                                                for a mechanic this table does not name
-    combat/ext/printed_light.py                a lasting condition or modifier the ability places makes its holder
+    combat/lighting.py                         a lasting condition or modifier the ability places makes its holder
                                                shed the row's light for exactly as long as that state lasts
 
 A row is:
@@ -19,7 +19,7 @@ prefix match, e.g. "condition:typed.exposed") or "modifier" for a rider that lan
 holding that state sheds the light; nothing else does. A row with no ``state`` is carried by its own producer -- a
 zone's visual.light (Living Wax Form's Wick Body candlelight), a summon's light (Ghost Lantern), or a condition the
 ability's producer writes itself (Cinder Touch's Revealing Ember; the ``light`` typed effect and the mark-spent /
-reaction producers in combat/ext/printed_light.py) -- so this table must not add a second emitter.
+reaction producers) -- so this table must not add a second emitter.
 
 Nothing here is saved, and nothing here changes a fight by itself: it is data the model and the compiler read.
 """
@@ -27,6 +27,7 @@ Nothing here is saved, and nothing here changes a fight by itself: it is data th
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -67,15 +68,11 @@ def state_rows() -> tuple[dict[str, Any], ...]:
     """The rows whose light rides a lasting condition or modifier on a creature (the ones no zone or summon carries)."""
     return tuple(found for found in _table(PATH).values() if found.get("state"))
 
-# --- Folded from combat.ext.printed_light (ENGINEIN2D).
 # Printed ability lights that ride a lasting state on a creature. A row with a
 # state names the condition id (a prefix) or "modifier" that the ability files on
 # the creature it affects: while that state is on an active creature, it sheds
 # the row's printed radii for exactly as long as the state lasts -- the state IS
 # the clock. The light effect covers a trigger that is not a lasting condition.
-
-#: The compiled passive row that records ownership of talents with no action or passive state of their own.
-BLOCK = "printed_light"
 
 
 def _held(actor: Any) -> list[tuple[str, str]]:
@@ -106,12 +103,6 @@ def _carries(state: str, mechanic: str, held: Iterable[tuple[str, str]]) -> bool
     if state == "modifier":
         return any(kind == "modifier" and _names(source, mechanic) for kind, source in held)
     return any(kind.startswith(state) and _names(source, mechanic) for kind, source in held)
-
-
-def owns(engine: Any, actor: Any, feature: str) -> bool:
-    """Whether this fighter compiled a passive row of the named printed-light talent."""
-    return any(row.get("block") == BLOCK and row.get("feature_id") == feature
-               for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, ()))
 
 
 def shed(engine: Any, subject: Any, mechanic: str, source: str, actor_id: str, expires_on: str | None) -> None:
@@ -145,7 +136,7 @@ def light_effect(ctx: Any, row: dict[str, Any]) -> None:
     from .typed_executor import default_subjects, effect_expiry
 
     mechanic = row.get("light") or ctx.source
-    for subject in default_subjects(ctx, row, harmful=False):
+    for subject in default_subjects(ctx, row):
         shed(ctx.engine, subject, mechanic, ctx.source, ctx.actor.entity_id,
              effect_expiry(ctx, row, subject, condition=True))
 

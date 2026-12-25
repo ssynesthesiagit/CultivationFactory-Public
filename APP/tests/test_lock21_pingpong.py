@@ -120,11 +120,12 @@ def commit_move(table, mid, candidate):
     assert result['status'] == 'COMMITTED', result
 
 
-def choice_with_retreat(context, destination):
+def weighed(context, destination):
     # Keep End Turn: a movement-only menu intentionally bypasses suppression.
     context = context.model_copy(update={'legal_candidates': tuple(c for c in context.legal_candidates
         if c.kind == 'END_TURN' or c.kind == 'MOVE' and c.destination == destination)})
-    return LocalDeterministicController().choose_primary_action(context)
+    record = LocalDeterministicController().choose_primary_action(context).record
+    return {score.candidate_id for score in record.scored_alternatives}
 
 
 def test_hazard_damage_resets_earlier_endpoints_through_table_reload(tmp_path, monkeypatch):
@@ -164,9 +165,9 @@ def test_hazard_damage_resets_earlier_endpoints_through_table_reload(tmp_path, m
         combat._load_session(mid).engine, policy, for_ai=True).movement_endpoints
     for destination in previous.movement_endpoints:
         candidate = move_candidate(engine, destination.x)
-        assert candidate.candidate_id in choice_with_retreat(context, destination).record.legal_alternatives
+        assert candidate.candidate_id in weighed(context, destination)
         stale = context.model_copy(update={'movement_endpoints': previous.movement_endpoints})
-        assert candidate.candidate_id not in choice_with_retreat(stale, destination).record.legal_alternatives
+        assert candidate.candidate_id not in weighed(stale, destination)
     commit_move(table, mid, move_candidate(engine, 1))
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert loaded.engine.state.actors[actor_id].position == Position(x=1, y=4)
@@ -187,7 +188,7 @@ def test_old_ground_crossing_and_intermediate_destination_stay_eligible(tmp_path
     assert Position(x=2, y=4) in candidate.canonical_path
     if destination == 0:
         assert Position(x=1, y=4) in candidate.canonical_path[1:-1]
-    assert candidate.candidate_id in choice_with_retreat(context, candidate.destination).record.legal_alternatives
+    assert candidate.candidate_id in weighed(context, candidate.destination)
     commit_move(table, mid, candidate)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert loaded.engine.state.actors[actor_id].position == candidate.destination

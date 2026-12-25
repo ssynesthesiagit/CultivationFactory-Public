@@ -1,7 +1,6 @@
 """Generic named terrain creation and duration transitions.
 
-Shared by combat/terrain_materials.terrain_patch, zones.expire_owned_zones,
-and combat/ext/magma_crust.shape (one-square cooling with its own duration).
+Shared by combat/terrain_materials.terrain_patch, and zones.expire_owned_zones.
 create_patch stores only JSON rules/numbers and emits the ordinary zone event.
 A transition reuses the surviving cells, owner, source and geometry, but builds
 the destination terrain's own hazards and difficulty rather than copying them.

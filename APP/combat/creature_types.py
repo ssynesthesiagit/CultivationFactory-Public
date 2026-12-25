@@ -6,8 +6,7 @@ punctuation inside a printed label is preserved rather than interpreted.
 Explicit physiology mappings also travel in this existing persisted field as
 reserved string labels (combat.physiology); types_for exposes only creature kinds.
 
-Creature-kind matching for typed rows lives here too (formerly the
-ext creature_kinds module, rider lane C12, 2026-09-30 -- shared helper).
+Creature-kind matching for typed rows lives here too.
 This module is the one place that answers "is this creature of that kind":
 
   matches(actor, kinds)   True when the creature carries one of the printed labels (case-insensitive, exact label;
@@ -79,12 +78,6 @@ def types_for(actor: Any) -> tuple[str, ...]:
     return tuple(label for label in actor.creature_types if not label.casefold().startswith('physiology:'))
 
 
-def has_type(actor: Any, label: str) -> bool:
-    """Case-insensitive exact printed-label query; no inferred classifications."""
-    wanted = ' '.join(label.split()).casefold()
-    return any(value.casefold() == wanted for value in types_for(actor))
-
-
 UNCLEAN = ("undead", "demon", "fiend", "corrupted spirit", "possession entity", "possessed", "possessing", "unclean")
 # Explicit printed vocabulary only. Animated is not automatically a Construct;
 # Mindless is not inferred from Intelligence, immunity, or being Undead.
@@ -150,19 +143,6 @@ def _matches(have: Any, actor: Any, kinds: Any) -> bool:
         kind = _norm(kind)
         wanted.update(_norm(member) for member in UNCLEAN) if kind == "unclean" else wanted.add(kind)
     return bool(have & wanted)
-
-
-def normalize(label: Any) -> str:
-    """One printed label in the spelling :func:`matches` compares by (shared by Fate's Hallow category menu).
-
-    Lets a caller that lists categories of its own (the Hallow Mandate Edict menu, which offers the printed
-    list plus the categories this fight's creatures carry) drop the ones it already lists.
-    """
-    return _norm(str(label))
-
-
-def is_unclean(actor: Any) -> bool:
-    return matches(actor, ["unclean"])
 
 
 def owns_modifier(engine: Any, actor: Any, feature: str) -> bool:

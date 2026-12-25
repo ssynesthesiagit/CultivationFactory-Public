@@ -51,7 +51,7 @@ def movement_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
         return None
     # Speed has no destination/path dependency. Keep projected actors/origins
     # separate and reuse only inside the unchanged, pure candidate pass.
-    actor_key = actor_action(engine, actor, None, None)
+    actor_key = actor_action(engine, actor)
     if invariant_memo(engine, ('movement_safety_speed', actor_key),
                       lambda: engine._effective_speed(actor)) <= 0:
         return False

@@ -224,7 +224,7 @@ export function createHoverCard({doc = globalThis.document, win = globalThis.win
   }
 
   // The hover bridge: the pointer counts as "still on the card" while it is over the card, over the gap between the
-  // card and the trigger, or over the trigger itself. This is what lets the owner wait for the card, move onto it,
+  // card and the trigger, or over the trigger itself. This is what lets the reader wait for the card, move onto it,
   // and scroll it. A card with bridge "card" is triggered by the pointer resting on a map square rather than by an
   // element. Its source square must still be in the bridge, or the first small
   // move toward a right-hand card dismisses it before the pointer reaches the gap.
@@ -391,7 +391,7 @@ export function createHoverCard({doc = globalThis.document, win = globalThis.win
     on(node, "wheel", event => {
       // The card scrolls ITSELF. `overflow-y: auto` is not enough on its own: the card is a fixed overlay on a page
       // whose wheel handler zooms the map, so an unconsumed wheel scrolls the map instead of the rules. Scrolling
-      // here and consuming the event is what makes the owner's mouse wheel (middle wheel included) move the text
+      // here and consuming the event is what makes the mouse wheel (middle wheel included) move the text
       // they came for, and is why the event is cancelled rather than left to the browser's own scroll.
       const step = event.deltaMode === 1 ? 16 : 1;   // Firefox counts a wheel notch in LINES, everyone else in pixels
       node.scrollTop = node.scrollTop + (Number(event.deltaY) || 0) * step;

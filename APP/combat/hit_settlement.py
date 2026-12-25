@@ -71,7 +71,7 @@ def defer(engine, attack, work):
 def consequence(ctx, work):
     """Submit a Python tail to the same FIFO used by typed consequences.
 
-    Shared by block_attack and mixed combat/ext producers; standalone callers
+    Shared by block_attack and mixed producers; standalone callers
     keep their synchronous behavior.
     """
     if not defer(ctx.engine, ctx.attack_damage_context, work):
@@ -157,16 +157,6 @@ def finish(engine, attack):
         entry = getattr(engine, "_hit_settlements", {}).pop(attack.roll_id, None)
         if entry is not None:
             entry.victory_scope.__exit__(None, None, None)
-
-
-def once_per_hit(engine, key, offer):
-    """Retain a hit-wide rescue's answer, including decline, for this hit."""
-    entry = current(engine)
-    if entry is None:
-        return offer()
-    if key not in entry.floors:
-        entry.floors[key] = offer()
-    return entry.floors[key]
 
 
 def keep_standing(engine, who, hit_points):

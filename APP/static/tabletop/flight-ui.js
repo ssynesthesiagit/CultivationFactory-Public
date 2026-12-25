@@ -5,7 +5,7 @@ export function heightFeet(actor) {
   return actor ? (actor.altitude_ft ?? creatureHeightFt(actor)) : 0;
 }
 
-// The height picker starts at the creature's current height (owner 2026-10-12), in 5-ft levels.
+// The height picker starts at the creature's current height, in 5-ft levels.
 // Table rows carry altitude_ft without position.z, so read the height, not z.
 export function startHeightLevel(actor) {
   return Math.round(heightFeet(actor) / 5);
@@ -96,7 +96,7 @@ export function heightMovement(explanation, moves, height) {
 }
 
 // Append a movement note to a control's shared hover card (data-tip + aria-description) instead of a visible paragraph:
-// wrapped text in the narrow Move group stretched the whole action bar (owner 2026-10-13).
+// wrapped text in the narrow Move group stretched the whole action bar.
 export function appendTip(control, text) {
   const target = control?.querySelector?.('select') || control?.querySelector?.('button');
   if (!target || !text) return null;

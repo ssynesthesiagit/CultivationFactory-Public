@@ -109,21 +109,11 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             parameters["summon_requires_command"] = str(attack["requires_command"])
         if attack.get("requires_state"):  # only while it is in that state ("becomes Large with a reach of 10 feet")
             parameters["requires_condition"] = "condition:typed.state." + attack["requires_state"]
-        variants = [(f"action:typed.{tag}.attack{index}", attack["name"], parameters)]
-        if attack.get("bloodied_dice"):
-            # "Below half HP, this damage becomes 2d8 + your key ability modifier" (Painted Formation)
-            weak_count, weak_sides = _dice(attack["bloodied_dice"])
-            weak = json.loads(json.dumps(typed))
-            weak["weapon"]["damage"] = {"count": weak_count, "sides": weak_sides, "modifier": bonus}
-            parameters["hp_band"] = "above_half"
-            variants.append((f"action:typed.{tag}.attack{index}.weak", attack["name"],
-                             {"typed": weak, "expected_damage": weak_count * (weak_sides + 1) // 2 + bonus, "hp_band": "half_or_less"}))
-        for action_id, name, params in variants:
-            actions.append(ActionDefinition(source_definition_id=action_id, display_name=name, owner_id=entity_id,
-                                            economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
-                                            range_ft=int(attack.get("range_ft") or attack.get("reach_ft") or 5), parameters=params))
+        actions.append(ActionDefinition(source_definition_id=f"action:typed.{tag}.attack{index}", display_name=attack["name"], owner_id=entity_id,
+                                        economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
+                                        range_ft=int(attack.get("range_ft") or attack.get("reach_ft") or 5), parameters=parameters))
     for special in (special for row in (creature, *extra) for special in row.get("specials") or []):
-        # An action of the creature's own that is not an attack (the Crane's Painted Passage, combat/ext/painting_forms.py):
+        # An action of the creature's own that is not an attack (the Crane's Painted Passage):
         # for a player's menu, the built-in AI does not use it.
         actions.append(ActionDefinition(
             source_definition_id=f"action:typed.{tag}.{special['id']}", display_name=special["name"], owner_id=entity_id,
@@ -154,8 +144,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                           "effects": [{"type": "damage_modifier", "dice": {"count": guard_count, "sides": guard_sides},
                                        "formula": str(guard.get("bonus") or "pb")}]})
     for innate in [row["innate_reaction"] for row in (creature, *extra) if row.get("innate_reaction")]:
-        # A creature's own always-on Reaction, not gated behind a commanded "Guard" action (ironroot 2026-09-28:
-        # the Bone Guard's "Guard the Sovereign" -- "When you or an ally within 5 feet of the Bone Guard is
+        # A creature's own always-on Reaction, not gated behind a commanded "Guard" action
+        # (the Bone Guard's "Guard the Sovereign" -- "When you or an ally within 5 feet of the Bone Guard is
         # targeted by an attack, impose Disadvantage on that attack roll" -- needs no command to be active).
         reactions.append({"block": "generic", "feature_id": f"summon.{group}.innate_reaction", "name": innate["name"],
                           "kind": innate["kind"], "costs": [], "range_ft": int(innate.get("range_ft") or 5),
@@ -170,7 +160,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                                        owner_id=entity_id, economy=EconomyKind.REACTION, resolution_kind="TYPED",
                                        target_kind="HOSTILE_ENTITY", range_ft=first.range_ft,
                                        parameters={key: value for key, value in json.loads(first.model_dump_json())["parameters"].items()
-                                                   if key not in ("hp_band", "summon_requires_command")})
+                                                   if key != "summon_requires_command"})
         catalog.append(opportunity)
         reactions.append({"feature_id": "opportunity_attack", "name": "Opportunity Attack", "block": "opportunity", "resource_id": "",
                           "action_id": opportunity.source_definition_id, "reach_ft": int(first.range_ft or 5)})
@@ -186,11 +176,9 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                          "attacks_only": True, "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
     resist = [str(kind).upper() for row in (creature, *extra) for kind in row.get("resist_damage") or []]
     if resist:
-        # A creature block may print its resistances as nonmagical-only ("resist_mundane_only");
-        # absent keeps the resistance against every source, as before.
         passives.append({"feature_id": f"summon.{group}.resistance", "name": f"{creature['name']} resistances", "block": "defense",
                          "kind": "resistance", "damage_types": resist, "amount": 0,
-                         "mundane_only": bool(creature.get("resist_mundane_only")), "attacks_only": False,
+                         "mundane_only": False, "attacks_only": False,
                          "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
     vulnerable = [str(kind).upper() for kind in creature.get("vulnerable_damage") or []]
     if vulnerable:
@@ -328,7 +316,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         options.update(tamer=True, picked=picks, beast_limit=room)
         for index, pick in enumerate(picks):
             groups.append((f"beast{index}.{pick}", "tamer", table["sources"]["tamer"], table["beasts"][pick], 1))
-    # Mounts (combat/mounts.py; owner 2026-09-29): a rider with the Rider Package starts the fight in the saddle of a
+    # Mounts (combat/mounts.py): a rider with the Rider Package starts the fight in the saddle of a
     # Large beast; the sheet's ``mount`` pick ("" = none) replaces the default.
     options["mounts"] = [{"key": key, "name": row["name"]} for key, row in (table.get("beasts") or {}).items() if row.get("mountable")]
     if "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned and all(need in owned for need in (table["sources"].get("rider") or {}).get("requires") or []):
@@ -366,7 +354,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
 def _within_control_limits(groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]], table: dict[str, Any],
                            names: dict[str, int], counts: dict[str, Any],
                            options: dict[str, Any], owned: set[str]) -> list[tuple[str, str, dict[str, Any], dict[str, Any], int]]:
-    """General seam (rider lane C14, BLOCKED_CENSUS.md row 26): groups whose source names a shared ``control`` pool
+    """Groups whose source names a shared ``control`` pool
     (summons.json "control_limits": {"death": {"limit": "pb"}}) share it -- each creature costs its source's ``load``
     (Death: "Your Death Control Limit equals your Proficiency Bonus ... Corpse Servant: 1 Control Load ... Grave Formation:
     3"; "You cannot willingly exceed your Death Control Limit"). The owner's own counts (the sheet plan) are kept first, in
@@ -514,10 +502,9 @@ def _free_anchor_near(engine: Any, anchor: Position, actors: dict[str, ActorStat
     return best[1] if best else None
 
 
-def _free_square_near(engine: Any, anchor: Position, actors: dict[str, ActorState], *, toward: Position | None = None,
-                      within_ft: int | None = None) -> Position | None:
+def _free_square_near(engine: Any, anchor: Position, actors: dict[str, ActorState]) -> Position | None:
     """One-cell placement uses the same physical-presence contract as whole footprints."""
-    return _free_anchor_near(engine, anchor, actors, None, toward=toward, within_ft=within_ft)
+    return _free_anchor_near(engine, anchor, actors, None)
 
 
 def never_entered_play(actor: Any) -> bool:
@@ -587,8 +574,8 @@ def nearest(engine: Any, owner: ActorState, group: str, who: ActorState, within_
 def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures a command now reaches: on the map, not yet commanded this round, within range.
 
-    A creature away from the battlefield, or whose owner is (combat/ext/spatial_absence.command_reachable
-    answers False), is out of the command. Otherwise the group's own reach decides.
+    A creature away from the battlefield, or whose owner is,
+    is out of the command. Otherwise the group's own reach decides.
     """
     from .typed_executor import command_reachable, condition_rules
 
@@ -833,11 +820,11 @@ def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short:
         out.append(ActionDefinition(
             source_definition_id=f"action:typed.{short}.command.{key}", display_name=f"Command {name}", owner_id=owner_id,
             economy=EconomyKind.BONUS_ACTION, resolution_kind="TYPED", target_kind="SELF", range_ft=None,
-            # own_card_text: the command names its own text (combat/ext/summon_command.py); "source" is the summoning talent,
+            # own_card_text: the command names its own text (combat/action_text.py); "source" is the summoning talent,
             # kept for engine tracing, and must not be printed as this button's card.
             parameters={"typed": {"effects": [{"type": "command_summons", "group": key}], "numbers": numbers, "weapon": None,
                                   "duration": {"kind": "instant"}, "riders": [], "source": record["source"], "own_card_text": True},
-                        # The whole group acts on one command (fight audit 2026-09-29: five Corpse Servants valued as one
+                        # The whole group acts on one command (five Corpse Servants valued as one
                         # lost every turn to a single Bonded Spirit and stood Dodging all fight).
                         "summon_command": key,
                         "expected_damage": sum(int(other["summon"].get("expected_damage") or 0) for other in members)
@@ -912,7 +899,7 @@ def default_companion_movement(engine: Any, actor: Any) -> None:
     move_toward_owner(engine, actor, owner, int(policy.get("within_ft") or 0))
 
 
-# ---- folded from combat/ext/companion_movement.py (ENGINEIN4B): Movement helper shared by data-driven companion policies in combat/ext/summon_policies.py. ----
+# ---- Movement helper shared by data-driven companion policies ----
 from .gate2_runtime_models import ActionIntent
 
 
@@ -953,53 +940,4 @@ def move_toward_owner(engine: Any, creature: Any, owner: Any, within_ft: int) ->
         engine._active_intent, engine._active_candidate, engine._active_action_source_id = previous
 
 
-# ---- folded from combat/ext/summon_lifetime.py (ENGINEIN4B): Expire summons at the native turn boundary using their persisted lifetime data. ----
-from .effect_endings import stored_token_due
-
-#: The one lifetime word combat/rules/summons.json may put in a source, and the reason the creature
-#: leaves with its summoner. An absent or different value is inert: the creature keeps whatever
-#: lifetime its own printed text already gives it.
-ENDS_WITH_SUMMONER = 'ends_with_summoner'
-
-
-def expire_summons(engine, actor, *, checkpoint=None):
-    """No deadline in the saved summon record means no new behavior or event."""
-    for creature in tuple(engine.state.actors.values()):
-        record = creature.summon
-        if (record and creature.active and record.get('status') == 'present'
-                and record.get('expires_on') and stored_token_due(engine, record['expires_on'], creature.turn_flags,
-                    'summon_lifetime', actor=actor if checkpoint else None, checkpoint=checkpoint)):
-            dismiss(engine, creature, 'DURATION_ENDED',
-                    log=f"{creature.display_name}'s {record.get('duration_text', 'duration')} is up; it disappears.")
-
-
-def nominal_summons(engine, actor, checkpoint):
-    expire_summons(engine, actor, checkpoint=checkpoint)
-
-
-def _summoner_out_of_the_fight(engine, record) -> bool:
-    """True when the fighter this creature was printed to obey has been defeated: gone from the
-    fight with no Hit Points left.  Unconscious at 0 Hit Points is not that -- that fighter has not
-    left, so its creatures have not lost their summoner.  A missing or creature owner answers False.
-    This reads the fight, never the rules, so a fight saved before any lifetime policy existed (its
-    summon records carry an ``owner`` but no ``lifetime``) answers False through the policy check in
-    ``dismiss_orphans`` and every old summon stays exactly where it was."""
-    owner = engine.state.actors.get(record.get('owner') or '')
-    if owner is None or owner.summon is not None:
-        return False  # a missing or creature owner is not a defeated summoner
-    return not owner.active and owner.primary_combatant and owner.current_hp <= 0
-
-
-def dismiss_orphans(engine, actor):
-    """A creature whose own printed lifetime says it ends with its summoner leaves the map when that
-    summoner falls.  Every other creature is untouched: a record with no ``lifetime`` (which includes
-    every fight saved before this rule) and a source that never asked for it both do nothing here,
-    so a living summoner, a trained beast, a timed ritual and an old save are all left as they are."""
-    for creature in tuple(engine.state.actors.values()):
-        record = creature.summon
-        if (record and creature.active and record.get('status') == 'present'
-                and record.get('lifetime') == ENDS_WITH_SUMMONER and _summoner_out_of_the_fight(engine, record)):
-            owner = engine.state.actors[record['owner']]
-            dismiss(engine, creature, 'OWNER_DEFEATED',
-                    log=f"{creature.display_name} leaves the map: {owner.display_name}, who called it here, "
-                        f"is out of the fight.")
+# ---- Expire summons at the native turn boundary using their persisted lifetime data ----

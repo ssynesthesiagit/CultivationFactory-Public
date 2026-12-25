@@ -1,7 +1,6 @@
 // Shared map-object presentation helpers for the editor preview and combat table.
 import {openingRotation, openingOffset} from './wall-openings.js?v=sol195';
 import {arrangeObjects, layoutTokenFields} from "./object-arrange.js?v=sol201";
-import {AFTERIMAGE_DETAIL, isAfterimageMarker} from "./afterimage-ghost.js";
 import {doorDetail} from "./door-interaction.js";
 
 function cellKey(cell) {
@@ -38,7 +37,7 @@ export function editorObjectStats(object, presetName, defaults = {}) {
   if (ac !== null) stats.push(`${ac} AC (${Number(object.ac) > 0 ? "override" : "default"})`);
   else stats.push(`AC uses the default for ${acDefault}`);
   // Most presets have none; naming the ones that do (bronze, worked stone, packed fill) keeps a blank
-  // threshold box from reading as "none" when it actually shrugs off small hits (owner review 2026-10-08).
+  // threshold box from reading as "none" when it actually shrugs off small hits.
   if (threshold) stats.push(`Damage Threshold ${threshold} (${Number(object.threshold) > 0 ? "override" : "preset default"}): a hit dealing less than ${threshold} damage does nothing to it`);
   return {hp, maxHp: hp, detail: `${stats.join(" · ")}. Click to select it; use Rotate 90° or Q/E to turn it. Use Erase (X) to remove it.`};
 }
@@ -79,11 +78,8 @@ export function tableObjectTokens(objects, targetIds, blockedCells, seen, width,
       ac: object.ac,
       ...openingOffset(object),
       facing, label: object.label || "▣", object: true,
-      // An Afterimage is drawn as a generic ghost (afterimage-ghost.js): no HP, no name plate, a fixed owner-neutral card.
-      afterimage: isAfterimageMarker(object),
-      detail: isAfterimageMarker(object) ? AFTERIMAGE_DETAIL
-        : object.interaction === "simple_door" ? doorDetail(object) : object.detail, color: "#a08a5c",
-      hp: isAfterimageMarker(object) ? null : object.hp, maxHp: isAfterimageMarker(object) ? null : object.max_hp,
+      detail: object.interaction === "simple_door" ? doorDetail(object) : object.detail, color: "#a08a5c",
+      hp: object.hp, maxHp: object.max_hp,
       height_ft: object.height_ft,
       altitude_ft: object.altitude_ft,
       altitudeFt: object.altitude_ft ?? 0,

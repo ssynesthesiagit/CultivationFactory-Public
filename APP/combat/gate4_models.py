@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Literal, Protocol, runtime_checkable
+from typing import Any, Literal
 from pydantic import Field, model_validator
 
 from .models import StrictModel
@@ -112,7 +112,6 @@ class DecisionContext(StrictModel):
     movement_endpoints: tuple[Position, ...] = Field(default=(), exclude_if=lambda value: not value)
     search_move_candidate_id: str | None = Field(default=None, exclude_if=lambda value: value is None)
     own_knowledge: OwnKnowledgeFrame | None = Field(default=None, exclude_if=lambda value: value is None)
-    private_information: tuple[dict[str, Any], ...] = Field(default=(), exclude_if=lambda value: not value)
     information: tuple[dict[str, Any], ...] = Field(default=(), exclude_if=lambda value: not value)
 
 
@@ -136,7 +135,6 @@ class ExtensionChoice(StrictModel):
 
 
 class ReactionContext(StrictModel):
-    private_information: tuple[dict[str, Any], ...] = Field(default=(), exclude_if=lambda value: not value)
     schema_name: Literal["TianxiaReactionContext.v1"] = Field(
         default="TianxiaReactionContext.v1", alias="schema"
     )
@@ -187,7 +185,6 @@ class DecisionRecord(StrictModel):
     actor_id: str
     state_version: int
     decision_kind: Literal["PRIMARY", "REACTION"]
-    legal_alternatives: tuple[str, ...]
     scored_alternatives: tuple[CandidateScore, ...]
     selected_candidate_id: str
     selected_option_ids: tuple[str, ...]
@@ -206,12 +203,3 @@ class ControllerChoice(StrictModel):
 class ReactionChoice(StrictModel):
     decision: ReactionDecision
     record: DecisionRecord
-
-
-@runtime_checkable
-class CombatController(Protocol):
-    controller_id: str
-    controller_version: str
-
-    def choose_primary_action(self, decision_context: DecisionContext) -> ControllerChoice: ...
-    def choose_reaction(self, reaction_context: ReactionContext) -> ReactionChoice: ...

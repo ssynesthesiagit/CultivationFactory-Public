@@ -1,6 +1,6 @@
 """One shared formatter for every player-facing hover and description.
 
-Owner 2026-10-03 (MMX104, the round-24 Edict Seal screenshot): every hover -- an
+Every hover -- an
 ability, a condition, a mark, a Path, a Foundation, a sheet entry -- was a single
 wall of text. The printed field labels were glued to the words before them
 ("Generate Edict Seal Type: No Action / Triggered Trigger: After a hostile
@@ -17,7 +17,7 @@ gets the same readable shape:
      Target, Effect, Duration, Limit, Counterplay ...)
   4. the card's own prose, on its own Effect line: a line the printer wrapped
      continues the field above it, but a line that starts a new sentence is the
-     rule, not that field's value (OC13, where a whole rules body printed as the Cost).
+     rule, not that field's value (where a whole rules body printed as the Cost).
      A printed label the owner left empty ("Limits:" on a line of its own) keeps the
      lines printed under it, because those lines are that label's value, not prose
   5. a short footer: who applied it, and how long it lasts
@@ -69,7 +69,7 @@ _FIELD_BOLD = re.compile(r"^\s*\*\*(?P<label>[^*]{1,40}?)\s*:\*\*\s*(?P<value>.*
 _FIELD_PLAIN = re.compile(r"^\s*(?P<label>[A-Z][A-Za-z ]{1,28}?)\s*:\s*(?P<value>.*)$")
 # An unlabelled line only continues the field above it when it reads as a sentence the
 # printer wrapped: it starts in lower case or with punctuation. Anything else after the
-# printed labels is the card's own prose (OC13: 2,235 of the printed records printed their whole
+# printed labels is the card's own prose (2,235 of the printed records printed their whole
 # rule body as the value of Cost, Limit or Duration, because every unlabelled line was appended
 # to whatever field came last). Prose opens the body's own "Effect" line, and the rest of the prose
 # follows it until the next printed label.
@@ -80,12 +80,6 @@ _FIELD_PLAIN = re.compile(r"^\s*(?P<label>[A-Z][A-Za-z ]{1,28}?)\s*:\s*(?P<value
 # at all, so a player looking for the targeting limits found none).
 _CONTINUES = re.compile(r"^[a-z,;:)”\"']")
 BODY_FIELD = "Effect"
-# An expiry the printed text states about itself, used to settle a contradiction
-# with a generated "until removed" line.
-_STATED_EXPIRY = re.compile(
-    r"\b(?:it\s+)?(?:expires?|ends?|lasts?|persists?|remains?|fades?)\b[^.;]{0,80}?"
-    r"\b(?:end|start|turn|round|minute|hour|second)\b[^.;]{0,60}\.", re.I)
-_UNTIL_REMOVED = re.compile(r"\buntil removed\b", re.I)
 # A *timed amount* in a printed clock: a number with a time unit. A printed
 # "Until the end of your next turn" states a moment rather than a length, so it
 # is deliberately not matched here (see :func:`printed_clock_note`).
@@ -184,12 +178,6 @@ def summary_for(subject: str, fields: list[tuple[str, str]], *, kind: str = "abi
     if not lead:
         return ""
     return f"{subject}: {lead}" if subject and not lead.casefold().startswith(subject.casefold()) else lead
-
-
-def stated_expiry(text: str) -> str:
-    """The expiry a printed record states about itself, or ``""``."""
-    match = _STATED_EXPIRY.search(str(text or ""))
-    return " ".join(match[0].split()) if match else ""
 
 
 def printed_clock_note(lifetime: str, printed_duration: str, source: str = "") -> str:

@@ -192,10 +192,7 @@ def _decision_context(
         action = engine.action_catalog.get(candidate.source_definition_id)
         if for_ai and action is not None and action.parameters.get("inert"):
             continue
-        # General utility/support opt-in: preference must not erase a printed
-        # legal recipient. Native legality and personal knowledge still apply.
-        keep_recipients = action is not None and action.parameters.get('ai_keep_legal_recipients') is True
-        if for_ai and ordinary and not keep_recipients and any(relation(engine, actor, engine.state.actors[aid]) == 'NEUTRAL'
+        if for_ai and ordinary and any(relation(engine, actor, engine.state.actors[aid]) == 'NEUTRAL'
                           for aid in candidate.target_ids if aid in engine.state.actors):
             continue
         if (ai_vetoes and not candidate.metadata.get('placement_picker')
@@ -207,12 +204,7 @@ def _decision_context(
                     offered_ai(engine, actor, candidate, action),
                     useful_translation(engine, actor, candidate, action)))):
             continue  # e.g. casting again what is still up (fight audit 2026-09-29); a player keeps the choice
-        # Utility actions may need an empty destination (for example moving a
-        # persistent zone). Opt-in is generic and does not expose unseen cells:
-        # Gate 2 has already applied the acting creature's candidate-knowledge
-        # view before this context filter runs.
-        if (for_ai and (candidate.metadata or {}).get("empty_area")
-                and not (action is not None and action.parameters.get("ai_allow_empty_area"))):
+        if for_ai and (candidate.metadata or {}).get("empty_area"):
             continue  # an area ability aimed where it catches no one (a player may still lay terrain there)
         if action is not None and action.parameters.get("player_only") and not include_item_actions:
             continue  # Hide, Search, choosing an area's talents: a player's (or an AI pilot's) menu, not the built-in AI's
@@ -347,7 +339,6 @@ def _decision_context(
     from .information_results import for_observer
     from .ai_tactics import owned_profile, preparation_budget
     context = DecisionContext(
-        private_information=(),
         # Only Gate 5's player decision model omits this: menu, preview and
         # manual commit do not use an AI chooser. Recovery keeps the default.
         tactics=owned_profile(engine, viewer, known_actors, candidates, own_frame=own_frame) if own_profile else {},
@@ -410,7 +401,6 @@ def build_reaction_context(
         "event_sequence": engine.state.event_sequence,
     }
     return ReactionContext(
-        private_information=(),
         match_id=engine.state.match_id,
         state_version=engine.state.state_version,
         decision_id=f"reaction-decision:{canonical_sha256(decision_payload)[:24]}",
@@ -431,14 +421,4 @@ def build_reaction_context(
         conditions=tuple(sorted(c.condition_id for c in reactor.conditions.values())),
         policy=policy,
         recent_events=recent_events(engine, reactor, engine.events[-8:]),
-    )
-
-
-def reject_future_roll_access() -> None:
-    from .diagnostics import error
-    raise error(
-        "CONTROLLER_FUTURE_ROLL_ACCESS_REJECTED",
-        "Controller contexts do not expose future rolls or deterministic seed internals.",
-        phase="CONTROLLER_CONTEXT", subsystem="GATE4_CONTROLLER",
-        recommended_action="Choose only from visible state and legal engine candidates.",
     )

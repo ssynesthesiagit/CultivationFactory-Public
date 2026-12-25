@@ -50,7 +50,7 @@ def test_worked_examples_e2_e7_e8_e9_night_with_no_sources(tmp_path):
     # E8: Darkvision 60 raises the same square one step, to Dim.
     assert lighting.seen_level(engine, ally, foe.position) == lighting.DIM
     # E9: the two viewers' own light answers differ on one pass, and so does the table's payload.
-    owner_view, ally_view = lighting.views(engine, [owner, ally])
+    owner_view, ally_view = lighting.seen_field(engine, owner), lighting.seen_field(engine, ally)
     assert owner_view[(9, 2)] == lighting.DARK and ally_view[(9, 2)] == lighting.DIM
     assert payload(table, mid, OWNER)["cells"] != payload(table, mid, ALLY)["cells"]
 

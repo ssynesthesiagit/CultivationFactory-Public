@@ -53,7 +53,7 @@ from .body_variants import BESIDE, REACH, inward, path_synergies, reach_of_rules
 from .chosen_system import system_of
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
-from .action_variants import choice, cost_delta, variant, variant_name, with_variant
+from .action_variants import choice, cost_delta, variant, variant_name
 
 APP = Path(__file__).resolve().parents[1]
 TYPED_AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
@@ -1289,10 +1289,6 @@ def _insight_grant_label(row: dict[str, Any], insight_name: str) -> str:
     """
     from .resource_labels import resource_name
 
-    # A sealed passive may provide its complete player-facing outcome. This
-    # general label overrides the fallback for custom and compound benefits.
-    if isinstance(row.get("player_outcome"), str) and row["player_outcome"].strip():
-        return row["player_outcome"].strip()
     block = str(row.get("block") or "")
     kind = str(row.get("kind") or row.get("type") or "")
     if block == "passive_trait" and kind in _INSIGHT_TRAIT_PHRASES:
@@ -2509,7 +2505,7 @@ def compile_character(owner_sheet: dict[str, Any], *, typed_authority: dict[str,
 def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_authority: dict[str, Any] | None = None,
                       owner_items: list[dict[str, Any]] | None = None, powering: dict[str, str] | None = None,
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,
-                      held_weapons: list[dict[str, Any]] | None = None, granted_aspects: list[str] | None = None,
+                      held_weapons: list[dict[str, Any]] | None = None,
                       summon_plan: dict[str, Any] | None = None, left_behind: list[str] | None = None,
                       attuned: list[str] | None = None, equipment: FightEquipment | None = None, only_owned: bool = False) -> dict[str, Any]:
     """``equipment``: this fighter's already resolved kit when compiling a whole roster.
@@ -2579,7 +2575,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # Native acquisition exports parent-bound Subpaths as well as earned rows.
     # Resolve their source progressions once, before ordinary typed compilation.
     from .subpath_acquisition import acquired_features
-    subpath_levels = acquired_features(owner_sheet, Path(__file__).resolve().parents[1], include_unavailable=True)
+    subpath_levels = acquired_features(owner_sheet, Path(__file__).resolve().parents[1])
     subpath_grants = {key: row['cl'] for key, row in subpath_levels.items() if row['cl'] >= row['min_cl']}
     # Each acquired Subpath's CL-tier numbers use its own attainment level;
     # general character values such as PB remain based on the character.
@@ -2588,14 +2584,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids += list(paths.get("source_granted_subpath_feature_record_ids") or [])
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
     ids = [key for key in ids if key not in subpath_levels or key in subpath_grants]
-    from .source_acquisition import acquired_feature_ids
-    admission_ids = acquired_feature_ids(owner_sheet, actor_id=actor_id)
-    ids += admission_ids
-    ids = [key for key in ids if key not in subpath_levels or key in subpath_grants]
     ids += _foundation_feature_ids(owner_sheet)
     ids += _origin_insight_ids(owner_sheet)
-    from .feature_access import admit as admit_feature_access
-    ids = admit_feature_access(ids, base_sheet, diagnostics)
     # A Cultivation Insight the character chose at CL4/CL8/CL12/CL16/CL19 is a
     # record the character owns, so an Insight with a typed combat effect fights
     # exactly like any other owned record.  Insights with no typed effect are not
@@ -2692,9 +2682,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             _resolve_resource_effects(row.get("effects") or [], mechanic=mechanics[row["feature_id"]], primary=primary, pools=pools,
                                       foundation_resource=foundation_resource)
     blocks["automated"].extend([*skill_features, *offered])
-    from .source_authority import stamp_source_levels
-    source_levels = (owner_sheet.get("path_and_subpath") or {}).get("source_cl_by_feature") or {}
-    stamp_source_levels(blocks, source_levels)
 
     from .source_compilation import compile_passives
     blocks["passives"] = compile_passives(blocks["passives"],
@@ -2751,10 +2738,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # and combat/ext/hand_occupancy.py's versatile_die_sides() then follows the hands actually free at play --
     # both directions, so dropping that shield restores the two-handed die.
     shield = _carries_shield(kit, owner_items)
-    # The owner may grant an Aspect to a finished character for combat (owner 2026-09-26: the Way of Weapons for the
-    # characters whose treasure weapon they could not use), kept with its table settings.
-    aspects = {*((owner_sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or []), *(granted_aspects or [])}
-    owned_ids = [*ids, *[aspect for aspect in granted_aspects or [] if aspect not in ids]]
+    aspects = {*((owner_sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or [])}
+    owned_ids = list(ids)
     own_weapon_actions = equipment.weapons
     weapons = [entry["row"] for entry in own_weapon_actions]
     proficient = _weapon_proficiency(owner_sheet, owned_ids, weapons)
@@ -3210,8 +3195,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                          **({"option_from": option["from"]} if option.get("from") else {}),  # the talent that adds this choice
                          # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                          **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
-                         # The printed use limit, carried on the compiled action so a Long Rest can restore its
-                         # use counter (combat/journey.py reads it here, never from printed text); options without a
+                         # The printed use limit, carried on the compiled action; options without a
                          # limit of their own share the ability's one limit and counter, exactly as they share its costs above.
                          **({"use_limit": own_limit or mechanic["use_limit"]} if own_limit or mechanic.get("use_limit") else {}),
                          # The typed category tags travel with the action so runtime classifiers
@@ -3251,8 +3235,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  **({"inward_line": mechanic["inward_line"]} if mechanic.get("inward_line") else {}),
                  # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                  **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
-                 # The printed use limit, carried on the compiled action so a Long Rest can restore its
-                 # use counter (combat/journey.py reads it here, never from printed text).
+                 # The printed use limit, carried on the compiled action.
                  **({"use_limit": mechanic["use_limit"]} if mechanic.get("use_limit") else {}),
                  # Typed category tags, carried for protected_power (see the option row above).
                  **({"tags": list(mechanic["tags"])} if mechanic.get("tags") else {}),
@@ -3515,7 +3498,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .zones import actions as lingering_actions
     from .effect_eligibility import toggles
     from .mounts import mount_actions
-    from .penalty_instances import hostile_choices
     from .objects import object_actions
     from .path_numbers import compile_passives as path_passives
     from .light_sources import state_light_actions
@@ -3531,9 +3513,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             "mods": mods, "save_proficiencies": _saving_throw_proficiencies(stats),
             "primary": primary, "pools": pools, "actions": list(actions),
             "weapon_kinds": weapon_kinds, "kit": kit, "owner_items": list(owner_items or [])}
-    # menus registers first: combat/ext/afflictions imports it when the plug-ins load.
     for made in (toggles(info), wall_actions(info), grip_actions(info), _free_copies(info), lingering_actions(info),
-                 mount_actions(info), hostile_choices(info), object_actions(info), path_passives(info),
+                 mount_actions(info), object_actions(info), path_passives(info),
                  state_light_actions(info), reach_variants(info), movement_check_action(info), escape_choices(info),
                  state_ranges(info), willing_non_allies(info)):
         if made is None:
@@ -3783,17 +3764,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .granted_movement import declare_hazard_permission
     from .targeting import mark_target_contract
     for index, action in enumerate(actions):
-        # Seal owning-Path authority BEFORE transforms derive fields or other
-        # immutable profiles. This is not the character-level scaling number.
-        typed = action.parameters.get("typed") or {}
-        action_numbers = numbers
-        if typed and source_levels:
-            typed = copy.deepcopy(typed)
-            stamp_source_levels(typed, source_levels)
-            action = action.model_copy(update={"parameters": {**action.parameters, "typed": typed}})
-            action_numbers = typed.get("numbers") or numbers
         action_info = {"owner_sheet": owner_sheet, "owned_ids": owned_ids,
-                       "numbers": action_numbers, "mods": mods, "pb": pb, "carrying": carrying, "mechanics": mechanics,
+                       "numbers": numbers, "mods": mods, "pb": pb, "carrying": carrying, "mechanics": mechanics,
                        "passives": blocks["passives"]}
         if (changed := aspect_profile(action, action_info)) is not None:
             action = changed
@@ -4033,14 +4005,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),
                                      "limits_by_cl": copy.deepcopy(concentration.rules().get("limits_by_cl") or [[1, 1]])}
-    # Pure bundle transforms in registration order (journey.seal runs before
-    # journey.seal_tools); None keeps the current bundle.
+    # Each of these keeps the bundle when it answers None.
     from .carry import starting_equipment
     from .item_uses import seal_properties
-    from .journey import seal_tools
-    from .journey import seal as seal_journey_rolls
     from .armour import utilize_actions as shield_utilize_actions
-    from .source_authority import compile_records
     bundle_info = {
         "owner_sheet": owner_sheet, "kit": kit, "owner_items": list(owner_items or []),
         "numbers": numbers, "actor_id": actor_id, "primary": primary, "mechanics": mechanics,
@@ -4049,17 +4017,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         bundle = sealed
     if (sealed := seal_properties(bundle, bundle_info)) is not None:
         bundle = sealed
-    if (sealed := seal_journey_rolls(bundle, bundle_info)) is not None:
-        bundle = sealed
-    if (sealed := seal_tools(bundle, bundle_info)) is not None:
-        bundle = sealed
     if (sealed := shield_utilize_actions(bundle, bundle_info)) is not None:
         bundle = sealed
-    if (sealed := compile_records(bundle, bundle_info)) is not None:
-        bundle = sealed
-    if admission_ids:
-        bundle["source_acquisitions"] = copy.deepcopy(owner_sheet["combat_acquisitions"])
-    stamp_source_levels(bundle, source_levels)
     return bundle
 
 
@@ -4421,7 +4380,8 @@ _START_PRINTED = re.compile(r"\b(?:an? |each )?(?:hostile |enemy |allied )?(?:cr
                             r"|\bstart of (?:each )?(?:enemy's |their |its )?(?:turn|each turn) (?:inside|in|within)\b"
                             r"|\b\(start of turn inside\)"
                             r"|\bon entry or turn start\b|\bon turn start(?=\s*(?:\(|:|,|or\b))", re.I)
-_END = re.compile(r"\bends? (?:its|their) turn\b", re.I)
+
+
 # Charge-worker 2026-09-28 (Earth's Earthbind Line, Set Foundation): a line-shaped zone's own "crosses the
 # line" is a real geometric crossing (combat/zones.py's on_moved/_crosses_line), not the "enter" moment
 # above (which fires on stepping onto the line's own cells and would also fire for a creature that steps
@@ -7992,12 +7952,6 @@ def constitution_typed(info: dict[str, Any], typed: dict[str, Any]) -> dict[str,
     return variant
 
 
-def integrated_groups(info: dict[str, Any]) -> set[str]:
-    """The groups this character's integrated-weapon rows name."""
-    return {str(row.get("group")) for mid in info["owned_ids"] for row in (info["mechanics"].get(mid) or {}).get("effects") or []
-            if isinstance(row, dict) and row.get("type") == "path_passive" and row.get("kind") == "integrated_weapon"}
-
-
 def _integrated_rows(info: dict[str, Any]) -> list[dict[str, Any]]:
     return [row for mid in info["owned_ids"] for row in (info["mechanics"].get(mid) or {}).get("effects") or []
             if isinstance(row, dict) and row.get("type") == "path_passive" and row.get("kind") == "integrated_weapon"]
@@ -8024,32 +7978,6 @@ def integrated_bases(info: dict[str, Any]) -> list[Any]:
         if any(isinstance(e, dict) and e.get("type") == "attack" for e in typed.get("effects") or []):
             out.append(base)
     return out
-
-
-def constitution_variants(info: dict[str, Any]) -> list[Any] | None:
-    rows = _integrated_rows(info)
-    dex_groups = {str(row.get("group")) for row in rows if row.get("dex")}
-    out = []
-    for base in integrated_bases(info):
-        typed = (base.parameters or {}).get("typed") or {}
-        variant = constitution_typed(info, typed)
-        out.append(with_variant(base.model_copy(update={"source_definition_id": base.source_definition_id + "#integrated_con",
-                                           "display_name": base.display_name + f" ({body_key_name(info)})", "parameters": {**base.parameters, "typed": variant}}),
-                                base.source_definition_id, base.display_name, [choice("ability", "constitution", body_key_name(info))]))
-        # Keep Dexterity reachable even when lower: it is a printed per-attack choice,
-        # not an automatic optimization of the original weapon ability. A Body keyed on DEX
-        # already offers it as the key variant, so the swap would duplicate that option.
-        dex = int((info.get("mods") or {}).get("DEX", 0) or 0)
-        weapon = typed.get("weapon") or {}
-        if body_key(info) != "DEX" and any(in_group(typed, g) for g in dex_groups):
-            swap = copy.deepcopy(typed)
-            swap["numbers"]["attack_bonus"] = int(typed["numbers"].get("attack_bonus") or 0) - int(weapon.get("ability_modifier") or 0) + dex
-            swap["weapon"]["damage"]["modifier"] = dex + int(typed.get("magic_bonus") or 0)
-            swap["weapon"]["ability_modifier"] = dex
-            out.append(with_variant(base.model_copy(update={"source_definition_id": base.source_definition_id + "#integrated_dex",
-                                               "display_name": base.display_name + " (Dexterity)", "parameters": {**base.parameters, "typed": swap}}),
-                                    base.source_definition_id, base.display_name, [choice("ability", "dexterity", "Dexterity")]))
-    return out or None
 
 
 def _flat_extra(row: dict[str, Any]) -> bool:

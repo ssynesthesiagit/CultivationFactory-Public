@@ -2,11 +2,13 @@
 import pytest
 
 from combat.factory_compiler import compile_character
+from combat.gate3_reducer import canonical_state_document
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
 from tests.lock2_support import act
+from tests.persistence_support import last_events
 
 PLAYER, FOE = "actor:factory.p4-player", "actor:factory.p4-foe"
 HIDDEN = "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike"
@@ -94,27 +96,26 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
         result = strike(answers)
     assert result["status"] == "COMMITTED"
     fresh = CombatService(ROOT, tmp_path)
-    boundary = fresh.persistence.history_boundaries(mid)["boundaries"][-1]
+    events = last_events(fresh.persistence, mid)
     loaded = fresh._load_session(mid)
     conditions = {c.condition_id for c in loaded.engine.state.actors[FOE].conditions.values()}
     assert loaded.engine.state.actors[PLAYER].resources == {
         pool: value - (2 if pool == expected_pool else 0) for pool, value in before.items()
     }
-    spent = [e["payload"] for e in boundary["events"] if e["event_type"] == "RESOURCE_SPENT"]
+    spent = [e["payload"] for e in events if e["event_type"] == "RESOURCE_SPENT"]
     assert [(e["resource_id"], e["amount"]) for e in spent] == [(expected_pool, 2)]
     for condition in loaded.engine.state.actors[FOE].conditions.values():
         if condition.condition_id.startswith("condition:typed.") and not condition.condition_id.startswith("condition:typed.stance."):
             expected = ("END_OF_MARKER_NEXT_TURN" if condition.condition_id.startswith("condition:typed.mark.") else
                         "START_OF_SOURCE_NEXT_TURN")
             assert condition.expires_on == expected
-    return boundary, conditions
+    return events, conditions, canonical_state_document(loaded.engine.state)
 
 
 @pytest.mark.parametrize("pressure,failed,payment", [("Empty Vitality", True, "CP"), ("Cost Lock", False, "Stamina"),
     ("Unsettle Invisibility", False, "CP"), ("Cost Lock", True, "Stamina")])
 def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure, failed, payment):
-    boundary, conditions = cast(tmp_path, monkeypatch, pressure, failed=failed, payment=payment)
-    events = boundary["events"]
+    events, conditions, _ = cast(tmp_path, monkeypatch, pressure, failed=failed, payment=payment)
     assert [e["event_type"] for e in events if e["event_type"] in
             {"ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"}] == [
                 "ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"]
@@ -138,15 +139,15 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
 # Nullifying Strike's modifier, plus the Centerline/Breaking Knuckle flats.
 @pytest.mark.parametrize("critical", [False, True])
 def test_critical_hit_bonus_dice_and_flat_damage_survive_table_reload(tmp_path, monkeypatch, critical):
-    boundary, _ = cast(tmp_path, monkeypatch, "Empty Vitality",
+    events, _, _ = cast(tmp_path, monkeypatch, "Empty Vitality",
                        critical=critical, ruin=True)
-    rolls = [e["payload"] for e in boundary["events"] if e["event_type"] == "DAMAGE_ROLLED"]
+    rolls = [e["payload"] for e in events if e["event_type"] == "DAMAGE_ROLLED"]
     expected = ["2d10+2", "4d10+0", "4d6+0"] if critical else ["1d10+2", "2d10+0", "2d6+0"]
     assert [r["expression"] for r in rolls] == expected
     assert [bool(r.get("critical")) for r in rolls] == [critical] * 3
     # Both flat packets (Centerline Impact and Breaking Knuckle) remain +PB.
     flat, rolled = [], False
-    for event in boundary["events"]:
+    for event in events:
         if event["event_type"] == "DAMAGE_ROLLED":
             rolled = True
         elif event["event_type"] == "DAMAGE_COMMITTED":

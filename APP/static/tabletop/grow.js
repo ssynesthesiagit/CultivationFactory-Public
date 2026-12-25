@@ -9,7 +9,6 @@ let query = { aspect: "", talent: "", legalOnly: true };
 let forge = null;         // the builder of Forged Techniques
 let raise = null;         // the builder of Immortal Arts
 let busy = false;
-let learning = {};
 let featureDraft = {};
 let learningSource = "campaign";
 let insightDraft = { query: "", note: "From play", choice: "" };
@@ -67,114 +66,6 @@ async function post(path, body) {
 function why(row) {
   if (row.legal) return null;
   return (row.reasons || []).join("; ") || "not legal now";
-}
-
-// Training and Tools for Harvesting and Gathering (combat/ext/gatherer_training.py). Its proficiency choice is made
-// when the Aspect is learned, so its Learn button opens this form instead of posting a plain Learn.
-const OTHER_TOOL = "__other__";
-const PATH_OPTION_LABEL = { option_a: "Printed kit (Option A)", option_b: "Coin (Option B)" };
-let learnDraft = null;   // {aspect_id, proficiency, other, reason, bonus_talent_id, equip, path_id, path_option, picks}
-
-function trainingSource(aspectId) {
-  return (data?.source_learning || []).find((row) => row.aspect_id === aspectId) || null;
-}
-
-function trainingName(draft) {
-  return draft.proficiency === OTHER_TOOL ? draft.other.trim() : draft.proficiency;
-}
-
-// The server owns the spellings: proficiency_aliases maps each accepted spelling to its canonical name.
-// Same rule as the server's _key: trimmed, casefolded, curly and straight apostrophes alike.
-function proficiencyKey(name) {
-  return String(name).replace(/\u2019/g, "'").trim().toLowerCase();
-}
-
-function canonicalProficiency(src, name) {
-  return (src.proficiency_aliases || {})[proficiencyKey(name)] || "";
-}
-
-function heldProficiency(src, name) {
-  const canonical = canonicalProficiency(src, name);
-  return Boolean(canonical) && (src.already_proficient || []).includes(canonical);
-}
-
-function isStandardProficiency(src, name) {
-  const canonical = canonicalProficiency(src, name);
-  return Boolean(canonical) && (src.standard_proficiencies || []).includes(canonical);
-}
-
-// Kit choice menus for the Path and Path kit option the player picked (background menus are included with each).
-function kitMenusFor(src, d) {
-  // Once the class or background kit is on the sheet, the server adds only the gatherer's item: no kit picks are sent.
-  if (src.equipment_assigned) return [];
-  const pathId = d.path_id || (src.path_ids || [])[0] || "";
-  return ((src.kit_menus || {})[pathId] || {})[d.path_option || "option_a"] || [];
-}
-
-function trainingBlock() {
-  const { h } = deps;
-  if (!learnDraft) return null;
-  const src = trainingSource(learnDraft.aspect_id);
-  if (!src) { learnDraft = null; return null; }
-  const d = learnDraft;
-  const name = trainingName(d);
-  const artisan = Boolean(name) && !isStandardProficiency(src, name);
-  const alreadyHeld = heldProficiency(src, name);
-  // The sheet's skill row for this name does not say whether it is held; the save refuses it, so do not offer Learn.
-  const unresolved = Boolean(canonicalProficiency(src, name)) && (src.unresolved_proficiencies || []).includes(canonicalProficiency(src, name));
-  // A bonus talent is granted only for a proficiency the character already has (the server re-checks).
-  // An unheld custom tool gets no bonus: the server refuses a bonus unless the proficiency is held.
-  const bonusOpen = alreadyHeld && !unresolved;
-  const hint = !name ? "Choose a proficiency to see what else it asks for."
-    : unresolved ? `Your sheet does not say whether you already have ${name}. Record it on the sheet, then learn Harvesting and Gathering.`
-    : alreadyHeld ? `You already have ${name}, so choose one Mortal Realm Harvesting and Gathering talent as your bonus.`
-    : bonusOpen ? "If you already have this tool, choose one Mortal Realm Harvesting and Gathering talent as your bonus; otherwise leave it at no bonus."
-    : "You do not have this yet, so it is granted now and there is no bonus talent.";
-  const paths = src.path_ids || [];
-  const pathName = (id) => id.split(".").pop().replace(/_/g, " ");
-  const kitMenus = kitMenusFor(src, d);
-  const field = (label, control) => h("label", { class: "powering-row" }, label, control);
-  const canSave = Boolean(name) && !busy && !unresolved
-    && (!artisan || (gm() && d.reason.trim().length > 0))
-    && (!alreadyHeld || Boolean(d.bonus_talent_id))
-    && (!d.equip || Boolean(src.background_id))
-    // An assigned sheet already has its class or background kit: a Learn without a pick would drop the gatherer's kit for good.
-    && (!src.equipment_assigned || Boolean(d.equip));
-  return h("div", { class: "def-block", id: "grow-training" },
-    h("strong", null, "Harvesting and Gathering: Training and Tools"),
-    h("p", { class: "def-note" }, "Learning this Aspect gives you one proficiency: you add your proficiency bonus to checks that use that skill or tool. " +
-      "If you already have that proficiency, you choose one Mortal Realm Harvesting and Gathering talent instead."),
-    field("Proficiency ", h("select", { class: "input", dataset: { growLearn: "proficiency" } },
-      h("option", { value: "", selected: !d.proficiency || null }, "Choose…"),
-      ...src.proficiencies.map((p) => h("option", { value: p, selected: d.proficiency === p || null },
-        isStandardProficiency(src, p) ? p : `${p} (GM ruling needed)`)),
-      h("option", { value: OTHER_TOOL, selected: d.proficiency === OTHER_TOOL || null }, "Another artisan’s tool (GM ruling needed)"))),
-    d.proficiency === OTHER_TOOL ? h("input", { type: "text", class: "input", placeholder: "Name the artisan’s tool", maxlength: 120,
-      dataset: { growLearn: "other" }, value: d.other }) : null,
-    artisan ? h("div", { class: "def-note" },
-      `${name} is an artisan’s tool, so the GM must rule that it suits gathering and say why. Turn on the GM override to save.`,
-      h("input", { type: "text", class: "input", placeholder: "Why it suits gathering", maxlength: 1000,
-        dataset: { growLearn: "reason" }, value: d.reason })) : null,
-    field("Bonus talent ", h("select", { class: "input", disabled: !bonusOpen || null, dataset: { growLearn: "bonus_talent_id" } },
-      h("option", { value: "", selected: !d.bonus_talent_id || null }, "No bonus talent"),
-      ...src.bonus_talents.map((row) => h("option", { value: row.id, selected: d.bonus_talent_id === row.id || null }, row.name)))),
-    h("p", { class: "def-note" }, hint),
-    field("Starting equipment ", h("select", { class: "input", disabled: !src.background_id || null, dataset: { growLearn: "equip" } },
-      h("option", { value: "", selected: !d.equip || null }, src.equipment_assigned ? "Choose…" : "None now"),
-      h("option", { value: "class", selected: d.equip === "class" || null }, "From my class"),
-      h("option", { value: "background", selected: d.equip === "background" || null }, "From my background"))),
-    d.equip && !src.equipment_assigned && (src.path_options || []).length > 1 ? field("Path kit ", h("select", { class: "input", dataset: { growLearn: "path_option" } },
-      ...src.path_options.map((option) => h("option", { value: option, selected: (d.path_option || "option_a") === option || null }, PATH_OPTION_LABEL[option] || option)))) : null,
-    d.equip ? kitMenus.map((menu) => field(menu.printed ? `Starting kit: ${menu.printed}` : "Starting kit choice ", h("select", { class: "input", dataset: { growPick: menu.choice_id } },
-      ...menu.options.map((label, index) => h("option", { value: String(index), selected: (d.picks?.[menu.choice_id] ?? menu.fallback_index ?? 0) === index || null }, label))))) : null,
-    h("p", { class: "def-note" }, src.equipment_assigned
-      ? `Your starting equipment is already assigned, so the basic gatherer’s kit (${(src.kit_contents || []).join(", ")}) is added to it, once.`
-      : `Starting equipment adds one basic gatherer’s kit (${(src.kit_contents || []).join(", ")}). It is added once, next to the equipment your class or background already gives.`),
-    d.equip && !src.equipment_assigned && paths.length > 1 ? field("Class for the equipment ", h("select", { class: "input", dataset: { growLearn: "path_id" } },
-      ...paths.map((id) => h("option", { value: id, selected: (d.path_id || paths[0]) === id || null }, pathName(id))))) : null,
-    h("div", { class: "powering-row" },
-      h("button", { type: "button", class: "btn btn-accent", disabled: !canSave || null, dataset: { growLearningSave: "1" } }, "Learn Harvesting and Gathering"),
-      h("button", { type: "button", class: "btn", disabled: busy || null, dataset: { growLearningCancel: "1" } }, "Cancel")));
 }
 
 function learnButton(kind, row) {
@@ -303,20 +194,15 @@ function render(inPlace = false) {
   const { h, $ } = deps;
   if (!data) return;
   if (data.recovery_error) {
-    $("grow-root").replaceChildren(h("div", {class: "def-block"},
-      h("p", null, data.recovery_error), h("h3", null, "Added at the table"),
-      ...(data.added.acquisitions || []).map((row) => h("div", {class: "grow-row"},
-        h("span", null, `${row.name} · ${row.attainment} · ${row.reference}`),
-        h("button", {type: "button", class: "btn", disabled: busy || null, dataset: {growRemove: "acquisition", id: row.id}}, "Remove")))));
+    $("grow-root").replaceChildren(h("div", {class: "def-block"}, h("p", null, data.recovery_error)));
     return;
   }
   const gmOn = gm();
   const added = data.added || { aspects: [], talents: [] };
   const addedRows = [
-    ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, row.learning_benefit_labels, false]),
-    ...added.talents.map((row) => ["talent", row.id, `${row.name}${row.cl ? ` · cultivation level ${row.cl}` : ""}${row.source ? ` · ${row.source}` : ""}`, row.gm, row.learning_benefit_labels, row.source === "level"]),
-    ...(added.acquisitions || []).map((row) => ["acquisition", row.id, `${row.name} · ${row.attainment} · ${row.reference}`, false, [], false]),
-    ...(added.feature_choices || []).map((row) => ["feature", String(row.index), `${row.name} (learning choice)`, false, [], false]),
+    ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, false]),
+    ...added.talents.map((row) => ["talent", row.id, `${row.name}${row.cl ? ` · cultivation level ${row.cl}` : ""}${row.source ? ` · ${row.source}` : ""}`, row.gm, row.source === "level"]),
+    ...(added.feature_choices || []).map((row) => ["feature", String(row.index), `${row.name} (learning choice)`, false, false]),
   ];
   const head = h("div", { class: "def-block" },
     h("div", { class: "powering-row" },
@@ -328,9 +214,8 @@ function render(inPlace = false) {
       "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
     h("summary", null, h("span", { class: "def-label" }, `Added at the table (${addedRows.length})`)),
-    addedRows.length ? h("div", { class: "grow-list" }, ...addedRows.map(([kind, id, label, isGm, benefits, isLevel]) => h("div", { class: "grow-row" },
-      h("span", null, label, isGm ? h("span", { class: "badge badge-gm", title: "Added past the rules by the GM" }, "GM") : null,
-        ...(benefits || []).map((benefit) => h("span", { class: "def-note" }, benefit))),
+    addedRows.length ? h("div", { class: "grow-list" }, ...addedRows.map(([kind, id, label, isGm, isLevel]) => h("div", { class: "grow-row" },
+      h("span", null, label, isGm ? h("span", { class: "badge badge-gm", title: "Added past the rules by the GM" }, "GM") : null),
       isLevel ? h("span", { class: "def-note" }, "Use Undo last level to remove")
         : h("button", { type: "button", class: "btn", disabled: busy || null, dataset: { growRemove: kind, id } }, "Remove"))))
       : h("p", { class: "def-note" }, "Nothing yet."));
@@ -343,7 +228,7 @@ function render(inPlace = false) {
     h("div", { class: "grow-list" }, ...aspects.map((row) => h("div", { class: "grow-row" },
       h("span", null, row.body_refining_variant?.label || row.name,
         row.body_refining_variant?.gate_note ? h("span", { class: "def-note" }, ` — ${row.body_refining_variant.gate_note}`) : null,
-        why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null), learningFields(row), learnButton("aspect", row)))));
+        why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null), featureFields(row.id, row.feature_choices || []), learnButton("aspect", row)))));
 
   const tq = query.talent.trim().toLowerCase();
   const talents = (data.talents || []).filter((row) => (!query.legalOnly || row.legal || (gmOn && row.gm))
@@ -356,13 +241,13 @@ function render(inPlace = false) {
     h("div", { class: "grow-list" }, ...talents.map((row) => h("div", { class: "grow-row", title: row.summary || "" },
       h("span", null, h("strong", null, row.name), ` · ${row.aspect}${row.minimum_cl ? ` · CL ${row.minimum_cl}` : ""}`,
         why(row) ? h("span", { class: "def-note grow-why" }, ` — ${why(row)}`) : null),
-      learningFields(row), learnButton("talent", row)))),
+      featureFields(row.id, row.feature_choices || []), learnButton("talent", row)))),
     null);
 
   const sourcePicker = h("label", { class: "powering-row" }, "Learning source ",
     h("select", { id: "grow-source", class: "input" }, ...(data.sources || ["campaign", "manual", "jade tablet"]).map((value) =>
       h("option", { value, selected: learningSource === value || null }, value === "campaign" ? "Campaign reward or training" : value === "manual" ? "Martial manual" : "Jade tablet"))));
-  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), sourcePicker, talentBlock, trainingBlock(), aspectBlock].filter(Boolean);
+  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), sourcePicker, talentBlock, aspectBlock].filter(Boolean);
   if (inPlace) patchGrowNode($("grow-root"), h("div", {id:"grow-root"}, ...children));
   else $("grow-root").replaceChildren(...children);
   forge.node.hidden = data.cl < data.forge.minimum_cl;
@@ -475,15 +360,6 @@ function insightBlock() {
         dataset: { growRemove: "insight", id: String(row.index) } }, "Remove"))));
 }
 
-function learningFields(row) {
-  const { h } = deps;
-  return h("span", null, featureFields(row.id, row.feature_choices || []), ...(row.learning_choices || []).map((choice) => h("label", null, choice.label,
-    h("select", { class: "input", dataset: { learningRecord: row.id, learningChoice: choice.id } },
-      h("option", { value: "" }, "Choose…"),
-      ...choice.options.map((o) => h("option", { value: o.id,
-        selected: learning[row.id]?.[choice.id] === o.id || null }, o.name))))));
-}
-
 // Source-bound feature choices use the Path feature menu shape, on gains and
 // for a missing creation answer. No pattern or ability list lives in the client.
 function featureFields(recordId, rows) {
@@ -551,30 +427,6 @@ function onClick(event) {
     }), async (result) => { data = result; await deps.reloadSheet(); });
     return;
   }
-  if (t.closest("[data-grow-learning-save]") && learnDraft) {
-    const d = learnDraft;
-    const src = trainingSource(d.aspect_id);
-    if (!src) return;
-    const name = trainingName(d);
-    // Post the server's canonical spelling, so a typed "NATURE" or "weaver's tools" is sent as the name the sheet holds.
-    const proficiency = canonicalProficiency(src, name) || name;
-    const learning = { proficiency };
-    if (!isStandardProficiency(src, name)) learning.artisan_ruling = { tool: proficiency, reason: d.reason.trim() };
-    // Send the bonus only where the server accepts it: a held proficiency, and a talent it offered for this Aspect.
-    const offeredBonus = (src.bonus_talents || []).some((row) => row.id === d.bonus_talent_id);
-    if (d.bonus_talent_id && offeredBonus && heldProficiency(src, name)) learning.bonus_talent_id = d.bonus_talent_id;
-    if (d.equip) learning.equipment_assignment = { by: d.equip, background_id: src.background_id,
-      path_id: d.path_id || (src.path_ids || [])[0] || "", path_option: d.path_option || "option_a",
-      picks: Object.fromEntries(kitMenusFor(src, d).map((menu) => [menu.choice_id, d.picks?.[menu.choice_id] ?? menu.fallback_index ?? 0])) };
-    void run("Not learned", () => post("advancement", { kind: "aspect", record_id: d.aspect_id, gm: gm(), source: learningSource, learning }), async (result) => {
-      data = result;
-      learnDraft = null;
-      await deps.reloadSheet();
-      deps.toast("ok", "Learned", "New fights use it.", 2200);
-    });
-    return;
-  }
-  if (t.closest("[data-grow-learning-cancel]")) { learnDraft = null; render(); return; }
   const feature = t.closest("[data-grow-feature-save]");
   if (feature) {
     const id=feature.dataset.growFeatureSave;
@@ -586,13 +438,8 @@ function onClick(event) {
     return;
   }
   const add = t.closest("[data-grow-add]");
-  if (add && add.dataset.growAdd === "aspect" && trainingSource(add.dataset.id)) {
-    learnDraft = { aspect_id: add.dataset.id, proficiency: "", other: "", reason: "", bonus_talent_id: "", equip: "", path_id: "", path_option: "option_a", picks: {} };
-    render();
-    return;
-  }
   if (add) {
-    void run("Not added", () => post("advancement", { kind: add.dataset.growAdd, record_id: add.dataset.id, gm: gm(), source: learningSource, learning_choices: learning[add.dataset.id] || {}, feature_choices:featureDraft[add.dataset.id] || {} }), async (result) => {
+    void run("Not added", () => post("advancement", { kind: add.dataset.growAdd, record_id: add.dataset.id, gm: gm(), source: learningSource, feature_choices:featureDraft[add.dataset.id] || {} }), async (result) => {
       delete featureDraft[add.dataset.id];
       data = result;
       await deps.reloadSheet();
@@ -650,29 +497,9 @@ function onChange(event) {
     methodPreview=null;render(true);return;
   }
   const t = event.target;
-  if (t.dataset.growLearn && learnDraft) {
-    learnDraft[t.dataset.growLearn] = t.value;
-    if (t.dataset.growLearn === "path_id" || t.dataset.growLearn === "path_option") learnDraft.picks = {}; // kit choice ids are per Path and option
-    render(); return;
-  }
-  if (t.dataset.growPick && learnDraft) { learnDraft.picks = { ...(learnDraft.picks || {}), [t.dataset.growPick]: Number(t.value) }; render(); return; }
   if (t.dataset.featureRecord) {
     (featureDraft[t.dataset.featureRecord] ||= {})[t.dataset.featureChoice]=t.value;
     render(true);return;
-  }
-  if (t.dataset.learningRecord) {
-    const id = t.dataset.learningRecord;
-    learning[id] ||= {};
-    learning[id][t.dataset.learningChoice] = t.value;
-    void run("Could not update learning choices", () => post("learning-preview", {
-      kind: "aspect", record_id: id, learning_choices: learning[id],
-    }), (result) => {
-      const row = [...data.aspects, ...data.talents].find((r) => r.id === id);
-      if (row) row.learning_choices = result.learning_choices;
-      const keys = new Set(result.learning_choices.map((choice) => choice.id));
-      learning[id] = Object.fromEntries(Object.entries(learning[id]).filter(([key]) => keys.has(key)));
-    });
-    return;
   }
   if (t.id === "grow-source") { learningSource = t.value; return; }
   if (t.id === "grow-gm") { methodPreview=null;render(); return; }
@@ -681,12 +508,6 @@ function onChange(event) {
 
 let typing = 0;
 function onInput(event) {
-  if (event.target.dataset.growLearn && learnDraft) {
-    learnDraft[event.target.dataset.growLearn] = event.target.value;
-    const panel = deps.$("grow-training");
-    if (panel) patchGrowNode(panel, trainingBlock());
-    return;
-  }
   if (event.target.dataset.methodField) {
     methodDraft[event.target.dataset.methodField]=event.target.value;methodPreview=null;
     const panel=deps.$("grow-method");if(panel) patchGrowNode(panel,methodBlock());return;

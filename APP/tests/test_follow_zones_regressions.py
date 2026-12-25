@@ -195,7 +195,7 @@ def test_a_rider_strikes_and_is_struck_across_the_whole_space_of_its_mount(tmp_p
     assert (rider.position.x, rider.position.y) == (2, 6) and len(engine._actor_cells(horse)) == 4
     assert engine._distance_actor_to_actor(rider, foe) == engine._distance_actor_to_actor(foe, rider) == engine._distance_actor_to_cell(rider, foe.position) == 5
     assert {"Grapple", "Shove: Prone"} <= aimed
-    assert engine._footprint(rider).is_single_cell  # its size stays its own
+    assert len(engine._footprint(rider).occupied_relative_cells) == 1  # its size stays its own
 
 
 # -------------------------------------------------------------------------------------- #1 dismounting takes the areas along

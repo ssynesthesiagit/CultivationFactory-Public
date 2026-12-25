@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import unicodedata
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping
+from typing import Any, Callable, Mapping
 
-from app.core import FoundryError, sha256_json
+from app.core import FoundryError
 from aspect_component_authority import build_aspect_automatic_component_authority
 from rule_files import rule_json
 
@@ -18,12 +17,6 @@ AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "ca
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
 EXPECTED_ASPECTS = 85
 REALM_ENTRY_CL = {"Mortal": 1, "Foundation": 5, "Core Formation": 10, "Nascent Soul": 15, "Immortal": 20}
-_ACCEPTED_EVIDENCE_ROUTES = {"initial_character_finalization", "post_creation_acquisition"}
-_ACCEPTED_RESOLVED_CREATION_AUTHORITIES = {
-    "AUTHENTICATED_PROJECT_AUTHORITY_SERVICE",
-    "COMMITTED_SOURCE",
-    "TRUSTED_SERVER_INITIAL_CHARACTER_CREATION",
-}
 
 
 def _authored_insights() -> list:
@@ -63,20 +56,11 @@ def _normalize_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.casefold()).strip()
 
 
-def _canonical_bytes(value: Any) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
-
-
-def _commitment(value: dict[str, Any], field: str = "record_commitment_sha256") -> str:
-    payload = {key: item for key, item in value.items() if key != field}
-    return hashlib.sha256(_canonical_bytes(payload)).hexdigest()
-
-
 def _first_line(value: str) -> str:
     return next((line.strip() for line in value.splitlines() if line.strip()), "")
 
 
-def _structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[str, Any]) -> int | None:
+def structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[str, Any]) -> int | None:
     """Resolve a duplicated realm reference from its exact typed source clause.
 
     CAT3 retained some realm phrases both as a realm predicate and as a named
@@ -104,234 +88,6 @@ def _structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[
                         ("clause_id", "alternative_id", "scope", "source_provenance"))):
             matches.append(REALM_ENTRY_CL[realm])
     return matches[0] if len(matches) == 1 else None
-
-
-def structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[str, Any]) -> int | None:
-    """Public exact-source realm alias query for native acquisition consumers.
-
-    Shares CAT3's clause/provenance checks with table learning; an unrelated
-    named structural feature returns None and still needs its own authority.
-    """
-    return _structural_realm_requirement(predicate, talent)
-
-
-def select_acquisition_provenance_route(
-    raw_talent: Mapping[str, Any],
-    evaluation: Mapping[str, Any],
-) -> dict[str, list[str]]:
-    """Select the authored provenance route satisfied by an evaluated Talent.
-
-    ``predicate_ids`` remains the complete canonical identity set used by
-    downstream record authority.  ``issuance_predicate_ids`` is the exact
-    subset that belongs to the first satisfied alternative of each authored
-    acquisition clause.  Standalone provenance predicates are retained in
-    that subset because they are independent requirements, rather than an
-    alternative branch.  The evaluator remains the source of pass/fail
-    results; this helper only binds its result back to the authored clause
-    order and canonical predicate rows.
-    """
-    if not isinstance(raw_talent, Mapping) or not isinstance(evaluation, Mapping):
-        raise FoundryError(
-            "CANONICAL_PROVENANCE_ROUTE_INVALID",
-            "A provenance route requires the canonical Talent and its frozen prerequisite evaluation.",
-            status_code=409,
-        )
-
-    typed_predicates = raw_talent.get("typed_prerequisites") or []
-    predicate_by_id: dict[str, Mapping[str, Any]] = {}
-    all_predicate_ids: list[str] = []
-    for predicate in typed_predicates:
-        if not isinstance(predicate, Mapping):
-            continue
-        predicate_id = predicate.get("predicate_id")
-        if not isinstance(predicate_id, str) or not predicate_id:
-            continue
-        predicate_by_id.setdefault(predicate_id, predicate)
-        if predicate.get("kind") == "acquisition_provenance" and predicate.get("scope") == "acquisition":
-            all_predicate_ids.append(predicate_id)
-
-    clause_results = evaluation.get("clause_results")
-    if not isinstance(clause_results, list):
-        raise FoundryError(
-            "CANONICAL_PROVENANCE_ROUTE_INVALID",
-            "A frozen Talent prerequisite evaluation lacks its authored clause results.",
-            details={"canonical_content_id": raw_talent.get("canonical_talent_id")},
-            status_code=409,
-        )
-    result_by_clause_id = {
-        row.get("clause_id"): row
-        for row in clause_results
-        if isinstance(row, Mapping) and isinstance(row.get("clause_id"), str)
-    }
-
-    authored_clause_predicate_ids: set[str] = set()
-    issuance_predicate_ids: list[str] = []
-    selected_alternative_ids: list[str] = []
-    seen_issuance_ids: set[str] = set()
-
-    def route_invalid(message: str, *, details: dict[str, Any]) -> None:
-        raise FoundryError(
-            "CANONICAL_PROVENANCE_ROUTE_INVALID",
-            message,
-            details=details,
-            status_code=409,
-        )
-
-    for clause in raw_talent.get("prerequisite_clauses") or []:
-        if not isinstance(clause, Mapping) or clause.get("scope") != "acquisition":
-            continue
-        clause_id = clause.get("clause_id")
-        alternatives = clause.get("alternatives") or []
-        if not isinstance(clause_id, str) or not isinstance(alternatives, list):
-            route_invalid(
-                "A canonical acquisition clause has an invalid authored alternative shape.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-        authored_alternative_by_id: dict[str, Mapping[str, Any]] = {}
-        for alternative in alternatives:
-            if not isinstance(alternative, Mapping):
-                route_invalid(
-                    "A canonical acquisition clause contains a non-object alternative.",
-                    details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-                )
-            alternative_id = alternative.get("alternative_id")
-            predicate_ids = alternative.get("predicate_ids") or []
-            if not isinstance(alternative_id, str) or not alternative_id or not isinstance(predicate_ids, list):
-                route_invalid(
-                    "A canonical acquisition alternative lacks its stable ID or predicate list.",
-                    details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-                )
-            authored_alternative_by_id[alternative_id] = alternative
-            authored_clause_predicate_ids.update(
-                predicate_id for predicate_id in predicate_ids if isinstance(predicate_id, str)
-            )
-
-        result = result_by_clause_id.get(clause_id)
-        if not isinstance(result, Mapping) or result.get("scope") != "acquisition":
-            route_invalid(
-                "A frozen Talent prerequisite evaluation is missing an authored acquisition clause result.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-        evaluated_alternatives = result.get("alternatives") or []
-        if not isinstance(evaluated_alternatives, list):
-            route_invalid(
-                "A frozen acquisition clause result lacks its alternative evaluations.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-        evaluated_by_id = {
-            row.get("alternative_id"): row
-            for row in evaluated_alternatives
-            if isinstance(row, Mapping) and isinstance(row.get("alternative_id"), str)
-        }
-        if set(evaluated_by_id) != set(authored_alternative_by_id):
-            route_invalid(
-                "A frozen acquisition clause evaluates a different set of alternatives than the canonical Talent.",
-                details={
-                    "canonical_content_id": raw_talent.get("canonical_talent_id"),
-                    "clause_id": clause_id,
-                    "authored_alternative_ids": list(authored_alternative_by_id),
-                    "evaluated_alternative_ids": list(evaluated_by_id),
-                },
-            )
-
-        chosen: tuple[Mapping[str, Any], Mapping[str, Any]] | None = None
-        for alternative in alternatives:
-            alternative_id = alternative["alternative_id"]
-            evaluated = evaluated_by_id[alternative_id]
-            if evaluated.get("passed") is True:
-                chosen = (alternative, evaluated)
-                break
-        if chosen is None:
-            if result.get("passed") is True:
-                route_invalid(
-                    "A frozen acquisition clause is marked passed without a passing authored alternative.",
-                    details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-                )
-            # The Talent remains unselectable under this clause.  The caller's
-            # existing grant-plan validation reports that failure; no route is
-            # fabricated merely to make provenance issuance possible.
-            continue
-
-        authored_alternative, evaluated_alternative = chosen
-        authored_ids = authored_alternative.get("predicate_ids") or []
-        evaluated_rows = evaluated_alternative.get("predicate_results") or []
-        if not isinstance(authored_ids, list) or not isinstance(evaluated_rows, list):
-            route_invalid(
-                "A satisfied acquisition alternative lacks its complete predicate evaluation.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-        evaluated_ids = [
-            row.get("predicate_id")
-            for row in evaluated_rows
-            if isinstance(row, Mapping)
-        ]
-        if evaluated_ids != authored_ids or any(
-            not isinstance(row, Mapping) or row.get("passed") is not True
-            for row in evaluated_rows
-        ):
-            route_invalid(
-                "A satisfied acquisition alternative does not contain the exact passing canonical predicates.",
-                details={
-                    "canonical_content_id": raw_talent.get("canonical_talent_id"),
-                    "clause_id": clause_id,
-                    "alternative_id": authored_alternative.get("alternative_id"),
-                },
-            )
-        if evaluated_alternative.get("passed") is not True:
-            route_invalid(
-                "A selected acquisition alternative is not marked passed by its frozen evaluation.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-        if result.get("passed") is not True:
-            route_invalid(
-                "A frozen acquisition clause is not marked passed despite a selected alternative.",
-                details={"canonical_content_id": raw_talent.get("canonical_talent_id"), "clause_id": clause_id},
-            )
-
-        alternative_id = authored_alternative["alternative_id"]
-        selected_alternative_ids.append(alternative_id)
-        for predicate_id in authored_ids:
-            predicate = predicate_by_id.get(predicate_id)
-            if predicate is None:
-                route_invalid(
-                    "A selected acquisition alternative references a non-canonical predicate.",
-                    details={
-                        "canonical_content_id": raw_talent.get("canonical_talent_id"),
-                        "clause_id": clause_id,
-                        "alternative_id": alternative_id,
-                        "predicate_id": predicate_id,
-                    },
-                )
-            if (
-                predicate.get("kind") == "acquisition_provenance"
-                and predicate.get("scope") == "acquisition"
-                and predicate_id not in seen_issuance_ids
-            ):
-                seen_issuance_ids.add(predicate_id)
-                issuance_predicate_ids.append(predicate_id)
-
-    # Provenance predicates outside an authored alternative are independent
-    # obligations.  Keep them in authored typed-prerequisite order instead of
-    # accidentally dropping the standalone requirements used by older records.
-    for predicate in typed_predicates:
-        if not isinstance(predicate, Mapping):
-            continue
-        predicate_id = predicate.get("predicate_id")
-        if (
-            predicate.get("kind") == "acquisition_provenance"
-            and predicate.get("scope") == "acquisition"
-            and isinstance(predicate_id, str)
-            and predicate_id not in authored_clause_predicate_ids
-            and predicate_id not in seen_issuance_ids
-        ):
-            seen_issuance_ids.add(predicate_id)
-            issuance_predicate_ids.append(predicate_id)
-
-    return {
-        "predicate_ids": all_predicate_ids,
-        "issuance_predicate_ids": issuance_predicate_ids,
-        "selected_alternative_ids": selected_alternative_ids,
-    }
 
 
 def _realm_for_cl(target_cl: int) -> str:
@@ -547,11 +303,6 @@ class CanonicalCatalogAuthorityService:
         data = self._load()
         return value if value in data["aspect_by_id"] else data["alias_to_id"].get(_normalize_name(value))
 
-    def aspect_display_names(self, aspect_ids: Iterable[str]) -> dict[str, str]:
-        """Read current display labels for canonical Aspect ids, without building cards."""
-        aspect_by_id = self._load()["aspect_by_id"]
-        return {aspect_id: aspect_by_id[aspect_id]["display_name"] for aspect_id in aspect_ids if aspect_id in aspect_by_id}
-
     def resolve_talent_id(self, value: str) -> str | None:
         data = self._load()
         if value in data["talent_by_id"]:
@@ -606,28 +357,24 @@ class CanonicalCatalogAuthorityService:
         result["unresolved_reason"] = row.get("unresolved_reason")
         return result
 
-    def list_aspects(self, *, q: str | None = None, include_full: bool = False) -> dict[str, Any]:
+    def list_aspects(self, *, q: str | None = None) -> dict[str, Any]:
         data = self._load()
         query = _normalize_name(q or "")
         rows = [
-            self._aspect_row(row, include_full=include_full) for row in data["aspects"]
+            self._aspect_row(row) for row in data["aspects"]
             if not query or query in _normalize_name(row["display_name"]) or any(query in _normalize_name(alias) for alias in row.get("aliases") or [])
         ]
         return {"schema": "TianxiaFactory.CanonicalAspectCollection.v1", "projection": "canonical_owner_facing", "count": len(rows), "records": rows}
 
-    def list_talents(self, *, aspect_id: str | None = None, q: str | None = None) -> dict[str, Any]:
+    def list_talents(self, *, q: str | None = None) -> dict[str, Any]:
         data = self._load()
-        resolved = self.resolve_aspect_id(aspect_id) if aspect_id else None
-        if aspect_id and not resolved:
-            raise FoundryError("CANONICAL_ASPECT_NOT_FOUND", "That Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": aspect_id}, status_code=404)
-        ids = data["by_aspect"].get(resolved, []) if resolved else list(data["talent_by_id"])
         query = _normalize_name(q or "")
         rows = [
-            self._talent_row(data["talent_by_id"][talent_id]) for talent_id in ids
+            self._talent_row(data["talent_by_id"][talent_id]) for talent_id in data["talent_by_id"]
             if not query or query in _normalize_name(data["talent_by_id"][talent_id]["display_name"] + " " + data["talent_by_id"][talent_id]["full_description"])
         ]
         rows.sort(key=lambda row: (row["owning_canonical_aspect_name"].casefold(), row["minimum_cl"], row["display_name"].casefold(), row["canonical_talent_id"]))
-        return {"schema": "TianxiaFactory.CanonicalTalentCollection.v1", "projection": "canonical_owner_facing", "canonical_aspect_id": resolved, "count": len(rows), "records": rows}
+        return {"schema": "TianxiaFactory.CanonicalTalentCollection.v1", "projection": "canonical_owner_facing", "canonical_aspect_id": None, "count": len(rows), "records": rows}
 
     @staticmethod
     def _insight_row(row: dict[str, Any], *, include_full: bool = False) -> dict[str, Any]:
@@ -650,34 +397,22 @@ class CanonicalCatalogAuthorityService:
             result.pop("full_exact_source_text", None)
         return result
 
-    def list_insights(self, *, q: str | None = None, insight_type: str | None = None, include_full: bool = False) -> dict[str, Any]:
+    def list_insights(self) -> dict[str, Any]:
         data = self._load()
-        query = _normalize_name(q or "")
+        query = _normalize_name("")
         # Source-backed supplements fill missing printed records, never replace
         # an existing CAT3 Insight or alter its prerequisites.
         existing = data["insight_by_id"]
         supplements = [row for row in _supplement_listing() if row["canonical_insight_id"] not in existing]
         rows = [
-            self._insight_row(row, include_full=include_full)
+            self._insight_row(row, include_full=True)
             for row in [*data["insights"], *supplements]
-            if (not insight_type or row.get("insight_authority_type") == insight_type)
-            and (
-                not query
+            if (not query
                 or query in _normalize_name(str(row.get("display_name") or ""))
-                or query in _normalize_name(str((row.get("raw_source_record") or {}).get("full_rules_text") or ""))
-            )
+                or query in _normalize_name(str((row.get("raw_source_record") or {}).get("full_rules_text") or "")))
         ]
         rows.sort(key=lambda row: (str(row.get("insight_authority_type") or "").casefold(), str(row.get("display_name") or "").casefold(), row["canonical_insight_id"]))
         return {"schema": "TianxiaFactory.CanonicalInsightCollection.v1", "projection": "canonical_owner_facing", "count": len(rows), "records": rows}
-
-    def get_insight(self, insight_id: str) -> dict[str, Any]:
-        data = self._load()
-        row = data["insight_by_id"].get(insight_id)
-        if row is None:
-            row = next((r for r in _authored_insights() if r["canonical_insight_id"] == insight_id), None)
-        if not row:
-            raise FoundryError("CANONICAL_INSIGHT_NOT_FOUND", "That Insight is not in CAT3 canonical authority.", details={"insight_id": insight_id}, status_code=404)
-        return self._insight_row(row, include_full=True)
 
     def get_aspect(self, value: str) -> dict[str, Any]:
         data = self._load()
@@ -734,572 +469,6 @@ class CanonicalCatalogAuthorityService:
             "legacy_non_talent_findings": deepcopy(data["document"]["legacy_non_talent_findings"]),
             "noncanonical_labels": deepcopy(data["document"]["aspect_aliases_and_noncanonical_labels"]),
         }
-
-    @staticmethod
-    def _evidence_matches(
-        evidence: Iterable[dict[str, Any]], predicate: dict[str, Any], raw_talent: dict[str, Any],
-        *, project_id: str | None, character_id: str | None,
-    ) -> bool:
-        """Match only records already resolved from the immutable server store."""
-        talent_id = raw_talent["canonical_talent_id"]
-        for record in evidence:
-            if not isinstance(record, dict):
-                continue
-            targets = record.get("targets") or {}
-            if record.get("project_id") != project_id or targets.get("character_id") != character_id:
-                continue
-            if targets.get("canonical_content_id") != talent_id:
-                continue
-            if targets.get("catalog_record_commitment_sha256") != raw_talent.get("record_commitment_sha256"):
-                continue
-            binding_type = targets.get("binding_type")
-            binding_id = targets.get("binding_id")
-            if not (
-                (binding_type == "predicate" and binding_id == predicate.get("predicate_id"))
-                or (binding_type == "clause" and binding_id == predicate.get("clause_id"))
-            ):
-                continue
-            if targets.get("issuance_route") not in _ACCEPTED_EVIDENCE_ROUTES:
-                continue
-            if not all(record.get(field) for field in ("evidence_id", "source_identity", "source_hash", "evidence_hash")):
-                continue
-            expected = "equipment_authority" if predicate["kind"] == "equipment_or_use_condition" else "talent_acquisition_provenance"
-            if (
-                record.get("authority_type") == expected
-                and record.get("creation_authority") in _ACCEPTED_RESOLVED_CREATION_AUTHORITIES
-            ):
-                return True
-        return False
-
-    def _resolve_evidence_ids(
-        self, *, project_id: str | None, evidence_ids: Iterable[str], expected_types: set[str],
-    ) -> tuple[dict[str, Any], ...]:
-        ids = tuple(evidence_ids)
-        if not ids:
-            return ()
-        if not project_id or self._evidence_resolver is None:
-            raise FoundryError(
-                "CANONICAL_EVIDENCE_CONTEXT_REQUIRED",
-                "Post-creation evidence must resolve through a project-bound authoritative evidence store.",
-                status_code=422,
-            )
-        resolved: list[dict[str, Any]] = []
-        for evidence_id in ids:
-            if not isinstance(evidence_id, str) or not evidence_id:
-                raise FoundryError("CANONICAL_EVIDENCE_ID_INVALID", "Evidence references must be immutable server record IDs.", status_code=422)
-            record = self._evidence_resolver(project_id, evidence_id)
-            if record.get("authority_type") not in expected_types:
-                raise FoundryError(
-                    "CANONICAL_EVIDENCE_TYPE_INVALID", "The resolved evidence authority type is not valid for this operation.",
-                    details={"evidence_id": evidence_id, "authority_type": record.get("authority_type")}, status_code=422,
-                )
-            resolved.append(deepcopy(record))
-        return tuple(resolved)
-
-    def _evaluate_predicate(self, predicate: dict[str, Any], context: dict[str, Any], raw_talent: dict[str, Any]) -> dict[str, Any]:
-        kind = predicate["kind"]
-        scope = predicate.get("scope") or "acquisition"
-        passed = True
-        reason = "Satisfied."
-        if kind == "minimum_cl":
-            passed = context["target_cl"] >= int(predicate["value"])
-            reason = f"Requires Cultivation Level {predicate['value']}+."
-        elif kind == "realm":
-            required = REALM_ENTRY_CL[str(predicate["value"])]
-            passed = context["target_cl"] >= required
-            reason = f"Requires {predicate['value']} Realm (CL{required}+)."
-        elif kind in {"owning_aspect", "aspect"}:
-            passed = predicate["target_id"] in context["acquired_aspect_ids"]
-            reason = f"Requires the exact {predicate.get('display_name') or predicate['target_id']} Aspect."
-        elif kind == "talent":
-            passed = predicate["target_id"] in context["selected_talent_ids"]
-            reason = f"Requires prerequisite Talent {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "talent_tag_count":
-            actual = int(context["selected_talent_tag_counts"].get(predicate["target_id"], 0))
-            required = int(predicate["value"])
-            passed = actual >= required
-            reason = f"Requires at least {required} selected {predicate.get('display_name') or predicate['target_id']} Talent{'s' if required != 1 else ''}."
-        elif kind == "path":
-            passed = predicate["target_id"] in context["path_ids"]
-            reason = f"Requires Path {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "subpath_or_tradition":
-            passed = predicate["target_id"] in context["subpath_or_tradition_ids"]
-            reason = f"Requires Subpath/Tradition {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "method":
-            passed = predicate["target_id"] in context["method_ids"]
-            reason = f"Requires Method {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "foundation_or_feature":
-            passed = predicate["target_id"] in context["foundation_or_feature_ids"]
-            reason = f"Requires Foundation/feature {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "structural_authority":
-            realm_requirement = _structural_realm_requirement(predicate, raw_talent)
-            if scope == "use_condition":
-                passed = True
-                reason = "Exact use/execution structure is preserved outside acquisition gating."
-            elif realm_requirement is not None:
-                passed = context["target_cl"] >= realm_requirement
-                reason = f"Requires {predicate['display_name']} (CL{realm_requirement}+), as bound by the exact realm predicate."
-            else:
-                passed = predicate["target_id"] in context["structural_authority_ids"]
-                reason = f"Requires exact structural authority {predicate.get('display_name') or predicate['target_id']}."
-        elif kind == "equipment_or_use_condition":
-            if scope == "use_condition":
-                passed = True
-                reason = "Use/execution condition is preserved and does not gate acquisition."
-            else:
-                passed = self._evidence_matches(
-                    context["equipment_evidence"], predicate, raw_talent,
-                    project_id=context["project_id"], character_id=context["character_id"],
-                )
-                reason = "Requires exact equipment evidence."
-        elif kind == "acquisition_provenance":
-            passed = self._evidence_matches(
-                context["acquisition_evidence"], predicate, raw_talent,
-                project_id=context["project_id"], character_id=context["character_id"],
-            )
-            reason = "Requires exact acquisition provenance."
-        elif kind == "unresolved":
-            if scope == "use_condition":
-                passed = True
-                reason = "Unresolved use/execution wording is preserved but does not gate acquisition."
-            else:
-                passed = False
-                reason = f"Unresolved exact authority phrase: {predicate.get('value')}"
-        return {
-            "predicate_id": predicate.get("predicate_id"), "kind": kind, "scope": scope,
-            "passed": passed, "owner_reason": reason, "target_id": predicate.get("target_id"),
-            "resolution_status": predicate.get("resolution_status"),
-        }
-
-    def _evaluate_talent(self, raw: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
-        evaluations: dict[str, dict[str, Any]] = {}
-        for predicate in raw["typed_prerequisites"]:
-            evaluations[predicate["predicate_id"]] = self._evaluate_predicate(predicate, context, raw)
-        implicit_failures = [
-            row for predicate_id, row in evaluations.items()
-            if predicate_id.startswith("implicit:") and not row["passed"]
-        ]
-        clause_results: list[dict[str, Any]] = []
-        for clause in raw.get("prerequisite_clauses") or []:
-            if clause.get("scope") != "acquisition":
-                clause_results.append({"clause_id": clause["clause_id"], "scope": clause.get("scope"), "passed": True, "owner_reason": "Use/execution condition retained outside acquisition gating."})
-                continue
-            alternatives: list[dict[str, Any]] = []
-            for alternative in clause.get("alternatives") or []:
-                rows = [evaluations[predicate_id] for predicate_id in alternative.get("predicate_ids") or []]
-                passed = bool(rows) and all(row["passed"] for row in rows)
-                alternatives.append({
-                    "alternative_id": alternative["alternative_id"], "passed": passed,
-                    "predicate_results": rows,
-                    "owner_reason": "All exact predicates satisfied." if passed else next((row["owner_reason"] for row in rows if not row["passed"]), "No resolvable predicate was available."),
-                })
-            clause_passed = any(row["passed"] for row in alternatives)
-            clause_results.append({
-                "clause_id": clause["clause_id"], "scope": "acquisition", "passed": clause_passed,
-                "alternatives": alternatives,
-                "owner_reason": "An authored prerequisite alternative is satisfied." if clause_passed else next((row["owner_reason"] for row in alternatives if not row["passed"]), "Authored prerequisite is unresolved."),
-            })
-        failed_clauses = [row for row in clause_results if row["scope"] == "acquisition" and not row["passed"]]
-        blocking_failures = list(implicit_failures)
-        for clause in failed_clauses:
-            for alternative in clause.get("alternatives") or []:
-                blocking_failures.extend(row for row in alternative.get("predicate_results") or [] if not row["passed"])
-        selectable = not implicit_failures and not failed_clauses
-        first_failure = implicit_failures[0] if implicit_failures else (failed_clauses[0] if failed_clauses else None)
-        return {
-            "selectable": selectable,
-            "owner_reason": "All exact acquisition prerequisites are satisfied." if selectable else first_failure["owner_reason"],
-            "predicate_results": list(evaluations.values()), "clause_results": clause_results,
-            "blocking_failures": blocking_failures,
-        }
-
-    def creator_projection(
-        self, *, target_cl: int, acquired_aspect_ids: Iterable[str] = (), background_aspect_ids: Iterable[str] = (),
-        free_talent_grants: dict[str, str] | None = None, ordinary_talent_ids: Iterable[str] = (),
-        trained_talent_acquisitions: Iterable[Mapping[str, Any]] = (),
-        path_ids: Iterable[str] = (),
-        subpath_or_tradition_ids: Iterable[str] = (), method_ids: Iterable[str] = (),
-        foundation_or_feature_ids: Iterable[str] = (), character_feature_ids: Iterable[str] = (),
-        structural_authority_ids: Iterable[str] = (), equipment_evidence_ids: Iterable[str] = (),
-        acquisition_evidence_ids: Iterable[str] = (), existing_talent_ids: Iterable[str] = (),
-        project_id: str | None = None, character_id: str | None = None,
-    ) -> dict[str, Any]:
-        if not isinstance(target_cl, int) or target_cl < 1:
-            raise FoundryError("TARGET_CL_INVALID", "Target Cultivation Level must be a positive integer.")
-        data = self._load()
-        acquired: list[str] = []
-        explicit_acquired: set[str] = set()
-        background_acquired: set[str] = set()
-        for raw in acquired_aspect_ids:
-            resolved = self.resolve_aspect_id(raw)
-            if not resolved:
-                raise FoundryError("CANONICAL_ASPECT_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
-            if resolved not in acquired:
-                acquired.append(resolved)
-            explicit_acquired.add(resolved)
-        for raw in background_aspect_ids:
-            resolved = self.resolve_aspect_id(raw)
-            if not resolved:
-                raise FoundryError("CANONICAL_ASPECT_REFERENCE_INVALID", "A selected Aspect or alias does not resolve to CAT3 canonical authority.", details={"value": raw})
-            if resolved not in acquired:
-                acquired.append(resolved)
-            background_acquired.add(resolved)
-        free: dict[str, str] = {}
-        for raw_aspect, raw_talent in (free_talent_grants or {}).items():
-            aspect_id = self.resolve_aspect_id(raw_aspect)
-            talent_id = self.resolve_talent_id(raw_talent)
-            if not aspect_id or not talent_id:
-                raise FoundryError("FREE_ASPECT_TALENT_INVALID", "A free Aspect Talent grant requires canonical or migrated IDs.", details={"aspect": raw_aspect, "talent": raw_talent})
-            free[aspect_id] = talent_id
-        ordinary = [self.resolve_talent_id(value) or value for value in ordinary_talent_ids]
-        existing = [self.resolve_talent_id(value) or value for value in existing_talent_ids]
-        trained: list[dict[str, Any]] = []
-        for index, raw in enumerate(trained_talent_acquisitions or ()):
-            if not isinstance(raw, Mapping):
-                raise FoundryError(
-                    "TRAINED_TALENT_ACQUISITION_INVALID",
-                    "A constructed Talent acquisition must be a typed server-derived row.",
-                    details={"index": index},
-                )
-            raw_talent_id = raw.get("talent_id", raw.get("record_id"))
-            talent_id = self.resolve_talent_id(raw_talent_id) if isinstance(raw_talent_id, str) else None
-            effective_cl = raw.get("effective_cl", raw.get("cl"))
-            slot = raw.get("slot")
-            choice_type = raw.get("choice_type")
-            channel = raw.get("acquisition_channel")
-            source = raw.get("source")
-            outcome = raw.get("outcome")
-            source_valid = (
-                isinstance(source, Mapping)
-                and source.get("schema") == "TianxiaFoundry.ConstructedTrainingSource.v1"
-                and source.get("mode") == "constructed"
-                and source.get("observed_play") is False
-                and isinstance(source.get("source_provenance"), Mapping)
-            )
-            outcome_valid = (
-                isinstance(outcome, Mapping)
-                and outcome.get("schema") == "TianxiaFoundry.ConstructedTrainingOutcome.v1"
-                and outcome.get("result") == "learned"
-                and outcome.get("dice_simulated") is False
-                and outcome.get("counts_against_limit") is True
-                and outcome.get("slot_cost") == 1
-            )
-            if (
-                not isinstance(talent_id, str)
-                or not talent_id
-                or talent_id not in data["talent_by_id"]
-                or type(effective_cl) is not int
-                or not 1 <= effective_cl <= target_cl
-                or type(slot) is not int
-                or slot < 1
-                or choice_type != "known_aspect_talent"
-                or not isinstance(channel, str)
-                or not channel
-                or not source_valid
-                or not outcome_valid
-            ):
-                raise FoundryError(
-                    "TRAINED_TALENT_ACQUISITION_INVALID",
-                    "A constructed Talent acquisition lacks the exact validated training source, CL, slot, or outcome.",
-                    details={
-                        "index": index,
-                        "talent_id": raw_talent_id,
-                        "effective_cl": effective_cl,
-                        "slot": slot,
-                        "choice_type": choice_type,
-                        "acquisition_channel": channel,
-                    },
-                )
-            trained.append(
-                {
-                    "talent_id": talent_id,
-                    "effective_cl": effective_cl,
-                    "slot": slot,
-                    "choice_type": choice_type,
-                    "acquisition_channel": channel,
-                    "source": deepcopy(dict(source)),
-                    "outcome": deepcopy(dict(outcome)),
-                }
-            )
-        if len(ordinary) != len(set(ordinary)):
-            raise FoundryError("ORDINARY_TALENT_DUPLICATE_SELECTION", "An ordinary learned Talent cannot be submitted more than once.")
-        if set(free.values()).intersection(ordinary):
-            raise FoundryError("TALENT_ACQUISITION_ROUTE_DOUBLE_COUNT", "A free Aspect Talent cannot also consume an ordinary Talent slot.")
-        trained_ids = [row["talent_id"] for row in trained]
-        if len(trained_ids) != len(set(trained_ids)):
-            raise FoundryError(
-                "TRAINED_TALENT_DUPLICATE_SELECTION",
-                "A constructed Talent cannot be acquired more than once.",
-                details={"talent_ids": trained_ids},
-            )
-        route_duplicates = set(trained_ids).intersection(set(existing).union(free.values()).union(ordinary))
-        if route_duplicates:
-            raise FoundryError(
-                "TALENT_ACQUISITION_ROUTE_DOUBLE_COUNT",
-                "A constructed Talent cannot also be an existing, free, or ordinary Talent acquisition.",
-                details={"talent_ids": sorted(route_duplicates)},
-            )
-        trained_by_id = {row["talent_id"]: row for row in trained}
-        selected_ids = set(existing).union(free.values()).union(ordinary).union(trained_ids)
-        selected_talent_tag_counts: dict[str, int] = {}
-        for selected_id in selected_ids:
-            selected_talent = data["talent_by_id"].get(selected_id)
-            if selected_talent is None:
-                continue
-            for tag in selected_talent.get("tags") or []:
-                tag_id = f"tag:{_normalize_name(tag).replace(' ', '_')}"
-                selected_talent_tag_counts[tag_id] = selected_talent_tag_counts.get(tag_id, 0) + 1
-        equipment_evidence = self._resolve_evidence_ids(
-            project_id=project_id, evidence_ids=equipment_evidence_ids, expected_types={"equipment_authority"},
-        )
-        acquisition_evidence = self._resolve_evidence_ids(
-            project_id=project_id, evidence_ids=acquisition_evidence_ids,
-            expected_types={"talent_acquisition_provenance"},
-        )
-        # Base Aspect Abilities are automatic grants of an acquired Aspect
-        # (the compendium's "Base Aspect Abilities" sections; the same rows
-        # this projection reports as ``automatic_base_abilities`` below), so a
-        # structural-authority prerequisite that names one of them is held the
-        # moment the Aspect is acquired (Death's Rouse Lesser Dead gates Corpse
-        # Courier). A prerequisite typed as structural authority that names a
-        # selected talent is likewise held. Neither invents authority: both
-        # sets are acquisitions already in this projection's context.
-        automatic_component_ids = {
-            row.get("runtime_component_id")
-            for aspect_id in acquired
-            for row in data["base_package_by_aspect"].get(aspect_id, [])
-            if isinstance(row.get("runtime_component_id"), str)
-        }
-        context = {
-            "target_cl": target_cl, "acquired_aspect_ids": set(acquired), "selected_talent_ids": selected_ids,
-            "selected_talent_tag_counts": selected_talent_tag_counts,
-            "path_ids": set(path_ids), "subpath_or_tradition_ids": set(subpath_or_tradition_ids),
-            "method_ids": set(method_ids), "foundation_or_feature_ids": set(foundation_or_feature_ids).union(character_feature_ids),
-            "structural_authority_ids": set(structural_authority_ids).union(character_feature_ids).union(automatic_component_ids).union(selected_ids),
-            "equipment_evidence": equipment_evidence, "acquisition_evidence": acquisition_evidence,
-            "project_id": project_id, "character_id": character_id,
-        }
-        dispositions: list[dict[str, Any]] = []
-        for raw in data["talents"]:
-            talent_id = raw["canonical_talent_id"]
-            aspect_id = raw["owning_canonical_aspect_id"]
-            evaluation = self._evaluate_talent(raw, context)
-            selectable = evaluation["selectable"]
-            reason = evaluation["owner_reason"]
-            disposition = "selectable_now" if selectable else "locked_by_prerequisite"
-            failed_kinds = [row["kind"] for row in evaluation["blocking_failures"]]
-            if "minimum_cl" in failed_kinds or "realm" in failed_kinds:
-                disposition = "locked_by_minimum_cl"
-            elif "unresolved" in failed_kinds:
-                disposition = "locked_by_unresolved_prerequisite"
-                reason = next(
-                    (
-                        row["owner_reason"]
-                        for row in evaluation["blocking_failures"]
-                        if row["kind"] == "unresolved" and not row["passed"]
-                    ),
-                    reason,
-                )
-            elif "owning_aspect" in failed_kinds or "aspect" in failed_kinds:
-                disposition = "locked_by_aspect"
-            elif "talent" in failed_kinds:
-                disposition = "locked_by_prerequisite_talent"
-            route = (
-                "constructed_training"
-                if talent_id in trained_by_id
-                else "free_aspect_talent_grant"
-                if free.get(aspect_id) == talent_id
-                else "ordinary_learned_or_trained"
-                if talent_id in ordinary
-                else "existing"
-                if talent_id in existing
-                else "none"
-            )
-            if route == "free_aspect_talent_grant" and not raw["free_aspect_talent_eligible"]:
-                selectable, disposition, reason = False, "not_free_grant_eligible", "This access-provenance Talent cannot fill the Aspect's free ordinary Talent grant."
-            provenance = None
-            if talent_id in selected_ids and raw["acquisition_provenance_required"]:
-                provenance_predicates = [
-                    row for row in raw["typed_prerequisites"]
-                    if row["kind"] == "acquisition_provenance" and row.get("scope") == "acquisition"
-                ]
-                provenance_route = select_acquisition_provenance_route(raw, evaluation)
-                all_predicate_ids = [row["predicate_id"] for row in provenance_predicates]
-                issuance_predicate_ids = provenance_route["issuance_predicate_ids"]
-                issuance_predicate_set = set(issuance_predicate_ids)
-                issuance_predicates = [
-                    row for row in provenance_predicates
-                    if row["predicate_id"] in issuance_predicate_set
-                ]
-                matching_evidence_ids = sorted({
-                    record["evidence_id"]
-                    for predicate in issuance_predicates
-                    for record in context["acquisition_evidence"]
-                    if self._evidence_matches(
-                        (record,), predicate, raw,
-                        project_id=context["project_id"], character_id=context["character_id"],
-                    )
-                })
-                recorded = bool(issuance_predicates) and all(
-                    self._evidence_matches(
-                        context["acquisition_evidence"], predicate, raw,
-                        project_id=context["project_id"], character_id=context["character_id"],
-                    )
-                    for predicate in issuance_predicates
-                )
-                provenance = {
-                    "schema": "TianxiaFactory.AcquisitionProvenance.v1", "canonical_content_id": talent_id,
-                    "access_category": raw["access_category"], "acquisition_route": raw["acquisition_routes"][0],
-                    "source": "post-creation-exact-evidence",
-                    "recorded": recorded,
-                    "issuance_route": "post_creation_acquisition",
-                    # Retain the full canonical identity set for Stage 2 record
-                    # authority.  The issuance subset is separately frozen so
-                    # an OR branch cannot issue evidence for its siblings.
-                    "predicate_ids": all_predicate_ids,
-                    "issuance_predicate_ids": list(issuance_predicate_ids),
-                    "selected_alternative_ids": list(provenance_route["selected_alternative_ids"]),
-                    "evidence_ids": matching_evidence_ids,
-                }
-            disposition_row = {
-                "canonical_talent_id": talent_id, "owning_canonical_aspect_id": aspect_id, "display_name": raw["display_name"],
-                "minimum_cl": raw["minimum_cl"], "realm_band": raw["realm_band"], "access_category": raw["access_category"],
-                "acquisition_provenance_required": raw["acquisition_provenance_required"], "disposition": disposition,
-                "owner_reason": reason, "selectable_now": selectable, "selected_acquisition_route": route,
-                "acquisition_provenance": provenance, "prerequisite_evaluation_status": raw["prerequisite_evaluation_status"],
-                "creator_selectability_can_be_evaluated_safely": raw["creator_selectability_can_be_evaluated_safely"],
-                "prerequisite_evaluation": evaluation,
-                "short_description": _first_line(raw["full_description"]), "full_description": raw["full_description"],
-                "source_reference": deepcopy(raw["source_provenance"]), "acquisition_route": deepcopy(raw["acquisition_routes"]),
-            }
-            if talent_id in trained_by_id:
-                disposition_row["training_acquisition"] = deepcopy(trained_by_id[talent_id])
-            dispositions.append(disposition_row)
-        disposition_by_id = {row["canonical_talent_id"]: row for row in dispositions}
-        errors: list[dict[str, Any]] = []
-        for aspect_id in acquired:
-            talent_id = free.get(aspect_id)
-            if not talent_id:
-                if aspect_id in background_acquired and aspect_id not in explicit_acquired:
-                    # Background route Talents are authenticated separately and
-                    # never consume a free ordinary-Talent grant.
-                    continue
-                errors.append({"code": "FREE_ASPECT_TALENT_REQUIRED", "aspect_id": aspect_id, "message": "Each acquired Aspect requires one owner-selected free ordinary Talent."})
-                continue
-            talent = data["talent_by_id"].get(talent_id)
-            if not talent or talent["owning_canonical_aspect_id"] != aspect_id:
-                errors.append({"code": "FREE_ASPECT_TALENT_WRONG_ASPECT", "aspect_id": aspect_id, "talent_id": talent_id, "message": "The free Talent must belong to the acquired Aspect."})
-            elif not disposition_by_id[talent_id]["selectable_now"]:
-                errors.append({"code": "FREE_ASPECT_TALENT_NOT_SELECTABLE", "aspect_id": aspect_id, "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
-        for talent_id in ordinary:
-            if talent_id not in data["talent_by_id"]:
-                errors.append({"code": "ORDINARY_TALENT_NOT_CANONICAL", "talent_id": talent_id, "message": "The ordinary Talent is not canonical."})
-            elif not disposition_by_id[talent_id]["selectable_now"]:
-                errors.append({"code": "ORDINARY_TALENT_NOT_SELECTABLE", "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
-        for row in trained:
-            talent_id = row["talent_id"]
-            talent = data["talent_by_id"].get(talent_id)
-            if talent is None:
-                errors.append({"code": "TRAINED_TALENT_NOT_CANONICAL", "talent_id": talent_id, "message": "The constructed Talent is not canonical."})
-                continue
-            owning_aspect = talent["owning_canonical_aspect_id"]
-            if owning_aspect not in acquired:
-                errors.append({"code": "TRAINED_TALENT_ASPECT_NOT_ACQUIRED", "talent_id": talent_id, "owning_aspect_id": owning_aspect, "message": "A constructed Talent requires its owning Aspect to be acquired."})
-            if not disposition_by_id[talent_id]["selectable_now"]:
-                errors.append({"code": "TRAINED_TALENT_NOT_SELECTABLE", "talent_id": talent_id, "message": disposition_by_id[talent_id]["owner_reason"]})
-        automatic = [deepcopy(row) for aspect_id in acquired for row in data["base_package_by_aspect"].get(aspect_id, [])]
-        accounting = {
-            "automatic_base_abilities": automatic, "automatic_base_ability_count": len(automatic),
-            "automatic_base_ability_package": "resolved_source_bound_aspect_packages",
-            "legacy_automatic_base_ability_source_row_count": len(data["document"].get("automatic_base_abilities") or []),
-            "legacy_automatic_base_ability_unique_component_count": len({row.get("runtime_component_id") for row in data["document"].get("automatic_base_abilities") or []}),
-            "automatic_base_abilities_counted_as_talent_choices": 0,
-            "free_aspect_talent_grants": [{"aspect_id": aspect_id, "talent_id": talent_id, "ordinary_slot_cost": 0, "training_slot_cost": 0} for aspect_id, talent_id in sorted(free.items())],
-            "free_aspect_talent_grant_count": len(free), "ordinary_talent_ids": ordinary,
-            "ordinary_talent_count": len(ordinary), "ordinary_talent_cost_count": len(ordinary),
-            "total_distinct_talent_ids": len(set(free.values()).union(ordinary)), "double_count_detected": False,
-            "acquisition_provenance": [row["acquisition_provenance"] for row in dispositions if row["acquisition_provenance"]],
-        }
-        if trained:
-            accounting.update(
-                {
-                    "trained_talent_ids": list(trained_ids),
-                    "trained_talent_acquisitions": deepcopy(trained),
-                    "trained_talent_count": len(trained),
-                    "trained_talent_cost_count": sum(row["outcome"]["slot_cost"] for row in trained),
-                    "total_distinct_talent_ids": len(set(free.values()).union(ordinary).union(trained_ids)),
-                }
-            )
-        projection_basis = {
-            "target_cl": target_cl, "acquired": acquired, "free": free, "ordinary": ordinary, "existing": existing,
-            "paths": sorted(context["path_ids"]), "subpaths": sorted(context["subpath_or_tradition_ids"]),
-            "methods": sorted(context["method_ids"]), "foundations": sorted(context["foundation_or_feature_ids"]),
-            "equipment_evidence_ids": sorted(record["evidence_id"] for record in context["equipment_evidence"]),
-            "acquisition_evidence_ids": sorted(record["evidence_id"] for record in context["acquisition_evidence"]),
-            "accounting": accounting, "errors": errors,
-        }
-        if trained:
-            projection_basis["trained"] = trained
-        return {
-            "schema": "TianxiaFactory.CanonicalCreatorProjection.v1", "ready": not errors,
-            "target_cl": target_cl, "target_realm_band": _realm_for_cl(target_cl),
-            "acquired_canonical_aspect_ids": acquired,
-            "aspect_dispositions": [{
-                "canonical_aspect_id": row["canonical_aspect_id"], "display_name": row["display_name"],
-                "disposition": "selected" if row["canonical_aspect_id"] in acquired else "selectable_with_prerequisites",
-                "owner_reason": "Selected for this character." if row["canonical_aspect_id"] in acquired else "Available when exact build prerequisites are satisfied.",
-                "automatic_base_ability_count": len(data["base_package_by_aspect"].get(row["canonical_aspect_id"], [])),
-                "canonical_talent_count": row["talent_count"],
-            } for row in data["aspects"]],
-            "talent_dispositions": dispositions, "grant_accounting": accounting,
-            "validation_errors": errors, "projection_sha256": sha256_json(projection_basis),
-        }
-
-    @staticmethod
-    def _validated_grant_plan(projection: dict[str, Any]) -> dict[str, Any]:
-        if not projection["ready"]:
-            raise FoundryError("CANONICAL_CREATOR_GRANT_PLAN_INVALID", "The canonical Aspect/Talent grant plan is incomplete or illegal.", details={"errors": projection["validation_errors"]}, status_code=422)
-        selected = {row["talent_id"] for row in projection["grant_accounting"]["free_aspect_talent_grants"]}.union(projection["grant_accounting"]["ordinary_talent_ids"])
-        selected.update(projection["grant_accounting"].get("trained_talent_ids") or [])
-        return {
-            "schema": "TianxiaFactory.CanonicalGrantPlan.v1", "ready": True,
-            "target_cl": projection["target_cl"], "target_realm_band": projection["target_realm_band"],
-            "acquired_canonical_aspect_ids": deepcopy(projection["acquired_canonical_aspect_ids"]),
-            "selected_aspect_dispositions": [deepcopy(row) for row in projection["aspect_dispositions"] if row["canonical_aspect_id"] in projection["acquired_canonical_aspect_ids"]],
-            "selected_talent_dispositions": [deepcopy(row) for row in projection["talent_dispositions"] if row["canonical_talent_id"] in selected],
-            "grant_accounting": deepcopy(projection["grant_accounting"]), "validation_errors": [],
-            "projection_sha256": projection["projection_sha256"],
-        }
-
-    def validate_grant_plan(self, **kwargs: Any) -> dict[str, Any]:
-        return self._validated_grant_plan(self.creator_projection(**kwargs))
-
-def shipped_talent(talent_id: str) -> dict[str, Any] | None:
-    """One Talent of the shipped catalog, or None when the id names no Talent."""
-    catalog = CanonicalCatalogAuthorityService(Path(__file__).resolve().parents[1])
-    row = catalog._load()["talent_by_id"].get(talent_id)
-    return catalog._talent_row(row) if row else None
-
-
-_TALENT_ASPECT_NAMES: dict[str, str] | None = None
-
-
-def talent_aspect_display_names() -> dict[str, str]:
-    """Talent id -> owning Aspect display name, for every canonical Talent.
-
-    Covers both id styles (``TAL_AIR_...`` and ``tianxia.talent.sabers...``);
-    the older sheet catalogs only know the first.  Display grouping only.
-    """
-    global _TALENT_ASPECT_NAMES
-    if _TALENT_ASPECT_NAMES is None:
-        path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
-        names: dict[str, str] = {}
-        for row in json.loads(path.read_text(encoding="utf-8")):
-            talent_id, aspect = row.get("canonical_talent_id"), row.get("aspect")
-            if isinstance(talent_id, str) and isinstance(aspect, str) and aspect.strip():
-                names[talent_id] = aspect.strip()
-        _TALENT_ASPECT_NAMES = names
-    return _TALENT_ASPECT_NAMES
 
 
 _TALENT_ASPECT_IDS: dict[str, str] | None = None

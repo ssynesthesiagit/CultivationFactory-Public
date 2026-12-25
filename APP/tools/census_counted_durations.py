@@ -307,7 +307,7 @@ def census(authority: dict, texts: dict, duration_rules: dict, hashes: dict) -> 
         "baseline_precedence_collision_rows": collisions,
         "baseline_scaled_precedence_collision_rows": scaled_collisions,
         # Reader classification below is source inspection, not an execution
-        # claim. condition -> block_condition; state -> ext/states.state.
+        # claim. condition -> block_condition; state -> typed_executor.state.
         # pill_devouring_cost stores its own ten-round clock and is excluded.
         "baseline_precedence_collision_counts": {
             "rows": len(collisions), "mechanics": len({row["mechanic_id"] for row in collisions}),

@@ -11,20 +11,6 @@ def _direction(here, there):
     return (dx, dy, dz), horizontal + (" above" if dz > 0 else " below" if dz < 0 else "")
 
 
-def reveal(ctx, row):
-    from .action_geometry import point
-    target = ctx.target
-    if target is None:
-        return
-    (dx, dy, dz), direction = _direction(target.position, point(ctx.engine, ctx.actor))
-    ctx.engine._remove_condition(target, "condition:typed.attack_direction", ctx.source)
-    ctx.engine._apply_condition(target, "condition:typed.attack_direction", ctx.source,
-        ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
-        data={"dx": dx, "dy": dy, "dz": dz,
-              "label": f"Last attack came from {direction}",
-              "reading": "You know the direction of that attack, not the attacker's hidden location."})
-
-
 def _effect_text(engine, held):
     """One effect on a creature: its name, its source's Cultivation Level, and whether the creature's next turn ends it."""
     from .condition_names import condition_label
@@ -223,27 +209,6 @@ def _links(engine, reader, creature, level, range_ft):
             f"receives {shares(gets)}", f"grants {shares(gives)}", level]
 
 
-def record_private(engine, observer, source, feature, kind, key, public, *, identity=None):
-    """Journal an owner-only learned record, optionally with private identity.
-
-    Used by Appraise findings/profiles; other information providers can retain
-    learned observations through the same native commit/replay transport. This
-    is a producer API, never an intent input or a grant of revelation authority.
-    The owning provider supplies an allowlisted public projection. Internal
-    identity stays in the authoritative journal and is never returned by the
-    observer projection or recent-events context. None retires an exact key.
-    """
-    from .canonical import canonical_sha256
-    if observer.entity_id not in engine.state.actors or not all(
-            isinstance(v, str) and v for v in (feature, kind, key)):
-        raise ValueError('A private observation requires its owner and stable source identity')
-    record = {'owner': observer.entity_id, 'feature': feature, 'kind': kind,
-              'key': key, 'public': public, 'identity': identity or {}}
-    canonical_sha256(record)
-    engine._append_event('PASSIVE_TRIGGERED', source, actor_id=observer.entity_id,
-                         payload={'history_hidden': 1, 'private_information': record})
-
-
 def private_records(engine, observer, feature, kind):
     """Latest live value per owner/source/key; pure, cold-reload-safe query."""
     records = {}
@@ -329,59 +294,13 @@ def describe(engine, observer, facts):
             continue
         if kind == 'direction':
             line = f'A creature at half its maximum HP or less is {where}.'
-        elif kind == 'mark_direction':
-            line = f'Direction to a creature bearing your mark: {direction}.' if direction else None
         elif kind == 'resonance':
             line = 'You detect visible or audible supernatural resonance.'
-        elif kind == 'concealment_exists':
-            line = 'Concealment exists; its location and nature remain unknown.'
-        elif kind == 'field_event':
-            events = {'enters': 'entry', 'teleports_in': 'teleportation into the field',
-                      'becomes_invisible': 'a creature becoming Invisible',
-                      'begins_possession': 'a possession beginning',
-                      'audible_technique': 'an audible technique being activated'}
-            event = events.get(details.get('event_type'))
-            if event and isinstance(details.get('direction'), str):
-                allegiance = details.get('allegiance')
-                relation = allegiance if allegiance in {'friendly', 'hostile'} else 'unidentified'
-                line = f'Field watch: {event}, {details["direction"]} of the Anchor; {relation} source.'
         elif kind == 'injury':
             name = reference(fact.get('creature_id'), 'The visible creature')
             line = f'{name} is injured.' if fact.get('injured') else f'{name} is uninjured.'
-        elif kind == 'recent_spill':
-            line = f'Blood was spilled {where} within the last hour.'
-        elif kind == 'corpse_cause':
-            name = reference(fact.get('source'), 'The corpse')
-            line = (f'{name} likely died from blood loss.' if fact.get('likely_blood_loss')
-                    else f'{name} likely did not die from blood loss.')
-        elif kind == 'sample_match':
-            name = reference(fact.get('sample'), 'This blood sample')
-            studied = reference(fact.get('studied_sample'), 'the previously studied sample')
-            relation = 'the same creature as' if fact.get('same_creature') else 'a different creature from'
-            line = f'{name} comes from {relation} {studied}, which you already studied.'
-        elif kind == 'breach_direction':
-            line = f'A breached party is {where}.'
         elif kind == 'declaration':
             line = fact.get('text') or ''
-
-
-        elif kind == 'mantis_diagnosis':
-            profile = fact.get('profile') or {}
-            target = reference(fact.get('target_id'), 'The diagnosed creature')
-            def listed(key):
-                value = profile.get(key, [])
-                if value == 'concealed': return 'concealed'
-                return ', '.join(str(item).replace('_', ' ').title() for item in value or []) or 'none'
-            lowest = listed('lowest_physical_saves')
-            conditions = listed('physical_conditions')
-            resistances = listed('resistances')
-            immunities = listed('immunities')
-            concentration = profile.get('concentration')
-            concentration_text = 'concealed' if concentration == 'concealed' else ('yes' if concentration else 'no')
-            line = (f'{target}: {profile.get("current_hp", "unknown")}/{profile.get("maximum_hp", "unknown")} Hit Points; '
-                    f'Armor Class {profile.get("armor_class", "unknown")}; Resistances {resistances}; '
-                    f'Immunities {immunities}; Concentrating: {concentration_text}; '
-                    f'physical conditions: {conditions}; lowest physical saving throw: {lowest or "tied or unknown"}.')
         if line:
-            lines.append(f"{fact.get('ability') or ('Eye of the Mantis' if kind == 'mantis_diagnosis' else 'Observation')}: {line}")
+            lines.append(f"{fact.get('ability') or 'Observation'}: {line}")
     return lines

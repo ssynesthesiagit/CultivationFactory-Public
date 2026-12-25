@@ -108,10 +108,10 @@ def test_heavy_obscurement_hides_what_is_inside():
     [zone] = zones.typed_zones(engine)
     zone.trigger_profile["obscured"] = "heavy"
     me, foe = engine.state.actors[OWNER], engine.state.actors[FOE]
-    assert zones.attack_mode(engine, me, foe) == "DISADVANTAGE"  # the foe stands in the smoke
-    assert zones.attack_mode(engine, foe, me) == "ADVANTAGE"  # it attacks out of it
+    assert zones.attack_modes(engine, me, foe) == ("DISADVANTAGE",)  # the foe stands in the smoke
+    assert zones.attack_modes(engine, foe, me) == ("ADVANTAGE",)  # it attacks out of it
     me.position = Position(x=12, y=6)
-    assert zones.attack_mode(engine, me, foe) is None  # both inside
+    assert set(zones.attack_modes(engine, me, foe)) == {"ADVANTAGE", "DISADVANTAGE"}  # both inside
 
 
 def test_ash_terrain_costs_a_foe_double_movement():
@@ -344,8 +344,8 @@ def _impact_centred_zone_is_centred_on_the_impact_point(engine, owner, foe, spec
 def _viewer_preselected_zone_obscures_only_creatures_not_chosen(engine, owner, foe, spec):
     owner.position, foe.position = Position(x=8, y=6), Position(x=9, y=6)
     zone = _place(engine, owner, Position(x=8, y=6), **spec)
-    assert not zones.blocks_view(engine, zone, owner, foe)  # chosen viewer sees through it
-    assert zones.blocks_view(engine, zone, foe, owner)      # everyone else is obscured
+    assert not zones._blocks(engine, zone, owner, foe)  # chosen viewer sees through it
+    assert zones._blocks(engine, zone, foe, owner)      # everyone else is obscured
 
 
 def _exempt_zone_grants_no_inside_rule(engine, owner, foe, spec):
@@ -378,10 +378,10 @@ def _one_way_zone_obscures_from_one_side_only(engine, owner, foe, spec):
     owner.position, foe.position = Position(x=2, y=2), Position(x=8, y=6)
     one_way = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:one-way", **spec)
     plain = _place(engine, owner, Position(x=8, y=6), zone_id="zone:test:plain-sight")
-    assert not zones.blocks_view(engine, one_way, owner, foe)  # outside sees in
-    assert zones.blocks_view(engine, one_way, foe, owner)      # inside cannot see out
-    assert zones.blocks_view(engine, plain, owner, foe)        # ordinary area: outside cannot see in
-    assert not zones.blocks_view(engine, plain, foe, owner)    # ... and inside sees out
+    assert not zones._blocks(engine, one_way, owner, foe)  # outside sees in
+    assert zones._blocks(engine, one_way, foe, owner)      # inside cannot see out
+    assert zones._blocks(engine, plain, owner, foe)        # ordinary area: outside cannot see in
+    assert not zones._blocks(engine, plain, foe, owner)    # ... and inside sees out
 
 
 def _size_change_grows_the_area_on_recentring(engine, owner, foe, spec):

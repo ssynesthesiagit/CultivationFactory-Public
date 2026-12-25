@@ -29,7 +29,7 @@ export function renderItems() {
       h("span", { class: "items-name" }, item.name, item.quantity > 1 ? ` ×${item.quantity}` : "", item.treasure ? h("span", { class: "badge badge-auto" }, "Treasure") : null,
         item.worn ? h("span", { class: "items-tag" }, "worn") : item.left_behind ? h("span", { class: "items-tag" }, "left behind") : null)),
     h("span", { class: "items-weight" }, `${item.weight_lb} lb`),
-    // Attunement (owner 2026-09-28): a treasure that needs a slot works as its base item until attuned.
+    // Attunement: a treasure that needs a slot works as its base item until attuned.
     item.attunement_slots
       ? h("label", { class: `items-attune${item.attuned ? " is-on" : ""}`, title: `Takes ${item.attunement_slots} attunement slot${item.attunement_slots > 1 ? "s" : ""}. Unattuned, a treasure weapon or armour fights as its base item (no +N, no enchantments).` },
           h("input", { type: "checkbox", dataset: { attune: item.key }, checked: item.attuned ? true : null,

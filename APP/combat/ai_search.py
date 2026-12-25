@@ -177,7 +177,7 @@ def paces_in_contact(*, can_act: bool, hostiles, before_ft, after_ft,
     but movement is left, a search step must actually close on a contacted
     creature; a step that leaves it no closer (a remembered square it may
     have left, or a corner the sight ray clips) only paces the same spot
-    instead of ending the turn (owner 2026-10-20: do not shuffle once in
+    instead of ending the turn (do not shuffle once in
     reach). That strict "close or take nothing" rule is the default and
     guards the search path. The gate4_context annotation passes
     ``allow_retreat=True``: there a step that increases distance is a real

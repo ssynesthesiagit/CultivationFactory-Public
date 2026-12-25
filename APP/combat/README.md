@@ -24,4 +24,4 @@ Not implemented in Gate 1:
 - local tactical scoring;
 - AI bridge or combat UI.
 
-The fight engine runs on the committed `combat_gate1/generated/Battlefield.json` and `Encounter.json`. Nothing in this folder writes the Factory database or `UserData`.
+The fight engine runs on the committed `combat_gate1/generated/Battlefield.json`. Nothing in this folder writes the Factory database or `UserData`.

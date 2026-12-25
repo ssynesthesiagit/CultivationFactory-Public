@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import json
 import re
-import threading
-import traceback
 import uuid
 from copy import deepcopy
 from typing import Any
@@ -17,7 +15,7 @@ from project_store.service import ProjectStore
 from catalog_authority.aspect_identity import aspect_display_label
 from security.approval_challenges import ApprovalChallengeService
 from security.integrity import IntegrityService
-from security.local_identity import PrincipalProvider, ProcessPrincipalProvider, reject_reserved_identity
+from security.local_identity import ProcessPrincipalProvider
 from stage2.authority_contract import (
     RECORDED_ART_EXPRESSION_KINDS,
     allowed_content_types_for_kind,
@@ -40,15 +38,9 @@ from creation_training_authority import (
     validate_trained_choice_shape,
 )
 from proficiency_bonus import proficiency_bonus
-from stage2.legacy_service import (
-    Stage2AdvancementService as LegacyStage2AdvancementService,
-    _ability_modifier,
-    _block,
-    _none,
-)
+from stage2.legacy_service import _ability_modifier, _block, _none
 
 EVENT_V3 = "TianxiaFoundry.AdvancementEvent.v3"
-PROPOSAL_V2 = "TianxiaFoundry.Stage2AdvancementProposal.v2"
 LEDGER_V2 = "TianxiaFoundry.LevelingLedger.v2"
 TRAINING_V2 = "TianxiaFoundry.Stage2TrainingTransaction.v2"
 TERMINAL_RECEIPT_DOMAIN = "tianxia.foundry.stage2.terminal_commit.v1"
@@ -180,81 +172,6 @@ def _validate_training_source_access_calculation(event: dict[str, Any]) -> None:
             details={"event_id": event.get("event_id"), "access_mode": inputs["access_mode"]},
         )
 
-_COMMIT_DIAGNOSTIC_TRACEBACK_LIMIT = 8
-_COMMIT_DIAGNOSTIC_REPR_LIMIT = 512
-_COMMIT_DIAGNOSTIC_IDENTIFIER_LIMIT = 160
-
-_COMMIT_LOCKS_GUARD = threading.Lock()
-_COMMIT_LOCKS: dict[str, threading.RLock] = {}
-def _bounded_commit_diagnostic_identifier(value: Any) -> str | None:
-    if not isinstance(value, str):
-        return None
-    if len(value) <= _COMMIT_DIAGNOSTIC_IDENTIFIER_LIMIT:
-        return value
-    return value[:_COMMIT_DIAGNOSTIC_IDENTIFIER_LIMIT] + "..."
-
-
-def _safe_commit_exception_repr(exc: BaseException) -> str:
-    try:
-        rendered = repr(exc)
-    except Exception:
-        rendered = f"<{type(exc).__module__}.{type(exc).__qualname__} repr unavailable>"
-    # Keep exception context useful without retaining absolute paths from an
-    # exception message.  The traceback below carries only basenames.
-    rendered = re.sub(r"(?<![\w])(?:[A-Za-z]:[\\/]|\\\\|/)[^'\"\s,)]*", "<path>", rendered)
-    return rendered[:_COMMIT_DIAGNOSTIC_REPR_LIMIT]
-
-
-def _commit_diagnostic_traceback(exc: BaseException) -> list[dict[str, Any]]:
-    try:
-        extracted = traceback.extract_tb(exc.__traceback__)
-    except Exception:
-        return []
-    return [
-        {
-            "file": frame.filename.replace("\\", "/").rsplit("/", 1)[-1],
-            "line": int(frame.lineno),
-            "function": frame.name,
-        }
-        for frame in extracted[-_COMMIT_DIAGNOSTIC_TRACEBACK_LIMIT:]
-    ]
-
-
-def _stage2_non_foundry_diagnostics(
-    exc: BaseException,
-    *,
-    phase: str,
-    event_index: int | None = None,
-    authority_role: str | None = None,
-    record_id: str | None = None,
-) -> dict[str, Any]:
-    exc_type = type(exc)
-    diagnostics: dict[str, Any] = {
-        "exception_module": exc_type.__module__,
-        "exception_type": f"{exc_type.__module__}.{exc_type.__qualname__}",
-        "exception_repr": _safe_commit_exception_repr(exc),
-        "phase": phase,
-        "traceback_frames": _commit_diagnostic_traceback(exc),
-    }
-    if event_index is not None:
-        diagnostics["event_index"] = event_index
-    if authority_role is not None:
-        diagnostics["authority_role"] = authority_role
-    if record_id is not None:
-        diagnostics["record_id"] = record_id
-    return diagnostics
-
-
-def _commit_lock(proposal_id: str) -> threading.RLock:
-    with _COMMIT_LOCKS_GUARD:
-        return _COMMIT_LOCKS.setdefault(proposal_id, threading.RLock())
-
-UNIQUE_COLLECTIONS = {
-    "known_aspects": "aspect",
-    "known_talents": "talent",
-    "recorded_arts": "recorded_art",
-    "equipment": "item",
-}
 
 HF1_KINDS = {
     "starting_state",
@@ -669,12 +586,12 @@ def _attach_aspect_components_from_event(state: dict[str, Any], event: dict[str,
 class RulesCausalStage2Service:
     """Phase 4A-HF1 deterministic rules-causal Stage 2 implementation."""
 
-    def __init__(self, db: Database, *, principal_provider: PrincipalProvider | None = None, integrity: IntegrityService | None = None):
+    def __init__(self, db: Database):
         self.db = db
         self.registry = SchemaRegistry(db.settings.root_dir)
-        self.integrity = integrity or IntegrityService.for_database(db)
+        self.integrity = IntegrityService.for_database(db)
         self.projects = ProjectStore(db, integrity=self.integrity)
-        self.principal_provider = principal_provider or ProcessPrincipalProvider()
+        self.principal_provider = ProcessPrincipalProvider()
         self.challenges = ApprovalChallengeService(db, self.principal_provider, self.integrity)
 
     def _equal_initial_path_records(self, conn, project_id: str, state: dict[str, Any]) -> list[dict[str, Any]] | None:
@@ -764,7 +681,6 @@ class RulesCausalStage2Service:
         record_id: str | None,
         pointer: str,
         *,
-        require_complete: bool = True,
         record_cache: dict[str, dict[str, Any] | None] | None = None,
     ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
         if not record_id:
@@ -782,42 +698,9 @@ class RulesCausalStage2Service:
         if canonical_record_hash(record) != record.get("record_hash"):
             return None, [_block("LOCKED_RECORD_HASH_MISMATCH", pointer, "The locked catalog record bytes do not match their canonical record hash.", record_id=record_id, expected=canonical_record_hash(record), actual=record.get("record_hash"))]
         stage2 = _authority(record)
-        if require_complete and not stage2.get("authority_complete"):
+        if not stage2.get("authority_complete"):
             return None, [_block("MISSING_STAGE2_RULE_AUTHORITY", pointer, "The catalog record is published but lacks complete typed Stage 2 authority.", record_id=record_id)]
         return record, []
-
-    def create_proposal(self, body: dict[str, Any]) -> dict[str, Any]:
-        self.registry.validate(body, PROPOSAL_V2)
-        now = utcnow()
-        proposal_hash = sha256_json(body)
-        proposal_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tianxia-stage2-hf1:{body['project_id']}:{body['idempotency_key']}:{proposal_hash}"))
-        with self.db.transaction() as conn:
-            project_row, project = self._project_row(conn, body["project_id"])
-            if int(project_row["revision"]) != int(body["expected_project_revision"]):
-                raise FoundryError("STALE_PROJECT_REVISION", "The proposal was created for a different project revision.", details={"expected": body["expected_project_revision"], "actual": project_row["revision"]})
-            if project["content_lock"]["lock_hash"] != body["expected_content_lock_hash"]:
-                raise FoundryError("STALE_CONTENT_LOCK", "The proposal content-lock hash does not match the project.")
-            prior = conn.execute("SELECT * FROM stage2_proposals WHERE project_id=? AND idempotency_key=?", (body["project_id"], body["idempotency_key"])).fetchone()
-            if prior:
-                if prior["proposal_hash"] != proposal_hash:
-                    raise FoundryError("STAGE2_IDEMPOTENCY_CONFLICT", "The idempotency key is already bound to different proposal bytes.")
-                return self._proposal_result(conn, prior["proposal_id"])
-            conn.execute(
-                "INSERT INTO stage2_proposals(proposal_id,project_id,idempotency_key,expected_project_revision,expected_content_lock_hash,target_cl,status,proposal_json,proposal_hash,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                (proposal_id, body["project_id"], body["idempotency_key"], body["expected_project_revision"], body["expected_content_lock_hash"], body["target_cl"], "draft", canonical_json(body), proposal_hash, now, now),
-            )
-            for index, choice in enumerate(body["choices"]):
-                conn.execute("INSERT INTO stage2_proposal_events(proposal_id,ordinal,event_request_json,event_request_hash) VALUES(?,?,?,?)", (proposal_id, index, canonical_json(choice), sha256_json(choice)))
-            return self._proposal_result(conn, proposal_id)
-
-    def _proposal_result(self, conn, proposal_id: str) -> dict[str, Any]:
-        row = self._proposal_row(conn, proposal_id)
-        result = dict(row)
-        for key in ("proposal_json", "validation_json"):
-            if result.get(key):
-                result[key] = json.loads(result[key])
-        result["choices"] = [json.loads(r[0]) for r in conn.execute("SELECT event_request_json FROM stage2_proposal_events WHERE proposal_id=? ORDER BY ordinal", (proposal_id,))]
-        return result
 
     # ---------- event/reducer helpers ----------
     def _v3_events(self, conn, project_id: str) -> list[dict[str, Any]]:
@@ -1495,136 +1378,6 @@ class RulesCausalStage2Service:
         bindings.append(_binding(path, "path_hp_authority", state["record_event_ids"].get(path["record_id"])))
         return hp_after, resources_after, bindings, {"resources": traces, "hp_retroactive_con_delta": (new_con - old_con) * cl}
 
-    def _legacy_manual_entry_unreachable(self, conn, project_id: str, manual: dict[str, Any], state: dict[str, Any], pointer: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]], list[dict[str, Any]]]:
-        auth = _authority(manual)
-        fixed = auth.get("fixed_expression")
-        if not isinstance(fixed, dict):
-            return None, [_block("MANUAL_FIXED_EXPRESSION_AUTHORITY_MISSING", pointer, "The Recorded Art lacks a published fixed-expression authority object.")], []
-        required = {"aspect_id", "technique_name", "reproduced_record_id", "dc", "timing", "cost", "range", "target", "resolution", "effect", "failure", "duration", "limits", "counterplay", "linked_action_derivation"}
-        missing = sorted(required - set(fixed))
-        if missing:
-            return None, [_block("MANUAL_FIXED_EXPRESSION_INCOMPLETE", pointer, "The Recorded Art fixed expression is incomplete.", missing=missing)], []
-        if str(fixed.get("reproduced_package_label", "")).strip().lower() in {"technique", "ability", "package", "generic"}:
-            return None, [_block("MANUAL_GENERIC_REPRODUCED_PACKAGE", pointer, "A generic package label cannot authorize a Recorded Art.")], []
-        aspect, issues = self._record(conn, project_id, fixed["aspect_id"], pointer + "/aspect")
-        reproduced, issues2 = self._record(conn, project_id, fixed["reproduced_record_id"], pointer + "/reproduced")
-        blockers = issues + issues2
-        if blockers or not aspect or not reproduced:
-            return None, blockers, []
-        reproduced_aspect = _authority(reproduced).get("aspect_id")
-        compatible = fixed["aspect_id"] == reproduced_aspect or fixed["aspect_id"] in _authority(reproduced).get("compatible_aspect_ids", [])
-        if not compatible:
-            blockers.append(_block("MANUAL_REPRODUCED_RECORD_WRONG_ASPECT", pointer, "The reproduced record does not belong to or declare compatibility with the named Aspect.", aspect_id=fixed["aspect_id"], reproduced_record_id=reproduced["record_id"], reproduced_aspect_id=reproduced_aspect))
-            return None, blockers, []
-        if fixed["aspect_id"] not in state["known_aspects"]:
-            blockers.append(_block("MANUAL_ASPECT_NOT_KNOWN", pointer, "The character does not know the Recorded Art's named Aspect.", aspect_id=fixed["aspect_id"]))
-            return None, blockers, []
-        entry = {
-            "record_id": manual["record_id"],
-            "display_name": manual["display_name"],
-            "dm_facing_line": f"{aspect_display_label(aspect['display_name'])} — {fixed['technique_name']} — {reproduced['display_name']} — DC {fixed['dc']}",
-            "aspect_record_id": aspect["record_id"],
-            "reproduced_record_id": reproduced["record_id"],
-            "dc": int(fixed["dc"]),
-            "execution": {key: deepcopy(fixed[key]) for key in ["timing", "cost", "range", "target", "resolution", "effect", "failure", "duration", "limits", "counterplay", "linked_action_derivation"]},
-            "record_hash": manual["record_hash"],
-        }
-        return entry, [], [_binding(aspect, "manual_aspect_authority", state["record_event_ids"].get(aspect["record_id"])), _binding(reproduced, "manual_reproduced_package_authority", state["record_event_ids"].get(reproduced["record_id"]))]
-
-    def _legacy_training_unreachable(self, conn, project_id: str, state: dict[str, Any], record: dict[str, Any], choice: dict[str, Any], event_id: str, pointer: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-        params = choice["parameters"]
-        blockers: list[dict[str, Any]] = []
-        source, issues = self._record(conn, project_id, params.get("training_source_record_id"), pointer + "/parameters/training_source_record_id")
-        blockers.extend(issues)
-        if not source:
-            return None, blockers, [], {}
-        source_auth = _authority(source)
-        kind_map = {"aspect_training_attempt": "new_aspect", "talent_training_attempt": "known_aspect_talent", "manual_training_attempt": "recorded_art"}
-        training_type = kind_map[choice["kind"]]
-        if training_type not in source_auth.get("training_types", []):
-            blockers.append(_block("TRAINING_SOURCE_TYPE_NOT_AUTHORIZED", pointer, "The selected training source does not authorize this training type.", training_type=training_type, source_record_id=source["record_id"]))
-        selected = params.get("selected_ability")
-        if selected not in {"INT", "WIS"}:
-            blockers.append(_block("TRAINING_ABILITY_INVALID", pointer + "/parameters/selected_ability", "Training must use a bounded INT or WIS choice."))
-            return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-        d6 = params.get("time_die_result")
-        if not isinstance(d6, int) or not 1 <= d6 <= 6:
-            blockers.append(_block("TRAINING_TIME_DIE_INVALID", pointer + "/parameters/time_die_result", "Training time requires an integer d6 result from 1 through 6."))
-        check_total = params.get("check_total")
-        if not isinstance(check_total, int):
-            blockers.append(_block("TRAINING_CHECK_TOTAL_INVALID", pointer + "/parameters/check_total", "The recorded training check total must be an integer input."))
-        attempt_id = params.get("attempt_id")
-        if not isinstance(attempt_id, str) or not attempt_id:
-            blockers.append(_block("TRAINING_ATTEMPT_ID_REQUIRED", pointer + "/parameters/attempt_id", "Every training attempt requires a stable attempt identity."))
-        if attempt_id in state["training_transactions"]:
-            blockers.append(_block("TRAINING_ATTEMPT_ID_DUPLICATE", pointer + "/parameters/attempt_id", "A training attempt identity cannot be reused.", attempt_id=attempt_id))
-        retry_of = params.get("retry_of_attempt_id")
-        if retry_of is not None:
-            prior_attempt = state["training_transactions"].get(retry_of)
-            if not prior_attempt or prior_attempt.get("result") != "failure" or prior_attempt.get("target_record_id") != record["record_id"]:
-                blockers.append(_block("TRAINING_RETRY_IDENTITY_INVALID", pointer + "/parameters/retry_of_attempt_id", "A retry must identify a prior failed attempt for the same target.", retry_of_attempt_id=retry_of))
-        if blockers:
-            return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-        pb = proficiency_bonus(choice["effective_cl"])
-        mod = state["ability_modifiers"][selected]
-        days = max(2, int(d6) + pb - mod)
-        talents_in_aspect = 0
-        dc_die: int | None = None
-        if training_type == "new_aspect":
-            dc_die = params.get("dc_die_result")
-            if not isinstance(dc_die, int) or not 1 <= dc_die <= 4:
-                blockers.append(_block("TRAINING_DC_DIE_INVALID", pointer + "/parameters/dc_die_result", "New-Aspect training requires an integer d4 result from 1 through 4."))
-                return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-            dc = 10 + dc_die + len(state["known_aspects"])
-            dc_formula_id = "TIANXIA.TRAINING.NEW_ASPECT_DC.v1"
-            slot_cost = 1
-        elif training_type == "known_aspect_talent":
-            aspect_id = _authority(record).get("aspect_id")
-            talents_in_aspect = sum(1 for rid in state["known_talents"] if (_authority(self._resolve_record_after_proof(conn, project_id, rid) or {}).get("aspect_id") == aspect_id))
-            dc = 10 + talents_in_aspect
-            dc_formula_id = "TIANXIA.TRAINING.KNOWN_ASPECT_TALENT_DC.v1"
-            slot_cost = int(_authority(record).get("trained_choice_cost", 1))
-        else:
-            training_rule = _authority(record).get("training") or {}
-            dc = int(training_rule.get("dc", _authority(record).get("fixed_expression", {}).get("dc", 0)))
-            dc_formula_id = str(training_rule.get("dc_formula_id", "TIANXIA.TRAINING.RECORDED_ART_DC.v1"))
-            slot_cost = int(training_rule.get("trained_choice_cost", 1))
-        computed_result = "success" if int(check_total) >= int(dc) else "failure"
-        tamper_fields = [("computed_training_days", days, "TRAINING_DAYS_AUTHORED_OR_TAMPERED"), ("computed_dc", dc, "TRAINING_DC_AUTHORED_OR_TAMPERED"), ("result", computed_result, "TRAINING_RESULT_AUTHORED_OR_TAMPERED"), ("slot_cost", slot_cost if computed_result == "success" else 0, "NEW_ASPECT_TRAINED_CHOICE_NOT_CONSUMED" if training_type == "new_aspect" else "TRAINING_SLOT_COST_AUTHORED_OR_TAMPERED")]
-        for field, computed, code in tamper_fields:
-            if field in params and params[field] != computed:
-                blockers.append(_block(code, pointer + f"/parameters/{field}", "A deterministic training output was client-authored or does not match application calculation.", supplied=params[field], computed=computed))
-        if blockers:
-            return None, blockers, [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))], {}
-        txn = {
-            "schema_version": TRAINING_V1,
-            "attempt_id": attempt_id,
-            "retry_of_attempt_id": params.get("retry_of_attempt_id"),
-            "character_cl": choice["effective_cl"],
-            "training_type": training_type,
-            "target_record_id": record["record_id"],
-            "target_record_hash": record["record_hash"],
-            "training_source_record_id": source["record_id"],
-            "training_source_record_hash": source["record_hash"],
-            "selected_ability": selected,
-            "time_die_result": d6,
-            "pb_input": pb,
-            "ability_modifier_input": mod,
-            "training_days_formula_id": "TIANXIA.TRAINING.DAYS.1D6_PLUS_PB_MINUS_MOD_MIN2.v1",
-            "computed_training_days": days,
-            "dc_die_result": dc_die,
-            "dc_formula_id": dc_formula_id,
-            "dc_inputs": {"known_aspects": len(state["known_aspects"]), "known_talents_in_aspect": talents_in_aspect},
-            "computed_dc": dc,
-            "check_total": check_total,
-            "result": computed_result,
-            "slot_cost": slot_cost if computed_result == "success" else 0,
-            "acquisition_event_id": event_id if computed_result == "success" else None,
-        }
-        self.registry.validate(txn)
-        bindings = [_binding(source, "training_source", state["record_event_ids"].get(source["record_id"]))]
-        return txn, [], bindings, {"days": days, "dc": dc, "result": computed_result}
-
     def _forged_technique_compile(
         self,
         conn,
@@ -1747,11 +1500,6 @@ class RulesCausalStage2Service:
             },
         }
         return [], outputs, bindings
-
-    def _creator_proof_policy_active(self, conn, project_id: str) -> bool:
-        """Only a character being built may carry new refinement history; see ``creation.make``."""
-        return False
-
 
     def _manual_entry(
         self,
@@ -3772,17 +3520,6 @@ class RulesCausalStage2Service:
         validation["validation_hash"] = self._validation_hash(validation)
         return validation
 
-    def validate_proposal(self, proposal_id: str) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            row = self._proposal_row(conn, proposal_id)
-            validation = self.compile_proposal(conn, row)
-            status = "validated" if validation["valid"] else "blocked"
-            conn.execute("UPDATE stage2_proposals SET status=?,validation_json=?,updated_at=? WHERE proposal_id=?", (status, canonical_json(validation), utcnow(), proposal_id))
-            conn.execute("DELETE FROM stage2_blockers WHERE proposal_id=?", (proposal_id,))
-            for b in validation["blocker_report"]["blockers"]:
-                conn.execute("INSERT INTO stage2_blockers(blocker_id,project_id,project_revision,proposal_id,blocker_code,severity,pointer,message,details_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)", (str(uuid.uuid4()), row["project_id"], row["expected_project_revision"], proposal_id, b["code"], b["severity"], b["pointer"], b["message"], canonical_json(b["details"]), utcnow()))
-            return {"proposal_id": proposal_id, "status": status, **validation}
-
     def _approval_challenge_material(self, conn, row, validation: dict[str, Any] | None = None) -> tuple[bytes, dict[str, Any], str]:
         if not row["validation_json"]:
             raise FoundryError("STAGE2_VALIDATION_BINDING_MISSING", "The validated proposal has no persisted validation evidence.")
@@ -3806,70 +3543,6 @@ class RulesCausalStage2Service:
         }).encode("utf-8")
         binding = self._approval_binding(validation)
         return exact, binding, validation["project_lock_proof_hash"]
-
-    def issue_approval_challenge(self, proposal_id: str, *, ttl_seconds: int = 300) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            row = self._proposal_row(conn, proposal_id)
-            if row["status"] != "validated":
-                raise FoundryError("STAGE2_PROPOSAL_NOT_VALIDATED", "Only a valid unblocked proposal may receive an approval challenge.", details={"status": row["status"]})
-            exact, binding, lock_hash = self._approval_challenge_material(conn, row)
-        return self.challenges.issue(operation="stage2_approve", subject_type="stage2_proposal", subject_id=proposal_id,
-                                     exact_bytes=exact, binding=binding, project_lock_hash=lock_hash, ttl_seconds=ttl_seconds)
-
-    def approve_proposal(self, proposal_id: str, approved_by: str | None = None, *, challenge_id: str | None = None, nonce: str | None = None) -> dict[str, Any]:
-        # Legacy actor text is presentation-only and can never select authority.
-        if approved_by is not None and str(approved_by).strip():
-            reject_reserved_identity(str(approved_by), field_name="Stage 2 approval display actor")
-        if not challenge_id or not nonce:
-            raise FoundryError(
-                "APPROVAL_CHALLENGE_REQUIRED",
-                "Stage 2 approval requires an explicitly issued one-time exact-byte challenge.",
-                status_code=409,
-            )
-        principal = self.principal_provider.current_principal()
-        with self.db.connection() as conn:
-            initial = self._proposal_row(conn, proposal_id)
-            if initial["status"] != "validated":
-                raise FoundryError("STAGE2_PROPOSAL_NOT_VALIDATED", "Only a valid unblocked proposal may be approved.", details={"status": initial["status"]})
-            initial_validation = self.compile_proposal(conn, initial)
-            exact, binding, lock_hash = self._approval_challenge_material(conn, initial, initial_validation)
-            evidence_context = self._approval_evidence_context(initial_validation)
-
-        def protected_approval(conn, evidence):
-            row = self._proposal_row(conn, proposal_id)
-            if row["status"] != "validated":
-                raise FoundryError("STAGE2_PROPOSAL_NOT_VALIDATED", "Only a valid unblocked proposal may be approved.", details={"status": row["status"]})
-            validation = self.compile_proposal(conn, row)
-            current_exact, current_binding, current_lock = self._approval_challenge_material(conn, row, validation)
-            if current_exact != exact or current_binding != binding or current_lock != lock_hash or self._approval_evidence_context(validation) != evidence_context:
-                raise FoundryError("STAGE2_APPROVAL_MATERIAL_CHANGED", "The exact approval material changed before atomic challenge consumption.", status_code=409)
-            now = utcnow()
-            conn.execute(
-                """UPDATE stage2_proposals SET
-                   status='approved',approved_by=?,approved_at=?,
-                   approved_proposal_hash=?,approved_validation_hash=?,approved_child_hashes_json=?,
-                   approved_compiled_event_hashes_json=?,approved_lock_proof_hash=?,approved_principal_id=?,
-                   approval_challenge_id=?,approval_evidence_id=?,updated_at=? WHERE proposal_id=?""",
-                (principal.display_name, now, validation["proposal_hash"], validation["validation_hash"],
-                 canonical_json(validation["child_hashes"]), canonical_json(validation["compiled_event_hashes"]),
-                 validation["project_lock_proof_hash"], principal.principal_id, challenge_id, evidence["evidence_id"], now, proposal_id),
-            )
-            return self._proposal_result(conn, proposal_id)
-
-        _evidence, result = self.challenges.consume_with_action(
-            challenge_id=challenge_id,
-            nonce=nonce,
-            operation="stage2_approve",
-            subject_type="stage2_proposal",
-            subject_id=proposal_id,
-            exact_bytes=exact,
-            binding=binding,
-            project_lock_hash=lock_hash,
-            evidence_context=evidence_context,
-            action=protected_approval,
-        )
-        assert result is not None
-        return result
 
     def _update_project_after_batch(self, conn, project_id: str, replay: dict[str, Any], event_ids: list[str], state_hash: str, proposal_id: str, final_revision: int) -> dict[str, Any]:
         row, old = self._project_row(conn, project_id)
@@ -3896,57 +3569,6 @@ class RulesCausalStage2Service:
             "approved_principal_id": principal_id,
             "approved_principal_hash": cls._principal_binding_hash(principal_id),
             "approval_evidence_id": row["approval_evidence_id"],
-        }
-
-    @classmethod
-    def _attempt_binding_hash(cls, row) -> str:
-        return sha256_json(cls._attempt_binding_set(row))
-
-    def _terminal_projection(
-        self,
-        conn,
-        *,
-        commit_id: str,
-        row,
-        attempt: dict[str, Any],
-        validation: dict[str, Any],
-        events: list[dict[str, Any]],
-        replay: dict[str, Any],
-        final_revision: int,
-        completed_at: str,
-    ) -> dict[str, Any]:
-        evidence_row = conn.execute(
-            "SELECT approval_projection_hash,integrity_key_id,integrity_domain,integrity_mac FROM exact_approval_evidence WHERE evidence_id=?",
-            (row["approval_evidence_id"],),
-        ).fetchone()
-        if not evidence_row:
-            raise FoundryError("STAGE2_APPROVAL_EVIDENCE_MISSING", "The terminal receipt cannot be created without keyed approval evidence.", status_code=409)
-        return {
-            "schema_version": "TianxiaFoundry.Stage2TerminalCommitReceipt.v2",
-            "commit_id": commit_id,
-            "proposal_id": row["proposal_id"],
-            "project_id": row["project_id"],
-            "attempt_id": attempt["attempt_id"],
-            "attempt_no": attempt["attempt_no"],
-            "binding_set": attempt["binding_set"],
-            "binding_set_hash": attempt["binding_set_hash"],
-            "approval_evidence": {
-                "evidence_id": row["approval_evidence_id"],
-                "projection_hash": evidence_row["approval_projection_hash"],
-                "key_id": evidence_row["integrity_key_id"],
-                "domain": evidence_row["integrity_domain"],
-                "mac": evidence_row["integrity_mac"],
-            },
-            "base_revision": attempt["base_revision"],
-            "final_revision": final_revision,
-            "ordered_events": [{"event_id": event["event_id"], "event_hash": event["event_hash"]} for event in events],
-            "event_chain_head": replay["latest_event_hash"],
-            "event_count": replay["event_count"],
-            "state_before_hash": attempt["state_before_hash"],
-            "state_after_hash": replay["state_hash"],
-            "terminal_mechanical_state_hash": validation["mechanical_state_hash"],
-            "approved_principal_id": row["approved_principal_id"],
-            "completed_at": completed_at,
         }
 
     def _verify_terminal_receipt(self, conn, receipt_row) -> dict[str, Any]:
@@ -4095,347 +3717,6 @@ class RulesCausalStage2Service:
                 status_code=409,
             )
         return projection
-
-    def _committed_result(self, receipt_row, *, idempotent: bool) -> dict[str, Any]:
-        receipt = dict(receipt_row)
-        event_ids = json.loads(receipt["event_ids_json"])
-        with self.db.connection() as conn:
-            self._verify_terminal_receipt(conn, receipt_row)
-            _, project = self._project_row(conn, receipt["project_id"])
-            replay = self.projects._replay_events(conn, receipt["project_id"])
-        stage2 = self.rebuild(receipt["project_id"])
-        return {
-            "committed": True,
-            "idempotent": idempotent,
-            "commit_id": receipt["commit_id"],
-            "receipt": receipt,
-            "event_count": len(event_ids),
-            "event_ids": event_ids,
-            "project": project,
-            "replay": replay,
-            "stage2": stage2,
-        }
-
-    def _prepare_commit_attempt(self, proposal_id: str) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
-        """Create one durable STARTED attempt after governing all prior states.
-
-        The attempt row is committed before the event transaction begins. Therefore an
-        abrupt process exit leaves a durable STARTED row while SQLite rolls back all
-        advancement-event writes. A later caller may convert only that STARTED row to
-        immutable INTERRUPTED evidence and begin the next numbered attempt.
-        """
-        with self.db.transaction() as conn:
-            committed = conn.execute(
-                "SELECT * FROM stage2_commit_receipts WHERE proposal_id=? AND status='committed'",
-                (proposal_id,),
-            ).fetchone()
-            if committed:
-                self._verify_terminal_receipt(conn, committed)
-                return dict(committed), None
-
-            row = self._proposal_row(conn, proposal_id)
-            attempts = conn.execute(
-                "SELECT * FROM stage2_commit_attempts WHERE proposal_id=? ORDER BY attempt_no",
-                (proposal_id,),
-            ).fetchall()
-            latest = attempts[-1] if attempts else None
-            if latest and latest["status"] == "committed":
-                raise FoundryError(
-                    "STAGE2_COMMIT_RECEIPT_MISSING",
-                    "A committed attempt exists without its immutable proposal-level terminal receipt.",
-                    details={"proposal_id": proposal_id, "attempt_id": latest["attempt_id"]},
-                    status_code=409,
-                )
-            if latest and latest["status"] == "terminal_failed":
-                raise FoundryError(
-                    "STAGE2_COMMIT_TERMINAL_FAILURE",
-                    "The latest commit attempt failed non-retryably; the same approved proposal cannot be retried.",
-                    details={"proposal_id": proposal_id, "attempt_id": latest["attempt_id"], "error": json.loads(latest["error_json"]) if latest["error_json"] else None},
-                    status_code=409,
-                )
-
-            if latest and latest["status"] == "started":
-                project_row, _project = self._project_row(conn, row["project_id"])
-                if int(project_row["revision"]) != int(latest["base_revision"]):
-                    error = {
-                        "code": "STAGE2_INTERRUPTED_ATTEMPT_STATE_DIVERGED",
-                        "message": "The project revision changed while a STARTED attempt lacked a terminal result.",
-                        "expected_revision": latest["base_revision"],
-                        "actual_revision": project_row["revision"],
-                    }
-                    conn.execute(
-                        "UPDATE stage2_commit_attempts SET status='terminal_failed',retryable=0,error_json=?,completed_at=? WHERE attempt_id=? AND status='started'",
-                        (canonical_json(error), utcnow(), latest["attempt_id"]),
-                    )
-                    raise FoundryError(error["code"], error["message"], details=error, status_code=409)
-
-                validation_for_recovery = self.compile_proposal(conn, row)
-                if not validation_for_recovery["valid"]:
-                    error = {
-                        "code": "STAGE2_INTERRUPTED_ATTEMPT_REVALIDATION_FAILED",
-                        "message": "The interrupted proposal no longer recompiles to an unblocked event set.",
-                        "blocker_report": validation_for_recovery["blocker_report"],
-                    }
-                    conn.execute(
-                        "UPDATE stage2_commit_attempts SET status='terminal_failed',retryable=0,error_json=?,completed_at=? WHERE attempt_id=? AND status='started'",
-                        (canonical_json(error), utcnow(), latest["attempt_id"]),
-                    )
-                    raise FoundryError(error["code"], error["message"], details=error, status_code=409)
-                self._assert_approved_binding(row, validation_for_recovery, conn)
-                compiled_ids = [event["event_id"] for event in validation_for_recovery["compiled_events"]]
-                partial = []
-                if compiled_ids:
-                    placeholders = ",".join("?" for _ in compiled_ids)
-                    partial = [r[0] for r in conn.execute(
-                        f"SELECT event_id FROM events WHERE project_id=? AND event_id IN ({placeholders}) ORDER BY sequence_no",
-                        (row["project_id"], *compiled_ids),
-                    )]
-                if partial:
-                    error = {
-                        "code": "STAGE2_INTERRUPTED_ATTEMPT_PARTIAL_EVENTS",
-                        "message": "A STARTED attempt has persisted event rows but no terminal receipt; automatic retry is unsafe.",
-                        "event_ids": partial,
-                    }
-                    conn.execute(
-                        "UPDATE stage2_commit_attempts SET status='terminal_failed',retryable=0,error_json=?,completed_at=? WHERE attempt_id=? AND status='started'",
-                        (canonical_json(error), utcnow(), latest["attempt_id"]),
-                    )
-                    raise FoundryError(error["code"], error["message"], details=error, status_code=409)
-                interrupted_error = {
-                    "code": "STAGE2_STARTED_ATTEMPT_RECOVERED",
-                    "message": "No partial events or project revision change were found; the prior STARTED attempt was closed as interrupted.",
-                }
-                conn.execute(
-                    "UPDATE stage2_commit_attempts SET status='interrupted',retryable=1,error_json=?,completed_at=? WHERE attempt_id=? AND status='started'",
-                    (canonical_json(interrupted_error), utcnow(), latest["attempt_id"]),
-                )
-                if row["status"] == "committing":
-                    conn.execute(
-                        "UPDATE stage2_proposals SET status='approved',updated_at=? WHERE proposal_id=?",
-                        (utcnow(), proposal_id),
-                    )
-                    row = self._proposal_row(conn, proposal_id)
-
-            if row["status"] != "approved" or not row["approved_by"]:
-                raise FoundryError(
-                    "STAGE2_NAMED_APPROVAL_REQUIRED",
-                    "Named human approval is required before atomic commit.",
-                    details={"status": row["status"]},
-                )
-
-            validation = self.compile_proposal(conn, row)
-            if not validation["valid"]:
-                raise FoundryError(
-                    "STAGE2_PROPOSAL_REVALIDATION_FAILED",
-                    "The approved proposal is now blocked.",
-                    details=validation["blocker_report"],
-                )
-            self._assert_approved_binding(row, validation, conn)
-            before = self.projects._replay_events(conn, row["project_id"])
-            attempt_no = int(attempts[-1]["attempt_no"]) + 1 if attempts else 1
-            binding_set = self._attempt_binding_set(row)
-            binding_hash = sha256_json(binding_set)
-            attempt_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tianxia-stage2-hf2-attempt:{proposal_id}:{attempt_no}:{binding_hash}"))
-            conn.execute(
-                """INSERT INTO stage2_commit_attempts(
-                   attempt_id,proposal_id,project_id,attempt_no,status,retryable,base_revision,final_revision,
-                   approved_proposal_hash,approved_validation_hash,approved_child_hashes_json,
-                   approved_compiled_event_hashes_json,approved_lock_proof_hash,approved_principal_id,
-                   event_ids_json,event_hashes_json,state_before_hash,state_after_hash,error_json,created_at,completed_at,
-                   approved_principal_hash,binding_set_hash,approval_evidence_id)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                (
-                    attempt_id, proposal_id, row["project_id"], attempt_no, "started", 1,
-                    row["expected_project_revision"], None, row["approved_proposal_hash"],
-                    row["approved_validation_hash"], row["approved_child_hashes_json"],
-                    row["approved_compiled_event_hashes_json"], row["approved_lock_proof_hash"],
-                    row["approved_principal_id"], "[]", "[]", before["state_hash"], None, None,
-                    utcnow(), None, binding_set["approved_principal_hash"], binding_hash, row["approval_evidence_id"],
-                ),
-            )
-            return None, {
-                "attempt_id": attempt_id,
-                "attempt_no": attempt_no,
-                "project_id": row["project_id"],
-                "base_revision": int(row["expected_project_revision"]),
-                "state_before_hash": before["state_hash"],
-                "binding_set": binding_set,
-                "binding_set_hash": binding_hash,
-            }
-
-    def commit_proposal(self, proposal_id: str, *, simulate_crash_after: int | None = None) -> dict[str, Any]:
-        with _commit_lock(proposal_id):
-            committed, attempt = self._prepare_commit_attempt(proposal_id)
-            if committed is not None:
-                return self._committed_result(committed, idempotent=True)
-            assert attempt is not None
-            attempt_id = attempt["attempt_id"]
-            phase = "transaction_setup"
-            event_index: int | None = None
-            authority_role: str | None = None
-            record_id: str | None = None
-            def set_commit_phase(
-                name: str,
-                *,
-                event_number: int | None = None,
-                role: Any = None,
-                record: Any = None,
-            ) -> None:
-                nonlocal phase, event_index, authority_role, record_id
-                phase = name
-                event_index = event_number
-                authority_role = _bounded_commit_diagnostic_identifier(role)
-                record_id = _bounded_commit_diagnostic_identifier(record)
-
-            try:
-                with self.db.transaction() as conn:
-                    set_commit_phase("approval_check")
-                    row = self._proposal_row(conn, proposal_id)
-                    if row["status"] != "approved" or not row["approved_by"]:
-                        raise FoundryError("STAGE2_NAMED_APPROVAL_REQUIRED", "Named human approval is required before atomic commit.")
-                    set_commit_phase("revalidation")
-                    validation = self.compile_proposal(conn, row)
-                    if not validation["valid"]:
-                        raise FoundryError("STAGE2_PROPOSAL_REVALIDATION_FAILED", "The approved proposal is now blocked.", details=validation["blocker_report"])
-                    set_commit_phase("approval_binding_check")
-                    self._assert_approved_binding(row, validation, conn)
-                    set_commit_phase("attempt_binding_check")
-                    current_binding = self._attempt_binding_set(row)
-                    if sha256_json(current_binding) != attempt["binding_set_hash"] or current_binding != attempt["binding_set"]:
-                        raise FoundryError(
-                            "STAGE2_COMMIT_ATTEMPT_BINDING_MISMATCH",
-                            "The durable commit attempt is not bound to the exact current R1 approval evidence.",
-                            status_code=409,
-                        )
-                    events = validation["compiled_events"]
-                    set_commit_phase("base_replay")
-                    before = self.projects._replay_events(conn, row["project_id"])
-                    if int(row["expected_project_revision"]) != attempt["base_revision"] or before["state_hash"] != attempt["state_before_hash"]:
-                        raise FoundryError(
-                            "STAGE2_COMMIT_ATTEMPT_BASE_STATE_MISMATCH",
-                            "The project revision or replay state changed after the durable attempt began.",
-                            details={
-                                "expected_revision": attempt["base_revision"],
-                                "actual_revision": row["expected_project_revision"],
-                                "expected_state_hash": attempt["state_before_hash"],
-                                "actual_state_hash": before["state_hash"],
-                            },
-                            status_code=409,
-                        )
-                    set_commit_phase("proposal_status_update")
-                    conn.execute("UPDATE stage2_proposals SET status='committing',updated_at=? WHERE proposal_id=?", (utcnow(), proposal_id))
-                    for index, event in enumerate(events, start=1):
-                        set_commit_phase("event_insert", event_number=index)
-                        conn.execute("INSERT INTO events(project_id,sequence_no,event_id,event_hash,previous_event_hash,created_at,event_json,legacy_event_hash,canonical_schema_version,contract_status) VALUES(?,?,?,?,?,?,?,?,?,?)", (event["project_id"], event["sequence"], event["event_id"], event["event_hash"], event["previous_event_hash"], event["created_at"], canonical_json(event), None, event["schema_version"], "valid"))
-                        for bind in event["advancement"]["authority_bindings"]:
-                            set_commit_phase(
-                                "authority_binding_receipt_insert",
-                                event_number=index,
-                                role=bind.get("role"),
-                                record=bind.get("record_id"),
-                            )
-                            conn.execute("INSERT OR REPLACE INTO stage2_calculation_authority_receipts(event_id,authority_role,record_id,record_hash,source_hash,binding_hash,binding_json) VALUES(?,?,?,?,?,?,?)", (event["event_id"], bind["role"], bind["record_id"], bind["record_hash"], bind["source_hash"], sha256_json(bind), canonical_json(bind)))
-                        txn = event["advancement"].get("training_transaction")
-                        if txn:
-                            set_commit_phase("training_transaction_insert", event_number=index)
-                            conn.execute("INSERT INTO stage2_training_transactions(event_id,project_id,character_cl,attempt_id,retry_of_attempt_id,target_record_id,source_record_id,transaction_hash,result,slot_cost,transaction_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (event["event_id"], event["project_id"], txn["character_cl"], txn["attempt_id"], txn["retry_of_attempt_id"], txn["target_record_id"], txn["training_source_record_id"], sha256_json(txn), txn["result"], txn["slot_cost"], canonical_json(txn), utcnow()))
-                        if simulate_crash_after is not None and index >= simulate_crash_after:
-                            set_commit_phase("simulated_crash", event_number=index)
-                            raise RuntimeError("SIMULATED_STAGE2_HF2_CRASH")
-                    set_commit_phase("terminal_replay")
-                    replay = self.projects._replay_events(conn, row["project_id"])
-                    final_revision = int(row["expected_project_revision"]) + len(events)
-                    set_commit_phase("project_update")
-                    project = self._update_project_after_batch(conn, row["project_id"], replay, [e["event_id"] for e in events], validation["mechanical_state_hash"], proposal_id, final_revision)
-                    set_commit_phase("attempt_result_construction")
-                    event_ids_json = canonical_json([e["event_id"] for e in events])
-                    event_hashes_json = canonical_json([e["event_hash"] for e in events])
-                    set_commit_phase("proposal_status_update")
-                    conn.execute("UPDATE stage2_proposals SET status='committed',updated_at=? WHERE proposal_id=?", (utcnow(), proposal_id))
-                    set_commit_phase("attempt_result_persistence")
-                    conn.execute(
-                        """UPDATE stage2_commit_attempts SET status='committed',retryable=0,final_revision=?,
-                           event_ids_json=?,event_hashes_json=?,state_after_hash=?,error_json=NULL,completed_at=?
-                           WHERE attempt_id=? AND status='started'""",
-                         (final_revision, event_ids_json, event_hashes_json, replay["state_hash"], utcnow(), attempt_id),
-                    )
-                    set_commit_phase("terminal_receipt_construction")
-                    commit_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tianxia-stage2-hf2-terminal:{proposal_id}"))
-                    completed_at = utcnow()
-                    terminal_projection = self._terminal_projection(
-                        conn, commit_id=commit_id, row=row, attempt=attempt, validation=validation,
-                        events=events, replay=replay, final_revision=final_revision, completed_at=completed_at,
-                    )
-                    terminal_projection_json = canonical_json(terminal_projection)
-                    terminal_projection_hash = sha256_json(terminal_projection)
-                    set_commit_phase("terminal_receipt_signing")
-                    terminal_envelope = self.integrity.sign(TERMINAL_RECEIPT_DOMAIN, terminal_projection)
-                    set_commit_phase("terminal_receipt_insert")
-                    conn.execute(
-                        """INSERT INTO stage2_commit_receipts(
-                           commit_id,proposal_id,project_id,status,base_revision,final_revision,event_ids_json,event_hashes_json,
-                           state_before_hash,state_after_hash,error_json,created_at,completed_at,approved_proposal_hash,
-                           approved_validation_hash,approved_child_hashes_json,approved_compiled_event_hashes_json,
-                           approved_lock_proof_hash,approved_principal_id,terminal_attempt_id,approved_principal_hash,binding_set_hash,
-                           approval_evidence_id,terminal_projection_json,terminal_projection_hash,terminal_mechanical_state_hash,
-                           integrity_version,integrity_key_id,integrity_domain,integrity_mac)
-                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                        (
-                            commit_id, proposal_id, row["project_id"], "committed", attempt["base_revision"], final_revision,
-                            event_ids_json, event_hashes_json, attempt["state_before_hash"], replay["state_hash"], None,
-                            completed_at, completed_at, row["approved_proposal_hash"], row["approved_validation_hash"],
-                            row["approved_child_hashes_json"], row["approved_compiled_event_hashes_json"],
-                            row["approved_lock_proof_hash"], row["approved_principal_id"], attempt_id,
-                            current_binding["approved_principal_hash"], attempt["binding_set_hash"], row["approval_evidence_id"],
-                            terminal_projection_json, terminal_projection_hash, validation["mechanical_state_hash"],
-                            terminal_envelope.integrity_version, terminal_envelope.key_id, terminal_envelope.domain, terminal_envelope.mac,
-                        ),
-                    )
-                set_commit_phase("committed_result_verification")
-                with self.db.connection() as conn:
-                    receipt = conn.execute("SELECT * FROM stage2_commit_receipts WHERE proposal_id=?", (proposal_id,)).fetchone()
-                result = self._committed_result(receipt, idempotent=False)
-                return result
-            except Exception as exc:
-                retryable = not isinstance(exc, FoundryError)
-                terminal_status = "rolled_back" if retryable else "terminal_failed"
-                if isinstance(exc, FoundryError):
-                    error = {
-                        "type": type(exc).__name__,
-                        "code": exc.code,
-                        "message": exc.message,
-                        "details": exc.details,
-                    }
-                else:
-                    diagnostics = _stage2_non_foundry_diagnostics(
-                        exc,
-                        phase=phase,
-                        event_index=event_index,
-                        authority_role=authority_role,
-                        record_id=record_id,
-                    )
-                    error_details = {"error": str(exc), "attempt_id": attempt_id, **diagnostics}
-                    error = {
-                        "type": type(exc).__name__,
-                        "code": "STAGE2_ATOMIC_COMMIT_ROLLED_BACK",
-                        "message": str(exc),
-                        "details": error_details,
-                    }
-                with self.db.transaction() as conn:
-                    conn.execute(
-                        "UPDATE stage2_commit_attempts SET status=?,retryable=?,error_json=?,completed_at=? WHERE attempt_id=? AND status='started'",
-                        (terminal_status, 1 if retryable else 0, canonical_json(error), utcnow(), attempt_id),
-                    )
-                    proposal = conn.execute("SELECT status FROM stage2_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
-                    if proposal and proposal["status"] == "committing":
-                        conn.execute("UPDATE stage2_proposals SET status='approved',updated_at=? WHERE proposal_id=?", (utcnow(), proposal_id))
-                if isinstance(exc, FoundryError):
-                    raise
-                raise FoundryError(
-                    "STAGE2_ATOMIC_COMMIT_ROLLED_BACK",
-                    "The complete Stage 2 HF2 transaction was rolled back; immutable attempt evidence was retained and the proposal remains retryable.",
-                    details=error_details,
-                ) from exc
 
     # ---------- projection ----------
     def _rows(self, events: list[dict[str, Any]], project_id: str) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
@@ -6319,14 +5600,14 @@ class RulesCausalStage2Service:
             "Leveling_Ledger.md": self._markdown(ledger).encode(),
         }
 
-    def _verified_artifact_row(self, conn, project_id: str, name: str, *, quarantine: bool = False):
+    def _verified_artifact_row(self, conn, project_id: str, name: str):
         _project_row, project = self._project_row(conn, project_id)
         status = conn.execute(
             "SELECT * FROM stage2_rebuild_status WHERE project_id=? AND project_revision=?",
             (project_id, project["revision"]),
         ).fetchone()
-        required_status = "BLOCKED" if quarantine else "READY"
-        required_trust = "QUARANTINED" if quarantine else "READY"
+        required_status = "READY"
+        required_trust = "READY"
         if not status or status["status"] != required_status:
             raise FoundryError(
                 "STAGE2_ARTIFACT_NOT_READY",
@@ -6354,7 +5635,7 @@ class RulesCausalStage2Service:
                 ) from exc
         else:
             current_state_hash = integrity["state_hash"]
-        if not quarantine and not integrity["valid"]:
+        if not integrity["valid"]:
             raise FoundryError("STAGE2_ARTIFACT_CHAIN_INVALID", "The event chain or persisted event schema is invalid; canonical artifacts are unavailable.", details={"blockers": integrity["blockers"]}, status_code=409)
         if status["event_chain_head"] != integrity["event_chain_head"]:
             raise FoundryError("STAGE2_ARTIFACT_CHAIN_INVALID", "The current event-chain head differs from the trusted rebuild binding.", status_code=409)
@@ -6368,9 +5649,7 @@ class RulesCausalStage2Service:
             raise FoundryError("STAGE2_ARTIFACT_NOT_FOUND", "No Stage 2 artifact with that name exists for the current trusted rebuild.", status_code=404)
         if row["trust_status"] != required_trust:
             raise FoundryError("STAGE2_ARTIFACT_NOT_READY", "The artifact is not in the requested trusted namespace.", status_code=409)
-        if quarantine and not name.startswith("Quarantine_"):
-            raise FoundryError("STAGE2_ARTIFACT_NOT_READY", "Only explicitly quarantined diagnostic artifacts may be read through the quarantine namespace.", status_code=409)
-        if not quarantine and name.startswith("Quarantine_"):
+        if name.startswith("Quarantine_"):
             raise FoundryError("STAGE2_ARTIFACT_NOT_READY", "Quarantined diagnostics are never canonical consumer artifacts.", status_code=409)
         data = bytes(row["artifact_bytes"])
         if sha256_bytes(data) != row["artifact_hash"]:
@@ -6392,7 +5671,7 @@ class RulesCausalStage2Service:
             "project_id": project_id,
             "project_revision": project["revision"],
             "status": required_status,
-            "namespace": "quarantine" if quarantine else "canonical",
+            "namespace": "canonical",
             "event_chain_head": integrity["event_chain_head"],
             "state_hash": current_state_hash,
             "artifact_set_hash": actual_set_hash,
@@ -6407,7 +5686,7 @@ class RulesCausalStage2Service:
             {
                 "artifact_name": item["artifact_name"], "artifact_hash": item["artifact_hash"], "size_bytes": item["size_bytes"],
                 "media_type": conn.execute("SELECT media_type FROM stage2_artifacts WHERE project_id=? AND project_revision=? AND artifact_name=?", (project_id, project["revision"], item["artifact_name"])).fetchone()[0],
-                "trust_status": required_trust, "namespace": "quarantine" if quarantine else "canonical",
+                "trust_status": required_trust, "namespace": "canonical",
             }
             for item in ready_rows
         ]
@@ -6418,20 +5697,19 @@ class RulesCausalStage2Service:
                 raise FoundryError("STAGE2_ARTIFACT_TRUST_METADATA_MISMATCH", "The artifact trust metadata does not match the exact current rebuild basis.", details={"field": key}, status_code=409)
         if metadata.get("artifact_name") != name or metadata.get("artifact_hash") != row["artifact_hash"] or metadata.get("trust_status") != required_trust:
             raise FoundryError("STAGE2_ARTIFACT_TRUST_METADATA_MISMATCH", "The artifact-specific trust metadata is inconsistent.", status_code=409)
-        if not quarantine:
-            regenerated = self._regenerate_ready_artifacts(project_id, project, integrity)
-            expected_bytes = regenerated.get(name)
-            if expected_bytes is None or expected_bytes != data:
-                raise FoundryError(
-                    "STAGE2_ARTIFACT_REGENERATION_MISMATCH",
-                    "The stored canonical artifact differs from deterministic regeneration of the verified event stream.",
-                    details={
-                        "artifact_name": name,
-                        "stored_hash": sha256_bytes(data),
-                        "regenerated_hash": sha256_bytes(expected_bytes) if expected_bytes is not None else None,
-                    },
-                    status_code=409,
-                )
+        regenerated = self._regenerate_ready_artifacts(project_id, project, integrity)
+        expected_bytes = regenerated.get(name)
+        if expected_bytes is None or expected_bytes != data:
+            raise FoundryError(
+                "STAGE2_ARTIFACT_REGENERATION_MISMATCH",
+                "The stored canonical artifact differs from deterministic regeneration of the verified event stream.",
+                details={
+                    "artifact_name": name,
+                    "stored_hash": sha256_bytes(data),
+                    "regenerated_hash": sha256_bytes(expected_bytes) if expected_bytes is not None else None,
+                },
+                status_code=409,
+            )
         return row, data
 
     def ledger(self, project_id: str) -> dict[str, Any]:
@@ -6442,12 +5720,7 @@ class RulesCausalStage2Service:
 
     def artifact(self, project_id: str, name: str) -> tuple[str, bytes, str]:
         with self.db.connection() as conn:
-            row, data = self._verified_artifact_row(conn, project_id, name, quarantine=False)
-            return row["media_type"], data, row["artifact_hash"]
-
-    def quarantine_artifact(self, project_id: str, name: str) -> tuple[str, bytes, str]:
-        with self.db.connection() as conn:
-            row, data = self._verified_artifact_row(conn, project_id, name, quarantine=True)
+            row, data = self._verified_artifact_row(conn, project_id, name)
             return row["media_type"], data, row["artifact_hash"]
 
     def status(self, project_id: str) -> dict[str, Any]:
@@ -6503,18 +5776,6 @@ class RulesCausalStage2Service:
                 for i, v in enumerate(value): walk(v, pointer + f"/{i}")
         walk(ledger)
         return {"valid": not blockers, "blockers": blockers, "expected_hash": sha256_json(expected) if expected else None, "actual_hash": sha256_json(ledger) if isinstance(ledger, dict) else None}
-
-    def validate_provenance_document(self, project_id: str, provenance: dict[str, Any]) -> dict[str, Any]:
-        blockers: list[dict[str, Any]] = []
-        try:
-            self.registry.validate(provenance, "TianxiaFoundry.Stage2FieldProvenanceMap.v1")
-        except Exception as exc:
-            blockers.append(_block("PROVENANCE_MAP_SCHEMA_INVALID", "", "The provenance map failed its schema.", diagnostics=getattr(exc, "to_dict", lambda: {"message": str(exc)})()))
-        self.rebuild(project_id)
-        expected = json.loads(self.artifact(project_id, "Stage2_Field_Provenance_Map.json")[1])
-        if canonical_json(expected) != canonical_json(provenance):
-            blockers.append(_block("FINAL_STATE_WITHOUT_CAUSAL_PROVENANCE", "/entries", "The provenance map differs from deterministic replay.", missing_pointers=sorted(set(expected.get("entries", {})) - set(provenance.get("entries", {})))))
-        return {"valid": not blockers, "blockers": blockers, "expected_hash": sha256_json(expected), "actual_hash": sha256_json(provenance)}
 
     def audit(self, project_id: str) -> dict[str, Any]:
         """Return typed forensic evidence for hostile persistence without leaking mechanics."""
@@ -6577,113 +5838,4 @@ class RulesCausalStage2Service:
         }
 
 
-class Stage2AdvancementService(LegacyStage2AdvancementService):
-    """Compatibility facade.
-
-    v1 proposals and v2 events retain the sealed Phase 4A behavior. New HF1 proposal
-    v2 / event v3 projects use the corrected rules-causal implementation.
-    """
-
-    def __init__(self, db: Database, *, principal_provider: PrincipalProvider | None = None, integrity: IntegrityService | None = None):
-        self.principal_provider = principal_provider or ProcessPrincipalProvider()
-        self.integrity = integrity or IntegrityService.for_database(db)
-        super().__init__(db, principal_provider=self.principal_provider, integrity=self.integrity)
-        self.hf1 = RulesCausalStage2Service(db, principal_provider=self.principal_provider, integrity=self.integrity)
-
-    def _proposal_version(self, proposal_id: str) -> str:
-        with self.db.connection() as conn:
-            row = conn.execute("SELECT proposal_json FROM stage2_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
-            if not row:
-                raise FoundryError("STAGE2_PROPOSAL_NOT_FOUND", "No Stage 2 proposal has that ID.", status_code=404)
-            return json.loads(row[0]).get("schema_version", "TianxiaFoundry.Stage2AdvancementProposal.v1")
-
-    def _has_v3(self, project_id: str) -> bool:
-        with self.db.connection() as conn:
-            for row in conn.execute("SELECT canonical_schema_version FROM events WHERE project_id=?", (project_id,)):
-                if row[0] == EVENT_V3:
-                    return True
-            return False
-
-    @staticmethod
-    def _require_writable_proposal_version(version: str) -> None:
-        if version != PROPOSAL_V2:
-            raise FoundryError(
-                "STAGE2_LEGACY_WRITE_DISABLED",
-                "Legacy Stage 2 proposal streams remain readable but cannot be created, validated, approved, or committed through the current service.",
-                details={"supplied": version, "required": PROPOSAL_V2},
-                status_code=409,
-            )
-
-    def create_proposal(self, body: dict[str, Any]) -> dict[str, Any]:
-        version = body.get("schema_version")
-        self._require_writable_proposal_version(version)
-        return self.hf1.create_proposal(body)
-
-    def _resolve_record_after_proof(
-        self,
-        conn,
-        project_id: str,
-        record_id: str | None,
-        *,
-        authority_service: Any | None = None,
-    ) -> dict[str, Any] | None:
-        """Expose the HF1 resolver only to the private creation projector hook."""
-        return self.hf1._resolve_record_after_proof(
-            conn,
-            project_id,
-            record_id,
-            authority_service=authority_service,
-        )
-
-    def validate_proposal(self, proposal_id: str) -> dict[str, Any]:
-        version = self._proposal_version(proposal_id)
-        self._require_writable_proposal_version(version)
-        return self.hf1.validate_proposal(proposal_id)
-
-    def issue_approval_challenge(self, proposal_id: str, *, ttl_seconds: int = 300) -> dict[str, Any]:
-        version = self._proposal_version(proposal_id)
-        self._require_writable_proposal_version(version)
-        return self.hf1.issue_approval_challenge(proposal_id, ttl_seconds=ttl_seconds)
-
-    def approve_proposal(self, proposal_id: str, approved_by: str | None = None, *, challenge_id: str | None = None, nonce: str | None = None) -> dict[str, Any]:
-        version = self._proposal_version(proposal_id)
-        self._require_writable_proposal_version(version)
-        return self.hf1.approve_proposal(proposal_id, approved_by, challenge_id=challenge_id, nonce=nonce)
-
-    def commit_proposal(self, proposal_id: str, *, simulate_crash_after: int | None = None) -> dict[str, Any]:
-        version = self._proposal_version(proposal_id)
-        self._require_writable_proposal_version(version)
-        return self.hf1.commit_proposal(proposal_id, simulate_crash_after=simulate_crash_after)
-
-    def rebuild(self, project_id: str) -> dict[str, Any]:
-        return self.hf1.rebuild(project_id) if self._has_v3(project_id) else super().rebuild(project_id)
-
-    def ledger(self, project_id: str) -> dict[str, Any]:
-        return self.hf1.ledger(project_id) if self._has_v3(project_id) else super().ledger(project_id)
-
-    def status(self, project_id: str) -> dict[str, Any]:
-        return self.hf1.status(project_id) if self._has_v3(project_id) else super().status(project_id)
-
-    def artifact(self, project_id: str, name: str) -> tuple[str, bytes, str]:
-        return self.hf1.artifact(project_id, name) if self._has_v3(project_id) else super().artifact(project_id, name)
-
-    def quarantine_artifact(self, project_id: str, name: str) -> tuple[str, bytes, str]:
-        if not self._has_v3(project_id):
-            raise FoundryError(
-                "STAGE2_ARTIFACT_NOT_READY",
-                "Legacy Stage 2 artifacts have no HF2 quarantined diagnostic namespace.",
-                status_code=409,
-            )
-        return self.hf1.quarantine_artifact(project_id, name)
-
-    def validate_ledger_document(self, project_id: str, ledger: dict[str, Any]) -> dict[str, Any]:
-        return self.hf1.validate_ledger_document(project_id, ledger) if self._has_v3(project_id) or ledger.get("schema_version") == LEDGER_V2 else super().validate_ledger_document(project_id, ledger)
-
-    def validate_provenance_document(self, project_id: str, provenance: dict[str, Any]) -> dict[str, Any]:
-        return self.hf1.validate_provenance_document(project_id, provenance) if self._has_v3(project_id) else super().validate_provenance_document(project_id, provenance)
-
-    def audit(self, project_id: str) -> dict[str, Any]:
-        return self.hf1.audit(project_id) if self._has_v3(project_id) else super().audit(project_id)
-
-
-__all__ = ["Stage2AdvancementService", "RulesCausalStage2Service", "_ability_modifier"]
+__all__ = ["RulesCausalStage2Service", "_ability_modifier"]

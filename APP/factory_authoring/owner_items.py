@@ -1,4 +1,4 @@
-"""Items the owner makes and gives to characters (owner 2026-09-24: an Items tab).
+"""Items the owner makes and gives to characters (an Items tab).
 
 Weapons and armour are made from the treasure authorities with the same legality
 checks the build walk uses: the material must support the grade, and each
@@ -28,7 +28,6 @@ from . import treasure_catalog as catalog_rules
 from . import treasure_weapons as weapon_rules
 
 SCHEMA = "TianxiaFoundry.OwnerItems.v1"
-KINDS = ("weapon", "armour", "wondrous", "consumable")
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -245,17 +244,6 @@ class CustomItemLibrary:
         return row
 
 
-def parse_import(payload: Any) -> list[dict[str, Any]]:
-    """Accept {"items": [...]}, a list, or one item object (as an AI might answer)."""
-    if isinstance(payload, dict) and isinstance(payload.get("items"), list):
-        return payload["items"]
-    if isinstance(payload, list):
-        return payload
-    if isinstance(payload, dict):
-        return [payload]
-    raise _invalid("Paste a JSON object with an items list, a list of items, or one item.")
-
-
 def pick_listed(kind: str, name: str) -> dict[str, Any]:
     rows = catalog_rules.authority()["wondrous" if kind == "wondrous" else "consumables"]
     row = next((row for row in rows if row["name"] == name), None)
@@ -352,7 +340,3 @@ class OwnerItemStore:
 
 def equipped_armour(items: Sequence[dict[str, Any]]) -> dict[str, Any] | None:
     return next((row["record"] for row in items if row.get("kind") == "armour" and row.get("equipped")), None)
-
-
-def given_weapons(items: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [row["record"] for row in items if row.get("kind") == "weapon"]

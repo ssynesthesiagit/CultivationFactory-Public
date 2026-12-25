@@ -30,10 +30,6 @@ def access():
     return data
 
 
-def variant(variant_id):
-    return access()["variants"].get(variant_id)
-
-
 @lru_cache(maxsize=85)
 def default_variant(aspect_id):
     return next(({"id": key, **row} for key, row in access()["variants"].items()
@@ -54,18 +50,8 @@ def selected(aspect_id, sheet, *, require_owned=False):
     return row if row and row["access"]["insight_id"] not in insights else None
 
 
-def owned(sheet):
-    return [row for sid in (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or []
-            if (row := selected(sid, sheet, require_owned=True))]
-
-
 def _picker_label(row):
     return f"{row['aspect_name']} — Body Refining: {row['variant_name']}"
-
-
-def label(aspect_id, sheet):
-    row = selected(aspect_id, sheet)
-    return _picker_label(row) if row else None
 
 
 def gate_note(aspect_id, sheet):

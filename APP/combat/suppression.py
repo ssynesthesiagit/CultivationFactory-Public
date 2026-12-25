@@ -126,7 +126,7 @@ def _creature(judge: _Judge, creature: Any, mark: Any) -> None:
         if judge.stops(f"{item.source_actor_id}|{item.source_definition_id}", int(numbers.get("save_dc") or 10),
                        _superior(zone, action, int(numbers.get("cl") or 1)), maker):
             label = effect_endings.describe(engine, kind, item)
-            gate2_engine.suppress(engine, judge.owner, creature, f"{kind}:{key}", "binding", zone.source_definition_id, label=label, bindings=bound)
+            gate2_engine.suppress(engine, judge.owner, creature, f"{kind}:{key}", zone.source_definition_id, label, bound)
     if "any" not in row["kinds"]:
         return
     rule = dict(mark.data.get("rule") or {})

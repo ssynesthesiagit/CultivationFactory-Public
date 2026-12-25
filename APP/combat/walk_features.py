@@ -1,6 +1,6 @@
 """Labelled walking features from personally known frames (core, pure).
 
-Shared by the knowledge plug-in (combat/ext/ai_movement.py) and the core walking
+Shared by the knowledge plug-in (combat/target_knowledge.py) and the core walking
 decision (combat/ground_decision.py). Core must not import plug-in modules, so
 the feature definitions live here. Integer differences only: no engine access,
 unseen bounds or future rolls.

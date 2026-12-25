@@ -1,4 +1,4 @@
-// The sheet's Notes tab (owner 2026-10-17, NOTES1): a free-text notebook the player or GM keeps on a character.
+// The sheet's Notes tab: a free-text notebook the player or GM keeps on a character.
 // Notes live in the character's table record (combat/table_advance.py "notes"); the server keeps them and
 // the sealed install never changes. Add, edit in place, delete (with Undo), and newest-first or oldest-first.
 

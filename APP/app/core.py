@@ -5,7 +5,6 @@ import json
 import logging
 import os
 import re
-import shutil
 import sqlite3
 import threading
 from contextlib import closing, contextmanager
@@ -162,29 +161,6 @@ def _add_sha256_byte_count(key: str, byte_count: int) -> None:
         _SHA256_BYTE_COUNTERS[key] += byte_count
 
 
-def reset_sha256_byte_counters() -> None:
-    """Reset the opt-in SHA-256 byte counters for one measurement window."""
-
-    with _SHA256_COUNTER_LOCK:
-        for key in _SHA256_BYTE_COUNTERS:
-            _SHA256_BYTE_COUNTERS[key] = 0
-
-
-def snapshot_sha256_byte_counters() -> dict[str, int]:
-    """Return an atomic snapshot of bytes fed to the instrumented helpers."""
-
-    with _SHA256_COUNTER_LOCK:
-        snapshot = dict(_SHA256_BYTE_COUNTERS)
-    snapshot["total_bytes"] = sum(snapshot.values())
-    return snapshot
-
-
-# Short aliases keep the measurement seam discoverable to scripts without
-# multiplying counter state or changing the public digest helpers.
-reset_sha256_counters = reset_sha256_byte_counters
-snapshot_sha256_counters = snapshot_sha256_byte_counters
-
-
 def sha256_json(value: Any) -> str:
     """Digest the canonical encoding of ``value``.
 
@@ -216,44 +192,6 @@ def sha256_file(path: Path) -> str:
             for chunk in iter(lambda: f.read(1024 * 1024), b""):
                 h.update(chunk)
     return h.hexdigest()
-
-
-_FILE_HASH_CACHE_LOCK = threading.Lock()
-_FILE_HASH_CACHE: dict[tuple[str, int, int, int, int], str] = {}
-
-
-def clear_sha256_file_cache() -> None:
-    """Drop every memoized file digest.  Intended for tests."""
-
-    with _FILE_HASH_CACHE_LOCK:
-        _FILE_HASH_CACHE.clear()
-
-
-def sha256_file_cached(path: Path) -> str:
-    """Hash ``path``, reusing a digest already computed for the same bytes.
-
-    Startup and every ``/api/health`` call re-hash the same large, immutable
-    installation archives -- the 22 MB producer corpus is hashed three times
-    before the app is even serving.  The cache key is the file's device,
-    inode, size, and nanosecond mtime, so a replaced or rewritten file is
-    hashed again rather than served from the cache.
-
-    Use this for installation and readiness inputs.  Callers that must observe
-    a file exactly as it is at that instant, such as trust gates gathering
-    evidence, should keep calling :func:`sha256_file`.
-    """
-
-    resolved = Path(path)
-    stat = resolved.stat()
-    key = (str(resolved), stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
-    with _FILE_HASH_CACHE_LOCK:
-        cached = _FILE_HASH_CACHE.get(key)
-    if cached is not None:
-        return cached
-    digest = sha256_file(resolved)
-    with _FILE_HASH_CACHE_LOCK:
-        _FILE_HASH_CACHE[key] = digest
-    return digest
 
 
 @dataclass(frozen=True)
@@ -474,13 +412,6 @@ class Database:
         return statements
 
     @staticmethod
-    def _normalize_sql(value: str) -> str:
-        value = re.sub(r"--[^\n]*", " ", value or "")
-        value = re.sub(r"\bIF\s+NOT\s+EXISTS\b", "", value, flags=re.I)
-        value = re.sub(r"\s+", " ", value).strip().rstrip(";")
-        return value.casefold()
-
-    @staticmethod
     def _alter_add_column(statement: str) -> tuple[str, str, str] | None:
         match = re.match(r'\s*ALTER\s+TABLE\s+([\w"]+)\s+ADD\s+COLUMN\s+([\w"]+)\s+(.+?)\s*;?\s*$', statement, re.I | re.S)
         if not match:
@@ -529,23 +460,6 @@ class Database:
                next_statement_index INTEGER NOT NULL, statement_count INTEGER NOT NULL,
                backup_path TEXT, started_at TEXT NOT NULL, updated_at TEXT NOT NULL, error_json TEXT)"""
         )
-
-    def restore_migration_backup(self, version: str) -> Path:
-        with self.connection() as conn:
-            self._ensure_migration_journal(conn)
-            row = conn.execute("SELECT backup_path FROM schema_migration_journal WHERE version=?", (version,)).fetchone()
-        if not row or not row[0]:
-            raise FoundryError("MIGRATION_BACKUP_NOT_FOUND", "No durable pre-migration backup is recorded.", details={"version": version}, status_code=404)
-        backup = resolve_stored_data_path(row[0], self.settings.data_dir)
-        if not backup.is_file():
-            raise FoundryError("MIGRATION_BACKUP_NOT_FOUND", "The recorded pre-migration backup is missing.", details={"version": version, "path": str(backup)}, status_code=404)
-        failed = self.settings.backups_dir / f"failed_before_restore_{Path(version).stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.sqlite3"
-        if self.settings.db_path.exists():
-            shutil.copy2(self.settings.db_path, failed)
-        temporary = self.settings.db_path.with_name(self.settings.db_path.name + ".restore")
-        shutil.copy2(backup, temporary)
-        os.replace(temporary, self.settings.db_path)
-        return backup
 
     def _migrations_already_applied(self, conn: sqlite3.Connection, migrations: list[Path]) -> bool:
         """Report whether every migration is applied with a consistent journal.

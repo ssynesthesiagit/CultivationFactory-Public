@@ -36,8 +36,8 @@ from tools.typed_mechanics_helpers import (
     sources,
 )
 
-# Checked splits of a record that prints several abilities under one heading (owner 2026-09-26, "does yin work?":
-# Yin's "Marking a Creature" is a bonus action, a reaction and an action).
+# Checked splits of a record that prints several abilities under one heading
+# (Yin's "Marking a Creature" is a bonus action, a reaction and an action).
 SPLITS = APP / "authority/typed_mechanics/splits.json"
 TRIGGER_READINGS = APP / "authority/typed_mechanics/trigger_readings.jsonl"
 # The named resources and marks each Aspect, Foundation, Path and Subpath uses (tools/type_resources.py).
@@ -46,8 +46,8 @@ _TRACKED_POOLS = {"qi", "cp", "stamina", "resonance", "martial focus"}
 
 
 def resource_definitions() -> dict[str, dict]:
-    """lower-case name -> {"name", "kind", "max", "start", "per_creature", "duration", "evidence", "owners"} (owner
-    2026-09-26: "we need the different resources to be generated and placed on characters"). The latest row per
+    """lower-case name -> {"name", "kind", "max", "start", "per_creature", "duration", "evidence", "owners"}.
+    The latest row per
     owner counts; a name two owners define keeps the first with a printed maximum."""
     latest: dict[str, dict] = {}
     if RESOURCE_DEFINITIONS.is_file():
@@ -73,7 +73,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # fields (effects, options, modifier, activation, riders, range, area, cost, use_limit, duration) replace whatever the
 # passes above produced, but only while its text_sha256 still matches the printed text.
 # "weapon_delivery": a reviewed entry may null the text-derived delivery (weapon_delivery below) when only one printed option is an
-# attack, so the rest of the ability is not made a weapon attack (rider lane C8: Ancestral Ascension's Warrior Authority).
+# attack, so the rest of the ability is not made a weapon attack (Ancestral Ascension's Warrior Authority).
 # "min_cl": a printed "Prerequisite: CL N+" gate. It is character construction, not a fight rule, so it is
 # enforced at admission (combat/technique_interception.py) instead of staying a GM rider.
 # Reviewed metadata that is copied when present and never required, so every existing
@@ -91,9 +91,9 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # while a combat plug-in owns its combat compilation/execution (so factory_compiler skips generic compilation and
 # reaction_triggers.distribution excludes it from generic reaction counts).
 # ``response_step``: Flowing Response's printed landing distance and which attackers the move ignores (missed
-# attackers since the reactor's own Dodge), executed by combat/ext/flowing_river.py.
+# attackers since the reactor's own Dodge).
 # ``prerequisite``/``preparation_time``/``rarity``: header metadata the general rider overlay sets from the
-# printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
+# printed header (it freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
 _FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "same_use", "holds", "per_item", "conducts", "weapon_hits", "item_profile")
@@ -122,13 +122,13 @@ def merge(mechanic: dict, review: dict | None, source_text: str | None = None) -
     """Parser output, then the checked review typing for the same printed text, if any."""
     parser_effects = [{**effect, "origin": "parser"} for effect in mechanic["effects"]]
     if review and review.get("replaces_parser"):
-        # A checked correction that stands on its own (owner 2026-09-26: Flowing Response's parser read
+        # A checked correction that stands on its own (Flowing Response's parser read
         # "knocked Prone" out of its own trigger wording and knocked the attacker Prone).
         parser_effects = []
     mechanic = {**mechanic, "effects": parser_effects}
     if review:
         added = [{**effect, "origin": "reviewed"} for effect in review.get("effects", [])]
-        mechanic["riders"] = [r for r in review.get("riders", []) if not isinstance(r, str)]  # rider prose is not stored (OLDDATAALL5); coverage stamp below counts it
+        mechanic["riders"] = [r for r in review.get("riders", []) if not isinstance(r, str)]  # rider prose is not stored; coverage stamp below counts it
         if review.get("activation"):
             mechanic["activation"] = {**mechanic["activation"], **review["activation"]}
         for key in ("range", "area", "cost"):  # a review may also correct what the parser read from the header
@@ -152,7 +152,7 @@ _MARK_DURATIONS = {"until_end_of_your_next_turn": "until_end_of_your_next_turn",
 
 
 def _mark_durations(mechanics: dict, resources: dict) -> None:
-    """A mark placed without a duration of its own lasts as its definition prints (Astra's audit, 2026-09-26: Yin's and
+    """A mark placed without a duration of its own lasts as its definition prints (Yin's and
     Yang's marks end at the end of the marker's next turn, but defaulted to until removed)."""
     durations = {row["name"].lower(): _MARK_DURATIONS[row["duration"]] for row in resources.values()
                  if row.get("kind") == "mark" and row.get("duration") in _MARK_DURATIONS}
@@ -178,7 +178,7 @@ def _mark_durations(mechanics: dict, resources: dict) -> None:
 
 
 
-# Deafened (2024, owner 2026-09-26): an effect whose targets must hear the user ("one creature that can hear you").
+# Deafened (2024): an effect whose targets must hear the user ("one creature that can hear you").
 _NEEDS_HEARING = re.compile(r"\b(?:that|who) can hear (?:you|it|the)\b|\bable to hear (?:you|it)\b|\bmust (?:be able to )?hear\b", re.I)
 
 
@@ -226,7 +226,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
                 line = next(i for i, text in enumerate((APP / source["path"]).read_text(encoding="utf-8").split("\n"), 1) if text.strip() == run)
                 source = {**source, "line": line, "end_line": line}
             effects = [{**effect, "origin": "reviewed"} for effect in ability.get("effects") or []]
-            riders = [r for r in (ability.get("riders") or []) if not isinstance(r, str)]  # rider prose is not stored (OLDDATAALL5); coverage stamp counts it
+            riders = [r for r in (ability.get("riders") or []) if not isinstance(r, str)]  # rider prose is not stored; coverage stamp counts it
             own = [lines[i] for i in ability.get("text_lines", []) if i >= len(heading)]
             header = header_mechanics(part_header(heading, own), "\n".join(own))
             if "requirement" in ability:
@@ -243,7 +243,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
 
 
 def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
-    """Owner 2026-09-25: every ability is delivered properly (attack roll / saving throw) and every talent
+    """Every ability is delivered properly (attack roll / saving throw) and every talent
     that changes another ability records what it changes (factory_authoring/typed_structure.py)."""
     from factory_authoring.typed_structure import (add_marks_from_text, add_spend_mark_from_text, drop_cost_restatement, fix_misread_effects, mark_deferred,
                                                    gate_extra_damage_on_mark, infer_area_from_text, structure)
@@ -252,16 +252,16 @@ def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
     mechanic["effects"] = structure(flat, source_text)
     mechanic["structure_source"] = "reviewed" if reviewed else "text"
     modifier = (mechanic.get("modifier") or {}).get("effects")
-    # owner 2026-09-26: an area named only in the printed text (factory_authoring/typed_structure.py).
+    # An area named only in the printed text (factory_authoring/typed_structure.py).
     mechanic["area"] = infer_area_from_text(mechanic, source_text)
-    # owner 2026-09-26: marks placed/spent/gated by printed text (factory_authoring/typed_structure.py).
+    # Marks placed/spent/gated by printed text (factory_authoring/typed_structure.py).
     mechanic["effects"] = add_marks_from_text(mechanic["effects"], source_text)
     mechanic["effects"] = add_spend_mark_from_text(mechanic["effects"], source_text)
     mechanic["effects"] = gate_extra_damage_on_mark(mechanic["effects"], source_text)
-    # owner 2026-09-26 tournament: the header cost is charged once, not again as a typed spend.
+    # The header cost is charged once, not again as a typed spend.
     mechanic["effects"] = drop_cost_restatement(mechanic["effects"], mechanic.get("cost"))
     if mechanic["activation"].get("economy") in ("action", "bonus_action"):
-        mechanic["effects"] = mark_deferred(mechanic["effects"])  # owner 2026-09-26 tournament: later triggers
+        mechanic["effects"] = mark_deferred(mechanic["effects"])  # Later triggers
     mechanic["effects"] = fix_misread_effects(mechanic["effects"], adds_to_technique=False)
     if mechanic.get("modifier"):
         mechanic["modifier"] = {**mechanic["modifier"], "effects": fix_misread_effects(
@@ -269,7 +269,7 @@ def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
     previous_coverage = mechanic.get("coverage")
     mechanic["coverage"] = _coverage(mechanic, typed=bool(mechanic["effects"] or (modifier and modifier.get("effects"))))
     if previous_coverage == "CORE_WITH_RIDERS" and mechanic["coverage"] == "FULL":
-        mechanic["coverage"] = previous_coverage  # stamped at merge; rider prose no longer stored (OLDDATAALL5)
+        mechanic["coverage"] = previous_coverage  # stamped at merge; rider prose no longer stored
     return mechanic
 
 
@@ -402,7 +402,7 @@ def native_path_texts(sections: dict) -> dict[str, str]:
 
 
 def bible_rules_texts(source_rows: list[dict] | None = None, native_texts: dict[str, str] | None = None) -> dict[str, str]:
-    """One generator for every played record's displayed text (OLDDATAOD10).
+    """One generator for every played record's displayed text.
 
     Each record's text is its pinned Bible passage (``sources()`` attaches it
     as ``bible_text`` through the record's Bible provenance, the same mapping
@@ -513,7 +513,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     reviews = json.loads(REVIEWS.read_text(encoding="utf-8")) if REVIEWS.is_file() else {}
     # a record whose reviewed_final typing still matches its printed text keeps that typing whole: split_branch_menu_record
     # would give it options its final's effects never mention (the compiler runs an option's tree, not the record's)
-    # Typing text is the Bible passage where one exists (OLDDATAOD10 display, OLDDATAOD20
+    # Typing text is the Bible passage where one exists (
     # rekey): reviewed finals in reviewed_final.d are keyed to that passage's hash, and
     # sources() switches the row text to it, so the typing hash alone admits a final.
     # Records with no passage keep their typing-text key.
@@ -538,7 +538,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     if marks:
         from factory_authoring.typed_structure import resources_as_marks
 
-        for mechanic in mechanics.values():  # a mark typed as a resource is a mark (owner 2026-09-26)
+        for mechanic in mechanics.values():  # a mark typed as a resource is a mark
             mechanic["effects"] = resources_as_marks(mechanic["effects"], marks, pools)
             if mechanic.get("options"):
                 mechanic["options"] = [{**option, "effects": resources_as_marks(option["effects"], marks, pools)} for option in mechanic["options"]]
@@ -548,7 +548,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                                                         for option in mechanic["modifier"]["options"]]} if mechanic["modifier"].get("options") else {})}
     from factory_authoring.typed_structure import removals_as_removals
 
-    for mechanic in mechanics.values():  # a removed condition is not applied (Astra's audit, 2026-09-26)
+    for mechanic in mechanics.values():  # a removed condition is not applied
         mechanic["effects"] = removals_as_removals(mechanic["effects"])
         if mechanic.get("options"):
             mechanic["options"] = [{**option, "effects": removals_as_removals(option["effects"], option.get("label") or "")}
@@ -560,7 +560,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     _mark_durations(mechanics, resources)
     from factory_authoring.typed_structure import mark_repeat_saves
 
-    for key, mechanic in mechanics.items():  # "repeat the saving throw at the end of each of its turns" (owner 2026-09-26)
+    for key, mechanic in mechanics.items():  # "repeat the saving throw at the end of each of its turns"
         if mechanic.get("kind") in MANUAL_KINDS:
             continue  # No text-derived trigger, delivery, or hearing requirement bypasses the final review.
         text = texts.get(key) or texts.get(key.split("#")[0]) or ""
@@ -570,7 +570,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         if mechanic["activation"].get("economy") in ("action", "bonus_action"):
             from factory_authoring.typed_structure import options_ride_the_hit, weapon_delivery
 
-            delivery = weapon_delivery(text)  # an attack with the character's own weapon (owner 2026-09-27 playtest)
+            delivery = weapon_delivery(text)  # an attack with the character's own weapon
             if delivery:
                 mechanic["weapon_delivery"] = delivery
             if mechanic.get("options"):  # "Make an attack ... then choose one rider": every rider rides the hit
@@ -601,7 +601,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                 else:
                     mechanics[key][field] = copy.deepcopy(final[field])
         if mechanics[key].get("kind") not in MANUAL_KINDS:
-            _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way (fight audit 2026-09-29)
+            _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way
             _self_reaction_denials(mechanics[key])
         mechanics[key]["typing_status"] = "reviewed_final"
         # Reviews can explicitly withdraw automation without being labelled as
@@ -612,10 +612,10 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             raise ValueError(f"invalid reviewed coverage for {key}: {coverage}")
         computed_coverage = _coverage(mechanics[key], typed=True)
         if computed_coverage == "FULL" and mechanics[key].get("coverage") == "CORE_WITH_RIDERS":
-            computed_coverage = mechanics[key]["coverage"]  # stamped upstream; rider prose no longer stored (OLDDATAALL5)
+            computed_coverage = mechanics[key]["coverage"]  # stamped upstream; rider prose no longer stored
         mechanics[key]["coverage"] = coverage or computed_coverage
         if coverage == "FULL":
-            # FULLCOV1: a stamped-FULL reviewed_final row is reviewed as having
+            # A stamped-FULL reviewed_final row is reviewed as having
             # no riders, but _FINAL_FIELDS no longer carries riders, so the
             # parser's leftover rider lines are still attached to the mechanic
             # and the coverage recomputes below demote it to CORE_WITH_RIDERS.
@@ -624,7 +624,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             mechanics[key]["riders"] = []
     # A modifier printed "spend 1 CP, 1 Stamina, or expend Martial Focus" is paid one way, not all of them: modifier_from_text reads
     # the alternatives for the modifiers the parser makes, and this reads them from the printed text for a reviewed modifier that
-    # keeps the two flags (sw-athletics report 2026-09-28).
+    # keeps the two flags.
     from factory_authoring.typed_structure import modifier_cost_alternatives
 
     for key, mechanic in mechanics.items():
@@ -636,7 +636,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             if alternatives:
                 mechanic["modifier"] = {**modifier, "cost": alternatives}
     # A parser row that a model or reviewed row of the same delivery surface already states runs twice, and the parser's copy never
-    # ends (fight audit 2026-09-29, "parser duplicate rows"); a reviewed_final mechanic is left exactly as its reviewer wrote it.
+    # ends ("parser duplicate rows"); a reviewed_final mechanic is left exactly as its reviewer wrote it.
     from factory_authoring.typed_structure import (derive_forced_movement_directions, drop_restated_parser_rows,
                                                    movement_that_reduces_forced_movement)
 
@@ -644,7 +644,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                 if (rows := drop_restated_parser_rows(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or ""))}
     print(f"parser duplicates: dropped {sum(len(rows) for rows in restated.values())} parser rows that a typed row already states, in "
           f"{len(restated)} mechanics {dict(Counter(row.get('type') for rows in restated.values() for row in rows))}", file=sys.stderr)
-    # Which way each push or pull moves its target, read from the printed words (hunt 3, bug 1): the models' rows carry no direction and
+    # Which way each push or pull moves its target, read from the printed words: the models' rows carry no direction and
     # an undirected row is a push away from the caster, so every "pull" ran as a push.  After the duplicate pass, which compares an
     # undirected row as "away" (a parser row that reads only "Pushed 10 feet away" would stop matching the model's "away from the
     # origin"); a reviewed_final mechanic's rows are read like the rest.
@@ -653,7 +653,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     print(f"forced movement: gave {sum(1 for _key, _row, direction, _why in looked if direction)} of {len(looked)} undirected rows the direction "
           f"their printed words settle {dict(Counter(direction for _key, _row, direction, _why in looked if direction))}; left "
           f"{dict(Counter(why for _key, _row, direction, why in looked if not direction))}", file=sys.stderr)
-    # "Reduce forced movement affecting you by 10 feet" typed as free movement for the user (hunt 3, bug 7): the engine reduces a push
+    # "Reduce forced movement affecting you by 10 feet" typed as free movement for the user: the engine reduces a push
     # only from a forced_moved reaction, so a standing reduction becomes a GM line and the wrong row goes.
     reductions = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
                   if (rows := movement_that_reduces_forced_movement(mechanic))}
@@ -663,7 +663,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         mechanic["coverage"] = _coverage(mechanic, typed=bool(mechanic.get("effects") or mechanic.get("typing_status") == "reviewed_final"
                                                                  or (mechanic.get("modifier") or {}).get("effects")))
         if previous == "CORE_WITH_RIDERS" and mechanic["coverage"] == "FULL":
-            # Rider prose is no longer stored (OLDDATAALL5), so a recompute here would
+            # Rider prose is no longer stored, so a recompute here would
             # upgrade a stamped partial label to FULL on strings being gone alone.
             mechanic["coverage"] = previous
     print(f"forced movement reductions: {sum(len(rows) for rows in reductions.values())} movement rows that only reduce forced movement "
@@ -716,13 +716,13 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         # The families its heading names, then those a review adds: a line under "### Manhandle Talents" prints no tag of its own.
         if tags := list(dict.fromkeys([*heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""), *(mechanic.get("tags") or [])])):
             mechanic["tags"] = tags
-    # Rider prose is not stored authority text (OLDDATATEXT3D): a GM clause
+    # Rider prose is not stored authority text: a GM clause
     # reads its Bible entry at compile time through status_text.printed_rules
     # (combat/factory_compiler._gm_lines). Coverage labels above were computed
     # with the riders present and stay unchanged, so a CORE_WITH_RIDERS row
     # does not silently become FULL when its strings go. Non-string rider
     # rows (typed rider effects) are kept. Reviewer ``notes`` annotations are
-    # likewise not pin text or typed fields (OLDDATAALL5E), so they do not
+    # likewise not pin text or typed fields, so they do not
     # reach the stored authority either; the compiler already treats a
     # missing notes list as no annotations.
     def _strip_rider_prose(node: Any) -> None:
@@ -751,8 +751,8 @@ _GAINS_A_MARK = re.compile(r"^\s*(?:it |the (?:creature|target) )?gains? (?:one|
 
 
 def _save_marks_on_the_saver(node: Any) -> None:
-    """"Failed Save: ... Gain one Depth Mark." is a mark on the creature that failed, not a resource for the user (fight
-    audit 2026-09-29: Abyssal Maw, Gate of the Inner Sea and Poison Domain logged "Gain resource not identified")."""
+    """"Failed Save: ... Gain one Depth Mark." is a mark on the creature that failed, not a resource for the user
+    (Abyssal Maw, Gate of the Inner Sea and Poison Domain logged "Gain resource not identified")."""
     if isinstance(node, list):
         for item in node:
             _save_marks_on_the_saver(item)
@@ -778,7 +778,7 @@ _MOVE_FEET = re.compile(r"\bmoves? (?:up to )?(\d+) (?:feet|ft)\b", re.I)
 
 
 def _self_reaction_denials(node: Any) -> None:
-    """"reaction_denied" on the user is kept only for "you cannot take Reactions" (fight audit 2026-09-29: Cauldron
+    """"reaction_denied" on the user is kept only for "you cannot take Reactions" (Cauldron
     Guard's "you may use your Reaction", Heart of the Forge's "move 10 feet without provoking Opportunity Attacks" and ~30
     other lines took the user's own Reactions away). "... without provoking Opportunity Attacks" makes the ability's own
     move free of them when it has one, else it stays a GM line; anything else is dropped."""

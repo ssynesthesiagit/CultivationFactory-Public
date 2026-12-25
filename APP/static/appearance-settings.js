@@ -1,4 +1,4 @@
-/* Settings > Appearance (owner 2026-10-04, OPUSUI1).
+/* Settings > Appearance.
  *
  * Changes apply to the whole page at once as a live preview; "Save appearance" keeps them on this
  * device (window.TianxiaAppearance from /static/appearance-boot.js does the storing and applying).

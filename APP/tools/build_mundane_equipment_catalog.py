@@ -33,7 +33,7 @@ CC_PER_UNIT = {"GT": 100, "ST": 10, "CC": 1}
 # (Body Refining: Simple & Martial weapons; Qi/Spirit paths: Simple weapons;
 # Exotic weapons in Book 2) without listing which weapons belong to each
 # class, and printed kit entries ("1 martial melee weapon", "simple weapon")
-# resolve through these classes.  Kept as repo data until Karpal rules a
+# resolve through these classes.  Kept as repo data until there is a
 # Bible passage form for class membership.
 # not printed in the Bible; replaced when the Bible prints the list
 WEAPON_PROFICIENCY = {

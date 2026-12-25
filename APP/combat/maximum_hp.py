@@ -18,22 +18,6 @@ def constitution_hit_points(current, maximum, hp_delta):
     return (min(new_maximum, max(1, current + hp_delta)) if current > 0 else 0), new_maximum
 
 
-def reconcile_equipment_hp(actor):
-    """Carry a journey's damage across a freshly prepared equipment loadout."""
-    snapshot = actor.get("encounter_snapshot")
-    if snapshot is None:
-        return
-    old_bonus = snapshot.get("equipment_hp_bonus", 0)
-    new_bonus = actor["bundle"].get("equipment_hp_bonus", 0)
-    if new_bonus != old_bonus:
-        snapshot["current_hp"], snapshot["maximum_hp"] = constitution_hit_points(
-            snapshot["current_hp"], snapshot["maximum_hp"], new_bonus - old_bonus)
-        if new_bonus:
-            snapshot["equipment_hp_bonus"] = new_bonus
-        else:
-            snapshot.pop("equipment_hp_bonus", None)
-
-
 def change(engine, target, key, amount, source_id, source_actor_id, *, label,
            current_delta=0, expiry_current_delta=0, current_floor=0):
     """Set a named signed adjustment; zero removes it. Returns the max-HP delta.
@@ -104,7 +88,7 @@ def bind(engine, target, condition, amount, *, label, current_delta=0, expiry_cu
     """Attach an adjustment to an already-recorded condition's exact lifetime.
 
     Returns the same signed maximum-HP delta :func:`change` returns, so a caller that has to log what the condition did
-    (combat/ext/maximum_hp_riders.max_hp_loss) does not have to measure the actor itself.
+    does not have to measure the actor itself.
     """
     return change(engine, target, condition.instance_id, amount, condition.source_definition_id,
                   condition.source_actor_id, label=label, current_delta=current_delta,
@@ -117,7 +101,7 @@ def max_hp(ctx, row):
 
     amount, name = ctx.formula(row["formula"]), CONDITION_PREFIX + "max_hp." + ctx.source.rsplit(".", 1)[-1]
     label = row.get("label") or f"{ctx.action.display_name}: Hit Point maximum +{amount}"
-    for subject in default_subjects(ctx, row, harmful=False):
+    for subject in default_subjects(ctx, row):
         ctx.engine._remove_condition(subject, name, ctx.source)
         ctx.engine._apply_condition(subject, name, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data={"label": label})

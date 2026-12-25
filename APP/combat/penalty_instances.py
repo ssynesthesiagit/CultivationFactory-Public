@@ -7,54 +7,6 @@ ordinary unlinked conditions/modifiers use their existing one-instance ending.
 This helper neither classifies penalties nor grants permission to end them.
 """
 
-
-def modifier_penalty(modifier):
-    """True/False for known native harm/benefit, None for GM-classified semantics.
-
-    Field names here are engine mechanics, not source names or damage guesses.
-    Unknown compound modifiers need the source consumer's explicit GM facts.
-    This pure contract is shared by admission and exact-instance relief.
-    """
-    field, value = modifier['target_field'], modifier['value']
-    if modifier['operation'] != 'ADD':
-        return None
-    if field in {'speed_ft', 'armor_class', 'armor_class_vs_melee', 'armor_class_vs_ranged', 'armor_class_vs_weapons',
-                 'attack_bonus', 'attack_roll', 'saving_throw_bonus', 'eye_sense_range',
-                 'next_qualifying_attack_damage'} and type(value) is int:
-        return value < 0
-    if field in {'attack_mode', 'attack_mode_vs', 'check_mode', 'save_mode'}:
-        return value == 'DISADVANTAGE'
-    if field == 'incoming_attack_mode':
-        return value == 'ADVANTAGE'
-    if field in {'damage_resistance', 'damage_immunity', 'condition_immunity', 'damage_resistance_next'}:
-        return False
-    if field in {'speed_halved', 'healing_reduction', 'resistance_suppressed'}:
-        return True
-    return None
-
-
-def end_instance(engine, subject, instance_id, source, *, seen=None):
-    seen = set() if seen is None else seen
-    if instance_id in seen:
-        return False
-    seen.add(instance_id)
-    parent = subject.conditions.get(instance_id) or subject.modifiers.get(instance_id)
-    if parent is None:
-        return False
-    children = list(getattr(parent, 'data', {}).get('consequences') or ())
-    remove = engine._remove_condition_instance if instance_id in subject.conditions else engine._remove_modifier_instance
-    if not remove(subject, instance_id, source):
-        return False
-    for key in children:
-        child = subject.conditions.get(key) or subject.modifiers.get(key)
-        if child is not None and (child.source_definition_id, child.source_actor_id, child.target_id) == (
-                parent.source_definition_id, parent.source_actor_id, parent.target_id):
-            end_instance(engine, subject, key, source, seen=seen)
-    return True
-
-
-
-
 from typing import Any
 
 from .condition_requirements import remove_instance, refresh_owned
@@ -64,12 +16,12 @@ PENDING = "condition:typed.damage_taken_bonus.pending"
 
 
 def apply(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, _effect_dice, _roll, effect_expiry
+    from .typed_executor import effect_subjects, _effect_dice, _roll, effect_expiry
 
     amount = _roll(ctx, ctx.dice(_effect_dice(ctx, row), flat=int(row.get("amount") or 0), formula=row.get("formula")), "NEXT_DAMAGE_TAKEN")
     if amount <= 0:
         return
-    for target in _default_subject(ctx, row, harmful=True):
+    for target in effect_subjects(ctx, row, harmful=True):
         refresh_owned(ctx.engine, target, CONDITION, ctx.actor.entity_id, ctx.source)
         ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, target, condition=True),
                                     data={"amount": amount, "label": f"The first damage roll against it gains +{amount}"})
@@ -123,9 +75,9 @@ next_attack_ac_CONDITION = 'condition:typed.next_attack_ac'
 
 def next_attack_ac_apply(ctx: Any, row: dict[str, Any]) -> None:
     from .typed_amounts import by_cl
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for target in _default_subject(ctx, row, harmful=True):
+    for target in effect_subjects(ctx, row, harmful=True):
         # Hollow the Armor does not stack with itself, including another user's application.
         ctx.engine._remove_condition(target, next_attack_ac_CONDITION, ctx.source)
         ctx.engine._apply_condition(target, next_attack_ac_CONDITION, ctx.source, ctx.actor.entity_id,
@@ -168,108 +120,6 @@ def consume(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
 
 from typing import Any
 
-
-PREFIX = "condition:typed.mark.next_damage_bonus:"
-
-
-def hostile_choices(info: dict) -> list | None:
-    """Add the hostile domain to this effect's existing ally/self domain.
-
-    Both actions retain the original economy, costs, source and duration.
-    """
-    out = []
-    for action in info["actions"]:
-        typed = (action.parameters or {}).get("typed") or {}
-        if action.target_kind != "ALLY_OR_SELF" or not any(
-                row.get("type") == "next_damage_bonus" for row in typed.get("effects") or []):
-            continue
-        out.append(action.model_copy(update={
-            "source_definition_id": action.source_definition_id + ".hostile",
-            "target_kind": "HOSTILE_ENTITY"}))
-    return out or None
-
-
-def supported_targets(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
-    if any(row.get("type") == "next_damage_bonus" for row in typed.get("effects") or []):
-        if any(target_id not in getattr(engine, "typed_actor_ids", set()) for target_id in candidate.target_ids):
-            return False
-    return None
-
-
-def qualifying(engine: Any, data: dict, kind: str, source: str | None) -> bool:
-    action = engine.action_catalog.get(source or "")
-    typed = (action.parameters or {}).get("typed") or {} if action else {}
-    return (str(kind).lower() in data.get("damage_types", [])
-            or typed.get("aspect") in data.get("aspects", []))
-
-
-def consumed(engine: Any, target: Any, state: Any) -> bool:
-    """Read actual commits, including those made inside another event hook."""
-    data = state.data or {}
-    for event in reversed(engine.events):
-        if event.sequence <= int(data.get("after_sequence", 0)):
-            break
-        if (event.event_type == "DAMAGE_COMMITTED" and target.entity_id in event.target_ids
-                and int(event.payload.get("reduced_to", 0)) > 0
-                and qualifying(engine, data, event.payload.get("damage_type", ""), event.source_definition_id)):
-            return True
-    return False
-
-
-def next_damage_bonus_apply(ctx: Any, eff: dict) -> None:
-    from .typed_executor import _default_subject, effect_expiry
-    from .on_hit_data import remove_benefit_condition
-
-    group = str(eff.get("singleton") or "")
-    if not ctx.typed.get("source") or not group:
-        return
-    cid = PREFIX + group
-    bonus = ctx.numbers.get("pb", 2) if eff.get("bonus") == "pb" else int(eff.get("bonus", 0))
-    for target in _default_subject(ctx, eff, harmful=False):
-        # The locked native/object damage paths have no additive seam.
-        if target.entity_id not in getattr(ctx.engine, "typed_actor_ids", set()):
-            continue
-        for state in list(target.conditions.values()):
-            if state.condition_id == cid:
-                remove_benefit_condition(ctx.engine, target, state, "REPLACED")
-        ctx.engine._apply_condition(target, cid, ctx.source, ctx.actor.entity_id,
-            expires_on=effect_expiry(ctx, eff, target, condition=True),
-            data={"bonus": int(bonus), "damage_types": list(eff.get("damage_types") or []),
-                  "aspects": list(eff.get("aspects") or []),
-                  "after_sequence": ctx.engine.events[-1].sequence if ctx.engine.events else 0,
-                  "label": ctx.action.display_name})
-
-
-def bonus(engine: Any, target: Any, amount: int, kind: str, source: str | None, actor_id: str | None) -> int:
-    return sum(int((state.data or {}).get("bonus", 0)) for state in target.conditions.values()
-               if state.condition_id.startswith(PREFIX) and not consumed(engine, target, state)
-               and qualifying(engine, state.data or {}, kind, source))
-
-
-def clear_consumed(engine: Any, target: Any) -> None:
-    from .on_hit_data import remove_benefit_condition
-
-    for state in list(target.conditions.values()):
-        if state.condition_id.startswith(PREFIX) and consumed(engine, target, state):
-            remove_benefit_condition(engine, target, state, "CONSUMED")
-
-
-def committed(engine: Any, event_type: str, kwargs: dict) -> None:
-    if event_type != "DAMAGE_COMMITTED":
-        return
-    for target_id in kwargs.get("target_ids") or ():
-        target = engine.state.actors.get(target_id)
-        if target is not None:
-            clear_consumed(engine, target)
-
-
-def sweep(engine: Any, actor: Any) -> None:
-    for target in engine.state.actors.values():
-        clear_consumed(engine, target)
-
-
-
 PENALTY = 'condition:typed.next_weapon_attack_penalty'
 
 
@@ -310,8 +160,11 @@ def spend_penalty(engine, event_type, kwargs):
             drop_condition(engine, actor, held.instance_id, held.source_definition_id)
 
 
-# ---- folded from combat/ext/condition_events.py ----
 
 def drop_condition(engine: Any, creature: Any, instance_id: str, source: str) -> None:
     """Remove precisely one condition instance and retain its replay identity."""
     engine._remove_condition_instance(creature, instance_id, source)
+
+
+def committed(engine, event_type, kwargs):
+    """Nothing listens any more; gate4_engine still delivers to it."""

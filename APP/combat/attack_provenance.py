@@ -58,22 +58,6 @@ def current(engine):
     return frame if frame is not None and frame["engine"] is engine else None
 
 
-def retarget(engine, previous, target):
-    """Keep the active typed roll frame bound to a same-roll cover recipient."""
-    from dataclasses import replace
-    frame = current(engine)
-    if frame is None or frame['target_id'] != previous.entity_id:
-        return
-    ctx = frame['context']
-    snapshots = ctx.damage_cache.get('_marks_at_hit', {})
-    if previous.entity_id in snapshots:
-        from .typed_executor import bears_mark
-        snapshots[target.entity_id] = {name: bears_mark(target, ctx.actor.entity_id, name)
-                                       for name in snapshots[previous.entity_id]}
-    frame['target_id'] = target.entity_id
-    frame['context'] = replace(ctx, target=target, targets=[target])
-
-
 def _finish_next_attack_damage(ctx, roll_id):
     """A rolled attack consumes the softened-next-attack benefit even if a defense cancels its damage."""
     if not roll_id:

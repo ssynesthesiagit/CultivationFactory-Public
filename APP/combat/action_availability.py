@@ -130,9 +130,8 @@ def _describe(engine, menu, actor, selected):
     return reasons
 
 
-# ---- folded from combat/ext/ability_lockout.py ----
-"""Ability lockout: one creature cannot use one named ability for a while, or pays a printed price if it uses it again (rider
-lane C14, 2026-09-30; BLOCKED_CENSUS.md row 21). Shared helper module: the typed effect ``ability_lockout`` below (Technique-
+"""Ability lockout: one creature cannot use one named ability for a while, or pays a printed price if it uses it again
+Shared helper module: the typed effect ``ability_lockout`` below (Technique-
 Closing Point, Smothering Mandate, Flaw Within the Golden Technique); any plug-in may call ``used`` / ``last_used`` /
 ``triggering`` / ``lock``. (Unmaking's own "no Unmaking talents but Black Trace" self-lockout, unmaking_forms.unmaking_lockout,
 is an Aspect-wide one on the user and stays where it is.)
@@ -292,10 +291,10 @@ def _until_words(engine: Any, expires: str, source: Any = None, holder: Any = No
 
 
 def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject
+    from .typed_executor import effect_subjects
     from .needle import CHOICE, ask, checkpoint_id
 
-    for creature in _default_subject(ctx, row, harmful=True):
+    for creature in effect_subjects(ctx, row, harmful=True):
         if creature is None or not creature.active:
             continue
         pick = str(row.get("pick") or "last_used")
@@ -449,9 +448,9 @@ def suppress_system(ctx: Any, row: dict[str, Any]) -> None:
     buttons, Reactions and standing features stop; the condition carries the duration and any repeated save.
     """
     from .needle import CHOICE, ask, checkpoint_id
-    from .typed_executor import _default_subject, run_effects
+    from .typed_executor import effect_subjects, run_effects
 
-    for creature in _default_subject(ctx, row, harmful=True):
+    for creature in effect_subjects(ctx, row, harmful=True):
         if creature is None or not creature.active:
             continue
         wanted = row.get("of")

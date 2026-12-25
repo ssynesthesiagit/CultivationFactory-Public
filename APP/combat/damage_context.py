@@ -17,23 +17,6 @@ class AttackDamage:
     critical_cancelled: bool = False
 
 
-def commit_hit_damage(ctx, target, amount, damage_type, source_id, source_actor_id, intent,
-                      *, reaction_depth, damage_label=None):
-    """Shared direct-packet attach path for combat/ext added-hit producers.
-
-    Equivalent to Context.on_hit_context for already-rolled/flat packets; no
-    dice scaling or attack-defense budget is introduced. Explicit other-target
-    or other-actor damage remains separate.
-    """
-    from dataclasses import replace
-    attack = ctx.on_hit_context(target).attack_damage_context
-    if attack is not None:
-        attack = (replace(attack, source_id=source_id, component='rider')
-                  if (attack.attacker_id, attack.target_id) == (source_actor_id, target.entity_id) else None)
-    return ctx.engine._commit_damage(target, amount, damage_type, source_id, source_actor_id, intent,
-        reaction_depth=reaction_depth, attack_context=attack, damage_label=damage_label)
-
-
 def packet_metadata(engine, source_id, attack, label=None):
     """Journal contract shared by all flat/rolled, attached/independent packets.
 
@@ -47,7 +30,6 @@ def packet_metadata(engine, source_id, attack, label=None):
             "damage_label": history_name(display, {})}
 
 
-# ---- folded from combat/ext/damage_delivery.py ----
 
 
 from contextlib import contextmanager
@@ -153,32 +135,6 @@ def lasting(engine: Any, source_id: str):
     return delivering(engine, source_id, hazard=LASTING)
 
 
-def recurring_hazard(engine: Any, source_id: str) -> str:
-    """Return the recurring hazard class only for this packet's delivery."""
-    delivery = frame(engine)
-    if delivery["identity"] == source_id and delivery["hazard"] in (LASTING, AREA):
-        return delivery["hazard"]
-    return ""
-
-
-def key(engine: Any) -> tuple[str, str]:
-    """One stable name for the delivery committing right now: its hazard class and the thing doing the
-    delivering (its area's zone id where there is one, else the delivering id). Two activations of the
-    same trap or the same area share it; a second trap does not. Use :func:`event` when the printed
-    rule names one triggering damage rather than the thing doing the damage."""
-    current = frame(engine)
-    return current["hazard"], current["area"] or current["identity"]
-
-
-def event(engine: Any) -> str:
-    """Which single activation of the hazard is delivering the damage right now ("" when none is).
-
-    One springing of a tripwire, one fall, one crossing of a standing area's own trigger: each is its
-    own event, and every commit that belongs to it carries the same number, so a later springing of the
-    same wire is a different event however identical the two look."""
-    return frame(engine)["event"]
-
-
 def frame(engine: Any) -> dict[str, str]:
     """The whole delivery frame right now (empty fields when nothing is being delivered)."""
     current = getattr(engine, ATTR, None)
@@ -188,12 +144,6 @@ def frame(engine: Any) -> dict[str, str]:
 def identity(engine: Any) -> str:
     """The catalog id delivering the damage being committed right now ("" when none is)."""
     return frame(engine)["identity"]
-
-
-def hazard(engine: Any) -> str:
-    """The hazard class delivering the damage right now: :data:`TRAP`, :data:`FALLING`,
-    :data:`AREA`, :data:`LASTING`, or "" for a delivery that is none of those."""
-    return frame(engine)["hazard"]
 
 
 def area(engine: Any) -> str:

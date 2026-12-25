@@ -159,10 +159,9 @@ def test_custom_items_can_be_made_or_imported_and_given(tmp_path):
     """Owner 2026-09-24: an open library of wondrous items an AI GM can write and the owner imports."""
     library = O.CustomItemLibrary(tmp_path / "custom_items")
     ai_reply = O.CUSTOM_EXAMPLE  # the exact shape the "Copy AI instructions" prompt asks for
-    added = library.add(O.parse_import(ai_reply), source="import")
+    added = library.add(ai_reply["items"], source="import")
     assert [row["name"] for row in added] == ["Cloud-Step Anklet"] and added[0]["source"] == "import"
-    # One loose item object (as an AI might answer) is accepted too.
-    library.add(O.parse_import({"name": "Ember Pill", "kind": "consumable", "grade": "Mortal", "text": "Regain 1d4 HP."}))
+    library.add([{"name": "Ember Pill", "kind": "consumable", "grade": "Mortal", "text": "Regain 1d4 HP."}])
     assert len(library.items()) == 2
     for bad in ({"name": "X", "text": "t", "grade": "Divine"}, {"name": "", "text": "t"}, {"name": "X", "text": "t", "attunement_slots": 9},
                 {"name": "X", "text": "t", "kind": "weapon"}):

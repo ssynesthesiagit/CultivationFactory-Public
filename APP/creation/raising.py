@@ -6,7 +6,7 @@ from typing import Any, Callable
 
 from combat import immortal
 
-from .immortal import FIRST, JOBS, Workshop
+from .immortal import JOBS, Workshop
 
 QUESTION = """Now what the Dao makes of these arts. From level 15 a cultivator's own art is raised by a Dao into something nobody else in the world has. This person has {count}.
 {before}

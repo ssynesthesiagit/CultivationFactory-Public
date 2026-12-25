@@ -191,6 +191,6 @@ test('hovering a remembered square says so and gives no live terrain, while a sq
   }
 });
 
-// Magical Darkness (owner 2026-10-13): a darkness area the viewer cannot see into stays drawn with its look over the dimmed
+// Magical Darkness: a darkness area the viewer cannot see into stays drawn with its look over the dimmed
 // map. Its colour comes from whose area it is, which the viewer does not need to see the darkness, so it must not make the
 // square look changed.

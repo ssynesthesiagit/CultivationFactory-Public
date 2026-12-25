@@ -8,7 +8,7 @@ willingly take a step closer while that source is visible", whose rule also carr
 Fear), which has no such sight exception. The set and the exception are read from the shared rules
 table, so a new ability needs no code here. Projected viewers are copies, never substitutions in
 state. Forced displacement never uses this query, and neither does a teleport -- see
-``approach_restriction`` in combat/ext/, which gates a voluntary teleport on the rules that do not
+``approach_restriction``, which gates a voluntary teleport on the rules that do not
 require sight.
 """
 
@@ -164,7 +164,6 @@ def edge_predicate(engine, actor):
                                           and not (refused and refused(previous, destination)))
 
 
-# --- Folded from combat.ext.approach_restriction (ENGINEIN2D).
 # The approach restriction's one deliberate gap: a voluntary teleport closer.
 # "cannot willingly move closer to you" restricts the holder's own choices, so a
 # teleport the holder chooses that lands it closer is a voluntary approach. This
@@ -190,7 +189,6 @@ def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) 
     return None
 
 
-# --- Folded from combat.ext.move_limits (ENGINEIN2D).
 # A creature that "cannot willingly move closer to" someone, or has Disadvantage
 # on attacks against someone, plus tethers (a condition tying a creature to an
 # anchor with a maximum length).
@@ -211,11 +209,6 @@ def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) 
 
 CONDITION = "condition:typed.no_approach"
 _TETHER_READERS: dict[str, Any] = {}
-
-
-def register_tether(condition_id: str, reader: Any) -> None:
-    """A plug-in's reader for its own tether-shaped conditions."""
-    _TETHER_READERS[condition_id] = reader
 
 
 def tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, int] | None:
@@ -295,9 +288,9 @@ def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
 
 
 def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         if not subject.active:
             continue
         avoided = chosen(ctx, subject, row)
@@ -313,9 +306,9 @@ def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def attack_bar(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, _use_vex, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for subject in _default_subject(ctx, row, harmful=True):
+    for subject in effect_subjects(ctx, row, harmful=True):
         if not subject.active:
             continue
         avoided = chosen(ctx, subject, row)

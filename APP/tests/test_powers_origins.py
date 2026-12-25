@@ -121,7 +121,7 @@ def test_carried_rules():
         life_state.reduce_to_dying(f.e, f.me, "test", FOE)
         script(f.e, (5, 15))
         life_state.death_save(f.e, f.me)
-        assert life_state.encounter_death_saves(f.me)["ok"] == successes, insight
+        assert life_state._record(f.me)["ok"] == successes, insight
 
 
 def test_background_talents():

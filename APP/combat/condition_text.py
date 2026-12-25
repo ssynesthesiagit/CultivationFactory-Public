@@ -120,8 +120,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("damage_resistances") == ["ALL"]:
         lines.append("It takes half damage from every damage type")
     elif kinds := [str(kind).title() for kind in (rule.get("damage_resistances") or ())]:
-        # A condition that names its resisted kinds, as data rather than as prose (the damage_defenses reader is
-        # combat/ext/standard_conditions.condition_defenses): say which, so the pill tells the player what it does.
+        # A condition that names its resisted kinds, as data rather than as prose (as the damage defences
+        # read it): say which, so the pill tells the player what it does.
         lines.append("It takes half damage from " + _listed(kinds) + " damage")
     if rule.get("no_vulnerability"):
         lines.append("It is not vulnerable to " + _listed([str(kind).title() for kind in rule["no_vulnerability"]]) + " damage")
@@ -370,10 +370,9 @@ def zone_readings() -> dict[str, str]:
     return out
 
 
-# ---- folded from combat/ext/afflictions.py ----
-"""Shared helper module: combat/ext/qi_path.py uses repeat_one_effect.
+"""Chosen afflictions and the condition words they show.
 
-Chosen afflictions that last together (combat/ext/menus.py).
+Chosen afflictions that last together (combat/effect_eligibility.py).
 
 Shared public helper: consumed by qi_path.py (repeat_one_effect). Its exported functions are
 the stable cross-plugin API; private helpers stay private.
@@ -400,8 +399,6 @@ except the two turn hooks below):
 - ``periodic``: dice of damage taken at the start of each of its turns (the ``turn_start`` hook below).
 - ``start_effects``: reviewed typed effect rows resolved on the holder at each turn
   start by the original caster; stored only with the selected part.
-- ``next_concentration``: ADVANTAGE or DISADVANTAGE on the next Concentration
-  save while that part remains; its consumed state survives repeat-one saves.
 
 "ends: all" is the engine's own repeat saving throw on the one condition (gate2_engine, ``data.repeat_save``): a success removes
 the condition, so every pick ends with it.  "ends: one" is rolled here at the end of its turn (``turn_end``): a success takes
@@ -477,12 +474,10 @@ def run_affliction(ctx: Any, eff: dict[str, Any]) -> None:
     menu = menus.catalog(ctx.engine).get(str(eff.get("menu"))) or {}
     parts = eff.get("parts") or {}
     pb = int(ctx.numbers.get("pb") or 2)
-    for subject in te._default_subject(ctx, eff, harmful=True):
+    for subject in te.effect_subjects(ctx, eff, harmful=True):
         if not subject.active:
             continue
         data = _data(chosen, parts, pb, str(eff.get("name") or menu.get("name") or "Afflictions"), str(eff.get("menu")))
-        if any((parts.get(label) or {}).get("next_concentration") for label in chosen):
-            data["affliction_token"] = f"{ctx.source}:{ctx.engine.state.event_sequence + 1}"
         repeat = eff.get("repeat_save")
         if repeat:
             check = {"ability": str(repeat.get("ability") or "con").upper(), "dc": int(ctx.numbers.get("save_dc") or 10)}
@@ -514,14 +509,6 @@ def _companions(engine: Any, actor: Any, data: dict[str, Any], source: str, sett
     for companion in {c for label in chosen for c in (parts.get(label) or {}).get("companions") or []}:
         apply_condition_preserving_clock(engine, actor, parent, CONDITION_PREFIX + companion, source, setter, expires_on=expires,
                                 data={"companion_of": NAME, "companion_menu": data["menu"]})
-    token = data.get("affliction_token")
-    if token and not actor.turn_flags.get("affliction_round_concentration_used:" + token):
-        for label in chosen:
-            mode = (parts.get(label) or {}).get("next_concentration")
-            if mode in ("ADVANTAGE", "DISADVANTAGE"):
-                apply_condition_preserving_clock(engine, actor, parent, CONDITION_PREFIX + "concentration_mode", source, setter, expires_on=expires,
-                                        data={"rule": {"concentration_mode": mode, "next": True},
-                                              "companion_of": NAME, "companion_menu": data["menu"]})
 
 
 def _held(actor: Any):
@@ -591,8 +578,7 @@ def repeat_one(engine: Any, actor: Any) -> None:
         repeat_one_effect(engine, actor, iid, condition)
 
 
-def repeat_one_effect(engine: Any, actor: Any, iid: str, condition: Any, *,
-                      extra_mode: str | None = None, roll_source: str | None = None) -> None:
+def repeat_one_effect(engine: Any, actor: Any, iid: str, condition: Any) -> None:
     """Repeat one exact affliction save with its normal choose-one success result.
 
     Shared by native turn expiry and external repeat grants (Meridian Regulation).
@@ -603,8 +589,7 @@ def repeat_one_effect(engine: Any, actor: Any, iid: str, condition: Any, *,
     check = (condition.data or {}).get("repeat_one")
     if not check or not actor.active or iid not in actor.conditions:
         return
-    roll = engine._roll_save(actor, str(check["ability"]), int(check["dc"]), condition.source_definition_id,
-                             extra_mode=extra_mode, **({"receipt_source_id": roll_source} if roll_source else {}))
+    roll = engine._roll_save(actor, str(check["ability"]), int(check["dc"]), condition.source_definition_id)
     if roll is None or roll.total < int(check["dc"]) or iid not in actor.conditions:
         return
     choices = list((condition.data or {}).get("picks") or [])
@@ -625,8 +610,6 @@ def repeat_one_effect(engine: Any, actor: Any, iid: str, condition: Any, *,
         parts = (condition.data or {}).get("parts") or {}
         data = _data(left, parts, int((condition.data or {}).get("pb") or 2), str((condition.data or {}).get("name") or "Afflictions"),
                      str((condition.data or {}).get("menu")))
-        if condition.data.get("affliction_token"):
-            data["affliction_token"] = condition.data["affliction_token"]
         if len(left) > 1:
             data["repeat_one"] = check
             if condition.data.get("repeat_one_choice"):
@@ -653,15 +636,6 @@ def remove_companions(engine: Any, event_type: str, kwargs: dict[str, Any]) -> N
     # instance retains the affliction's actual source and caster.
     source = ended.get("source_definition_id") or kwargs.get("source_definition_id") or getattr(event, "source_definition_id", "")
     owner = ended.get("source_actor_id") or kwargs.get("actor_id")
-    if payload.get("condition_id") == "condition:typed.concentration_mode" and payload.get("reason") == "CONSUMED":
-        for aid in kwargs.get("target_ids") or ():
-            actor = engine.state.actors.get(aid)
-            if actor:
-                for _, held in _held(actor):
-                    token = held.data.get("affliction_token")
-                    if held.source_definition_id == source and token:
-                        actor.turn_flags["affliction_round_concentration_used:" + token] = True
-        return
     if payload.get("condition_id") != condition_id():
         return
     for aid in kwargs.get("target_ids") or ():

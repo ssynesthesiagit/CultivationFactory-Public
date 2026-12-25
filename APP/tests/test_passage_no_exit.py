@@ -31,13 +31,13 @@ def test_inactive_mover_needs_no_exit_when_start_and_stop_are_occupied():
 
 
 def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
-    from combat.gate3_reducer import canonical_state_sha256
+    from combat.gate3_reducer import canonical_state_document
     from tests.h1_support import ROOT
     service = CombatService(ROOT, tmp_path)
     original = factory_match(service.persistence, 'SOL116-REFUSAL')
     actor_id = original.engine.state.current_actor_id
     service.set_controller_mode(original.match_id, actor_id=actor_id, controller_mode='LOCAL_AUTO')
-    before = canonical_state_sha256(original.engine.state)
+    before = canonical_state_document(original.engine.state)
     class RefusingSession:
         def __getattr__(self, name):
             return getattr(original, name)
@@ -52,4 +52,4 @@ def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
     assert caught.value.diagnostic.retry_safe
     assert original.engine.state.actors[actor_id].display_name in str(caught.value)
     assert 'No free space remains' in str(caught.value)
-    assert canonical_state_sha256(service._load_session(original.match_id).engine.state) == before
+    assert canonical_state_document(service._load_session(original.match_id).engine.state) == before

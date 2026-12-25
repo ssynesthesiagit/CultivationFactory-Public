@@ -7,7 +7,6 @@ import {areaRow, aimRow} from "../scene/areas.js";
 import {strikes as strikePictures, traces} from "./strikes.js";
 import {BAKED, thing} from "../scene/map.js";
 import {doorMarkerAboveRoof} from "./object-presentation.js?v=rel6-2";
-import {afterimageGhostArt} from "./afterimage-ghost.js";
 import {groundCard} from "./ground-text.js?v=live-b3";
 import {createHoverCard, HOVER_OPEN_DELAY_MS} from "./hovercard.js?v=barheight-4";
 import {cellBounds, cellXY, hatchPath, labelAnchor, normalizeLight, outlinePath, cellOutline, zoneList, zoneLook, zoneTooltip, zonePresentation} from "./zones.js?v=r25x2";
@@ -49,7 +48,7 @@ export function movementTooltip(explanation, {summary = false} = {}) {
 }
 
 
-// The squares a map tree's trunk fills (owner 2026-09-28): one for a tree, two by two for a great tree.
+// The squares a map tree's trunk fills: one for a tree, two by two for a great tree.
 export function treeCells(tree) {
   const size = tree.size === 2 ? 2 : 1, out = [];
   for (let dy = 0; dy < size; dy += 1) for (let dx = 0; dx < size; dx += 1) out.push([tree.x + dx, tree.y + dy]);
@@ -63,7 +62,7 @@ export function treeCells(tree) {
 export const BLINK_FADE_MS = 180;
 
 // How a committed move is played, as data: a walk steps the recorded path square by square at one steady pace, and a
-// teleport blinks once instead of sliding (owner 2026-10-03). The board's animateMove() walks these frames, and the
+// teleport blinks once instead of sliding. The board's animateMove() walks these frames, and the
 // tests check them without needing a browser.
 export function moveFrames(path, {stepMs = 110, teleport = false} = {}) {
   if (!Array.isArray(path) || path.length < 2) return [];
@@ -289,7 +288,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     rebuildGroundIndex();
   }
 
-  // ------------------------------------------------------------ ground (owner 2026-09-30)
+  // ------------------------------------------------------------ ground
   // "Hovering over the types of ground ... should bring up the type of material and its effects on
   // movement or anything else." What a square is made of is already here (map.floors patches, the
   // arena's terrain cells, walls and trees); the readable name-and-effect for each material kind
@@ -360,9 +359,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   }
 
   // ------------------------------------------------------------ tokens
-  // The hover card (owner 2026-09-27): name, hit points and conditions in red.
+  // The hover card: name, hit points and conditions in red.
   // One card for the whole board (hovercard.js): the zone card and the token card are two looks on the SAME element,
-  // so the owner's 2026-10-03 "hover it, move onto it, scroll it" card is one fix rather than one per card.
+  // so the "hover it, move onto it, scroll it" card is one fix rather than one per card.
   // onClose: the card tells us when it goes away however it goes away -- Escape, a press elsewhere, or the pointer
   // staying off it too long. Whoever was describing a token puts that token's name here, and must be told, or the
   // next token update would put the same card back up after the player had dismissed it.
@@ -445,7 +444,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
           }, HOVER_OPEN_DELAY_MS);
         });
         // Leaving the token does NOT close the card: the shared card's grace period and hover bridge decide, so the
-        // pointer can travel onto the card and scroll it (owner 2026-10-03).
+        // pointer can travel onto the card and scroll it.
         node.addEventListener("pointerleave", () => { cancelTipTimer(); });
         node.addEventListener("focus", () => { cancelTipTimer(); showCard(entry); });
         node.addEventListener("blur", event => { if (card.owner === entry) hover.releaseFocus(event); });
@@ -476,12 +475,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       node.classList.toggle("is-sensed", Boolean(data.sensed));
       node.style.setProperty("--tt-team", data.color || "#c9a45c");
       const face = node.querySelector(".tt-token-face");
-      // An Afterimage is a generic ghost, never the old white square (afterimage-ghost.js).
-      const ghost = Boolean(data.object && data.afterimage);
-      const faceInputs = [ghost, data.object, data.image, data.label, data.name];
+      const faceInputs = [data.object, data.image, data.label, data.name];
       if (!entry.faceInputs || faceInputs.some((value, index) => value !== entry.faceInputs[index])) {
-        if (ghost) face.innerHTML = afterimageGhostArt();
-        else face.textContent = data.image || data.object ? "" : (data.label || initials(data.name));   // an object's picture is painted on the ground
+        face.textContent = data.image || data.object ? "" : (data.label || initials(data.name));   // an object's picture is painted on the ground
         face.toggleAttribute("data-long", face.textContent.length > 2);
         face.style.backgroundImage = data.image ? `url("${data.image}")` : "";
         entry.faceInputs = faceInputs;
@@ -501,7 +497,6 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       node.classList.toggle("is-yours", Boolean(data.yours));
       node.classList.toggle("is-item", Boolean(data.item));
       node.classList.toggle("is-object", Boolean(data.object));
-      node.classList.toggle("is-afterimage", ghost);
       const ariaLabel = data.item ? data.name : data.object && data.hp == null
         ? `${data.name}. ${data.detail || "Uses the default hit points and Armor Class for this object."}`
         : `${data.name}, ${data.hp} of ${data.maxHp} hit points${data.current ? ", current turn" : ""}`;
@@ -546,12 +541,12 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   }
   function thingAt(id) {
     const data = tokens.get(id)?.data;
-    return data?.object && !data.hidden && !data.afterimage && scene.catalog ? thingRow(data) : null;
+    return data?.object && !data.hidden && scene.catalog ? thingRow(data) : null;
   }
   function drawThings() {
     if (!scene.catalog) return;
     const rows = [], shown = new Set();
-    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); if (!data.afterimage) rows.push({id, ...thingRow(data)}); }
+    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); rows.push({id, ...thingRow(data)}); }
     for (const index of lastRemembered?.ghosts || []) for (const object of lastRemembered.cells[index]?.objects || [])
       if (!shown.has(object.id)) rows.push({id: object.id, ...object.thing || thingRow(object)});
     scene.setThings(rows);
@@ -745,7 +740,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       svg("circle", {cx: pending.destination.x + 0.5, cy: pending.destination.y + 0.5, r: 0.42, class: "tt-mark-pending"}, markLayer(pending.destination));
     }
     // The token that is on its way breathes faintly and stays exactly where it stands. It is not moved ahead of the
-    // fight, so there is nothing to snap back from and nothing to replay (owner 2026-10-03).
+    // fight, so there is nothing to snap back from and nothing to replay.
     for (const [id, entry] of tokens) entry.node.classList.toggle("is-pending", Boolean(pending) && id === pending.actorId);
     for (const cell of moves) svg("rect", {x: cell.x + 0.06, y: cell.y + 0.06, width: 0.88, height: 0.88, rx: 0.12, class: "tt-mark-move"}, markLayer(cell));
     // What the area would reach, in its true shape: at = {centre, from}.
@@ -965,10 +960,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function removeNodes(nodes) { for (const node of nodes) node?.remove(); }
 
   // Hovering a zone names it and says what it does. It is the shared hover card, so it stays up while the pointer
-  // travels onto it, scrolls there and can be selected (owner 2026-10-03), and a long one (Darkness and its four
+  // travels onto it, scrolls there and can be selected, and a long one (Darkness and its four
   // riders, then a Court) scrolls instead of running off the bottom of the screen.
   const ZONE_TIP_DELAY_MS = 900;
-  // Ground alone waits longer before its card appears (owner 2026-09-30: hovering the types of ground
+  // Ground alone waits longer before its card appears (hovering the types of ground
   // "2 seconds actually"), so a plain square's material card never flashes under a moving pointer.
   const GROUND_TIP_DELAY_MS = 2000;
   const tip = hover.node;
@@ -1143,7 +1138,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function clampZoom(value) { return Math.min(4, Math.max(0.08, value)); }
 
   // Fit holds while the viewport changes size (the action bar growing, panels, fullscreen, the window)
-  // until the player zooms, pans or centres the view themselves (FITRESIZE1).
+  // until the player zooms, pans or centres the view themselves.
   let fitted = false, pane = {width: 0, height: 0};
   const measure = () => { const {width, height} = viewport.getBoundingClientRect(); pane = {width, height}; };
   if (globalThis.ResizeObserver) new ResizeObserver(() => { measure(); if (fitted) fit(); else showView(view); }).observe(viewport);
@@ -1189,7 +1184,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
 
   // The height, in squares above the floor, of the token drawn in this square (0 when the square is
   // empty or its token stands on the ground). The map ruler attaches it to its ends so its length
-  // counts height as the engine's third axis does (RULER1). A token hidden by fog reads as ground, so
+  // counts height as the engine's third axis does. A token hidden by fog reads as ground, so
   // height never leaks through it; with several tokens on one square the highest is measured.
   // The engine stores altitude in whole five-foot steps (Position.z is an int), so a drawn height that
   // is not a whole square (an altitude like 7 ft, or a mid-flight animation) is rounded to the nearest
@@ -1220,7 +1215,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   viewport.addEventListener("pointerdown", event => {
     if (handlers.onPointerDown?.(event, cellAt(event.clientX, event.clientY, {continuous: true})) === true) return;
     // With the ruler on the table, the right button measures (ruler.js) or opens the browser menu and
-    // never pans (RULER1, owner feedback desk FD-17). Leaving drag empty here also keeps a right release
+    // never pans. Leaving drag empty here also keeps a right release
     // from reaching onCellClick. Elsewhere a right-drag pans as it always did.
     if (event.button === 2 && options.rightDragMeasures) return;
     drag = {id: event.pointerId, sx: event.clientX, sy: event.clientY, vx: view.x, vy: view.y, moved: false, button: event.button};
@@ -1247,9 +1242,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   viewport.addEventListener("pointerup", endDrag);
   viewport.addEventListener("pointercancel", () => { drag = null; viewport.classList.remove("is-panning"); });
   viewport.addEventListener("pointerleave", () => handlers.onCellHover?.(null));
-  // The zone card waits for the pointer to rest, like the browser's own tooltip (owner 2026-09-30: instant, it covered
+  // The zone card waits for the pointer to rest, like the browser's own tooltip (instant, it covered
   // the Darkness they were trying to move through); moving on hides it until the pointer rests again.
-  // Exception (owner 2026-10-03): moving ONTO the card, or across the gap between the square and the card, keeps it
+  // Exception: moving ONTO the card, or across the gap between the square and the card, keeps it
   // up. Only moving to another square, or off the map, dismisses it. The shared card owns the actual closing.
   let tipTimer = null;
   let tokenTipTimer = null;

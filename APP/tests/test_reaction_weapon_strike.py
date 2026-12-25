@@ -20,7 +20,7 @@ def test_a_bare_reaction_attack_uses_the_reactors_melee_weapon():
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     row = {"feature_id": "x", "name": "Counter", "effects": [{"type": "attack", "attack_kind": "melee weapon", "count": 1, "on_hit": []}], "numbers": {}}
-    ctx = typed_reactions._generic_context(engine, me, foe, row)
+    ctx = typed_reactions.generic_reaction_context(engine, me, foe, row)
     assert ctx.typed.get("weapon") and ctx.typed["weapon"].get("damage")
     cultivation = {**row, "effects": [{"type": "attack", "attack_kind": "cultivation_melee", "count": 1, "on_hit": []}]}
-    assert not typed_reactions._generic_context(engine, me, foe, cultivation).typed.get("weapon")
+    assert not typed_reactions.generic_reaction_context(engine, me, foe, cultivation).typed.get("weapon")

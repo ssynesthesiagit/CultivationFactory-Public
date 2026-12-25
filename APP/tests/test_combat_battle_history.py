@@ -12,64 +12,6 @@ from tests.persistence_support import replays
 ROOT = Path(__file__).resolve().parents[1]
 
 
-from tests.tree_hash_support import _tree_hashes  # noqa: E402  (shared helper, public)
-
-
-def _first_intent(session, step_index: int, kind: str = "ACTION") -> ActionIntent:
-    """ACTOR's first legal candidate of ``kind`` (an ACTION must name a target, so it is an attack), else END_TURN.
-    The practice-fighter script is retired: the fight is the factory_match pair."""
-    candidates = session.engine.legal_candidates()
-    pick = next((c for c in candidates if c.actor_id == ACTOR and c.kind == kind and (kind != "ACTION" or c.target_ids)), None)
-    if pick is None:
-        pick = next(c for c in candidates if c.kind == "END_TURN")
-    return ActionIntent(
-        intent_id=f"intent:history-test:{step_index:04d}",
-        decision_id=pick.decision_id,
-        candidate_id=pick.candidate_id,
-        state_version=pick.state_version,
-        actor_id=pick.actor_id,
-        target_ids=pick.target_ids,
-        destination=pick.destination,
-        option_ids=[],
-        reaction_decisions=[],
-    )
-
-
-def test_read_only_history_uses_ordered_commit_reducer_boundaries(tmp_path: Path) -> None:
-    persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
-    session.execute_intent(_first_intent(session, 1))
-    session.execute_intent(_first_intent(session, 2, "END_TURN"))
-    before = _tree_hashes(session.store.match_dir)
-    history = persistence.history_boundaries(session.match_id)
-    after = _tree_hashes(session.store.match_dir)
-
-    assert before == after
-    assert history["commit_count"] == 2
-    assert len(history["boundaries"]) == 3
-    assert [row["boundary_kind"] for row in history["boundaries"]] == ["GENESIS", "COMMIT", "COMMIT"]
-    assert [row["record_sequence"] for row in history["boundaries"]] == [0, 2, 4]
-    assert replays(session)
-
-
-def test_movement_history_reports_reducer_before_and_after_coordinates(tmp_path: Path) -> None:
-    persistence = Gate3Persistence(ROOT, tmp_path / "UserData")
-    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
-    session.execute_intent(_first_intent(session, 1, "MOVE"))
-    history = persistence.history_boundaries(session.match_id)
-    movement_index = next(
-        index for index, boundary in enumerate(history["boundaries"])
-        if any(event["event_type"] == "MOVEMENT_COMMITTED" for event in boundary["events"])
-    )
-    boundary = history["boundaries"][movement_index]
-    movement = next(event for event in boundary["events"] if event["event_type"] == "MOVEMENT_COMMITTED")
-    actor_id = movement["actor_id"]
-    before = history["boundaries"][movement_index - 1]["state"]["actors"][actor_id]["position"]
-    after = boundary["state"]["actors"][actor_id]["position"]
-    assert before != after
-    assert after == movement["payload"]["destination"]
-
-
 def test_history_feed_words_recorded_rolls() -> None:
     # Hand-built attack, damage roll and damage commit: the feed reads the engine's recorded fields directly.
     def recorded(sequence, event_type, payload):
@@ -91,7 +33,6 @@ def test_history_feed_words_recorded_rolls() -> None:
             recorded(1002, "DAMAGE_COMMITTED", {"hp_damage": 12, "remaining_hp": 8, "damage_type": "slashing"}),
         ],
         [],
-        pre_state=None,
         post_state={"actors": {}},
         actor_names={ACTOR: "Test Fighter", FOE: "Foe"},
         definition_names={},
@@ -113,7 +54,6 @@ def test_history_feed_words_recorded_rolls() -> None:
             "payload": {"expression": "1d20+3", "dice": [12], "modifier": 3, "total": 15, "dc": 14, "success": True},
         }],
         [],
-        pre_state=None,
         post_state={"actors": {}},
         actor_names={},
         definition_names={},
@@ -133,7 +73,6 @@ def test_history_feed_words_recorded_rolls() -> None:
             "payload": {},
         }],
         [],
-        pre_state=None,
         post_state={"actors": {}},
         actor_names={},
         definition_names={},

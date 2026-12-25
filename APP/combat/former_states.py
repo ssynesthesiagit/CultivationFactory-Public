@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .typed_executor import ABSENT, CONDITION_PREFIX, _default_subject, _roll, _walk_rows, absent, active, bears_mark, run_effects
+from .typed_executor import ABSENT, CONDITION_PREFIX, effect_subjects, _roll, _walk_rows, absent, active, bears_mark, run_effects
 
 MEMORY = "former_states"
 _KEPT = 10
@@ -150,7 +150,7 @@ def cut_short(ctx: Any, row: dict[str, Any]) -> None:
     from .gate2_runtime_models import Position
     from .movement_paths import to_nearest_space
 
-    for creature in _default_subject(ctx, row, harmful=True):
+    for creature in effect_subjects(ctx, row, harmful=True):
         walk = ctx.engine.movement_scope(creature.entity_id)
         way = [space.model_dump() for space in walk["way"]] if walk else next(
             event.payload["path"] for event in reversed(ctx.engine.events) if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == creature.entity_id)
@@ -163,7 +163,7 @@ def go_back(ctx: Any, row: dict[str, Any]) -> None:
 
     engine = ctx.engine
     for creature in [who for who in engine.state.actors.values() if bears_mark(who, ctx.actor.entity_id, row["marked"])] if row.get("marked") \
-            else _default_subject(ctx, row, harmful=False):
+            else effect_subjects(ctx, row, harmful=False):
         kept, wanted = _memory(engine, creature), row["what"]
         if not kept:
             continue
@@ -251,7 +251,7 @@ def retrace(ctx: Any, row: dict[str, Any]) -> None:
     start, end = event["path"]
     longest = max(1, *(abs(end[axis] - start[axis]) for axis in "xy"))
     share = min(1, event["amount"] / (longest * engine.grid.square_size_ft)) * (-1 if row.get("back") else 1)
-    for creature in _default_subject(ctx, row, harmful=False):
+    for creature in effect_subjects(ctx, row, harmful=False):
         spot = {axis: getattr(creature.position, axis) + round((end[axis] - start[axis]) * share) for axis in "xy"}
         spot = {"x": min(max(spot["x"], 0), engine.grid.width - 1), "y": min(max(spot["y"], 0), engine.grid.height - 1), "z": creature.position.z}
         to_nearest_space(engine, creature, ctx.source, by=ctx.actor, near=Position.model_validate(spot))

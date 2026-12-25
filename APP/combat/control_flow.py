@@ -1,7 +1,6 @@
 """Control-flow signals shared across the engine's transactions and previews.
 
-These lived in combat/ext/__init__.py (the deleted hook framework); they are
-engine behaviour, not plug-in registration, and move unchanged. This module
+This module
 imports nothing from the engine, so any module may import it without a cycle.
 """
 from __future__ import annotations
@@ -13,8 +12,8 @@ from contextvars import ContextVar
 class ControllerPause(BaseException):
     """Raised by a choice provider to stop a preview until the player has answered (an Ask-me reaction, see
     combat/gate5_service.py _ReactionRequired). It is control flow, not a bug: code that catches Exception to keep a
-    broken row or hook from ending a fight must re-raise it, or the player is never asked (owner playtest 2026-09-29:
-    Flowing Response was auto-declined by the policy controller because its pause was swallowed as "could not run"). A
+    broken row or hook from ending a fight must re-raise it, or the player is never asked
+    (Flowing Response was auto-declined by the policy controller because its pause was swallowed as "could not run"). A
     BaseException, so every ``except Exception`` guard lets it through; only throwaway probe engines raise it."""
 
 
@@ -35,7 +34,7 @@ class ResponseFailure(CheckpointError):
 
 
 def response_failure_pending(exc=None):
-    """Shared rollback check for invoke and typed_reactions._log_bad_row."""
+    """Shared rollback check for invoke and typed_reactions._row_guard."""
     return RESPONSE_FRAME.get() is not None or isinstance(exc, ResponseFailure)
 
 

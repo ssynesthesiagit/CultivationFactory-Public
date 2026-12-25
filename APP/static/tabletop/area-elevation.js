@@ -1,7 +1,7 @@
 // Table area composition. Height is a presentation plane, not a
 // new targeting or volume rule.
 //
-// Presentation-height contract (AURALAYER1 F3, finding 1). An area is drawn on
+// Presentation-height contract. An area is drawn on
 // exactly one plane:
 //   1. Attached to a token -- an explicit `anchor_id`, or an aura that follows
 //      its owner (`follows_owner`) -- uses that token's displayed height.

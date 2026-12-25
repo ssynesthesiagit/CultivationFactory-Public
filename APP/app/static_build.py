@@ -1,4 +1,4 @@
-"""Deploy-safe table assets (owner 2026-10-21, after a stale cached table client broke a fight).
+"""Deploy-safe table assets (after a stale cached table client broke a fight).
 
 Every table page and ES module is served with a per-deploy version: each relative (or /static/) module import and each
 .js/.css asset link in the pages and modules of tabletop/ gets ``?v=<build>``. The build id changes whenever

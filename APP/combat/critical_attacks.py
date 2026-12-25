@@ -67,10 +67,6 @@ def resolve(engine, attacker, target, spec, roll, intent, source, threshold, *, 
                              target_ids=(target.entity_id,), payload={'roll_id': roll.roll_id,
                              'critical_threshold': threshold, 'critical': critical, 'cancelled': False})
     spec['resolved_critical_cancelled'] = False
-    if spec.get('normal_damage_replaced'):
-        # Explicit whole-packet replacements suppress normal damage-roll riders.
-        # Non-damage hit triggers still resolve through the normal caller.
-        return critical
     # Consent belongs to the confirmed hit, before its damage roll and defenses.
     bonuses = [value for value in (selected_roll_bonus(engine, attacker, target, spec, intent, source),
                                    confirmed_paid_roll(engine, attacker, target, spec, intent, source))
@@ -182,7 +178,7 @@ def own_rows(ctx: Any, target: Any) -> int | None:
     return best
 
 
-# --- Moved from combat/ext/attack_modifiers.py (ENGINLIVE13): additive on-hit attack modifier loadouts ---
+# --- Additive on-hit attack modifier loadouts ---
 """Persistent player loadouts for reviewed additive on-hit attack modifiers.
 
 The compiler calls capture() before losing its modifier composition records and

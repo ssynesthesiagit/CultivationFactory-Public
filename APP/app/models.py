@@ -10,7 +10,7 @@ class StrictModel(BaseModel):
 
 
 class OwnerItemSpecRequest(StrictModel):
-    """An item the owner makes on the Items tab (owner 2026-09-24)."""
+    """An item the owner makes on the Items tab."""
 
     kind: str = Field(pattern="^(weapon|armour|wondrous|consumable)$")
     chassis_id: str | None = Field(default=None, max_length=200)
@@ -38,25 +38,6 @@ class OwnerItemChoicesRequest(StrictModel):
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
-class CanonicalCreatorProjectionRequest(StrictModel):
-    target_cl: int = Field(default=1, ge=1, le=20)
-    acquired_aspect_ids: list[str] = Field(default_factory=list)
-    background_aspect_ids: list[str] = Field(default_factory=list)
-    free_talent_grants: dict[str, str] = Field(default_factory=dict)
-    ordinary_talent_ids: list[str] = Field(default_factory=list)
-    existing_talent_ids: list[str] = Field(default_factory=list)
-    path_ids: list[str] = Field(default_factory=list)
-    subpath_or_tradition_ids: list[str] = Field(default_factory=list)
-    method_ids: list[str] = Field(default_factory=list)
-    foundation_or_feature_ids: list[str] = Field(default_factory=list)
-    character_feature_ids: list[str] = Field(default_factory=list)
-    structural_authority_ids: list[str] = Field(default_factory=list)
-    equipment_evidence_ids: list[str] = Field(default_factory=list)
-    acquisition_evidence_ids: list[str] = Field(default_factory=list)
-    project_id: str | None = None
-    character_id: str | None = None
-
-
 class HumanTrustApproval(StrictModel):
     archive_sha256: str = Field(pattern="^[a-f0-9]{64}$")
     approved_by: str = Field(min_length=1, max_length=200)
@@ -81,94 +62,8 @@ class FoundationHandoffPrepareRequest(StrictModel):
     authorize_stage_repairs: bool = False
 
 
-class PackStateRequest(StrictModel):
-    actor: str | None = Field(default=None, max_length=200)
-    superseded_by: str | None = None
-    challenge_id: str | None = None
-    nonce: str | None = None
-
-
-class PackStateChallengeRequest(StrictModel):
-    state: str = Field(pattern="^(published|superseded|retired|uninstalled)$")
-    superseded_by: str | None = None
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class AIProviderConfigureRequest(StrictModel):
-    enabled: bool = False
-    provider_id: str = Field(default="deepseek", pattern="^(openai|deepseek|custom|local|lemonade|agent)$")
-    endpoint: str | None = Field(default=None, max_length=2048)
-    model: str = Field(default="deepseek-v4-flash", min_length=1, max_length=100)
-    thinking_mode: str = Field(default="disabled", pattern="^(enabled|disabled)$")
-    max_output_tokens: int = Field(default=16384, ge=512, le=32768)
-    timeout_seconds: int = Field(default=120, ge=10, le=300)
-    # The agent bridge makes no HTTP call, so it waits for an agent answer
-    # instead of a provider timeout.  Absent means "keep the saved value".
-    agent_wait_seconds: int | None = Field(default=None, ge=10, le=3600)
-    account_cli_preset_id: str | None = Field(default=None, min_length=1, max_length=40)
-    data_sharing_acknowledged: bool = False
-    acknowledged_by: str | None = Field(default=None, max_length=200)
-
-
-class AIAgentClaimRequest(StrictModel):
-    agent_id: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$")
-    lease_seconds: int | None = Field(default=None, ge=30, le=3600)
-
-
-class AIAgentAnswerRequest(StrictModel):
-    agent_id: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$")
-    agent_model: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:+/~-]{0,99}$")
-    request_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    response_text: str = Field(min_length=1)
-
-
-class AIAgentRejectRequest(StrictModel):
-    agent_id: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$")
-    reason: str = Field(min_length=1, max_length=500)
-
-
-class AIProviderKeyRequest(StrictModel):
-    api_key: str = Field(min_length=8, max_length=512)
-
-
-class JourneyCreateRequest(StrictModel):
-    project_ids: list[str] = Field(min_length=1, max_length=2 * MAX_FIGHTERS_PER_SIDE)
-    arena_id: str
-    positions: dict[str, dict[str, StrictInt]]
-    base_paces: dict[str, StrictInt]
-    loaded_paces: dict[str, StrictInt] | None = None
-    control_modes: dict[str, Literal['MANUAL', 'LOCAL_AUTO']] | None = None
-
-
-class JourneyActionRequest(StrictModel):
-    revision: StrictInt = Field(ge=0)
-    actor_id: str
-    kind: str
-    payload: dict[str, Any] = Field(default_factory=dict)
-
-
-class JourneyAutoRequest(StrictModel):
-    revision: StrictInt = Field(ge=0)
-    actor_id: str
-    option_id: str | None = None
-
-
-class JourneyCombatRequest(StrictModel):
-    revision: StrictInt = Field(ge=0)
-    teams: dict[str, str]
-    positions: dict[str, dict[str, StrictInt]] | None = None
-    maximum_rounds: StrictInt = Field(default=20, ge=1, le=100)
-
-
-class JourneyResumeRequest(StrictModel):
-    revision: StrictInt = Field(ge=0)
-    effect_resolutions: dict[str, str] = Field(default_factory=dict,
-        description="Explicit GM confirmation that the creature's untransferable encounter effects ended; "
-                    "map each creature ID to a nonempty reason. Does not grant healing or resource recovery.")
-
-
 class CombatFactoryMatchRequest(StrictModel):
-    """A test fight with finished Factory characters (owner 2026-09-24)."""
+    """A test fight with finished Factory characters."""
 
     project_ids: list[str] = Field(min_length=1, max_length=MAX_FIGHTERS_PER_SIDE)
     opponent_actor_ids: list[str] | None = Field(default=None, max_length=MAX_FIGHTERS_PER_SIDE)
@@ -177,7 +72,7 @@ class CombatFactoryMatchRequest(StrictModel):
     match_seed: str | None = Field(default=None, max_length=200)
     display_name: str | None = Field(default=None, max_length=240)
     arena_id: str | None = Field(default=None, max_length=200)
-    # Buffs each fighter cast before the fight (owner 2026-09-29), by actor or project id; a fighter left out gets the
+    # Buffs each fighter cast before the fight, by actor or project id; a fighter left out gets the
     # AI's best two (combat/prefight.py).
     prefight: dict[str, list[str]] | None = None
     surprised: list[str] | None = None  # the actor ids of the fighters taken by Surprise (combat/fight_setup.py)
@@ -194,7 +89,7 @@ class CombatControllerModeRequest(StrictModel):
     controller_mode: str = Field(pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO)$")
 
 
-# Tabletop (owner 2026-09-25): human-played combat on a MapTool-style table.
+# Tabletop: human-played combat on a MapTool-style table.
 class TabletopSettingsRequest(StrictModel):
     sources: list[str] = Field(min_length=1, max_length=64)
     actor_id: str = Field(default="", max_length=240)
@@ -236,7 +131,7 @@ class TabletopActRequest(StrictModel):
     # Cancel only: the attempt id printed beside the aim's own Cancel guard (stale tabs).
     pending_id: str | None = None
     composition: TabletopCompositionRequest | None = None
-    # Answers to the Ask me reaction prompts this action raised so far (step 16): ReactionDecision rows.
+    # Answers to the Ask me reaction prompts this action raised so far: ReactionDecision rows.
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
     # A question comes back without reserving the action, so the player can still cancel it.
     gather: StrictBool = False
@@ -294,27 +189,10 @@ class TabletopButtonsRequest(StrictModel):
     layout: dict[str, Any] = Field(default_factory=dict)
 
 
-class TabletopFeatureRequest(StrictModel):
-    """Owner records a feature's printed access source; the feature's own policy validates it (Path, CL, classification)."""
-    feature_id: str = Field(min_length=1, max_length=200)
-    source: dict[str, Any]
-
-
-class TabletopFactRequest(StrictModel):
-    """Owner/GM campaign observation; the stale-state guard is expected_state_version."""
-    document: dict[str, Any]
-    expected_state_version: int = Field(ge=0)
-
-
 class TabletopNameRequest(StrictModel):
-    """The name a finished character goes by at the table (owner 2026-09-27); empty restores the sheet's own."""
+    """The name a finished character goes by at the table; empty restores the sheet's own."""
 
     display_name: str | None = Field(default=None, max_length=80)
-
-
-class TabletopFactRequest(StrictModel):
-    document: dict[str, Any]
-    expected_state_version: int = Field(ge=0)
 
 
 class TabletopAbilityRequest(StrictModel):
@@ -334,7 +212,7 @@ class TabletopNoteRequest(StrictModel):
 
 
 class TabletopNoteChangeRequest(StrictModel):
-    """Edit, delete or restore one note by id (owner 2026-10-17)."""
+    """Edit, delete or restore one note by id."""
 
     id: str = Field(min_length=1, max_length=32)
     text: str = Field(default="", max_length=20 * 1024)
@@ -358,16 +236,13 @@ class TabletopFeaturePicksRequest(StrictModel):
 
 
 class TabletopAdvanceRequest(StrictModel):
-    """Learn an Aspect or talent at the table (owner 2026-09-27); ``gm`` adds it past the rules, marked as a GM grant."""
+    """Learn an Aspect or talent at the table; ``gm`` adds it past the rules, marked as a GM grant."""
 
     kind: str = Field(pattern="^(aspect|talent|forged|feature)$")
     record_id: str = Field(min_length=1, max_length=200)
     gm: bool = False
-    learning_choices: dict[str, str] = Field(default_factory=dict)
     feature_choices: dict[str, str] = Field(default_factory=dict)
     source: str = Field(default="campaign", pattern="^(campaign|manual|jade tablet)$")
-    # A source-learning choice (e.g. Training and Tools for Harvesting and Gathering); validated by its provider.
-    learning: dict[str, Any] | None = None
 
 
 class TabletopAdvanceRemoveRequest(StrictModel):
@@ -401,7 +276,7 @@ class TabletopForgeRequest(StrictModel):
 
 
 class TabletopTokenRequest(StrictModel):
-    """A circle token the sheet cropped (owner 2026-09-27): a PNG as base64 (a data URL is accepted)."""
+    """A circle token the sheet cropped: a PNG as base64 (a data URL is accepted)."""
 
     data_base64: str = Field(min_length=16, max_length=18_000_000)
     circle: dict[str, float] | None = None  # where the token's circle sat on the picture: {x, y, r} as fractions of its width
@@ -416,76 +291,38 @@ class TabletopTokenGenerateRequest(StrictModel):
 
 
 class TabletopAttunementRequest(StrictModel):
-    """The treasures a character is attuned to (owner 2026-09-28), by the keys the sheet's Items tab lists; null returns
+    """The treasures a character is attuned to, by the keys the sheet's Items tab lists; null returns
     to the creation plan."""
 
     attuned: list[str] | None = Field(default=None, max_length=20)
 
 
 class TabletopEquipmentRequest(StrictModel):
-    """Items the character leaves behind for its fights (owner 2026-09-27), by the keys the sheet lists."""
+    """Items the character leaves behind for its fights, by the keys the sheet lists."""
 
     left_behind: list[str] = Field(default_factory=list, max_length=200)
 
 
 class TabletopSummonsRequest(StrictModel):
-    """How many of each summoned creature a character brings, and a Tamer's beasts (owner 2026-09-27)."""
+    """How many of each summoned creature a character brings, and a Tamer's beasts."""
 
     counts: dict[str, int] = Field(default_factory=dict)
     beasts: list[str] | None = Field(default=None, max_length=10)
 
 
-class TabletopAspectsRequest(StrictModel):
-    """Aspects granted to a finished character for combat (owner 2026-09-26)."""
-
-    granted_aspects: list[str] = Field(default_factory=list, max_length=20)
-
-
 class TabletopReactionsRequest(StrictModel):
-    """Which reactions a character uses, most important first, and which never (owner 2026-09-26);
+    """Which reactions a character uses, most important first, and which never;
     mode "auto" lets combat decide. ``hold`` is the first version's single held reaction."""
 
     mode: Literal["auto", "custom", "ask"] = "auto"
     order: list[str] = Field(default_factory=list, max_length=60)
     off: list[str] = Field(default_factory=list, max_length=60)
     hold: str | None = Field(default=None, max_length=240)
-    # A "Choose one" reaction's picked option, by reaction id (step 14); kept in either mode.
+    # A "Choose one" reaction's picked option, by reaction id; kept in either mode.
     options: dict[str, int] = Field(default_factory=dict)
 
 
 class TabletopPoweringRequest(StrictModel):
-    """Which Path pool pays each choosable ability (owner 2026-09-25, Q19): action id -> pool name."""
+    """Which Path pool pays each choosable ability: action id -> pool name."""
 
     choices: dict[str, str] = Field(default_factory=dict, max_length=200)
-
-
-class JourneyWorldFactRequest(StrictModel):
-    revision: int
-    payload: dict[str, Any]
-
-
-class JourneySceneEndRequest(StrictModel):
-    revision: int
-    reason: str
-
-
-class JourneyAcquireSourceRequest(StrictModel):
-    revision: StrictInt = Field(ge=0)
-    actor_id: str
-    source: str
-    payload: dict[str, Any] = Field(default_factory=dict)
-
-
-class CombatWorldFactRequest(StrictModel):
-    state_version: int = Field(ge=0)
-    payload: dict[str, Any]
-
-
-class JourneyWorldFactRequest(StrictModel):
-    revision: int
-    payload: dict[str, Any]
-
-
-class JourneySceneEndRequest(StrictModel):
-    revision: int
-    reason: str

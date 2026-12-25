@@ -212,7 +212,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     if "ignore_resistance" in augments and damage is not None:
         # "The damage ignores Resistance": this technique's damage and no other, the executor reads it from the action's own
         # effects when the damage lands (Targeted Assault's shape). Nothing is put on the target, so nothing has to expire --
-        # a suppress_resistance modifier with a made-up expiry name stayed on the target for the rest of the fight (hunt 2).
+        # a suppress_resistance modifier with a made-up expiry name stayed on the target for the rest of the fight.
         hits.insert(0, {"type": "ignore_resistance", "applies_to": "target", "damage_types": list(damage.get("damage_types") or [])})
     hostile: list[dict[str, Any]] = []  # effects an Augment adds, each behind its own save
     save_for = table.get("save_for") or {}
@@ -333,7 +333,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
                         "damage_types": [table["drawbacks"]["self_damage"]["damage_type"]]})
     if "exhausting" in drawbacks:
         # "An Exhausting technique gives you 1 level of Exhaustion after the technique resolves" (Cultivator's Handbook ch. 18) -- was
-        # a GM-only line (the table had no Exhaustion at all); combat/ext/forged_exhaustion.py makes it a real,
+        # a GM-only line (the table had no Exhaustion at all); it is a real,
         # leveled condition (-1 per level to d20 Tests, -5 ft Speed per level, dead at 6) so an AI that spams an
         # Exhausting technique actually pays for it, the same as self_damage above.
         effects.append({"type": "exhaustion", "applies_to": "self", "amount": 1,
@@ -356,7 +356,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         text.append("It moves with you.")
     economy = str(technique.get("action_type") or "action").lower().replace(" ", "_")
     # A reaction Forged Technique ("Counter" base form) "expresses" its Primary Aspect Effect's own trigger (gu
-    # 2026-09-28: Gu's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
+    # Gu's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
     # Defenses/Bone-Breaker do) -- this was hardcoded to None, so classify_trigger (combat/reaction_triggers.py)
     # could never recognize any reaction Forged Technique's trigger at all, for any character.
     trigger = primary.get("activation", {}).get("trigger") if economy == "reaction" else None
@@ -396,7 +396,7 @@ _OWN_TERMS = {"effects", "name", "optional", "costs", "costless_when", "limit", 
 
 def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any] | None:
     """A Reaction Forged Technique (a Counter, "reaction against a trigger", or one forged with Reaction Activation) as a
-    reaction the table can run (docket 2026-09-28). Its trigger: the one written on the record ("trigger"), else the Primary Aspect Effect's own printed trigger
+    reaction the table can run. Its trigger: the one written on the record ("trigger"), else the Primary Aspect Effect's own printed trigger
     when that effect is itself a Reaction (Arrow-Turning Breath: "A creature you can see within 30 feet is hit by an
     ordinary ranged weapon attack"). A Counter expressing a Reaction does what that Reaction prints, plus what its
     Augments add. None when no trigger is known: the GM's (the records do not name one)."""

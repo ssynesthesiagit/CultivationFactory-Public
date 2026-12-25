@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import io
 import json
-import logging
 import os
 import secrets
 import tempfile
@@ -24,8 +23,6 @@ from fastapi.routing import APIRoute
 from combat import fight_stream
 from combat.ai_thinking import thinking
 
-logger = logging.getLogger(__name__)
-
 from app.core import (
     APP_STATUS,
     APP_VERSION,
@@ -37,17 +34,6 @@ from app.core import (
 )
 from app.static_build import BUILD_HEADER, StaticBuild
 from app.models import (
-    TabletopFeatureRequest,
-    TabletopFactRequest,
-    JourneyCreateRequest,
-    JourneyActionRequest,
-    CombatWorldFactRequest,
-    JourneyAutoRequest,
-    JourneyCombatRequest,
-    JourneyResumeRequest,
-    JourneyWorldFactRequest,
-    JourneySceneEndRequest,
-    JourneyAcquireSourceRequest,
     TabletopSeatRequest,
     TabletopPlaybackRequest,
     TabletopActRequest,
@@ -61,7 +47,6 @@ from app.models import (
     TabletopTeamPresetRequest,
     TabletopPoweringRequest,
     TabletopReactionsRequest,
-    TabletopAspectsRequest,
     TabletopSummonsRequest,
     TabletopAbilityRequest,
     TabletopFeaturePicksRequest,
@@ -71,7 +56,6 @@ from app.models import (
     TabletopAdvanceRequest,
     TabletopNoteChangeRequest,
     TabletopNoteRequest,
-    TabletopFactRequest,
     TabletopAdvanceRemoveRequest,
     TabletopAttunementRequest,
     TabletopEquipmentRequest,
@@ -80,17 +64,9 @@ from app.models import (
     TabletopTokenGenerateRequest,
     TabletopTokenRequest,
     TabletopStepRequest,
-    AIAgentAnswerRequest,
-    AIAgentClaimRequest,
-    AIAgentRejectRequest,
-    AIProviderConfigureRequest,
-    AIProviderKeyRequest,
-    CanonicalCreatorProjectionRequest,
     FoundationHandoffPrepareRequest,
     PackageRequest,
     PackageChallengeRequest,
-    PackStateRequest,
-    PackStateChallengeRequest,
     CombatFactoryLineupRequest,
     CombatFactoryMatchRequest,
     OwnerItemSpecRequest,
@@ -105,9 +81,7 @@ from project_store.deletion_queue import ProjectDeletionQueue, hidden_project_id
 from character_sheet.service import CharacterSheetService
 from content_packs.service import ContentPackManager
 from project_store.service import ProjectStore
-from contracts.registry import SchemaRegistry
 from security.local_identity import BoundPrincipalProvider, PrincipalProvider, ProcessPrincipalProvider
-from ai_provider.service import AIProviderService
 from foundation_adapter import (
     FoundationHandoffError,
     build_foundation_pack_plan,
@@ -188,12 +162,6 @@ def match_routes(seats, *, route_class=APIRoute):
     app = APIRouter(route_class=route_class)
     tabletop = seats.table
 
-    @app.post("/api/tabletop/matches/{match_id}/ambient")
-    def tabletop_match_ambient(match_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        # No caller identity exists in this app, so this route does not check who is asking. The table owner's light
-        # is kept out of fighter intents instead (combat/match_ambient.py validate_ambient_binding).
-        return _tabletop(lambda: tabletop.set_match_ambient(match_id, body.get("ambient", body)))
-
     @app.get("/api/tabletop/matches/{match_id}/state")
     def tabletop_state(match_id: str, fog: bool = Query(False), fog_view: str | None = Query(None),
                        fog_actor_ids: list[str] = Query(default=[]), compact: bool = Query(False),
@@ -236,10 +204,6 @@ def match_routes(seats, *, route_class=APIRoute):
     @app.get("/api/tabletop/matches/{match_id}/events")
     def tabletop_events(match_id: str, after: int = Query(0, ge=0)) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.events(match_id, after))
-
-    @app.get("/api/tabletop/matches/{match_id}/summary")
-    def tabletop_summary(match_id: str) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.summary(match_id))
 
     @app.post("/api/tabletop/matches/{match_id}/settings")
     def tabletop_settings(match_id: str, body: TabletopSettingsRequest) -> dict[str, Any]:
@@ -309,11 +273,6 @@ def match_routes(seats, *, route_class=APIRoute):
         return _tabletop(lambda: tabletop.auto_step(match_id, body.after, body.reactions, body.decision_id,
                                                    body.state_version, defer_menu=True))
 
-    @app.post('/api/tabletop/matches/{match_id}/facts')
-    def tabletop_record_fact(match_id: str, body: TabletopFactRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.record_fact(match_id, body.document,
-                                                     expected_state_version=body.expected_state_version))
-
     return app
 
 
@@ -344,19 +303,12 @@ def register_error_handlers(app, db):
 def create_app(
     settings: Settings | None = None,
     *,
-    ai_transport: Any = None,
-    ai_secret_store: Any = None,
     principal_provider: PrincipalProvider | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     timing_logger = configure_timing_logger(settings.logs_dir)
     db = Database(settings)
     db.migrate()
-    # This existing additive schema setup normally runs in the provider
-    # constructor. Finish it before snapshots so later construction cannot
-    # invalidate the deletion backup's schema. It launches no provider work.
-    from ai_provider.agent_bridge import AgentRequestBridge
-    AgentRequestBridge(db).ensure_schema()
     # No publisher, cache warmer or HTTP handler exists yet. Process
     # synchronously here rather than in a later event alongside background work.
     deletion_queue = ProjectDeletionQueue(db)
@@ -372,10 +324,8 @@ def create_app(
     packs = ContentPackManager(db, principal_provider=principal_provider)
     projects = ProjectStore(db)
     character_library_archives = CharacterLibraryArchiveService(db)
-    schema_registry = SchemaRegistry(settings.root_dir)
     character_sheets = CharacterSheetService(db)
     character_sheets.take_from_old_packages()
-    ai_provider = AIProviderService(db, transport=ai_transport, secret_store=ai_secret_store)
     combat = CombatService(settings.root_dir, settings.data_dir, authority=non_aspect_authority,
                            refresh_character=character_sheets.refresh)
     product_readiness = ProductReadinessService(db)
@@ -395,9 +345,7 @@ def create_app(
     app.state.packs = packs
     app.state.projects = projects
     app.state.character_library_archives = character_library_archives
-    app.state.schema_registry = schema_registry
     app.state.character_sheets = character_sheets
-    app.state.ai_provider = ai_provider
     app.state.combat = combat
     app.state.product_readiness = product_readiness
     app.state.non_aspect_authority = non_aspect_authority
@@ -417,7 +365,6 @@ def create_app(
 
     @app.on_event("shutdown")
     def cleanup_unfinished_temporary_characters() -> None:
-        ai_provider.stop_local_runtime()
         app.state.character_builder_shutdown_cleanup = projects.cleanup_temporary_projects(
             reason="normal_factory_shutdown"
         )
@@ -578,7 +525,6 @@ def create_app(
             "catalog": readiness["catalog"],
             "canonical_catalog_authority": readiness.get("canonical_catalog_authority"),
             "native_windows": readiness["native_windows"],
-            "ai_provider": ai_provider.status(),
             "installed_content_packs": packs.list(),
             "recent_errors": recent_errors,
             "directories": {
@@ -637,95 +583,15 @@ def create_app(
     def combat_factory_match_prepare(body: CombatFactoryLineupRequest) -> None:
         combat.prepare_factory_match(body.project_ids)
 
-    def journey_call(call):
-        try:
-            return call()
-        except (ValueError, KeyError, FileNotFoundError) as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    @app.post('/api/combat/journeys')
-    def journey_create(body: JourneyCreateRequest):
-        return journey_call(lambda: combat.create_journey(**body.model_dump()))
-
-    @app.get('/api/combat/journeys/{journey_id}')
-    def journey_get(journey_id: str, viewer_id: str | None = None):
-        return journey_call(lambda: combat.journey_state(journey_id, viewer_id))
-
-    @app.get('/api/combat/journeys/{journey_id}/menu/{actor_id}')
-    def journey_menu(journey_id: str, actor_id: str):
-        return journey_call(lambda: combat.journey_menu(journey_id, actor_id))
-
-    @app.post('/api/combat/journeys/{journey_id}/act')
-    def journey_act(journey_id: str, body: JourneyActionRequest):
-        return journey_call(lambda: combat.journey_act(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/acquire-source')
-    def journey_acquire_source(journey_id: str, body: JourneyAcquireSourceRequest):
-        return journey_call(lambda: combat.journey_acquire_source(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/world-facts')
-    def journey_world_fact(journey_id: str, body: JourneyWorldFactRequest):
-        return journey_call(lambda: combat.journey_world_fact(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/end-scene')
-    def journey_end_scene(journey_id: str, body: JourneySceneEndRequest):
-        return journey_call(lambda: combat.journey_end_scene(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/matches/{match_id}/world-facts')
-    def combat_world_fact(match_id: str, body: CombatWorldFactRequest):
-        return journey_call(lambda: combat.world_fact(match_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/auto-step')
-    def journey_auto(journey_id: str, body: JourneyAutoRequest):
-        return journey_call(lambda: combat.journey_auto_step(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/combat')
-    def journey_combat(journey_id: str, body: JourneyCombatRequest):
-        return journey_call(lambda: combat.journey_start_combat(journey_id, **body.model_dump()))
-
-    @app.post('/api/combat/journeys/{journey_id}/resume')
-    def journey_resume(journey_id: str, body: JourneyResumeRequest):
-        return journey_call(lambda: combat.journey_resume(journey_id, **body.model_dump()))
-
     @app.get("/api/combat/factory-prefight/{project_id}")
     def combat_factory_prefight(project_id: str) -> dict[str, Any]:
-        """The buffs a character may start a fight with, and the AI's picks (owner 2026-09-29)."""
+        """The buffs a character may start a fight with, and the AI's picks."""
         return combat.factory_prefight_options(project_id)
 
     @app.post("/api/combat/matches/{match_id}/controller-mode")
     def combat_match_controller_mode(match_id: str, body: CombatControllerModeRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.control(match_id, actor_id=body.actor_id,
                                                   controller_mode=body.controller_mode))
-
-    @app.get("/api/schemas/status")
-    def schema_status() -> dict[str, Any]:
-        return schema_registry.status()
-
-    @app.get("/api/schemas/{schema_version}")
-    def schema_get(schema_version: str) -> dict[str, Any]:
-        try:
-            return schema_registry.schema(schema_version)
-        except KeyError:
-            raise FoundryError("UNKNOWN_SCHEMA_VERSION", "No pinned runtime schema has that version.", details={"schema_version": schema_version}, status_code=404)
-
-    @app.post("/api/ai-stage-responses/validate")
-    def ai_stage_response_validate(body: dict[str, Any]) -> dict[str, Any]:
-        # Legacy generic AIClipboard.v1 contract gate only. Stage 1 v2 uses the
-        # dedicated blueprint-intent endpoints and never drafts Advancement Events.
-        report = schema_registry.report(body, "TianxiaFoundry.AIClipboard.v1")
-        return {"accepted_for_event_drafting": False, "bridge_implemented": False, **report}
-
-    @app.get("/api/catalog/validation")
-    def catalog_validation() -> dict[str, Any]:
-        return catalog.validate_all_canonical()
-
-    @app.get("/api/catalog/status")
-    def catalog_status() -> dict[str, Any]:
-        return {**catalog.status(), "sync": catalog.sync_status(settings.root_dir)}
-
-    @app.post("/api/catalog/rebuild")
-    def catalog_rebuild() -> dict[str, Any]:
-        return catalog.rebuild_core(settings.root_dir)
 
     @app.get("/api/catalog/records")
     def catalog_records(
@@ -778,14 +644,6 @@ def create_app(
         total = len(records)
         return {"schema": "TianxiaFactory.CanonicalCatalogSearch.v1", "projection": "canonical_owner_facing", "count": total, "offset": offset, "limit": limit, "records": records[offset:offset + limit]}
 
-    @app.get("/api/catalog/dependencies/{record_id:path}")
-    def catalog_dependencies(record_id: str) -> dict[str, Any]:
-        return catalog.dependencies(record_id)
-
-    @app.get("/api/catalog/reverse-dependencies/{record_id:path}")
-    def catalog_reverse_dependencies(record_id: str) -> dict[str, Any]:
-        return catalog.reverse_dependencies(record_id)
-
     @app.get("/api/catalog/records/{record_id:path}")
     def catalog_record(record_id: str, all_versions: bool = False, projection: str = Query("canonical", pattern="^(canonical|raw)$")) -> dict[str, Any]:
         if projection == "raw":
@@ -795,58 +653,9 @@ def create_app(
             return canonical_catalog.get_aspect(record_id)
         return canonical_catalog.get_talent(record_id)
 
-    @app.get("/api/catalog/canonical/status")
-    def canonical_catalog_status() -> dict[str, Any]:
-        return canonical_catalog.status()
-
-    @app.get("/api/catalog/canonical/aspects")
-    def canonical_aspects(q: str | None = None) -> dict[str, Any]:
-        return canonical_catalog.list_aspects(q=q)
-
-    @app.get("/api/catalog/canonical/aspects/{aspect_id:path}")
-    def canonical_aspect_detail(aspect_id: str) -> dict[str, Any]:
-        return canonical_catalog.get_aspect(aspect_id)
-
-    @app.get("/api/catalog/canonical/talents")
-    def canonical_talents(aspect_id: str | None = None, q: str | None = None) -> dict[str, Any]:
-        return canonical_catalog.list_talents(aspect_id=aspect_id, q=q)
-
-    @app.get("/api/catalog/canonical/talents/{talent_id:path}")
-    def canonical_talent_detail(talent_id: str) -> dict[str, Any]:
-        return canonical_catalog.get_talent(talent_id)
-
-    @app.post("/api/catalog/canonical/creator-projection")
-    def canonical_creator_projection(body: CanonicalCreatorProjectionRequest) -> dict[str, Any]:
-        return canonical_catalog.creator_projection(
-            target_cl=body.target_cl,
-            acquired_aspect_ids=body.acquired_aspect_ids,
-            background_aspect_ids=body.background_aspect_ids,
-            free_talent_grants=body.free_talent_grants,
-            ordinary_talent_ids=body.ordinary_talent_ids,
-            existing_talent_ids=body.existing_talent_ids,
-            path_ids=body.path_ids,
-            subpath_or_tradition_ids=body.subpath_or_tradition_ids,
-            method_ids=body.method_ids,
-            foundation_or_feature_ids=body.foundation_or_feature_ids,
-            character_feature_ids=body.character_feature_ids,
-            structural_authority_ids=body.structural_authority_ids,
-            equipment_evidence_ids=body.equipment_evidence_ids,
-            acquisition_evidence_ids=body.acquisition_evidence_ids,
-            project_id=body.project_id,
-            character_id=body.character_id,
-        )
-
-    @app.get("/api/catalog/canonical/diagnostics")
-    def canonical_catalog_diagnostics() -> dict[str, Any]:
-        return canonical_catalog.diagnostics()
-
     @app.get("/api/content-packs")
     def content_pack_list() -> list[dict[str, Any]]:
         return packs.list()
-
-    @app.get("/api/inbox")
-    def inbox() -> list[dict[str, Any]]:
-        return [{"name": p.name, "bytes": p.stat().st_size} for p in sorted(settings.inbox_dir.iterdir()) if p.is_file()]
 
     @app.post("/api/foundation-packs/prepare")
     def foundation_pack_prepare(body: FoundationHandoffPrepareRequest) -> dict[str, Any]:
@@ -1019,36 +828,7 @@ def create_app(
     def content_pack_inspect(pack_id: str, version: str) -> dict[str, Any]:
         return packs.inspect(pack_id, version)
 
-    @app.post("/api/content-packs/{pack_id}/{version}/lifecycle-challenge")
-    def content_pack_lifecycle_challenge(pack_id: str, version: str, body: PackStateChallengeRequest) -> dict[str, Any]:
-        return packs.issue_lifecycle_challenge(pack_id, version, body.state, superseded_by=body.superseded_by, ttl_seconds=body.ttl_seconds)
-
-    def _require_pack_challenge(body: PackStateRequest) -> None:
-        if not body.challenge_id or not body.nonce:
-            raise FoundryError("APPROVAL_CHALLENGE_REQUIRED", "Content Pack lifecycle authority requires a one-time server challenge.", status_code=409)
-
-    @app.post("/api/content-packs/{pack_id}/{version}/publish")
-    def content_pack_publish(pack_id: str, version: str, body: PackStateRequest) -> dict[str, Any]:
-        _require_pack_challenge(body)
-        return packs.set_state(pack_id, version, "published", actor=body.actor or principal.display_name, challenge_id=body.challenge_id, nonce=body.nonce)
-
-    @app.post("/api/content-packs/{pack_id}/{version}/supersede")
-    def content_pack_supersede(pack_id: str, version: str, body: PackStateRequest) -> dict[str, Any]:
-        _require_pack_challenge(body)
-        return packs.set_state(pack_id, version, "superseded", actor=body.actor or principal.display_name, superseded_by=body.superseded_by, challenge_id=body.challenge_id, nonce=body.nonce)
-
-    @app.post("/api/content-packs/{pack_id}/{version}/retire")
-    def content_pack_retire(pack_id: str, version: str, body: PackStateRequest) -> dict[str, Any]:
-        _require_pack_challenge(body)
-        return packs.set_state(pack_id, version, "retired", actor=body.actor or principal.display_name, challenge_id=body.challenge_id, nonce=body.nonce)
-
-    @app.delete("/api/content-packs/{pack_id}/{version}")
-    def content_pack_uninstall(pack_id: str, version: str, body: PackStateRequest) -> dict[str, Any]:
-        _require_pack_challenge(body)
-        return packs.uninstall(pack_id, version, actor=body.actor or principal.display_name, challenge_id=body.challenge_id, nonce=body.nonce)
-
-
-    # Items tab (owner 2026-09-24): make treasures and give them to characters.
+    # Items tab: make treasures and give them to characters.
     from factory_authoring import owner_items as owner_item_rules
 
     owner_item_store = owner_item_rules.OwnerItemStore(settings.data_dir / "owner_items")
@@ -1128,88 +908,10 @@ def create_app(
     app.include_router(creation_routes(app.state.creation))
     app.include_router(leveling_routes(Leveling(app.state.creation)))
 
-    @app.get("/api/ai-provider")
-    def ai_provider_status() -> dict[str, Any]:
-        return ai_provider.status()
-
-    @app.post("/api/ai-provider/configure")
-    def ai_provider_configure(body: AIProviderConfigureRequest) -> dict[str, Any]:
-        return ai_provider.configure(**body.model_dump())
-
-    @app.post("/api/ai-provider/key")
-    def ai_provider_key_set(body: AIProviderKeyRequest) -> dict[str, Any]:
-        return ai_provider.set_api_key(body.api_key)
-
-    @app.delete("/api/ai-provider/key")
-    def ai_provider_key_delete() -> dict[str, Any]:
-        return ai_provider.delete_api_key()
-
-    # ---- Agent bridge: hand one authoring request to a harness-held agent ----
-    # The agent receives exactly the OpenAI-compatible body the app would have
-    # POSTed (system + user messages + response schema) and returns one JSON
-    # object that the surface below validates through the same schema gate a
-    # configured provider answer goes through.
-    @app.get("/api/ai-provider/agent/status")
-    def ai_provider_agent_status() -> dict[str, Any]:
-        return ai_provider.agent_bridge_status()
-
-    @app.get("/api/ai-provider/agent/requests")
-    def ai_provider_agent_requests(
-        state: str | None = Query(default=None),
-        limit: int = Query(default=50, ge=1, le=200),
-    ) -> dict[str, Any]:
-        return ai_provider.agent_bridge.list_requests(state=state, limit=limit)
-
-    @app.get("/api/ai-provider/agent/requests/{request_id}")
-    def ai_provider_agent_request_get(request_id: str) -> dict[str, Any]:
-        return ai_provider.agent_bridge.get(request_id)
-
-    @app.post("/api/ai-provider/agent/requests/{request_id}/claim")
-    def ai_provider_agent_request_claim(
-        request_id: str,
-        body: AIAgentClaimRequest,
-    ) -> dict[str, Any]:
-        return ai_provider.agent_bridge.claim(
-            request_id,
-            agent_id=body.agent_id,
-            lease_seconds=body.lease_seconds,
-        )
-
-    @app.post("/api/ai-provider/agent/requests/{request_id}/answer")
-    def ai_provider_agent_request_answer(
-        request_id: str,
-        body: AIAgentAnswerRequest,
-    ) -> dict[str, Any]:
-        return ai_provider.agent_bridge.answer(
-            request_id,
-            agent_id=body.agent_id,
-            agent_model=body.agent_model,
-            request_sha256=body.request_sha256,
-            response_text=body.response_text,
-            validator=lambda parsed, _request_id=request_id: ai_provider.agent_request_schema_errors(
-                _request_id, parsed
-            ),
-        )
-
-    @app.post("/api/ai-provider/agent/requests/{request_id}/reject")
-    def ai_provider_agent_request_reject(
-        request_id: str,
-        body: AIAgentRejectRequest,
-    ) -> dict[str, Any]:
-        return ai_provider.agent_bridge.reject(
-            request_id,
-            agent_id=body.agent_id,
-            reason=body.reason,
-        )
-
-    @app.get("/api/contracts")
-    def service_contracts() -> dict[str, Any]:
-        return json.loads((settings.root_dir / "contracts/Service_API_Contracts.json").read_text(encoding="utf-8"))
-
     from story.routes import register_story_routes
 
     # ------------------------------------------------------------------
-    # Tabletop (owner 2026-09-25): a local MapTool/Roll20-style table for
+    # Tabletop: a local MapTool/Roll20-style table for
     # human-played combat; the engine still decides every rule.
     # ------------------------------------------------------------------
     from combat.tabletop import battlefield_as_map
@@ -1228,8 +930,8 @@ def create_app(
 
     @app.middleware("http")
     async def tabletop_revalidate(request: Request, call_next):
-        # Every HTTP request for a match counts as a request, and a non-GET one as a player command (FIGHTACTIVE1:
-        # polling is never play); internal service calls do not pass through this boundary.
+        # Every HTTP request for a match counts as a request, and a non-GET one as a player command
+        # (polling is never play); internal service calls do not pass through this boundary.
         parts = request.url.path.split("/")
         if len(parts) >= 5 and parts[1:4] == ["api", "tabletop", "matches"]:
             tabletop.record_request(parts[4], command=request.method not in ("GET", "HEAD", "OPTIONS"))
@@ -1431,22 +1133,6 @@ def create_app(
         media = {".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}[path.suffix]
         return FileResponse(path, media_type=media, headers={"Cache-Control": "private, max-age=31536000, immutable"})
 
-    @app.get("/api/names/generate")
-    def generate_names(seed: str | None = None, dao: str | None = None, style: str | None = None, lean: str | None = None,
-                       themes: str | None = None, count: int = 6) -> dict[str, Any]:
-        """Seeded ancient-Chinese names by Dao type (owner 2026-09-27; factory_authoring/names.py). No seed draws a new
-        one; the same seed and options always give the same names."""
-        import secrets as _secrets
-
-        from factory_authoring import names as _names
-
-        chosen = (seed or "").strip()[:64] or "N-" + _secrets.token_hex(3).upper()
-        rows = _names.suggestions(chosen, max(1, min(int(count), 12)), dao=dao, style=style, lean=lean,
-                                  themes=_names.themes_for((themes or "").split(",")))
-        return {"schema": "TianxiaFoundry.NameSuggestions.v1", "seed": chosen, "dao": _names.dao_key(dao), "names": rows,
-                "daos": [{"key": key, "image": _names.data()["trigrams"][key]["image"]} for key in _names.TRIGRAMS],
-                "styles": list(_names.data()["styles"])}
-
     @app.get("/api/tabletop/characters/{project_id}/sheet")
     def tabletop_character_sheet(project_id: str) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.sheet(project_id))
@@ -1459,21 +1145,13 @@ def create_app(
     def tabletop_character_reactions(project_id: str, body: TabletopReactionsRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_reactions(project_id, body.model_dump(mode="json")))
 
-    @app.post("/api/tabletop/characters/{project_id}/aspects")
-    def tabletop_character_aspects(project_id: str, body: TabletopAspectsRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.save_granted_aspects(project_id, body.granted_aspects))
-
     @app.get("/api/tabletop/characters/{project_id}/advancement")
     def tabletop_advancement(project_id: str) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.advancement(project_id, primary_method_id=_recorded_method(project_id)))
 
-    @app.post("/api/tabletop/characters/{project_id}/learning-preview")
-    def tabletop_learning_preview(project_id: str, body: TabletopAdvanceRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.learning_preview(project_id, body.record_id, body.learning_choices))
-
     @app.post("/api/tabletop/characters/{project_id}/advancement")
     def tabletop_advance(project_id: str, body: TabletopAdvanceRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.add_advancement(project_id, body.kind, body.record_id, gm=body.gm, source=body.source, learning_choices=body.learning_choices, learning=body.learning, feature_choices=body.feature_choices))
+        return _tabletop(lambda: tabletop.add_advancement(project_id, body.kind, body.record_id, gm=body.gm, source=body.source, feature_choices=body.feature_choices))
 
     @app.post("/api/tabletop/characters/{project_id}/advancement/method")
     def tabletop_method(project_id: str, body: TabletopMethodRequest) -> dict[str, Any]:
@@ -1482,10 +1160,6 @@ def create_app(
     @app.post("/api/tabletop/characters/{project_id}/advancement/method/undo")
     def tabletop_method_undo(project_id: str) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.undo_method(project_id, primary_method_id=_recorded_method(project_id)))
-
-    @app.post("/api/tabletop/characters/{project_id}/features")
-    def tabletop_character_feature(project_id: str, body: TabletopFeatureRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.acquire_feature(project_id, body.feature_id, body.source))
 
     def _recorded_method(project_id: str) -> str:
         # Grow overlays take precedence; the creation authority is only the initial fallback.
@@ -1531,7 +1205,7 @@ def create_app(
     def tabletop_advance_remove(project_id: str, body: TabletopAdvanceRemoveRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.remove_advancement(project_id, body.kind, body.record_id))
 
-    # Notes on a finished character (owner 2026-10-17): kept in its table record, never in the sealed install.
+    # Notes on a finished character: kept in its table record, never in the sealed install.
     @app.get("/api/tabletop/characters/{project_id}/notes")
     def tabletop_notes(project_id: str) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.notes(project_id))
@@ -1563,12 +1237,12 @@ def create_app(
 
     @app.get("/api/tabletop/terrains")
     def tabletop_terrains() -> dict[str, Any]:
-        """The named terrains a map may be painted with, and what each does in a fight (owner 2026-09-28, the map
+        """The named terrains a map may be painted with, and what each does in a fight (the map
         editor's Material brush; combat/rules/terrain.json). Also the ground catalog (combat/ground_text.py), so the
         editor's hover card describes a square in the same words the table does instead of guessing there.
 
         The wording is that same catalog's: ``terrain_reading`` is the one place a ground mechanic is
-        described (OC13), so the brush can no longer drop the enter/start save the table's card keeps,
+        described, so the brush can no longer drop the enter/start save the table's card keeps,
         nor assemble its own phrases from the rule's field names -- which is also where the latent
         ``rule["obscured"] + "ly obscured"`` misspelling of the heavy one lived."""
         from combat.ground_text import catalog as ground_catalog, terrain_reading
@@ -1584,7 +1258,7 @@ def create_app(
 
     @app.get("/api/tabletop/conditions")
     def tabletop_conditions() -> dict[str, Any]:
-        """What each condition does, for the table's hover (owner 2026-09-27; combat/condition_text.py)."""
+        """What each condition does, for the table's hover (combat/condition_text.py)."""
         from combat.condition_text import all_conditions
 
         return {"schema": "TianxiaTabletopConditions.v1", "conditions": all_conditions()}

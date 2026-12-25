@@ -66,7 +66,7 @@ class _Spread:
         return target in self.seen
 
 
-def actor_in_area(engine, actor, vertex, aim, area, *, at=None):
+def actor_in_area(engine, actor, vertex, aim, area):
     """Pure volume membership, shared by targeting, area risk and zone queries.
 
     A preview may ask again for each effect/save branch at the same placement.
@@ -77,13 +77,12 @@ def actor_in_area(engine, actor, vertex, aim, area, *, at=None):
     The pure-query contract forbids spec mutations during the frame.
     """
     geometry = memo(engine, ('area_signature', id(area)), lambda: (area, geometry_key(area)))[1]
-    key = ('area_member', id(actor), point(actor.position), geometry, point(vertex), point(aim),
-           point(at) if at is not None else None)
+    key = ('area_member', id(actor), point(actor.position), geometry, point(vertex), point(aim))
     return memo(engine, key, lambda: any(reaches(engine, vertex, aim, cell, area)
-                                        for cell in actor_positions(engine, actor, at=at)))
+                                        for cell in actor_positions(engine, actor)))
 
 
-def actor_positions(engine, actor, *, at=None):
+def actor_positions(engine, actor):
     """Index immutable volume positions within one pure geometry query.
 
     Area previews and terrain membership share this helper. Explicit projected
@@ -91,9 +90,8 @@ def actor_positions(engine, actor, *, at=None):
     No Position or footprint is retained in saved state.
     """
     memo(engine, ('volume_actor', id(actor)), lambda: actor)
-    key = ('volume_positions', id(actor), point(actor.position),
-           point(at) if at is not None else None)
-    return memo(engine, key, lambda: positions(engine._actor_volume(actor, at), position))
+    key = ('volume_positions', id(actor), point(actor.position))
+    return memo(engine, key, lambda: positions(engine._actor_volume(actor), position))
 
 
 def zone_contains(engine, actor, zone, *, at=None):
@@ -332,14 +330,12 @@ def _difficult_at(engine, actor, destination):
                for zone in areas)
 
 
-# ---- W3-L8 map_positions: folded from reference/addons/combat/ext/map_positions.py ----
 # Shared bounds-safe positions for extension placement and movement scans.
 #
 # Used by Smoke Veil, Ash Core, Banner, Falling Tree, Exorcist, Magma Crust,
 # Mercy Flayer, Seraphic Molter, Thread the Object, Trap, Vessel and Vermilion Gate. Bounds are
 # checked on integers before constructing the validated Position; callers still
 # check blocked squares, occupancy, footprints and movement rules themselves.
-# --- Folded from APP/combat/ext/surface_areas.py (ENGINLIVE11).
 from copy import deepcopy
 
 
@@ -602,7 +598,7 @@ def move_surface(ctx, row):
         return
 
 
-# Bounds-safe map positions, moved from ext/map_positions.py. Bounds are
+# Bounds-safe map positions. Bounds are
 # checked on integers before constructing the validated Position; callers still
 # check blocked squares, occupancy, footprints and movement rules themselves.
 from .gate2_runtime_models import Position
@@ -613,11 +609,3 @@ def map_position(engine, x: int, y: int, *, z: int = 0):
     if not engine.grid.in_bounds((x, y)):
         return None
     return Position(x=x, y=y, z=z)
-
-
-def offset_positions(engine, origin, offsets):
-    """Yield in-map positions in the supplied offset order (ground level)."""
-    for dx, dy in offsets:
-        position = map_position(engine, origin.x + dx, origin.y + dy)
-        if position is not None:
-            yield position

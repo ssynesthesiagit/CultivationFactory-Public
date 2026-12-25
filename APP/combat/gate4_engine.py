@@ -756,15 +756,15 @@ def _next_attack_damage_amount(ctx: Any, row: dict[str, Any]) -> int:
     if isinstance(value, (int, float)):
         return int(value)
     text = str(value or "pb").lower().replace(" ", "_")
-    return pb * 2 if text in ("twice_pb", "2pb", "double_pb") else pb
+    return pb * 2 if text == "double_pb" else pb
 
 
 def apply_next_attack_damage(ctx: Any, row: dict[str, Any]) -> None:
     """The target's next attack roll before the end of its next turn deals reduced damage.
 
-    ``{"type": "next_attack_damage", "applies_to": "target", "amount": "twice_pb",
+    ``{"type": "next_attack_damage", "applies_to": "target", "amount": "double_pb",
     "duration": "until_end_of_next_turn"}`` puts the condition on the affected creature
-    (``amount``: a number, "pb" or "twice_pb" -- the Proficiency Bonus is the user's).
+    (``amount``: a number, "pb" or "double_pb" -- the Proficiency Bonus is the user's).
     Its next attack roll is the first one it makes after that: a miss uses it up; a hit
     has its damage reduced (the attack's own damage, the first packet it deals, never
     below 0) and uses it up; it also ends at the printed deadline. Only an attack roll
@@ -775,7 +775,7 @@ def apply_next_attack_damage(ctx: Any, row: dict[str, Any]) -> None:
     (restored on reload).
     """
     from .condition_requirements import refresh_owned
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
     amount = _next_attack_damage_amount(ctx, row)
     # The label (the condition pill) says what it does; the name is the printed option it was chosen as
@@ -783,7 +783,7 @@ def apply_next_attack_damage(ctx: Any, row: dict[str, Any]) -> None:
     data = {"amount": amount, "label": f"Its next attack roll deals {amount} less damage"}
     if row.get("option"):
         data["name"] = str(row["option"])
-    for target in _default_subject(ctx, row, harmful=True):
+    for target in effect_subjects(ctx, row, harmful=True):
         refresh_owned(ctx.engine, target, NEXT_ATTACK_DAMAGE, ctx.actor.entity_id, ctx.source)
         ctx.engine._apply_condition(target, NEXT_ATTACK_DAMAGE, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, target, condition=True),
                                     data=dict(data))
@@ -847,9 +847,9 @@ def apply_ends_if_incapacitated(ctx: Any, row: dict[str, Any]) -> None:
     modifiers, its areas, the Concentration it held, and the marker. ``also_on_move`` also ends
     it the first time the user moves on its own (forced or dragged movement is not willing).
     """
-    from .typed_executor import _default_subject, effect_expiry
+    from .typed_executor import effect_subjects, effect_expiry
 
-    for holder in _default_subject(ctx, {**row, "applies_to": row.get("applies_to") or "self"}, harmful=False):
+    for holder in effect_subjects(ctx, {**row, "applies_to": row.get("applies_to") or "self"}, harmful=False):
         marker = ENDS_IF_INCAPACITATED + _ends_if_slug(ctx.source)
         ctx.engine._remove_condition(holder, marker, ctx.source)  # again: the new use's own
         ctx.engine._apply_condition(holder, marker, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, holder, condition=True),
@@ -953,9 +953,6 @@ def observe_event(engine, event_type: str, kwargs: dict[str, Any], *, nested: bo
         deliver(condition_text.remove_companions, *args)
         deliver(ai_tactics.reset_setting_history, *args)
     deliver(ammunition.spend_on_strike, *args)
-    if not nested:
-        deliver(area_safety.binding_restores, *args)
-        deliver(area_safety.area_ended, *args)
     deliver(attack_provenance.bind_native_roll, *args)
     if not nested:
         deliver(typed_reactions.native_reduction, *args)
@@ -963,7 +960,6 @@ def observe_event(engine, event_type: str, kwargs: dict[str, Any], *, nested: bo
     deliver(native_reactions.consume, *args)
     if not nested:
         deliver(gate2_engine.binding_restores, *args)
-        deliver(gate2_engine.concentration_restores, *args)
         deliver(object_interaction._event, *args)
     deliver(relations.after_event, *args)
     if not nested:

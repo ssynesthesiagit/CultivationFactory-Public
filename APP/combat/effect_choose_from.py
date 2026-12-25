@@ -1,7 +1,6 @@
 """One post-resolution effect choice (choose_from) and its live-state menu (live_options).
 
-effect_kinds maps the ``choose_effects`` row kind here. This is engine code, kept out of combat/ext/
-so that directory does not grow (rule 6). The chooser is asked through the same choice transport as any other
+effect_kinds maps the ``choose_effects`` row kind here. The chooser is asked through the same choice transport as any other
 choice (needle.ask), and the options come from the static rows or from the affected creature's live state.
 """
 from __future__ import annotations
@@ -44,7 +43,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     creature the choice is about; ``riders`` options are filled in by factory_compiler.offer_riders.
     ``options_from``: ``{"conditions": [...], "select": "any"}`` builds the menu from the affected creature's
     live state: end_effect.found selects the stored effects it names, and each selected instance is ended. ``count`` (a number, or "marks:<name>": as many as the
-    subject bears of the user's marks of that name), ``name``, ``result`` and ``preference_menu`` mean what they did before.
+    subject bears of the user's marks of that name), ``name``, and ``result`` mean what they did before.
     ``rolled``: nobody chooses; a die of that many sides falls evenly over the options ("roll 1d6: 1-2 ..., 3-4 ...").
     ``added_to``: the options are what the user's talents add to that ability (factory_compiler.with_added); ``of_menu`` keeps
     those of the talent picked in that menu, and ``same_for_all`` asks once for every target of the use.
@@ -57,8 +56,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     from .event_filters import _holds_state, _in_state
     from .typed_executor import pool_of
 
-    # A generic reaction's context (typed_reactions.triggered_context) has no typed source: its own feature id stands in
-    # (rider lane C14: Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
+    # A generic reaction's context (typed_reactions.generic_reaction_context) has no typed source: its own feature id stands in
+    # (Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
     if not (ctx.typed.get("source") or (ctx.typed.get("reaction_attack") and ctx.source)):
         return []
     subject = ctx.actor if spec.get("applies_to") == "self" else ctx.target or (None if ctx.typed.get("area") else ctx.actor)
@@ -108,7 +107,6 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     count = int(count) + bool(spec.get("more_while") and _holds_state(ctx.engine, ctx.actor, spec["more_while"]))
     count = min(len(entries), max(1, count))
     name = str(spec.get("name") or ctx.action.display_name)
-    preferred = picks(ctx.engine, chooser, str(spec["preference_menu"])) if spec.get("preference_menu") else None
     # The question names the ability, the creature it landed on and, where the record says it, what happened. A
     # Reaction's own name is not repeated as its own trigger, and "one" reads as one choice rather
     # than a count of options.
@@ -121,7 +119,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         checkpoint_id(ctx.engine, "effect_choices", chooser.entity_id, ctx.source, subject.entity_id, name),  # a choice inside a choice is a question of its own
         chooser, CHOICE + "effect_choices", list(entries), minimum=0 if decline else count, maximum=count, default_count=count,
         allow_decline=decline,
-        name=name, target_id=subject.entity_id, preferred=preferred,
+        name=name, target_id=subject.entity_id,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
         prompt=f"{heading}{against}{moment}. {pick}")
     used, rows = set(), []

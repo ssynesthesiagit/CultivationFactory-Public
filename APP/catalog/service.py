@@ -33,9 +33,7 @@ from app.core import (
     utcnow,
 )
 
-PROJECT_SCHEMA_VERSION = "TianxiaFoundry.CharacterProject.v1"
 CATALOG_SCHEMA_VERSION = "TianxiaFoundry.RulesCatalogRecord.v1"
-TRUSTED_EXTENSION_STATES = {"trusted_signed", "human_trusted_exact_archive"}
 # SemVer with optional build metadata: code-shipped supplement packs install as `<declared>+<content digest>`.
 BACKGROUND_PACK_ID = "tianxia.core.backgrounds.origins"
 BACKGROUND_PACK_VERSION = "0.7.4"
@@ -54,29 +52,6 @@ ITEM_BIBLE_BOOKS = (
 ITEM_GRADE_TABLE_HEADING = "1. Treasure Grades & Refinement Ceilings"
 # Book 1 of the pinned Bible is the printed source of every Origin Insight record.
 ORIGIN_INSIGHTS_BOOK = "01_cultivators_handbook/14_origin_insights.md"
-
-
-def _natural_version_key(value: str) -> tuple[tuple[int, Any], ...]:
-    return tuple(
-        (0, int(token)) if token.isdigit() else (1, token.casefold())
-        for token in re.findall(r"[0-9]+|[A-Za-z]+", value)
-    )
-
-
-def _foundry_version_matches(version: str, version_range: str) -> bool:
-    """Recognize the exact/one-sided ranges emitted by current pack tooling."""
-    constraint = version_range.strip()
-    if constraint.startswith("=="):
-        return version == constraint[2:].strip()
-    if constraint.startswith(">="):
-        minimum = constraint[2:].strip()
-        if not minimum:
-            raise ValueError(version_range)
-        return _natural_version_key(version) >= _natural_version_key(minimum)
-    if constraint and not any(char in constraint for char in "<>=!~,* "):
-        return version == constraint
-    raise ValueError(version_range)
-
 
 _PROMOTABLE_PREREQUISITE_OPERATORS = {"requires", "one_of", "all_of", "not"}
 
@@ -235,8 +210,8 @@ def _first_line(value: str) -> str:
     return next((line.strip() for line in value.splitlines() if line.strip()), "")
 
 
-def _source_anchor(record_id: str, index: int | None = None) -> str:
-    return f"record:{record_id}" if index is None else f"record:{record_id}:index:{index}"
+def _source_anchor(record_id: str) -> str:
+    return f"record:{record_id}"
 
 
 def _minimum_cl(raw: dict[str, Any]) -> int | None:
@@ -1520,159 +1495,3 @@ class CatalogService:
                 (record_id,),
             ).fetchall()
             return {"record_id": record_id, "dependencies": [dict(r) for r in rows]}
-
-    def reverse_dependencies(self, record_id: str) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            rows = conn.execute(
-                """SELECT DISTINCT r.record_id,r.display_name,r.content_type,d.relation
-                   FROM catalog_dependencies d JOIN catalog_records r ON r.row_id=d.source_row_id
-                   WHERE d.dependency_record_id=? ORDER BY r.display_name""",
-                (record_id,),
-            ).fetchall()
-            return {"record_id": record_id, "reverse_dependencies": [dict(r) for r in rows]}
-
-    def validate_all_canonical(self) -> dict[str, Any]:
-        registry = SchemaRegistry(self.db.settings.root_dir)
-        total = valid = invalid = 0
-        diagnostics: list[dict[str, Any]] = []
-        with self.db.connection() as conn:
-            for row in conn.execute("SELECT row_id,record_id,data_json FROM catalog_records ORDER BY row_id"):
-                total += 1
-                record = json.loads(row["data_json"])
-                report = registry.report(record, "TianxiaFoundry.RulesCatalogRecord.v1")
-                if report["valid"]:
-                    valid += 1
-                else:
-                    invalid += 1
-                    diagnostics.append({"row_id": row["row_id"], "record_id": row["record_id"], "diagnostics": report["diagnostics"]})
-        return {"schema_version": "TianxiaFoundry.RulesCatalogRecord.v1", "total": total, "valid": valid, "invalid": invalid, "diagnostics": diagnostics}
-
-    @staticmethod
-    def _effective_catalog_with_conn(
-        conn: sqlite3.Connection,
-        project_id: str,
-        *,
-        content_types: set[str] | None = None,
-        include_test: bool = False,
-        include_replaced: bool = False,
-    ) -> dict[str, Any]:
-        """The records a project can use: the published packs, minus replaced Foundations.
-
-        A replacement suppresses only its source ``foundation`` row. The
-        replacement pack's ``foundation_family`` records remain reference
-        authority and its ``foundation_expression`` records are the choices.
-        """
-        project = conn.execute(
-            "SELECT project_id,catalog_build_hash FROM projects WHERE project_id=?",
-            (project_id,),
-        ).fetchone()
-        if not project:
-            raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-
-        locks = [
-            dict(row)
-            for row in conn.execute(
-                "SELECT pack_id,version,pack_hash FROM project_content_locks WHERE project_id=? ORDER BY pack_id,version",
-                (project_id,),
-            )
-        ]
-        rows = conn.execute(
-            """SELECT r.record_json,p.authority AS pack_authority,receipt.trust_state AS pack_trust_state
-               FROM project_locked_records r
-               JOIN content_packs p ON p.pack_id=r.pack_id AND p.version=r.pack_version
-               LEFT JOIN content_pack_install_receipts receipt
-                 ON receipt.pack_id=p.pack_id AND receipt.version=p.version
-               WHERE r.project_id=?
-               ORDER BY r.record_id""",
-            (project_id,),
-        ).fetchall()
-
-        def trusted(authority: str, trust_state: str | None) -> bool:
-            return (
-                authority == "canonical"
-                or (authority == "test-only" and include_test)
-                or (
-                    authority == "published-extension"
-                    and trust_state in {"trusted_signed", "human_trusted_exact_archive"}
-                )
-            )
-
-        source_to_replacement: dict[str, dict[str, Any]] = {}
-        for row in conn.execute(
-            """SELECT x.*,p.authority AS pack_authority,receipt.trust_state AS pack_trust_state
-               FROM catalog_record_replacements x
-               JOIN content_packs p
-                 ON p.pack_id=x.replacement_pack_id AND p.version=x.replacement_pack_version
-                AND p.lifecycle_state='published'
-               LEFT JOIN content_pack_install_receipts receipt
-                 ON receipt.pack_id=p.pack_id AND receipt.version=p.version
-               ORDER BY x.source_record_id,x.replacement_id"""
-        ):
-            if trusted(row["pack_authority"], row["pack_trust_state"]):
-                source_to_replacement[row["source_record_id"]] = {
-                    key: row[key] for key in (
-                        "replacement_id", "source_record_id", "target_record_id",
-                        "replacement_pack_id", "replacement_pack_version", "mode",
-                    )
-                }
-        applied = list(source_to_replacement.values())
-
-        records: list[dict[str, Any]] = []
-        suppressed: list[dict[str, Any]] = []
-        for row in rows:
-            if not trusted(row["pack_authority"], row["pack_trust_state"]):
-                continue
-            record = json.loads(row["record_json"])
-            replacement = source_to_replacement.get(record["record_id"])
-            if replacement and record.get("content_type") == "foundation":
-                suppressed.append({
-                    "record_id": record["record_id"],
-                    "record_hash": record["record_hash"],
-                    "replacement_id": replacement["replacement_id"],
-                    "target_record_id": replacement["target_record_id"],
-                })
-                if not include_replaced:
-                    continue
-            if content_types and record.get("content_type") not in content_types:
-                continue
-            authority = str(record.get("compatibility", {}).get("factory", {}).get("authority_classification") or row["pack_authority"])
-            if not include_test and authority == "test-only":
-                continue
-            records.append(record)
-
-        suppressed.sort(key=lambda item: (item["record_id"], item["record_hash"]))
-        records.sort(key=lambda item: (item["record_id"], item["record_hash"]))
-        identity = {
-            "project_id": project_id,
-            "catalog_build_id": project["catalog_build_hash"],
-            "content_locks": locks,
-            "record_hashes": [record["record_hash"] for record in records],
-            "replacements": applied,
-        }
-        return {
-            "schema_version": "TianxiaFoundry.EffectiveProjectCatalog.v1",
-            "project_id": project_id,
-            "catalog_build_id": project["catalog_build_hash"],
-            "content_locks": locks,
-            "effective_catalog_hash": sha256_json(identity),
-            "records": records,
-            "replacements_applied": applied,
-            "suppressed_records": suppressed,
-        }
-
-    def effective_catalog(
-        self,
-        project_id: str,
-        *,
-        content_types: set[str] | None = None,
-        include_test: bool = False,
-        include_replaced: bool = False,
-    ) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            return self._effective_catalog_with_conn(
-                conn,
-                project_id,
-                content_types=content_types,
-                include_test=include_test,
-                include_replaced=include_replaced,
-            )

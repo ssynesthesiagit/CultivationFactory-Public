@@ -15,7 +15,7 @@ from .gate3_storage import atomic_write_bytes
 _PROJECT_LOCK = threading.RLock()
 
 # Batch kinds are constants the functions above use as default arguments, so they
-# are defined before the code that reads them (folded from combat/ext/setting_choices.py).
+# are defined before the code that reads them.
 BATCH_KIND = "SETTINGS_BATCH_V1"
 COMPOSITION_KIND = "OPTION_COMPOSITION_V1"
 BATCH_KINDS = {BATCH_KIND, COMPOSITION_KIND}
@@ -167,42 +167,6 @@ def presets_for_roster(service, actor_ids):
 
 
 from typing import Any
-
-
-
-def install_ai_setting_defaults(engine: Any, actor: Any = None) -> None:
-    """Install opt-in sealed choices for AI owners; used by match/turn-start hooks.
-
-    Ability builders supply the condition, source and data. Existing choices,
-    manual actors and unflagged historical bundles are left alone.
-    """
-    modes = getattr(engine, "typed_control_modes", None)
-    if modes is None:
-        modes = (getattr(engine, "_roster_setup", {}) or {}).get("participant_control_modes", {})
-    for action in engine.action_catalog.values():
-        default = (action.parameters or {}).get("ai_setting_default")
-        if not default or not is_setting_action(action):
-            continue
-        owner = engine.state.actors.get(action.owner_id)
-        if owner is None or (actor is not None and owner.entity_id != actor.entity_id):
-            continue
-        controller = owner.entity_id if owner.primary_combatant else owner.owner_id or owner.entity_id
-        if (modes or {}).get(controller) != "LOCAL_AUTO":
-            continue
-        condition = default["condition_id"]
-        if any(c.condition_id == condition for c in owner.conditions.values()):
-            continue
-        engine._apply_condition(owner, condition, default["source_definition_id"], owner.entity_id,
-                                expires_on="UNTIL_REMOVED", data=dict(default["data"]))
-
-
-def ai_setting_defaults_at_match_start(engine: Any) -> None:
-    # Recorded sheet choices run first and take precedence over AI defaults.
-    install_ai_setting_defaults(engine)
-
-
-def ai_setting_defaults_at_turn_start(engine: Any, actor: Any) -> None:
-    install_ai_setting_defaults(engine, actor)
 
 
 def is_setting_action(action: Any) -> bool:

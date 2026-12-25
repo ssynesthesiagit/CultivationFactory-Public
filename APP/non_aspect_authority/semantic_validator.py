@@ -166,7 +166,6 @@ class NonaspectsemanticStateValidator:
             validation = self.service.validate_background(
                 background_id,
                 selected_route_ids=background.get("validated_routes") or {},
-                require_complete=True,
             )
             background["validation"] = validation
             blockers.extend(deepcopy(validation["blockers"]))

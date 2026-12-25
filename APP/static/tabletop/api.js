@@ -1,4 +1,4 @@
-// Tabletop API helpers (owner 2026-09-25). Mutations carry the local session token.
+// Tabletop API helpers. Mutations carry the local session token.
 import {playerError} from "./error-text.js?v=p20261010-06";
 import {expandTableTexts} from './table-text-pool.js';
 import {checkBuild} from './build-check.js';

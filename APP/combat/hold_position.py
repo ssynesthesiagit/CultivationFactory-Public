@@ -21,7 +21,6 @@ def claim(engine, actor):
         payload={'scope': SOURCE, 'turns_started': int(actor.turns_started)})
 
 
-# --- Folded from combat.ext.hold_still (ENGINLIVE16).
 GRAPPLED = "condition:typed.grappled"
 
 

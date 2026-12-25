@@ -18,7 +18,7 @@ semantic contribution for creative/Dao fit; otherwise tactical tier first.
 Integer effectiveness differences dominate semantic fit. Ties retain source
 order. Service failures preserve native-score/tier order without network wait.
 
-Rate limit and circuit breaker (owner 2026-10-13, after an incident: a test
+Rate limit and circuit breaker (after an incident: a test
 run flooded the live EmbeddingGemma service at ~40 requests/s and hung the
 host GPU): the default production client is capped at ``_MAX_REQUESTS_PER_S``
 real requests per second, and after ``_FAILURE_THRESHOLD`` consecutive
@@ -152,10 +152,6 @@ def _record_default_client_result(ok: bool, clock: Callable[[], float]) -> None:
             _breaker_open_until = clock() + _COOLDOWN_S
 
 
-def default_client() -> er.EmbeddingClient:
-    return _CLIENT
-
-
 _CLIENT = er.EmbeddingClient(
     deadline_s=MENU_BUDGET_S,
     # HTTP completes in the single cache worker. Turn calls never wait; late
@@ -229,7 +225,7 @@ def slot_for(economy: str, *, moving: bool = False) -> str:
 
 
 def destination_order(moves: Sequence[dict], provider=None) -> list[dict]:
-    """VISIONMOVE2 seam: provider(moves) -> {candidate_id: integer score}.
+    """provider(moves) -> {candidate_id: integer score}.
 
     Receives only the actor's issued destinations. Default uses known hazard
     exposure, never grants legality, and ties retain source order.
@@ -314,7 +310,7 @@ def rank_menu(menu, engine, *, combat=None, known=None, destination_provider=Non
 
     SUGGESTED is the engine's existing player-owned Assisted mode. No new
     controller enum, turn automation, legality, or saved-fight data is needed.
-    destination_provider is the public VISIONMOVE2 hook (see destination_order).
+    destination_provider is the public hook (see destination_order).
     refused: the buttons ("act:<source>") that cannot be used now.
     """
     if not menu or not menu.get("manual") or engine is None or not enabled():

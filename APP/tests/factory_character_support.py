@@ -36,19 +36,6 @@ SHEET = {
 }
 
 
-def _weapons_of(items, paths=("tianxia.path.qi_cultivation",), extra_ids=(), strength=None, features=(), aspects=()):
-    abilities = [{"ability": a, "modifier": m, "score": 10 + 2 * m} for a, m in (("STR", 4), ("DEX", 2), ("CON", 4), ("INT", 0), ("WIS", 0), ("CHA", 0))]
-    if strength is not None:
-        abilities[0] = {"ability": "STR", "modifier": (strength - 10) // 2, "score": strength}
-    sheet = {**SHEET, "equipment": [{"starting_kit": {"items": [{"item_id": item} for item in items]}}],
-             "ability_scores_and_statistics": {**SHEET["ability_scores_and_statistics"], "abilities": json.dumps(abilities)},
-             "path_and_subpath": {"path_record_ids": list(paths), "path_feature_record_ids": list(features)},
-             "aspects_and_talents": {**SHEET["aspects_and_talents"], "automatic_aspect_component_record_ids": list(extra_ids)}}
-    bundle = compile_character(sheet, actor_id=ACTOR, granted_aspects=list(aspects))
-    return bundle, {row["source_definition_id"].split(".weapon.")[-1]: row for row in bundle["action_catalog"]
-                    if ".weapon." in row["source_definition_id"] and not row["source_definition_id"].endswith(".pickup")}
-
-
 def _duel(bundle, seed, *, gap=1):
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
                          roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})

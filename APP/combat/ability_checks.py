@@ -102,9 +102,9 @@ def key_modifier(engine: Any, actor: Any, *, numbers: dict[str, Any] | None = No
 
     Rules text, Minor Qi Arts: "Use your Key Ability as the spellcasting ability". Used by
     combat/typed_executor.resolve_opposed_check's ``kind: "key_ability"`` target check (a
-    printed "its spellcasting ability check") and by combat/ext/contests.py, which ranks the
+    printed "its spellcasting ability check") and by this module, which ranks the
     printed alternatives a defender may choose between. A creature that compiled no numbers
-    falls back to +2, the same default combat/ext/needle.py uses. Read-only.
+    falls back to +2, the same default combat/needle.py uses. Read-only.
     """
     if numbers is None:
         from .needle import numbers_of
@@ -129,7 +129,6 @@ def ability_modifier(actor: Any, ability: str, *, engine: Any = None, numbers: d
     return int(actor.saving_throws.get(ability.upper(), 0) if fallback is None else fallback)
 
 
-VISUAL_CONCEALMENT = "visual_concealment"
 # The hazard a check carries when its outcome turns on sound: a Stealth check made
 # to avoid being heard, a Perception check made by hearing. The engine's own
 # checks declare it (combat/stealth.py: the Hide check avoids detection, which
@@ -141,24 +140,6 @@ VISUAL_CONCEALMENT = "visual_concealment"
 # shared spelling for Sound-Aspect abilities.
 SOUND_RELIANCE = "sound_reliance"
 
-
-def hide_check_mode(engine: Any, actor: Any) -> str:
-    """The mode for a Dexterity (Stealth) check made to hide, from every source, including the scoped ones.
-
-    Used by combat/stealth.py ``hide`` and by the two Hide attempts that roll their own die
-    (combat/ext/eye_reflexive_stealth.py, combat/ext/riders14_eye.py ``vanish``). A Hide check is by its nature
-    a check that relies on visual concealment, so it is the one Stealth check that carries the
-    ``visual_concealment`` hazard: a printed "Disadvantage on Dexterity (Stealth) checks relying on visual
-    concealment" (Radiance's Expose False Form) is filed as a ``check_against`` condition naming that hazard, and
-    a Stealth check made for any other reason -- sneaking past on sound, or scent -- never names it and is left
-    alone. ``check_mode`` itself is unchanged, so every other check and every existing saved fight is.
-    """
-    from .typed_executor import check_mode
-
-    return check_mode(actor, "DEX", "Stealth", engine=engine, hazards=(VISUAL_CONCEALMENT,))
-
-
-# --- Folded from APP/combat/ext/contests.py (ENGINEIN2D).
 from dataclasses import replace
 from typing import Any
 
@@ -335,7 +316,7 @@ def _optional(sub: Any, opponent: Any, rider: dict[str, Any]) -> bool:
     """A printed "you may" on a won contest is the actor's own decision.
 
     Asked through the ordinary checkpoint, so it is put to the player on their own turn and
-    on a hostile's, and an AI combatant answers it for itself (combat/ext/needle.ask). Nothing
+    on a hostile's, and an AI combatant answers it for itself (combat/needle.ask). Nothing
     answering takes the printed benefit, which is what the AI would choose anyway.
     The prompt names what triggered the contest, the creature it landed on, and -- from the
     row's own ``reading``, when it has one -- what accepting actually does, so a player is
@@ -426,7 +407,6 @@ def contest_against(ctx: Any, row: dict[str, Any]) -> None:
 
             on_own_event(ctx.engine, winner, loser, "strength_contest_failed")
 
-# --- Folded from APP/combat/ext/tabik_scoundrel.py (ENGINEIN2D).
 
 
 from typing import Any
@@ -441,7 +421,7 @@ def skill(engine: Any, creature: Any, name: str, fallback: int) -> int:
     return skill_bonus(engine, creature, name, fallback)
 
 
-# ---- folded from combat/ext/escape_checks.py (ENGINEIN4B): Escape check resolver shared by grapples, bindings and granted escape options. ----
+# ---- Escape check resolver shared by grapples, bindings and granted escape options ----
 def resolve_escape_save(engine: Any, escaper: Any, ability: str, dc: int, source: str,
                         grips: list[Any], extra_mode: str | None = None) -> bool:
     """Roll a hold's printed escape save, then notify its settled escape outcome once."""
@@ -481,7 +461,7 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
                          grips: list[Any], against: tuple[str, ...] = (), *, check_name: str = "",
                          target_id: str | None = None, source_id: str | None = None,
                          source_actor_id: str | None = None, check_ability: str | None = None,
-                         check_skill: str | None = None, escape_hooks: bool = True) -> bool:
+                         check_skill: str | None = None) -> bool:
     """Resolve one check; ctx.actor rolls and callers remove their own holds.
 
     Explicit check_ability/check_skill keywords use that check's unresolved modes
@@ -500,7 +480,7 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
     # A provider can request an explicit skill choice only for a mixed-skill
     # physical escape. No answer preserves the historical bonus/mode/event.
     ability = check_ability or effect.get("check_ability")
-    if escape_hooks and not ability and not effect.get("check_ability"):
+    if not ability and not effect.get("check_ability"):
         answer = choose_escape_check(ctx, effect, dc, grips, against)
         if answer:
             ability, check_skill = answer["ability"], answer["skill"]
@@ -510,8 +490,7 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
     skill = str(selected_skill or ability) if ability else "Athletics or Acrobatics"
     modes = (check_modes(ctx.actor, str(ability), selected_skill,
                          engine=ctx.engine, hazards=against) if ability else escape_modes(ctx.actor, effect, against, engine=ctx.engine))
-    if escape_hooks:
-        modes.update(escape_hook_modes(ctx.engine, ctx.actor, grips, ability, selected_skill))
+    modes.update(escape_hook_modes(ctx.engine, ctx.actor, grips, ability, selected_skill))
     bonus_ctx = copy(ctx)
     bonus_ctx.check_ability = str(ability or "").upper()
     bonus_ctx.escape_hazards = against
@@ -543,7 +522,7 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
                              payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success,
                                       **({"ability": ability, "skill": selected_skill} if ability else escape_skill_metadata(effect)),
                                       **({"check": check_name} if check_name else {})})
-    if escape_hooks and not success:
+    if not success:
         from .posture import stayed_held
 
         stayed_held(ctx.engine, ctx.actor, grips, ctx.source)
@@ -570,7 +549,6 @@ def choose_escape_check(ctx, effect, dc, grips, hazards):
     return None
 
 
-# --- Folded from APP/combat/ext/scoped_checks.py (ENGINLIVE11).
 from typing import Any
 
 
@@ -757,61 +735,3 @@ def active_escape_choice(engine: Any, actor: Any, candidate: Any, action: Any) -
         if owned in sources and hazards.intersection(rule.get("against") or []):
             return None
     return False
-
-
-def contextual_check(ctx, spec):
-    """Roll against a native, revision-bound subject offered by its producer.
-
-    Used by Thread's line checks. A provider supplies actual active subject ids,
-    each with a plain ``label`` and, for a creature subject, that creature's entity
-    id as ``against``. Arbitrary actor ids, labels, a bare skill or a freeform
-    approval do not supply scope. The committed receipt binds
-    scope/subject/against/ability/skill to this roll, and a named creature makes the
-    roll an ordinary check against it, so every source/target-qualified resolver
-    hook (``typed_executor.check_modes``'s ability_check_mode) applies here too.
-    Other source effects may use the same seam without changing ordinary checks.
-    """
-    from .needle import ask, checkpoint_id
-    from .source_expressions import combine_modes
-    from .typed_executor import check_modes
-    subjects = {}
-    if not subjects:
-        raise ValueError('This check needs an active subject supplied by its source.')
-    if not all(isinstance(row, dict) and isinstance(row.get('label'), str) for row in subjects.values()):
-        raise ValueError('Each check subject needs a plain label.')
-    selected = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'contextual_check_subject', ctx.source),
-        ctx.actor, 'choice:needle.contextual_check_subject', list(subjects),
-        labels={subject_id: row['label'] for subject_id, row in subjects.items()},
-        name=ctx.action.display_name, prompt='Choose the actual line or object this check involves.')
-    checks = spec['checks']
-    skill = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'contextual_check_skill', ctx.source),
-        ctx.actor, 'choice:needle.contextual_check_skill', list(checks),
-        labels={s: s for s in checks}, name=ctx.action.display_name,
-        prompt='Choose the ability check you are making. Action, no CP.')
-    if not selected or not skill:
-        return
-    ability = checks[skill[0]]['ability']
-    against_id = subjects[selected[0]].get('against')
-    against = ctx.engine.state.actors.get(against_id) if against_id else None
-    if against_id and against is None:
-        raise ValueError('This check names a creature that is not on the battlefield.')
-    frame = {'scope': spec['scope'], 'subject': selected[0],
-             'against': against.entity_id if against else None, 'skill': skill[0], 'ability': ability}
-    modes = check_modes(ctx.actor, ability, skill[0], engine=ctx.engine, against_creature=against)
-    from .roll_checkpoints import floored
-    # The same seams the typed check resolver uses (typed_executor.check): every check_bonus
-    # provider (Exhaustion's penalty, Invoke the Ledger's die -- spent once, here) adds to the
-    # compiled skill bonus before the roll, and the check_floor provider (Complete Mandala
-    # Auspice) may raise the total after it. No DC is known for a line check, so no floor is spent.
-    from .typed_executor import _exhaustion_check_penalty
-    bonus = int(checks[skill[0]]['bonus']) + sum(int(n) for n in (_exhaustion_check_penalty(ctx, ctx.actor),)
-        if isinstance(n, int) and not isinstance(n, bool))
-    with ctx.engine.d20_scope({'kind': 'check', 'actor_id': ctx.actor.entity_id,
-            'source_id': ctx.source, 'skill': skill[0], 'ability': ability}):
-        roll = ctx.engine.roller.d20(modifier=bonus, actor_id=ctx.actor.entity_id,
-            reason='CHECK:' + ctx.source, mode=combine_modes(modes))
-        roll = floored(ctx.engine, ctx.actor, roll, None)
-    ctx.engine._record_roll(roll)
-    ctx.engine._append_event('CHECK_ROLLED', ctx.source, actor_id=ctx.actor.entity_id,
-        payload={'actor': roll.model_dump(mode='json'), 'skill': skill[0], 'ability': ability,
-                 'check_context': frame})

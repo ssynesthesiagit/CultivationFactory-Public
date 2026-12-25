@@ -9,7 +9,6 @@ import pytest
 from bible_sections import STORE_PATH, anchored_section
 from catalog.service import BACKGROUND_AUTHORITY, CoreCatalogImporter
 from factory_authoring.typed_mechanics import dice_for_cl
-from factory_authoring.player_rules import card_sha
 from tools import typed_mechanics_helpers as helper
 from combat.typed_numbers import authority_mechanics
 from non_aspect_authority.subpath_excerpts import bible_section, resolve_bible

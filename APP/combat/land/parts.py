@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import functools
 import math
-import random
 
 from ..tabletop import PROPS
 from .rooms import house
@@ -130,14 +129,14 @@ def boards(s, line, width=2.3, floor=None):
         run = []
 
 
-def heaps(s, table, count, reach=1.1, where=None):
+def heaps(s, table, count, reach=1.1):
     """Small things as they gather: a few of one kind, with one or two others, against a wall, a rock or a tree. The
     ways and the open ground between stay clear. What the file calls alone lies there by itself."""
     names = [name for name in table if name not in DATA["alone"]]
     for _ in range(count if table else 0):
         for _ in range(60):
             x, y = s.rng.uniform(.6, s.w - .6), s.rng.uniform(.6, s.h - .6)
-            if not s.near(x, y, .9, BUSY | DRESS) and s.near(x, y, 1.9, STANDING) and (not where or where(x, y)):
+            if not s.near(x, y, .9, BUSY | DRESS) and s.near(x, y, 1.9, STANDING):
                 break
         else:
             continue

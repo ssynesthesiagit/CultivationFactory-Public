@@ -1,159 +1,31 @@
-"""Public synthetic table installs: Foundation acquisition, sheet/combat and undo."""
+"""A Foundation gained with a level on the table's record: sheet numbers and undo."""
 from copy import deepcopy
 
 import pytest
 
 from app.core import FoundryError
-from combat import table_advance as ta, table_levelup as lu
-from non_aspect_authority import foundation_mechanics as fm
-from tests.grow5_support import PID, QI, BODY, TALENTS, service, ahead, choices, _reach, baseline, install
+from combat import table_levelup as lu
+from tests.grow5_support import PID, QI, TALENTS, service, gain, _reach, baseline, install
 
-ANCHOR = "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR"
-SACRED = "ancient_desolate_sacred_body_v0_2C"
+SACRED = {"id": "ancient_desolate_sacred_body_v0_2C", "stage": "Awakened"}
 
 
-def pick(view, index=3, **extra):
-    payload = choices(view, index)
-    if view["advancement_choice"]:
-        payload.update(advancement="ability", changes={"CON": 2})
-    return {**payload, **extra}
-
-
-def foundation_rows(view):
-    return view["foundation"]["options"]
-
-
-def test_acquire_stage_preview_commit_cold_reload_sheet_combat_and_undo(tmp_path):
+def test_flat_hp_tracks_pb_without_stacking(tmp_path):
     s = service(tmp_path)
     _reach(s, 5)
-    view = ahead(s)
-    assert {r["id"] for r in foundation_rows(view)} == set(fm.verified_foundation_records())
-    row = next(r for r in foundation_rows(view) if r["id"] == ANCHOR)
-    assert row["legal"] and row["stage_options"] == ["Awakened", "Unstable"]
-    base = s.combat._factory_owner_sheet(PID, apply_table=False)
-    saved = ta.normalized(s.buttons.get(PID).get("advancement"))
-    payload = pick(view, foundation_id=ANCHOR, foundation_initial_stage="Awakened")
-    proposed = lu.prepare(s.combat._factory_owner_sheet(PID), saved, payload, TALENTS)
-    preview = ta.apply(base, proposed)
-    control = ta.apply(base, lu.prepare(s.combat._factory_owner_sheet(PID), saved, pick(view), TALENTS))
-    assert not control.get("foundation")
-    foundation = preview["foundation"]
-    assert foundation["record_id"] == foundation["foundation_id"] == ANCHOR
-    assert foundation["stage"] == "Awakened"
-    assert foundation["display_name"] == row["name"]
-    assert foundation["resource"]["current"] == 0
-    assert foundation["resource"]["maximum"] == 1
-    assert foundation["mechanics"] == fm.resolve_initial_foundation_mechanics(
-        fm.verified_foundation_records()[ANCHOR], [QI], stage="Awakened")
-    resource = preview["ability_scores_and_statistics"]["primary_resource"]
-    plain = control["ability_scores_and_statistics"]["primary_resource"]
-    assert resource["maximum"] == plain["maximum"] + 3
-    assert resource["maximum"] - resource["build_state_current"] == plain["maximum"] - plain["build_state_current"]
-    assert not s.combat._factory_owner_sheet(PID).get("foundation")  # preview does not save
-    committed = s.level_up(PID, payload)
-    assert ahead(s)["foundation"] is None
-    assert committed["level_up"]["history"][-1]["foundation"]["name"] == row["name"]
-    cold = service(tmp_path)
-    assert cold.combat._factory_owner_sheet(PID) == preview
-    # The combat sheet exposes the same stage and pool to the existing compiler.
-    from non_aspect_authority.foundation_features import features_for_stage
-    assert features_for_stage(foundation["foundation_id"], foundation["stage"])
-    before = deepcopy(preview)
-    cold.level_up(PID, pick(ahead(cold), 4))
-    cold = service(tmp_path)
-    assert cold.combat._factory_owner_sheet(PID)["foundation"]["stage"] == "Awakened"
-    cold.undo_level(PID)
-    assert service(tmp_path).combat._factory_owner_sheet(PID) == before
-    service(tmp_path).undo_level(PID)
-    assert not service(tmp_path).combat._factory_owner_sheet(PID).get("foundation")
-
-
-def test_not_yet_reoffers_at_cl6_and_below_gate_refuses_atomically(tmp_path):
-    s = service(tmp_path)
-    view = ahead(s)
-    assert view["foundation"] is None
-    s.level_up(PID, choices(view))
-    view = ahead(s)
-    assert view["cl"] == 3 and view["foundation"] is None
-    saved = deepcopy(s.buttons.get(PID).get("advancement"))
-    with pytest.raises(FoundryError, match="cultivation level 5") as error:
-        s.level_up(PID, pick(view, 1, foundation_id=ANCHOR, foundation_initial_stage="Awakened"))
-    assert error.value.code == "TABLETOP_LEVEL_NOT_LEGAL" and error.value.status_code == 409
-    assert s.buttons.get(PID).get("advancement") == saved
-    s.level_up(PID, pick(view, 1))
-    s.level_up(PID, pick(ahead(s), 2))
-    view = ahead(s)
-    assert view["cl"] == 5 and foundation_rows(view)
-    s.level_up(PID, pick(view, foundation_id=""))
-    view = ahead(service(tmp_path))
-    assert view["cl"] == 6 and foundation_rows(view)
-    service(tmp_path).level_up(PID, pick(view, 4, foundation_id=ANCHOR, foundation_initial_stage="Unstable"))
-    sheet = service(tmp_path).combat._factory_owner_sheet(PID)
-    assert sheet["foundation"]["stage"] == "Unstable"
-    assert sheet["foundation"]["mechanics"]["resource_modifiers"] == []
-
-
-def test_bad_initial_choices_do_not_commit(tmp_path):
-    s = service(tmp_path)
-    _reach(s, 5)
-    saved = deepcopy(s.buttons.get(PID).get("advancement"))
-    with pytest.raises(FoundryError):
-        s.level_up(PID, pick(ahead(s), foundation_id=ANCHOR))  # no stage chosen
-    assert s.buttons.get(PID).get("advancement") == saved
-
-
-def test_unique_stage_defaults_and_flat_hp_tracks_pb_without_stacking(tmp_path):
-    s = service(tmp_path)
-    _reach(s, 5)
-    view = ahead(s)
-    before = s.combat._factory_owner_sheet(PID)
-    saved = ta.normalized(s.buttons.get(PID).get("advancement"))
-    control = ta.apply(s.combat._factory_owner_sheet(PID, apply_table=False), lu.prepare(before, saved, pick(view), TALENTS))
-    s.level_up(PID, pick(view, foundation_id=SACRED))
+    gain(s)
+    plain = s.combat._factory_owner_sheet(PID)["ability_scores_and_statistics"]["hit_points"]["maximum"]
+    s.undo_level(PID)
+    gain(s, foundation=SACRED)
     first = service(tmp_path).combat._factory_owner_sheet(PID)
     assert first["foundation"]["stage"] == "Awakened"
-    assert first["ability_scores_and_statistics"]["hit_points"]["maximum"] == control["ability_scores_and_statistics"]["hit_points"]["maximum"] + 6
+    assert first["ability_scores_and_statistics"]["hit_points"]["maximum"] == plain + 6
     assert first["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 6
-    s.level_up(PID, pick(ahead(s), 4))
+    gain(s)
     assert service(tmp_path).combat._factory_owner_sheet(PID)["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 6
     grown = lu.advance_sheet(first, [{"cl": cl} for cl in (6, 7, 8, 9)], preview=True)
     assert grown["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 8
     assert grown["foundation"]["stage"] == "Awakened"  # CL alone never advances its stage.
-    # Reprojection is deterministic and does not add the flat bonus repeatedly.
-    assert service(tmp_path).combat._factory_owner_sheet(PID) == service(tmp_path).combat._factory_owner_sheet(PID)
-
-
-def test_incompatible_method_is_visible_disabled_and_server_refuses(tmp_path, monkeypatch):
-    s = service(tmp_path)
-    _reach(s, 5)
-    authority = lu.source()
-    method = next(iter(authority.methods))
-    original = authority.resolve_compatibility
-
-    def compatibility(mid, fid, paths):
-        if fid == ANCHOR:
-            return {"state": "INCOMPATIBLE"}
-        return original(mid, fid, paths)
-
-    monkeypatch.setattr(authority, "resolve_compatibility", compatibility)
-    monkeypatch.setattr(lu, "_recorded_primary_method", lambda *_: method)
-    view = ahead(s)
-    row = next(r for r in foundation_rows(view) if r["id"] == ANCHOR)
-    assert not row["legal"]
-    assert authority.methods[method]["name"] in row["reasons"][0]
-    with pytest.raises(FoundryError, match="incompatible with your Primary Method"):
-        s.level_up(PID, pick(view, foundation_id=ANCHOR, foundation_initial_stage="Awakened"))
-
-
-def test_active_path_incompatibility(tmp_path):
-    s = service(tmp_path, BODY)
-    _reach(s, 5)
-    view = ahead(s)
-    unsupported = next(f for f in fm.verified_foundation_records().values() if "BODY_REFINING" not in f["compatible_path_ids"])
-    row = next(r for r in foundation_rows(view) if r["id"] == unsupported["foundation_id"])
-    assert not row["legal"] and "Body Refining" in row["reasons"][0]
-    with pytest.raises(FoundryError, match="does not support your active Paths"):
-        s.level_up(PID, pick(view, foundation_id=row["id"], foundation_initial_stage=row["stage_options"][0]))
 
 
 def test_explicit_none_baseline_becomes_a_foundation_and_undo_restores_none(tmp_path):
@@ -164,9 +36,9 @@ def test_explicit_none_baseline_becomes_a_foundation_and_undo_restores_none(tmp_
     install(tmp_path, sheet)
     s = service(tmp_path)
     _reach(s, 5)
-    s.level_up(PID, pick(ahead(s), foundation_id=SACRED))
+    gain(s, foundation=SACRED)
     current = service(tmp_path).combat._factory_owner_sheet(PID)
-    assert current["foundation"]["record_id"] == SACRED
+    assert current["foundation"]["record_id"] == SACRED["id"]
     assert "foundation" not in current["explicit_none_systems"]
     service(tmp_path).undo_level(PID)
     current = service(tmp_path).combat._factory_owner_sheet(PID)
@@ -177,8 +49,8 @@ def test_explicit_none_baseline_becomes_a_foundation_and_undo_restores_none(tmp_
 def test_later_campaign_gain_blocks_destructive_undo(tmp_path):
     s = service(tmp_path)
     _reach(s, 5)
-    s.level_up(PID, pick(ahead(s), foundation_id=SACRED))
+    gain(s, foundation=SACRED)
     s.add_advancement(PID, "talent", TALENTS[5]["canonical_talent_id"])
     with pytest.raises(FoundryError, match="after this level"):
         s.undo_level(PID)
-    assert service(tmp_path).combat._factory_owner_sheet(PID)["foundation"]["foundation_id"] == SACRED
+    assert service(tmp_path).combat._factory_owner_sheet(PID)["foundation"]["foundation_id"] == SACRED["id"]

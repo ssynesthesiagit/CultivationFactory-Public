@@ -62,7 +62,7 @@ _OWNER_SEGMENT = re.compile(
 # what the condition does. Keys are the name segment of a condition id (see
 # condition_key()).
 NAMES = {
-    # Void (combat/ext hollowed riders): "It can't gain
+    # Void (the Hollowed riders): "It can't gain
     # Temporary Hit Points." / "It can't turn Invisible from an ordinary
     # temporary supernatural effect."
     "no_temp_hp": "No Temporary Hit Points",

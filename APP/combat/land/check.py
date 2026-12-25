@@ -51,8 +51,8 @@ class Study:
         """Room for a Large creature with its corner here, on dry or shallow ground."""
         return all(0 <= u < self.w and 0 <= v < self.h and (u, v) not in self.shut and (u, v) not in self.deep for u in (x, x + 1) for v in (y, y + 1))
 
-    def flood(self, start, big=False, wet=True):
-        ok = self.free if big else lambda x, y: 0 <= x < self.w and 0 <= y < self.h and (x, y) not in self.shut and (wet or (x, y) not in self.deep)
+    def flood(self, start, big=False):
+        ok = self.free if big else lambda x, y: 0 <= x < self.w and 0 <= y < self.h and (x, y) not in self.shut
         far, line = {start: 0}, [start]
         for c in line:
             for dx, dy in AROUND:

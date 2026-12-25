@@ -212,7 +212,7 @@ class Menus:
                 row["line"] = f"Brings allies onto the board{f' from level {level}' if level > 1 else ''}. {row['line']}"
         self.insights = {
             row["canonical_insight_id"]: {"record": row, "option": {"id": row["canonical_insight_id"], "name": row["display_name"], "line": insight_line(row)}}
-            for row in rules.catalog.list_insights(include_full=True)["records"] if row["selectable"]
+            for row in rules.catalog.list_insights()["records"] if row["selectable"]
         }
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {

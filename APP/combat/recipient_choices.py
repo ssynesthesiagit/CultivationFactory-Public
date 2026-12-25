@@ -35,7 +35,7 @@ def apply(ctx):
     ctx.target = ctx.targets[0] if len(ctx.targets) == 1 else None
 
 
-# Moved from combat/ext/rider_outcomes.py (engine-in fold): shared rider outcome helpers.
+# Shared rider outcome helpers
 def describe_untyped_roll_mode(ctx: Any, row: dict[str, Any], mode: str) -> str | None:
     """Missing roll descriptors remain GM text, using printed evidence rather than 'on None'.
 
@@ -128,8 +128,6 @@ def defeats(ctx: Any, spec: dict[str, Any]) -> None:
                     and ctx.engine.state.actors[who].current_hp <= 0)
     for _ in fallen:
         settle(ctx, spec.get("per_defeat") or [])
-    if spec.get("threshold") and len(fallen) >= int(spec["threshold"]):
-        settle(ctx, spec.get("threshold_effects") or [])
 
 
 def targets(ctx: Any, spec: dict[str, Any]) -> None:
@@ -272,10 +270,6 @@ def menu(ctx: Any, spec: dict[str, Any]) -> None:
         options = [row for row in spec.get("options") or [] if not nothing_to_act_on(ctx, subject, row.get("effects") or [])]
         ids = [str(row["id"]) for row in options]
         count = int(spec.get("count") or 1)
-        larger = spec.get("count_if_marked") or {}
-        prefix = te.MARK_PREFIX + te._mark_slug(str(larger.get("mark") or "")) + "."
-        if larger and any(c.condition_id.startswith(prefix) for c in subject.conditions.values()):
-            count = int(larger["count"])
         if not options:
             continue
         count = min(count, len(options))
@@ -306,36 +300,6 @@ def _menu_label(option: dict[str, Any]) -> str:
     if len(durations) == 1 and next(iter(durations)) in endings:
         label += " — " + endings[next(iter(durations))]
     return label
-
-
-def replacing(ctx: Any, spec: dict[str, Any]) -> None:
-    """Replace this named rider's previous effects from this caster, preserving all others.
-
-    The ledger stores only newly created condition/modifier instance IDs. Used
-    by Heat Pressure's 'only one effect from you at a time' rule.
-    """
-    from . import typed_executor as te
-
-    for subject in ctx.targets or ([ctx.target] if ctx.target else []):
-        ledger_id = te.mark_condition_id(str(spec["name"]), ctx.actor.entity_id)
-        old = next((c for c in subject.conditions.values() if c.condition_id == ledger_id), None)
-        if old:
-            for iid in (old.data or {}).get("conditions") or []:
-                condition = subject.conditions.pop(iid, None)
-                if condition:
-                    ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(subject.entity_id,),
-                                             payload={"condition_id": condition.condition_id, "instance_id": iid})
-            for mid in (old.data or {}).get("modifiers") or []:
-                if subject.modifiers.pop(mid, None):
-                    ctx.engine._append_event("MODIFIER_REMOVED", ctx.source, actor_id=subject.entity_id, target_ids=(subject.entity_id,),
-                                             payload={"modifier_id": mid})
-            ctx.engine._remove_condition(subject, ledger_id, ctx.source)
-        before_c, before_m = set(subject.conditions), set(subject.modifiers)
-        te.run_effects(replace(ctx, target=subject, targets=[subject]), spec.get("effects") or [])
-        ctx.engine._apply_condition(subject, ledger_id, ctx.source, ctx.actor.entity_id,
-                                    expires_on=te.effect_expiry(ctx, spec, subject, condition=True),
-                                    data={"conditions": sorted(set(subject.conditions) - before_c),
-                                          "modifiers": sorted(set(subject.modifiers) - before_m), "label": spec["name"]})
 
 
 def _spare(ctx: Any, spec: dict[str, Any]) -> None:

@@ -35,7 +35,7 @@ for _module in pkgutil.iter_modules(combat.__path__):
     importlib.import_module(f"combat.{_module.name}")  # most are first needed deep inside a turn or a picture of the table
 ROOT = Path(__file__).resolve().parents[1]
 NonAspectAuthorityService(root_dir=ROOT)  # the paths, backgrounds and Aspect catalogue
-CanonicalCatalogAuthorityService(ROOT).aspect_display_names(())  # every Aspect and talent
+CanonicalCatalogAuthorityService(ROOT)._load()  # every Aspect and talent
 bible_index(BIBLE_ROOT), talent_aspect_ids(), feature_choices.contracts(), source(), aspect_dao.authority()  # what a computer fighter's Dao is read from
 condition_table()  # the combat rules and their printed words
 special_ids()  # which abilities are Special Attacks

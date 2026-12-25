@@ -138,14 +138,12 @@ def _candidate_rules():
     global _CANDIDATE_RULES, _ACTION_RULES, _CANDIDATE_ONLY_RULES
     if _CANDIDATE_RULES is not None:
         return _CANDIDATE_RULES
-    from . import factory_compiler, granted_movement, object_rules
+    from . import factory_compiler, granted_movement
     from . import alternative_payments, creature_types, event_filters, movement_budget, speech, targeting
     from . import (
-        carry, recipients, loadout, prepared_actions, action_text as escape_options,
-        critical_attacks as attack_modifiers, effect_cover as docket_walls, ability_checks, attack_reach,
-        spatial_areas, posture, action_availability, area_safety, paid_relocation, life_state, relations, mounts,
-        objects, effect_choose_from, equipment_properties as ammunition,
-    )
+        carry, loadout, prepared_actions, action_text as escape_options, critical_attacks as attack_modifiers, effect_cover as docket_walls,
+        ability_checks, attack_reach, spatial_areas, posture, action_availability, area_safety, paid_relocation, life_state, relations, mounts,
+        objects, effect_choose_from, equipment_properties as ammunition)
     from . import save_adjustments
     from . import typed_executor
     from . import zones
@@ -156,12 +154,10 @@ def _candidate_rules():
     from . import typed_executor as spatial_absence
     from . import terrain_materials
     from . import terrain_patches
-    from . import technique_interception
     from . import divisions
     from . import effect_eligibility
     from . import suppression
     from . import item_uses
-    from . import penalty_instances
     from . import physiology
     from . import turn_uses
     _CANDIDATE_RULES = (
@@ -178,7 +174,6 @@ def _candidate_rules():
         terrain_patches.clear_allowed,
         terrain_materials.source_in_range,
         creature_types.kind_candidate_allowed,
-        technique_interception.candidate_alignment,
         dazed_one_action,
         dazed_move_blocked,
         docket_walls.wall_candidates,
@@ -202,13 +197,11 @@ def _candidate_rules():
         mounts.fear_allows_saddle_choice,
         voluntary_movement.gate,
         movement_budget.movement_allowed,
-        penalty_instances.supported_targets,
         no_bonus_actions,
         no_attacks,
         no_area_outside,
         summon_requires_command,
         no_dash,
-        object_rules.expression_permission,
         objects.candidate_allowed,
         once_per_creature.action_allowed,
         alternative_payments.legacy_option_admission,
@@ -238,12 +231,11 @@ def _candidate_rules():
         terrain_patches.repair_allowed,
         loadout.offered,
         turn_uses.nick_extra_attack_available,
-        targeting.nonally_willing_candidates,
     )
     # Action-level partition (see the docstring above): each rule here takes
     # its answer from the engine, the actor and the action alone, and never
     # reads its candidate argument. Checked rule by rule against the bodies
-    # in combat/ (ext/ and the engine modules that now own the folded rules);
+    # in combat/;
     # a rule that reads the candidate for any action (a target, a
     # destination, the candidate kind, a path) is not listed. Each name here
     # is the exact object in _CANDIDATE_RULES above.
@@ -257,7 +249,6 @@ def _candidate_rules():
         attack_modifiers.possessed_setting,
         terrain_materials.source_in_range,
         terrain_patches.clear_allowed,
-        technique_interception.candidate_alignment,
         dazed_one_action,
         effect_eligibility.candidate_allowed,
         carry.require_free_hands,
@@ -365,49 +356,6 @@ def query_target(engine, actor_id, source_id, target_id):
     return query_targets(engine, actor_id, ((source_id, target_id),))[(source_id, target_id)]
 
 
-def available_targets_for_actor(engine, actor_id, source_ids, *, during_attack=False):
-    """Return legal (action, target) pairs for a named actor in an isolated view.
-
-    Unlike query/query_targets this answers candidates for an actor who may not
-    own the current turn. During an ongoing attack sequence, action economy has
-    already been spent to start that sequence; ``during_attack`` restores only
-    the action availability needed to evaluate alternative attack targets.
-    It uses the same candidate pipeline, clears the live reaction provider, and
-    never mutates the caller's fight state.
-    """
-    sources = tuple(dict.fromkeys(source_ids))
-    if not sources:
-        return set()
-    copied = deepcopy(engine)
-    copied._gate4_reaction_provider = None
-    if during_attack:
-        # A fresh alternative-target enumeration must not inherit the already
-        # selected candidate or its bound projectile route from the live strike.
-        copied._active_candidate = None
-        copied._shot_geometry = None
-    actor = copied.state.actors.get(actor_id)
-    if actor is None:
-        return set()
-    copied.state.current_actor_id = actor_id
-    if during_attack:
-        actor.action_available = True
-    try:
-        copied.state.current_slot_index = copied.state.initiative_order.index(actor_id)
-    except (AttributeError, ValueError):
-        return set()
-    # This is an action-target query, not a movement menu. Generating moves
-    # here can query opportunity permissions, which may themselves need this
-    # same answer while an attack is resolving.
-    from .lazy_menu import query as lazy_projection
-    from .placement_menu import exhaustive
-    with candidate_pass(copied), exhaustive(), lazy_projection(False):
-        candidates = copied._generate_legal_candidates(sources=frozenset(sources))
-    return {(candidate.source_definition_id, target_id)
-            for candidate in candidates if candidate.actor_id == actor_id
-            and candidate.source_definition_id in sources
-            for target_id in (candidate.target_ids or ())}
-
-
 def _candidates(engine):
     """One real candidate pass for availability, never a discovery header.
 
@@ -462,7 +410,6 @@ def _answer_targets(engine, actor_id, pairs, available, observations):
     actor = engine.state.actors.get(actor_id)
     from .object_interaction import door_targets
     from .object_interaction import targets as property_targets
-    from .object_rules import expression_targets
     from .objects import object_targets
     sources = {source for source, _ in pairs}
     targets_by_source = {}
@@ -470,7 +417,7 @@ def _answer_targets(engine, actor_id, pairs, available, observations):
         action = engine.action_catalog.get(source_id)
         targets_by_source[source_id] = ({target_id for targets in (
                                              door_targets(engine, actor, action), property_targets(engine, actor, action),
-                                             expression_targets(engine, actor, action), object_targets(engine, actor, action))
+                                             object_targets(engine, actor, action))
                                          if targets is not None for target_id in targets}
                                         if actor is not None and action is not None else set())
     source_wide = {}
@@ -595,12 +542,12 @@ def range_reason(engine, actor, action):
         nearest = min(distances)
         height = f', counting your {actor.position.z * engine.grid.square_size_ft} ft height' if actor.position.z else ''
         return f'Out of range: the nearest square you can see is {nearest} ft away (range {limit} ft){height}.'
-    if kind not in {'HOSTILE_ENTITY', 'HOSTILE_ENTITY_OR_SELF', 'ALLY_OR_SELF', 'ANY_CREATURE'}:
+    if kind not in {'HOSTILE_ENTITY', 'ALLY_OR_SELF', 'ANY_CREATURE'}:
         return None
     def wanted(other):
         if other is actor or not other.active:
             return False
-        if kind in {'HOSTILE_ENTITY', 'HOSTILE_ENTITY_OR_SELF'}:
+        if kind == 'HOSTILE_ENTITY':
             return relation(engine, other, actor) == ENEMY
         if kind == 'ALLY_OR_SELF':
             return relation(engine, other, actor) == ALLY
@@ -638,7 +585,6 @@ def no_foe_in_range(engine, actor, action):
             reason = reason or range_reason(engine, actor, action)
     return reason
 
-# --- Folded from combat.ext.dazed_restriction, combat.ext.no_bonus_actions and combat.ext.no_dash (ENGINEIN2D).
 
 # Every condition id a printed Daze uses in the game today.
 DRUNKEN_DAZED = "condition:typed.drunken_dazed"

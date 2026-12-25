@@ -186,5 +186,5 @@ def heal(engine, subject_id, amount=20):
     from combat import prefight as st
 
     subject = engine.state.actors[subject_id]
-    ctx = st.context(engine, subject, st.feature_action(engine, subject, "test:healing"), [subject], {"pb": 3, "save_dc": 10, "cl": 5})
+    ctx = st.context(engine, subject, next(iter(engine.action_catalog.values())).model_copy(update={"source_definition_id": "test:healing"}), [subject], {"pb": 3, "save_dc": 10, "cl": 5})
     typed_executor.run_effects(ctx, [{"type": "healing", "applies_to": "target", "flat": amount, "evidence": "regains Hit Points"}])

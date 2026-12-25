@@ -6,7 +6,6 @@ resource totals. Stage 2 evaluates these formulas after causal activation.
 """
 
 from copy import deepcopy
-from collections.abc import Mapping
 import re
 from typing import Any
 
@@ -22,19 +21,6 @@ _PATH_RESOURCES = {
     "QI_CULTIVATION": ("tianxia.resource.qi", "Qi"),
     "SPIRIT_AWAKENING": ("tianxia.resource.resonance", "Resonance"),
 }
-
-
-def has_acquired_method(method: Any) -> bool:
-    """Recognize ownership through activation in an authenticated projection.
-
-    Consumers use this lifecycle predicate only after their normal projection
-    proof checks. It does not grant acquisition or authenticate a record.
-    """
-    return (
-        isinstance(method, Mapping)
-        and method.get("state") in {"acquired", "active"}
-        and bool(method.get("record_id"))
-    )
 
 
 def compile_method_mechanics(method: dict[str, Any], registry_sha256: str) -> dict[str, Any]:

@@ -52,7 +52,7 @@ def _call(model: str, prompt: str, timeout: int, workdir: Path, keys: list[str])
 AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 OUT = APP / "authority/typed_mechanics/resource_definitions.jsonl"
 SCHEMA = "TianxiaFoundry.ResourceDefinitionProposal.v1"
-COMMANDCODE_MODEL = "deepseek/deepseek-v4.1-flash"  # the only model to run through Command Code (owner 2026-09-26)
+COMMANDCODE_MODEL = "deepseek/deepseek-v4.1-flash"  # the only model to run through Command Code
 # Tracked already, or ordinary game terms rather than an owner's own resource.
 NOT_RESOURCES = {
     "Qi", "CP", "Stamina", "Resonance", "Martial Focus", "Cultivation Point", "Cultivation Points", "Hit Point", "Hit Points", "HP",

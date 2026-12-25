@@ -1,15 +1,10 @@
 """Check the display catalogs against the installed source Bible, not exported evidence."""
-import html
 import json
-import re
 from pathlib import Path
 
 import pytest
 
-from canonical_catalog.service import CanonicalCatalogAuthorityService
 from combat.typed_numbers import authority_mechanics
-from factory_authoring.record_display import present_records
-from non_aspect_authority.service import NonAspectAuthorityService
 from non_aspect_authority.subpath_excerpts import subpath_excerpt
 from tools.rebuild_subpath_excerpts import AUTHORITY, BIBLE_INDEX, INDEX_EXCERPTS, OWNER_EXCERPTS, bible_entries, build_excerpts
 
@@ -96,30 +91,3 @@ def test_generated_progression_index_matches_bible_headings():
         pytest.skip("The public snapshot does not include the generated Bible progression index")
     installed = json.loads(index_path.read_bytes())["entries"]
     assert installed == bible_entries(APP / "authority/bible")
-
-
-def test_every_path_subpath_and_aspect_card_is_the_opening_of_its_own_section():
-    """A creation card without its printed opening leaves the player choosing by name alone."""
-    _require_bible_and_catalogs()
-    authority = NonAspectAuthorityService(root_dir=APP)
-    choices = [
-        (row["display_name"], {"choice_id": row["path_id"], "content_type": "path", "ns1r_authority": row})
-        for row in authority.path_catalog()["records"]
-    ]
-    choices += [
-        (row["display_name"], {"choice_id": row["canonical_id"], "content_type": row["option_type"]})
-        for row in authority.subpath_catalog()["records"]
-    ]
-    choices += [
-        (row["display_name"], {
-            "choice_id": row["canonical_aspect_id"], "content_type": "aspect",
-            "source_reference": row["source_reference"],
-        })
-        for row in CanonicalCatalogAuthorityService(APP).list_aspects()["records"]
-    ]
-    assert choices
-    for name, choice in choices:
-        card = present_records(choice)["player_card"]["html"]
-        title, _, body = card.partition("</h3>")
-        assert name in html.unescape(title), name
-        assert re.sub(r"<[^>]+>", "", body).strip(), name

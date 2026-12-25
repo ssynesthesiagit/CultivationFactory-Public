@@ -233,17 +233,6 @@ def test_only_creatures_who_can_see_and_are_not_incapacitated_flank(trio, condit
             del subject.conditions["test"]
 
 
-def test_a_cannot_be_flanked_condition_stops_flanking(trio):
-    # The rule's own escape hatch: the target's standing condition rows can refuse flanking.
-    engine, attacker, ally, target = trio
-    assert flanks(engine, attacker, target)
-    target.conditions["test"] = ConditionInstance(instance_id="test",
-        condition_id="condition:typed.test_no_flank", source_definition_id="test:condition",
-        source_actor_id=target.entity_id, target_id=target.entity_id, applied_sequence=0,
-        data={"cannot_be_flanked": True})
-    assert not flanks(engine, attacker, target)
-
-
 def defender_positions():
     return {**places(attacker=(6, 5), partner=(6, 8), target=(5, 5)),
             FOE_ALLY: p(7, 5).model_dump()}
@@ -325,7 +314,7 @@ def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_p
         assert any(r["effect"] == "Test thicket field"
                    for r in roll.get("mode_sources", ()) if r["kind"] == "disadvantage"), roll
     foe_actor, ally_actor = engine.state.actors[FOE], engine.state.actors[ALLY]
-    preview = attack_modes.presentation_modes(engine, foe_actor, ally_actor, ranged=True)
+    preview = attack_modes.presentation_modes(engine, foe_actor, ally_actor)
     assert ("DISADVANTAGE" in preview) == (expected == "DISADVANTAGE")
 
 

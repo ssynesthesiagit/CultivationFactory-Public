@@ -14,7 +14,6 @@ from .space import point, position, projection, volume, ray as spatial_ray
 from .motion import terrain_cost
 from .resonance import normalize_media
 from .roof_geometry import RoofGeometry
-from .route_environment import normalize
 from .sight_lines import answers, bind
 from .terrain_materials import material_tag
 from .terrain_occlusion import terrain_visible
@@ -44,18 +43,6 @@ _CENTER_LIMIT = 64
 def _radius_position(x: int, y: int) -> Position:
     """Share frozen coordinates across overlapping radius keys, with a hard bound."""
     return Position(x=x, y=y)
-
-
-def scan_radius(width: int, height: int, centers: Iterable[tuple[int, int]], radius: int) -> tuple[Position, ...]:
-    """Original row-major Chebyshev scan; also the uncached reference path."""
-    if not centers:
-        return ()
-    return tuple(
-        Position(x=x, y=y)
-        for y in range(height)
-        for x in range(width)
-        if min(max(abs(x - cx), abs(y - cy)) for cx, cy in centers) <= radius
-    )
 
 
 def _radius_regions(width: int, height: int, centers: Iterable[tuple[int, int]], radius: int) -> tuple[Position, ...]:
@@ -112,7 +99,6 @@ def radius_geometry(width: int, height: int, centers: Iterable[tuple[int, int]],
 
 class SquareGrid:
     def __init__(self, document: dict):
-        self.route_regions = normalize(document.get('route_regions', []), document['width_squares'], document['height_squares'])
         self.width = int(document["width_squares"])
         self.height = int(document["height_squares"])
         self.square_size_ft = int(document["square_size_ft"])
@@ -125,7 +111,7 @@ class SquareGrid:
             for k, v in document["starting_positions"].items()
         }
         self.blocked: set[tuple[int, int]] = set()
-        # SIGHT_BLOCKED (tabletop maps, owner 2026-09-25): walls drawn as "blocks sight only" -
+        # SIGHT_BLOCKED (tabletop maps): walls drawn as "blocks sight only" -
         # they block line of sight but can be walked through (curtains, mist, paper screens).
         self.opaque: set[tuple[int, int]] = set()
         self.cover: set[tuple[int, int]] = set()
@@ -249,11 +235,6 @@ class SquareGrid:
             return any(z * 5 >= bottom and (top is None or z * 5 < top) for bottom, top in spans)
         height = self.terrain_heights.get(kind, {}).get((x, y))
         return height is None or z * 5 < height
-
-    def materials_at(self, cell):
-        """Authored material records at an altitude; no traversal or sight grant."""
-        from .terrain_materials import at
-        return at(self, cell)
 
     def roof_at(self, x: int, y: int):
         """Highest roof over this authored cell, including an open aperture."""
@@ -490,24 +471,14 @@ class SquareGrid:
         start: Position,
         goal: Position,
         *,
-        occupied: Iterable[Position | tuple[int, int]] = (),
         occupied_cells: Iterable[Position | tuple[int, int]] | None = None,
-        difficult_cells: set[tuple[int, int]] | None = None,
-        end_blocked_cells: Iterable[Position | tuple[int, int]] = (),
         max_cost_ft: int | None = None,
         footprint: Any | None = None,
         edge_allowed: Callable[[Position, Position], bool] | None = None,
-        extra_step_multiplier: int = 0,
-        extra_step_cost_ft: int = 0,
-        edge_surcharge: Callable[[Position, Position], int] | None = None,
-        edge_limit: Callable[[Position, Position], int] | None = None,
     ) -> tuple[tuple[Position, ...], int] | None:
         """Shortest legal route; edge_limit may further cap cumulative cost at each step."""
         start_t, goal_t = (start.x, start.y), (goal.x, goal.y)
-        occupied_t = self._cell_set(occupied)
-        if occupied_cells is not None:
-            occupied_t |= self._cell_set(occupied_cells)
-        difficult = difficult_cells or set()
+        occupied_t = self._cell_set(occupied_cells or ())
         if not self.placement_legal(
             start_t,
             footprint=footprint,
@@ -517,7 +488,7 @@ class SquareGrid:
         if not self.placement_legal(
             goal_t,
             footprint=footprint,
-            occupied_cells=occupied_t | self._cell_set(end_blocked_cells),
+            occupied_cells=occupied_t,
         ):
             return None
         queue: list[tuple[int, int, int, tuple[int, int]]] = [
@@ -542,18 +513,11 @@ class SquareGrid:
                     cell,
                     nxt,
                     footprint=footprint,
-                    difficult_cells=difficult,
-                    extra_step_multiplier=extra_step_multiplier,
                 )
                 if multiplier <= 0:
                     continue
-                extra = edge_surcharge(Position(x=cell[0], y=cell[1]), Position(x=nxt[0], y=nxt[1])) if edge_surcharge is not None else 0
-                if type(extra) is not int or extra < 0:
-                    raise ValueError('Movement edge surcharge requires nonnegative integer feet')
-                new_cost = cost + self.square_size_ft * multiplier + extra_step_cost_ft + extra
+                new_cost = cost + self.square_size_ft * multiplier
                 if max_cost_ft is not None and new_cost > max_cost_ft:
-                    continue
-                if edge_limit is not None and new_cost > edge_limit(Position(x=cell[0], y=cell[1]), Position(x=nxt[0], y=nxt[1])):
                     continue
                 if new_cost < best.get(nxt, 10**9):
                     best[nxt] = new_cost
@@ -760,48 +724,17 @@ class SquareGrid:
             return False
         return True
 
-    def line_of_physical_transmission(self, start: Position, end: Position) -> bool:
-        """Whether a physical signal can pass between points through represented solid terrain.
-
-        This deliberately ignores sight-only terrain and visual obscuration. It is
-        suitable for contact or vibration senses; visual queries should continue
-        to use :meth:`line_of_sight` and the engine's zone-aware sight policy.
-        """
-        ray = spatial_ray(start, end) if start.z or end.z else self.ray_cells(start, end)
-        if self.centerline_cells:
-            # Check only BLOCKED regions: occluder_spans also contains
-            # SIGHT_BLOCKED geometry, which must not stop physical transmission.
-            from .terrain_occlusion import cross_hit
-            cells = {tuple(cell[:2]): (cell[2] * 5 if len(cell) > 2 else 0) for cell in ray[1:-1]}
-            for region in self._occluder_regions:
-                if region['terrain_type'] != 'BLOCKED':
-                    continue
-                mode = region.get('occluder', 'cell') if self.occluder_policy == 'cross-v1' else 'cell'
-                bottom = region.get('base_altitude_ft', 0) if region.get('height_ft') is not None else 0
-                top = bottom + region['height_ft'] if region.get('height_ft') is not None else None
-                for raw in region['cells']:
-                    cell = (int(raw['x']), int(raw['y']))
-                    if mode == 'centerline':
-                        if cross_hit(start, end, cell, bottom, top):
-                            return False
-                    elif cell in cells and bottom <= cells[cell] and (top is None or cells[cell] < top):
-                        return False
-            return True
-        return not any(self.terrain_at(cell, 'BLOCKED') for cell in ray[1:-1])
-
     def line_of_sight_between_cell_sets(
         self,
         a_cells: Iterable[Position | tuple[int, int]],
         b_cells: Iterable[Position | tuple[int, int]],
-        *,
-        obscured_cells: set[tuple[int, int]] | None = None,
     ) -> bool:
         left = sorted({point(cell) for cell in a_cells})
         right = sorted({point(cell) for cell in b_cells})
-        known = {} if obscured_cells else answers(self)
+        known = answers(self)
         return any(
             known[a, b] if (a, b) in known else
-            self.line_of_sight(position(a), position(b), obscured_cells=obscured_cells)
+            self.line_of_sight(position(a), position(b))
             for a in left
             for b in right
         )
@@ -818,29 +751,6 @@ class SquareGrid:
             )
             else 0
         ))
-
-    def cover_bonus_between_cell_sets(
-        self,
-        attacker_cells: Iterable[Position | tuple[int, int]],
-        target_cells: Iterable[Position | tuple[int, int]],
-        *,
-        obscured_cells: set[tuple[int, int]] | None = None,
-    ) -> int:
-        # The attacker may use any legal sight line from its occupied footprint
-        # to any exposed target cell. Cover applies only when every available
-        # legal line crosses typed cover geometry.
-        bonuses: list[int] = []
-        for a in sorted({point(cell) for cell in attacker_cells}):
-            for b in sorted({point(cell) for cell in target_cells}):
-                start = position(a)
-                end = position(b)
-                if self.line_of_sight(
-                    start,
-                    end,
-                    obscured_cells=obscured_cells,
-                ):
-                    bonuses.append(self.cover_bonus(start, end))
-        return min(bonuses) if bonuses else 0
 
     def cells_in_radius(self, center: Position, radius_cells: int) -> tuple[Position, ...]:
         cells = self.cells_in_radius_of_cells((center,), radius_cells)

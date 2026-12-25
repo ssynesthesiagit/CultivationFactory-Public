@@ -75,8 +75,6 @@ def test_opposing_modes_for_same_recipient_and_roll_cancel():
 
 
 @pytest.mark.parametrize("effect,expected", [
-    ({"type": "expose", "bonus": 2, "applies_to": "target"}, 2),
-    ({"type": "expose", "bonus": "pb", "applies_to": "target"}, 3),
     ({"type": "next_damage_taken_bonus", "formula": "pb", "applies_to": "target"}, 2),
     ({"type": "next_damage_taken_bonus", "amount": 1, "formula": "key_ability_modifier", "applies_to": "target"}, 2),
     ({"type": "save_bonus", "flat": 2, "abilities": ["DEX"], "applies_to": "self"}, 2),
@@ -167,7 +165,7 @@ def test_known_empty_enemy_scopes_do_not_create_future_opportunities():
     assert value(condition, target_kind="ALLY_OR_SELF") == 0
     assert value(condition, target_kind="SELF") == 0
     assert value(condition, target_kind="SELF", area={"size_ft": 10, "shape": "sphere"}) == 8
-    mark = {"type": "expose", "bonus": 2, "applies_to": "target"}
+    mark = {"type": "next_damage_taken_bonus", "formula": "pb", "applies_to": "target"}
     assert value({"type": "attack", "on_hit": [mark]}, target_kind="SELF") == 0
     assert value({"type": "save", "ability": "CON", "on_fail": [mark]}, target_kind="SELF") == 0
     assert value({"type": "save", "ability": "CON", "applies_to": "self", "on_fail": [mark]}, target_kind="SELF") == 0

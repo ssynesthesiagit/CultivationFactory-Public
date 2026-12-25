@@ -66,5 +66,5 @@ class Rules:
     def training(self) -> dict[str, Any]:
         """How each Aspect, Talent and Recorded Art is learned during creation."""
         return build_creation_training_contract(
-            self.records, target_cl=1, power_band=None, canonical_talent_resolver=self.catalog.resolve_talent_id,
+            self.records, target_cl=1, canonical_talent_resolver=self.catalog.resolve_talent_id,
         )

@@ -7,7 +7,7 @@ from app.core import FoundryError
 from combat import table_advance as ta, table_levelup as lu
 from non_aspect_authority.method_mechanics import compile_method_mechanics
 from stage2.formulas import evaluate_formula
-from tests.grow5_support import BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, ahead, choices, _reach
+from tests.grow5_support import BODY, QI, PID, ROOT, TALENTS, ASPECT, baseline, install, service, gain, _reach
 
 
 def method_sheet(path=BODY, mid="METHOD-002"):
@@ -172,7 +172,7 @@ def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_pa
     s = start(tmp_path)
     before = s.combat._factory_owner_sheet(PID)
     s.change_method(PID, payload(save=True))
-    s.level_up(PID, choices(ahead(s)))
+    gain(s)
     with pytest.raises(FoundryError, match="Undo later levels"):
         s.undo_method(PID)
     s.undo_level(PID)
@@ -187,7 +187,7 @@ def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_pa
 
 def test_switch_after_level_requires_method_undo_before_level_undo(tmp_path):
     s = start(tmp_path)
-    s.level_up(PID, choices(ahead(s)))
+    gain(s)
     before = s.combat._factory_owner_sheet(PID)
     s.change_method(PID, payload(save=True))
     with pytest.raises(FoundryError, match="after this level"):

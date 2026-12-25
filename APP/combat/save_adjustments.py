@@ -3,16 +3,6 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-
-def payable(engine, actor, resource_id, amount, *, source_id):
-    """Read-only affordability including the shared prior-event resource veto."""
-    from .activation_payments import prior_event_only
-    return actor.resources.get(resource_id, 0) >= amount and prior_event_only(
-        engine, actor, resource_id, amount, {'source_id': source_id}) is not False
-
-
-# --- Folded from APP/combat/ext/save_against.py (ENGINLIVE15).
-from types import SimpleNamespace
 from typing import Any
 
 from .typed_executor import is_active_typed_condition
@@ -26,12 +16,10 @@ def save_against(ctx: Any, subject: Any, ability: str, named: Any) -> dict[str, 
 
 
 def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id: str, forced_by: str | None,
-                 wanted_mode: str | None = None, *, resolve_bonus: bool = True,
-                 support_receipts: list | None = None) -> dict[str, Any] | None:
-    """Consume matching grants, preserving attribution and optional numeric support.
+                 *, support_receipts: list | None = None) -> dict[str, Any] | None:
+    """Consume matching grants, preserving attribution.
 
-    Mode-only readers never select or spend numeric bonuses. Actual typed saves
-    may also collect their provider receipts before next-save grants disappear.
+    Actual typed saves may also collect their provider receipts before next-save grants disappear.
     ``of_source`` in the rule: only saves the condition's own source forces ("saves against your abilities"),
     and with ``aspect`` only those of that Aspect ("against your Yang"), with ``of`` only those of abilities with one of
     these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force;
@@ -47,7 +35,7 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
     from .typed_reactions import _typed
 
     in_state = lambda engine, who, state: _in_state(engine, who, who, state)
-    modes, used, bonus = [], [], 0
+    modes, used = [], []
     support_sources = []
     for instance_id, condition in subject.conditions.items():
         if not is_active_typed_condition(condition):
@@ -72,20 +60,10 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
         if not rule or (abilities and code not in abilities) or (against and not against & wanted) or rule.get("and") and not wanted & set(rule["and"]):
             continue
         mode = str(rule.get("mode") or "ADVANTAGE")
-        if wanted_mode is not None and mode != wanted_mode:
-            continue
         modes.append(mode)
         if mode == 'ADVANTAGE' and condition.source_actor_id and condition.source_definition_id:
             support_sources.append({'actor_id': condition.source_actor_id,
                                     'source_id': condition.source_definition_id})
-        if mode == 'ADVANTAGE' and resolve_bonus:
-            from .support_values import condition_purpose, resolve_save_bonus
-            from .typed_executor import condition_rules
-            purpose = condition_purpose(SimpleNamespace(condition_id='', data={'origin_save': {'named': sorted(wanted)}}))
-            provider = engine.state.actors.get(condition.source_actor_id)
-            if (purpose is not None and provider is not None
-                    and not any(code in (row.get('no_save_advantage') or []) for row in condition_rules(subject))):
-                bonus += resolve_save_bonus(engine, provider, subject, condition.source_definition_id, purpose)
         if rule.get("next"):
             used.append(instance_id)
     for instance_id in used:
@@ -97,7 +75,7 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
         support_sources = []
     if support_receipts is not None:
         support_receipts.extend(s for s in support_sources if s not in support_receipts)
-    return {"bonus": bonus, "modes": modes} if modes else None
+    return {"bonus": 0, "modes": modes} if modes else None
 
 
 def native_advantage(engine: Any, subject: Any, ability: str, dc: int,
@@ -109,15 +87,13 @@ def native_advantage(engine: Any, subject: Any, ability: str, dc: int,
     Separate mode callbacks preserve Advantage/Disadvantage cancellation.
     """
     from .typed_executor import condition_rules
-    grant = stored_modes(engine, subject, ability, context.get('named') or (), source_id, context.get('source_actor_id'),
-                         resolve_bonus=not context.get('mode_only', False))
+    grant = stored_modes(engine, subject, ability, context.get('named') or (), source_id, context.get('source_actor_id'))
     if grant is None:
         return None
     if any(ability.upper() in (row.get('no_save_advantage') or []) for row in condition_rules(subject)):
         grant['modes'] = [mode for mode in grant['modes'] if mode != 'ADVANTAGE']
     return grant
 
-# --- Folded from APP/combat/ext/save_bonus_status.py (ENGINLIVE15).
 from typing import Any
 
 
@@ -138,7 +114,7 @@ def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
     abilities = [str(value).upper()[:3] for value in eff.get("abilities") or [] if str(value).strip()]
     against = [str(value).lower() for value in eff.get("against") or []]
     family = str(eff.get("family") or "")
-    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+    for subject in typed_executor.effect_subjects(ctx, eff, harmful=False):
         if subject is None or not subject.active:
             continue
         if family:  # "A creature can benefit from only one Warding Talisman at a time": the new one replaces the old
@@ -242,7 +218,6 @@ def native_save_bonus(engine: Any, subject: Any, ability: str, dc: int,
     total = _bonus(engine, subject, ability, named)
     return total or None
 
-# --- Folded from APP/combat/ext/repeat_saves.py (ENGINLIVE15).
 from typing import Any
 
 
@@ -363,7 +338,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
     if (ctx.typed.get("area") or {}).get("centered_on_self"):  # everyone the area holds, not only the nearest
         from .typed_executor import default_subjects
 
-        chosen = [subject for subject in default_subjects(ctx, eff, harmful=False) if _answerable(subject, eff)]
+        chosen = [subject for subject in default_subjects(ctx, eff) if _answerable(subject, eff)]
     if eff.get("choose_targets"):
         available = sorted((subject for subject in ([aimed] if zone else engine.state.actors.values())
                             if _in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, eff)),
@@ -451,7 +426,6 @@ def on_repeat_success(engine: Any, record: dict[str, Any]) -> None:
             ctx = te.Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, [holder], holder, {})
             te.run_effects(ctx, list(rows))
 
-# --- Folded from APP/combat/ext/save_trigger_riders.py (ENGINLIVE15).
 from typing import Any
 
 
@@ -586,7 +560,7 @@ def _fire(ctx: Any, subject: Any, action: Any, rider: dict[str, Any]) -> None:
     rows = [{**row, **({"option": option} if option else {})} for row in rider["effects"]]
     said = "; ".join(text for text in (_words(str(row.get("type") or ""), option, subject.display_name)
                                        for row in rows) if text) or "one effect of your choosing"
-    # PASSIVE_TRIGGERED is the engine's own "something resolved on its own" line (combat/ext/placed.note), so a
+    # PASSIVE_TRIGGERED is the engine's own "something resolved on its own" line (combat/zones.note), so a
     # saved fight reloads through the ordinary reducer instead of meeting a new event type it cannot rebuild.
     engine._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                          target_ids=(subject.entity_id,),

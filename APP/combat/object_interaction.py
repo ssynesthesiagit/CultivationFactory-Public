@@ -263,18 +263,6 @@ def evidence(obj, kind=None):
     return value if isinstance(value, dict) and (kind is None or value.get("kind") == kind) else None
 
 
-def learn(ctx, obj, facts):
-    """Retain exactly the reader's allowlisted findings for its actor, privately."""
-    from .information_results import private_records, record_private
-    feature = str(ctx.typed.get("source") or ctx.source)
-    old = private_records(ctx.engine, ctx.actor, feature, "object_inspection").get(obj.object_id)
-    known = dict(old["public"]["facts"]) if old else {}
-    known.update(facts)
-    record_private(ctx.engine, ctx.actor, ctx.source, feature, "object_inspection", obj.object_id,
-                   {"kind": "object_inspection", "ability": ctx.action.display_name,
-                    "object_id": obj.object_id, "facts": known})
-
-
 def findings(engine, observer):
     # Own journal only: never project sealed object facts or another reader's results.
     from .information_results import private_records
@@ -389,12 +377,12 @@ def resolve(engine, actor, action, obj, candidate, intent):
     return True
 
 
-"""Objects an effect makes and depends on: prisons, shells, cages, shelters (rider lane C12, 2026-09-30 -- shared helper).
+"""Objects an effect makes and depends on: prisons, shells, cages, shelters (shared helper).
 
 Many printed effects make an object with its own numbers and tie the effect to it: "The shell is also an object with AC 12 +
 your Proficiency Bonus and Hit Points equal to 10 + twice your Cultivation Level. If the shell is destroyed, the effect ends"
 (Ice Coffin), Thousand-Facet Prison, Void Prison, Glass Prison, Glass Coffin Without Death, Stone-Lung Shelter. Objects
-already exist on the table (RuntimeObjectState, combat/object_rules.py, "Attack an object" in combat/ext/objects.py); what
+already exist on the table (RuntimeObjectState, combat/object_rules.py, "Attack an object" in combat/objects.py); what
 was missing was one shared way for a typed ability to say which effect the object guards. This module is that helper; any
 plug-in may call ``place`` directly, typed data uses the ``bound_object`` effect.
 
@@ -424,7 +412,7 @@ and "*" ("20+3*cl", "15+half_pb").
 Lifecycle (both directions are evented, so a saved fight replays them):
   destroyed first    any damage that brings the object to 0 HP (Attack an object, an area that damages objects, ...) ends
                      exactly the guarded condition instances and areas, runs ``on_destroyed``, and says so in the log;
-                     the held creature's freedom is reported to combat/ext/hold_escapes.py (``destroyer``: who broke it)
+                     the held creature's freedom is reported (``destroyer``: who broke it)
   effect ends first  when none of the guarded instances/areas is left (a successful repeat save, Concentration lost,
                      expiry), the object is removed (destroyed, no damage), so nothing is left standing on the map
 
@@ -573,9 +561,9 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
     at = str(row.get("at") or ("zone" if row.get("guards_zone") and not names else "holder"))
     zone = _newest_zone(ctx.engine, ctx.source, ctx.actor.entity_id) if row.get("guards_zone") or at in SIDES else None
     zone_ids = [zone.zone_id] if zone is not None and row.get("guards_zone") else []
-    from .typed_executor import _default_subject
+    from .typed_executor import effect_subjects
 
-    holders = _default_subject(ctx, row, harmful=False) if row.get("applies_to") in ("self", "ally") and names else [subject for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)) if subject is not None] if names else []
+    holders = effect_subjects(ctx, row, harmful=False) if row.get("applies_to") in ("self", "ally") and names else [subject for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)) if subject is not None] if names else []
     if at in ("cardinals", "parts"):
         from .joined_areas import part_centres
 

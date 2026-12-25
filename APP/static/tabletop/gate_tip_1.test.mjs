@@ -1,6 +1,6 @@
 // node --test APP/static/tabletop/gate_tip_1.test.mjs
 //
-// GATETIP1: hovering an unseen square that lies inside a heavily obscured zone (Gate of the Inner Sea) still shows
+// Hovering an unseen square that lies inside a heavily obscured zone (Gate of the Inner Sea) still shows
 // that zone's card plus one plain line saying why the square is dark. Hovering a square hidden by nothing the client
 // already knows shows no new information.
 import test from 'node:test';

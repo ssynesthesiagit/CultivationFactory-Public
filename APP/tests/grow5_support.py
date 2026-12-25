@@ -3,7 +3,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from combat import table_advance as ta, table_levelup as lu
+from combat import table_advance as ta
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from stage2.ability_changes import published_path_records
@@ -66,29 +66,20 @@ def service(root, path=QI):
     return result
 
 
-def ahead(s):
-    """What the next level offers."""
-    return lu.menu(s.combat._factory_owner_sheet(PID), s._catalog_talents(), {}, s._catalog_insights())
-
-
-def choices(options, index=0):
-    selected = {g["path_id"]: next(r for r in g["options"] if not r["requires_confirmation"])
-                for g in options["subpaths"]}
-    return {"cl": options["cl"], "talent_ids": [TALENTS[index]["canonical_talent_id"]],
-            "subpaths": {pid: r["id"] for pid, r in selected.items()},
-            "feature_choices": {b["feature_id"]: b["options"][0]["id"]
-                                for r in selected.values() for b in r.get("build_choices") or []}}
+def gain(s, **row):
+    """Record the next level, as the level page does."""
+    saved = ta.normalized(s.buttons.get(PID).get("advancement"))
+    before = {key: deepcopy(value) for key, value in saved.items() if key not in ("levels", "notes")}
+    cl = ta.known(s.combat._factory_owner_sheet(PID))["cl"] + 1
+    saved["levels"].append({"cl": cl, "subpaths": {}, "feature_choices": {}, "source": "level", "at": ta.now(), **row, "before": before,
+                            "after_key": ta.overlay_key({key: value for key, value in saved.items() if key != "levels"})})
+    s.buttons.save_advancement(PID, saved)
 
 
 def _reach(s, cl):
-    """Commit levels until the next level to plan is cl (talent i per committed level)."""
-    for i in range(cl - 2):
-        view = ahead(s)
-        assert view["cl"] == i + 2
-        payload = choices(view, i)
-        if view["advancement_choice"]:
-            payload.update(advancement="ability", changes={"CON": 2})
-        s.level_up(PID, payload)
+    """Gain levels until the next one is cl."""
+    for _ in range(cl - 2):
+        gain(s)
 
 
 def install(root, sheet):

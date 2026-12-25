@@ -1,4 +1,4 @@
-// Zones on the table (owner 2026-09-27): what a lasting effect's zone looks like and says.
+// Zones on the table: what a lasting effect's zone looks like and says.
 //
 // The engine decides what a zone does (combat rules; presentation.zones).  This module only
 // reads a zone and answers display questions: which material to paint, where its edge runs,
@@ -137,8 +137,8 @@ function nameFromDefinition(id) {
 // before the looks existed -- and is drawn exactly as it always was (see darknessComposition).
 export const DARKNESS_LOOKS = new Set(["veil", "pitch", "tentacles"]);
 
-// How much of the floor each look hides once the whole area is drawn, as the owner's brief puts it (2026-10-03
-// 03:38): "a more transparent darkness" (45-55% hidden), "still slightly transparent but almost pitch black"
+// How much of the floor each look hides once the whole area is drawn, in words:
+// "a more transparent darkness" (45-55% hidden), "still slightly transparent but almost pitch black"
 // (88-92%), and "dark tentacles you can barely see" waving over a see-through veil.
 export const DARKNESS_FILL = {veil: 0.5, pitch: 0.9, tentacles: 0.44};
 
@@ -180,7 +180,7 @@ export function zoneLook(zone) {
     typed, material, difficult,
     obscured: obscuredLevel(visual.obscured ?? profile.obscured),
     darkness: visual.darkness === true || profile.darkness === true,
-    // Which look this darkness is drawn with (owner 2026-10-03 03:38), or null when the engine has not said --
+    // Which look this darkness is drawn with, or null when the engine has not said --
     // another Aspect's darkness, an area saved before the looks existed, or an unreadable value. Null is not a
     // look: it keeps the drawing that darkness has always had, rather than picking one on the player's behalf.
     darknessLook: DARKNESS_LOOKS.has(visual.darkness_look) ? visual.darkness_look : null,
@@ -290,7 +290,7 @@ export function zoneTooltip(zone, look, {round = 0, owner = null, foe = null} = 
                                                        : `Beside it: Action, ${breach.ability} (${breach.skill}) to open a section`);
   if (wall?.cover) lines.push("Gives cover");
   if (wall?.moveCost) lines.push(`Costs ${wall.moveCost}× movement`);
-  // The talents it carries (owner 2026-09-27: Numbing Darkness, Pure Darkness), and what they do while you stay inside.
+  // The talents it carries (Numbing Darkness, Pure Darkness), and what they do while you stay inside.
   if ((profile.talents || []).length) lines.push(`With ${profile.talents.join(" and ")}`);
   for (const rule of profile.inside || []) {
     if (rule.reading) lines.push(`${rule.name && rule.name !== look.name ? `${rule.name}: ` : ""}while inside (${whoText(rule.who || "any", foe)}): ${rule.reading}`);

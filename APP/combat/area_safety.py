@@ -17,7 +17,7 @@ from .relations import ALLY, ENEMY, relation
 from .spatial_areas import zone_contains
 from .speech import can_hear_from
 from .source_expressions import numbers_of
-from .typed_executor import Context, _area_targets, cant_hear, effect_subjects, save_subjects
+from .typed_executor import Context, _area_targets, effect_subjects, save_subjects
 
 
 def harmful_effect(ctx, row, *, saving_throw=False):
@@ -179,7 +179,6 @@ def harmful_recipients(ctx, effects):
     """
     return {who for who, own in _risk(ctx, effects) if not own}
 
-# --- Folded from APP/combat/ext/area_suppression.py (ENGINLIVE20).
 import copy
 from typing import Any
 
@@ -187,9 +186,6 @@ from .history_feed import note
 
 KEY = "suppressed"
 SOURCE = "system:area_suppression"
-AREA_ENDS = "UNTIL_AREA_ENDS"
-
-
 # ------------------------------------------------------------------------------------------------ queries
 def records(zone: Any) -> list[dict[str, Any]]:
     return list((getattr(zone, "trigger_profile", None) or {}).get(KEY) or [])
@@ -332,91 +328,29 @@ def restore_area(ctx: Any, row: dict[str, Any]) -> None:
                 _restore(engine, zone, record)
 
 
-def suppress(engine: Any, by: Any, zone: Any, until: str, source: str, cells: Any = None,
-             *, bindings: list[dict[str, str]] | None = None, retain_whole_when_empty: bool = False,
-             lent_patch: str | None = None) -> dict[str, Any] | None:
+def suppress(engine: Any, by: Any, zone: Any, until: str, source: str, cells: Any = None) -> dict[str, Any] | None:
     """Take ``cells`` (Positions; None = the whole area) out of the stored area ``zone`` until the expiry name ``until``.
-    Returns the record, or None when nothing was taken out. Optional ``bindings``
-    name exact condition instances (see gate2_engine.suppress_sources);
-    all must end before the area resumes. Optional ``lent_patch`` names a zone
-    dropped when this record ends. Its original duration still passes."""
+    Returns the record, or None when nothing was taken out. Its original duration still passes."""
     from .gate2_runtime_models import Position
 
-    if type(retain_whole_when_empty) is not bool or (retain_whole_when_empty and cells is not None):
-        raise ValueError("Retained whole suppression requires a boolean whole-area opt-in.")
     if not _stored(engine, zone) or not zone.active:
         return None
     order = [[c.x, c.y] for c in zone.affected_cells]
-    if retain_whole_when_empty:
-        order=[list(c) for c in dict.fromkeys(tuple(c) for c in [*order,
-            *(c for r in records(zone) for c in r.get("order") or []),
-            *(c for r in records(zone) for c in r.get("cells") or [])])]
     wanted = order if cells is None else [[c.x, c.y] for c in cells]
     taken = [cell for cell in order if cell in wanted]
-    if not taken and not (cells is None and retain_whole_when_empty):
+    if not taken:
         return None
     record = {"key": f"{source}:{engine.state.event_sequence}", "by": by.entity_id, "source": source, "until": str(until),
-              "all": int(cells is None), "cells": taken, "order": order,
-              **({"bindings": bindings} if bindings else {}),
-              **({"lent_patch": lent_patch} if lent_patch else {})}
+              "all": int(cells is None), "cells": taken, "order": order}
     zone.affected_cells = tuple(Position(x=x, y=y) for x, y in order if [x, y] not in taken)
     zone.trigger_profile = {**zone.trigger_profile, KEY: [*records(zone), record]}
     _save(engine, zone)
     return record
 
 
-def add_binding(engine: Any, zone: Any, record: dict[str, Any], binding: dict[str, str]) -> None:
-    """Share an already-suspended area between exact condition bindings."""
-    record["bindings"] = [*record.get("bindings", []), binding]
-    zone.trigger_profile = {**zone.trigger_profile, KEY: [
-        record if row.get("key") == record["key"] else row for row in records(zone)]}
-    _save(engine, zone)
-
-
-def binding_restores(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
-    """Bound source areas resume when their last suppression condition ends."""
-    if event_type != "CONDITION_REMOVED":
-        return
-    from .gate2_engine import binding_live
-
-    for zone in list(engine.state.zones.values()):
-        for record in records(zone):
-            if record.get("bindings") and not any(binding_live(engine, ref) for ref in record["bindings"]):
-                if zone.active:
-                    _restore(engine, zone, record)
-                else:
-                    zone.trigger_profile = {**zone.trigger_profile, KEY: [
-                        row for row in records(zone) if row.get("key") != record["key"]]}
-                    _save(engine, zone)
-
-
-def _drop_lent_patch(engine: Any, record: dict[str, Any]) -> None:
-    from . import zones as placed
-
-    patch = engine.state.zones.get(record.get("lent_patch"))
-    if patch is not None and patch.active:
-        placed.drop(engine, patch, "SUPPRESSION_ENDED")
-
-
-def area_ended(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
-    """An ended area retires its suppression records and any squares lent to patches."""
-    if event_type != "ZONE_REMOVED":
-        return
-    zone = engine.state.zones.get((kwargs.get("payload") or {}).get("zone_id"))
-    rows = records(zone)
-    if not any(record.get("lent_patch") for record in rows):
-        return
-    zone.trigger_profile = {key: value for key, value in zone.trigger_profile.items() if key != KEY}
-    engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id,
-                         payload={"zone": zone.model_dump(mode="json")})
-    for record in rows:
-        _drop_lent_patch(engine, record)
-
-
 def _restore(engine: Any, zone: Any, record: dict[str, Any]) -> None:
     from .gate2_runtime_models import Position
 
-    _drop_lent_patch(engine, record)
     kept = [row for row in records(zone) if row.get("key") != record.get("key")]
     profile = {k: v for k, v in zone.trigger_profile.items() if k != KEY}
     if kept:
@@ -1050,22 +984,6 @@ def ai_only_against_foes(engine: Any, actor: Any, candidate: Any, action: Any) -
         return construct.team_id != actor.team_id
     return any(engine.state.actors.get(z.owner_id) is not None and engine.state.actors[z.owner_id].team_id != actor.team_id
                for z in areas_at(engine, cell, row.get("excludes") or (), magical_only=bool(row.get("magical_only"))))
-
-
-def restore_record(engine: Any, zone: Any, key: str) -> bool:
-    """Restore one actual saved suppression record, preserving other sources.
-
-    Source lifetimes may use a recognized UNTIL_REMOVED token when an explicit
-    native restoration/removal event owns their end. No matching live record
-    means no mutation or event; no saved area can be resurrected by this call.
-    """
-    if not _stored(engine, zone) or not zone.active:
-        return False
-    record = next((r for r in records(zone) if r.get("key") == key), None)
-    if record is None:
-        return False
-    _restore(engine, zone, record)
-    return True
 
 
 def is_corpse(other):

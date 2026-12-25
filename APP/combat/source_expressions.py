@@ -9,58 +9,9 @@ evidence. Receipts contain only strings and survive bundle sealing/replay.
 This public helper is shared by expression policies; it registers no hooks and
 confers no action, resource, Aspect access or numeric benefit by itself.
 """
-from functools import lru_cache
-from hashlib import sha256
 import json
-from pathlib import Path
 
-APP = Path(__file__).resolve().parents[1]
-RULES_TEXT = APP / 'authority/typed_mechanics/rules_text.json'
-POLICIES = APP / 'combat/rules/source_expressions'
-
-
-def validate_policy(policy, texts):
-    """Validate a reviewed policy against current canonical source bytes."""
-    def bound(source, digest, quote):
-        text = texts.get(source)
-        return (isinstance(text, str) and isinstance(quote, str) and bool(quote)
-                and quote in text and sha256(text.encode('utf-8')).hexdigest() == digest)
-
-    if not bound(policy['grant_source'], policy['grant_sha256'], policy['grant_quote']):
-        raise ValueError('Expression policy granting source has changed')
-    out = {}
-    for fact in policy['facts']:
-        source = fact['source_id']
-        if source in out or not bound(source, fact['text_sha256'], fact['quote']):
-            raise ValueError('Expression fact is duplicate or its source has changed')
-        if (not isinstance(fact['expression'], str) or not fact['expression']
-                or not policy['allowed_aspects']
-                or any(not isinstance(s, str) or not s for s in policy['allowed_aspects'])):
-            raise ValueError('Expression fact requires an expression and legal Aspect scope')
-        out[source] = {
-            'allowed_aspects': tuple(policy['allowed_aspects']),
-            'receipt': {'source_id': source, 'text_sha256': fact['text_sha256'],
-                        'quote': fact['quote'], 'expression': fact['expression'],
-                        'grant_source': policy['grant_source'],
-                        'grant_sha256': policy['grant_sha256']},
-        }
-    return out
-
-
-@lru_cache(maxsize=None)
-def _policy(name):
-    if not name.replace('_', '').isalnum():
-        raise ValueError('Invalid expression policy name')
-    return validate_policy(json.loads((POLICIES / (name + '.json')).read_text()),
-                           json.loads(RULES_TEXT.read_text()))
-
-
-def reviewed_expression(policy, source_id):
-    """Return an authenticated expression fact, or None for unknown sources."""
-    return _policy(policy).get(source_id)
-
-"""Small public helpers shared by the rider lane C4 plug-ins (rider lane C4, 2026-09-30): sand_riders.py, sand_burial.py,
-void_riders.py and later Aspects. Pure queries except ``cultivation_check``, which rolls and records one evented check.
+"""Small public helpers shared by the Aspects. Pure queries except ``cultivation_check``, which rolls and records one evented check.
 
 - ``mechanic_of(action)``: the printed ability a compiled action resolves (its typed ``option_of`` or ``source``), "" for none.
 - ``mechanic_at(engine, source_id)``: the same for a source id seen on an event or condition (a zone trigger id is resolved to
@@ -103,62 +54,10 @@ def is_path_or_subpath_feature(record_id: Any) -> bool:
     return any(part in text for part in PATH_SUBPATH_PARTS)
 
 
-def attack_target_key(ctx: Any, target: Any) -> str:
-    """Attack/target identity shared by Brute riders and Hammer collision guards.
-
-    String cache keys survive the executor's on-hit cache copy. The event
-    sequence separates successive attacks (or Brutal Shove contests, rider lane C16), even when their action is the same;
-    derived Dominoes attacks cannot replace their parent shove's identity.
-    """
-    sequence = next((event.sequence for event in reversed(ctx.engine.events)
-                     if event.event_type in ("ATTACK_ROLLED", "CHECK_ROLLED") and event.actor_id == ctx.actor.entity_id
-                     and event.source_definition_id == ctx.source and target.entity_id in event.target_ids), 0)
-    return f"{sequence}:{target.entity_id}"
-
-
 def mechanic_at(engine: Any, source_id: str) -> str:
     source = str(source_id or "")
     action = engine.action_catalog.get(source) or engine.action_catalog.get(source.split(":zone")[0].split(":own")[0].split("#")[0])
     return mechanic_of(action) if action is not None else ""
-
-
-def source_label(engine: Any, source_id: str) -> str:
-    """Readable benefit source for Void's shared benefit-suppression helper (combat/gate2_engine.py).
-
-    Resolve catalog actions (including their zone/variant suffixes), then an
-    owner's printed ability heading. Unknown sources never expose transport IDs.
-    """
-    from .rule_help import printed_rule_text
-
-    source = str(source_id or "")
-    action = engine.action_catalog.get(source)
-    if action is None:
-        key = max((key for key in engine.action_catalog
-                   if source.startswith(key + ":") or source.startswith(key + "#")), key=len, default="")
-        action = engine.action_catalog.get(key)
-    if action is not None and action.display_name:
-        return str(action.display_name)
-    text = printed_rule_text(source)
-    heading = next((line.lstrip("# ").strip() for line in text.splitlines() if line.startswith("#")), "")
-    return heading or "an unnamed temporary effect"
-
-
-def has_row(engine: Any, actor_id: str, block: str) -> bool:
-    from . import typed_reactions
-
-    return bool(typed_reactions._rows(engine, actor_id, block))
-
-
-def compiled_feature_rows(engine: Any, actor_id: str, feature_id: str) -> tuple[dict[str, Any], ...]:
-    """Exact owned passive/reaction rows, used by Karma's event-driven reactions.
-
-    A related talent, Aspect prefix or another actor's row is never ownership.
-    Return the compiled rows without mutating them; callers retain their own
-    block/kind/trigger requirements. Suitable for other event-driven plug-ins.
-    """
-    return tuple(row for store in ('typed_reaction_rows', 'typed_passive_rows')
-                 for row in (getattr(engine, store, None) or {}).get(actor_id, ())
-                 if row.get('feature_id') == feature_id)
 
 
 def numbers_of(engine: Any, actor: Any) -> dict[str, Any]:
@@ -178,17 +77,6 @@ def numbers_of(engine: Any, actor: Any) -> dict[str, Any]:
         if numbers.get("save_dc") is not None:
             return dict(numbers)
     return {}
-
-
-def escape_bonus(engine: Any, actor: Any) -> int:
-    for action_id in actor.action_ids:
-        action = engine.action_catalog.get(action_id)
-        numbers = (((action.parameters or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
-        if action_id.endswith(".escape_grapple") and "escape_bonus" in numbers:
-            return int(numbers["escape_bonus"])
-    from .ability_checks import ability_modifier
-
-    return max(ability_modifier(actor, "STR"), ability_modifier(actor, "DEX"))
 
 
 def combine_modes(modes: Any) -> str:
@@ -226,10 +114,9 @@ def cultivation_check_detail(engine: Any, actor: Any, numbers: dict[str, Any], d
     return roll, success
 
 
-def cultivation_check(engine: Any, actor: Any, numbers: dict[str, Any], dc: int, source: str, check_name: str = "Cultivation Check",
-                      modes: Any = None) -> bool:
+def cultivation_check(engine: Any, actor: Any, numbers: dict[str, Any], dc: int, source: str, check_name: str = "Cultivation Check") -> bool:
     """A Cultivation Check (d20 + Proficiency Bonus + key ability modifier + check_bonus hooks, Advantage or
     Disadvantage when ``modes`` names one, check_floor applied) against ``dc``, recorded as CHECK_ROLLED; True on success.
     ``numbers`` are the roller's own compiled numbers (a native creature without them rolls d20 + 0).
     """
-    return cultivation_check_detail(engine, actor, numbers, dc, source, check_name, modes)[1]
+    return cultivation_check_detail(engine, actor, numbers, dc, source, check_name)[1]

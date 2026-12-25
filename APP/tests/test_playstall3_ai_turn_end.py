@@ -31,7 +31,6 @@ class _OfflineEmbedding:
 def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
     monkeypatch.setenv("CF_EMBED_MENU", "0")
     client = _OfflineEmbedding()
-    monkeypatch.setattr(menu_rank, "default_client", lambda: client)
     monkeypatch.setattr(menu_rank, "_CLIENT", client)
 
     def no_network(*args, **kwargs):

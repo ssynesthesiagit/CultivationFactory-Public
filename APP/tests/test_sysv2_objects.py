@@ -171,8 +171,7 @@ AXE_ATTACK = "Attack an object: Fu (Short Axe)"
 
 def history(engine):
     """The fight feed the table shows, in its own words."""
-    rows = format_history_feed([event.model_dump(mode="json") for event in engine.events], [], pre_state=None,
-                               post_state=engine.state.model_dump(mode="json"), actor_names={ME: "Tabik", FOE: "Foe"},
+    rows = format_history_feed([event.model_dump(mode="json") for event in engine.events], [], post_state=engine.state.model_dump(mode="json"), actor_names={ME: "Tabik", FOE: "Foe"},
                                definition_names={aid: row.display_name for aid, row in engine.action_catalog.items()})
     return [row["summary"] for row in rows]
 

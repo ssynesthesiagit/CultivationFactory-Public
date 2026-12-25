@@ -46,8 +46,8 @@ def test_a_next_concentration_disadvantage_is_used_up():
     engine = _fight(_sheet([*DARK]))
     foe = engine.state.actors[H1_FOE]
     typed_executor.run_effects(_ctx(engine, ME, H1_FOE), [{"roll_target": {'kind': 'concentration', 'next': True, 'preview': {'kind': 'save', 'group': 'its next concentration saving throw'}}, "type": "disadvantage", "applies_to": "target", "on": "its next Concentration saving throw"}])
-    assert concentration.save_mode(engine, foe) == "DISADVANTAGE"
-    assert concentration.save_mode(engine, foe) is None
+    assert concentration.save_contributions(engine, foe) == {"DISADVANTAGE"}
+    assert not concentration.save_contributions(engine, foe)
 
 
 

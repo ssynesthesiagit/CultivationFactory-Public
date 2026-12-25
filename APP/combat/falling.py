@@ -45,9 +45,6 @@ def _supported(engine, actor, position):
     from .roof_movement import on_walkway
     if on_walkway(engine, position):
         return True
-    from .terrain_materials import supported as material_support
-    if material_support(engine, actor, position):
-        return True
     if not engine.grid.volume_legal(position, footprint=engine._footprint(actor)):
         return False
     if engine.grid.roof_supported(position, engine._footprint(actor)):
@@ -60,7 +57,7 @@ def can_stand(engine, actor, position):
     """Whether actor may end its move at ``position`` without falling from it.
 
     The one rule for every landing (teleport, Flash Step, the Gate4 menu):
-    ground, support (a roof, a raised top, a carrying medium), or a means to
+    ground, support (a roof, a raised top), or a means to
     stay aloft (flight with speed, Hover, suspension, or a held grip). A free
     volume is not yet a standing place. ``required`` is the separate question
     of whether a creature is falling right now.
@@ -352,7 +349,7 @@ def _fall(engine, actor, cause, intent, dice=None):
     # A fall commits its damage outside the typed executor, so it opens the same transient frames a
     # typed commit opens: the damage TYPE it is committing (Bludgeoning), which lets a printed "when
     # you take bludgeoning damage" limit answer a fall instead of standing off, and the delivery
-    # record (combat/ext/damage_delivery.py), which lets a printed "damage from a trap, a collapse,
+    # record (combat/damage_context.py), which lets a printed "damage from a trap, a collapse,
     # falling stone ..." limit tell a fall from a sword. Both read-only and restored, so nothing is
     # written to the journal or the fight state.
     previous_type = getattr(engine, "_typed_pending_damage_type", None)

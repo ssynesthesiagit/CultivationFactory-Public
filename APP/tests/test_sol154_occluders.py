@@ -109,10 +109,9 @@ def test_map_modes_and_overlapping_full_wall():
     doc['walls']=[{'id':'solid','shape':'rect','points':[[2,2],[3,3]],'filled':True,'blocks':'sight_and_movement'}]
     overlapped=SquareGrid(to_battlefield(doc))
     # Main keeps each height-bearing span: the solid wall must still block
-    # sight and physical transmission even when bamboo shares its square.
+    # sight even when bamboo shares its square.
     assert any(mode=='cell' and top is None for mode,bottom,top in overlapped.occluder_spans[(2,2)])
     assert not overlapped.line_of_sight(p(1,2),p(4,2))
-    assert not overlapped.line_of_physical_transmission(p(1,2),p(4,2))
     with pytest.raises(ValueError):
         grid(mode='unknown')
     malformed=normalize_map({'materials':[None,'invalid',{'material':'floor:grass','cells':[[0,0]]}]})

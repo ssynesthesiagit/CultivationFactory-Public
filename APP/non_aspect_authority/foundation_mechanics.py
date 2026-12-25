@@ -60,47 +60,6 @@ def foundation_registry_sha256() -> str:
     return _REGISTRY_SHA256
 
 
-def has_acquired_foundation(foundation: Any) -> bool:
-    """Recognize a Foundation after its authenticated projection lifecycle.
-
-    The v3 bridge authenticates the locked source and causal event before it
-    reaches consumers. Legacy projections use ``acquired`` directly; modern
-    initial-mechanics projections use ``active`` and carry the sealed
-    mechanics, event, packet and source commitments that identify that path.
-    This predicate recognizes those consumer states without granting or
-    authenticating a Foundation on caller-supplied fields.
-    """
-    if not isinstance(foundation, Mapping):
-        return False
-    record_id = foundation.get("record_id")
-    if not isinstance(record_id, str) or not record_id.strip():
-        return False
-    if foundation.get("state") == "acquired":
-        return True
-    if foundation.get("state") != "active":
-        return False
-    mechanics = foundation.get("mechanics")
-    packet_ids = foundation.get("source_packet_ids")
-    acquisition_event_id = foundation.get("acquisition_event_id")
-    source_record_sha256 = foundation.get("source_record_sha256")
-    return (
-        foundation.get("mechanical_projection") is True
-        and foundation.get("mechanics_schema") == FOUNDATION_INITIAL_MECHANICS_SCHEMA
-        and isinstance(mechanics, Mapping)
-        and mechanics.get("schema") == FOUNDATION_INITIAL_MECHANICS_SCHEMA
-        and mechanics.get("foundation_id") == record_id
-        and mechanics.get("source_record_sha256") == source_record_sha256
-        and isinstance(acquisition_event_id, str)
-        and bool(acquisition_event_id.strip())
-        and foundation.get("event_id") == acquisition_event_id
-        and isinstance(packet_ids, list)
-        and bool(packet_ids)
-        and all(isinstance(packet_id, str) and bool(packet_id.strip()) for packet_id in packet_ids)
-        and isinstance(source_record_sha256, str)
-        and re.fullmatch(r"[0-9a-f]{64}", source_record_sha256) is not None
-    )
-
-
 def _invalid(reason: str, **details: Any) -> FoundryError:
     return FoundryError(
         "NS1R_INITIAL_FOUNDATION_AUTHORITY_INVALID",
@@ -201,14 +160,6 @@ def foundation_bible_features(record: Mapping[str, Any]) -> list[dict[str, Any]]
         elif out and line.strip() and not line.startswith("-"):
             out[-1]["text"] += " " + line.strip()
     return [row for row in out if "Scope" not in row["name"]]
-
-
-def foundation_section_texts() -> dict[str, str]:
-    """Pinned Bible sections keyed by foundation_id."""
-    return {
-        foundation_id: foundation_bible_section(record).text
-        for foundation_id, record in verified_foundation_records().items()
-    }
 
 
 def _verified_record(foundation: dict[str, Any]) -> dict[str, Any]:

@@ -162,18 +162,6 @@ class BoundPrincipalProvider:
         return self._principal
 
 
-class DeterministicTestPrincipalProvider:
-    """Explicit test-only provider. Production construction never selects this class."""
-
-    def __init__(self, principal_id: str = "test-principal:local-human", display_name: str = "Local Test Human"):
-        self._principal = LocalPrincipal(principal_id, display_name, "deterministic_test_provider", principal_id)
-        reject_reserved_identity(display_name)
-
-    def current_principal(self) -> LocalPrincipal:
-        return self._principal
-
-
 __all__ = [
-    "LocalPrincipal", "PrincipalProvider", "ProcessPrincipalProvider", "BoundPrincipalProvider",
-    "DeterministicTestPrincipalProvider", "reject_reserved_identity",
+    "LocalPrincipal", "PrincipalProvider", "ProcessPrincipalProvider", "BoundPrincipalProvider","reject_reserved_identity",
 ]

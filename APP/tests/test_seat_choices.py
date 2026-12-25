@@ -5,7 +5,6 @@ import json
 import pytest
 
 from agent_seats.choices import PROMPT_BYTES, build_prompt, turn_options, reaction_options, parse_letter
-from agent_seats.protocol import stable_prefix
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
@@ -369,7 +368,6 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
     row = runner.decisions(mid)[0]
     # Repair, select an active step, then explicitly finish the staged plan.
     assert not row["fallback"] and row["attempts"] == 3 and row["invalid_replies"] == 1
-    assert stable_prefix(prompts[0]) == stable_prefix(prompts[1])
     turns = [r for r in runner.decisions(mid) if r["kind"] == "TURN"]
     assert len(prompts) == sum(r["attempts"] for r in turns)
     assert all(not r["fallback"] for r in turns)

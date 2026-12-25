@@ -26,32 +26,6 @@ def physical_weapon_id(source, parameters=None):
     return str(weapon_variant_base(parameters) or source).split('#', 1)[0]
 
 
-def weapon_item(engine, weapon):
-    """The physical item behind a weapon name: the implement a catalogue weapon action is, or the name itself.
-
-    A typed weapon action is keyed by its action (``action:typed.<hash>.weapon.dao``) while a legacy native stat
-    block names the item its attacks deliver (``tianxia.mortal.weapon.dao``), so one dao has two names. Any
-    comparison of weapon identity (whose Vessel is this?) goes through here, the same way delivery does.
-    """
-    name = str(weapon or '').split('#', 1)[0]
-    action = (getattr(engine, 'action_catalog', {}) or {}).get(name)
-    typed = ((action.parameters or {}).get('typed') or {}) if action is not None else {}
-    item = str((typed.get('weapon') or {}).get('implement_id') or '')
-    return item.split('#', 1)[0] or name
-
-
-def is_typed_weapon(engine, weapon):
-    """Whether a weapon name is a compiled typed weapon action: one physical instance, not merely a catalogue item.
-
-    Two copies of one catalogue weapon (an ordinary dagger and a treasure dagger) are two actions with two keys, so
-    per-instance identity (a Mandate's Vessel, one chosen weapon) compares these keys. `weapon_item` is the shared
-    catalogue type and is the wrong answer to that question.
-    """
-    name = str(weapon or '').split('#', 1)[0]
-    action = (getattr(engine, 'action_catalog', {}) or {}).get(name)
-    return action is not None and bool(((action.parameters or {}).get('typed') or {}).get('weapon'))
-
-
 def delivery_kind(typed, effect, parameters=None):
     """Only an actual weapon packet or weapon-damage cultivation hit is a weapon.
 

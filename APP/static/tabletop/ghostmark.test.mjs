@@ -1,4 +1,4 @@
-// GHOSTMARK1: real board DOM and fog-memory lifecycle, without a browser.
+// Real board DOM and fog-memory lifecycle, without a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';

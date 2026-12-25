@@ -1,7 +1,7 @@
 """Source-effective passive compilation for native mixed-attainment characters.
 
 Used by factory_compiler for the passive-trait compiler below
-(``_compile_passive_traits``, formerly the ext passive_traits module). It remains a pure
+(``_compile_passive_traits``). It is a pure
 transform with the entire ownership set, so prerequisites and combinations are
 never hidden. Numeric variants run
 only at character compilation, never during combat or menu enumeration.
@@ -67,7 +67,7 @@ def compile_passives(rows, info, numbers_by_source):
     return result
 
 
-# Passive traits (formerly the ext passive_traits module): source-agnostic,
+# Passive traits: source-agnostic,
 # always-on traits carried by the existing passive bundle. An owned, reviewed
 # feature-block spec may carry ``passive_traits`` alongside its ordinary block.
 # The strict compile transform validates and copies those traits into

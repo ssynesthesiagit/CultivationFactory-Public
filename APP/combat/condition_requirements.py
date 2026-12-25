@@ -17,8 +17,8 @@ Used by:
   sentence and the sheet's greyed row;
 * ``ai_tactics._own_prerequisites`` -- the planner's "is this action ready?" fact,
   so the planner cannot disagree with the engine about a declared requirement;
-* plug-ins that ask the engine the same question (``combat/ext/charge_marks.py``,
-  ``combat/ext/ancestral_channeler.py``).
+* plug-ins that ask the engine the same question.
+
 
 Read-only: it inspects the actor's own conditions and changes nothing.
 """
@@ -134,24 +134,21 @@ def lost_benefits(engine, event):
                 engine._remove_condition(actor, condition.condition_id, condition.source_definition_id)
 
 
-def roll_rules(engine, actor, *, with_sources=False):
+def roll_rules(engine, actor):
     """Pure eligibility; event delivery records forfeiture.
 
     with_sources returns eligible (condition, row) pairs for roll receipts and
     standing displays. Both forms apply the same Dodge eligibility filter.
     """
     from .typed_executor import condition_rule_instances
-    instances = condition_rule_instances(actor, engine=engine) if with_sources else None
-    rows = [row for _, row in instances] if with_sources else condition_rules(actor, engine=engine)
+    instances = condition_rule_instances(actor, engine=engine)
+    rows = [row for _, row in instances]
     if any(row.get('disabled_if_incapacitated_or_speed_zero') for row in rows):
         if engine._effective_speed(actor) <= 0 or any(row.get('no_actions') for row in rows):
-            if with_sources:
-                return [(condition, row) for condition, row in instances if not row.get('disabled_if_incapacitated_or_speed_zero')]
-            return [row for row in rows if not row.get('disabled_if_incapacitated_or_speed_zero')]
-    return instances if with_sources else rows
+            return [(condition, row) for condition, row in instances if not row.get('disabled_if_incapacitated_or_speed_zero')]
+    return instances
 
 
-# ---- folded from combat/ext/condition_lifecycle.py ----
 """Shared cleanup for conditions that make their bearer Incapacitated.
 
 Data-defined persistent_companions remain when their parent condition ends.
@@ -221,7 +218,6 @@ def end_concentration_on_incapacitation(engine: Any, event_type: str, kwargs: di
         concentration.end_all_held(engine, actor, "INCAPACITATED")
 
 
-# ---- folded from combat/ext/condition_ownership.py ----
 """Shared exact-instance cleanup for next-damage, next-attack and Overstrain riders.
 
 These consumers refresh only their caster's conditions. Consumption removes the

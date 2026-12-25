@@ -16,7 +16,7 @@ from combat.gate2_runtime_models import (
     ActionDefinition, ActionIntent, ActorTemplate, EconomyKind, ResourceDefinition,
 )
 from combat.gate3_reducer import canonical_state_document
-from combat.gate3_storage import Gate3Persistence
+from combat.gate3_storage import Gate3MatchStore, Gate3Persistence
 from combat.gate4_persistence import Gate4Persistence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,24 @@ def inventory(root: Path) -> dict[str, str]:
 
 def played_again(session) -> dict:
     """The saved fight as its steps give it, played from the start."""
-    return session.persistence.history_boundaries(session.match_id)["boundaries"][-1]["state"]
+    persistence, store = session.persistence, Gate3MatchStore(session.persistence.userdata_root, session.match_id)
+    state = persistence._load_lock_genesis(store)[1].state.model_copy(deep=True)
+    for record in persistence._commit_records(store.read_journal()[0]):
+        persistence._apply_commit(state, record)
+    return canonical_state_document(state)
+
+
+def last_events(persistence, match_id: str) -> list[dict]:
+    """What the last saved step of the fight wrote down."""
+    return persistence._commit_records(Gate3MatchStore(persistence.userdata_root, match_id).read_journal()[0])[-1]["events"]
+
+
+def snapshot(mechanical) -> Path:
+    """The state as it stands, kept as a checkpoint."""
+    with mechanical.command_boundary():
+        return mechanical.store.write_snapshot(
+            mechanical.engine.state, commanded_cui_this_turn=bool(mechanical.engine._commanded_cui_this_turn),
+            journal_record_sequence=len(mechanical._records))
 
 
 def replays(session) -> bool:

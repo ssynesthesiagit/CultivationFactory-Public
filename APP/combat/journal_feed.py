@@ -12,8 +12,8 @@ and fsynced per committed action, so it only grows. Reading it from byte zero
 made every request pay the whole fight: the page polls ``/events`` about every
 three seconds with the sequence it already holds, and every table action asks
 again, so a long fight got monotonically more expensive to watch -- a call that
-provably returns nothing still paid for the full parse (HUNT107 finding 1,
-round 24).
+provably returns nothing still paid for the full parse.
+
 
 **How.** A journal is append-only, so a request only has to read the records its
 cursor has not seen. This module remembers, per journal, the byte offset,
@@ -254,28 +254,6 @@ def forget(match_dir: Path) -> None:
     key = str(match_dir)
     _JOURNALS.pop(key, None)
     _GENESIS.pop(key, None)
-
-
-def clear_caches() -> None:
-    """Forget every journal and genesis; the next read starts from disk again."""
-    _JOURNALS.clear()
-    _GENESIS.clear()
-
-
-def read_stats(match_dir: Path) -> dict[str, Any]:
-    """What the last read of one match's journal had to touch.
-
-    ``records_parsed`` and ``record_bytes`` count the journal records that read
-    decoded, ``restarted`` says it began part-way along a journal it had already
-    parsed, and ``remembered_rows`` is how many records earlier reads had
-    already covered. Used by the table history-feed tests to show an incremental
-    poll reads only the records appended since the cursor.
-    """
-    found = _JOURNALS.get(str(match_dir))
-    if found is None or found.frontier is None:
-        return {"records_parsed": 0, "record_bytes": 0, "restarted": False, "remembered_rows": 0}
-    return {"records_parsed": found.records_parsed, "record_bytes": found.record_bytes,
-            "restarted": found.restarted, "remembered_rows": found.frontier.marks[-1].rows}
 
 
 def retained_history(match_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:

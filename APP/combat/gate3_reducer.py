@@ -3,7 +3,6 @@ from __future__ import annotations
 import copy
 from typing import Any, Iterable
 
-from .canonical import canonical_sha256
 from .match_ambient import merge_ambient
 from .relation_models import Relations
 from .gate2_runtime_models import (
@@ -29,7 +28,6 @@ GATE3_CONCENTRATION_KEY = "gate3_concentration_after"
 
 # Exact event surface declared by Gate 2. The reducer has an explicit disposition for each.
 GATE2_EVENT_TYPES = {
-    "TABLE_FACT_RECORDED",
     "OBSERVATION_ANSWERED",
     "PER_TURN_USES_RESET",
     "RELATION_CHANGED",
@@ -113,8 +111,6 @@ GATE2_EVENT_TYPES = {
 }
 
 NON_MUTATING_EVENT_TYPES = {
-    # Source facts are queried from committed events, not copied into MatchState.
-    "TABLE_FACT_RECORDED",
     "OBSERVATION_ANSWERED",
     "ATTACK_LOCATION_MISSED",
     "ATTACK_FORCED_MISS",
@@ -155,8 +151,8 @@ def open_turn_actor(events: Iterable[Any]) -> str | None:
     A turn opens with its start-of-turn effects (recorded as its TURN_STARTED)
     and closes with its one TURN_ENDED, so the last recorded boundary decides
     which turn is in progress. Read from the events, a fight rebuilt from its
-    saved journal answers this exactly like the fight that ran straight through
-    (review MUTUALKO1F14); nothing here is remembered outside the journal.
+    saved journal answers this exactly like the fight that ran straight through;
+    nothing here is remembered outside the journal.
     MATCH_ENDED closes nothing by itself: the ending turn's own closing
     TURN_ENDED is recorded before it, which makes this None.
     """
@@ -172,10 +168,6 @@ def open_turn_actor(events: Iterable[Any]) -> str | None:
 
 def canonical_state_document(state: MatchState) -> dict[str, Any]:
     return state.model_dump(mode="json", by_alias=True)
-
-
-def canonical_state_sha256(state: MatchState) -> str:
-    return canonical_sha256(canonical_state_document(state))
 
 
 def capture_runtime_control(engine: Any) -> Gate3RuntimeControl:
@@ -494,8 +486,7 @@ class Gate3EventReducer:
                 zone.active = False
         elif typ in {"OBJECT_IGNITED", "OBJECT_UPDATED"}:
             obj = RuntimeObjectState.model_validate(p["object"])
-            collection = state.map_images if (obj.component or {}).get("map_marker") == 1 else state.objects
-            collection[obj.object_id] = obj
+            state.objects[obj.object_id] = obj
         elif typ == "PER_TURN_USES_RESET":
             for key in p["keys"]:
                 state.actors[event.actor_id].turn_flags.pop(key, None)
@@ -599,43 +590,3 @@ class Gate3EventReducer:
             if zone is not None:
                 zone.active = row.active
                 zone.per_turn_triggered = copy.deepcopy(row.per_turn_triggered)
-
-
-def reducer_coverage_document() -> dict[str, Any]:
-    reducer = Gate3EventReducer()
-    return {
-        "schema": "TianxiaGate3ReplayCompletenessCoverage.v1",
-        "reducer_version": reducer.version,
-        "declared_gate2_event_type_count": len(GATE2_EVENT_TYPES),
-        "handled_event_type_count": len(reducer.handled_event_types),
-        "missing_event_types": sorted(GATE2_EVENT_TYPES - reducer.handled_event_types),
-        "event_types": [
-            {
-                "event_type": event_type,
-                "reducer_disposition": (
-                    "NO_STATE_MUTATION" if event_type in NON_MUTATING_EVENT_TYPES else "TYPED_REDUCER_HANDLER"
-                ),
-            }
-            for event_type in sorted(GATE2_EVENT_TYPES)
-        ],
-        "runtime_control_fields": [
-            "round_number",
-            "current_slot_index",
-            "current_actor_id",
-            "pending_resolution",
-            "actor.position",
-            "actor.movement_remaining_ft",
-            "actor.climbing",
-            "actor.action_available",
-            "actor.bonus_action_available",
-            "actor.reaction_available",
-            "actor.resources",
-            "actor.turn_flags",
-            "actor.turns_started",
-            "zone.active",
-            "zone.per_turn_triggered",
-            "commanded_cui_this_turn",
-        ],
-        "generic_state_patch_supported": False,
-        "status": "PASS" if reducer.handled_event_types == GATE2_EVENT_TYPES else "FAIL",
-    }

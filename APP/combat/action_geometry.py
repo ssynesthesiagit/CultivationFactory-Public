@@ -15,51 +15,20 @@ def activate(engine, actor, source, record, *, action=None):
     if record and old and old == (actor.entity_id, source, record):
         yield
         return
-    remaining = getattr(engine, '_effect_origin_remaining', None)
-    committed = getattr(engine, '_effect_origin_committed', False)
     old_action = getattr(engine, '_effect_origin_action', None)
     engine._effect_origin_action = action
     engine._effect_origin = (actor.entity_id, source, record) if record else None
-    engine._effect_origin_remaining = record.get('attack_limit') if record else None
-    engine._effect_origin_committed = False
     try:
         yield
     finally:
         engine._effect_origin = old
-        engine._effect_origin_remaining = remaining
-        engine._effect_origin_committed = committed
         engine._effect_origin_action = old_action
 
 
 def record_for(engine, actor, source=None):
     active = getattr(engine, '_effect_origin', None)
     return active[2] if (active and active[0] == actor.entity_id
-                         and (source is None or active[1] == source)
-                         and getattr(engine, '_effect_origin_remaining', None) != 0) else None
-
-
-def commit_usage(engine, actor, source):
-    """Seal a limited origin's actual use before consuming its owning grant.
-
-    A real attack roll or entered touch effect now owns this origin snapshot.
-    Attached effects retain it even after the next-use condition is removed;
-    a nested independent activation cannot borrow the consumed grant.
-    """
-    row = record_for(engine, actor, source)
-    if row and 'attack_limit' in row:
-        engine._effect_origin_committed = True
-
-
-def finish_attack(engine, actor, source):
-    """Spend one strike of an explicitly limited origin after its attached effects.
-
-    Typed sequences use this before the next strike. Nested other-source attacks
-    retain their own scope; unrestricted remote origins are unchanged.
-    """
-    if record_for(engine, actor, source) is not None:
-        remaining = getattr(engine, '_effect_origin_remaining', None)
-        if remaining is not None:
-            engine._effect_origin_remaining = max(0, remaining - 1)
+                         and (source is None or active[1] == source)) else None
 
 
 def point(engine, actor):
@@ -343,7 +312,7 @@ def marked_partner(engine, owner_id, mark, holder):
 
 def valid(engine, actor, action):
     row = record_for(engine, actor, action.source_definition_id)
-    if row is None or row.get('fixed') or getattr(engine, '_effect_origin_committed', False):  # fixed: what goes off by itself, from where it lies
+    if row is None or row.get('fixed'):  # fixed: what goes off by itself, from where it lies
         return True
     # An origin chosen earlier must still be on offer (the mark may have ended, the creature may have moved).
     with activate(engine, actor, action.source_definition_id, None):
@@ -358,14 +327,7 @@ def valid_for_source(engine, actor, source):
 
 
 @contextmanager
-def attack(engine, actor, source, *, new_strike=False):
-    """Scope typed geometry; a nested new attack cannot reuse a committed limit.
-
-    Attached non-attack effects keep their parent's point. A nested attack block
-    after the actual use instead opens physical geometry and restores its parent.
-    """
-    row = record_for(engine, actor, source)
-    if new_strike and row and 'attack_limit' in row and getattr(engine, '_effect_origin_committed', False):
-        row = None
-    with activate(engine, actor, source, row):
+def attack(engine, actor, source):
+    """The attack's own effects keep its origin; an attack from another source inside it starts at its own user."""
+    with activate(engine, actor, source, record_for(engine, actor, source)):
         yield

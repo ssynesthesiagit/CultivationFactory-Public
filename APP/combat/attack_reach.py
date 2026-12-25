@@ -83,7 +83,6 @@ def spec_maximum(engine, actor, source, spec):
     return base if action is None else maximum(engine, actor, action, base=base)
 
 
-# --- Folded from APP/combat/ext/reach_bonus.py (ENGINLIVE11).
 from typing import Any
 
 from .catalog_queries import owned_actions
@@ -180,8 +179,8 @@ def reach_variants(info: dict[str, Any]) -> list[Any] | None:
 
 
 def late_reach_variants(info: dict[str, Any]) -> dict[str, Any] | None:
-    """The same variants for the unarmed and natural attacks another plug-in added as actions of its own (combat/ext/
-    gu_berserker.py's granted Batter): ``compile_actions`` only sees the catalog as it stood when the hooks began, and those
+    """The same variants for the unarmed and natural attacks another plug-in added as actions of its own (a
+    granted Batter): ``compile_actions`` only sees the catalog as it stood when the hooks began, and those
     actions are in the fight by the time maneuvers are built.  Weapon attacks keep the variants the earlier pass built --
     their dice are only bound after maneuvers -- so each source id still has exactly one owner, and any attack that already
     carries its variant is left alone."""
@@ -274,7 +273,7 @@ def natural_reach_ft(engine: Any, actor: Any) -> int:
     creature with no reach row on any of its own unarmed attacks reads 5 feet, which is what every creature without a
     printed body increase reads.
 
-    Users: combat/ext/lane4_brute.py (Manhandle's Takedown).
+    Users: Manhandle's Takedown.
     """
     best = NATURAL_REACH_FT
     owned = owned_actions(engine, actor.entity_id)

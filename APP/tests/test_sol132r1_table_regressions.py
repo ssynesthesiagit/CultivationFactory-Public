@@ -43,7 +43,7 @@ def concealed_table(tmp_path, talent):
                                                             (100, False, False), (100, True, True)])
 def test_concealment_before_paid_fate_decision(tmp_path, monkeypatch, die, reactor_auto, attacker_auto):
     from combat import targeting
-    monkeypatch.setattr(targeting, 'rules', lambda: dict(targeting.LEGACY_POLICY))
+    monkeypatch.setattr(targeting, 'rules', lambda: {'concealment_miss_percent': 20, 'total_concealment_miss_percent': 50})
     combat, table, mid, cid, send = concealed_table(tmp_path, TWIST)
     if reactor_auto:
         combat.set_controller_mode(mid, actor_id=OWNER, controller_mode='LOCAL_AUTO')
