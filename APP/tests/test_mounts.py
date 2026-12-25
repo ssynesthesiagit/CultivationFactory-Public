@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from combat import typed_executor
+from combat import dynamic_size, typed_executor
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from combat import mounts
@@ -182,6 +182,15 @@ def test_dismounting_and_mounting_cost_half_the_riders_speed(plain_bundle):
     take(e, "Mount")
     assert mounts.mount_of(e, me) is mount and cells(e, me) == cells(e, mount)
     assert me.movement_remaining_ft == 60  # a Controlled Mount: the mount's Speed
+    e._assert_invariants()
+
+
+def test_a_rider_who_grows_as_big_as_the_mount_steps_down_first(plain_bundle):
+    """On the horse, the grown rider overlapped it as soon as somebody pulled them off, and the fight stopped."""
+    e = fight(plain_bundle)
+    me, mount, _ = actors(e)
+    dynamic_size.apply_growth(e, me, "Large", "action:test.growth", source_actor_id=ME, expires_on="START_OF_SOURCE_NEXT_TURN")
+    assert mounts.mount_of(e, me) is None and len(cells(e, me)) == 4 and not (cells(e, me) & cells(e, mount))
     e._assert_invariants()
 
 

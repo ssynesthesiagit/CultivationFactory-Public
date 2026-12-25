@@ -7,6 +7,7 @@ effective_size.cells all see the same actual size. No active growth is inert.
 """
 from functools import lru_cache
 from .footprints import ActorFootprintDefinition
+from .mounts import outgrown
 from .source_compilation import size_steps
 
 CATEGORIES = ('Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan')
@@ -99,6 +100,7 @@ def apply_growth(engine, actor, wanted, source, *, source_actor_id, expires_on, 
     """
     if wanted not in CATEGORIES or type(functional_steps) is not int or functional_steps < 0:
         raise ValueError('Growth requires a known size and nonnegative whole functional steps.')
+    outgrown(engine, actor, WIDTHS[CATEGORIES.index(wanted)])
     chosen, _ = _fit(engine, actor, wanted)
     from .history_text import history_name, expiry_text
     names = {key: action.display_name for key, action in engine.action_catalog.items()}
