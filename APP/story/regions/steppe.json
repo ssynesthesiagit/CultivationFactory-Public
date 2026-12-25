@@ -4,6 +4,7 @@
   "native": "Steppe",
   "hanzi": "北原",
   "line": "Everything that matters here moves: home, law, the dead. Whatever stays in one place goes bad.",
+  "looks": "old Mongolia, horse nomads in felt and fur coats, round white felt tents",
   "speech": ["Steppe speech"],
   "learned": "Canal dialect",
   "sect": "City That Walks",
@@ -348,7 +349,13 @@
     "The Drum House | Patient whose soul is late and who is meanwhile being very polite",
     "Downwind | Trader in cut hair, who weighs it, sniffs at it and never asks for the head",
     "Downwind | Man with a sack over his shoulder who asks everybody what they weigh",
-    "The White Line | Woman who comes every day at noon and counts one particular row"
+    "The White Line | Woman who comes every day at noon and counts one particular row",
+    "The Colts' Wagon | New rider, the only one of that week's climbers whom a horse would have",
+    "The Colts' Wagon | New rider from the far side of the Flint, whose clan sent two sheep along as an apology",
+    "The Arrow Rack | Rider with an empty quiver, who is working off somebody else's arrows",
+    "The Kettle Wagons | Rider at the third stove, with singed cuffs, who has fallen off twice and saved the ladle both times",
+    "The Marrow Tents | Rider fresh out of the hide, who still smells of ox and is gentle with everybody for the time being",
+    "The Tail | Rider whose horse has died, and who walks until another one asks"
   ],
   "quirks": [
     "gets on a horse to cross the street",

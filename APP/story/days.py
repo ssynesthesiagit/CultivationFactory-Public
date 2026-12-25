@@ -114,10 +114,11 @@ def _comes(world: World, land: dict, at: int) -> None:
     """Whoever dies or goes away leaves a room empty, and after some days somebody moves in whom nobody there knows."""
     town = lambda place: world.town(world.named(place, "place")["id"])
     here = [one for one in people(world, land) if "spirit" not in one["data"]]
-    now = Counter(world.town(one["place"]) for one in here)
-    for where, lived in Counter(town(one["at"]) for one in land["people"]).items():
-        if now[where] < lived and mortal.chance.random() < COMES:
-            rows = [row.split(" | ") for row in land["newcomers"] if town(row.partition(" | ")[0]) == where]
+    now, lived, rooms = Counter(world.town(one["place"]) for one in here), Counter(town(one["at"]) for one in land["people"]), {}
+    for row in land["newcomers"]:
+        rooms.setdefault(town(row.partition(" | ")[0]), []).append(row.split(" | "))
+    for where, rows in rooms.items():  # nobody takes the place of a lone keeper on the road
+        if now[where] < lived[where] and mortal.chance.random() < COMES:
             place, what = min(rows, key=lambda row: (sum(one["about"].startswith(row[1]) for one in here), mortal.chance.random()))
             name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], mortal.chance.choice((17, 19, 22, 26, 33, 41)))
             one = world.add("person", name, f"{what}, {words}", place=world.named(place, "place")["id"], region=land["key"])

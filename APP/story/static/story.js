@@ -144,7 +144,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
   const other = button(past ? "Look for another body" : "Draw another life", () => birth({ world, land, background: kinds.value, past, who: own() }));
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
   const slip = el("section", { className: "slip", ariaLabel: "Trial candidate slip" },
-    el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, [...life.hanzi].map(one => el("span", {}, one))),
+    el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, signs(life.hanzi)),
     el("div", { className: "slip-form" },
       el("h2", {}, "Trial candidate slip"),
       el("label", { htmlFor: "name" }, "Name", name), life.meaning && el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
@@ -192,7 +192,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
 
 async function play(player) {
   const mine = ++playing;
-  older = []; card = null;
+  older = []; card = null; painted.clear();
   try { view = await call(`/lives/${player}`); } catch { location.hash = ""; return; }
   tab = view.standing ? "standing" : "you";
   document.body.dataset.view = "play";
@@ -200,7 +200,7 @@ async function play(player) {
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
   page.replaceChildren(
     el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
-      el("div", { className: "act", id: "act" }, el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
+      el("div", { className: "act", id: "act" }, el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
         el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
@@ -208,7 +208,7 @@ async function play(player) {
   for (const each of [scroll, ...scroll.children]) keep.observe(each);
   show(); follow();
   if (wide.matches) box.focus();
-  let seen = -1;
+  let seen = -1, latest;
   while (mine === playing) {
     let live;
     try { live = await call(`/lives/${player}/live?seen=${seen}`); } catch { await new Promise(done => setTimeout(done, 1000)); continue; }
@@ -222,6 +222,8 @@ async function play(player) {
       view = await call(`/lives/${player}`); show();
       if (view.fight?.match && !before) board();
     }
+    if (latest !== undefined && live.picture && live.picture !== latest) hail(live.picture);
+    latest = live.picture || 0;
     now(live);
   }
 }
@@ -248,6 +250,7 @@ async function send(kind, text = document.querySelector("#say").value.trim()) {
   try {
     await call(`/lives/${view.you.id}/turn`, { text, kind });
     box.value = ""; grow(); follow();
+    document.querySelector("#hail").replaceChildren();
   } catch (problem) { wrong(problem.message); }
 }
 
@@ -329,7 +332,7 @@ function board() {
   };
   setTimeout(look, 2000);
 }
-const shut = () => history.back(); // the browser's own Back closes the board as well
+const shut = () => history.back(); // the browser's own Back closes the board as well, and a picture
 
 /** A list to choose one thing from, with what it means under it. ``fill`` gives it its rows and keeps the choice if it is still there. */
 function pick(label, rows, change = () => {}) {
@@ -410,7 +413,7 @@ async function before() {
 function drawn(lines) {
   const out = [];
   for (const line of lines) {
-    if (line.kind === "gm") out.push(passage(line.text));
+    if (line.kind === "gm") out.push(passage(line.text), ...line.data?.picture ? [picture(line.id)] : []);
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
@@ -426,8 +429,27 @@ function drawn(lines) {
   }
   return out;
 }
+/** The picture of a passage. The same node every time, so that it does not flash when the lines are drawn again. */
+const painted = new Map(), source = name => `/api/story/lives/${view.you.id}/pictures/${name}`;
+function picture(line) {
+  if (!painted.has(line)) painted.set(line, el("button", { type: "button", className: "picture", ariaLabel: "See the picture large", onclick: () => large(line) }, el("img", { src: source(`line-${line}`), alt: "", width: 1152, height: 768 })));
+  return painted.get(line);
+}
+function large(line) {
+  const cover = el("dialog", { id: "large", ariaLabel: "The picture", onclick: shut, oncancel: event => { event.preventDefault(); shut(); } }, el("img", { src: source(`line-${line}`), alt: "" }));
+  history.pushState("picture", "");
+  document.body.append(cover); cover.showModal();
+}
+/** A picture that was painted while the story went on lies further up. It is shown above the composer until the next turn. */
+function hail(line) {
+  const box = document.querySelector("#scroll").getBoundingClientRect(), at = painted.get(line)?.isConnected && painted.get(line).getBoundingClientRect();
+  document.querySelector("#hail").replaceChildren(...at && at.top < box.bottom - 80 && at.bottom > box.top + 80 ? [] : [button("", () => large(line), "hail")]);
+  document.querySelector("#hail .hail")?.append(el("img", { src: source(`line-${line}`), alt: "", width: 1152, height: 768 }), "A picture has been painted");
+}
 const passage = text => el("div", { className: "passage" }, ...prose(text));
 const said = (who, text) => el("p", { className: "said" }, view.others.length || who !== view.you.name ? el("strong", {}, `${who} `) : null, text);
+/** A name one sign under the other. What stands above or below a sign, as in Devanagari, stays with it. */
+const signs = name => [...new Intl.Segmenter().segment(name)].map(({ segment }) => el("span", {}, segment));
 const sentence = text => text[0].toUpperCase() + text.slice(1);
 function rolled(roll) {
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
@@ -615,7 +637,7 @@ function leaving() {
 
 function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
-  return [el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, [...one.hanzi].map(sign => el("span", {}, sign))),
+  return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
   view.way ? el("section", { className: "group my-way" }, hexagram(one.wrong ? view.way.dark : view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", {}, one.dao), el("p", { className: "muted" }, view.way.principle))) : null,
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
@@ -692,14 +714,17 @@ function journal() {
     if (!list.children.length) list.append(el("p", { className: "muted" }, looking ? "Nothing in the journal matches." : "People, places and promises are written here as you meet them."));
   };
   fill();
-  return [el("label", { className: "find" }, "Find in the journal", el("input", { type: "search", value: looking, oninput: event => { looking = event.target.value; fill(); } })), list];
+  const { on, lines } = view.pictures, paints = el("input", { type: "checkbox", checked: on, onchange: () => { view.pictures.on = paints.checked; call(`/lives/${view.you.id}/pictures`, { on: paints.checked }, "PUT"); } });
+  const pictures = el("section", { className: "group" }, el("h3", {}, "Pictures"), el("label", { className: "tick" }, paints, "Paint the great moments"),
+    el("div", { className: "gallery" }, lines.map(line => el("button", { type: "button", className: "picture", ariaLabel: "See the picture large", onclick: () => large(line) }, el("img", { src: source(`line-${line}`), alt: "", loading: "lazy", width: 1152, height: 768 })))));
+  return [el("label", { className: "find" }, "Find in the journal", el("input", { type: "search", value: looking, oninput: event => { looking = event.target.value; fill(); } })), list, pictures];
 }
 
 function about(one) {
   const mine = view.you.items.some(item => item.id === one.id);
   const list = (title, rows) => rows.length ? el("section", { className: "group" }, el("h3", {}, title), el("ul", { className: "plain" }, rows.map(text => el("li", {}, text)))) : null;
   return [el("button", { type: "button", className: "quiet back", onclick: () => { card = null; side(); } }, icon("back"), "Back"),
-    el("h2", {}, one.label || one.name), ...lines(one.treasure || one.about || "You know little of this yet."),
+    one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("h2", {}, one.label || one.name), ...lines(one.treasure || one.about || "You know little of this yet."),
     el("p", { className: "muted" }, one.state ? `${one.state[0].toUpperCase()}${one.state.slice(1)}.` : mine ? "You carry it." : where(one) && `${where(one)}.`),
     one.bond && toward(one.bond) ? el("p", {}, `${toward(one.bond)}: ${one.bond.why}.`) : null,
     el("div", { className: "act-row" },
@@ -723,7 +748,7 @@ async function route() {
   threshold();
 }
 await session();
-addEventListener("popstate", () => { document.body.classList.remove("side-open"); document.querySelector("#board")?.remove(); });
+addEventListener("popstate", () => { document.body.classList.remove("side-open"); document.querySelectorAll("#board, #large").forEach(one => one.remove()); });
 addEventListener("hashchange", route);
 showMasters();
 await route();

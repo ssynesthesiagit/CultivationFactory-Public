@@ -509,7 +509,7 @@ class CombatPresentationProjector:
         # Snapshot-only clients defer action definitions/availability alongside
         # the menu. Actor, terrain, condition and resource facts remain complete.
         # Compiled Factory characters' actions (saved with the match).
-        self._typed_actions = dict(typed_actions or {})
+        typed_actions = typed_actions or {}
         candidate_index = self._candidate_index(candidates)
         projection_by_actor, team_by_id = self._team_lookup(catalog)
         presentation_findings: list[PresentationFinding] = []
@@ -681,7 +681,7 @@ class CombatPresentationProjector:
                     ))
                     continue
                 seen_action_ids.add(str(action_key))
-                runtime = ACTIONS.get(str(action_key)) or getattr(self, "_typed_actions", {}).get(str(action_key))
+                runtime = ACTIONS.get(str(action_key)) or typed_actions.get(str(action_key))
                 action_defs.append(self._action_definition(
                     actor_id,
                     actor.get("owner_id"),

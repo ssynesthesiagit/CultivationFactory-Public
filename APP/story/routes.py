@@ -110,6 +110,18 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         game = table(player)
         return game.wait(game.world.thing(player)["data"]["party"], seen)
 
+    @app.get("/api/story/lives/{player}/pictures/{name}")
+    def picture(player: int, name: str):
+        """A picture never changes once it is there."""
+        return FileResponse(table(player).world.folder / "pictures" / f"{name}.jpg", headers={"Cache-Control": "private, max-age=31536000"})
+
+    @app.put("/api/story/lives/{player}/pictures")
+    def paint(player: int, body: dict = Body()) -> dict:
+        world = table(player).world
+        with world.saving():
+            world.set(f"pictures {player}", bool(body["on"]))
+        return {"ok": True}
+
     @app.put("/api/story/things/{thing}/pin")
     def pin(thing: int, body: dict = Body()) -> dict:
         game = table(thing)
