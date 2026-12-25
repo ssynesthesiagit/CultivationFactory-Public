@@ -200,7 +200,7 @@ async function play(player) {
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
   page.replaceChildren(
     el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
-      el("div", { className: "act", id: "act" }, el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
+      el("div", { className: "act", id: "act" }, el("div", { id: "reader", hidden: true }), el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
         el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
@@ -218,8 +218,10 @@ async function play(player) {
     seen = live.turn;
     if (live.error) { wrong(live.error); if (live.lost && !box.value) { box.value = live.lost; grow(); } }
     if (settled) {
-      const before = view.fight?.match;
+      const before = view.fight?.match, last = view.lines.at(-1)?.id || 0;
       view = await call(`/lives/${player}`); show();
+      const fresh = taste.every && view.lines.find(line => line.kind === "gm" && line.id > last);
+      if (fresh) read(fresh.id);
       if (view.fight?.match && !before) board();
     }
     if (latest !== undefined && live.picture && live.picture !== latest) hail(live.picture);
@@ -413,7 +415,7 @@ async function before() {
 function drawn(lines) {
   const out = [];
   for (const line of lines) {
-    if (line.kind === "gm") out.push(passage(line.text), ...line.data?.picture ? [picture(line.id)] : []);
+    if (line.kind === "gm") out.push(passage(line.text, line.id), ...line.data?.picture ? [picture(line.id)] : []);
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
@@ -446,7 +448,11 @@ function hail(line) {
   document.querySelector("#hail").replaceChildren(...at && at.top < box.bottom - 80 && at.bottom > box.top + 80 ? [] : [button("", () => large(line), "hail")]);
   document.querySelector("#hail .hail")?.append(el("img", { src: source(`line-${line}`), alt: "", width: 1152, height: 768 }), "A picture has been painted");
 }
-const passage = text => el("div", { className: "passage" }, ...prose(text));
+function passage(text, line) {
+  const parts = prose(text);
+  if (line) parts.at(-1).append(el("button", { type: "button", className: "aloud", "data-line": line, ariaLabel: "Read this aloud", title: "Read this aloud", ariaPressed: String(line === aloud), onclick: () => line === aloud ? hush() : read(line) }, icon("speaker")));
+  return el("div", { className: "passage" }, ...parts);
+}
 const said = (who, text) => el("p", { className: "said" }, view.others.length || who !== view.you.name ? el("strong", {}, `${who} `) : null, text);
 /** A name one sign under the other. What stands above or below a sign, as in Devanagari, stays with it. */
 const signs = name => [...new Intl.Segmenter().segment(name)].map(({ segment }) => el("span", {}, segment));
@@ -455,6 +461,53 @@ function rolled(roll) {
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
     el("p", {}, el("strong", {}, `${roll.skill} ${roll.total}, needed ${roll.dc}. ${roll.passed ? "Success." : "Failure."}`), " ",
       sentence(roll.text.split("At stake: ")[1]).replace(/[^.!?]$/, "$&."), roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
+}
+
+// Reading aloud. Who reads, and whether every new passage is read, is kept on this device.
+
+const speaker = el("audio", { onended: passed, onplaying: () => told(""), onwaiting: () => told("The voice is on its way"), onpause: () => speaker.paused && told("Paused"), onerror: () => aloud && byItself() });
+const taste = JSON.parse(localStorage.getItem("story-voice") || "{}");
+let aloud = 0; // the passage that is being read
+const liked = change => localStorage.setItem("story-voice", JSON.stringify(Object.assign(taste, change)));
+
+function read(line) {
+  hush();
+  aloud = line;
+  const by = el("select", { ariaLabel: "Who reads", onchange: () => { liked({ by: by.value }); read(aloud); } }, Object.entries(view.voices).map(([key, name]) => el("option", { value: key }, name)));
+  if (taste.by) by.value = taste.by;
+  const every = el("input", { type: "checkbox", checked: taste.every, onchange: () => liked({ every: every.checked }) });
+  document.querySelector("#reader").replaceChildren(el("button", { type: "button", id: "halt", onclick: () => speaker.paused ? speaker.play() : speaker.pause() }), by,
+    el("button", { type: "button", className: "quiet", ariaLabel: "Stop reading", onclick: hush }, icon("close")), el("label", { className: "tick" }, every, "Read every new passage"), el("span", { id: "reads", role: "status" }));
+  document.querySelector("#reader").hidden = false;
+  told("The voice is on its way");
+  speaker.src = `/api/story/lives/${view.you.id}/voice/${by.value}/${line}`;
+  speaker.play().catch(why => why.name === "NotAllowedError" && told("Press play to listen")); // everything else comes with the error event
+}
+function told(how) {
+  if (!aloud) return;
+  document.querySelector("#reads").textContent = how;
+  document.querySelector("#halt").replaceChildren(icon(speaker.paused ? "play" : "pause"));
+  document.querySelector("#halt").ariaLabel = speaker.paused ? "Go on reading" : "Pause";
+  document.querySelectorAll(".aloud").forEach(one => { one.ariaPressed = String(Number(one.dataset.line) === aloud); });
+}
+function hush() {
+  aloud = 0;
+  speaker.removeAttribute("src"); speaker.load();
+  (window.PhoneVoice || window.speechSynthesis)?.cancel();
+  document.querySelector("#reader")?.toggleAttribute("hidden", true);
+  document.querySelectorAll(".aloud").forEach(one => { one.ariaPressed = "false"; });
+}
+function passed() {
+  const next = taste.every && view.lines.find(line => line.kind === "gm" && line.id > aloud);
+  if (next) read(next.id); else hush();
+}
+/** The voice on the game's computer cannot run: the device reads with its own. In the phone app that is the phone's (PhoneVoice), which a page cannot reach otherwise. */
+function byItself() {
+  const line = aloud, text = [...older, ...view.lines].find(one => one.id === line).text.replace(/[◇*]/g, ""), done = window.voicePassed = () => line === aloud && passed();
+  told("Reading with this device's own voice");
+  document.querySelector("#halt").hidden = true;
+  if (window.PhoneVoice) return PhoneVoice.speak(text);
+  speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { lang: "en-US", onend: done, onerror: () => line === aloud && told("There is no voice right now") }));
 }
 
 /** Paragraphs in which every person, place and thing you know can be opened. */
@@ -739,6 +792,7 @@ function about(one) {
 
 async function route() {
   playing++;
+  hush();
   document.body.classList.remove("side-open");
   const player = Number(location.hash.slice(1));
   if (player) return play(player);

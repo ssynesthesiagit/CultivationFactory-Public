@@ -1,17 +1,20 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 
+import asyncio
 from concurrent.futures import Future
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import itertools
 import random
 import threading
 from types import SimpleNamespace
+from urllib.parse import parse_qs
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
+from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -353,6 +356,35 @@ def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play
     card[0] = None  # somebody plays on the card: the story goes on without a picture
     assert play.act(who, "She burns the broom.", "TIME | 5 minutes", "PICTURE | Granny Mo | Granny Mo holds a burning broom.")["pictures"]["lines"] == [line]
     assert painted[3:] == [("the person holds a burning broom.", [str(mo["id"])])]  # she has her portrait and her looks
+
+
+def test_whoever_turns_to_another_passage_hears_it_at_once_and_what_was_read_is_kept(tmp_path, monkeypatch):
+    class Voice(BaseHTTPRequestHandler):
+        """Says a text back. One with "slow" in it goes on until nobody is on the line."""
+        def do_POST(self):
+            text = parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode())["text"][0].encode()
+            self.send_response(200)
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            self.wfile.write(b"%x\r\n%s\r\n" % (len(text), text))
+            if b"slow" in text:
+                gone.append(self.rfile.read(1))
+            self.wfile.write(b"0\r\n\r\n")
+
+    async def hear():
+        slow = voice.listen(1, tmp_path / "voice" / "line-1-lady.mp3", "A slow one.\n\nMore of it.", "lady")
+        assert await anext(slow) == b"A slow one."
+        assert b"".join([piece async for piece in voice.listen(1, other, "*Short.*\n\nThe end.", "lady")]) == b"Short.-The end.-"
+        assert [piece async for piece in slow] == []
+
+    gone, other = [], tmp_path / "voice" / "line-2-lady.mp3"
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Voice)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    for name, value in (("AT", server.server_address), ("MP3", ("cp", "/dev/stdin")), ("PAUSE", b"-"), ("_sleep_later", lambda: None)):
+        monkeypatch.setattr(voice, name, value)
+    asyncio.run(hear())
+    server.shutdown()
+    assert gone == [b""] and [file.name for file in other.parent.iterdir()] == [other.name] and other.read_bytes() == b"Short.-The end.-"
 
 
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):

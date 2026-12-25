@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, crossing, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, war
+from . import arts, book, crossing, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, voice, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -870,7 +870,7 @@ class Table:
             "elsewhere": [{"id": other["id"], "name": other["name"], "place": ", ".join(world.thing(spot)["name"] for spot in dict.fromkeys((other["place"], world.town(other["place"])))),
                            "near": free and world.town(other["place"]) == world.town(place["id"]) and not self._held(other)}
                           for other in world.things("kind='player' AND state='' AND region=? ORDER BY id", scene.party["region"]) if other["data"]["party"] != party_id],
-            "free": free, "pictures": {"on": world.setting(f"pictures {one['id']}") is not False, "lines": [row["id"] for row in world.rows(f"SELECT id FROM line WHERE {tale(one)} AND json_extract(data,'$.picture') ORDER BY id DESC")]},
+            "free": free, "voices": voice.VOICES, "pictures": {"on": world.setting(f"pictures {one['id']}") is not False, "lines": [row["id"] for row in world.rows(f"SELECT id FROM line WHERE {tale(one)} AND json_extract(data,'$.picture') ORDER BY id DESC")]},
             "known": [card(row) for row in known], "promises": [{"name": row["name"], "about": row["about"], "state": row["state"]} for row in
                       world.things("kind='promise' AND holder=? ORDER BY state!='', id DESC LIMIT 30", one["id"])],
             "news": heard, "lines": lines, "more": len(lines) == 60, "live": self.live.get(party_id) or {"busy": False, "turn": 0}}
