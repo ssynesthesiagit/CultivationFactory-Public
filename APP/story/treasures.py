@@ -181,7 +181,7 @@ def keepsake(world) -> dict:
     return {"name": one["name"], "text": text(one)}
 
 
-def lay(world, one: dict, holder: int, region: str) -> int:
+def lay(world, one: dict, holder: int | None, region: str) -> int:
     """Put this one into the world, in somebody's hands or in a place."""
     return world.add("item", one["name"], one["about"], holder=holder, region=region, data=one["data"])
 

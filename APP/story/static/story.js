@@ -784,7 +784,7 @@ let road = "", abroad = false;
 function map() {
   const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, storm } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0), busy = storm || document.querySelector("#composer").hidden;
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
-  const days = many => many === 1 ? "a day" : `${many} days`, set = (kind, one) => el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
+  const days = many => many === 1 ? "a day" : `${many} days`, set = (kind, one) => !one.days ? button("Go in", () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
   if (abroad) {
     const ways = crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. The passage costs ${way.fare}${way.works ? ", and whoever has not got it works for it on the way" : ""}. What you are here counts for nothing there, and it waits for you until you come back.`),
       on || busy || stays ? null : button(way.title, () => send("cross", way.title))));
@@ -799,19 +799,19 @@ function map() {
     : busy || one.shut ? null : set(one.level === undefined ? "travel" : one.board ? "hall" : "errand", one);
   const tells = one => one.level === undefined ? [one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
     el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),
-    one.shut && standing ? el("p", { className: "muted" }, one.shut) : null] : [
+    one.shut && standing ? el("p", { className: "muted" }, one.shut) : null] : one.level === "?" ? [el("p", {}, "It is on no map, and nobody can tell you how deep it goes. What one sees before it is the only warning.")] : [
     el("p", {}, `What lives there has come as far as ${one.rung}. Every move is a roll against `, el("strong", {}, one.hard), one.hard > 20 ? ", and a 20 on the die always does it" : "", `. Fail two of three, and you go home with nothing.`),
     one.harm ? el("p", {}, "Every failure costs ", el("strong", {}, one.harm), ` hit points. You have ${max_hp}.`) : null,
     el("p", {}, `What can be found there is of the ${one.grade} grade.${one.walked ? " You have come through it before." : ""}`)];
   const choose = one => {
     road = one.title;
     for (const [each, stamp] of marks) stamp.ariaCurrent = String(each === one);
-    about.replaceChildren(...[el("h2", {}, one.title), one.here ? null : el("p", { className: "muted" }, `The way goes ${one.by}. Fresh horses and boats take ${days(one.days)} and cost ${one.fare}${one.level === undefined ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`), el("p", {}, one.about), ...tells(one), goes(one)].filter(Boolean));
+    about.replaceChildren(...[el("h2", {}, one.title), one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, `The way goes ${one.by}. Fresh horses and boats take ${days(one.days)} and cost ${one.fare}${one.level === undefined ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`), el("p", {}, one.about), ...tells(one), goes(one)].filter(Boolean));
   };
   choose(every.find(one => one.title === road) || every.find(one => one.title === on?.title) || every.find(one => one.here) || every[0]);
   if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, every.map(one => laid(marks.get(one), one.at))), about,
-    el("p", { className: "muted" }, "A dot is a town. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you."), halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
-  const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("strong", {}, one.title), el("span", {}, one.here ? "You are here" : `${days(one.days)}, or ${one.walk} on foot`)))));
+    el("p", { className: "muted" }, "A dot is a town. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you."), roads.some(one => one.level === "?") ? el("p", { className: "muted" }, "A question mark is a place that is on nobody's map but yours.") : null, halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
+  const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("strong", {}, one.title), el("span", {}, one.here ? "You are here" : !one.days ? "Right before you" : `${days(one.days)}, or ${one.walk} on foot`)))));
   return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), about, rows("Towns", cities), rows("Dangerous places", roads), rows("Schools with a signboard", halls)];
 }
 

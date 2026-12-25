@@ -3,7 +3,8 @@
 The far places stand in ``regions/*_roads.md`` (roads.py), the cities in ``*_cities.md`` (crossing.py) and the schools in ``*_halls.md``
 (halls.py), each with its spot on the land's painted map in percent, from the left and from the top. How many days away one is follows
 from that, from where the character is, and from how they go: on foot, or with fresh horses and boats for whoever pays for them. The painted map has to be earned: it is a treasure that somebody sells, or that still lies
-where its owner has died. Whoever has none knows of what they have heard, and of what lies around the corner.
+where its owner has died. Whoever has none knows of what they have heard, and of what lies around the corner. What is in ``*_hidden.md``
+(hidden.py) is on no map, and has its spot from where somebody stumbled on it.
 """
 from __future__ import annotations
 
@@ -24,10 +25,10 @@ WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
 
 @lru_cache(maxsize=None)
 def read(region: str, kind: str) -> dict[str, dict]:
-    """The "roads" or the "cities" of a land."""
+    """The "roads", the "cities" or the "hidden" places of a land."""
     text = (mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
-    return {title: {"title": title, "level": int(level), "at": [float(left), float(top)], "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M)}
-            for title, level, left, top, by, keeper, about, lines in re.findall(r"^## (.+)\n(\d+) \| ([\d.]+) ([\d.]+) \| (.+)\n(.+)\n(.+)\n((?:- .+\n?)+)", text, re.M)}
+    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M)} | ({"at": [float(left), float(top)]} if left else {"teaches": teaches})
+            for title, level, left, top, by, keeper, about, lines, teaches in re.findall(r"^## (.+)\n(\d+) \| (?:([\d.]+) ([\d.]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?", text, re.M)}
 
 
 def way(region: str, at: list, start: list | None = None) -> float:
@@ -46,7 +47,7 @@ def _road(at: list, start: list, size: list) -> float:
 
 
 def days(far: float, pace: int = RIDE) -> int:
-    return max(1, round(far / pace))
+    return max(1, round(far / pace)) if far else 0
 
 
 def label(many: int) -> str:
@@ -55,7 +56,7 @@ def label(many: int) -> str:
 
 def long(far: float) -> str:
     """The days for whoever rides, and for whoever walks."""
-    return f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
+    return "right here" if not far else f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
 
 
 def here(scene, kind: str = "cities") -> dict:
@@ -63,9 +64,18 @@ def here(scene, kind: str = "cities") -> dict:
     return read(scene.land["key"], kind).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"], {})
 
 
+def found(scene) -> dict[str, dict]:
+    """The places on no map that somebody in this world has stumbled on so far, with the spot where that was, and what else ``roads.marked`` has kept."""
+    now = scene.world.setting("found", {})
+    return {title: one | now[title] for title, one in read(scene.land["key"], "hidden").items() if title in now}
+
+
 def where(scene) -> dict:
-    """The city or the far place that they are in. Around the home town, and on the road there, they are as good as at home."""
-    return here(scene) or here(scene, "roads")
+    """The city, the far place or the place on no map that they are at. Around the home town, and on the road there, they are as good as at home."""
+    if there := here(scene) or here(scene, "roads"):
+        return there
+    there = found(scene).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
+    return there | {"by": scene.land["map"]["by"]} if there else {}
 
 
 def spot(scene) -> list:
@@ -108,7 +118,7 @@ def sets_out(scene, marks: list[dict], one: dict, foot: bool, ways: int = 1) -> 
 def nearest(scene, every: dict[str, dict], many: int) -> str:
     """The names of so many of them, with the days of whoever rides and of whoever walks, for the game master."""
     rows = sorted((away(scene, one), title) for title, one in every.items() if one is not here(scene))
-    return ", ".join(f"{title} ({days(far)} or {days(far, FOOT)})" for far, title in rows[:many])
+    return ", ".join(f"{title} ({f'{days(far)} or {days(far, FOOT)}' if far else 'right here'})" for far, title in rows[:many])
 
 
 def maps(scene) -> set[str]:
@@ -127,7 +137,7 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     charted, world = scene.land["key"] in maps(scene), scene.world
     heard = "" if charted else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     rows = [one | told(scene, one, ways) for one in every.values()]
-    return [one for one in rows if charted or one["days"] <= NEAR or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)]
+    return [one for one in rows if charted or one["days"] <= NEAR or "teaches" in one or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)]
 
 
 def pages(region: str) -> list[tuple[str, str]]:

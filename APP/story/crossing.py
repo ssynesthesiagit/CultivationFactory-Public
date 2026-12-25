@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, mortal, pace, roads, standing
+from . import atlas, great, hidden, mortal, pace, roads, standing
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -96,7 +96,10 @@ def travels(scene, marks: list[dict], title: str) -> str:
     title, foot = atlas.how(title)
     world, one, land, town, leaves = scene.world, scene.actor, scene.land, _towns(scene)[title], atlas.where(scene)
     who, back = listed(scene.living), town["at"] == land["map"]["home"]
-    far, by, how = atlas.sets_out(scene, marks, town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}, foot)
+    town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
+    if met := hidden.crosses(scene, marks, town, leaves.get("title") or land["map"]["town"], foot):
+        return met
+    far, by, how = atlas.sets_out(scene, marks, town, foot)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)
     sight = mortal.chance.choice(land["wayside"]).rstrip(".")
     place = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town)
