@@ -48,6 +48,19 @@ Call them by name, and call the one who says "I" me, if they are in it themselve
 
 """ + "\n\n".join(ASKED.format(there=there, before=before, now=now) + f" {sides}" for there, before, now, sides in CASES if sides)
 AGAINST = 'root ::= "Answer: " side " | " side " | " ("bout" | "blood")\nside ::= [a-zA-Z] [a-zA-Z0-9\', -]{1,80}'
+ABLE = """Somebody in a story is about to fight. You read where it is, what has just been told, and who they are, and answer one question: have they trained their body or their breath beyond what a mortal can do?
+YES: they live by fighting and are good at it: a hired duellist, a champion, a masterless swordsman, a bodyguard, a clan's sworn warrior, a killer. Or they have just done, or are known to do, what no mortal can, however poor they look.
+NO: anybody else, however rough: a guard with a cudgel, a thief, a bandit, a drunk, a carter, somebody who only looks strong. On the islands of Yamato whoever carries a sword or steps into a ring for a living has hardened their body, and in the Empire a soldier or a watchman has not.
+
+""" + "\n\n".join(f"Land: {land}\nBefore: {before}\nWho: {who}\nAnswer: {answer}" for land, before, who, answer in (
+    ("The Empire", "The man lifts his cudgel and tells you to go around.", "a guard at the ferry", "NO"),
+    ("The Empire", "\"Fifty taels,\" the merchant says, \"and he has never lost one.\"", "Tie Lang, the merchant's duellist, thirty, a scar through one eyebrow", "YES"),
+    ("Yamato", "The other one rolls his neck. A hundred people are waiting.", "the man with the red sash, who fights in the ring at the harbour", "YES"),
+    ("Yamato", "He has your fish under his arm and is looking for a way out.", "a thief", "NO"),
+    ("Yamato", "Two of them step out from under the gate, hands on their hilts.", "two retainers of the Crane house", "YES"),
+    ("The Northern Steppe", "He is drunk, and he has lost his boots at dice.", "a herder of forty with fists like hooves", "NO"),
+    ("The Northern Steppe", "They came over the ridge at dusk and want the horses.", "four horse thieves", "NO"),
+    ("Jambudvipa", "The post is as thick as a thigh. The woman's shin goes through it.", "a woman in a yellow shawl", "YES")))
 LOOKS = """Two people in a story are about to fight, and somebody stands by. You read what that one does next and answer one question: do they let the two fight it out?
 YES: they watch, wait, step back, cheer, bet, whisper to somebody beside them, or do something small of their own.
 NO: they strike or grab one of the two, step between them, shout at them to stop, warn one of them, bargain with them, walk away, or go on to something else.
@@ -135,8 +148,18 @@ def strikes(scene, words: str, ask) -> str:
     who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
     if any(name in who + whom for name in far):
         return ""
+    able = [part for part in PARTS.split(who) + PARTS.split(whom) if (known := _mortal(scene, part)) and
+            ask(ABLE, f"Land: {scene.land['name']}\nBefore: {' '.join(scene.last.split()[-60:])}\nWho: {known}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"]
     with scene.world.saving():
-        return comes(scene, who, whom, kind, first=True)
+        return comes(scene, who, whom, kind, first=True, able=able)
+
+
+def _mortal(scene, part: str) -> str:
+    """Who these words mean and what is known of them, if nothing that is known makes them a cultivator."""
+    if scene._who(part):
+        return ""
+    one = scene.world.named(part, "person", near=scene.place["id"])
+    return "" if mind.level(one or {"name": "", "about": f"{one_of(part)}, aged 20", "data": {}}) else f"{one['name']}, {one['about']}" if one else part
 
 
 def fighters(scene, ids: list[int]) -> list[dict]:
@@ -144,13 +167,14 @@ def fighters(scene, ids: list[int]) -> list[dict]:
     return [next((one for one in scene.players if one["id"] == each), None) or scene.world.thing(each) for each in ids]
 
 
-def comes(scene, who: str, whom: str, kind: str, first: bool = False) -> str:
-    """It comes to blows between these two sides, by the words for them. Where a crowd comes at the character, it is a war."""
+def comes(scene, who: str, whom: str, kind: str, first: bool = False, able=()) -> str:
+    """It comes to blows between these two sides, by the words for them. Where a crowd comes at the character, it is a war.
+    ``able`` are those who turn out to be cultivators only now that it matters."""
     sides = [PARTS.split(who), PARTS.split(whom)]
     mine = next((number for number, side in enumerate(sides) if any(scene._who(part) is scene.actor for part in side)), None)
     if kind == "blood" and mine is not None and may(scene) and (told := war.begins(scene, sides[mine], sides[1 - mine])):
         return told
-    return begins(scene, [side(scene, parts) for parts in sides], kind, first)
+    return begins(scene, [side(scene, parts, able) for parts in sides], kind, first)
 
 
 def count(part: str) -> int:
@@ -159,27 +183,30 @@ def count(part: str) -> int:
     return (int(crowd[1]) if crowd[1].isdigit() else COUNTS[crowd[1].lower()]) if crowd else FEW if SOME.match(part) else 1
 
 
-def side(scene, parts: list[str]) -> list[dict]:
+def side(scene, parts: list[str], able=()) -> list[dict]:
     """Whoever the game master has put on one side. Of a number of people without names, each becomes somebody."""
     out = []
     for part in parts:
         if crowd := CROWD.match(part):
-            out += called_up(scene, many if (many := count(part)) <= SIDE else FEW, crowd[2])
+            out += called_up(scene, many if (many := count(part)) <= SIDE else FEW, crowd[2], part in able)
         elif some := SOME.match(part):
-            out += called_up(scene, FEW, some[1])
+            out += called_up(scene, FEW, some[1], part in able)
         elif scene._who(part):
             out += [scene.actor] * (scene._who(part) is scene.actor)
         elif not NAMED.search(what := part[(which := ONE.match(part)).end():]) and (which[1] or not scene.world.named(part, "person", near=scene.place["id"])):
-            out += called_up(scene, 1, what)
+            out += called_up(scene, 1, what, part in able)
         else:
             scene.on_person([], part)
-            out.append(scene.world.named(part, "person", near=scene.place["id"]))
+            if (one := scene.world.named(part, "person", near=scene.place["id"])) and part in able:
+                one["about"] = f"Cultivator. {one['about']}"
+                scene.world.change(one["id"], about=one["about"])
+            out.append(one)
     return [one for one in out if one]
 
 
-def called_up(scene, count: int, what: str) -> list[dict]:
+def called_up(scene, count: int, what: str, able: bool) -> list[dict]:
     """So many new people of one kind, each with a name and a face. Mortals are nobody's match on the board, and stay a crowd."""
-    what, out = one_of(what), []
+    what, out = one_of(what) + ", cultivator" * able, []
     for _ in range(count):
         age = mortal.chance.randrange(16, 30)
         if level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}}):

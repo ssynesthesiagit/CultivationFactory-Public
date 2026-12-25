@@ -111,7 +111,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -139,7 +139,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "ask", ask)
     monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
-    monkeypatch.setattr(ground, "ask", lambda words: {"place": "meadow", "lights": "few"})
+    monkeypatch.setattr(ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1)))  # the first afternoon, nothing before it
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
@@ -449,13 +449,16 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
 
 def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypatch):
     monkeypatch.setattr(routes, "Bodies", lambda *_: Sheets())
-    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    read = []
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: read.extend(texts) or [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(table.Table, "play", lambda *_, **__: None)
     monkeypatch.setattr(models, "ready", lambda row: False)
     app = FastAPI()
     routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=None)
     call = TestClient(app)
     first, = call.get("/api/story").json()["worlds"]
+    begun()
+    book_read = [text for text in read if text.startswith("title: none | text: ") and text.removeprefix("title: none | text: ") in book.pages().values()]
     born = lambda number: call.post("/api/story/lives", json={"world": number, "life": call.get(f"/api/story/draw?region=empire&world={number}").json()}).json()["player"]
     one = born(0)
     call.put("/api/story/masters", json={"id": "codex"})
@@ -465,6 +468,8 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     lives = call.get("/api/story").json()["lives"]
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
     assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
+    begun()  # two tables at one world, as only here, would write over each other's heads
+    assert book_read and [text for text in read if text in book_read] == book_read  # the second world has the book from the first
     theirs = table.Table(tmp_path / "story", Sheets(), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted
     begun()
     keeper = theirs.things("kind='person'")[0]
@@ -475,14 +480,14 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     assert call.delete(f"/api/story/lives/{other}").json()["ok"]
     assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one] and not app.state.living_in_story("theirs")
     assert app.state.living_in_story("a person's") == keeper["name"]
-    game, land = table.Table(tmp_path, Sheets(), 2), mortal.region("empire")
+    game, land = table.Table(tmp_path / "story", Sheets(), 2), mortal.region("empire")
     with game.world.turn:
         days.go_on(game.world, land, game._embed)
     dealt = [row["at"] // 1440 for row in game.world.rows("SELECT at FROM event ORDER BY at")]
     assert game.world.now // 1440 - dealt[0] == days.PAST - 1 and len(dealt) > 2 * days.PAST and not game.world.setting("signs")
     with game.world.saving():
         game.world.set("signs", 1)
-    assert not table.Table(tmp_path, Sheets(), 2).world.setting("signs")  # nobody was born there, so it begins anew when the game does
+    assert not table.Table(tmp_path / "story", Sheets(), 2).world.setting("signs")  # nobody was born there, so it begins anew when the game does
 
 
 def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(play, monkeypatch):
@@ -962,7 +967,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     play.act(who, "She lets go of it.", "TIME | 1 minute", text="I take the sword out of her hand.")
     assert "CHECK line" not in play.asked[-2]  # whoever lies beaten can hinder nobody
     later()
-    seen = play.act(who, "BLOWS", "Answer: The disciple with the torn sleeve | Lu Shan | blood", "The two circle each other.", "TIME | 1 minute", text="A disciple with a torn sleeve goes at Lu Shan and I look on.")  # the player's own words have two others fight
+    seen = play.act(who, "BLOWS", "Answer: The man with the torn sleeve | Lu Shan | blood", "YES", "The two circle each other.", "TIME | 1 minute", text="A man with a torn sleeve goes at Lu Shan and I look on.")  # the player's own words have two others fight
     torn = seen["fight"]["names"][0]
     assert seen["fight"]["mine"] is None and seen["fight"]["names"][1] == "Lu Shan" and "sleeve" not in torn and f"{torn}: " in play.asked[-2]  # who has no name gets one, and the game master hears it
     play.act(who, "Lu Shan falls.", "TIME | 1 minute", kind="fight", text="")

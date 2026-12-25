@@ -659,7 +659,7 @@ class Scene:
         return found
 
     def on_person(self, marks, name, about="", hidden="", where="", *_) -> None:
-        world, name = self.world, re.sub(r"^(an? )?unnamed ", "the ", name)  # "the boy" is what the next passage calls him
+        world, name = self.world, re.sub(r"^(an? )?unnamed ", "the ", name).partition(",")[0]  # "the boy" is what the next passage calls him
         if self._who(name) or world.named(name, "player"):
             return
         away = where and not re.search(r"\bhere\b", where.lower())
