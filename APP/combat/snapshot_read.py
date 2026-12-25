@@ -36,10 +36,9 @@ def picture(engine):
     from copy import copy
     from .flight_decision import query_copy
     view = query_copy(engine)
-    view.action_catalog = dict(engine.action_catalog)
     for name in ('actor_templates', 'actor_footprints', 'summon_records', 'typed_reaction_rows', 'typed_passive_rows'):
         setattr(view, name, copy(getattr(engine, name)))
-    for name in ('_map_zones', '_bar_events', '_catalog_matches'):
+    for name in ('_map_zones', '_bar_events'):
         view.__dict__.pop(name, None)  # worked out from the state and rewritten as it changes: the drawing makes its own
     view._cf_state_key = engine._cf_state_key
     return view

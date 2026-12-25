@@ -132,6 +132,7 @@ def exact(engine, root, position, *, cache=None):
     # engine cell gates without walking every unrelated action in its catalog.
     found = next((c for c in engine._action_candidates(actor, action, intent=hint)
                   if c.candidate_id == cid and c.destination == position
+                  and not (foes_only() and c.metadata.get('empty_area'))  # search() passes over a square that catches no one
                   and not candidate_vetoed(engine, actor, c, action)), None)
     if cache_key is not None:
         cache[cache_key] = found

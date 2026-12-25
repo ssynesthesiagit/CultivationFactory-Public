@@ -44,7 +44,7 @@ from .gate2_runtime_models import (
 from . import candidate_knowledge, cell_placement, flight, lazy_menu, movement_menu, object_interaction
 from . import object_rules, objects, phasing, posture, typed_reactions
 from .action_geometry import record_for
-from .action_legality import deny
+from .action_legality import action_vetoed, deny
 from .area_knowledge import origin_allowed, preview_engine
 from .area_safety import preview
 from .attack_reach import maximum as attack_maximum
@@ -1387,7 +1387,6 @@ class Gate2Engine:
         events_before = list(self.events)
         rolls_before = list(self.rolls)
         roller_counter_before = self.roller.counter
-        catalog_before = dict(self.action_catalog)
         transaction_id = f"txn:{self.state.event_sequence + 1:08d}:{uuid.uuid5(uuid.NAMESPACE_URL, intent_id).hex[:12]}"
         self._transaction_id = transaction_id
         self._transaction_result_version = self.state.state_version + 1
@@ -1413,7 +1412,6 @@ class Gate2Engine:
             self.events = events_before
             self.rolls = rolls_before
             self.roller.counter = roller_counter_before
-            self.action_catalog = catalog_before
             # Geometry is derived from the restored fight, not a second snapshot.
             sync_walls(self)
             if not isinstance(exc, ResponseFailure):
@@ -1787,10 +1785,13 @@ class Gate2Engine:
             # and an exact-intent binding build only what they are asked for.
             candidates.extend(c for c in prepared_candidates(self, actor, sources=sources, intent=intent)
                               if sources is None or c.source_definition_id in sources)
+        computer = intent is None and candidate_knowledge.active(self)
         for source_id in actor.action_ids if acting else ():
             if sources is not None and source_id not in sources:
                 continue
             action = self.action_catalog[source_id]
+            if computer and any(map(action.parameters.get, ("player_only", "inert", "item_action"))):
+                continue  # a person's buttons: the computer never presses them (gate4_context), so it works none out
             candidates.extend(self._action_candidates(actor, action, intent=intent))
         for source_id in SYSTEM_ACTIONS if acting else ():
             if sources is not None and source_id not in sources:
@@ -1807,7 +1808,7 @@ class Gate2Engine:
         # with no live relevance) stayed in every Gate-2 seat's menu; the AI then
         # picked such a free, no-progress action forever and never ended its turn.
         if candidates and self.applies_plugin_candidate_vetoes:
-            from .action_legality import action_vetoed, vetoed as candidate_vetoed
+            from .action_legality import vetoed as candidate_vetoed
 
             kept = []
             # Candidates arrive grouped by action (each action's rows were
@@ -2185,6 +2186,8 @@ class Gate2Engine:
         band = action.parameters.get("hp_band")  # e.g. a Painted Formation's weaker assault below half its Hit Points
         if band and (actor.current_hp * 2 > actor.maximum_hp) != (band == "above_half"):
             return deny(source, 'HP_BAND', 'This action requires you to be ' + ('above half your maximum HP.' if band == 'above_half' else 'at half your maximum HP or less.'))
+        if intent is None and candidate_knowledge.active(self) and action_vetoed(self, actor, action):
+            return []  # refused whatever it is aimed at: the computer looks at no square or target for it
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self) and lazy_menu.defer(action):
             return [lazy_menu.header(self, actor, action, kind)]

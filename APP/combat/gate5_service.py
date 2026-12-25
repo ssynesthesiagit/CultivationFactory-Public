@@ -1144,7 +1144,7 @@ class CombatService:
         lazy = table_routes and lazy_menu.active(session.engine)
         if lazy:
             candidate_key += '_lazy'
-        availability_key = 'observed_availability' if knowledge_only else 'availability'
+        availability_key = 'availability'
         if table_routes:
             availability_key += '_table'
         if lazy:
@@ -1289,8 +1289,8 @@ class CombatService:
         """``session.engine.legal_candidates()``, worked out once per saved state (it costs about half a second in a
         big fight, and a table asks for it several times per action).
 
-        Knowledge-only AI placement queries have a separate cache and availability
-        record. Never feed the real-roster player menu back into AI generation;
+        Knowledge-only AI placement queries have a separate cache and leave the
+        person's availability record alone. Never feed the real-roster player menu back into AI generation;
         execution/binding and table menus retain the canonical default query.
         This seam applies to all area shapes and self-teleport abilities.
         ``progress_guard=False`` retains the full native query for suggestions
@@ -1305,17 +1305,19 @@ class CombatService:
             if hit is not None:
                 if table_routes:
                     session.engine._cf_menu_routes = self._derived_get(key, routes_key) or ()
-                session.engine._cf_availability = self._derived_get(key, availability_key)
+                if not knowledge_only:
+                    session.engine._cf_availability = self._derived_get(key, availability_key)
                 return hit
         from .action_legality import observe, remember
         from .candidate_knowledge import query, roster
+        from .read_queries import candidate_pass
         prepared = self._derived_get(key, query_key) if key is not None else None
         if prepared is None:
             from .placement_menu import query as placement_query
             # Preserve path-based no-op suppression at rare failed-move
             # boundaries. Those use the existing full native representation.
             native_routes = table_routes and movement_menu.native_routes_required(session)
-            with placement_query(), (query(session.engine) if knowledge_only else nullcontext()), observe(session.engine) as observations, (movement_menu.suspend() if native_routes else nullcontext()):
+            with placement_query(), (query(session.engine) if knowledge_only else nullcontext()), (candidate_pass if knowledge_only else observe)(session.engine) as observations, (movement_menu.suspend() if native_routes else nullcontext()):
                 native = tuple(session.engine.legal_candidates())
                 if table_routes:
                     session.engine._cf_menu_routes = tuple(movement_menu.rows())
@@ -1341,12 +1343,14 @@ class CombatService:
             from .gate4_engine import recovery_candidates
 
             candidates = recovery_candidates(session.engine)
-        availability = remember(session.engine, candidates, observations)
         if key is not None:
             self._derived_put(key, candidate_key, candidates)
-            self._derived_put(key, availability_key, availability)
-            if knowledge_only:
-                self._derived_put(key, 'observed_roster', known)
+        if not knowledge_only:  # the computer never asks why not
+            availability = remember(session.engine, candidates, observations)
+            if key is not None:
+                self._derived_put(key, availability_key, availability)
+        elif key is not None:
+            self._derived_put(key, 'observed_roster', known)
         return candidates
 
     @contextmanager

@@ -199,6 +199,7 @@ def _candidate_rules():
         prepared_actions.regain_allowed,
         mounts.offered,
         event_filters.needs_met,
+        event_filters.target_needs_met,
         mounts.fear_allows_saddle_choice,
         voluntary_movement.gate,
         movement_budget.movement_allowed,
@@ -248,6 +249,7 @@ def _candidate_rules():
     # destination, the candidate kind, a path) is not listed. Each name here
     # is the exact object in _CANDIDATE_RULES above.
     action_level = {
+        event_filters.needs_met,
         action_availability.barred,
         activation_requirements.candidate_ready,
         ammunition.ammunition_choice,

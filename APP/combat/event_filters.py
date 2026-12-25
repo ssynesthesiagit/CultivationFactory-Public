@@ -1274,12 +1274,15 @@ def _threatening(engine: Any, owner: Any, who: Any, group: str) -> int:
                for actor in engine.state.actors.values())
 
 
-def needs_met(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    """A button whose activation "needs" a state of its user ("mounted", "with 60 spirit") is offered only in it, and one
-    with "needs_target" only at a creature in that state ("larger 2")."""
+def needs_met(engine: Any, actor: Any, _candidate: Any, action: Any) -> bool | None:
+    """A button whose activation "needs" a state of its user ("mounted", "with 60 spirit") is offered only in it."""
+    needs = action.parameters.get("needs") if action is not None else None
+    return False if needs and not _in_state(engine, actor, actor, needs) else None
+
+
+def target_needs_met(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A button with "needs_target" is offered only at a creature in that state ("larger 2")."""
     asks = (action.parameters or {}) if action is not None else {}
-    if asks.get("needs") and not _in_state(engine, actor, actor, asks["needs"]):
-        return False
     target = engine.state.actors.get(candidate.target_ids[0]) if candidate.target_ids else None
     return False if asks.get("needs_target") and target is not None and not _in_state(engine, actor, target, asks["needs_target"]) else None
 

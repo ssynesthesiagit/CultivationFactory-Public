@@ -1285,6 +1285,14 @@ def shatter_barriers(ctx: Any, row: dict[str, Any]) -> None:
     sync_walls(engine)
 
 
+def placed_zones(engine: Any) -> list[ZoneState]:
+    """The areas that stand where they were made: stored, drawn on the map, or filled by a map object. No aura is one."""
+    from .objects import blocking_zones
+
+    return [zone for zone in sorted(engine.state.zones.values(), key=lambda row: row.zone_id)
+            if zone.active and zone.trigger_profile.get("kind") == KIND] + map_zones(engine) + blocking_zones(engine)
+
+
 def typed_zones(engine: Any) -> list[ZoneState]:
 
     def collect():
