@@ -10,29 +10,21 @@
   "order": "sect",
   "paths": {},
   "start": "Three Lanterns House",
-  "starts": {"trial": "Climb the Cloud Stair at dawn with the others. Whoever passes gets a grey robe, a mat on the terrace and duties at the White Lotus Cloud Granary.", "road": "You have a little qi that no office has written down. You begin alone on the road, and there are people who hunt for roots like yours.", "town": "You have no qi and will not climb for it. You begin at Three Lanterns House in Baizha, where people know of other ways, all of them against the law."},
+  "starts": {"trial": "Climb the Cloud Stair at dawn with the others, four thousand steps, and then a clerk's desk and a night in the rice. Whoever passes gets a grey robe, a mat on the terrace and duties at the White Lotus Cloud Granary.", "road": "You have a little qi that no office has written down. You begin alone on the road, and there are people who hunt for roots like yours.", "town": "You have no qi and will not climb for it. You begin at Three Lanterns House in Baizha, where people know of other ways, all of them against the law."},
   "gate": "Foot of the Cloud Stair",
   "host": "Elder Fan, a round, jolly and exact man",
-  "trial": [
-    {
-      "place": "The Four Thousand Steps",
-      "about": "The stair above the court, wet stone going up into the cloud, each step a hand higher than is comfortable, roped on one side and open on the other.",
-      "work": "It shows who carries another and who climbs over them. A step grows heavier under anyone thinking of a person they wronged. Other climbers are always within reach, and it is a long fall.",
-      "hour": "morning"
-    },
-    {
-      "place": "The Ledger Room",
-      "about": "A long dry room inside the mountain, ledgers to the ceiling, one desk, one lamp, one clerk who does not look up.",
-      "work": "A mistake or a favour is offered that helps the climber, and someone else will pay for it. What the climber has done stands on a page already, in a hand they know. The clerk never advises.",
-      "hour": "afternoon"
-    },
-    {
-      "place": "The Night Field",
-      "about": "A flooded terrace under no moon, a post, a lamp with oil for one watch, and rice standing as high as a person.",
-      "work": "Something in the rice speaks kindly, in voices it has eaten, some of them known to the climber. The lamp keeps it off. It can take a hand, a memory or a life, and it keeps every bargain.",
-      "hour": "nightfall"
-    }
-  ],
+  "trial": {
+    "is": "a climb up a stair of four thousand steps, then an hour before a clerk's desk and a watch by night in a rice field",
+    "words": "climb\\w*|stairs?|steps?|go up",
+    "begins": "{name} starts to climb.",
+    "dice": "BODY",
+    "end": "the watch is over and the light comes, and {host}, is waiting with a brush, a page and a closed face",
+    "stages": [
+      {"place": "The Four Thousand Steps", "about": "The stair above the court, wet stone going up into the cloud, each step a hand higher than is comfortable, roped on one side and open on the other.", "work": "It shows who carries another and who climbs over them. A step grows heavier under anyone thinking of a person they wronged. Other climbers are always within reach, and it is a long fall.", "hour": "morning", "events": 2},
+      {"place": "The Ledger Room", "about": "A long dry room inside the mountain, ledgers to the ceiling, one desk, one lamp, one clerk who does not look up.", "work": "A mistake or a favour is offered that helps the climber, and someone else will pay for it. What the climber has done stands on a page already, in a hand they know. The clerk never advises.", "hour": "afternoon", "events": 2},
+      {"place": "The Night Field", "about": "A flooded terrace under no moon, a post, a lamp with oil for one watch, and rice standing as high as a person.", "work": "Something in the rice speaks kindly, in voices it has eaten, some of them known to the climber. The lamp keeps it off. It can take a hand, a memory or a life, and it keeps every bargain.", "hour": "nightfall", "events": 2}
+    ]
+  },
   "standing": {
     "refused": {"is": "who climbed for the trial of the White Lotus Cloud Granary, failed it and was sent down", "page": "Becoming sectless", "errands": "ways", "at": "Three Lanterns House"},
     "sectless": {"is": "an untaxed root with no papers for it", "page": "Living without papers", "errands": "jobs", "at": "The Green Lamp", "clerk": "Granny Moth", "books": "The Dead Letter Room", "chamber": "The Dry Cistern", "mates": ["Wen the Kite", "Half-Ear Rong", "Seamstress Cao"],

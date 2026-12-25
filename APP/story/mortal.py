@@ -84,7 +84,7 @@ def _births(key: str) -> dict[str, dict[str, list[list[str]]]]:
 
 
 def births(key: str, background: str) -> dict[str, list[list[str]]]:
-    """The homes, the reasons to climb and the families that fit a background. A home or a reason that tells of kin has them behind it."""
+    """The homes, the reasons to take the trial and the families that fit a background. A home or a reason that tells of kin has them behind it."""
     every = _births(key)
     own, common = every.get(background, {}), every["Anybody"]
     return {**common, **own, **({"reason": [one for one in common["reason"] if len(one) == 1]} if "kin" in own and "reason" not in own else {})}
@@ -107,7 +107,7 @@ def outside(land: dict) -> list[str]:
 
 
 def rank(one: dict, land: dict) -> str:
-    """What somebody is in this land. The robe of another land's sect counts for nothing here, and whoever was turned away there may still climb."""
+    """What somebody is in this land. The robe of another land's sect counts for nothing here, and whoever was turned away there may still take the trial."""
     stands = one["data"]["trial"]
     return stands if one["data"]["sect"] == land["key"] else {"disciple": "sectless", "refused": "waiting"}.get(stands, stands)
 
@@ -156,7 +156,7 @@ def called(land: dict, dice: random.Random, lean: str, taken=(), styles=("double
 
 
 def _born(land: dict, fits: dict, own: str) -> dict:
-    """Where they come from, why they climb, what would keep them from it, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
+    """Where they come from, why they came for the trial, what would keep them from it, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
     home, *here = chance.choice(fits["home"])
     reason, *told = chance.choice([one for one in fits["reason"] if not here or len(one) == 1])
     text = chance.choice(told or here or [one for one, in fits["kin"]])

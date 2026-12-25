@@ -1,5 +1,5 @@
-Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
+Where a life comes from, why it takes the trial and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
 home | Kumudi, a village of potters and buffaloes, half a day up the river
@@ -17,10 +17,10 @@ reason | A small sister has been asleep since the rains, and the temple is said 
 reason | Said "I would rather climb that hill on my knees" in front of six witnesses, and one of them was a priest.
 reason | Has sold the dream of the first kiss to pay a doctor, and would like to earn enough to buy it back.
 reason | Mother drew the doorstep wrong on one morning, and what came in has the good room now. || Mother, {woman}, alive, cooks for it. Father, {man}, alive, sleeps in the cart. A little brother, {boy}, says that it is quite nice to him. || Mother, {woman}, alive, has drawn nine doorsteps around her own bed and does not leave it. Father, {man}, went in to talk to it. No brothers, no sisters.
-reason | The street god promised this climb as a joke, and the street has collected for it.
+reason | The street god promised this trial as a joke, and the street has collected for it.
 reason | Has lost a debate in the market against a parrot, and by the rule has to serve its teacher, who lives up there.
 reason | Has the same face as somebody who was carried to the fire on that very day.
-reason | Has already spent the climbing money, and has told everybody at home about the climb in letters.
+reason | Has already spent the money that was for the trial, and has told everybody at home in letters how it went.
 reason | Swore it to a friend who was dying, with a hand in the river, and that kind has to be kept.
 reason | Is to be married to somebody who was, according to the Court, their murderer, so that the two of them can make up.
 reason | Would like to eat every day. Nine thousand people do it up there, one hears.
@@ -48,7 +48,7 @@ against | Would have to argue before the whole Pit of Questions, and starts to l
 against | Was told by the gatekeeper to come back in the next life, and took it badly.
 against | Stood in the river with the others at dawn, and walked out on the wrong side.
 against | Prays to a god whom the temple has dismissed.
-against | The gatekeeper wrote the name down wrong, and there is no climbing as somebody else.
+against | The gatekeeper wrote the name down wrong, and one may not answer as somebody else.
 against | Was recognised by one of the ushers, who was very kind about it.
 
 ## Abandoned Orphan
@@ -375,7 +375,7 @@ reason | Has carried a jar across the city for the Pillow, and it broke, and the
 reason | Owes forty silver on the Dice Porch, said aloud, and the wall has already begun to notice.
 reason | Stole a lamp, a small one of clay. Somewhere up there a pupil is very ill.
 reason | Knows by accident what is under the tiles of the ninth Bench, and it was only meant to be a burglary.
-reason | Is supposed to climb and to open a window from inside. The fee was paid in full, and that is what is worrying.
+reason | Is supposed to get in and to open a window from inside. The fee was paid in full, and that is what is worrying.
 kin | Father, {man}, alive, has never stolen anything from anybody who was awake. Mother, {woman}, alive, is honest, and it is a burden to the business. A brother, {boy}, is up at the temple and does not write.
 kin | An aunt, {woman}, alive, runs four children and a monkey through the market by whistling. The monkey, {boy}, counts as a brother and takes a larger share. Parents hanged, in the same week, for different things.
 kin | Mother, {woman}, alive, is in the debtors' house of the Court for what she did three lives ago. Father, {man}, alive, brings her soup, and on the way back always some of the spoons. No brothers, no sisters.
@@ -483,7 +483,7 @@ reason | Came from the islands for one bout with Uncle Malla, and has been sitti
 reason | Has eaten the guest house empty, and the temple has the biggest pot in the world.
 reason | The ring here is oiled. It was a matter of holding on to something, and it was the ambassador.
 reason | Threw a man who had been a mountain last time, by the papers, and his whole street has gone into mourning for a mountain.
-reason | The stable has bet its house on this climb, and it was the stable next door that took the bet.
+reason | The stable has bet its house on this trial, and it was the stable next door that took the bet.
 kin | A stable master, {man}, alive, hits everybody with the same stick and has carved a notch into it for each one he is proud of. Real father, {man}, alive, delivers the rice. Mother, {woman}, alive, thinks that they are not feeding the child.
 kin | Mother, {woman}, alive, was an oil wrestler of Navadvara and has never been put on her back except by an islander. Father, {man}, alive, is the islander. No brothers, no sisters.
 kin | Father, {man}, dead after a wager about dumplings. Mother, {woman}, alive, has kept the last one. A younger brother, {boy}, is as thin as a rake, and it is thought that something has got into him.

@@ -1,15 +1,15 @@
-What the trial puts in front of a climber, by the place it happens in. A life meets two in each place, and only the game master reads this. What begins with + is about the climber's own past, and the game says beside it what is true of that; whoever stands in the others is a stranger to them.
+What the trial puts in front of a candidate, by the place it happens in, and at the end who or what goes along with them through all of it. How many of each there are stands in the land's own file, and only the game master reads this. What begins with + is about the candidate's own past, and the game says beside it what is true of that; whoever stands in the others is a stranger to them.
 
 ## The Backs
 - The turtle under {name} asks whom they have let down, and goes on asking until it gets a name. Behind, on the same shell, stands a boy who cannot swim, and with every breath that nobody answers the water is a finger higher. The boy has said "please", to {name}, not to the turtle.
 - A woman has been standing on the third back since yesterday. She cannot answer, and she will not lie. The question was who is going to miss her. She asks {name}, very politely, whether they would. It has to be true.
 - The fourth back is empty of people and its shrine is on fire. The turtle has not noticed. It is telling a story about a flood, slowly, and it was made clear at the beginning that nobody interrupts it.
-- Two climbers have got hold of the same handhold in the moss, and one of them is slipping. She is strapped to a harp. He has let go of nothing yet. Both of them have seen {name}, who has one hand free, and both have begun to explain, very fast, why it should be them.
+- Two of them have got hold of the same handhold in the moss, and one of them is slipping. She is strapped to a harp. He has let go of nothing yet. Both of them have seen {name}, who has one hand free, and both have begun to explain, very fast, why it should be them.
 - The turtle says that it is tired and will take one more, and asks {name}, who has just got on, to choose from those behind. There are eleven of them. One is weeping, one has gold in his hand, and one is an old man who turns round of his own accord and goes back.
 + The turtle has carried somebody of {name}'s before, it says, long ago, and says whom, and what that one answered to the question. It was not true. It would like to put the same question to {name} now.
 - A rope has been stretched from the fifth back to the last by those who are already over, and they let across whoever joins them. They have thirty by now. They only want everybody to say aloud that the turtles are animals. The one under {name} has opened one eye.
 - A drowned man goes by with the current, face up, with a clay seal in his teeth. It has a lower number on it than {name}'s. He turns a little as he passes. His eyes follow the seal, and he shakes his head.
-- The seventh turtle is dead. It has been since the night, and it is still afloat. The others in the row know it. They have closed up around it so that nobody should notice and disturb it, and they ask everybody who comes to walk softly there. A climber behind {name} is stamping.
+- The seventh turtle is dead. It has been since the night, and it is still afloat. The others in the row know it. They have closed up around it so that nobody should notice and disturb it, and they ask everybody who comes to walk softly there. Somebody behind {name} is stamping.
 - A small turtle, no larger than a shield, has pushed in at the end of the row, and wants to carry somebody too. She has practised a question. Everybody has jumped over her. She asks {name} what it is like to be tall.
 + The question is what {name} would take back if it could be taken back, and it is meant literally. The turtle lifts one foot out of the water, and under it, in the mud, something is shining that {name} lost a long way from here.
 - The man in front of {name} has answered every question so far with the same clever sentence, and it has worked. Now he sells it to {name}, over the shoulder, for a promise. His own feet are already wet and he has not looked down.
@@ -47,3 +47,19 @@ What the trial puts in front of a climber, by the place it happens in. A life me
 - Somebody has got up in the hall and really is walking, over the sleepers, very carefully, with a jar. He kneels down, holds it to a mouth, corks it, and goes on. One is allowed neither to wake nor to call. He has got to {name}, and he smells of flowers, and he says in a whisper: "Do you want to be rid of it?"
 - The dream is a small one. It is a kitchen in the morning, rain, somebody hums and has their back turned, and there is a bowl for everybody. It is nobody's. All ninety have come to sit in it, and each has thought that it was theirs. The one at the stove is about to turn round, and the judge has asked them all, in a low voice, to shut their eyes.
 + The last witness is somebody whom {name} has buried. They have only one sentence to say, and the court would like to hear it as well. But they come up quite close, and say that it is not for these people here, and put their mouth to {name}'s ear. The usher has laid a hand on the lamp.
+
+## The leaves
+- What do you owe to somebody who would never ask you for it?
+- Who would you have become if nobody had ever been unkind to you?
+- When did you last say something true that did you harm?
+- What has been forgiven you that you have told nobody about?
+- Whom would you rather see fall than see yourself rise?
+- What would you do today if it were certain that nobody would remember it?
+- Whose life is it that you are living?
+- What word do you use when you take something?
+- Which of your good deeds was done because somebody was looking?
+- What do you hope that everybody will overlook?
+- If you were let off one thing for ever, who would have to do it instead?
+- What did you see, and walk on?
+- Who has to be wrong, so that you can be right?
+- What would be left of you if you stopped being angry?

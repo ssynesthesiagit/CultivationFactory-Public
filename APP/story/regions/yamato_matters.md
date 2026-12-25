@@ -20,8 +20,8 @@ drawn, and comes out when the matter turns.
 - The fish hook is on one of the two who are searching. He has been looking for himself for a week, so that the other one does not begin to think.
 - The one under the blanket has no such scar. She only has the money.
 
-## A mother of sixty has come to fetch her son home before he climbs, and he has hidden behind {name}'s bundle and is shaking his head. She sits down in front of {name}, thanks them for looking after him, and unpacks a meal for three. She will stay, she says, until he comes. She has a rope with her. The whole room has gone quiet and is waiting to see what {name} does with the chopsticks.
-- The son climbed last year. She has come every evening since, and the young man behind the bundle is a different one each time, and plays along if he is hungry.
+## A mother of sixty has come to fetch her son home before the trial, and he has hidden behind {name}'s bundle and is shaking his head. She sits down in front of {name}, thanks them for looking after him, and unpacks a meal for three. She will stay, she says, until he comes. She has a rope with her. The whole room has gone quiet and is waiting to see what {name} does with the chopsticks.
+- The son stood on the sand last year. She has come every evening since, and the young man behind the bundle is a different one each time, and plays along if he is hungry.
 - He owes his life to somebody up there and means to go and pay with it. She has understood that better than he has.
 
 ## The bath behind the Borrowed Mat is full of hot water, and nobody goes in. A man's clothes are lying folded beside it, with his sword on top. Grandmother Ine, who keeps the house, wants to know whether he is in there. She cannot see to the bottom for steam and her arms are too short. {name} can have the first hot bath of the evening for reaching in. The others have all got very interested in their feet.
@@ -36,7 +36,7 @@ drawn, and comes out when the matter turns.
 - He plays what the puppet wants. He has never known the third act beforehand, and he is sweating.
 - Somebody paid him this afternoon to see how {name} would take it, and is sitting in the second row.
 
-## The candidate at the next mat has died: a cough, then none. Grandmother Ine, who keeps the house, closes his eyes and asks who will take his number up the stair, since the House lets no number go empty: if one is missing, all those after it are sent home. {name} is the next one after it. A boy who was too young to be let in this morning is standing in the door in his best clothes.
+## The candidate at the next mat has died: a cough, then none. Grandmother Ine, who keeps the house, closes his eyes and asks who will take his number onto the sand, since the House lets no number go empty: if one is missing, all those after it are sent home. {name} is the next one after it. A boy who was too young to be let in this morning is standing in the door in his best clothes.
 - The dead man sold his number yesterday evening, twice. The other buyer is on the way here with a receipt cut into his arm.
 - He is breathing, once in a while. It is a thing that they teach on the west coast, for people who do not want to be found by somebody in the room.
 
@@ -44,7 +44,7 @@ drawn, and comes out when the matter turns.
 - It is a present. Something down there has heard that people are going up the mountain tomorrow, and is making them something to hold on to.
 - A wigmaker lives on the other side of the heap. He has got greedy, and he is stuck.
 
-## A candidate has bought a map of the stair for all the money that he had, and it shows the three places where people die. He will let {name} look, for company, since they come one after the other in the row. The three places are marked with a name each. The second is {name}'s. The third is his own, and he had thought until now that it was the mapmaker's signature.
+## A candidate has bought a map of the black sand for all the money that he had. It is a square, and in it are marked the three places where people die. He will let {name} look, for company, since they come one after the other in the row. The three places are marked with a name each. The second is {name}'s. The third is his own, and he had thought until now that it was the mapmaker's signature.
 - The mapmaker sells it to everybody and writes in the names from the inn's own list. It is meant to make them careful, and three out of four of them come down alive.
 - The ink on the first name is still wet, and it is the mapmaker's.
 

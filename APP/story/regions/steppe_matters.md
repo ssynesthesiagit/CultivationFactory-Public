@@ -4,7 +4,7 @@
 - They will not touch a guest. They will ask him in the morning, very politely, where he slept and why, and will remember the face.
 - He is lying there quite comfortably. He is one of the four, and wants to know who in this tent would do such a thing.
 
-## Somebody comes along the row of climbers in the Stranger's Tent with a comb. She is a hair buyer from Downwind, and she has a good eye. A climber who dies tomorrow, she says, does not need it any more; whoever lives gets their money back. She pays six silver now, for the hair of whoever does not come down. She has bought from nine people already and is weighing up {name}'s with a cool hand. Nobody is loud. One of the nine is only now working out what she reckons with.
+## Somebody comes along the row of candidates in the Stranger's Tent with a comb. She is a hair buyer from Downwind, and she has a good eye. Whoever dies tomorrow, she says, does not need it any more; whoever lives gets their money back. She pays six silver now, for the hair of whoever does not come back. She has bought from nine people already and is weighing up {name}'s with a cool hand. Nobody is loud. One of the nine is only now working out what she reckons with.
 - She pays more for those who are going to die. She is never wrong, and she does not know herself how her hand knows it.
 - She does not sell it. She braids all those who have fallen into one single rope, and by now it reaches down to something.
 
@@ -12,11 +12,11 @@
 - It has killed its rider, and it had its reasons. It would like a person who tells it that this may be so.
 - There is a thing in the left saddlebag that has to be in the City by tomorrow evening. It has already carried it for nine days.
 
-## The climbers have begun a game with knucklebones: whoever loses has to say the true reason why they are going up. It is loud, and there has been a good deal of laughter, up to the last loser. He is a quiet person of forty. He has said it, in one sentence, and now one hears the fire. He gathers up the bones, and warms them in his hand, and holds them out to {name}. It is their turn. He says that they need not, if they do not want to. Everybody is looking.
+## The candidates have begun a game with knucklebones: whoever loses has to say the true reason why they are riding. It is loud, and there has been a good deal of laughter, up to the last loser. He is a quiet person of forty. He has said it, in one sentence, and now one hears the fire. He gathers up the bones, and warms them in his hand, and holds them out to {name}. It is their turn. He says that they need not, if they do not want to. Everybody is looking.
 - What he said is not true. He goes from tent to tent with it, to hear what people say after such a sentence.
 - It is true, and the one whom it concerns is sitting on {name}'s other side and has not let on.
 
-## The kettle is empty, since the brother of somebody or other has arrived with thirty people. They are guests. They have the right. They are eating the evening meal of all of the climbers, down to the bones, with cheerful faces, and those who are to go up before sunrise are sitting there with their bowls turned over. Oyuna's hands are tied. But she looks at {name}, and past them, to the door: the thirty have left their horses outside with full saddlebags. She says that she would not hear anything.
+## The kettle is empty, since the brother of somebody or other has arrived with thirty people. They are guests. They have the right. They are eating the evening meal of all of the candidates, down to the bones, with cheerful faces, and those who are to ride out before sunrise are sitting there with their bowls turned over. Oyuna's hands are tied. But she looks at {name}, and past them, to the door: the thirty have left their horses outside with full saddlebags. She says that she would not hear anything.
 - It is a custom. Somebody arrives with thirty people on every such evening, and Oyuna looks to see who goes out.
 - They are not from any clan. They have eaten nothing for three hundred years, and in the bags there is nothing but earth.
 
@@ -28,8 +28,8 @@
 - It is the City. It has a loose wheel, and the ground carries it a long way, and nobody up there knows about it.
 - She has lain with her ear on that spot for thirty years. She knows what it is. It is not getting faster, it is coming nearer.
 
-## The knot reader has tied a strand of white wool into each climber's hair, so that somebody can say in the evening whom they belong to. {name}'s was the last from the ball. Now a boy has come running: there had been a mistake. The white wool was from a shroud. All forty have it in their hair. One may not cut it before the trial is over. The old climbers have gone quite silent, and a few have begun to lay bets, and somebody has asked for whom the shroud was. The boy does not know. It was a big one.
-- It is the same each time. Checheg sends the boy along behind, and next morning there are fewer people at the foot of the Grass Stair.
+## The knot reader has tied a strand of white wool into each candidate's hair, so that somebody can say in the evening whom they belong to. {name}'s was the last from the ball. Now a boy has come running: there had been a mistake. The white wool was from a shroud. All forty have it in their hair. One may not cut it before the trial is over. The older ones have gone quite silent, and a few have begun to lay bets, and somebody has asked for whom the shroud was. The boy does not know. It was a big one.
+- It is the same each time. Checheg sends the boy along behind, and next morning there are fewer people at the Last Hitching Post.
 - It belonged to the Khan. It was to be used for nothing else, and it has now been used for forty people.
 
 ## There is a fight in front of the tent over the sleeping place by the fire. It went by strength until one of them drew a knife. He has cut the other, and it is only the arm. But it was on the threshold, the blood is on the wood, and Oyuna has let the ladle sink. By law the tent now is not a tent any longer until sunrise, and nobody in it is a guest. The people outside have understood it too. There are more of them than one had thought. They have got up. Someone in the ring asks {name}, very fast, whether they can lift one corner of the felt.
@@ -40,7 +40,7 @@
 - There is no such hook. She has a full belly tonight on account of it, and yesterday as well.
 - She has lain here for eight evenings and has taken it over each time. She has begun to wonder whether she can still do otherwise.
 
-## A blind man with a fiddle has come in, and for a bowl he sings each of the climbers' coming day. It is a joke. He sings of a fat one who is carried across the hills by a foal. They have all laughed, and have pushed money at him. With {name} he has begun quite cheerfully. In the third verse he has lost his way. He has started again and has got stuck in the same place, and he wipes his face and says that it is the damp, the string is damp. He gives {name} their money back.
+## A blind man with a fiddle has come in, and for a bowl he sings each of the candidates' coming day. It is a joke. He sings of a fat one who is carried across the river by a foal. They have all laughed, and have pushed money at him. With {name} he has begun quite cheerfully. In the third verse he has lost his way. He has started again and has got stuck in the same place, and he wipes his face and says that it is the damp, the string is damp. He gives {name} their money back.
 - His third verse has never worked. He made it up when he was drunk, and in there he always thinks of his son.
 - He heard something there that sings along. It knows the verse, and it knows how it goes on.
 
@@ -52,7 +52,7 @@
 - It was the signal for a boy who does not dare to go down to the ladder. Somebody over there has just jumped.
 - It always does that when somebody answers. The last one who answered is on it now, and has never been asked whether she wanted to.
 
-## Two of the climbers sat down back to back before supper and swore brotherhood, with a blue bead. They have known each other since noon. Now one of them has read the rules at the Braid Bench once more: only one of the two may pass, if they have sworn, for the horses take it for one rider. They are sitting there still back to back. Each of them has asked {name} separately, on some pretext, to go outside with them for a moment. The first one wants to know whether one can lose on purpose without its being noticed. The second one has a stone in his hand.
+## Two of the candidates sat down back to back before supper and swore brotherhood, with a blue bead. They have known each other since noon. Now one of them has read the rules at the Braid Bench once more: only one of the two may pass, if they have sworn, for the horses take it for one rider. They are sitting there still back to back. Each of them has asked {name} separately, on some pretext, to go outside with them for a moment. The first one wants to know whether one can lose on purpose without its being noticed. The second one has a stone in his hand.
 - The rule does not exist. The one with the stone has read it out to the other one, who cannot read.
 - Both of them were asking for the other's sake. He has the stone for his own foot.
 

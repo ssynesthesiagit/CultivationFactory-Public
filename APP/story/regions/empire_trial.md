@@ -1,4 +1,4 @@
-What the trial puts in front of a climber, by the place it happens in. A life meets two in each place, and only the game master reads this. What begins with + is about the climber's own past, and the game says beside it what is true of that; whoever stands in the others is a stranger to them.
+What the trial puts in front of a candidate, by the place it happens in, and at the end who or what goes along with them through all of it. How many of each there are stands in the land's own file, and only the game master reads this. What begins with + is about the candidate's own past, and the game says beside it what is true of that; whoever stands in the others is a stranger to them.
 
 ## The Four Thousand Steps
 - A boy of ten climbs on a tally that is not his. A disciple comes down the stair to check the tallies and asks {name} whether the two of them belong together. With a yes the fraud is {name}'s as well. With a no the boy is put off the stair here, two hundred steps up.

@@ -50,19 +50,19 @@ PLAINLY = """ Say what people do and never what they do not do. No sentence has 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it, beginning with {first}: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why they came.
-Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
+Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, what the trial is, {trial}, that most who take it fail, and that it begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
 SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you" and has been here for some days. Write four paragraphs, 210 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} has come to know it, beginning with {first}: what kind of town it is, who lives off it, and what one sees, hears and smells there. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why they came.
-Then, in three, the trial of the {sect}: what kind of {order} that is, and that it gives qi, the power everything in this land turns on, to the few who pass. {name} will not climb, and this is why: {against} There are said to be other ways to qi, all of them forbidden, and {name} has begun to ask about them in a low voice.
+Then, in three, the trial of the {sect}: what kind of {order} that is, and that it gives qi, the power everything in this land turns on, to the few who pass. {name} will not take it, and this is why: {against} There are said to be other ways to qi, all of them forbidden, and {name} has begun to ask about them in a low voice.
 Last, in two or three, {place}, where {name} sleeps: how big and how loud it is, what it smells of, who fills it and what they are doing this evening.
 Nobody speaks to {name} yet, and nothing happens yet."""
 WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} comes along it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
-Then, in three: they had set out to climb in the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never climbed. Tell two things that {name} did on the way there or since, to two different people, each a deed that shows what kind of person this is, one of them hard to be proud of, and what came of each.
+Then, in three: they had set out for the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never took it. Tell two things that {name} did on the way there or since, to two different people, each a deed that shows what kind of person this is, one of them hard to be proud of, and what came of each.
 Last, in three: how qi came to them all the same, some months ago: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
 Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
@@ -110,7 +110,7 @@ RECAP = """Write down what a game master must remember from these lines, in at m
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2}
 OFFERS = ("FIRST", "SECOND", "THIRD", "FOURTH", "DAO", "SHADOW", "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
-HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
+HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
 # Shapes a local model cannot write outside of. The others go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*
@@ -423,7 +423,7 @@ class Scene:
         data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
         out = [f"woken without having passed a trial ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
         if rank == "refused" and "against" in data:
-            out.append(f"who came for the trial of the {self.land['sect']}, has never climbed and asks for another way to qi. What keeps them from the trial: {data['against'].rstrip('.')}")
+            out.append(f"who came for the trial of the {self.land['sect']}, has never taken it and asks for another way to qi. What keeps them from the trial: {data['against'].rstrip('.')}")
         elif means := self.land["standing"].get(rank, {}).get("is"):
             out.append(means + f"; {data.get('merit', 0)} merit to their name there" * (rank == "disciple"))
         out += halls.known(self.world, one)
@@ -519,7 +519,7 @@ class Scene:
             here.append(f"{away // DAY} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.rank == "waiting":
             here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
-                        f"The trial itself is no part of this scene: {self.actor['name']} has not set foot on the stair yet, and does not before the player says so.")
+                        f"The trial itself is no part of this scene: {self.actor['name']} has not begun it yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
         lying = world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
         hidden = treasures.unknown(self, treasures.among(lying))

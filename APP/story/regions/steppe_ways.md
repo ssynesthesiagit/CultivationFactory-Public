@@ -1,4 +1,4 @@
-Ways for somebody who came down the Grass Stair to wake to qi after all. Under each title: where it is done, how many hours it takes, how
+Ways for somebody whom the City has sent back to wake to qi after all. Under each title: where it is done, how many hours it takes, how
 dangerous it is (1 to 3) and who knows it. Then what people say of it, and what may be wrong with it. One of those is drawn each time,
 and only the game master is told.
 
