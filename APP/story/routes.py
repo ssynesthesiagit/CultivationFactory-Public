@@ -6,10 +6,10 @@ from threading import Lock
 
 from combat.busy import busy
 from fastapi import Body, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import models, mortal, slip
+from . import models, mortal, slip, voice
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -121,6 +121,17 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         with world.saving():
             world.set(f"pictures {player}", bool(body["on"]))
         return {"ok": True}
+
+    @app.get("/api/story/lives/{player}/voice/{by}/{line}")
+    def hear(player: int, by: str, line: int):
+        """A passage read aloud: from its file, or while it is being spoken for the first time."""
+        world = table(player).world
+        path = world.folder / "voice" / f"line-{line}-{by}.mp3"
+        if path.exists():
+            return FileResponse(path, headers={"Cache-Control": "private, max-age=31536000"})
+        if not voice.ready():
+            raise HTTPException(503, "The voice cannot run now.")
+        return StreamingResponse(voice.listen(player, path, world.one("SELECT text FROM line WHERE id=?", line)["text"], by), media_type="audio/mpeg")
 
     @app.put("/api/story/things/{thing}/pin")
     def pin(thing: int, body: dict = Body()) -> dict:

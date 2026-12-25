@@ -185,6 +185,11 @@ dt { color: var(--cf-muted); }
 .my-way .hexagram { color: var(--cf-gold-text); }
 .my-way > div { display: grid; gap: var(--space-2); }
 .passage { display: grid; gap: var(--space-3); font-size: var(--text-md); line-height: 1.65; }
+.aloud { width: 44px; min-height: 0; height: 44px; margin: -13px -10px -13px 2px; padding: 0; border-color: transparent; color: var(--cf-muted); vertical-align: middle; }
+#reader { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+#reader select { flex: 1 1 11rem; width: auto; max-width: 16rem; }
+#reads { color: var(--cf-muted); }
+#reader > button { width: 44px; padding: 0; }
 .name { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted 1px var(--cf-accent); text-underline-offset: .25em; }
 .name:hover:not(:disabled) { background: none; color: var(--cf-link-hover); text-decoration-style: solid; }
 .said { padding-left: var(--space-6); color: var(--cf-accent-text); font-weight: 500; font-size: var(--text-md); line-height: 1.5; overflow-wrap: anywhere; }
