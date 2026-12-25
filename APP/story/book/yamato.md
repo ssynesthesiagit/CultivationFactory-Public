@@ -462,3 +462,11 @@ The old soldiers know a stance that is held until the body answers. One can have
 
 ## Living as a blank
 A blank is somebody with qi and no line of ash on the wrist to say whose they are. By law they belong to whoever finds them, and the finder may put his line there with a hot iron. So they live on work that no one has done: ghosts, runaways, night watches, a sword that has to be got back before visitors come. Mother Ito gives it out after the last play at the Puppet House, or rather the puppet does, and pays in gold: 8 GT for something quiet, 20 if it may turn ugly, 45 if people have died of it. A pill is 50 GT there. In the Tanner's Loft one may read for 5, and ten hours in the Cold Kiln under the ash are 20. Each job leaves talk behind, and a breakthrough more, since every blade in the street hums. Then somebody comes: a white arm, a debt cutter, a feather behind the ear, black silk with an offer, or another blank, with a fever. They sell each other, and they sit together on the bad nights, and sew each other up.
+
+# Bodies and what they hold
+
+## The three words of the body schools
+Every body school on the islands says the same three words, whatever else they may quarrel about. Metal: what has been beaten often enough no longer minds. Wall: what stands in the right place need not be strong. Fog: what cannot be seen need not be either of the two. An Empire's scholar once wrote them down as three phases and sent a fair copy, and got it back with a dent in it. The body, they say, is the only scripture in which nobody has been able to change a line afterwards. It is also the only one that wears out from being read.
+
+## How far apart the towns lie
+On the scroll the islands look as if one could throw a rice ball from one castle to the next. Then one goes. There is a pass, behind it a valley with its own word for water, and then the next pass. The Long Road runs from Sabiura's hills to Hoshigura in seven days and to Kyoto in four, and beyond that it is a matter for people with good knees. For every town with a castle there are twenty with a bathhouse, a shrine and a grudge. Children are told that the end of the world is at Yukinaka, eighteen days north, where the snow comes in through the smoke hole. Children in Yukinaka are told that it is Sabiura.

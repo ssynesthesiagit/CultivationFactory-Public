@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, dao, days, mind, mortal, realm, roads, treasures, trial
+from . import arts, atlas, caves, dao, days, mind, mortal, realm, roads, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -188,7 +188,7 @@ def _way(kind: str, one: dict) -> tuple[str, str, str]:
 def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is: the kind of turn it is, and its name.
     Told as a story alone, nothing would come of it."""
-    kind, every = None if "hall" in scene.actor["data"] else of(scene), {}
+    kind, every = None if {"hall", "cave"} & scene.actor["data"].keys() else of(scene), {}
     if scene.actor["data"].get("errand"):
         return None
     if at_home := kind and home(scene):
@@ -532,14 +532,15 @@ def breakthrough(one: dict, calm: bool) -> dict:
 
 
 def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
-    """Ten hours of sitting, and then the attempt. A disciple has a mat in the dormitory; anybody else sits where they are.
+    """Ten hours of sitting, and then the attempt. A disciple has a mat in the dormitory, or a cave where nobody disturbs them; anybody else sits where they are.
     ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score. Before a new realm there is nothing to reach for yet."""
     one, kind, way = scene.actor, of(scene), dao.aspects()[scene.actor["data"]["aspect"]]
     where, *reach = (part.strip() for part in chosen.split("|"))
-    calm = where == "chamber"
-    if calm:
+    cave = where == "mat" and caves.held(scene.world, one)
+    calm = where == "chamber" or bool(cave)
+    if where == "chamber":
         pay(scene, marks, -kind["costs"]["chamber"], f"ten hours in {kind['chamber']}")
-    if spot := kind["chamber"] if calm else kind.get("mat"):
+    if spot := cave or kind["chamber" if calm else "mat"] if calm or "mat" in kind else "":
         scene.on_go(marks, spot)
     scene.on_time(marks, "10 hours")
     level, roll = one["body"]["level"], breakthrough(one, calm)

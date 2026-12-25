@@ -35,7 +35,7 @@
     "begins": "{name} steps over the rope onto the black sand, with thirty-nine others.",
     "dice": "BODY",
     "left": ["forty", "thirty-one", "twenty-two", "sixteen", "twelve", "nine"],
-    "tells": ["Of the forty who began, {left} are still in it."],
+    "count": "Of the forty who began, {left} are still in it.",
     "along": {"lot": "The rivals", "count": 2, "is": "Two of the others are never far from {name}, from the first hour to the last:\n{along}.\nEach of the two wants one of the seven places, and neither forgets what {name} has done to them or for them. Wherever others are with {name}, one of the two is there as well, and does something of their own in it."},
     "end": "the bell is struck, seven are standing on the sand and {name} is one of them, and {host}, goes from one to the next with a closed face",
     "stages": [

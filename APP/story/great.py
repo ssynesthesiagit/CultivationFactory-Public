@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import days, halls, mind, mortal, standing, treasures, war
+from . import caves, days, halls, mind, mortal, standing, treasures, war
 from .world import DAY, HOUR, clock_label
 
 ROUNDS = 3  # of eight people, one is left
@@ -81,7 +81,7 @@ def page(scene) -> str:
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:
     """What is held today, for words that go there: its name, the kind of turn it is, what it may be called, and no price."""
-    if busy(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening" or not standing.home(scene):
+    if busy(scene) or waits(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening" or not standing.home(scene):
         return {}
     where = f"{day['name']} {day['at']} "
     if day["what"] == "sale":
@@ -94,13 +94,16 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
 def busy(scene) -> dict | None:
     """What the character is in the middle of."""
     data = scene.actor["data"]
-    return data.get("ring") or data.get("war") or data.get("sale") or data.get("hall")
+    return data.get("ring") or data.get("war") or data.get("sale") or data.get("hall") or data.get("cave")
 
 
 def waits(scene) -> dict | None:
-    """The character whose next fight, in the ring, in a war or in a school, waits for them, whatever they and their friends do before it."""
+    """The character whose next fight, in the ring, in a war, in a school or before a cave, waits for them, whatever they and their friends do before it."""
     whose = scene.party["data"].get("fight", {}).get("who")
-    return next((one for one in scene.players if one["id"] == whose and {"ring", "war", "hall"} & one["data"].keys()), None)
+    return next((one for one in scene.players if one["id"] == whose and {"ring", "war", "hall", "cave"} & one["data"].keys()), None)
+
+
+FIRST = "One bout at a time: somebody here has one before them already."  # those who are together have one place for a bout that waits
 
 
 # Who comes, and who leaves
@@ -268,6 +271,8 @@ def now(scene) -> str:
         return war.now(world, one)
     if "hall" in one["data"]:
         return halls.now(scene, one)
+    if "cave" in one["data"]:
+        return caves.now(scene, one)
     if ring := one["data"].get("ring"):
         front, foe = (world.thing(each)["name"] for (each,) in scene.party["data"]["fight"]["sides"])
         return (WAITS if ring["front"] == one["id"] else STANDS).format(front=front, foe=foe, event=ring["event"], name=one["name"])
@@ -291,7 +296,13 @@ def after(scene) -> list[dict]:
 
 
 def _out(scene) -> list[dict]:
-    if not (now := busy(scene) or scene.actor["data"].get("field")) or scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"]:
+    now = busy(scene) or scene.actor["data"].get("field")
+    return [] if now and scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"] else leaves(scene)
+
+
+def leaves(scene) -> list[dict]:
+    """The character turns their back on whatever they are in the middle of."""
+    if not (now := busy(scene) or scene.actor["data"].get("field")):
         return []
     marks = []
     if "war" in scene.actor["data"]:
@@ -306,6 +317,8 @@ def _out(scene) -> list[dict]:
         days.takes(scene.world, scene.world.thing(last), ring["prize"], "bouts", _event(scene, "bouts"), scene.world.now)
     elif "hall" in scene.actor["data"]:
         halls.leaves(scene, marks)
+    elif "cave" in scene.actor["data"]:
+        return [caves.leaves(scene)]
     else:
         _part(scene, scene.actor["data"].pop("sale"))
     return [{"type": "gone", "text": f"{now['event']} has gone on without {scene.actor['name']}"}, *marks]
@@ -324,4 +337,4 @@ def view(scene) -> dict | None:
     if not (day := coming(scene)):
         return None
     return {**{key: day[key] for key in ("what", "name", "at", "left")}, "about": day["talk"], "when": _when(day["left"]), "prize": day["prize"] and shown(day["prize"]),
-            "open": not day["left"] and day["what"] != "opening" and standing.home(scene) and "errand" not in data and "storm" not in data}
+            "open": not day["left"] and day["what"] != "opening" and standing.home(scene) and not waits(scene) and "errand" not in data and "storm" not in data}

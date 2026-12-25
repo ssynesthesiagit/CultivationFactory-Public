@@ -15,12 +15,13 @@ import re
 from . import atlas, mortal
 
 BOOK, REGIONS = Path(__file__).with_name("book"), Path(__file__).with_name("regions")
+COMMON = ("everywhere", "running")
 ANSWERS = re.compile(r"(?:^- [^\n]+\n?)+", re.M)
 
 
 def books(region: str) -> tuple[str, ...]:
     """The files that hold true in this land."""
-    return "everywhere", "running", region
+    return *COMMON, *mortal.lands(region)
 
 
 def cases(file: Path) -> list[tuple[str, str, list[str]]]:
@@ -49,7 +50,7 @@ def mysteries() -> dict[str, list[list[str]]]:
             for file, title, text in _written() if (blocks := ANSWERS.findall(text))}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def signs(region: str) -> dict[str, list[str]]:
     """The answers that show themselves in this land in time, and how."""
-    return {answer: shown for file, _, text in _written() if file in books(region) for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}
+    return {answer: shown for file, _, text in _written() if file in (*COMMON, region) for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}
