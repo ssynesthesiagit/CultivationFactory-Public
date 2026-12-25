@@ -25,6 +25,8 @@ def plan(request: Request, wish: str = Body(..., embed=True, max_length=600)) ->
         return ask(wish, models.helper(request.app.state.settings.data_dir / "story"))
     except OSError as error:
         raise FoundryError("LAND_AI_OFF", "No AI answers.", status_code=503) from error
+    except ValueError as error:
+        raise FoundryError("LAND_NO_PLAN", "The AI's answer was no plan for a map. Try it once more.", status_code=503) from error
 
 
 @router.post("/map")

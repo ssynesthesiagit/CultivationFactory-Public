@@ -52,7 +52,7 @@ from .candidate_knowledge import roster
 from .creature_passage import geometry, own_grid
 from .dynamic_size import CATEGORIES, current_category, steps
 from .falling import supported
-from .mounts import shared_space
+from .mounts import mount_of, shared_space
 from .movement_costs import surcharge, walk_edge_surcharge
 from .movement_routes import merge_modes, native_selector, threat_metadata, traversal_routes
 from .movement_speeds import can_move, speed as mode_speed
@@ -973,16 +973,28 @@ class Gate2Engine:
             return shape(definition, current.transformed_size_category)
         return definition
 
+    def _space(self, actor: ActorState, position: Position | None = None) -> tuple[ActorFootprintDefinition, Position]:
+        """The shape of the space it takes up, and where that begins. In the saddle it is the mount's."""
+        anchor, state = position or actor.position, getattr(self, "state", None)
+        body = state.actors.get(actor.entity_id) if state is not None else None  # what somebody knows of a creature has only its place and name
+        mount = mount_of(self, body) if body is not None else None
+        if mount is None:
+            return self._footprint(actor), anchor
+        saddle, start = body.position, mount.position
+        return self._footprint(mount), anchor.model_copy(update={"x": anchor.x + start.x - saddle.x, "y": anchor.y + start.y - saddle.y})
+
     def _actor_cells(
         self,
         actor: ActorState,
         position: Position | None = None,
     ) -> tuple[tuple[int, int], ...]:
-        return self._footprint(actor).occupied_cells(position or actor.position)
+        footprint, anchor = self._space(actor, position)
+        return footprint.occupied_cells(anchor)
 
     def _actor_volume(self, actor: ActorState, position: Position | None = None):
         """Occupied 3D cells; _actor_cells remains the documented map projection."""
-        return volume(position or actor.position, self._footprint(actor))
+        footprint, anchor = self._space(actor, position)
+        return volume(anchor, footprint)
 
     def _vertical_overlap(self, actor: ActorState, other: ActorState, position: Position | None = None) -> bool:
         z = (position or actor.position).z
@@ -1088,8 +1100,7 @@ class Gate2Engine:
         # other validated shapes keep the exact per-cell minimum over the
         # stored relative cells. The 3D volume stacks height=max(span_x,
         # span_y) layers on the anchor z (see space._volume).
-        anchor = actor_position or actor.position
-        footprint = self._footprint(actor)
+        footprint, anchor = self._space(actor, actor_position)
         rel = footprint.occupied_relative_cells
         if not rel:
             raise ValueError("distance requires two non-empty cell sets")

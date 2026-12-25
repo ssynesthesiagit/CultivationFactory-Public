@@ -50,6 +50,7 @@ export function playerError({code = "", status = 0, validationErrors = null, req
   if (code === "COMBAT_SAVED_FIGHT_UNSUPPORTED") return SAVED_FIGHT_UNSUPPORTED_MESSAGE;
   if (/SESSION|TOKEN/.test(code) || status === 403) return "The table could not authorize this request. Reload the page to reconnect, then check the current fight before acting again.";
   if (code === "LAND_AI_OFF") return "The AI is not running right now. Pick a place instead.";
+  if (code === "LAND_NO_PLAN") return "The AI's answer was no plan for a map. Try it once more.";
   if (code === "TABLETOP_BUSY") return "Another action on this table is still finishing. Wait a moment, then try again. Nothing you chose was lost.";
   if (/STATE_VERSION|DECISION|STALE|CONFLICT/.test(code) || status === 409) return "The fight or its choices have changed. Wait for the table to refresh, then choose from the current turn's buttons.";
   if (/RESOURCE|INSUFFICIENT|COST/.test(code)) return "That ability cannot pay its cost. Check your current resource amounts and choose an affordable ability.";

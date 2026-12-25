@@ -34,7 +34,10 @@ def ask(row: dict[str, Any], system: str, talk: list[str], on_text: Callable[[st
             written, done = lines, fitted(lines, shape, whole=False)
         return on_text(done + growing)
 
-    answer = fitted(models.ask(row, system, [*talk[:-1], talk[-1] + STRICT.format(few=few(shape))], heard, limit=2 * limit, shape=shape), shape)
+    said = models.ask(row, system, [*talk[:-1], talk[-1] + STRICT.format(few=few(shape))], heard, limit=2 * limit, shape=shape)
+    if "|" not in said:
+        raise OSError("The answer has none of the lines.")
+    answer = fitted(said, shape)
     on_text(answer)
     return answer
 

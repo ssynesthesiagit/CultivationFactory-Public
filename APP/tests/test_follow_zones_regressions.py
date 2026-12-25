@@ -183,6 +183,21 @@ def _fresh(combat, tmp_path, mid):
     return session.engine
 
 
+def test_a_rider_strikes_and_is_struck_across_the_whole_space_of_its_mount(tmp_path):
+    """The rider sits on the first square of the horse; a foe at the far corner of the horse is next to them all the same."""
+    corner = {OWNER: {"x": 2, "y": 6}, FOE: {"x": 4, "y": 8}, SECOND: {"x": 17, "y": 12}}
+    combat, table, mid, commit = mounted(tmp_path, [], positions=corner, seed="RIDER-SPACE")
+    turn_to(table, mid, commit, OWNER)
+    aimed = {group["label"] for group in table.state(mid)["menu"]["actions"] for option in group["options"] if FOE in (option.get("target_ids") or [])}
+    engine = _fresh(combat, tmp_path, mid)
+    rider, horse = pair(engine)
+    foe = engine.state.actors[FOE]
+    assert (rider.position.x, rider.position.y) == (2, 6) and len(engine._actor_cells(horse)) == 4
+    assert engine._distance_actor_to_actor(rider, foe) == engine._distance_actor_to_actor(foe, rider) == engine._distance_actor_to_cell(rider, foe.position) == 5
+    assert {"Grapple", "Shove: Prone"} <= aimed
+    assert engine._footprint(rider).is_single_cell  # its size stays its own
+
+
 # -------------------------------------------------------------------------------------- #1 dismounting takes the areas along
 def test_dismounting_recentres_the_riders_aura_on_the_square_the_rider_stepped_to(tmp_path):
     """A rider with an aura that prints "aura centered on you" dismounts: the aura ends up under the rider,

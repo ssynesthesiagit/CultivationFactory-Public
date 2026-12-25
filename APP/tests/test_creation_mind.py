@@ -83,6 +83,10 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         person = mind.imagine(rules, made, heard.append, model, chapters=["person"])
         assert {slot for slot, picks in person["choices"].items() if picks != made["choices"][slot]} == set()
 
+    monkeypatch.setattr(mind.models, "ask", lambda *asked, **how: "I cannot help with that.")
+    with pytest.raises(OSError):  # an answer without a single line of the design is none
+        mind.imagine(rules, draft, heard.append, deepseek)
+
 
 def test_silver_buys_what_it_can_pay_for(catalog_environment):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()

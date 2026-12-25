@@ -111,7 +111,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.RISKED, "DICE", "DICE" if coming == "CHECK" else "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -237,7 +237,7 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     assert "dying" not in world.thing(who["player"])["data"] and "error" not in seen["live"]
     play.act(who, "Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Kuang Ren | an outer disciple, twenty-two | | here")
     seen = play.act(who, "CHECK | Athletics | 13 | Throw Kuang Ren off the step | plain | none", "He yawns.", "TIME | 1 minute")
-    assert " against 21: failure" in seen["lines"][-2]["text"]  # a mortal lays hands on a cultivator
+    assert "CHECK line" in play.asked[-3] and " against 21: failure" in seen["lines"][-2]["text"]  # a mortal lays hands on a cultivator
     call = "CHECK | Athletics | 13 | the jump | plain | 2d6, the drop"
     seen = play.act(who, call.replace("2d6", "9d6"), OSError())  # the game master falls silent after a killing roll
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
@@ -422,7 +422,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     parts = {1: "◇ Afternoon, The Ledger Room\n\n", 3: "◇ Nightfall, The Night Field\n\n", 5: "◇ At dawn\n\n"}  # a line stands where the next part of the trial begins
     for number in range(trial.EVENTS):
         seen = play.act(who, *["WORD"] * (number % 2), f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
-        assert ("answer with a CHECK" in play.asked[-3]) == (not number % 2)  # there is nothing to roll for in a word given
+        assert ("CHECK line" in play.asked[-3]) == (not number % 2)  # there is nothing to roll for in a word given
         assert next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm") == f"Outcome {number}.\n\n{parts.get(number, '')}Event {number}."
         if number < trial.EVENTS - 1:  # what happens is given, and their own life comes only into what is about them
             mark, event = events[number + 1]
@@ -970,14 +970,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], yard, False) and world.thing(who["player"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
     assert f"{my} had gone down as well. What fought at their side" in play.asked[-2] and seen["you"]["hp"] == 1
     play.act(who, "She lets go of it.", "TIME | 1 minute", text="I take the sword out of her hand.")
-    assert "CHECK line" not in play.asked[-2]  # whoever lies beaten can hinder nobody
     later()
     seen = play.act(who, "BLOWS", "Answer: The man with the torn sleeve | Lu Shan | blood", "YES", "The two circle each other.", "TIME | 1 minute", text="A man with a torn sleeve goes at Lu Shan and I look on.")  # the player's own words have two others fight
     torn = seen["fight"]["names"][0]
     assert seen["fight"]["mine"] is None and seen["fight"]["names"][1] == "Lu Shan" and "sleeve" not in torn and f"{torn}: " in play.asked[-2]  # who has no name gets one, and the game master hears it
     play.act(who, "Lu Shan falls.", "TIME | 1 minute", kind="fight", text="")
     play.act(who, "The lane is quiet.", "TIME | 1 minute", text="I wait.")
-    assert "can hardly stand" in play.asked[-2] and "CHECK line" in play.asked[-2]  # whoever was beaten in earnest is not up and about at once
+    assert "can hardly stand" in play.asked[-2]  # whoever was beaten in earnest is not up and about at once
     later()
     with world.saving():
         world.change(ren["id"], place=None)

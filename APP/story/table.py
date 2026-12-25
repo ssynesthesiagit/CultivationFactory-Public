@@ -476,10 +476,12 @@ class Table:
                 return opening.format(**first)
             if kind == "fight":
                 return scene.tells
+            if risked and not rolls:
+                return f"What {one['name']} just did can go wrong. Do not tell how it goes yet. Answer with a CHECK line and nothing else."
             if "fight" in scene.party["data"] and (blows or not great.waits(scene)):
                 ours, foes = map(listed, self._people(scene))
                 return (fight.FACES if fight.watched(scene) else fight.BREATH).format(name=one["name"], ours=ours, foe=foes)
-            return ((f"Whatever {one['name']} tries in this place can go wrong. Answer with a CHECK line alone. " if must else f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if may_fail and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
+            return (("Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
                     + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"{ROOM.get(kind, '130 words at most, in two or three')} paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
@@ -498,18 +500,18 @@ class Table:
         if tried is realm and kind == "you":
             rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             self._show(party_id, rolls=list(rolls))
-        may_fail = kind == "you" and "mercy" not in one["data"] and (tried is not trial or trial.answered(scene, text, self._judge))
+        # Whether there is anything to roll for is a question of its own. Left to itself, one game master rolled for every word, and another never.
+        risked = kind == "you" and not blows and not rolls and "mercy" not in one["data"] and (trial.answered(scene, text, self._judge) if tried is trial else bool(scene.far) or self._judge(gm.RISKED, f"Before: {' '.join(scene.last.split()[-60:])}\nWhat they do: {text}\nAnswer:", 'root ::= "DICE" | "NO"') == "DICE")
 
         def sound(passage: str) -> str:
             return roots.right(scene.land, one, self.world.notes(one["id"], "fact", 8), passage, self._judge)
 
         talk, others = [], "" if kind == "ask" else "".join(pace.OTHERS.format(other=other["name"]) for other in pace.others(scene))
         while True:
-            must = scene.far and may_fail and not rolls and not blows
-            last = order() + others + gm.PLAINLY * (kind != "ask")
+            last = order() + (others + gm.PLAINLY * (kind != "ask")) * (not risked or bool(rolls))
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
             talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
-            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.CHECK if must else gm.TOLD_OR_CHECK if may_fail and not rolls and not blows else gm.TOLD
+            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.CHECK if risked and not rolls else gm.TOLD
             passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
                 passage = sound(passage)
