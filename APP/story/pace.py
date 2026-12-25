@@ -94,7 +94,7 @@ LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among those who have come to climb. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start up. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
 LAST = """That is over as well. The others have gone up, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 70 words at most, in one paragraph. Stop before {name}, who is "you", answers."""
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
-OFFER = "The bell has been struck. One of the CHOICE lines is that they start the climb."
+OFFER = "The bell has been struck. The FIRST line is that they start the climb."
 
 AFTER = {"open": 3, "sleep": 3, "cross": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 

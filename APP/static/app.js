@@ -1404,7 +1404,7 @@ async function loadCombatMatches() {
     const button = document.createElement("button"); button.type = "button"; button.textContent = "Open Fight";
     button.addEventListener("click", () => openCombatMatch(row.match_id));
     // Owner 2026-09-25: the same fight on the table (grid, fog, action buttons, dice).
-    const table = Object.assign(document.createElement("a"), {href: `/tabletop?match=${encodeURIComponent(row.match_id)}`, target: "_blank", rel: "noopener", className: "button-link", innerHTML: 'Open on table <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>'});
+    const table = Object.assign(document.createElement("a"), {href: `/tabletop?match=${encodeURIComponent(row.match_id)}`, className: "button-link", textContent: "Open on table"});
     const actions = document.createElement("div"); actions.className = "button-row"; actions.append(table, button);
     card.append(copy, actions); host.appendChild(card);
   }

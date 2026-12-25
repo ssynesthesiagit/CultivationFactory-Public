@@ -324,7 +324,7 @@ class Table:
             choices = gm.split(so_far.rpartition("\n")[0])[1]
             if len(choices) > len(offered):
                 offered[:] = choices
-                pulls = {row[0].lower(): row[1] for row in choices if row[0] != "CHOICE"}  # which of them the Dao offers, and which its shadow
+                pulls = {row[0].lower(): row[1] for row in choices if row[0] in ("DAO", "SHADOW", "AWAY")}  # which of them the Dao offers, and which its shadow
                 with world.saving():
                     world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": one["id"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
                 self._show(party_id, offered=len(offered))
@@ -375,7 +375,8 @@ class Table:
     def _judge(self, judge: str, question: str, shape: str) -> str:
         """A verdict on one thing, by a short text with examples of its own: with the whole page before it, the game master says yes to too much."""
         model = self.model()
-        return models.ask({**model, "options": {**model.get("options", {}), "dry_multiplier": 0}}, judge, [question], heat=0, shape=shape)  # here it may say a name or a sentence again
+        said = models.ask({**model, "options": {**model.get("options", {}), "dry_multiplier": 0}}, judge, [question], heat=0, shape=shape)  # here it may say a name or a sentence again
+        return said.removeprefix("Answer:").strip()  # a game master who is not held to the shape now and then writes the question's last word again
 
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
