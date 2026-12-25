@@ -4,9 +4,10 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from fastapi import APIRouter, Body
+from fastapi import APIRouter, Body, Request
 
 from app.core import FoundryError
+from story import models
 from . import DATA, build
 from .plan import CHOICES, WINDOW, ask
 
@@ -19,11 +20,11 @@ def places() -> dict[str, Any]:
 
 
 @router.post("/plan")
-def plan(wish: str = Body(..., embed=True, max_length=600)) -> dict[str, Any]:
+def plan(request: Request, wish: str = Body(..., embed=True, max_length=600)) -> dict[str, Any]:
     try:
-        return ask(wish)
+        return ask(wish, models.helper(request.app.state.settings.data_dir / "story"))
     except OSError as error:
-        raise FoundryError("LAND_AI_OFF", "The local model is off.", status_code=503) from error
+        raise FoundryError("LAND_AI_OFF", "No AI answers.", status_code=503) from error
 
 
 @router.post("/map")

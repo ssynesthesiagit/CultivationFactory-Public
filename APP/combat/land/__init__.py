@@ -1,6 +1,5 @@
 """Makes a battle map: a short plan of a place (combat/land/plan.py) and a seed become a finished map document.
 
-    make_map("a foggy bamboo shrine by a river with a broken bridge", 7)
     make_map({"place": "gorge"}, 7)     what the plan leaves open, the dice decide
 
 The same plan and seed always give the same map. The program does all placing and mends the map until it is fit for a
@@ -12,7 +11,7 @@ import random
 from ..tabletop import _slug
 from .check import mend
 from . import built, nature, works
-from .plan import ask, dice
+from .plan import dice
 from .site import DATA, Site
 from .smash import smashable
 
@@ -20,8 +19,8 @@ LAYOUTS = {name: getattr(kind, name) for kind, names in ((nature, "wild rock cav
                                                                (works, "tiers stage canals aisles ledges floors")) for name in names.split()}
 
 
-def make_map(wish: str | dict, seed: int) -> dict:
-    return build(ask(wish) if isinstance(wish, str) else wish, seed)[0]
+def make_map(plan: dict, seed: int) -> dict:
+    return build(plan, seed)[0]
 
 
 def build(plan: dict, seed: int) -> tuple[dict, dict, list[str]]:

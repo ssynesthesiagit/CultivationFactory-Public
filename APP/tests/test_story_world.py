@@ -960,11 +960,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert sheets.fights[-1] == (three, ["Kuang Ren", "Lu Shan"], yard, False) and not seen["fight"] and seen["you"]["hp"] == 3
     assert "while" in play.asked[-2] and "takes no part in it" in play.asked[-2] and all(world.named(name, "person")["data"]["fought"] for name in three)
     later()
+    sheets.goes = {"won": 1, my: {"hp": 0}, "Kuang Ren": {"hp": 0}}  # a warhorse has finished it alone
     play.act(who, "Lu Shan spits at him.", "TIME | 1 minute\nFIGHT | Lu Shan | Kuang Ren | blood")
     seen = play.act(who, kind="fight", text="1")  # the player steps in, beside Kuang Ren
     assert seen["fight"]["mine"] == 1
     seen = play.act(who, "She is down.", "TIME | 1 minute", kind="fight", text="")
     assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], yard, False) and world.thing(who["player"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
+    assert f"{my} had gone down as well. What fought at their side" in play.asked[-2] and seen["you"]["hp"] == 1
     play.act(who, "She lets go of it.", "TIME | 1 minute", text="I take the sword out of her hand.")
     assert "CHECK line" not in play.asked[-2]  # whoever lies beaten can hinder nobody
     later()
@@ -983,9 +985,9 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     seen = play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute\nGO | The dark stair", text="I go at Kuang Ren.")  # the player strikes first
     assert world.thing(ren["id"])["place"] == world.named("The dark stair", "place")["id"]
     assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
-    sheets.goes, robs = {"won": 1}, 2
+    sheets.goes, robs = {"won": 1, "Kuang Ren": {"hp": 0}}, 2
     seen = play.act(who, "Dark.", "TIME | 1 minute", kind="fight", text="")
-    assert sheets.fights[-1] == ([my], ["Kuang Ren"], yard, False) and "is gone with it" in play.asked[-2]
+    assert sheets.fights[-1] == ([my], ["Kuang Ren"], yard, False) and "Kuang Ren had gone down as well" in play.asked[-2] and "is gone with it" in play.asked[-2]
     me = world.thing(who["player"])["data"]
     assert me["coin"] == 0 and me["dying"] == {"good": 0, "bad": 0}
 

@@ -9,6 +9,8 @@ from typing import Any
 from fastapi import APIRouter, Body
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from story import models
+
 from . import core, mind
 from .drafts import Drafts
 from .make import make
@@ -33,6 +35,10 @@ class Creation:
             self._rules.menus
             return self._rules
 
+    def writer(self) -> dict[str, Any]:
+        """The AI that designs characters."""
+        return models.helper(self.state.settings.data_dir / "story")
+
     def warm(self) -> None:
         """Work out once, when the server starts, what every character reads, so that the first one is as quick as the next."""
         rules = self.rules()
@@ -56,7 +62,7 @@ def routes(creation: Creation) -> APIRouter:
 
     @router.get("/start")
     def start() -> JSONResponse:
-        mind.warm(creation.rules())
+        mind.warm(creation.rules(), creation.writer())
         return JSONResponse({**core.start(creation.rules()), "drafts": drafts.list()})
 
     @router.post("/look")
@@ -84,7 +90,7 @@ def routes(creation: Creation) -> APIRouter:
     @router.post("/imagine")
     def imagine(draft: dict[str, Any] = Body(...), chapters: list[str] | None = Body(None), wish: str = Body("")) -> StreamingResponse:
         draft.setdefault("id", uuid.uuid4().hex)
-        return StreamingResponse(mind.stream(creation.rules(), draft, chapters=chapters, wish=wish, done=drafts.save), media_type="text/event-stream")
+        return StreamingResponse(mind.stream(creation.rules(), draft, creation.writer(), chapters=chapters, wish=wish, done=drafts.save), media_type="text/event-stream")
 
     @router.post("/immortal")
     def immortal(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:

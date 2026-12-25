@@ -88,6 +88,7 @@ ORDER = """Now tell that fight as {name} {saw}, {words} words at most, in three 
 OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybody has seen it."
 MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide{when}."
 HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {winner} sees to them."
+ALONE = "{winner} had gone down as well. What fought at their side was the last to stand, and it finished the fight. A few breaths later {winner} is on their feet again, hardly able to stand."
 DRAWN = "Both sides are spent, and neither could bring the other down. They have let go of each other, and nothing is settled."
 FELL = "The last of both sides went down in the same moment. Nobody has won, all of them lie there breathing, and nothing is settled."
 MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
@@ -322,7 +323,8 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     if won is None:
         end = DRAWN if any(left[each["id"]]["hp"] > 0 for each in everybody) else FELL
     else:
-        winner = next(each for each in winners if left[each["id"]]["hp"] > 0)
+        winner = max(winners, key=lambda each: left[each["id"]]["hp"])
+        risen = left[winner["id"]]["hp"] <= 0  # a beast or a summoned thing can win after whoever brought it has fallen
         bonds = [world.bond(each["id"], one["id"]) for each in beaten]
         for each in beaten:
             if each is not one:
@@ -332,7 +334,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
                 world.feels(each["id"], winner["id"], WON[bout], f"was beaten by them in {what}")
         if one in winners:
             marks += standing.gain(one, GAIN["rival" if min(bonds) <= HATE else "fight"] * sum(each["data"]["level"] for each in beaten) // len(winners))
-        ends = [_lost(scene, marks, winner, bout)] if one in beaten else []
+        ends = [ALONE.format(winner=winner["name"])] * risen + ([_lost(scene, marks, winner, bout)] if one in beaten else [])
         others = [each for each in beaten if each is not one]
         if bout and others:
             ends.append(OVER.format(beaten=listed(others), are="is" if len(others) == 1 else "are"))
@@ -341,7 +343,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
             ends.append(MERCY.format(beaten=listed(others), are="is" if len(others) == 1 else "are", name=name, when=", and until then they lie there" if at_war else ": stop before that"))
         elif not bout:
             ends += [_fate(scene, each, winner) for each in others]
-        if hurt := [each for each in winners if each is not one and left[each["id"]]["hp"] <= 0]:
+        if hurt := [each for each in winners if each not in (one, winner) and left[each["id"]]["hp"] <= 0]:
             ends.append(HURT.format(hurt=listed(hurt), are="is" if len(hurt) == 1 else "are", winner=winner["name"]))
         end = " ".join(ends)
     beside = fought.get("beside", ())

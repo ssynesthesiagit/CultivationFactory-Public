@@ -80,10 +80,19 @@ def question() -> str:
     return SYSTEM.format(places=lines({name: PLACES[name] for name in CHOICES["place"]}), centres=lines(CENTRES), hazards=lines(HAZARDS), rooms=lines(ROOMS), clutter=lines(CLUTTER))
 
 
-def ask(words: str) -> dict:
-    """The plan for a wish, from the game's own local model."""
+FORM = question() + """
+
+Every field is there, in this order. These take one of their own words and no other:
+""" + "\n".join(f"{key}: {' | '.join(words)}" for key, words in CHOICES.items()) + """
+An answer, all in one line, looks like this:
+{"name": "The Salt Stair", "description": "Wet stone steps go down to a pier, with nets on poles and a shut warehouse.", "place": "market_street", "size": "medium", "space": "mixed", "time": "day", "weather": "clear", "water": "none", "crossing": "ford", "road": "path", "growth": "bare", "cliffs": "some", "centre": "none", "hazard": "none", "lights": "few", "buildings": [{"kind": "store", "count": 1, "ruined": false}], "clutter": ["wares", "harbour"]}"""
+
+
+def ask(words: str, model: dict) -> dict:
+    """The plan for a wish. Where the model has a word of its own, the dice decide when the map is made."""
     from story import models
     from ..busy import busy
     with busy():
-        said = models.ask(models.qwen(), question(), [words], limit=500, heat=.6, shape=grammar())
-    return json.loads(said)
+        said = json.loads(models.ask(model, FORM, [words], heat=.6, shape=grammar()))
+    return {**{key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]},
+            "buildings": [row for row in said["buildings"] if row["kind"] in ROOMS], "clutter": [theme for theme in said["clutter"] if theme in CLUTTER]}
