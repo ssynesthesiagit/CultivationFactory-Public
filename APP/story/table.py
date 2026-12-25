@@ -293,7 +293,8 @@ class Table:
                         self._line(party_id, "note", None, f"{scene.actor['name']} comes to {' and '.join(one['name'] for one in there)}", {"type": "go"})
                     line = self._line(party_id, "aside" if kind == "ask" else "gm", player_id, passage)  # they are the "you" in it
                     self._meet(scene, passage)
-                    self._marks(party_id, scene.marks + deed.get("marks", []))
+                    self._marks(party_id, scene.marks)
+                    self._marks(party_id, deed.get("marks", []), player_id)
                     if paid and "fight" not in scene.party["data"]:  # in a fight it is paid for on the board
                         self._marks(party_id, arts.spend(scene.actor, paid))
                     if used:
@@ -310,7 +311,7 @@ class Table:
                         errand = kind in ("you", "errand", "cling") and scene.actor["data"].get("errand")
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] * bool(leap) + SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
-                        scene.party["data"]["unrecorded"] = {"line": line, "at": began, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "fell": bool(rolls and scene.fell), "errand": bool(errand), "mercy": None if kind == "fight" else scene.actor["data"].pop("mercy", None),
+                        scene.party["data"]["unrecorded"] = {"line": line, "at": began, "who": player_id, "next": beat.get("next", player_id), "unasked": scene.party["data"].pop("unasked", False), "asked": asked, "stumbles": trial.failed(rolls), "fell": bool(rolls and scene.fell), "errand": bool(errand), "mercy": None if kind == "fight" else scene.actor["data"].pop("mercy", None),
                                                               "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if scene.marks or great.busy(scene) or errand and standing.pays(errand) else []) + ["TIME"] * any("hours" in roll for roll in rolls) + (["HEAL"] if used else []), "used": used and used["name"]}
                     scene.keep()
                     self._playing(party_id)
@@ -363,7 +364,7 @@ class Table:
         passage = scene.last
         question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
             "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER.format(is_=scene.land["trial"]["is"]) if pace.rung(scene)
-            else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "")
+            else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "\n" + pace.STEPS_IN.format(name=one["name"]) if owed.get("unasked") else "")
         if "◇" in passage:
             question += "\n" + gm.SINCE.format(text=passage.rpartition("◇ ")[2])
         show(models.ask(model, gm.PLAYER, [scene.seen() + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
@@ -460,9 +461,10 @@ class Table:
             self.world.db.execute("UPDATE line SET data=json_set(coalesce(data,'{}'),'$.picture',1) WHERE id=?", (line,))
         self._show(party_id, picture=line)
 
-    def _marks(self, party_id: int, marks: list[dict]) -> None:
+    def _marks(self, party_id: int, marks: list[dict], who: int | None = None) -> None:
+        """What has changed, for everybody in the party or for one of them alone."""
         for mark in marks:
-            self._line(party_id, "mark" if mark.get("told") else "note", None, mark["text"], mark)
+            self._line(party_id, "mark" if mark.get("told") else "note", who, mark["text"], mark)
 
     def _reason(self, problem: Exception) -> str:
         if isinstance(problem, OSError):
@@ -501,7 +503,7 @@ class Table:
                 ours, foes = map(listed, sorted(self._people(scene), key=lambda side: one not in side))
                 return (fight.FACES if fight.watched(scene) else fight.STRUCK if rolls else fight.UNSEEN if self._caught(scene) else fight.BREATH).format(name=one["name"], ours=ours, foe=foes)
             return (("Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
-                    + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
+                    + (tried.rule(scene, rolls) if tried else f"{beat['order']}{found} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"{ROOM.get(kind, '130 words at most, in two or three')} paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
                     + ("" if blows else fate.get(scene.fell, "") or dao.WITH.format(name=one["name"]) * bool(deed.get("with") and not rolls) + deed.get("order", "")))
@@ -524,6 +526,10 @@ class Table:
                 self._show(party_id, rolls=list(rolls))
             if blows:
                 self._prepare(scene)
+
+        found = pace.secret(scene, beat, rolls) if beat and not blows else ""
+        if found and scene.party["data"].get("known"):
+            deed.setdefault("marks", []).append({"type": "done", "text": "You have found out what is behind it"})
 
         def sound(passage: str) -> str:
             return roots.right(scene.land, one, self.world.notes(one["id"], "fact", 8), passage, self._judge)

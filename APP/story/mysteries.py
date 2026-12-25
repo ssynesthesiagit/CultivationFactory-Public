@@ -131,7 +131,7 @@ def brings(scene) -> tuple[dict, dict] | None:
             who = mortal.chance.choice(there)
             did = who["id"] == one["data"]["did"]
             return who, {"text": ASKS.format(who=who["name"], title=one["name"], about=one["about"], name=scene.actor["name"], pays=_pays(one), where=one["data"]["clues"][0][0]), "own": False,
-                         "behind": f"{who['name']} {'did it, and wants to hear how much can be found out' if did else 'did not do it, and sleeps in another house every night'}"}
+                         "behind": f"{who['name']} {'has to hear how much can be found out, and asks after it once too often' if did else 'is afraid of being taken for whoever did it, and sleeps in another house every night'}"}
     return None
 
 

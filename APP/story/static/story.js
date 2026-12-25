@@ -284,15 +284,17 @@ function suggest(text) {
 }
 
 function show() {
+  const at = document.activeElement;  // whoever is typing goes on where they were
   document.querySelector("#lines").replaceChildren(...(view.more && !older.done ? [button("Show what came before", before, "quiet")] : []), ...drawn([...older, ...view.lines]));
   rail(); composer(); choices(); side();
+  if (at.isConnected) at.focus({ preventScroll: true });
 }
 
 /** What the game master offers after the last passage. Typing something else always works. */
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice"))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice"))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -366,6 +368,9 @@ function pick(label, rows, change = () => {}) {
 const asked = art => art.asks.map(one => ({ key: one.id, name: one.name, means: "" }));  // an art that leaves something to whoever learns it
 const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.inward ? `${one.inward} ` : ""}${one.about}` });
 
+/** What the player is about to fill in, under a name that says what it asks. It is the same node every time, so that nothing is lost when a friend's turn draws the page anew. */
+const begun = new Map(), same = (asks, make) => begun.get(asks) || begun.set(asks, make()).get(asks);
+
 /** The ways that answer what somebody did when it counted. The player takes one of them, and with it a path, a scripture, gear or coin, and three arts, and may say what they know about themselves. */
 function reading() {
   const { ways, kits, rests, odd } = view.offer, alone = Boolean(view.you.way);
@@ -422,10 +427,13 @@ const plainly = text => text.replace(/\s+/g, " ").trim();
 function self(idle) {
   const { words, deeds, lines, odds, ripe } = view.nature;
   if (!words && !deeds.length) return null;
-  const said = el("textarea", { id: "known", rows: 3, maxLength: 240, required: true });
+  const say = () => {
+    const said = el("textarea", { id: "known", rows: 3, maxLength: 240, required: true });
+    return el("form", { className: "entry", onsubmit: event => { event.preventDefault(); if (plainly(said.value)) send("know", plainly(said.value)); } },
+      el("label", { htmlFor: "known" }, "Something in you has come to rest. What have you understood about yourself?"), said, el("button", { className: "primary" }, "Say it to yourself"));
+  };
   return el("section", { className: "group self" }, el("h3", {}, "Yourself"), words && el("p", { className: "dao" }, words),
-    idle && ripe ? el("form", { className: "entry", onsubmit: event => { event.preventDefault(); if (plainly(said.value)) send("know", plainly(said.value)); } },
-      el("label", { htmlFor: "known" }, "Something in you has come to rest. What have you understood about yourself?"), said, el("button", { className: "primary" }, "Say it to yourself")) : null,
+    idle && ripe ? same(`self ${view.you.id} ${words}`, say) : null,
     odds && el("p", { className: "at-odds" }, odds),
     deeds.length ? el("div", { className: "counted" }, lines && hexagram(lines), el("div", {}, el("p", { className: "muted" }, "When it counted"),
       el("ul", {}, deeds.map(({ text, sign }) => el("li", {}, el("span", { lang: "zh-Hant", ariaHidden: "true" }, sign), text))))) : null);
@@ -449,12 +457,13 @@ async function before() {
 function drawn(lines) {
   const out = [];
   for (const line of lines) {
+    if (["sign", "note"].includes(line.kind) && line.who && line.who !== view.you.id) continue;  // it is for the player whose character it is about
     if (line.kind === "gm") out.push(passage(line.text, line.id), ...line.data?.picture ? [picture(line.id)] : []);
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
     else if (line.kind === "roll") out.push(rolled(line.data));
-    else if (line.kind === "sign") out.push(...line.who === view.you.id ? [omen({ ...line.data, line: undefined }, "dawns")] : []);
+    else if (line.kind === "sign") out.push(omen({ ...line.data, line: undefined }, "dawns"));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to qi, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
     else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
