@@ -60,9 +60,11 @@ Then, in two or three, how {name} comes into {place} just now. {text}"""
 MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in one or two paragraphs, 110 words at most: {text}
 Let it happen just as it stands there. {name} is "you" and a stranger, and can only follow what is said above or now, so say outright who these people are, what has happened, what they want of {name} and what it would cost. Stop before {name} answers."""
 
+PLAYER = """You sit beside a player at the table of Tianxia, a cultivation world that is ancient, corrupt and mostly dark, and lay before them what their character could do next. You know what stands below and nothing besides. Nobody has told the player anything more, so a line never speaks of a deed, a name or a secret that is not there."""
+
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
-Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done. What is known to you alone stays out of these lines."""
+Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
 SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
 {text}"""
 
@@ -488,6 +490,15 @@ class Scene:
                    + ("\nHidden here, and known to you alone until you are told that it is found: " + treasures.told(hidden) if hidden else ""))
         self.shown = {one["id"] for one in (*with_them, *self.apart, *dead, *kept, place, *self.players)}, pages
         return "\n\n".join(out) + f"\n\n{self.story()}\n\n"
+
+    def seen(self) -> str:
+        """What the player knows: the story as it was told, whom and what they have met in it, and their own sheet."""
+        world, one, story, inside = self.world, self.actor, self.story(), lambda row: world.thing(row["place"]) if row["place"] else None
+        met = [row for row in world.things("kind IN ('person','place') AND state NOT IN ('dead','gone') AND region=? AND id IN (SELECT thing FROM knows WHERE who=?) ORDER BY id", self.party["region"], one["id"]) if named(row["name"], story)]
+        out = [story, "WHOM AND WHAT THEY KNOW\n" + "\n".join(f"- {row['name']}{f', at {at['name']}' if (at := inside(row)) else ''}: {row['about']}" for row in met)]
+        if owed := self.promises():
+            out.append("OPEN PROMISES\n" + "\n".join(f"- {promise['name']}: {promise['about']}{self.left(promise)}" for promise in owed))
+        return "\n\n".join([*out, "THE CHARACTER\n" + self.sheet(one), f"It is {clock_label(world.now)}, and they are here: {self.place['name']}."]) + "\n\n"
 
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""

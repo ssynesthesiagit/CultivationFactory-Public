@@ -109,7 +109,7 @@ def play(tmp_path, monkeypatch):
 
     def ask(model, system, talk, on_text=None, **_):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
-        if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
+        if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
         for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
@@ -313,6 +313,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     seen = play.act(who, "The others look round.", "CHOICE | I nod.", "TIME | 1 minute", text="I ask her who she is.")
     assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."]} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
     assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
+    assert "Secret:" in play.asked[-3] and "Secret:" not in play.asked[-2]  # the choices know what the player knows
     play.act(who, "The clerk yawns.", "TIME | 1 minute")
     assert f"leave it to their player what {name} says" in play.asked[-2] and left() == 5
     assert gm.named("He Yun", "Yun looks up.") and not gm.named("He Yun", "He looks up.")  # a family name can be a word
@@ -741,10 +742,22 @@ def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monk
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])
-        for told in (["It goes on."],) if last else (["It goes on."], ["It goes on."], ["It is over.", "Heat."]):
-            seen = play.act(who, *told, "TIME | 1 hour\n" + last)
-        assert seen["you"]["trial"] == ("refused" if last else "weighing")
-        assert not last or first["title"] not in str(seen["standing"]["board"])  # a way that closed stays closed
+        if last:
+            play.act(who, "It goes on.", "TIME | 1 hour\n" + last)
+            seen = play.act(who, "Nothing moves.", "TIME | 1 hour", text=f"I {way['title']} once more.")
+            assert any("shut to them for good" in asked for asked in play.asked[-3:])  # whoever does it again is told of that, and is not taken to another one
+            assert (seen["you"]["trial"], seen["standing"]["errand"]) == ("refused", None) and way["title"] not in str(seen["standing"]["board"])
+            continue
+        play.act(who, "It goes on.", "TIME | 1 hour")
+        play.act(who, "It goes on.", "TIME | 1 hour")
+        one = world.thing(who["player"])
+        with world.saving():
+            world.change(one["id"], data={**one["data"], "hurt": world.bodies.of(one)["hp"] - 1})
+        with monkeypatch.context() as luck:
+            luck.setattr(mortal.chance, "randint", lambda low, high: low)
+            seen = play.act(who, "CHECK | Constitution | 15 | to stay awake | plain | 1d4", "You go down.", "TIME | 1 hour\nHEAL | you | 1d4 | a thumb on the wound")
+        assert "dying" not in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # saved at once, but how it ends is still to be told
+        assert play.act(who, "It is over.", "Heat.", "TIME | 1 hour")["you"]["trial"] == "weighing"
     aspect = next(iter(dao.aspects()))
     seen = play.act(who, f"DAO | You wait.\nASPECT | {aspect} | You waited.", kind="weigh")
     purse, kit = seen["you"]["coin"], seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1]

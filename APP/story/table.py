@@ -18,6 +18,7 @@ SETTLED = {
     "sleep": ["TIME", "REST", "HEAL", "GO"],
     "open": ["COIN", "GO"],
     "errand": ["GO"],
+    "again": ["GO", "HEAL"],
     "join": ["COIN", "GO"],
     "part": ["COIN"],
     "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
@@ -279,7 +280,7 @@ class Table:
                         errand = kind in ("you", "errand", "cling") and scene.actor["data"].get("errand")
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
-                        scene.party["data"]["unrecorded"] = {"line": line, "at": began, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": None if kind == "fight" else scene.actor["data"].pop("mercy", None),
+                        scene.party["data"]["unrecorded"] = {"line": line, "at": began, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "fell": any(roll["left"] for roll in rolls), "errand": bool(errand), "mercy": None if kind == "fight" else scene.actor["data"].pop("mercy", None),
                                                               "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL"] if used else []), "used": used and used["name"]}
                     scene.keep()
                     self._playing(party_id)
@@ -330,13 +331,13 @@ class Table:
 
         asker = world.thing(owed["who"]) if one["id"] != owed["who"] else None  # their friend has just turned to them
         four, shape = dao.four(one, not (asker or tried or owed["errand"] or great.busy(scene)))
-        told = self._told(owed)
+        passage = scene.last
         question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
             "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene)
             else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "")
-        if "◇" in told[1]:
-            question += "\n" + gm.SINCE.format(text=told[1].rpartition("◇ ")[2])
-        show(models.ask(model, scene.system(), [*told, question], show, heat=0.5, shape=shape) + "\n")
+        if "◇" in passage:
+            question += "\n" + gm.SINCE.format(text=passage.rpartition("◇ ")[2])
+        show(models.ask(model, gm.PLAYER, [scene.seen() + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
 
     def _record(self, party_id: int, model: dict) -> None:
         """Have the last passage's changes written into the world."""
@@ -357,7 +358,7 @@ class Table:
             if tried:
                 self._marks(party_id, tried.after(scene, owed["stumbles"]))
             if owed.get("errand"):
-                self._marks(party_id, standing.after(scene, called, owed["stumbles"]))
+                self._marks(party_id, standing.after(scene, called, owed["stumbles"], owed.get("fell")))
             if owed.get("mercy"):
                 self._marks(party_id, fight.spared(scene, owed["mercy"]))
             del scene.party["data"]["unrecorded"]
@@ -702,6 +703,9 @@ class Table:
 
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._told_and_marked(party_id, scene, standing.take, title)
+
+    def _again(self, party_id: int, scene: gm.Scene, title: str) -> str:
+        return self._told_and_marked(party_id, scene, standing.again, title)
 
     def _cross(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._told_and_marked(party_id, scene, crossing.go, title)
