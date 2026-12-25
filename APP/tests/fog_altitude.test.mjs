@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from '../static/tabletop/fog-altitude.js';
-import {fogPointVisible, paintFogMask, fogTokenCells, roofPresentationPolygons} from '../static/tabletop/fog_polygon.js';
+import {altitudeVisibilityPolygons, viewerEye} from '../static/tabletop/fog-altitude.js';
+import {fogPointVisible, fogTokenCells, roofPresentationPolygons} from '../static/tabletop/fog_polygon.js';
 import {createTableHarness, actor, tableState} from './viewer_identity_harness.mjs';
 import {perceivedObjects} from '../static/tabletop/vision.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
@@ -38,7 +38,6 @@ test('roof surface is contiguous and visible; the floor below remains hidden',()
 test('altitude field names and cache inputs include a vertical-only ascent',()=>{
   assert.equal(viewerEye(eye),80);
   assert.equal(viewerEye({...eye,altitude_ft:85}),85);
-  assert.notEqual(altitudeFogKey([eye],{}),altitudeFogKey([{...eye,position:{...eye.position,z:0}}],{}));
   const a=actor('eye',{x:1,y:3,z:16},{altitude_ft:80});
   const state=tableState([a],{map:{width_squares:12,height_squares:8,walls:[],trees:[]}});
   state.fog_geometry={volumes:[{x:4,y:3,bottom_ft:0,top_ft:15}],roofs:[]};
@@ -51,18 +50,6 @@ test('altitude field names and cache inputs include a vertical-only ascent',()=>
   const after=h.fogGeometry(new Uint8Array(96)).polygons;
   assert.notEqual(after,before);
   assert.equal(visible(after,9.5),false);
-});
-
-test('painter clips separate footprints, then restores before the next viewer',()=>{
-  const calls=[];
-  const context=new Proxy({}, {get:(_,key)=>(...args)=>calls.push([key,...args]),set:()=>true});
-  // Adjacent equal-height cells share one smoothed footprint; these separated
-  // blockers retain two clips so this still checks isolation and restoration.
-  const p=polygons({volumes:[{x:4,y:3,bottom_ft:0,top_ft:15},{x:7,y:3,bottom_ft:0,top_ft:15}]});
-  paintFogMask(context,12,8,[],{polygons:p});
-  assert.equal(calls.filter(c=>c[0]==='clip'&&c[1]==='evenodd').length,2);
-  assert.equal(calls.filter(c=>c[0]==='save').length,1);
-  assert.equal(calls.filter(c=>c[0]==='restore').length,1);
 });
 
 test('connected blocker ring leaves its clear courtyard out of the painted shadows',()=>{

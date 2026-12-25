@@ -919,7 +919,6 @@ function combatError(error) {
 }
 
 // Build a fight from your own finished characters, team by team.
-const FIGHT_BUILDER_MAX_PER_TEAM = 3;  // built-in maps provide three start spots per side
 
 async function loadFactoryFighters() {
   const host = document.getElementById("combatFactoryPanel");
@@ -935,6 +934,7 @@ async function loadFactoryFighters() {
     host.appendChild(Object.assign(document.createElement("p"), {textContent: "No finished characters yet. Finalize a character and it appears here."}));
     return;
   }
+  const {canAddFighter} = await import("/static/tabletop/limits.js");
   const label = character => [character.display_name, character.path, character.cultivation_level ? `CL ${character.cultivation_level}` : ""].filter(Boolean).join(" · ");
   const teams = [];
   const grid = document.createElement("div"); grid.className = "fight-builder-teams";
@@ -945,7 +945,7 @@ async function loadFactoryFighters() {
     const add = Object.assign(document.createElement("button"), {type: "button", textContent: "+ Add fighter"});
     const team = {slots: [], host: slots, add};
     const addSlot = () => {
-      if (team.slots.length >= FIGHT_BUILDER_MAX_PER_TEAM) return;
+      if (!canAddFighter(team.slots.length)) return;
       const row = document.createElement("div"); row.className = "fight-builder-slot";
       const who = document.createElement("select"); who.setAttribute("aria-label", `${title} fighter`);
       who.appendChild(Object.assign(document.createElement("option"), {value: "", textContent: "— choose a character —"}));
@@ -958,7 +958,7 @@ async function loadFactoryFighters() {
       });
       row.append(who, remove);
       slots.appendChild(row); team.slots.push(slot);
-      add.disabled = team.slots.length >= FIGHT_BUILDER_MAX_PER_TEAM;
+      add.disabled = !canAddFighter(team.slots.length);
     };
     add.addEventListener("click", addSlot);
     addSlot();

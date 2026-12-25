@@ -582,6 +582,10 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 
 /* ---------- who plays: you or a model (seats.js), and which fighters are yours */
 .tt-seat, .tt-viewer-picker { width: min(40rem, 94vw); }
+.tt-viewer-picker .tt-tiles { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.tt-viewer-picker .tt-tiles > .tt-tool { grid-column: 1 / -1; justify-self: start; }
+/* However many fighters there are, the two buttons stay in view. */
+.tt-viewer-picker .tt-answers { position: sticky; bottom: calc(-1 * var(--pad) - env(safe-area-inset-bottom)); z-index: 1; margin-inline: calc(-1 * var(--pad)); padding: var(--space-2) var(--pad) calc(var(--space-2) + env(safe-area-inset-bottom)); background: var(--cf-bg); }
 .tt-link { padding: 0; border: 0; background: none; color: var(--cf-accent-text); font: inherit; text-decoration: underline; cursor: pointer; }
 /* Concentration stays on the fighter sheet, using the theme's quiet accent. */
 .tt-concentration-line { color: var(--accent); cursor: help; }

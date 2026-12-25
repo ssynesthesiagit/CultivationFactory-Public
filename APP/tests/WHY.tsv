@@ -92,7 +92,7 @@ APP/tests/test_factory_live_match.py	factory character fights saved match and re
 APP/tests/test_fd16_empty_cards.py	no player card renders with empty body; every effect in the records can be put into words	APP/tools/empty_card_inventory.py:inventory; APP/combat/action_text.py:_outcome
 APP/tests/test_feed_summary.py	default combat log one glanceable entry per action	APP/combat/feed_brief.py:brief
 APP/tests/test_fighter_picker.py	new fight picker lists characters searchably with tokens	owner order 2026-10-04
-APP/tests/test_fight_size.py	ten per side fights place and persist correctly	APP/combat/gate5_service.py:create_match
+APP/tests/test_fight_size.py	full sides place and persist correctly	APP/combat/gate5_service.py:create_match
 APP/tests/test_fight_start_once.py	fight opening turn starts once each fighter built once	APP/combat/gate5_service.py:create_match
 APP/tests/test_fight_stream.py	saved actions publish to subscribers once in order	APP/combat/fight_stream.py:subscribe
 APP/tests/test_fight_summary.py	end fight summary counts journal after reload honestly	APP/combat/fight_summary.py:build_summary

@@ -125,7 +125,7 @@ def carrying_view(carrying: dict[str, Any] | None, actor: Any) -> dict[str, Any]
     No owner (nothing retired can be recorded) leaves the recorded carrying unchanged, so readers that
     only hold compiled rows pay nothing for a lifecycle they do not use.
     """
-    if carrying is None or actor is None:
+    if carrying is None or actor is None or not any(map(retirement_record, actor.conditions.values())):
         return carrying
     retired = [item for item in carrying.get("items") or []
                if is_destroyed(actor, key=str(item.get("key") or ""))]

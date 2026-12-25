@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import vm from "node:vm";
-import {canAddFighter} from "../static/tabletop/limits.js";
+import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "../static/tabletop/limits.js";
 import {setupControlHtml, splitSetupControl, MODEL_PREFIX} from "../static/tabletop/seats.js";
 import {
   applyPick, cardLabel, describe, filterCharacters, initialsOf, matchesQuery, pathOptions, recencyIndex, recentlyUsed,
@@ -119,7 +119,7 @@ async function builder() {
   const host = new Element("div");
   const sides = [], posts = [], loads = [], picker = {opened: [], faces: []};
   const context = vm.createContext({
-    builderBuilt: false, canAddFighter, applyPick, FACTORY: "actor:factory.", Event, enc: encodeURIComponent,
+    builderBuilt: false, canAddFighter, MAX_FIGHTERS_PER_SIDE, applyPick, FACTORY: "actor:factory.", Event, enc: encodeURIComponent,
     app: {providers: []}, loadProviders: async () => {}, setupControlHtml, splitSetupControl, MODEL_PREFIX,
     // The builder reads the model list's retry state (provider-list.js, SEATLIST1) for its "retrying" note.
     providerList: {state: {unavailable: false}},
@@ -210,12 +210,12 @@ test("+ Add fighter: closing the picker without a pick takes the new slot away; 
   assert.deepEqual([...left.slots].map(entry => entry.who.value), ["", "a", "b"]);
   assert.deepEqual([...left.slots].map(entry => entry.control.value), ["MANUAL", "MANUAL", "LOCAL_AUTO"]);
   // Up to the per-side limit: the picker is told when no more fit.
-  for (let index = 0; index < 6; index++) assert.equal(opened.onPick({pid: `x${index}`, mode: "MANUAL"}), true);
-  assert.equal(opened.onPick({pid: "x6", mode: "MANUAL"}), false);
-  assert.equal(left.slots.length, 10);
-  assert.equal(opened.onPick({pid: "x7", mode: "MANUAL"}), false);
-  assert.equal(left.slots.length, 10);
+  while (left.slots.length < MAX_FIGHTERS_PER_SIDE - 1) assert.equal(opened.onPick({pid: `x${left.slots.length}`, mode: "MANUAL"}), true);
+  assert.equal(opened.onPick({pid: "last", mode: "MANUAL"}), false);
+  assert.equal(left.slots.length, MAX_FIGHTERS_PER_SIDE);
+  assert.equal(opened.onPick({pid: "one more", mode: "MANUAL"}), false);
+  assert.equal(left.slots.length, MAX_FIGHTERS_PER_SIDE);
   // The remove button still takes a fighter off.
   removeOf(left.slots[1]).click();
-  assert.equal(left.slots.length, 9);
+  assert.equal(left.slots.length, MAX_FIGHTERS_PER_SIDE - 1);
 });

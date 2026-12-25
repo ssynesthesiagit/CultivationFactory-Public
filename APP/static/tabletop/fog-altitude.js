@@ -1,8 +1,10 @@
-// Continuous shadows on a target plane, from the service's bound 3D spans.
-// Used by table fog for airborne viewers. No ability rules or height defaults:
+// What an airborne viewer sees of the ground and of each roof and wall top, from the service's bound 3D spans.
+// Whatever stands from that plane up to the viewer's eyes blocks as it does for a viewer on the ground
+// (fog_polygon.js); whatever is lower casts a shadow that ends behind it. No ability rules or height defaults:
 // map-heights consumers already resolved the heights before this projection.
 
-import {boundSegments, splitCell, viewerSegments} from './sight-lines.js?v=loslines3f8';
+import {crossArms, fogPointVisible, segmentsAround, sightFrom, sourceSegments} from './fog_polygon.js?v=foglook3f';
+import {surfaceEdges} from './sight-lines.js?v=loslines3f8';
 const rectangle = (x, y) => [[x,y],[x+1,y],[x+1,y+1],[x,y+1]];
 
 function sceneryFootprints(volumes) {
@@ -60,107 +62,60 @@ function rectangularFootprint(cells) {
 
 const inSpan = (ft, row) => row.bottom_ft<=ft && (row.top_ft==null || ft<row.top_ft);
 
-function shadowsAt(origin, eyeFt, targetFt, geometry, width, height, smooth = true) {
-  const shadows=[];
-  // A finite obstacle produces a finite shadow: merely dropping every wall
-  // below the viewer would incorrectly reveal ground immediately behind it.
-  // exempt: the one occupied SIGHT_BLOCKED cell this shadow may not darken.
-  // A target inside it at that height sees it (sight_lines.py near_endpoint).
-  const project = (points, bottom, top, surface=false, closed=false, exempt=null, openNear=false) => {
-    if (targetFt===eyeFt) {
-      if (surface || bottom>eyeFt || (top!=null && top<=eyeFt)) return;
-    } else if (bottom>=eyeFt || (top!=null && top<=targetFt)) return;
-    const near=targetFt===eyeFt ? 1 : (eyeFt-targetFt)/(eyeFt-Math.max(bottom,targetFt));
-    const far=targetFt===eyeFt || top==null || top>=eyeFt ? 1e7 * (width+height+1)
-      : (eyeFt-targetFt)/(eyeFt-top);
-    const factors=surface ? [far] : [near,far];
-    const shadow=hull(factors.flatMap(f=>points.map(([x,y])=>
-      [origin.x+(x-origin.x)*f,origin.y+(y-origin.y)*f])));
-    shadow.closed=surface || closed;
-    const projectedEdge = factor => points.map(([x,y])=>[origin.x+(x-origin.x)*factor,origin.y+(y-origin.y)*factor]);
-    if (openNear && near===1) shadow.openEdges=[projectedEdge(near)];
-    if (closed && !surface && top!=null && top<eyeFt && targetFt<eyeFt) {
-      if (shadow.length===2) shadow.openEnds=true;
-      else (shadow.openEdges ??= []).push(projectedEdge(far));
+// The sight from one point at a height on the plane at targetFt. `limits`: its squares the viewer's senses do not reach.
+function planeSight(origin, eyeFt, targetFt, geometry, groups, limits, width, height) {
+  const segments=[], cast=[], shadows=limits.map(([x,y])=>rectangle(x,y)), drop=eyeFt-targetFt;
+  const stretch=(points,factors)=>factors.flatMap(f=>points.map(([x,y])=>[origin.x+(x-origin.x)*f,origin.y+(y-origin.y)*f]));
+  // The part of the way down on which the ray passes between a span's top and its foot, or null.
+  const partOf=({bottom_ft:bottom,top_ft:top})=>{
+    if (!drop) return inSpan(eyeFt,{bottom_ft:bottom,top_ft:top}) ? [-1,1] : null;
+    if (bottom>=eyeFt || (top!=null && top<=targetFt)) return null;
+    return [top==null || top>eyeFt ? -1 : (eyeFt-top)/drop, bottom<=targetFt ? 1 : (eyeFt-bottom)/drop];
+  };
+  const shadowOf=(points,[after,until])=>stretch(points,[1/until,after>0 ? 1/after : 1e7*(width+height+1)]);
+  const stands=([after,until])=>after<=0 && until===1;
+  // Lines: the exact sight uses them as they are, an endpoint inside one's own square sees past that square's part.
+  const addLines=(row,rows)=>{
+    const part=partOf(row);
+    if (!part) return;
+    for (const segment of inSpan(eyeFt,row) ? segmentsAround(origin,rows) : rows) {
+      segment.between=part;
+      segments.push(segment);
+      if (stands(part)) continue;
+      const [a,b]=segment, [c,d,e,f]=shadowOf([a,b],part);
+      const flat=Math.abs((a[0]-origin.x)*(b[1]-origin.y)-(a[1]-origin.y)*(b[0]-origin.x))<1e-9;
+      const shadow=flat ? hull([c,d,e,f]) : [c,d,f,e];
+      cast.push(Object.assign(shadow,{closed:true,dappled:Boolean(segment.occluderCell)}));
     }
-    if (exempt) shadow.screenCells=exempt;
-    if (shadow.length>=3 || (closed && shadow.length===2)) shadows.push(shadow);
   };
-  // Centre-plus arms shadow only points strictly beyond the arm, not the arm itself.
-  const crossArms = (x, y, bottom, top) => {
-    project([[x,y+0.5],[x+1,y+0.5]],bottom,top,false,true,null,true);
-    project([[x+0.5,y],[x+0.5,y+1]],bottom,top,false,true,null,true);
-  };
-  // Full-cell walk-through screens exempt the eye's and target's own squares.
-  // Full-cell solid spans are interiors the table never lights (MAINREDMISC7F2).
-  const spanOf = row => ({bottom_ft:row.bottom_ft ?? 0, top_ft:row.top_ft ?? null});
-  const ownSquare = (x, y, span) => origin.x===x+.5 && origin.y===y+.5 && inSpan(eyeFt,span);
-  const targetExemption = (x, y, row, span) =>
-    row.walk_through && inSpan(targetFt,span) ? [[x,y]] : null;
-  // A target in the screen's square is seen at its near face; elsewhere the
-  // shadow stands unchanged.
-  const squareScreen = (x, y, row, paint) => {
-    const span=spanOf(row);
-    if (row.walk_through && ownSquare(x, y, span)) return;
-    paint(targetExemption(x, y, row, span));
-  };
-  const crossCell = (x, y, row) => {
-    const span=spanOf(row), {bottom_ft:bottom, top_ft:top}=span;
-    if (row.walk_through && ownSquare(x, y, span)) return;
-    crossArms(x, y, bottom, top);
-  };
-  const blockCell = (x, y, row) => {
-    const {bottom_ft:bottom, top_ft:top}=spanOf(row);
-    squareScreen(x, y, row, exempt=>project(rectangle(x,y),bottom,top,false,false,exempt));
-  };
-  for(const row of geometry.lines || []) {
-    const screen = row.kind==='SIGHT_BLOCKED' ? row.cells : null;
-    // A viewer inside an occupied screen at its height exempts only that
-    // cell, exactly like the ground fog's viewerSegments; other cells block.
-    const tagged = boundSegments(row).map(s=>screen ? Object.assign(s,{screenCells:screen}) : s);
-    let pieces = screen && inSpan(eyeFt,row) ? viewerSegments(origin,tagged) : tagged;
-    // Likewise a target at this height inside an occupied cell sees that
-    // cell's own part; the rest of the screen and every other cell still block.
-    if (screen && inSpan(targetFt,row)) for (const cell of screen) pieces = pieces.flatMap(piece => {
-      const part = splitCell(piece, cell);
-      if (part.inside) project(part.inside,row.bottom_ft,row.top_ft,false,true,[cell]);
-      return part.outside;
-    });
-    for(const piece of pieces) project(piece,row.bottom_ft,row.top_ft,false,true);
-  }
-  if (smooth) {
-    for (const group of sceneryFootprints(geometry.volumes)) {
-      const {bottom_ft:bottom,top_ft:top,cells}=group;
-      if (group.mode==='centerline') {
-        // Paint the bound cross arms, just as the exact sampler and server do.
-        // Decorative trunk/canopy circles are art, not sight geometry: their
-        // projection can both hide clear ground and reveal blocked ground.
-        for (const {x,y} of cells) crossCell(x, y, group);
-      } else if (group.walk_through) {
-        // A screen's square may be exempt at this plane, so its shadow cannot
-        // merge with its neighbours': each square is drawn on its own.
-        for (const {x,y} of cells) blockCell(x, y, group);
-      } else if (rectangularFootprint(cells)) {
-        // A rectangle has no courtyard or re-entrant gap for its hull to fill.
-        project(cells.flatMap(({x,y})=>rectangle(x,y)),bottom,top);
-      } else {
-        // Keep each part of a concave or holed footprint separate. The painter
-        // subtracts these shadows as a union, preserving clear space inside it.
-        for (const {x,y} of cells) project(rectangle(x,y),bottom,top);
-      }
+  for (const row of geometry.lines || []) addLines(row,sourceSegments(row));
+  for (const group of groups) {
+    const {cells,walk_through}=group, part=partOf(group);
+    if (!part) continue;
+    // Bound cross arms, just as the exact sampler and the server: decorative trunk/canopy circles are art.
+    if (group.mode==='centerline') { addLines(group,cells.flatMap(({x,y})=>crossArms(x,y))); continue; }
+    // A walk-through screen may be seen into square by square, so its squares stay apart. A rectangle has no courtyard
+    // for its hull to fill; any other footprint is taken square by square too.
+    const apart=walk_through || !rectangularFootprint(cells);
+    if (stands(part)) {
+      if (!walk_through) addLines(group,surfaceEdges(cells));
+      else for (const cell of cells) addLines(group,surfaceEdges([cell]).map(edge=>Object.assign(edge,{screenCells:[[cell.x,cell.y]]})));
+    } else for (const block of apart ? cells.map(cell=>[cell]) : [cells]) {
+      const [{x,y}]=block;
+      if (walk_through && inSpan(eyeFt,group) && Math.floor(origin.x)===x && Math.floor(origin.y)===y) continue;
+      const shadow=hull(shadowOf(block.flatMap(cell=>rectangle(cell.x,cell.y)),part));
+      if (walk_through && inSpan(targetFt,group)) shadow.screenCells=[[x,y]];
+      shadows.push(shadow);
     }
-  } else for (const row of geometry.volumes || []) {
-    if(row.mode==='line') continue;
-    const {x,y}=row;
-    if (row.mode==='centerline') crossCell(x, y, row);
-    else blockCell(x, y, row);
   }
-  for (const row of geometry.roofs || []) {
-    if (targetFt<eyeFt && row.top_ft===eyeFt && origin.x>=row.x && origin.x<=row.x+1
-      && origin.y>=row.y && origin.y<=row.y+1) shadows.push([[0,0],[width,0],[width,height],[0,height]]);
-    else project(rectangle(row.x,row.y),row.top_ft,row.top_ft,true);
+  for (const {x,y,top_ft:top} of geometry.roofs || []) {
+    if (drop && top===eyeFt && origin.x>=x && origin.x<=x+1 && origin.y>=y && origin.y<=y+1) shadows.push([[0,0],[width,0],[width,height],[0,height]]);
+    else if (drop && top>targetFt && top<eyeFt) shadows.push(Object.assign(stretch(rectangle(x,y),[drop/(eyeFt-top)]),{closed:true}));
   }
-  return shadows;
+  const sight=sightFrom(origin,segments,width,height);
+  const screens=[...sight.screenCells,...shadows.flatMap(shadow=>shadow.screenCells || [])];
+  return {...sight,cast,shadows,screenCells:screens.filter(([x,y])=>
+    fogPointVisible(x+.5,y+.5,width,height,[],[{...sight,raySegments:null,points:[[0,0],[width,0],[width,height],[0,height]],shadows}]))};
 }
 
 export function viewerEye(viewer) {
@@ -172,7 +127,7 @@ export function viewerEye(viewer) {
 // clipped to their footprint and use roof-top rays, independently of floor
 // rays: seeing a roof never reveals its interior or creatures below it.
 export function altitudeVisibilityPolygons(viewers, geometry, width, height) {
-  const polygons=[], bounds=[[0,0],[width,0],[width,height],[0,height]];
+  const polygons=[];
   const surfaces=new Map();
   const addSurface = (r,roof) => {
     if (!surfaces.has(r.top_ft)) surfaces.set(r.top_ft,[]);
@@ -182,36 +137,24 @@ export function altitudeVisibilityPolygons(viewers, geometry, width, height) {
   };
   for (const r of geometry.roofs || []) addSurface(r,true);
   for (const r of geometry.volumes || []) if (r.mode!=='centerline' && r.solid && r.top_ft>0) addSurface(r,false);
+  const groups=sceneryFootprints(geometry.volumes);
   for (const viewer of viewers) {
     const p=viewer.position || viewer, eye=viewerEye(viewer);
     if (eye<=0) continue;
-    const limits = top => (geometry.limits?.[viewer.entity_id] || [])
-      .filter(row=>row[2]===top).map(([x,y])=>rectangle(x,y));
     // Match the server's any-footprint-cell surface origins. Presentation
     // positions are cell centers; footprint width/height are integer cells.
     const w=viewer.footprint?.width_cells || 1, h=viewer.footprint?.height_cells || 1;
     for (let dy=0;dy<h;dy++) for (let dx=0;dx<w;dx++) {
       const origin={x:p.x-(w-1)/2+dx,y:p.y-(h-1)/2+dy};
-      const shadows=shadowsAt(origin,eye,0,geometry,width,height);
-      const sampleShadows=shadowsAt(origin,eye,0,geometry,width,height,false);
-      const floor={viewer:viewer.entity_id,origin,points:bounds,
-        shadows:[...shadows,...limits(0)], sampleShadows:[...sampleShadows,...limits(0)], surface_ft:0,
-        // Floor seen beneath an eave must not light an unrelated roof tile.
-        // Closed roof art is lit only by the roof-top ray below.
-        covered:[...surfaces].filter(([top])=>eye>=top).flatMap(([,clips])=>clips)};
-      polygons.push(floor);
-      for (const [top,clips] of surfaces) if (eye>=top) polygons.push({
-        viewer:viewer.entity_id, origin, points:bounds, clips, surface_ft:top,
-        covered:[...surfaces].filter(([above])=>above>top && eye>=above).flatMap(([,clips])=>clips),
-        shadows:[...shadowsAt(origin,eye,top,geometry,width,height),...limits(top)],
-        sampleShadows:[...shadowsAt(origin,eye,top,geometry,width,height,false),...limits(top)]});
+      const plane=top=>{
+        const limits=(geometry.limits?.[viewer.entity_id] || []).filter(row=>row[2]===top);
+        // Floor seen beneath an eave must not light an unrelated roof tile, nor a lower roof a higher one.
+        return {viewer:viewer.entity_id,...planeSight(origin,eye,top,geometry,groups,limits,width,height),surface_ft:top,
+          covered:[...surfaces].filter(([above])=>above>top && eye>=above).flatMap(([,clips])=>clips)};
+      };
+      polygons.push(plane(0));
+      for (const [top,clips] of surfaces) if (eye>=top) polygons.push({...plane(top),clips});
     }
   }
   return polygons;
-}
-
-// Shared production cache inputs. Keep altitude and bound geometry in the key,
-// including an ascent with no x/y movement and doors/objects changed in place.
-export function altitudeFogKey(viewers, geometry) {
-  return JSON.stringify([viewers,geometry]);
 }

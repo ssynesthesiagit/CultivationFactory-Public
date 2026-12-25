@@ -110,14 +110,16 @@ def presentation_memo(engine, key, compute):
 
 
 @contextmanager
-def read_frame(engine):
+def read_frame(engine, answers=None):
     """Open one read-only memo frame for a multi-step pure query.
 
     Use when one query visits many projected positions of the same creature
     (for example every flight route endpoint) and must share facts that do not
     depend on the position, such as condition rows or flight grants. A caller
     already inside a plain frame for this engine keeps it; a candidate pass'
-    shot-scoped frame is not reused. Nothing survives the block.
+    shot-scoped frame is not reused. Nothing survives the block, unless the caller
+    hands in ``answers`` (a dict): several blocks with the same one share what they
+    work out for as long as nothing is recorded between them.
     """
     if _SHARING_OFF.get():
         yield
@@ -126,7 +128,7 @@ def read_frame(engine):
     if frame is not None and frame[0] is engine and not frame[2]:
         yield
         return
-    token = _FRAME.set((engine, {}, False))
+    token = _FRAME.set((engine, {} if answers is None else answers, False))
     try:
         yield
     finally:

@@ -660,7 +660,7 @@ def ready_starting_equipment(engine: Any) -> None:
                 or any(event.source_definition_id == source and event.actor_id == actor.entity_id
                        and event.payload.get("starting_equipment") == 1 for event in engine.events)):
             continue
-        actions = [action for action in engine.action_catalog.values()
+        actions = [action for action in owned_actions(engine, actor.entity_id)
                    if not is_destroyed(actor, weapon=action.source_definition_id)]
         plan = select_loadout(actions, carrying, actor.entity_id, sealed.get("preferences") or (),
                               hands=len(hand_parts(engine, actor)))
@@ -898,34 +898,33 @@ def weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
                         lambda: _weapon_grips(engine, actor), refs=(actor,))
 
 
+def _default_grips(engine: Any, actor: Any) -> set[str]:
+    """The weapons in hand while nothing was chosen: refined gear first, in catalog order, as many as the hands hold beside a Shield.
+
+    Read from the original gear, not from what is left of it: dropping a weapon must not spontaneously draw a stowed spare, and
+    a destroyed Shield's hand stays a default readied hand."""
+    from factory_authoring.starting_kits import item_definition
+    from .starting_loadout import treasure_weapon
+    from .weapon_delivery import _own_and_borrowed
+    items = (carried_identity(engine, actor.entity_id) or {}).get("items") or []
+    by_weapon = {item["weapon_action"]: item for item in items if item.get("weapon_action")}
+    remaining = max(0, len(hand_parts(engine, actor)) - sum(
+        (item_definition(str(item.get("item_id") or "")) or {}).get("armor_category") == "shield" for item in items))
+    defaults = set()
+    own, _borrowed = catalog_fact(engine, 'own_and_borrowed_weapons', _own_and_borrowed).get(actor.entity_id, ((), {}))
+    for _number, action in sorted(own, key=lambda row: not treasure_weapon(row[1], by_weapon)):
+        n = resting_hands(action)
+        if ".weapon." in action.source_definition_id and (action.parameters.get("typed") or {}).get("weapon") and n <= remaining:
+            defaults.add(action.source_definition_id)
+            remaining -= n
+    return defaults
+
+
 def _weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
     if not supports_grips(engine, actor):
         return {}  # Default-inert for historical catalogs, not a bundle migration.
-    from .weapon_delivery import _weapon_actions, available_weapons
-    from factory_authoring.starting_kits import item_definition
-    # Defaults are computed from the original catalog, not remaining gear:
-    # dropping a weapon must not spontaneously draw a stowed spare. A destroyed Shield still counts here on purpose:
-    # its hand stays a default readied hand (the original catalog's), so retirement never shifts readiness.
-    shields = sum((item_definition(str(item.get("item_id") or "")) or {}).get("armor_category") == "shield"
-                  for item in (carried_identity(engine, actor.entity_id) or {}).get("items") or [])
-    remaining = max(0, len(hand_parts(engine, actor)) - shields)
-    defaults = set()
-    from .starting_loadout import treasure_weapon
-    items = (carrying_of(engine, actor.entity_id) or {}).get("items") or []
-    by_weapon = {item["weapon_action"]: item for item in items if item.get("weapon_action")}
-    # Preserve the ordinary historical order, but put refined physical gear first,
-    # matching the starting loadout's priority without drawing replacements.
-    actions = sorted(catalog_fact(engine, 'weapons', _weapon_actions).get(actor.entity_id, ()),
-                     key=lambda action: not treasure_weapon(action, by_weapon))
-    for action in actions:
-        identity = action.source_definition_id
-        typed = action.parameters.get("typed") or {}
-        if ".weapon." not in identity or not typed.get("weapon") or action.parameters.get("requires_held_weapon"):
-            continue
-        n = resting_hands(action)
-        if n <= remaining:
-            defaults.add(identity)
-            remaining -= n
+    from .weapon_delivery import available_weapons
+    defaults = catalog_fact(engine, ('default_grips', actor.entity_id), lambda catalog: _default_grips(engine, actor))
     choices = actor.equipment_readiness
     out = {}
     for identity, action in available_weapons(engine, actor, include_busy=True).items():

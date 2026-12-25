@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import socket
 import webbrowser
@@ -11,6 +12,8 @@ import uvicorn
 from app.api import create_app
 from app.core import FoundryError, Settings
 from product_bootstrap import ProductBootstrapService
+
+gc.set_threshold(100_000)  # nearly nothing a fight drops needs the garbage collector: looked for rarely, not in the middle of every move
 
 
 def free_port() -> int:

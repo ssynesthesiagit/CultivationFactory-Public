@@ -12,7 +12,7 @@ import {wallSightCells} from '../static/tabletop/zones.js';
 import {blockerSegments, visibilityPolygons} from '../static/tabletop/fog_polygon.js';
 import {emptyMemory, loadMemory, memoryKey} from '../static/tabletop/fog_memory.js';
 import {createFogMemoryStore} from '../static/tabletop/fog_memory_store.js';
-import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from '../static/tabletop/fog-altitude.js';
+import {altitudeVisibilityPolygons, viewerEye} from '../static/tabletop/fog-altitude.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 import {decisionChanged} from '../static/tabletop/pending-decision.js';
 import {retainMenuInspection} from '../static/tabletop/assisted-menu.js';
@@ -105,7 +105,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
     createViewerStore, DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers,
     modelOwner, isModelSeat, serverDriving, initials, treeCells, centerlineTerrain, opacityGrid, perceivedCells, perceivedObjects,
     tokenHiddenByFog, tokenSensePresentation, placedWallCells, wallCells, wallSightCells, blockerSegments, visibilityPolygons,
-    altitudeVisibilityPolygons, altitudeFogKey, viewerEye,
+    altitudeVisibilityPolygons, viewerEye,
     tableObjectTokens, decisionChanged, retainMenuInspection, combineLightPayloads, compactStatePath,
     TEAM_HEX:{0:'#fff',1:'#000',2:'#aaa'}, enc:encodeURIComponent,
     $: selector => document.querySelector(selector),

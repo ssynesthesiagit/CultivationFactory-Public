@@ -14,6 +14,7 @@ from app.core import Settings
 from combat.gate2_grid import SquareGrid
 from combat.gate2_runtime_models import Position
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+from combat.limits import MAX_FIGHTERS_PER_SIDE
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,10 +35,10 @@ def _geometry_copies(data):
         store.save({**document, "map_id": name.lower().replace(" ", "-"), "display_name": name})
 
 
-def test_factory_request_schema_accepts_ten_each_rejects_eleven_and_runs_10v10_ai(tmp_path: Path):
+def test_a_fight_takes_full_sides_and_not_one_more(tmp_path: Path):
     data = tmp_path / "UserData"
-    left = [f"side1-{i}" for i in range(10)]
-    right = [f"side2-{i}" for i in range(10)]
+    left = [f"side1-{i}" for i in range(MAX_FIGHTERS_PER_SIDE)]
+    right = [f"side2-{i}" for i in range(MAX_FIGHTERS_PER_SIDE)]
     for project_id in left + right:
         _install(data, project_id)
     _geometry_copies(data)
@@ -47,7 +48,7 @@ def test_factory_request_schema_accepts_ten_each_rejects_eleven_and_runs_10v10_a
         "opponent_actor_ids": [FACTORY_ACTOR_PREFIX + project_id for project_id in right],
         "control_modes": {FACTORY_ACTOR_PREFIX + pid: "LOCAL_AUTO" for pid in left + right},
         "arena_id": "battlefield:map.fixture-courtyard",
-        "match_seed": "L67B-10V10",
+        "match_seed": "FULL-SIDES",
     }
     CombatFactoryMatchRequest.model_validate(payload)
     for field, values in (("project_ids", left + ["extra"]),
@@ -71,7 +72,7 @@ def test_factory_request_schema_accepts_ten_each_rejects_eleven_and_runs_10v10_a
     match_id = created["match_id"]
     view = service.get_match(match_id)
     actors = view["state"]["actors"]
-    assert len(actors) == 20
+    assert len(actors) == 2 * MAX_FIGHTERS_PER_SIDE
     grid = SquareGrid(service.factory_arenas()[payload["arena_id"]])
     seen = set()
     engine = service._load_session(match_id).engine

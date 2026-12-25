@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from contextlib import contextmanager
+from itertools import takewhile
 from typing import Any
 
 from . import senses
@@ -57,13 +58,11 @@ def can_see(engine: Any, viewer: Any, target: Any) -> bool:
 
 
 @pure
-def located(engine: Any, viewer: Any, target: Any, *, personal: bool = False) -> bool:
+def located(engine: Any, viewer: Any, target: Any) -> bool:
     """Current perception by sight or a pinpointing sense; never remembered aim.
 
-    Shared by observation and perception-triggered reactions. ``personal=True``
-    asks for position-only grants too; no engine rule grants one, so it answers
-    the same as ordinary perception. A caller may project an earlier footprint
-    with model_copy for a step trigger.
+    Shared by observation and perception-triggered reactions. A caller may project
+    an earlier footprint with model_copy for a step trigger.
     """
     if not target_allowed(engine, target):
         return False
@@ -171,20 +170,35 @@ def knowledge(engine: Any, viewer: Any, target: Any, action: Any = None) -> Know
     return Knowledge('LAST_OBSERVED', position) if position is not None else None
 
 
-def latest_receipt(engine: Any) -> dict:
-    """The latest personal receipt in the journal, or {} when no event carries one."""
-    for event in reversed(engine.events):
-        if PERSONAL_OBSERVATIONS in event.payload:
-            return event.payload[PERSONAL_OBSERVATIONS]
-    return {}
+def personal_memory(engine: Any) -> tuple[int, dict]:
+    """(the event it was last written with, what each fighter has seen and been hurt by itself), put together from the
+    changes the events carry. A creature still in sight is as fresh as that event."""
+    at, receipt, memory = getattr(engine, '_personal_memory', (-1, None, {}))
+    events = engine.events
+    if at >= len(events) or at >= 0 and events[at].payload.get(PERSONAL_OBSERVATIONS) is not receipt:
+        at, memory = -1, {}  # an action taken back: read them again
+    for index in range(at + 1, len(events)):
+        receipt = events[index].payload.get(PERSONAL_OBSERVATIONS)
+        if receipt is None:
+            continue
+        at, memory = index, dict(memory)
+        for viewer_id, change in receipt.items():
+            if change is None:
+                memory.pop(viewer_id, None)
+                continue
+            rows = {**memory.get(viewer_id, {}).get('creatures', {}), **change['creatures']}
+            memory[viewer_id] = {'creatures': {cid: row for cid, row in rows.items() if row}, 'harms': change['harms']}
+        engine._personal_memory = (at, receipt, memory)
+    return events[at].sequence if at >= 0 else 0, memory
 
 
-def write_personal_receipt(engine: Any, receipt: dict) -> None:
-    """Merge a provider's receipt into the current event's personal receipt."""
+def write_personal_changes(engine: Any, changes: dict) -> None:
+    """Write what is new in the fighters' memories into the current event, over what an earlier look put there."""
     event = engine.events[-1]
-    engine.events[-1] = event.model_copy(update={
-        'payload': {**event.payload, PERSONAL_OBSERVATIONS: {
-            **event.payload.get(PERSONAL_OBSERVATIONS, {}), **receipt}}})
+    written = event.payload.get(PERSONAL_OBSERVATIONS, {})
+    engine.events[-1] = event.model_copy(update={'payload': {**event.payload, PERSONAL_OBSERVATIONS: {
+        **written, **{viewer_id: change and {**change, 'creatures': {**(written.get(viewer_id) or {}).get('creatures', {}), **change['creatures']}}
+                      for viewer_id, change in changes.items()}}}})
 
 
 def observe(engine: Any) -> None:
@@ -221,9 +235,7 @@ def _observe(engine: Any) -> None:
             engine.events[-1] = event.model_copy(update={'payload': {**event.payload, OBSERVATIONS_AFTER: changes}})
 
     # What each fighter has seen and been hurt by itself, for the computer's choices; queries never write memories.
-    receipt = record_personal(engine)
-    if receipt:
-        write_personal_receipt(engine, receipt)
+    write_personal_changes(engine, record_personal(engine))
 
 
 def actors_for(engine: Any, viewer: Any) -> list[Any]:
@@ -440,7 +452,7 @@ def location_missed(engine: Any, actor: Any, target: Any, source_id: str, index:
     destination = candidate.destination if aimed else None
     if (not aimed and action is not None and is_attack(action)
             and action.target_kind not in {'SELF', 'SELF_OR_CELL', 'CELL'}
-            and not located(engine, actor, target, personal=True)):
+            and not located(engine, actor, target)):
         # A visible declaration can become unseen during a reaction. Never
         # follow the new hidden position; use the last committed observation.
         destination = engine.state.observations.get(actor.team_id, {}).get(target.entity_id)
@@ -493,16 +505,19 @@ def personal_target(engine, viewer, target):
     """What this creature itself knows of another: its own senses and memories, never what only its side has seen."""
     if located(engine, viewer, target):
         return Knowledge('DIRECT', target.position)
-    prior = latest_receipt(engine).get(viewer.entity_id, {}).get('creatures', {}).get(target.entity_id)
+    prior = personal_memory(engine)[1].get(viewer.entity_id, NOTHING)['creatures'].get(target.entity_id)
     if prior:
         x, y, z = prior['position']
         return Knowledge('LAST_OBSERVED', Position(x=x, y=y, z=z))
     return None
 
 
-def personal_creatures(engine, viewer, previous):
+NOTHING = {'creatures': {}, 'harms': {}}
+
+
+def personal_creatures(engine, viewer, previous, since):
     from .relations import relation, ENEMY
-    memory = {cid: {**row, 'mode': 'LAST_OBSERVED'}
+    memory = {cid: {**row, 'mode': 'LAST_OBSERVED', 'observed_sequence': since} if row['mode'] == 'DIRECT' else row
               for cid, row in previous.items()}
     for target in engine.state.actors.values():
         if target.entity_id == viewer.entity_id:
@@ -512,7 +527,7 @@ def personal_creatures(engine, viewer, previous):
             if direct:
                 memory.pop(target.entity_id, None)  # it sees that this enemy is gone: nothing left to look for or fight
             continue
-        if direct or located(engine, viewer, target, personal=True):
+        if direct:
             memory[target.entity_id] = {'entity_id': target.entity_id,
                 'name': target.display_name, 'position': list(point(target.position)),
                 'observed_sequence': engine.events[-1].sequence, 'mode': 'DIRECT',
@@ -523,7 +538,7 @@ def personal_creatures(engine, viewer, previous):
 def attributed_harms(engine, viewer, previous, since):
     """Match own area triggers to damage; never interpret unrelated hits.
 
-    Receipt replay reads only new events. Keeping a prior harm after losing
+    Only events after ``since`` are read. Keeping a prior harm after losing
     sight is conservative memory, never a claim that the area remains active.
     """
     from .senses import perceives_cell
@@ -532,9 +547,7 @@ def attributed_harms(engine, viewer, previous, since):
     memory = {key: value for key, value in previous.items()
               if value.get('own_turn', 0) + 1 >= viewer.turns_started}
     pending = None
-    for event in engine.events:
-        if event.sequence <= since:
-            continue
+    for event in reversed(tuple(takewhile(lambda event: event.sequence > since, reversed(engine.events)))):
         if event.event_type == 'PASSIVE_TRIGGERED':
             pending = event.payload.get('zone_id') if (
                 viewer.entity_id in event.target_ids and
@@ -565,26 +578,33 @@ def attributed_harms(engine, viewer, previous, since):
 
 
 def record_personal(engine):
-    old = latest_receipt(engine)
-    result = {}
-    for viewer in engine.state.actors.values():
-        if not viewer.active:
-            continue
-        prior = old.get(viewer.entity_id, {})
-        result[viewer.entity_id] = {
-            'sequence': engine.events[-1].sequence,
-            'creatures': personal_creatures(engine, viewer, prior.get('creatures', {})),
-            'harms': attributed_harms(engine, viewer, prior.get('harms', {}), prior.get('sequence', 0)),
-        }
-    return result
+    """What each fighter's memory has that the events do not say yet; None for one that keeps none (it is down)."""
+    since, memory = personal_memory(engine)
+    viewers = [actor for actor in engine.state.actors.values() if actor.active]
+    changes = {viewer_id: None for viewer_id in memory if viewer_id not in {viewer.entity_id for viewer in viewers}}
+    for viewer in viewers:
+        before = memory.get(viewer.entity_id, NOTHING)
+        seen = personal_creatures(engine, viewer, before['creatures'], since)
+        rows = {cid: seen.get(cid) for cid in dict.fromkeys((*before['creatures'], *seen))
+                if _without_time(seen.get(cid)) != _without_time(before['creatures'].get(cid))}
+        harms = attributed_harms(engine, viewer, before['harms'], since)
+        if rows or harms != before['harms'] or viewer.entity_id not in memory:
+            changes[viewer.entity_id] = {'creatures': rows, 'harms': harms}
+    return changes
+
+
+def _without_time(row):
+    """A creature in sight is seen at every event: only where it is and what it is there can be new."""
+    return row and {key: value for key, value in row.items() if key != 'observed_sequence'}
 
 
 @pure
 def observation_frame(engine, viewer, candidates, policy):
     from .senses import perceives_cell
-    prior = latest_receipt(engine).get(viewer.entity_id, {})
-    memory = personal_creatures(engine, viewer, prior.get('creatures', {}))
-    harms = attributed_harms(engine, viewer, prior.get('harms', {}), prior.get('sequence', 0))
+    since, known_before = personal_memory(engine)
+    prior = known_before.get(viewer.entity_id, NOTHING)
+    memory = personal_creatures(engine, viewer, prior['creatures'], since)
+    harms = attributed_harms(engine, viewer, prior['harms'], since)
     # Recheck current visibility after reload; old DIRECT receipts are memories.
     creatures = tuple(KnownCreature(**row) for _, row in sorted(memory.items()))
     positions = {point(viewer.position)} | {point(p) for c in candidates

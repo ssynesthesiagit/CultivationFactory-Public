@@ -106,6 +106,31 @@ def _weapon_actions(catalog):
     return weapons
 
 
+def _own_and_borrowed(catalog):
+    """Each owner's weapon actions as (its own, {another fighter's weapon: those it can use while it holds that one}), numbered
+    in catalog order."""
+    rows = {}
+    for owner, actions in _weapon_actions(catalog).items():
+        own, borrowed = rows[owner] = [], {}
+        for number, action in enumerate(actions):
+            required = action.parameters.get("requires_held_weapon")
+            (borrowed.setdefault(required, []) if required else own).append((number, action))
+    return rows
+
+
+def _held_weapons(engine):
+    """Which weapons of others each creature holds."""
+    from .item_uses import is_destroyed
+
+    held = {}
+    for owner in engine.state.actors.values():
+        for condition in owner.conditions.values():
+            holder, weapon = condition.data.get("held_by"), condition.data.get("disables_action")
+            if holder and not is_destroyed(owner, key=str(condition.data.get("item_key") or ""), weapon=str(weapon or "")):
+                held.setdefault(holder, set()).add(weapon)
+    return held
+
+
 def _available_weapons(engine, actor, words=(), *, include_busy=False, include_native=False):
     """Weapons currently in this actor's possession, optionally filtered by name.
 
@@ -122,18 +147,15 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     """
     from .catalog_queries import catalog_fact
     from .condition_requirements import condition_present
-    from .item_uses import is_destroyed, retirement_record
+    from .item_uses import retirement_record
+    from .read_queries import shared_query
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
                 or c.condition_id == "condition:typed.disarmed"}
-    owned = catalog_fact(engine, 'weapons', _weapon_actions).get(actor.entity_id, ())
-    # Borrowed equipment is the only reader of other creatures' possession conditions: only an actor
-    # with a requires_held_weapon weapon asks which items it holds.
-    held = {c.data.get("disables_action") for owner in engine.state.actors.values()
-            for c in owner.conditions.values() if c.data.get("held_by") == actor.entity_id
-            and not is_destroyed(owner, key=str(c.data.get("item_key") or ""),
-                                 weapon=str(c.data.get("disables_action") or ""))
-            } if any((action.parameters or {}).get("requires_held_weapon") for action in owned) else set()
+    owned, borrowed = catalog_fact(engine, 'own_and_borrowed_weapons', _own_and_borrowed).get(actor.entity_id, ((), {}))
+    if borrowed:
+        held = shared_query(engine, ('held_weapons',), lambda: _held_weapons(engine)).get(actor.entity_id, ())
+        owned = sorted([*owned, *(row for weapon in held for row in borrowed.get(weapon, ()))], key=lambda row: row[0])
     weapons = {}
     from . import carry
     carrying = carry.carrying_of(engine, actor.entity_id)
@@ -141,7 +163,7 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     for item in (carrying or {}).get("items") or []:
         if item.get("weapon_action"):
             by_weapon.setdefault(item["weapon_action"], item)
-    for action in owned:
+    for _number, action in owned:
         # Ownership is independent of possession and variant hooks: only this
         # actor's own catalog rows are read; all own-weapon checks stay live.
         source = action.source_definition_id
@@ -155,9 +177,6 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
         if not typed.get("weapon"):
             if include_native and (not words or any(word in action.display_name.lower() for word in words)):
                 weapons.setdefault(str(parameters["delivered_by"]).split("#", 1)[0], action)
-            continue
-        required = parameters.get("requires_held_weapon")
-        if required and required not in held:
             continue
         state = parameters.get("requires_condition")
         if state and not condition_present(actor, state):

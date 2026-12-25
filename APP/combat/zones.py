@@ -43,7 +43,7 @@ from . import damage_context, joined_areas, object_interaction, traps
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from rule_files import rule_json
-from .read_queries import enumeration_cache, pure, shared_query
+from .read_queries import enumeration_cache, pure, read_frame, shared_query
 from .shot_geometry import sight_action
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
@@ -1103,6 +1103,7 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
             _resize(engine, zone)
         if zone.trigger_profile.get("modes"):
             _remode(engine, zone)
+    answers: dict = {}  # the areas are the same for every creature until something is recorded
     for actor in engine.state.actors.values():
         for iid, held in list(actor.conditions.items()):  # "until it leaves": lasts_inside names the area of whoever gave it
             area = (held.data or {}).get("lasts_inside")
@@ -1117,7 +1118,8 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
 
                 if not _in_state(engine, engine.state.actors[held.source_actor_id], actor, state):
                     remove_instance(engine, actor, "condition", iid, source)
-        want = current_inside_grants(engine, actor)
+        with read_frame(engine, answers):
+            want = current_inside_grants(engine, actor)
         have = {str((condition.data or {}).get("key")): iid for iid, condition in actor.conditions.items() if condition.condition_id == ZONE_EFFECT}
         for key, iid in have.items():
             if key not in want:

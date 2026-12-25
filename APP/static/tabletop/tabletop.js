@@ -39,11 +39,11 @@ import {createFightStream} from "./fight-stream.js";
 import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
-import {canAddFighter} from "./limits.js?v=r25";
+import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
 import {applyPick, fighterPicker} from "./fighter-picker.js?v=sol197";
 import {openNewMap} from "./new-map.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
-import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from './fog-altitude.js?v=loslines3f8';
+import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=loslines3f8';
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
 import {createViewerStore, isPrimaryFighter, isValidViewId, mintViewId, resolveViewerIdentity} from "./viewer-identity.js?v=uirel-1";
 import {createMapRuler} from "./ruler.js?v=ruler2";
@@ -77,7 +77,7 @@ const feedFollow = {on: true, unseen: 0, top: 0};
 const app = {
   matchId: null, state: null, menu: null, lastSequence: 0, busy: false, playing: false,
   instantToggles: new InstantToggles(),
-  selected: new Set(), pendingTurnSelection: null, fog: DEFAULT_FOG_VIEW, explored: null, fogGeometryKey: "", fogPolygons: [], dice: null, diceOn: true, speed: 0.7,
+  selected: new Set(), pendingTurnSelection: null, fog: DEFAULT_FOG_VIEW, explored: null, fogGeometryKey: "", fogEyes: new Map(), fogPolygons: [], dice: null, diceOn: true, speed: 0.7,
   viewerKey: "", viewerPromptKey: "",
   targeting: null, mapPick: null, showMoves: true, sheets: new Map(), docks: new Map(), chips: new Map(), shown: {}, picked: null, hoverCell: null, dragMove: null, mapKey: "", opaqueKey: "",
   // One open choice for the whole table, shared by the main window and every pop-out sheet. The
@@ -357,7 +357,7 @@ function openViewerPicker(selectedIds = null) {
     : binding?.role === "player" && Array.isArray(binding.actor_ids) ? binding.actor_ids : []);
   const roster = (presentation()?.actors || []).filter(isPrimaryFighter);
   app.viewerPicker = {matchId: app.matchId, roster};
-  const rows = roster.map(actor => {
+  const choice = actor => {
     const row = document.createElement("label"), box = document.createElement("input"), text = document.createElement("span");
     row.className = "tt-tile";
     box.type = "checkbox";
@@ -372,6 +372,21 @@ function openViewerPicker(selectedIds = null) {
     text.append(name, detail);
     row.append(box, text);
     return row;
+  };
+  const wholeSide = (side, ids) => {
+    const all = document.createElement("button");
+    all.type = "button";
+    all.className = "tt-tool";
+    all.textContent = `All of Side ${side + 1}`;
+    all.addEventListener("click", () => {
+      const boxes = [...choices.querySelectorAll("input")].filter(box => ids.includes(box.value)), tick = boxes.some(box => !box.checked);
+      for (const box of boxes) box.checked = tick;
+    });
+    return all;
+  };
+  const rows = [...new Set(roster.map(teamIndex))].sort().flatMap(side => {
+    const own = roster.filter(actor => teamIndex(actor) === side);
+    return own.length > 2 ? [wholeSide(side, own.map(actor => actor.entity_id)), ...own.map(choice)] : own.map(choice);
   });
   // The fight goes on loading behind the open window; the same rows stay, so a tap is never lost under the finger.
   if (selectedIds || !dialog.open || rows.length !== choices.children.length || rows.some((row, i) => !row.isEqualNode(choices.children[i]))) choices.replaceChildren(...rows);
@@ -762,7 +777,7 @@ function fogAudience() {
   const view = currentViewer();
   if (view.status !== "player" || !view.ready) return [];
   const rows = actors();
-  const owned = rows.filter(isOwnedActor);
+  const owned = rows.filter(view.isOwned);
   if (app.fog === "team") {
     const shared = new Map();
     for (const team of view.teams) for (const actor of fogViewers("team", rows, {owned, team})) shared.set(actor.entity_id, actor);
@@ -853,23 +868,24 @@ function fogGeometry(seen) {
     .filter(cell => { const x = Array.isArray(cell) ? cell[0] : cell.x, y = Array.isArray(cell) ? cell[1] : cell.y;
       return !wallKeys.has(`${x},${y}`) && !treeKeys.has(`${x},${y}`); });
   const objects = (app.state.objects || []).filter(row => row.hp > 0);
-  const renderTreeCells = [...treeKeys];
-  const bambooCells = (map.materials || []).filter(row => row.material === 'terrain:bamboo thicket')
-    .flatMap(row => row.cells || []).map(cell => `${cell[0]},${cell[1]}`);
-  const key = JSON.stringify([altitudeFogKey(viewers, app.state.fog_geometry),
-    walls, map.trees, map.materials, objects, blockedCells, dynamicCells, viewerCells, map.centerlineCells, map.width, map.height]);
+  const bound = app.state.fog_geometry;
+  const key = JSON.stringify([bound, walls, map.trees, objects, blockedCells, dynamicCells, map.centerlineCells,
+    map.width, map.height]);
   if (key !== app.fogGeometryKey) {
     app.fogGeometryKey = key;
-    const bound=app.state.fog_geometry;
     const centerlineCells=bound?.lines ? (bound.volumes || []).filter(r=>r.mode==='centerline' && r.bottom_ft<=0 && (r.top_ft==null || r.top_ft>0)).map(r=>[r.x,r.y]) : map.centerlineCells;
-    const geometry = {walls, trees: map.trees, objects, blockedCells, dynamicCells, sources:bound?.lines, centerlineCells, width: map.width, height: map.height};
-    app.fogBlockerGeometry = geometry;
-    const airborne = app.state.fog_geometry ? viewers.filter(v=>viewerEye(v)>0) : [];
-    const altitudeGeometry={...(app.state.fog_geometry || {}),treeCells:renderTreeCells,bambooCells,trees:map.trees};
-    app.fogPolygons = [...viewers.flatMap((viewer,index)=>airborne.includes(viewer) ? [] :
-      visibilityPolygons([viewer], blockerSegments({...geometry,dynamicCells:viewerCells[index]}), map.width, map.height)),
-      ...altitudeVisibilityPolygons(airborne, altitudeGeometry, map.width, map.height)];
+    app.fogBlockerGeometry = {walls, trees: map.trees, objects, blockedCells, dynamicCells, sources:bound?.lines, centerlineCells, width: map.width, height: map.height};
+    app.fogEyes = new Map();
   }
+  // What each viewer sees is kept until it moves or the scenery changes.
+  const eyes = new Map(viewers.map((viewer, index) => {
+    const eye = JSON.stringify([viewer, viewerCells[index]]);
+    return [eye, app.fogEyes.get(eye) || (bound && viewerEye(viewer) > 0
+      ? altitudeVisibilityPolygons([viewer], bound, map.width, map.height)
+      : visibilityPolygons([viewer], blockerSegments({...app.fogBlockerGeometry,dynamicCells:viewerCells[index]}), map.width, map.height))];
+  }));
+  if (eyes.size !== app.fogEyes.size || [...eyes.keys()].some(eye => !app.fogEyes.has(eye))) app.fogPolygons = [...eyes.values()].flat();
+  app.fogEyes = eyes;
   // ?fogSquares=1 is a local visual diagnostic for the pre-polygon square mask.
   const marks = {blockerGeometry:app.fogBlockerGeometry, blockerHeights:app.state.fog_geometry};
   return squareFogDebug()
@@ -4086,8 +4102,8 @@ async function buildFightBuilder() {
     const updateAddButton = () => {
       const atLimit = !canAddFighter(side.slots.length);
       addButton.disabled = atLimit;
-      addButton.title = atLimit ? "Up to 10 fighters per side" : "";
-      addButton.setAttribute("aria-label", atLimit ? "+ Add fighter (up to 10 fighters per side)" : "+ Add fighter");
+      addButton.title = atLimit ? `Up to ${MAX_FIGHTERS_PER_SIDE} fighters per side` : "";
+      addButton.setAttribute("aria-label", atLimit ? `+ Add fighter (up to ${MAX_FIGHTERS_PER_SIDE} fighters per side)` : "+ Add fighter");
     };
     const addSlot = () => {
       if (!canAddFighter(side.slots.length)) return;
