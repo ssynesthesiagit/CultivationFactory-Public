@@ -57,3 +57,14 @@ def test_an_ability_leaves_the_rolls_it_does_not_name_alone():
     force_save(engine, ME, "STR")
     engine.state.actors[ME].reaction_available = False
     assert not rewrites(engine) and amount(engine, ME, "qi") == 30
+
+
+def test_a_fighter_exiled_from_the_field_is_not_asked_for_a_reaction_to_its_own_roll():
+    """Regression: it was asked, refused by the rules, and the whole fight stopped."""
+    engine = duel(QI + "samsara_wheel_cultivator.feature.wheel_turns_once")
+    give(engine, ME, qi=0)
+    script(engine, [2, 3])
+    force_save(engine, ME, "CHA", typed=True, on_fail=[{"type": "spatial_absence", "applies_to": "target", "expires_on": "END_OF_SOURCE_NEXT_TURN"}])
+    give(engine, ME, qi=3)
+    force_save(engine, ME, "DEX")
+    assert held(engine.state.actors[ME], "condition:typed.spatial_absence") and not rewrites(engine) and amount(engine, ME, "qi") == 3

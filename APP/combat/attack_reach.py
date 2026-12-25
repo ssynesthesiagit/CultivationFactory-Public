@@ -85,7 +85,7 @@ def spec_maximum(engine, actor, source, spec):
 
 from typing import Any
 
-from .catalog_queries import owned_actions
+from .catalog_queries import catalog_fact, owned_actions
 
 KIND = "reach_bonus"
 MARK = "reach_bonus"
@@ -228,6 +228,26 @@ def _matches(action: Any, attacks: Any) -> bool:
     return bool(typed.get("weapon")) and any(word in action.display_name.lower() for word in words)
 
 
+def _reaches(catalog: Any) -> tuple[dict, dict, dict, dict]:
+    """By owner and id: every action, and the reach rules of the longer forms of each attack. By owner: how far its base melee attacks
+    without a longer form reach, and the list of those with one."""
+    by_id, longer = {}, {}
+    for action in catalog.values():
+        by_id.setdefault((action.owner_id, action.source_definition_id), action)
+        rule = (action.parameters or {}).get(MARK)
+        if rule:
+            longer.setdefault((action.owner_id, rule.get("base")), []).append(rule)
+    plain, lengthened = {}, {}
+    for action in catalog.values():
+        if (action.parameters or {}).get(MARK) or not _is_melee(action):
+            continue
+        if (action.owner_id, action.source_definition_id) in longer:
+            lengthened.setdefault(action.owner_id, []).append(action)
+        else:
+            plain[action.owner_id] = max(plain.get(action.owner_id, 5), int(action.range_ft or 5))
+    return by_id, longer, plain, lengthened
+
+
 def current_reach(engine: Any, actor: Any, action: Any, *, opportunity: bool = False) -> int:
     """Shared by White Heron's sweeps/guard/strikes and natural_reach_ft. Resolve catalog reach once.
 
@@ -237,13 +257,12 @@ def current_reach(engine: Any, actor: Any, action: Any, *, opportunity: bool = F
     """
     rule = (action.parameters or {}).get(MARK) or {}
     base_id = rule.get("base") or action.source_definition_id
-    owned = owned_actions(engine, actor.entity_id)
-    base = next((a for a in owned if a.source_definition_id == base_id), None)
+    by_id, longer, _, _ = catalog_fact(engine, "reaches", _reaches)
+    base = by_id.get((actor.entity_id, base_id))
     reach = int(base.range_ft or 5) if base is not None else int(action.range_ft or 5) - int(rule.get("feet") or 0)
     turn_bonus, persistent = 0, {}
-    for other in owned:
-        other_rule = (other.parameters or {}).get(MARK) or {}
-        if other_rule.get("base") != base_id or not applies(engine, actor, other_rule, opportunity=opportunity):
+    for other_rule in longer.get((actor.entity_id, base_id), ()):
+        if not applies(engine, actor, other_rule, opportunity=opportunity):
             continue
         feet = int(other_rule.get("feet") or 0)
         if other_rule.get("own_turn"):
@@ -276,14 +295,14 @@ def natural_reach_ft(engine: Any, actor: Any) -> int:
     Users: Manhandle's Takedown.
     """
     best = NATURAL_REACH_FT
-    owned = owned_actions(engine, actor.entity_id)
-    for action in owned:
+    by_id = catalog_fact(engine, "reaches", _reaches)[0]
+    for action in owned_actions(engine, actor.entity_id):
         rule = (action.parameters or {}).get(MARK) or {}
         # Only the per-feature records name the row that lengthens the body; the combined variant carries no feet of
         # its own, and a base action carries no rule at all.
         if rule.get("menu_variant") is not False:
             continue
-        base = next((a for a in owned if a.source_definition_id == str(rule.get("base") or "")), None)
+        base = by_id.get((actor.entity_id, rule.get("base")))
         if base is None or not is_unarmed(base):
             continue
         best = max(best, current_reach(engine, actor, action))
@@ -322,12 +341,9 @@ def melee_reach(engine: Any, actor: Any, *, opportunity: bool = False) -> int:
     ``opportunity`` answers for an Opportunity Attack's reach, where a turn-only increase does not apply.  A fighter with
     no base melee attack reaches 5 feet.  Pure query: the catalog is only read and no state is written.
     """
-    feet = [5]
-    for action in owned_actions(engine, actor.entity_id):
-        if (action.parameters or {}).get(MARK) or not _is_melee(action):
-            continue
-        feet.append(current_reach(engine, actor, action, opportunity=opportunity))
-    return max(feet)
+    _, _, plain, lengthened = catalog_fact(engine, "reaches", _reaches)
+    return max(plain.get(actor.entity_id, 5), 5, *(current_reach(engine, actor, action, opportunity=opportunity)
+                                                   for action in lengthened.get(actor.entity_id, ())))
 
 
 def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -342,8 +358,7 @@ def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
     if not rule:
         return None
     if rule.get("menu_variant"):
-        base = next((a for a in owned_actions(engine, actor.entity_id)
-                     if a.source_definition_id == rule.get("base")), None)
+        base = catalog_fact(engine, "reaches", _reaches)[0].get((actor.entity_id, rule.get("base")))
         if base is None:
             return False
         # This extra menu choice represents only the distance beyond the base strike.

@@ -307,11 +307,11 @@ def _areas_of(engine: Any, owner: Any, base_id: str) -> list[Any]:
     ("serves_as": a Lantern as the Domain Armament is moved and used as that)."""
     from . import zones
 
-    made = {aid for aid, action in engine.action_catalog.items()
-            if str((((action.parameters or {}).get("typed") or {}).get("source")) or "") == base_id}
-    return [zone for zone in zones.typed_zones(engine)
-            if zone.owner_id == owner.entity_id and zone.active
-            and (zone.trigger_profile["serves_as"] == base_id if zone.trigger_profile.get("serves_as") else zone.source_definition_id in made)]
+    def maker(zone: Any) -> Any:
+        action = engine.action_catalog.get(zone.source_definition_id)
+        return zone.trigger_profile.get("serves_as") or action and ((action.parameters or {}).get("typed") or {}).get("source")
+
+    return [zone for zone in zones.typed_zones(engine) if zone.owner_id == owner.entity_id and zone.active and maker(zone) == base_id]
 
 
 def _legal_center(engine: Any, cell: Any) -> bool:
