@@ -776,6 +776,10 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"], seen["map"]["in"]) == ("Merit Hall", start + town["days"], 100 - 40 * town["days"], "")
     seen = play.act(who, "Mud.", "TIME | 1 hour", kind="travel", text="Changping")  # four days, and no money left for them
     assert "had no money for the fare and worked for it" in play.asked[-2] and seen["you"]["coin"] == 100 - 40 * town["days"]
+    seen = play.act(who, "You wade in.", f"TIME | 1 minute\nGO | {far['title']} | mud and a door")  # a passage may take them to a far place by its own word, and from there it is a way home as well
+    assert seen["place"]["name"] == far["title"] and named("I travel home.") == ["Baizha"]
+    seen = play.act(who, "The barge once more.", "TIME | 1 hour", kind="travel", text="Baizha")
+    assert seen["place"]["name"] == "Merit Hall" and f"travels from {far['title']} to Merit Hall" in play.asked[-2]
 
 
 def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
