@@ -732,6 +732,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
         for _ in range(20):  # there is always more to do
             standing.take(scene, [], standing.board(scene)[0]["title"])
             standing.alone(scene, scene.actor)
+            scene.on_go([], "Merit Hall")
     assert len(standing.board(scene)) >= 3
 
 
@@ -780,6 +781,17 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     assert seen["place"]["name"] == far["title"] and named("I travel home.") == ["Baizha"]
     seen = play.act(who, "The barge once more.", "TIME | 1 hour", kind="travel", text="Baizha")
     assert seen["place"]["name"] == "Merit Hall" and f"travels from {far['title']} to Merit Hall" in play.asked[-2]
+    seen = play.act(who, "Umbrellas again.", "TIME | 1 hour", kind="travel", text="Xiazhou")  # in any other town the one whom everybody there knows has work, for gold, and for a disciple too
+    job, before = seen["standing"]["board"][0], seen["you"]["coin"]
+    assert len(seen["standing"]["board"]) == 3 and job["place"].endswith("Xiazhou") and seen["standing"]["city"] == {"name": "Xiazhou", "clerk": keeper} and not seen["standing"]["home"]
+    assert f"JOBS THAT {keeper} HAS at Xiazhou" in (told := standing.offers(gm.Scene(world, who["party"], who["player"]))) and job["about"] in told and "For sale" not in told
+    seen = play.act(who, "The way there.", "TIME | 1 hour", text=f"I take this work: {job['title']}.")
+    assert (seen["place"]["name"], seen["place"]["in"], seen["standing"]["errand"]["title"], seen["standing"]["city"]["name"]) == (job["place"], "Xiazhou", job["title"], "Xiazhou")
+    play.act(who, "It comes out.", "TIME | 1 hour")
+    play.act(who, "It comes to a head.", "TIME | 1 hour")
+    seen = play.act(who, "It is over.", "Paid.", "TIME | 1 hour")
+    assert f"stands before {keeper} at Xiazhou" in play.asked[-2] and (seen["place"]["name"], seen["standing"]["merit"], seen["standing"]["heat"]) == ("Xiazhou", 2, 0)
+    assert seen["you"]["coin"] == before + int(job["pay"].split()[0]) * 100 and job["title"] not in str(seen["standing"]["board"])
 
 
 def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
