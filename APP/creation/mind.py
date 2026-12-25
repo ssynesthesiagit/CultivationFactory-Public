@@ -1,9 +1,9 @@
-"""The local AI designs a whole character: who they are and how they fight, then the arts that do it, then the person.
+"""The AI designs a whole character: who they are and how they fight, then the arts that do it, then the person.
 
 It is one conversation: three questions, and from level 5 on one more for the techniques they made themselves (creation/moves.py). The first begins with everything there is to choose from, always in the same words, so
 that a local model has read it before the player has finished typing. Reading is cheap for it and writing is dear: it gets the
-printed text of every art it may choose, and answers with names and a few sentences, a line for each thing, in a shape it cannot
-write outside of. What is legal the rules say; what the player keeps is offered as the only choice.
+printed text of every art it may choose, and answers with names and a few sentences, a line for each thing, in a shape that holds only
+what is allowed (creation/shaped.py). What is legal the rules say; what the player keeps is offered as the only choice.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
 from story import models
 
-from . import core, moves, raising, sheet
+from . import core, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
 from .rows import ABILITIES, numbers, path_level
 from .walk import POINTS, RISE_LEVELS, Walk
@@ -63,7 +63,7 @@ ASPECT | the Aspect whose line lets one do that very thing. What they do counts,
 PATH | one the Aspect belongs to, or another where the idea needs it: Body Refining where the deed is done with a weapon or the body, Qi Cultivation where power flies from the hands, Spirit Awakening where minds, souls, beasts or fate are moved
 WHY PATH | what in this person made them walk that path and no other, in at most 15 plain words
 ABILITIES | all six from highest to lowest: the main ability of the path, then CON and DEX, because they are HP and AC and nobody lives long without them, then what this person is good at
-BACKGROUND | the life they come from, and the art it left them. The main ability has to be one of its three
+BACKGROUND | the life they come from, and the art it left them. The main ability has to be one of its three: {lives}
 WEAPON | what is in their hands when a fight begins: the weapon the idea names, or else the one their deed is done with. One that path and background allow of: {weapons}
 FIGHTS | how they fight, in two short sentences: how near, how the deed and what is in their hands make a normal turn; then what they do when it goes badly. As somebody watching would tell it, without words from the game
 ORIGIN | the Origin Insight that says most about this person
@@ -277,8 +277,7 @@ class Character:
                 last = monotonic()
                 self.write(*texts[tag], said, False)
 
-        row = {**self.row, "options": {**self.row.get("options", {}), **habits}}
-        answer = models.ask(row, lists(self.rules)["system"], [*self.talk, question], heard, limit=limit, shape=f"root ::= {shape}\n{WORDS}")
+        answer = shaped.ask(self.row, lists(self.rules)["system"], [*self.talk, question], heard, limit=limit, shape=f"root ::= {shape}\n{WORDS}", **habits)
         heard(answer + "\n")
         self.talk += [question, answer]
 
@@ -295,14 +294,15 @@ class Character:
             return
         aspects = one_of(name for name, one in known["aspects"].items() if same("aspect", one))
         lives = {name: life for name, life in known["lives"].items() if all(same(slot, life[slot][0]) for slot in ("background", "background_talent"))}
-        text = lambda part, shape: json.dumps(story[part]) if part in story else shape
-        ways, rules, weapons = [], [], {}
+        text = lambda part, shape: json.dumps(" ".join(story[part].split())) if part in story else shape
+        ways, rules, weapons, raising = [], [], {}, {}
         for number, path in enumerate(path for path in known["paths"] if same("path", path["id"])):
             mains = []
             for main in path["keys"]:
                 if same(f"key:{path['id']}", main):
                     # The lives that raise the main ability, by the weapons they could begin with.
                     raised = {name: life for name, life in lives.items() if main in life["abilities"]} or lives
+                    raising[main] = dict.fromkeys(name.partition(" | ")[0] for name in raised)
                     armed: dict[tuple, list[str]] = {}
                     for name, life in raised.items():
                         carried = arms(path["id"], life["background"][0], self.draft["level"])
@@ -336,7 +336,7 @@ class Character:
             self.put("origin", here["life"])
             self.score()
 
-        self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], weapons=", ".join(weapons),
+        self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], weapons=", ".join(weapons), lives="; ".join(f"{main} for {', '.join(names)}" for main, names in raising.items()),
                                   second=f"SECOND | {('an Aspect', 'two different Aspects', 'three different Aspects')[others - 1]} they learned later, with ; between them: what else the idea names, or what helps the first do its work\n" if trained else ""),
                  shape, {"DEED": self.why("dao"), "ASPECT": lambda name: self.put("dao", {"aspect": [known["aspects"][name]]}), "SECOND": second_aspect,
                          "PATH": path, "WHY PATH": self.why("path"), "ABILITIES": abilities, "BACKGROUND": life,
@@ -436,7 +436,7 @@ class Character:
         learned: list[str] = []
         count = min(free + 2, len(by_name), 42) if free else 0
         if count:
-            lines.append(f"ARTS | the names of {count} different arts, with ; between them, in the order they are learned. The last two are spares")
+            lines.append(f"ARTS | the names of {count} different arts from this list, none that they have without choosing, with ; between them, in the order they are learned. The last two are spares")
             shape.append('"ARTS | " ' + ' "; " '.join(["art"] * count))
             take["ARTS"] = lambda said: learned.extend(said.split("; "))
         if len(shape) == 1:
@@ -525,9 +525,9 @@ TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter",
            "fussy", "homesick", "reckless", "shy", "loud", "sentimental", "suspicious", "dreamy", "strict")
 
 
-def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], *, model: dict | None = None, chapters: list[str] | None = None, wish: str = "") -> dict:
+def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], model: dict, *, chapters: list[str] | None = None, wish: str = "") -> dict:
     """Design the character of this draft, or these chapters of it. ``tell`` hears of every choice when it is made."""
-    one = Character(rules, draft, tell, model or models.qwen(), chapters, wish)
+    one = Character(rules, draft, tell, model, chapters, wish)
     one.direct()
     one.arts()
     one.person()
@@ -538,27 +538,27 @@ def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], *, model: dict
     return one.draft
 
 
-def warm(rules: Any) -> None:
-    """Let the model read what there is to choose from while the player still thinks: the first words then come seven seconds sooner."""
+def warm(rules: Any, model: dict) -> None:
+    """Let a local model read what there is to choose from while the player still thinks: the first words then come seven seconds sooner."""
     def read() -> None:
         with suppress(OSError):
-            models.ahead(models.qwen(), lists(rules)["system"], DIRECTION[:20])
+            models.ahead(model, lists(rules)["system"], DIRECTION[:20])
 
     Thread(target=read, daemon=True).start()
 
 
-def stream(rules: Any, draft: dict, *, done: Callable[[dict], Any], **how: Any) -> Iterator[str]:
+def stream(rules: Any, draft: dict, model: dict, *, done: Callable[[dict], Any], **how: Any) -> Iterator[str]:
     """The same as server-sent events, one for each choice, and the whole draft at the end."""
     events: Queue = Queue()
 
     def work() -> None:
         try:
             with busy():
-                made = imagine(rules, draft, events.put, **how)
+                made = imagine(rules, draft, events.put, model, **how)
                 done(made)
             events.put({"draft": made})
         except OSError:
-            events.put({"error": "The local AI does not answer. The dice still work."})
+            events.put({"error": f"{model['name']} is not answering. The dice still work."})
         finally:
             events.put(None)
 

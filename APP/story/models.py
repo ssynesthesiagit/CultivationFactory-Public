@@ -66,9 +66,9 @@ def ready(row: dict) -> bool:
         return False
 
 
-def qwen() -> dict:
-    """The Qwen 4 that is running: the one on Tabik, otherwise the one on Swarmlord."""
-    return next((row for row in DEFAULTS[1:3] if ready(row)), DEFAULTS[2])
+def helper(folder: Path) -> dict:
+    """Who designs characters and maps: the Qwen 4 that is running, on Tabik or on Swarmlord, otherwise the game master one has chosen."""
+    return next((row for row in DEFAULTS[1:3] if ready(row)), None) or chosen(folder)
 
 
 def silent(row: dict) -> str:

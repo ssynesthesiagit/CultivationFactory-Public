@@ -1,4 +1,4 @@
-"""The local AI's advice for one choice of a level-up: what to take, and why, in one sentence."""
+"""The AI's advice for one choice of a level-up: what to take, and why, in one sentence."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from urllib.request import urlopen
 from combat.busy import busy
 from story import models
 
-from . import moves, raising
+from . import moves, raising, shaped
 from .climb import Climb
 from .mind import WORDS, called, one_of, told
 
@@ -25,62 +25,70 @@ PICK | the one to take
 WHY | why this one suits this character, to the player, in one plain sentence of at most 25 words that names something they already do"""
 
 
-def state(qwen: dict[str, Any]) -> str:
+def state(model: dict[str, Any]) -> str:
     """ready, busy with somebody else, or asleep. A Qwen that rests wakes up for this question, which takes some seconds."""
+    if not models.local(model):
+        return "ready" if models.ready(model) else "asleep"
     try:
-        with urlopen(qwen["url"].removesuffix("/v1") + "/slots", timeout=20) as answer:
+        with urlopen(model["url"].removesuffix("/v1") + "/slots", timeout=20) as answer:
             return "busy" if any(slot["is_processing"] for slot in json.load(answer)) else "ready"
     except OSError:
         return "asleep"
 
 
-def suggest(rules: Any, now: dict[str, Any], draft: dict[str, Any], slot: str) -> dict[str, Any]:
+def suggest(rules: Any, now: dict[str, Any], draft: dict[str, Any], slot: str, model: dict[str, Any]) -> dict[str, Any]:
     """What to take on this screen. The rules of thumb answer while the AI cannot, and add what it leaves open."""
     walk = Climb(rules, now, draft)
+    ai = state(model)
+    if ai == "ready":
+        try:
+            return {**suggested(rules, walk, draft, slot, model), "ai": ai}
+        except OSError:
+            ai = "asleep"
+    return {**suggested(rules, walk, draft, slot, None), "ai": ai}
+
+
+def suggested(rules: Any, walk: Climb, draft: dict[str, Any], slot: str, model: dict[str, Any] | None) -> dict[str, Any]:
     screen = next(row for row in walk.rows if row["slot"] == slot)
-    qwen = models.qwen()
-    ai = state(qwen)
     if slot in ("forged", "immortal"):
-        made = (techniques if slot == "forged" else arts)(walk, person(rules, walk, draft) if ai == "ready" else None)
-        return {"designs": made, "why": made[0]["idea"] if ai == "ready" else "", "ai": ai}
-    if ai != "ready":
-        return {"picks": screen["best"], "why": "", "ai": ai}
-    if len(screen["options"]) == 1:
-        return {"picks": screen["best"], "why": "", "ai": ai}
+        made = (techniques if slot == "forged" else arts)(walk, person(rules, walk, draft), model)
+        return {"designs": made, "why": made[0]["idea"] if model else ""}
+    if not model or len(screen["options"]) == 1:
+        return {"picks": screen["best"], "why": ""}
     shown = {row["id"]: row for row in screen["options"]}
     offered = {shown[key]["name"]: key for key in screen["fits"]}
     with busy():
-        answer = models.ask(qwen, SYSTEM, [person(rules, walk, draft) + "\n\n" + question(rules, screen, offered)], limit=120, shape=f'root ::= "PICK | " {one_of(offered)} "\\nWHY | " said\n{WORDS}')
+        answer = shaped.ask(model, SYSTEM, [person(rules, walk, draft) + "\n\n" + question(rules, screen, offered)], limit=120, shape=f'root ::= "PICK | " {one_of(offered)} "\\nWHY | " said\n{WORDS}')
     pick, _, why = answer.removeprefix("PICK | ").partition("\nWHY | ")
     first = offered[pick]
     beside = [] if slot.startswith("rise:") and not first.endswith(":1") else [key for key in screen["best"] if key != first]
-    return {"picks": [first, *beside[:len(screen["best"]) - 1]], "why": why.strip(), "ai": ai}
+    return {"picks": [first, *beside[:len(screen["best"]) - 1]], "why": why.strip()}
 
 
-def techniques(walk: Climb, person: str | None) -> list[dict[str, Any]]:
+def techniques(walk: Climb, person: str, model: dict[str, Any] | None) -> list[dict[str, Any]]:
     """The Forged Techniques of these levels, made as in creation; without the AI, those the server would make."""
     smith, kept, made = walk.smith(), walk.have_made("forged"), []
     count = min(max(1, walk.due()), smith.places - len(kept))
-    if not person:
+    if not model:
         return smith.compose(len(kept) + count, Random(), kept)[len(kept):]
     asked, shape, take = moves.asked(smith, count, kept, made.append, motif=walk.draft["motif"])
-    answered(moves.SYSTEM, person, asked, shape, take, 700)
+    answered(model, moves.SYSTEM, person, asked, shape, take, 700)
     return made
 
 
-def arts(walk: Climb, person: str | None) -> list[dict[str, Any]]:
+def arts(walk: Climb, person: str, model: dict[str, Any] | None) -> list[dict[str, Any]]:
     """The Immortal Arts of these levels, in the same way."""
     shop, kept, made = walk.workshop(), walk.have_made("immortal"), []
-    if not person:
+    if not model:
         return shop.compose(shop.places, Random(), kept)[len(kept):]
     asked, shape, take, limit = raising.asked(shop, kept, walk.draft["motif"], walk.have_made("forged"), lambda all_: made.append(all_[-1]))
-    answered(raising.SYSTEM, person, asked, shape, take, limit)
+    answered(model, raising.SYSTEM, person, asked, shape, take, limit)
     return made
 
 
-def answered(system: str, person: str, asked: str, shape: str, take: dict[str, Any], limit: int) -> None:
+def answered(model: dict[str, Any], system: str, person: str, asked: str, shape: str, take: dict[str, Any], limit: int) -> None:
     with busy():
-        answer = models.ask(models.qwen(), system, [f"{person}\n\n{asked}"], limit=limit, shape=f"root ::= {shape}\n{WORDS}")
+        answer = shaped.ask(model, system, [f"{person}\n\n{asked}"], limit=limit, shape=f"root ::= {shape}\n{WORDS}")
     for line in answer.split("\n"):
         tag, _, said = line.partition(" | ")
         take[tag](said)

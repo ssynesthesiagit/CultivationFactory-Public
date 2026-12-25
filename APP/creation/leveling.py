@@ -51,7 +51,7 @@ class Leveling:
         kept = self.drafts.get(project_id) if choices is None else {"level": level, "choices": choices, "designs": designs}
         if not kept or kept["level"] <= start:
             kept = {"level": start + 1, "choices": {}}
-        who = {"id": project_id, "name": identity["display_name"], "from": start, "top": TOP, "ai": "ready" if models.ready(models.qwen()) else "asleep"}
+        who = {"id": project_id, "name": identity["display_name"], "from": start, "top": TOP, "ai": "ready" if models.ready(self.creation.writer()) else "asleep"}
         if start >= TOP:
             return {**who, "level": start}
         draft = self.draft(project_id, sheet, kept["level"], kept["choices"], kept.get("designs"))
@@ -72,7 +72,7 @@ class Leveling:
 
     def suggest(self, project_id: str, level: int, choices: dict[str, list[str]], slot: str, designs: Made = None) -> dict[str, Any]:
         now = self.stand(project_id)
-        return advice.suggest(self.creation.rules(), now, self.draft(project_id, now["sheet"], level, choices, designs), slot)
+        return advice.suggest(self.creation.rules(), now, self.draft(project_id, now["sheet"], level, choices, designs), slot, self.creation.writer())
 
     def build(self, kind: str, project_id: str, level: int, choices: dict[str, list[str]], designs: Made, design: dict[str, Any] | None, job: str) -> dict[str, Any]:
         """The builder of Forged Techniques or Immortal Arts for the character with its new levels."""

@@ -45,14 +45,27 @@ def writer(rng):
     return ask
 
 
+def careless(rng):
+    """Stands in for a model that no shape holds: it greets, leaves a line out, forgets its capitals and its semicolons."""
+    def ask(row, system, talk, heard, *, limit, shape):
+        lines = writer(rng)(row, system, talk, lambda text: None, limit=limit, shape=shape).split("\n")
+        written = ["Here you are:", *(line.replace("; ", ", ") if line.startswith("ARTS") else line.partition(" | ")[0] + " | " + line.partition(" | ")[2].lower()
+                                      for line in lines if not line.startswith("WHY PATH"))]
+        for end in range(1, len(written) + 1):
+            heard("\n".join(written[:end]))
+        return "\n".join(written)
+    return ask
+
+
 def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_keeps(catalog_environment, monkeypatch):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
-    for seed, (level, power) in enumerate([(1, "heroic"), (8, "rival/boss"), (20, "supporting")]):
+    qwen, deepseek = (next(row for row in mind.models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
+    for seed, (level, power, model, hand) in enumerate([(1, "heroic", qwen, writer), (8, "rival/boss", qwen, writer), (20, "supporting", qwen, writer), (20, "heroic", deepseek, careless)]):
         random.seed(seed)
-        monkeypatch.setattr(mind.models, "ask", writer(random.Random(seed)))
+        monkeypatch.setattr(mind.models, "ask", hand(random.Random(seed)))
         draft = {"id": "x", "level": level, "power": power, "idea": "a ferryman who fights with his oar", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
         heard = []
-        made = mind.imagine(rules, draft, heard.append)
+        made = mind.imagine(rules, draft, heard.append, model)
         walk = Walk(rules, rules.menus, made)
         assert not walk.missing and not walk.dropped
         assert made["name"] and made["title"] and made["story"].keys() == {"concept", "fights", "looks", "manner", "past"}
@@ -62,12 +75,12 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         assert len(own) == Dice.forged(level) and not any(core.smith(rules, made).why_not(design) for design in own)
 
         made["kept"] = ["aspect", "background", "name", "concept"]
-        other = mind.imagine(rules, made, heard.append, wish="older, and sly")
+        other = mind.imagine(rules, made, heard.append, model, wish="older, and sly")
         assert not Walk(rules, rules.menus, other).missing
         assert all(other["choices"][slot] == made["choices"][slot] for slot in ("aspect", "background"))
         assert other["name"] == made["name"] and other["story"]["concept"] == made["story"]["concept"]
 
-        person = mind.imagine(rules, made, heard.append, chapters=["person"])
+        person = mind.imagine(rules, made, heard.append, model, chapters=["person"])
         assert {slot for slot, picks in person["choices"].items() if picks != made["choices"][slot]} == set()
 
 
@@ -134,17 +147,17 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert "rise:8" in leveling.look(made, 8, {"rise:8": ["CON:1"]})["missing"]  # one +1 waits for its second
     # The model may pick only what the screen offers; while it works for somebody else the rules of thumb answer.
     step = next(step for step in asked["steps"] if step["slot"] == "talent:5")
-    monkeypatch.setattr(advice, "state", lambda qwen: "ready")
-    monkeypatch.setattr(advice.models, "ask", lambda row, system, talk, *, limit, shape: writer(random.Random(1))(row, system, talk, lambda _: None, limit=limit, shape=shape))
+    monkeypatch.setattr(advice, "state", lambda model: "ready")
+    monkeypatch.setattr(advice.models, "ask", writer(random.Random(1)))
     told = leveling.suggest(made, 5, asked["choices"], "talent:5")
     assert set(told["picks"]) <= {option["id"] for option in step["options"]} and told["why"]
-    monkeypatch.setattr(advice, "state", lambda qwen: "busy")
+    monkeypatch.setattr(advice, "state", lambda model: "busy")
     assert leveling.suggest(made, 5, asked["choices"], "talent:5") == {"picks": step["best"], "why": "", "ai": "busy"}
 
     whole = leveling.look(made, 6, asked["choices"], fill=True)
     technique, = whole["designs"]["forged"]  # one Forged Technique belongs to its new Realm, made as in creation
     assert not whole["missing"] and not whole["dropped"] and leveling.look(made)["choices"] == whole["choices"]  # the draft is kept
-    monkeypatch.setattr(advice, "state", lambda qwen: "ready")
+    monkeypatch.setattr(advice, "state", lambda model: "ready")
     told = leveling.suggest(made, 6, whole["choices"], "forged", whole["designs"])
     another, = told["designs"]
     assert another["primary"] != technique["primary"] and told["why"] == another["idea"]

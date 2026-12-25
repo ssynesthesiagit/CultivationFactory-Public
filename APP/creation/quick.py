@@ -101,7 +101,7 @@ class QuickBuilds:
         rules = self.creation.rules()
         draft = {"id": uuid.uuid4().hex, **drafted({"concept": item["concept"], **item["form"]}, batch["target_cl"], batch["power_band"])}
         if item["route"] == "local_ai":
-            draft = mind.imagine(rules, draft, lambda event: None)
+            draft = mind.imagine(rules, draft, lambda event: None, self.creation.writer())
         draft = core.fill(rules, draft, seed=item["seed"])
         item["name"] = draft["name"]
         if batch["finalize"]:
