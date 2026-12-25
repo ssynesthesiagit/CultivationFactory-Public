@@ -768,7 +768,7 @@ def _candidate_allows(engine: Any, actor: Any, cell: Any, action: Any) -> bool:
 def player_controls(engine: Any, actor: Any) -> bool:
     """Use the native explicit-player control modes; headless/AI replays are inert."""
     return getattr(engine, "typed_control_modes", {}).get(actor.entity_id) in {
-        "MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}
+        "MANUAL", "SUGGESTED"}
 
 
 def bound_destination(ctx: Any, row: dict[str, Any], reach: int) -> Destination | None:

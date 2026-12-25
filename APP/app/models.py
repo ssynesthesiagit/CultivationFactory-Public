@@ -191,55 +191,8 @@ class CombatFactoryLineupRequest(StrictModel):
 
 class CombatControllerModeRequest(StrictModel):
     actor_id: str = Field(min_length=1, max_length=240)
-    controller_mode: str = Field(pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO|MANUAL_AI_BRIDGE|API_AUTO)$")
+    controller_mode: str = Field(pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO)$")
 
-
-class CombatPositionRequest(StrictModel):
-    x: int = Field(ge=0, le=1000)
-    y: int = Field(ge=0, le=1000)
-
-
-class CombatReactionDecisionRequest(StrictModel):
-    checkpoint: str
-    reactor_id: str
-    reaction_source_id: str
-    selection: str = Field(pattern="^(USE|DECLINE)$")
-    spend: int = Field(default=0, ge=0, le=100)
-    option_ids: list[str] = Field(default_factory=list, max_length=32)
-
-
-class CombatIntentPayload(StrictModel):
-    decision_id: str
-    state_version: int = Field(ge=0)
-    candidate_id: str
-    actor_id: str
-    target_ids: list[str] = Field(default_factory=list, max_length=32)
-    destination: CombatPositionRequest | None = None
-    option_ids: list[str] = Field(default_factory=list, max_length=32)
-
-
-class CombatPreviewRequest(StrictModel):
-    intent: CombatIntentPayload
-    reaction_decisions: list[CombatReactionDecisionRequest] = Field(default_factory=list, max_length=16)
-
-
-class CombatIntentSubmitRequest(CombatPreviewRequest):
-    preview_id: str | None = Field(default=None, max_length=100)
-
-
-class CombatLocalRunRequest(StrictModel):
-    maximum_steps: int = Field(default=20, ge=1, le=100)
-
-
-class CombatAIIntentValidateRequest(StrictModel):
-    schema_name: str | None = Field(default=None, alias="schema")
-    action_intent: CombatIntentPayload
-    rationale: str | None = Field(default=None, max_length=1000)
-
-
-class CombatAIIntentExecuteRequest(CombatAIIntentValidateRequest):
-    validation_token: str = Field(min_length=8, max_length=100)
-    reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
 
 # Tabletop (owner 2026-09-25): human-played combat on a MapTool-style table.
 class TabletopSettingsRequest(StrictModel):

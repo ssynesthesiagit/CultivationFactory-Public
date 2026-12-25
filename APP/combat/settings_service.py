@@ -130,7 +130,7 @@ def match_batch(table, match_id, actor_id, sources, request_id, *, kind=BATCH_KI
     if table._pending_action_path(match_id).is_file():
         raise ValueError("Answer the open combat question before saving these choices.")
     mode = getattr(engine, "typed_control_modes", {}).get(actor_id)
-    if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
+    if mode not in {"MANUAL", "SUGGESTED"}:
         raise ValueError("Only a player-controlled character can save these choices.")
     intent = ActionIntent(intent_id=intent_id, decision_id="settings:v1", candidate_id=canonical_sha256(binding),
                           actor_id=actor_id, target_ids=(actor_id,), state_version=engine.state.state_version)
@@ -187,7 +187,7 @@ def install_ai_setting_defaults(engine: Any, actor: Any = None) -> None:
         if owner is None or (actor is not None and owner.entity_id != actor.entity_id):
             continue
         controller = owner.entity_id if owner.primary_combatant else owner.owner_id or owner.entity_id
-        if (modes or {}).get(controller) not in {"LOCAL_AUTO", "API_AUTO"}:
+        if (modes or {}).get(controller) != "LOCAL_AUTO":
             continue
         condition = default["condition_id"]
         if any(c.condition_id == condition for c in owner.conditions.values()):

@@ -42,7 +42,7 @@ def test_two_factory_characters_fight_each_other(tmp_path):
             break
     final = CombatService(ROOT, tmp_path).get_match(match_id)  # a fresh service resumes from disk
     assert final["state"]["terminal_result"] is not None
-    assert {event["event_type"] for event in final["recent_events"]}  # the fight left an event trail
+    assert final["state"]["event_sequence"] > 0  # the fight left an event trail
 
 
 def test_factory_fights_default_to_the_sect_trial_platform(tmp_path):

@@ -103,7 +103,7 @@ def prepare(table, match_id, payload, *, session=None):
     if (actor is None or engine.state.current_actor_id != actor_id
             or payload["state_version"] != engine.state.state_version or payload["decision_id"] != expected):
         raise TabletopError("TABLETOP_STALE", "The fight changed. Choose your options again.", 409)
-    if getattr(engine, "typed_control_modes", {}).get(actor_id) not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
+    if getattr(engine, "typed_control_modes", {}).get(actor_id) not in {"MANUAL", "SUGGESTED"}:
         raise TabletopError("TABLETOP_NOT_YOUR_TURN", "Only a player-controlled fighter can compose this action.", 409)
     if table.decision_driver is not None:
         owner = (actor.owner_id if not actor.primary_combatant else None) or actor_id

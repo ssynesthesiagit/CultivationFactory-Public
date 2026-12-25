@@ -1,6 +1,5 @@
 """Run one warm table and its seats in a copy of the fork server (see ``app/fight_preload.py``)."""
 import asyncio
-from contextvars import ContextVar
 import threading
 import time
 
@@ -16,21 +15,6 @@ from combat import fight_stream
 from combat.fight_host import IDLE_S
 from combat.gate5_service import CombatService
 from non_aspect_authority import NonAspectAuthorityService
-
-
-_request_id = ContextVar('fight_request_id', default=None)
-
-
-class FrontProvider:
-    def __init__(self, channel):
-        self.channel = channel
-
-    def status(self):
-        return self.channel.call('provider-status')
-
-    def complete_json(self, *, prompt_text, system_message, purpose):
-        return self.channel.call('provider-completion', request_id=_request_id.get(), prompt_text=prompt_text,
-                                 system_message=system_message, purpose=purpose)
 
 
 def serve(match_id, settings, withheld, sock):
@@ -62,7 +46,7 @@ def serve(match_id, settings, withheld, sock):
             return Response(response.content, status_code=response.status_code,
                             media_type=response.headers.get('content-type'))
 
-    def handle(operation, *, request_id=None, **args):
+    def handle(operation, **args):
         nonlocal active, last_used
         with guard:
             if operation == 'ready':
@@ -72,17 +56,15 @@ def serve(match_id, settings, withheld, sock):
             if operation != 'request' or args['suffix'] not in suffixes:
                 raise ValueError('Unknown fight operation')
             active += 1
-        token = _request_id.set(request_id)
         try:
             return asyncio.run(request(**args))
         finally:
-            _request_id.reset(token)
             with guard:
                 last_used = time.monotonic()
                 active -= 1
 
     channel = FightChannel(sock, handle)
-    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=FrontProvider(channel), authority=authority)
+    combat = CombatService(settings.root_dir, settings.data_dir, authority=authority)
 
     def seat_completion(profile, prompt, png):
         if (profile.get('key_env') in withheld

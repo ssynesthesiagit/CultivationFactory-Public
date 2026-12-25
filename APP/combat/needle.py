@@ -124,7 +124,7 @@ def asked_options(engine: Any, reactor_id: str, context: dict[str, Any]) -> dict
             getattr(actor, "owner_id", None) or reactor_id, "MANUAL")
         # These are all player-submitted control modes. Restrict the recipient
         # set only when the service will make the choice automatically.
-        if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
+        if mode not in {"MANUAL", "SUGGESTED"}:
             allowed = set(context["automatic_options"])
             spec["option_ids"] = [key for key in spec["option_ids"] if key in allowed]
             spec["preferred_option_ids"] = [key for key in spec.get("preferred_option_ids", []) if key in allowed]
@@ -390,7 +390,7 @@ def ai_controlled(engine: Any, actor: Any) -> bool:
     """
     modes = getattr(engine, "typed_control_modes", None) or {}
     controller = getattr(actor, "owner_id", None) if not getattr(actor, "primary_combatant", True) else None
-    return modes.get(controller or actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+    return modes.get(controller or actor.entity_id) == "LOCAL_AUTO"
 
 
 def answerable(engine: Any, actor: Any) -> bool:

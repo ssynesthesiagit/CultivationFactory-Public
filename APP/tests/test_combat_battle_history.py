@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate3_storage import Gate3Persistence
-from combat.gate5_service import CombatService
 from combat.history_feed import format_history_feed
 from tests.factory_character_support import ACTOR, factory_match
 from tests.generic_reactions_support import FOE
@@ -72,27 +70,7 @@ def test_movement_history_reports_reducer_before_and_after_coordinates(tmp_path:
     assert after == movement["payload"]["destination"]
 
 
-def test_history_service_formats_recorded_rolls_and_preserves_legacy_metadata_absence(tmp_path: Path) -> None:
-    userdata = tmp_path / "UserData"
-    persistence = Gate3Persistence(ROOT, userdata)
-    session = factory_match(persistence, "TIANXIA-GATE2-MANUAL-0001", maximum_rounds=20)
-    # A few played steps give the history real boundaries; the roll rows are hand-built below.
-    for step_index in range(1, 9):
-        if session.engine.state.terminal_result is not None:
-            break
-        session.execute_intent(_first_intent(session, step_index, "END_TURN" if step_index % 2 == 0 else "ACTION"))
-    service = CombatService(ROOT, userdata)
-    metadata_path = session.store.match_dir / "FactoryIntegration.json"
-    assert not metadata_path.exists()
-    before = _tree_hashes(session.store.match_dir)
-    view = service.history(session.match_id)
-    after = _tree_hashes(session.store.match_dir)
-
-    assert before == after
-    assert not metadata_path.exists()
-    assert view["read_only"] is True
-    assert view["metadata"]["read_only_default"] is True
-    assert view["boundaries"][-1]["state"]["actors"]
+def test_history_feed_words_recorded_rolls() -> None:
     # Hand-built attack, damage roll and damage commit: the feed reads the engine's recorded fields directly.
     def recorded(sequence, event_type, payload):
         return {

@@ -48,7 +48,7 @@ def test_non_flying_ai_does_not_select_jumps_and_saves_do_not_grant_strength():
     assert a.strength_score == 10
     assert not flight.jumps(e, a, {})
     a.strength_score = 30
-    e.typed_control_modes = {ME: 'API_AUTO'}
+    e.typed_control_modes = {ME: 'LOCAL_AUTO'}
     assert all(c.destination.z == 0 for c in e.legal_candidates() if c.kind == 'MOVE')
 
 

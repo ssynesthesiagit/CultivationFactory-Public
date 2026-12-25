@@ -1997,7 +1997,7 @@ class Gate2Engine:
                                                    if intent is not None and intent.destination is not None
                                                    else None),
                                      supported_only=(
-                                         getattr(self, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+                                         getattr(self, "typed_control_modes", {}).get(actor.entity_id) == "LOCAL_AUTO"
                                          and not any(c.data.get('jump_allow_unsupported')
                                                      for c in flight.credit_rows(self, actor, 'jump'))))
                 merge_modes(reachable, jumps, alternatives)
@@ -2036,7 +2036,7 @@ class Gate2Engine:
             # issued candidates. Execution/AI never enter this request scope.
             if (intent is None and movement_grant_ft is None
                     and getattr(self, 'typed_control_modes', {}).get(actor.entity_id, 'MANUAL')
-                    not in {'LOCAL_AUTO', 'API_AUTO'}
+                    != 'LOCAL_AUTO'
                     and movement_menu.collect(self, actor, destination, path, cost, mode, can_jump_down,
                                                route_bound, passage)):
                 continue

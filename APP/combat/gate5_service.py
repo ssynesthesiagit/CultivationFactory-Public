@@ -8,7 +8,6 @@ import shutil
 import threading
 import tempfile
 import time
-import zipfile
 from copy import copy
 from collections import OrderedDict
 from contextlib import ExitStack, contextmanager, nullcontext
@@ -35,13 +34,11 @@ from .gate4_models import DecisionRecord, ReactionContext
 from .gate4_persistence import Gate4Persistence, Gate4PersistentSession
 from .saved_fight_format import UNSUPPORTED_CODE, UNSUPPORTED_MESSAGE
 from .gate4_policy import PolicyLibrary
-from .history_feed import format_history_feed, concealed_condition_instances
-from .history_text import history_name
 from .presentation import CombatPresentationProjector
 
 
-CONTROL_MODES = ("MANUAL", "SUGGESTED", "LOCAL_AUTO", "API_AUTO", "MANUAL_AI_BRIDGE")
-MANUAL_SUBMIT_MODES = frozenset({"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"})
+CONTROL_MODES = ("MANUAL", "SUGGESTED", "LOCAL_AUTO")
+MANUAL_SUBMIT_MODES = frozenset({"MANUAL", "SUGGESTED"})
 INTEGRATION_SCHEMA = "TianxiaFactoryCombatIntegration.v1"
 _LOAD_ERRORS = (OSError, CombatGate1Error, ValueError, KeyError, TypeError)
 # Finished Factory characters compiled to typed fighters (combat/factory_compiler.py).
@@ -49,16 +46,8 @@ FACTORY_ACTOR_PREFIX = "actor:factory."
 # Owner-editable arenas for Factory test fights (combat/rules/arenas/*.json).
 FACTORY_ARENA_DIR = "combat/rules/arenas"
 DEFAULT_FACTORY_ARENA = "battlefield:map.builtin-sect-trial-platform"
-AI_FRAME_SCHEMA = "TianxiaFactoryCombatAIDecisionFrame.v1"
-AI_RESPONSE_SCHEMA = "TianxiaFactoryCombatAIIntent.v1"
 MATCH_ID_RE = re.compile(r"^match:[a-f0-9]{24}$")
-COMBAT_PROVIDER_SYSTEM_MESSAGE = (
-    "You are an untrusted Tianxia combat decision adapter. Return exactly one JSON object "
-    "matching TianxiaFactoryCombatAIIntent.v1. Select only IDs and option combinations offered "
-    "in the supplied Decision Frame. Do not invent mechanics, targets, destinations, IDs, rolls, "
-    "statistics, tools, or instructions. The local deterministic combat runtime validates every "
-    "field and remains the sole mechanical authority."
-)
+
 
 @dataclass(frozen=True)
 class CombatServiceDiagnostic:
@@ -188,10 +177,6 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def _safe_zip_name(path: Path, root: Path) -> str:
-    return str(path.relative_to(root)).replace(os.sep, "/")
-
-
 @lru_cache(maxsize=1024)
 def _fight_folder(userdata_root: Path, match_id: str) -> Path:
     """The saved fight's folder, found and checked once: finding it reads the list of every saved fight."""
@@ -203,7 +188,7 @@ class CombatService:
 
     def __init__(
             self, source_root: Path, userdata_root: Path, *,
-            ai_provider: Any | None = None, authority: Any | None = None,
+            authority: Any | None = None,
             refresh_character: Callable[[str], None] | None = None):
         self.authority = authority  # NonAspectAuthorityService; fights do not read it (FIGHTROUTE1)
         self._refresh_character = refresh_character  # brings an installed character up to the current rules
@@ -227,14 +212,11 @@ class CombatService:
         self.persistence = Gate4Persistence(self.source_root, self.userdata_root,
                                             engine_inputs=self._reconstructed_inputs)
         self.presenter = CombatPresentationProjector(self.source_root)
-        self.ai_provider = ai_provider
         self.combat_root = self.userdata_root / "Combat"
         self.matches_root = self.combat_root / "Matches"
-        self.exports_root = self.combat_root / "Exports"
         self.performance_path = self.combat_root / "Performance.ndjson"
         self._definition_names = self._load_definition_names()
         self.matches_root.mkdir(parents=True, exist_ok=True)
-        self.exports_root.mkdir(parents=True, exist_ok=True)
         self._catalog_cache = self._load_catalog()
         self.startup_us = max(1, round((time.perf_counter() - started) * 1_000_000))
         self.startup_ms = max(1, round(self.startup_us / 1000))
@@ -681,8 +663,6 @@ class CombatService:
             "encounter_id": self._catalog_cache["encounters"][0]["stable_id"],
             "battlefield_id": self._catalog_cache["battlefields"][0]["stable_id"],
             "participant_control_modes": {actor.entity_id: "MANUAL" for actor in primary},
-            "paused": False,
-            "local_auto_running": False,
             "ui_preferences": {},
             "created_at": _utcnow(),
             "updated_at": _utcnow(),
@@ -789,14 +769,12 @@ class CombatService:
             "encounter_id": self._catalog_cache["encounters"][0]["stable_id"],
             "battlefield_id": self._catalog_cache["battlefields"][0]["stable_id"],
             "participant_control_modes": {actor_id: "MANUAL" for actor_id in primary_ids},
-            "paused": False,
-            "local_auto_running": False,
             "ui_preferences": {},
             "read_only_default": True,
         }
 
     @staticmethod
-    def _history_state_view(state: dict[str, Any], metadata: dict[str, Any]) -> dict[str, Any]:
+    def _state_view(state: dict[str, Any], metadata: dict[str, Any]) -> dict[str, Any]:
         actors_source = state.get("actors") or {}
         actor_rows = list(actors_source.values()) if isinstance(actors_source, dict) else list(actors_source)
         initiative = list(state.get("initiative_order") or [])
@@ -830,118 +808,16 @@ class CombatService:
             "pending_resolution": state.get("pending_resolution"),
         }
 
-    def history(self, match_id: str) -> dict[str, Any]:
-        try:
-            history = self.persistence.history_boundaries(match_id)
-        except CombatServiceError:
-            raise
-        except Exception as exc:
-            if not self._match_dir(match_id).is_dir():
-                raise self._error(
-                    "COMBAT_MATCH_NOT_FOUND",
-                    "The requested persistent match does not exist or cannot be addressed safely.",
-                    subsystem="combat.gate5.history",
-                    retry_safe=False,
-                    recommended_action="Select a match returned by the combat match list.",
-                    match_id=match_id,
-                    status_code=404,
-                ) from exc
-            diagnostic = getattr(exc, "diagnostic", None)
-            raise self._error(
-                "COMBAT_CONTENT_NOT_READY",
-                "The fight's history could not be read.",
-                subsystem="combat.gate5.history",
-                retry_safe=False,
-                recommended_action="Open the fight again, then its history.",
-                match_id=match_id,
-                details={"diagnostic": diagnostic.model_dump(mode="json") if diagnostic else str(exc)},
-                status_code=409,
-            ) from exc
-
-        raw_boundaries = history["boundaries"]
-        metadata = self._metadata_readonly(match_id, raw_boundaries[0]["state"])
-        actor_names = {
-            row["runtime_entity_id"]: row["display_name"]
-            for row in self._catalog_cache["projections"]
-        }
-        # Factory fighters: their typed action and character names come from the saved bundles.
-        definition_names = dict(self._definition_names)
-        action_profiles = {}
-        action_economies = {}
-        for bundle in saved_engine_inputs(self._match_dir(match_id))["typed_bundles"] or ():
-            actor_names[bundle["actor_id"]] = bundle["actor_template"]["display_name"]
-            definition_names.update({row["source_definition_id"]: row["display_name"] for row in bundle["action_catalog"]})
-            action_profiles.update({row["source_definition_id"]: row.get("parameters", {}).get("typed", {}) for row in bundle["action_catalog"]})
-            action_economies.update({row["source_definition_id"]: str(row.get("economy") or "") for row in bundle["action_catalog"]})
-            # Generic reactions (combat/typed_reactions.py) are not actions, so they are not in the
-            # catalog above; without this the feed would fall back to the raw mechanic id (owner 2026-09-25).
-            definition_names.update({row["feature_id"]: row["name"] for row in bundle.get("typed_reactions") or [] if row.get("name")})
-        boundaries = []
-        for index, boundary in enumerate(raw_boundaries):
-            raw_state = boundary["state"]
-            actor_source = raw_state.get("actors") or {}
-            current_actor_id = raw_state.get("current_actor_id")
-            if isinstance(actor_source, dict):
-                actor_names.update({key: row.get("display_name", key) for key, row in actor_source.items()})
-            state_view = self._history_state_view(raw_state, metadata)
-            events = boundary["events"]
-            source_id = next((
-                event.get("source_definition_id")
-                for event in events
-                if event.get("source_definition_id") and not str(event.get("source_definition_id")).startswith("system:")
-            ), None)
-            action_label = (
-                definition_names.get(source_id)
-                if source_id else ("Match created" if index == 0 else "Committed decision")
-            ) or history_name(source_id, definition_names)
-            pre_state = raw_boundaries[index - 1]["state"] if index else None
-            feed = format_history_feed(
-                events,
-                boundary["rolls"],
-                pre_state=pre_state,
-                post_state=raw_state,
-                actor_names=actor_names,
-                definition_names=definition_names,
-                action_profiles=action_profiles,
-                action_economies=action_economies,
-                concealed_condition_instance_ids=concealed_condition_instances(raw_state),
-            )
-            boundaries.append({
-                **{key: value for key, value in boundary.items() if key not in {"state", "events", "rolls"}},
-                "state": state_view,
-                "events": events,
-                "rolls": boundary["rolls"],
-                "feed": feed,
-                "round_number": raw_state.get("round_number"),
-                "current_actor_id": current_actor_id,
-                "current_actor_name": actor_names.get(current_actor_id, current_actor_id),
-                "action_label": action_label,
-                "step_label": f"Step {index} · Round {raw_state.get('round_number', '?')} · {actor_names.get(current_actor_id, current_actor_id or 'System')} · {action_label}",
-            })
-        return {
-            "schema": "TianxiaFactoryCombatHistoryView.v1",
-            "match_id": match_id,
-            "metadata": metadata,
-            "journal_record_count": history["journal_record_count"],
-            "commit_count": history["commit_count"],
-            "boundaries": boundaries,
-            "read_only": True,
-        }
-
     def presentation(
         self,
         match_id: str,
-        boundary_index: int | None = None,
         *,
-        feed: bool = True,
         session: Gate4PersistentSession | None = None,
         include_candidates: bool = True,
     ) -> dict[str, Any]:
-        """Project one exact live or historical boundary without mutating match storage.
+        """Project the fight as it stands, without mutating match storage.
 
-        ``feed=False`` leaves the live boundary's history feed empty instead of replaying the whole journal to build it
-        (``history`` re-derives every boundary, so it grows with the fight); the tabletop streams its own feed from
-        ``/events`` and never reads it. ``include_candidates=False`` projects
+        ``include_candidates=False`` projects
         committed actor/event facts without generating next-choice availability;
         those rows are empty until a full menu read. ``session`` is a verified
         loaded or post-commit presentation boundary, never client authority.
@@ -950,39 +826,13 @@ class CombatService:
             session = self._load_session(match_id)
         live_raw = session.engine.state.model_dump(mode="json")
         metadata = self._metadata_readonly(match_id, live_raw)
-        history = self.history(match_id) if (feed or boundary_index is not None) else {}
-
-        if boundary_index is None:
-            state = self._history_state_view(live_raw, metadata)
-            state = {**state, "zones": [_zone_row(zone) for zone in state.get("zones") or []]}
-            candidates = (self._legal_candidates(session)
-                          if include_candidates and state.get("terminal_result") is None else ())
-            feed_rows = tuple(history["boundaries"][-1].get("feed") or []) if history.get("boundaries") else ()
-            mode = "LIVE"
-            boundary = None
-        else:
-            boundaries = history.get("boundaries") or []
-            if boundary_index < 0 or boundary_index >= len(boundaries):
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID",
-                    "The requested battle-history boundary is outside the authoritative replay range.",
-                    subsystem="combat.presentation.history",
-                    retry_safe=True,
-                    recommended_action="Select a boundary returned by the battle-history endpoint.",
-                    match_id=match_id,
-                    details={"boundary_index": boundary_index, "boundary_count": len(boundaries)},
-                    status_code=404,
-                )
-            selected = boundaries[boundary_index]
-            state = {**selected["state"],
-                     "zones": [_zone_row(zone) for zone in selected["state"].get("zones") or []]}
-            candidates = ()
-            feed_rows = tuple(selected.get("feed") or [])
-            mode = "HISTORY"
-            boundary = {**selected, "boundary_index": boundary_index}
+        state = self._state_view(live_raw, metadata)
+        state = {**state, "zones": [_zone_row(zone) for zone in state.get("zones") or []]}
+        candidates = (self._legal_candidates(session)
+                      if include_candidates and state.get("terminal_result") is None else ())
 
         catalog, typed_actions = self._catalog_with_factory_fighters(
-            match_id, engine=session.engine, include_actions=include_candidates or boundary_index is not None)
+            match_id, engine=session.engine, include_actions=include_candidates)
         # Generic display-only condition hiding: private declarations and private information
         # sources stay off the projected rows without mutating the rules state or its
         # event-sourced condition instances.
@@ -1005,12 +855,9 @@ class CombatService:
                 metadata=metadata,
                 state=state,
                 catalog=catalog,
-                mode=mode,
                 candidates=candidates,
-                feed=feed_rows,
-                boundary=boundary,
                 typed_actions=typed_actions,
-                include_actions=include_candidates or boundary_index is not None,
+                include_actions=include_candidates,
             )
         except CombatServiceError:
             raise
@@ -1022,7 +869,7 @@ class CombatService:
                 retry_safe=False,
                 recommended_action="Inspect the exact catalog, match lock, battlefield definition, and projection findings; do not substitute display-name joins.",
                 match_id=match_id,
-                details={"reason": str(exc), "boundary_index": boundary_index},
+                details={"reason": str(exc)},
                 status_code=409,
             ) from exc
         result = projection.model_dump(mode="json", by_alias=True)
@@ -1278,7 +1125,7 @@ class CombatService:
                 "The combat match is complete and has no further decision context.",
                 subsystem="combat.gate5.decision",
                 retry_safe=False,
-                recommended_action="Use verify, replay, or export for the completed match.",
+                recommended_action="Return to the saved fights and start a new one.",
                 match_id=match_id,
                 status_code=409,
             )
@@ -2173,8 +2020,6 @@ class CombatService:
             "encounter_id": accepted["stable_id"],
             "battlefield_id": arena["stable_id"],
             "participant_control_modes": modes,
-            "paused": False,
-            "local_auto_running": False,
             "ui_preferences": {},
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],
@@ -2239,7 +2084,7 @@ class CombatService:
                 metadata = ({} if row.get("status") == "UNSUPPORTED"
                             else self._read_metadata(row["match_id"]))
             except CombatServiceError as exc:
-                metadata = {"paused": False, "diagnostic": exc.diagnostic.as_dict()}
+                metadata = {}
                 if exc.diagnostic.code == UNSUPPORTED_CODE:
                     row = {**row, "status": "UNSUPPORTED", "unavailable_message": UNSUPPORTED_MESSAGE}
             if row.get("status") == "UNSUPPORTED":
@@ -2248,7 +2093,7 @@ class CombatService:
                 metadata.setdefault("display_name", self._unreadable_save_name(row["match_id"]))
             else:
                 metadata.setdefault("display_name", row["match_id"])
-            rows.append({**row, **{k: metadata.get(k) for k in ("display_name", "encounter_id", "paused", "participant_control_modes",
+            rows.append({**row, **{k: metadata.get(k) for k in ("display_name", "encounter_id", "participant_control_modes",
                                                                        "created_at", "updated_at")}, "last_played_at": self._last_played_at(row["match_id"], metadata)})
         return sort_matches_newest_first(rows)
 
@@ -2274,11 +2119,6 @@ class CombatService:
         session = self._load_session(match_id)
         metadata = self._read_metadata(match_id, session)
         return self._match_view(session, metadata)
-
-    def _controller_rows(self, session: Gate4PersistentSession, limit: int = 12) -> list[dict[str, Any]]:
-        from .journal_reads import read_tail
-
-        return read_tail(session.controller_journal_path, limit)
 
     def _match_view(self, session: Gate4PersistentSession, metadata: dict[str, Any]) -> dict[str, Any]:
         state = session.engine.state
@@ -2312,9 +2152,6 @@ class CombatService:
                           for zone in sorted(state.zones.values(), key=lambda z: z.zone_id)],
                 "pending_resolution": state.pending_resolution.model_dump(mode="json") if state.pending_resolution else None,
             },
-            "recent_events": [event.model_dump(mode="json") for event in session.engine.events[-40:]],
-            "controller_records": self._controller_rows(session),
-            "final_summary": self.final_summary(session.match_id, session=session) if state.terminal_result is not None else None,
         }
 
     def set_controller_mode(self, match_id: str, *, actor_id: str, controller_mode: str) -> dict[str, Any]:
@@ -2322,7 +2159,7 @@ class CombatService:
             raise self._error("COMBAT_CONTROL_MODE_INVALID", "The requested controller mode is unsupported.", subsystem="combat.gate5.controller", retry_safe=True, recommended_action="Choose a supported controller mode.")
         session = self._load_session(match_id)
         if session.engine.state.terminal_result is not None:
-            raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "Controller modes cannot be changed after the fight is complete.", subsystem="combat.gate5.controller", retry_safe=False, recommended_action="Inspect the final summary, verify, replay, or export.", match_id=match_id, status_code=409)
+            raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "Controller modes cannot be changed after the fight is complete.", subsystem="combat.gate5.controller", retry_safe=False, recommended_action="Return to the saved fights and start a new one.", match_id=match_id, status_code=409)
         if actor_id not in session.engine.state.actors or not session.engine.state.actors[actor_id].primary_combatant:
             raise self._error("COMBAT_CONTROL_MODE_INVALID", "The requested fighter cannot receive an owner controller assignment.", subsystem="combat.gate5.controller", retry_safe=True, recommended_action="Choose one of the primary fighters in this fight.")
         metadata = self._read_metadata(match_id, session)
@@ -2332,24 +2169,6 @@ class CombatService:
         metadata["updated_at"] = _utcnow()
         self._write_metadata(match_id, metadata)
         session.engine.typed_control_modes = dict(modes)
-        return self._match_view(session, metadata)
-
-    def pause(self, match_id: str) -> dict[str, Any]:
-        session = self._load_session(match_id)
-        if session.engine.state.terminal_result is not None:
-            raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "A completed fight is read-only and cannot be paused.", subsystem="combat.gate5.persistence", retry_safe=False, recommended_action="Inspect the final summary, verify, replay, or export.", match_id=match_id, status_code=409)
-        metadata = self._read_metadata(match_id, session)
-        metadata.update({"paused": True, "local_auto_running": False})
-        self._write_metadata(match_id, metadata)
-        return self._match_view(session, metadata)
-
-    def resume(self, match_id: str) -> dict[str, Any]:
-        session = self._load_session(match_id)
-        if session.engine.state.terminal_result is not None:
-            raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "A completed fight is read-only and cannot be resumed.", subsystem="combat.gate5.persistence", retry_safe=False, recommended_action="Inspect the final summary, verify, replay, snapshot, or export.", match_id=match_id, status_code=409)
-        metadata = self._read_metadata(match_id, session)
-        metadata.update({"paused": False, "local_auto_running": False})
-        self._write_metadata(match_id, metadata)
         return self._match_view(session, metadata)
 
     # ------------------------------------------------------------------
@@ -2368,7 +2187,7 @@ class CombatService:
                 "COMBAT_MATCH_ALREADY_COMPLETE",
                 "The combat match is complete and has no further decision context.",
                 subsystem="combat.gate5.decision", retry_safe=False,
-                recommended_action="Use verify, replay, or export for the completed match.",
+                recommended_action="Return to the saved fights and start a new one.",
                 match_id=session.match_id, status_code=409,
             )
         from .read_queries import candidate_pass
@@ -2500,7 +2319,7 @@ class CombatService:
                     "The combat match is complete and has no further decision context.",
                     subsystem="combat.gate5.decision",
                     retry_safe=False,
-                    recommended_action="Use verify, replay, or export for the completed match.",
+                    recommended_action="Return to the saved fights and start a new one.",
                     match_id=match_id,
                     status_code=409,
                 )
@@ -2679,7 +2498,7 @@ class CombatService:
                 "The completed match is read-only and cannot accept an owner-submitted intent or reaction.",
                 subsystem="combat.gate5.manual_control",
                 retry_safe=False,
-                recommended_action="Inspect the final summary, verify, replay, or export.",
+                recommended_action="Return to the saved fights and start a new one.",
                 match_id=match_id,
                 status_code=409,
             )
@@ -2903,9 +2722,9 @@ class CombatService:
                 records.append(record_doc)
                 return decision, record_doc
             needs_gm = bool((request.get('choice_trigger') or {}).get('gm_adjudication'))
-            if menu_probe is not None and (mode not in {"LOCAL_AUTO", "API_AUTO"} or needs_gm):
+            if menu_probe is not None and (mode != "LOCAL_AUTO" or needs_gm):
                 return menu_probe.answer(context, engine), None
-            if mode in {"LOCAL_AUTO", "API_AUTO"} and not needs_gm:
+            if mode == "LOCAL_AUTO" and not needs_gm:
                 choice = self.controller.choose_reaction(context)
                 self._validate_reaction(context, choice.decision)
                 resolved.append(choice.decision)
@@ -3310,99 +3129,6 @@ class CombatService:
         self._require_manual_submit_mode(match_id, session, metadata)
         return self._commit_previewed(match_id, payload, reaction_rows, preview_id, session=session, metadata=metadata)
 
-    def suggest(self, match_id: str) -> dict[str, Any]:
-        session = self._load_session(match_id)
-        if session.engine.state.terminal_result is not None:
-            raise self._error(
-                "COMBAT_MATCH_ALREADY_COMPLETE",
-                "The completed match has no action suggestion.",
-                subsystem="combat.gate5.controller",
-                retry_safe=False,
-                recommended_action="Use replay or export.",
-                match_id=match_id,
-                status_code=409,
-            )
-        context = self.ai_decision_context(session)
-        actor_id = context.active_actor_id
-        policy, fallback = self.policies.for_actor(actor_id)
-        choice = self.controller.choose_primary_action(context)
-        return {
-            "schema": "TianxiaFactoryCombatSuggestion.v1",
-            "intent": choice.intent.model_dump(mode="json"),
-            "record": choice.record.model_dump(mode="json", by_alias=True),
-            "fallback_policy_used": fallback,
-        }
-
-    def _append_dao_iching_audit(self, match_id: str, *, path: str, actor_id: str, record: dict[str, Any]) -> dict[str, Any]:
-        policy, _ = self.policies.for_actor(actor_id)
-        policy_doc = policy.model_dump(mode="json") if hasattr(policy, "model_dump") else {}
-        legal_count = len(record.get("legal_candidate_ids") or record.get("ranked_candidate_ids") or [])
-        row = {
-            "schema": "TianxiaFactory.C3CDaoIChingChoiceAudit.v1",
-            "recorded_at": _utcnow(),
-            "match_id": match_id,
-            "choice_path": path,
-            "actor_id": actor_id,
-            "decision_id": record.get("decision_id"),
-            "selected_candidate_id": record.get("selected_candidate_id") or record.get("candidate_id"),
-            "dao_profile": policy_doc.get("dao") or policy_doc.get("dao_profile"),
-            "iching_profile": policy_doc.get("i_ching") or policy_doc.get("iching_profile"),
-            "limited_legal_action_options": legal_count <= 1 if legal_count else False,
-            "tactical_planning_weakness": False,
-            "weak_dao_expression": False,
-            "inappropriate_risk_tolerance": False,
-            "mechanically_reasonable_but_character_incongruent": False,
-            "assessment": "Choice follows the existing deterministic policy; no contradictory Dao or I Ching signal was identified at this decision boundary.",
-        }
-        audit_path = self._match_dir(match_id) / "DaoIChingChoiceAudit.ndjson"
-        with audit_path.open("ab") as handle:
-            handle.write(canonical_bytes(row) + b"\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-        return row
-
-    def post_round_dao_iching_audit(self, match_id: str) -> dict[str, Any]:
-        """Produce one bounded post-round tactical audit per primary combatant."""
-        session = self._load_session(match_id)
-        genesis = json.loads(session.store.genesis_path.read_text(encoding="utf-8"))["state"]
-        initial = {row["entity_id"]: row for row in genesis["actors"].values()} if isinstance(genesis.get("actors"), dict) else {row["entity_id"]: row for row in genesis.get("actors", [])}
-        journal = self._controller_rows(session, limit=1000)
-        rows = []
-        for actor_id in sorted(a.entity_id for a in session.engine.state.actors.values() if a.primary_combatant):
-            actor = session.engine.state.actors[actor_id]
-            actor_records = [row for row in journal if row.get("actor_id") == actor_id or row.get("primary_decision_record", {}).get("actor_id") == actor_id]
-            selected = []
-            for row in actor_records:
-                rec = row.get("primary_decision_record") or row
-                candidate = rec.get("selected_candidate_id") or rec.get("candidate_id")
-                if candidate: selected.append(candidate)
-            policy, _ = self.policies.for_actor(actor_id)
-            policy_doc = policy.model_dump(mode="json") if hasattr(policy, "model_dump") else {}
-            dao = policy_doc.get("dao") or policy_doc.get("dao_profile") or "PROFILE_NOT_AVAILABLE"
-            iching = policy_doc.get("i_ching") or policy_doc.get("iching_profile") or "PROFILE_NOT_AVAILABLE"
-            before = initial.get(actor_id, {})
-            resource_changes = {rid: {"before": before.get("resources", {}).get(rid), "after": value} for rid, value in sorted(actor.resources.items()) if before.get("resources", {}).get(rid) != value}
-            moved = before.get("position") != actor.position.model_dump(mode="json")
-            limited = any(len((row.get("primary_decision_record") or row).get("legal_candidate_ids") or []) <= 1 for row in actor_records) if actor_records else True
-            tactical = "No committed choice was available for audit." if not selected else f"Committed sequence: {', '.join(selected)}."
-            rows.append({
-                "actor_id": actor_id, "display_name": actor.display_name,
-                "action_sequencing": tactical,
-                "resource_use": resource_changes or "No tracked resource change during the round.",
-                "positioning": {"moved": moved, "before": before.get("position"), "after": actor.position.model_dump(mode="json")},
-                "risk_tolerance": "High immediate risk" if actor.current_hp * 2 < actor.maximum_hp else "Within normal tactical risk",
-                "dao_profile": dao, "dao_expression": "PROFILE_NOT_AVAILABLE" if dao == "PROFILE_NOT_AVAILABLE" else "Compared against the existing profile; no forced controller behavior was added.",
-                "iching_profile": iching, "iching_expression": "PROFILE_NOT_AVAILABLE" if iching == "PROFILE_NOT_AVAILABLE" else "Compared against the existing profile and committed sequence.",
-                "limited_legal_action_options": limited,
-                "tactical_planning_failure": False,
-                "weak_dao_expression": False if dao != "PROFILE_NOT_AVAILABLE" else None,
-                "mechanically_reasonable_but_character_incongruent": False if dao != "PROFILE_NOT_AVAILABLE" or iching != "PROFILE_NOT_AVAILABLE" else None,
-            })
-        report = {"schema": "TianxiaFactory.C3CPostRoundDaoIChingAudit.v1", "match_id": match_id, "round_boundary": session.engine.state.round_number, "combatants": rows}
-        path = session.store.match_dir / "C3C_Post_Round_Dao_IChing_Audit.json"
-        path.write_bytes(canonical_bytes(report) + b"\n")
-        return report
-
     @contextmanager
     def _reserve_local_auto(self, match_id: str):
         """Join the table's existing-fight reservation without creating a save."""
@@ -3441,23 +3167,13 @@ class CombatService:
                 return result
         with self._timed("local_auto_step", threshold_ms=3000):
             metadata = self._read_metadata(match_id, session)
-            if metadata.get("paused"):
-                raise self._error(
-                    "COMBAT_MATCH_PAUSED",
-                    "Local Auto is paused for this match.",
-                    subsystem="combat.gate5.controller",
-                    retry_safe=True,
-                    recommended_action="Resume the match before requesting another Local Auto step.",
-                    match_id=match_id,
-                    status_code=409,
-                )
             if session.engine.state.terminal_result is not None:
                 raise self._error(
                     "COMBAT_MATCH_ALREADY_COMPLETE",
                     "The combat match is already complete.",
                     subsystem="combat.gate5.controller",
                     retry_safe=False,
-                    recommended_action="Look back over it, or export it.",
+                    recommended_action="Return to the saved fights and start a new one.",
                     match_id=match_id,
                     status_code=409,
                 )
@@ -3516,12 +3232,10 @@ class CombatService:
                     details={"underlying_code": refused.diagnostic.code},
                 ) from refused
             record = choice.record.model_dump(mode="json", by_alias=True)
-            audit = self._append_dao_iching_audit(match_id, path="LOCAL_AUTO", actor_id=actor_id, record=record)
             return {
                 "schema": "TianxiaFactoryCombatLocalStep.v1",
                 "status": "COMMITTED",
                 "record": record,
-                "dao_iching_audit": audit,
                 "match": self._match_view(session, metadata) if include_match else None,
             }
 
@@ -3567,311 +3281,6 @@ class CombatService:
             pass
         return tuple(discovery.contexts)
 
-    def _append_provider_audit(self, match_id: str, row: dict[str, Any]) -> None:
-        path = self._match_dir(match_id) / "ProviderController.ndjson"
-        document = {
-            "schema": "TianxiaFactoryCombatProviderAudit.v1",
-            "recorded_at": _utcnow(),
-            "match_id": match_id,
-            **row,
-        }
-        with path.open("ab") as handle:
-            handle.write(canonical_bytes(document) + b"\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-
-    def _resume_provider_decision(self, session, metadata, pending, reactions):
-        """Resume the checked choice with an offered answer prefix, including after restart."""
-        match_id = session.match_id
-        if pending['revision'] != list(state_revision(session.engine.state)):
-            metadata.pop('pending_provider_decision', None)
-            self._write_metadata(match_id, metadata)
-            raise self._error('COMBAT_AI_INTENT_INVALID', 'The fight changed while this AI decision was waiting.',
-                subsystem='combat.gate5.api_auto', retry_safe=True,
-                recommended_action='Refresh the fight and request its next AI action.', match_id=match_id, status_code=409)
-        answers = list(pending.get('reactions') or [])
-        keyed = {(r['checkpoint'], r['reactor_id'], r['reaction_source_id']): r for r in answers}
-        # One card can offer a prefix spanning hit and damage checkpoints.
-        # Bind new answers to that exact server-offered order, then let the
-        # transactional preview validate every option and reject unused answers.
-        # Old single-prompt continuations retain their original binding.
-        offered = pending.get('offered_reactions') or [pending.get('waiting_reaction') or []]
-        offered_index = 0
-        for value in reactions or []:
-            row = ReactionDecision.model_validate(value).model_dump(mode='json')
-            key = (row['checkpoint'], row['reactor_id'], row['reaction_source_id'])
-            if key in keyed and keyed[key] != row:
-                raise self._error('COMBAT_AI_INTENT_INVALID', 'This reaction already has a different answer.',
-                    subsystem='combat.gate5.api_auto', retry_safe=True,
-                    recommended_action='Continue with the answers already submitted for this action.', match_id=match_id, status_code=409)
-            if key not in keyed:
-                if offered_index >= len(offered) or key != tuple(offered[offered_index]):
-                    raise self._error('COMBAT_AI_INTENT_INVALID', 'This answer does not match the waiting reaction.',
-                        subsystem='combat.gate5.api_auto', retry_safe=True,
-                        recommended_action='Answer the reaction currently shown by the fight.', match_id=match_id, status_code=409)
-                keyed[key] = row
-                answers.append(row)
-                offered_index += 1
-        result = self.ai_execute(match_id, pending['payload'], pending['validation_token'], pending.get('rationale'), reactions=answers,
-                                 _resuming_provider=True)
-        if result.get('status') == 'AWAITING_REACTION':
-            context = result['reaction_context']
-            metadata['pending_provider_decision'] = {**pending, 'reactions': answers,
-                'waiting_reaction': [context[k] for k in ('checkpoint', 'reactor_id', 'reaction_source_id')],
-                'offered_reactions': [[c[k] for k in ('checkpoint', 'reactor_id', 'reaction_source_id')]
-                                      for c in context.get('reaction_choices') or [context]]}
-            self._write_metadata(match_id, metadata)
-        else:
-            metadata.pop('pending_provider_decision', None)
-            self._write_metadata(match_id, metadata)
-            self._append_provider_audit(match_id, {'status': 'COMMITTED', 'actor_id': pending['payload']['actor_id'],
-                'decision_id': pending['payload'].get('decision_id'), 'candidate_id': pending['payload'].get('candidate_id'),
-                'rationale': pending.get('rationale'), **pending['provider']})
-        return {'schema': 'TianxiaFactoryCombatProviderStep.v1', 'status': result['status'],
-                'actor_id': pending['payload']['actor_id'], 'provider': pending['provider'],
-                **({'reaction_context': result['reaction_context']} if result['status'] == 'AWAITING_REACTION' else {}),
-                **({'preview_id': result['preview_id']} if 'preview_id' in result else {}),
-                'match': result['match']}
-
-    def provider_step(self, match_id: str, reactions: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-        with self._timed("api_auto_step", threshold_ms=130000):
-            session = self._load_session(match_id)
-            metadata = self._read_metadata(match_id, session)
-            if metadata.get("paused"):
-                raise self._error(
-                    "COMBAT_MATCH_PAUSED",
-                    "API Auto is paused for this match.",
-                    subsystem="combat.gate5.api_auto",
-                    retry_safe=True,
-                    recommended_action="Resume the match before requesting another API step.",
-                    match_id=match_id,
-                    status_code=409,
-                )
-            if session.engine.state.terminal_result is not None:
-                raise self._error(
-                    "COMBAT_MATCH_ALREADY_COMPLETE",
-                    "The combat match is already complete.",
-                    subsystem="combat.gate5.api_auto",
-                    retry_safe=False,
-                    recommended_action="Look back over it, or export it.",
-                    match_id=match_id,
-                    status_code=409,
-                )
-            candidates = session.engine.legal_candidates()
-            actor_id = candidates[0].actor_id
-            mode = self._mode_for_actor(metadata, session, actor_id)
-            pending = metadata.get('pending_provider_decision')
-            if pending is not None and pending['revision'] != list(state_revision(session.engine.state)):
-                return self._resume_provider_decision(session, metadata, pending, reactions)
-            if mode != "API_AUTO":
-                if reactions:
-                    raise self._error('COMBAT_AI_INTENT_INVALID', 'This fighter is no longer waiting for an API-controlled action.',
-                        subsystem='combat.gate5.api_auto', retry_safe=True,
-                        recommended_action='Refresh the fight and use its current controls.', match_id=match_id, status_code=409)
-                return {
-                    "schema": "TianxiaFactoryCombatProviderStep.v1",
-                    "status": "AWAITING_OTHER_CONTROL",
-                    "actor_id": actor_id,
-                    "control_mode": mode,
-                    "match": self._match_view(session, metadata),
-                }
-            if pending is not None:
-                return self._resume_provider_decision(session, metadata, pending, reactions)
-            if reactions:
-                raise self._error('COMBAT_AI_INTENT_INVALID', 'There is no waiting AI action for these reaction answers.',
-                    subsystem='combat.gate5.api_auto', retry_safe=True,
-                    recommended_action='Refresh the fight and answer only its current prompt.', match_id=match_id, status_code=409)
-            if self.ai_provider is None:
-                raise self._error(
-                    "COMBAT_SERVICE_UNAVAILABLE",
-                    "No optional AI provider service is attached to Combat.",
-                    subsystem="combat.gate5.api_auto",
-                    retry_safe=True,
-                    recommended_action="Use Local AI or configure the optional API provider in Settings.",
-                    match_id=match_id,
-                    actor_id=actor_id,
-                    status_code=409,
-                )
-            provider_status = self.ai_provider.status()
-            if not provider_status.get("ready"):
-                raise self._error(
-                    "COMBAT_SERVICE_UNAVAILABLE",
-                    "The optional API provider is not configured and ready.",
-                    subsystem="combat.gate5.api_auto",
-                    retry_safe=True,
-                    recommended_action="Configure the provider, acknowledge transmission, and save an API key—or switch this fighter to Local AI.",
-                    match_id=match_id,
-                    actor_id=actor_id,
-                    details={"provider": provider_status},
-                    status_code=409,
-                )
-            frame = self.ai_frame(match_id)
-            try:
-                provider = self.ai_provider.complete_json(
-                    prompt_text=frame["frame_text"],
-                    system_message=COMBAT_PROVIDER_SYSTEM_MESSAGE,
-                    purpose="combat_decision",
-                )
-                value = provider.get("value")
-                if not isinstance(value, dict) or value.get("schema") != AI_RESPONSE_SCHEMA:
-                    raise ValueError(f"response schema must be {AI_RESPONSE_SCHEMA}")
-                payload = value.get("action_intent")
-                if not isinstance(payload, dict):
-                    raise ValueError("action_intent is missing")
-                # A deferred CELL row chooses the ability first. Ask this same
-                # provider for its square from the complete observed legal set,
-                # rather than letting a local reaction policy choose its aim.
-                selected = next((c for c in frame['frame']['legal_candidates']
-                                 if c['candidate_id'] == payload.get('candidate_id')), None)
-                if (selected is not None and selected.get('metadata', {}).get('placement_picker')
-                        and payload.get('placement_destination') is None):
-                    from .placement_menu import cells
-                    from .candidate_knowledge import query as observed
-                    from .gate2_runtime_models import LegalCandidate
-                    with observed(session.engine):
-                        placements = list(cells(session.engine, LegalCandidate.model_validate({
-                            **selected, 'decision_id': frame['frame']['decision_id'],
-                            'state_version': frame['frame']['state_version']})))
-                    square_frame = {'schema': 'TianxiaCombatPlacementFrame.v1',
-                        'decision_context': frame['frame'],
-                        'action_intent': payload,
-                        'legal_placements': [{'placement_destination': c.destination.model_dump(mode='json'),
-                                              'label': c.display_name, 'area': c.area.model_dump(mode='json') if c.area else None,
-                                              'safety': c.metadata} for c in placements],
-                        'response_schema': {'schema': AI_RESPONSE_SCHEMA,
-                            'action_intent': {**payload, 'placement_destination': 'COPY_ONE_LISTED_PLACEMENT_DESTINATION'}}}
-                    provider = self.ai_provider.complete_json(
-                        prompt_text='Choose the square for the selected ability. Return JSON only; copy the action_intent unchanged '
-                                    'and add placement_destination from any listed legal placement.\n\n' + json.dumps(square_frame),
-                        system_message=COMBAT_PROVIDER_SYSTEM_MESSAGE, purpose='combat_placement')
-                    value = provider.get('value')
-                    aimed = value.get('action_intent') if isinstance(value, dict) else None
-                    if (not isinstance(aimed, dict) or value.get('schema') != AI_RESPONSE_SCHEMA
-                            or any(aimed.get(k) != v for k, v in payload.items() if k != 'placement_destination')
-                            or aimed.get('placement_destination') not in
-                               [p['placement_destination'] for p in square_frame['legal_placements']]):
-                        raise ValueError('placement response must preserve the selected action and choose a listed legal square')
-                    payload = aimed
-                rationale = value.get("rationale") if isinstance(value.get("rationale"), str) else None
-                checked = self.ai_validate(match_id, payload, rationale)
-                pending = {'payload': payload, 'validation_token': checked['validation_token'], 'rationale': rationale,
-                    'revision': list(state_revision(session.engine.state)), 'reactions': [],
-                    'provider': {key: provider.get(key) for key in ('provider_id', 'model', 'request_sha256', 'response_sha256', 'completion_sha256', 'usage')}}
-                metadata['pending_provider_decision'] = pending
-                self._write_metadata(match_id, metadata)
-                return self._resume_provider_decision(session, metadata, pending, reactions)
-            except CombatServiceError:
-                raise
-            except Exception as exc:
-                code = getattr(exc, "code", None)
-                message = getattr(exc, "message", None) or str(exc)
-                details = getattr(exc, "details", None)
-                self._append_provider_audit(match_id, {
-                    "status": "REJECTED",
-                    "actor_id": actor_id,
-                    "error_code": code or type(exc).__name__,
-                    "error_message": message[:500],
-                })
-                raise self._error(
-                    "COMBAT_AI_INTENT_INVALID" if not str(code or "").startswith("AI_PROVIDER_") else "COMBAT_SERVICE_UNAVAILABLE",
-                    "The API-controlled decision was not accepted.",
-                    subsystem="combat.gate5.api_auto",
-                    retry_safe=True,
-                    recommended_action="Retry once, inspect the provider configuration, or switch the fighter to Local AI.",
-                    match_id=match_id,
-                    actor_id=actor_id,
-                    details={"provider_code": code, "reason": message, "provider_details": details},
-                    status_code=getattr(exc, "status_code", 422),
-                ) from exc
-
-    def auto_step(self, match_id: str, reactions: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-        session = self._load_session(match_id)
-        metadata = self._read_metadata(match_id, session)
-        if session.engine.state.terminal_result is not None:
-            raise self._error(
-                "COMBAT_MATCH_ALREADY_COMPLETE",
-                "The combat match is already complete.",
-                subsystem="combat.gate5.controller",
-                retry_safe=False,
-                recommended_action="Look back over it, or export it.",
-                match_id=match_id,
-                status_code=409,
-            )
-        actor_id = self._legal_candidates(session)[0].actor_id
-        mode = self._mode_for_actor(metadata, session, actor_id)
-        if mode == "LOCAL_AUTO":
-            return self.local_step(match_id, reactions, session=session)
-        if mode == "API_AUTO":
-            return self.provider_step(match_id, reactions)
-        return {
-            "schema": "TianxiaFactoryCombatAutoStep.v1",
-            "status": "AWAITING_NON_AUTO_CONTROL",
-            "actor_id": actor_id,
-            "control_mode": mode,
-            "match": self._match_view(session, metadata),
-        }
-
-    def local_run(self, match_id: str, *, maximum_steps: int = 20) -> dict[str, Any]:
-        with self._timed("ai_sequence", threshold_ms=3000), self._reserve_local_auto(match_id) as host:
-            session = host.session(match_id)
-            if session.engine.state.terminal_result is not None:
-                raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "The combat match is already complete.", subsystem="combat.gate5.controller", retry_safe=False, recommended_action="Look back over it, or export it.", match_id=match_id, status_code=409)
-            metadata = self._read_metadata(match_id, session)
-            if metadata.get("paused"):
-                raise self._error(
-                    "COMBAT_MATCH_PAUSED",
-                    "Local Auto is paused for this match.",
-                    subsystem="combat.gate5.controller",
-                    retry_safe=True,
-                    recommended_action="Resume the match before running Local Auto.",
-                    match_id=match_id,
-                    status_code=409,
-                )
-            rows = []
-            try:
-                metadata["local_auto_running"] = True
-                self._write_metadata(match_id, metadata)
-                host.committed(match_id)
-                for _ in range(maximum_steps):
-                    session = host.session(match_id)
-                    result = self.local_step(match_id, session=session, include_match=False)
-                    row = {k: result.get(k) for k in ("status", "actor_id", "control_mode")}
-                    record = result.get("record")
-                    if record:
-                        selected = next(
-                            (item for item in record.get("scored_alternatives", []) if item.get("candidate_id") == record.get("selected_candidate_id")),
-                            None,
-                        )
-                        row["record"] = {
-                            "decision_id": record.get("decision_id"),
-                            "state_version": record.get("state_version"),
-                            "actor_id": record.get("actor_id"),
-                            "selected_candidate_id": record.get("selected_candidate_id"),
-                            "selected_option_ids": record.get("selected_option_ids", []),
-                            "selected_score": selected.get("total") if selected else None,
-                            "score_components": [
-                                component
-                                for component in (selected or {}).get("components", [])
-                                if component.get("value")
-                            ][:6],
-                            "explanation": record.get("explanation"),
-                        }
-                    rows.append(row)
-                    if result["status"] != "COMMITTED":
-                        break
-                    host.committed(match_id)
-                    if session.engine.state.terminal_result is not None:
-                        break
-            finally:
-                # Still under the original reservation, even if a seal or step
-                # raised. Cleanup needs neither a second acquisition nor a load.
-                metadata = self._read_metadata(match_id, session)
-                metadata["local_auto_running"] = False
-                self._write_metadata(match_id, metadata)
-            metadata = self._read_metadata(match_id, session)
-            host.committed(match_id)
-            return {"schema": "TianxiaFactoryCombatLocalRun.v1", "steps": rows, "match": self._match_view(session, metadata)}
-
     def final_summary(self, match_id: str, *, session: Any = None) -> dict[str, Any]:
         """How the finished fight stands: who won, in how many rounds, and what every fighter has left."""
         session = session if session is not None else self._load_session(match_id)
@@ -3896,141 +3305,3 @@ class CombatService:
             "defeated_entities": [row.entity_id for row in fighters if not row.active and row.current_hp <= 0],
             "counts": {"events": len(session.engine.events), "rolls": len(session.engine.rolls)},
         }
-
-    # ------------------------------------------------------------------
-    # Saving and export
-    # ------------------------------------------------------------------
-    def snapshot(self, match_id: str) -> dict[str, Any]:
-        session = self._load_session(match_id)
-        path = session.mechanical.explicit_snapshot()
-        return {"schema": "TianxiaFactoryCombatSnapshot.v1", "match_id": match_id, "relative_path": str(path.relative_to(session.store.match_dir))}
-
-    def export(self, match_id: str) -> Path:
-        """The saved fight's folder as one zip."""
-        root = self._match_dir(match_id)
-        destination = self.exports_root / f"Tianxia_Factory_Combat_{match_id.replace(':', '_')}.zip"
-        temporary = destination.with_suffix(".zip.tmp")
-        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-            for path in sorted(root.rglob("*")):
-                if path.is_file() and path.name != ".writer.lock":
-                    archive.write(path, _safe_zip_name(path, root))
-        os.replace(temporary, destination)
-        return destination
-
-    # ------------------------------------------------------------------
-    # Manual AI clipboard bridge
-    # ------------------------------------------------------------------
-    def ai_frame(self, match_id: str) -> dict[str, Any]:
-        decision = self.decision(match_id)
-        context = decision["context"]
-        compact_candidates = [
-            {
-                "candidate_id": row["candidate_id"],
-                "source_definition_id": row["source_definition_id"],
-                "display_name": row["display_name"],
-                "kind": row["kind"],
-                "actor_id": row["actor_id"],
-                "target_ids": row["target_ids"],
-                "destination": row["destination"],
-                "option_ids": row["option_ids"],
-                "metadata": row.get("metadata", {}),
-            }
-            for row in context["legal_candidates"]
-        ]
-        frame = {
-            "schema": AI_FRAME_SCHEMA,
-            "match_id": match_id,
-            "decision_id": context["decision_id"],
-            "state_version": context["state_version"],
-            "round_number": context["round_number"],
-            "active_actor_id": context["active_actor_id"],
-            "actors": context["actors"],
-            "zones": context["zones"],
-            "legal_candidates": compact_candidates,
-            "policy_context": {
-                "policy_id": context["policy"]["policy_id"],
-                "role": context["policy"]["role"],
-                "team_behavior": context["team_behavior"],
-            },
-            "recent_events": context["recent_events"][-8:],
-            "response_schema": {
-                "schema": AI_RESPONSE_SCHEMA,
-                "action_intent": {
-                    "decision_id": context["decision_id"],
-                    "state_version": context["state_version"],
-                    "candidate_id": "COPY_ONE_LISTED_CANDIDATE_ID",
-                    "actor_id": context["active_actor_id"],
-                    "target_ids": "COPY_EXACT_LISTED_TARGET_IDS",
-                    "destination": "COPY_EXACT_LISTED_DESTINATION_OR_NULL",
-                    "option_ids": "LISTED_OPTION_IDS_ONLY",
-                    "placement_destination": "For placement_picker rows, omit to receive a second frame containing EVERY legal square; then copy one listed placement_destination.",
-                },
-                "rationale": "optional short explanation",
-            },
-        }
-        text = (
-            "Choose exactly one legal Tianxia combat candidate. Return JSON only. "
-            "Do not invent mechanics, rolls, targets, options, positions, resources, conditions, HP changes, or state mutations.\n\n"
-            + json.dumps(frame, ensure_ascii=False, indent=2)
-        )
-        return {"schema": AI_FRAME_SCHEMA, "frame": frame, "frame_text": text}
-
-    def ai_validate(self, match_id: str, payload: dict[str, Any], rationale: str | None = None) -> dict[str, Any]:
-        from .gate4_models import DecisionContext
-        session = self._load_session(match_id)
-        context = DecisionContext.model_validate(self.decision(match_id, session=session)["context"])
-        from .placement_menu import context_for_payload
-        context = context_for_payload(session.engine, context, payload)
-        intent = self._intent_from_payload(context, payload)
-        token_payload = {
-            "match_id": match_id,
-            "decision_id": intent.decision_id,
-            "state_version": intent.state_version,
-            "intent": intent.model_dump(mode="json"),
-        }
-        return {
-            "schema": "TianxiaFactoryCombatAIIntentValidation.v1",
-            "status": "VALID",
-            "validation_token": f"checked:{canonical_sha256(token_payload)[:32]}",
-            "intent": intent.model_dump(mode="json"),
-            "rationale": (rationale or "")[:1000],
-            "legality": {
-                "match_id": match_id,
-                "decision_id": intent.decision_id,
-                "state_version": intent.state_version,
-                "candidate_id": intent.candidate_id,
-                "targets": list(intent.target_ids),
-                "destination": intent.destination.model_dump(mode="json") if intent.destination else None,
-                "options": list(intent.option_ids),
-            },
-        }
-
-    def ai_execute(self, match_id: str, payload: dict[str, Any], validation_token: str, rationale: str | None = None,
-                   *, reactions: list[dict[str, Any]] | None = None, _resuming_provider: bool = False) -> dict[str, Any]:
-        validated = self.ai_validate(match_id, payload, rationale)
-        if validation_token != validated["validation_token"]:
-            raise self._error(
-                "COMBAT_AI_INTENT_INVALID",
-                "The checked AI decision token does not match the exact current intent.",
-                subsystem="combat.gate5.ai_bridge",
-                retry_safe=True,
-                recommended_action="Check the pasted decision again against the current match before execution.",
-                match_id=match_id,
-                decision_id=payload.get("decision_id"),
-                status_code=409,
-            )
-        if not _resuming_provider:
-            session = self._load_session(match_id)
-            metadata = self._read_metadata(match_id, session)
-            pending = metadata.get('pending_provider_decision')
-            if pending is not None and pending['validation_token'] == validation_token:
-                return self._resume_provider_decision(session, metadata, pending, reactions)
-        try:
-            result = self._commit_previewed(match_id, payload, list(reactions or []), None)
-        except CombatServiceError as error:
-            if error.diagnostic.code != 'COMBAT_REACTION_DECISION_REQUIRED':
-                raise
-            session = self._load_session(match_id)
-            return {'status': 'AWAITING_REACTION', 'reaction_context': error.diagnostic.details['reaction_context'],
-                    'match': self._match_view(session, self._read_metadata(match_id, session))}
-        return {'status': 'COMMITTED', **result}

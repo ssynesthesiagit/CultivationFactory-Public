@@ -6,7 +6,7 @@
   <title>Tianxia</title>
 <link rel="stylesheet" href="/static/themes.css?v=tablelook1">
 <script src="/static/appearance-boot.js?v=ui4"></script>
-<link rel="stylesheet" href="/static/styles.css?v=ui5">
+<link rel="stylesheet" href="/static/styles.css?v=ui6">
 </head>
 <body>
 <svg class="icon-sprite" aria-hidden="true">
@@ -57,7 +57,7 @@
         </section>
         <section class="saved-fights" aria-labelledby="savedFightsHeading">
           <h3 id="savedFightsHeading">Saved fights</h3>
-          <p class="field-help">Open a fight, then press Run Auto to watch it. One Turn steps through it, Pause stops it.</p>
+          <p class="field-help">Open a fight on the table to watch it or play on.</p>
           <div id="combatMatchList" class="match-list" aria-label="Saved fights"></div>
         </section>
 
@@ -67,211 +67,6 @@
           <div id="combatFactoryPanel" class="fight-builder" aria-label="New fight with your characters"></div>
         </section>
         <p id="combatSetupStatus" class="friendly-status" role="status"></p>
-
-    </section>
-
-    <section id="combatWorkspace" class="combat-workspace r667-combat-shell" data-surface="table" hidden>
-      <header class="combat-command-header" aria-label="Combat command bar">
-        <div class="combat-match-identity">
-          <p class="combat-brand">TIANXIA COMBAT</p>
-          <h3 id="combatMatchTitle">Combat match</h3>
-        </div>
-        <div class="combat-turn-identity">
-          <strong id="combatTurnSummary">Loading current turn…</strong>
-          <span id="combatControllerSummary">Live · validated combat authority</span>
-        </div>
-        <section id="combatAutoPanel" class="combat-auto-commandbar combat-live-panel" aria-labelledby="autoFightHeading">
-          <h4 id="autoFightHeading" class="visually-hidden">Automatic combat controls</h4>
-          <button id="combatLocalRun" class="primary-action" type="button">Run Auto</button>
-          <button id="combatLocalStep" type="button">One Turn</button>
-          <button id="combatPause" type="button">Pause</button>
-          <button id="combatResume" type="button">Resume</button>
-          <button id="combatLocalStop" type="button">Stop</button>
-          <button id="combatTechnicalView" type="button">Advanced</button>
-          <span id="combatAutoStatus" class="combat-auto-status" role="status">Ready.</span>
-        </section>
-      </header>
-
-      <div class="combat-view-switches">
-        <button id="combatReturnSetup" type="button">Fight Setup</button>
-        <button id="combatOwnerView" class="active" type="button">Fight View</button>
-        <a id="combatExport" class="button-link" href="#">Export / Download</a>
-      </div>
-
-      <div id="combatOwnerWorkspace" class="combat-owner-workspace" data-mobile-tab="map">
-        <aside class="combat-team-rail" data-mobile-panel="teams" aria-labelledby="combatantsHeading">
-          <h3 id="combatantsHeading">Teams</h3>
-          <div id="combatActorCards" class="actor-card-list"></div>
-        </aside>
-
-        <section class="combat-battlefield-column" data-mobile-panel="map" aria-labelledby="battlefieldHeading">
-          <div class="combat-map-toolbar" role="toolbar" aria-label="Battlefield view controls">
-            <h3 id="battlefieldHeading">Sect Training Court</h3>
-            <div class="combat-map-tools">
-              <button id="combatZoomOut" type="button" aria-label="Zoom out">−</button>
-              <button id="combatZoomFit" type="button">Fit</button>
-              <button id="combatZoomIn" type="button" aria-label="Zoom in">+</button>
-              <button id="combatCenterTurn" type="button">Center Turn</button>
-              <button id="combatPanMode" type="button" aria-pressed="false">Pan</button>
-              <button id="combatToggleNameplates" type="button" aria-pressed="true">Nameplates</button>
-              <button id="combatToggleGeometry" type="button" aria-pressed="true">Geometry</button>
-            </div>
-            <div class="combat-map-status-stack"><span id="combatBoardLegend">20 × 14 squares · 5 ft each</span></div>
-          </div>
-          <div id="combatHistoricalBanner" class="historical-banner" role="status" hidden>Viewing authoritative history. Execution is disabled until Return to Live.</div>
-          <div id="combatPresentationFindingBanner" class="combat-presentation-finding-banner" role="alert" hidden></div>
-          <section id="combatInteractionBar" class="combat-interaction-bar" aria-labelledby="combatInteractionTitle" hidden>
-            <div class="combat-interaction-copy">
-              <strong id="combatInteractionTitle">Map selection</strong>
-              <span id="combatInteractionGuidance" role="status" aria-live="polite">Choose only an engine-generated legal candidate.</span>
-            </div>
-            <label class="combat-interaction-choice-label" for="combatInteractionChoice">Exact legal choice
-              <select id="combatInteractionChoice"></select>
-            </label>
-            <div class="combat-interaction-actions">
-              <button id="combatInteractionUse" class="primary-action" type="button">Use Selected Choice</button>
-              <button id="combatInteractionCancel" type="button">Cancel Map Choice</button>
-            </div>
-          </section>
-          <div id="combatBattlefieldViewport" class="combat-battlefield-viewport" tabindex="0" aria-label="Scrollable battlefield viewport">
-            <div id="combatBoard" class="combat-board" role="grid" aria-label="Combat battlefield"></div>
-            <div id="combatSheetConnector" class="combat-sheet-connector" aria-hidden="true"></div>
-            <article id="combatFloatingSheet" class="combat-sheet combat-sheet-floating" aria-live="polite" hidden></article>
-          </div>
-
-          <section id="combatHistoryPanel" class="combat-history-panel" data-mobile-panel="history" aria-labelledby="combatHistoryHeading">
-            <div class="history-heading-row">
-              <div>
-                <h4 id="combatHistoryHeading">Battle History</h4>
-                <p id="combatHistoryStatus" role="status" aria-live="polite" aria-atomic="true">Loading the authoritative journal…</p>
-              </div>
-              <button id="combatReturnLive" class="primary-action" type="button" hidden>Return to Live</button>
-            </div>
-            <label class="visually-hidden" for="combatHistorySlider">Replay timeline</label>
-            <div class="combat-history-controls-row">
-              <button id="combatHistoryPrevious" type="button" disabled>Previous</button>
-              <input id="combatHistorySlider" type="range" min="0" max="0" value="0" step="1" disabled aria-describedby="combatHistoryStatus">
-              <button id="combatHistoryNext" type="button" disabled>Next</button>
-            </div>
-            <label class="combat-history-jump" for="combatHistoryJump">Jump to round / turn
-              <select id="combatHistoryJump" disabled></select>
-            </label>
-          </section>
-        </section>
-
-        <aside class="combat-right-rail" data-mobile-panel="feed">
-          <section id="combatCurrentTurnPanel" class="combat-rail-card combat-current-turn" aria-labelledby="combatCurrentTurnHeading">
-            <p class="combat-brand">CURRENT TURN</p>
-            <h3 id="combatCurrentTurnHeading">—</h3>
-            <p id="combatCurrentTurnDetail">Loading validated combat state…</p>
-            <div id="combatCurrentTurnStats" class="combat-turn-stats"></div>
-          </section>
-          <section class="combat-rail-card" aria-labelledby="initiativeHeading">
-            <h3 id="initiativeHeading">Initiative</h3>
-            <ol id="combatInitiative" class="initiative-list"></ol>
-          </section>
-          <section id="combatPinnedSheetPanel" class="combat-sheet combat-sheet-pinned" aria-label="Pinned Combat Sheet" hidden></section>
-          <section class="combat-rail-card combat-feed-card" aria-labelledby="eventFeedHeading">
-            <h3 id="eventFeedHeading">What happened</h3>
-            <p class="feed-note">Committed journal events only.</p>
-            <div id="combatEventFeed" class="event-feed" aria-live="polite"></div>
-            <details id="combatHistoryRawDetails">
-              <summary>Advanced: selected boundary records</summary>
-              <pre id="combatHistoryRaw">No boundary selected.</pre>
-            </details>
-          </section>
-        </aside>
-      </div>
-
-      <nav id="combatMobileTabs" class="combat-mobile-tabs" aria-label="Combat workspace views">
-        <button type="button" class="active" data-combat-mobile-tab="map">Map</button>
-        <button type="button" data-combat-mobile-tab="teams">Teams</button>
-        <button type="button" data-combat-mobile-tab="feed">Feed</button>
-        <button type="button" data-combat-mobile-tab="history">History</button>
-      </nav>
-
-      <section id="combatAdvancedWorkspace" hidden>
-        <div class="combat-panel">
-          <div class="panel-heading-row">
-            <h3>Save and details</h3>
-            <div class="button-row">
-              <button id="combatSnapshot" type="button">Snapshot / Save</button>
-            </div>
-          </div>
-          <pre id="combatDiagnostics">No diagnostics.</pre>
-        </div>
-
-        <section id="combatDecisionPanel" class="combat-panel combat-live-panel" aria-labelledby="actionHeading">
-          <div class="panel-heading-row">
-            <h3 id="actionHeading">Deferred manual decision controls — advanced diagnostics</h3>
-            <button id="combatRefreshDecision" type="button">Refresh Decision</button>
-          </div>
-          <p id="combatDecisionStatus">Load a match to see legal actions.</p>
-          <div id="combatActionGroups" class="action-groups"></div>
-        </section>
-
-        <section id="combatControllerPanel" class="combat-panel combat-live-panel" aria-labelledby="controllerHeading">
-          <div class="panel-heading-row">
-            <h3 id="controllerHeading">Controller diagnostics</h3>
-            <button id="combatSuggest" type="button">Suggest Action</button>
-          </div>
-          <div id="combatSuggestion" class="suggestion-box">No suggestion requested.</div>
-          <pre id="combatControllerTechnical"></pre>
-        </section>
-
-        <section id="combatAIBridgePanel" class="combat-panel combat-live-panel" aria-labelledby="aiBridgeHeading">
-          <h3 id="aiBridgeHeading">Manual AI clipboard bridge</h3>
-          <p>This retained technical bridge is separate from automatic Local AI and API AI.</p>
-          <div class="button-row">
-            <button id="combatCopyAIFrame" type="button">Copy Decision Request</button>
-            <button id="combatCheckAIIntent" type="button">Check Decision</button>
-            <button id="combatExecuteAIIntent" class="primary-action" type="button" disabled>Execute Checked Decision</button>
-          </div>
-          <label for="combatAIFrame">Decision request</label>
-          <textarea id="combatAIFrame" rows="10" readonly></textarea>
-          <label for="combatAIIntent">Paste AI decision JSON</label>
-          <textarea id="combatAIIntent" rows="10" spellcheck="false" placeholder='{"schema":"TianxiaFactoryCombatAIIntent.v1","action_intent":{...},"rationale":"..."}'></textarea>
-          <pre id="combatAIResult">No AI bridge operation run.</pre>
-        </section>
-      </section>
-
-      <dialog id="combatIntentReviewDialog" class="combat-character-dialog combat-intent-review-dialog" aria-labelledby="combatIntentReviewTitle">
-        <div class="combat-character-dialog-header">
-          <div>
-            <p class="combat-brand">MANUAL ACTION REVIEW</p>
-            <h3 id="combatIntentReviewTitle">Review action</h3>
-          </div>
-          <button id="combatIntentReviewClose" type="button" aria-label="Cancel manual action">×</button>
-        </div>
-        <p id="combatIntentReviewSummary" class="honest-limit">Previewing the exact typed intent…</p>
-        <div id="combatIntentReviewBody" class="combat-intent-review-body"></div>
-        <div class="combat-intent-review-actions">
-          <button id="combatIntentCancel" type="button">Cancel</button>
-          <button id="combatIntentCommit" class="primary-action" type="button">Commit Action</button>
-        </div>
-      </dialog>
-
-      <dialog id="combatReactionDialog" class="combat-character-dialog combat-reaction-dialog" aria-labelledby="combatReactionDialogTitle">
-        <div class="combat-character-dialog-header">
-          <div>
-            <p class="combat-brand">REACTION WINDOW</p>
-            <h3 id="combatReactionDialogTitle">Reaction decision</h3>
-          </div>
-          <button id="combatReactionDialogClose" type="button" aria-label="Cancel pending manual action">×</button>
-        </div>
-        <div id="combatReactionPrompt" class="reaction-prompt" hidden>
-          <p id="combatReactionSummary"></p>
-          <label id="combatReactionSpendLabel" hidden>Spend
-            <select id="combatReactionSpend"></select>
-          </label>
-          <fieldset id="combatReactionOptions" class="combat-reaction-options" hidden><legend>Exact reaction options</legend></fieldset>
-          <div class="button-row">
-            <button id="combatReactionUse" class="primary-action" type="button">Use Reaction</button>
-            <button id="combatReactionDecline" type="button">Decline</button>
-          </div>
-          <details><summary>Local suggestion</summary><pre id="combatReactionSuggestion"></pre></details>
-        </div>
-      </dialog>
 
     </section>
   </section>
@@ -491,7 +286,7 @@
   </section>
 </main>
 <script src="/static/character_search.js?v=r24"></script>
-<script src="/static/app.js?v=ui7"></script>
+<script src="/static/app.js?v=ui8"></script>
 <script src="/static/appearance-settings.js?v=ui2"></script>
 </body>
 </html>

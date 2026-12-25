@@ -1,7 +1,5 @@
 """HTTP placement and lifetime of the at most three warm fight children."""
-from concurrent.futures import Future
 from contextlib import contextmanager
-from itertools import count
 import json
 import multiprocessing
 from multiprocessing.forkserver import ensure_running
@@ -88,13 +86,12 @@ class Worker:
 
 
 class FightRouter:
-    def __init__(self, settings, provider, seats, match_dir):
+    def __init__(self, settings, seats, match_dir):
         self.enabled = os.environ.get('FACTORY_FIGHT_WORKERS') == '1'
         if self.enabled:
             _PROCESSES.set_forkserver_preload(['app.fight_preload'])
             ensure_running()
         self.settings = settings
-        self.provider = provider
         self.seats = seats
         self.match_dir = match_dir
         self.workers = {}
@@ -102,50 +99,23 @@ class FightRouter:
         self._stopping = set()
         self._changed = threading.Condition()
         self._closed = False
-        self._request_ids = count()
-        self._completions = {}
 
-    def _callback(self, operation, *, request_id=None, **args):
-        if operation == 'provider-status':
-            return self.provider.status()
+    def _callback(self, operation, **args):
         if operation == 'abandoned':
             return fight_stream.abandoned(args['match_id'])
         if operation != 'provider-completion':
             raise ValueError('Unknown front operation')
-        if 'seat_id' in args:
-            # A model seat may explicitly use the same environment credential,
-            # or a CLI that consumes it. Only its authenticated I/O stays here.
-            profile = self.seats.registry.load()[args['seat_id']]
-            profile = dict(profile, timeout_s=min(profile['timeout_s'], args['timeout_s']),
-                           request_options=args['options'])
-            try:
-                return self.seats.provider(profile, args['prompt'], args.get('body') or None)
-            except Exception as exc:
-                # The worker cannot redact a credential it never received.
-                from agent_seats.runner import failure_detail
-                raise ValueError(failure_detail(exc, 'provider', profile)['message']) from None
-        # A request can outlive its worker. Its retry joins the original paid
-        # completion, even when that call is still in flight. A placement prompt
-        # is a separate completion; a new HTTP request always has a new id.
-        key = (args['purpose'], args['system_message'], args['prompt_text'])
-        with self._changed:
-            calls = self._completions.get(request_id)
-            if request_id is not None and calls is None:
-                raise Disconnected('The request has ended.')
-            prior = calls.get(key) if calls is not None else None
-            if calls is not None and prior is None:
-                calls[key] = future = Future()
-        if calls is None:  # Background seat work has no HTTP request to retry.
-            return self.provider.complete_json(**args)
-        if prior is not None:
-            return prior.result()
+        # A model seat may explicitly use the same environment credential,
+        # or a CLI that consumes it. Only its authenticated I/O stays here.
+        profile = self.seats.registry.load()[args['seat_id']]
+        profile = dict(profile, timeout_s=min(profile['timeout_s'], args['timeout_s']),
+                       request_options=args['options'])
         try:
-            result = self.provider.complete_json(**args)
+            return self.seats.provider(profile, args['prompt'], args.get('body') or None)
         except Exception as exc:
-            future.set_exception(exc)
-            raise
-        future.set_result(result)
-        return result
+            # The worker cannot redact a credential it never received.
+            from agent_seats.runner import failure_detail
+            raise ValueError(failure_detail(exc, 'provider', profile)['message']) from None
 
     def _exited(self, mid, worker):
         with self._changed:
@@ -277,48 +247,41 @@ class FightRouter:
         # Retry it only at the original durable boundary (including seat/settings files).
         mutation = method not in ('GET', 'HEAD')
         before = folder_files(directory, content=False) if mutation else None
-        with self._changed:
-            request_id = next(self._request_ids)
-            self._completions[request_id] = {}
-        try:
-            for attempt in range(2):
-                try:
-                    with self._lease(mid) as worker:
-                        if attempt and mutation and folder_files(directory, content=False) != before:
-                            raise FoundryError('TABLETOP_STALE', 'The fight changed. Refresh the table before acting again.',
-                                               status_code=409)
-                        try:
-                            response = worker.channel.call(
-                                'request', request_id=request_id, method=method, suffix=suffix,
-                                query=query, body=body, content_type=content_type)
-                        except Disconnected:
-                            with self._changed:
-                                stopping = self._retire(mid, worker)
-                            if stopping:
-                                try:
-                                    fight_stream._reconnect_browsers(mid)
-                                finally:
-                                    self._stop_retired(mid, worker)
-                            else:
-                                # Another request owns teardown. Reap before checking the journal.
-                                worker.process.join()
-                            if mutation and not (directory / 'Manifest.json').is_file():
-                                raise FoundryError('TABLETOP_STALE', 'The fight changed. Refresh the table before acting again.',
-                                                   status_code=409) from None
-                            raise
-                        if method == 'DELETE' and not suffix and 200 <= response.status_code < 300:
-                            with self._changed:
-                                stopping = self._retire(mid, worker)
-                            if stopping:
+        for attempt in range(2):
+            try:
+                with self._lease(mid) as worker:
+                    if attempt and mutation and folder_files(directory, content=False) != before:
+                        raise FoundryError('TABLETOP_STALE', 'The fight changed. Refresh the table before acting again.',
+                                           status_code=409)
+                    try:
+                        response = worker.channel.call(
+                            'request', method=method, suffix=suffix,
+                            query=query, body=body, content_type=content_type)
+                    except Disconnected:
+                        with self._changed:
+                            stopping = self._retire(mid, worker)
+                        if stopping:
+                            try:
+                                fight_stream._reconnect_browsers(mid)
+                            finally:
                                 self._stop_retired(mid, worker)
-                        return response
-                except Disconnected:
-                    if attempt:
-                        raise FoundryError('FIGHT_WORKER_UNAVAILABLE', 'The fight could not be opened. Try again.',
-                                           status_code=503) from None
-        finally:
-            with self._changed:
-                self._completions.pop(request_id, None)
+                        else:
+                            # Another request owns teardown. Reap before checking the journal.
+                            worker.process.join()
+                        if mutation and not (directory / 'Manifest.json').is_file():
+                            raise FoundryError('TABLETOP_STALE', 'The fight changed. Refresh the table before acting again.',
+                                               status_code=409) from None
+                        raise
+                    if method == 'DELETE' and not suffix and 200 <= response.status_code < 300:
+                        with self._changed:
+                            stopping = self._retire(mid, worker)
+                        if stopping:
+                            self._stop_retired(mid, worker)
+                    return response
+            except Disconnected:
+                if attempt:
+                    raise FoundryError('FIGHT_WORKER_UNAVAILABLE', 'The fight could not be opened. Try again.',
+                                       status_code=503) from None
 
     async def route(self, mid, local, *, request=None, suffix, query):
         if not self.enabled:

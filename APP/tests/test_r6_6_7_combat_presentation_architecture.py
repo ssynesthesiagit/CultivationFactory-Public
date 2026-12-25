@@ -3,14 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fastapi.testclient import TestClient
-
-from app.api import create_app
-from app.core import Settings
-from combat.gate4_persistence import Gate4Persistence
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 
-from tests.factory_character_support import ACTOR, SHEET, factory_match
+from tests.factory_character_support import SHEET
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +40,6 @@ def test_live_projection_uses_exact_ids_and_one_normalized_combat_sheet_shape(tm
     projection = service.presentation(match_id)
 
     assert projection['schema'] == 'TianxiaFactoryCombatPresentation.v1'
-    assert projection['mode'] == 'LIVE'
     # The roster is exactly the two finished characters; no sample fighters or companions.
     expected_ids = {FACTORY_ACTOR_PREFIX + pid for pid in FINISHED_PROJECT_IDS}
     assert {row['entity_id'] for row in projection['actors']} == expected_ids
@@ -55,28 +49,6 @@ def test_live_projection_uses_exact_ids_and_one_normalized_combat_sheet_shape(tm
     for row in projection['actors']:
         assert row['action_definitions']
         assert len(row['action_definitions']) == len(row['action_availability'])
-
-
-def test_historical_projection_never_leaks_live_values(tmp_path: Path) -> None:
-    service, match_id = _create_service_match(tmp_path, seed='R667-HISTORY-BOUNDARY')
-    genesis = service.presentation(match_id, boundary_index=0)
-    committed = service.local_step(match_id)
-    assert committed['status'] == 'COMMITTED'
-    live = service.presentation(match_id)
-    historical = service.presentation(match_id, boundary_index=0)
-
-    assert historical['mode'] == 'HISTORY'
-    assert historical['boundary']['boundary_index'] == 0
-    assert historical['state_version'] == genesis['state_version'] == 0
-    assert live['state_version'] == 1
-    assert historical['actors'] == genesis['actors']
-    assert historical['zones'] == genesis['zones']
-    assert historical['feed'] == genesis['feed']
-    assert all(
-        'historical_mode' in availability['disabled_reason_codes']
-        for actor in historical['actors']
-        for availability in actor['action_availability']
-    )
 
 
 def test_typed_geometry_drives_cover_independently_of_overlay_visibility(tmp_path: Path) -> None:
@@ -91,17 +63,3 @@ def test_typed_geometry_drives_cover_independently_of_overlay_visibility(tmp_pat
                 arena_cover.add((cell['x'], cell['y']))
     assert projected_cover == arena_cover
     assert projected_cover, 'accepted battlefield must expose at least one mechanically covered cell'
-
-
-def test_presentation_and_character_authority_api_routes(tmp_path: Path) -> None:
-    settings = Settings.from_env(ROOT, tmp_path / 'UserData')
-    session = factory_match(Gate4Persistence(ROOT, settings.data_dir), 'R667-PRESENTATION-API', maximum_rounds=20)
-    match_id = session.match_id
-    with TestClient(create_app(settings)) as client:
-        projection = client.get(f'/api/combat/matches/{match_id}/presentation')
-        assert projection.status_code == 200, projection.text
-        assert projection.json()['mode'] == 'LIVE'
-        assert ACTOR in {row['entity_id'] for row in projection.json()['actors']}
-        historical = client.get(f'/api/combat/matches/{match_id}/presentation?boundary=0')
-        assert historical.status_code == 200
-        assert historical.json()['mode'] == 'HISTORY'

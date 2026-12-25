@@ -85,7 +85,7 @@ def ask_initiative_tasks(engine) -> list[dict[str, str]] | None:
     control_modes = getattr(engine, "_roster_setup", {}).get("participant_control_modes", {})
     for actor_id in sorted(engine.state.actors):
         sources = _asking(engine, actor_id)
-        if sources and control_modes.get(actor_id, "MANUAL") in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
+        if sources and control_modes.get(actor_id, "MANUAL") in {"MANUAL", "SUGGESTED"}:
             # One setup task runs this actor's complete Initiative checkpoint, including
             # automatic rows and any further Ask-me rows, exactly once.
             tasks.append({"actor_id": actor_id, "source_id": sources[0]})

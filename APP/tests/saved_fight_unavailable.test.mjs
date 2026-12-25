@@ -158,7 +158,7 @@ function tableHarness() {
     api: async (url, options) => { requests.push({url, options}); throw unsupported(); },
     renders: 0, lobbies: 0, autoplays: 0, retries: 0,
   });
-  for (const name of ["closeChoice", "cancelTargeting", "closeLoadedFight", "handleUnavailableFight", "loadMatch",
+  for (const name of ["closeChoice", "cancelTargeting", "closeLoadedFight", "handleUnavailableFight", "recallMarks", "loadMatch",
     "readTableState", "refresh", "pollTable", "act", "autoStep", "play", "refusalFor", "onCellClick", "onTokenClick", "selectActor",
     "savedFightLabel", "tokenIdsKey", "rememberedTokenIds", "playedAgo"]) {
     runInContext(declaration(name), context);
@@ -333,90 +333,16 @@ test("a closed table disconnects only the pop-out sheet for that saved fight", (
 });
 
 const combatSource = readFileSync(new URL("../static/app.js", import.meta.url), "utf8");
-function combatHarness() {
-  const elements = new Map(), requests = [];
+
+test("the Combat page's fight list describes an unsupported save without calling it ready", async () => {
+  const row = {match_id: "old-fight", status: "UNSUPPORTED", unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE}, list = new Element("div");
   const ctx = createContext({
-    combatMatch: {match_id: "old-fight", state: {}}, combatHistory: {boundaries: []}, combatPresentation: {},
-    combatDecision: {old: true}, combatPendingIntentDraft: {old: true}, combatInteractionDraft: {old: true},
-    combatAutoRunning: true, combatExecutionEpoch: 0, combatHistoryTransitionPending: false,
-    combatHistoryTransitionSerial: 0, combatHistoryIndex: null, combatAIValidationToken: "old",
-    combatSelectedCandidateId: "old", combatSelectedActorId: "old", combatPinnedActorId: "old",
-    combatFollowCurrentTurn: false, combatPanPointer: null,
-    document: {getElementById: id => {
-      if (!elements.has(id)) {
-        const element = new Element("section");
-        element.classList = {add() {}, remove() {}, toggle() {}};
-        element.scrollIntoView = () => {};
-        elements.set(id, element);
-      }
-      return elements.get(id);
-    }},
-    combatId: encodeURIComponent, combatSetInteractionMode() {}, closeCombatDialog() {}, renderCombatBoard() {}, renderCombatSheets() {},
-    setCombatWorkspaceView() {}, renderCombatMatch() { ctx.renders++; }, refreshCombatDecision: async () => {},
-    combatSetDiagnostic() {}, plainAPIError: error => ctx.parseAPIError(error).message,
-    combatIsHistorical: () => false, combatDraftBlocksAutomaticExecution: () => false, combatActorName: () => "Fighter",
-    loadCombatMatches: async () => { ctx.lists++; }, offerSavedFightRemoval,
-    api: async url => { requests.push(url); throw new Error(JSON.stringify({error: {code: "COMBAT_SAVED_FIGHT_UNSUPPORTED", message: SAVED_FIGHT_UNSUPPORTED_MESSAGE}})); },
-    renders: 0, lists: 0,
+    document: {getElementById: () => list, createElement: tag => new Element(tag)},
+    loadFactoryFighters() {}, clearNode: element => element.replaceChildren(), api: async () => [row],
   });
-  for (const name of ["parseAPIError", "combatError", "resetCombatInteractionState", "cancelCombatPendingIntent",
-    "setCombatWorkspaceActive", "closeCombatMatch", "showUnavailableCombatFight", "loadCombatHistory", "openCombatMatch", "runOneLocalStep"]) {
-    // The original screen is a classic script. Resolve its dynamic module import
-    // to the same real dialog already imported above, keeping its body unchanged.
-    const code = declaration(name, combatSource).replace('await import("./saved_fight_unavailable.js?v=p20261010-06")', "({offerSavedFightRemoval})");
-    runInContext(code, ctx);
-  }
-  return {ctx, elements, requests};
-}
-
-test("the original combat screen also clears old controls and offers the manual-delete notice", async () => {
-  const calls = transport(), h = combatHarness();
-  const pending = h.ctx.openCombatMatch("unsupported");
-  await tick();
-  assert.equal(h.ctx.combatMatch, null);
-  assert.equal(h.ctx.combatHistory, null);
-  assert.equal(h.ctx.combatPresentation, null);
-  assert.equal(h.ctx.combatDecision, null);
-  assert.equal(h.ctx.combatPendingIntentDraft, null);
-  assert.equal(h.ctx.combatInteractionDraft, null);
-  assert.equal(h.ctx.combatAIValidationToken, null);
-  assert.equal(h.ctx.combatAutoRunning, false);
-  assert.equal(h.elements.get("combatWorkspace").hidden, true);
-  assert.equal(dialog().explanation.textContent, SAVED_FIGHT_UNSUPPORTED_MESSAGE);
-  dialog().keep.onclick();
-  await pending;
-  assert.equal(h.ctx.lists, 1);
-  assert.deepEqual(calls, []);
-});
-
-test("the original screen still opens a current fight and its recorded history", async () => {
-  const h = combatHarness();
-  const match = {match_id: "current", state: {}}, history = {boundaries: [{state_version: 1}]}, presentation = {actors: []};
-  h.ctx.api = async url => {
-    h.requests.push(url);
-    if (url.endsWith("/history")) return history;
-    if (url.endsWith("/presentation")) return presentation;
-    return match;
-  };
-  await h.ctx.openCombatMatch("current");
-  assert.equal(h.ctx.combatMatch, match);
-  assert.equal(h.ctx.combatHistory, history);
-  assert.equal(h.ctx.combatPresentation, presentation);
-  assert.equal(h.ctx.renders, 1);
-  assert.equal(h.elements.get("combatWorkspace").hidden, false);
-  assert.deepEqual(h.requests, ["/api/combat/matches/current", "/api/combat/matches/current/history", "/api/combat/matches/current/presentation"]);
-});
-
-test("the original fight list describes an unsupported save without calling it ready", async () => {
-  const h = combatHarness(), row = {match_id: "old-fight", status: "UNSUPPORTED", unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE};
-  h.ctx.combatCatalog = {};
-  h.ctx.loadFactoryFighters = () => {};
-  h.ctx.clearNode = element => element.replaceChildren();
-  h.ctx.document.createElement = tag => new Element(tag);
-  h.ctx.api = async () => [row];
-  runInContext(declaration("loadCombatMatches", combatSource), h.ctx);
-  await h.ctx.loadCombatMatches();
-  const card = h.elements.get("combatMatchList").firstChild;
+  runInContext(declaration("loadCombatMatches", combatSource), ctx);
+  await ctx.loadCombatMatches();
+  const card = list.firstChild;
   assert.equal(card.firstChild.lastChild.textContent, SAVED_FIGHT_UNSUPPORTED_MESSAGE);
-  assert.equal(card.lastChild.firstChild.href, "/tabletop?match=old-fight");
+  assert.equal(card.lastChild.href, "/tabletop?match=old-fight");
 });

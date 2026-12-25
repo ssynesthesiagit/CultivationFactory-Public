@@ -122,7 +122,7 @@ def operation(data, mid, name, *, table=None):
     if name.startswith('ai_'):
         if name == 'ai_step':
             return lambda: table.auto_step(mid, 0)
-        return lambda: combat.local_run(mid, maximum_steps=5)
+        return lambda: [combat.local_step(mid) for _ in range(5)]
     def matches(c):
         action = session.engine.action_catalog.get(c.source_definition_id)
         if action is None:

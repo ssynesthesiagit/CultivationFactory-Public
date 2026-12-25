@@ -73,7 +73,7 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     assert modifier.expires_on == "START_OF_SELF_NEXT_TURN"
     assert loaded.engine._ac_modifier(defender) == bonus
     assert defender.resources[QI] == qi - cost and not defender.reaction_available
-    boundary = fresh.history(mid)["boundaries"][-1]
+    boundary = fresh.persistence.history_boundaries(mid)["boundaries"][-1]
     [reaction] = [e["payload"] for e in boundary["events"]
                   if e["event_type"] == "REACTION_RESOLVED" and e["source_definition_id"] == QI_ARMOR]
     [attack] = [e["payload"] for e in boundary["events"] if e["event_type"] == "ATTACK_ROLLED"]

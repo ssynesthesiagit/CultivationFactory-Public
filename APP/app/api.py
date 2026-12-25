@@ -97,11 +97,6 @@ from app.models import (
     OwnerItemChoicesRequest,
     CustomItemsImportRequest,
     CombatControllerModeRequest,
-    CombatPreviewRequest,
-    CombatIntentSubmitRequest,
-    CombatLocalRunRequest,
-    CombatAIIntentValidateRequest,
-    CombatAIIntentExecuteRequest,
 )
 from catalog.service import CatalogService
 from canonical_catalog import CanonicalCatalogAuthorityService
@@ -381,7 +376,7 @@ def create_app(
     character_sheets = CharacterSheetService(db)
     character_sheets.take_from_old_packages()
     ai_provider = AIProviderService(db, transport=ai_transport, secret_store=ai_secret_store)
-    combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_aspect_authority,
+    combat = CombatService(settings.root_dir, settings.data_dir, authority=non_aspect_authority,
                            refresh_character=character_sheets.refresh)
     product_readiness = ProductReadinessService(db)
     session_token = secrets.token_urlsafe(32)
@@ -697,99 +692,10 @@ def create_app(
         """The buffs a character may start a fight with, and the AI's picks (owner 2026-09-29)."""
         return combat.factory_prefight_options(project_id)
 
-    @app.get("/api/combat/matches/{match_id}")
-    def combat_match_get(match_id: str) -> dict[str, Any]:
-        return combat.get_match(match_id)
-
-    @app.get("/api/combat/matches/{match_id}/presentation")
-    def combat_match_presentation(match_id: str, boundary: int | None = Query(default=None, ge=0)) -> dict[str, Any]:
-        return combat.presentation(match_id, boundary_index=boundary)
-
     @app.post("/api/combat/matches/{match_id}/controller-mode")
     def combat_match_controller_mode(match_id: str, body: CombatControllerModeRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.control(match_id, "controller", actor_id=body.actor_id,
+        return _tabletop(lambda: tabletop.control(match_id, actor_id=body.actor_id,
                                                   controller_mode=body.controller_mode))
-
-    @app.post("/api/combat/matches/{match_id}/pause")
-    def combat_match_pause(match_id: str) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.control(match_id, "pause"))
-
-    @app.post("/api/combat/matches/{match_id}/resume")
-    def combat_match_resume(match_id: str) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.control(match_id, "resume"))
-
-    @app.get("/api/combat/matches/{match_id}/decision")
-    def combat_match_decision(match_id: str) -> dict[str, Any]:
-        return combat.decision(match_id)
-
-    @app.post("/api/combat/matches/{match_id}/preview")
-    def combat_match_preview(match_id: str, body: CombatPreviewRequest) -> dict[str, Any]:
-        payload = body.model_dump(mode="json")
-        return combat.preview(match_id, payload["intent"], payload["reaction_decisions"])
-
-    @app.post("/api/combat/matches/{match_id}/intent")
-    def combat_match_intent(match_id: str, body: CombatIntentSubmitRequest) -> dict[str, Any]:
-        payload = body.model_dump(mode="json")
-        return combat.submit_intent(match_id, payload["intent"], payload["reaction_decisions"], payload["preview_id"])
-
-    @app.post("/api/combat/matches/{match_id}/suggest")
-    def combat_match_suggest(match_id: str) -> dict[str, Any]:
-        return combat.suggest(match_id)
-
-    @app.post("/api/combat/matches/{match_id}/local-step")
-    def combat_match_local_step(match_id: str, body: TabletopStepRequest | None = None) -> dict[str, Any]:
-        return _tabletop(lambda: combat.local_step(match_id, body.reactions if body else None))
-
-    @app.post("/api/combat/matches/{match_id}/auto-step")
-    def combat_match_auto_step(match_id: str, body: TabletopStepRequest | None = None) -> dict[str, Any]:
-        return combat.auto_step(match_id, body.reactions if body else None)
-
-    @app.post("/api/combat/matches/{match_id}/provider-step")
-    def combat_match_provider_step(match_id: str, body: TabletopStepRequest | None = None) -> dict[str, Any]:
-        return combat.provider_step(match_id, body.reactions if body else None)
-
-    @app.post("/api/combat/matches/{match_id}/local-run")
-    def combat_match_local_run(match_id: str, body: CombatLocalRunRequest) -> dict[str, Any]:
-        return _tabletop(lambda: combat.local_run(match_id, maximum_steps=body.maximum_steps))
-
-    @app.get("/api/combat/matches/{match_id}/dao-iching-audit")
-    def combat_match_dao_iching_audit(match_id: str) -> dict[str, Any]:
-        return combat.post_round_dao_iching_audit(match_id)
-
-    @app.get("/api/combat/matches/{match_id}/final-summary")
-    def combat_match_final_summary(match_id: str) -> dict[str, Any]:
-        return combat.final_summary(match_id)
-
-    @app.post("/api/combat/matches/{match_id}/snapshot")
-    def combat_match_snapshot(match_id: str) -> dict[str, Any]:
-        return combat.snapshot(match_id)
-
-    @app.get("/api/combat/matches/{match_id}/history")
-    def combat_match_history(match_id: str) -> dict[str, Any]:
-        return combat.history(match_id)
-
-    @app.get("/api/combat/matches/{match_id}/export")
-    def combat_match_export(match_id: str) -> FileResponse:
-        path = combat.export(match_id)
-        return FileResponse(path, media_type="application/zip", filename=path.name)
-
-    @app.get("/api/combat/matches/{match_id}/ai-frame")
-    def combat_match_ai_frame(match_id: str) -> dict[str, Any]:
-        return combat.ai_frame(match_id)
-
-    @app.post("/api/combat/matches/{match_id}/ai-intent/validate")
-    def combat_match_ai_validate(match_id: str, body: CombatAIIntentValidateRequest) -> dict[str, Any]:
-        return combat.ai_validate(match_id, body.action_intent.model_dump(mode="json"), body.rationale)
-
-    @app.post("/api/combat/matches/{match_id}/ai-intent/execute")
-    def combat_match_ai_execute(match_id: str, body: CombatAIIntentExecuteRequest) -> dict[str, Any]:
-        return combat.ai_execute(
-            match_id,
-            body.action_intent.model_dump(mode="json"),
-            body.validation_token,
-            body.rationale,
-            reactions=body.reactions,
-        )
 
     @app.get("/api/schemas/status")
     def schema_status() -> dict[str, Any]:
@@ -1312,7 +1218,7 @@ def create_app(
     seats = build_seats(combat, settings.data_dir, canonical_catalog)
     tabletop = seats.table
     app.state.agent_seats = seats
-    fights = FightRouter(settings, ai_provider, seats, combat._match_dir)
+    fights = FightRouter(settings, seats, combat._match_dir)
     app.state.fight_router = fights
     app.add_event_handler("shutdown", fights.close)
     app.include_router(match_routes(seats, route_class=fights.route_class()))

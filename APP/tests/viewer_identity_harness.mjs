@@ -143,7 +143,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   const pickerEnd = source.indexOf('$("#ttZoomIn")', pickerStart);
   assert.ok(pickerStart >= 0 && pickerEnd > pickerStart, 'production identity picker handlers');
   const funcs = ['currentViewer','isGMView','resetViewerPresentation','renderViewerIdentity','reconcileViewerIdentity',
-    'applyViewerChange','savePlayerView','selectGMView','openViewerPicker',
+    'recallMarks','applyViewerChange','savePlayerView','selectGMView','openViewerPicker',
     'rememberFogView','setFogPicker','mapFromState','loadMatch','readTableState','playsHere','menuHere','render',
     'fogAudience','roofAudience','visibility','rememberedCells','squareFogDebug','tabletopUrl','fogGeometry',
     'viewerIds','unseenByViewers','tokenLabels','tokenGeometry','tokenImage','renderTokens','playEvents','playEventBatch',

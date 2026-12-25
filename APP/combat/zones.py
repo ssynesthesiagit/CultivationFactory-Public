@@ -823,7 +823,7 @@ def uses_default_shape(engine: Any, actor: Any) -> bool:
     """Only an explicitly AI-controlled caster (or its companion) gets an unchosen talent."""
     modes = getattr(engine, "typed_control_modes", {}) or {}
     owner = actor.owner_id if not actor.primary_combatant else None
-    return modes.get(owner or actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+    return modes.get(owner or actor.entity_id) == "LOCAL_AUTO"
 
 
 def _shaped(ctx: Any, spec: dict[str, Any]) -> dict[str, Any]:

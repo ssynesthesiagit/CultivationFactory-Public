@@ -15,8 +15,8 @@ def ai_controlled(engine: Any, actor: Any) -> bool:
     Who controls a creature is a saved fact about the match, not a guess: the table records each
     participant's control mode when the match is created (``gate5_service``'s
     ``participant_control_modes``) and the engine keeps it on ``typed_control_modes``. A
-    LOCAL_AUTO/API_AUTO participant has nobody to press a button, so a plug-in that must ask that
-    creature a question decides for it; a MANUAL/SUGGESTED/MANUAL_AI_BRIDGE participant is the
+    LOCAL_AUTO participant has nobody to press a button, so a plug-in that must ask that
+    creature a question decides for it; a MANUAL/SUGGESTED participant is the
     table's to answer, and the service asks them (see ``gate5_service.answer_pending_choice``).
 
     A creature is looked up by its controlling participant -- the table drives summons, companions
@@ -37,6 +37,6 @@ def ai_controlled(engine: Any, actor: Any) -> bool:
     if actor is None or not modes:
         return False
     for key in (getattr(actor, "owner_id", None), getattr(actor, "entity_id", None)):
-        if key and modes.get(key) in {"LOCAL_AUTO", "API_AUTO"}:
+        if key and modes.get(key) == "LOCAL_AUTO":
             return True
     return False

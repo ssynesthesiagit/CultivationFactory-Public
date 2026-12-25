@@ -94,7 +94,7 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
         result = strike(answers)
     assert result["status"] == "COMMITTED"
     fresh = CombatService(ROOT, tmp_path)
-    boundary = fresh.history(mid)["boundaries"][-1]
+    boundary = fresh.persistence.history_boundaries(mid)["boundaries"][-1]
     loaded = fresh._load_session(mid)
     conditions = {c.condition_id for c in loaded.engine.state.actors[FOE].conditions.values()}
     assert loaded.engine.state.actors[PLAYER].resources == {

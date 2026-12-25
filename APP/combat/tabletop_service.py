@@ -40,7 +40,7 @@ from .tabletop import (
     table_section,
 )
 
-MANUAL_MODES = {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}
+MANUAL_MODES = {"MANUAL", "SUGGESTED"}
 FACTORY_PREFIX = "actor:factory."
 #: What a prompt says about a creature whose id no longer resolves to anyone in the fight. A player
 #: reads a name or this, never an entity id like "actor:factory.summon:3" (change standard item 13).
@@ -855,12 +855,11 @@ class TabletopService:
                         remembered_ids: tuple[str, ...] | None) -> dict[str, Any]:
         """Project one already loaded boundary into the table state."""
         engine = session.engine
-        # The table streams its history feed from /events, so the live boundary's feed (a replay of the whole journal) is skipped.
         from . import lazy_menu
         lazy_query = lazy_menu.active(engine)
         # On a computer's turn the table offers nobody a choice, so nothing asks what that creature could do.
         presentation = self.combat.presentation(
-            match_id, feed=False, session=session,
+            match_id, session=session,
             include_candidates=include_menu and not lazy_query and self._manual_turn(match_id, session))
         if engine is not None:
             # Physical weapon copies still in this creature's possession (drawn or
@@ -2251,15 +2250,14 @@ class TabletopService:
 
     @_one_at_a_time
     @_pending_writer
-    def control(self, match_id, command, **kwargs):
+    def control(self, match_id, **kwargs):
         """Serialize input-only controller changes with retained decisions.
 
         The existing combat HTTP endpoints and seat editor use the same table
         reservation as actions. No mechanical event is invented for a control
         edit; the execution binding sees its changed durable input revision.
         """
-        result = {"controller": self.combat.set_controller_mode,
-                  "pause": self.combat.pause, "resume": self.combat.resume}[command](match_id, **kwargs)
+        result = self.combat.set_controller_mode(match_id, **kwargs)
         fight_stream.publish_changed(match_id)
         return result
 
@@ -2294,9 +2292,7 @@ class TabletopService:
             return pending_response
         # Local Auto already accepts a loaded session. Keep its choice/commit on
         # the decision checked above instead of reloading a later turn.
-        local = decision["control_mode"] == "LOCAL_AUTO"
-        result = (self.combat.local_step(match_id, list(reactions or []), session=session, include_match=False)
-                  if local else self.combat.auto_step(match_id, list(reactions or [])))
+        result = self.combat.local_step(match_id, list(reactions or []), session=session, include_match=False)
         if result.get("status") == "AWAITING_REACTION":
             reaction = self._reaction_prompt(match_id, result.get("reaction_context") or {}, engine=session.engine)
             self._save_pending_action(match_id, {"schema": "TabletopPendingAction.v2", "method": "auto_step",
@@ -2311,15 +2307,10 @@ class TabletopService:
         if _receipt:
             self._prepare_committed_menu(match_id, session)
             return self._execution_receipt(session, result.get("status"))
-        # Local Auto committed the session loaded above. Use the same verified
+        # The step committed the session loaded above. Use the same verified
         # presentation boundary as manual actions instead of replaying the full
-        # fight once for event names and again for its post-action state. Other
-        # controller paths own their own session and retain ordinary loading.
-        committed = (self.combat.presentation_session(session)
-                     if local and result.get("status") == "COMMITTED"
-                     else None)
-        if defer_menu and result.get("status") == "COMMITTED" and committed is None:
-            committed = self._load_state_session(match_id)
+        # fight once for event names and again for its post-action state.
+        committed = self.combat.presentation_session(session) if result.get("status") == "COMMITTED" else None
         feed = self.events(match_id, after, engine=committed.engine if committed is not None else None)
         answered = {"status": result.get("status"), "events": feed,
                     "state": self.state(match_id, _session=committed,

@@ -5376,7 +5376,7 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
     assert table.act(mid, candidate.candidate_id, state['menu']['decision_id'], state['menu']['state_version'],
                      state['last_sequence'], [])['status'] == 'COMMITTED'
     fresh = CombatService(ROOT, tmp_path)
-    boundary = fresh.history(mid)['boundaries'][-1]
+    boundary = fresh.persistence.history_boundaries(mid)['boundaries'][-1]
     rolls = [e['payload'] for e in boundary['events'] if e['event_type'] == 'DAMAGE_ROLLED']
     dice_count = count * (2 if critical else 1)
     assert [roll['expression'] for roll in rolls] == [f'{dice_count}d8{modifier:+d}']

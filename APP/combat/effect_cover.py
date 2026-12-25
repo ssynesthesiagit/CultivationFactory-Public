@@ -474,7 +474,7 @@ def wall_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
         aim = getattr(candidate, "destination", None)
         if aim is None or section_at(engine, aim) is None:
             return False
-        computer = getattr(engine, "typed_control_modes", {}).get(actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+        computer = getattr(engine, "typed_control_modes", {}).get(actor.entity_id) == "LOCAL_AUTO"
         return None if not computer or breach(engine, actor) == (aim.x, aim.y) else False
     if parameters.get("wall_plan") == "wall_point":
         from . import zones
