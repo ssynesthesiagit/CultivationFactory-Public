@@ -8,7 +8,6 @@
      "type": "search"
     }
    ],
-   "manual_inline_choice": true,
    "activation": {
     "economy": "action",
     "requirement": null,

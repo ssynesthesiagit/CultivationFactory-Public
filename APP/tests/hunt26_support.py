@@ -16,7 +16,7 @@ GLAMER = "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min"
 EXPLOIT = "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes"
 
 
-def fight(tmp_path, talents, *, auto=False, foe_talents=(), skilled=False, foe_ac=14, legacy_choices=False):
+def fight(tmp_path, talents, *, auto=False, foe_talents=(), skilled=False, foe_ac=14):
     documents = [sheet(talents, cl=15, score=30, kit={"starting_kit": KIT}),
                  sheet(foe_talents, cl=15, kit={"starting_kit": KIT})]
     documents[1]["ability_scores_and_statistics"]["armor_class"]["base_value"] = foe_ac
@@ -31,9 +31,6 @@ def fight(tmp_path, talents, *, auto=False, foe_talents=(), skilled=False, foe_a
         sheet_file.write_text(json.dumps(document))
     bundles = [compile_character(documents[0], actor_id=ME, reaction_plan={"ask": True}),
                compile_character(documents[1], actor_id=FOE)]
-    if legacy_choices:
-        for row in bundles[0]["typed_passives"]:
-            row.pop("choice_owner", None)
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(

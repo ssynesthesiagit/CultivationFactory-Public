@@ -47,7 +47,7 @@ def _gap(a: tuple[int, int], b: tuple[int, int]) -> int:
 def test_the_fight_asks_before_an_ask_me_opportunity_attack_and_uses_the_answer(tmp_path):
     service, table, match_id = _fight(tmp_path)
     mover_id, guard_id = FACTORY_ACTOR_PREFIX + MOVER, FACTORY_ACTOR_PREFIX + GUARD
-    assert service._load_session(match_id).engine.typed_ask_reactors == frozenset({guard_id})  # the mover is on Auto
+    assert service._load_session(match_id).engine.typed_ask_reactors == frozenset({mover_id, guard_id})  # both are played by hand
 
     def menu():
         context = service.decision(match_id)["context"]

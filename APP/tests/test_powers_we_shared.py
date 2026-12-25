@@ -264,7 +264,7 @@ def test_one_printed_option_is_asked_once(monkeypatch):
     f.e.typed_ask_reactors = {ME}
     asked = []
     monkeypatch.setattr(typed_reactions, "_consent", lambda engine, row, actor, moment, **more: asked.append(moment))
-    f.save(ME, "WIS", success=False, condition="frightened")
+    f.i_force_save(ME, "WIS", condition="frightened")
     assert asked == ["D20_REROLL_SAVE"]
 
 

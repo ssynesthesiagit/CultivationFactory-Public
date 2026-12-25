@@ -494,13 +494,18 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
     last free space of it. What it does to objects comes first; something solid that still stands there ends the way, and
     the "stopped" effects follow. "barrier": what it does to each object or raised wall in its way before going on; each one
     counts against the most targets it may choose. "beside_ft": the creatures that near the way it went become the targets."""
+    from .creature_passage import finish
     from .gate2_runtime_models import Position
     from .objects import technique_used
     from .movement_routes import step
+    from .movement_speeds import can_move
     from .typed_executor import movement_distance_ft, run_effects
 
     engine, actor, grid = ctx.engine, ctx.actor, ctx.engine.grid
-    reach = movement_distance_ft(engine, actor, row["distance_ft"], ctx.numbers)
+    held = not can_move(engine, actor)
+    if held:
+        _held_fast(ctx)
+    reach = 0 if held else movement_distance_ft(engine, actor, row["distance_ft"], ctx.numbers)
     if row.get("barrier"):
         ctx.damage_cache["_targets_used"] = 0
     technique_used(ctx)
@@ -523,15 +528,19 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         path.append(cell)
         if grid.volume_legal(cell, footprint=shape, occupied_cells=taken):
             free = len(path)
+    went = path[:free]
     if free > 1:
-        step(engine, actor, path[:free], ctx.source)
+        step(engine, actor, went, ctx.source)
+        if actor.position in went:  # something on the way may have stopped it inside a creature
+            went = went[:went.index(actor.position) + 1]
+            finish(engine, actor, went, ctx.intent)
     if stopped:
         run_effects(ctx, row.get("stopped") or [])
     if row.get("beside_ft") is not None:
         ctx.typed.pop("_area_recipients_preselected", None)
         ctx.targets = [other for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id)
                        if other.active and other is not actor
-                       and min(engine._distance_actor_to_cell(other, cell) for cell in path[:free]) <= row["beside_ft"]]
+                       and min(engine._distance_actor_to_cell(other, cell) for cell in went) <= row["beside_ft"]]
         ctx.target = None
 
 
@@ -551,8 +560,13 @@ def _strike_barrier(ctx: Any, cell: Any, effects: list[dict[str, Any]]) -> None:
         ctx.damage_cache["_targets_used"] += 1
 
 
-def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
+def _held_fast(ctx: Any) -> None:
     from .history_feed import note
+
+    note(ctx.engine, ctx.source, ctx.actor, f"{ctx.action.display_name}: {ctx.actor.display_name} cannot move right now and stays put.")
+
+
+def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
     from .movement_routes import step
 
     engine, actor = ctx.engine, ctx.actor
@@ -564,7 +578,7 @@ def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
         if path and path[-1] != actor.position and engine.grid.distance_ft(path[-1], aim) < engine.grid.distance_ft(actor.position, aim):
             step(engine, actor, path, ctx.source)
         elif path is None:
-            note(engine, ctx.source, actor, f"{ctx.action.display_name}: {actor.display_name} cannot move right now and stays put.")
+            _held_fast(ctx)
     radius = row.get("radius_ft")
     if radius is None or not actor.active:
         return

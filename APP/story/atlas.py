@@ -18,7 +18,7 @@ DAY = 34  # as many pixels of the painted map as somebody covers in a day
 NEAR = 2  # days: that far around everybody knows the names
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def read(region: str, kind: str) -> dict[str, dict]:
     """The "roads" or the "cities" of a land."""
     text = (mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
@@ -42,9 +42,14 @@ def here(scene, kind: str = "cities") -> dict:
     return read(scene.land["key"], kind).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"], {})
 
 
+def where(scene) -> dict:
+    """The city or the far place that they are in. Around the home town, and on the road there, they are as good as at home."""
+    return here(scene) or here(scene, "roads")
+
+
 def spot(scene) -> list:
-    """Where on the map they are. On the road around the home town they are as good as there."""
-    return (here(scene) or here(scene, "roads") or {"at": scene.land["map"]["home"]})["at"]
+    """Where on the map they are."""
+    return where(scene).get("at") or scene.land["map"]["home"]
 
 
 def away(scene, one: dict) -> int:

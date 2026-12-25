@@ -55,8 +55,7 @@
           }
          ]
         }
-       ],
-       "choice_owner": "source"
+       ]
       },
       {
        "id": "hundred:enemy",
@@ -254,8 +253,7 @@
           "duration": "instant",
           "evidence": "APP/authority/bible/02_aspects_of_the_dao/26_flowers.md:58"
          }
-        ],
-        "choice_owner": "recipient"
+        ]
        }
       ],
       "inside": [

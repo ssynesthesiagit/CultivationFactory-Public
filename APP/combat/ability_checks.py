@@ -592,7 +592,7 @@ def movement_check_action(info):
         economy=EconomyKind.NONE, resolution_kind='TYPED', target_kind='SELF',
         parameters={'typed': {'effects': [{'type': 'scene_movement_check'}],
                     'numbers': info['numbers'], 'duration': {'kind': 'instant'},
-                    'manual_inline_choice': True, 'gm_adjudication': True}, 'expected_damage': 0,
+                    'gm_adjudication': True}, 'expected_damage': 0,
                     'scene_check_purpose': 'quiet_movement',
                     'description': 'Roll Dexterity (Stealth) to move quietly against a difficulty set by the GM. '
                         'Choose whether sound is the only obstacle or sight also matters. No action or cultivation '

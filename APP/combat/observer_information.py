@@ -266,18 +266,6 @@ def private_information(engine,actor):
     return [c.instance_id for c in actor.conditions.values() if c.condition_id in {SOURCE,READING}]
 
 
-def declaration_choices(action,info):
-    def declares(value):
-        if isinstance(value,dict):
-            return (value.get('type')=='information_source' and value.get('requires_declaration') is True
-                or any(declares(v) for v in value.values()))
-        return isinstance(value,list) and any(declares(v) for v in value)
-    typed=(action.parameters or {}).get('typed') or {}
-    if not declares(typed.get('effects',[])):return None
-    return action.model_copy(update={'parameters':{**action.parameters,
-        'typed':{**typed,'manual_inline_choice':True}}})
-
-
 def native_figment_profile(engine,source,data):
     """Classify an actual created figment, never its name or narration.
 

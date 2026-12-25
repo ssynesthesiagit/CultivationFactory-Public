@@ -382,6 +382,7 @@ def step(engine, actor, path, source):
     have intermediate occupied squares that are not legal stopping locations.
     """
     from . import typed_reactions, victory
+    from .movement_speeds import can_move
     from .voluntary_movement import path_allowed
 
     if not path_allowed(engine, actor, path):
@@ -403,7 +404,7 @@ def step(engine, actor, path, source):
                 typed_reactions.on_creature_event(engine, actor, "moved", moved_ft=int(engine.grid.distance_ft(previous, cell)))
                 typed_reactions.on_passed(engine, actor, cell)
             typed_reactions.on_moved_geometry(engine, actor, previous, cell)
-        if drag_stopped or not actor.active or actor.position != cell or engine._effective_speed(actor) <= 0 or engine.state.terminal_result is not None:
+        if drag_stopped or not actor.active or actor.position != cell or not can_move(engine, actor) or engine.state.terminal_result is not None:
             break
 
 

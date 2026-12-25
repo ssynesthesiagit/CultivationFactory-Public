@@ -84,6 +84,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   paid            true: only a technique its user pays CP for
   harmed          true: the trap that went off cost it Hit Points or a failed save
   least           at least this much, a number, "pb" or "half_hp": half the Hit Points it had (CP paid, HP regained or lost, feet moved)
+  beyond          more than this much
   rose            the healing brought the creature back from 0 Hit Points
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), "ally", "team", "enemy" (of the owner), hidden (when it attacked), stalking (hidden, or
                    concealed in a way its "hidden_also" rule counts), obscured,
@@ -1664,6 +1665,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("least") and int(event.get("amount") or 0) < (line["numbers"]["pb"] if line["least"] == "pb" else
                                                               (subject.current_hp + 1) // 2 if line["least"] == "half_hp" else line["least"]):
+        return False
+    if "beyond" in line and int(event.get("amount") or 0) <= line["beyond"]:
         return False
     if line.get("spent") and not {*([line["spent"]] if isinstance(line["spent"], str) else line["spent"])} & {*(event.get("spent") or paid(engine, actor))}:  # a resource id, or any of several
         return False

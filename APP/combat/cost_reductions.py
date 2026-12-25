@@ -121,7 +121,7 @@ def reductions(actor: Any, totals: dict[str, int]) -> dict[str, int]:
 def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """The state that makes the owner's next technique of an Aspect ("any": of whatever Aspect), or next ability whose id begins with
     one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
-    "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect). Paying ends it (``cut_used``). With "hp_each" the points
+    "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "forged": only for a Forged Technique). Paying ends it (``cut_used``). With "hp_each" the points
     are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used."""
     from .typed_executor import condition_rule_instances
     from .typed_reactions import _aspect
@@ -132,23 +132,56 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
     action = engine.action_catalog.get(source_id)
     typed = (action.parameters.get("typed") or {}) if action is not None else {"aspect": _aspect(source_id)}
     record, aspect = str(typed.get("source") or source_id), typed.get("aspect")
-    found = next(((iid, cut) for iid, cut in held
+    found = next(((iid, cut) for iid, cut in held if not cut.get("forged") or typed.get("forged_from")
                   if record.startswith(tuple(cut.get("sources") or ())) or aspect and cut.get("aspect") in (aspect, "any") and cut.get("but_not") != aspect), None)
     if found and found[1].get("hp_each"):
         return found[0], {**found[1], "amount": min(found[1]["amount"], (actor.current_hp - 1) // found[1]["hp_each"])}
     return found
 
 
-def cut_pools(cut: dict[str, Any]) -> Any:
+def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
+    """What the owner's Path takes off one of its techniques each turn (trait ``technique_cheaper``: {"of" (an Aspect, abilities, improvements or tags),
+    "amount", "minimum"}), while this turn's use is left. Only a technique it makes cheaper spends the use."""
+    from .effect_eligibility import once_gate
+    from .event_filters import _names
+    from .source_compilation import _traits
+    from .typed_reactions import _aspect
+
+    traits = list(_traits(engine, actor, "technique_cheaper"))
+    if not traits:
+        return None
+    action = engine.action_catalog.get(source_id)
+    typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {"source": source_id, "aspect": _aspect(source_id)}
+    own = {*_names(typed), *str((typed.get("modifier") or {}).get("id")).split("+"), typed.get("aspect")}
+    return next(((key, row) for row in traits
+                 if own & set(row["of"]) and not once_gate(engine, actor, key := f"cheaper:{row['feature_id']}", "turn")), None)
+
+
+def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:
+    """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
     from .typed_executor import CP_POOLS
 
-    return cut.get("pools") or CP_POOLS
+    if not any(amount for _rid, amount in rows):
+        return tuple(rows), []
+    rows, used = apply(engine, actor, rows, source_id), []
+    for found in (next_cut(engine, actor, source_id), cheaper(engine, actor, source_id)):
+        if found:
+            pools = found[1].get("pools") or CP_POOLS
+            paid_for = tuple((rid, max(min(amount, found[1]["minimum"]), amount - found[1]["amount"]) if rid in pools else amount) for rid, amount in rows)
+            if any(amount for rid, amount in rows if rid in pools):
+                used.append((found[0], sum(amount for _rid, amount in rows) - sum(amount for _rid, amount in paid_for)))
+            rows = paid_for
+    return rows, used
 
 
 def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> None:
     from .gate2_engine import lose_hp
     from .roll_modifiers import remove_instance
 
+    if iid not in actor.conditions:  # a trait's use of this turn
+        if points:
+            actor.turn_flags[iid] = True
+        return
     held = actor.conditions[iid]
     cut = held.data["rule"]["cost_cut"]
     if cut.get("hp_each"):

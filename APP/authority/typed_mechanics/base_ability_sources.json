@@ -859,6 +859,1051 @@
     "line": 134,
     "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
    }
+  },
+  "synergy.qi.air": {
+   "name": "Outer Wind Circulation",
+   "aspect_id": "tianxia.aspect.air",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
+    "line": 244,
+    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+   }
+  },
+  "synergy.qi.ash": {
+   "name": "Refined Cinder Circulation",
+   "aspect_id": "tianxia.aspect.ash",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
+    "line": 273,
+    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+   }
+  },
+  "synergy.qi.athletics": {
+   "name": "Meridian Flow Step",
+   "aspect_id": "tianxia.aspect.athletics",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
+    "line": 178,
+    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+   }
+  },
+  "synergy.qi.axes": {
+   "name": "Outer Hewing Qi",
+   "aspect_id": "tianxia.aspect.axes",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
+    "line": 218,
+    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+   }
+  },
+  "synergy.qi.barrage": {
+   "name": "Meridian-Guided Volley",
+   "aspect_id": "tianxia.aspect.barrage",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 178,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+   }
+  },
+  "synergy.qi.beastmastery": {
+   "name": "Meridian-Rein Command",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 192,
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0"
+   }
+  },
+  "synergy.qi.beauty": {
+   "name": "Perfumed Aura Circulation",
+   "aspect_id": "tianxia.aspect.beauty",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 205,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+   }
+  },
+  "synergy.qi.berserker": {
+   "name": "Impact-Meridian Circulation",
+   "aspect_id": "tianxia.aspect.berserker",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
+    "line": 163,
+    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+   }
+  },
+  "synergy.qi.blacksmith": {
+   "name": "Furnace Qi & Alloy Breath",
+   "aspect_id": "tianxia.aspect.blacksmith",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
+    "line": 198,
+    "file_sha256": "c36d970bbf9609cad1454ffa293246021648090a48ce8466e83b9705619773a7"
+   }
+  },
+  "synergy.qi.blood": {
+   "name": "Refined Circulation",
+   "aspect_id": "tianxia.aspect.blood",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
+    "line": 172,
+    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+   }
+  },
+  "synergy.qi.brute": {
+   "name": "Meridian-Lever Circulation",
+   "aspect_id": "tianxia.aspect.brute",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 161,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+   }
+  },
+  "synergy.qi.chains": {
+   "name": "Refined Chain Circulation",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "line": 179,
+    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+   }
+  },
+  "synergy.qi.daemonic_cultivation": {
+   "name": "Devil-Qi Engine",
+   "aspect_id": "tianxia.aspect.daemonic_cultivation",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
+    "line": 178,
+    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+   }
+  },
+  "synergy.qi.dark": {
+   "name": "Veiled Night Circulation",
+   "aspect_id": "tianxia.aspect.dark",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 169,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+   }
+  },
+  "synergy.qi.death": {
+   "name": "Grave Meridian",
+   "aspect_id": "tianxia.aspect.death",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
+    "line": 179,
+    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+   }
+  },
+  "synergy.qi.destruction": {
+   "name": "Condensed Calamity Engine",
+   "aspect_id": "tianxia.aspect.destruction",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
+    "line": 156,
+    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+   }
+  },
+  "synergy.qi.disease": {
+   "name": "Refined Plague Circulation",
+   "aspect_id": "tianxia.aspect.disease",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
+    "line": 152,
+    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+   }
+  },
+  "synergy.qi.dreams": {
+   "name": "Dream-Meridian Circulation",
+   "aspect_id": "tianxia.aspect.dreams",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
+    "line": 166,
+    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+   }
+  },
+  "synergy.qi.dual_wielding": {
+   "name": "Alternating Qi Circuit",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 141,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+   }
+  },
+  "synergy.qi.equipment": {
+   "name": "Armor as Circuit",
+   "aspect_id": "tianxia.aspect.equipment",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
+    "line": 136,
+    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+   }
+  },
+  "synergy.qi.fate": {
+   "name": "Fortune-Circulation Art",
+   "aspect_id": "tianxia.aspect.fate",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
+    "line": 169,
+    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+   }
+  },
+  "synergy.qi.fire": {
+   "name": "Refined Flame Circulation",
+   "aspect_id": "tianxia.aspect.fire",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+    "line": 251,
+    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+   }
+  },
+  "synergy.qi.flowers": {
+   "name": "Living Fragrance",
+   "aspect_id": "tianxia.aspect.flowers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
+    "line": 149,
+    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+   }
+  },
+  "synergy.qi.force": {
+   "name": "Refined Pressure Circuit",
+   "aspect_id": "tianxia.aspect.force",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
+    "line": 151,
+    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+   }
+  },
+  "synergy.qi.glass": {
+   "name": "Projected Lens Method",
+   "aspect_id": "tianxia.aspect.glass",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
+    "line": 153,
+    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+   }
+  },
+  "synergy.qi.gravity": {
+   "name": "Refined Gravitic Control",
+   "aspect_id": "tianxia.aspect.gravity",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
+    "line": 147,
+    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+   }
+  },
+  "synergy.qi.guardian": {
+   "name": "Protective Qi Shell",
+   "aspect_id": "tianxia.aspect.guardian",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 145,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+   }
+  },
+  "synergy.qi.the_hidden_eye": {
+   "name": "Ten-Thousand-Thread Sight",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 180,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0"
+   }
+  },
+  "synergy.qi.ice": {
+   "name": "Written Frost Geometry",
+   "aspect_id": "tianxia.aspect.ice",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
+    "line": 146,
+    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+   }
+  },
+  "synergy.qi.illusion": {
+   "name": "Mirage Qi",
+   "aspect_id": "tianxia.aspect.illusion",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
+    "line": 153,
+    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+   }
+  },
+  "synergy.qi.imbuement": {
+   "name": "Pattern-Inscribing Qi",
+   "aspect_id": "tianxia.aspect.imbuement",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
+    "line": 145,
+    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+   }
+  },
+  "synergy.qi.ink": {
+   "name": "Living Brush",
+   "aspect_id": "tianxia.aspect.ink",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
+    "line": 144,
+    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+   }
+  },
+  "synergy.qi.iron_fist": {
+   "name": "Meridian Palm Circulation",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 173,
+    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+   }
+  },
+  "synergy.qi.jester": {
+   "name": "Laughing-Meridian Circulation",
+   "aspect_id": "tianxia.aspect.jester",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
+    "line": 139,
+    "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202"
+   }
+  },
+  "synergy.qi.karma": {
+   "name": "Heavenly Calculation",
+   "aspect_id": "tianxia.aspect.karma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
+    "line": 148,
+    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+   }
+  },
+  "synergy.qi.life": {
+   "name": "Meridian Physician",
+   "aspect_id": "tianxia.aspect.life",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
+    "line": 147,
+    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+   }
+  },
+  "synergy.qi.lightning": {
+   "name": "Outer Thunder Circulation",
+   "aspect_id": "tianxia.aspect.lightning",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
+    "line": 161,
+    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+   }
+  },
+  "synergy.qi.magma": {
+   "name": "Mantle-Vein Circulation",
+   "aspect_id": "tianxia.aspect.magma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
+    "line": 140,
+    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+   }
+  },
+  "synergy.qi.metal": {
+   "name": "Refined Alloy Circulation",
+   "aspect_id": "tianxia.aspect.metal",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
+    "line": 140,
+    "file_sha256": "fd79b035273fdf71edc6cfcbf7b228c7ac1651630092e279ed5f474cb69f21c9"
+   }
+  },
+  "synergy.qi.monkey_style": {
+   "name": "Cloud-Skipping Qi",
+   "aspect_id": "tianxia.aspect.monkey_style",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
+    "line": 138,
+    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+   }
+  },
+  "synergy.qi.music": {
+   "name": "Harmonic Meridian Circulation",
+   "aspect_id": "tianxia.aspect.music",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
+    "line": 142,
+    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+   }
+  },
+  "synergy.qi.the_piercing_needle": {
+   "name": "Needle-Qi Extension",
+   "aspect_id": "tianxia.aspect.the_piercing_needle",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
+    "line": 164,
+    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141"
+   }
+  },
+  "synergy.qi.poison": {
+   "name": "Refined Venom Circulation",
+   "aspect_id": "tianxia.aspect.poison",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
+    "line": 150,
+    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+   }
+  },
+  "synergy.qi.protection": {
+   "name": "Refined Barrier Circulation",
+   "aspect_id": "tianxia.aspect.protection",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
+    "line": 133,
+    "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80"
+   }
+  },
+  "synergy.qi.puppetry": {
+   "name": "Projected Red Thread",
+   "aspect_id": "tianxia.aspect.puppetry",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
+    "line": 154,
+    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+   }
+  },
+  "synergy.qi.radiance": {
+   "name": "Refined Dawn Circulation",
+   "aspect_id": "tianxia.aspect.radiance",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
+    "line": 142,
+    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+   }
+  },
+  "synergy.qi.retribution": {
+   "name": "Measured Breath Scripture",
+   "aspect_id": "tianxia.aspect.retribution",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
+    "line": 118,
+    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2"
+   }
+  },
+  "synergy.qi.sabers": {
+   "name": "Crescent Blade Projection",
+   "aspect_id": "tianxia.aspect.sabers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
+    "line": 126,
+    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+   }
+  },
+  "synergy.qi.shadow": {
+   "name": "Refined Silhouette Circulation",
+   "aspect_id": "tianxia.aspect.shadow",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
+    "line": 135,
+    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0"
+   }
+  },
+  "synergy.qi.shield": {
+   "name": "Refined Shield-Qi Circulation",
+   "aspect_id": "tianxia.aspect.shield",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
+    "line": 144,
+    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+   }
+  },
+  "synergy.qi.sound": {
+   "name": "Harmonic Meridian Law",
+   "aspect_id": "tianxia.aspect.sound",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
+    "line": 145,
+    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+   }
+  },
+  "synergy.qi.source": {
+   "name": "Refined Source Circulation",
+   "aspect_id": "tianxia.aspect.source",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
+    "line": 143,
+    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9"
+   }
+  },
+  "synergy.qi.space": {
+   "name": "Refined Spatial Circulation",
+   "aspect_id": "tianxia.aspect.space",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
+    "line": 144,
+    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+   }
+  },
+  "synergy.qi.spear": {
+   "name": "Spear-Light Meridian",
+   "aspect_id": "tianxia.aspect.spear",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
+    "line": 128,
+    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+   }
+  },
+  "synergy.qi.stars": {
+   "name": "Refined Stellar Circulation",
+   "aspect_id": "tianxia.aspect.stars",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
+    "line": 148,
+    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+   }
+  },
+  "synergy.qi.sword": {
+   "name": "Ten-Thousand Sword Circulation",
+   "aspect_id": "tianxia.aspect.sword",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+    "line": 135,
+    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+   }
+  },
+  "synergy.qi.thread": {
+   "name": "External Qi Silk",
+   "aspect_id": "tianxia.aspect.thread",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
+    "line": 136,
+    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69"
+   }
+  },
+  "synergy.qi.unmaking": {
+   "name": "Controlled Release",
+   "aspect_id": "tianxia.aspect.unmaking",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
+    "line": 143,
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+   }
+  },
+  "synergy.qi.verdant_growth": {
+   "name": "Seed-Script Circulation",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 142,
+    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+   }
+  },
+  "synergy.qi.void": {
+   "name": "Hollow Meridian Calculation",
+   "aspect_id": "tianxia.aspect.void",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
+    "line": 137,
+    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+   }
+  },
+  "synergy.qi.wax": {
+   "name": "Perfect Temper",
+   "aspect_id": "tianxia.aspect.wax",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
+    "line": 288,
+    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+   }
+  },
+  "synergy.qi.weather": {
+   "name": "Heavenly Breath Method",
+   "aspect_id": "tianxia.aspect.weather",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
+    "line": 128,
+    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+   }
+  },
+  "synergy.qi.wrestling": {
+   "name": "Meridian-Binding Circulation",
+   "aspect_id": "tianxia.aspect.wrestling",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+    "line": 131,
+    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+   }
+  },
+  "synergy.qi.yin": {
+   "name": "Sinking Meridian",
+   "aspect_id": "tianxia.aspect.yin",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
+    "line": 133,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+   }
+  },
+  "synergy.spirit.air": {
+   "name": "Wind-Intent Perception",
+   "aspect_id": "tianxia.aspect.air",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
+    "line": 246,
+    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+   }
+  },
+  "synergy.spirit.ash": {
+   "name": "Funeral-Memory Resonance",
+   "aspect_id": "tianxia.aspect.ash",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
+    "line": 274,
+    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+   }
+  },
+  "synergy.spirit.athletics": {
+   "name": "Intent Before Footfall",
+   "aspect_id": "tianxia.aspect.athletics",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
+    "line": 179,
+    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+   }
+  },
+  "synergy.spirit.axes": {
+   "name": "Ancestral Execution Axe",
+   "aspect_id": "tianxia.aspect.axes",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
+    "line": 219,
+    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+   }
+  },
+  "synergy.spirit.barrage": {
+   "name": "Intent-Piercing Shot",
+   "aspect_id": "tianxia.aspect.barrage",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 179,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+   }
+  },
+  "synergy.spirit.beastmastery": {
+   "name": "Beast-Heart Resonance",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 190,
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0"
+   }
+  },
+  "synergy.spirit.beauty": {
+   "name": "Soul-Mirror Presence",
+   "aspect_id": "tianxia.aspect.beauty",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 204,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+   }
+  },
+  "synergy.spirit.berserker": {
+   "name": "Battle-Intent Resonance",
+   "aspect_id": "tianxia.aspect.berserker",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
+    "line": 164,
+    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+   }
+  },
+  "synergy.spirit.brute": {
+   "name": "Intent-Redirecting Hand",
+   "aspect_id": "tianxia.aspect.brute",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 162,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+   }
+  },
+  "synergy.spirit.dreams": {
+   "name": "Lucid Soul",
+   "aspect_id": "tianxia.aspect.dreams",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
+    "line": 165,
+    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+   }
+  },
+  "synergy.spirit.dual_wielding": {
+   "name": "Two Hands, One Intent",
+   "aspect_id": "tianxia.aspect.dual_wielding",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
+    "line": 142,
+    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+   }
+  },
+  "synergy.spirit.fate": {
+   "name": "Auspicious Soul",
+   "aspect_id": "tianxia.aspect.fate",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
+    "line": 168,
+    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+   }
+  },
+  "synergy.spirit.fire": {
+   "name": "Vow-Flame Resonance",
+   "aspect_id": "tianxia.aspect.fire",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+    "line": 253,
+    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+   }
+  },
+  "synergy.spirit.flowers": {
+   "name": "Soul Blossom",
+   "aspect_id": "tianxia.aspect.flowers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
+    "line": 148,
+    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+   }
+  },
+  "synergy.spirit.glass": {
+   "name": "Faultline Witness",
+   "aspect_id": "tianxia.aspect.glass",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
+    "line": 154,
+    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+   }
+  },
+  "synergy.spirit.ink": {
+   "name": "Soul Ink",
+   "aspect_id": "tianxia.aspect.ink",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
+    "line": 145,
+    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+   }
+  },
+  "synergy.spirit.jester": {
+   "name": "Mirror of Pride",
+   "aspect_id": "tianxia.aspect.jester",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
+    "line": 138,
+    "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202"
+   }
+  },
+  "synergy.spirit.karma": {
+   "name": "Soul Ledger",
+   "aspect_id": "tianxia.aspect.karma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
+    "line": 147,
+    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+   }
+  },
+  "synergy.spirit.life": {
+   "name": "Soul-Warmth Continuity",
+   "aspect_id": "tianxia.aspect.life",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
+    "line": 148,
+    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+   }
+  },
+  "synergy.spirit.lightning": {
+   "name": "Thunder-Omen Shock",
+   "aspect_id": "tianxia.aspect.lightning",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
+    "line": 163,
+    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+   }
+  },
+  "synergy.spirit.magma": {
+   "name": "Furnace-Soul Awakening",
+   "aspect_id": "tianxia.aspect.magma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
+    "line": 142,
+    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+   }
+  },
+  "synergy.spirit.monkey_style": {
+   "name": "Laughing Soul",
+   "aspect_id": "tianxia.aspect.monkey_style",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
+    "line": 139,
+    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+   }
+  },
+  "synergy.spirit.music": {
+   "name": "Soul-Resonance Art",
+   "aspect_id": "tianxia.aspect.music",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
+    "line": 143,
+    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+   }
+  },
+  "synergy.spirit.sabers": {
+   "name": "Ancestral Execution Name",
+   "aspect_id": "tianxia.aspect.sabers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
+    "line": 127,
+    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+   }
+  },
+  "synergy.spirit.smoke": {
+   "name": "Incense of the Hidden Name",
+   "aspect_id": "tianxia.aspect.smoke",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
+    "line": 144,
+    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14"
+   }
+  },
+  "synergy.spirit.sword": {
+   "name": "Sword-Soul Resonance",
+   "aspect_id": "tianxia.aspect.sword",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+    "line": 136,
+    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+   }
+  },
+  "synergy.spirit.unmaking": {
+   "name": "Unmake the Binding",
+   "aspect_id": "tianxia.aspect.unmaking",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
+    "line": 144,
+    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+   }
+  },
+  "synergy.spirit.warleader": {
+   "name": "Commander of Shared Intent",
+   "aspect_id": "tianxia.aspect.warleader",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
+    "line": 135,
+    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+   }
+  },
+  "synergy.spirit.wax": {
+   "name": "Memory in the Wax",
+   "aspect_id": "tianxia.aspect.wax",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
+    "line": 289,
+    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+   }
+  },
+  "synergy.spirit.wrestling": {
+   "name": "Soul-Gripping Intent",
+   "aspect_id": "tianxia.aspect.wrestling",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+    "line": 132,
+    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+   }
+  },
+  "synergy.spirit.yin": {
+   "name": "Receptive Soul",
+   "aspect_id": "tianxia.aspect.yin",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
+    "line": 132,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+   }
   }
  }
 }

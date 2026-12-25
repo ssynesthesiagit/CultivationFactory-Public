@@ -276,8 +276,8 @@ def resolve(combat, table, mid, cid, *, auto=False, selection="USE"):
     raise AssertionError("Unbounded prompts")
 
 
-def analyzed_fight(tmp_path, *, auto=False, foe_ac=14, legacy_choices=False):
-    combat, table, mid = fight(tmp_path, [EXPLOIT, "tianxia.path.body_refining.feature.extra_attack"], auto=auto, skilled=True, foe_ac=foe_ac, legacy_choices=legacy_choices)
+def analyzed_fight(tmp_path, *, auto=False, foe_ac=14):
+    combat, table, mid = fight(tmp_path, [EXPLOIT, "tianxia.path.body_refining.feature.extra_attack"], auto=auto, skilled=True, foe_ac=foe_ac)
     result, _ = resolve(combat, table, mid, candidate(table, mid, "Analyze", EXPLOIT_FOE), auto=auto)
     assert result["status"] == "COMMITTED"
     assert any(c.condition_id == "condition:typed.analyzed_by" and c.source_actor_id == EXPLOIT_ME

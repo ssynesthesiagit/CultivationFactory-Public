@@ -138,7 +138,7 @@ def ready(ctx, _row):
             limit_duration(ctx.__class__(engine, actor, ctx.action, ctx.intent, {**ctx.typed, 'duration': {'kind': lasts}}, [actor], actor), {})
             lasts = 'concentration'
     run_effects(ctx, [{'type': 'condition', 'condition': 'readied', 'applies_to': 'self', 'duration': lasts, 'condition_data': {
-        'label': f'Readied: {name}, when {words}', 'choice_owner': True, 'answer': {
+        'label': f'Readied: {name}, when {words}', 'answer': {
             'feature_id': READY, 'block': 'generic', 'name': f'Ready: {name}', 'ask': True, 'costs': [], 'numbers': {}, **moment,
             'effects': [{'type': 'release_ready', 'act': effect}]}}}])
 
