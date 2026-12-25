@@ -8,6 +8,7 @@ from combat import placement_menu
 from combat.ai_worth import Worth
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
+from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
 from combat.target_knowledge import personal_memory
@@ -32,6 +33,7 @@ def spent(session):
 # ---- what it does
 def test_the_strongest_affordable_strike_is_used_paid_and_saved(tmp_path):
     combat, mid, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
+    combat.controller = LocalDeterministicController()  # the scores alone, without the character's own taste
     before = session.engine.state.actors[OWNER].resources["resource:core.qi"]
     combat.set_controller_mode(mid, actor_id=OWNER, controller_mode="LOCAL_AUTO")
     result = combat.local_step(mid)

@@ -288,15 +288,8 @@ def native_scores(combat, engine, known: set[str], *, session=None, candidate_id
     if requested is not None and not any(c.candidate_id in requested for c in context.legal_candidates):
         return {}  # a menu containing only picker roots has no concrete score
     from .gate4_controller import LocalDeterministicController
-    controller = combat.controller
-    if (type(controller) is LocalDeterministicController
-            and getattr(controller.choose_primary_action, '__func__', None)
-                is LocalDeterministicController.choose_primary_action):
-        pick = controller.score_primary_projection(context, requested)
-    else:
-        # Public/custom choice adapters keep their existing scoring contract.
-        # Never inject a new keyword into an overridden controller method.
-        pick = controller.choose_primary_action(context)
+
+    pick = LocalDeterministicController().score_primary_projection(context, requested)
     result = {row.candidate_id: row.total for row in pick.record.scored_alternatives}
     if boundary is not None:
         cache[key] = result

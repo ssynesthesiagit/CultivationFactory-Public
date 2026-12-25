@@ -1,6 +1,6 @@
 """A war: two crowds go at each other, and the character stands in the middle of one of them.
 
-The land's file says who comes to blows, where and over what (regions/*_wars.md); one breaks out in every second season. It is a war as
+The land's file (regions/*_wars.md) and whoever writes new ones (fresh.py) say who comes to blows, where and over what; one breaks out in every second season. It is a war as
 well when anywhere in the story a crowd comes at the character. Of the whole crowd the game fights out what is near the character, blow by
 blow like any other fight (fight.py): the knot they stand in, and the one on either side of it. The rest is counted. Every push costs both
 sides people, and it costs them more or less by how it goes near the character. After three pushes it is decided, and everybody hears of
@@ -9,7 +9,6 @@ it. Whoever goes down or walks off has the rest of it go on without them, as it 
 from __future__ import annotations
 
 from functools import lru_cache
-import random
 import re
 
 from . import days, fight, mind, mortal, standing, treasures
@@ -50,10 +49,12 @@ def wars(region: str) -> list[dict]:
 
 
 def breaks(world, land: dict, at: int) -> dict:
-    """The war of these two seasons."""
-    every = list(wars(land["key"]))
-    random.Random(world.reign).shuffle(every)
-    return every[at // DAY // (2 * days.SEASON) % len(every)]
+    """The war of these two seasons. It is settled when somebody first asks for it."""
+    this, known = str(at // DAY // (2 * days.SEASON)), world.setting(f"war {land['key']}", {})
+    if this not in known:
+        known = dict([*known.items()][-1:]) | {this: world.fresh.take(land["key"], "war")}
+        world.set(f"war {land['key']}", known)
+    return known[this]
 
 
 # The ranks

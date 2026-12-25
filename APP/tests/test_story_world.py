@@ -1362,7 +1362,10 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     play.act(who, "It comes out.", "TIME | 1 hour")
     play.act(who, "It comes to a head.", "TIME | 1 hour")
     assert "In the middle of it something comes to light" in play.asked[-2] and "has come for it as well" in play.asked[-2]
+    rival, home = world.thing(who["player"])["data"]["errand"]["rival"]
+    assert world.thing(rival)["place"] == seen["place"]["id"] != home
     play.act(who, "You turn back.", "The way home.", "TIME | 1 hour\nLEFT | went home")
+    assert world.thing(rival)["place"] == home
 
     held = comes(play, who, "sale")
     monkeypatch.setattr(great, "WANTED", (.5, .5))

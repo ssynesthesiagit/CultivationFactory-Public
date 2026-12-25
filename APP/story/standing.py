@@ -314,8 +314,9 @@ def take(scene, marks: list[dict], title: str) -> str:
     if opens:
         days.over(world, kind["sale"]["at"], world.now // DAY)
     one["data"]["errand"]["find"] = treasures.perhaps(world, *((1, 1) if opens else treasures.FOUND[errand["danger"]]), scene.place["id"], scene.land["key"])
-    if opens and (others := [other for other in days.able(world, scene.land, scene.place["id"]) if other["id"] != mate["id"]]):
-        one["data"]["errand"]["rival"] = mortal.chance.choice(others)["id"]
+    if opens and (others := [other for other in days.able(world, scene.land, town) if other["id"] != mate["id"]]):
+        rival = mortal.chance.choice(others)
+        one["data"]["errand"]["rival"] = [rival["id"], rival["place"]]
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     if hired:
         pay += f" What it is like in {hired}: {mortal.chance.choice(scene.city['lines'])}"
@@ -343,7 +344,8 @@ def now(scene) -> str:
     if find:  # it is where they are by now
         with world.saving():
             world.change(there["id"], holder=scene.place["id"])
-            if rival := world.thing(on.get("rival")):
+            if "rival" in on:
+                rival = world.thing(on["rival"][0])
                 find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.does(rival, "weaker", world.bond(rival["id"], one["id"]))])
                 world.change(rival["id"], place=scene.place["id"])
     frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
@@ -416,7 +418,7 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dic
     if on["part"] < PASSAGES and not left:
         return marks
     del data["errand"]
-    world.change(on["mate"], place=on["from"])
+    _part(world, on)
     world.set("clock", max(world.now, on["until"]) + back)
     done = not left and on["failed"] < SPOILT
     if "level" in on:
@@ -438,13 +440,19 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dic
     return marks + gain(one, ATTAINED[errand["danger"]] * one["body"]["level"])
 
 
+def _part(world, on: dict) -> None:
+    """Whoever was out there goes back to where they live."""
+    for who, home in ((on["mate"], on["from"]), *([on["rival"]] if "rival" in on else [])):
+        world.change(who, place=home)
+
+
 def alone(scene, one: dict) -> None:
     """Whoever was out with somebody who has just died goes home without them."""
     if not (on := one["data"].get("errand")):
         return
     world, far = scene.world, on.get("days", 0)
     del one["data"]["errand"]
-    world.change(on["mate"], place=on["from"])
+    _part(world, on)
     if "level" in on:
         world.happened(f"{world.thing(on['mate'])['name']} came back from {on['title']} without {one['name']}.", place=on["from"], region=scene.party["region"], reach="region", about=(on["mate"], one["id"]), at=world.now + far * DAY)
 

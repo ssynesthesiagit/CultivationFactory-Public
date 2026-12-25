@@ -1,0 +1,25 @@
+"""One plain line about why, taken from the same numbers the heart chose with (nothing is made up: every sentence needs its fact to be true)."""
+import numpy as np
+from .nature import C, MEAN, TRAITS
+def why(raw, o, i, best, mem, names):
+    """None when nothing stands out: then the built-in AI's own sentence is kept."""
+    c = raw["cands"][i]; x = o["cand"][i]; n = lambda k: float(x[C[k]]); t = o["seat"][int(o["target"][i])]; T = names.get(t, "the enemy"); me = names.get(raw["me"], "it"); foe = n("foe") > 0
+    share = (o["temper"] - MEAN) * o["deeds"][i]; share = share - ((o["temper"] - MEAN) * o["deeds"]).mean(0); lead = [TRAITS[k] for k in np.argsort(-share) if share[k] > .08]
+    pals = {a[0]: names.get(a[0], "a friend") for a in raw["actors"] if raw["rel"].get(a[0]) == "A"}
+    hurt = {}
+    for _, src, dst, hp, _ in mem.blows.values():
+        if hp and src == t and dst in pals: hurt[dst] = hurt.get(dst, 0) + hp
+    friend = pals[max(hurt, key=hurt.get)] if hurt else None; helped = next((pals[a] for a in pals if mem.mine(a)["target"] == t), None) if foe else None
+    say = {"wrath": f"{T} hurt {friend}, and that is not forgiven" if foe and n("fgrudge") > .03 and friend else f"{T} drew blood, and gets an answer" if foe and n("grudge") > .03 else None,
+           "shield": f"{names.get(t, 'a friend')} needs help more than an enemy needs hurting" if n("ally") else f"{T} is hurting {friend}, so this one draws the blows" if foe and n("fgrudge") > .03 and friend else "stays close to the friend who needs it most" if n("move") and n("toneed") > .1 else None,
+           "ruthless": f"{T} can be finished now" if foe and n("kill") else f"one heavy blow at {T} decides more than caution" if foe and n("dealt") > .35 else None,
+           "fixed": f"stays on {T} until it is done" if foe and n("sametarget") else None,
+           "bold": "closes in instead of waiting" if n("move") and n("closing") > .1 else f"meets {T} face to face" if foe and n("melee") and n("strike") else None,
+           "cunning": f"takes away what {T} can do before striking" if foe and n("ctrl") > .1 and not n("strike") else "looks for the angle nobody watches" if n("move") and (n("covered") > 0 or n("near1") > n("near0")) else "strikes from where it cannot be reached" if n("strike") and not n("melee") else "a trick first, the blow after" if n("feint") else None,
+           "patient": "prepares now to win later" if n("prep") else "holds and waits for the mistake" if n("end") or n("dodge") else None,
+           "showy": "shows something it has not shown yet" if not n("move") and not n("end") and n("used") == 0 else None}
+    for k in lead:
+        if say.get(k): return say[k]
+    if helped and n("focus"): return f"joins {helped} against {T}"
+    if i != best and foe and n("kill"): return f"{T} can be finished now"
+    return None

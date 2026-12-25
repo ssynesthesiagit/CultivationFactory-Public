@@ -28,7 +28,7 @@ from .gate2_runtime_models import ActionIntent, Position, ReactionDecision
 from .gate3_storage import Gate3MatchStore
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_decision_context, build_reaction_context
-from .gate4_controller import LocalDeterministicController
+from .daoheart import DaoheartController
 from .gate4_engine import Gate4ControllerEngine
 from .gate4_models import DecisionRecord, ReactionContext
 from .gate4_persistence import Gate4Persistence, Gate4PersistentSession
@@ -196,7 +196,7 @@ class CombatService:
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
         self.characters_root = self.userdata_root / "character_sheets"
-        self.controller = LocalDeterministicController()
+        self.controller = DaoheartController()
         self._dao_policies: dict[str, dict[str, Any] | None] = {}
         # What is worked out from one saved state of a fight (legal candidates, the decision menu); see _state_key.
         self._derived: OrderedDict[tuple[str, Any], dict[str, Any]] = OrderedDict()
@@ -1814,7 +1814,7 @@ class CombatService:
             if candidates is None:
                 candidates = self._legal_candidates(session, knowledge_only=True, progress_guard=progress_guard)
             known = self._derived_get(key, 'observed_roster') if key is not None else None
-            context = build_decision_context(session.engine, policy, for_ai=True,
+            context = build_decision_context(session.engine, policy, for_ai=True, recent_event_limit=120,  # what the fighter remembers of the fight
                                              prepared_candidates=candidates, known_actors=known)
         if key is not None:
             self._derived_put(key, name, context)

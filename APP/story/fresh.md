@@ -873,3 +873,31 @@ the medicine that saved the town in spring is killing it in autumn
 the oldest person in town has been robbed of thirty years
 a body has been found, and its owner is alive and complains
 the bridge has fallen under one person, and carried an ox cart the hour before
+
+# Hosts
+the crews of three wrecked ships, who have been told that this place burnt the false light
+tax riders who have not been paid for two years and have decided to collect
+a wedding party that was insulted here, with all of the bride's uncles
+the dead of a battle that was fought here before there was a town
+farmers whose river was led away to fill the town's ponds
+a troop of deserters with a wagon full of stolen banners
+beasts out of the hills, walking in step
+a band of children who have not grown since the year of the plague
+the pupils of a dead master, who has told all of them in one dream where to go
+rats, and among them some that stand upright
+miners who came up in the wrong place and like it better here
+pilgrims who have come for a relic and will not go home with a picture of it
+scarecrows from eleven villages
+a rich family's private army, sent to fetch back one runaway cook
+the unburied, who want the ground that they were promised
+bandits who have been offered an amnesty if they bring in this place
+people of frost, who come as far south as the cold does
+a caravan's guards after the caravan has died of thirst at a locked well
+monks of a poor temple, who have worked out what is owed to them since it was founded
+wild dogs behind a man on all fours
+boat people whose moorings were sold from under them
+statues that have climbed down from a hall which nobody has dusted
+fishers from a village that the sea has already taken, dripping
+hired blades of two sides that have both gone bankrupt
+a drowned bell's ringers, still in their ropes
+lepers from the island, who have been sent no rice since autumn

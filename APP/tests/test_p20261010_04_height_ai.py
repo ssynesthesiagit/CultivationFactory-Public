@@ -12,6 +12,7 @@ from combat import attack_reach, falling, flight, target_knowledge, targeting
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
+from combat.gate4_controller import LocalDeterministicController
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, sheet
 from tests.persistence_support import replays
@@ -48,6 +49,7 @@ def _manual(session, kind):
 
 def _cold(data, mid):
     service = CombatService(ROOT, data)
+    service.controller = LocalDeterministicController()  # the scores alone, without the character's own taste
     session = service._load_session(mid)
     assert replays(session)
     return service, session
@@ -65,6 +67,7 @@ def _fight(data, *, foes=None, my_kit=BOW_KIT, foe_kit=AXE_KIT, terrain=(),
     arena.update(stable_id="battlefield:test.height_ai", width_squares=12, height_squares=10,
                  starting_positions=positions, terrain_regions=list(terrain))
     service = CombatService(ROOT, data)
+    service.controller = LocalDeterministicController()  # the scores alone, without the character's own taste
     session = service.persistence.create_match(
         match_seed="P20261010-04-HEIGHT", maximum_rounds=10, typed_bundles=bundles, battlefield=arena,
         roster_setup={"primary_actor_ids": list(positions),
