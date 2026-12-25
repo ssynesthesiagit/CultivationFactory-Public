@@ -27,7 +27,7 @@
   "gate": "Foot of the River Stair",
   "host": "Teacher Sarayu, a tall woman with chalk up to the elbows who answers every question with a better one",
   "trial": {
-    "is": "a day and a night of being asked: by old turtles in the river, by a stranger in a debating pit and by a court in a dream",
+    "is": "a day and a night of being asked: by old turtles in the river, by whoever sits in the place where one is sent after that, and by a court in a dream",
     "words": "river|water|turtles?|steps?|answer|go (?:down|in)",
     "begins": "{name} draws a leaf out of the jar on the lowest step and has to read it out before everybody: “{along}” Then they wade out to the turtles with the others.",
     "dice": "WORD",
@@ -36,7 +36,7 @@
     "end": "the light comes, {name} wakes of their own accord with the leaf in their hand, and nothing stands on it any more, and {host}, is sitting beside the mat with a closed face",
     "stages": [
       {"place": "The Backs", "about": "Nine river turtles as wide as ox carts, lying in a row across the brown Vetra at first light, each with moss, candle ends and a small shrine on its shell, and the current pulling between them.", "work": "They are citizens and very old, and each asks something before it lets anybody step on. A back sinks a little under a lie and more under a boast. Others are standing on the same back, and whoever falls in is taken along by the river.", "hour": "morning", "events": 2},
-      {"place": "The Pit of Questions", "about": "A round pit of worn stone steps, packed with people who have brought their lunch, a jar of folded leaves in the middle, two flat stones to stand on, and an old crow on a post who keeps the score.", "work": "Each candidate draws a second leaf here, and has to defend aloud what stands on it against a stranger, whether they believe it or not. Whoever loses has to take over what the winner is carrying: a debt, a vow, a sick mother. One may win by a lie, and somebody in the pit always knows.", "hour": "afternoon", "events": 3},
+      {"place": "The Pit of Questions", "changes": true, "about": "A round pit of worn stone steps, packed with people who have brought their lunch, a jar of folded leaves in the middle, two flat stones to stand on, and an old crow on a post who keeps the score.", "work": "Each candidate draws a second leaf here, and has to defend aloud what stands on it against a stranger, whether they believe it or not. Whoever loses has to take over what the winner is carrying: a debt, a vow, a sick mother. One may win by a lie, and somebody in the pit always knows.", "hour": "afternoon", "events": 3},
       {"place": "The Sleeping Hall", "about": "A long low hall without a lamp, ninety mats side by side under one net, the smell of jasmine and lamp oil, and the breath of everybody at once.", "work": "Whoever lies down here dreams the same dream as all the others, and in it sits a court. It calls people whom they know, living or dead, and lets them say how it was. What is done in the dream is still done in the morning, and those who do not wish to wake are not woken.", "hour": "nightfall", "events": 1}
     ]
   },

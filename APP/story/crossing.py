@@ -20,6 +20,7 @@ Then {place}. {looks} {eyes} {hand})"""
 NEW = "{name} has never been here: show by these what kind of town it is, and say in plain words what they are. {spots}"
 CITIES = "OTHER TOWNS that people here speak of, with the days on horses and boats, which cost money, and the days on foot: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there. {map}"
 CHARTED, BARE = "{name} has a painted map of the land.", "{name} has no map of the land, and whoever is asked for the way only points. {none}"
+SAILS = "ship sail sea caravan sledge passage"  # whoever says one of these may mean any of the lands
 MANY = 8  # as many towns do people speak of
 AGAIN = "{name} has been here before: show what is still the same and one thing that has changed."
 
@@ -64,7 +65,8 @@ def meant(scene, words: str) -> dict:
     if great.busy(scene) or scene.stays:
         return {}
     home = lambda title: " home" * (title == scene.land["map"]["town"])
-    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(scene, way)) for title, way in every(scene).items()} | {
+    lands = {title: (way, mortal.region(way["to"])) for title, way in every(scene).items()}  # called by its whole name: silver is money, and a ladder leads to every loft
+    return {title: ("cross", f"{land['name']} {land['native']} {SAILS}", _worth(scene, way)) for title, (way, land) in lands.items() if any(roads.called(name, words) for name in (land["name"], land["native"], *SAILS.split()))} | {
         title + atlas.walks(words): ("travel", title + home(title), atlas.long(atlas.away(scene, one))) for title, one in _towns(scene).items() if any(roads.called(name, words) for name in (title, home(title)))}
 
 

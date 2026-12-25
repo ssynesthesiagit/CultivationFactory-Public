@@ -152,7 +152,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The elders have asked the mountain beforehand, and it has said that it would like to be weighed for once. It is only not certain on which side of the scale.
 - He is no inspector. He was a disciple here, forty years ago, and was thrown out, and has carried this warrant about with him until he dared to.
 
-## It has got about in the Long Draught that {name} came through the mountain too quickly. {who} says so, and does not mean it unkindly, but they have worked it out: three hours are missing between the Let Rooms and the Gallery, on {name}'s lamp. Somebody must have carried them, or have let them by. They will hold their tongue. They only want to know the way. Others have come nearer in the meantime, with their blankets round their shoulders, and there is one among them who says that he would like to hear where the hours are, too.
+## It has got about in the Long Draught that {name} came through the mountain too quickly. {who} says so, and does not mean it unkindly, but they have worked it out: three hours are missing after the Let Rooms, on {name}'s lamp. Somebody must have carried them, or have let them by. They will hold their tongue. They only want to know the way. Others have come nearer in the meantime, with their blankets round their shoulders, and there is one among them who says that he would like to hear where the hours are, too.
 - {who} lost nine hours in there and knows exactly where, and hopes that it happened to somebody else as well.
 - Whoever has let {name} by has a way of remembering such things. A bill has been lying on the rack-keeper's counter since this morning, and it is made out in hours.
 

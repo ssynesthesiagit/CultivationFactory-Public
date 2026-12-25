@@ -901,3 +901,119 @@ fishers from a village that the sea has already taken, dripping
 hired blades of two sides that have both gone bankrupt
 a drowned bell's ringers, still in their ropes
 lepers from the island, who have been sent no rice since autumn
+
+# Trials
+who is made to pay when something has to be paid
+what one does with a thing that nobody has counted
+whether one asks before one takes
+how long one waits for somebody who is slower
+what one tells somebody who has already lost
+whom one believes when two people swear to opposite things
+what one does with a weapon that is only lent
+whether one goes back for something that was promised
+what one says about somebody who cannot hear it
+how one treats whoever has to clean up afterwards
+which of two wrongs one would rather be remembered for
+whether one reads a letter that is meant for somebody else
+what one keeps quiet about to have peace
+how much one gives to be left alone
+whom one leaves in the dark so that one can see
+what one does with a gift that is too large
+whether one takes the blame for a friend, and how soon one says so
+how one behaves towards a beast that cannot do anything about it
+what one does with power over somebody for a single hour
+whether one can stand still while others run
+what one trades away first when one is hungry
+how one says no to somebody who is kind
+what one does with an order that is wrong
+whether one stops when one is winning
+whose name one calls when the floor gives way
+what one does with an enemy who is asleep
+whether one can bear to be laughed at
+how one shares what is not enough for two
+what one does when a rule protects the wrong person
+whether one tells the truth when it helps nobody
+what one gives up to be let in, and what to be let out
+how one looks at one's own face when it is shown from outside
+whether one opens what one has been told to guard
+what one does for somebody who will never know of it
+whether one lets go of what one is holding in time
+how one takes thanks for something that one has not done
+what one is ready to forget
+whether one steps in when it is none of one's business
+which of one's debts one admits to
+what one does when everybody else has agreed
+whether one lets somebody be wrong who is happy with it
+how one goes on when the count starts again from the beginning
+
+# Places
+a kitchen in which everybody cooks for whoever comes next, and eats what the one before them has cooked
+a bridge that carries three, and there are five on it already
+a waiting room in which one is called sooner for every seat that one gives up
+a laundry in which everybody washes a stranger's shirt and sees by the stains what the stranger has done
+a row of cells with open doors, and in each of them sits somebody who says that they would rather stay
+a weighing house in which one is weighed against the thing that one least wants to leave behind
+a shaft with one rope, and somebody has to hold it for all the others
+a market in which everything is for sale and nothing is sold for money
+a reading room in which every book that is opened is about whoever sits nearest to it
+a sickroom with one bed too few, and everybody in it knows
+a strip of land between two neighbours who each want the boundary stone somewhere else, and have a spade each
+a workshop in which one mends what the one before has broken on purpose
+a guardroom in which one has to watch a prisoner who is politer than the guards
+a ferry that casts off when everybody on board has agreed on who is to pay
+a table that is laid for one guest fewer than are sitting at it
+a granary with a hole in the wall, and through the hole somebody's arm
+a passage of doors, and on each of them stands what one loses by going through
+a stable with one animal in it that nobody has been able to lead out
+a stage on which the candidates have to play each other, before people who paid
+a courtroom in which everybody judges the case of whoever will judge theirs
+a smithy in which each has to forge the nails for somebody else's coffin
+a tower with a bell that may be rung once, and by one of them
+a bathhouse in which everybody is handed back the wrong clothes, with what is in the pockets
+a mill that turns for as long as somebody tells it something true
+a graveyard in which a grave has been dug for each of them, and one is filled in already
+an orchard in which one may eat as much as one likes and take nothing out
+a schoolroom in which a child asks the questions and marks the answers
+an office for letters to the dead, with the answers in the other tray
+a counting house in which the same sum is missing at the foot of every page
+a dark passage in which each holds on to the one in front, and there is one hand too many
+a house in which it is always the evening before an accident
+a windy roof over which one has to carry a lamp for somebody who sits below and sews by it
+a desk at which one hands in one's name and is given a number for it
+a pit with smooth walls that one only gets out of by standing on somebody
+an inn that gives credit to everybody and lets everybody read the book
+a quarry in which each has to break a stone out of the wall that holds up the next room
+a toll booth with an open cash box, a list of names and nobody in it
+a storeroom for the swords of the dead, where one has to say of each what it has done
+a wedding to which the groom has not come, and his coat fits one of the candidates
+an island in a bog that grows smaller with everybody who steps on it
+a painter's room in which one has to sit still until the portrait is like
+a shelter in the snow with a stove that burns only what somebody still needs
+a gate whose keeper lets in whoever can say why the one behind them should stay out
+a cattle shed in which the beasts understand what is said and are to be slaughtered in the morning
+a corridor of mirrors that are all one day late
+a cellar in which the water rises, and a voice counts aloud how many may stay
+a stair leading down, on which everybody meets themselves coming up, ten years older
+a garden with one chair, and whoever sits down in it is the gardener until the next one comes
+a dye works in which everybody's hands take on the colour of what they have done
+a pawnshop that has everything on its shelves which the candidates have ever lost
+a rope walk in which there is somebody at the other end of every rope
+a shrine with a hundred small lamps, each of them somebody's life, and a draught
+a hatch through which one hands plates to people whom one cannot see, and the plates come back with something on them
+a nursery with eleven cradles and ten names
+a map room in which one has to draw the way out for somebody who will rely on it
+a frozen pond with somebody asleep under the ice, who turns over at every loud word
+a store of what has been taken from earlier candidates, each piece with a label on which its owner asks for it back
+a hut with food for one winter, and two old people in it who have been waiting for a third
+a tunnel in which whoever speaks is answered in their own voice, a little more honestly
+a weaving shed in which all work on the same cloth, and one of its threads is hair
+a ring of stools in which each says what they would never do, before the lamp is put out
+a dovecote from which one has to send one bird home with bad news
+a lock chamber into which water runs by as much as somebody in it is lying
+a hall after a feast, in which everything is being cleared away around a guest who is dead, and is still being served
+a pit with a fight in it, where whoever watches is given what the loser was carrying
+a ward of people who cannot sleep, and each of them wants to be told a story in which they are forgiven
+a bakery that has to have bread ready by a certain hour, with one hand too few and one sack of the wrong flour
+a crossroads with a gallows, where the one who hangs there asks everybody the way
+a boathouse with a boat for four, which has a passenger lying in it already, wrapped up
+a hall of drums, each of which beats as somebody's heart does, and one may stop one of them

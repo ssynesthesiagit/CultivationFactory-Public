@@ -279,7 +279,7 @@ In the provinces the grey robe counts for nothing. A clerk will ask for the lice
 # The trial of the mountain
 
 ## The trial of the Low Mouth
-At dawn whoever wants to be taken in crawls into the Low Mouth, with a lamp that has been filled once, and has to come out on the summit at the next dawn. Between the two there are a crack that is too narrow, a hall that is under water, a passage in which one is invited to supper, a gallery that sings, and a shaft. Of three who go in, about one comes out on top. One comes out by a wrong mouth, somewhere on the mountain, alive and changed. Of the third one there is often a letter.
+At dawn whoever wants to be taken in crawls into the Low Mouth, with a lamp that has been filled once, and has to come out on the summit at the next dawn. Between the two there are a crack that is too narrow, a passage in which one is invited to supper, a shaft, and whatever the mountain has put between them that day. Of three who go in, about one comes out on top. One comes out by a wrong mouth, somewhere on the mountain, alive and changed. Of the third one there is often a letter.
 
 ## What people say about the Low Mouth
 In the Nine Hooks they say that one must not answer, and in the Blind Mouth that one must by all means answer. That the narrow place gets narrower for liars. That one gets something to eat in there, and has to eat it, or must not. That it is best to go behind a fat one, before a fat one, or alone. Everybody who has done it agrees on two things. Nobody has met the same mountain. And it had known that they were coming.

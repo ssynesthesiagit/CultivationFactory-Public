@@ -58,8 +58,15 @@ ERRANDS = {
     "jobs": "a job for people with a little qi and no papers, paid in gold and never spoken of",
     "town": "a job in some town of this land for a stranger with a little qi. It may be any of the towns, so the town has no name",
     "openings": "something that opens or can be reached for a single day and then for nobody again, and everybody with qi and a rope is on the way there"}
+EVENT = """An event is what this part of the trial puts in front of a candidate, called {{name}}, in 45 to 75 words. The place comes first: the event could happen nowhere else, and uses what is there and what the place does to people. Somebody or something in it wants one thing of {{name}}, now, and a listener could say at once who wants what, what it costs {{name}} to give it, and who pays if {{name}} does not. It can be met in very different ways, each at its own price, so that it shows who they are. It ends before {{name}} has done anything. Write {{name}} for the candidate, in curly brackets, and nothing about them that could be wrong."""
 TRIAL = """The trial of the {sect} is {is_}. This is about one part of it: {place}. {about} {work}
-An event is what this part of the trial puts in front of a candidate, called {{name}}, in 45 to 75 words. The place comes first: the event could happen nowhere else, and uses what is there and what the place does to people. It wants something of {{name}} at once, and can be met in very different ways, each at its own price, so that it shows who they are. It ends before {{name}} has done anything. Write {{name}} for the candidate, in curly brackets, and nothing about them that could be wrong."""
+""" + EVENT
+PART = """The trial of the {sect} is {is_}. It begins at {place}: {about}
+What comes later is another place for everybody who takes the trial, and you write such places. Behind each number stands what the place is; build it as this land would, and so that it lies on the way of this trial. When the candidates come to it, it is {hour}. Whoever is in it is another candidate, serves there or lives there.
+First its name as on a map: The, and one to three more words.
+Then one line of 25 to 45 words: what one sees, hears and feels on coming in.
+Then one line of 40 to 70 words that only the game master reads, as plain as house rules: what everybody has to do there and for how long, what happens there to whoever lies, owes, helps somebody or is afraid, and what can be lost in it for good. Nobody from the sect explains it or helps.
+Then three lines with a dash, each of them an event. """ + EVENT + """ The third of them begins with "OWN PAST:" and brings up something of {{name}}'s own life; leave open what it is, for the game knows."""
 ALONG = """The trial of the {sect} is {is_}. One thing goes with a candidate, called {{name}}, through all of it, and this is how the game master reads of it, with what you write in the place of {{along}}: {along}
 What you write is one line of 10 to 35 words that can stand there. It gives the game master something to play with in every part of the trial, and it can be a help and a trouble."""
 OWN = " Those marked OWN PAST bring up something of {name}'s own life, and leave open what it is: the game knows."
@@ -93,6 +100,7 @@ class Kind(NamedTuple):
     shows: Callable[[object], str]  # one of them as it is written down
     rolls: Callable[[], dict]  # what the next one is made of
     reads: Callable[[dict, str, list[str], list[str]], object]  # out of that, its first line, the other lines and those with a dash: what the game keeps, or None if it is not what was asked for
+    form: list = []  # others in the books that show the form, where there are too few of its own
 
 
 roll = mortal.any_of
@@ -177,6 +185,21 @@ def kinds(key: str) -> dict[str, Kind]:
                     lambda: (own := any(mark == "+" for mark, _ in lot) and chance.random() < 1 / 3) and {"mark": "+", "made": f"OWN PAST: {roll('Troubles')}"} or {"mark": "-", "made": roll(*chance.sample(("Troubles", "Strange", "People", "Things", "Turns"), 2))},
                     lambda rolled, head, rows, ways: [rolled["mark"], text] if _holds(text := head.removeprefix("OWN PAST:").strip(), {"name"}) else None)
 
+    def room(stage: dict) -> Kind:
+        """A whole place of the trial, with what happens in it."""
+        own = lambda spot: {"place": spot["place"], "about": spot["about"], "work": spot["work"], "lot": trial.events(key)[spot["place"]]}
+        events = lambda lot: sorted(lot, key=lambda one: one[0] == "+")
+
+        def reads(rolled: dict, head: str, rows: list[str], ways: list[str]) -> dict | None:
+            lot = [["+" if way.startswith("OWN PAST:") else "-", way.removeprefix("OWN PAST:").strip()] for way in ways]
+            if len(rows) != 2 or len(lot) != 3 or not _holds(" ".join((head, *rows)), set()) or not _holds(" ".join(text for _, text in lot), {"name"}):
+                return None
+            return {"place": head, "about": rows[0], "work": rows[1], "lot": lot}
+
+        return Kind(PART.format(is_=land["trial"]["is"], **said, hour=stage["hour"], **{part: stages[0][part] for part in ("place", "about")}), {"name"}, [own(stage)],
+                    lambda one: "\n".join((f"## {one['place']}", one["about"], one["work"], _dashed([f"{'OWN PAST: ' * (mark == '+')}{text}" for mark, text in (*events(one["lot"])[:2], events(one["lot"])[-1])]))),
+                    lambda: {"made": f"{roll('Places')}. What comes to light there: {roll('Trials')}. Somebody whom one meets there: {roll('People')}"}, reads, [own(spot) for spot in stages if "changes" in spot])
+
     def goes_along() -> Kind:
         along = land["trial"]["along"]
         lot = trial.events(key)[along["lot"]]
@@ -229,7 +252,10 @@ def kinds(key: str) -> dict[str, Kind]:
 
         return Kind(WAR.format(**said), set(), war.wars(key), lambda one: "\n".join((f"## {one['event']}", f"{one['kind']} | {one['leads']}", f"Before: {one['before']}", one["about"], _dashed(one["whys"]), f"Held: {one['ends'][1]}", f"Lost: {one['ends'][0]}")), rolls, reads)
 
-    for stage in land["trial"]["stages"]:
+    stages = land["trial"]["stages"]
+    for stage in (spot for spot in stages if "changes" in spot):
+        out[f"place at {stage['hour']}"] = room(stage)
+    for stage in (spot for spot in stages if "changes" not in spot):
         out[f"trial {stage.get('lot', stage['place'])}"] = event(stage)
     if "along" in land["trial"]:
         out[f"trial {land['trial']['along']['lot']}"] = goes_along()
@@ -243,7 +269,7 @@ def kinds(key: str) -> dict[str, Kind]:
 
 
 def name(one) -> str:
-    return one.get("title") or one["event"] if isinstance(one, dict) else one[1][:NAME]
+    return one.get("title") or one.get("event") or one["place"] if isinstance(one, dict) else one[1][:NAME]
 
 
 class Shelf:
@@ -257,11 +283,11 @@ class Shelf:
         self.file.write_text(json.dumps(now, ensure_ascii=False), encoding="utf-8")
 
     def take(self, key: str, kind: str):
-        """One that has not happened in any world, as often out of the books as new, as long as the books have any. When there is nothing left at all, the books begin again."""
+        """One that has not happened in any world, as often out of the books as new. The last of the books are kept for when nothing new is there, and after that they begin again."""
         with LOCK:
             now, books = self._read(), kinds(key)[kind].books
             waiting, left = now["waiting"].get(f"{key} {kind}", []), [one for one in books if name(one) not in now["told"]]
-            one = waiting.pop(0) if waiting and (not left or mortal.chance.random() < 1 / 2) else mortal.chance.choice(left or books)
+            one = waiting.pop(0) if waiting and (len(left) < len(waiting) or mortal.chance.random() < 1 / 2) else mortal.chance.choice(left or books)
             now["told"].append(name(one))
             self._keep(now)
         return one
@@ -293,7 +319,7 @@ class Shelf:
 def made(key: str, kind: str, ask) -> Iterator:
     this, land = kinds(key)[kind], mortal.region(key)
     rolled = [this.rolls() for _ in range(MANY)]
-    shown = "\n\n".join(this.shows(one) for one in mortal.chance.sample(this.books, min(3, len(this.books))))
+    shown = "\n\n".join(this.shows(one) for one in mortal.chance.sample(this.form or this.books, min(3, len(this.form or this.books))))
     answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f" In each of them stand, exactly so: {', '.join('{' + mark + '}' for mark in sorted(this.marks))}." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
     for one, block in zip(rolled, _blocks(answer)):
         if new := this.reads(one, *block):

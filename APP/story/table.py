@@ -37,6 +37,8 @@ ROOM = {"cross": "230 words at most, in four", **dict.fromkeys(("travel", "hall"
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
+READS, REMEMBERS = 8, 600  # as many texts at a time get their meaning, and as many meanings are kept at hand
+
 
 def ordeal(one: dict):
     """Whose rules hold while the character is being tried: the sect's trial, or Heaven's."""
@@ -53,6 +55,8 @@ class Table:
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed, self.reading = threading.Condition(), threading.Lock()
         self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
+        self.told: list[dict[int, list[str]]] = []  # what people have lived through and are not yet changed by
+        self.meant: dict[str, list[float]] = {}
         self.pen = ThreadPoolExecutor(1)  # events that are written while the story is read
         self.arena, self.booked = ThreadPoolExecutor(8), {}  # fights that go on while the story is read: party -> who against whom -> how it goes
         self.world.shelve(book.pages())
@@ -328,6 +332,7 @@ class Table:
                 if kind != "ask":
                     self._picture(party_id, player_id, line, kind, passage)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
+                self._ripen()
                 self._grow(party_id, player_id, passage)
                 self._prepare(gm.Scene(world, party_id, player_id))
                 self._ahead(party_id, player_id, model)
@@ -412,12 +417,23 @@ class Table:
         for land in mortal.LANDS:
             with self.world.turn:
                 self._go_on(mortal.region(land))
+        self._read()
+        with self.world.turn:
+            self._ripen()
 
     def _go_on(self, land: dict) -> None:
         try:
-            days.go_on(self.world, land, self._embed)
+            self.told.append(days.go_on(self.world, land, self._embed))
         except OSError:
             pass  # nobody lives without the reader of meanings; the next turn tries again
+
+    def _ripen(self) -> None:
+        try:
+            while self.told:
+                days.ripens(self.world, self.told[0], self._embed)
+                del self.told[0]
+        except OSError:
+            pass
 
     def _grow(self, party_id: int, player_id: int, passage: str) -> None:
         """The people who were there have lived through this too."""
@@ -835,7 +851,13 @@ class Table:
                 self.world.learns(scene.ids, row["id"])
 
     def _embed(self, texts: list[str], patience: float = 10) -> list[list[float]]:
-        return models.embed(texts, patience)
+        """What each text means. What happens in the world is read twice, as a record and as what somebody has lived through, and it takes the time only once."""
+        old = self.meant
+        known, new = {text: old[text] for text in texts if text in old}, [text for text in dict.fromkeys(texts) if text not in old]
+        for at in range(0, len(new), READS):
+            known |= zip(new[at:at + READS], models.embed(new[at:at + READS], patience))
+        self.meant = dict([*(old | known).items()][-REMEMBERS:])
+        return [known[text] for text in texts]
 
     @lru_cache(maxsize=32)
     def _about(self, text: str) -> list[float] | None:
