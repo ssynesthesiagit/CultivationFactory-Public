@@ -307,7 +307,12 @@ button.row:hover strong { color: var(--cf-link-hover); }
   .act { padding: var(--space-2) var(--space-4); }
   #fold { display: inline-flex; width: 44px; margin-left: calc(-1 * var(--space-3)); padding: 0; border-color: transparent; color: var(--cf-muted); }
   #fold .icon { rotate: -90deg; }
-  #act.folded form { display: flex; align-items: center; margin-block: calc(-1 * var(--space-2)); }
+  .act.folded { display: flex; flex-wrap: wrap; align-items: center; }
+  .folded > form { display: flex; flex: 1 0 7rem; order: 1; align-items: center; min-width: 0; margin-block: calc(-1 * var(--space-2)); }
+  .folded > #reader { flex-wrap: nowrap; width: auto; order: 1; margin: 0 var(--space-3) calc(-1 * var(--space-2)) calc(-1 * var(--space-3)); }
+  .folded > #reader > :not(#halt, #reads) { display: none; }
+  .folded #halt { border-color: transparent; background: none; }
+  .folded #reads { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .folded #say { flex: 1; height: 44px !important; min-height: 0; padding: 9px 0; overflow: hidden; border-color: transparent; background: none; white-space: nowrap; }
   .folded .act-row > :not(#fold, #climb) { display: none; }
   .folded #climb { min-height: 36px; padding-block: 0; }
