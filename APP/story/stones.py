@@ -2,7 +2,7 @@
 
 Six of them are for sale every day, one from each bed, and what is in them is settled before anybody looks: gravel, spirit crystal,
 a thing from before (or one of the Bible's treasures), or something alive. The player sees a skin and two signs, which tell the truth two times
-in three; a third sign, a true one, is found out only by a CHECK. Whoever pays has the first cut made and sees what shows. Somebody who is
+in three; a third sign, a true one, is found out only by a roll. Whoever pays has the first cut made and sees what shows. Somebody who is
 there offers for the stone as it lies. Then it is cut further, or sold and cut before everybody's eyes. What wakes in one is a
 matter like any other (pace.py), and whoever was turned down may come after what was in it (great.py). The story does not move on while
 the player looks at stones: they may take as long over it as they like.
@@ -39,7 +39,7 @@ STONY = re.compile(r"\b(?:stones?|blocks?|saw|signs?|reads?|listens?)\b", re.I)
 
 BENCH = """ON THE BLOCKS AT {at} today: blind stones, uncut, and no others are for sale. Nobody knows what is in them, and neither do you. {name} buys one by saying so, and then the game settles what comes of it; in this passage nobody pays for a stone, and none is cut.
 {stones}"""
-STONE = "- {name} ({price}), {bed}: {look}. {seen}. Only a passed CHECK finds out this as well: {hidden}."
+STONE = "- {name} ({price}), {bed}: {look}. {seen}. Only a roll that succeeds finds out this as well: {hidden}."
 LISTENS = " For {fee} {listener} says that he hears {hears} in it."
 UNDER = """UNDER THE SAW AT {at} lies {stone}, which is {name}'s and was cut a hand deep. {window} {offer}It stays like that in this passage: nobody cuts further, and nobody sells it."""
 OFFERS = "{by} has offered {offer} for it as it lies. "

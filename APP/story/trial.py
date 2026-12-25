@@ -139,7 +139,7 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
 
 
 def answered(scene, does: str, ask) -> bool:
-    """Is there anything to roll for in what they do? Asked for a passage or a CHECK, the game master rolled for a word given and for a page taken.
+    """Is there anything to roll for in what they do? Asked that, a judge of its own rolled for a word given and for a page taken.
     Whoever gives up the trial has failed it, and for that a question of its own must say so too: "I leave her there" sounded like giving up."""
     what = ask(ANSWERS, f"Before: {' '.join(scene.last.split()[-60:])}\nWhat they do: {does}\nAnswer:", 'root ::= "BODY" | "WORD" | "OUT"')
     scene.actor["data"]["climb"]["down"] = what == "OUT" and ask(GOES, f"What they do: {does}\nAnswer:", 'root ::= "IN" | "OUT"') == "OUT"

@@ -74,12 +74,11 @@ def asked(scene, answer: str) -> str:
 def meets(scene, verdict: str) -> dict:
     """The roll for an answer: easier for somebody who faces what is there, harder for somebody who turns from it."""
     one, facing = scene.actor, "FACED" in verdict
-    roll = mortal.check(one, "Cultivation", str(10 + one["body"]["level"] + 1), "advantage" if facing else "disadvantage")
-    roll["left"], roll["stake"] = "", ("they faced it" if facing else "they turned from it") + (", and it lets go of them" if roll["passed"] else ", and the storm goes through them")
+    roll = mortal.check(one, "Cultivation", 10 + one["body"]["level"] + 1, "advantage" if facing else "disadvantage")
+    roll["stake"] = ("they faced it" if facing else "they turned from it") + (", and it lets go of them" if roll["passed"] else ", and the storm goes through them")
     roll["text"] = f"Tribulation {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {roll['stake']}"
     if not roll["passed"]:
-        roll["left"], told = scene.wound(one, WOUND)
-        roll["text"] += ". " + told
+        roll["text"] += ". " + scene.wound(one, WOUND)
     return roll
 
 

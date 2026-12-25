@@ -33,7 +33,6 @@ LOOSE = (  # what the backgrounds leave open, and what it can turn out to be
     (r"cant|argot", ("Lock-gang cant",)), (r"tribal", ("Steppe speech",)), (r"yamato", ("Yamato speech",)), (r"jambudvipan", ("Jambu speech",)), (r"sacred|ancestral|scholarly", ("Old Sutra script", "Grave script")),
     (r"trade language", ("Harbour pidgin",)), (r"court language", ("Court speech",)), (r"language", ("Canal dialect", "Yamato speech", "Steppe speech", "Jambu speech", "Hand-sign of the deaf")),
     (r"ritual|divin|funer|practice|occult", ("Reading the lots", "Funeral rites", "Shrine keeping", "Dream reading", "Spirit offerings", "Breath practice")))
-EASE = {"very hard": 19, "hard": 16, "fair": 13, "medium": 13, "moderate": 13, "easy": 10}
 chance = random.SystemRandom()
 
 
@@ -230,11 +229,6 @@ def _gear(background: str, trades: list[str]) -> list[str]:
     return out
 
 
-def dice(words: str) -> str:
-    """The dice named in what the game master wrote, if any: "1d6, a knife" -> "1d6"."""
-    return (re.search(r"\d*d\d+(?:\s*[+-]\s*\d+)?", words) or [""])[0]
-
-
 def roll(dice: str) -> tuple[int, str]:
     """``2d6+1`` -> its total and how it fell."""
     count, sides, extra = re.match(r"(\d*)d(\d+)\s*([+-]\s*\d+)?", dice).groups()
@@ -278,10 +272,9 @@ def hp(one: dict) -> int:
     return one["body"]["hp"] - one["data"].get("hurt", 0)
 
 
-def check(one: dict, skill: str, difficulty: str, edge: str = "") -> dict:
+def check(one: dict, skill: str, dc: int, edge: str = "") -> dict:
     """A d20 test. ``skill`` is a skill or an ability. A 20 always does it, so that nothing is quite out of reach."""
-    has, number = one["body"], re.search(r"\d+", difficulty)
-    dc = int(number[0]) if number else next((value for word, value in EASE.items() if word in difficulty.lower()), 13)
+    has = one["body"]
     named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
     if skill == "Cultivation" and has["level"]:
         named = skill
@@ -338,6 +331,7 @@ def rest(one: dict, long: bool) -> None:
     if long:
         data.update(hurt=0, dice=0, spent=0, breaths=0)
         data.pop("dying", None)
+        data.pop("tended", None)
         return
     while data.get("hurt") and data.get("dice", 0) < max(1, has["level"]):
         data["dice"] = data.get("dice", 0) + 1

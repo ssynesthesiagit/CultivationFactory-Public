@@ -32,8 +32,8 @@ def over(combat: CombatService, match: str) -> bool:
     return json.loads((combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
 
 
-def begin(combat: CombatService, sides: list[list[dict]], ground: dict, by_hand: bool = False) -> str:
-    """Both sides on the board, a player's character as hurt and as spent as they are. The fight keeps the map, which is on no list of maps."""
+def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: list[int], by_hand: bool = False) -> str:
+    """Both sides on the board, a player's character as hurt and as spent as they are, and whoever is ``caught`` surprised. The fight keeps the map, which is on no list of maps."""
     ours, foes = sides
     played = [one for one in (*ours, *foes) if one["kind"] == "player"]
     maps = combat.tabletop_maps
@@ -41,7 +41,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, by_hand:
     try:
         return combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand})["match_id"]
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught])["match_id"]
     finally:
         maps.delete(land)
 
@@ -67,14 +67,14 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
 
 
-def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict) -> dict:
+def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict, caught: list[int]) -> dict:
     os.nice(10)  # whoever plays on the board goes first
     with TemporaryDirectory(prefix="story-", dir=MEMORY) as folder:
         for name in READS:
             (Path(folder) / name).symlink_to(data / name)
         combat = CombatService(root, Path(folder))
         try:
-            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground))
+            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground, caught))
         except CombatServiceError as error:  # this class cannot be sent from one process to another, and the attempt would end the whole pool
             raise RuntimeError(str(error)) from error
 
@@ -84,5 +84,5 @@ class Arena:
         self.folders = combat.source_root, combat.userdata_root
         self.pool = ProcessPoolExecutor(AT_ONCE, mp_context=get_context("forkserver"), max_tasks_per_child=1)
 
-    def fight(self, sides: list[list[dict]], ground: dict) -> Future:
-        return self.pool.submit(_alone, *self.folders, sides, ground)
+    def fight(self, sides: list[list[dict]], ground: dict, caught: list[int]) -> Future:
+        return self.pool.submit(_alone, *self.folders, sides, ground, caught)

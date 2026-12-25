@@ -276,6 +276,7 @@ def now(scene) -> str:
     if (after := one["data"].pop("followed", None)) and not (foe := world.thing(after["who"]))["state"]:
         with world.saving():
             world.change(foe["id"], place=scene.place["id"])
+        scene.party["data"]["threat"] = {"who": foe["id"], "wants": f"{foe['name']} wants the {after['what']}, which {one['name']} has now."}
         return FOLLOWS.format(foe=foe["name"], what=after["what"], name=one["name"])
     return ""
 
