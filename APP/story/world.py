@@ -257,6 +257,12 @@ class World:
         known = "AND (?1 IS NULL OR EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?1) OR EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?1))"
         return self.rows(f"SELECT * FROM (SELECT e.* FROM event e JOIN part p ON p.event=e.id WHERE p.thing=?2 {known} ORDER BY e.id DESC LIMIT ?3) ORDER BY id", known_to, thing_id, limit)
 
+    def calls_up(self, person: int, meaning: list[float] | None, before: int) -> list[dict]:
+        """What comes back to somebody now: the two moments of their own life that are closest to what is going on, and the last one."""
+        *life, last = self.rows("SELECT e.*, v FROM event e JOIN part p ON p.event=e.id LEFT JOIN vector ON ref='e' || e.id WHERE p.thing=? AND e.at<? ORDER BY e.id", person, before) or [None]
+        near = lambda row: sumprod(meaning, array.array("f", row["v"])) if meaning and row["v"] else 0
+        return sorted(sorted(life, key=near)[-2:], key=lambda row: row["id"]) + [last] * bool(last)
+
     def bond(self, person: int, toward: int) -> int:
         row = self.one("SELECT score FROM bond WHERE person=? AND toward=?", person, toward)
         return row["score"] if row else 0

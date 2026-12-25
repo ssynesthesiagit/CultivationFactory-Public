@@ -87,14 +87,14 @@ class DaoheartController(LocalDeterministicController):
                 if kept.any(): streams[raw["me"]] = self.soul.wake(kept)
             stream = streams.get(raw["me"], np.zeros(self.soul.H, np.float32))
         asked[raw["me"]] = raw["sv"], memory.snapshot(raw["me"]), stream
-        i, reason = best, None
-        if len(raw["cands"]) < 2 or me[2] or not me[3]:
+        raw = memory.fill(raw); i, reason = best, None
+        if me[2] or not me[3] or len(raw["cands"]) < 2 and raw["settled"]:
             memory.see(raw)
         else:
             o = view(raw, memory, self.dial); friends = [streams[a] for a in o["seat"][1:] if raw["rel"][a] == "A" and a in streams][:2] if skill["team"] else []
             if not skill["whole"] and raw["r"] > 1 and not memory.me[raw["me"]]["count"]: stream = np.zeros(self.soul.H, np.float32)  # a new turn, and what was before is gone
-            o["again"][best] = False; no = o["hits"] | o["again"] | wasteful(raw, best)  # a friend in the way; pacing up and down; a good blow thrown away
-            if no.all(): no[:] = False
+            o["again"][best] = False; no = o["hits"] | o["again"] | wasteful(raw, best, o["hits"])  # a friend in the way; pacing up and down; a good blow thrown away
+            if no.all(): no = o["hits"] & ~o["hits"].all()
             settled = lambda y: np.where(no, -99.0, y + WORTH * o["prior"] + TEAM * skill["team"] * o["cand"][:, C["focus"]])
             y, streams[raw["me"]] = self.soul.think(o, stream, friends); y, lift = settled(y), None
             if o["past"].any():  # what it would have done, had it forgotten: only what the past decided is given as the reason
@@ -102,7 +102,7 @@ class DaoheartController(LocalDeterministicController):
                 lift = y - plain; lift -= lift[plain.argmax()] if plain.argmax() != y.argmax() else lift[~no].mean()
             if skill["slip"]: y = slips(y, o["prior"] + 4 * o["pull"], o["cand"], no, skill, f"{ctx.decision_id}|{raw['me']}")
             i = int(y.argmax()); before = memory.said[raw["me"]].get(o["seat"][o["target"][i]]) if lift is not None and lift[i] > .5 else None
-            reason = why(raw, o, i, best, memory, {a.entity_id: a.display_name for a in ctx.actors}, before)
+            if len(raw["cands"]) > 1: reason = why(raw, o, i, best, memory, {a.entity_id: a.display_name for a in ctx.actors}, before)  # one move left: nothing to explain, but its stream went on
         memory.did(raw, raw["cands"][i])
         if past and raw["me"] in streams:
             past["feeling"][raw["me"]] = self.soul.sleep(streams[raw["me"]], feeling(past["pages"].get(person(raw["me"]), []), self.soul.kept)).tolist()

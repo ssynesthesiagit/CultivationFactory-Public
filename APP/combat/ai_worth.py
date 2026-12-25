@@ -54,7 +54,9 @@ class Worth:
         self.enabled = bool(self.actions) and not context.bystander and ordinary_turn(context.legal_candidates)
         if not self.enabled:
             return
-        self.life = {row[0]: row[1:] for row in self.profile.get("foes", ())}
+        # Whoever is down is no danger and no aim any more, though the game goes on listing them.
+        self.life = {row[0]: row[1:] for row in self.profile.get("foes", ()) if row[1] > 0}
+        self.down = {row[0] for row in self.profile.get("foes", ())} - set(self.life)
         self.foes = [a for a in context.actors if a.entity_id in self.life and relation(context, self.actor, a) == ENEMY]
         self.friends = {a.entity_id: a for a in context.actors if a.active and relation(context, self.actor, a) == ALLY}
         self.fighting_friends = any(a.primary_combatant and i != self.actor.entity_id for i, a in self.friends.items())
@@ -223,7 +225,7 @@ class Worth:
                                        * self.chance(info, foe) for foe in targets.values())
         elif info.get("commands"):
             parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
-        elif not damage and not wronged and not facts.get("empty_area"):
+        elif not damage and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
             parts["setup"] = self.preparation(candidate, info, points)
         if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:
             parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
