@@ -122,3 +122,19 @@ At the northern end of everything the land stops and the ice goes on, over a bla
 - There is a crack in the ice, a week long and dead straight. It was made from below.
 - One of the frozen things has closed its eyes since last winter.
 - Sledge tracks lead out onto the ice and come back, and the ones that come back are deeper.
+
+## The Posthouse Between
+10 | 56.0 79.5 | on horseback, southward, by any road at all, as soon as one has lost it
+Stationmaster Dashka | A neat man of 48 with a lamp and a ledger, who says that the horses will be ready at once. | He enters every guest and every departure. Nobody whom he has sent off has ever got to where they were going, and for some years he has been writing to them in the names of their families.
+An old post station with good stables, hot soup and nine roads. People get away from it without any trouble. It has not been heard yet that one of them arrived.
+- An heir went in to water his horse, three hours ago, as he says. At home his great-grandchildren are at war over the inheritance.
+- All nine roads lead back into the yard. At each gate the same tired people are standing, and they are asking for a bed.
+- Somebody has arrived. The stationmaster is under the table with the lamp.
+
+## The Garden of Short Nights
+14 | 14.4 27.0 | on horseback into the western mountains, and one should have slept beforehand
+The Eldest | A child of 8 with a very old voice, who leans on a stick and calls everybody youngster. | None of the children there came as a child. The fruit gives years back, and has to be picked before the next sunrise, and each morning there is a little less of it than there are hands.
+The sun comes up every hour there, over a garden with white walls, and each morning takes a year from whoever sees it. There is fruit that gives them back. That is why people go, and why most of them stay.
+- The sun has come up and has stayed up. The children stand with their backs to it and count aloud.
+- They have got a rope round it. They want their night back, and they need somebody tall.
+- A sect has built a roof over the whole garden and picks the fruit in the dark. There was something in there that only the light had kept lying down.

@@ -974,14 +974,15 @@ class Gate2Engine:
         return definition
 
     def _space(self, actor: ActorState, position: Position | None = None) -> tuple[ActorFootprintDefinition, Position]:
-        """The shape of the space it takes up, and where that begins. In the saddle it is the mount's."""
+        """The shape of the space it takes up, and where that begins. In the saddle it is the mount's, up to the map's
+        edge: a rider who goes where the mount cannot follow is out of the saddle (mounts._on_moved)."""
         anchor, state = position or actor.position, getattr(self, "state", None)
         body = state.actors.get(actor.entity_id) if state is not None else None  # what somebody knows of a creature has only its place and name
         mount = mount_of(self, body) if body is not None else None
         if mount is None:
             return self._footprint(actor), anchor
-        saddle, start = body.position, mount.position
-        return self._footprint(mount), anchor.model_copy(update={"x": anchor.x + start.x - saddle.x, "y": anchor.y + start.y - saddle.y})
+        x, y = anchor.x + mount.position.x - body.position.x, anchor.y + mount.position.y - body.position.y
+        return (self._footprint(actor), anchor) if x < 0 or y < 0 else (self._footprint(mount), anchor.model_copy(update={"x": x, "y": y}))
 
     def _actor_cells(
         self,

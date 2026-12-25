@@ -26,7 +26,8 @@ def laid(place: dict, many: int, model: dict) -> dict:
     """What the form says of this place, for a fight of so many. Where the model has a word of its own, the dice decide when the map is made.
     The place keeps its form for good, so a map is made of it here: one that no map comes out of ends in an error, and is asked for again."""
     with busy():
-        said = json.loads(models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {many}."], heat=.6, shape=grammar()))
+        text = models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {many}."], heat=.6, shape=grammar())
+    said = json.loads(text[text.index("{"):text.rindex("}") + 1])  # some models put words or a code block around it
     form = {"place": said["place"], **{key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]}, "name": place["name"]}
     build(form, place["id"])
     return {"ground": form}
