@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, crossing, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roads, roots, souls, standing, stones, treasures, trial, war
+from . import arts, book, crossing, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -296,6 +296,8 @@ class Table:
                         self._dream(party_id, gm.Scene(world, party_id, player_id), model)
                     self._go_on(scene.land)
                 self._show(party_id, recorded=line)
+                if kind != "ask":
+                    self._picture(party_id, player_id, line, kind, passage)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
                 self._grow(party_id, player_id, passage)
                 self._prepare(gm.Scene(world, party_id, player_id))
@@ -408,6 +410,21 @@ class Table:
             data["read"], data["leaned"] = self.world.one("SELECT max(id) m FROM line")["m"] + 1, {"dao": 0, "shadow": 0}
             scene.keep()
         self._show(party_id)
+
+    def _picture(self, party_id: int, player_id: int, line: int, kind: str, passage: str) -> None:
+        """A picture of this passage, if it is worth one. It comes when it is ready, whatever is being told by then."""
+        scene = gm.Scene(self.world, party_id, player_id)
+        moment = pictures.moment(scene, kind, passage, self._judge)
+        with self.world.saving():
+            scene.party["data"]["unpainted"] = 0 if moment else scene.party["data"].get("unpainted", 0) + 1
+            self.world.change(party_id, data=scene.party["data"])
+        if moment:
+            pictures.paint(moment, f"line-{line}", lambda: self._painted(party_id, line))
+
+    def _painted(self, party_id: int, line: int) -> None:
+        with self.world.saving():
+            self.world.db.execute("UPDATE line SET data=json_set(coalesce(data,'{}'),'$.picture',1) WHERE id=?", (line,))
+        self._show(party_id, picture=line)
 
     def _marks(self, party_id: int, marks: list[dict]) -> None:
         for mark in marks:
@@ -825,6 +842,8 @@ class Table:
         known = world.things("id IN (SELECT thing FROM knows WHERE who=?) ORDER BY pinned DESC, id DESC", one["id"])
         inside = world.thing(place["place"]) if place["place"] else None
 
+        painted = {path.stem for path in (world.folder / "pictures").glob("*.jpg")}
+
         def card(row: dict) -> dict:
             at = world.thing(row["place"] or row["holder"] or 0)
             bond = world.one("SELECT score,why FROM bond WHERE person=? AND toward=?", row["id"], one["id"])
@@ -832,7 +851,7 @@ class Table:
                     "at": at and at["name"], "held": bool(at) and at["kind"] in ("person", "player"), "facts": world.notes(row["id"], "fact", 20), "history": world.notes(row["id"], "change", 20), "bond": bond,
                     **({"treasure": treasures.text(row), "label": treasures.label(row)} if "treasure" in row["data"] else {}),
                     "events": [event["text"] for event in world.remembers(row["id"], 8, one["id"])] if row["kind"] in ("person", "item") else [],
-                    "here": row["place"] == place["id"] and row["state"] not in GONE}
+                    "here": row["place"] == place["id"] and row["state"] not in GONE, "face": str(row["id"]) in painted}
 
         heard = world.rows("SELECT e.text,e.at FROM event e JOIN heard h ON h.event=e.id WHERE h.who=? ORDER BY e.id DESC LIMIT 20", one["id"])
         return {
@@ -842,7 +861,7 @@ class Table:
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
             "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
-            "you": {"id": one["id"], "name": one["name"], "state": one["state"], **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
+            "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["body"]["scores"].items()},
                     "items": [card(item) for item in scene.items(one["id"])]},
@@ -851,7 +870,7 @@ class Table:
             "elsewhere": [{"id": other["id"], "name": other["name"], "place": ", ".join(world.thing(spot)["name"] for spot in dict.fromkeys((other["place"], world.town(other["place"])))),
                            "near": free and world.town(other["place"]) == world.town(place["id"]) and not self._held(other)}
                           for other in world.things("kind='player' AND state='' AND region=? ORDER BY id", scene.party["region"]) if other["data"]["party"] != party_id],
-            "free": free,
+            "free": free, "pictures": {"on": world.setting(f"pictures {one['id']}") is not False, "lines": [row["id"] for row in world.rows(f"SELECT id FROM line WHERE {tale(one)} AND json_extract(data,'$.picture') ORDER BY id DESC")]},
             "known": [card(row) for row in known], "promises": [{"name": row["name"], "about": row["about"], "state": row["state"]} for row in
                       world.things("kind='promise' AND holder=? ORDER BY state!='', id DESC LIMIT 30", one["id"])],
             "news": heard, "lines": lines, "more": len(lines) == 60, "live": self.live.get(party_id) or {"busy": False, "turn": 0}}

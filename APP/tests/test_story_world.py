@@ -1,6 +1,7 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 
 from concurrent.futures import Future
+import io
 import itertools
 import random
 import threading
@@ -10,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
+from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -51,6 +52,9 @@ class Sheets:
 
     def end(self, one):
         self.kept.pop(one["data"].get("project"), None)
+
+    def drawn(self, one):
+        return None  # the player has painted nobody
 
     def bears(self, one, items):
         self.borne[one["name"]], one["data"]["bears"] = [item["name"] for item in items], {}
@@ -103,7 +107,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -330,6 +334,27 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert "The clerk slept until" not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "You find them asleep."))
 
 
+def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play, monkeypatch):
+    out, card, painted = io.BytesIO(), [None], []
+    pictures.Image.new("RGB", (3, 2)).save(out, "PNG")
+    card[0] = out.getvalue()
+    monkeypatch.setattr(pictures, "paint_scene", lambda words, people, done, land, **size: (painted.append((words, [path.stem for path, _ in people])), done(card[0] if "China" in land else None)))
+    monkeypatch.setattr(pictures, "APART", 1)
+    who = play.born()
+    me = play.game.world.thing(who["player"])
+    seen = play.act(who, "Granny Mo stands in the gate.", "PERSON | Granny Mo | keeps the gate | | here\nTIME | 5 minutes",
+                    f"PICTURE | Granny Mo, {me['name']} | Granny Mo bars a gate with a broom, and {me['name']} looks up at Mo.", "Bent, in blue.", "Thin, in grey.")
+    mo = next(one for one in seen["known"] if one["name"] == "Granny Mo")
+    assert painted == [("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Bent, in blue.", []), ("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Thin, in grey.", []),
+                       ("the person on the left bars a gate with a broom, and the person on the right looks up at the person on the left.", [str(mo["id"]), str(me["id"])])]
+    line = seen["pictures"]["lines"][0]
+    assert mo["face"] and seen["you"]["face"] and next(one for one in seen["lines"] if one["id"] == line)["data"]["picture"] and f"{me['name']} (you), Granny Mo" in play.asked[-3]
+    play.act(who, "She sweeps.", "TIME | 5 minutes")  # so soon after a picture, nobody asks about another
+    card[0] = None  # somebody plays on the card: the story goes on without a picture
+    assert play.act(who, "She burns the broom.", "TIME | 5 minutes", "PICTURE | Granny Mo | Granny Mo holds a burning broom.")["pictures"]["lines"] == [line]
+    assert painted[3:] == [("the person holds a burning broom.", [str(mo["id"])])]  # she has her portrait and her looks
+
+
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
     who = play.born()
     with play.game.world.saving():
@@ -507,12 +532,14 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
     assert shown  # something that is secretly true has shown itself in 18 days
     monkeypatch.setattr(mind, "pick", lambda own, everybody: 1)
     monkeypatch.setattr(days, "COMES", 1)
-    left = {one["id"] for one in days.people(world, land)}
+    left, road = {one["id"] for one in days.people(world, land)}, world.named("The Tow Road", "place")["id"]
     with world.saving():
+        world.change(next(world.named(one["name"], "person") for one in land["people"] if one["at"] == "The Tow Road")["id"], state="dead")
         world.set("clock", world.now + 20 * 1440)
     play.act(who, "Rain.", "TIME | 5 minutes")
     new = [one for one in days.people(world, land) if one["id"] not in left and "spirit" not in one["data"]]
     assert len(new) >= 5 and all("being" in one["data"] for one in new) and {mind.level(one) > 0 for one in new} == {True, False}  # others have moved in
+    assert road not in {world.town(one["place"]) for one in new}  # and nobody takes the place of a lone keeper on the road
 
 
 def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monkeypatch):
