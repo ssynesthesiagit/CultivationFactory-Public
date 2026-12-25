@@ -70,6 +70,7 @@ def begin(world, one: dict, line: int, land: dict) -> None:
         world.forget(place["id"])
         for each in world.things("kind='person' AND state='' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
             world.strike(each["id"])
+    one["data"].pop("against", None)  # whoever would not climb has thought better of it
     one["data"].update(trial="climbing", climb={"event": 0, "stumbles": 0, "from": line, "events": [each for spot in stages for each in mortal.chance.sample(every[spot["place"]], EVENTS // len(stages))]})
 
 

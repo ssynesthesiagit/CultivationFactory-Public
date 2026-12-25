@@ -98,15 +98,21 @@ class Table:
         """Bring a drawn mortal into the world, alone or beside another character. ``past_id`` is the dead one whose soul wakes in them."""
         world, old = self.world, past_id and self.world.thing(past_id)
         with world.saving():
-            land, road = mortal.region(life["region"]), life.get("road")  # whoever begins on the road has woken long ago, by one of the land's other ways to qi
-            start, way = world.named(mortal.chance.choice(mortal.outside(land)) if road else land["start"], "place"), road and mortal.chance.choice(list(standing.errands(land["key"], "ways").values()))
+            land, way = mortal.region(life["region"]), None
+            stands = {"trial": "waiting"}
+            if life["start"] == "road":  # they have woken long ago, by one of the land's other ways to qi
+                way = mortal.chance.choice(list(standing.errands(land["key"], "ways").values()))
+                stands = {"trial": "weighing", "road": True, "way": way["title"], "climb": {"from": 0}}
+            elif life["start"] == "town":  # they will not climb, and look for such a way
+                stands = {"trial": "refused", "against": life["against"], "climb": {"from": 0}}
+            start = world.named(mortal.chance.choice(mortal.outside(land)) if way else land["start"], "place")
             party = world.thing(party_id) if party_id else None
             if not party:
                 party_id = world.add("party", life["name"], place=start["id"], region=life["region"], data={"last": world.now})
                 party = world.thing(party_id)
-            data = {key: value for key, value in life.items() if key not in ("name", "equipment", "keepsake")}
+            data = {key: value for key, value in life.items() if key not in ("name", "equipment", "keepsake", "start", "against")}
             who = world.add("player", life["name"], f"{life['background']} of {life['age']}, from {life['home']}.", place=party["place"],
-                            region=life["region"], data={**data, "party": party_id, "trial": "waiting", "sect": life["region"], **({"trial": "weighing", "way": way["title"], "climb": {"from": 0}} if road else {}), **(souls.carried(world, old) if old else {})})
+                            region=life["region"], data={**data, "party": party_id, "sect": life["region"], **stands, **(souls.carried(world, old) if old else {})})
             if old:
                 souls.cross(world, old, who)
             for item in life["equipment"]:
@@ -117,12 +123,13 @@ class Table:
         there = " and ".join(one["name"] for one in gm.Scene(world, party_id, who).living if one["id"] != who)
         if old:
             self.play(party_id, who, self._unheard("wakings", life["region"]).format(name=life["name"]) + (f" {there} is in the room, a stranger until now." if there else ""), kind="open")
-        elif road:
+        elif way:
             self.play(party_id, who, f"{way['title']}, at {way['place']}, with {way['who']}. {way['about']} What they had not been told: {mortal.chance.choice(way['wrongs'])}", kind="open")
         elif opened:
             self.play(party_id, who, f"{life['name']} notices {there}, a stranger until now: how {there} looks and what {there} is busy with, never what {there} says or thinks.", kind="open")
         else:
-            first, scene = pace.drawn(world, life["region"], life["name"], "", "The first evening"), gm.Scene(world, party_id, who)
+            scene = gm.Scene(world, party_id, who)
+            first = pace.whispered(scene) if life["start"] == "town" else pace.drawn(world, life["region"], life["name"], "", "The first evening")
             with world.saving():
                 pace.begins(scene, first)
                 world.change(party_id, data=scene.party["data"])
@@ -450,14 +457,14 @@ class Table:
         """What was asked, the game master's passage, the lines that came with it, the dice rolled on the way, and where the story has gone on by the end of it."""
         one, rolls, blows, fights = scene.actor, [], "", kind == "you" and fight.near(scene)
         tried, reborn = ordeal(one), "past" in one["data"]
-        opening, opens, moment = (souls.WAKE, gm.ARRIVED, souls.RISES) if reborn else (gm.WANDERS, gm.ARRIVED, "") if one["data"]["trial"] == "weighing" else (gm.JOINS, gm.JOINED.replace("{there}", " and ".join(other["name"] for other in pace.others(scene))), "") if scene.lines else (gm.ARRIVE, gm.ARRIVED, gm.MOMENT)  # the town and the trial are told once
+        opening, opens, moment = (souls.WAKE, gm.ARRIVED, souls.RISES) if reborn else (gm.WANDERS, gm.ARRIVED, "") if one["data"]["trial"] == "weighing" else (gm.SEEKS, gm.ARRIVED, gm.MOMENT) if one["data"]["trial"] == "refused" else (gm.JOINS, gm.JOINED.replace("{there}", " and ".join(other["name"] for other in pace.others(scene))), "") if scene.lines else (gm.ARRIVE, gm.ARRIVED, gm.MOMENT)  # the town and the trial are told once
         opens = opens.replace("{me}", "one" if reborn else json.dumps(gm.ME.format(name=one["name"], age=counted(one["data"]["age"]), home=one["data"]["home"]), ensure_ascii=False))
         page = scene.page(self._about(scene.last))
         base = page + scene.brought(text, self._about(text)) + "NOW\n"
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just {'begun to breathe again' if reborn else 'arrived'}.)" if kind == "open" else text
         if acts:  # the player's own words come last, so that they weigh most
             action = acts + "\n" + action
-        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, **(souls.words(scene) if reborn else {})}
+        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **(souls.words(scene) if reborn else {})}
 
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}

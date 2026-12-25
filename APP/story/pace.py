@@ -15,7 +15,7 @@ from functools import lru_cache
 import re
 from itertools import takewhile
 
-from . import book, days, great, mind, mortal
+from . import book, days, great, mind, mortal, standing
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -102,7 +102,7 @@ AFTER = {"open": 3, "sleep": 3, "cross": 3, "fight": 1, **dict.fromkeys(("errand
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words start the climb. Whoever has companions leaves them by the button at the gate."""
-    if scene.rank == "waiting" and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    if (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "climb", ""
 
 
@@ -173,12 +173,19 @@ def _written(key: str) -> list[tuple[str, str, list[str]]]:
     return book.cases(mortal.REGIONS / f"{key}_matters.md")
 
 
-def drawn(world, key: str, name: str, who: str, *parts: str) -> dict:
+def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "") -> dict:
     """A matter from these parts that this world has not seen yet, and what is behind it. Once it has seen them all, they come again."""
     seen, every = world.setting("matters") or [], [row for land in (key, "everywhere") for row in _written(land) if row[0] in parts]
     part, text, ways = mortal.chance.choice([row for row in every if row[1] not in seen] or every)
-    told, behind = (words.format(who=who, name=name) for words in (text, mortal.chance.choice(ways)))
+    told, behind = (words.format(who=who, name=name, way=way) for words in (text, mortal.chance.choice(ways)))
     return {"matter": text, "text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
+
+
+def whispered(scene) -> dict:
+    """The first evening of somebody who will not climb: somebody there knows of another way to qi, and wants something."""
+    way, new, name = standing.board(scene)[0], mortal.chance.choice(scene.strangers()).rpartition(", ")[0], scene.actor["name"]
+    first = drawn(scene.world, scene.land["key"], name, new.partition(",")[0], "Another way", way=f"{way['title']}, at {way['place']}{', with ' * bool(way['who'])}{way['who']}. {way['about']}")
+    return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}
 
 
 def begins(scene, more: dict) -> None:

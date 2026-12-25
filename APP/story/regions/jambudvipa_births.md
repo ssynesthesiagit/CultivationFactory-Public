@@ -1,5 +1,5 @@
 Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody.
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
 
 ## Anybody
 home | Kumudi, a village of potters and buffaloes, half a day up the river
@@ -44,6 +44,12 @@ kin | An older sister, {girl}, went up the same hill two years ago, with a lamp 
 kin | Father, {man}, alive, has two families in two wards, and they get on with each other better than with him. Mother, {woman}, alive, is having tea with the other one. Two half brothers, both called {boy}.
 kin | Grandfather, {man}, alive, did the raising and believes in none of it: gods, doorsteps, former lives. It is a very quiet house. Things keep away from it, as from a dog that might bite. Parents dead of a well.
 kin | Mother, {woman}, alive, lent her shadow to a rich woman for a wedding and did not get it back. Father, {man}, alive, walks on her sunny side so that nobody will notice. One brother, {boy}, small, tells everyone.
+against | Would have to argue before the whole Pit of Questions, and starts to laugh when people shout.
+against | Was told by the gatekeeper to come back in the next life, and took it badly.
+against | Stood in the river with the others at dawn, and walked out on the wrong side.
+against | Prays to a god whom the temple has dismissed.
+against | The gatekeeper wrote the name down wrong, and there is no climbing as somebody else.
+against | Was recognised by one of the ushers, who was very kind about it.
 
 ## Abandoned Orphan
 home | the children's row at the Nine Thousand Kitchen, where one is fed first and asked afterwards

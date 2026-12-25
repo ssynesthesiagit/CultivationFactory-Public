@@ -1,5 +1,5 @@
 Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody.
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
 
 ## Anybody
 home | a winter camp of the White Ewes in the lee of a cliff, forty tents and one good dog
@@ -44,6 +44,12 @@ kin | Mother, {woman}, alive, milks sixty mares and sings to each in a different
 kin | Father, {man}, alive, went Downwind with cut hair, and comes at night to look at the tent from outside. Mother, {woman}, alive, puts a bowl out for the dog. They have no dog.
 kin | Father, {man}, alive, and mother, {woman}, alive, have not spoken since the matter with the saddle. They pass everything on through the child, and the child has improved it a little for years.
 kin | Three aunts, the eldest is {woman}, alive, all of them widows, brought up one child between them, and one was for beating, one for feeding and one for the truth.
+against | Gets sick on anything that moves.
+against | Broke a word that was tied on the White Line, and the City would smell it.
+against | Rode for a summer with people who robbed the City's wagons.
+against | Has no horse, and was laughed at by somebody who had two.
+against | Slept through the bell, and by now the whole camp uses it as a name.
+against | Asked a rider who had passed what lies at the end of it, and he got up and went out.
 
 ## Abandoned Orphan
 home | the Tail, behind the City, among the children who find things

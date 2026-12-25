@@ -198,3 +198,37 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 ## Someone has painted {name}'s face on a board at the crossroads, and not badly, with a sum under it. {who} has been sitting before it for a while, comparing. The sum is odd, too small for a murderer and too large for a thief, and it is signed by a house that {name} has never heard of. {who} has not called anybody. They could share the money, or they could help {name} find out what it is about, and they say frankly that they have not made up their mind.
 - It is somebody who looked like that sixty years ago. The house still pays, and still does not know why it was so angry.
 - {who} painted it. This is how they get into conversation with people who can look after themselves.
+
+# Another way
+
+## {who} has heard {name} ask one question too many, and sits down across from them with a bowl, uninvited. They know of a way to qi that needs no trial: {way} They have told it quietly, and now they hold out a hand. It costs two silver to have been told. Otherwise they will tell it again, louder, with {name}'s name in it, and at the door somebody with an office is just shaking out his coat.
+- {who} tells it to somebody every week, and is paid a second time by whoever keeps the place, for each one who comes.
+- {who} has been there. It did not take. They want to see once what somebody looks like for whom it does.
+
+## {who} was to be taken there tonight, and has lost their nerve. They are sitting on the edge of {name}'s mat with their shoes in their hand, and it all comes out, because it has to be told to somebody: {way} Everything has been arranged, for one person, under the name of {who}. {name} can have the place. In return they are to come back here afterwards and tell the two old people by the door that {who} has died of it.
+- The two old people have lent {who} everything they had. Only a death would settle it.
+- {who} has given the place away twice already this month. Neither of the two has come back to say anything to anybody.
+
+## A list is going round the room, on the back of a bill, with eleven names on it. All eleven want to try the same thing, and none of them wants to be the first: {way} They will draw straws for it tonight, and {who} is holding the straws. The eleven have talked it over. Twelve would be a better number. {who} holds out the first draw to {name}, who has signed nothing, and the whole room has stopped chewing.
+- All of the straws are short. They have agreed on that among themselves, and one of them is ashamed.
+- The first name on the list belongs to somebody who went yesterday. He has been lying under a blanket behind the house since noon, and {who} has told nobody.
+
+## {who} comes in grey in the face, eats for three and does not look up. Then they close a hand around {name}'s cup, and the tea in it begins to boil. It has worked, they say, four days ago: {way} Nobody has told them what one does with it afterwards, and they dare not sleep, because the blanket smokes. If {name} sits up with them tonight and wakes them each time, they will take {name} there in the morning and speak for them.
+- They are burning up. If nobody keeps them awake, there will be a black patch on the straw tomorrow, and if somebody does, only a very long fever.
+- There is a hot stone in their sleeve. They want to go there tomorrow for the first time, and not alone.
+
+## Somebody with an office is going from mat to mat and wants to know who has been talking here about other ways to qi. {who}, two mats along, has talked of nothing else all evening, and everybody has heard it: {way} Now nobody knows anything. A silver for a name, says the man with the office, and whoever has none for him will come along and be asked again behind a shut door. He has stopped in front of {name}, who is the newest here. {who} looks across and shakes their head, very slowly.
+- The man asks on his own account. He has failed the trial three times, and does not know how else to begin such a conversation.
+- {who} is paid by the same office, by the evening, to talk about it and to see who listens.
+
+## There is a slip of paper in {name}'s shoe, folded small, in a hand that takes trouble: {way} Under it stands: come alone, and say nothing to {who}. {who} lies on the next mat and is awake. They have found a slip in their own shoe as well, and in theirs it says to say nothing to {name}. They hold it up. They would like to go tonight, both of them, side by side, and see whose face falls.
+- Whoever keeps the place needs two for it, and knows that nobody trusts a stranger who asks for two.
+- {who} has written both. They are afraid to go alone, and would sooner be caught at this than say so.
+
+## {who} has lost a friend to it nine days ago, and stands up in the middle of the room and tells everybody how it is done, so that nobody will ever do it again: {way} They leave nothing out. When they have finished it is very quiet, and at three of the mats people have begun to tie up their bundles. {who} looks round, sees {name}, and asks them to hold the door shut with them until the morning. They will give them the friend's coat for it, and it is a good one.
+- The friend came through it. He has qi now, and has not sent word, and that is what {who} cannot forgive him.
+- {who} had taken him there, had sworn to stay beside him, and ran at the first scream.
+
+## The man in the corner has a fever, and everybody has moved their mats away from him. He talks in it, clearly and in the right order, always the same thing: {way} He has been there. He goes through what he did wrong, step by step. {who} sits beside him, wipes his face and lets out the other stool, at five copper the hour. The next hour is still free, {who} says to {name}. He will hardly last for two.
+- He has it the wrong way round. What he calls his mistake was the only thing that he did right.
+- He is quite well. {who} and he live by it, and go from inn to inn, and what he tells is true all the same.
