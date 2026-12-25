@@ -53,11 +53,12 @@ def profile(engine, actor, *, excluding_conditions=()):
 
     excluded = frozenset(excluding_conditions)
     # The effective Speed restriction below is re-read live.
-    with grant_basis(engine, actor):
-        capability = shared_query(engine, ('flight_capability', id(actor),
-                                           point(actor.position) if _areas_limit_flight(engine) else None, excluded),
-                                  lambda: _capability(engine, actor, excluded), refs=(actor,))
-    speed, hover, suspended, disabled, cannot_ascend, wing_grant = capability
+    def capability():
+        with grant_basis(engine, actor):
+            return _capability(engine, actor, excluded)
+    speed, hover, suspended, disabled, cannot_ascend, wing_grant = shared_query(
+        engine, ('flight_capability', id(actor), point(actor.position) if _areas_limit_flight(engine) else None, excluded),
+        capability, refs=(actor,))
     if disabled:
         return Profile(0, False, False, not cannot_ascend)
     with grant_basis(engine, actor):
@@ -73,10 +74,12 @@ def profile(engine, actor, *, excluding_conditions=()):
 
 def _areas_limit_flight(engine):
     """Whether any standing area has an inside rule about flying, so the square matters."""
-    from .zones import typed_zones
+    from .terrain_materials import _aura_rows
+    from .zones import placed_zones
     return shared_query(engine, ('areas_limit_flight',), lambda: any(
         (row.get('rule') or {}).get('no_fly_unless_hover') or (row.get('rule') or {}).get('flight_disabled')
-        for zone in typed_zones(engine) for row in zone.trigger_profile.get('inside') or []))
+        for area in (*(zone.trigger_profile for zone in placed_zones(engine)), *(aura for _, aura in _aura_rows(engine)))
+        for row in area.get('inside') or []))
 
 
 def _capability(engine, actor, excluded):

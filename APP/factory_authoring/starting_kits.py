@@ -57,13 +57,8 @@ def _authorities() -> _KitAuthorities:
 
 
 def item_definition(item_id: str) -> dict[str, Any]:
-    """Return a copy of a pinned catalog item for shared combat weapon queries.
-
-    Used by weapon_delivery (weapon families) and Gravity (weapon proficiency).
-    Unknown items return an empty dictionary; callers cannot alter the catalog.
-    """
-    import copy
-    return copy.deepcopy(_authorities().catalog.get(str(item_id), {}))
+    """The catalog's own record of an item, to be read and never changed; unknown items give an empty dictionary."""
+    return _authorities().catalog.get(str(item_id), {})
 
 
 def seeded_roll(seed: str, label: str, sides: int) -> int:

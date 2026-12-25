@@ -78,11 +78,11 @@ def walkways(engine):
     """How high the ramps, stairs, bridges and platforms raised in this fight carry a creature, square by square (a wall
     area's ``walk_ft``)."""
     from .read_queries import shared_query
-    from .zones import typed_zones
+    from .zones import placed_zones
 
     def heights():
         found = {}
-        for zone in typed_zones(engine):
+        for zone in placed_zones(engine):
             top = (zone.trigger_profile.get('wall') or {}).get('walk_ft')
             for cell in zone.affected_cells if top else ():
                 found[cell.x, cell.y] = max(top, found.get((cell.x, cell.y), 0))
@@ -129,9 +129,11 @@ def profile(engine, actor):
     from .read_queries import shared_query
     from .space import point
     from .movement_speeds import grant_basis
-    with grant_basis(engine, actor):
-        return shared_query(engine, ('roof_movement.profile', id(actor), point(actor.position)),
-                            lambda: (actor, _profile(engine, actor)))[1]
+
+    def held():
+        with grant_basis(engine, actor):
+            return actor, _profile(engine, actor)
+    return shared_query(engine, ('roof_movement.profile', id(actor), point(actor.position)), held)[1]
 
 
 def _profile(engine, actor):

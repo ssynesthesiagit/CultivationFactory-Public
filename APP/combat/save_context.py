@@ -191,13 +191,13 @@ def has_target_choice(effects: list[dict[str, Any]]) -> bool:
     return contains(effects)
 
 
-from .catalog_queries import catalog_matches
+from .catalog_queries import catalog_fact
 
 
 def potential_targets(engine: Any) -> tuple[str, ...]:
     """Enroll potential defenders for AI-step probes; actual checkpoints decide who is asked."""
-    if not catalog_matches(engine, f"{__name__}.potential_targets", lambda action:
-               has_target_choice((action.parameters.get("typed") or {}).get("effects") or [])):
+    if not catalog_fact(engine, "target_choice", lambda catalog: any(
+            has_target_choice((action.parameters.get("typed") or {}).get("effects") or []) for action in catalog.values())):
         return ()
     return tuple(engine.state.actors)
 
