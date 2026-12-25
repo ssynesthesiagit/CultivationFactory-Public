@@ -7,7 +7,7 @@
   "line": "The mountain is hollow, and it breathes. Somebody lives in every hole of it already, so knock first.",
   "looks": "ancient China, a town of wooden galleries hung on a sheer cliff, quilted jackets, ropes, iron hooks, paper lanterns, mist below",
   "map": {
-    "size": [560, 560], "scale": 2, "home": [43.8, 47.3], "world": [70.4, 27.6], "town": "Guaya", "painted": [],
+    "size": [1120, 1120], "scale": 4, "home": [43.8, 47.3], "world": [70.4, 27.6], "town": "Guaya", "painted": [],
     "lost": {"The Paid-Out Shaft": "ladder", "The Second Mountain": "world"},
     "sheet": {"name": "Painted Map of the Silver Ladder", "value_gt": 40, "text": "The whole range on goatskin, as somebody saw it who must have been hanging above it. The mouths are pricked through with a needle. Held against a lamp, they show as stars, and there are more of them than a hundred."},
     "none": "String-Bag Hou on the Rung Market sells painted ones, dear, and the Spade Rack keeps one in a drawer. A pit surveyor went down the Paid-Out Shaft with a good one rolled up in his boot, and the rope came up without him.",

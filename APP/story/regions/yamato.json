@@ -10,7 +10,7 @@
     "home": [52.3, 70.8],
     "world": [87.4, 42.5],
     "town": "Sabiura",
-    "painted": ["Kyoto", "Ise", "Kyoda", "Sendai", "Hakata"],
+    "painted": [],
     "lost": {"Hibara That Burns": "yamato", "The Lake on Every Map": "world"},
     "sheet": {"name": "Painted Map of Yamato", "value_gt": 40, "text": "The islands on a scroll as long as an arm, with every clan's crest where its castle stands. Three crests have been scraped off, and one can feel with a fingertip where they were."},
     "none": "Kettle Jinbei in the Furnace Market sells painted ones, dear, and lets nobody look before he has paid. The clans keep theirs under lock. A courier with one in his sleeve went through Hibara That Burns, because it was shorter.",

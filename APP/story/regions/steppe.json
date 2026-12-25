@@ -10,7 +10,7 @@
     "home": [39.4, 68.9],
     "world": [47.8, 34.9],
     "town": "Sixty Wheels",
-    "painted": ["The Khan's Tents", "Sky Eagle", "Iron Hoof", "Broken Stone Camp", "The South Mine", "The Bone Drinkers"],
+    "painted": [],
     "lost": {"The Wall Gap at Shimen": "steppe", "The Stone Men": "world"},
     "sheet": {"name": "Painted Map of the Steppe", "value_gt": 40, "text": "Grass, on a whole horse hide, with the wells, the winter camps and the mounds that one rides around. The camps have been painted over several times, each time a little farther on."},
     "none": "Things-Dealer Ilbek at the Milk Tents sells painted ones, dear, though every child here will tell one that the places move. A spy of the Empire was drawing one when he came to the Wall Gap at Shimen, and there his tracks stop.",

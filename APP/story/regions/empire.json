@@ -10,7 +10,7 @@
     "home": [63.8, 67.5],
     "world": [62.7, 63.4],
     "town": "Baizha",
-    "painted": ["The Celestial Capital", "Jade Seal City", "Vulaho", "The Iron Gate", "Ironwood Arbor", "The Lotus Caldera", "Whisperpine Cliffs", "Penglai", "The Golden Forge", "Jade Cloud Peak", "The Desert of Screaming Bones"],
+    "painted": [],
     "lost": {"The Shafts of Hekou": "empire", "The Last Post": "world"},
     "sheet": {"name": "Painted Map of the Empire", "value_gt": 40, "text": "The walled towns from the Salt Coast to the last fort, on oiled silk, with the canals in blue and the days between them in very small red figures. Owning one without a stamp is an offence, and the stamp is on the back, nearly right."},
     "none": "White-Glove Sui in the Weigh-Lock Market sells painted ones, dear, and the Merit Hall of the Granary keeps one behind the counter. A surveyor of the Empire went down the Shafts of Hekou with his under his coat, and has not come up.",
