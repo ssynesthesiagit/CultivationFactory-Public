@@ -105,7 +105,7 @@ class Bodies:
                   "arts": {path: self._open(new([one["canonical_aspect_id"]], path=path)) for path in dao.PATHS}} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
         grown = lambda way, path: [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"], path=path)) >= 2]
-        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.aspects()[way]["paths"] if (left := grown(way, path))} for way in ways}}
+        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
 
     def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict) -> str:
         """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""

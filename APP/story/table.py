@@ -887,10 +887,10 @@ class Table:
         opens = [*(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"dao": data["offer"]["dao"], "odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
-                "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in way["paths"]}} for way in ways],
+                "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in first["ways"][way["name"]]}} for way in ways],
                 "homes": [{"id": home["id"], "way": home["way"], "art": {**arts.art(home["art"]), "name": home["name"]}, "arts": home["arts"]} for home in first["homes"]],
                 "arts": {key: arts.art(key) for key in {key for keys in opens for key in keys}},
-                "kits": {path: mortal.kits(path) for path in {path for way in ways for path in way["paths"]}}}
+                "kits": {path: mortal.kits(path) for path in dao.PATHS}}
 
     def about(self) -> dict:
         """This world as the front page shows it, with what people there talk about."""

@@ -25,7 +25,7 @@ class Sheets:
         self.kept, self.rose, self.fights, self.borne, self.goes = {}, [], [], {}, {"won": 0}
 
     def offer(self, background, ways):
-        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.aspects()[way]["paths"]} for way in ways}}
+        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
 
     def build(self, one, learned=(), **_):
         data = one["data"]
@@ -709,7 +709,7 @@ def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monk
             seen = play.act(who, *told, "TIME | 1 hour\n" + last)
         assert seen["you"]["trial"] == ("refused" if last else "weighing")
         assert not last or first["title"] not in str(seen["standing"]["board"])  # a way that closed stays closed
-    aspect = next(name for name, one in dao.aspects().items() if "Qi Cultivation" in one["paths"])
+    aspect = next(iter(dao.aspects()))
     seen = play.act(who, f"DAO | You wait.\nASPECT | {aspect} | You waited.", kind="weigh")
     purse, kit = seen["you"]["coin"], seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1]
     seen = play.act(who, "Heat, and nine merit.", "TIME | 1 hour", kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))
