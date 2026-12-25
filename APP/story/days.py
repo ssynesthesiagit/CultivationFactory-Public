@@ -82,8 +82,12 @@ def go_on(world: World, land: dict, embed) -> None:
             _comes(world, land, day * DAY)
     born(world, people(world, land), embed)
     with world.saving():
-        for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning
-            for _ in range(one["data"]["wares"] - len(treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"])))):
+        for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps
+            stock = [item["data"]["treasure"] for item in treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"]))]
+            for spec in ({"kind": "map", "land": where} for where in (one["region"], "world")):
+                if spec not in stock:
+                    treasures.lay(world, treasures.made(spec), one["id"], one["region"])
+            for _ in range(one["data"]["wares"] - sum(spec["kind"] != "map" for spec in stock)):
                 treasures.lay(world, treasures.draw(mortal.chance, 0, taken=treasures.there(world)), one["id"], one["region"])
         signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
         for day in since:

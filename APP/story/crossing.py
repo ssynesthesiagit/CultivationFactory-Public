@@ -1,11 +1,13 @@
-"""The way from one land to another: days on the way, a fare, and a place where nobody knows whoever comes.
+"""The way to another city, or to another land: days on the way, a fare, and a place where nobody knows whoever comes.
 
+The cities of a land are in ``regions/*_cities.md``, each with somebody whom everybody there knows and what one finds in it. Whoever goes there is
+in a town of its own, with people and matters of its own, and the days to everywhere else count from there (atlas.py).
 What somebody is at home stays there (gm.Scene.stands): a disciple's robe, a price on their head and what they owe wait until they come back.
 What the way is like stands in ``regions/*.json`` under "crossings", and what people want of a stranger who has just come under "Ashore" in ``*_matters.md``.
 """
 from __future__ import annotations
 
-from . import great, mortal, pace
+from . import atlas, great, mortal, pace, roads, standing
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -13,6 +15,12 @@ GOES = """({who} {goes} {leaves}, {by}: {days} days on the way. {fare} It is {wh
 Then where they arrive: {place}. {looks} {eyes} {hand})"""
 FIRST = """{name} has never been in {land}. Show it as somebody from {home} sees, hears and smells it for the first time, and say in plain words what each strange thing is, and what the people there mean by it. \
 They hear at the first word that {name} comes from another land, and treat them so."""
+TRAVELS = """({who} {goes} from {leaves} to {place}, {by}: {days} on the way. {fare} It is {when} when they arrive. Tell the way first, in two or three sentences, with one thing from it close up: {sight}. \
+Then {place}. {looks} {eyes} {hand})"""
+NEW = "{name} has never been here: show by these what kind of town it is, and say in plain words what they are. {spots}"
+CITIES = "OTHER TOWNS that people here speak of: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there. {map}"
+CHARTED, BARE = "{name} has a painted map of the land.", "{name} has no map of the land, and whoever is asked for the way only points. {none}"
+FARE, MANY = 20, 8  # copper cash for a day on the way, and as many towns do people speak of
 AGAIN = "{name} has been here before: show what is still the same and one thing that has changed."
 
 
@@ -20,41 +28,97 @@ def every(scene) -> dict[str, dict]:
     return {way["title"]: {**way, "to": key} for key, way in scene.land["crossings"].items() if key in mortal.LANDS}
 
 
-def _worth(way: dict) -> str:
-    return f"{way['days']} days away, costs {mortal.coins(way['fare'])}, or work on the way"
+def _days(scene, way: dict) -> int:
+    """The ships and the caravans leave from near the home town, and whoever is somewhere else has to go there first."""
+    return way["days"] + (atlas.days(scene.land["key"], scene.land["map"]["home"], atlas.spot(scene)) if scene.city else 0)
+
+
+def _worth(scene, way: dict) -> str:
+    return f"{_days(scene, way)} days away, costs {mortal.coins(way['fare'])}, or work on the way"
+
+
+def _towns(scene) -> dict[str, dict]:
+    """The other cities, and home for whoever is away from it. Whoever has the trial still ahead stays."""
+    if not standing.of(scene) or great.busy(scene) or scene.actor["data"].get("errand"):
+        return {}
+    land, now = scene.land, scene.city.get("title")
+    home = {"title": land["map"]["town"], "at": land["map"]["home"], "by": scene.city["by"], "about": ""} if now else {}
+    return {one["title"]: one for one in (*filter(None, [home]), *atlas.read(land["key"], "cities").values()) if one["title"] != now}
 
 
 def page(scene) -> str:
-    return "" if scene.actor["data"].get("errand") or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(way)}, {way['by']}" for way in ways.values()))
+    name, sheet = scene.actor["name"], scene.land["map"]
+    near = CITIES.format(names=atlas.nearest(scene, towns, MANY), map=(CHARTED if scene.land["key"] in atlas.maps(scene) else BARE).format(name=name, none=sheet["none"])) if (towns := _towns(scene)) else ""
+    return "\n\n".join(filter(None, (near, _lands(scene))))
 
 
-def meant(scene) -> dict:
+def _lands(scene) -> str:
+    return "" if scene.actor["data"].get("errand") or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(scene, way)}, {way['by']}" for way in ways.values()))
+
+
+def meant(scene, words: str) -> dict:
     """What the player's own words can mean, for standing.meant."""
-    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(way)) for title, way in every(scene).items()} if not great.busy(scene) else {}
+    if great.busy(scene):
+        return {}
+    home = lambda title: " home back" * (title == scene.land["map"]["town"])
+    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(scene, way)) for title, way in every(scene).items()} | {
+        title: ("travel", title + home(title), f"{atlas.label(atlas.away(scene, one))} away") for title, one in _towns(scene).items() if roads.called(title + home(title), words)}
 
 
 def view(scene) -> list[dict]:
-    """For the map."""
-    return [{"title": title, "days": way["days"], "fare": mortal.coins(way["fare"]), "works": scene.actor["data"]["coin"] < way["fare"], "by": way["by"],
+    """The other lands, for the map."""
+    return [{"title": title, "at": mortal.region(way["to"])["map"]["world"], "days": _days(scene, way), "fare": mortal.coins(way["fare"]), "works": scene.actor["data"]["coin"] < way["fare"], "by": way["by"],
              **{key: mortal.region(way["to"])[key] for key in ("name", "hanzi", "line")}} for title, way in every(scene).items()]
+
+
+def cities(scene) -> list[dict]:
+    """The home town and the cities, for the map."""
+    one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
+    home = {"title": sheet["town"], "about": next(place["about"] for place in scene.land["places"] if place["name"] == sheet["town"]), "by": scene.city.get("by", ""), "at": sheet["home"], "days": (far := atlas.away(scene, {"at": sheet["home"]})), "away": atlas.label(far)}
+    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "away")}, "fare": mortal.coins(FARE * town["days"]), "works": one["coin"] < FARE * town["days"], "been": town is home or town["title"] in one.get("been", []), "here": town["at"] == now}
+            for town in (home, *atlas.known(scene, atlas.read(scene.land["key"], "cities")))]
+
+
+def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
+    """Everybody who has the fare pays it, and the others work for it. Returns how that went."""
+    broke = [one for one in scene.living if one["data"]["coin"] < fare]
+    for one in scene.living:
+        if one not in broke:
+            scene.on_coin(marks, one["name"], f"-{fare} CC", "for the passage")
+    return f"{listed(broke)} had no money for the fare and worked for it: {works}" if broke else "The fare is paid."
+
+
+def travels(scene, marks: list[dict], title: str) -> str:
+    """Take everybody in the party to another city of this land, or home. Returns what the game master is told."""
+    world, one, land, town, leaves = scene.world, scene.actor, scene.land, _towns(scene)[title], scene.city
+    far, who, back = atlas.away(scene, town), listed(scene.living), town["at"] == land["map"]["home"]
+    scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)
+    fare, sight = _pays(scene, marks, FARE * far, land["map"]["works"]), mortal.chance.choice(land["wayside"]).rstrip(".")
+    place = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town)
+    world.happened(f"{who} left for {title}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
+    scene.on_go(marks, place["name"])
+    world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
+    been = back or title in one["data"].get("been", [])
+    for each in scene.living:
+        each["data"]["been"] = list({*each["data"].get("been", []), title})
+    return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves.get("title") or land["map"]["town"], by=(leaves if back else land["map"] if leaves else town)["by"], days=atlas.label(far), fare=fare, when=clock_label(world.now),
+                          sight=sight, place=place["name"], looks=place["about"], eyes=AGAIN.format(name=one["name"]) if been else NEW.format(name=one["name"], spots=" ".join(town["lines"])), hand=pace.wakes(scene))
 
 
 def go(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another land. Returns what the game master is told."""
-    world, one, way, leaves, broke = scene.world, scene.actor, every(scene)[title], scene.land, []
+    world, one, way, leaves = scene.world, scene.actor, every(scene)[title], scene.land
+    far = _days(scene, way)
     land = scene.land = mortal.region(way["to"])
-    scene.passes((world.now // DAY + way["days"]) * DAY + 9 * HOUR)
+    scene.passes((world.now // DAY + far) * DAY + 9 * HOUR)
     for each in scene.living:
         data = each["data"]
         data.pop("stone", None)
         data["came"] = world.now
-        if data["coin"] < way["fare"]:
-            broke.append(each)
-        else:
-            scene.on_coin(marks, each["name"], f"-{way['fare']} CC", "for the passage")
+    fare = _pays(scene, marks, way["fare"], way["work"])
     who, start = listed(scene.living), world.named(land["start"], "place")
     been = world.one("SELECT 1 FROM knows WHERE who=? AND thing=?", one["id"], start["id"])
-    world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - way["days"] * DAY)
+    world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     scene.party["region"], scene.party["data"]["ashore"] = land["key"], scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
@@ -65,6 +129,6 @@ def go(scene, marks: list[dict], title: str) -> str:
         more = pace.drawn(world, land["key"], one["name"], new.partition(",")[0], "Ashore")
         pace.begins(scene, more)
         hand = pace.HAND.format(matter=more["text"], name=one["name"], record=f"{one['name']} has never seen them before: {new}")
-    return GOES.format(who=who, goes="leave" if len(scene.living) > 1 else "leaves", leaves=leaves["name"], by=way["by"], days=way["days"], when=clock_label(world.now), about=way["about"], sight=mortal.chance.choice(way["sights"]),
-                       fare=f"{listed(broke)} had no money for the fare and worked for it: {way['work']}" if broke else "The fare is paid.", place=start["name"], looks=start["about"],
+    return GOES.format(who=who, goes="leave" if len(scene.living) > 1 else "leaves", leaves=leaves["name"], by=way["by"], days=far, when=clock_label(world.now), about=way["about"], sight=mortal.chance.choice(way["sights"]),
+                       fare=fare, place=start["name"], looks=start["about"],
                        eyes=(AGAIN if been else FIRST).format(name=one["name"], land=land["name"], home=mortal.region(one["data"]["region"])["name"]), hand=hand)

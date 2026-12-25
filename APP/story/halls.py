@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import great, mortal, roads, standing
+from . import atlas, great, mortal, roads, standing
 from .world import DAY, HOUR, clock_label, listed
 
 WORTH = {"take": 200, "hand": 100}  # attainment points, times the level of the master
@@ -31,9 +31,9 @@ BACK = "({name} hands the signboard of {hall} back. {master} hangs it up again a
 @lru_cache(maxsize=4)
 def every(region: str) -> dict[str, dict]:
     file = mortal.REGIONS / f"{region}_halls.md"
-    keys = ("title", "level", "days", "bearing", "dao", "by", "keeper", "master", "looks", "pupil", "about", "board", "between", "lesson")
-    found = re.findall(r"^## (.+)\n(\d+) \| (\d+) \| (\d+) \| (.+?) \| (.+)\n((.+?) \| (.+?) \| .+)\n(.+)\n(.+)\nBoard: (.+)\nBetween: (.+)\nLesson: (.+)", file.read_text(encoding="utf-8"), re.M) if file.exists() else []
-    return {row[0]: dict(zip(keys, row)) | {key: int(row[keys.index(key)]) for key in ("level", "days", "bearing")} for row in found}
+    keys = ("title", "level", "left", "top", "dao", "by", "keeper", "master", "looks", "pupil", "about", "board", "between", "lesson")
+    found = re.findall(r"^## (.+)\n(\d+) \| ([\d.]+) ([\d.]+) \| (.+?) \| (.+)\n((.+?) \| (.+?) \| .+)\n(.+)\n(.+)\nBoard: (.+)\nBetween: (.+)\nLesson: (.+)", file.read_text(encoding="utf-8"), re.M) if file.exists() else []
+    return {row[0]: dict(zip(keys, row)) | {"level": int(row[1]), "at": [float(row[2]), float(row[3])]} for row in found}
 
 
 def _shut(scene, hall: dict) -> str:
@@ -76,16 +76,16 @@ def _words(scene, one: dict) -> dict:
 def goes(scene, marks: list[dict], title: str) -> str:
     """The character walks there and asks for the board."""
     world, one, hall = scene.world, scene.actor, every(scene.land["key"])[title]
-    place = _there(scene, hall)
+    place, far, home = _there(scene, hall), atlas.away(scene, hall), standing.base(scene)
     master, pupil = (world.thing(place["data"][who]) for who in ("keeper", "pupil"))
-    scene.passes(world.now + hall["days"] * DAY)
+    scene.passes(world.now + far * DAY)
     scene.on_go(marks, title)
     for each in (master, pupil):
         world.change(each["id"], place=place["id"])
         world.learns(scene.ids, each["id"])
-    one["data"]["hall"] = {"event": title, "at": place["id"], "until": world.now + DAY, "round": 0}
+    one["data"]["hall"] = {"event": title, "at": place["id"], "until": world.now + DAY, "round": 0, "days": far, "home": home}
     _faces(scene, pupil["id"])
-    return GOES.format(**_words(scene, one) | {"pupil": pupil["name"], "known": pupil["about"].rstrip("."), "away": roads.away(hall), "clock": clock_label(world.now)})
+    return GOES.format(**_words(scene, one) | {"pupil": pupil["name"], "known": pupil["about"].rstrip("."), "away": atlas.label(far), "clock": clock_label(world.now)})
 
 
 def fought(scene, marks: list[dict], won: bool) -> str:
@@ -107,12 +107,12 @@ def fought(scene, marks: list[dict], won: bool) -> str:
 
 def leaves(scene, marks: list[dict]) -> str:
     """It is over, and everybody goes home."""
-    world, hall, home = scene.world, every(scene.land["key"])[scene.actor["data"].pop("hall")["event"]], standing.of(scene)["at"]
+    world, on = scene.world, scene.actor["data"].pop("hall")
     if scene.party["data"].get("fight", {}).get("hall"):
         del scene.party["data"]["fight"]
-    scene.passes(world.now + hall["days"] * DAY)
-    scene.on_go(marks, home)
-    return WAY.format(days=roads.away(hall), home=home, clock=clock_label(world.now))
+    scene.passes(world.now + on["days"] * DAY)
+    scene.on_go(marks, on["home"])
+    return WAY.format(days=atlas.label(on["days"]), home=on["home"], clock=clock_label(world.now))
 
 
 def decides(scene, marks: list[dict], how: str) -> str:
@@ -141,7 +141,7 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may do about it: its name, the kind of turn it is, by which words one knows it, and what it takes."""
     if now := scene.actor["data"].get("hall"):
         return {"Take the signboard": ("sign", "take signboard board carry keep mine", "the school is gone then"), "Hand the signboard back": ("sign", "hand give signboard board back hang return leave", "the school goes on")} if now["round"] == 2 else {}
-    return {title: ("hall", title, f"{roads.away(hall)} away, to fight for its signboard") for title, hall in every(scene.land["key"]).items() if roads.called(title, words) and standing.of(scene) and not great.busy(scene) and not _shut(scene, hall)}
+    return {title: ("hall", title, f"{atlas.label(atlas.away(scene, hall))} away, to fight for its signboard") for title, hall in every(scene.land["key"]).items() if roads.called(title, words) and standing.of(scene) and not great.busy(scene) and not _shut(scene, hall)}
 
 
 def now(scene, one: dict) -> str:
@@ -153,8 +153,8 @@ def now(scene, one: dict) -> str:
 
 def page(scene) -> str:
     """The schools that people speak of, for the game master."""
-    names = [f"{title} ({roads.away(hall)})" for title, hall in every(scene.land["key"]).items()]
-    return PAGE.format(names=", ".join(names)) if names and not {"errand", "hall"} & scene.actor["data"].keys() else ""
+    names = atlas.nearest(scene, every(scene.land["key"]), 10)
+    return PAGE.format(names=names) if names and not {"errand", "hall"} & scene.actor["data"].keys() else ""
 
 
 def known(world, one: dict) -> list[str]:
@@ -166,5 +166,5 @@ def known(world, one: dict) -> list[str]:
 def view(scene) -> list[dict]:
     """For the map, and for the player who is there."""
     here = scene.actor["data"].get("hall", {})
-    return [{key: hall[key] for key in ("title", "about", "by", "level", "days", "bearing", "dao", "master", "board")} | {
-        "away": roads.away(hall), "rung": mortal.rung(hall["level"]), "shut": _shut(scene, hall), "now": title == here.get("event") and here["round"] + 1} for title, hall in every(scene.land["key"]).items()]
+    return [{key: hall[key] for key in ("title", "about", "by", "level", "days", "away", "at", "dao", "master", "board")} | {
+        "rung": mortal.rung(hall["level"]), "shut": _shut(scene, hall), "now": hall["title"] == here.get("event") and here["round"] + 1} for hall in atlas.known(scene, every(scene.land["key"]))]

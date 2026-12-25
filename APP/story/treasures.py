@@ -19,6 +19,7 @@ from . import arts, book, mind, mortal
 GRADES = ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial")
 LUCK, FURTHER = 1 / 25, 1 / 5  # that something is a grade better than its like, wherever it is, and then still a grade better
 KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2}
+WORLD = {"name": "Painted Map of Tianxia", "value_gt": 300, "text": "All the lands on one silk sheet, with the seas between them and the days that a ship needs. Along the edges the painter has written what is said to live there, and has crossed half of it out."}
 OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
 RARE = " It is of the {grade} grade: people here know such things from stories, and there are some who would kill for one."
 STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultivator some old curio
@@ -81,6 +82,8 @@ def strange() -> dict[str, dict]:
 @lru_cache(maxsize=None)
 def _record(spec: str) -> dict:
     asked = json.loads(spec)
+    if asked["kind"] == "map":
+        return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
 
@@ -123,7 +126,7 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if spec["kind"] == "strange":
+    if spec["kind"] in ("strange", "map"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:

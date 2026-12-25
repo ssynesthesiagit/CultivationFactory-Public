@@ -4,7 +4,7 @@ A background without homes, reasons or kin of its own takes those of Anybody. Wh
 ## Anybody
 home | Kamisaki, a rice village on Haikage land that eats barley
 home | the charcoal burners' huts behind the third ridge
-home | Oshima, an island with nine houses, two days by sail
+home | Oshima, an island with nine houses, three days by sail
 home | a post town on the Ridge Road, between two toll bars
 home | the back streets of Hoshigura, the Shogun's city, behind the lantern makers
 home | a salt village on Shiomi land, where the pans steam all winter
