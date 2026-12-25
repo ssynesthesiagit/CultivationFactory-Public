@@ -2279,7 +2279,7 @@ class Gate2Engine:
             elif typed_action.parameters.get("gated_damage") and len(target_ids) == 1 and target_ids[0] in self.state.actors:
                 from .rider_value import damage_against
                 expected = damage_against(typed_action, actor.entity_id, self.state.actors[target_ids[0]])
-            elif typed_action.parameters["typed"].get("unarmed_option"):
+            elif (typed_action.parameters.get("typed") or {}).get("unarmed_option"):
                 from .weapon_delivery import damage_left
                 expected = damage_left(self, actor, typed_action)
             metadata = {**(metadata or {}), "expected_damage": expected}
