@@ -3,6 +3,7 @@ taken"): a "move without provoking" ability frees only the movement it grants, a
 says so in the log instead of silently letting the creature go."""
 import pytest
 
+from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_rolls import DeterministicRollAuthority
@@ -64,6 +65,17 @@ def test_a_data_denied_reactor_makes_no_opportunity_attack():
                                 expires_on="UNTIL_REMOVED", data={"reaction_denied": True})
     assert reactor.reaction_available
     assert not [e for e in _walk_away(engine, SHARED_FOE) if e.event_type == "REACTION_WINDOW_OPENED"]
+
+
+def test_an_interrupted_opportunity_attack_is_spent_once_and_the_step_goes_on(monkeypatch):
+    """A response to the Opportunity Attack may interrupt it (Laughing Theft of Timing): that ends this Reaction only."""
+    engine = _engine_with_oa()
+    engine.state.actors[SHARED_FOE].position = Position(x=6, y=6)
+    monkeypatch.setattr(typed_reactions, "opportunity_attack",
+                        lambda engine, reactor, *_args, **_kwargs: typed_reactions.interrupt_reaction(engine, reactor))
+    events = _walk_away(engine, SHARED_FOE)
+    assert len([e for e in events if e.event_type == "REACTION_WINDOW_OPENED"]) == 1
+    assert not engine.state.actors[REACTOR].reaction_available
 
 
 # Named-creature step exemptions through real table commits and cold reloads.

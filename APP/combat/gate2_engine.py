@@ -3085,9 +3085,10 @@ class Gate2Engine:
                     typed_reactions.spend_reaction(self, reactor, waiver_row)
                     typed_reactions.opportunity_attack(self, reactor, mover, intent, trigger="movement")
                     self._append_event("REACTION_RESOLVED", SYSTEM_OPPORTUNITY, actor_id=reactor.entity_id, target_ids=(mover.entity_id,))
-                    if not mover.active:
-                        break
-                    continue
+                # Outside the block: an interrupted Reaction leaves it early, and is spent all the same.
+                if not mover.active:
+                    break
+                continue
             decision = self._reaction_decision(intent, "LEAVE_REACH", reactor.entity_id, SYSTEM_OPPORTUNITY)
             self._append_event("REACTION_WINDOW_OPENED", SYSTEM_OPPORTUNITY, actor_id=mover.entity_id, target_ids=(reactor.entity_id,), payload={"checkpoint":"LEAVE_REACH"})
             if decision is None or decision.selection == "DECLINE":

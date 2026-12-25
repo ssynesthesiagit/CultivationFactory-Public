@@ -185,7 +185,7 @@ dt { color: var(--cf-muted); }
 .my-way .hexagram { color: var(--cf-gold-text); }
 .my-way > div { display: grid; gap: var(--space-2); }
 .passage { display: grid; gap: var(--space-3); font-size: var(--text-md); line-height: 1.65; }
-.aloud { width: 44px; min-height: 0; height: 44px; margin: -13px -10px -13px 2px; padding: 0; border-color: transparent; color: var(--cf-muted); vertical-align: middle; }
+.aloud { float: right; width: 44px; height: 44px; margin: 0 0 0 var(--space-3); padding: 0; color: var(--cf-accent-text); }
 #reader { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; margin-bottom: var(--space-3); }
 #reader select { flex: 1 1 11rem; width: auto; max-width: 16rem; }
 #reads { color: var(--cf-muted); }
@@ -222,6 +222,7 @@ dt { color: var(--cf-muted); }
 .act textarea { min-height: 46px; max-height: 30dvh; padding: var(--space-3); font-size: var(--text-md); line-height: 1.35; resize: none; }
 .act form .act-row { justify-content: space-between; }
 .act form .primary { min-width: 108px; }
+#fold { display: none; }
 .act .wrong { margin-bottom: var(--space-2); }
 #instead { display: grid; gap: var(--space-3); justify-items: start; font-size: var(--text-md); }
 #instead + form { margin-top: var(--space-3); }
@@ -304,6 +305,14 @@ button.row:hover strong { color: var(--cf-link-hover); }
   [data-view="play"] #page { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: auto; min-height: 0; }
   .scroll { padding: var(--space-4); }
   .act { padding: var(--space-2) var(--space-4); }
+  #fold { display: inline-flex; width: 44px; margin-left: calc(-1 * var(--space-3)); padding: 0; border-color: transparent; color: var(--cf-muted); }
+  #fold .icon { rotate: -90deg; }
+  #act.folded form { display: flex; align-items: center; margin-block: calc(-1 * var(--space-2)); }
+  .folded #say { flex: 1; height: 44px !important; min-height: 0; padding: 9px 0; overflow: hidden; border-color: transparent; background: none; white-space: nowrap; }
+  .folded .act-row > :not(#fold, #climb) { display: none; }
+  .folded #climb { min-height: 36px; padding-block: 0; }
+  .folded #fold { order: 1; margin: 0 calc(-1 * var(--space-3)) 0 0; }
+  .folded #fold .icon { rotate: 90deg; }
   .said { padding-left: var(--space-5); }
   .side { grid-template-rows: auto; border: 0; border-top: 1px solid var(--cf-line); }
   .tabs { justify-content: space-around; padding: 0 var(--space-4) env(safe-area-inset-bottom); border: 0; }

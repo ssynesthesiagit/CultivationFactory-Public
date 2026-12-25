@@ -196,12 +196,12 @@ async function play(player) {
   try { view = await call(`/lives/${player}`); } catch { location.hash = ""; return; }
   tab = view.standing ? "standing" : "you";
   document.body.dataset.view = "play";
-  const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow,
+  const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow, onfocus: () => fold(false),
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
   page.replaceChildren(
     el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
-      el("div", { className: "act", id: "act" }, el("div", { id: "reader", hidden: true }), el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
-        el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
+      el("div", { className: "act folded", id: "act" }, el("div", { id: "reader", hidden: true }), el("div", { id: "hail" }), el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
+        el("div", { className: "act-row" }, el("button", { type: "button", id: "fold", ariaLabel: "Open the box to write in", onclick: () => document.querySelector(".folded") ? box.focus() : fold(true) }, icon("back")), button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
   scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
@@ -231,6 +231,11 @@ async function play(player) {
 }
 
 function grow() { const box = document.querySelector("#say"); box.style.height = "auto"; box.style.height = `${box.scrollHeight + 2}px`; }
+/** On a phone the composer is a strip under the story. It opens like the keyboard, when one wants to write, and folds when that is done. */
+function fold(small) {
+  document.querySelector("#act").classList.toggle("folded", small);
+  document.querySelector("#fold").ariaLabel = small ? "Open the box to write in" : "Make the box small";
+}
 function wrong(text) { document.querySelector("#wrong").textContent = text; }
 
 /** Put the newest turn at the top of the view. Its text then stays still while the rest of it comes in below. */
@@ -248,7 +253,7 @@ async function send(kind, text = document.querySelector("#say").value.trim()) {
   const box = document.querySelector("#say");
   if (!text && (kind === "you" || kind === "ask")) return box.focus();
   wrong("");
-  if (!wide.matches) { box.blur(); lower(); } // the answer needs the room the keyboard or the sheet takes
+  if (!wide.matches) { box.blur(); fold(true); lower(); } // the answer needs the room the keyboard or the sheet takes
   try {
     await call(`/lives/${view.you.id}/turn`, { text, kind });
     box.value = ""; grow(); follow();
@@ -450,7 +455,7 @@ function hail(line) {
 }
 function passage(text, line) {
   const parts = prose(text);
-  if (line) parts.at(-1).append(el("button", { type: "button", className: "aloud", "data-line": line, ariaLabel: "Read this aloud", title: "Read this aloud", ariaPressed: String(line === aloud), onclick: () => line === aloud ? hush() : read(line) }, icon("speaker")));
+  parts[0].prepend(el("button", { type: "button", className: "aloud", "data-line": line, disabled: !line, ariaLabel: "Read this aloud", title: "Read this aloud", ariaPressed: String(line === aloud), onclick: () => line === aloud ? hush() : read(line) }, icon("speaker")));
   return el("div", { className: "passage" }, ...parts);
 }
 const said = (who, text) => el("p", { className: "said" }, view.others.length || who !== view.you.name ? el("strong", {}, `${who} `) : null, text);
@@ -550,7 +555,7 @@ function now(live) {
   turn.replaceChildren(...inside);
   document.querySelector("#choices").hidden = Boolean(live.busy);
   if (live.busy && !document.querySelector("#composer").hidden) document.querySelector("#instead").hidden = true;
-  for (const each of document.querySelectorAll("#composer button, #instead button")) each.disabled = Boolean(live.busy);
+  for (const each of document.querySelectorAll("#composer button:not(#fold), #instead button")) each.disabled = Boolean(live.busy);
 }
 
 /** What stands in place of the composer when this character cannot act. A fight that has not begun stands above it. */
