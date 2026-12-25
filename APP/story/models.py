@@ -69,6 +69,12 @@ def helper(folder: Path) -> dict:
     return next((row for row in DEFAULTS[:2] if ready(row)), None) or chosen(folder)
 
 
+def writer(folder: Path) -> dict | None:
+    """Who writes new events while the story is read. A local model has its hands full with the story, so another one does it for it, if there is one."""
+    now = chosen(folder)
+    return next((row for row in listed(folder) if row.get("key") and ready(row)), None) if local(now) else now
+
+
 def silent(row: dict) -> str:
     return f"{row['name']} is not answering. {'Start it' if local(row) else 'Try again'}, or choose another game master."
 

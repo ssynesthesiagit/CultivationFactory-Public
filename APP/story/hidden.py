@@ -21,11 +21,9 @@ def falls(chance: float) -> bool:
     return mortal.chance.random() < chance
 
 
-def _new(scene) -> dict | None:
-    """One of this land that nobody in this world has found yet, and who sits before it."""
-    found = scene.world.setting("found", {})
-    left = [one for title, one in atlas.read(scene.land["key"], "hidden").items() if title not in found]
-    return {**mortal.chance.choice(left), "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]} if left else None  # what they want is to go in
+def _new(scene) -> dict:
+    """One of this land that nobody has ever found, and who sits before it."""
+    return {**scene.world.fresh.take(scene.land["key"], "hidden"), "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
 
 
 def _mouth(scene, one: dict) -> str:
@@ -39,12 +37,13 @@ def lies(scene, one: dict, at: list, near: bool = False) -> None:
     if near:
         world.change(place, place=world.town(scene.place["id"]))
     waits = world.add("person", name, SAT.format(looks=f"{looks.rstrip('.')}.", title=one["title"]), place=place, region=land, data={"level": standing.levels(scene, 1)[0]})
-    world.set("found", world.setting("found", {}) | {one["title"]: {"at": at, "waits": waits}})
+    world.set("found", world.setting("found", {}) | {one["title"]: {**one, "land": land, "at": at, "waits": waits}})
 
 
 def corner(scene) -> tuple[str, dict, dict] | None:
     """Once in a great while the next matter is one of them: the text for the game master, the place, and what the world has to keep of it (pace._matter)."""
-    if standing.of(scene) and falls(CORNER) and (one := _new(scene)):
+    if standing.of(scene) and falls(CORNER):
+        one = _new(scene)
         return _mouth(scene, one), {"name": one["title"], "about": ""}, {"hidden": one}
     return None
 
@@ -52,9 +51,9 @@ def corner(scene) -> tuple[str, dict, dict] | None:
 def crosses(scene, marks: list[dict], town: dict, leaves: str, foot: bool) -> str:
     """Somebody on the way to a town may never get there: one of them lies in between. Returns what the game master is told, if so."""
     told, world = atlas.told(scene, town), scene.world
-    if not falls(1 - (1 - ROAD) ** told["walk" if foot or told["poor"] else "days"]) or not (one := _new(scene)):
+    if not falls(1 - (1 - ROAD) ** told["walk" if foot or told["poor"] else "days"]):
         return ""
-    part, who = mortal.chance.uniform(.2, .8), listed(scene.living)
+    one, part, who = _new(scene), mortal.chance.uniform(.2, .8), listed(scene.living)
     at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), town["at"])]
     far, by, how = atlas.sets_out(scene, marks, {"at": at, "by": town["by"]}, foot)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)

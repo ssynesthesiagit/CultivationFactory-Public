@@ -249,6 +249,7 @@ dt { color: var(--cf-muted); }
 .ledger ::-webkit-progress-value { background: var(--cf-gold-text); }
 .ledger ::-moz-progress-bar { background: var(--cf-gold-text); }
 .entry { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
+.suspect { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-2) 0; }
 .entry fieldset { display: grid; justify-items: start; gap: var(--space-1); padding: 0; border: 0; }
 .entry legend { padding: 0; font-weight: 600; }
 .tick { display: flex; gap: var(--space-3); align-items: center; min-height: 32px; }

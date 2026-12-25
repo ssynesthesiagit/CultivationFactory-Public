@@ -11,11 +11,10 @@ Players who go together have as many for each of them, and what they say to each
 """
 from __future__ import annotations
 
-from functools import lru_cache
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, standing
+from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, mysteries, standing
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -101,7 +100,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The FIRST line is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), "accuse": 1}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -174,22 +173,11 @@ def _turn(scene, words: str) -> str:
 
 # From one matter to the next
 
-@lru_cache(maxsize=8)
-def _written(key: str) -> list[tuple[str, str, list[str]]]:
-    """What people want of a character in this land, and everywhere: where it fits, the matter, and what may be behind it."""
-    out = []
-    for land in mortal.lands(key):
-        own = book.cases(mortal.REGIONS / f"{land}_matters.md")
-        out = [row for row in out if row[0] not in {part for part, *_ in own}] + own
-    return out + book.cases(mortal.REGIONS / "everywhere_matters.md")
-
-
 def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "") -> dict:
-    """A matter from these parts that this world has not seen yet, and what is behind it. Once it has seen them all, they come again."""
-    seen, every = world.setting("matters") or [], [row for row in _written(key) if row[0] in parts]
-    part, text, ways = mortal.chance.choice([row for row in every if row[1] not in seen] or every)
+    """A matter from one of these parts that has not happened in any world yet, and what is behind it."""
+    part, text, ways = world.fresh.take(key, mortal.chance.choice([row[0] for row in book.matters(key) if row[0] in parts]))
     told, behind = (words.format(who=who, name=name, way=way) for words in (text, mortal.chance.choice(ways)))
-    return {"matter": text, "text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
+    return {"text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
 
 
 def whispered(scene) -> dict:
@@ -208,8 +196,6 @@ def begins(scene, more: dict) -> None:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
     if "who" in more:  # they are there with it
         world.change(more["who"], place=scene.place["id"])
-    if "matter" in more:
-        world.set("matters", [*(world.setting("matters") or []), more["matter"]])
     if "deal" in more:
         days.happens(world, more["deal"], world.now, scene.ids)
 
@@ -266,21 +252,25 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     world, dice, one, data = scene.world, mortal.chance, scene.actor, scene.party["data"]
     name, promise = one["name"], _due(scene, at)
     corner, _, about = scene.corners()[0].partition(": ")
+    spot = {"name": corner, "about": about} if about else {"name": world.thing(world.town(scene.place["id"]))["name"], "about": corner}  # what a city is known for has no name of its own
     if hunter := danger.hunts(scene):
         foe, new = hunter["who"], hunter["new"]
         text = HUNTED.format(who=foe["name"], is_=danger.stands(fight.level(foe)), name=name, why=foe["why"].rstrip("."), more="".join(BRINGS.format(new=line, is_=danger.stands(level)) for line, level in new))
-        return HAND.format(matter=text, name=name, record=scene.person(foe, True)), {"name": corner, "about": about}, {"threat": {**hunter, "who": foe["id"]}}
+        return HAND.format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
     who = promise and days.between(world, promise)
     town, met = world.town(scene.place["id"]), {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?", one["id"])}
     there = [each for each in days.people(world, scene.land) if each["data"].get("age", 0) >= 15 and "being" in each["data"] and each["place"] != scene.place["id"] and world.town(each["place"]) == town
              and not named(each["name"], f"{scene.last} {words.title()}")]
-    if not (who and "being" in who["data"]):
+    first = not promise and mysteries.brings(scene)
+    if first:
+        who = first[0]
+    elif not (who and "being" in who["data"]):
         promise = None
         known = [(1 + 2 * abs(world.bond(each["id"], one["id"])) + 2 * (each["id"] in met)) * (days.SELDOM if "spirit" in each["data"] else 1) for each in there]  # whoever has had to do with the character comes back
         who = dice.choices(there, known)[0] if there and dice.random() < min(4, len(there)) / 5 else None
     new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
     called = who["name"] if who else new.partition(",")[0]
-    more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
+    more = first[1] if first else drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     did = mind.does(who, mind.before(who, one), world.bond(who["id"], one["id"])) if who else dice.randrange(len(mind.HOW))
     how, level = mind.HOW[did], fight.level(who) if who else dice.choices(*danger.FORCED)[0]
@@ -288,20 +278,20 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     if not who:
         if force:
             more["threat"] = {"new": [[new, level]], "wants": more["text"]}
-        return HAND.format(matter=wants(how) + force, name=name, record=f"{name} has never seen them before: {new}"), {"name": corner, "about": about}, more
+        return HAND.format(matter=wants(how) + force, name=name, record=f"{name} has never seen them before: {new}"), spot, more
     others = [each for each in there if each["id"] != who["id"]]
     record = scene.person(who, True)
     if promise:
         more = {"promise": promise["id"]}
         matter = OWED.format(promise=f"{promise['name']}: {promise['about']}", who=who["name"], how=how) + force
-    elif others and dice.random() < 1 / 3:
+    elif not first and others and dice.random() < 1 / 3:
         more = {"deal": (deal := days.deal(world, who, dice.choice(others)))}
         matter, record = BETWEEN.format(deal=deal["text"], name=name), f"{record}\n{scene.person(deal['other'], True)}"
     else:
         matter = wants(how) + force
     if force and "deal" not in more:
         more["threat"] = {"who": who["id"], "wants": f"{promise['name']}: {promise['about']}" if promise else more["text"]}
-    return HAND.format(matter=matter, name=name, record=record), world.thing(who["place"]) or {"name": corner, "about": about}, {**more, "who": who["id"]}
+    return HAND.format(matter=matter, name=name, record=record), world.thing(who["place"]) or spot, {**more, "who": who["id"]}
 
 
 def go(scene, leap: dict) -> list[dict]:
@@ -335,7 +325,7 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
         return 0 if great.busy(scene) or scene.actor["data"].get("errand") else 2
     if "leap" in told and not leapt or "left" not in told and rung(scene):
         return 1
-    return AFTER[kind] * len(scene.living) if kind in AFTER and not leapt else told.get("left", scene.party["data"].get("scene", 0))
+    return AFTER[kind] * len(scene.living) or int("threat" in scene.party["data"]) if kind in AFTER and not leapt else told.get("left", scene.party["data"].get("scene", 0))
 
 
 def rung(scene) -> bool:

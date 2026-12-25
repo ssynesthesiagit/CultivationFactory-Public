@@ -668,10 +668,21 @@ function standing() {
     el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${the(books)}, to find out`), question,
       el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
     needed ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null,
+  view.riddles.length ? group("What nobody can explain", view.riddles.map(one => riddle(one, still && one.here))) : null,
   caves.length ? group("Caves", caves.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about), one.lives && el("p", {}, `In it lives ${one.lives}`),
     el("p", { className: "muted" }, `${one.mine ? "Yours" : `${one.holder} holds it, ${one.rung}`}. A night in it gives ${one.gives} attainment.${one.shut && !one.mine ? ` ${one.shut}` : ""}`),
     free && !one.shut && button("Set your spade before it", () => send("cave", one.title))))) : null,
   free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
+}
+
+/** Something that has happened in a town: what everybody has seen, what the character has found out, and whom people suspect. */
+function riddle(one, free) {
+  const { title, about, town, days, pays, more, found, who } = one;
+  return el("li", { className: "entry" }, el("strong", {}, title), el("p", {}, about), el("p", { className: "muted" }, `${town}, for ${days === 1 ? "a day" : `${days} days`} now. The town pays ${pays} to whoever finds out who did it.`),
+    ...found.map(({ place, text }) => el("p", {}, el("strong", {}, `${place}. `), text)),
+    free && more && button(found.length ? "Look further into it" : "Look into it", () => send("trace", title)),
+    el("details", { open: found.length > 0 }, el("summary", {}, "Whom people suspect"), ...who.map(each => el("div", { className: "suspect" }, el("p", {}, el("strong", {}, `${each.name}. `), each.about), free && each.say && button(`Say before everybody that it was ${each.name}`, () => send("accuse", each.name))))),
+    free && who.some(each => each.say) && el("p", { className: "muted" }, "People listen to you once. Whoever accuses the wrong one is not heard again."));
 }
 
 /** What is held next, or opens. On the day itself one can go there. */

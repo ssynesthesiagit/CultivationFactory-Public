@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
+from . import arts, atlas, book, caves, crossing, danger, days, fight, great, halls, mind, mortal, mysteries, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -57,7 +57,7 @@ Then, in three, the trial of the {sect}: what kind of {order} that is, and that 
 Last, in two or three, {place}, where {name} sleeps: how big and how loud it is, what it smells of, who fills it and what they are doing this evening.
 Nobody speaks to {name} yet, and nothing happens yet."""
 WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
-First, in two or three sentences, {place} as {name} comes along it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
+First, in two or three sentences, {place} as {name} comes to it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
 Then, in three: they had set out for the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never took it. Tell two things that {name} did on the way there or since, to two different people, each a deed that shows what kind of person this is, one of them hard to be proud of, and what came of each.
 Last, in three: how qi came to them all the same, some months ago: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
@@ -466,7 +466,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), great.page(self), caves.page(self), stones.page(self), roads.page(self), halls.page(self), crossing.page(self)))
+        out += filter(None, (standing.offers(self), great.page(self), mysteries.page(self), caves.page(self), stones.page(self), roads.page(self), halls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -570,7 +570,7 @@ class Scene:
         spots = [spot for spot in every if not world.named(spot.partition(":")[0], "place")] or every
         if self.out:  # what goes on there is said with each of them
             return [f"{spot}." for spot in draw.sample(spots, min(len(spots), 2))]
-        return [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, min(len(spots), 2)), draw.sample(self.land["goings"], 2))]
+        return [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, min(len(spots), 2)), draw.sample(self.land["goings"] + mortal.tables()["Goings"], 2))]
 
     def strangers(self) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]

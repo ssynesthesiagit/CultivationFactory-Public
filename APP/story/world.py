@@ -100,7 +100,7 @@ class World:
     def __init__(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         self.folder = folder
-        self.lock = threading.RLock()
+        self.lock, self.deep = threading.RLock(), 0  # and how many savings lie in each other
         self.turn = threading.Lock()  # one turn at a time: one clock, one game master
         self._open()
         if not self.one("SELECT id FROM thing WHERE kind='player' LIMIT 1"):  # nobody has been born here, so it begins once more, with what the game knows today
@@ -131,12 +131,16 @@ class World:
     def saving(self):
         """Everything inside is saved together or not at all."""
         with self.lock:
+            self.deep += 1
             try:
                 yield
-                self.db.commit()
+                if self.deep == 1:
+                    self.db.commit()
             except BaseException:
                 self.db.rollback()
                 raise
+            finally:
+                self.deep -= 1
 
     def rows(self, sql: str, *args) -> list[dict]:
         with self.lock:
