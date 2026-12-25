@@ -531,8 +531,13 @@ def speed(engine: Any, actor: Any) -> int:
 
 
 def ac(engine: Any, target: Any) -> int:
-    """Armor Class from what the creature is under: an affliction's parts, or a state of its own that gives some."""
-    total = 0
+    """Armor Class from what the creature is under: an affliction's parts, a state of its own that gives some, or a feature that
+    does so in a state ("while standing in ash": a "defense" row of kind ac_in_state)."""
+    from .event_filters import _in_state
+    from .typed_reactions import _rows
+
+    total = sum(row["amount"] for row in _rows(engine, target.entity_id, "defense")
+                if row["kind"] == "ac_in_state" and _in_state(engine, target, target, row["requires_self"]))
     for condition in target.conditions.values():
         change, least = int((condition.data or {}).get("ac") or 0), (condition.data or {}).get("ac_least")
         total += change if least is None else max(change, min(0, least - target.armor_class))  # "ac_least": it lowers it no further than this

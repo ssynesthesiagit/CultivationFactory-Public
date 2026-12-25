@@ -5,7 +5,7 @@
 "Target: Creatures of your choice up to your Proficiency Bonus ... Each target must be able to perceive you and must make a Wisdom saving throw" (Face That
 Halts the Army); "Creatures of your choice up to twice your Proficiency Bonus that can perceive you" (Beauty Beyond Form).  The table offers such an ability
 against one creature at a time (the one the user aims at); the existing bounded choice transport selects up to ``count`` creatures
-within ``range_ft`` (the ability's own range by default) that can perceive the user (``sight``, default on). Allies and the user are eligible
+within ``range_ft`` (the ability's own range by default; "reach": the user's melee reach, "thrown": how far its thrown weapon goes) that can perceive the user (``sight``, default on). Allies and the user are eligible
 unless ``who`` is "hostile"; ``area_only`` limits the choice to the compiled area; ``prefer``: "all_hostile" makes every eligible hostile
 creature (up to ``count``) the default pick instead of the aimed one alone. Each chosen creature receives the nested effects.
 The aimed creature is the default, not an instruction to affect additional creatures. A
@@ -134,7 +134,14 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     # Explicit zero means the already-resolved area supplies the bounds; absence keeps the action's range.
     from .attack_reach import melee_reach
 
-    reach = melee_reach(engine, actor) if row.get("range_ft") == "reach" else int(row.get("range_ft", ctx.action.range_ft) or 0)
+    if row.get("range_ft") == "thrown":
+        from .weapon_delivery import own_strike
+        throw = own_strike(engine, actor, "thrown")
+        if throw is None:
+            return
+        reach = throw.range_ft
+    else:
+        reach = melee_reach(engine, actor) if row.get("range_ft") == "reach" else int(row.get("range_ft", ctx.action.range_ft) or 0)
     reach = int(by_cl(row.get("range_ft_by_cl"), ctx.numbers, reach))
     if row.get("action_reach"):
         from .attack_reach import maximum

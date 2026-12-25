@@ -49,6 +49,7 @@ from .display_text import augment_toggle_label
 from .effect_rows import walk_effects as _walk
 from .gate2_runtime_models import ActionDefinition, ActorTemplate, DiceSpec, EconomyKind, ResourceDefinition
 from .on_hit_data import require_on_hit
+from .body_variants import BESIDE, REACH, inward, path_synergies, reach_of_rules, reaction_reach
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
 from .action_variants import choice, cost_delta, variant, variant_name, with_variant
@@ -1422,7 +1423,7 @@ def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dic
 
 
 _FEET = {"movement": "distance_ft", "speed": "flat", "shield_face": "width_ft", "zone": "leash_ft",
-         "move_typed_area": "distance_ft", "origin_choice": "moves_ft", "reaction_teleport": "distance_ft"}  # the feet an upgrade's "plus_ft" adds to
+         "move_typed_area": "distance_ft", "origin_choice": "moves_ft", "reaction_teleport": "distance_ft", "teleport": "distance_ft"}  # the feet an upgrade's "plus_ft" adds to
 
 
 def of_level(node: Any, cl: int) -> Any:
@@ -1464,9 +1465,12 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         act = record["effects"][0] if record.get("effects") and record["effects"][0].get("costs") else record
         if upgrade.get("plus"):
             record["plus"] = [*record.get("plus", []), upgrade["plus"]]
-            amount = next((effect for effect in act["effects"] if effect["type"] in _AMOUNTS), None)
-            if amount is not None:
-                amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
+            for effects in [option["effects"] for option in record.get("options") or [] if "effects" in option] or [act["effects"]]:
+                amount = next((effect for effect in effects if effect["type"] in _AMOUNTS), None)
+                if amount and amount.get("parts"):
+                    amount["parts"].append({"formula": upgrade["plus"]})
+                elif amount:
+                    amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
         for part in [part for part in (record, *(record.get("options") or [])) if part.get("cost")] if upgrade.get("or_pays") else ():
             part["cost"] = [*part["cost"], *([{**price, "resource": upgrade["or_pays"]} if price["resource"] == "cp" else price for price in way]
                                           for way in part["cost"] if any(price["resource"] == "cp" for price in way))]
@@ -2313,7 +2317,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         **({"subject_relation": mechanic["subject_relation"]} if mechanic.get("subject_relation") else {}),
         **({"allow_self_source": True} if mechanic.get("allow_self_source") is True else {}),
         "melee_only": match.melee_only, "ranged_only": match.ranged_only,
-        "range_ft": _reaction_range_ft(mechanic_id, mechanic, match.range_ft, int(numbers.get("cl") or 1)),
+        "range_ft": reaction_reach(mechanic, match.kind, _reaction_range_ft(mechanic_id, mechanic, match.range_ft, int(numbers.get("cl") or 1))),
         "natural_reach": match.natural_reach,
         **({"melee_reach": True} if match.melee_reach else {}), **({"crosses": match.crosses} if match.crosses else {}),
         **({"requires_sight": True} if match.requires_sight or activation.get("requires_sight") is True else {}),
@@ -2767,6 +2771,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # A record that comes with another one (tools/build_typed_mechanics_authority.py base_ability_sources.json): the Flower
     # Aspect's Fragrance with Fragrant Veil, a Treasure Set's own entry with the piece that wakes it.
     ids += [key for key, row in mechanics.items() if row.get("granted_with") and key not in ids and set(row["granted_with"]) & set(ids)]
+    ids += path_synergies(owner_sheet, mechanics)
     # "you temporarily know that technique": the one the character chose with such a feature (``holds``), paid in Qi.
     held = {picked(owner_sheet, key): mechanics[key]["holds"] for key in ids if "holds" in (mechanics.get(key) or {})}
     ids += held
@@ -2785,6 +2790,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])))
     ids, mechanics = with_imprints(ids, mechanics)
     mechanics = with_repeats(ids, mechanics)
+    mechanics = inward(ids, mechanics, owner_sheet)
     walk_ft = int((_json(stats.get("speed")) or {}).get("walking_ft") or 30)
     mechanics = {**mechanics, **{key: {**mechanics[key], "area": {**mechanics[key]["area"], "size_ft": walk_ft}} for key in ids
                                  if ((mechanics.get(key) or {}).get("area") or {}).get("size_ft") == "speed"}}
@@ -2816,6 +2822,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             armor=_worn_armor(kit, armor_choice_ac, mods), shield=_carries_shield(kit, owner_items), mechanics=mechanics,
                             build_choices=(owner_sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {},
                             numbers_by_source=subpath_numbers, character_numbers=numbers)
+    blocks["passives"] = reach_of_rules(blocks["passives"], mechanics)
     for row in blocks["passives"]:
         if row["block"] == "on_event":
             _resolve_resource_effects(row.get("effects") or [], mechanic=mechanics[row["feature_id"]], primary=primary, pools=pools,
@@ -3333,6 +3340,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                          "area": _aimed_area(option_mechanic, source_numbers.get("cl")),
                          "range_ft": range_ft, "source": mechanic_id, "typing_status": mechanic.get("typing_status"),
                          "coverage": option_mechanic["coverage"], "option_of": mechanic_id, "option_label": str(option.get("label") or ""),
+                         **({"inward_line": option["inward_line"]} if option.get("inward_line") else {}),
                          **{flag: True for flag in ("ignores_half_cover", "ignores_cover") if option.get(flag)},
                          "aspect": mechanic.get("aspect_id"),
                          **({"option_from": option["from"]} if option.get("from") else {}),  # the talent that adds this choice
@@ -3376,6 +3384,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  "area": _aimed_area(mechanic, source_numbers.get("cl")),
                  "range_ft": range_ft, "source": mechanic_id, "typing_status": mechanic.get("typing_status"),
                  "coverage": mechanic.get("coverage"), "aspect": mechanic.get("aspect_id"),
+                 **({"inward_line": mechanic["inward_line"]} if mechanic.get("inward_line") else {}),
                  # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                  **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
                  # The printed use limit, carried on the compiled action so a Long Rest can restore its
@@ -5164,6 +5173,16 @@ def _bind_loadout_zone_profile(typed: dict[str, Any], spec: dict[str, Any],
                     return
 
 
+def _raised(row: ActionDefinition, typed: dict[str, Any], spec: dict[str, Any]) -> ActionDefinition:
+    """An area as a wall: raised at a square in range, across the user's line to it (combat/zones.py wall_cells); by Qi that stays in
+    the body, beside its user."""
+    inward = bool(typed.get("inward_line"))
+    typed = {**typed, "area": {"shape": "wall", "size_ft": spec["size_ft"], "thick_ft": spec["wall"].get("thick_ft", 5)},
+             **({"inward_line": BESIDE} if inward else {})}
+    return row.model_copy(update={"target_kind": "CELL", "range_ft": row.range_ft or (REACH if inward else 60), "radius_ft": 0,
+                                  "parameters": {**row.parameters, "typed": typed}})
+
+
 def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], owned: list[str], aspect_names: dict[str, str],
                     cost_of: Any, pool: str = "resource:core.qi") -> list[ActionDefinition]:
     """An ability that leaves an area on the map carries its zone (combat/zones.py); a talent that changes that area
@@ -5207,10 +5226,8 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
         # and triggers; only the plug-in's own keys survive.
         spec = {**spec, **((typed or {}).get("zone_spec") or {})}
         if spec.get("wall") and not spec["wall"].get("ring"):
-            # A wall is raised at a square in range, across the user's line to it (combat/zones.py wall_cells).
-            typed = {**typed, "area": {"shape": "wall", "size_ft": spec["size_ft"], "thick_ft": spec["wall"].get("thick_ft", 5)}}
-            row = row.model_copy(update={"target_kind": "CELL", "range_ft": row.range_ft or 60, "radius_ft": 0,
-                                         "parameters": {**row.parameters, "typed": typed}})
+            row = _raised(row, typed, spec)
+            typed = row.parameters["typed"]
         name = str(mechanic.get("name") or "")
         if name:
             # A talent that changes the ground of this area ("Your Darkness becomes difficult terrain": Thick Darkness;
@@ -5281,11 +5298,9 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
             wall_spec = {**spec, "shape": "wall", "size_ft": size, "centered_on_self": False, "difficult": wall.get("difficult"), "obscured": None,
                          "terrain": [], "move_through": None, "wall": _wall_fields(wall),
                          "visual": {**spec["visual"], "material": wall["material"], "wall": True, "darkness": wall["material"] == "darkness"}}
-            out.append(base.model_copy(update={
+            out.append(_raised(base, {**base.parameters["typed"], "zone_spec": wall_spec}, wall_spec).model_copy(update={
                 "source_definition_id": f"{row.source_definition_id}+{hashlib.sha256(linked_id.encode()).hexdigest()[:8]}",
-                "display_name": label, "target_kind": "CELL", "range_ft": row.range_ft or 60, "radius_ft": 0,
-                "parameters": {**base.parameters, "typed": {**base.parameters["typed"], "zone_spec": wall_spec,
-                                                            "area": {"shape": "wall", "size_ft": size, "thick_ft": wall_spec["wall"].get("thick_ft", 5)}}}}))
+                "display_name": label}))
     # One free choice per kind of area: which of its talents the next one carries (owner 2026-09-27; combat/zones.py _shaped).
     # A "Darkness + Numbing Darkness" for every talent, augment and pairing would be dozens of abilities, each aimed at
     # every square in range.
@@ -7555,9 +7570,15 @@ def _modifier_area_duration(modifier: dict[str, Any], typed: dict[str, Any]) -> 
             area["width_ft"] = int(modifier["area_width_ft"])
         if modifier.get("through_walls"):  # it cuts through what stands in the way
             area["spreads"] = True
+        if modifier.get("area_stays") and typed.get("area"):  # another size, in the same place
+            area = {**{key: value for key, value in typed["area"].items() if key != "size_ft_by_cl"}, **area}
         typed["area"] = area
     elif modifier.get("area_width_ft"):
         typed["area"] = {**typed["area"], "width_ft": modifier["area_width_ft"]}
+    if modifier.get("area_place"):
+        typed["area"] = {**typed["area"], **modifier["area_place"]}
+    if modifier.get("inward_line"):
+        typed["inward_line"] = modifier["inward_line"]
     if modifier.get("duration"):
         typed["duration"] = {**(typed.get("duration") or {}), **modifier["duration"]}  # what it states changes, the rest stays
 

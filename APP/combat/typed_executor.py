@@ -2100,7 +2100,8 @@ def _after_own_blow_in_chain(ctx: Context, subject: ActorState, *, was_active: b
                 remove_instance(ctx.engine, ctx.actor, held.instance_id, "SPENT")
         effect_endings.break_cracked(ctx.engine, subject)
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_hit", ranged=ranged, strike=ctx.typed if ctx.typed.get("weapon_source_id") else None,
-                                    source_id=ctx.source, action_name=ctx.action.display_name, critical=ctx.critical_hit)
+                                    source_id=ctx.source, action_name=ctx.action.display_name, critical=ctx.critical_hit,
+                                    damage_type=_inherited_damage_type(ctx, subject))
         typed_reactions.on_creature_event(ctx.engine, subject, "creature_hit", by=ctx.actor, source_id=ctx.source, critical=ctx.critical_hit,
                                           amount=max(0, hp_before - subject.current_hp))
     if fresh_zero and subject.entity_id not in ctx.defeat_notification_scope["own_kill"]:

@@ -218,7 +218,7 @@ def _gather_sources() -> list[dict]:
                                   "source_file_sha256": fix["source"]["file_sha256"]}, text)}
         fixed = {"id": record_id, "name": fix["name"], "kind": fix.get("kind", "base_ability"), "text": text, "aspect_id": fix.get("aspect_id"),
                  "source": source,
-                 **({"granted_with": list(fix["granted_with"])} if fix.get("granted_with") else {})}
+                 **{key: fix[key] for key in ("granted_with", "path_id") if fix.get(key)}}
         rows = [row for row in rows if row["id"] != record_id] + [fixed]
     for index_path in sorted((APP / "non_aspect_authority/authority").glob("*.path_index.p2a.json")):
         index = json.loads(index_path.read_text(encoding="utf-8"))

@@ -68,7 +68,10 @@ def _merged_rules(path: Path) -> dict[str, Any]:
 # ability (combat/typed_executor.py maps its type to a no-op). It names one engine event and the effects
 # that run after it; the field names are the ones combat/reaction_triggers.py already reads for a trigger
 # (event, mark, range_ft, once) plus ``watcher`` and the existing effect list.
-_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round", "once_per_scene": "scene", "fight": "scene", "once_per_turn_per_target": "turn", "once_per_turn_per_weapon": "turn", "once_per_use": "use"}
+_ON_EVENT_LIMITS = {"once_per_turn": "turn", "once_per_round": "round", "once_per_scene": "scene", "fight": "scene",
+                    # No rest happens inside a fight, so once per rest is once per fight here.
+                    "once_per_short_rest": "scene", "once_per_long_rest": "scene",
+                    "once_per_turn_per_target": "turn", "once_per_turn_per_weapon": "turn", "once_per_use": "use"}
 
 
 def _on_event_rows(effects: list[Any]) -> list[dict[str, Any]]:
@@ -1163,7 +1166,7 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
                                     held_defenses(engine, target, kind))
                   for row in (group or [])]
     rows = [row for row in (*_rows(engine, target.entity_id, "resistance"), *_rows(engine, target.entity_id, "defense"), *extra_rows)
-            if row.get("kind", "resistance") not in ("ignore_resistance", "ac", "ac_calculation", "save_advantage") and _defense_applies(engine, target, row, kind, typed, source_actor_id, source_definition_id)
+            if row.get("kind", "resistance") not in ("ignore_resistance", "ac", "ac_in_state", "ac_calculation", "save_advantage") and _defense_applies(engine, target, row, kind, typed, source_actor_id, source_definition_id)
             and not (row.get("once_per_round") and target.turn_flags.get(f"defense_round_used:{row['feature_id']}") == engine.state.round_number)]
     if excluded_feature_ids:
         rows = [row for row in rows if row.get('feature_id') not in excluded_feature_ids]
@@ -2419,7 +2422,7 @@ def _generic_context(engine: Any, reactor: Any, other: Any | None, row: dict[str
     pick = _reaction_strike(engine, reactor, effects)
     ranged = any(reaches_out(e.get('attack_kind')) for e in effects if isinstance(e, dict))
     reach = (current_reach(engine, reactor, pick, opportunity=True) if pick is not None else physical_melee_reach(engine, reactor)) or 5
-    reach = max([reach, *(int(e.get('range_ft') or 0) for e in effects if isinstance(e, dict))])  # "a 30-foot cutting arc"
+    reach = max([reach, *(e['range_ft'] for e in effects if isinstance(e, dict) and isinstance(e.get('range_ft'), int))])  # "a 30-foot cutting arc"
     range_ft = int(row.get('range_ft') or 60) if ranged else None
     typed = {'effects': effects, 'numbers': row.get('numbers') or {}, 'weapon': None,
              'source': row['feature_id'],

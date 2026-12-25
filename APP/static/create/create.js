@@ -33,7 +33,7 @@ function groupsOf(id) {
   const groups = new Map(), at = level => `Level ${level}`;
   for (const slot of chapterOf(id).slots) {
     const key = slot.list || slot.slot;
-    if (!groups.has(key)) groups.set(key, {title: slot.label.replace(/^./, c => c.toUpperCase()), hint: slot.line || HINTS[slot.slot.split(":")[0]], ...LISTS[slot.list], key, options: optionsOf(slot), tabs: [{slots: []}]});
+    if (!groups.has(key)) groups.set(key, {title: slot.label.replace(/^./, c => c.toUpperCase()), hint: HINTS[slot.slot.split(":")[0]], ...LISTS[slot.list], ...(slot.line && {hint: slot.line}), key, options: optionsOf(slot), tabs: [{slots: []}]});
     groups.get(key).tabs[0].slots.push(slot);
   }
   const aspects = groups.get("aspects"), growth = groups.get("insights"), later = chapterOf("arts").slots.filter(slot => slot.more === "aspects");

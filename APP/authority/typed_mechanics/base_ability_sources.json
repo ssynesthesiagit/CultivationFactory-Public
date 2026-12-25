@@ -100,6 +100,765 @@
    "granted_with": [
     "tianxia.treasure.wondrous.224.rotating_trigram_command_board"
    ]
+  },
+  "synergy.body.air": {
+   "name": "Bellows Body",
+   "aspect_id": "tianxia.aspect.air",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
+    "line": 245,
+    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+   }
+  },
+  "synergy.body.ash": {
+   "name": "Ashen Body",
+   "aspect_id": "tianxia.aspect.ash",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
+    "line": 275,
+    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+   }
+  },
+  "synergy.body.athletics": {
+   "name": "Tempered Motion",
+   "aspect_id": "tianxia.aspect.athletics",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
+    "line": 177,
+    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+   }
+  },
+  "synergy.body.barrage": {
+   "name": "Iron-Rain Body",
+   "aspect_id": "tianxia.aspect.barrage",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
+    "line": 177,
+    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+   }
+  },
+  "synergy.body.beastmastery": {
+   "name": "Iron-Saddle Body",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "line": 191,
+    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0"
+   }
+  },
+  "synergy.body.beauty": {
+   "name": "Perfected Bearing",
+   "aspect_id": "tianxia.aspect.beauty",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "line": 206,
+    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+   }
+  },
+  "synergy.body.berserker": {
+   "name": "Unbreakable Frame",
+   "aspect_id": "tianxia.aspect.berserker",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
+    "line": 162,
+    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+   }
+  },
+  "synergy.body.blood": {
+   "name": "Iron Blood",
+   "aspect_id": "tianxia.aspect.blood",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
+    "line": 171,
+    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+   }
+  },
+  "synergy.body.brute": {
+   "name": "Mountain-Rooted Frame",
+   "aspect_id": "tianxia.aspect.brute",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "line": 160,
+    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+   }
+  },
+  "synergy.body.chains": {
+   "name": "Iron-Chain Body",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "line": 178,
+    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+   }
+  },
+  "synergy.body.daemonic_cultivation": {
+   "name": "Demon Body Furnace",
+   "aspect_id": "tianxia.aspect.daemonic_cultivation",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
+    "line": 177,
+    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+   }
+  },
+  "synergy.body.dark": {
+   "name": "Night-Bound Body",
+   "aspect_id": "tianxia.aspect.dark",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
+    "line": 171,
+    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+   }
+  },
+  "synergy.body.destruction": {
+   "name": "Ruin-Impact Frame",
+   "aspect_id": "tianxia.aspect.destruction",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
+    "line": 155,
+    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+   }
+  },
+  "synergy.body.disease": {
+   "name": "Plague-Bearing Body",
+   "aspect_id": "tianxia.aspect.disease",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
+    "line": 154,
+    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+   }
+  },
+  "synergy.body.dreams": {
+   "name": "Lucid-Dream Body",
+   "aspect_id": "tianxia.aspect.dreams",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
+    "line": 167,
+    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+   }
+  },
+  "synergy.body.drunken_style": {
+   "name": "Loose Body, Unbroken Root",
+   "aspect_id": "tianxia.aspect.drunken_style",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
+    "line": 166,
+    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+   }
+  },
+  "synergy.body.earth": {
+   "name": "Mountain Body Method",
+   "aspect_id": "tianxia.aspect.earth",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
+    "line": 162,
+    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+   }
+  },
+  "synergy.body.equipment": {
+   "name": "Armor as Burden Training",
+   "aspect_id": "tianxia.aspect.equipment",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
+    "line": 135,
+    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+   }
+  },
+  "synergy.body.fate": {
+   "name": "Fortune-Tempered Body",
+   "aspect_id": "tianxia.aspect.fate",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
+    "line": 170,
+    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+   }
+  },
+  "synergy.body.fire": {
+   "name": "Furnace Body",
+   "aspect_id": "tianxia.aspect.fire",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+    "line": 252,
+    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+   }
+  },
+  "synergy.body.flowers": {
+   "name": "Blooming Body",
+   "aspect_id": "tianxia.aspect.flowers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
+    "line": 150,
+    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+   }
+  },
+  "synergy.body.force": {
+   "name": "Force-Tempered Body",
+   "aspect_id": "tianxia.aspect.force",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
+    "line": 153,
+    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+   }
+  },
+  "synergy.body.glass": {
+   "name": "Glass-Bone Body",
+   "aspect_id": "tianxia.aspect.glass",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
+    "line": 152,
+    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+   }
+  },
+  "synergy.body.gravity": {
+   "name": "Mountain-Bearing Frame",
+   "aspect_id": "tianxia.aspect.gravity",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
+    "line": 146,
+    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+   }
+  },
+  "synergy.body.guardian": {
+   "name": "Adamant Frame",
+   "aspect_id": "tianxia.aspect.guardian",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
+    "line": 144,
+    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+   }
+  },
+  "synergy.body.the_hidden_eye": {
+   "name": "Predator's Still-Blood Discipline",
+   "aspect_id": "tianxia.aspect.the_hidden_eye",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
+    "line": 179,
+    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0"
+   }
+  },
+  "synergy.body.hunger": {
+   "name": "Stomach Furnace Body",
+   "aspect_id": "tianxia.aspect.hunger",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
+    "line": 137,
+    "file_sha256": "c23778a2ff1cd2e95c2c71863f537df12cef6a675123e63b56732305036a9734"
+   }
+  },
+  "synergy.body.ice": {
+   "name": "Cold-Marrow Body",
+   "aspect_id": "tianxia.aspect.ice",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
+    "line": 147,
+    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+   }
+  },
+  "synergy.body.illusion": {
+   "name": "Mirage Body",
+   "aspect_id": "tianxia.aspect.illusion",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
+    "line": 154,
+    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+   }
+  },
+  "synergy.body.imbuement": {
+   "name": "Vessel-Body Imbuement",
+   "aspect_id": "tianxia.aspect.imbuement",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
+    "line": 147,
+    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+   }
+  },
+  "synergy.body.iron_fist": {
+   "name": "Iron Body Scripture",
+   "aspect_id": "tianxia.aspect.iron_fist",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
+    "line": 172,
+    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+   }
+  },
+  "synergy.body.jester": {
+   "name": "Acrobat of the Crooked Step",
+   "aspect_id": "tianxia.aspect.jester",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
+    "line": 140,
+    "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202"
+   }
+  },
+  "synergy.body.karma": {
+   "name": "Karmic Body",
+   "aspect_id": "tianxia.aspect.karma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
+    "line": 149,
+    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+   }
+  },
+  "synergy.body.life": {
+   "name": "Vitality-Refining Body",
+   "aspect_id": "tianxia.aspect.life",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
+    "line": 149,
+    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+   }
+  },
+  "synergy.body.lightning": {
+   "name": "Nerve Thunder Body",
+   "aspect_id": "tianxia.aspect.lightning",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
+    "line": 162,
+    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+   }
+  },
+  "synergy.body.magma": {
+   "name": "Volcanic Body",
+   "aspect_id": "tianxia.aspect.magma",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
+    "line": 141,
+    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+   }
+  },
+  "synergy.body.metal": {
+   "name": "Iron Marrow Body",
+   "aspect_id": "tianxia.aspect.metal",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
+    "line": 141,
+    "file_sha256": "fd79b035273fdf71edc6cfcbf7b228c7ac1651630092e279ed5f474cb69f21c9"
+   }
+  },
+  "synergy.body.monkey_style": {
+   "name": "Iron Ape Frame",
+   "aspect_id": "tianxia.aspect.monkey_style",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
+    "line": 137,
+    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+   }
+  },
+  "synergy.body.music": {
+   "name": "Battle Cadence Body",
+   "aspect_id": "tianxia.aspect.music",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
+    "line": 144,
+    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+   }
+  },
+  "synergy.body.the_piercing_needle": {
+   "name": "Tendon-Reading Footwork",
+   "aspect_id": "tianxia.aspect.the_piercing_needle",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
+    "line": 163,
+    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141"
+   }
+  },
+  "synergy.body.poison": {
+   "name": "Venom Body",
+   "aspect_id": "tianxia.aspect.poison",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
+    "line": 152,
+    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+   }
+  },
+  "synergy.body.pressure_points": {
+   "name": "Way of Pressure Points: Body Refining",
+   "aspect_id": "tianxia.aspect.pressure_points",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
+    "line": 148,
+    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34"
+   }
+  },
+  "synergy.body.protection": {
+   "name": "Living Bulwark Body",
+   "aspect_id": "tianxia.aspect.protection",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
+    "line": 135,
+    "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80"
+   }
+  },
+  "synergy.body.puppetry": {
+   "name": "Muscle-Thread Body",
+   "aspect_id": "tianxia.aspect.puppetry",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
+    "line": 155,
+    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+   }
+  },
+  "synergy.body.radiance": {
+   "name": "Diamond Light Body",
+   "aspect_id": "tianxia.aspect.radiance",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
+    "line": 144,
+    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+   }
+  },
+  "synergy.body.retribution": {
+   "name": "Rooted Answer Scripture",
+   "aspect_id": "tianxia.aspect.retribution",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
+    "line": 117,
+    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2"
+   }
+  },
+  "synergy.body.sabers": {
+   "name": "Heavy Dao Body",
+   "aspect_id": "tianxia.aspect.sabers",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
+    "line": 125,
+    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+   }
+  },
+  "synergy.body.sand": {
+   "name": "Desert-Hardened Frame",
+   "aspect_id": "tianxia.aspect.sand",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
+    "line": 141,
+    "file_sha256": "d65e7bb1e874920ed76f1ee7380e93ace7caf37c4c6f72893acbec48f4c706a8"
+   }
+  },
+  "synergy.body.scoundrel": {
+   "name": "Street-Hardened Body",
+   "aspect_id": "tianxia.aspect.scoundrel",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
+    "line": 139,
+    "file_sha256": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
+   }
+  },
+  "synergy.body.shadow": {
+   "name": "Shadow-Bound Body",
+   "aspect_id": "tianxia.aspect.shadow",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
+    "line": 136,
+    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0"
+   }
+  },
+  "synergy.body.shield": {
+   "name": "Iron-Rim Body",
+   "aspect_id": "tianxia.aspect.shield",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
+    "line": 143,
+    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+   }
+  },
+  "synergy.body.sniper": {
+   "name": "Bone-Still Archer",
+   "aspect_id": "tianxia.aspect.sniper",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
+    "line": 148,
+    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+   }
+  },
+  "synergy.body.sound": {
+   "name": "Bell-Bone Circulation",
+   "aspect_id": "tianxia.aspect.sound",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
+    "line": 144,
+    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+   }
+  },
+  "synergy.body.source": {
+   "name": "Stone-Bone Source Body",
+   "aspect_id": "tianxia.aspect.source",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
+    "line": 142,
+    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9"
+   }
+  },
+  "synergy.body.space": {
+   "name": "Spatial Meridian Body",
+   "aspect_id": "tianxia.aspect.space",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
+    "line": 146,
+    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+   }
+  },
+  "synergy.body.spear": {
+   "name": "Spear-Body Circulation",
+   "aspect_id": "tianxia.aspect.spear",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
+    "line": 127,
+    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+   }
+  },
+  "synergy.body.stars": {
+   "name": "Star-Blooded Body",
+   "aspect_id": "tianxia.aspect.stars",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
+    "line": 149,
+    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+   }
+  },
+  "synergy.body.sword": {
+   "name": "Iron Sword Body",
+   "aspect_id": "tianxia.aspect.sword",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+    "line": 134,
+    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+   }
+  },
+  "synergy.body.talismans": {
+   "name": "Talisman Body Variant",
+   "aspect_id": "tianxia.aspect.talismans",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
+    "line": 142,
+    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+   }
+  },
+  "synergy.body.thread": {
+   "name": "Tendon-Silk Body",
+   "aspect_id": "tianxia.aspect.thread",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
+    "line": 135,
+    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69"
+   }
+  },
+  "synergy.body.verdant_growth": {
+   "name": "Bark-Bone Graft",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "line": 141,
+    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+   }
+  },
+  "synergy.body.void": {
+   "name": "Hollow-Meridian Body",
+   "aspect_id": "tianxia.aspect.void",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
+    "line": 139,
+    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+   }
+  },
+  "synergy.body.warleader": {
+   "name": "Frontline Banner Body",
+   "aspect_id": "tianxia.aspect.warleader",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
+    "line": 137,
+    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+   }
+  },
+  "synergy.body.water": {
+   "name": "Tidal Body",
+   "aspect_id": "tianxia.aspect.water",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
+    "line": 146,
+    "file_sha256": "c6a5954988fdad3e7714e04b819796fbdbabd7abc1dbc86bee28e7fc874c200b"
+   }
+  },
+  "synergy.body.wax": {
+   "name": "Wax-Tempered Body",
+   "aspect_id": "tianxia.aspect.wax",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
+    "line": 290,
+    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+   }
+  },
+  "synergy.body.weather": {
+   "name": "Weathered Body Method",
+   "aspect_id": "tianxia.aspect.weather",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
+    "line": 130,
+    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+   }
+  },
+  "synergy.body.wrestling": {
+   "name": "Iron-Clinch Body",
+   "aspect_id": "tianxia.aspect.wrestling",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
+    "line": 130,
+    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+   }
+  },
+  "synergy.body.yang": {
+   "name": "Overfull Vessel Body",
+   "aspect_id": "tianxia.aspect.yang",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
+    "line": 131,
+    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b"
+   }
+  },
+  "synergy.body.yin": {
+   "name": "Still Vessel Body",
+   "aspect_id": "tianxia.aspect.yin",
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
+    "line": 134,
+    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+   }
   }
  }
 }

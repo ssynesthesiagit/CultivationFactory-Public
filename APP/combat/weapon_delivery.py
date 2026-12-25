@@ -251,7 +251,7 @@ def triggered_melee_weapon(engine, actor, *, unarmed=False):
 
 def own_strike(engine, actor, strike):
     """The attack of the creature's own that a power is made with (an attack row's ``strike_with``): "weapon" its best
-    melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon, "other_form" its best
+    melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon ("thrown": only that), "other_form" its best
     melee attack of another Weapon Form than its latest attack this turn, "other_weapon" its best with another weapon than its latest hit, "off_hand" that weapon's off-hand attack, "armament" its floating Domain Armament's (with_own_strike), any other word its
     best melee weapon of that kind ("blade"; words of event_filters.weapon_words), or its Unarmed Strike without one."""
     if strike in ("off_hand", "other_weapon"):
@@ -267,18 +267,20 @@ def own_strike(engine, actor, strike):
         own = [action for action in available_weapons(engine, actor).values() if weapon_allowed(engine, actor, action) is not False
                and not action.parameters["typed"].get("range_ft") and weapon_form(action.parameters["typed"]) not in ("none", actor.turn_flags.get("weapon_form"))]
         return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
-    if strike not in ("weapon", "unarmed", "ranged"):
+    if strike not in ("weapon", "unarmed", "ranged", "thrown"):
         from .event_filters import suits
         own = [action for action in available_weapons(engine, actor).values()
                if not action.parameters["typed"].get("range_ft") and suits(action.parameters["typed"], {strike})]
         return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None) \
             or triggered_melee_weapon(engine, actor, unarmed=True)
-    if strike != "ranged":
+    if strike not in ("ranged", "thrown"):
         return triggered_melee_weapon(engine, actor, unarmed=strike == "unarmed")
     from .carry import weapon_allowed
+    from .event_filters import weapon_words
     own = [shot for key, action in available_weapons(engine, actor).items()
            for shot in (action, engine.action_catalog.get(f"{key}#thrown"))
-           if shot is not None and shot.parameters["typed"].get("range_ft") and weapon_allowed(engine, actor, shot) is not False]
+           if shot is not None and shot.parameters["typed"].get("range_ft") and weapon_allowed(engine, actor, shot) is not False
+           and (strike == "ranged" or "thrown" in weapon_words(shot.parameters["typed"]))]
     return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
 
 

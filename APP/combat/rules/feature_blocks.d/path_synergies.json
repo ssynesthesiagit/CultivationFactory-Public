@@ -1,0 +1,761 @@
+{
+ "features": {
+  "synergy.body.air": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "requires_self": "inside air current"
+    }
+   ]
+  },
+  "synergy.body.ash": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "on ground ash,smoke,fire"
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Ashen Body",
+       "op": "advantage",
+       "rolls": [
+        "check"
+       ],
+       "skills": [
+        "stealth"
+       ],
+       "self": "on ground ash,smoke,fire"
+      }
+     ]
+    },
+    {
+     "block": "passive_traits",
+     "keeps_compiling": true,
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 10,
+       "self": "on ground ash,smoke,fire"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.barrage": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "range_reach",
+     "ft": 15,
+     "group": "thrown"
+    }
+   ]
+  },
+  "synergy.body.beastmastery": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement"
+     ],
+     "requires_self": "mounted|with 5 beast_ally"
+    }
+   ]
+  },
+  "synergy.body.beauty": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "prone"
+     ]
+    }
+   ]
+  },
+  "synergy.body.berserker": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 5,
+     "self": "adrenaline"
+    },
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 5,
+     "self": "adrenaline",
+     "from_cl": 10
+    }
+   ]
+  },
+  "synergy.body.brute": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 5,
+     "self": "focused"
+    }
+   ]
+  },
+  "synergy.body.chains": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "chain_armor|grappling"
+    }
+   ]
+  },
+  "synergy.body.daemonic_cultivation": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ],
+     "requires_self": "demon_seed"
+    }
+   ]
+  },
+  "synergy.body.dark": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "obscured"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "frightened"
+     ],
+     "requires_self": "obscured"
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Night-Bound Body",
+       "op": "advantage",
+       "rolls": [
+        "check"
+       ],
+       "skills": [
+        "stealth"
+       ],
+       "self": "obscured"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.destruction": {
+   "block": "object_damage",
+   "on": "technique",
+   "of": [
+    "TAL_DESTRUCTION_DESTRUCTIVE_BLAST"
+   ],
+   "add_pb": true,
+   "once_per_turn": true,
+   "label": "Ruin-Impact Frame"
+  },
+  "synergy.body.disease": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ]
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "diseased"
+     ]
+    }
+   ]
+  },
+  "synergy.body.dreams": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "inside dreamscape"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "charmed",
+      "frightened",
+      "sleep",
+      "dream"
+     ],
+     "requires_self": "inside dreamscape"
+    }
+   ]
+  },
+  "synergy.body.fate": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Fortune-Tempered Body",
+     "rolls": [
+      "save"
+     ],
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [],
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       4
+      ],
+      [
+       5,
+       9,
+       1,
+       6
+      ],
+      [
+       10,
+       14,
+       1,
+       8
+      ],
+      [
+       15,
+       20,
+       1,
+       10
+      ]
+     ],
+     "limit": "fight"
+    }
+   ]
+  },
+  "synergy.body.fire": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "burning|kindled|on ground fire"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "damage:cold",
+      "frightened"
+     ],
+     "requires_self": "burning|kindled|on ground fire"
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "kind": "speed_bonus",
+       "ft": 10,
+       "self": "burning|kindled|on ground fire"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.force": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "force_mantle|near pressure anchor"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "requires_self": "force_mantle|near pressure anchor"
+    }
+   ]
+  },
+  "synergy.body.gravity": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Mountain-Bearing Frame",
+     "op": "advantage",
+     "rolls": [
+      "save"
+     ],
+     "concentration": true,
+     "self": "body_heavying"
+    }
+   ]
+  },
+  "synergy.body.guardian": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 5,
+     "self": "holding harm"
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Adamant Frame",
+       "op": "advantage",
+       "rolls": [
+        "save",
+        "check"
+       ],
+       "against": [
+        "grappled",
+        "forced_movement"
+       ],
+       "self": "holding harm"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.illusion": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "invisible|obscuring_glamer|sovereign_illusion_incarnation"
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "kind": "speed_bonus",
+       "ft": 10,
+       "self": "invisible|obscuring_glamer|sovereign_illusion_incarnation"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.jester": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "standing_cost",
+     "cost_ft": 5,
+     "self": "focused"
+    }
+   ]
+  },
+  "synergy.body.lightning": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10,
+     "self": "holds 1 thunder_charge"
+    }
+   ],
+   "also": [
+    {
+     "block": "initiative",
+     "keeps_compiling": true,
+     "bonus": 2,
+     "holding": "resource:named.thunder_charge"
+    }
+   ]
+  },
+  "synergy.body.magma": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "FIRE"
+     ]
+    }
+   ]
+  },
+  "synergy.body.metal": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "unarmored|in_metal"
+    }
+   ]
+  },
+  "synergy.body.music": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10,
+     "self": "keep_the_measure"
+    }
+   ]
+  },
+  "synergy.body.poison": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ]
+    }
+   ]
+  },
+  "synergy.body.pressure_points": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac",
+     "amount": 1,
+     "requires": [
+      "martial_focus"
+     ]
+    }
+   ]
+  },
+  "synergy.body.protection": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "marked aegis"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement"
+     ],
+     "requires_self": "marked aegis"
+    }
+   ]
+  },
+  "synergy.body.puppetry": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement"
+     ]
+    }
+   ]
+  },
+  "synergy.body.radiance": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "glow|solar_radiance_form|radiance_sovereign_form"
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "frightened",
+      "damage:necrotic"
+     ],
+     "requires_self": "glow|solar_radiance_form|radiance_sovereign_form"
+    }
+   ]
+  },
+  "synergy.body.sand": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "requires_self": "inside sand terrain"
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "kind": "terrain_immunity",
+       "names": [
+        "shallow sand terrain",
+        "deep sand terrain",
+        "storming sand terrain",
+        "sand terrain"
+       ],
+       "owner": "any",
+       "parts": [
+        "difficult"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.shadow": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "silhouette_veil|shadow_mantle|shadow_sovereign_form"
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "kind": "speed_bonus",
+       "ft": 10,
+       "self": "silhouette_veil|shadow_mantle|shadow_sovereign_form"
+      }
+     ]
+    },
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Shadow-Bound Body",
+       "op": "advantage",
+       "rolls": [
+        "check"
+       ],
+       "skills": [
+        "stealth"
+       ],
+       "self": "silhouette_veil|shadow_mantle|shadow_sovereign_form"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.source": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement"
+     ],
+     "requires_self": "grounded"
+    }
+   ]
+  },
+  "synergy.body.spear": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "opportunity_reach",
+     "group": "spear",
+     "ft": 5
+    }
+   ]
+  },
+  "synergy.body.stars": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "stars_aligned"
+    }
+   ]
+  },
+  "synergy.body.thread": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement"
+     ],
+     "requires_self": "near thread line"
+    }
+   ]
+  },
+  "synergy.body.verdant_growth": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "inside living claim"
+    }
+   ]
+  },
+  "synergy.body.warleader": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "frightened"
+     ],
+     "requires_self": "focused"
+    }
+   ]
+  },
+  "synergy.body.water": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "bears soaked|in_water|inside mist basin|inside cleansing basin|inside pressure basin"
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Tidal Body",
+       "op": "advantage",
+       "rolls": [
+        "save",
+        "check"
+       ],
+       "against": [
+        "grappled",
+        "forced_movement"
+       ],
+       "self": "bears soaked|in_water|inside mist basin|inside cleansing basin|inside pressure basin"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.wax": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Wax-Tempered Body",
+     "op": "advantage",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "against": [
+      "grappled",
+      "restrained",
+      "prone",
+      "forced_movement"
+     ],
+     "limit": "round",
+     "then": {
+      "success": [
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "attacker",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "damage",
+        "applies_to": "attacker",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

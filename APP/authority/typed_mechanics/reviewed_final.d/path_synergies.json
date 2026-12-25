@@ -1,0 +1,3215 @@
+{
+ "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
+ "mechanics": {
+  "synergy.body.air": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "bellows_body",
+     "optional": true,
+     "name": "Bellows Body: Gather Current",
+     "effects": [
+      {
+       "type": "use_now",
+       "of": "AIR_BASE_GATHER_CURRENT"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dash",
+     "limit": "once_per_turn",
+     "once_group": "bellows_body",
+     "optional": true,
+     "name": "Bellows Body: Gather Current",
+     "effects": [
+      {
+       "type": "use_now",
+       "of": "AIR_BASE_GATHER_CURRENT"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "f039612b575d4893aca1c90878399e2bea2b569053c96bff3a6f6b18ca98f6c2",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.ash": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "terrain_patch",
+       "applies_to": "self",
+       "name": "Remnant",
+       "terrain": "ash terrain",
+       "at_once": "pb",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "within_ft": 0
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "9e550fe4f38992f37460d685aff9c1e1a4e56de19826e70c56dfec7ae1aef181",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.athletics": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dash",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ],
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "disengage",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ],
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "dash",
+     "spent_this_round": {
+      "resource_id": "resource:core.stamina",
+      "least": 1
+     },
+     "limit": "once_per_turn",
+     "once_group": "tempered_motion",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 10,
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "action": "disengage",
+     "spent_this_round": {
+      "resource_id": "resource:core.stamina",
+      "least": 1
+     },
+     "limit": "once_per_turn",
+     "once_group": "tempered_motion",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 10,
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "1e4067fc6c11ff12796a9c82bf20c73b2f1e4427451488aa65f7094bdbc23208",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.barrage": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": "thrown",
+       "count": 1,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon_ranged",
+         "count": 1,
+         "strike_with": "thrown",
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          }
+         ],
+         "on_miss": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ae6361076bcf242d27215dd2df42db15af13dc72d68cf0a87c1d5edded25e1d9",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.beastmastery": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "requires_state": "my beast_ally",
+       "exclude_self": true,
+       "range_ft": 5,
+       "count": 1,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "tianxia.talent.beastmastery.great_beast_charge_rider"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "5792cd42e2b1da38cc62da41e05460ca79e6cf3f45ee87e0c44550266aca9d0c",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.beauty": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "to": "attacker",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Beauty Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a37fc331dd3ba89a384bfea654c16bea8dd962e7a62ea1c1a3b85229e20884e3",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.berserker": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "of": [
+         "TAL_BERSERKER_BATTER"
+        ]
+       },
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "e3b6cdca98af81e03192589fbd14a3c8aa1a5fe7d0c422559702b6b57de7c4bd",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.blood": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "41470e5c988157160c5912ae8264e11fa160b2d90651b0d1a30522b66ece789a",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "BLOOD_BASE_COAGULATE"
+     ],
+     "plus": "key_ability_modifier"
+    },
+    {
+     "of": [
+      "tianxia.talent.blood.blood_armor"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [
+         "STR"
+        ]
+       },
+       "duration": "one_minute"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.brute": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bd74ab8ce7d0adb654789712c841f522c9948c6c12dcdfddef5f3101d7f80c1f",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.chains": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "to": "attacker",
+     "melee": true,
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "toward"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2da8a6c3e1daa992932954372e70045a4a28ef71cd9c50d340c5e0dd32d840a4",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.daemonic_cultivation": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.devoured_essence",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bcf9f51511bb2277641c7b49e7ed61f53f2df0b967dcc4c1cf7d2ac081d70ff1",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.dark": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "cabd91d1b5c0f6e5ef9f51329343446d7c25a73cf12fab004ff9947346fb665b",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.destruction": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "097a19a7824770b386e81b9b3c43ea32cbe0669ea6581139343e207cd0157ba6",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.disease": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "diseased"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "3356bb047af19d00ac399c40993e0bf34fda679e4f732d0c181db460e9dee25c",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.dreams": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_DREAM_DREAM_NEEDLE"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "284e4ec6fbb81e55a7dc7c72a16f1d2d38a11c183bf365202e40921059314f35",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.drunken_style": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "TAL_DRUNKEN_STYLE_REELING_STEP",
+      "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Loose Body, Unbroken Root",
+       "count": 1,
+       "allow_decline": false,
+       "options": [
+        {
+         "label": "Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Advantage against grapples, Prone and forced movement",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "save",
+            "next": false,
+            "against": [
+             "grappled",
+             "forced_movement",
+             "prone"
+            ]
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "833d0389905c4c8017a723cf57d284bc92d2159f25c67ddd1c94b4cf1de27689",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.earth": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "f4e8e6eb80569c08f0f3631d8cc0b08164a954151e90134957efa7710ce00121",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "EARTH_BASE_CORE_EARTH_RESPONSES#bear_the_blow"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "synergy.body.equipment": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "1db45f4bf0aed85a8bc77f806cea54ef7f3247af311e6c82fb176275610495c0",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.equipment.lamellar_flow_guard"
+     ],
+     "plus": "key_ability_modifier"
+    }
+   ]
+  },
+  "synergy.body.fate": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "1f6f3ae6c64b097f9ec4b3b484aec0f975af79f083ab2097bafac0f12e0bfed1",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.fire": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 5,
+       "count": 1,
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "burning",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a7051bf8abc3af191cc296ab02da821942609fd72b5194a40dd909e050e64779",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.flowers": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "bloodied",
+     "limit": "once_per_short_rest",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "2*pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "c85e49cab8fd7882bab8a20d0882947f229e8605bc40be495bbe5127ca6466e0",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.force": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "af8d4ea8c39008f21759c5c4cb49e51e38be5a6ebb9c75f10fa060913dbe36d5",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.glass": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "GLASS_BASE_GLASS_SHARD"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "4ea2ab10f6f72059689038ce110a2525ed5083bc30a858e12f8255d3eb44603c",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "synergy.body.gravity": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "GRAVITY_BASE_WEIGHTED_STRIKE",
+      "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
+      "tianxia.talent.gravity.weight_arts#anchor_stance",
+      "tianxia.talent.gravity.weight_arts#falling_hammer",
+      "tianxia.talent.gravity.weight_arts#feather_body",
+      "tianxia.talent.gravity.weight_arts#heavy_weapon_body",
+      "tianxia.talent.gravity.weight_arts#light_body_flurry",
+      "tianxia.talent.gravity.weight_arts#mountain_body",
+      "tianxia.talent.gravity.weight_arts#orbiting_guard",
+      "tianxia.talent.gravity.weight_arts#weight_borrowing_throw",
+      "tianxia.talent.gravity.weight_arts_counters#anchor_breaking_palm",
+      "tianxia.talent.gravity.weight_arts_counters#light_body_rush",
+      "tianxia.talent.gravity.weight_arts_counters#moon_falling_counter",
+      "tianxia.talent.gravity.weight_arts_counters#mountain_crushing_step",
+      "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step",
+      "tianxia.talent.gravity.weight_arts_counters#shared_weight",
+      "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#gravitic_armor",
+      "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#meteoric_descent",
+      "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#orbit_breaking_guard"
+     ],
+     "spent": "resource:core.stamina",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "36bcf4503262dc2c60320632f3fcd3d942dad5e1f19c8b80531a19b6efa7f352",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.guardian": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "db484c7edaca8bd54a8001d5739295de1bf0c532d053eb565de069fe23134560",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.the_hidden_eye": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.the_hidden_eye"
+     ],
+     "spent": "resource:core.martial_focus",
+     "limit": "once_per_turn",
+     "costs": [
+      {
+       "resource_id": "resource:core.stamina",
+       "amount": 1
+      }
+     ],
+     "optional": true,
+     "name": "Predator's Still-Blood Discipline",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Predator's Still-Blood Discipline"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "e0b190ec6fe30415faa003786e48b2c26abb4bb841a587b0dfc5ea39f36c1377",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.hunger": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.hunger"
+     ],
+     "melee": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2e9ab6cb46f69d6807962aac2fc0f40dbcecbf42f321afd7d4354dee756112bc",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.ice": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "limit": "once_per_turn",
+     "while": "diamond_rime_body",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "cold"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "15e3387453cb3868ea8e9e3afcb2093c91efc40979c5622d830ddd413e80af5e",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp"
+     ],
+     "plus": "key_ability_modifier"
+    },
+    {
+     "of": [
+      "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#diamond_rime_body"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "diamond_rime_body",
+       "label": "Diamond Rime Body: your melee hits deal more Cold damage",
+       "applies_to": "self",
+       "duration": "one_minute"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.illusion": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "self": "invisible|obscuring_glamer|sovereign_illusion_incarnation",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Mirage Body"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bb2f1280b55921a6b4ac06a78e4045c7446c3464ff2a178d901deb4a7b88f5a3",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.imbuement": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "on": "self",
+     "aspects": [
+      "tianxia.aspect.imbuement"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "97270b444581f2e7c30d5641579de0ea82af0a87c6736a39971428ba2a1fb08e",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.iron_fist": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "to": "attacker",
+     "melee": true,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Iron Body Scripture",
+       "count": 1,
+       "allow_decline": false,
+       "options": [
+        {
+         "label": "Regain Martial Focus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Strike the attacker",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "unarmed",
+           "count": 1,
+           "strike_with": "unarmed",
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ],
+           "on_miss": []
+          }
+         ]
+        },
+        {
+         "label": "Shift 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_oa": true,
+           "label": "Iron Body Scripture"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ee5e433100d1dd83102a4a5b60b8c11efd16ed29588a8a2b5d1adddecf994fc9",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp"
+     ],
+     "from_cl": 10,
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "martial_focus",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource": "cp",
+         "amount": 3
+        }
+       ],
+       [
+        {
+         "resource": "stamina",
+         "amount": 1
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "synergy.body.jester": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "while": "false_opening",
+     "self": "focused",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "caed7d0c08ce26fc076eea68bbde053ac7294b70cab3bf6d774fb187b642f4ae",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.karma": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "to": "actor",
+     "melee": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Debt Imprint",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "5002f424a3a5272eef53fc814a07113836bcf2d8bd2cbff889ef376db2e15a49",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.life": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "on": "self",
+     "aspects": [
+      "tianxia.aspect.life"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "key_ability_modifier"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "0611faffe75e7161f6b68413e8c4886bf613ce27774ce45c1ac1a9fb2dde5638",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.lightning": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "374d7893b8e62adff896f79be44f9d8a7a5eb8b3cc2107288d1ff434c794e66f",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "synergy.body.magma": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "types": [
+      "fire",
+      "bludgeoning"
+     ],
+     "self": "on ground molten,obsidian",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ff16d861b8a45276cbbb83d1c902269aa50c63fec364d0249276a0f6864973d9",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.metal": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "46b77d3d1632a6e9a7ce49d473757881ec5035a0e58ed85383148ee3503a5b9c",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.monkey_style": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "weapon",
+      "unarmed"
+     ],
+     "melee": true,
+     "limit": "once_per_turn",
+     "spent_this_round": {
+      "resource_id": "resource:core.stamina",
+      "least": 1
+     },
+     "while": "monkey_chain",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2990b630ef5a2baccf5d6330e79459edfac66b89a4429fad101baef343640e91",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.music": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "critical": true,
+     "actor": [
+      "inside keep the measure"
+     ],
+     "limit": "once_per_round",
+     "once_group": "battle_cadence",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "by": "ally",
+     "on": "enemy",
+     "actor": [
+      "inside keep the measure"
+     ],
+     "limit": "once_per_round",
+     "once_group": "battle_cadence",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "d7b8c22124c29c027fc7384449f5d0f3460b55ca4552ede61d0437f119aa9a89",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.the_piercing_needle": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "TAL_FENCING_FEINT",
+      "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction",
+      "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#unanswerable_riposte"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Tendon-Reading Footwork"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ],
+     "advantage": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "d4804952c0814d6606e6b6c56af2e86c4b3f75fabdb4c3d06bb354d30b4bdcfc",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.poison": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "poisoned",
+      "damage:poison",
+      "category:poison"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      },
+      {
+       "type": "state",
+       "name": "venom_body",
+       "label": "Venom Body: your next Poison or Acid hit is stronger",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "types": [
+      "poison",
+      "acid"
+     ],
+     "while": "venom_body",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.venom_body",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "0b7f3674c49fea158a46303a1b7b2bed4b9d39150d6bb8c87839194964546e77",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.pressure_points": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "d0c180f1c1b7d2c70fb937e08aa2310c603a41acaf0ce94ee35419efe8f67551",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.protection": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "self": "marked aegis",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "06ca6e6f7a0a6b1ebf160fb0eddce43551c3956b20ad461e25ae3147c12f2047",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.puppetry": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Tension Mark",
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "pb",
+       "next": true,
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a63aec0f8c40f65100ba845f5257ff6c90f4bee03030d137bfcb11611357aeca",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.radiance": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "99a66601345f783b2d2f93a17db485e177abcf99aaf90d7043da56ae8150ed47",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.retribution": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "against": [
+         "grappled",
+         "forced_movement",
+         "prone"
+        ]
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2e40558264f05b06dc8c3c3d02febe2518d5710b1bf0a6954197bf6796b7595e",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.sabers": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ],
+     "melee": true,
+     "limit": "once_per_short_rest",
+     "once_group": "heavy_dao_body",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ],
+     "melee": true,
+     "limit": "once_per_short_rest",
+     "once_group": "heavy_dao_body",
+     "on": "enemy",
+     "against": [
+      "prone"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.stamina",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "9c3944e4b9f6c619bf1a1cd63acc5826aac016b9da7191808ac75383298efd0f",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.sand": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a0444dfdb3deb975c26eeb440af3d1ca71bd6589d9621dc31bf741714fafbabf",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "synergy.body.scoundrel": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "TAL_SCOUNDREL_DIRTY_TRICK",
+      "TAL_SCOUNDREL_STEAL"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Street-Hardened Body",
+       "count": 1,
+       "allow_decline": false,
+       "options": [
+        {
+         "label": "Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Shift 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_oa": true,
+           "label": "Street-Hardened Body"
+          }
+         ]
+        },
+        {
+         "label": "Advantage on your next escape",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "against": [
+             "grappled",
+             "restrained"
+            ]
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ed10f4aaeb7363199729e3673700a7d1063dda540e5aab8225284c0ebeb6487b",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.shadow": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "49c98d5ec4d9a212507e019c71e2740992c8083ac93cecefbbf369b172ae85c0",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "shadow_mantle",
+       "label": "Shadow Mantle",
+       "applies_to": "self",
+       "duration": "concentration"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.shield": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "992ffa8a825404d3682e369043d96de9c2b5359c7a13c5edba095f34f9de8e80",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "SHIELD_BASE_ACTIVE_DEFENSE"
+     ],
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "key_ability_modifier"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.sniper": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "of": [
+      "ranged"
+     ],
+     "self": "not moved 10",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "116c71d59bf3ca18329f149d62bd4a1d41838df314b40207503f7fc286e4f3dc",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.sound": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 10,
+       "count": "any",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Resonance",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "cbf333c23ad49711d5137c8806388c589f0ac620ac7ccb6b9b01c0b3947691d8",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.source": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ec3ad4497033b5fc1cef114fd15e4661e18d850b553cfb07a2060636ffd0285f",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.space": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "by": "self",
+     "on": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "spatial_meridian_body",
+       "label": "Spatial Meridian Body: Difficult Terrain costs nothing extra",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "ignore_difficult": true
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "by": "self",
+     "on": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "spatial_meridian_blow",
+       "label": "Spatial Meridian Body: your next melee hit is stronger",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "min_cl": 10
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": true,
+     "while": "spatial_meridian_blow",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.spatial_meridian_blow",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "9314d419aa428287b6342bc2b2cf884a67a584c97c739f64c9e3fb02790fbc01",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SPACE_FOLD_STEP"
+     ],
+     "plus_ft": 5
+    }
+   ]
+  },
+  "synergy.body.spear": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "e2df66f679af7bd58cb894b9faf82fcd0a839329acdfa6c75423eb14a82218c7",
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "synergy.body.stars": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "c6fcfdc0fc90d7dcfae120463b296345e802e4aa7a1bc9e574de6387973bf3fd",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.sword": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "about": "attacker",
+     "within_ft": "reach",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "ea297ac0e38a70b775dced56076aef0b1941210405b33f7ea71f08c4cf869b90",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.talismans": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.talismans"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "80a048aafc18998c81a53f444c4ebc5bfb45f42d643614b7601fd00d55fe94a4",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.thread": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "96f140dcfa2d554853a7d617954fd1e53f25de2f16c4776843b67e0828eefbdf",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.verdant_growth": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "3217b7558b6967f6aba3204980f6c9b8fc10aae70c0178f702d83031f32ee7fc",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.void": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "about": "attacker",
+     "within_ft": 60,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Hollow-Meridian Body",
+       "count": 1,
+       "options": [
+        {
+         "label": "Empty Vitality",
+         "effects": [
+          {
+           "type": "deny_temp_hp",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Cost Lock",
+         "effects": [
+          {
+           "type": "state",
+           "label": "Cost Lock",
+           "name": "cost lock",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "no_cost_reduction": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "73635e2dec6abeabf4d257b61e8c63234a0a79eac9b6b97d80a93f66ad72c3b3",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.warleader": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "acb1fda29e43c8bb79c612176dfefdabd4f601a93db79966d4d0faf36ef0e2ee",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WARLEADER_BASE_MOMENTUM_MARKS#brace"
+     ],
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "pb",
+       "next": true,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.water": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "8714fbac24c8d59c16aa4d76b298a2d19de7bdc81420582fe02c770aa7662a93",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.wax": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bd69b9ed89380f9b4d61b0b472104f768643f7072bc2d2a6697eac8acfe76770",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.weather": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "b80932f0f0fdf9bac64182ce91f047fd0c06a9e1efd92e7bd7cec89598118858",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_WEATHER_WEATHER_BACKLASH"
+     ],
+     "to_events": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "bludgeoning"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.wrestling": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "limit": "once_per_round",
+     "self": "grappling",
+     "effects": [
+      {
+       "type": "use_now",
+       "of": "WRESTLING_BASE_APPLYING_A_SLAM"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "acc4da2e85602634d93c34a7fa7c96f2178144c86b452094e061076eaf77b50c",
+   "automation_coverage": "FULL"
+  },
+  "synergy.body.yang": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "1927519be855ca081b813aa3662a0c439296dacec3582072ea7a84fa7c4eed73",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_YANG_KINDLED_RESPONSES#complete_step"
+     ],
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": 5,
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.body.yin": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "bdb2ba580bbf4643fd6fad31101eb80801c597a4743001f30728b72b05b86a1d",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+     ],
+     "plus": "pb"
+    }
+   ]
+  }
+ }
+}
