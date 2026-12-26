@@ -7019,9 +7019,8 @@ def block_opportunity_attack(ctx: Context, effect: dict[str, Any]) -> None:
     typed_reactions.opportunity_attack(ctx.engine, ctx.actor, ctx.target, ctx.intent, reaction_opened=True, uses_reaction=False, trigger="movement")
 
 
-def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, ...]]:
-    """Every square a step taken as a reaction can reach within ``feet`` (around creatures and walls), nearest first, with
-    the path to it. The square it stands on comes first. On the ground or a roof it stays there; in the air it also goes up and down."""
+def step_rule(engine: Any, actor: Any) -> tuple[Any, bool]:
+    """(whether one step from a square to the next is legal for it at the height it stands or flies at, whether it is in the air)"""
     from .falling import supported
 
     grid, footprint, aloft = engine.grid, engine._footprint(actor), not supported(engine, actor)
@@ -7029,6 +7028,13 @@ def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, .
         legal, occupied = grid.volume_step_legal, engine._occupied_volumes_except(actor.entity_id)
     else:
         legal, occupied = grid.step_legal, engine._occupied_cells_except(actor.entity_id)
+    return lambda here, there: legal(here, there, occupied_cells=occupied, footprint=footprint) and (aloft or supported(engine, actor, there)), aloft
+
+
+def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, ...]]:
+    """Every square a step taken as a reaction can reach within ``feet`` (around creatures and walls), nearest first, with
+    the path to it. The square it stands on comes first. On the ground or a roof it stays there; in the air it also goes up and down."""
+    grid, (legal, aloft) = engine.grid, step_rule(engine, actor)
     ways = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in ((0, -1, 1) if aloft else (0,))]
     walks = {actor.position: (actor.position,)}
     frontier = [actor.position]
@@ -7040,7 +7046,7 @@ def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, .
                 if not (0 <= x < grid.width and 0 <= y < grid.height and z >= 0):
                     continue
                 step = Position(x=x, y=y, z=z)
-                if step not in walks and legal(cell, step, occupied_cells=occupied, footprint=footprint) and (aloft or supported(engine, actor, step)):
+                if step not in walks and legal(cell, step):
                     walks[step] = (*walks[cell], step)
                     reached.append(step)
         frontier = reached

@@ -894,7 +894,9 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
     # comes from the trigger event, so its gates do not unwrap here.
     unwrap_gates = not (mechanic.get("activation") or {}).get("trigger")
     side = target.get("kind") if isinstance(target, dict) else None
-    harmful = side == "enemy" or side not in ("ally", "ally_or_self") and any(
+    # "Every enemy that ...", unasked: it finds them by itself, wherever they stand and whether they are seen, and is aimed at nobody.
+    finds = any(effect.get("type") == "extra_targets" and effect.get("choose") is False for effect in mechanic.get("effects") or [])
+    harmful = side == "enemy" or side not in ("ally", "ally_or_self") and not finds and any(
         _aims_at_a_foe(effect, feet, unwrap_gates) for effect in mechanic.get("effects") or [])
     if not harmful and not (area and area.get("size_ft")) and any(_is_self_teleport(effect) for effect in mechanic.get("effects") or []):
         # "Teleport to an unoccupied space you can see within range" (Empty Step): the user picks a square (combat/gate4_engine.py
@@ -913,7 +915,7 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
         if feet:
             return "CELL", feet
         return "SELF", None
-    if reach.get("kind") == "self" or (not harmful and not feet):
+    if reach.get("kind") == "self" or not harmful and (finds or not feet):
         return "SELF", None
     if harmful:
         return "HOSTILE_ENTITY", feet or 5

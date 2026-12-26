@@ -1373,7 +1373,7 @@ def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str])
                 and (event.source_definition_id in abilities or _typed(engine, event.source_definition_id).get("stands_for") in abilities)
                 and attacker.entity_id in event.target_ids and rolls == (event.payload.get("checkpoint") in ("ATTACK_DECLARED", "D20_PENDING"))):
             return True
-        rolls += event.event_type == "ATTACK_ROLLED" and event.actor_id == attacker.entity_id
+        rolls += event.event_type == "ATTACK_ROLLED" and event.actor_id == attacker.entity_id and not event.payload.get("kept_roll")
         if rolls == 2 or event.event_type == "TURN_STARTED":
             return False
     return False

@@ -209,10 +209,9 @@ class Worth:
             return parts
         caught = facts.get("hostile_damage_by_id") or {}
         targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
-        around = not targets and [foe for foe in self.foes if _feet(self.actor.position, foe.position) <= info.get("reaches", 0)]
+        around = not targets and {foe.entity_id: foe for foe in self.foes if foe.entity_id in info.get("finds", ())}
         if around:
-            near = min(around, key=lambda foe: _feet(self.actor.position, foe.position))
-            targets = {near.entity_id: near}
+            targets = around
         damage = 0 if info.get("non_damage_zone") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
         parts["harm"] = sum(self.harm(caught.get(key, damage), foe) * self.chance(info, foe) for key, foe in targets.items())
         wronged = [self.friends[key] for key in candidate.target_ids if key in self.friends and key != self.actor.entity_id

@@ -65,6 +65,19 @@ def _picks_enemies(row):
         row.get("who") == "hostile" or any(e.get("type") in _AGAINST for e in _effects(row["effects"])))
 
 
+def _found(engine, actor, action, rows, foes):
+    """The enemies such rows would strike from here, nearest first: all of them, or the nearest one where the row counts them."""
+    from .extra_targets import ASKS, feet_from_user, fits
+
+    found = {}
+    for row in rows:
+        feet = feet_from_user(engine, actor, action, row)
+        near = sorted((_distance(actor.position, foe.position), foe.entity_id) for foe in foes if fits(engine, actor, engine.state.actors[foe.entity_id], row))
+        within = [foe for away, foe in near if (away <= feet if feet else ASKS & row.keys())]
+        found.update(dict.fromkeys(within if row.get("count") == "any" else within[:1]))
+    return list(found)
+
+
 def _one_hostile(value):
     """Scoring-only recipient projection for one perceived hostile in an area.
 
@@ -209,9 +222,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             # Only source-backed effect categories, never ability-name heuristics.
             control = utility
             area_control = 0
-            # Aimed at nobody: it picks the enemies around by itself, at most this far away.
-            around = [e["range_ft"] if type(e.get("range_ft")) is int else int(action.range_ft or 0) for e in effects
-                      if _picks_enemies(e)] if action.target_kind != "HOSTILE_ENTITY" else []
+            # Aimed at nobody: it picks the enemies around by itself.
+            around = [e for e in effects if _picks_enemies(e)] if action.target_kind != "HOSTILE_ENTITY" else []
             if around or damage and (typed.get("area") or action.radius_ft):
                 area_control = estimate_rider_utility(_one_hostile(typed), target_kind="HOSTILE_ENTITY",
                                                      economy=action.economy.value, source_id=typed.get("source") or action.source_definition_id)
@@ -244,9 +256,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
                 "non_damage_zone": non_damage_zone,
-                **({"reaches": max(around)} if around else {}),
+                **({"finds": _found(engine, actor, action, around, foes)} if around else {}),
                 **({"harms_friend": True} if aid in friendly and not typed.get("area") and (
-                    any(e.get("type") in _AGAINST and e.get("applies_to") in {None, "target"} for e in typed["effects"])
+                    any(e.get("type") in _AGAINST and e.get("applies_to") in {None, "target"} for e in typed["effects"]) or any(e.get("harmful") for e in effects)
                     if effects else strike) else {}),
             }
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.

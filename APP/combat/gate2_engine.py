@@ -3284,6 +3284,7 @@ class Gate2Engine:
                 **({"chosen_attack_modes": sorted(chosen_modes)} if chosen_modes else {}),
                 **({"attack_mode_removed": sorted(removed_modes)} if removed_modes else {}),
                 **({"critical_threshold": critical_threshold} if critical_threshold != 20 else {}),
+                **({"kept_roll": True} if "roll" in turned else {}),
             })
             from .attack_outcomes import forced_miss
             from .effect_cover import TOTAL

@@ -210,9 +210,12 @@ def test_spell_breaker_asks_nothing_of_a_plain_attack():
     assert not [e for e in f.e.events if e.event_type == "SAVE_ROLLED"]
 
 
-@pytest.mark.parametrize("ids,reaches", [([], False), ([CT + "raging_bull"], True)])
-def test_raging_bull_brings_the_strike_to_a_creature_out_of_reach(ids, reaches):
+@pytest.mark.parametrize("ids,reaches,height", [([], False, 0), ([CT + "raging_bull"], True, 0), ([CT + "raging_bull"], True, 3)])
+def test_raging_bull_brings_the_strike_to_a_creature_out_of_reach(ids, reaches, height):
+    """Catches: a charge from the air that stays up there and strikes nobody."""
     f = fight(*ids, cl=11)
+    f.me.fly_speed_ft, f.me.hover = 60, bool(height)
+    f.me.position = f.me.position.model_copy(update={"z": height})
     f.foe.position = f.foe.position.model_copy(update={"x": 7})
     move(f, FOE, 8, HIT, 3, LOW, LOW)
     assert (f.me.position.x > 3) is reaches and bool(rolled(f, ME)) is reaches

@@ -144,12 +144,49 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
     return ways[picked[0]][2:]
 
 
+def feet_from_user(engine: Any, actor: Any, action: Any, row: dict[str, Any]) -> int | None:
+    """How far from its user such a row looks: 0 where an area already found sets the bounds, None without a weapon to throw."""
+    from .attack_reach import melee_reach
+    from .weapon_delivery import own_strike
+
+    feet = row.get("range_ft", action.range_ft)
+    if feet == "thrown":
+        throw = own_strike(engine, actor, "thrown")
+        return throw and throw.range_ft
+    return melee_reach(engine, actor) if feet == "reach" else int(feet or 0)
+
+
+ASKS = frozenset({"bearing_mark", "in_my_zone", "near_summon", "near_my_zone", "held", "requires_state"})
+
+
+def fits(engine: Any, actor: Any, other: Any, row: dict[str, Any]) -> bool:
+    """Whether the creature bears the mark, is in the state and stands by the area or creature of the user that the row asks for."""
+    from .event_filters import _in_state, beside_own_zone
+    from .summons import nearest
+    from .typed_executor import bears_mark, held_away, in_own_zone
+    from .zones import owned
+
+    if row.get("bearing_mark") and not bears_mark(other, actor.entity_id, row["bearing_mark"]):
+        return False
+    if row.get("in_my_zone") and not (beside_own_zone(engine, actor, other) if row["in_my_zone"] == "beside" else
+                                      in_own_zone(engine, actor, other, row["in_my_zone"])):
+        return False
+    if row.get("near_summon") and nearest(engine, actor, row["near_summon"]["summon"], other, row["near_summon"]["within_ft"]) is None:
+        return False
+    beside = row.get("near_my_zone")  # {"name": area, "within_ft": 15}: this near the middle of one of them
+    if beside and all(engine._distance_actor_to_cell(other, area.center) > beside["within_ft"] for area in owned(engine, actor, beside["name"])):
+        return False
+    if row.get("held") and not held_away(other, actor.entity_id):
+        return False
+    asked = row.get("requires_state")
+    return not asked or any(_in_state(engine, actor, other, state) for state in ([asked] if isinstance(asked, str) else asked))
+
+
 def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import stealth
-    from .event_filters import _in_state, beside_own_zone, walked_routes
+    from .event_filters import walked_routes
     from .typed_amounts import by_cl
-    from .summons import nearest
-    from .typed_executor import held_away, in_own_zone, mark_condition_id, run_effects
+    from .typed_executor import mark_condition_id, run_effects
 
     engine, actor = ctx.engine, ctx.actor
     # The already-aimed creature: the first real actor among the context's targets.  Some callers hand
@@ -157,17 +194,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     # first target" test fail; falling through to the target list keeps those lanes working.
     first = next((subject for subject in (ctx.target, *(ctx.targets or ()))
                   if getattr(subject, "entity_id", None) in engine.state.actors), None)
-    # Explicit zero means the already-resolved area supplies the bounds; absence keeps the action's range.
-    from .attack_reach import melee_reach
-
-    if row.get("range_ft") == "thrown":
-        from .weapon_delivery import own_strike
-        throw = own_strike(engine, actor, "thrown")
-        if throw is None:
-            return
-        reach = throw.range_ft
-    else:
-        reach = melee_reach(engine, actor) if row.get("range_ft") == "reach" else int(row.get("range_ft", ctx.action.range_ft) or 0)
+    reach = feet_from_user(engine, actor, ctx.action, row)
+    if reach is None:
+        return
     reach = int(by_cl(row.get("range_ft_by_cl"), ctx.numbers, reach))
     if row.get("action_reach"):
         from .attack_reach import maximum
@@ -225,20 +254,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached \
                 or row.get("exclude_doer") and other.entity_id == getattr(engine, "_event_doer", None):  # "a different ally" than the one who acted
             return False
-        if row.get("bearing_mark") and not any(
-                c.condition_id == mark_condition_id(str(row["bearing_mark"]), actor.entity_id) for c in other.conditions.values()):
+        if shape is not None and (other.position.x, other.position.y) not in shape or not fits(engine, actor, other, row):
             return False
-        if shape is not None and (other.position.x, other.position.y) not in shape:
-            return False
-        if row.get("in_my_zone") and not (beside_own_zone(engine, actor, other) if row["in_my_zone"] == "beside" else
-                                          in_own_zone(engine, actor, other, row["in_my_zone"])):
-            return False
-        if row.get("near_summon") and nearest(engine, actor, row["near_summon"]["summon"], other, row["near_summon"]["within_ft"]) is None:
-            return False
-        if row.get("near_my_zone"):  # {"name": area, "within_ft": 15}: this near the middle of one of them
-            from .zones import owned
-            if all(engine._distance_actor_to_cell(other, area.center) > row["near_my_zone"]["within_ft"] for area in owned(engine, actor, row["near_my_zone"]["name"])):
-                return False
         if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5 \
                 and not (row["beside_departure"] == "or_arrival" and engine._distance_actor_to_actor(other, actor) <= 5):
             return False
@@ -247,11 +264,6 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
             return False
         if row.get("beside_the_way") and not any(engine._distance_actor_to_cell(other, cell) <= reach
                                                  for route in [*walked_routes(engine, actor), [actor.position]] for cell in route):
-            return False
-        if row.get("held") and not held_away(other, actor.entity_id):
-            return False
-        asked = row.get("requires_state")
-        if asked and not any(_in_state(engine, actor, other, state) for state in ([asked] if isinstance(asked, str) else asked)):
             return False
         if row.get("legal_recipient"):
             from .recipients import allowed

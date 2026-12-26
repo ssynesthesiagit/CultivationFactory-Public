@@ -2925,7 +2925,8 @@
     "trigger": null,
     "source": "reviewed_final",
     "needs": [
-     "asura_s_rage"
+     "asura_s_rage",
+     "partner 60 Burning Brand"
     ]
    },
    "cost": [

@@ -1854,6 +1854,9 @@
         }
        ]
       }
+     ],
+     "self": [
+      "partner 60 Blood Thread"
      ]
     },
     {
@@ -4667,7 +4670,10 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "near 120 Pressure Anchor"
+    ]
    },
    "cost": [
     [
@@ -11546,7 +11552,10 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "partner 150 Spear Intent"
+    ]
    },
    "cost": [
     [
@@ -11557,7 +11566,10 @@
     ]
    ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 150
+   },
    "area": null,
    "target": null,
    "duration": {
