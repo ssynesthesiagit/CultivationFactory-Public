@@ -17,6 +17,7 @@ MOST, BEGINS, AWAY = 2, 1 / 6, 1 / 3  # so many are open in a land at a time, so
 LASTS = (20, 40)  # days until it comes to its end by itself
 ENOUGH = 2  # how much somebody has to have found out before anybody listens to them
 FIRST, NEXT = 10, 2  # what it takes to find out the first thing without being noticed, and how much more each one after it
+PAYS = 5  # gold taels from the town, and as much again for every level of whoever did it
 WARNED = 5  # days that are left at most, once the wrong one has been accused
 BRINGS = 1 / 4  # how often the next matter is that one of those whom people suspect asks for help
 LOOKS = re.compile(r"\b(investigat\w*|clues?|traces?|myster(?:y|ies)|look into|find out|get to the bottom)\b", re.I)
@@ -70,12 +71,11 @@ def begins(world, land: dict, place: int, at: int) -> int:
     level = mortal.chance.choices(*danger.FORCED)[0]
     mystery = world.add("mystery", one["title"], one["about"], hidden=said(one["truth"]), place=place, region=land["key"])
     for key, each in who.items():
-        each["id"] = world.add("person", each["name"], said(each["about"]), place=place, region=land["key"], data={"riddle": mystery} | ({"level": level} if key == "did" and level else {}),
+        each["id"] = world.add("person", each["name"], said(each["about"]), place=place, region=land["key"], data={"riddle": mystery},
                                hidden=f"Is suspected of this: {one['title']}. Whether they did it, nobody knows.")  # not even the game master, who would let it slip
-    treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["did"]["id"], land["key"])
     everybody = [each["id"] for each in who.values()]
     mortal.chance.shuffle(everybody)
-    world.change(mystery, data={"who": everybody, "did": who["did"]["id"], "clues": [[where, what] for _, where, what in one["clues"]], "end": one["end"], "since": at, "until": at + mortal.chance.randint(*LASTS) * DAY, "pays": 5 * (level + 1)})
+    world.change(mystery, data={"who": everybody, "did": who["did"]["id"], "clues": [[where, what] for _, where, what in one["clues"]], "end": one["end"], "since": at, "until": at + mortal.chance.randint(*LASTS) * DAY, "pays": PAYS * (level + 1)})
     world.happened(f"{world.thing(place)['name']}: {one['about']}", place=place, region=land["key"], reach="region", about=(mystery, *everybody), at=at)
     return mystery
 
@@ -177,6 +177,10 @@ def accuses(scene, marks: list[dict], name: str) -> str:
     if not this:
         return ""
     known, title, right = _known(scene, this), this["name"], who["id"] == this["data"]["did"]
+    if right:  # only now does anybody see how strong they are and what they have, the game master too
+        who["data"]["level"] = level = this["data"]["pays"] // PAYS - 1
+        world.change(who["id"], data=who["data"])
+        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["id"], scene.land["key"])
     did = 0 if who["state"] else mind.does(who, mind.before(who, one), world.bond(who["id"], one["id"])) if "being" in who["data"] else mortal.chance.randrange(len(mind.HOW))
     strikes = did == 0 and not who["state"]
     _keeps(scene, this, -1)

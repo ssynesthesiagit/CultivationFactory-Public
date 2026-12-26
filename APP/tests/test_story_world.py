@@ -1062,8 +1062,9 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     seen = play.act(who, kind="weigh")
     aspect = seen["offer"]["ways"][0]["name"]
     purse, kit = seen["you"]["coin"], seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1]
-    seen = play.act(who, "Heat, and nine merit.", "TIME | 1 hour", kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))
-    assert second["who"] in play.asked[-2] and (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1)
+    assert play.act(who, OSError(), kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))["offer"] is None  # it is done, and nobody has told it
+    seen = play.act(who, "Heat, and nine merit.", "TIME | 1 hour", text="I look at my hands.")
+    assert second["who"] in play.asked[-2] and "I look at my hands." in play.asked[-2] and "untold" not in world.thing(who["party"])["data"] and (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1)
     coin = seen["you"]["coin"]
     assert coin == purse + mortal.COINS[kit.split()[1]] * int(kit.split()[0])
     job = play.act(who, "Rain.", "TIME | 1 hour")["standing"]["board"][0]
@@ -1783,9 +1784,11 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
             unthreatened(world, who)
         play.act(who, "A thing.", "TIME | 1 minute", kind="trace", text=new["name"])
     culprit, purse, had = world.thing(new["data"]["did"]), seen()["you"]["coin"], seen()["standing"]["attained"]
+    shows = lambda: (world.thing(culprit["id"])["data"].get("level"), len(world.things("kind='item' AND holder=?", culprit["id"])))
+    assert shows() == (None, 0)  # nothing sets them apart, for the game master either
     now = play.act(who, "It goes quiet.", "TIME | 1 minute\nCOIN | you | +9 GT | for it", text=f"I do it: Accuse {culprit['name']}")
     assert f"{name} is right" in play.asked[-2] and new["hidden"] in play.asked[-2] and now["you"]["coin"] == purse + 100 * new["data"]["pays"] and now["standing"]["attained"] > had
-    assert world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
+    assert shows() == (new["data"]["pays"] // mysteries.PAYS - 1, 1) and world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
 
 
 def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):

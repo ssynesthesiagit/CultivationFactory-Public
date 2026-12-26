@@ -332,7 +332,7 @@ drawn, and comes out when the matter turns.
 
 ## The bruise comes up a little before the blow. A kitchen boy has spotted this and can stop the best stroke of the House with a ladle. Down in the yard {who} is washing the purple off his practice partner with vinegar. They want {name} to take the next stroke on bare skin, in front of the elders. A place in the senior class goes to whoever shows how he does it. The boy has just sent for his mother to watch.
 - The boy painted his partner with plum juice to win a place in the House. The next blow will land at full strength on whoever exposes him.
-- The master drives qi ahead of his fist to mark the place he means to hit. The boy brought his mother because she learnt the counterstroke in the kitchens and was flogged for teaching it.
+- The master lays two fingers on the spot in passing, as if by chance, and leaves a little of his force in the flesh there, to aim at. The boy brought his mother because she learnt the counterstroke in the kitchens and was flogged for teaching it.
 
 ## At the castle forge the new swords have taken to bending round the neck of the straw man. They spring straight again on the far side. The smith has sent for a condemned thief to settle whether it is the straw. Meanwhile {who} is stuffing a spare jacket with hot offal. They want {name} inside the straw man to give it a pulse through the neck. The thief has offered his one useful possession, the key to the steward's wine cellar.
 - The smith bound a shrine guardian into the steel to spare living throats. He wants the thief killed with an older blade to hide what he did from the lord.

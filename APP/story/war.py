@@ -214,15 +214,15 @@ def _along(scene, knot: list[list[int]], won: int | None) -> str:
     if won is None:
         return OPEN.format(winners=listed(winners), beaten=listed(beaten))
     dead = [each for each in beaten if mortal.chance.random() < DIES[not won] and not days.needed(world, scene.land, each)]
-    for each in dead:
-        scene.on_gone([], each["name"], f"killed by {winners[0]['name']}")
-        if won:
-            world.happened(f"{each['name']} was killed in {scene.actor['data']['war']['event']}.", place=scene.place["id"], region=scene.land["key"], reach="town", about=(*scene.ids, each["id"]))
-    for each in beaten:
+    for each in beaten:  # before the deaths, because a death may shake whoever lies beside it
         if each not in dead and won == 0:
             off(world, each)
         elif each not in dead:
             world.change(each["id"], data={**each["data"], "fought": world.now, "lies": world.now + DAY})
+    for each in dead:
+        scene.on_gone([], each["name"], f"killed by {winners[0]['name']}")
+        if won:
+            world.happened(f"{each['name']} was killed in {scene.actor['data']['war']['event']}.", place=scene.place["id"], region=scene.land["key"], reach="town", about=(*scene.ids, each["id"]))
     return WON.format(winners=listed(winners), beaten=listed(beaten)) + (DEAD.format(dead=listed(dead), are="is" if len(dead) == 1 else "are") if dead else "")
 
 

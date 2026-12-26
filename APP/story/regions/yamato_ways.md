@@ -32,10 +32,10 @@ Under the ash the old hearths are still burning, on the mountain's fire. Moku le
 
 ## Have the breath sewn in
 The Puppet House | 24 | 2 | Nui the Stitch
-Nui can tie a thread of somebody else's qi into a body, with nine stitches, so that one's own learns from it which way to go.
-- It is the thread of a dead man, and he had not finished with something.
+Nui can sew a sinew of somebody else's, with the qi still in it, into a body, with nine stitches, so that one's own learns from it which way to go.
+- It is the sinew of a dead man, and he had not finished with something.
 - She was taught it for quite another purpose. With the same nine stitches one pulls somebody's strings, and she says so before the first.
-- There is only one person in the house who has thread to spare, and it is the boy on Mother Ito's arm. He is delighted to help.
+- There is only one person in the house who has a sinew to spare, and it is the boy on Mother Ito's arm. He is delighted to help.
 
 ## Eat from the seventh bowl
 The Ridge Road | 72 | 3 | Brother Seven Bowls
