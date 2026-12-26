@@ -147,7 +147,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
-        "age": chance.randint(16, 24), **_born(land, births(region_key, past["name"]), name["name"].split()[-1]),
+        "age": chance.randint(16, 20), **_born(land, births(region_key, past["name"]), name["name"].split()[-1]),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),

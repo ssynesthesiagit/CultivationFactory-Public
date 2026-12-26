@@ -63,8 +63,8 @@ async function showMasters() {
 /** The ways to begin a life, and what the paper is called that each one carries. */
 const STARTS = {
   trial: { name: "Take the trial", slip: "Trial candidate slip", seal: "准考", reason: "Reason for coming", head: "You are born a mortal", text: "Nobody chooses where they are born." },
-  road: { name: "Wander", slip: "Road pass", seal: "路引", reason: "Reason for leaving", head: "You are on the road", text: "You never took a sect's trial. Some months ago a little qi came to you by another way, and nobody owns you." },
-  town: { name: "Find your own way", slip: "Lodging slip", seal: "投宿", reason: "Reason for coming", head: "You have a mat and a question", text: "You have no qi, and you will not take the trial for it. People in this town know of other ways, and none of them is allowed." },
+  road: { name: "Wander", slip: "Road pass", seal: "路引", reason: "Reason for leaving", head: "You are on the road", text: "You belong to nobody. Some months ago a little power came to you on the road, and it was no sect that gave it to you." },
+  town: { name: "Find your own way", slip: "Lodging slip", seal: "投宿", reason: "Reason for leaving", head: "You have a mat and a question", text: "You have no power, and nobody over you. People say that a body can be woken without a sect, and in every town there is somebody who knows how." },
 };
 const day = world => world.clock.split(",")[0];
 
@@ -131,11 +131,12 @@ async function birth({ world, land, background = "", spent = null, past = null, 
   const lands = el("select", { id: "land", onchange: event => anew({ spent, land: event.target.value }) }, home.regions.map(one => el("option", { value: one.key, selected: one.key === land }, one.name)));
   const worlds = el("select", { id: "world", onchange: event => anew({ spent, world: home.worlds[event.target.value], start: STARTS[beside.value] ? beside.value : "trial" }) }, home.worlds.map((one, at) => el("option", { value: at, selected: one === world }, at ? `${one.reign}, ${day(one)}` : "A new world")));
   const sex = el("select", { id: "sex" }, [["f", "Woman"], ["m", "Man"]].map(([value, text]) => el("option", { value, selected: value === life.lean }, text)));
+  const age = el("select", { id: "age", ariaLabel: "Age" }, Array.from({ length: 84 }, (_, more) => el("option", { value: 16 + more, selected: 16 + more === life.age }, 16 + more)));
   const told = el("textarea", { id: "who", rows: 6, maxLength: 3000, value: who || life.who || "", placeholder: "Looks, temper, habits, history. A few words are enough.", oninput: () => { write.textContent = offer(); } });
   const untouched = () => before && told.value === life.who;
   const own = () => untouched() ? before.who : told.value.trim();  // what the game master wrote belongs to one slip only
   const offer = () => untouched() ? "Write it differently" : told.value.trim() ? "Let the game master fill it out" : "Let the game master write it";
-  const now = () => ({ ...life, name: name.value.trim() || life.name, lean: sex.value, start: STARTS[start] ? start : "trial" });
+  const now = () => ({ ...life, name: name.value.trim() || life.name, lean: sex.value, age: Number(age.value), start: STARTS[start] ? start : "trial" });
   const write = button(offer(), async () => {
     const from = untouched() ? before : { world, land, background, past, drawn: { ...now(), bought, rise, rises }, who: own() };
     write.disabled = begin.disabled = other.disabled = told.readOnly = true;
@@ -163,7 +164,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
     el("div", { className: "slip-form" },
       el("h2", {}, paper.slip),
       el("label", { htmlFor: "name" }, "Name", name), life.meaning && el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
-      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field(paper.reason, life.reason), start === "town" && field("Why not the trial", life.against), field("Family", life.kin), field("Dated", `${day(world)}, ${world.reign}`)),
+      el("dl", {}, field("Age", age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field(paper.reason, life.reason), start === "town" && field("Why no sect", life.against), field("Family", life.kin), field("Dated", `${day(world)}, ${world.reign}`)),
       el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, signs(paper.seal))));
   if (spent) Object.assign(bought, spent);
   const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
@@ -474,7 +475,7 @@ function drawn(lines) {
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.kind === "sign") out.push(omen({ ...line.data, line: undefined }, "dawns"));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
-    else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to qi, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
+    else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to wake, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
     else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
     else {
       const mark = el("span", { className: `mark ${line.data?.type || ""}` }, line.data?.type === "death" ? `${line.text} (rolled ${line.data.die})` : line.text);
@@ -673,7 +674,7 @@ const STANDING = {
     with: mate => `${mate} was sent with you. Merit is written down when you come back. Walk away from it or fail two rolls, and you get none.` },
   sectless: { tab: "Work", on: "On a job", board: "Quiet work", empty: ({ at, clerk, town }) => `${clerk} gives out the work, at ${the(at)} in ${town}. Go back to the town to hear of it.`, take: "Take this job", buys: "What gold buys", mat: "Try where you are",
     with: mate => `${mate} came along for a share. You are paid when you come back. Walk away from it or fail two rolls, and you are not.` },
-  refused: { tab: "Ways", on: "On the way", board: "What people speak of", empty: ({ town }) => `Whoever knows of such things is in ${town}.`, take: "Try this way",
+  refused: { tab: "Ways", on: "On the way", board: "What people speak of", empty: () => "In every town there is somebody who knows of such things. Nobody here can tell you more.", take: "Try this way",
     with: mate => `${mate} knows the way. Walk away from it or fail two rolls, and it is closed to you for good.` } };
 const the = place => place.replace(/^(The )?/, "the ");
 const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
@@ -683,7 +684,7 @@ function standing() {
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const caves = view.caves.toSorted((a, b) => b.mine - a.mine), mine = caves.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
-  return [kind === "refused" ? el("p", {}, "Qi can be reached by other ways. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
+  return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
     needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Core Formation Realm." : "Your qi is settling."),
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),

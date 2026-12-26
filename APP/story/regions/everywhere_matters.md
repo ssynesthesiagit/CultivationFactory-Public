@@ -225,7 +225,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 
 # Another way
 
-## {who} has heard {name} ask one question too many, and sits down across from them with a bowl, uninvited. They know of a way to qi that needs no trial: {way} They have told it quietly, and now they hold out a hand. It costs two silver to have been told. Otherwise they will tell it again, louder, with {name}'s name in it, and at the door somebody with an office is just shaking out his coat.
+## {who} has heard {name} ask one question too many, and sits down across from them with a bowl, uninvited. They know of a way to wake a body without any sect: {way} They have told it quietly, and now they hold out a hand. It costs two silver to have been told. Otherwise they will tell it again, louder, with {name}'s name in it, and at the door somebody with an office is just shaking out his coat.
 - {who} tells it to somebody every week, and is paid a second time by whoever keeps the place, for each one who comes.
 - {who} has been there. It did not take. They want to see once what somebody looks like for whom it does.
 
@@ -241,7 +241,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - They are burning up. If nobody keeps them awake, there will be a black patch on the straw tomorrow, and if somebody does, only a very long fever.
 - There is a hot stone in their sleeve. They want to go there tomorrow for the first time, and not alone.
 
-## Somebody with an office is going from mat to mat and wants to know who has been talking here about other ways to qi. {who}, two mats along, has talked of nothing else all evening, and everybody has heard it: {way} Now nobody knows anything. A silver for a name, says the man with the office, and whoever has none for him will come along and be asked again behind a shut door. He has stopped in front of {name}, who is the newest here. {who} looks across and shakes their head, very slowly.
+## Somebody with an office is going from mat to mat and wants to know who has been talking here about waking without a sect. {who}, two mats along, has talked of nothing else all evening, and everybody has heard it: {way} Now nobody knows anything. A silver for a name, says the man with the office, and whoever has none for him will come along and be asked again behind a shut door. He has stopped in front of {name}, who is the newest here. {who} looks across and shakes their head, very slowly.
 - The man asks on his own account. He has failed the trial three times, and does not know how else to begin such a conversation.
 - {who} is paid by the same office, by the evening, to talk about it and to see who listens.
 
@@ -250,17 +250,17 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - {who} has written both. They are afraid to go alone, and would sooner be caught at this than say so.
 
 ## {who} has lost a friend to it nine days ago, and stands up in the middle of the room and tells everybody how it is done, so that nobody will ever do it again: {way} They leave nothing out. When they have finished it is very quiet, and at three of the mats people have begun to tie up their bundles. {who} looks round, sees {name}, and asks them to hold the door shut with them until the morning. They will give them the friend's coat for it, and it is a good one.
-- The friend came through it. He has qi now, and has not sent word, and that is what {who} cannot forgive him.
+- The friend came through it. He is awake now, and has not sent word, and that is what {who} cannot forgive him.
 - {who} had taken him there, had sworn to stay beside him, and ran at the first scream.
 
 ## The man in the corner has a fever, and everybody has moved their mats away from him. He talks in it, clearly and in the right order, always the same thing: {way} He has been there. He goes through what he did wrong, step by step. {who} sits beside him, wipes his face and lets out the other stool, at five copper the hour. The next hour is still free, {who} says to {name}. He will hardly last for two.
 - He has it the wrong way round. What he calls his mistake was the only thing that he did right.
 - He is quite well. {who} and he live by it, and go from inn to inn, and what he tells is true all the same.
 
-## A girl is selling little clay figures of herself getting qi. Under the counter {who} shows {name} the figures in order. {way} The last has both hands over its face. With a wet thumb they smooth the clay away between the fingers. They want {name} to distract the girl by asking how much she charges for a lesson. Under the hands are the marks of what went wrong. She is dropping the unsold figures into a bucket of water, one by one.
+## A girl is selling little clay figures of herself waking up to power. Under the counter {who} shows {name} the figures in order. {way} The last has both hands over its face. With a wet thumb they smooth the clay away between the fingers. They want {name} to distract the girl by asking how much she charges for a lesson. Under the hands are the marks of what went wrong. She is dropping the unsold figures into a bucket of water, one by one.
 - The girl put the marks there to warn buyers which channels she burnt. Her teacher has come to collect the takings and ordered her to drown the evidence.
 - The girl sealed a scrap of her spirit behind each pair of hands to keep it from her teacher. He sent {who} to open the last one so he could call her back.
 
-## The blindfold comes off a man who has just learnt to use qi and he cries out with pleasure at the sight of his own knees. Beside him {who} explains how he got it. {way} They unpick the stitches in a second blindfold. They want {name} to wear it inside out for the next lesson and tell them what can be seen through the lining. The other pupils say the teacher takes an eye for peeping. On his knees the first man is reading something aloud.
+## The blindfold comes off a man whose body has just woken, and he cries out with pleasure at the sight of his own knees. Beside him {who} explains how he got it. {way} They unpick the stitches in a second blindfold. They want {name} to wear it inside out for the next lesson and tell them what can be seen through the lining. The other pupils say the teacher takes an eye for peeping. On his knees the first man is reading something aloud.
 - The teacher sewed the lesson into the lining to reward a pupil who dared to look. The first man can now read the course of every channel in his body.
 - The teacher stitched a charm inside the cloth to take the eyes of anyone who looks through it. The first man is reading the last words the teacher let him see. They are stitched into his knees.

@@ -106,8 +106,9 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 .slip-form { display: grid; gap: var(--space-3); align-content: start; }
 .slip h2 { font-size: var(--text-xl); }
 .slip label, .slip dt { color: color-mix(in srgb, var(--cf-on-rail-active) 82%, var(--cf-rail-active)); font-size: var(--text-xs); }
-.slip input { padding: 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: var(--cf-on-rail-active); font-size: var(--text-lg); font-weight: 600; }
-.slip input:focus-visible { outline-color: var(--cf-on-rail-active); }
+.slip input, .slip select { padding: 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: var(--cf-on-rail-active); font-size: var(--text-lg); font-weight: 600; }
+.slip :is(input, select):focus-visible { outline-color: var(--cf-on-rail-active); }
+.slip option { background: var(--cf-rail-active); }
 .slip-meaning { margin-top: calc(-1 * var(--space-2)); }
 .slip dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3) var(--space-4); padding-right: 0; }
 .slip dl > :nth-child(n + 3) { grid-column: 1 / -1; }

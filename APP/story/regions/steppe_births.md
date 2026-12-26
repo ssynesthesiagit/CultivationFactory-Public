@@ -48,8 +48,8 @@ against | Gets sick on anything that moves.
 against | Broke a word that was tied on the White Line, and the City would smell it.
 against | Rode for a summer with people who robbed the City's wagons.
 against | Has no horse, and was laughed at by somebody who had two.
-against | Slept through the bell, and by now the whole camp uses it as a name.
-against | Asked a rider who had passed what lies at the end of it, and he got up and went out.
+against | Slept through the bell once, and by now three camps use it as a name.
+against | Asked a rider of the City once what lies at the end of the ride, and he got up and went out.
 
 ## Abandoned Orphan
 home | the Tail, behind the City, among the children who find things

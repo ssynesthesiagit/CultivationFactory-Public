@@ -16,11 +16,11 @@ reason | Dreams of falling, each night a little farther, and wishes to be there 
 reason | Has a talent for sleeping anywhere, was laughed at for it all their life, and has heard that there is a sect that sleeps for a living.
 reason | Lost the sight of one eye to a master who said that it was only one eye, and wants to learn in a place where nobody sees anything.
 reason | Made a bet in the Blind Mouth, does not remember it, and forty people do.
-against | The Crawl is a hand's breadth narrower than their shoulders, and they have measured it twice.
-against | Something in there has said their name, their milk name, which nobody alive knows.
-against | They saw last week's candidate come out by the wrong mouth: healthy, cheerful, and calling everybody by the names of people who are dead.
-against | Lamp-Warden Shuang gave them a lamp and then took it back, looked at it for a while, and gave them another.
-against | They are needed at home, now that the letter has come, and it has taken the letter nineteen days.
-against | They have heard how the bench sounds from inside when those who wait there have stopped talking.
-against | The mountain breathes, and what breathes eats, and nobody here wants to talk about it.
-against | They have slept in the Nine Hooks for a week, have found that they like the view, and would like to go on seeing it.
+against | Is a hand's breadth too wide in the shoulders for the Crawl, and has measured it twice.
+against | Put an ear to the mountain once, and something in there said their milk name, which nobody alive knows.
+against | Once saw somebody come out by the wrong mouth: healthy, cheerful, and calling everybody by the names of people who are dead.
+against | Was handed a lamp by the warden once, who took it back, looked at it for a while, and handed them another.
+against | Has heard what a cave in there costs, and what became of the one who had it before.
+against | Has heard how it sounds before the mouth at dawn, when those who wait there have stopped talking.
+against | Says that the mountain breathes, and that whatever breathes eats, and that nobody wants to talk about it.
+against | Likes to see the sky, and has met people who live in there and had to be told what month it was.

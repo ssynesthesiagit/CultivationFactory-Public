@@ -110,13 +110,13 @@ class Table:
         with world.saving():
             land, way = mortal.region(life["region"]), None
             stands = {"trial": "waiting"}
-            if life["start"] == "road":  # they have woken long ago, by one of the land's other ways to qi
+            if life["start"] == "road":  # they have woken long ago, without a sect
                 way = mortal.chance.choice(list(book.errands(land["key"], "ways").values()))
                 stands = {"trial": "weighing", "road": True, "way": way["title"], "climb": {"from": 0}, "lived": dict(zip(mortal.chance.sample(list(dao.WAYS), 2), (2, 1)))}
-            elif life["start"] == "town":  # they will not take it, and look for such a way
+            elif life["start"] == "town":  # they have no power, want no sect, and look for such a way
                 stands = {"trial": "refused", "against": life["against"], "climb": {"from": 0}}
             cities = atlas.read(land["key"], "cities")
-            spot = mortal.chance.choice([*mortal.outside(land), *cities]) if way else land["start"]  # whoever is free to go anywhere may be anywhere
+            spot = mortal.chance.choice([*mortal.outside(land) * bool(way), *cities]) if life["start"] in ("road", "town") else land["start"]  # whoever is free to go anywhere may be anywhere
             start = roads.there(world, land["key"], cities[spot]) if spot in cities else world.named(spot, "place")
             party = world.thing(party_id) if party_id else None
             if not party:
@@ -483,7 +483,7 @@ class Table:
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just {'begun to breathe again' if reborn else 'arrived'}.)" if kind == "open" else text
         if acts:  # the player's own words come last, so that they weigh most
             action = acts + "\n" + action
-        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "trial": scene.land["trial"]["is"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **dict(zip(("one", "other"), (dao.WAYS[way][1] for way in one["data"].get("lived", ())))), **(souls.words(scene) if reborn else {})}
+        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "power": scene.land["power"], "gate": scene.land["gate"], "trial": scene.land["trial"]["is"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **dict(zip(("one", "other"), (dao.WAYS[way][1] for way in one["data"].get("lived", ())))), **(souls.words(scene) if reborn else {})}
 
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
@@ -716,12 +716,12 @@ class Table:
         one["body"] = self.world.bodies.of(one)
         belongs = standing.of(scene)
         if data.get("road"):
-            came = f"{name} has had qi for some months, without having passed any trial, and it came by this way: {data['way']}"
+            came = f"{name} has been awake for some months, without any sect, and it came by this way: {data['way']}"
             then = (f"Since then {name} has carried {given.replace(', to be learned by heart and given back', ', long since learned by heart')}. "
-                    f"On the road they have heard who gives work to people like them, if they ever want it: {belongs['clerk']}, at {belongs['at']}, in {self.world.thing(self.world.town(self.world.named(belongs['at'], 'place')['id']))['name']}.")
+                    f"On the road they have heard who gives work to people like them, if they ever want it: {standing.hires(scene)}.")
         elif "way" in data:
-            came = f"{name} has done it without having passed the trial, by this way: {data['way']}"
-            then = (f"Then {standing.teacher(scene)} hands over what was kept for whoever came through: {given}, and tells them who gives work to people like them: {belongs['clerk']}, at {belongs['at']}. "
+            came = f"{name} has done it without any sect, by this way: {data['way']}"
+            then = (f"Then {data['teacher']} hands over what was kept for whoever came through: {given}, and tells them who gives work to people like them: {standing.hires(scene)}. "
                     f"Nobody else may hear of this. From tonight {name} is {belongs['is']}.")
         else:
             host = land["host"].split(",")[0]
@@ -735,7 +735,7 @@ class Table:
             marks.append({"type": "got", "text": f"{name} now carries: {', '.join(gear)}"})
         scene.on_coin(marks, name, coin, "for what a new cultivator starts with")
         self._marks(party_id, marks)
-        return (f"({came}. They wake to the {aspect}, on the path of {path}. What it rests on: {way['principle']} Write the waking: what it does to the body, and the first qi that moves when told, "
+        return (f"({came}. They wake to the {aspect}, on the path of {path}. What it rests on: {way['principle']} Write the waking: what it does to the body, and how it moves for the first time when told, "
                 f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}. {then} The scripture: {method['text']})")
 
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:

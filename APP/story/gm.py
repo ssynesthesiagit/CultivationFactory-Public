@@ -29,6 +29,7 @@ HOW TO WRITE
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
 - Say each thing once, plainly, as what it is, in sentences that make sense when read aloud: who does what, and with what. One comparison in a passage is enough. A gesture, an image or a turn of phrase that THE STORY SO FAR already has is used up; find another. Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
+- Nothing sexual happens in this story or is spoken of in it, whoever asks for it. Love shows in what people do for each other.
 - The world is hard and fair. People refuse, cheat, leave and die. Let danger show before it lands, then let it land. Death is permanent.
 - The RECORDS are true. Never contradict them. Whoever is dead stays dead, whatever is lost stays lost. Use the people and places in them before you invent new ones.
 - Secrets in the records are for you. Let them shape what people do; reveal one only when the player earns it.
@@ -56,17 +57,17 @@ Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, what the trial is, {trial}, that most who take it fail, and that it begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
-SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you" and has been here for some days. Write four paragraphs, 210 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
-First, in two or three sentences, the town as {name} has come to know it, beginning with {first}: what kind of town it is, who lives off it, and what one sees, hears and smells there. Only plain facts, nothing that is just talk.
-Then, in two or three, who {name} is, what they left and why they came.
-Then, in three, the trial of the {sect}: what kind of {order} that is, and that it gives qi, the power everything in this land turns on, to the few who pass. {name} will not take it, and this is why: {against} There are said to be other ways to qi, all of them forbidden, and {name} has begun to ask about them in a low voice.
-Last, in two or three, {place}, where {name} sleeps: how big and how loud it is, what it smells of, who fills it and what they are doing this evening.
+SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you", has no power of any kind and belongs to nobody. Write four paragraphs, 210 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+First, in two or three sentences, {place} as {name} walks into it now, for the first time, beginning with {first}: what kind of place it is, who lives off it, and what a stranger sees, hears and smells first. Only plain facts, nothing that is just talk.
+Then, in two or three, who {name} is, what they left and why.
+Then, in three, what they are looking for: {power}. Nearly everybody who has it was given it by a {order}, and belongs to that {order} from then on. {name} wants none over them, and this has to do with it: {against} People say that a body can also be woken without one. It is forbidden, and {name} asks about it wherever they come, in a low voice.
+Last, in two or three, where {name} has found a mat for the night: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
-WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator who belongs to no {order}, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} comes to it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
-Then, in three: they had set out for the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never took it. Tell two things that {name} did on the way there or since, to two different people, and what came of each: something done by a person who {one}, and something hard to be proud of, done by a person who {other}. Say what they did there, and never what kind of person that makes them.
-Last, in three: how qi came to them all the same, some months ago: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
+Then, in two or three, two things that {name} did on the road since, to two different people, and what came of each: something done by a person who {one}, and something hard to be proud of, done by a person who {other}. Say what they did there, and never what kind of person that makes them.
+Last, in three: what came to them on that road some months ago: {power}. Nearly everybody who has it was given it by a {order}, and to {name} it came like this: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
 Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
 JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
@@ -395,9 +396,9 @@ class Scene:
     def stands(self, one: dict) -> list[str]:
         """What somebody is in the eyes of this land, and what it makes of where they come from."""
         data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
-        out = [f"woken without having passed a trial ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
+        out = [f"woken without a sect ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
         if rank == "refused" and "against" in data:
-            out.append(f"who came for the trial of the {self.land['sect']}, has never taken it and asks for another way to qi. What keeps them from the trial: {data['against'].rstrip('.')}")
+            out.append(f"who has no power, belongs to no {self.land['order']} and wants none over them ({data['against'].rstrip('.')}), and who asks in every town how a body is woken without one")
         elif means := self.land["standing"].get(rank, {}).get("is"):
             out.append(means + f"; {data.get('merit', 0)} merit to their name there" * (rank == "disciple"))
         out += halls.known(self.world, one) + caves.known(self.world, one)
