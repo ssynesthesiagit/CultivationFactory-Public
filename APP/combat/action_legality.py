@@ -88,11 +88,13 @@ def action_vetoed(engine, actor, action):
 
     Only the rules that never read the candidate run here (see the partition in
     ``_candidate_rules``), so the candidate argument is None. A loop over one
-    action's candidates asks this once before the loop and passes the answer to
-    ``vetoed`` for each candidate, instead of repeating the same checks for
-    every target or square.
+    action's candidates passes the answer to ``vetoed`` for each candidate,
+    instead of repeating the same checks for every target or square. One pass
+    over the candidates asks the rules once for each action.
     """
-    return any(rule(engine, actor, None, action) is False for rule in _action_rules())
+    from .read_queries import invariant_query
+    return invariant_query(engine, ('action_vetoed', id(actor), id(action)), lambda: any(
+        rule(engine, actor, None, action) is False for rule in _action_rules()), refs=(actor, action))
 
 
 def vetoed(engine, actor, candidate, action, *, action_blocked=None):

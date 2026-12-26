@@ -447,35 +447,49 @@ def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: A
     defaults to True for every existing caller. Physical subject movement may
     explicitly waive sight when its printed rule only requires a legal space;
     geometry, occupancy and footprint checks still apply. include_altitude opts
-    subject menus into full-volume landings at every height within range that the subject can occupy
-    (falling.can_occupy: ground, a supported surface, or a Hover, suspension or grip hold).
+    subject menus into full-volume landings at every height within range.
     Without include_altitude the self-teleport query walks the same standing
     levels as Gate4's menu (range(altitude_ceiling_z + 1) on a finite-height map,
-    ground only otherwise). A raised square is offered only when falling.can_stand
-    accepts it: a solid top or roof, never free air. One rule feeds the picker,
-    the reaction teleport, the AI menu and the canonical menu.
+    ground only otherwise). A square is offered only when falling.can_stand
+    accepts it. One rule feeds the picker, the reaction teleport, the AI menu and
+    the canonical menu.
     """
+    from .read_queries import shared_query
+    from .space import point
+    from .typed_executor import sightless
+    viewer = actor if viewer is None else viewer
+    anchors = landing_cells(engine, actor, action, where)
+    walk = lambda: _landings(engine, actor, feet, where, action, viewer, requires_sight, include_altitude, anchors)
+    if anchors is not None:
+        return walk()
+    # Without an anchor rule only the reach, the place words and the sight rule matter, so the price options of one
+    # ability, and any other ability of the same reach, share one walk over the map.
+    sighted = requires_sight and not sightless((getattr(action, "parameters", None) or {}).get("typed") or {})
+    key = ("landings", id(actor), point(actor.position), id(viewer), point(viewer.position), feet, repr(where), sighted, include_altitude)
+    return shared_query(engine, key, walk, refs=(actor, viewer))
+
+
+def _landings(engine: Any, actor: Any, feet: int, where: Any, action: Any, viewer: Any, requires_sight: bool,
+              include_altitude: bool, anchors: Any) -> list[Any]:
     from .gate2_runtime_models import Position
-    from .falling import can_occupy, can_stand
+    from .falling import can_stand, remains_aloft
     from .candidate_knowledge import active as observed_query
     reach = max(0, int(feet)) // engine.grid.square_size_ft
     occupied = engine._occupied_volumes_except(actor.entity_id, observed=observed_query(engine))
     ys = range(max(0, actor.position.y - reach), min(engine.grid.height, actor.position.y + reach + 1))
     xs = range(max(0, actor.position.x - reach), min(engine.grid.width, actor.position.x + reach + 1))
     heights = range(max(0, actor.position.z - reach), actor.position.z + reach + 1) if include_altitude else standing_levels(engine)
-    anchors = landing_cells(engine, actor, action, where)
     if anchors is None:
         spots = ((x, y, z) for y in ys for x in xs for z in heights)
     else:  # a printed anchor rule: walk only its cells, in the same (y, x, z) order
         spots = sorted((c for c in anchors if c[1] in ys and c[0] in xs and c[2] in heights), key=lambda c: (c[1], c[0], c[2]))
     out = []
+    footprint, aloft = engine._footprint(actor), remains_aloft(engine, actor)
     for x, y, z in spots:
         cell = Position(x=x, y=y, z=z)
-        if not engine.grid.volume_legal(cell, footprint=engine._footprint(actor), occupied_cells=occupied):
+        if not engine.grid.volume_legal(cell, footprint=footprint, occupied_cells=occupied):
             continue
-        if include_altitude and not can_occupy(engine, actor, cell):
-            continue
-        if not include_altitude and not can_stand(engine, actor, cell):
+        if not can_stand(engine, actor, cell, aloft):
             continue  # a landing needs ground or a solid top; free air is never a landing
         if landing_allowed(engine, actor, cell, feet, where=where, action=action, viewer=viewer,
                            requires_sight=requires_sight, volume_checked=True, anchors_checked=True):
@@ -617,7 +631,7 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     Query-only projected footprints are never registered, mutated or persisted.
     requires_sight=False (physical subject movement whose printed rule only needs a legal space) skips the sight,
     blindness and hiding checks; geometry, occupancy and footprint checks still apply. volume_checked means the
-    caller already ran the full-volume placement check; anchors_checked means it walked only landing_cells().
+    caller already ran the full-volume placement check and falling.can_stand; anchors_checked means it walked only landing_cells().
     """
     from . import falling, senses, zones, motion
     if cell is None or cell == actor.position or engine.grid.distance_ft(actor.position, cell) > feet:
@@ -630,12 +644,10 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor),
                                          occupied_cells=engine._occupied_volumes_except(
                                              actor.entity_id, observed=observed_query(engine)))
-        if not legal:
+        # A free volume is not yet a standing place: an aerial square needs support or a
+        # means to stay aloft. The one landing rule is falling.can_stand, shared with the menu.
+        if not legal or not falling.can_stand(engine, actor, cell):
             return False
-    # A free volume is not yet a standing place: an aerial square needs support or a
-    # means to stay aloft. The one landing rule is falling.can_stand, shared with the menu.
-    if not falling.can_stand(engine, actor, cell):
-        return False
     viewer = actor if viewer is None else viewer
     # General seam (Void Step and any other printed destination rule): an
     # ability that states its own "visible or precisely known" condition owns

@@ -180,8 +180,7 @@ def collect(engine, actor, destination, path, cost, mode, can_jump_down, route_b
     action = engine.action_catalog.get(quote.source_definition_id)
     token = _routes.set(None)
     try:
-        denied = candidate_vetoed(engine, actor, quote, action, action_blocked=invariant_memo(
-            engine, ('menu_move_vetoed', actor.entity_id), lambda: action_vetoed(engine, actor, action)))
+        denied = candidate_vetoed(engine, actor, quote, action, action_blocked=action_vetoed(engine, actor, action))
     finally:
         _routes.reset(token)
     if denied:
