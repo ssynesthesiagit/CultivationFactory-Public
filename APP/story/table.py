@@ -512,7 +512,7 @@ class Table:
 
     def _reason(self, problem: Exception) -> str:
         if isinstance(problem, OSError):
-            return models.silent(self.model())
+            return models.silent(self.model(), problem)
         return f"The turn did not go through: {problem}"
 
     def _line(self, party_id: int, kind: str, who: int | None, text: str, data: dict | None = None) -> int:
