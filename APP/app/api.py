@@ -5,10 +5,8 @@ import io
 import json
 import os
 import secrets
-import tempfile
 import threading
 import time
-from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlsplit
 
@@ -30,7 +28,6 @@ from app.core import (
     FoundryError,
     Settings,
     configure_timing_logger,
-    resolve_inside,
 )
 from app.static_build import BUILD_HEADER, StaticBuild
 from app.models import (
@@ -64,9 +61,6 @@ from app.models import (
     TabletopTokenGenerateRequest,
     TabletopTokenRequest,
     TabletopStepRequest,
-    FoundationHandoffPrepareRequest,
-    PackageRequest,
-    PackageChallengeRequest,
     CombatFactoryLineupRequest,
     CombatFactoryMatchRequest,
     OwnerItemSpecRequest,
@@ -79,16 +73,8 @@ from canonical_catalog import CanonicalCatalogAuthorityService
 from character_library_archive import CharacterLibraryArchiveService
 from project_store.deletion_queue import ProjectDeletionQueue, hidden_project_ids, project_matches
 from character_sheet.service import CharacterSheetService
-from content_packs.service import ContentPackManager
 from project_store.service import ProjectStore
 from security.local_identity import BoundPrincipalProvider, PrincipalProvider, ProcessPrincipalProvider
-from foundation_adapter import (
-    FoundationHandoffError,
-    build_foundation_pack_plan,
-    load_foundation_handoff,
-    load_pinned_core_foundation_authorities,
-    write_deterministic_foundation_pack,
-)
 from combat.gate5_service import DEFAULT_FACTORY_ARENA, CombatService, CombatServiceError
 from product_bootstrap import NATIVE_WINDOWS_STATUS, ProductReadinessService
 from non_aspect_authority import NonAspectAuthorityService
@@ -321,11 +307,9 @@ def create_app(
     source_principal_provider = principal_provider or ProcessPrincipalProvider()
     principal = source_principal_provider.current_principal()
     principal_provider = BoundPrincipalProvider(principal)
-    packs = ContentPackManager(db, principal_provider=principal_provider)
     projects = ProjectStore(db)
     character_library_archives = CharacterLibraryArchiveService(db)
     character_sheets = CharacterSheetService(db)
-    character_sheets.take_from_old_packages()
     combat = CombatService(settings.root_dir, settings.data_dir, authority=non_aspect_authority,
                            refresh_character=character_sheets.refresh)
     product_readiness = ProductReadinessService(db)
@@ -342,7 +326,6 @@ def create_app(
     app.state.startup_deletions = startup_deletions
     app.state.catalog = catalog
     app.state.canonical_catalog = canonical_catalog
-    app.state.packs = packs
     app.state.projects = projects
     app.state.character_library_archives = character_library_archives
     app.state.character_sheets = character_sheets
@@ -525,7 +508,6 @@ def create_app(
             "catalog": readiness["catalog"],
             "canonical_catalog_authority": readiness.get("canonical_catalog_authority"),
             "native_windows": readiness["native_windows"],
-            "installed_content_packs": packs.list(),
             "recent_errors": recent_errors,
             "directories": {
                 "data": str(settings.data_dir),
@@ -652,181 +634,6 @@ def create_app(
         if resolved_aspect:
             return canonical_catalog.get_aspect(record_id)
         return canonical_catalog.get_talent(record_id)
-
-    @app.get("/api/content-packs")
-    def content_pack_list() -> list[dict[str, Any]]:
-        return packs.list()
-
-    @app.post("/api/foundation-packs/prepare")
-    def foundation_pack_prepare(body: FoundationHandoffPrepareRequest) -> dict[str, Any]:
-        """Convert the pinned Foundation handoff into a deterministic native pack.
-
-        Preparation deliberately does not install or trust the result.  The
-        caller must review the exact archive digest and make a separate,
-        explicit human-trust install request.
-        """
-
-        source = resolve_inside(settings.inbox_dir, body.package_name)
-        output = resolve_inside(settings.inbox_dir, body.output_name)
-        if output.suffix.lower() != ".zip":
-            raise FoundryError(
-                "FOUNDATION_OUTPUT_MUST_BE_ZIP",
-                "The prepared Foundation Content Pack output must use a .zip filename.",
-                details={"output_name": body.output_name},
-            )
-        if source == output:
-            raise FoundryError(
-                "FOUNDATION_OUTPUT_MUST_BE_DISTINCT",
-                "The prepared Content Pack output must be distinct from the immutable handoff input.",
-                details={"package_name": body.package_name, "output_name": body.output_name},
-            )
-        if output.exists():
-            raise FoundryError(
-                "FOUNDATION_OUTPUT_EXISTS",
-                "The requested Foundation Content Pack output already exists; existing inbox files are never overwritten.",
-                details={"output_name": body.output_name},
-                status_code=409,
-            )
-
-        temporary_paths: list[Path] = []
-        try:
-            handoff = load_foundation_handoff(source)
-            authorities = load_pinned_core_foundation_authorities(db)
-            plan = build_foundation_pack_plan(
-                handoff,
-                authorize_stage_repairs=body.authorize_stage_repairs,
-                core_foundation_authorities=authorities,
-            )
-
-            # Both builds occur inside the inbox.  The requested output is only
-            # published after exact-byte determinism and native validation pass.
-            for label in ("first", "second"):
-                descriptor, raw_path = tempfile.mkstemp(
-                    prefix=f".foundation_{label}_",
-                    suffix=".zip",
-                    dir=settings.inbox_dir,
-                )
-                os.close(descriptor)
-                path = Path(raw_path)
-                path.unlink()
-                temporary_paths.append(path)
-            first, second = temporary_paths
-            first_report = write_deterministic_foundation_pack(plan, first)
-            second_report = write_deterministic_foundation_pack(plan, second)
-            first_bytes = first.read_bytes()
-            second_bytes = second.read_bytes()
-            if first_bytes != second_bytes:
-                raise FoundryError(
-                    "FOUNDATION_PACK_DETERMINISM_FAILED",
-                    "Two clean Foundation Content Pack builds were not byte-identical.",
-                    details={
-                        "first_sha256": first_report["archive_sha256"],
-                        "second_sha256": second_report["archive_sha256"],
-                    },
-                )
-
-            validation = packs.validate(first)
-            if not validation.get("valid"):
-                raise FoundryError(
-                    "FOUNDATION_NATIVE_PACK_VALIDATION_FAILED",
-                    "The deterministic Foundation Content Pack failed native Content Pack validation.",
-                    details={"issues": validation.get("issues", [])},
-                )
-            if validation.get("trust_state") != "quarantined" or validation.get("selectable") is not False:
-                raise FoundryError(
-                    "FOUNDATION_PREPARED_PACK_TRUST_STATE_INVALID",
-                    "An uninstalled locally prepared Foundation pack must remain quarantined and unselectable pending exact human trust.",
-                    details={
-                        "trust_state": validation.get("trust_state"),
-                        "selectable": validation.get("selectable"),
-                    },
-                )
-
-            # Publish with an atomic no-replace hard link.  Rechecking via an
-            # ordinary exists() call is not enough: a concurrent local request
-            # could otherwise create the destination before os.replace and lose
-            # its file.  Both paths are in the inbox and therefore on one volume.
-            try:
-                os.link(first, output)
-            except FileExistsError as exc:
-                raise FoundryError(
-                    "FOUNDATION_OUTPUT_EXISTS",
-                    "The requested Foundation Content Pack output appeared during preparation; it was not overwritten.",
-                    details={"output_name": body.output_name},
-                    status_code=409,
-                ) from exc
-            first.unlink()
-            temporary_paths.remove(first)
-            digest = first_report["archive_sha256"]
-            semantic = plan.semantic_report
-            replacement_count = len((plan.replacement_map or {}).get("replacements", []))
-            return {
-                "prepared": True,
-                "output_name": output.name,
-                "output_sha256": digest,
-                "output_bytes": output.stat().st_size,
-                "pack_id": plan.pack_id,
-                "version": plan.version,
-                "content_hash": first_report["content_hash"],
-                "counts": semantic["counts"],
-                "mechanic_counts": semantic["mechanic_counts"],
-                "repair_count": len(semantic.get("repair_receipts", [])),
-                "replacement_count": replacement_count,
-                "deterministic_rebuild": {
-                    "byte_identical": True,
-                    "first_sha256": digest,
-                    "second_sha256": second_report["archive_sha256"],
-                },
-                "native_validation": {
-                    "valid": True,
-                    "issue_count": len(validation.get("issues", [])),
-                    "record_count": validation.get("record_count"),
-                    "trust_state": validation.get("trust_state"),
-                    "selectable": validation.get("selectable"),
-                },
-                "next_step_trust_instruction": {
-                    "endpoint": "/api/content-packs/install",
-                    "package_name": output.name,
-                    "archive_sha256": digest,
-                    "confirmation": "TRUST_LOCAL_CONTENT_PACK:" + digest,
-                    "instruction": "Review this exact SHA-256, then install with a named human approver. Preparation itself grants no trust.",
-                },
-            }
-        except FoundationHandoffError as exc:
-            raise FoundryError(exc.code, str(exc), details=exc.details) from exc
-        finally:
-            for path in temporary_paths:
-                path.unlink(missing_ok=True)
-
-    @app.post("/api/content-packs/validate")
-    def content_pack_validate(body: PackageRequest) -> dict[str, Any]:
-        return packs.validate(resolve_inside(settings.inbox_dir, body.package_name))
-
-    @app.post("/api/content-packs/exact-trust-challenge")
-    def content_pack_exact_trust_challenge(body: PackageChallengeRequest) -> dict[str, Any]:
-        package = resolve_inside(settings.inbox_dir, body.package_name)
-        return packs.issue_exact_trust_challenge(package, ttl_seconds=body.ttl_seconds)
-
-    @app.post("/api/content-packs/install")
-    def content_pack_install(body: PackageRequest) -> dict[str, Any]:
-        package = resolve_inside(settings.inbox_dir, body.package_name)
-        validation = packs.validate(package)
-        if validation.get("valid") and validation.get("authority") == "quarantined" and body.human_trust is None:
-            raise FoundryError(
-                "PACK_INSTALL_TRUST_REQUIRED",
-                "Unsigned local Content Packs require exact-archive human trust before installation. Validation alone never installs or grants authority.",
-                details={"package_name": body.package_name, "archive_sha256": validation.get("package_identity", {}).get("archive_sha256")},
-            )
-        if body.human_trust is not None and (not body.challenge_id or not body.nonce):
-            raise FoundryError("APPROVAL_CHALLENGE_REQUIRED", "Exact Content Pack trust requires a one-time server challenge.", status_code=409)
-        return packs.install(
-            package, human_trust=body.human_trust.model_dump() if body.human_trust else None,
-            challenge_id=body.challenge_id, nonce=body.nonce,
-        )
-
-    @app.get("/api/content-packs/{pack_id}/{version}")
-    def content_pack_inspect(pack_id: str, version: str) -> dict[str, Any]:
-        return packs.inspect(pack_id, version)
 
     # Items tab: make treasures and give them to characters.
     from factory_authoring import owner_items as owner_item_rules

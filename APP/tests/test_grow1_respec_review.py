@@ -113,6 +113,7 @@ def test_owned_ac_bonus_survives_path_baseline_path_across_cold_resets(tmp_path)
     # Unarmored Defense reads the Path key, never a fixed CON (BODYKEY2).
     base["identity"].update(cultivation_level=6, path_ids=["tianxia.path.body_refining"],
                             path_id="tianxia.path.body_refining", key_ability="CON")
+    del base["ability_scores_and_statistics"]["primary_resource"]  # the Qi pool belongs to the other Path
     path = "tianxia.path.body_refining.feature.unarmored_defense"
     tempered = "tianxia.subpath.body.iron_shirt.feature.tempered_flesh"
     baseline = {"rule_id": "tianxia.core.unarmored_ac.owner_r1", "formula": {

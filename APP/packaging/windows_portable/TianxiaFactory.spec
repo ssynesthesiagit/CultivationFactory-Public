@@ -12,7 +12,6 @@ datas = [
     (str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated"),
     (str(ROOT / "catalog_authority" / "cat1" / "data"), "catalog_authority/cat1/data"),
     (str(ROOT / "non_aspect_authority" / "authority"), "non_aspect_authority/authority"),
-    (str(ROOT / "projector" / "contracts"), "projector/contracts"),
     (str(ROOT / "authority"), "authority"),
     (str(ROOT / "app" / "__init__.py"), "app"),
     (str(ROOT / "app" / "core.py"), "app"),

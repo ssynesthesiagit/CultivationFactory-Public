@@ -887,10 +887,10 @@ class ProjectStore:
         return record
 
     def _resolve_project_locked_background_after_proof(self, conn, project_id: str, record_id: str) -> dict[str, Any] | None:
-        """Attach typed C1A authority to the owner-facing Background projections.
+        """Attach the Stage 2 authority to the owner-facing Background projections.
 
         The Background supplement intentionally owns the stable creator-facing
-        IDs, while the typed C1A aspect/talent rows own the executable Stage 2
+        IDs, while the Aspect and talent rows own the executable Stage 2
         rules.  Rebuild the alias only from the complete immutable project
         snapshot; never consult the live catalog for this authority boundary.
         """

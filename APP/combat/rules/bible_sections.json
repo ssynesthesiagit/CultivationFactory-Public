@@ -21,10 +21,7 @@
       "line_end": 73,
       "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
       "section_sha256": "a52f42fb3b1f11fa68be21940208b4449108ec419a3423a32067dc722cb8a83f",
-      "text": "### CL 5 — Qi Armor\n**Reaction** | **Trigger:** You are hit by a ranged attack roll | **Cost:** 2 Qi *(drops to 1 Qi at CL 10)*\nCondense a deflection screen of Qi around yourself, gaining **`+5 AC`** until the start of your next turn, including against the triggering attack.\n- Applies to all ranged weapon, spell, cultivation, Aspect, Recorded Art, Forged Technique, Immortal Art, item, and Formation attack rolls.\n- Does not apply to melee attacks, saving throws, or automatic damage. Stacks with your base AC calculation and shields.",
-      "c1a_record_ids": [
-        "tianxia.path.qi_cultivation.feature.qi_armor"
-      ]
+      "text": "### CL 5 — Qi Armor\n**Reaction** | **Trigger:** You are hit by a ranged attack roll | **Cost:** 2 Qi *(drops to 1 Qi at CL 10)*\nCondense a deflection screen of Qi around yourself, gaining **`+5 AC`** until the start of your next turn, including against the triggering attack.\n- Applies to all ranged weapon, spell, cultivation, Aspect, Recorded Art, Forged Technique, Immortal Art, item, and Formation attack rolls.\n- Does not apply to melee attacks, saving throws, or automatic damage. Stacks with your base AC calculation and shields."
     },
     "75": {
       "line_start": 75,
@@ -32,46 +29,6 @@
       "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
       "section_sha256": "1603158be24ba697b9849e81569dc7d932304d30bccb2d5376cd77f430526c34",
       "text": "### CL 7 — Featherfall\n**Reaction** | **Trigger:** You or any creature within 60 ft starts falling | **Cost:** 1 Qi per target | **Duration:** 1 minute\nCushion up to **your PB** falling creatures in buoying Qi: each descends no faster than **60 feet per round**, takes **0 falling damage**, and lands on its feet."
-    },
-    "16": {
-      "line_start": 16,
-      "line_end": 39,
-      "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-      "section_sha256": "f19edfd1d127406dcc331bf706020d4dbe15a43af0a0a3b65b9fc6db51e4d30b",
-      "text": "## Qi Cultivation Progression\n\n| CL | Features |\n|---:|---|\n| **1** | Cultivated Response, Qi Sensing, Qi Technique Potency |\n| **2** | Meridian Regulation |\n| **3** | **Qi Cultivation Subpath** *(see Book 3)* |\n| **4** | Ability Score Improvement or Cultivation Insight |\n| **5** | Qi Armor (`+5 AC`) |\n| **6** | **Subpath Feature** |\n| **7** | Featherfall |\n| **8** | Ability Score Improvement or Cultivation Insight |\n| **9** | Domain Armament |\n| **10** | Golden Core Form, **Subpath Feature** |\n| **11** | Golden Core Efficiency |\n| **12** | Ability Score Improvement or Cultivation Insight |\n| **13** | Domain Armament Link |\n| **14** | **Subpath Feature** |\n| **15** | Nascent Soul |\n| **16** | Ability Score Improvement or Cultivation Insight |\n| **17** | Nine Heavens Gaze, Perfected Golden Core, Domain Armament Upgrade |\n| **18** | **Subpath Feature** |\n| **19** | Ability Score Improvement or Cultivation Insight |\n| **20** | Immortal of Qi, Second Golden Core Form |",
-      "c1a_record_ids": [
-        "tianxia.path.qi_cultivation"
-      ]
-    },
-    "59": {
-      "line_start": 59,
-      "line_end": 63,
-      "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-      "section_sha256": "66dbf2fb4326be9890f6bf7f4e67e73023494c178472fd0aa974c12e94e7e5a6",
-      "text": "### CL 2 — Meridian Regulation\n**Action** | **Range:** Touch | **Cost:** 1 Qi\nFlush disruptive energy from a target's meridians. Choose one Poison, Disease, or physical impairment with a printed Save DC (excluding Curses, Tribulations, Hidden/Foundation Injuries, Possession, or Soul Damage):\n- **If it allows repeat saves:** The target immediately repeats the save with **Advantage**.\n- **If it has no repeat save:** Target makes a Constitution save with **Advantage** against its DC; on success, suppress one penalty (**Poisoned**, Speed loss, Disadvantage on attacks/checks/saves, or Reaction loss) until the end of its next turn.",
-      "c1a_record_ids": [
-        "tianxia.path.qi_cultivation.feature.meridian_regulation"
-      ]
-    },
-    "65": {
-      "line_start": 65,
-      "line_end": 65,
-      "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-      "section_sha256": "d410b17d8520040e32baa0365aa60910b8f2960f86264494d22fbad1afeba21a",
-      "text": "### CL 3 — Qi Cultivation Subpath",
-      "c1a_record_ids": [
-        "tianxia.path.qi_cultivation.feature.qi_cultivation_subpath"
-      ]
-    },
-    "51": {
-      "line_start": 51,
-      "line_end": 54,
-      "source_file_sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
-      "section_sha256": "71779dab05076865b3ac82bed62fdceec589176bdabefbe5db62299633fddfc7",
-      "text": "### CL 1 — Qi Sensing\nAlways active unless suppressed:\n- **Passive Sensing (30 ft):** Feel the presence of active techniques, Aspects, Formations, talismans, spirit items, spirits, curses, seals, possession, Corruption, and fresh Qi residue (under 1 hour old). Blocked by 1 ft of stone, 1 inch of metal, thin lead, 3 ft of wood/earth, or anti-Qi wards.\n- **Analyze Qi (Action, 30 ft):** Examine one detected creature, item, effect, or residue to learn its category, supernatural tags, whether its Source CL is lower/equal/higher than yours, and whether it is active, dormant, damaged, unstable, or suppressed. Contested against concealed effects via a Cultivation Check vs their Save DC (on failure, you know concealment is present and cannot retry until it changes or a new scene starts).",
-      "c1a_record_ids": [
-        "tianxia.path.qi_cultivation.feature.qi_sensing"
-      ]
     }
   },
   "authority/bible/01_cultivators_handbook/06_spirit_awakening.md": {
@@ -2492,10 +2449,7 @@
       "line_end": 18,
       "source_file_sha256": "9fd90d8d79dbfc93e71e1fc495c5e827b5f42749c777283237f13130918156bd",
       "section_sha256": "dc76a59d03499b25301e10f23b85dc7291607b5767854a31cff4dffe38e426f9",
-      "text": "### 1. Abandoned Orphan *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CHA | **Skills:** Deception, Sleight of Hand | **Tools/Languages:** Thieves' Tools, 1 language\n- **Aspect & Talent (choose 1):** Scoundrel (*Grifter's Hands* or *Hidden Tool Cache*) · Armaments (*Hidden Plates*)\n- **Equipment:** Worn common clothes, Bi Shou (small knife), Thieves' Tools, bedroll, hidden pouch, 3 days poor rations, 1 keepsake\n- **Suggested Origins:** Street-Hardened, Hunger Memory, No One Saves You, Quick Hands, Nothing Left to Take",
-      "c1a_record_ids": [
-        "tianxia.background.abandoned_orphan"
-      ]
+      "text": "### 1. Abandoned Orphan *(Destitute ×0.25)*\n- **Abilities:** DEX, WIS, CHA | **Skills:** Deception, Sleight of Hand | **Tools/Languages:** Thieves' Tools, 1 language\n- **Aspect & Talent (choose 1):** Scoundrel (*Grifter's Hands* or *Hidden Tool Cache*) · Armaments (*Hidden Plates*)\n- **Equipment:** Worn common clothes, Bi Shou (small knife), Thieves' Tools, bedroll, hidden pouch, 3 days poor rations, 1 keepsake\n- **Suggested Origins:** Street-Hardened, Hunger Memory, No One Saves You, Quick Hands, Nothing Left to Take"
     },
     "32": {
       "line_start": 32,
@@ -2918,16 +2872,6 @@
       "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
       "section_sha256": "97771863d58e0651c3769da7249c20304377af712f434ac2bc57442cd10a97d8",
       "text": "### 50. Perfect the Stroke\n**Proficiency:** Calligrapher's Supplies, Painter's Supplies, or one Artisan's Tool.\nAdvantage on checks to copy symbols, match handwriting, trace seals, or judge whether a mark was drawn carefully, hurriedly, or under duress. After 1 minute studying a mundane script, seal, or diagram, reproduce its visible shape faithfully (copies appearance only, not magical power)."
-    },
-    "10": {
-      "line_start": 10,
-      "line_end": 12,
-      "source_file_sha256": "dcc16edd01f7afb03e5a0c97f9d5780ef0bacdb9c65dc1589448d4e017c65bef",
-      "section_sha256": "1f65ea045dc7245a6d3329cddafa7a0261df824e34aa8db2cd432fff47c9d4e3",
-      "text": "### 1. Street-Hardened\n**Proficiency:** Deception or Perception.\nWhile in a settlement, market, alley, dock, slum, ruin, or crowd, you have **Advantage on Initiative rolls** and Wisdom (Perception) checks against ordinary ambushes, pickpockets, tailing, and street violence, and cannot be surprised by ordinary ambushes there while awake and mobile. You also immediately spot the fastest obvious exit, crowd cover, guard post, or shelter.",
-      "c1a_record_ids": [
-        "tianxia.origin_insight.street_hardened"
-      ]
     }
   },
   "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md": {
@@ -2937,73 +2881,6 @@
       "source_file_sha256": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848",
       "section_sha256": "5d4a25c3b839984980ddb208b2e66d771677113e0006fbb3c60709d77cc8f0ba",
       "text": "### Tool (23)\n\n**Artisan's Tools:** Whenever a Background or feature grants proficiency with *\"1 Artisan's Tool\"*, choose from the **13 Artisan's Tools** marked below: *Alchemist's Supplies, Calligrapher's Supplies, Carpenter's Tools, Cartographer's Tools, Cook's Utensils, Jeweler's Tools, Leatherworker's Tools, Mason's Tools, Painter's Supplies, Smith's Tools, Tinker's Tools, Weaver's Tools, and Woodcarver's Tools*. Specialty kits (*Disguise Kit, Forgery Kit, Healer's Kit, Herbalism Kit, Poisoner's Kit, Thieves' Tools*) and general trades or vehicles (*Cleaning Tools, Farmer's Tools, Fisher's Tools, Land Vehicles, Merchant's Tools, Miner's Tools, Navigator's Tools, Performer's Tools, Trapper's Tools, Water Vehicles*) are non-artisan proficiencies unless a feature names them directly.\n\n| Item | Price | Weight | Notes / Tianxia Forms |\n|---|---|---|---|\n| **Alchemist’s Supplies** | 5 GT | 8 lb. | Artisan's Tool |\n| **Brewer’s Supplies** | 2 GT | 9 lb. | — |\n| **Calligrapher’s Supplies** | 1 GT | 5 lb. | Artisan's Tool |\n| **Carpenter’s Tools** | 8 ST | 6 lb. | Artisan's Tool |\n| **Cartographer’s Tools** | 1 GT 5 ST | 6 lb. | Artisan's Tool |\n| **Cobbler’s Tools** | 5 ST | 5 lb. | — |\n| **Cook’s Utensils** | 1 ST | 8 lb. | Artisan's Tool |\n| **Disguise Kit** | 2 GT 5 ST | 3 lb. | — |\n| **Forgery Kit** | 1 GT 5 ST | 5 lb. | — |\n| **Glassblower’s Tools** | 3 GT | 5 lb. | — |\n| **Herbalism Kit** | 5 ST | 3 lb. | — |\n| **Jeweler’s Tools** | 2 GT 5 ST | 2 lb. | Artisan's Tool |\n| **Leatherworker’s Tools** | 5 ST | 5 lb. | Artisan's Tool |\n| **Mason’s Tools** | 1 GT | 8 lb. | Artisan's Tool |\n| **Navigator’s Tools** | 2 GT 5 ST | 2 lb. | — |\n| **Painter’s Supplies** | 1 GT | 5 lb. | Artisan's Tool |\n| **Poisoner’s Kit** | 5 GT | 2 lb. | — |\n| **Potter’s Tools** | 1 GT | 3 lb. | — |\n| **Smith’s Tools** | 2 GT | 8 lb. | Artisan's Tool |\n| **Thieves’ Tools** | 2 GT 5 ST | 5 lb. | — |\n| **Tinker’s Tools** | 5 GT | 10 lb. | Artisan's Tool |\n| **Weaver’s Tools** | 1 ST | None | Artisan's Tool |\n| **Woodcarver’s Tools** | 1 ST | 5 lb. | Artisan's Tool |"
-    }
-  },
-  "authority/bible/01_cultivators_handbook/02_character_creation.md": {
-    "77": {
-      "line_start": 77,
-      "line_end": 81,
-      "source_file_sha256": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca",
-      "section_sha256": "1dee9c6ffd4dcf81cb6b3dae01d59f3e0e08d7f45006f4c7dd8f5256dd18273d",
-      "text": "### 8. Equipment, Starting Kits & Treasure Budget\nEvery starting CL 1+ character receives:\n1. **Your Background Equipment** (from Chapter 13).\n2. **One Path Starting Kit** (Option A gear bundle **or** Option B Silver Taels allowance, using your highest Path; see Chapter 12).\n3. **Treasure Budget (CL 1+ Campaigns):** Higher-CL characters may outfit themselves using the Realm Treasure Budget modified by Background wealth tier (Chapter 12), respecting Realm grade caps (Mortal: Spiritual; Foundation: Saint; Core Formation: Sovereign; Nascent Soul: Imperial; Immortal Artifacts are story-only).",
-      "c1a_record_ids": [
-        "tianxia.c1a.none.equipment"
-      ]
-    },
-    "65": {
-      "line_start": 65,
-      "line_end": 75,
-      "source_file_sha256": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca",
-      "section_sha256": "ba538241205319b34afbe7bfa68af7b3371e3c0474826c9fdf94820124a61dc6",
-      "text": "### 7. Advancing to Higher Starting CLs (CL 2–20)\nIf you are building directly above CL 1, apply each new Overall CL up to your target CL:\n\n| Milestone | What You Gain |\n|---|---|\n| **Every new Overall CL (`n`)** | **+1 Level Talent** from any Aspect you currently know. Total baseline free talents = **`n + 2`** (with active Background). |\n| **Up to 3 Trained Choices per CL** | Optional downtime training choices per CL (learning a new Aspect, training an extra talent, or learning a Recorded Art). Learning any **genuinely new Aspect** automatically grants its Base Abilities **plus 1 free first talent** from that Aspect. |\n| **Overall CL 4, 8, 12, 16, 19** | **ASI or Cultivation Insight** (once per character, never per Path): either `+2` to one ability / `+1` to two abilities (up to your Realm cap), **or** 1 Cultivation Insight + `+1` to one of its listed abilities. |\n| **Overall CL 5+** | **Foundation Required:** Standard builds at CL 5+ must choose **1 legal Foundation** from *Book 4* (formed during the Foundation Realm breakthrough). |\n| **Overall CL 15+** | **Immortal Arts Unlock:** Gain **1 Immortal Art** at CL 15, and **+1 new Immortal Art at each CL from 15 onward** (6 total by CL 20). |\n| **Forged Techniques** | You may hold up to **your Proficiency Bonus** Forged Techniques at once, subject to Realm Complexity caps (Mortal 2, Foundation 4, Core Formation 6, Nascent Soul 8, Immortal 10). |",
-      "c1a_record_ids": [
-        "tianxia.c1a.none.forged_techniques",
-        "tianxia.c1a.none.foundation",
-        "tianxia.c1a.none.manuals",
-        "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight"
-      ]
-    },
-    "40": {
-      "line_start": 40,
-      "line_end": 51,
-      "source_file_sha256": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca",
-      "section_sha256": "f02e7f3acc339030aba115ac619eaf22503f556467011b0a7628384ffdbe6d27",
-      "text": "### 5. Method & Path Initiation\nEvery character starts with all three Paths (**Body Refining, Qi Cultivation, Spirit Awakening**) at **level 0**. Level 0 Paths grant no features.\n\nYour **Primary Method** initiates you into cultivation and determines how your Attainment Points (AP) route into your Paths:\n- **Default Sect-Trained Method:** If you do not pick a specific Method from *Book 4: Cultivation Methods & Foundations*, sect-trained cultivators begin with the **Outer Gate Root Method**, which initiates and routes AP to **Qi Cultivation**.\n- Choosing a Body Refining, Spirit Awakening, or Multi-Path Method initiates the corresponding Path(s) to **level 1**.\n- For **Body Refining**, choose **Strength**, **Dexterity**, or **Constitution** as your permanent Key Ability. For **Qi Cultivation**, choose **Intelligence** or **Charisma** as your permanent Key Ability.\n\nFor each Path you attain above level 0, gain:\n- **2 Skill Proficiencies** chosen from that Path's skill list (excluding skills you already have).\n- **Armor & Weapon Training** granted by that Path.\n- **Core Path Features** up to that Path's attained level, plus a **Subpath** at Path level 3 (and Subpath features at 6, 10, 14, and 18).",
-      "c1a_record_ids": [
-        "tianxia.c1a.none.method"
-      ]
-    },
-    "18": {
-      "line_start": 18,
-      "line_end": 23,
-      "source_file_sha256": "ae3accf3ce259380ec765b31ac443b53d7207c6917b24e27911e303307718fca",
-      "section_sha256": "c470709c85cd5ad86de577eb4779e2fcf97dc2f4a3947548469f63a5cb59462c",
-      "text": "### 2. Ability Scores (27-Point Buy)\nStart with **8** in all six abilities and spend **27 points** using the standard 5.5e table (scores before Background bonuses range from 8 to 15):\n\n| Score | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| **Point Cost** | 0 | 1 | 2 | 3 | 4 | 5 | 7 | 9 |",
-      "c1a_record_ids": [
-        "tianxia.source.canon.authority.manifest.p2a.json"
-      ]
-    }
-  },
-  "authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md": {
-    "1486": {
-      "line_start": 1486,
-      "line_end": 1628,
-      "source_file_sha256": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86",
-      "section_sha256": "85ca881151a0d13bddfd4d00f1de9817767d154015e283874e0ded23837bac4d",
-      "text": "### Cinder Heart Cultivator\n\n**Access Category:** Open School  \n**Role Family:** Elemental and weather  \n**Primary Loop:** Fire support, forging heat, rebirth, and ash offense  \n**Progression:** CL3 — Cinder Touch; CL6 — Heart of the Forge; CL10 — Promethean Gift; CL14 — Ashen Rebirth; CL18 — Cinder Sovereign’s Wrath  \n\n*The fire is gone. That is why it can still burn.*\n\nCinder Heart cultivators refine the residue left after flame: embers, ash, furnace heat, revealed truths, and the stubborn fire that survives apparent extinction.\n\n**Access Category:** Open School  \n**Primary Identity:** Inner furnace, Fire and Ash techniques, crafted blessings, survival and rebirth  \n**Common Aspect Synergies:** Fire, Ash, Magma, Light, Alchemy\n\n#### CL3 — Cinder Touch\n\nGain Resistance to Fire damage.\n\nOnce per turn, when one of your Qi-powered techniques deals damage, one creature damaged by the activation takes additional Fire damage equal to your Proficiency Bonus.\n\n##### Revealing Ember\n\nAfter applying Cinder Touch, mark the damaged creature with a visible ember until the start of your next turn. While marked:\n\n- It sheds Dim Light in a 5-foot radius.\n- It cannot benefit from Invisible against you.\n- It cannot Hide from you using darkness, smoke, ash, or heat distortion alone.\n- Its location is revealed to you while within 60 feet and on the same plane.\n\nA creature may bear one Revealing Ember from you.\n\n#### CL6 — Heart of the Forge\n\n**Reaction**  \n**Trigger:** A hostile creature or meaningful environmental hazard deals Fire damage to you.  \n**Limit:** Once per round\n\nAfter the damage resolves, choose one response:\n\n- **Bank the Heat:** Gain Temporary Hit Points equal to twice your Proficiency Bonus.\n- **Feed the Furnace:** Regain 1 Qi.\n- **Ride the Flame:** Move 10 feet without provoking Opportunity Attacks.\n- **Refine the Spark:** Gain Advantage on your next Cultivation Attack before the end of your next turn.\n- **Clear the Ash:** Immediately repeat one saving throw against Blinded or Poisoned when caused by smoke, ash, heat, or Fire.\n\nFeed the Furnace cannot trigger from Fire damage created by you or a willing ally, harmless Fire deliberately maintained for resource generation, or a triggering Fire packet reduced to 0. Heart of the Forge does not reduce the triggering damage.\n\n#### CL10 — Promethean Gift\n\n##### Create Promethean Gift\n\n**Ritual Time:** 10 minutes  \n**Range:** Touch  \n**Cost:** 3 Qi  \n**Duration:** 8 hours\n\nChoose one eligible item and one Gift. You may maintain one Promethean Gift. Creating another ends the previous Gift.\n\nA Gifted item uses your Source CL, can be suppressed, does not require attunement unless the base item does, and does not grant proficiency.\n\n##### Ember Weapon\n\nChoose one weapon. While wielded by a proficient creature:\n\n- Its attacks count as cultivation-powered.\n- Once per turn, its first hit deals an additional `2d6` Fire damage.\n- It may serve as the focus for a Fire- or Ash-tagged technique.\n- It may be bound as a Domain Armament.\n\n##### Furnace Armor\n\nChoose one suit of armor or shield. Its wearer or wielder gains Resistance to Cold damage, reduces the first Fire or Cold damage instance each round by your Proficiency Bonus, and has Advantage against extreme environmental heat and cold.\n\nA floating bound shield in Guard Mode grants these benefits to its protected creature.\n\n##### Spark of Truth\n\nChoose one lantern, candle, brazier, lamp, weapon, staff, or similar focus. It sheds Bright Light 20 feet and Dim Light another 20 feet.\n\nInside Bright Light:\n\n- A visual Illusion whose Source CL is lower than yours visibly flickers.\n- An Invisible creature emitting body heat or active Qi leaves visible heat distortion.\n- A possessing entity whose Source CL is lower than yours leaves a visible second shadow.\n\nThe first time during each turn a creature knowingly states a factual claim it believes to be false, it makes a Charisma saving throw. On failure, the flame turns black until the statement ends. This does not identify which portion was false, reveal the truth, expose omissions, test opinions, or react to a statement the speaker believes.\n\n#### CL14 — Ashen Rebirth\n\n**Reaction**  \n**Trigger:** You are reduced to 0 Hit Points but not killed outright.  \n**Cost:** 5 Qi  \n**Limit:** Once per scene\n\nInstead of falling Unconscious normally, collapse into a stationary cloud of ash in your space.\n\nUntil the start of your next turn:\n\n- You remain at 0 Hit Points.\n- You are Incapacitated, Stable, and have Speed 0.\n- You do not make death saving throws.\n- Ordinary damage cannot affect you.\n- You cannot be healed or activate features.\n\nForce, Radiant, and Void damage can affect the ash. If the ash takes any of those types, Ashen Rebirth ends, you become Unconscious at 0 Hit Points, and suffer one failed death saving throw.\n\nAt the start of your next turn if the feature remains active:\n\n1. Reform in your space or an unoccupied space within 10 feet.\n2. Regain Hit Points equal to `5 × your Proficiency Bonus`.\n3. Stand without spending movement.\n4. Create a 10-foot-radius ash cloud until the start of your following turn. It is Lightly Obscured to hostile creatures; you and chosen allies see normally through it.\n\nAshen Rebirth does not restore a destroyed body, reverse decapitation, prevent disintegration, or overcome an effect explicitly preventing resurrection or soul return.\n\n#### CL18 — Cinder Sovereign’s Wrath\n\n**Bonus Action**  \n**Duration:** 1 minute  \n**Cost:** 8 Qi  \n**Limit:** Once per scene\n\nFor the duration:\n\n- Gain Immunity to Fire damage.\n- Gain Resistance to Cold and Necrotic damage.\n- Shed Bright Light 30 feet and Dim Light another 30 feet.\n- Cinder Touch deals an additional `3d8` Fire damage instead of PB.\n- Heart of the Forge may trigger from a hostile Fire effect even if it deals 0 damage.\n- You may maintain all three Promethean Gifts simultaneously.\n- Ashen Rebirth costs 0 Qi if not already used during the scene.\n\n##### Sovereign Heat\n\nA hostile creature makes a Dexterity saving throw when it enters within 10 feet for the first time during a turn or starts there.\n\n- **Failed Save:** `4d8` Fire damage and no Reactions until the start of its next turn.\n- **Successful Save:** Half damage.\n\n##### Burning Procession\n\nAfter you move at least 10 feet during your turn, create one burning 5-foot space you passed through. It lasts until the start of your next turn, is difficult terrain for hostile creatures, and deals `2d8` Fire damage to a hostile creature the first time it enters during a turn. You may maintain a number of burning spaces equal to your Proficiency Bonus; creating another removes the oldest.",
-      "c1a_record_ids": [
-        "tianxia.subpath.qi.cinder_heart_cultivator"
-      ]
-    },
-    "1501": {
-      "line_start": 1501,
-      "line_end": 1516,
-      "source_file_sha256": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86",
-      "section_sha256": "82b0224b904a36b1bb94926e71799fd418d7b1a2db304f483bbb1fa15491cb0d",
-      "text": "#### CL3 — Cinder Touch\n\nGain Resistance to Fire damage.\n\nOnce per turn, when one of your Qi-powered techniques deals damage, one creature damaged by the activation takes additional Fire damage equal to your Proficiency Bonus.\n\n##### Revealing Ember\n\nAfter applying Cinder Touch, mark the damaged creature with a visible ember until the start of your next turn. While marked:\n\n- It sheds Dim Light in a 5-foot radius.\n- It cannot benefit from Invisible against you.\n- It cannot Hide from you using darkness, smoke, ash, or heat distortion alone.\n- Its location is revealed to you while within 60 feet and on the same plane.\n\nA creature may bear one Revealing Ember from you.",
-      "c1a_record_ids": [
-        "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch"
-      ]
     }
   },
   "authority/bible/02_aspects_of_the_dao/25_fire.md": {

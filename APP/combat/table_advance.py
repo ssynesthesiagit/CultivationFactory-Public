@@ -24,7 +24,7 @@ from typing import Any, Iterable
 from app.core import FoundryError
 from character_creation import feature_choices
 from stage2 import ability_changes
-from stage2.ability_changes import ability_change_rule, published_path_records, published_records
+from stage2.ability_changes import ability_change_rule, published_path_records
 from stage2.formulas import evaluate_formula
 from stage2.insight_authority import insight_resources
 from projector import path_feature_statistics
@@ -243,7 +243,6 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
         elif isinstance(value, list):
             for child in value:
                 visit(child)
-    visit(published_records())
     visit(published_path_records())
     visit(insight_resources())
     for method in source().methods.values():

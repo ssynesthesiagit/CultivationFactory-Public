@@ -7,7 +7,6 @@ import json
 import logging
 import os
 import threading
-import zipfile
 from collections.abc import Mapping
 from copy import deepcopy
 from pathlib import Path
@@ -95,15 +94,6 @@ class CharacterSheetService:
         beside = path.with_suffix(".new")
         beside.write_text(json.dumps(sheet, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         os.replace(beside, path)
-
-    def take_from_old_packages(self) -> None:
-        """A character an earlier version kept as a package gets its sheet. The old folders stay, so that version can still start."""
-        with self.db.connection() as conn:
-            here = {row[0] for row in conn.execute("SELECT project_id FROM projects")}
-        for package in (self.db.settings.data_dir / "portable_characters").glob("*/current.zip"):
-            if package.parent.name in here and not self.path(package.parent.name).is_file():
-                with zipfile.ZipFile(package) as archive:
-                    self.write(package.parent.name, json.loads(archive.read("Tianxia_Owner_Character_Sheet_v1.json")))
 
     def refresh(self, project_id: str) -> None:
         """Rebuild a finished character's sheet when the installed rules are not the ones it shows.

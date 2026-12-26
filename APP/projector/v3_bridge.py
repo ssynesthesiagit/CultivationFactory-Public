@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from app.core import FoundryError, canonical_json, sha256_file, sha256_json
+from app.core import FoundryError, sha256_json
 import path_keys
 from canonical_catalog.service import _realm_for_cl
 from catalog_authority.aspect_identity import aspect_display_label
@@ -231,47 +231,6 @@ def _resolve_project_title(project: dict[str, Any]) -> tuple[str | None, str]:
     return title, "OWNER_LOCKED" if raw_title is not None else "SELECTED"
 
 
-def _authenticated_fixture_prefix(
-    project: dict[str, Any],
-    events: list[dict[str, Any]],
-    fixture: dict[str, Any],
-    fixture_path: Path,
-) -> bool:
-    """Recognize the owner-ratified historical prefix, not just its hashes."""
-    fixture_id = fixture.get("fixture_id")
-    selections = fixture.get("selections") or {}
-    prefix = fixture.get("required_prefix") or {}
-    if not isinstance(fixture_id, str) or not isinstance(prefix, dict):
-        return False
-    expected_fields = {
-        "character.identity.display_name": selections.get("display_name"),
-        "character.choices.qi_cultivation_skills": selections.get("qi_cultivation_skills"),
-        "character.choices.street_hardened": selections.get("street_hardened"),
-        "character.choices.language": selections.get("language"),
-    }
-    expected_revision = prefix.get("revision")
-    locks = _locks(project)
-    marker = f"owner-ratified:{fixture_id}:{sha256_file(fixture_path)}"
-    if not isinstance(expected_revision, int) or project.get("revision") != expected_revision + 1:
-        return False
-    for index, (field, value) in enumerate(expected_fields.items(), start=1):
-        lock = locks.get(field)
-        if not isinstance(lock, dict) or (
-            lock.get("lock_id") != f"lock.c2ar1.{index}"
-            or lock.get("created_revision") != project.get("revision")
-            or lock.get("value") != value
-            or lock.get("source") != marker
-        ):
-            return False
-    count = prefix.get("event_count")
-    return (
-        isinstance(count, int)
-        and count > 0
-        and len(events) == count
-        and events[count - 1].get("event_hash") == prefix.get("event_head")
-    )
-
-
 def _authenticated_raw_record(record: dict[str, Any]) -> dict[str, Any]:
     """Return the locked catalog record carried by the factory raw projection."""
 
@@ -483,20 +442,17 @@ def _validate_generic_subpath_owners(
 def _validated_subpath_events(
     raw_events: list[dict[str, Any]] | None,
     *,
-    generic_project: bool,
     milestone_target_cl: int,
 ) -> list[dict[str, Any]]:
     """Return the authenticated Subpath events required by this projection.
 
-    A generic project below the first Subpath milestone may legitimately have
-    no event yet.  Every other projection shape retains the strict
-    source-backed event requirement.
+    Below the first Subpath milestone there may be no event yet.
     """
     events = sorted(
         raw_events or [],
         key=lambda event: (int(event["sequence"]), event["subject"]["record_id"]),
     )
-    if events or (generic_project and milestone_target_cl < 3):
+    if events or milestone_target_cl < 3:
         return events
     raise FoundryError(
         "PROJECTION_REQUIRED_EVENT_COUNT_INVALID",
@@ -509,20 +465,18 @@ def _validated_cl4_selection_authority(
     score_changes: list[dict[str, Any]] | None,
     insight_events: list[dict[str, Any]] | None,
     *,
-    generic_project: bool,
     target_cl: int,
 ) -> None:
     """Require the CL4 choice authority only once that milestone is due.
 
     Generic initial-creation projections at CL1–CL3 have no ability-score or
     ordinary Insight event yet; the first such selection authority is due at
-    CL4. Historical and fixture projections retain the established strict
-    requirement regardless of target level.
+    CL4.
     """
 
     if score_changes or insight_events:
         return
-    if generic_project and 0 < target_cl < 4:
+    if 0 < target_cl < 4:
         return
     raise FoundryError(
         "PROJECTION_REQUIRED_EVENT_COUNT_INVALID",
@@ -2606,6 +2560,16 @@ def starting_kit_row(kit: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# The kinds of history rows a sheet is built from, and those only checked.
+PROJECTED_KINDS = frozenset((
+    "ability_score_change", "ai_bootstrap_aspect_acquisition", "ai_bootstrap_talent_acquisition", "background_acquisition",
+    "background_aspect_acquisition", "background_talent_acquisition", "cultivation_insight_acquisition", "equipment_acquisition",
+    "level_advance", "level_talent_acquisition", "manual_training_attempt", "method_activation", "origin_insight_acquisition",
+    "path_acquisition", "starting_state", "subpath_acquisition", "training_source_access", "typed_none",
+    CREATION_TRAINING_BONUS_KIND, FORGED_TECHNIQUE_KIND, RECORDED_ART_CONSTRUCTION_KIND, *CREATION_TRAINING_KINDS))
+AUDITED_KINDS = frozenset(("foundation_acquisition", "method_acquisition", "non_aspect_method_access"))
+
+
 @dataclass
 class ReducedProjectionState:
     ledger: dict[str, Any]
@@ -2614,50 +2578,7 @@ class ReducedProjectionState:
 
 
 def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]]) -> ReducedProjectionState:
-    contract_path = root_dir / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json"
-    fixture_path = root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
-    baseline_path = root_dir / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json"
-    language_path = root_dir / "authority" / "Tianxia_Campaign_Language_Binding_Fire_Qi_Proof_R1.json"
-    contract = _read(contract_path)
-    fixture = _read(fixture_path)
-    baseline = _read(baseline_path)
-    language = _read(language_path)
-    supported_kinds = set(contract["supported_event_kinds"])
-    # The sealed C2A-R.1 contract predates the explicitly causal training-source
-    # access event.  Keep the legacy contract bytes unchanged while accepting
-    # this newer event only through the stricter typed validation below.
-    supported_kinds.add("training_source_access")
-    # Creation-training events are part of the newer sealed construction
-    # contract.  Preserve the historical bridge bytes while accepting these
-    # explicitly validated, constructed outcomes.
-    supported_kinds.update(CREATION_TRAINING_KINDS)
-    # A new Aspect learned through constructed training grants one same-Aspect
-    # bonus Talent as its own acquisition event.  The bridge already projects
-    # that kind into the talent ledger and its provenance routes; only the
-    # sealed contract list predates it, so accept it alongside the training
-    # kinds rather than fail every rival/boss build at projection.
-    supported_kinds.add(CREATION_TRAINING_BONUS_KIND)
-    # Factory-constructed Forged Techniques compile in Stage 2 from the sealed
-    # Core §11 tables; their events project the forged_techniques section.
-    supported_kinds.add(FORGED_TECHNIQUE_KIND)
-    # A constructed Recorded Art is a separate fixed-expression event.  Manual
-    # training attempts remain accepted only when their successful output is
-    # bound to the same authenticated child record.
-    supported_kinds.add(RECORDED_ART_CONSTRUCTION_KIND)
-    supported_kinds.add("manual_training_attempt")
-    # Initial activation uses the versioned, independently reconstructed Method
-    # mechanics record and the causal order check below.
-    supported_kinds.add("method_activation")
-    # Equipment acquisitions (the constructed starting kit) project the
-    # ledger equipment section; see equipment_rows below.
-    supported_kinds.add("equipment_acquisition")
-    non_projecting_kinds = set(contract.get("non_projecting_event_kinds") or [])
-    # The sealed C2A-R.1 contract predates the normal-wizard initial Method and
-    # named Foundation acquisitions.  They are accepted here only as strictly
-    # validated audit events; neither contributes projected mechanics.
-    non_projecting_kinds.add("method_acquisition")
-    non_projecting_kinds.add("foundation_acquisition")
-    supported_records = set(contract["supported_record_ids"])
+    baseline = _read(root_dir / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json")
     previous = ZERO_HASH
     by_kind: dict[str, list[dict[str, Any]]] = {}
     event_records: dict[str, dict[str, Any]] = {}
@@ -2682,19 +2603,15 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         # The event keeps the pick; its name is the one the rules print now.
         event = {**event, "subject": {**event["subject"], "display_name": record["display_name"]}}
         named_events.append(event)
-        if kind not in supported_kinds and kind not in non_projecting_kinds:
+        if kind not in PROJECTED_KINDS and kind not in AUDITED_KINDS:
             raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract does not support this advancement kind.", details={"kind": kind, "event_id": event["event_id"]})
-        if kind in non_projecting_kinds:
+        if kind in AUDITED_KINDS:
             if kind == "method_acquisition":
                 _validate_non_aspect_method_acquisition_event(event, record)
             elif kind == "foundation_acquisition":
                 _validate_non_aspect_foundation_acquisition_event(event, record)
-            elif kind != "non_aspect_method_access":
-                raise FoundryError("PROJECTION_V3_KIND_UNSUPPORTED", "The v3 projection contract declares an unsupported non-projecting event kind.", details={"kind": kind, "event_id": event["event_id"]})
         else:
             stage2 = (record.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
-            if record_id not in supported_records and stage2.get("authority_complete") is not True:
-                raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "The selected record is neither sealed by the legacy projection contract nor complete in the project's locked typed catalog authority.", details={"record_id": record_id, "event_id": event["event_id"]})
             if stage2.get("authority_complete") is not True or kind not in (stage2.get("allowed_kinds") or []):
                 raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "The selected record lacks complete Stage 2 authority for this event kind.", details={"record_id": record_id, "kind": kind})
             by_kind.setdefault(kind, []).append(event)
@@ -2721,71 +2638,18 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         key=lambda event: (int(event["sequence"]), event["event_id"]),
     )
     locks = _locks(project)
-    current_fixture = (
-        project.get("project_id") == "40ea751e-7913-557f-b403-a3ec3cd7c004"
-        and locks.get("source_reference", {}).get("value")
-        == "Accepted C1A owner intent; current catalog authority only"
-        and locks.get("character.identity.display_name", {}).get("value")
-        == "W5 Current Fire-Qi Owner-Test Fixture"
-    )
-    historical_fixture = _authenticated_fixture_prefix(project, events, fixture, fixture_path)
-    generic_project = not current_fixture and not historical_fixture
-    if current_fixture and len(events) != 25:
-        raise FoundryError("CG1_CURRENT_PROJECTION_EVENT_COUNT_INVALID", "The bounded current fixture requires the exact 25-event Fire/Qi route.", details={"event_count": len(events)})
     final_display_lock = locks.get("character.identity.final_display_name", {}).get("value")
     final_concept_lock = locks.get("character.identity.final_concept", {}).get("value")
     if isinstance(final_display_lock, dict):
         final_display_lock = final_display_lock.get("value")
     if isinstance(final_concept_lock, dict):
         final_concept_lock = final_concept_lock.get("value")
-    if generic_project:
-        title_value, title_status = _resolve_project_title(project)
-    else:
-        # The owner-ratified/current proof contracts intentionally omit title.
-        # Do not let a later lock silently turn those historical fixtures into
-        # a different projection shape.
-        if _TITLE_RAW_LOCK_FIELD in locks or _TITLE_FINAL_LOCK_FIELD in locks:
-            raise FoundryError(
-                "PROJECTION_OPTIONAL_TITLE_FABRICATED",
-                "The owner-approved proof fixture intentionally omitted its optional title.",
-            )
-        title_value, title_status = None, "OPTIONAL_OMITTED_BY_OWNER"
-    required_lock_values = {
-        "character.identity.display_name": (
-            final_display_lock
-            or locks.get("character.identity.display_name", {}).get("value")
-            or project.get("working_name") or project.get("name") or ""
-            if generic_project
-            else "W5 Current Fire-Qi Owner-Test Fixture"
-            if current_fixture
-            else fixture["selections"]["display_name"]
-        ),
-        "character.choices.qi_cultivation_skills": (
-            locks.get("character.choices.qi_cultivation_skills", {}).get("value", [])
-            if generic_project
-            else fixture["selections"]["qi_cultivation_skills"]
-        ),
-        "character.choices.street_hardened": (
-            locks.get("character.choices.street_hardened", {}).get("value")
-            if generic_project
-            else fixture["selections"]["street_hardened"]
-        ),
-        "character.choices.language": (
-            locks.get("character.choices.language", {}).get("value")
-            if generic_project
-            else fixture["selections"]["language"]
-        ),
-    }
+    title_value, title_status = _resolve_project_title(project)
+    display_name = (final_display_lock or locks.get("character.identity.display_name", {}).get("value")
+                    or project.get("working_name") or project.get("name") or "")
     concept_value = final_concept_lock or next(
         lock["value"] for lock in project["user_locks"] if lock["field"] == "concept"
     )
-    for field, expected in required_lock_values.items() if not generic_project else ():
-        lock = locks.get(field)
-        if lock is None or lock.get("value") != expected:
-            raise FoundryError("PROJECTION_REQUIRED_OWNER_CHOICE_MISSING", "A required owner-ratified fixture choice is absent or differs from the sealed selection.", details={"field": field})
-    language_ids = {entry["language_id"] for entry in language["languages"] if entry.get("selected") is True}
-    if not generic_project and required_lock_values["character.choices.language"] not in language_ids:
-        raise FoundryError("PROJECTION_LANGUAGE_BINDING_MISSING", "The selected language is not present in the sealed campaign binding.")
 
     def only(kind: str) -> dict[str, Any]:
         values = by_kind.get(kind) or []
@@ -2814,8 +2678,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         # shape as the primary view, while retaining every Path below.
         pass
     elif (
-        generic_project
-        and 1 < len(path_events) < len(canonical_all_path_ids)
+        1 < len(path_events) < len(canonical_all_path_ids)
         and len(path_ids) == len(set(path_ids))
         and set(path_ids).issubset(canonical_all_path_ids)
     ):
@@ -2829,23 +2692,14 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "The projection requires one Path, a bounded canonical Path subset, or the authenticated canonical three-Path grant.",
             details={"kind": "path_acquisition", "count": len(path_events), "record_ids": path_ids},
         )
-    starting_proficiency = (
-        _validated_starting_proficiency_lock(
-            project,
-            path_events=path_events,
-            background_event=background,
-            origin_event=origin,
-        )
-        if generic_project
-        else None
+    starting_proficiency = _validated_starting_proficiency_lock(
+        project,
+        path_events=path_events,
+        background_event=background,
+        origin_event=origin,
     )
     path_event = path_events[0] if path_events else None
-    # Path subpaths are an authenticated milestone choice, not a required
-    # CL1/CL2 placeholder.  Generic initial-creation projections may therefore
-    # have no Subpath event before the first possible selection milestone (CL3).
-    # Historical/current fixture projections retain their stricter event
-    # contract, and generic projections at/after the milestone still require
-    # an exact source-backed event.
+    # A Subpath is chosen at CL3: before it there may be no Subpath event, from it on there must be one.
     milestone_target_cl = max(
         (
             event.get("advancement", {}).get("target_cl")
@@ -2856,20 +2710,13 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     )
     subpath_events = _validated_subpath_events(
         by_kind.get("subpath_acquisition"),
-        generic_project=generic_project,
         milestone_target_cl=milestone_target_cl,
     )
 
-    generic_subpath_owners: dict[str, str] = {}
-    if generic_project:
-        generic_subpath_owners = _validate_generic_subpath_owners(
-            subpath_events,
-            event_records,
-            path_ids,
-        )
+    generic_subpath_owners = _validate_generic_subpath_owners(subpath_events, event_records, path_ids)
 
     def subpath_parent_path(event: dict[str, Any]) -> str | None:
-        if generic_project and event.get("event_id") in generic_subpath_owners:
+        if event.get("event_id") in generic_subpath_owners:
             return generic_subpath_owners[event["event_id"]]
         record = event_records.get(event.get("event_id")) or {}
         return _explicit_subpath_owner(event, record)
@@ -2893,17 +2740,10 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     level_events = sorted(by_kind.get("level_advance") or [], key=lambda e: e["advancement"]["target_cl"])
     target_cl = max((e["advancement"]["target_cl"] for e in level_events), default=0)
     score_changes = by_kind.get("ability_score_change") or []
-    if len(score_changes) > 1 and not generic_project:
-        raise FoundryError(
-            "PROJECTION_REQUIRED_EVENT_COUNT_INVALID",
-            "The bounded historical projection permits at most one CL-specific ability-score change event.",
-            details={"kind": "ability_score_change", "count": len(score_changes)},
-        )
     insight_events = by_kind.get("cultivation_insight_acquisition") or []
     _validated_cl4_selection_authority(
         score_changes,
         insight_events,
-        generic_project=generic_project,
         target_cl=target_cl,
     )
     score_change = score_changes[0] if score_changes else None
@@ -3008,7 +2848,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         for granted_id in granted_ids:
             record = locked_records.get(granted_id)
             granted_authority = ((record or {}).get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
-            if record is None or (granted_id not in supported_records and granted_authority.get("authority_complete") is not True):
+            if record is None or granted_authority.get("authority_complete") is not True:
                 raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "A source-granted feature lacks complete locked typed authority.", details={"record_id": granted_id, "subpath_event_id": subpath_event["event_id"]})
     granted_ids = sorted({
         granted_id
@@ -3464,57 +3304,29 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     key_ability = path_keys.event_key(path_event)
     attack_bonus = final_mods[key_ability] + final_pb
     save_dc = 8 + final_mods[key_ability] + final_pb
-    if generic_project:
-        runtime_starting = _project_starting_proficiency_skills(
-            starting_proficiency["normalized_mechanics"],
-            path_ids=path_ids,
-            background_id=background["subject"]["record_id"],
-            origin_id=origin["subject"]["record_id"],
-            final_mods=final_mods,
-            final_pb=final_pb,
-        )
-        path_skills_by_path_id = runtime_starting["path_skill_choices_by_path_id"]
-        selected_skills = runtime_starting["selected_skills"]
-        background_skills = runtime_starting["background_skills"]
-        background_tools = runtime_starting["background_tools"]
-        selected_languages = runtime_starting["selected_languages"]
-        expertise_skill = origin_skill_name = runtime_starting["origin_skill"]
-        origin_tool = runtime_starting["origin_tool"]
-        origin_trade = runtime_starting["origin_trade"]
-        origin_language = runtime_starting["origin_language"]
-        tool_expertise = runtime_starting["tool_expertise"]
-        origin_result = runtime_starting["origin_result"]
-        proficient_skills = runtime_starting["proficient_skills"]
-        multipliers = runtime_starting["skill_proficiency_multipliers"]
-        skill_ability_map = runtime_starting["skill_ability_map"]
-        skills = runtime_starting["skills"]
-        skill_sources = runtime_starting["skill_sources"]
-    else:
-        path_skills_by_path_id = {}
-        selected_skills = [x.rsplit(".", 1)[-1].title() for x in required_lock_values["character.choices.qi_cultivation_skills"]]
-        background_skills = background["advancement"]["calculation"]["outputs"].get("skill_proficiencies", [])
-        background_tools = background["advancement"]["calculation"]["outputs"].get("tool_proficiencies", [])
-        selected_languages = []
-        proficient_skills = sorted(set(background_skills + selected_skills))
-        multipliers = {skill: 1 for skill in proficient_skills}
-        expertise_skill = required_lock_values["character.choices.street_hardened"]
-        origin_skill_name = expertise_skill.rsplit(".", 1)[-1].title() if isinstance(expertise_skill, str) and expertise_skill else None
-        if origin_skill_name:
-            multipliers[origin_skill_name] = 2
-        skill_ability_map = {
-            skill: ("INT" if skill in {"Arcana", "History"} else "CHA" if skill == "Deception" else "DEX")
-            for skill in proficient_skills
-        }
-        skills = {skill: final_mods[skill_ability_map[skill]] + final_pb * multipliers[skill] for skill in sorted(skill_ability_map)}
-        skill_sources = {
-            skill: [path_event["subject"]["record_id"]] if skill in selected_skills else [background["subject"]["record_id"]]
-            for skill in proficient_skills
-        }
-        origin_result = "expertise" if expertise_skill else "catalog_effect"
-        origin_tool = None
-        origin_trade = None
-        origin_language = None
-        tool_expertise = []
+    runtime_starting = _project_starting_proficiency_skills(
+        starting_proficiency["normalized_mechanics"],
+        path_ids=path_ids,
+        background_id=background["subject"]["record_id"],
+        origin_id=origin["subject"]["record_id"],
+        final_mods=final_mods,
+        final_pb=final_pb,
+    )
+    path_skills_by_path_id = runtime_starting["path_skill_choices_by_path_id"]
+    background_skills = runtime_starting["background_skills"]
+    background_tools = runtime_starting["background_tools"]
+    selected_languages = runtime_starting["selected_languages"]
+    origin_skill_name = runtime_starting["origin_skill"]
+    origin_tool = runtime_starting["origin_tool"]
+    origin_trade = runtime_starting["origin_trade"]
+    origin_language = runtime_starting["origin_language"]
+    tool_expertise = runtime_starting["tool_expertise"]
+    origin_result = runtime_starting["origin_result"]
+    proficient_skills = runtime_starting["proficient_skills"]
+    multipliers = runtime_starting["skill_proficiency_multipliers"]
+    skill_ability_map = runtime_starting["skill_ability_map"]
+    skills = runtime_starting["skills"]
+    skill_sources = runtime_starting["skill_sources"]
     path_selection_rows = []
     path_event_indexes = {}
     for index, event in enumerate(path_events):
@@ -3524,11 +3336,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "display_name": event["subject"]["display_name"],
             "effective_cl": target_cl,
             "key_ability": path_keys.event_key(event),
-            "selected_skills": (
-                deepcopy(path_skills_by_path_id.get(event["subject"]["record_id"], []))
-                if generic_project
-                else deepcopy(selected_skills) if event["event_id"] == path_event["event_id"] else []
-            ),
+            "selected_skills": deepcopy(path_skills_by_path_id.get(event["subject"]["record_id"], [])),
             "source_packet_ids": [packet_by_event[event["event_id"]]],
         })
     primary_subpath_row = next(
@@ -3555,13 +3363,13 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         locked_records=locked_records,
         packet_by_event=packet_by_event,
         selected_path_ids=path_ids,
-        factory_root=root_dir if not historical_fixture else None,
+        factory_root=root_dir,
         insight_events=insight_events,
     )
 
     display_packets = [
         packet for packet in packets_list
-        if packet["advancement_kind"] not in non_projecting_kinds
+        if packet["advancement_kind"] not in AUDITED_KINDS
         or packet["advancement_kind"] in {"method_acquisition", "foundation_acquisition"}
     ]
     display_locked_records = deepcopy(locked_records)
@@ -3573,36 +3381,32 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             display_locked_records[record_id] = _aspect_record_with_event_authority(
                 display_locked_records[record_id], event
             )
-    dynamic_display_contract = (
-        _dynamic_display_contract(
-            project,
-            display_locked_records,
-            display_packets,
-            granted_ids,
-            packet_by_event[subpath["event_id"]] if subpath is not None else None,
-            {
-                granted_id: [
-                    {
-                        "event_id": event_id,
-                        "packet_id": packet_by_event[event_id],
-                        "target_cl": subpath_events_by_id[event_id]["advancement"].get("target_cl", 3),
-                    }
-                    for event_id, granted_event_ids in granted_ids_by_subpath_event.items()
-                    if granted_id in granted_event_ids
-                ]
-                for granted_id in granted_ids
-            },
-            level_feature_sources,
-            earned_feature_occurrences,
-        )
-        if not historical_fixture
-        else None
+    dynamic_display_contract = _dynamic_display_contract(
+        project,
+        display_locked_records,
+        display_packets,
+        granted_ids,
+        packet_by_event[subpath["event_id"]] if subpath is not None else None,
+        {
+            granted_id: [
+                {
+                    "event_id": event_id,
+                    "packet_id": packet_by_event[event_id],
+                    "target_cl": subpath_events_by_id[event_id]["advancement"].get("target_cl", 3),
+                }
+                for event_id, granted_event_ids in granted_ids_by_subpath_event.items()
+                if granted_id in granted_event_ids
+            ]
+            for granted_id in granted_ids
+        },
+        level_feature_sources,
+        earned_feature_occurrences,
     )
     ledger = {
         "schema_version": "HF05ZVK-R1F",
         "character": {
             "character_id": project["project_id"],
-            "name": required_lock_values["character.identity.display_name"],
+            "name": display_name,
             "concept": concept_value,
             "species": rules_by_id["tianxia.core.human.species.v1"]["typed_value"],
             "creature_type": rules_by_id["tianxia.core.human.creature_type.v1"]["typed_value"],
@@ -3651,13 +3455,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 "ability_score_change": background_ability_change,
                 "skill_proficiencies": background_skills,
                 "tool_proficiencies": background_tools,
-                "languages": (
-                    [deepcopy(language_name) for language_name in selected_languages]
-                    if generic_project
-                    else []
-                    if not required_lock_values["character.choices.language"]
-                    else [{"language_id": language["languages"][0]["language_id"], "display_name": language["languages"][0]["display_name"]}]
-                ),
+                "languages": [deepcopy(language_name) for language_name in selected_languages],
                 "background_aspect": next((event["subject"]["display_name"] for event in by_kind.get("background_aspect_acquisition") or []), None),
                 "background_talent": next((event["subject"]["display_name"] for event in by_kind.get("background_talent_acquisition") or []), None),
                 "summary": _display(background_record)[0],
@@ -3676,7 +3474,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 "source_packet_ids": [packet_by_event[origin["event_id"]]],
             },
         },
-        "advancement": {"levels": levels, "event_count": len(events), "event_head_hash": previous, "historical_prefix_preserved": historical_fixture},
+        "advancement": {"levels": levels, "event_count": len(events), "event_head_hash": previous},
         "path_selections": path_selection_rows,
         "subpaths": [
             {

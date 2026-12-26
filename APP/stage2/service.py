@@ -6,7 +6,7 @@ import uuid
 from copy import deepcopy
 from typing import Any
 
-from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json, utcnow
+from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_json, utcnow
 import path_keys
 from character_creation.path_attainment import native_path_progressions
 from contracts.canonical import ZERO_HASH, canonical_event_hash, canonical_project_document, canonical_project_hash, canonical_record_hash
@@ -3048,61 +3048,6 @@ class RulesCausalStage2Service:
             value = current_none.get(target)
             return isinstance(value, dict) and value.get("state") == "none" and value.get("source_backed") is True
 
-        def authenticated_historical_fixture() -> bool:
-            """Recognize only the sealed owner-ratified historical prefix.
-
-            The legacy single-Subpath milestone shape is a compatibility rule
-            for the authenticated C2A-R.1 proof fixture, not a generic way to
-            satisfy a Path-owned milestone.  The fixture marker is installed
-            only by ``ProjectStore.append_owner_fixture_locks`` after its exact
-            revision/event-prefix checks, so ordinary projects cannot opt into
-            this fallback by copying a display name or event count.
-            """
-            path = self.db.settings.root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
-            try:
-                fixture = json.loads(path.read_text(encoding="utf-8"))
-            except Exception:
-                return False
-            seal = fixture.get("seal_sha256")
-            unsigned = {key: value for key, value in fixture.items() if key != "seal_sha256"}
-            if not isinstance(seal, str) or seal != sha256_json(unsigned):
-                return False
-            selections = fixture.get("selections") or {}
-            fixture_id = fixture.get("fixture_id")
-            locks = {
-                lock.get("field"): lock
-                for lock in project.get("user_locks") or []
-                if isinstance(lock, dict) and isinstance(lock.get("field"), str)
-            }
-            expected = {
-                "character.identity.display_name": selections.get("display_name"),
-                "character.choices.qi_cultivation_skills": selections.get("qi_cultivation_skills"),
-                "character.choices.street_hardened": selections.get("street_hardened"),
-                "character.choices.language": selections.get("language"),
-            }
-            expected_source = f"owner-ratified:{fixture_id}:{sha256_file(path)}" if isinstance(fixture_id, str) else None
-            prefix = fixture.get("required_prefix") or {}
-            expected_revision = prefix.get("revision")
-            marker_valid = (
-                isinstance(expected_revision, int)
-                and project.get("revision") == expected_revision + 1
-            )
-            for index, (field, value) in enumerate(expected.items(), start=1):
-                lock = locks.get(field)
-                marker_valid = marker_valid and (
-                    isinstance(lock, dict)
-                    and lock.get("lock_id") == f"lock.c2ar1.{index}"
-                    and lock.get("created_revision") == project.get("revision")
-                    and lock.get("value") == value
-                    and lock.get("source") == expected_source
-                )
-            if not isinstance(fixture_id, str) or not marker_valid:
-                return False
-            count = prefix.get("event_count")
-            if not isinstance(count, int) or count <= 0 or len(events) < count:
-                return False
-            return events[count - 1].get("event_hash") == prefix.get("event_head")
-
         if state["current_cl"] != target_cl or state["completed_levels"] != list(range(1, target_cl + 1)):
             blockers.append(_block("TARGET_CL_NOT_REACHED", "/target_cl", "The event stream does not contain one contiguous completed level for every CL through the target.", target_cl=target_cl, completed_levels=state["completed_levels"]))
         if len(state.get("event_occurrences", {}).get("starting_state", [])) != 1 or not state.get("ability_scores"):
@@ -3179,8 +3124,6 @@ class RulesCausalStage2Service:
                 parent_path_id = snapshot_record.get("owning_path_id")
             if isinstance(parent_path_id, str):
                 subpath_parent_ids.append(parent_path_id)
-        path_aware_subpath_milestones = bool(subpath_parent_ids)
-        historical_fixture = authenticated_historical_fixture()
 
         for index, milestone in enumerate(state.get("required_milestones", [])):
             pointer = f"/required_milestones/{index}"
@@ -3224,14 +3167,8 @@ class RulesCausalStage2Service:
             def matches_milestone_path(event: dict[str, Any]) -> bool:
                 if not isinstance(milestone_path_id, str):
                     return True
-                if (
-                    milestone.get("feature_kind") == "subpath_selection"
-                    and not path_aware_subpath_milestones
-                ):
-                    # This is the sole historical compatibility exception. A
-                    # generic project with incomplete owner data must remain
-                    # blocked rather than borrowing a global Subpath event.
-                    return historical_fixture
+                if milestone.get("feature_kind") == "subpath_selection" and not subpath_parent_ids:
+                    return False
                 advancement = event.get("advancement") or {}
                 outputs = ((advancement.get("calculation") or {}).get("outputs") or {})
                 record_id = (event.get("subject") or {}).get("record_id")
@@ -4623,22 +4560,6 @@ class RulesCausalStage2Service:
             event_id = value.get("resolution_event_id") or value.get("as_of_event_id")
             event_label = f"; causal event `{event_id}`" if event_id else ""
             return f"{value.get('reason_code', 'none')} — {value.get('reason', 'No current acquisition exists.')}{event_label}"
-
-        def state_resolution(value: dict[str, Any]) -> str:
-            if value.get("state") in {"none", "not_yet_acquired"}:
-                return none_resolution(value)
-            fields = [f"state **{value.get('state', 'active')}**"]
-            for key, label in (
-                ("record_id", "record"),
-                ("expression_record_id", "expression"),
-                ("path_id", "Path"),
-                ("stage", "stage"),
-                ("event_id", "acquisition/activation event"),
-                ("stage_event_id", "stage event"),
-            ):
-                if value.get(key) is not None:
-                    fields.append(f"{label} `{value[key]}`")
-            return "; ".join(fields)
 
         def record_resolution(value: dict[str, Any]) -> str:
             if value.get("state") in {"none", "not_yet_acquired"}:

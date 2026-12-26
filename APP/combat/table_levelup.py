@@ -16,7 +16,7 @@ import path_keys
 from character_creation.path_attainment import native_path_progressions
 from non_aspect_authority.service import NonAspectAuthorityService
 from non_aspect_authority.subpath_excerpts import resolve_bible, subpath_excerpt
-from stage2.ability_changes import published_path_records, published_records
+from stage2.ability_changes import published_path_records
 from stage2.formulas import evaluate_formula
 from proficiency_bonus import proficiency_bonus
 from rule_files import rule_json
@@ -143,15 +143,7 @@ def authority(sheet: dict[str, Any], cl: int, add: str = "") -> dict[str, Any]:
                 if key not in seen:
                     seen.add(key)
                     milestones.append(row)
-    # The representative Stage 2 record publishes the free talent capacity.
-    # Native records may omit it; the published Stage 2 pack supplies it.
-    capacities = {row["stage2_authority"]["level_talent_capacity"]
-                  for row in published_records().values()
-                  if "level_talent_capacity" in row.get("stage2_authority", {})}
-    if len(capacities) != 1:
-        reject("The published number of level talents is unavailable.")
-    return {"entries": entries, "milestones": milestones, "talent_count": capacities.pop(),
-            "path_records": records}
+    return {"entries": entries, "milestones": milestones, "path_records": records}
 
 
 def entered_subpaths(sheet: dict[str, Any]) -> dict[str, str]:
