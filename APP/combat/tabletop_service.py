@@ -2582,7 +2582,8 @@ class TabletopService:
         from character_sheet.current_rules import overlay_constructed_art_display
 
         library = sheet_library(overlay_constructed_art_display(_sheet), presented, automated,
-                                {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"])
+                                {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"],
+                                bundle["realm_gifts"])
         from factory_authoring.record_display import record_display
 
         typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]

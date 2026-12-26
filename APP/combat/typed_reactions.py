@@ -1807,6 +1807,8 @@ def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 def _can_react(engine: Any, actor: Any, row: dict[str, Any] | None = None, *, free: bool = False) -> bool:
     if row is not None and _row_refused(engine, actor, row):
         return False
+    if row is not None and row.get("no_reaction"):  # it simply happens: nothing that forbids Reactions stops it
+        return actor.active
     if not actor.active or reaction_denied(actor):
         return False
     if any(rule.get("no_reactions") for rule in condition_rules(actor)):
@@ -3702,6 +3704,7 @@ def on_damage_final(engine, target, pending, damage_type, source_id, source_acto
     kept = left_standing(engine, target)
     if kept is not None:
         pending = min(pending, maximum_packet_before_hp_floor(engine, target, pending, kept, source_actor_id))
+    intent = intent or getattr(engine, "_active_intent", None)  # what a passive does (the end of a turn, an area) belongs to the act that is going on
     if intent is None or not replacement_allowed(engine, target, pending, source_actor_id,
                                                  source_id=source_id, damage_type=damage_type):
         return pending
@@ -4755,6 +4758,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
         return
     from .event_filters import arms_used, fits
     from .pressure import generate
+    from . import mythic
     from .turn_uses import reaction_allowed
 
     _ON_EVENT_DEPTH += 1
@@ -4786,7 +4790,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                         row = {**row, "once_group": f"{row.get('once_group') or row['feature_id']}:{event['subject'].entity_id}"}
                     if row.get("each_weapon"):
                         row = {**row, "once_group": f"{row.get('once_group') or row['feature_id']}:{(arms_used(engine, owner, upto=event.get('source_id')) or [''])[0]}"}
-                    if row.get("held_back") or not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row):
+                    if row.get("held_back") or not _on_event_matches(engine, owner, row, event) or _once_used(engine, owner, row) or mythic.answers_itself(engine, row, told):
                         continue
                     if row.get("only_one"):
                         row = _only_one(engine, owner, row)
@@ -5296,7 +5300,7 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
               ability: str | None = None, conditions: set[str] | None = None, melee: bool | None = None,
               source_id: str | None = None, short_by: int | None = None) -> None:
     """After an attack roll or saving throw (R4): creature_d20 rows with an outcome ("succeeds on", "misses ... fails"),
-    natural 1s and 20s (creature_nat), an ally's missed attack (creature_attack_missed), the roller's own failed d20
+    the number on the die (creature_nat: 1 and 20, or a row's own "natural"), an ally's missed attack (creature_attack_missed), the roller's own failed d20
     (own_d20_fail) and own successful save (own_save_succeeded). A save's outcome event is emitted once, by the save
     that settles it (typed_executor.settle_typed_save, through on_creature_event, with its source)."""
     conditions = set(conditions or ())
@@ -5307,7 +5311,7 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
             wanted == "any_after" or (wanted == "success") == success)
 
     on_creature_event(engine, roller, "creature_d20", accept=outcome_ok, short_by=short_by)
-    if natural in (1, 20):
+    if natural is not None:
         on_creature_event(engine, roller, "creature_nat", natural=natural, accept=lambda row, watcher: natural in (row.get("natural") or (1, 20)))
     if roll_kind == "attack" and other is not None and (other.summon or {}).pop("destroyed_by_attack", None):
         from .summons import dismiss

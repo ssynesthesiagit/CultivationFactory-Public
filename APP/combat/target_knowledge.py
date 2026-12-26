@@ -599,7 +599,9 @@ def observation_frame(engine, viewer, candidates, policy):
     # Recheck current visibility after reload; old DIRECT receipts are memories.
     creatures = tuple(KnownCreature(**row) for _, row in sorted(memory.items()))
     from .lighting import declared, seen_level
-    lit, hazards = declared(engine), engine.grid.qi_hazard
+    hazards = engine.grid.qi_hazard
+    # Only a Dao that leans to the dark or to the light asks how bright a square is (ai_worth.Worth).
+    lit = policy is not None and any(policy.tactic_weights.get(lean) for lean in ("darkness", "brightness")) and declared(engine)
     moves = [c for c in candidates if c.kind == 'MOVE']
     positions = {point(viewer.position)} | {point(c.destination) for c in moves if c.destination is not None}
     if lit:  # an attack reads the light on its target's square; only creatures it knows add squares

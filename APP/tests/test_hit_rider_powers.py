@@ -119,3 +119,11 @@ def test_on_off_rhythm():
     f = Fight([T + "drunken_style.laughing_feint"], qi=5)
     f._give(FOE, {"type": "mark", "mark": "Off-Rhythm", "applies_to": "target"})
     assert f.me.turn_flags.get("spark_step_ignore_oa_from") == FOE
+
+
+def test_a_burn_on_molten_burning_keeps_the_stronger_one():
+    f = Fight([T + "magma.lava_spit_action_15_ft_cone_1_cp"], cl=17)
+    press(f, "Lava Spit at 4,6", target=None)  # burning for 3d6 a turn
+    f._give(FOE, {"type": "condition", "condition": "burning", "applies_to": "target"})
+    held = [c.data for c in f.foe.conditions.values() if c.condition_id == "condition:typed.burning"]
+    assert len(held) == 1 and held[0].get("ongoing_effects")

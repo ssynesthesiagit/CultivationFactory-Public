@@ -1775,8 +1775,8 @@ def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[s
     return (who == "any" or (who == "ally") != hostile_to(engine, zone, creature)) and allowed(engine, zone, creature, trigger)
 
 
-def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str) -> None:
-    """Run a zone's declared trigger with its normal eligibility/usage guards.
+def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str, *, forced: bool = False) -> None:
+    """Run a zone's declared trigger with its normal eligibility/usage guards. A trigger that is ``voluntary`` is not for whoever was forced in.
 
     Public seam for custom moments (for example a creature using a technique);
     entry and turn-start triggers use the same guarded dispatcher internally.
@@ -1796,7 +1796,7 @@ def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str
                 for c in owner.conditions.values()):
             return
     for trigger in zone.trigger_profile.get("triggers") or []:
-        if moment in (trigger.get("on") or []) and _applies(engine, zone, creature, trigger):
+        if moment in (trigger.get("on") or []) and not (forced and trigger.get("voluntary")) and _applies(engine, zone, creature, trigger):
             if moment == "enter" and _enters_hazard(engine, zone, creature):
                 return
             _run(engine, zone, creature, trigger, moment)
@@ -2326,7 +2326,7 @@ def on_moved(engine: Any, mover: ActorState, start: Position, end: Position, *, 
             continue
         inside = _inside(engine, mover, zone)
         if now and not was and (inside or (entry_at is not None and mover.position == live_endpoint)):
-            fire_trigger(engine, zone, mover, "enter")
+            fire_trigger(engine, zone, mover, "enter", forced=forced)
             if forced and not reappeared:
                 fire_trigger(engine, zone, mover, "forced")
         if was and start != end:

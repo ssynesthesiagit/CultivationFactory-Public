@@ -229,9 +229,8 @@ def play(tmp_path, monkeypatch):
         def _run(self, answers, start):
             script.extend(answers)
             out = start()
-            for party in list(self.game.live):
-                while self.game.live[party]["busy"]:
-                    self.game.wait(party, self.game.live[party]["turn"], 0.05)
+            with self.game.changed:
+                self.game.changed.wait_for(lambda: not any(one["busy"] for one in self.game.live.values()))
             with self.game.world.turn:
                 assert not script, f"the turn asked fewer times than expected: {[one['error'] for one in self.game.live.values()]}"
             return out
@@ -412,7 +411,13 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     seen = play.act(now(), "The ferry leaves.", "TIME | 1 minute", text="I wait.")
     assert "The clerk yawns." in play.asked[-2] and "The clerk yawns." in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
     assert [(one["id"], one["near"]) for one in seen["elsewhere"]] == [(who["player"], True)]
-    play._run(("You find them asleep.", "TIME | 1 minute"), lambda: play.game.play(now()["party"], friend, str(who["player"]), "join"))
+
+    def goes():
+        with world.turn:  # a passage is being told somewhere, and the press is seen all the same: a second one is told so
+            play.game.play(alone := now()["party"], friend, str(who["player"]), "join")
+            with pytest.raises(ValueError, match="still answering"):
+                play.game.play(alone, friend, str(who["player"]), "join")
+    play._run(("You find them asleep.", "TIME | 1 minute"), goes)
     assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "whom they know well")) and "The ferry leaves." not in play.asked[-2]
     assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
     assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and f"{name} comes to " in mine and theirs.count(f"{name} comes to ") == 2
@@ -2273,6 +2278,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, "They laugh.", "TIME | 1 minute", text=f"I bet twenty on {names[0]}.")  # nothing to lay, so there is no bet to ask about
     assert seen["lines"][-1]["text"] == "They laugh." and seen["you"]["coin"] == 5
     assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
+    assert not any((play.act(who, kind=kind, text=text)["live"] or {}).get("error") for kind, text in (("fight", ""), ("bid", "5")))  # pressed while that was being written down
 
 
 def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, monkeypatch):
