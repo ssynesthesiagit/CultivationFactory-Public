@@ -35,6 +35,10 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "blood_pump": "A blow that should have felled them leaves them on their feet, once in a fight, by a heart that will not stop.",
     "heavenly_fist": "Their hands count as the best steel. Walls, gates, barriers and formations by anybody who is no stronger than they are break twice as fast under them.",
     "immortal_body": "They do not age, need no food, water, air or sleep, and heal while one looks on. A lost limb grows again, and once in a fight they get up from death's door.",
+    "the_ground_walks_with_you": "Where they come to a stop after a rush, or after a step out of a crowd, their land strikes whoever stands round them. Nobody they have hit with a bare hand gets away from them without a struggle.",
+    "judgment_by_hand": "When their law punishes somebody within arm's reach they can deliver it themselves, with a blow that makes the punishment harder to bear.",
+    "what_struck_you_breaks": "The first blow that lands on them they stop without so much as looking, and one that they stop whole goes back into whoever struck it.",
+    "a_world_worn_as_skin": "Once in a fight, when they ought to fall, the world that they carry closes round them like skin. They stay on their feet with half of their life in them, and their law comes down on every enemy in their land.",
     "qi_armor": "When something flies at them, an arrow, a flame or a thrown knife, the air before them thickens and turns it aside.",
     "featherfall": "Whoever falls near them can be caught on a cushion of qi, and lands on their feet.",
     "domain_armament": "A blade, bell, fan or shield of qi, or a real weapon that is bound to them, floats beside them for an hour and strikes or guards where they send it.",
@@ -45,6 +49,10 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "nascent_soul": "A small self sits in them where the core was. It holds an art together when they are out of their senses, and gives back some qi when there is none left.",
     "nine_heavens_gaze": "For an hour they see what is there: through walls, disguises and tricks, and every line of a formation or a seal.",
     "immortal_of_qi": "Qi wells up in them without end, also where there is none. They always see as with the Nine Heavens Gaze and can have two floating weapons. They do not age, and need no food, water, air or sleep.",
+    "the_sword_arrives_first": "Their floating weapon can turn up anywhere in their land and strikes there before anybody has seen it move. Whoever it cuts has a hard time standing up to that land.",
+    "the_decree_rides_the_blade": "The first art that they work through their floating weapon takes half of the qi, and when their law punishes somebody near that weapon it strikes as well.",
+    "the_core_never_empties": "Every art of theirs takes less qi than it should. When a great one lands, their floating weapons pass half of it on to others who had stood out of its way.",
+    "four_swords_four_horizons": "Four weapons float about them and strike together. Once in a fight they work two arts in one breath, each through another weapon.",
     "domain_pressure": "They let the weight of their soul fall on whoever stands before them. Some freeze with fear, and all of them feel it in the knees.",
     "astral_projection": "For ten minutes they step out of their body and go up to three hundred feet away from it, unseen by common eyes and through thin walls. They hear and see there and can touch nothing, and the body lies helpless.",
     "soul_vessel": "They make a doll, a bead or a shard of mirror into a vessel for a thread of somebody's soul. From then on they know in which direction that person is, within a mile, and can look into them from afar.",
@@ -52,13 +60,18 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "spiritual_exorcism": "They drive out what has got into somebody: a spirit, a curse, a strange dream, a memory that was put there. What is far below them is gone, and what is their like gives way for a while.",
     "domain_manifestation": "Thirty feet round them are theirs for as long as they hold them. What has no body cannot hide from them in there, and their friends are hard to charm, frighten or possess.",
     "soul_splitting": "They send out a piece of their soul, which flies where they want it and from which their arts can start. Whoever destroys it hurts them.",
-    "immortal_spirit": "They do not age, and nobody beneath them can charm, frighten or possess them, or take a memory or their soul. If the body dies the soul lives on for a month and can make itself a new one. Once in a long while they can call back somebody else who has died and wants to come."}
+    "immortal_spirit": "They do not age, and nobody beneath them can charm, frighten or possess them, or take a memory or their soul. If the body dies the soul lives on for a month and can make itself a new one. Once in a long while they can call back somebody else who has died and wants to come.",
+    "one_will_under_one_sky": "No friend in their land is alone with what goes for the mind or the soul. They lend them the strength to shake it off, and whoever sent it is marked for it.",
+    "the_herald_of_the_decree": "They name a friend or a bound spirit in their land as their herald. When their law punishes an enemy near the herald, the herald is there at once and strikes as well.",
+    "the_fragment_stands_in": "When a friend in their land ought to fall, the piece of soul that they have sent out steps into the wound and is gone, and the friend stays standing. It does so once in a fight for each of them.",
+    "every_name_in_the_world": "Once in a fight they call every friend in their world by name. All of them get up, healed and free of whatever an enemy has put on them, and strike."}
 PRACTISED = 3  # arts that practice can add at each level
 CAME = {True: "and now it comes when they call it. Write the days in passing, what the practice did to the body and who complained of it, and then the first time it comes right",
         False: "and it will not come yet. Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was"}
 NO_ART = re.compile(r"Training|Initiation|Affinity|Stat Block|Limits?$|DC$|Package|illing Creature|[:(]")  # headings among the arts of an Aspect that are none
-TABLE = re.compile(r".*\||(Requires|Concentration|Use limit):|(Action|Bonus Action|Reaction|Range|Area|Cost|Duration|Target|Use Limit|Limit|Prerequisite|Mortal|Foundation|Core Formation|Nascent Soul|Immortal|CL \d+)\b(.* / |[^.]*$)")  # what is printed above and below what an art does
+TABLE = re.compile(r".*\||(Requires|Concentration|Use limit):|(Action|Bonus Action|Reaction|Range|Area|Cost|Duration|Target|Use Limit|Limit|Prerequisite|Mortal|Foundation|Core Formation|Nascent Soul|Immortal|CL \d+)\b([^.]* / |[^.]*$)")  # what is printed above and below what an art does
 SAID = 45  # words the game master gets for an art
+HEADING = re.compile(r"(?!When |At the |[Tt]rigger: )(\S+ ){0,7}\S+(?<![.:;,])")  # a short line that is no sentence: a title in the middle of a card, or how often the art can be used
 
 
 def titled(name: str) -> str:
@@ -99,7 +112,8 @@ def short(text: str, name: str) -> str:
     """What an art does, out of the card it is printed on: no table, no brackets, and no more than a sentence or two."""
     text = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\)|Make an? [\w ]*Cultivation Attack[.:]|\bHit:", "", text)
     lines = [re.sub(rf"^(?:- )?(?:\d\. )?(?:{re.escape(name)}\s*:\s*)?", "", line.strip()).strip() for line in text.splitlines()]
-    whole = " ".join(line if line[-1] in ".:;," else line + "." for line in lines if line and line != name and not TABLE.match(line))
+    lines = [line for line in lines if line and line != name and not TABLE.match(line)]
+    whole = " ".join(line if line[-1] in ".:;," else line + "." for at, line in enumerate(lines, 1) if at == len(lines) or not HEADING.fullmatch(line))
     out = []
     for sentence in re.split(r"(?<=[.;])\s+", re.sub(r"\s+", " ", whole)):
         if out and len(" ".join([*out, sentence]).split()) > SAID:
