@@ -132,6 +132,26 @@ def test_every_typed_number_is_printed_or_listed_with_a_reason():
     assert unprinted_numbers() == {row["id"]: row["numbers"] for row in listed}
 
 
+def level_tables(value):
+    """Every table under value with rows of [first level, last level, number, ...]."""
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if name.endswith("by_cl") and isinstance(item, list) and len(item[-1]) > 2:
+                yield item
+            else:
+                yield from level_tables(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from level_tables(item)
+
+
+def test_every_table_by_level_runs_to_the_last_level():
+    """A table that ends at 20 leaves a level 21 character's power without its reach, dice or count."""
+    files = [APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json", *(APP / "combat/rules").rglob("*.json")]
+    tables = [table for path in files for table in level_tables(json.loads(path.read_text(encoding="utf-8")))]
+    assert {last for *_, (_, last, *_) in tables if last < 40} == {9}  # Killer's Hand: a number up to level 9, dice from 10 on
+
+
 def effect_kinds(value):
     """The kind of every effect row under value."""
     if isinstance(value, dict):

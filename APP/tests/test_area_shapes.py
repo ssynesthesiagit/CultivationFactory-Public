@@ -386,7 +386,7 @@ def test_split_the_shield_wall_prints_a_cone_or_line_action():
         save = next(e for e in option["effects"] if e["type"] == "save")
         assert save["ability"] == "dex"
         damage, guard, bite = save["on_fail"]
-        assert damage["dice_by_cl"] == [[1, 14, 6, 8], [15, 30, 8, 8]]
+        assert damage["dice_by_cl"] == [[1, 14, 6, 8], [15, 40, 8, 8]]
         assert damage["damage_types"] == ["slashing"]
         assert guard["type"] == "break_guard" and guard["shield"] and guard["cover"] and guard["by"] == "anyone"
         assert bite["type"] == "mark" and bite["mark"] == "Bite"

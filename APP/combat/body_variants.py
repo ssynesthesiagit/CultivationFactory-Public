@@ -84,7 +84,7 @@ def _reach(area: dict[str, Any] | None) -> dict[str, Any]:
     """How far away the middle of an area may lie so that it still begins at the user."""
     if not area or area.get("shape") in (*_ROUND, "cone", "line"):
         return {"kind": "self"} if area else {"kind": "touch", "feet": REACH}
-    sizes = area.get("size_ft_by_cl") or [[1, 20, area["size_ft"]]]
+    sizes = area.get("size_ft_by_cl") or [[1, 40, area["size_ft"]]]
     bands = [[low, high, -(-(size / 2 + 2.5) // 5) * 5] for low, high, size in sizes]
     return {"kind": "feet", "feet": int(bands[0][2]), "feet_by_cl": [[low, high, int(feet)] for low, high, feet in bands]}
 
@@ -111,7 +111,7 @@ def _modifier(row: dict[str, Any]) -> dict[str, Any]:
     size, laid_on = row.get("area_size_ft"), row.get("target_kind")
     area = {"shape": row.get("area_shape") or "sphere", "size_ft": size, "size_ft_by_cl": row.get("area_size_ft_by_cl")} if size else None
     if laid_on or area and area["shape"] not in _ROUND:  # it lies on the one who is touched, or begins at the user
-        reach = [[1, 20, REACH]] if laid_on else _reach(area).get("feet_by_cl") or area["size_ft_by_cl"] or [[1, 20, size]]
+        reach = [[1, 40, REACH]] if laid_on else _reach(area).get("feet_by_cl") or area["size_ft_by_cl"] or [[1, 40, size]]
         out.update(target_kind=laid_on or "CELL", range_ft_by_cl=reach, inward_line=_line(None if laid_on else area),
                    area_place={"centered_on_self": False, "follows_owner": False})
     elif area:

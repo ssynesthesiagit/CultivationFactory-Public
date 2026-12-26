@@ -87,7 +87,7 @@ def test_the_strike_comes_first_and_a_hit_restores_the_reaction(cl, ids, armor, 
 
 def test_it_waits_only_for_what_was_picked_and_lands_once_a_round():
     """Triggers picked by CL, and the printed limit of one a round until Two Answers."""
-    assert [len(preparation(fight(cl=cl))["waits_for"]) for cl in (4, 5, 11, 17)] == [1, 2, 3, 4]
+    assert [len(preparation(fight(cl=cl))["waits_for"]) for cl in (4, 5, 11, 17, 40)] == [1, 2, 3, 4, 4]
     f = fight(cl=4)  # it waits for an attack roll
     move(f, FOE, 5, LOW, LOW)  # leaving reach draws an ordinary Opportunity Attack, not the Counterstrike
     assert preparation(f)

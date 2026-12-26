@@ -333,7 +333,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert "1d10" in printed, talent_id
         reduction, unclean = record["effects"]
         assert reduction["type"] == "damage_modifier" and reduction["applies_to"] == "ally", talent_id
-        assert reduction["dice_by_cl"] == [[1, 9, 1, 10], [10, 20, 3, 8]], talent_id
+        assert reduction["dice_by_cl"] == [[1, 9, 1, 10], [10, 40, 3, 8]], talent_id
         assert reduction["formula"] == "key_ability_modifier", talent_id
         assert unclean["kinds"] == ["unclean"] and unclean["applies_to"] == "attacker", talent_id
         assert [node["type"] for node in unclean["effects"]] == ["disadvantage"], talent_id
@@ -373,13 +373,13 @@ def test_olddata_landed_fate_glass_clauses():
 
     # Twist of Fate: Fate Die by realm breakthroughs (CL 5/10/15), not 5/11/17.
     twist = next(node for node in nodes("TAL_FATE_TWIST_OF_FATE") if node.get("type") == "roll_die")
-    assert twist["die_by_cl"] == [[1, 4, 4], [5, 9, 6], [10, 14, 8], [15, 20, 10]]
+    assert twist["die_by_cl"] == [[1, 4, 4], [5, 9, 6], [10, 14, 8], [15, 40, 10]]
 
     # Purity Edict: aura grows 10/15/20/25 at CL 1/5/11/17 and the Wisdom/death-save
     # advantage is the zone inside rule (a standalone death_save advantage granted
     # no Wisdom saves).
     purity = mechanics["tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict"]
-    assert purity["area"]["size_ft_by_cl"] == [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 20, 25]]
+    assert purity["area"]["size_ft_by_cl"] == [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 40, 25]]
     purity_zone = next(node for node in nodes("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict") if node.get("type") == "zone")
     rule = purity_zone["inside"][0]["rule"]
     assert rule["save_against"] == {"mode": "ADVANTAGE", "against": [], "abilities": ["WIS"], "next": False}
@@ -392,7 +392,7 @@ def test_olddata_landed_fate_glass_clauses():
     assert quiet_zone["inside"][0]["rule"] == {"silenced": True, "cant_hear": True}
     assert not any(node.get("type") == "resistance" for node in nodes("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict"))
     assert mechanics["tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict"]["area"]["size_ft_by_cl"] == \
-        [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 20, 25]]
+        [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 40, 25]]
 
     # Moving Star Auspice: Unconscious is in the advantage's against list, not only its prose.
     moving = next(node for node in nodes("tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice") if node.get("type") == "advantage")
