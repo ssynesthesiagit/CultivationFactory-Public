@@ -67,7 +67,7 @@ def _scale(rows: Any, sides: int, extra: int) -> None:
         if not isinstance(row, dict):
             continue
         dice = row.get("dice")
-        if row.get("type") in ("damage", "extra_damage") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
+        if row.get("type") in ("damage", "extra_damage", "damage_modifier") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
                 and dice.get("count") is not None:
             row["dice"] = {**dice, "count": int(dice["count"]) + extra}
             if row.get("dice_by_cl"):  # the level table replaces "dice" when rolled, so it grows too

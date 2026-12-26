@@ -231,6 +231,22 @@ Command the atmosphere across an entire valley or city. Choose up to **three dec
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Sky Keeps Its Breath *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a creature you can see within 120 feet uses a technique with a Verbal component or a breath | **Cost:** 6 CP
+You draw the air out from under the word. The creature makes a **Constitution save**. On a failure the technique does nothing and its cost is spent; on a success it loses its Reaction until its next turn. Either way you may fly up to 60 feet without provoking Opportunity Attacks.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Horizon With No Ground *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Area:** 120-foot radius centered on you | **Cost:** 12 CP | **Concentration**, up to 1 minute
+Down stops being a direction. Enemies in the area make a **Strength save** or fall 60 feet toward a wall, a ceiling or the open sky you name, taking `34d10` Bludgeoning damage (half on a success, and they keep their footing). While it lasts, once per turn you may turn the direction again as a **Bonus Action**: every enemy in the air falls 30 feet that way and takes `6d10` Bludgeoning damage.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Breath-Bound Scripture:** Cannot use Air talents while Silenced or in a vacuum. **Benefit:** Gain **Breath-Braced Body** as a bonus talent and **+2** to Constitution saves against breath/gas/Concentration.

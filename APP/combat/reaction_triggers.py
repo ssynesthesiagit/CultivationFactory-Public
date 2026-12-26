@@ -120,8 +120,10 @@ RUNNABLE_KINDS = frozenset({
     "descends",
     # Damage is about to end its Concentration ("set_outcome" success keeps it), or its Shield to shatter ("prevent_crack").
     "losing_concentration", "shield_breaking",
-    # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.
+    # The character unraveled a pattern, or stopped a technique as it was cast ("amount": its Pattern Rank). on_event rows only.
     "pattern_unwoven", "technique_countered",
+    # What it did to somebody's d20 roll, or to healing ("amount"); it was immune; its own dice; Hit Points it paid. on_event rows only.
+    "roll_raised", "roll_lowered", "heal_prevented", "immune", "rolled_doubles", "hp_paid",
     # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones.fire_trigger).
     "enters_hazard",
 })
@@ -425,8 +427,14 @@ _READING_FIELDS = {"range_ft", "natural_reach", "melee_reach", "crosses", "melee
                    "toward", "needs", "requires_mark", "requires_zone_los", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
 
 
+_READING_SETS = {"kind", "reading", "allies", "save_abilities", "damage_types", "conditions", "rolls", "economies", "natural", "subject_summon_groups"}
+
+
 def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
     fields = {key: event[key] for key in _READING_FIELDS if key in event}
+    filters = {key: event[key] for key in event.keys() - _READING_FIELDS - _READING_SETS}  # any other word limits the event as one under "where" does
+    if filters:
+        fields["where"] = {**filters, **(event.get("where") or {})}
     return TriggerMatch(kind=str(event["kind"]), reading=reading, allies_only=bool(event.get("allies")),
                         save_abilities=frozenset(event.get("save_abilities") or ()), damage_types=frozenset(str(kind).upper() for kind in event.get("damage_types") or ()),
                         conditions=frozenset(event.get("conditions") or ()), rolls=frozenset(event.get("rolls") or ()),

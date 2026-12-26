@@ -603,6 +603,7 @@ class CoreCatalogImporter:
             APP_ROOT / "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
             APP_ROOT / "non_aspect_authority/authority/spirit_awakening.path_index.p2a.json",
             APP_ROOT / "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json",
+            APP_ROOT / "non_aspect_authority/authority/subpath_tradition_index_bible.json",
             BACKGROUND_AUTHORITY, BACKGROUND_ROUTES,
             CAT3_AUTHORITY_PATH,
             CAT3_INSIGHT_TYPE_MAPPING_PATH,
@@ -882,11 +883,10 @@ class CoreCatalogImporter:
     def _subpaths(self) -> Iterable[dict[str, Any]]:
         path = APP_ROOT / "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json"
         rel = path.relative_to(APP_ROOT).as_posix()
-        data = _json(path)
         h = sha256_file(path)
-        from non_aspect_authority.subpath_excerpts import resolve_bible
+        from non_aspect_authority.subpath_excerpts import published_subpaths, resolve_bible
 
-        for raw in data.get("entries", []):
+        for raw in published_subpaths(APP_ROOT)["entries"]:
             rid = raw["canonical_id"]
             option_type = str(raw.get("option_type", "subpath")).lower()
             ctype = "tradition" if "tradition" in option_type else "subpath"
@@ -903,33 +903,6 @@ class CoreCatalogImporter:
                 dependencies=[x for x in deps if isinstance(x, str)],
                 acquisition_channels=["subpath-selection" if ctype == "subpath" else "tradition-selection"],
             )
-            for fp in raw.get("feature_progression", []) if isinstance(raw.get("feature_progression"), list) else []:
-                if not isinstance(fp, dict):
-                    continue
-                cl = fp.get("cl")
-                features = fp.get("features") or fp.get("feature") or []
-                for idx, feature in enumerate(_as_list(features)):
-                    if isinstance(feature, dict):
-                        fid = feature.get("canonical_id") or feature.get("feature_id")
-                        if not fid:
-                            fid = f"{rid}.feature.cl{cl}.{idx+1}"
-                        name = feature.get("display_name") or feature.get("name") or fid
-                        raw_feature = dict(feature)
-                    else:
-                        name = str(feature)
-                        fid = f"{rid}.feature.cl{cl}.{idx+1}"
-                        raw_feature = {"name": name, "cl": cl}
-                    yield _normalize_record(
-                        record_id=fid,
-                        content_type=f"{ctype}_feature",
-                        display_name=name,
-                        source_path=rel,
-                        source_hash=h,
-                        raw=raw_feature,
-                        summary=_summary(raw_feature, ("rules_text", "effect")),
-                        dependencies=[rid],
-                        acquisition_channels=["subpath-progression"],
-                    )
 
     def _origins(self) -> Iterable[dict[str, Any]]:
         rel = f"authority/bible/{ORIGIN_INSIGHTS_BOOK}"

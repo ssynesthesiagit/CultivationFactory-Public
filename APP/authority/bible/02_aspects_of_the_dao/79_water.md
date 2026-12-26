@@ -127,6 +127,21 @@ Call the primordial sea across valley, fortress, or mountain pass (`300-ft radiu
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Two Banks, One River *(Void Realm, CL 21+)*
+When you use *Return the Flow* to glide a willing ally, you may send it through one Basin and out of another within 60 feet of the first. It emerges in an open space in the second Basin. If either is a **Cleansing Basin**, the ally also ends **Burning**, **Blinded** or **Poisoned**.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### An Ocean in a Sleeve *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 10 CP
+Wrap a moving **Pressure Basin** around one Soaked enemy. Immediately and at the start of each of your turns, you may fire *Water Lash* from the Basin at another enemy for free. On a hit, pull the victim up to 30 feet toward the bearer. If it reaches the Basin, both take `6d10` extra Bludgeoning damage.
+
+---
+
 ## Variant Scriptures
 
 - **Source-Bound River Scripture:** Cannot conjure Created Water without an existing Water Source/gourd; gain **`+20 ft` Water range** and **`+PB` damage/healing** when drawing from natural water.

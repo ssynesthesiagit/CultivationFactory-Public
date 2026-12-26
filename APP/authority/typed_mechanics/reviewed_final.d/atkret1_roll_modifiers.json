@@ -347,15 +347,15 @@
        "rolls": [
         "save"
        ],
-       "abilities": [
-        "DEX"
-       ],
-       "allies_only": true,
        "includes_self": true,
        "range_ft": 120,
        "where": {
         "subject": "near frost lattice"
-       }
+       },
+       "allies": true,
+       "save_abilities": [
+        "DEX"
+       ]
       }
      },
      "effects": [

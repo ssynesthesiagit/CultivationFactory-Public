@@ -118,6 +118,22 @@ You pluck one fundamental causal thread uniting two things on the battlefield—
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Running Stitch *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 60 ft | **Cost:** 5 CP
+Run a single *Meridian Stitch* along up to four Thread Lines attached to willing allies in range. Choose a separate benefit for each ally. You may cut any of these lines to give its recipient a second, different benefit and `3 × PB` Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Wind the Spool Backward *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Reel in up to four **Thread Lines** attached to enemies in range. Each cuts a 5-foot-wide path from its target to you, then ends. Targets and enemies along the paths make a **Dexterity save** for `30d10` Slashing damage, half on a success. Roll once per enemy. Enemies on multiple paths save with Disadvantage and fall **Prone** on a failure.
+
+---
+
 ## Variant Scriptures
 
 - **Mundane Weaver Scripture:** Pure physical silk/wire/needles (no Qi Threads); gain Artisan tool proficiency and start each Long Rest with `PB` prepared mundane anchors + `+PB` damage on traps/snares.

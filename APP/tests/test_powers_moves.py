@@ -92,6 +92,7 @@ def test_a_free_step_answers_the_event(steps):
 
 def test_tumbling_recovery_rolls_fifteen_feet(steps):
     f = Fight([T + "athletics.tumbling_recovery_capoeira_spin_technique"])
+    f.e._apply_condition(f.me, "condition:typed.prone", "test", FOE, expires_on=None)
     f.e.state.current_actor_id = FOE
     script(f.e, [10, 10])
     intent = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=f.e.state.state_version,

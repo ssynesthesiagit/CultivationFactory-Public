@@ -7,7 +7,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
     "line": 34,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028"
    },
    "granted_with": [
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
@@ -20,7 +20,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
     "line": 43,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "FLOWERS_BASE_FRAGRANCE": {
@@ -29,7 +29,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
     "line": 40,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    },
    "granted_with": [
     "TAL_FLOWERS_FRAGRANT_VEIL",
@@ -42,7 +42,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 37,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    },
    "granted_with": [
     "TAL_FORCE_COUNTERPRESSURE",
@@ -57,7 +57,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
     "line": 18,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    },
    "granted_with": [
     "TAL_FORCE_COUNTERPRESSURE",
@@ -72,7 +72,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
     "line": 41,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    },
    "granted_with": [
     "FLOWERS_BASE_FRAGRANCE",
@@ -85,7 +85,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
     "line": 20,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "tianxia.treasure.set.eight_trigram_boundary_formation_set": {
@@ -108,8 +108,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 245,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 261,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "synergy.body.ash": {
@@ -119,8 +119,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 275,
-    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+    "line": 291,
+    "file_sha256": "2fab6c4ed16c796c2c2ff3ebe4cfd0bca3720ae7f16c3af33025a78d73d0fc65"
    }
   },
   "synergy.body.athletics": {
@@ -130,8 +130,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 177,
-    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+    "line": 193,
+    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94"
    }
   },
   "synergy.body.barrage": {
@@ -141,8 +141,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 177,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 193,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "synergy.body.beastmastery": {
@@ -152,8 +152,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 191,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 207,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "synergy.body.beauty": {
@@ -163,8 +163,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 206,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+    "line": 222,
+    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7"
    }
   },
   "synergy.body.berserker": {
@@ -174,8 +174,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 162,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 178,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "synergy.body.blood": {
@@ -185,8 +185,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 171,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+    "line": 187,
+    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba"
    }
   },
   "synergy.body.brute": {
@@ -196,8 +196,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 160,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+    "line": 176,
+    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a"
    }
   },
   "synergy.body.chains": {
@@ -207,8 +207,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 178,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+    "line": 194,
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd"
    }
   },
   "synergy.body.daemonic_cultivation": {
@@ -218,8 +218,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 177,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 193,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "synergy.body.dark": {
@@ -229,8 +229,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 171,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+    "line": 187,
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2"
    }
   },
   "synergy.body.destruction": {
@@ -240,8 +240,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 155,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+    "line": 171,
+    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87"
    }
   },
   "synergy.body.disease": {
@@ -251,8 +251,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 154,
-    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+    "line": 170,
+    "file_sha256": "926f3598717baabe9b28a68b4ec0b33b692c2844b18c105a65944e559f1f710f"
    }
   },
   "synergy.body.dreams": {
@@ -262,8 +262,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 167,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "line": 183,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "synergy.body.drunken_style": {
@@ -273,8 +273,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 166,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+    "line": 182,
+    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8"
    }
   },
   "synergy.body.earth": {
@@ -284,8 +284,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 162,
-    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+    "line": 178,
+    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c"
    }
   },
   "synergy.body.equipment": {
@@ -295,8 +295,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 135,
-    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+    "line": 151,
+    "file_sha256": "e3cf27363ab2a2b81868d030b2c3b68ba84fc3ecb3164d75d9317b52dfee2ab8"
    }
   },
   "synergy.body.fate": {
@@ -306,8 +306,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 170,
-    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+    "line": 186,
+    "file_sha256": "d4c9292699dbf4ce9b46e64f166a045df13415ef2da00a85f1c3475661264cbe"
    }
   },
   "synergy.body.fire": {
@@ -317,8 +317,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 252,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+    "line": 268,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7"
    }
   },
   "synergy.body.flowers": {
@@ -328,8 +328,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 150,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "line": 166,
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    }
   },
   "synergy.body.force": {
@@ -339,8 +339,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 153,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "line": 169,
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    }
   },
   "synergy.body.glass": {
@@ -350,8 +350,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 152,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 168,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "synergy.body.gravity": {
@@ -361,8 +361,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 146,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+    "line": 162,
+    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028"
    }
   },
   "synergy.body.guardian": {
@@ -372,8 +372,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 144,
-    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+    "line": 160,
+    "file_sha256": "c62f76b5ef7b37abfbccd7e57c43575b325bb2559915a70f13028f2777dba4fd"
    }
   },
   "synergy.body.the_hidden_eye": {
@@ -383,8 +383,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 179,
-    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0"
+    "line": 195,
+    "file_sha256": "a2d97fb8c7890fdf24f0c725b8b7f008e20b96ea210581346a4ba24e94526eb8"
    }
   },
   "synergy.body.hunger": {
@@ -394,8 +394,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
-    "line": 137,
-    "file_sha256": "c23778a2ff1cd2e95c2c71863f537df12cef6a675123e63b56732305036a9734"
+    "line": 153,
+    "file_sha256": "60e87bf3cd82d89cc97c20e9f8f25daaf26b01de330e4fc960d92832b9ee07d3"
    }
   },
   "synergy.body.ice": {
@@ -405,8 +405,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 147,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 163,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "synergy.body.illusion": {
@@ -416,8 +416,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 154,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 170,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "synergy.body.imbuement": {
@@ -427,8 +427,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 147,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 163,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "synergy.body.iron_fist": {
@@ -438,8 +438,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 172,
-    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+    "line": 188,
+    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a"
    }
   },
   "synergy.body.jester": {
@@ -449,8 +449,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 140,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 156,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "synergy.body.karma": {
@@ -460,8 +460,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 149,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 165,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "synergy.body.life": {
@@ -471,8 +471,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 149,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 165,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "synergy.body.lightning": {
@@ -482,8 +482,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 162,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 178,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "synergy.body.magma": {
@@ -493,8 +493,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 141,
-    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+    "line": 157,
+    "file_sha256": "ef9a609e679b93386e7480b89bc694f187b3b62cdf9b049f4013e60efe04afc4"
    }
   },
   "synergy.body.metal": {
@@ -504,8 +504,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 141,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 157,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "synergy.body.monkey_style": {
@@ -515,8 +515,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 137,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "line": 152,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "synergy.body.music": {
@@ -526,8 +526,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 144,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 159,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "synergy.body.the_piercing_needle": {
@@ -537,8 +537,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 163,
-    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141"
+    "line": 179,
+    "file_sha256": "a58d7a45462992aedd14db2e06c02d23d388f10064926bd2bc924793178db306"
    }
   },
   "synergy.body.poison": {
@@ -548,8 +548,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 152,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+    "line": 168,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088"
    }
   },
   "synergy.body.pressure_points": {
@@ -559,8 +559,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
-    "line": 148,
-    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc"
+    "line": 163,
+    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016"
    }
   },
   "synergy.body.protection": {
@@ -570,8 +570,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 136,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5"
+    "line": 151,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735"
    }
   },
   "synergy.body.puppetry": {
@@ -581,8 +581,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 155,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 170,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "synergy.body.radiance": {
@@ -592,8 +592,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 144,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+    "line": 160,
+    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9"
    }
   },
   "synergy.body.retribution": {
@@ -603,8 +603,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 117,
-    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2"
+    "line": 132,
+    "file_sha256": "6e1c1281bbdab7ae6c6dc70a4774adfc82b379dbfd6183e17ba18773de2c9c75"
    }
   },
   "synergy.body.sabers": {
@@ -614,8 +614,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 125,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 141,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "synergy.body.sand": {
@@ -625,8 +625,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 141,
-    "file_sha256": "d65e7bb1e874920ed76f1ee7380e93ace7caf37c4c6f72893acbec48f4c706a8"
+    "line": 157,
+    "file_sha256": "f7fee5d9832ac16933a87803f6260b54be888b81b73be856024e7ed9f96aa196"
    }
   },
   "synergy.body.scoundrel": {
@@ -636,8 +636,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-    "line": 139,
-    "file_sha256": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
+    "line": 154,
+    "file_sha256": "d7c967ba5a358fe7356fe76f7a7cc8d3fd35f2f23fdf620e3c64c41d6ee1a3c2"
    }
   },
   "synergy.body.shadow": {
@@ -647,8 +647,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 136,
-    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0"
+    "line": 151,
+    "file_sha256": "586184e89255ad927eb7b9a7c417dda333558dc5cb7852be613d3442dfe95bb9"
    }
   },
   "synergy.body.shield": {
@@ -658,8 +658,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 143,
-    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+    "line": 158,
+    "file_sha256": "20e34615733ab9aa639ee9c303f75225945dac9cfd9895feee5df0b155653288"
    }
   },
   "synergy.body.sniper": {
@@ -669,8 +669,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 148,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 164,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "synergy.body.sound": {
@@ -680,8 +680,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 144,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 160,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "synergy.body.source": {
@@ -691,8 +691,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 143,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150"
+    "line": 159,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa"
    }
   },
   "synergy.body.space": {
@@ -702,8 +702,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 146,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+    "line": 162,
+    "file_sha256": "1f4af0ebe9280c7f7056af7613bf9ebb17ba10164ea8d5a97dee0910088b9ae3"
    }
   },
   "synergy.body.spear": {
@@ -713,8 +713,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 127,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+    "line": 142,
+    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797"
    }
   },
   "synergy.body.stars": {
@@ -724,8 +724,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 149,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+    "line": 165,
+    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5"
    }
   },
   "synergy.body.sword": {
@@ -735,8 +735,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 134,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+    "line": 149,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242"
    }
   },
   "synergy.body.talismans": {
@@ -746,8 +746,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 142,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 158,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "synergy.body.thread": {
@@ -757,8 +757,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 135,
-    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64"
+    "line": 151,
+    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96"
    }
   },
   "synergy.body.verdant_growth": {
@@ -768,8 +768,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 141,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 156,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "synergy.body.void": {
@@ -779,8 +779,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 139,
-    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+    "line": 155,
+    "file_sha256": "3442ac6fcfa2d16b13e703330237c96d27a2bf7d39af41042798d50b8e598b00"
    }
   },
   "synergy.body.warleader": {
@@ -790,8 +790,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 137,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 152,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "synergy.body.water": {
@@ -801,8 +801,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 146,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 161,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "synergy.body.wax": {
@@ -812,8 +812,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 290,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+    "line": 306,
+    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c"
    }
   },
   "synergy.body.weather": {
@@ -823,8 +823,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 130,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+    "line": 145,
+    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c"
    }
   },
   "synergy.body.wrestling": {
@@ -834,8 +834,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 130,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 146,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "synergy.body.yang": {
@@ -845,8 +845,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 131,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76"
+    "line": 146,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160"
    }
   },
   "synergy.body.yin": {
@@ -856,8 +856,8 @@
    "path_id": "tianxia.path.body_refining",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 134,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 149,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   },
   "synergy.qi.air": {
@@ -867,8 +867,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 244,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 260,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "synergy.qi.ash": {
@@ -878,8 +878,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 273,
-    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+    "line": 289,
+    "file_sha256": "2fab6c4ed16c796c2c2ff3ebe4cfd0bca3720ae7f16c3af33025a78d73d0fc65"
    }
   },
   "synergy.qi.athletics": {
@@ -889,8 +889,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 178,
-    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+    "line": 194,
+    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94"
    }
   },
   "synergy.qi.axes": {
@@ -900,8 +900,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 218,
-    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+    "line": 234,
+    "file_sha256": "e4c3ebd5a84f6ae458324fb9362cf2dc8972452b28687d50353dd600c3f016ef"
    }
   },
   "synergy.qi.barrage": {
@@ -911,8 +911,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 178,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 194,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "synergy.qi.beastmastery": {
@@ -922,8 +922,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 192,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 208,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "synergy.qi.beauty": {
@@ -933,8 +933,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 205,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+    "line": 221,
+    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7"
    }
   },
   "synergy.qi.berserker": {
@@ -944,8 +944,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 163,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 179,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "synergy.qi.blacksmith": {
@@ -955,8 +955,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 198,
-    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21"
+    "line": 214,
+    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a"
    }
   },
   "synergy.qi.blood": {
@@ -966,8 +966,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 172,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+    "line": 188,
+    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba"
    }
   },
   "synergy.qi.brute": {
@@ -977,8 +977,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 161,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+    "line": 177,
+    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a"
    }
   },
   "synergy.qi.chains": {
@@ -988,8 +988,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 179,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+    "line": 195,
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd"
    }
   },
   "synergy.qi.daemonic_cultivation": {
@@ -999,8 +999,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 178,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 194,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "synergy.qi.dark": {
@@ -1010,8 +1010,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 169,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+    "line": 185,
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2"
    }
   },
   "synergy.qi.death": {
@@ -1021,8 +1021,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 179,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 195,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "synergy.qi.destruction": {
@@ -1032,8 +1032,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 156,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+    "line": 172,
+    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87"
    }
   },
   "synergy.qi.disease": {
@@ -1043,8 +1043,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 152,
-    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+    "line": 168,
+    "file_sha256": "926f3598717baabe9b28a68b4ec0b33b692c2844b18c105a65944e559f1f710f"
    }
   },
   "synergy.qi.dreams": {
@@ -1054,8 +1054,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 166,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "line": 182,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "synergy.qi.dual_wielding": {
@@ -1065,8 +1065,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 141,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+    "line": 157,
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed"
    }
   },
   "synergy.qi.equipment": {
@@ -1076,8 +1076,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 136,
-    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+    "line": 152,
+    "file_sha256": "e3cf27363ab2a2b81868d030b2c3b68ba84fc3ecb3164d75d9317b52dfee2ab8"
    }
   },
   "synergy.qi.fate": {
@@ -1087,8 +1087,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 169,
-    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+    "line": 185,
+    "file_sha256": "d4c9292699dbf4ce9b46e64f166a045df13415ef2da00a85f1c3475661264cbe"
    }
   },
   "synergy.qi.fire": {
@@ -1098,8 +1098,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 251,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+    "line": 267,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7"
    }
   },
   "synergy.qi.flowers": {
@@ -1109,8 +1109,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 149,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "line": 165,
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    }
   },
   "synergy.qi.force": {
@@ -1120,8 +1120,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 151,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "line": 167,
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    }
   },
   "synergy.qi.glass": {
@@ -1131,8 +1131,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 153,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 169,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "synergy.qi.gravity": {
@@ -1142,8 +1142,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 147,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+    "line": 163,
+    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028"
    }
   },
   "synergy.qi.guardian": {
@@ -1153,8 +1153,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 145,
-    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+    "line": 161,
+    "file_sha256": "c62f76b5ef7b37abfbccd7e57c43575b325bb2559915a70f13028f2777dba4fd"
    }
   },
   "synergy.qi.the_hidden_eye": {
@@ -1164,8 +1164,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 180,
-    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0"
+    "line": 196,
+    "file_sha256": "a2d97fb8c7890fdf24f0c725b8b7f008e20b96ea210581346a4ba24e94526eb8"
    }
   },
   "synergy.qi.ice": {
@@ -1175,8 +1175,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 146,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 162,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "synergy.qi.illusion": {
@@ -1186,8 +1186,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 153,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 169,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "synergy.qi.imbuement": {
@@ -1197,8 +1197,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 145,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 161,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "synergy.qi.ink": {
@@ -1208,8 +1208,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 144,
-    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+    "line": 160,
+    "file_sha256": "cdcd5e87a13526543b0868a8b8c832170858dd494d34e124b0c60a2df5043521"
    }
   },
   "synergy.qi.iron_fist": {
@@ -1219,8 +1219,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 173,
-    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+    "line": 189,
+    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a"
    }
   },
   "synergy.qi.jester": {
@@ -1230,8 +1230,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 139,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 155,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "synergy.qi.karma": {
@@ -1241,8 +1241,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 148,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 164,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "synergy.qi.life": {
@@ -1252,8 +1252,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 147,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 163,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "synergy.qi.lightning": {
@@ -1263,8 +1263,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 161,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 177,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "synergy.qi.magma": {
@@ -1274,8 +1274,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 140,
-    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+    "line": 156,
+    "file_sha256": "ef9a609e679b93386e7480b89bc694f187b3b62cdf9b049f4013e60efe04afc4"
    }
   },
   "synergy.qi.metal": {
@@ -1285,8 +1285,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 140,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 156,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "synergy.qi.monkey_style": {
@@ -1296,8 +1296,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 138,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "line": 153,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "synergy.qi.music": {
@@ -1307,8 +1307,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 142,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 157,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "synergy.qi.the_piercing_needle": {
@@ -1318,8 +1318,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 164,
-    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141"
+    "line": 180,
+    "file_sha256": "a58d7a45462992aedd14db2e06c02d23d388f10064926bd2bc924793178db306"
    }
   },
   "synergy.qi.poison": {
@@ -1329,8 +1329,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 150,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+    "line": 166,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088"
    }
   },
   "synergy.qi.protection": {
@@ -1340,8 +1340,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 134,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5"
+    "line": 149,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735"
    }
   },
   "synergy.qi.puppetry": {
@@ -1351,8 +1351,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 154,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 169,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "synergy.qi.radiance": {
@@ -1362,8 +1362,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 142,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+    "line": 158,
+    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9"
    }
   },
   "synergy.qi.retribution": {
@@ -1373,8 +1373,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 118,
-    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2"
+    "line": 133,
+    "file_sha256": "6e1c1281bbdab7ae6c6dc70a4774adfc82b379dbfd6183e17ba18773de2c9c75"
    }
   },
   "synergy.qi.sabers": {
@@ -1384,8 +1384,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 126,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 142,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "synergy.qi.shadow": {
@@ -1395,8 +1395,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 135,
-    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0"
+    "line": 150,
+    "file_sha256": "586184e89255ad927eb7b9a7c417dda333558dc5cb7852be613d3442dfe95bb9"
    }
   },
   "synergy.qi.shield": {
@@ -1406,8 +1406,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 144,
-    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+    "line": 159,
+    "file_sha256": "20e34615733ab9aa639ee9c303f75225945dac9cfd9895feee5df0b155653288"
    }
   },
   "synergy.qi.sound": {
@@ -1417,8 +1417,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 145,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 161,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "synergy.qi.source": {
@@ -1428,8 +1428,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 144,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150"
+    "line": 160,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa"
    }
   },
   "synergy.qi.space": {
@@ -1439,8 +1439,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 144,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+    "line": 160,
+    "file_sha256": "1f4af0ebe9280c7f7056af7613bf9ebb17ba10164ea8d5a97dee0910088b9ae3"
    }
   },
   "synergy.qi.spear": {
@@ -1450,8 +1450,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 128,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+    "line": 143,
+    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797"
    }
   },
   "synergy.qi.stars": {
@@ -1461,8 +1461,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 148,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+    "line": 164,
+    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5"
    }
   },
   "synergy.qi.sword": {
@@ -1472,8 +1472,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 135,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+    "line": 150,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242"
    }
   },
   "synergy.qi.thread": {
@@ -1483,8 +1483,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 136,
-    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64"
+    "line": 152,
+    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96"
    }
   },
   "synergy.qi.unmaking": {
@@ -1494,8 +1494,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 143,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 159,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "synergy.qi.verdant_growth": {
@@ -1505,8 +1505,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 142,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 157,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "synergy.qi.void": {
@@ -1516,8 +1516,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 137,
-    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+    "line": 153,
+    "file_sha256": "3442ac6fcfa2d16b13e703330237c96d27a2bf7d39af41042798d50b8e598b00"
    }
   },
   "synergy.qi.wax": {
@@ -1527,8 +1527,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 288,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+    "line": 304,
+    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c"
    }
   },
   "synergy.qi.weather": {
@@ -1538,8 +1538,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 128,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+    "line": 143,
+    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c"
    }
   },
   "synergy.qi.wrestling": {
@@ -1549,8 +1549,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 131,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 147,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "synergy.qi.yin": {
@@ -1560,8 +1560,8 @@
    "path_id": "tianxia.path.qi_cultivation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 133,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 148,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   },
   "synergy.spirit.air": {
@@ -1571,8 +1571,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 246,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 262,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "synergy.spirit.ash": {
@@ -1582,8 +1582,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 274,
-    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7"
+    "line": 290,
+    "file_sha256": "2fab6c4ed16c796c2c2ff3ebe4cfd0bca3720ae7f16c3af33025a78d73d0fc65"
    }
   },
   "synergy.spirit.athletics": {
@@ -1593,8 +1593,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 179,
-    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+    "line": 195,
+    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94"
    }
   },
   "synergy.spirit.axes": {
@@ -1604,8 +1604,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 219,
-    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+    "line": 235,
+    "file_sha256": "e4c3ebd5a84f6ae458324fb9362cf2dc8972452b28687d50353dd600c3f016ef"
    }
   },
   "synergy.spirit.barrage": {
@@ -1615,8 +1615,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 179,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 195,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "synergy.spirit.beastmastery": {
@@ -1626,8 +1626,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 190,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 206,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "synergy.spirit.beauty": {
@@ -1637,8 +1637,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 204,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+    "line": 220,
+    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7"
    }
   },
   "synergy.spirit.berserker": {
@@ -1648,8 +1648,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 164,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 180,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "synergy.spirit.brute": {
@@ -1659,8 +1659,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 162,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+    "line": 178,
+    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a"
    }
   },
   "synergy.spirit.dreams": {
@@ -1670,8 +1670,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 165,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "line": 181,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "synergy.spirit.dual_wielding": {
@@ -1681,8 +1681,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 142,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+    "line": 158,
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed"
    }
   },
   "synergy.spirit.fate": {
@@ -1692,8 +1692,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 168,
-    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+    "line": 184,
+    "file_sha256": "d4c9292699dbf4ce9b46e64f166a045df13415ef2da00a85f1c3475661264cbe"
    }
   },
   "synergy.spirit.fire": {
@@ -1703,8 +1703,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 253,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+    "line": 269,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7"
    }
   },
   "synergy.spirit.flowers": {
@@ -1714,8 +1714,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 148,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "line": 164,
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    }
   },
   "synergy.spirit.glass": {
@@ -1725,8 +1725,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 154,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 170,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "synergy.spirit.ink": {
@@ -1736,8 +1736,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 145,
-    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+    "line": 161,
+    "file_sha256": "cdcd5e87a13526543b0868a8b8c832170858dd494d34e124b0c60a2df5043521"
    }
   },
   "synergy.spirit.jester": {
@@ -1747,8 +1747,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 138,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 154,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "synergy.spirit.karma": {
@@ -1758,8 +1758,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 147,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 163,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "synergy.spirit.life": {
@@ -1769,8 +1769,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 148,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 164,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "synergy.spirit.lightning": {
@@ -1780,8 +1780,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 163,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 179,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "synergy.spirit.magma": {
@@ -1791,8 +1791,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 142,
-    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+    "line": 158,
+    "file_sha256": "ef9a609e679b93386e7480b89bc694f187b3b62cdf9b049f4013e60efe04afc4"
    }
   },
   "synergy.spirit.monkey_style": {
@@ -1802,8 +1802,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 139,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "line": 154,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "synergy.spirit.music": {
@@ -1813,8 +1813,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 143,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 158,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "synergy.spirit.sabers": {
@@ -1824,8 +1824,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 127,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 143,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "synergy.spirit.smoke": {
@@ -1835,8 +1835,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 144,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14"
+    "line": 159,
+    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032"
    }
   },
   "synergy.spirit.sword": {
@@ -1846,8 +1846,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 136,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+    "line": 151,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242"
    }
   },
   "synergy.spirit.unmaking": {
@@ -1857,8 +1857,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 144,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 160,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "synergy.spirit.warleader": {
@@ -1868,8 +1868,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 135,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 150,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "synergy.spirit.wax": {
@@ -1879,8 +1879,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 289,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+    "line": 305,
+    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c"
    }
   },
   "synergy.spirit.wrestling": {
@@ -1890,8 +1890,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 132,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 148,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "synergy.spirit.yin": {
@@ -1901,8 +1901,8 @@
    "path_id": "tianxia.path.spirit_awakening",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 132,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 147,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   },
   "version.axes.two_handed_hewing_doctrine": {
@@ -1911,8 +1911,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 209,
-    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+    "line": 225,
+    "file_sha256": "e4c3ebd5a84f6ae458324fb9362cf2dc8972452b28687d50353dd600c3f016ef"
    }
   },
   "version.athletics.pure_physical_discipline": {
@@ -1921,8 +1921,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 170,
-    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+    "line": 186,
+    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94"
    }
   },
   "version.lightning.inner_lightning_god": {
@@ -1931,8 +1931,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 150,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 166,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "version.protection.protected_soul": {
@@ -1941,8 +1941,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 127,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5"
+    "line": 142,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735"
    }
   },
   "version.alchemy.field_alchemist": {
@@ -1951,8 +1951,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 193,
-    "file_sha256": "b84c69913b418f971770d3e719c2d7a88d0a219cd44917d8da97982ab55f5f78"
+    "line": 209,
+    "file_sha256": "8a51662d91fb22136524f65e6f56aa761babdd4a918751ab879e8b3b64eccbc8"
    }
   },
   "version.force.returning_wave_scripture": {
@@ -1961,8 +1961,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 145,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "line": 161,
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    }
   },
   "version.fire.hearth_flame": {
@@ -1971,8 +1971,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 243,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+    "line": 259,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7"
    }
   },
   "version.air.breath_bound_scripture": {
@@ -1981,8 +1981,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 236,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 252,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "version.air.grounded_wind_scripture": {
@@ -1991,8 +1991,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 237,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 253,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "version.air.sleeve_fan_dependency": {
@@ -2001,8 +2001,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 238,
-    "file_sha256": "a3a91378e8b7f1c7f7ea905748ab560bb7c47ed624a2d9fa8b0c423e99a21d2e"
+    "line": 254,
+    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1"
    }
   },
   "version.alchemy.poison_furnace": {
@@ -2011,8 +2011,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 195,
-    "file_sha256": "b84c69913b418f971770d3e719c2d7a88d0a219cd44917d8da97982ab55f5f78"
+    "line": 211,
+    "file_sha256": "8a51662d91fb22136524f65e6f56aa761babdd4a918751ab879e8b3b64eccbc8"
    }
   },
   "version.athletics.tool_path_acrobat": {
@@ -2021,8 +2021,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 171,
-    "file_sha256": "2ef5a5b394841a8cf96dffa83e6c501a1dac3ef95df41d3dc0658bfb03d48c87"
+    "line": 187,
+    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94"
    }
   },
   "version.axes.cast_iron_skirmisher": {
@@ -2031,8 +2031,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 211,
-    "file_sha256": "5b85ba5c326fcf8dea7c0177afb258fc19a9df85e006e5393b83e2ff15343319"
+    "line": 227,
+    "file_sha256": "e4c3ebd5a84f6ae458324fb9362cf2dc8972452b28687d50353dd600c3f016ef"
    }
   },
   "version.barrage.hidden_weapon_scripture": {
@@ -2041,8 +2041,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 169,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 185,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "version.barrage.archer_s_rhythm": {
@@ -2051,8 +2051,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 170,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 186,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "version.barrage.mobile_fusillade": {
@@ -2061,8 +2061,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 171,
-    "file_sha256": "5895efaa88fa10206895c868796f54895b3c3959ce806967e56d90dfbf8d37c7"
+    "line": 187,
+    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084"
    }
   },
   "version.beastmastery.offensive_rider": {
@@ -2071,8 +2071,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 183,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 199,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "version.beauty.veiled_face_scripture": {
@@ -2081,8 +2081,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 195,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+    "line": 211,
+    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7"
    }
   },
   "version.beauty.terrible_beauty_scripture": {
@@ -2091,8 +2091,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 196,
-    "file_sha256": "b58523322559fb6bef4cffb6eabc026f21c418118e88b2524c6b395c084d6e2a"
+    "line": 212,
+    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7"
    }
   },
   "version.berserker.calmness": {
@@ -2101,8 +2101,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 154,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 170,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "version.berserker.unbattered": {
@@ -2111,8 +2111,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 155,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 171,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "version.berserker.pain_forged_body": {
@@ -2121,8 +2121,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 156,
-    "file_sha256": "57b8f5066f9fc98692e3db5eb5494081a52f7a949c5de0b6f4f9523da104bf9e"
+    "line": 172,
+    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d"
    }
   },
   "version.blacksmith.cold_forge_scripture": {
@@ -2131,8 +2131,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 190,
-    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21"
+    "line": 206,
+    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a"
    }
   },
   "version.blood.physician_s_lineage": {
@@ -2141,8 +2141,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 163,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+    "line": 179,
+    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba"
    }
   },
   "version.blood.predator_s_communion": {
@@ -2151,8 +2151,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 164,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48"
+    "line": 180,
+    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba"
    }
   },
   "version.brute.living_battering_ram": {
@@ -2162,7 +2162,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
     "line": 80,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a"
    }
   },
   "version.brute.tether_tyrant": {
@@ -2171,8 +2171,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 154,
-    "file_sha256": "70c0808a258827474bfe4c76727e70b0add71cfc9e3cc1862e31afc9c5f6513c"
+    "line": 170,
+    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a"
    }
   },
   "version.chains.visible_bond_scripture": {
@@ -2181,8 +2181,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 168,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+    "line": 184,
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd"
    }
   },
   "version.chains.severed_prison_scripture": {
@@ -2191,8 +2191,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 171,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9"
+    "line": 187,
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd"
    }
   },
   "version.daemonic_cultivation.inner_demon_scripture": {
@@ -2201,8 +2201,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 166,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 182,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "version.daemonic_cultivation.blood_demon_scripture": {
@@ -2211,8 +2211,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 167,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 183,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "version.daemonic_cultivation.corpse_demon_scripture": {
@@ -2221,8 +2221,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 168,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 184,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "version.daemonic_cultivation.heavenly_demon_scripture": {
@@ -2231,8 +2231,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 170,
-    "file_sha256": "db5405e46c2fd31b84d9edf3531665d6131a1688113c83c11378f03e81358d4b"
+    "line": 186,
+    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206"
    }
   },
   "version.dark.meld_into_dark": {
@@ -2241,8 +2241,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 162,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+    "line": 178,
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2"
    }
   },
   "version.dark.shadow_dependence": {
@@ -2251,8 +2251,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 163,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e"
+    "line": 179,
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2"
    }
   },
   "version.death.corpse_tethered_scripture": {
@@ -2261,8 +2261,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 169,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 185,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "version.death.silent_grave_scripture": {
@@ -2271,8 +2271,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 170,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 186,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "version.death.hungry_grave_scripture": {
@@ -2281,8 +2281,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 171,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 187,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "version.death.bound_retinue_scripture": {
@@ -2291,8 +2291,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 172,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 188,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "version.destruction.visible_calamity_scripture": {
@@ -2301,8 +2301,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 146,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+    "line": 162,
+    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87"
    }
   },
   "version.destruction.merciful_breaker_scripture": {
@@ -2311,8 +2311,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 148,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+    "line": 164,
+    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87"
    }
   },
   "version.disease.quarantine_physician_scripture": {
@@ -2321,8 +2321,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 142,
-    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+    "line": 158,
+    "file_sha256": "926f3598717baabe9b28a68b4ec0b33b692c2844b18c105a65944e559f1f710f"
    }
   },
   "version.disease.severed_epidemic_scripture": {
@@ -2331,8 +2331,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 145,
-    "file_sha256": "a163b59101d8ec9da2e79a177fed5546392012f64c8ed2e863b1272477cf86e7"
+    "line": 161,
+    "file_sha256": "926f3598717baabe9b28a68b4ec0b33b692c2844b18c105a65944e559f1f710f"
    }
   },
   "version.dreams.keeper_of_quiet_dreams": {
@@ -2341,8 +2341,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 158,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "line": 174,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "version.dreams.nightmare_eater": {
@@ -2351,8 +2351,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 159,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259"
+    "line": 175,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4"
    }
   },
   "version.drunken_style.empty_cup_discipline": {
@@ -2361,8 +2361,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 156,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+    "line": 172,
+    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8"
    }
   },
   "version.drunken_style.prop_bound_fool": {
@@ -2371,8 +2371,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 157,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+    "line": 173,
+    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8"
    }
   },
   "version.drunken_style.no_stillness_scripture": {
@@ -2381,8 +2381,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 159,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+    "line": 175,
+    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8"
    }
   },
   "version.drunken_style.ridiculous_display": {
@@ -2391,8 +2391,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 160,
-    "file_sha256": "eefea7d1d5c994bca9ff82ee8e57b30f9425f8685890ec2399800d06c90c5ef1"
+    "line": 176,
+    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8"
    }
   },
   "version.dual_wielding.skirmisher_s_pair": {
@@ -2401,8 +2401,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 133,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+    "line": 149,
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed"
    }
   },
   "version.earth.mountain_root_scripture": {
@@ -2411,8 +2411,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 152,
-    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+    "line": 168,
+    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c"
    }
   },
   "version.earth.grave_soil_scripture": {
@@ -2421,8 +2421,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 154,
-    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+    "line": 170,
+    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c"
    }
   },
   "version.equipment.iron_clad_vanguard": {
@@ -2431,8 +2431,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 129,
-    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+    "line": 145,
+    "file_sha256": "e3cf27363ab2a2b81868d030b2c3b68ba84fc3ecb3164d75d9317b52dfee2ab8"
    }
   },
   "version.fate.severed_ledger_heretic": {
@@ -2441,8 +2441,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 162,
-    "file_sha256": "044a17d775cbdc1477c8ad5442a2670d10441852b9ca916656782cf3b7d9dc54"
+    "line": 178,
+    "file_sha256": "d4c9292699dbf4ce9b46e64f166a045df13415ef2da00a85f1c3475661264cbe"
    }
   },
   "version.fire.wildfire_heart": {
@@ -2451,8 +2451,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 239,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+    "line": 255,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7"
    }
   },
   "version.flowers.rooted_garden": {
@@ -2461,8 +2461,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 142,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5"
+    "line": 158,
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794"
    }
   },
   "version.flowing_river.open_palm_current": {
@@ -2471,8 +2471,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
-    "line": 133,
-    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510"
+    "line": 149,
+    "file_sha256": "fb4ab392c6a6c2a88c3d3d5efc9b15be300ef141a6ebc44fcc35eb4b150e4b80"
    }
   },
   "version.force.still_air_architect": {
@@ -2481,8 +2481,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 144,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a"
+    "line": 160,
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed"
    }
   },
   "version.destruction.unadorned_calamity_scripture": {
@@ -2491,8 +2491,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 144,
-    "file_sha256": "0fe31f561668bf3fed0f921f7699d149e633e533097ca502139b894de45fa1d6"
+    "line": 160,
+    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87"
    }
   },
   "version.dual_wielding.matched_blades_scripture": {
@@ -2501,8 +2501,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 132,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+    "line": 148,
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed"
    }
   },
   "version.dual_wielding.three_blade_eccentric": {
@@ -2511,8 +2511,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 134,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d"
+    "line": 150,
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed"
    }
   },
   "version.formations.diagram_bound_scripture": {
@@ -2521,8 +2521,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 164,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 180,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.formations.flag_bound_lineage": {
@@ -2531,8 +2531,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 165,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 181,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.formations.single_pattern_orthodoxy": {
@@ -2541,8 +2541,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 166,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 182,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.formations.immovable_eye": {
@@ -2551,8 +2551,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 167,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 183,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.formations.obvious_geometry": {
@@ -2561,8 +2561,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 168,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 184,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.formations.sect_architect_scripture": {
@@ -2571,8 +2571,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 169,
-    "file_sha256": "bca3e6e15effbdcfecbdb66ff8291b4b60fa9f94e7b269f20e141548be52d5ee"
+    "line": 185,
+    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10"
    }
   },
   "version.glass.glass_bone_scripture": {
@@ -2581,8 +2581,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 142,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 158,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "version.glass.mirror_bright_witness_scripture": {
@@ -2591,8 +2591,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 146,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 162,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "version.gravity.feather_step_moon_scripture": {
@@ -2601,8 +2601,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 138,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+    "line": 154,
+    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028"
    }
   },
   "version.gravity.fallen_star_scripture": {
@@ -2611,8 +2611,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 140,
-    "file_sha256": "6f911d0bd12d47749bf87205e516d478dcabc0b0fe1422339a7232b6794018c5"
+    "line": 156,
+    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028"
    }
   },
   "version.guardian.resilient_the_wall_without_a_name": {
@@ -2621,8 +2621,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 137,
-    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+    "line": 153,
+    "file_sha256": "c62f76b5ef7b37abfbccd7e57c43575b325bb2559915a70f13028f2777dba4fd"
    }
   },
   "version.guardian.without_delay_the_immediate_sentinel": {
@@ -2631,8 +2631,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 138,
-    "file_sha256": "7b87fa3f089ad5998a5e69d11f03d5634e5cf7faaf6f6a8ed0813778cc04ebbc"
+    "line": 154,
+    "file_sha256": "c62f76b5ef7b37abfbccd7e57c43575b325bb2559915a70f13028f2777dba4fd"
    }
   },
   "version.the_hidden_eye.hidden_eyes": {
@@ -2641,8 +2641,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 173,
-    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0"
+    "line": 189,
+    "file_sha256": "a2d97fb8c7890fdf24f0c725b8b7f008e20b96ea210581346a4ba24e94526eb8"
    }
   },
   "version.ice.still_glacier_scripture": {
@@ -2651,8 +2651,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 136,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 152,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "version.ice.razor_rime_scripture": {
@@ -2661,8 +2661,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 137,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 153,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "version.ice.black_ice_scripture": {
@@ -2671,8 +2671,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 139,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 155,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "version.ice.snow_seal_scripture": {
@@ -2681,8 +2681,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 140,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 156,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "version.illusion.veilbound_scripture": {
@@ -2691,8 +2691,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 146,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 162,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "version.illusion.brutal_phantasm_scripture": {
@@ -2701,8 +2701,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 142,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 158,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "version.imbuement.personal_imbuement_scripture": {
@@ -2711,8 +2711,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 135,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 151,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "version.imbuement.vessel_focus_scripture": {
@@ -2721,8 +2721,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 137,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 153,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "version.imbuement.touch_only_inscription": {
@@ -2731,8 +2731,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 138,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 154,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "version.ink.brush_bound_calligrapher": {
@@ -2741,8 +2741,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 136,
-    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+    "line": 152,
+    "file_sha256": "cdcd5e87a13526543b0868a8b8c832170858dd494d34e124b0c60a2df5043521"
    }
   },
   "version.ink.blood_ink_heresy": {
@@ -2751,8 +2751,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 137,
-    "file_sha256": "590dd98910eb56cca62b5922426a3c16dc1bc3c32b9c36de70645d090b33d34d"
+    "line": 153,
+    "file_sha256": "cdcd5e87a13526543b0868a8b8c832170858dd494d34e124b0c60a2df5043521"
    }
   },
   "version.iron_fist.soft_palm_scripture": {
@@ -2761,8 +2761,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 164,
-    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+    "line": 180,
+    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a"
    }
   },
   "version.iron_fist.iron_wall_boxer": {
@@ -2771,8 +2771,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 165,
-    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+    "line": 181,
+    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a"
    }
   },
   "version.iron_fist.kicking_tempest_scripture": {
@@ -2781,8 +2781,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 166,
-    "file_sha256": "0fd1008a7cb9d06d5b5d6088d0e4e54e9d1c1947adf706c6928e5bd7a2884a95"
+    "line": 182,
+    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a"
    }
   },
   "version.jester.mock_praise_remonstrant": {
@@ -2791,8 +2791,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 130,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 146,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "version.jester.dancing_acrobat": {
@@ -2801,8 +2801,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 132,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 148,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "version.karma.retribution_ledger": {
@@ -2811,8 +2811,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 135,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 151,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "version.karma.grace_ledger": {
@@ -2821,8 +2821,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 136,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 152,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "version.karma.blood_price_ledger": {
@@ -2831,8 +2831,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 139,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 155,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "version.karma.personal_ledger": {
@@ -2841,8 +2841,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 141,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 157,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "version.life.limited_restoration_scripture": {
@@ -2851,8 +2851,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 137,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 153,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "version.life.sympathetic_physician_scripture": {
@@ -2861,8 +2861,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 139,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 155,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "version.life.severed_mercy_scripture": {
@@ -2871,8 +2871,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 140,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 156,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "version.life.rooted_infirmary_bound_medicine_quiet_clinic": {
@@ -2881,8 +2881,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 141,
-    "file_sha256": "41f0a21deb76a7393b4c61700bc5ab9cf34912a238e7c44b5ad6dd7a17f6cb7b"
+    "line": 157,
+    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579"
    }
   },
   "version.lightning.grounded_conductor": {
@@ -2891,8 +2891,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 151,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 167,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "version.lightning.thunder_without_storm": {
@@ -2901,8 +2901,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 152,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 168,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "version.lightning.oath_of_the_safe_hand": {
@@ -2911,8 +2911,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 153,
-    "file_sha256": "e0f6d5f3da787f0f3a7bbb5b6a0ac836d7e95afb448db9b614a97a5b0fac3fbe"
+    "line": 169,
+    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2"
    }
   },
   "version.magma.obsidian_glass": {
@@ -2921,8 +2921,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 132,
-    "file_sha256": "4c8c95f636a24d1105ef88e38db0b8816c6d0885ac09ec69de6d65ddfd8e81f1"
+    "line": 148,
+    "file_sha256": "ef9a609e679b93386e7480b89bc694f187b3b62cdf9b049f4013e60efe04afc4"
    }
   },
   "version.metal.iron_body_only": {
@@ -2931,8 +2931,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 129,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 145,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "version.metal.needle_ascetic": {
@@ -2941,8 +2941,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 130,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 146,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "version.metal.loadstone_vow": {
@@ -2951,8 +2951,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 131,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 147,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "version.metal.white_tiger_slaughter": {
@@ -2961,8 +2961,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 132,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 148,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "version.metal.ore_root_mine": {
@@ -2971,8 +2971,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 133,
-    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652"
+    "line": 149,
+    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82"
    }
   },
   "version.monkey_style.golden_hoop_staff": {
@@ -2982,7 +2982,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
     "line": 85,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "version.monkey_style.peach_thief": {
@@ -2992,7 +2992,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
     "line": 69,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "version.monkey_style.cloud_skipping": {
@@ -3002,7 +3002,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
     "line": 60,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "version.monkey_style.laughing_sage": {
@@ -3011,8 +3011,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 129,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "line": 144,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "version.monkey_style.beast_brother_ape": {
@@ -3021,8 +3021,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 130,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053"
+    "line": 145,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75"
    }
   },
   "version.music.war_drum": {
@@ -3031,8 +3031,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 131,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 146,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "version.music.qin_heart": {
@@ -3041,8 +3041,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 132,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 147,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "version.music.funeral_bell": {
@@ -3051,8 +3051,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 133,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 148,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "version.music.soloist": {
@@ -3061,8 +3061,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 134,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 149,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "version.music.voice_sealed": {
@@ -3071,8 +3071,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 135,
-    "file_sha256": "2b11fdb523e775dec7a8b288cc32e8b49235fe8e0f82ad771e037d258bc8400d"
+    "line": 150,
+    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff"
    }
   },
   "version.the_piercing_needle.imprecise_blade": {
@@ -3082,7 +3082,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
     "line": 156,
-    "file_sha256": "f1770fffeab3850c6e7e2fd5a7f0da1b4a474e4732a085ceafe0de5e37f81141"
+    "file_sha256": "a58d7a45462992aedd14db2e06c02d23d388f10064926bd2bc924793178db306"
    }
   },
   "version.glass.shard_cutter_scripture": {
@@ -3091,8 +3091,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 144,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 160,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "version.poison.one_venom_scripture": {
@@ -3101,8 +3101,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 141,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+    "line": 157,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088"
    }
   },
   "version.poison.merciful_toxicologist_scripture": {
@@ -3111,8 +3111,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 142,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+    "line": 158,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088"
    }
   },
   "version.poison.delayed_hand_scripture": {
@@ -3121,8 +3121,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 143,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4"
+    "line": 159,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088"
    }
   },
   "version.pressure_points.killer_s_hand": {
@@ -3131,8 +3131,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
-    "line": 140,
-    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc"
+    "line": 155,
+    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016"
    }
   },
   "version.pressure_points.weapon_point_stylist": {
@@ -3141,8 +3141,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
-    "line": 141,
-    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc"
+    "line": 156,
+    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016"
    }
   },
   "version.protection.limited_protection_aegis": {
@@ -3151,8 +3151,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 125,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5"
+    "line": 140,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735"
    }
   },
   "version.protection.limited_protection_ward": {
@@ -3161,8 +3161,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 126,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5"
+    "line": 141,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735"
    }
   },
   "version.puppetry.body_as_puppet_scripture": {
@@ -3171,8 +3171,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 142,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 157,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "version.puppetry.mechanist_puppet_scripture": {
@@ -3181,8 +3181,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 143,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 158,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "version.qiweaving.pure_unweaver": {
@@ -3191,8 +3191,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 138,
-    "file_sha256": "e45a0b115636fa6a8c6f60bfc2d4fb2ccc69ad02b16538c36589a73ecf57553d"
+    "line": 153,
+    "file_sha256": "1278ade87ce65d6a6228fb1f444a96671d457a6a566acd9fc043b72b110df1c9"
    }
   },
   "version.qiweaving.gentle_circuit_keeper": {
@@ -3201,8 +3201,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 139,
-    "file_sha256": "e45a0b115636fa6a8c6f60bfc2d4fb2ccc69ad02b16538c36589a73ecf57553d"
+    "line": 154,
+    "file_sha256": "1278ade87ce65d6a6228fb1f444a96671d457a6a566acd9fc043b72b110df1c9"
    }
   },
   "version.qiweaving.unstable_meridian_savant": {
@@ -3211,8 +3211,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 140,
-    "file_sha256": "e45a0b115636fa6a8c6f60bfc2d4fb2ccc69ad02b16538c36589a73ecf57553d"
+    "line": 155,
+    "file_sha256": "1278ade87ce65d6a6228fb1f444a96671d457a6a566acd9fc043b72b110df1c9"
    }
   },
   "version.qiweaving.martial_meridian_tool": {
@@ -3221,8 +3221,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 141,
-    "file_sha256": "e45a0b115636fa6a8c6f60bfc2d4fb2ccc69ad02b16538c36589a73ecf57553d"
+    "line": 156,
+    "file_sha256": "1278ade87ce65d6a6228fb1f444a96671d457a6a566acd9fc043b72b110df1c9"
    }
   },
   "version.radiance.gentle_dawn_variant": {
@@ -3231,8 +3231,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 132,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+    "line": 148,
+    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9"
    }
   },
   "version.radiance.blinding_mercy_variant": {
@@ -3241,8 +3241,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 133,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+    "line": 149,
+    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9"
    }
   },
   "version.radiance.hidden_lamp_variant": {
@@ -3251,8 +3251,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 135,
-    "file_sha256": "5e5cc23f93a103afc06ce159fec0f36bdb69cca0f59c63875921cd755afba689"
+    "line": 151,
+    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9"
    }
   },
   "version.retribution.pugilist_scripture": {
@@ -3262,7 +3262,7 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
     "line": 110,
-    "file_sha256": "edc6daa91d7b716ff4506c3f9fb86d6a25fd29bca00f5c769f944c53b5d7d4d2"
+    "file_sha256": "6e1c1281bbdab7ae6c6dc70a4774adfc82b379dbfd6183e17ba18773de2c9c75"
    }
   },
   "version.sabers.single_cut_execution_scripture": {
@@ -3271,8 +3271,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 114,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 130,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "version.sabers.short_saber_alley_scripture": {
@@ -3281,8 +3281,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 115,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 131,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "version.sabers.bloodless_soldier_doctrine": {
@@ -3291,8 +3291,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 116,
-    "file_sha256": "5d304c9668d2d3687b443b8481b4188c5d157f5528101859f4dd861181c1233f"
+    "line": 132,
+    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea"
    }
   },
   "version.sand.gourd_bound_sand_scripture": {
@@ -3301,8 +3301,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 130,
-    "file_sha256": "d65e7bb1e874920ed76f1ee7380e93ace7caf37c4c6f72893acbec48f4c706a8"
+    "line": 146,
+    "file_sha256": "f7fee5d9832ac16933a87803f6260b54be888b81b73be856024e7ed9f96aa196"
    }
   },
   "version.shadow.born_in_absence": {
@@ -3311,8 +3311,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 127,
-    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0"
+    "line": 142,
+    "file_sha256": "586184e89255ad927eb7b9a7c417dda333558dc5cb7852be613d3442dfe95bb9"
    }
   },
   "version.shield.passive_blocker": {
@@ -3321,8 +3321,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 135,
-    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+    "line": 150,
+    "file_sha256": "20e34615733ab9aa639ee9c303f75225945dac9cfd9895feee5df0b155653288"
    }
   },
   "version.shield.unshielded": {
@@ -3331,8 +3331,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 136,
-    "file_sha256": "2f21354e8939b6d6e7631f17602bfc445f2f991b8a9f42fc70fd64c587ac9a41"
+    "line": 151,
+    "file_sha256": "20e34615733ab9aa639ee9c303f75225945dac9cfd9895feee5df0b155653288"
    }
   },
   "version.smoke.incense_scripture": {
@@ -3341,8 +3341,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 132,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14"
+    "line": 147,
+    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032"
    }
   },
   "version.smoke.witness_erasing_scripture": {
@@ -3351,8 +3351,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 136,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14"
+    "line": 151,
+    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032"
    }
   },
   "version.sniper.close_quarters_shooter": {
@@ -3361,8 +3361,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 136,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 152,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.sniper.one_arrow_oath": {
@@ -3371,8 +3371,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 137,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 153,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.sniper.open_sky_lineage": {
@@ -3381,8 +3381,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 138,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 154,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.sniper.still_breath_defect": {
@@ -3391,8 +3391,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 140,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 156,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.sniper.no_ricochet_scripture": {
@@ -3401,8 +3401,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 141,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 157,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.sound.bell_scripture": {
@@ -3411,8 +3411,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 133,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 149,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "version.sound.voiceless_sound_scripture": {
@@ -3421,8 +3421,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 134,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 150,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "version.sound.echo_hermit_scripture": {
@@ -3431,8 +3431,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 135,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 151,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "version.sound.shatter_monk_scripture": {
@@ -3441,8 +3441,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 136,
-    "file_sha256": "53f03536af01300ce078e5f60b6c72c9f32f6b544e112cf3e7eae31fe0e5a7a8"
+    "line": 152,
+    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128"
    }
   },
   "version.source.terrain_bound_source_scripture": {
@@ -3451,8 +3451,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 132,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150"
+    "line": 148,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa"
    }
   },
   "version.source.bright_source_method": {
@@ -3461,8 +3461,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 134,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150"
+    "line": 150,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa"
    }
   },
   "version.source.heavy_vein_method": {
@@ -3471,8 +3471,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 135,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150"
+    "line": 151,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa"
    }
   },
   "version.space.threshold_duelist_scripture": {
@@ -3481,8 +3481,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 136,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+    "line": 152,
+    "file_sha256": "1f4af0ebe9280c7f7056af7613bf9ebb17ba10164ea8d5a97dee0910088b9ae3"
    }
   },
   "version.space.exile_seal_scripture": {
@@ -3491,8 +3491,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 137,
-    "file_sha256": "aa176fd9caf3e79830bf4425f636d2f2d43d5616602754708949d87579da8901"
+    "line": 153,
+    "file_sha256": "1f4af0ebe9280c7f7056af7613bf9ebb17ba10164ea8d5a97dee0910088b9ae3"
    }
   },
   "version.spear.heavy_profound_spear": {
@@ -3501,8 +3501,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 117,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+    "line": 132,
+    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797"
    }
   },
   "version.spear.soft_spear_scripture": {
@@ -3511,8 +3511,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 118,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+    "line": 133,
+    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797"
    }
   },
   "version.spear.cavalry_spear_scripture": {
@@ -3521,8 +3521,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 119,
-    "file_sha256": "3167c75597dd30b89579d10adc51051338f90fabf1b44b608b9a1e4c9f2c1f11"
+    "line": 134,
+    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797"
    }
   },
   "version.spirit_companions.parasite_host_scripture": {
@@ -3531,8 +3531,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 138,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 154,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.stars.open_sky_reliance_scripture": {
@@ -3541,8 +3541,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 135,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+    "line": 151,
+    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5"
    }
   },
   "version.stars.cold_star_scripture": {
@@ -3551,8 +3551,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 137,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+    "line": 153,
+    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5"
    }
   },
   "version.stars.no_falling_star_vow": {
@@ -3561,8 +3561,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 138,
-    "file_sha256": "9b1e25485ce1aba1d20f4ca0b34f2b23efef13e7d10a51e887e0b9adedd729a9"
+    "line": 154,
+    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5"
    }
   },
   "version.sword.single_sword_scripture": {
@@ -3571,8 +3571,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 125,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+    "line": 140,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242"
    }
   },
   "version.sword.ten_thousand_sword_controller": {
@@ -3581,8 +3581,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 127,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+    "line": 142,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242"
    }
   },
   "version.thread.needle_mender_scripture": {
@@ -3591,8 +3591,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 125,
-    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64"
+    "line": 141,
+    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96"
    }
   },
   "version.thread.razor_silk_scripture": {
@@ -3601,8 +3601,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 126,
-    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64"
+    "line": 142,
+    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96"
    }
   },
   "version.thread.red_thread_oath_scripture": {
@@ -3611,8 +3611,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 127,
-    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64"
+    "line": 143,
+    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96"
    }
   },
   "version.trap.battle_trapper": {
@@ -3621,8 +3621,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 118,
-    "file_sha256": "e1e79f5c85f6208026e56482a11e41710f0c51bcc25d662f90e81df0032694a7"
+    "line": 134,
+    "file_sha256": "87f687df7517f92e1d93abdb861386d66d7c2c2916ee5ab8ecabf6b0ab86c945"
    }
   },
   "version.trap.focused_trapper_darts": {
@@ -3631,8 +3631,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 119,
-    "file_sha256": "e1e79f5c85f6208026e56482a11e41710f0c51bcc25d662f90e81df0032694a7"
+    "line": 135,
+    "file_sha256": "87f687df7517f92e1d93abdb861386d66d7c2c2916ee5ab8ecabf6b0ab86c945"
    }
   },
   "version.trap.focused_trapper_snares": {
@@ -3641,8 +3641,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 119,
-    "file_sha256": "e1e79f5c85f6208026e56482a11e41710f0c51bcc25d662f90e81df0032694a7"
+    "line": 135,
+    "file_sha256": "87f687df7517f92e1d93abdb861386d66d7c2c2916ee5ab8ecabf6b0ab86c945"
    }
   },
   "version.trap.slow_worker": {
@@ -3651,8 +3651,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 120,
-    "file_sha256": "e1e79f5c85f6208026e56482a11e41710f0c51bcc25d662f90e81df0032694a7"
+    "line": 136,
+    "file_sha256": "87f687df7517f92e1d93abdb861386d66d7c2c2916ee5ab8ecabf6b0ab86c945"
    }
   },
   "version.unmaking.external_weapon_scripture": {
@@ -3661,8 +3661,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 131,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 147,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "version.unmaking.black_vein_body_scripture": {
@@ -3671,8 +3671,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 132,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 148,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "version.unmaking.ashless_mercy_doctrine": {
@@ -3681,8 +3681,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 133,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 149,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "version.unmaking.ruined_vessel_curse": {
@@ -3691,8 +3691,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 134,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 150,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "version.unmaking.tool_sacrificing_scripture": {
@@ -3701,8 +3701,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 135,
-    "file_sha256": "c0496128cd4590028f9a40923e3781e94d34a2994eb6fccb63387defeb2308eb"
+    "line": 151,
+    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1"
    }
   },
   "version.verdant_growth.garden_tender_scripture": {
@@ -3711,8 +3711,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 130,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 145,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "version.verdant_growth.thorn_hedge_scripture": {
@@ -3721,8 +3721,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 131,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 146,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "version.verdant_growth.wild_overgrowth_scripture": {
@@ -3731,8 +3731,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 132,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 147,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "version.verdant_growth.grafted_body_scripture": {
@@ -3741,8 +3741,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 133,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef"
+    "line": 148,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f"
    }
   },
   "version.void.null_scripture": {
@@ -3751,8 +3751,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 129,
-    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+    "line": 145,
+    "file_sha256": "3442ac6fcfa2d16b13e703330237c96d27a2bf7d39af41042798d50b8e598b00"
    }
   },
   "version.void.wandering_gap": {
@@ -3761,8 +3761,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 130,
-    "file_sha256": "6259df1b477422f3c13b9741753fad31d9927e78525f2d9f4240190ad3f4e963"
+    "line": 146,
+    "file_sha256": "3442ac6fcfa2d16b13e703330237c96d27a2bf7d39af41042798d50b8e598b00"
    }
   },
   "version.warleader.roaring_vanguard_scripture": {
@@ -3771,8 +3771,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 124,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 139,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "version.warleader.quiet_strategist_scripture": {
@@ -3781,8 +3781,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 125,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 140,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "version.warleader.iron_banner_scripture": {
@@ -3791,8 +3791,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 126,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 141,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "version.warleader.mercy_standard_scripture": {
@@ -3801,8 +3801,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 127,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 142,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "version.warleader.bannerbound_scripture": {
@@ -3811,8 +3811,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 128,
-    "file_sha256": "071a5e088ea50fbd30eee7d6d60e5b1a61aa1364e918d59976eb437fbcdcc229"
+    "line": 143,
+    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8"
    }
   },
   "version.water.source_bound_river_scripture": {
@@ -3821,8 +3821,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 132,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 147,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.water.still_pool_scripture": {
@@ -3831,8 +3831,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 133,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 148,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.water.salt_bitter_scripture": {
@@ -3841,8 +3841,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 134,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 149,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.water.mercy_rain_scripture": {
@@ -3851,8 +3851,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 135,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 150,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.water.vessel_bound_tidal_scripture": {
@@ -3861,8 +3861,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 136,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 151,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.water.ice_edged_current_scripture": {
@@ -3871,8 +3871,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 137,
-    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4"
+    "line": 152,
+    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593"
    }
   },
   "version.wax.sealkeeper_s_practice": {
@@ -3881,8 +3881,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 276,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+    "line": 292,
+    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c"
    }
   },
   "version.wax.honeyed_soft_wax_scripture": {
@@ -3891,8 +3891,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 280,
-    "file_sha256": "ea1a326f8cdf4b7ce137dfb63afb2579964d73a1af7302b26c536010c6934d81"
+    "line": 296,
+    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c"
    }
   },
   "version.weather.local_cloud_scripture": {
@@ -3901,8 +3901,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 118,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+    "line": 133,
+    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c"
    }
   },
   "version.weather.courtyard_weather_scripture": {
@@ -3911,8 +3911,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 120,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+    "line": 135,
+    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c"
    }
   },
   "version.weather.vessel_bound_weather_scripture": {
@@ -3921,8 +3921,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 121,
-    "file_sha256": "fce3b6069aeb8b6f8d2c61265bfbc0633cfb9ece60d81934958a41a12cd1aa83"
+    "line": 136,
+    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c"
    }
   },
   "version.wrestling.gentle_restraint_scripture": {
@@ -3931,8 +3931,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 121,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 137,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "version.wrestling.mountain_wrestling_scripture": {
@@ -3941,8 +3941,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 122,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 138,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "version.wrestling.weapon_binding_scripture": {
@@ -3951,8 +3951,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 123,
-    "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
+    "line": 139,
+    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50"
    }
   },
   "version.yang.gentle_sun": {
@@ -3961,8 +3961,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 129,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76"
+    "line": 144,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160"
    }
   },
   "version.yang.revealing_noon": {
@@ -3971,8 +3971,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 129,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76"
+    "line": 144,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160"
    }
   },
   "version.yang.relentless_summer": {
@@ -3981,8 +3981,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 129,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76"
+    "line": 144,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160"
    }
   },
   "version.yang.unforgiving_noon": {
@@ -3991,8 +3991,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 129,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76"
+    "line": 144,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160"
    }
   },
   "version.yin.preserving_yin_tradition": {
@@ -4001,8 +4001,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 123,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 138,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   },
   "version.yin.waning_assassin": {
@@ -4011,8 +4011,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 125,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 140,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   },
   "version.beastmastery.monster_tamer": {
@@ -4021,8 +4021,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 182,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 198,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "version.beastmastery.gentle_herdkeeper": {
@@ -4031,8 +4031,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 184,
-    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a"
+    "line": 200,
+    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603"
    }
   },
   "version.blacksmith.wandering_anvil_scripture": {
@@ -4041,8 +4041,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 187,
-    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21"
+    "line": 203,
+    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a"
    }
   },
   "version.blacksmith.imperial_armorer_scripture": {
@@ -4051,8 +4051,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 188,
-    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21"
+    "line": 204,
+    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a"
    }
   },
   "version.blacksmith.spirit_smith_scripture": {
@@ -4061,8 +4061,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 191,
-    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21"
+    "line": 207,
+    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a"
    }
   },
   "version.death.funeral_keeper_scripture": {
@@ -4071,8 +4071,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 168,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4"
+    "line": 184,
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547"
    }
   },
   "version.earth.road_builder_scripture": {
@@ -4081,8 +4081,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 153,
-    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+    "line": 169,
+    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c"
    }
   },
   "version.earth.tiller_s_mercy_scripture": {
@@ -4091,8 +4091,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 156,
-    "file_sha256": "26bd853da9d3e75e3cdef1a4c64cdf5ccc107a462fb4a54ed6fb42974d7d3064"
+    "line": 172,
+    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c"
    }
   },
   "version.equipment.unarmored_robe_master": {
@@ -4101,8 +4101,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 128,
-    "file_sha256": "49234ce77f3482b27132d7178d5720c44f3821b36ff68473da42273a4d76098d"
+    "line": 144,
+    "file_sha256": "e3cf27363ab2a2b81868d030b2c3b68ba84fc3ecb3164d75d9317b52dfee2ab8"
    }
   },
   "version.glass.lens_seer_scripture": {
@@ -4111,8 +4111,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 143,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 159,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "version.glass.architect_of_panes": {
@@ -4121,8 +4121,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 145,
-    "file_sha256": "ee464299b09700378a87876c818cce5a0045ff4c8423f4192b4bd36b14c2a5d0"
+    "line": 161,
+    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01"
    }
   },
   "version.harvesting_gathering.mortal_agrarian_scripture": {
@@ -4131,8 +4131,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 136,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 152,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.harvesting_gathering.wild_herb_seeker_scripture": {
@@ -4141,8 +4141,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 137,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 153,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.harvesting_gathering.beast_carver_scripture": {
@@ -4151,8 +4151,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 138,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 154,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.harvesting_gathering.root_respecting_scripture": {
@@ -4161,8 +4161,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 139,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 155,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.harvesting_gathering.sect_tithe_scripture": {
@@ -4171,8 +4171,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 140,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 156,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.harvesting_gathering.hazard_taker_scripture": {
@@ -4181,8 +4181,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 141,
-    "file_sha256": "2d8e5e59b2b1cd7168d0837dd76ae9fab61f6a2509437de6e6f40801893edeb0"
+    "line": 157,
+    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed"
    }
   },
   "version.ice.mirror_ice_scripture": {
@@ -4191,8 +4191,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 138,
-    "file_sha256": "f0f89c7dbedafcbc10c6981809aceae68eacc3451417e92adcc1badf280c6d40"
+    "line": 154,
+    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a"
    }
   },
   "version.illusion.pure_stage_scripture": {
@@ -4201,8 +4201,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 140,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 156,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "version.illusion.imageless_scripture": {
@@ -4211,8 +4211,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 145,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2"
+    "line": 161,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27"
    }
   },
   "version.imbuement.visible_mandate_scripture": {
@@ -4221,8 +4221,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 139,
-    "file_sha256": "a9401ba820bc907b51dd86174ac952e1358fb48b96acc4bdf1304536281a5415"
+    "line": 155,
+    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94"
    }
   },
   "version.jester.actor_of_borrowed_robes": {
@@ -4231,8 +4231,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 131,
-    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99"
+    "line": 147,
+    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567"
    }
   },
   "version.karma.witness_bound_ledger": {
@@ -4241,8 +4241,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 137,
-    "file_sha256": "633308d1da80e6d4cc6bf0a970d50d0aa8c7650c3e66f50fe073a9afcd634aeb"
+    "line": 153,
+    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044"
    }
   },
   "version.puppetry.hidden_thread_scripture": {
@@ -4251,8 +4251,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 144,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 159,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "version.puppetry.corpse_puppet_scripture": {
@@ -4261,8 +4261,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 145,
-    "file_sha256": "e1d7efa3e0ffe3d458a490257a0949bda346b8007d3f061ae7e26918a5e0d5d2"
+    "line": 160,
+    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b"
    }
   },
   "version.sand.mercy_of_the_open_dune": {
@@ -4271,8 +4271,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 132,
-    "file_sha256": "d65e7bb1e874920ed76f1ee7380e93ace7caf37c4c6f72893acbec48f4c706a8"
+    "line": 148,
+    "file_sha256": "f7fee5d9832ac16933a87803f6260b54be888b81b73be856024e7ed9f96aa196"
    }
   },
   "version.sect_stewardship.outer_gate_drudge_scripture": {
@@ -4281,8 +4281,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 113,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 127,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.sect_stewardship.inner_gate_scholar_scripture": {
@@ -4291,8 +4291,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 114,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 128,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.sect_stewardship.mission_hall_runner_scripture": {
@@ -4301,8 +4301,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 115,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 129,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.sect_stewardship.sect_servant_scripture": {
@@ -4311,8 +4311,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 116,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 130,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.sect_stewardship.clan_steward_scripture": {
@@ -4321,8 +4321,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 117,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 131,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.sect_stewardship.guest_official_scripture": {
@@ -4331,8 +4331,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 118,
-    "file_sha256": "8df8b58689b2c65306820a2682432478e5dc1fd49e221015cbc7f5328e70745d"
+    "line": 132,
+    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65"
    }
   },
   "version.smoke.ghost_smoke_scripture": {
@@ -4341,8 +4341,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 134,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14"
+    "line": 149,
+    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032"
    }
   },
   "version.sniper.spotter_dependent_scripture": {
@@ -4351,8 +4351,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 139,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2"
+    "line": 155,
+    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d"
    }
   },
   "version.spirit_companions.covenant_only_scripture": {
@@ -4361,8 +4361,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 133,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 149,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.spirit_companions.binder_s_iron_scripture": {
@@ -4371,8 +4371,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 134,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 150,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.spirit_companions.hosted_vessel_scripture": {
@@ -4381,8 +4381,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 135,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 151,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.spirit_companions.nameless_courtesy_scripture": {
@@ -4391,8 +4391,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 136,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 152,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.spirit_companions.shrine_bound_scripture": {
@@ -4401,8 +4401,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 139,
-    "file_sha256": "9a6e777f020e87601a95200564f93e7aa480c189fd720f76c6124ed0c9c483bf"
+    "line": 155,
+    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
    }
   },
   "version.talismans.paper_only_scripture": {
@@ -4411,8 +4411,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 127,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 143,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.talismans.brushbound_scripture": {
@@ -4421,8 +4421,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 128,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 144,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.talismans.slow_orthodoxy_scripture": {
@@ -4431,8 +4431,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 129,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 145,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.talismans.trigger_only_scripture": {
@@ -4441,8 +4441,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 130,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 146,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.talismans.one_family_scripture": {
@@ -4451,8 +4451,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 131,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 147,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.talismans.blood_ink_scripture": {
@@ -4461,8 +4461,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 132,
-    "file_sha256": "67fa41b7d333a9a593b82155141c0de6e2d418e2f4318f0346147d61ade0da5c"
+    "line": 148,
+    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4"
    }
   },
   "version.yin.moonless_auditor": {
@@ -4471,8 +4471,8 @@
    "kind": "aspect_version",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 124,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8"
+    "line": 139,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783"
    }
   }
  }

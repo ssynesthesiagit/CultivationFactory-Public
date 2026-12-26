@@ -131,6 +131,22 @@ You release one impossible causal line across a mile of sky toward a target whos
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Shoot the Clasp *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an ally within your weapon’s normal range becomes Grappled or Restrained | **Cost:** 4 CP
+Use *Scoot Shot* against the binding or gripping hand (AC 10). You deal no damage. On a hit, end the triggering condition and let the ally move 15 feet without provoking Opportunity Attacks. Hit or miss, gain an **Aimed Line** on the creature that imposed the condition until the end of your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Two Targets in One Sight *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** weapon range | **Cost:** 12 CP
+Choose two enemies on your **Aimed Lines**. Roll a ranged weapon attack with Advantage. After *Deadly Aim*, assign one die to each enemy and add your normal modifiers to both. Each hit deals `34d10` Piercing damage. If both hit, apply a different Snipe talent you know to each shot for free.
+
+---
+
 ## Variant Scriptures
 
 - **Close-Quarters Shooter:** Snipe talents work only within **30 feet**; gain *Perfect Shot* free and ignore 5-ft close-combat ranged Disadvantage.

@@ -127,6 +127,21 @@ A cathedral-sized tide of silent ash-smoke (`60-ft radius`, Dense Smoke for 1 mi
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Veil on Every Shoulder *(Void Realm, CL 21+)*
+When you spend a **Smoke Trace** on a creature, you may leave a 15-foot cube of Dense Smoke centered on it until the end of your next turn. The cube follows it and counts as your *Smoke Veil*. You and allies inside see clearly through it.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Draw the Cinders In *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Choose one of your *Smoke Veils* in range. Spend up to five **Smoke Traces** on enemies in range. Each makes a **Strength save**, taking `30d10` Fire damage and being pulled up to 60 feet toward the veil’s center on a failure, or taking half damage only on a success. You may immediately fire *Cinder Wisp* for free at one enemy now inside.
+
+---
+
 ## Variant Scriptures
 
 - **Incense Scripture:** Gain *Incense Calm* free (also clears mundane panic); your smoke is always scented and recognizable (cannot hide scent).

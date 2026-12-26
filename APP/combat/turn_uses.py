@@ -286,13 +286,13 @@ Charge without an action" (Lightning Sovereign Incarnation): a free copy of the 
 and once used is gone for the turn (or the round).  It is declared on the talent's own ``state`` effect:
 
   {"type": "state", "name": "court_of_charged_paths", "duration": "one_minute",
-   "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # "once": "turn" (default), "round" or "fight"
+   "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # its name or its id; "once": "turn" (default), "round" or "fight"
 
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
 Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (Void's Court of the Empty
 Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". ``"economy": "bonus_action"`` makes the copy that ("use Dirty Trick as a Bonus Action"), and
 ``"once": null`` leaves it unlimited, and ``"cp": 2`` is what the copy costs instead, ``"less": 2`` takes that much off its cost (at least 1 is paid). ``range_for`` also sets how far a teleport goes.
-``"techniques": 4`` in place of ``of`` means every Aspect technique of a base cost of 1 to 4 that takes an Action or a Bonus Action, and
+``"techniques": 4`` in place of ``of`` means every Aspect technique of a base cost of 1 to 4 (true: of any) that takes an Action or a Bonus Action, and
 ``"other_aspect": true`` offers only those of another Aspect than the technique used before. Without them a copy is as before.
 ``"bonus_actions": true`` in place of ``of`` means every ability of the user's that takes a Bonus Action.
 
@@ -334,8 +334,9 @@ def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
         for row in walk_effects([*(mechanic.get("effects") or []), *(row for option in mechanic.get("options") or [] for row in option.get("effects") or [])]):
             if isinstance(row, dict) and row.get("type") == "state" and row.get("free_use"):
                 # mechanic feeds the funding key; source_record is provenance. Equal here, but distinct fields.
-                out.extend({"state": str(row["name"]), "mechanic": key, "source_record": key, "range_for": row.get("range_for") or {}, **spec, "origin": "state"}
-                           for spec in row["free_use"])
+                every = [{"state": str(row["name"]), "mechanic": key, "source_record": key, "range_for": row.get("range_for") or {}, **spec, "origin": "state"}
+                         for spec in row["free_use"]]
+                out.extend(one for one in every if one not in out)  # each option of a choice may give the same state: that is one grant
     for provider in PROVIDERS:
         out.extend({**spec, "origin": provider_origin(provider)} for spec in provider(info) or [])
     return out
@@ -358,11 +359,11 @@ def _live(engine: Any, actor: Any, grant: dict[str, Any]) -> bool:
         grant.get("other_aspect") and grant["other_aspect"] == [aspect for aspect in used_aspects(engine, actor) if aspect][-1])
 
 
-def _aspect_technique(action: Any, up_to: int) -> bool:
+def _aspect_technique(action: Any, up_to: int | bool) -> bool:
     from .typed_executor import CP_POOLS
 
     return bool(((action.parameters or {}).get("typed") or {}).get("aspect")) and action.economy.value in ("ACTION", "BONUS_ACTION") \
-        and 0 < sum(amount for pool, amount in action.costs if pool in CP_POOLS) <= up_to
+        and 0 < (paid := sum(amount for pool, amount in action.costs if pool in CP_POOLS)) and (up_to is True or paid <= up_to)
 
 
 def _free_copies(info: dict[str, Any]) -> list[Any] | None:
@@ -375,13 +376,13 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
     for index, spec in enumerate(declared):
         wanted = [str(name) for name in spec.get("of") or ["an Aspect technique"]]
         for action in info["actions"]:
-            name = str(action.display_name)
+            name, typed = str(action.display_name), dict((action.parameters or {}).get("typed") or {})
+            source = typed.get("option_of") or typed.get("source")
             if action.economy == EconomyKind.NONE or not (
                     _aspect_technique(action, spec["techniques"]) if spec.get("techniques")
                     else action.economy.value == "BONUS_ACTION" and "typed" in (action.parameters or {}) if spec.get("bonus_actions")
-                    else any(name == want or name.startswith(want + ":") for want in wanted)):
+                    else any(want in (name, source) or name.startswith(want + ":") for want in wanted)):
                 continue
-            typed = dict((action.parameters or {}).get("typed") or {})
             feet = (spec.get("range_for") or {}).get(typed.get("source"))
             if feet is not None:
                 typed["range_ft"] = int(feet)
@@ -391,12 +392,16 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
             # "with one free Formula Intensification option": the CP one of this ability's own improvements adds
             waived = spec["waives"]["cp"] if spec.get("waives") and spec["waives"]["modifier"] in json.dumps(typed) else 0
             economy = action.economy if keep else EconomyKind(spec["economy"].upper()) if spec.get("economy") else EconomyKind.NONE
+            costs = (tuple(cost for cost in action.costs if isinstance(spec["costless"], str) and cost[0] != "resource:core." + spec["costless"]) if costless
+                     else tuple((pool, int(spec["cp"])) for pool, _ in action.costs) if spec.get("cp")
+                     else tuple((pool, max(1, amount - spec["less"])) for pool, amount in action.costs) if spec.get("less")
+                     else tuple((pool, amount - waived) for pool, amount in action.costs if amount > waived))
+            if costs != action.costs and typed.get("attack_modifier_selected"):  # one price for the whole copy: its modifiers ask nothing more on the hit
+                typed["attack_modifier_selected"] = {key: {**taken, "payment": []} for key, taken in typed["attack_modifier_selected"].items()}
             made.append(action.model_copy(update={
                 "source_definition_id": f"{action.source_definition_id}+free{index}",
                 "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else f"{spec['cp']} CP" if spec.get('cp') else 'free'})",
-                "economy": economy, **({"costs": tuple(cost for cost in action.costs if isinstance(spec["costless"], str) and cost[0] != "resource:core." + spec["costless"])} if costless else {"costs": tuple((pool, int(spec["cp"])) for pool, _ in action.costs)} if spec.get("cp")
-                                             else {"costs": tuple((pool, max(1, amount - spec["less"])) for pool, amount in action.costs)} if spec.get("less")
-                                             else {"costs": tuple((pool, amount - waived) for pool, amount in action.costs if amount > waived)} if waived else {}),
+                "economy": economy, "costs": costs,
                 "range_ft": int(feet) if feet is not None else action.range_ft,
                 "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once", "turn"),
                                                                   "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,

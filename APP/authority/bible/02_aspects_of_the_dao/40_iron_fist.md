@@ -159,6 +159,22 @@ Step forward, exhale every ounce of ornament, and throw one unadorned straight p
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Close the Gate Behind the Fist *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an Opened enemy within reach hits you | **Cost:** 5 CP
+End its Opened state and roll ten Iron Fist Dice. Reduce the damage by the total. If you are unarmed and holding Martial Focus, you also gain the benefits of Dodge until your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Three Knocks, One Answer *(Heavenly Emperor Realm, CL 31+)*
+**Replaces one Unarmed Strike** | **Cost:** 10 CP | **Use Limit:** Once per turn
+Choose an enemy within reach you hit with two different Unarmed Strike Forms this turn. Drive a third blow through it. The target and each enemy in a 60-foot cone behind it make a **Constitution save**. On a failure they take `34d10` Thunder damage and become Opened. On a success they take half damage only.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Soft Palm Scripture:** Cannot pick *Breaking Knuckle* as starter Form. **Benefit:** Gain **Palm Feint** free (and **Meridian-Sealing Palm** free at CL 5); `+1` to Iron Fist Save DCs.

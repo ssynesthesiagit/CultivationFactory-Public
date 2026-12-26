@@ -137,6 +137,22 @@ Infect the very rhythm of a foe's cultivation (Constitution save):
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Draw the Fever Down *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 5 CP
+Spend up to four Contagion Tokens from enemies in one of your Quarantine Veils in range. Change the Veil to Containment Mode and restore `4d10` HP per token to each ally inside. Each may also end Sickened or Poisoned.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Fever Breaks at Midnight *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy within 120 feet passes a save to end one of your Infection Effects | **Cost:** 8 CP
+Spend one of its Contagion Tokens. The effect ends and the enemy makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Silenced until the end of its next turn. On a success it takes half damage only. Either way, move its remaining tokens to another enemy in range, up to the normal cap.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Quarantine Physician Scripture:** Cannot deliberately infect noncombatants/civilians (only monsters, demons, undead, or active threats). **Benefit:** Gain **Purging Breath** or **Merciful Quarantine Physician** free, and `+2` to healing/purge rolls.

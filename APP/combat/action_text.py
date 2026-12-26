@@ -496,7 +496,7 @@ _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become
 def _distance(value: Any) -> str:
     """A printed distance in words: a number of feet, or a share of the mover's own Speed."""
     words = {"speed": "its Speed", "half_speed": "half its Speed", "half_fly_speed": "half its Fly Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement",
-             "half_trigger": "half as far as it was moved"}
+             "half_trigger": "half as far as it was moved", "trigger_damage": "as far as it would have been moved", "any": "any distance"}
     return words.get(value) or (f"{int(value)} feet" if value else "")
 
 
@@ -692,8 +692,12 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             state = _named_state(who, effect, typed, when)
         return state and state + (f", and at the start of each of its turns {_join(each)}" if each else "")
     if kind == "if_state" and not effect.get("names") and not effect.get("otherwise"):
-        states = [*(f"you are {_words(state)}" for state in effect.get("states") or []),
-                  *(f"{who} bears your {state.removeprefix('marked ')}" if state.startswith("marked ") else f"{who} is {_words(state)}" for state in effect.get("target_states") or [])]
+        def being(state: Any) -> str:
+            if isinstance(state, list):  # all of these
+                return " and ".join(map(being, state))
+            return f"{who} bears your {state.removeprefix('marked ')}" if state.startswith("marked ") else f"{who} is {_words(state)}"
+
+        states = [*(f"you are {_words(state)}" for state in effect.get("states") or []), *map(being, effect.get("target_states") or [])]
         children = _outcomes(effect.get("effects"), typed, who=who)
         return f"if {' or '.join(states)}, " + _join(children) if states and children else ""
     if kind == "ac_bonus":

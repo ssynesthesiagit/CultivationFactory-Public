@@ -16,7 +16,7 @@ from combat.realm_bands import REALMS, TOP
 from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
 from .semantic_validator import NonaspectsemanticStateValidator
 from .owner_subpaths import load_owner_subpaths
-from .subpath_excerpts import resolve_bible
+from .subpath_excerpts import published_subpaths
 
 _TRUSTED_INITIAL_CREATION_BOUNDARY = object()
 
@@ -122,6 +122,7 @@ def _authority_signature(root: Path) -> tuple:
     inputs = [
         identity_path,
         *(authority_root / name for name in files),
+        authority_root / "subpath_tradition_index_bible.json",
         *sorted((authority_root / "owner_subpaths.d").glob("*.json")),
         root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json",
         root / "catalog_authority/cat1/data/canonical_aspects.v1.json",
@@ -188,8 +189,7 @@ class NonAspectAuthorityService:
         foundation_traits = _read_json(self.authority_root / "Foundation_Trait_Reference_v0_6.json")
         foundation_runtime = _read_json(self.authority_root / "Foundation_Runtime_Authority_v0_4C.json")
         paths_master = _read_json(self.authority_root / "Tianxia_Path_Index_Master_P2A.json")
-        subpaths = _read_json(self.authority_root / "Tianxia_Subpath_Tradition_Index_Master_P2B.json")
-        subpaths["entries"] = self._bible_backed_subpaths(subpaths["entries"])
+        subpaths = published_subpaths(self.root)
         backgrounds = _read_json(self.authority_root / "Background_Core_Authority_v1.json")
 
         self.methods = {row["method_id"]: row for row in registry["methods"]}
@@ -216,32 +216,6 @@ class NonAspectAuthorityService:
 
         self.cat2_background_routes = _read_json(self.root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json")["records"]
         self.cat2_aspects = {row["canonical_aspect_id"]: row for row in _read_json(self.root / "catalog_authority/cat1/data/canonical_aspects.v1.json")["records"]}
-
-    @staticmethod
-    def _bible_backed_subpaths(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        """Typed Tradition Index entries with Bible-resolved source pointers.
-
-        The sealed index carries the typed progression; its pre-Bible corpus
-        pointers are replaced through the pinned Bible reader
-        (``resolve_bible``), keeping the same source field names.  A feature
-        the Bible does not map keeps its old pointer.
-        """
-        for entry in entries:
-            for feature in entry.get("feature_progression") or []:
-                key = str(feature.get("canonical_id") or "")
-                resolved = resolve_bible(key, "")
-                if resolved is None:
-                    continue
-                _text, provenance = resolved
-                feature["source"] = {
-                    "corpus_path": provenance["path"],
-                    "factory_source_path": provenance["path"],
-                    "source_file_sha256": provenance["file_sha256"],
-                    "line_start": provenance["line"],
-                    "line_end": provenance["end_line"],
-                    "section_sha256": provenance["text_sha256"],
-                }
-        return entries
 
     def _load_resolver(self):
         path = self.authority_root / "open_ended_compatibility_resolver.py"

@@ -116,6 +116,22 @@ Seize ANY creature within reach—regardless of size, phase, or divinity—and d
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Catch the Second Wrist *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a creature in reach hits you while you Grapple another enemy | **Cost:** 5 CP
+Release your first hold to catch the attacker. It makes a **Strength save**. On a failure, negate the hit and **Grapple** the attacker with the freed hand. On a success, halve the damage. If the first enemy was Pinned, it falls **Prone** when released.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Wheel Keeps Turning *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** reach | **Cost:** 11 CP
+Swing one enemy you Grapple through every other enemy in reach. Each other enemy makes a **Dexterity save**, taking `34d10` Bludgeoning damage and falling **Prone** on a failure, or taking half damage on a success. The creature you swung takes `34d10` Bludgeoning damage once. You keep your grip. If any enemy failed, immediately **Work the Hold**.
+
+---
+
 ## Variant Scriptures
 
 - **Gentle Restraint Scripture:** Trade *Choke Hold, Living Weapon, Piledriver, Tombstone Burial* for *Pin* free (+ *Capture Specialist* free at CL 7), zero-damage Wrestling options, and Advantage rescuing/restraining safely.

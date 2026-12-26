@@ -11,7 +11,6 @@ ordinary movement. Actual occupancy is checked only by native step execution,
 which records unseen contact. Neither query mutates state or grants information.
 """
 from contextlib import contextmanager
-from types import SimpleNamespace
 from typing import Any
 from dataclasses import dataclass
 from collections.abc import Callable, Sequence
@@ -584,20 +583,21 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
         from .movement_routes import crossing, routes as ways
 
         with crossing(engine, actor, ctx.target.entity_id):
-            moves = {key: SimpleNamespace(destination=path[-1], canonical_path=path, movement_cost_ft=path_cost(engine, actor, path))
+            moves = {key: (path, path_cost(engine, actor, path))
                      for key, path in ways(engine, actor, feet, through=(ctx.target.entity_id,), require_through=True).items()}
     else:
-        moves = candidates(engine, actor, feet, intent, ctx.source)
+        moves = {key: (Route(move.canonical_path, move.metadata.get("movement_mode", "walk")), move.movement_cost_ft)
+                 for key, move in candidates(engine, actor, feet, intent, ctx.source).items()}
     if not moves:
         ctx.rider(f"{ctx.action.display_name}: {actor.display_name} has no legal {feet}-foot step, so it does not move.")
         return
     exempt = [] if spec.get("exempt_from") == "nobody" else [row.entity_id for row in (ctx.targets or ([ctx.target] if ctx.target else []))]
     spared = ", ".join(engine.state.actors[key].display_name for key in exempt)
-    ordered = sorted(moves, key=lambda key: (moves[key].movement_cost_ft, moves[key].destination.y, moves[key].destination.x))
+    ordered = sorted(moves, key=lambda key: (moves[key][1], moves[key][0][-1].y, moves[key][0][-1].x))
     picked = needle.ask_movement(engine, intent, needle.checkpoint_id(engine, "quiet_step", ctx.source), actor,
                         needle.CHOICE + "move_without_provoking",
-                        {moves[key].destination: (moves[key].canonical_path, moves[key].movement_cost_ft) for key in ordered},
-                        option_ids={moves[key].destination: key for key in ordered}, allow_decline=bool(spec.get("optional")), default="decline" if spec.get("optional") else "first",
+                        {moves[key][0][-1]: moves[key] for key in ordered},
+                        option_ids={moves[key][0][-1]: key for key in ordered}, allow_decline=bool(spec.get("optional")), default="decline" if spec.get("optional") else "first",
                         prompt=f"{ctx.action.display_name}: {actor.display_name} may step up to {feet} feet"
                                + (f" without provoking an opportunity attack from {spared}" if spared else "") + ".",
                         target_id=exempt[0] if len(exempt) == 1 else None,
@@ -606,7 +606,7 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
         return
     from .movement_routes import checkpoint_step
 
-    checkpoint_step(engine, actor, moves[picked[0]].canonical_path, ctx.source, distance=feet,
+    checkpoint_step(engine, actor, moves[picked[0]][0], ctx.source, distance=feet,
                     intent=intent, ignore_oa_from=tuple(exempt))
 
 
@@ -738,6 +738,7 @@ def reposition(ctx, row):
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
+    from .event_filters import _in_state
     from .typed_executor import _declared_subjects, bears_mark, condition_immune, movement_distance_ft, teleport_blocked, teleport_subject
     from .movement_paths import resolve
     from .movement_steps import measured_from
@@ -788,7 +789,8 @@ def reposition(ctx, row):
             elif subject.position.z == 0:
                 routes = {(cell.x, cell.y, cell.z): route for cell, (route, _) in engine.grid.reachable(subject.position, movement_ft=feet,
                           occupied_cells=engine._occupied_cells_except(subject.entity_id), footprint=body, edge_allowed=fits).items()}
-            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
+            cells = [cell for cell in cells if (route := routes.get((cell.x, cell.y, cell.z)))
+                     and (not row.get("oa_unless_marked") or path_cost(engine, subject, route) <= feet)]  # it walks: rough ground costs double
         # The settled save, not an unrelated latest journal roll, owns the
         # printed failure-margin exception. Absent metadata remains safe-only.
         margin = (int(ctx.save_dc) - int(ctx.save_result.total)
@@ -834,10 +836,13 @@ def reposition(ctx, row):
         peers = [other for other in engine.state.actors.values() if other.active
                  and other.entity_id != subject.entity_id and other.team_id != controller.team_id]
         peers = [other for other in peers if can_see(engine, controller, other)]
+        prey = [other for other in peers if row.get("to_strike") and (row["to_strike"] is True or _in_state(engine, controller, other, row["to_strike"]))]
         def score(cell):
             return min((engine.grid.distance_ft(cell, other.position) for other in peers),
                        default=engine.grid.distance_ft(cell, controller.position))
-        order = sorted(cells, key=lambda cell: (-score(cell), cell.y, cell.x, cell.z))
+        # "move and make one attack" (``to_strike``: true, or the state of the one it is to strike): the square nearest to its prey comes first.
+        near = (lambda cell: min(engine.grid.distance_ft(cell, other.position) for other in prey)) if prey else (lambda cell: -score(cell))
+        order = sorted(cells, key=lambda cell: (near(cell), cell.y, cell.x, cell.z))
         verb = "teleport" if teleport else "move"
         try:
             chosen = needle.ask(engine, ctx.intent,

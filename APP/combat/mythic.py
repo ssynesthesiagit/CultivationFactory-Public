@@ -176,16 +176,28 @@ class Dao:
         return {"effects": effects, "blocks": [*rows.get("blocks", []), *faster, *([{"block": "passive_traits", "keeps_compiling": True, "passive_traits": moves}] if moves else [])]}
 
     def _decree(self, aspect: str, rows: dict[str, Any], key: str) -> dict[str, Any]:
-        world = self.cl >= LEVELS[-1] and aspect == self.leading
         effects = []
         for on in rows["on"]:  # each act of an enemy breaks it once, whatever the act does (the row's group is the Decree)
-            punishment = [_damage("Dao World" if world else "Decree", self.types), *rows.get("effects", []), *on.get("effects", [])]
-            if rows.get("save") and not world:
-                punishment = [self._save(rows["save"], punishment)]
+            punishment = self._punishment(aspect, on)
             limits = {word: value for word, value in on.items() if word not in ("of", "effects")}
             who, side = ("subject", {"on": "enemy"}) if on.get("of") == "subject" else ("actor", {"by": "enemy", "to": "actor"})
             effects.append({"type": "on_event", **side, "limit": "once_per_use", **limits, who: [f"inside {self.territory_of(aspect)[1]}", *_listed(on.get(who))], "effects": punishment})
         return {"effects": effects}
+
+    def _punishment(self, aspect: str, on: dict[str, Any]) -> list[dict[str, Any]]:
+        """What a creature suffers that breaks this Aspect's Decree by ``on``."""
+        rows, world = self.rows[aspect]["decree"], self.cl >= LEVELS[-1] and aspect == self.leading
+        harm = [_damage("Dao World" if world else "Decree", self.types), *rows.get("effects", []), *on.get("effects", [])]
+        return [self._save(rows["save"], harm)] if rows.get("save") and not world else harm
+
+    def path_gifts(self) -> dict[str, Any]:
+        """The Path's own gifts that speak of the leading Dao, with its words: its Territory and how far it reaches, its damage types and its Decree."""
+        if len(self.daos.get(self.leading, ())) < 3:
+            return {}
+        ground, name = self.territory_of(self.leading)
+        words = {"territory": name, "ground": ground, "reach": self.reach_of(self.leading), "leading": damage_types(self.leading), "decrees": [f"{KEY}{aspect}.decree" for aspect, held in self.daos.items() if "Decree" in held],
+                 "decree": self._punishment(self.leading, self.rows[self.leading]["decree"]["on"][0])}
+        return {key: _filled(self.mechanics[key], **words) for key in self.ids if key.startswith(tuple(f"{path}.feature." for path in self.paths)) and key in self.mechanics}
 
     def _origin(self, aspect: str, rows: dict[str, Any], key: str) -> dict[str, Any]:
         types = [kind.upper() for kind in damage_types(aspect)]
@@ -280,11 +292,12 @@ def dao_types(ctx: Any, kinds: list[str]) -> list[str]:
 
 def at_least(ctx: Any, dice: Any, *, strike: bool) -> Any:
     """The damage dice of a hit with the Dao Body behind it: once per turn no fewer than its own; every other strike of a Body Refiner
-    has the Proficiency Bonus on top."""
+    has the Proficiency Bonus on top. A strike with ``floor_again`` does it although it was done this turn."""
     from .effect_eligibility import once_gate
 
     body = _body_of(ctx.engine, ctx.actor)
-    if not body or dice.count * (dice.sides + 1) >= body["dice"]["count"] * (body["dice"]["sides"] + 1) or once_gate(ctx.engine, ctx.actor, "once_per_turn:dao_body", "turn"):
+    if not body or dice.count * (dice.sides + 1) >= body["dice"]["count"] * (body["dice"]["sides"] + 1) \
+            or not ctx.typed.get("floor_again") and once_gate(ctx.engine, ctx.actor, "once_per_turn:dao_body", "turn"):
         return dice.model_copy(update={"modifier": dice.modifier + ctx.numbers["pb"]}) if body and strike and body["worn"] else dice
     once_gate(ctx.engine, ctx.actor, "once_per_turn:dao_body", "turn", spend=True)
     return dice.model_copy(update=body["dice"])

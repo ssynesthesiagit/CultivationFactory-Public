@@ -55,7 +55,7 @@ def _swing(f, die):
 
 def test_paid_moves():
     for fid, button, target, mover, cost in (
-            ("cloud_walker.feature.heavenly_leap", "Heavenly Leap: Alone to 0,10", None, ME, 3),
+            ("cloud_walker.feature.heavenly_leap", "Heavenly Leap: Alone", None, ME, 3),
             ("kite_cultivator.feature.wind_tether", "Wind Tether", ALLY, ALLY, 2)):
         f = Fight([QI + fid], qi=9)
         who = f.e.state.actors[mover]

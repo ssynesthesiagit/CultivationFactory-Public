@@ -124,6 +124,22 @@ Your flesh becomes indestructible celestial bronze-and-starlight metal surrounde
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Needle Becomes the North Pole *(Void Realm, CL 21+)*
+**Trigger:** you hit with *Needle Flick* | **Cost:** 5 CP
+Drive the needle in as a lodestone. Choose up to three other enemies within 30 feet of the target. Each makes a **Strength save**, with Disadvantage if wearing metal armor. On a failure pull it up to 30 feet toward the needle and knock it **Prone**. On a success pull it 5 feet only.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Tiger Rings the Bell *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 90 ft | **Cost:** 12 CP
+Choose one enemy and strike your Metal Medium. The enemy makes a **Constitution save**, taking `30d10` Thunder damage on a failure or half on a success. If it is Bloodied after the toll, every ally within 60 feet of it gains *Sharpen* on one weapon for 1 minute. Each such weapon scores a critical hit against that enemy on 17–20 while sharpened.
+
+---
+
 ## Variant Scriptures
 
 - **Iron Body Only:** You cannot make ranged Metal attacks beyond 15 feet; gain *Iron Skin Moment* and *Iron-Bone Internal Method* (when eligible) free, plus `+1 AC`.

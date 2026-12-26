@@ -262,7 +262,7 @@ def piercing_area(ctx, row):
             if cells:
                 entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 0, obj.object_id, obj))
     for wall in walls_struck(engine, origin, aim, area, {}):
-        entries.append((engine.grid.distance_ft(origin, wall.section), 0, wall.object_id, wall))
+        entries.append((engine.grid.distance_ft(origin, wall.position), 0, wall.object_id, wall))
     ctx.damage_cache['_ordered_objects'] = True
     row, broken = dict(row), False
     for _, kind, _, target in sorted(entries, key=lambda e: e[:3]):
@@ -643,7 +643,8 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     Disadvantage exactly as it would on the creature's own turn. "at": "target" keeps it to the effect's own
     target, "melee" to a melee attack, "family" to that kind of weapon ("axe"), "advantage" and "disadvantage" are how it
     rolls, and "on_hit" is what a hit adds. "by": "target" makes the effect's target attack an enemy of the user, who chooses
-    which; "nearest": it attacks the creature nearest to it, whoever that is. "against": only creatures in this state (combat/event_filters.py).
+    which; "nearest": it attacks the creature nearest to it, whoever that is. "floor_again": with the
+    Dao Body's least damage although a hit had it this turn (combat/mythic.py at_least). "against": only creatures in this state (combat/event_filters.py).
     """
     from .event_filters import _in_state
     from .typed_executor import block_attack
@@ -662,10 +663,10 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
                             chooser=ctx.actor if forced else None, anyone=bool(eff.get("nearest"))) if actor else {}
     if eff.get("family"):
         pairs = {key: pair for key, pair in pairs.items() if suits(pair[0].parameters["typed"], {eff["family"]})}
-    if eff.get("against"):
-        pairs = {key: pair for key, pair in pairs.items() if _in_state(engine, ctx.actor, pair[1], eff["against"])}
     if not pairs and forced:  # bare-handed: its Unarmed Strike
         unarmed, pairs = True, _weapon_targets(engine, actor, unarmed=True, chooser=ctx.actor, anyone=bool(eff.get("nearest")))
+    if eff.get("against"):
+        pairs = {key: pair for key, pair in pairs.items() if _in_state(engine, ctx.actor, pair[1], eff["against"])}
     if eff.get("nearest"):
         feet = {other.entity_id: engine._distance_actor_to_actor(actor, other) for other in engine.state.actors.values() if other.active and other is not actor}
         pairs = {key: pair for key, pair in pairs.items() if feet[pair[1].entity_id] == min(feet.values())}
@@ -689,8 +690,7 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     typed = {key: value for key, value in ((weapon.parameters or {}).get("typed") or {}).items() if key in (
         'weapon', 'numbers', 'source', 'duration', 'mundane', 'proficient', 'magic_bonus', 'aspect',
         'range_ft', 'long_range_ft', 'disadvantage')}
-    if eff.get('disadvantage'):
-        typed['disadvantage'] = True
+    typed.update({how: True for how in ('disadvantage', 'floor_again') if eff.get(how)})
     typed['effects'] = [attack]
     block_attack(replace(ctx, actor=actor, action=attack_action(engine, actor, weapon, weapon), targets=[enemy], target=enemy,
                          typed=typed, damage_cache={}), attack)
@@ -760,9 +760,12 @@ def options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_i
 
 def run(ctx: Any, row: dict[str, Any]) -> None:
     """``effects`` for one of the prices in ``ways``. ``payer`` "target": that creature is asked; ``ways`` "act": one more of
-    something its act has just cost; ``otherwise``: what happens when nothing is paid; ``unable``: when it has nothing to pay with."""
+    something its act has just cost; ``otherwise``: what happens when nothing is paid; ``unable``: when it has nothing to pay with.
+    ``if_any``: offered only while this amount is not 0 ("excess")."""
     from .typed_executor import run_effects
 
+    if row.get("if_any") and not ctx.formula(row["if_any"]):
+        return
     actor = ctx.target if row.get("payer") == "target" else ctx.actor
     ways = [[{"resource_id": spent, "amount": 1}] for spent in paid_relocation.paid(ctx.engine, actor)] if row.get("ways") == "act" else row.get("ways")
     affordable = {str(index): paid for index, paid in enumerate(ways or ([] if row.get("ways") == "act" else [[]]))
@@ -1770,6 +1773,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "loop_back": movement_steps.loop_back,
     "surface_translation": spatial_areas.move_surface,
     "move_zone": move_zone,
+    "suffer_entry": zones.suffer_entry,
+    "from_each_area": zones.from_each_area,
     "change_facets": joined_areas.change_facets,
     "keep_kind": kept_kinds.keep,
     "choose_system": chosen_system.choose,

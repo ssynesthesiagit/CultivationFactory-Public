@@ -123,6 +123,22 @@ Lock your Fitted Armor into an immovable immortal citadel:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Draw the Laces Tight *(Void Realm, CL 21+)*
+**Bonus Action** | **Requirement:** Fitted Armor | **Cost:** 5 CP | **Duration:** 1 minute
+Choose a willing armored ally within 60 feet. A second set of laces runs from your armor to theirs. While they remain within range, you may use your Armaments Guard Reactions for them as if you wore their armor. Each time you do, both of you gain `4d10` Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Shed the Iron Scales *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Requirement:** Fitted Armor | **Area:** 90-foot cone | **Cost:** 11 CP
+Launch your outer plates. Enemies in the cone make a **Dexterity save**. On a failure they take `30d10` Piercing damage and are Blinded until the start of your next turn. On a success they take half damage only. Your AC drops by 2 until the plates return at the start of your next turn. You may recall them early with *Instant Harness*.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Unarmored Robe Master:** Cannot wear Medium or Heavy armor. **Benefit:** Gain **Reinforced Robes** free and treat fitted robes as Fitted Armor for all Way of Armaments talents.

@@ -113,6 +113,22 @@ The entire battlefield clicks into place at once as a **60-ft-radius Emanation**
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Springboard Catch *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an ally within 10 feet of your Tripwire fails a Dexterity save against an area effect | **Cost:** 5 CP
+Snap the wire under the ally’s heels. Launch the ally up to 40 feet to an open space where it lands safely. If it clears the area, it escapes the effect. Otherwise it rolls the save again with Advantage. The Tripwire stays armed.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Every Dart Has a String *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Duration:** 1 minute | **Cost:** 9 CP
+Fit up to five of your Dart Mechanisms with retrieval cords. A dart that misses reels back and rearms its trap. A dart that hits deals `6d10` extra Piercing damage. The victim makes a **Strength save**. On a failure pull it up to 60 feet toward any one of your Snares in range. On a success it stays put.
+
+---
+
 ## Variant Scriptures & Script-Sealed Mechanist
 
 - **Battle Trapper:** Cannot leave passive floor traps; gain *Trap Wielder* free at CL 1—every trap snaps immediately into combat.

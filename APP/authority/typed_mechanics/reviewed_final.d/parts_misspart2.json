@@ -5353,7 +5353,7 @@
      "applies_to": "target",
      "duration": "concentration",
      "condition_data": {
-      "label": "Halo of the Merciful Sovereign: Resistance to all damage from Unclean foes; it absorbs the first 25 damage",
+      "label": "Halo of the Merciful Sovereign: Resistance to all damage from Unclean foes; damage it still absorbs: 25",
       "absorbs": 25,
       "rule": {
        "damage_resistance_rules": [

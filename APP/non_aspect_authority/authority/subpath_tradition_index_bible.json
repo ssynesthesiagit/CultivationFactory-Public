@@ -28,6 +28,16 @@
           "canonical_id": "tianxia.subpath.body.flesh_crucible.feature.world_shaking_stomp",
           "display_name": "World-Shaking Stomp",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.flesh_crucible.feature.a_fistful_of_soldiers",
+          "display_name": "A Fistful of Soldiers",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.flesh_crucible.feature.piledriver",
+          "display_name": "Piledriver",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -70,6 +80,16 @@
           "canonical_id": "tianxia.subpath.body.iron_shirt.feature.invincible_iron",
           "display_name": "Invincible Iron",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.iron_shirt.feature.the_bell_still_rings",
+          "display_name": "The Bell Still Rings",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.iron_shirt.feature.a_bell_without_a_clapper",
+          "display_name": "A Bell Without a Clapper",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -111,6 +131,16 @@
           "canonical_id": "tianxia.subpath.body.stone_fist.feature.heaven_cracking_blow",
           "display_name": "Heaven-Cracking Blow",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.stone_fist.feature.find_the_mortar",
+          "display_name": "Find the Mortar",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.stone_fist.feature.through_the_breach",
+          "display_name": "Through the Breach",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -152,6 +182,16 @@
           "canonical_id": "tianxia.subpath.body.sumo.feature.immovable_god",
           "display_name": "Immovable God",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sumo.feature.straw_boundary",
+          "display_name": "Straw Boundary",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sumo.feature.clear_the_ring",
+          "display_name": "Clear the Ring",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -193,6 +233,16 @@
           "canonical_id": "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk",
           "display_name": "Heavenly Drunk",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.drunken_fist.feature.wrong_foot",
+          "display_name": "Wrong Foot",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.drunken_fist.feature.pass_the_cup",
+          "display_name": "Pass the Cup",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -234,6 +284,16 @@
           "canonical_id": "tianxia.subpath.body.mantis_style.feature.death_of_a_thousand_cuts",
           "display_name": "Death of a Thousand Cuts",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.mantis_style.feature.the_second_hook",
+          "display_name": "The Second Hook",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.mantis_style.feature.cut_at_the_weakest_joint",
+          "display_name": "Cut at the Weakest Joint",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -275,6 +335,16 @@
           "canonical_id": "tianxia.subpath.body.jujutsu.feature.empty_body",
           "display_name": "Empty Body",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.jujutsu.feature.offer_the_sleeve",
+          "display_name": "Offer the Sleeve",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.jujutsu.feature.borrow_the_charge",
+          "display_name": "Borrow the Charge",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -316,6 +386,16 @@
           "canonical_id": "tianxia.subpath.body.bojutsu.feature.heavenly_staff_barrier",
           "display_name": "Heavenly Staff Barrier",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.bojutsu.feature.between_the_ends",
+          "display_name": "Between the Ends",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.bojutsu.feature.heaven_turns_on_a_staff",
+          "display_name": "Heaven Turns on a Staff",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -357,6 +437,16 @@
           "canonical_id": "tianxia.subpath.body.karate.feature.isshun_sengeki",
           "display_name": "Isshun Sengeki",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.karate.feature.one_breath_two_points",
+          "display_name": "One Breath, Two Points",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.karate.feature.the_instant_before",
+          "display_name": "The Instant Before",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -398,6 +488,16 @@
           "canonical_id": "tianxia.subpath.body.yamabushi.feature.avatar_of_the_mountain",
           "display_name": "Avatar of the Mountain",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.yamabushi.feature.beneath_the_falls",
+          "display_name": "Beneath the Falls",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.yamabushi.feature.the_peak_bows",
+          "display_name": "The Peak Bows",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -439,6 +539,16 @@
           "canonical_id": "tianxia.subpath.body.bone_monarch.feature.sovereign_reconstruction",
           "display_name": "Sovereign Reconstruction",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.bone_monarch.feature.shared_marrow",
+          "display_name": "Shared Marrow",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.bone_monarch.feature.the_throne_walks",
+          "display_name": "The Throne Walks",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -480,6 +590,16 @@
           "canonical_id": "tianxia.subpath.body.kensei.feature.sword_saint_incarnation",
           "display_name": "Sword Saint Incarnation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.kensei.feature.draw_through_the_palm",
+          "display_name": "Draw Through the Palm",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.kensei.feature.five_cuts_in_the_scabbard",
+          "display_name": "Five Cuts in the Scabbard",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -521,6 +641,16 @@
           "canonical_id": "tianxia.subpath.body.shinobi.feature.vanishing_flesh",
           "display_name": "Vanishing Flesh",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.shinobi.feature.leave_a_witness",
+          "display_name": "Leave a Witness",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.shinobi.feature.the_wrong_assassin",
+          "display_name": "The Wrong Assassin",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -562,6 +692,16 @@
           "canonical_id": "tianxia.subpath.body.goruden.feature.immortal_gold",
           "display_name": "Immortal Gold",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.goruden.feature.gold_leaf",
+          "display_name": "Gold Leaf",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.goruden.feature.a_thousand_golden_faces",
+          "display_name": "A Thousand Golden Faces",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -603,6 +743,16 @@
           "canonical_id": "tianxia.subpath.body.ryujin.feature.ryujin_ascendant_form",
           "display_name": "Ryūjin Ascendant Form",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.ryujin.feature.ride_the_fork",
+          "display_name": "Ride the Fork",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.ryujin.feature.thunder_follows_lightning",
+          "display_name": "Thunder Follows Lightning",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -645,6 +795,16 @@
           "canonical_id": "tianxia.subpath.body.kukishin.feature.hollow_immortal",
           "display_name": "Hollow Immortal",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.kukishin.feature.the_space_between_ribs",
+          "display_name": "The Space Between Ribs",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.kukishin.feature.leave_the_soul_behind",
+          "display_name": "Leave the Soul Behind",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -686,6 +846,16 @@
           "canonical_id": "tianxia.subpath.body.oni_blood.feature.crimson_oni",
           "display_name": "Crimson Oni",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.oni_blood.feature.bite_the_mask",
+          "display_name": "Bite the Mask",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.oni_blood.feature.the_hunger_changes_hosts",
+          "display_name": "The Hunger Changes Hosts",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -727,6 +897,16 @@
           "canonical_id": "tianxia.subpath.body.jigoku.feature.asura_s_rage",
           "display_name": "Asura's Rage",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.jigoku.feature.swallow_the_furnace",
+          "display_name": "Swallow the Furnace",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.jigoku.feature.scars_that_open_inward",
+          "display_name": "Scars That Open Inward",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -769,6 +949,16 @@
           "canonical_id": "tianxia.subpath.body.sky_treading_tendon_school.feature.body_crosses_heaven",
           "display_name": "Body Crosses Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sky_treading_tendon_school.feature.climb_the_falling_man",
+          "display_name": "Climb the Falling Man",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sky_treading_tendon_school.feature.heel_above_the_clouds",
+          "display_name": "Heel Above the Clouds",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -812,6 +1002,16 @@
           "canonical_id": "tianxia.subpath.body.returning_heaven_momentum_body.feature.heaven_returning_impact",
           "display_name": "Heaven-Returning Impact",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.returning_heaven_momentum_body.feature.keep_the_change",
+          "display_name": "Keep the Change",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.returning_heaven_momentum_body.feature.the_road_doubles_back",
+          "display_name": "The Road Doubles Back",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -854,6 +1054,16 @@
           "canonical_id": "tianxia.subpath.body.vermilion_gate_guardian_body.feature.heaven_s_closed_gate",
           "display_name": "Heaven's Closed Gate",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.vermilion_gate_guardian_body.feature.the_posts_are_paired",
+          "display_name": "The Posts Are Paired",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.vermilion_gate_guardian_body.feature.bar_the_four_roads",
+          "display_name": "Bar the Four Roads",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -895,6 +1105,16 @@
           "canonical_id": "tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea",
           "display_name": "Moon over the Reed Sea",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.white_heron_crescent_body.feature.the_reed_bends_back",
+          "display_name": "The Reed Bends Back",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.white_heron_crescent_body.feature.two_banks_of_the_river",
+          "display_name": "Two Banks of the River",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -936,6 +1156,16 @@
           "canonical_id": "tianxia.subpath.body.sun_piercing_bow_body.feature.star_piercing_shot",
           "display_name": "Star-Piercing Shot",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sun_piercing_bow_body.feature.nail_the_horizon",
+          "display_name": "Nail the Horizon",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.sun_piercing_bow_body.feature.a_constellation_drawn_taut",
+          "display_name": "A Constellation Drawn Taut",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -979,6 +1209,16 @@
           "canonical_id": "tianxia.subpath.body.hundred_venom_body.feature.myriad_venom_immortal",
           "display_name": "Myriad-Venom Immortal",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_venom_body.feature.draw_the_poison",
+          "display_name": "Draw the Poison",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_venom_body.feature.three_sovereigns_at_war",
+          "display_name": "Three Sovereigns at War",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1022,6 +1262,16 @@
           "canonical_id": "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.eighth_gate_heaven_defying_gate",
           "display_name": "Eighth Gate: Heaven-Defying Gate",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.close_one_door",
+          "display_name": "Close One Door",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.eight_doors_slam_shut",
+          "display_name": "Eight Doors Slam Shut",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1065,6 +1315,16 @@
           "canonical_id": "tianxia.subpath.body.hundred_beast_scripture.feature.sovereign_of_ten_thousand_beasts",
           "display_name": "Sovereign of Ten Thousand Beasts",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_beast_scripture.feature.shed_the_skin",
+          "display_name": "Shed the Skin",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_beast_scripture.feature.the_pack_takes_shape",
+          "display_name": "The Pack Takes Shape",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1107,6 +1367,16 @@
           "canonical_id": "tianxia.subpath.body.nine_star_meridian_body.feature.nine_star_incarnation",
           "display_name": "Nine-Star Incarnation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.nine_star_meridian_body.feature.a_star_in_reserve",
+          "display_name": "A Star in Reserve",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.nine_star_meridian_body.feature.bring_down_the_constellation",
+          "display_name": "Bring Down the Constellation",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1150,6 +1420,16 @@
           "canonical_id": "tianxia.subpath.body.heaven_thunder_drum_body.feature.world_shaking_cadence",
           "display_name": "World-Shaking Cadence",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_thunder_drum_body.feature.the_answering_beat",
+          "display_name": "The Answering Beat",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_thunder_drum_body.feature.march_of_the_second_heart",
+          "display_name": "March of the Second Heart",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1192,6 +1472,16 @@
           "canonical_id": "tianxia.subpath.body.heaven_binding_chain_body.feature.heaven_binding_prison",
           "display_name": "Heaven-Binding Prison",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_binding_chain_body.feature.draw_the_net",
+          "display_name": "Draw the Net",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_binding_chain_body.feature.reel_in_the_prison",
+          "display_name": "Reel in the Prison",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1233,6 +1523,16 @@
           "canonical_id": "tianxia.subpath.body.five_viscera_immortal_furnace.feature.inner_cosmos_furnace",
           "display_name": "Inner Cosmos Furnace",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.five_viscera_immortal_furnace.feature.medicine_on_the_breath",
+          "display_name": "Medicine on the Breath",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.five_viscera_immortal_furnace.feature.the_outer_circuit",
+          "display_name": "The Outer Circuit",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1277,6 +1577,16 @@
           "canonical_id": "tianxia.subpath.body.still_water_draw_body.feature.heaven_divided_before_sound",
           "display_name": "Heaven Divided Before Sound",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.still_water_draw_body.feature.cut_across_the_wake",
+          "display_name": "Cut Across the Wake",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.still_water_draw_body.feature.the_blade_arrives_first",
+          "display_name": "The Blade Arrives First",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1318,6 +1628,16 @@
           "canonical_id": "tianxia.subpath.body.thousand_fold_steel_body.feature.body_beyond_the_hammer",
           "display_name": "Body Beyond the Hammer",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_both_faces",
+          "display_name": "Quench Both Faces",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.thousand_fold_steel_body.feature.return_to_the_anvil",
+          "display_name": "Return to the Anvil",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1360,6 +1680,16 @@
           "canonical_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.adamantine_descent",
           "display_name": "Adamantine Descent",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.ground_the_ward",
+          "display_name": "Ground the Ward",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.adamant_thunderbolt_body.feature.lightning_strikes_the_breach",
+          "display_name": "Lightning Strikes the Breach",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1402,6 +1732,16 @@
           "canonical_id": "tianxia.subpath.body.seven_coiled_serpent_spine.feature.seventh_coil_heaven_swallowing_serpent",
           "display_name": "Seventh Coil: Heaven-Swallowing Serpent",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.seven_coiled_serpent_spine.feature.wind_around_the_prey",
+          "display_name": "Wind Around the Prey",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.seven_coiled_serpent_spine.feature.unwind_the_spine",
+          "display_name": "Unwind the Spine",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1444,6 +1784,16 @@
           "canonical_id": "tianxia.subpath.body.hundred_hand_battle_mandala.feature.thousand_hand_incarnation",
           "display_name": "Thousand-Hand Incarnation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_hand_battle_mandala.feature.two_hands_held_back",
+          "display_name": "Two Hands Held Back",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.hundred_hand_battle_mandala.feature.seven_spokes_of_the_wheel",
+          "display_name": "Seven Spokes of the Wheel",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1486,6 +1836,16 @@
           "canonical_id": "tianxia.subpath.body.phoenix_rebirth_body.feature.rebirth_from_cinders",
           "display_name": "Rebirth from Cinders",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.phoenix_rebirth_body.feature.leave_the_ashes_running",
+          "display_name": "Leave the Ashes Running",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.phoenix_rebirth_body.feature.nest_of_living_coals",
+          "display_name": "Nest of Living Coals",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1528,6 +1888,16 @@
           "canonical_id": "tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution",
           "display_name": "Perfect Counter-Evolution",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_answering_adaptive_body.feature.learn_from_the_wound",
+          "display_name": "Learn from the Wound",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_answering_adaptive_body.feature.outgrow_the_lesson",
+          "display_name": "Outgrow the Lesson",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1570,6 +1940,16 @@
           "canonical_id": "tianxia.subpath.body.white_elephant_sovereign_body.feature.world_bearing_elephant_king",
           "display_name": "World-Bearing Elephant King",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.white_elephant_sovereign_body.feature.remember_the_raised_hand",
+          "display_name": "Remember the Raised Hand",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.white_elephant_sovereign_body.feature.the_herd_goes_through",
+          "display_name": "The Herd Goes Through",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1611,6 +1991,16 @@
           "canonical_id": "tianxia.subpath.body.thousand_eyed_calamity_body.feature.thousand_eyed_revelation",
           "display_name": "Thousand-Eyed Revelation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.thousand_eyed_calamity_body.feature.blink_one_eye",
+          "display_name": "Blink One Eye",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.thousand_eyed_calamity_body.feature.the_last_eye_shuts",
+          "display_name": "The Last Eye Shuts",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1653,6 +2043,16 @@
           "canonical_id": "tianxia.subpath.body.heaven_devouring_maw_body.feature.devour_heaven_and_earth",
           "display_name": "Devour Heaven and Earth",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_devouring_maw_body.feature.chew_the_elements_together",
+          "display_name": "Chew the Elements Together",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.heaven_devouring_maw_body.feature.a_second_mouth",
+          "display_name": "A Second Mouth",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1695,6 +2095,16 @@
           "canonical_id": "tianxia.subpath.body.black_thorn_demon_body.feature.calamity_briar_incarnation",
           "display_name": "Calamity Briar Incarnation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.black_thorn_demon_body.feature.prune_the_crown",
+          "display_name": "Prune the Crown",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.black_thorn_demon_body.feature.a_forest_in_every_wound",
+          "display_name": "A Forest in Every Wound",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1737,6 +2147,16 @@
           "canonical_id": "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.ten_thousand_worm_demon_body",
           "display_name": "Ten-Thousand Worm Demon Body",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.the_shell_hatches",
+          "display_name": "The Shell Hatches",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.the_empty_skin_feeds",
+          "display_name": "The Empty Skin Feeds",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1779,6 +2199,16 @@
           "canonical_id": "tianxia.subpath.qi.five_elements_cultivator.feature.world_cleansing_cycle",
           "display_name": "World-Cleansing Cycle",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.five_elements_cultivator.feature.the_wheel_turns_itself",
+          "display_name": "The Wheel Turns Itself",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.five_elements_cultivator.feature.five_hands_of_one_body",
+          "display_name": "Five Hands of One Body",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1821,6 +2251,16 @@
           "canonical_id": "tianxia.subpath.qi.yin_yang_cultivator.feature.ultimate_unity",
           "display_name": "Ultimate Unity",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.yin_yang_cultivator.feature.palm_behind_the_wheel",
+          "display_name": "Palm Behind the Wheel",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.yin_yang_cultivator.feature.the_other_half_of_the_wound",
+          "display_name": "The Other Half of the Wound",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1866,6 +2306,16 @@
           "canonical_id": "tianxia.subpath.qi.kiai_master.feature.heaven_silencing_word",
           "display_name": "Heaven-Silencing Word",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kiai_master.feature.command_through_bone",
+          "display_name": "Command Through Bone",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kiai_master.feature.one_throat_for_an_army",
+          "display_name": "One Throat for an Army",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1907,6 +2357,16 @@
           "canonical_id": "tianxia.subpath.qi.shugenja.feature.avatar_of_the_element",
           "display_name": "Avatar of the Element",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.shugenja.feature.an_offering_of_ground",
+          "display_name": "An Offering of Ground",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.shugenja.feature.the_patron_steps_through",
+          "display_name": "The Patron Steps Through",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1948,6 +2408,16 @@
           "canonical_id": "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens",
           "display_name": "Requiem of the Heavens",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.sound_cultivator.feature.the_rest_between_notes",
+          "display_name": "The Rest Between Notes",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.sound_cultivator.feature.a_requiem_in_two_parts",
+          "display_name": "A Requiem in Two Parts",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -1989,6 +2459,16 @@
           "canonical_id": "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow",
           "display_name": "Heaven-Sundering Arrow",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.spirit_bow_cultivator.feature.thread_the_needle",
+          "display_name": "Thread the Needle",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.spirit_bow_cultivator.feature.draw_the_string_at_both_ends",
+          "display_name": "Draw the String at Both Ends",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2031,6 +2511,16 @@
           "canonical_id": "tianxia.subpath.qi.cloud_walker.feature.cloud_immortal",
           "display_name": "Cloud Immortal",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cloud_walker.feature.catch_at_the_crest",
+          "display_name": "Catch at the Crest",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cloud_walker.feature.empty_the_sky",
+          "display_name": "Empty the Sky",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2073,6 +2563,16 @@
           "canonical_id": "tianxia.subpath.qi.iron_cloth_cultivator.feature.thousand_ribbons",
           "display_name": "Thousand Ribbons",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.iron_cloth_cultivator.feature.catch_the_sword_arm",
+          "display_name": "Catch the Sword Arm",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.iron_cloth_cultivator.feature.cut_from_the_same_bolt",
+          "display_name": "Cut from the Same Bolt",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2114,6 +2614,16 @@
           "canonical_id": "tianxia.subpath.qi.mantra_cultivator.feature.primordial_syllable",
           "display_name": "Primordial Syllable",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mantra_cultivator.feature.keep_the_chant",
+          "display_name": "Keep the Chant",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mantra_cultivator.feature.the_final_chorus",
+          "display_name": "The Final Chorus",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2156,6 +2666,16 @@
           "canonical_id": "tianxia.subpath.qi.dust_cultivator.feature.primordial_dust",
           "display_name": "Primordial Dust",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dust_cultivator.feature.grit_in_the_seams",
+          "display_name": "Grit in the Seams",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dust_cultivator.feature.grind_the_rampart",
+          "display_name": "Grind the Rampart",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2198,6 +2718,16 @@
           "canonical_id": "tianxia.subpath.qi.storm_soul_cultivator.feature.eye_of_the_storm",
           "display_name": "Eye of the Storm",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.storm_soul_cultivator.feature.the_wind_left_behind",
+          "display_name": "The Wind Left Behind",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.storm_soul_cultivator.feature.forked_passage",
+          "display_name": "Forked Passage",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2239,6 +2769,16 @@
           "canonical_id": "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_sovereign_s_wrath",
           "display_name": "Cinder Sovereign’s Wrath",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cinder_heart_cultivator.feature.borrowed_ember",
+          "display_name": "Borrowed Ember",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cinder_heart_cultivator.feature.a_hearth_in_every_hand",
+          "display_name": "A Hearth in Every Hand",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2280,6 +2820,16 @@
           "canonical_id": "tianxia.subpath.qi.mountain_core_cultivator.feature.atlas_ascension",
           "display_name": "Atlas Ascension",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mountain_core_cultivator.feature.the_wall_stands_up",
+          "display_name": "The Wall Stands Up",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mountain_core_cultivator.feature.shoulder_the_range",
+          "display_name": "Shoulder the Range",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2321,6 +2871,16 @@
           "canonical_id": "tianxia.subpath.qi.lantern_keeper.feature.ten_thousand_lantern_road",
           "display_name": "Ten Thousand Lantern Road",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.lantern_keeper.feature.light_at_the_far_end",
+          "display_name": "Light at the Far End",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.lantern_keeper.feature.the_road_home",
+          "display_name": "The Road Home",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2363,6 +2923,16 @@
           "canonical_id": "tianxia.subpath.qi.tea_sage_cultivator.feature.one_cup_beneath_heaven",
           "display_name": "One Cup Beneath Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.tea_sage_cultivator.feature.a_second_steeping",
+          "display_name": "A Second Steeping",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.tea_sage_cultivator.feature.bitter_leaves_return",
+          "display_name": "Bitter Leaves Return",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2407,6 +2977,16 @@
           "canonical_id": "tianxia.subpath.qi.banner_cultivator.feature.imperial_standard_of_heaven",
           "display_name": "Imperial Standard of Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.banner_cultivator.feature.change_the_front",
+          "display_name": "Change the Front",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.banner_cultivator.feature.take_up_the_standard",
+          "display_name": "Take Up the Standard",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2449,6 +3029,16 @@
           "canonical_id": "tianxia.subpath.qi.harvest_cultivator.feature.ten_thousand_seed_ascension",
           "display_name": "Ten Thousand Seed Ascension",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.harvest_cultivator.feature.graft_the_rootstock",
+          "display_name": "Graft the Rootstock",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.harvest_cultivator.feature.the_last_fruit_falls",
+          "display_name": "The Last Fruit Falls",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2491,6 +3081,16 @@
           "canonical_id": "tianxia.subpath.qi.kiln_cultivator.feature.imperial_kiln_array",
           "display_name": "Imperial Kiln Array",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kiln_cultivator.feature.fired_twice",
+          "display_name": "Fired Twice",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kiln_cultivator.feature.break_the_great_kiln",
+          "display_name": "Break the Great Kiln",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2533,6 +3133,16 @@
           "canonical_id": "tianxia.subpath.qi.riverway_cultivator.feature.imperial_river_field",
           "display_name": "Imperial River Field",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.riverway_cultivator.feature.ferry_to_the_door",
+          "display_name": "Ferry to the Door",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.riverway_cultivator.feature.the_river_takes_both_banks",
+          "display_name": "The River Takes Both Banks",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2575,6 +3185,16 @@
           "canonical_id": "tianxia.subpath.qi.hearthfire_cultivator.feature.flame_that_welcomes_all",
           "display_name": "Flame That Welcomes All",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.hearthfire_cultivator.feature.bank_the_coals",
+          "display_name": "Bank the Coals",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.hearthfire_cultivator.feature.a_place_by_the_fire",
+          "display_name": "A Place by the Fire",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2617,6 +3237,16 @@
           "canonical_id": "tianxia.subpath.qi.bell_tower_cultivator.feature.ninefold_heavenly_bell",
           "display_name": "Ninefold Heavenly Bell",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.bell_tower_cultivator.feature.give_the_intruder_a_bell",
+          "display_name": "Give the Intruder a Bell",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.bell_tower_cultivator.feature.toll_the_closed_gate",
+          "display_name": "Toll the Closed Gate",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2659,6 +3289,16 @@
           "canonical_id": "tianxia.subpath.qi.mason_cultivator.feature.raise_the_imperial_bastion",
           "display_name": "Raise the Imperial Bastion",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mason_cultivator.feature.lay_the_lintel",
+          "display_name": "Lay the Lintel",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mason_cultivator.feature.a_fortress_in_one_course",
+          "display_name": "A Fortress in One Course",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2701,6 +3341,16 @@
           "canonical_id": "tianxia.subpath.qi.kite_cultivator.feature.festival_of_the_heavenly_sky",
           "display_name": "Festival of the Heavenly Sky",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kite_cultivator.feature.haul_on_the_signal",
+          "display_name": "Haul on the Signal",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.kite_cultivator.feature.cross_the_strings",
+          "display_name": "Cross the Strings",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2743,6 +3393,16 @@
           "canonical_id": "tianxia.subpath.qi.culinary_cultivator.feature.banquet_of_ten_thousand_tables",
           "display_name": "Banquet of Ten Thousand Tables",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.culinary_cultivator.feature.eat_on_the_march",
+          "display_name": "Eat on the March",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.culinary_cultivator.feature.seconds_for_the_front_line",
+          "display_name": "Seconds for the Front Line",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2787,6 +3447,16 @@
           "canonical_id": "tianxia.subpath.qi.raincaller_cultivator.feature.monsoon_sovereign",
           "display_name": "Monsoon Sovereign",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.raincaller_cultivator.feature.a_curtain_for_every_roof",
+          "display_name": "A Curtain for Every Roof",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.raincaller_cultivator.feature.gather_the_downpour",
+          "display_name": "Gather the Downpour",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2829,6 +3499,16 @@
           "canonical_id": "tianxia.subpath.qi.spear_meridian_cultivator.feature.nail_the_dragon_vein",
           "display_name": "Nail the Dragon Vein",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.spear_meridian_cultivator.feature.one_road_through_nine_gates",
+          "display_name": "One Road Through Nine Gates",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.spear_meridian_cultivator.feature.pin_the_first_and_last",
+          "display_name": "Pin the First and Last",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2872,6 +3552,16 @@
           "canonical_id": "tianxia.subpath.qi.orbiting_shield_warden.feature.nine_shields_seal_heaven",
           "display_name": "Nine Shields Seal Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.orbiting_shield_warden.feature.catch_between_two_shields",
+          "display_name": "Catch Between Two Shields",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.orbiting_shield_warden.feature.turn_the_shields_inward",
+          "display_name": "Turn the Shields Inward",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2915,6 +3605,16 @@
           "canonical_id": "tianxia.subpath.qi.saber_wind_cultivator.feature.saber_tempest_sovereign",
           "display_name": "Saber Tempest Sovereign",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.saber_wind_cultivator.feature.ride_the_crescent",
+          "display_name": "Ride the Crescent",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.saber_wind_cultivator.feature.turn_at_the_hundredth_step",
+          "display_name": "Turn at the Hundredth Step",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -2958,6 +3658,16 @@
           "canonical_id": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.divide_mountain_and_river",
           "display_name": "Divide Mountain and River",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.the_far_side_falls",
+          "display_name": "The Far Side Falls",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.hold_the_divide",
+          "display_name": "Hold the Divide",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3001,6 +3711,16 @@
           "canonical_id": "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.heaven_anvil_judgment",
           "display_name": "Heaven-Anvil Judgment",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.strike_the_fault",
+          "display_name": "Strike the Fault",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.the_crater_rings_again",
+          "display_name": "The Crater Rings Again",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3044,6 +3764,16 @@
           "canonical_id": "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.heavenly_cavalry_procession",
           "display_name": "Heavenly Cavalry Procession",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.ride_between_the_ranks",
+          "display_name": "Ride Between the Ranks",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.close_the_pincers",
+          "display_name": "Close the Pincers",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3087,6 +3817,16 @@
           "canonical_id": "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.two_seas_become_one",
           "display_name": "Two Seas Become One",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.the_parry_counts",
+          "display_name": "The Parry Counts",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.the_wave_comes_back",
+          "display_name": "The Wave Comes Back",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3129,6 +3869,16 @@
           "canonical_id": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
           "display_name": "Ten Thousand Swords Return to Origin",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.the_mark_is_the_center",
+          "display_name": "The Mark Is the Center",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_one_point",
+          "display_name": "Ten Thousand Swords, One Point",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3171,6 +3921,16 @@
           "canonical_id": "tianxia.subpath.qi.poison_cultivator.feature.lord_of_decay",
           "display_name": "Lord of Decay",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.poison_cultivator.feature.the_cure_opens_the_pores",
+          "display_name": "The Cure Opens the Pores",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.poison_cultivator.feature.draw_out_the_rot",
+          "display_name": "Draw Out the Rot",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3213,6 +3973,16 @@
           "canonical_id": "tianxia.subpath.qi.artifact_cultivator.feature.treasury_emperor",
           "display_name": "Treasury Emperor",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.artifact_cultivator.feature.the_empty_slot_answers",
+          "display_name": "The Empty Slot Answers",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.artifact_cultivator.feature.treasures_in_conjunction",
+          "display_name": "Treasures in Conjunction",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3255,6 +4025,16 @@
           "canonical_id": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
           "display_name": "Onmyōdō Grandmaster",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.onmyoji.feature.a_slip_beneath_the_wing",
+          "display_name": "A Slip Beneath the Wing",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.onmyoji.feature.the_shrine_walks",
+          "display_name": "The Shrine Walks",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3297,6 +4077,16 @@
           "canonical_id": "tianxia.subpath.qi.ninpo_adept.feature.shadow_clone_array",
           "display_name": "Shadow Clone Array",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.ninpo_adept.feature.wear_the_smoke_mark",
+          "display_name": "Wear the Smoke Mark",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.ninpo_adept.feature.leave_the_killer_behind",
+          "display_name": "Leave the Killer Behind",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3339,6 +4129,16 @@
           "canonical_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis",
           "display_name": "Transcendent Synthesis",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.turn_the_page_midstroke",
+          "display_name": "Turn the Page Midstroke",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.the_ninth_art",
+          "display_name": "The Ninth Art",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3376,6 +4176,16 @@
           "canonical_id": "tianxia.subpath.qi.sigil_scribe.feature.living_sigil",
           "display_name": "Living Sigil",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.sigil_scribe.feature.the_second_stroke",
+          "display_name": "The Second Stroke",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.sigil_scribe.feature.write_the_last_line_first",
+          "display_name": "Write the Last Line First",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3417,6 +4227,16 @@
           "canonical_id": "tianxia.subpath.qi.alchemical_cultivator.feature.immortal_elixir",
           "display_name": "Immortal Elixir",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.alchemical_cultivator.feature.medicine_in_the_smoke",
+          "display_name": "Medicine in the Smoke",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.alchemical_cultivator.feature.the_cauldron_boils_over",
+          "display_name": "The Cauldron Boils Over",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3459,6 +4279,16 @@
           "canonical_id": "tianxia.subpath.qi.cultivator_of_seals.feature.heaven_sealing_edict",
           "display_name": "Heaven-Sealing Edict",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cultivator_of_seals.feature.write_along_the_chain",
+          "display_name": "Write Along the Chain",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cultivator_of_seals.feature.the_fourth_pillar",
+          "display_name": "The Fourth Pillar",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3501,6 +4331,16 @@
           "canonical_id": "tianxia.subpath.qi.paper_cultivator.feature.paper_heaven",
           "display_name": "Paper Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.paper_cultivator.feature.a_dragon_in_the_crease",
+          "display_name": "A Dragon in the Crease",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.paper_cultivator.feature.a_flock_of_false_bodies",
+          "display_name": "A Flock of False Bodies",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3543,6 +4383,16 @@
           "canonical_id": "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection",
           "display_name": "True Reflection",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mirror_cultivator.feature.silver_on_both_sides",
+          "display_name": "Silver on Both Sides",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mirror_cultivator.feature.the_double_keeps_the_gesture",
+          "display_name": "The Double Keeps the Gesture",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3585,6 +4435,16 @@
           "canonical_id": "tianxia.subpath.qi.calligraphy_cultivator.feature.heaven_s_script",
           "display_name": "Heaven’s Script",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calligraphy_cultivator.feature.a_stroke_through_the_margin",
+          "display_name": "A Stroke Through the Margin",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calligraphy_cultivator.feature.the_last_stroke_of_heaven",
+          "display_name": "The Last Stroke of Heaven",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3628,6 +4488,16 @@
           "canonical_id": "tianxia.subpath.qi.emotion_cultivator.feature.heartweaver",
           "display_name": "Heartweaver",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.emotion_cultivator.feature.relief_is_contagious",
+          "display_name": "Relief Is Contagious",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.emotion_cultivator.feature.one_heart_beats_for_many",
+          "display_name": "One Heart Beats for Many",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3671,6 +4541,16 @@
           "canonical_id": "tianxia.subpath.qi.divination_cultivator.feature.rewrite_fate",
           "display_name": "Rewrite Fate",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.divination_cultivator.feature.the_blow_that_never_landed",
+          "display_name": "The Blow That Never Landed",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.divination_cultivator.feature.both_ends_of_the_thread",
+          "display_name": "Both Ends of the Thread",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3713,6 +4593,16 @@
           "canonical_id": "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll",
           "display_name": "Masterpiece Scroll",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.painting_cultivator.feature.wet_paint",
+          "display_name": "Wet Paint",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.painting_cultivator.feature.the_beast_belongs_in_the_landscape",
+          "display_name": "The Beast Belongs in the Landscape",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3755,6 +4645,16 @@
           "canonical_id": "tianxia.subpath.qi.puzzle_cultivator.feature.palace_of_the_final_riddle",
           "display_name": "Palace of the Final Riddle",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.puzzle_cultivator.feature.a_door_for_every_answer",
+          "display_name": "A Door for Every Answer",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.puzzle_cultivator.feature.four_rooms_one_key",
+          "display_name": "Four Rooms, One Key",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3798,6 +4698,16 @@
           "canonical_id": "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_ascension",
           "display_name": "Dream Ascension",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dream_qi_cultivator.feature.pass_the_waking_cup",
+          "display_name": "Pass the Waking Cup",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dream_qi_cultivator.feature.everyone_dreams_the_same_dream",
+          "display_name": "Everyone Dreams the Same Dream",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3840,6 +4750,16 @@
           "canonical_id": "tianxia.subpath.qi.mercurial_cultivator.feature.prima_materia",
           "display_name": "Prima Materia",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mercurial_cultivator.feature.pour_off_the_alloy",
+          "display_name": "Pour Off the Alloy",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.mercurial_cultivator.feature.two_states_of_matter",
+          "display_name": "Two States of Matter",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3881,6 +4801,16 @@
           "canonical_id": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.leviathan_s_womb",
           "display_name": "Leviathan’s Womb",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.the_tide_goes_out",
+          "display_name": "The Tide Goes Out",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.the_moon_between_its_jaws",
+          "display_name": "The Moon Between Its Jaws",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3923,6 +4853,16 @@
           "canonical_id": "tianxia.subpath.qi.dragon_vein_geomancer.feature.imperial_dragon_vein",
           "display_name": "Imperial Dragon Vein",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dragon_vein_geomancer.feature.lay_the_road_as_you_go",
+          "display_name": "Lay the Road as You Go",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.dragon_vein_geomancer.feature.the_province_moves_as_one",
+          "display_name": "The Province Moves as One",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -3965,6 +4905,16 @@
           "canonical_id": "tianxia.subpath.qi.go_stone_cultivator.feature.heavenly_board_of_encirclement",
           "display_name": "Heavenly Board of Encirclement",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.go_stone_cultivator.feature.sacrifice_at_the_cutting_point",
+          "display_name": "Sacrifice at the Cutting Point",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.go_stone_cultivator.feature.two_eyes",
+          "display_name": "Two Eyes",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4008,6 +4958,16 @@
           "canonical_id": "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation",
           "display_name": "Walking Tribulation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.tribulation_vessel.feature.temper_on_the_scar",
+          "display_name": "Temper on the Scar",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.tribulation_vessel.feature.the_last_wave_breaks_outward",
+          "display_name": "The Last Wave Breaks Outward",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4051,6 +5011,16 @@
           "canonical_id": "tianxia.subpath.qi.oath_ledger_cultivator.feature.heaven_as_witness",
           "display_name": "Heaven as Witness",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.oath_ledger_cultivator.feature.the_beneficiary_collects",
+          "display_name": "The Beneficiary Collects",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.oath_ledger_cultivator.feature.every_signature_stands",
+          "display_name": "Every Signature Stands",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4094,6 +5064,16 @@
           "canonical_id": "tianxia.subpath.qi.incense_cultivator.feature.palace_of_ten_thousand_scents",
           "display_name": "Palace of Ten Thousand Scents",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.incense_cultivator.feature.a_second_breath",
+          "display_name": "A Second Breath",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.incense_cultivator.feature.the_palace_in_a_single_breath",
+          "display_name": "The Palace in a Single Breath",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4137,6 +5117,16 @@
           "canonical_id": "tianxia.subpath.qi.meridian_physician.feature.heaven_returning_nine_needles",
           "display_name": "Heaven-Returning Nine Needles",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.meridian_physician.feature.draw_the_poison_on_the_first_beat",
+          "display_name": "Draw the Poison on the First Beat",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.meridian_physician.feature.nine_needles_nine_lives",
+          "display_name": "Nine Needles, Nine Lives",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4181,6 +5171,16 @@
           "canonical_id": "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.ten_armies_collapse",
           "display_name": "Ten Armies Collapse",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.hook_the_rear_rank",
+          "display_name": "Hook the Rear Rank",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.cut_down_the_next_standard",
+          "display_name": "Cut Down the Next Standard",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4225,6 +5225,16 @@
           "canonical_id": "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.star_piercing_catastrophe",
           "display_name": "Star-Piercing Catastrophe",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.pin_the_far_rank",
+          "display_name": "Pin the Far Rank",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.a_constellation_of_siege_lines",
+          "display_name": "A Constellation of Siege Lines",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4269,6 +5279,16 @@
           "canonical_id": "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.blood_moon_falls_on_the_condemned",
           "display_name": "Blood Moon Falls on the Condemned",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.the_wound_signs_again",
+          "display_name": "The Wound Signs Again",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.the_moon_waits_for_the_second_pulse",
+          "display_name": "The Moon Waits for the Second Pulse",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4311,6 +5331,16 @@
           "canonical_id": "tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.one_cut_before_heaven_hears",
           "display_name": "One Cut Before Heaven Hears",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.catch_the_thunder_in_the_sheath",
+          "display_name": "Catch the Thunder in the Sheath",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.the_duel_lasts_one_cut",
+          "display_name": "The Duel Lasts One Cut",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4353,6 +5383,16 @@
           "canonical_id": "tianxia.subpath.qi.bloodline_cultivator.feature.true_ancestor_manifestation",
           "display_name": "True Ancestor Manifestation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.bloodline_cultivator.feature.blood_recognizes_blood",
+          "display_name": "Blood Recognizes Blood",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.bloodline_cultivator.feature.the_ancestor_has_many_heirs",
+          "display_name": "The Ancestor Has Many Heirs",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4399,6 +5439,16 @@
           "canonical_id": "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.living_heavenly_tribulation",
           "display_name": "Living Heavenly Tribulation",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.flash_between_seals",
+          "display_name": "Flash Between Seals",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.nine_bolts_one_sentence",
+          "display_name": "Nine Bolts, One Sentence",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4441,6 +5491,16 @@
           "canonical_id": "tianxia.subpath.qi.black_sea_leviathan_womb.feature.world_beneath_the_black_sea",
           "display_name": "World Beneath the Black Sea",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.black_sea_leviathan_womb.feature.a_mouth_in_every_current",
+          "display_name": "A Mouth in Every Current",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.black_sea_leviathan_womb.feature.spit_back_the_fleet",
+          "display_name": "Spit Back the Fleet",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4484,6 +5544,16 @@
           "canonical_id": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.undying_prima_materia",
           "display_name": "Undying Prima Materia",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.each_drop_remembers",
+          "display_name": "Each Drop Remembers",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.a_court_of_different_faces",
+          "display_name": "A Court of Different Faces",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4526,6 +5596,16 @@
           "canonical_id": "tianxia.subpath.qi.cremation_cinder_heart.feature.cremate_heaven_and_earth",
           "display_name": "Cremate Heaven and Earth",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cremation_cinder_heart.feature.kindle_the_prison",
+          "display_name": "Kindle the Prison",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.cremation_cinder_heart.feature.fire_finds_the_missing_page",
+          "display_name": "Fire Finds the Missing Page",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4569,6 +5649,16 @@
           "canonical_id": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.immortal_treasure_body",
           "display_name": "Immortal Treasure Body",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.a_satellite_takes_the_crack",
+          "display_name": "A Satellite Takes the Crack",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.the_treasure_wields_its_bearer",
+          "display_name": "The Treasure Wields Its Bearer",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4612,6 +5702,16 @@
           "canonical_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.myriad_venom_sovereign",
           "display_name": "Myriad-Venom Sovereign",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.the_last_drop_changes_color",
+          "display_name": "The Last Drop Changes Color",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.a_kingdom_under_the_skin",
+          "display_name": "A Kingdom Under the Skin",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4655,6 +5755,16 @@
           "canonical_id": "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.sovereign_of_ten_thousand_hearts",
           "display_name": "Sovereign of Ten Thousand Hearts",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.pick_the_lock_with_its_own_key",
+          "display_name": "Pick the Lock with Its Own Key",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.a_court_for_every_heart",
+          "display_name": "A Court for Every Heart",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4698,6 +5808,16 @@
           "canonical_id": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_sovereign",
           "display_name": "Nightmare Sovereign",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.the_dream_finds_another_sleeper",
+          "display_name": "The Dream Finds Another Sleeper",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.one_door_out_of_the_nightmare",
+          "display_name": "One Door Out of the Nightmare",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4741,6 +5861,16 @@
           "canonical_id": "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.walking_apocalypse",
           "display_name": "Walking Apocalypse",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.refine_it_on_the_way_down",
+          "display_name": "Refine It on the Way Down",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.two_disasters_meet",
+          "display_name": "Two Disasters Meet",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4785,6 +5915,16 @@
           "canonical_id": "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.sovereign_soul_contract",
           "display_name": "Sovereign Soul Contract",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.draw_against_the_pledge",
+          "display_name": "Draw Against the Pledge",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.the_anchor_holds_the_balance",
+          "display_name": "The Anchor Holds the Balance",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4828,6 +5968,16 @@
           "canonical_id": "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence",
           "display_name": "Law of Nonexistence",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.void_touched_cultivator.feature.the_hand_you_left_behind",
+          "display_name": "The Hand You Left Behind",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.void_touched_cultivator.feature.a_hole_the_shape_of_a_man",
+          "display_name": "A Hole the Shape of a Man",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4870,6 +6020,16 @@
           "canonical_id": "tianxia.subpath.qi.samsara_wheel_cultivator.feature.ten_thousand_lives_domain",
           "display_name": "Ten Thousand Lives Domain",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.samsara_wheel_cultivator.feature.the_life_that_made_the_mistake",
+          "display_name": "The Life That Made the Mistake",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.samsara_wheel_cultivator.feature.three_lives_at_the_wheel",
+          "display_name": "Three Lives at the Wheel",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4913,6 +6073,16 @@
           "canonical_id": "tianxia.subpath.qi.karma_thread_cultivator.feature.heavenly_ripening_of_karma",
           "display_name": "Heavenly Ripening of Karma",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.karma_thread_cultivator.feature.follow_the_wound_back",
+          "display_name": "Follow the Wound Back",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.karma_thread_cultivator.feature.the_victim_bears_the_fruit",
+          "display_name": "The Victim Bears the Fruit",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4956,6 +6126,16 @@
           "canonical_id": "tianxia.subpath.qi.heaven_splitting_conceptual_severance.feature.one_cut_divides_ten_thousand_laws",
           "display_name": "One Cut Divides Ten Thousand Laws",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_splitting_conceptual_severance.feature.the_seam_runs_both_ways",
+          "display_name": "The Seam Runs Both Ways",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_splitting_conceptual_severance.feature.cut_along_the_fold",
+          "display_name": "Cut Along the Fold",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -4999,6 +6179,16 @@
           "canonical_id": "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_emperor_s_second_engine",
           "display_name": "Demon Emperor’s Second Engine",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.devil_heart_second_furnace.feature.a_black_pulse_between_heartbeats",
+          "display_name": "A Black Pulse Between Heartbeats",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.devil_heart_second_furnace.feature.the_devil_pays_the_difference",
+          "display_name": "The Devil Pays the Difference",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5042,6 +6232,16 @@
           "canonical_id": "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.heaven_devouring_cauldron",
           "display_name": "Heaven-Devouring Cauldron",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.season_the_shell",
+          "display_name": "Season the Shell",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.empty_the_cauldron",
+          "display_name": "Empty the Cauldron",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5085,6 +6285,16 @@
           "canonical_id": "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.demon_king_behind_the_seal",
           "display_name": "Demon King Behind the Seal",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.the_chain_snaps_shut",
+          "display_name": "The Chain Snaps Shut",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.the_king_walks_the_cellblock",
+          "display_name": "The King Walks the Cellblock",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5128,6 +6338,16 @@
           "canonical_id": "tianxia.subpath.qi.calamity_banner_cultivator.feature.procession_of_ten_thousand_demons",
           "display_name": "Procession of Ten Thousand Demons",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calamity_banner_cultivator.feature.the_standard_changes_hands",
+          "display_name": "The Standard Changes Hands",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.calamity_banner_cultivator.feature.the_procession_takes_up_the_cry",
+          "display_name": "The Procession Takes Up the Cry",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5172,6 +6392,16 @@
           "canonical_id": "tianxia.tradition.spirit.dreamweaver.feature.world_of_one",
           "display_name": "World of One",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.dreamweaver.feature.a_miss_in_two_dreams",
+          "display_name": "A Miss in Two Dreams",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.dreamweaver.feature.the_next_sleeper",
+          "display_name": "The Next Sleeper",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5211,6 +6441,16 @@
           "canonical_id": "tianxia.tradition.spirit.sovereign_will.feature.hegemon_s_domain",
           "display_name": "Hegemon’s Domain",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.sovereign_will.feature.the_herald_takes_the_floor",
+          "display_name": "The Herald Takes the Floor",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.sovereign_will.feature.tribute_of_the_court",
+          "display_name": "Tribute of the Court",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5251,6 +6491,16 @@
           "canonical_id": "tianxia.tradition.spirit.exorcist.feature.grand_exorcism",
           "display_name": "Grand Exorcism",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.exorcist.feature.spare_the_vessel",
+          "display_name": "Spare the Vessel",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.exorcist.feature.bell_of_the_empty_house",
+          "display_name": "Bell of the Empty House",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5291,6 +6541,16 @@
           "canonical_id": "tianxia.tradition.spirit.ancestral_channeler.feature.ancestral_ascension",
           "display_name": "Ancestral Ascension",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.ancestral_channeler.feature.the_old_guard_changes_hands",
+          "display_name": "The Old Guard Changes Hands",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.ancestral_channeler.feature.three_generations_draw_steel",
+          "display_name": "Three Generations Draw Steel",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5332,6 +6592,16 @@
           "canonical_id": "tianxia.tradition.spirit.miko.feature.kami_descent",
           "display_name": "Kami Descent",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.miko.feature.the_shrine_sends_for_you",
+          "display_name": "The Shrine Sends for You",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.miko.feature.procession_of_paper_shrines",
+          "display_name": "Procession of Paper Shrines",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5373,6 +6643,16 @@
           "canonical_id": "tianxia.tradition.spirit.mudang.feature.grand_mudang_procession",
           "display_name": "Grand Mudang Procession",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mudang.feature.change_masks_on_the_beat",
+          "display_name": "Change Masks on the Beat",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mudang.feature.dance_of_the_carried_village",
+          "display_name": "Dance of the Carried Village",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5413,6 +6693,16 @@
           "canonical_id": "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.crown_soul_gate",
           "display_name": "Crown Soul Gate",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.breathe_through_the_hurt",
+          "display_name": "Breathe Through the Hurt",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.the_heart_behind_the_crown",
+          "display_name": "The Heart Behind the Crown",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5453,6 +6743,16 @@
           "canonical_id": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord",
           "display_name": "Yokai Lord",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.yokai_channeler.feature.the_mask_bites_first",
+          "display_name": "The Mask Bites First",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.yokai_channeler.feature.hunt_of_the_four_courts",
+          "display_name": "Hunt of the Four Courts",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5493,6 +6793,16 @@
           "canonical_id": "tianxia.tradition.spirit.dream_eater.feature.dream_eater_ascension",
           "display_name": "Dream Eater Ascension",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.dream_eater.feature.a_taste_of_waking",
+          "display_name": "A Taste of Waking",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.dream_eater.feature.eat_the_hour_before_dawn",
+          "display_name": "Eat the Hour Before Dawn",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5532,6 +6842,16 @@
           "canonical_id": "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead",
           "display_name": "Lord of the Dead",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.soul_warden_necromancer.feature.wake_beside_the_fallen",
+          "display_name": "Wake Beside the Fallen",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.soul_warden_necromancer.feature.the_scythe_has_two_edges",
+          "display_name": "The Scythe Has Two Edges",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5572,6 +6892,16 @@
           "canonical_id": "tianxia.tradition.spirit.halo_eater.feature.empty_heaven_maw",
           "display_name": "Empty Heaven Maw",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.halo_eater.feature.a_tooth_in_the_blessing",
+          "display_name": "A Tooth in the Blessing",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.halo_eater.feature.fill_the_vacant_halo",
+          "display_name": "Fill the Vacant Halo",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5612,6 +6942,16 @@
           "canonical_id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.edict_of_perfect_witness",
           "display_name": "Edict of Perfect Witness",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.a_hymn_at_the_crossing",
+          "display_name": "A Hymn at the Crossing",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.the_third_side_closes",
+          "display_name": "The Third Side Closes",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5652,6 +6992,16 @@
           "canonical_id": "tianxia.tradition.spirit.mercy_flayer.feature.white_room_mercy",
           "display_name": "White Room Mercy",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mercy_flayer.feature.return_the_incision",
+          "display_name": "Return the Incision",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mercy_flayer.feature.one_wound_for_the_whole_room",
+          "display_name": "One Wound for the Whole Room",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5692,6 +7042,16 @@
           "canonical_id": "tianxia.tradition.spirit.seraphic_molter.feature.molt_the_mortal_name",
           "display_name": "Molt the Mortal Name",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.seraphic_molter.feature.leave_the_skin_standing",
+          "display_name": "Leave the Skin Standing",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.seraphic_molter.feature.the_shape_that_climbs_out",
+          "display_name": "The Shape That Climbs Out",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5732,6 +7092,16 @@
           "canonical_id": "tianxia.tradition.spirit.fate_reader.feature.sever_one_thread",
           "display_name": "Sever One Thread",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.fate_reader.feature.keep_the_discarded_die",
+          "display_name": "Keep the Discarded Die",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.fate_reader.feature.stake_the_ending",
+          "display_name": "Stake the Ending",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5772,6 +7142,16 @@
           "canonical_id": "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",
           "display_name": "Thousand-Year Lantern",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.candlemaker.feature.feed_the_wick",
+          "display_name": "Feed the Wick",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.candlemaker.feature.a_life_for_three_flames",
+          "display_name": "A Life for Three Flames",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5812,6 +7192,16 @@
           "canonical_id": "tianxia.tradition.spirit.boundary_walker.feature.gate_of_no_return",
           "display_name": "Gate of No Return",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.boundary_walker.feature.the_door_opens_elsewhere",
+          "display_name": "The Door Opens Elsewhere",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.boundary_walker.feature.the_jailer_walks_both_ways",
+          "display_name": "The Jailer Walks Both Ways",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5852,6 +7242,16 @@
           "canonical_id": "tianxia.tradition.spirit.knot_weaver.feature.knot_of_inevitability",
           "display_name": "Knot of Inevitability",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.knot_weaver.feature.pull_both_ends",
+          "display_name": "Pull Both Ends",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.knot_weaver.feature.splice_the_living_thread",
+          "display_name": "Splice the Living Thread",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5892,6 +7292,16 @@
           "canonical_id": "tianxia.tradition.spirit.soulstring_dancer.feature.theater_of_strings",
           "display_name": "Theater of Strings",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.soulstring_dancer.feature.pass_the_leading_string",
+          "display_name": "Pass the Leading String",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.soulstring_dancer.feature.the_whole_cast_bows",
+          "display_name": "The Whole Cast Bows",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5932,6 +7342,16 @@
           "canonical_id": "tianxia.tradition.spirit.grief_eater.feature.vessel_of_ten_thousand_sorrows",
           "display_name": "Vessel of Ten Thousand Sorrows",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.grief_eater.feature.sorrow_comes_to_supper",
+          "display_name": "Sorrow Comes to Supper",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.grief_eater.feature.let_the_empty_chairs_speak",
+          "display_name": "Let the Empty Chairs Speak",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -5972,6 +7392,16 @@
           "canonical_id": "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass",
           "display_name": "World Behind the Glass",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mirror_speaker.feature.strike_the_silver_side",
+          "display_name": "Strike the Silver Side",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mirror_speaker.feature.the_prisoner_s_portrait",
+          "display_name": "The Prisoner’s Portrait",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6011,6 +7441,16 @@
           "canonical_id": "tianxia.tradition.spirit.mushroom_dreamwalker.feature.fruiting_body_of_the_dream",
           "display_name": "Fruiting Body of the Dream",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mushroom_dreamwalker.feature.where_the_third_spore_falls",
+          "display_name": "Where the Third Spore Falls",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.mushroom_dreamwalker.feature.the_forest_dreams_in_rings",
+          "display_name": "The Forest Dreams in Rings",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6052,6 +7492,16 @@
           "canonical_id": "tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul",
           "display_name": "Chronicle of the Living Soul",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.echo_scribe.feature.strike_the_repeated_line",
+          "display_name": "Strike the Repeated Line",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.echo_scribe.feature.corrections_in_the_same_hand",
+          "display_name": "Corrections in the Same Hand",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6092,6 +7542,16 @@
           "canonical_id": "tianxia.tradition.spirit.heartbinder.feature.unbroken_vow",
           "display_name": "Unbroken Vow",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.heartbinder.feature.take_my_place",
+          "display_name": "Take My Place",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.heartbinder.feature.everyone_who_answered",
+          "display_name": "Everyone Who Answered",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6132,6 +7592,16 @@
           "canonical_id": "tianxia.tradition.spirit.thrum_of_the_grave.feature.the_earth_beats_once",
           "display_name": "The Earth Beats Once",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.thrum_of_the_grave.feature.a_drum_for_a_heart",
+          "display_name": "A Drum for a Heart",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.thrum_of_the_grave.feature.fault_beneath_the_march",
+          "display_name": "Fault Beneath the March",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6172,6 +7642,16 @@
           "canonical_id": "tianxia.tradition.spirit.well_of_hours.feature.the_well_has_no_bottom",
           "display_name": "The Well Has No Bottom",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.well_of_hours.feature.a_second_paid_in_full",
+          "display_name": "A Second Paid in Full",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.well_of_hours.feature.draw_from_the_well",
+          "display_name": "Draw from the Well",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6211,6 +7691,16 @@
           "canonical_id": "tianxia.tradition.spirit.black_current_walker.feature.procession_of_the_black_river",
           "display_name": "Procession of the Black River",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.black_current_walker.feature.driftwood_takes_the_bend",
+          "display_name": "Driftwood Takes the Bend",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.black_current_walker.feature.the_river_runs_uphill",
+          "display_name": "The River Runs Uphill",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6253,6 +7743,16 @@
           "canonical_id": "tianxia.tradition.spirit.unwritten_footprint.feature.concept_of_the_missing_footstep",
           "display_name": "Concept of the Missing Footstep",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.unwritten_footprint.feature.a_witness_too_late",
+          "display_name": "A Witness Too Late",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.unwritten_footprint.feature.a_knife_in_every_blind_spot",
+          "display_name": "A Knife in Every Blind Spot",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6295,6 +7795,16 @@
           "canonical_id": "tianxia.tradition.spirit.echo_step_disciple.feature.hundred_echoes_kill_one_moment",
           "display_name": "Hundred Echoes Kill One Moment",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.echo_step_disciple.feature.a_footfall_left_unspent",
+          "display_name": "A Footfall Left Unspent",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.echo_step_disciple.feature.the_duel_runs_backward",
+          "display_name": "The Duel Runs Backward",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6337,6 +7847,16 @@
           "canonical_id": "tianxia.tradition.spirit.law_of_near_and_far.feature.world_without_between",
           "display_name": "World Without Between",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.law_of_near_and_far.feature.the_reach_you_surrender",
+          "display_name": "The Reach You Surrender",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.law_of_near_and_far.feature.every_road_ends_at_one_door",
+          "display_name": "Every Road Ends at One Door",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6378,6 +7898,16 @@
           "canonical_id": "tianxia.tradition.spirit.compass_breaking_hand.feature.heaven_has_no_fixed_north",
           "display_name": "Heaven Has No Fixed North",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.compass_breaking_hand.feature.the_needle_swings_back",
+          "display_name": "The Needle Swings Back",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.compass_breaking_hand.feature.north_against_north",
+          "display_name": "North Against North",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6420,6 +7950,16 @@
           "canonical_id": "tianxia.tradition.spirit.equal_measure_scripture.feature.court_of_equal_heaven",
           "display_name": "Court of Equal Heaven",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.equal_measure_scripture.feature.keep_the_difference",
+          "display_name": "Keep the Difference",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.equal_measure_scripture.feature.both_pans_full",
+          "display_name": "Both Pans Full",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6462,6 +8002,16 @@
           "canonical_id": "tianxia.tradition.spirit.plain_truth_fist.feature.hall_of_spoken_deeds",
           "display_name": "Hall of Spoken Deeds",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.plain_truth_fist.feature.finish_what_you_started",
+          "display_name": "Finish What You Started",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.plain_truth_fist.feature.a_name_cut_in_stone",
+          "display_name": "A Name Cut in Stone",
+          "granted_at_cl": 33
         }
       ],
       "identity": {
@@ -6504,6 +8054,16 @@
           "canonical_id": "tianxia.tradition.spirit.last_inch_palm.feature.world_of_one_handspan",
           "display_name": "World of One Handspan",
           "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.last_inch_palm.feature.peel_the_fingers_apart",
+          "display_name": "Peel the Fingers Apart",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.tradition.spirit.last_inch_palm.feature.close_the_hand",
+          "display_name": "Close the Hand",
+          "granted_at_cl": 33
         }
       ],
       "identity": {

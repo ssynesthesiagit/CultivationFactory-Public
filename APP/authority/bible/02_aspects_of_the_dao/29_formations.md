@@ -159,6 +159,22 @@ Impose a complete heaven-and-earth diagram over the entire battlefield:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Gate Where the Eye Was *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** damage would destroy your Combat Array's Eye | **Cost:** 5 CP
+Choose a surviving Node in that array. It becomes the Eye with `4 × CL` HP as the old Eye breaks. Each keyed ally inside may teleport to an unoccupied space within 15 feet of the new Eye. The array keeps its Pattern Layers and remaining duration.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Diagram Eats Its Border *(Heavenly Emperor Realm, CL 31+)*
+**When you use Collapse Array** | **Range:** 120 ft | **Cost:** 10 CP
+Choose a second active array in range. Enemies inside the collapsing array make an **Intelligence save**. On a failure they take `30d10` Force damage and teleport to open spaces of your choice inside the second array. On a success they take half damage only. Then Pulse one installed Pattern Layer of the receiving array for free.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Diagram-Bound Scripture:** Cannot deploy Action Combat Arrays (1-minute setup minimum). **Benefit:** Gain **Rapid Array** or **Hidden Nodes** free, and `+1` Formation Save DC.

@@ -136,6 +136,22 @@ Choose **Wither the Crown** or **Bloom the Sanctuary**:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Thorn for the Picking *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy plucks one of your dormant Blossoms or hits an ally bearing one within 90 feet | **Cost:** 5 CP
+Burst that bud in the attacker's or plucker's hand. It makes a **Dexterity save**. On a failure it takes `22d10` Piercing damage and a fresh dormant Blossom takes root on it. On a success it takes half damage only.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Garden Changes Places *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Choose up to your PB willing allies inside your Fragrances. Each may teleport to a different dormant Blossom in range, appearing in the nearest open space. Those buds bloom and vanish, restoring `10d10` HP to each arriving ally. Plant a fresh dormant Blossom in each space they left.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Inner Garden:** Blossoms target only yourself; Fragrances center on you and move with you. **Benefit:** Body Refiners gain Way of Flowers access immediately using your Body Refining key ability and Stamina, `+1 AC` inside your Fragrance, and free *Lotus Step* 1/Short Rest.

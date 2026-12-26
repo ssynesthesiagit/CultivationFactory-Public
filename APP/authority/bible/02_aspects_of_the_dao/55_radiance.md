@@ -127,6 +127,22 @@ You invoke the primordial morning before the first lie or shadow was born:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Shelter Behind the Sun *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy bearing your Dawnmark hits an ally within 90 feet | **Cost:** 5 CP
+Lift the Dawnmark from the attacker and set it on the ally until the end of your next turn. Reduce the hit’s damage by `6d10`. While the brand lasts, the ally has Resistance to damage from that attacker and may use *Dawn Step* for free as a Bonus Action.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Longest Shadow at Noon *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Choose a Dawnmarked enemy. Draw a 90-foot line, 10 feet wide, from it directly away from you. The target and enemies in the line make a **Dexterity save**, taking `34d10` Radiant damage on a failure or half on a success. Each failure adds a Dawnmark. If the first enemy is **Unclean**, you may draw a second line in any direction from it. Roll once per enemy.
+
+---
+
 ## Variant Scriptures
 
 - **Gentle Dawn Variant:** Forgo bonus damage vs Unclean on *Radiance Strike*; gain *Gentle Dawn* free and may render any Radiant damage nonlethal to living non-possessed foes.

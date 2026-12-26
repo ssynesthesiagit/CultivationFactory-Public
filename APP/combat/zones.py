@@ -396,7 +396,7 @@ def zone_center(ctx: Any, spec: dict[str, Any], destination: Position | None) ->
         obj = ctx.engine.state.objects.get(anchor[len("object:"):])
         if obj is not None:
             return obj.position
-    if str(spec.get("anchor_id") or "").startswith("summon:") and anchor:
+    if anchor in ctx.engine.state.actors:  # what moves with a creature starts on it
         return ctx.engine.state.actors[anchor].position
     if anchor in ctx.engine.state.zones:  # "center the field on your Domain Armament"
         return ctx.engine.state.zones[anchor].center
@@ -1805,6 +1805,22 @@ def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str
             _run(engine, zone, creature, trigger, moment)
             if not creature.active or engine.state.terminal_result is not None:
                 return
+
+
+def suffer_entry(ctx: Any, row: dict[str, Any]) -> None:
+    """The target suffers what the user's ``area`` of this name does to whoever enters it, as if it had come in now."""
+    for zone in owned(ctx.engine, ctx.actor, row["area"].lower()):
+        fire_trigger(ctx.engine, zone, ctx.target, "enter")
+
+
+def from_each_area(ctx: Any, row: dict[str, Any]) -> None:
+    """The effects once from each of the user's areas called ``area``, as if it stood there ("each of your Domain Armaments ...")."""
+    from .action_geometry import _area_origin, activate
+    from .typed_executor import run_effects
+
+    for zone in owned(ctx.engine, ctx.actor, row["area"]):
+        with activate(ctx.engine, ctx.actor, ctx.source, {**_area_origin(zone, None), "fixed": 1}, action=ctx.action):
+            run_effects(ctx, copy.deepcopy(row["effects"]))
 
 
 def _enters_hazard(engine: Any, zone: ZoneState, creature: ActorState) -> bool:

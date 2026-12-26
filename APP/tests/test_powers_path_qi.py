@@ -93,10 +93,9 @@ def test_a_technique_may_start_from_the_armament(extra, name, price):
 # Twin Armaments cost 1 Qi together and guard two allies.
 def test_the_immortal_controls_two_armaments():
     fight = Fight([*ARMAMENT, LINK, IMMORTAL], cl=20)
-    assert _use(fight, "Domain Armament: Slashing at 4,8") + _use(fight, "Twin Armament at 2,7") == 1
+    assert _use(fight, "Domain Armament: Slashing at 4,8") + _use(fight, "Domain Armament: Slashing (free) at 2,7") == 1
     _use(fight, "Switch to Guard Mode")
-    _use(fight, "Domain Armament: Guard", ALLY)
-    _use(fight, "Twin Guard", ME)
+    _use(fight, "Domain Armament: Guard", ALLY)  # the second one guards on the same command
     assert all(row.value == 2 for who in (fight.me, fight.ally) for row in who.modifiers.values()) and fight.me.modifiers and fight.ally.modifiers
 
 

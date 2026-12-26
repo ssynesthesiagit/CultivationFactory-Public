@@ -125,6 +125,21 @@ Drop a single primordial seed—instantly awakening an ancient spirit forest acr
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Fruit on the Thorn *(Void Realm, CL 21+)*
+When you spend a Growth Mark on **Thorn**, you may also spend 1 Root Feed from a Living Claim within 60 feet. A fruit ripens on that Claim. The first ally to enter or start its turn within 5 feet eats it, regains `5d10` HP and ends **Poisoned**. Each Claim can hold one fruit until it withers.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Walk, Old Orchard *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP
+Up to three Living Claims take root as walking trees. Each has AC 18, `6 × CL` HP and Speed 30 feet. On activation and as a Bonus Action thereafter, move each tree and make one *Seed-Thorn Strike* from each against different enemies. Each hit feeds that tree 1 Root Feed beyond the usual turn limit. The Claims last as long as their trees.
+
+---
+
 ## Variant Scriptures
 
 - **Garden-Tender Scripture:** Gain *Medicinal Sprout* free (`+key mod` extra *Shelter* Temp HP), but cannot deal damage with Way of Verdant Growth to creatures that haven't acted hostilely first.

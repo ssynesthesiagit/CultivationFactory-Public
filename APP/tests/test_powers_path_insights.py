@@ -6,6 +6,7 @@ from tests.foundation_fight import *
 from tests import test_sysv2_objects as yard
 from tests.h1_support import bundle
 from tests.equipment_sheet_support import HEAVY, _kit
+from tests.test_powers_fists_shields import fist
 
 QI, STAMINA, RESONANCE = "resource:core.qi", "resource:core.stamina", "resource:core.resonance"
 PHASE = "tianxia.subpath.body.kukishin.feature.phase_flesh"
@@ -194,7 +195,7 @@ def test_empty_meridian_gives_one_free_phase_flesh():
     for _ in range(2):
         f.me.current_hp = f.me.maximum_hp
         f.next_round()
-        f.foe_hits(20)
+        f.foe_hits(20, source=fist(f))
         took.append(f.me.maximum_hp - f.me.current_hp)
     assert took == [10, 20]
 

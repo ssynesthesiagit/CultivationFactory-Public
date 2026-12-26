@@ -177,6 +177,12 @@ Allies in the field gain +1 AC.
 
 At the start of each ally’s turn in the field, it may move 10 feet without provoking Opportunity Attacks.
 
+#### CL23 — The Wheel Turns Itself
+Your active Attunement also counts as active for every element you passed through since the start of your turn. Once per turn, when a technique completes a full circle of five Attunements, it repeats its **Grand Fusion** for free on a second creature within 60 feet of the first.
+
+#### CL33 — Five Hands of One Body
+All five Attunements are always active. When you hit with an Aspect technique, choose any one Grand Fusion and apply it for **0 Qi**; its dice become `6d10`. An enemy struck by the element that conquers its last technique's element makes a **Wisdom save** or cannot use that element until the start of your next turn.
+
 ---
 
 ### Yin–Yang Cultivator
@@ -322,6 +328,12 @@ For the duration:
 
 Once per turn, after one of your Qi-powered techniques deals damage, choose one ally within 30 feet. It regains `1d8 + your Qi Cultivation key ability modifier` Hit Points. A creature can receive this healing once per turn.
 
+#### CL23 — Palm Behind the Wheel
+When you switch **Taiji Field** from Yin to Yang, you may deliver **Restorative Palm** for free to one ally inside it. When you switch from Yang to Yin, you may instead spend 1 Harmony to give every ally inside the field the Palm’s healing roll as Temporary Hit Points.
+
+#### CL33 — The Other Half of the Wound
+During **Ultimate Unity**, when you use **Reversal** against a damaging technique, you may spend 3 Harmony to apply its save bonus to every ally in **Taiji Field** who failed against that technique. Each ally whose failure becomes a success takes no damage and regains HP equal to the damage a successful save would have dealt.
+
 ---
 
 ### Kiai Master
@@ -427,6 +439,12 @@ Choose any number of creatures in the area that can hear you.
 A Silenced creature cannot speak above a whisper, activate an audible technique, or provide verbal commands required by a companion, asset, Formation, or item. It can activate silent techniques normally, is not Deafened, and can hear normally.
 
 Heaven-Silencing Word does not suppress sound throughout the area; it directly suppresses affected creatures’ cultivated voices.
+
+#### CL23 — Command Through Bone
+Enemies you Deafen with **Heaven’s Roar** hear and understand your **Imperial Command** through the ground while you share a surface. Immediately after the Roar pushes them, you may spend 4 Qi to issue one Command to all of them together. Each makes its usual save.
+
+#### CL33 — One Throat for an Army
+As a **Bonus Action**, choose any number of enemies Silenced by your **Heaven-Silencing Word**. End that Silence on each to release a **Shattering Shout** from its space in a direction you choose. Each cone also strikes its speaker. The Shouts deal `34d10` Thunder damage, halved on the usual successful save. Each enemy suffers only one Shout.
 
 ---
 
@@ -576,6 +594,12 @@ A hostile creature makes the aura’s save when it enters for the first time dur
 
 On success, take half damage and no secondary effect. The AC reduction does not stack with itself.
 
+#### CL23 — An Offering of Ground
+Your **Elemental Prayer** leaves a 15-foot-radius circle of your Patron’s terrain beneath its target until the end of your next turn, even on a miss or successful save. From inside the circle you may choose two different effects of **Patron Spirit’s Favor** for its usual price.
+
+#### CL33 — The Patron Steps Through
+During **Avatar of the Element**, each Prayer circle carries your Patron aura out to its edge. Once per round when an enemy fails the aura save, you may exchange places with it and deliver **Elemental Prayer** from its former space for free. This Prayer deals `34d10` of its usual type on a hit or failed save, half on a successful save.
+
 ---
 
 ### Sound Cultivator
@@ -688,6 +712,12 @@ Choose any number of eligible creatures.
 - **Successful Save:** Half damage and cannot take Reactions until the start of its next turn.
 
 When dealing Thunder damage, unattended objects, temporary barriers, vehicles, structures, and Formation Anchors take double damage.
+
+#### CL23 — The Rest Between Notes
+When an enemy misses an attack penalized by **Resonant Note**, you may play **Healing Melody** through that enemy without spending Qi or an action. Every ally within 30 feet of it who can hear the melody receives the healing and chooses a benefit independently.
+
+#### CL33 — A Requiem in Two Parts
+When you play **Requiem of the Heavens** inside **Song of Fear**, you may end the Song to sustain the Requiem in its place for one round. Allies in the Requiem’s sphere immediately receive **Healing Melody**. At the start of your next turn, play the Requiem again for free from the same point using the other damage type.
 
 ---
 
@@ -822,6 +852,12 @@ Make one Spirit Bow attack. The attack ignores Half Cover and Three-Quarters Cov
 
 Heaven-Sundering Arrow does not ignore Immunity or permanent artifact defenses unless another rule permits it.
 
+#### CL23 — Thread the Needle
+You may bend **Piercing Shot** once at each creature bearing your **Hunter’s Thread**, choosing a new direction for the remaining length. Each bend adds 60 feet to the line. Each creature saves only once. You may apply **Arrow of Fate** to one creature that fails, paying its usual cost.
+
+#### CL33 — Draw the String at Both Ends
+When you fire **Heaven-Sundering Arrow**, you may also launch a **Piercing Shot** from each enemy bearing your Fate Seal back toward the bow. Each line reaches the bow, striking its source and stopping at surviving barriers as usual. The lines deal `34d10` Force damage, half on a successful **Dexterity save**. Each creature takes line damage only once. Then the Seals break.
+
 ---
 
 ### Cloud Walker
@@ -937,6 +973,12 @@ For the duration:
 An airtight barrier blocks you. You cannot pass through a solid object lacking an opening.
 
 If you end your turn inside an occupied space, move to the nearest legal space and take `4d10` Force damage. This damage cannot be reduced by Cloud Walker features.
+
+#### CL23 — Catch at the Crest
+You may **Carry a Companion** at any point along **Heavenly Leap**. When a willing creature within 60 feet starts falling, you may use the Leap as a **Reaction** to catch it and carry it the rest of the way. Pay only the Leap’s base cost for this rescue.
+
+#### CL33 — Empty the Sky
+During **Cloud Immortal**, **Heavenly Leap** may pass through creatures. Carry willing allies you pass for free, dropping each in an open space along your route. Each enemy you pass through makes a **Strength save**. On a failure, lift it to your destination, place it in the nearest open space and reduce its Fly Speed to 0 until your next turn. On a success it stays put.
 
 ---
 
@@ -1057,6 +1099,12 @@ A hostile creature makes a Dexterity saving throw when it enters the area for th
 - **Successful Save:** Half damage and Speed reduced by 10 feet until the start of its next turn.
 
 A creature takes this damage once per turn. Once per turn after a creature fails, move it up to 15 feet to another legal space inside the area.
+
+#### CL23 — Catch the Sword Arm
+When an attacker fails its **Flowing Silk** save, you may apply **Binding Ribbon** to it for free in place of one failed-save option. Use the failed Strength save in place of the Ribbon’s initial Dexterity save. While bound, its melee hits deal `6d10` less damage.
+
+#### CL33 — Cut from the Same Bolt
+You may cast **Silken Prison** as a **Bonus Action** during **Thousand Ribbons**. Instead of one cube, weave a separate cube around each enemy Restrained by your ribbons, releasing those restraints. Each prisoner makes the usual save. The cubes share one Concentration, have separate HP and follow their prisoners when you move them with **Thousand Ribbons**.
 
 ---
 
@@ -1191,6 +1239,12 @@ Each willing creature regains `5d8 + your Qi Cultivation key ability modifier` H
 ##### Passage
 
 Choose up to your Proficiency Bonus in willing creatures. Move each up to 60 feet to a legal destination it can see. This movement does not provoke Opportunity Attacks, may cross open air and gaps, cannot pass through solid barriers, Total Cover, sealed Formations, or spaces too small, and is not teleportation.
+
+#### CL23 — Keep the Chant
+When you change **Foundation Mantras**, you may pass the previous Mantra to one willing ally in your **Great Mantra**. It gains both the Foundation and Resonant benefits while chanting and can sustain your Great Mantra through your Silence. The chant lasts until the ally leaves the aura, falls silent or receives another Mantra.
+
+#### CL33 — The Final Chorus
+When you speak a **Primordial Syllable**, up to three allies keeping your chant may each end it to speak a Syllable from their space for free. Choose a different Syllable for each voice, including your own. Resolve them in the order you choose, using your Cultivation Save DC throughout.
 
 ---
 
@@ -1347,6 +1401,12 @@ You cannot end your turn inside another creature or solid object. If you do, mov
 
 Walls, guardians, lanterns, banners, teahouses, and similar created objects are **Cultivation Assets**. Unless stated otherwise, they are not creatures, do not roll Initiative, cannot provide flanking, cannot activate unrelated features, use the creator’s Source CL, and are disabled rather than destroyed while suppressed.
 
+#### CL23 — Grit in the Seams
+**Erode Defense** affects every enemy inside your **Dust Cloud**. Against a creature whose AC it reduced, **Choking Dust** applies both modes with one save. A creature that needs no breath still suffers Eroding Mode and makes that save with Disadvantage.
+
+#### CL33 — Grind the Rampart
+During **Primordial Dust**, you may use **Reduce Structure** as a **Bonus Action** against a barrier touching your cloud. It deals `30d10` Necrotic damage. If the barrier breaks, you may immediately pour through the breach and raise **Sandstorm Field** on the far side for free. The entire field counts as your **Dust Cloud** for **Choking Dust** and **Erode Defense**.
+
 ---
 
 ### Storm Soul Cultivator
@@ -1480,6 +1540,12 @@ A creature is affected once per turn.
 ##### Storm Conduction
 
 Once per turn, after a Qi-powered or weapon-delivered cultivation technique damages a creature inside the storm, choose a second creature inside the storm within 20 feet of the first. It takes `2d8 + your Qi Cultivation key ability modifier` Lightning damage. No attack or saving throw is required. Storm Conduction cannot trigger itself.
+
+#### CL23 — The Wind Left Behind
+When **Flash Between Heartbeats** makes an attack fail, you may release a free **Gale Burst** from the space you vacated. Aim the cone at the attacker. You may pull its targets toward that space instead of pushing them.
+
+#### CL33 — Forked Passage
+During **Eye of the Storm**, every enemy that fails its **Thunderhead Passage** save becomes a source for **Storm Conduction** until your turn ends, even outside the storm. When Conduction triggers, each source may arc to a different enemy within 20 feet for `6d10` Lightning damage in place of the usual single arc.
 
 ---
 
@@ -1626,6 +1692,12 @@ A hostile creature makes a Dexterity saving throw when it enters within 10 feet 
 ##### Burning Procession
 
 After you move at least 10 feet during your turn, create one burning 5-foot space you passed through. It lasts until the start of your next turn, is difficult terrain for hostile creatures, and deals `2d8` Fire damage to a hostile creature the first time it enters during a turn. You may maintain a number of burning spaces equal to your Proficiency Bonus; creating another removes the oldest.
+
+#### CL23 — Borrowed Ember
+An ally wielding or wearing your **Promethean Gift** can see through your **Revealing Ember** as you do. When that ally hits the marked creature, it may consume the ember to add `5d10` Fire damage to the hit and choose **Bank the Heat** or **Ride the Flame** for itself.
+
+#### CL33 — A Hearth in Every Hand
+When you use **Ashen Rebirth**, you may shelter your ash inside a **Promethean Gift** within 120 feet. The ash moves with the item and takes damage only when the item does. Reform beside it. Each ally carrying one of your Gifts also regains your Rebirth healing and becomes a center of **Sovereign Heat** for one round. Overlapping heat strikes only once.
 
 ---
 
@@ -1776,6 +1848,12 @@ For the duration:
 
 Chosen allies within 20 feet gain Advantage against forced movement and Prone, Half Cover against ranged weapon and ranged cultivation attack rolls, immunity to difficult terrain caused by earth, rubble, stone, mud, and structural debris, and 10 feet of forced-movement reduction.
 
+#### CL23 — The Wall Stands Up
+When a **Stone Wall** panel breaks, you may raise a **Stone Guardian** from its rubble for free. It immediately uses **Guard** on a creature beside the breach. The remaining panels stand while you maintain this Guardian, which may use **Stone Strike** from any surviving panel.
+
+#### CL33 — Shoulder the Range
+During **Atlas Ascension**, you may carry your **Stone Wall** through **Earth Glide**. Raise its surviving panels in a new legal arrangement within 30 feet of where you emerge. Each enemy beside a raised panel makes a **Strength save**. On a failure it takes `30d10` Bludgeoning damage and falls Prone. On a success it takes half and stays standing.
+
 ---
 
 ### Lantern Keeper
@@ -1913,6 +1991,12 @@ The first time each ally would be reduced to 0 Hit Points during the activation,
 ##### Ten Thousand Revelations
 
 Invisible creatures leave visible outlines; possessing entities produce second shadows; visual Illusions flicker; concealed paths, doors, portals, and Formation boundaries leave luminous traces. A higher-CL concealed effect may resist with a Cultivation Check against its save DC. On failure, you know something is concealed but do not learn its exact location or nature and cannot retry until the effect changes or a new scene begins.
+
+#### CL23 — Light at the Far End
+When you **Hold the Departing Soul**, the nearest Guiding Lantern may carry the Soul-Anchored ally through **Lantern Passage** without you for free. Extinguish the destination Lantern on arrival to restore HP equal to its remaining HP to the traveler.
+
+#### CL33 — The Road Home
+When **Flame Refuses Extinction** saves an ally, you may light a free Guiding Lantern in its space. As a **Bonus Action**, extinguish any number of connected Lanterns inside **Ten Thousand Lantern Road**. For each, choose a different willing ally in the field to regain `6d10` HP and teleport to any open space beside a surviving Lantern on that road.
 
 ---
 
@@ -2210,6 +2294,12 @@ After it resolves, the guest remains at a minimum of 1 Hit Point if damage was t
 
 One Cup Beneath Heaven does not create food for an army, replace a rest, or grant long-duration expedition provisions. Those are Culinary authorities.
 
+#### CL23 — A Second Steeping
+When you spend an **Infusion Cup** on **Corrective Pour**, the recipient also drinks the cup without using an action. If you have read its pulse this fight, both Formulas from **Tea Changes with the Guest** may continue together. The next cup replaces the pair.
+
+#### CL33 — Bitter Leaves Return
+During **One Cup Beneath Heaven**, you may spend 5 Qi to **Reverse the Decoction** through **Corrective Pour** on an Honored Guest whose pulse you have read. When you extract Frightened or Poisoned, you may break the Residue to send that condition back to its source within 90 feet until your next turn. On a successful **Charisma save** it resists. A Frightened source fears the Guest.
+
 ---
 
 ### Banner Cultivator
@@ -2357,6 +2447,12 @@ Once per round after one ally in the aura hits a hostile creature, choose a diff
 ##### Standard Cannot Fall
 
 The first time each ally in the aura would be reduced to 0 Hit Points without being killed outright, it remains at 1 Hit Point and may move 5 feet without provoking. Each ally can benefit once per activation.
+
+#### CL23 — Change the Front
+When you use **Rally the Line**, you may move your **Advancing Standard** before resolving the Rally. Allies in either the old or new aura receive its benefits. Instead of their 5-foot move, two willing recipients may swap places without provoking Opportunity Attacks.
+
+#### CL33 — Take Up the Standard
+When **Standard Cannot Fall** saves an ally, you may move the **Imperial Standard of Heaven** to that ally and immediately **Rally the Line** for free. Each ally who receives the Rally may use its **Reaction** to make one weapon attack against the enemy that struck down the standard’s new bearer, if in range.
 
 ---
 
@@ -2520,6 +2616,12 @@ A hostile creature entering for the first time during a turn or starting there m
 
 Once during the activation, choose any number of allies in the field. Each regains `3d8 + key modifier` Hit Points. This requires no action.
 
+#### CL23 — Graft the Rootstock
+When you plant a **Restoration Seed**, you may graft it to a planted Spirit Seed. Its Ward can draw healing from any of your planted Seeds within 10 feet. When a charge would be spent, you may consume that nearby Spirit Seed instead, leaving the Restoration Seed in place.
+
+#### CL33 — The Last Fruit Falls
+When you use **Harvest of Restoration**, you may spend all remaining charges on your **Restoration Seed**. For each charge, choose a different Season. Spring heals every recipient again. Summer adds `6d10` Radiant damage to each recipient’s next hit. Autumn pulls every enemy in the orchard 20 feet toward the Seed. Winter grants each recipient `6d10` Temporary Hit Points. Summer lasts until your next turn.
+
 ---
 
 ### Kiln Cultivator
@@ -2677,6 +2779,12 @@ Once per turn after a Vessel activates, choose one:
 
 Once during the activation, create one Fortress Urn without paying Qi or using an Action. During the Array, you may maintain all three Fortress Urn forms simultaneously.
 
+#### CL23 — Fired Twice
+When you spend a glazed Vessel on **Emergency Vessel**, you may also activate its Formula with its Glaze for free. The protected creature serves as the origin. If the Formula requires a trigger, the same event must qualify for both uses.
+
+#### CL33 — Break the Great Kiln
+You may use **Shatter Guardian** on any or all of your **Fortress Urns** together. Each breaks in a 20-foot radius. The Wall releases a **Smoke Jar** and the Sanctuary grants every ally inside `6d10` Temporary Hit Points. Enemies in any burst take `30d10` Slashing damage once, half on a successful **Dexterity save**. Choose one Glaze per broken Urn to apply to its burst.
+
 ---
 
 ### Riverway Cultivator
@@ -2773,6 +2881,12 @@ Once during each turn, choose one:
 ##### River Without Distance
 
 Once per turn when a willing creature inside moves, teleport it up to 20 feet to another legal space inside. This cannot cross a sealed Formation or spatial lock within the field.
+
+#### CL23 — Ferry to the Door
+When you **Ferry the Wounded**, you may move either **Moonlit Ferry** Gate to an open space on **Flowing Passage** before moving the ally. If the ally boards there, it gains the Passage’s Temporary Hit Points and may spend its remaining ferry movement after disembarking.
+
+#### CL33 — The River Takes Both Banks
+During **Imperial River Field**, when a willing creature crosses by **Moonlit Ferry**, you may use **Sweep** on every enemy within 15 feet of its destination Gate as one use of **Command the Current**. On a failed save, send the enemy through the Gate in the opposite direction and knock it Prone. On a success, push it 5 feet away.
 
 ---
 
@@ -2916,6 +3030,12 @@ Forced movement is unaffected.
 ##### No Guest Dies Alone
 
 The first time each ally is reduced to 0 Hit Points without being killed outright, it becomes Stable, gains Temporary Hit Points equal to twice PB, and may move 5 feet without provoking. Each ally benefits once per activation.
+
+#### CL23 — Bank the Coals
+Store the damage prevented by **Shield the Flame** in your **Kindled Hearth**, up to 60 points. When an ally receives **Renewed by Home**, you may spend any number of stored points to heal it for the same amount. The coals go cold when the Hearth ends.
+
+#### CL33 — A Place by the Fire
+When **No Guest Dies Alone** saves an ally, you may bring it to an open space beside your Hearth and immediately **Feed the Living Flame** to it. Spend the banked coals once to restore that many additional HP to every ally beside the Hearth, including the returning guest.
 
 ---
 
@@ -3069,6 +3189,12 @@ At the start of each turn, choose two different Heavenly Tones until the start o
 
 A creature cannot be selected by the same Tone more than once in the same turn.
 
+#### CL23 — Give the Intruder a Bell
+When you **Ring the Alarm**, sound **Revealing Tone** for free against the intruder. You may center **Purifying Peal** on a Bell-Marked creature within 120 feet. It faces **Judgment Resonance** regardless of creature type, and allies hear the Peal from its space.
+
+#### CL33 — Toll the Closed Gate
+While **Ninefold Heavenly Bell** sounds, **Watch of the Tower** also covers its sphere. When the Watch detects a hostile teleport, possession or audible technique there, you may spend 4 Qi as a **Reaction** to ring **Closed Gate**. On a failed **Charisma save**, the attempt fails and the source becomes Bell-Marked until your next turn. On a success the attempt proceeds.
+
 ---
 
 ### Mason Cultivator
@@ -3212,6 +3338,12 @@ At the start of each turn, choose one:
 
 The first time each Bastion section would be reduced to 0 Hit Points, it remains at 1 instead. Each section benefits once.
 
+#### CL23 — Lay the Lintel
+You may use **Mason’s Intervention** when a ranged attack targets an ally within 60 feet. Raise a free **Tall Wall** between them and the attacker before the roll. If the wall grants Total Cover, the attack strikes it instead. Apply the Intervention’s damage reduction to the wall.
+
+#### CL33 — A Fortress in One Course
+When you **Raise the Imperial Bastion**, you may build one **Greater Structure** inside it for free. Its sections count as Bastion sections for **Fortress Cannot Collapse**. Each **Master Builder’s Command** may affect an entire connected row of sections at once, moving them together for **Reconfigure** or restoring the full repair roll to each for **Repair**.
+
 ---
 
 ### Kite Cultivator
@@ -3350,6 +3482,12 @@ At the start of each turn, choose up to two allies. Each receives a different be
 **Limit:** Once per round
 
 Prevent falling; prevent lower/equal-CL Grappled or Restrained; reduce lower/equal-CL forced movement to 0; or against higher CL, reduce movement by 20 feet or grant an immediate repeated save with Advantage. Then move the ally 10 feet without provoking.
+
+#### CL23 — Haul on the Signal
+Whenever you give an ally a **Sky Signal**, you may **Draw Along the Tether** for free as part of that signal. If the ally ends suspended beneath your **Spirit Kite**, it may hang there until the Kite moves or the ally releases the line.
+
+#### CL33 — Cross the Strings
+During **Festival of the Heavenly Sky**, you may connect the two recipients of your **Festival Signals** with a taut line until your next turn. Once per turn when either flies, the other may fly alongside without provoking. The first time the line sweeps over each enemy, it makes a **Dexterity save**. On a failure it is Restrained until the line vanishes. On a success it slips through.
 
 ---
 
@@ -3622,6 +3760,12 @@ A creature can awaken Feast Before Battle once per Banquet.
 
 Banquet of Ten Thousand Tables does not diagnose hidden conditions, reveal lies, conduct precision purification, or provide reaction-based correction. Those are Tea-Sage authorities.
 
+#### CL23 — Eat on the March
+You may **Deploy the Rations** as a **Bonus Action**. Each recipient fed a **Sealed Field Ration** also gains that ration’s printed effect. A recipient eating a Marching Ration may split its movement before and after the other benefit, carrying one adjacent willing ally with it.
+
+#### CL33 — Seconds for the Front Line
+Once per fight when you **Deploy the Rations**, each recipient may end both Meal Courses from your **Banquet of Ten Thousand Tables** to replenish a spent **Heavenly Ration**. A recipient with **Feast Before Battle** active may consume the replenished ration immediately, regardless of its current HP.
+
 ---
 
 ### Raincaller Cultivator
@@ -3751,6 +3895,12 @@ Choose a 20-foot-radius area. Until your next turn, it is Heavily Obscured to ho
 Choose up to two allies and move each 15 feet without provoking to legal destinations inside.
 
 A creature can be affected by one Monsoon Decree per turn unless the Decree explicitly affects an area.
+
+#### CL23 — A Curtain for Every Roof
+When you switch **Rain Forms**, you may reshape your **Monsoon Wall** into up to three curtains anywhere in **Call Rain**, dividing its length among them. Allies gain Resistance to all damage from ranged attacks that cross the full thickness of a curtain.
+
+#### CL33 — Gather the Downpour
+As a **Bonus Action** during **Monsoon Sovereign**, collapse your **Monsoon Wall** into rain. Apply **Driving Flood** along its entire length, pulling enemies within 20 feet toward the former wall. Then every ally within 5 feet of its former position receives **Gentle Rain**. This costs neither your usual Monsoon Decree nor the allies’ benefit from it.
 
 ### Spear-Meridian Cultivator
 
@@ -4180,6 +4330,12 @@ When the Nail ends:
 
 An effect whose Source CL is lower than yours cannot remove that Hidden Injury in one activation.
 
+#### CL23 — One Road Through Nine Gates
+When you **Ride the Spear Road** yourself, choose one enemy you pass within spear reach. You may **Exploit the Open Gate** against it for the usual cost as if your spear hit. Count all your Gates on creatures struck by the Road, up to five, when choosing the Exploitation.
+
+#### CL33 — Pin the First and Last
+When you **Nail the Dragon Vein**, you may extend the thrust through the target to a second enemy within 90 feet on the same line. If each bears at least one Gate and together they bear at least five, they qualify regardless of individual Gate counts. Attack both for one cost with projected Nails. Each target saves separately on a hit and loses all your Gates on either result.
+
 ### Orbiting Shield Warden
 
 **Access Category:** Open School  
@@ -4578,6 +4734,12 @@ While either formation remains active:
 - Deflect the Projectile costs 0 Qi once per round.
 - You may originate a Shield, Protection, Force, or Formation technique from any of the nine manifestations.
 
+#### CL23 — Catch Between Two Shields
+When you **Close the Bulwark**, a protected creature may spend one Constellation Layer to take no damage on a successful save. You may trap a projectile stopped this way with **Catch the Heaven-Sent Weapon**, even from a lower-CL source. Release it to **Deflect the Projectile** for free before the trap ends.
+
+#### CL33 — Turn the Shields Inward
+When **Heavenly Intercession** saves an ally, you may fold **Sheltered Heaven** around the attacker if it is within 90 feet. It makes the usual **Imprisoning Earth** save. On a failure, switch formations for the remaining duration, imprisoning it. On a success, apply the partial restraints and keep Sheltered Heaven. When the prison breaks or the prisoner escapes, Sheltered Heaven reopens for the remaining duration.
+
 ### Saber-Wind Cultivator
 
 **Access Category:** Open School  
@@ -4943,6 +5105,12 @@ The line:
 - Deals double damage to objects, structures, vehicles, temporary barriers, Formation Anchors, and Cultivation Assets.
 - Creates a visible cut through any destroyed section.
 - Cannot cut an artifact or Secret boundary without a successful Cultivation Check against its save DC.
+
+#### CL23 — Ride the Crescent
+When **Cutting Through the Crowd** returns Gale Momentum, you may spend it immediately to move to any open space along the cone’s far edge without provoking Opportunity Attacks. You may pull one enemy pushed by **Crescent Release** into an open space within your saber’s reach.
+
+#### CL33 — Turn at the Hundredth Step
+After **Hundred-Step Saber Procession**, you may spend 1 Gale Momentum per enemy you missed to retrace your route without provoking. Attack each paid-for enemy once as you pass it. A hit on the return deals an extra `6d10` Slashing damage and may deliver the Procession’s technique for free. The return grants no Momentum.
 
 ### Mountain-Cleaving Greatblade Cultivator
 
@@ -5405,6 +5573,12 @@ A successful Cultivation Check against the system’s save DC suppresses the com
 
 This feature does not erase the system permanently. A later Secret, Forbidden, or lineage authority may build upon the breach if its Source Rule permits it.
 
+#### CL23 — The Far Side Falls
+When a **Committed Stroke** destroys a barrier or drops a creature to 0 HP, you may trade **Cleave the Near Side** for a free **Mountain-Cutting Line** extending from the target directly away from you. The Line deals `26d10` damage, half on the usual successful save.
+
+#### CL33 — Hold the Divide
+After **Divide Mountain and River**, you may plant your greatblade at the Line’s origin. While you remain there gripping the blade, your Speed is 0 and a 60-foot-high wall of cutting force blocks enemy movement across the Line. As a **Bonus Action**, lift the blade to end the wall and make one **Committed Stroke** against an enemy anywhere along it.
+
 ### Heaven-Anvil Maul Cultivator
 
 **Access Category:** Open School  
@@ -5840,6 +6014,12 @@ While Core Ringing persists:
 
 An effect whose Source CL is lower than yours cannot remove Core Ringing instantly; it may instead complete the required repair procedure.
 
+#### CL23 — Strike the Fault
+You may use **Core Hammering** on a creature at the center of a **Meteor Hammerfall** impact after applying its Fracture. Instead of paying 4 Qi, you may consume two of its Fractures. Resolve **Core Hammering** against that creature as if the maul had struck it directly.
+
+#### CL33 — The Crater Rings Again
+As a **Bonus Action**, strike the ground in your **Heaven-Anvil Judgment** crater. Consume four Anvil Fractures from each enemy within 120 feet bearing that many. Each makes a **Constitution save**. On a failure it takes `34d10` Thunder damage and is pulled to the nearest open space in the crater. On a success it takes half damage and stays put.
+
 ### Iron-Rain Cavalry Saber Cultivator
 
 **Access Category:** Open School  
@@ -6109,6 +6289,12 @@ The first time during each round that a hostile effect would reduce your Speed t
 - Ignore that result when the Source CL is lower than yours.
 - Against an equal or higher Source CL, reduce forced movement by 30 feet and immediately repeat any relevant saving throw with Advantage.
 
+#### CL23 — Ride Between the Ranks
+When you **Carry the Formation**, you may spend 1 Charge Momentum to let one accompanying ally serve as the moving center of **Iron Cavalry Front** throughout **Iron-Rain Passage**. Your saber can strike enemies within reach of either path. The Front returns to its original center when the Passage ends.
+
+#### CL33 — Close the Pincers
+During **Heavenly Cavalry Procession**, each ally moving with **Carry the Formation** also triggers **Procession Impact**, still once per enemy per turn. Once per turn when an enemy comes within 10 feet of both you and a companion during the Passage, spend 3 Charge Momentum to apply a **Line-Breaking Sentence**. You and that companion may each make one weapon attack against it if in range.
+
 ### Twin-Tide Paired Saber Cultivator
 
 **Access Category:** Open School  
@@ -6376,6 +6562,12 @@ It makes a Dexterity or Wisdom saving throw, its choice.
 
 Against a target 6 or more CL lower than you, the failed-save result lasts until the end of your next turn.
 
+#### CL23 — The Parry Counts
+When **Returning Edge** matches or beats the attack roll, count the parry as a hit with the Falling Saber for **Tide Sequence**. You may spend the Flow it earns on **Shoreline Reversal** even if damage remains. The other saber can make the counterattack from the parrying saber’s space.
+
+#### CL33 — The Wave Comes Back
+When a paid **Four-Wave Delivery** misses, you may spend 2 Tide Flow to hold that delivery in the missed saber until your next turn. Each saber can hold one. When **Shoreline Reversal** lets the other saber counterattack, release the held technique through that counterattack on a hit without paying again.
+
 ---
 
 ## Restricted Scriptures
@@ -6598,6 +6790,12 @@ For the duration:
 
 Once during each turn, call one real bound sword in the field directly to a legal free hand without using an action. An artifact restraint, sealed Formation, spatial lock, or higher-authority control can prevent the call. The sword is never duplicated.
 
+#### CL23 — The Mark Is the Center
+When you place **Sword Intent** on an enemy in **Sword Array Field**, you may fasten the field’s center to the mark. The array follows that creature until the mark fades or you fasten it to another. If the creature teleports, you may use **Array Pursuit** before the field follows.
+
+#### CL33 — Ten Thousand Swords, One Point
+As a **Bonus Action**, collapse your **Perfected Sword Array** onto one enemy bearing your **Sword Intent** inside it. The target makes a **Wisdom save**. On a failure it takes `34d10` Piercing damage and suffers the failed-save effects of all five Intents. On a success it takes half damage and keeps only its original Intent. The array ends.
+
 ---
 
 ### Poison Cultivator
@@ -6724,6 +6922,12 @@ For the duration:
 ##### Feast of Decay
 
 Once per round when a qualifying hostile creature affected by Poison Touch or Toxic Cloud is reduced to 0 Hit Points, regain 2 Qi. A qualifying creature must be genuinely hostile, no more than 5 CL below you, and not created, captured, controlled, preserved, or repeatedly revived for resource generation.
+
+#### CL23 — The Cure Opens the Pores
+When an enemy ends your **Poison Touch** by passing its repeat save, you may move your **Toxic Cloud** to center on its **Venom Trace**. Change the cloud to **Corrosive Vapour** and apply its Acid damage and AC reduction to that enemy as if it had failed the cloud’s save.
+
+#### CL33 — Draw Out the Rot
+As an **Action** during **Decaying Presence**, end your **Essence Rot** on every enemy in your **Toxic Cloud**. Each enemy whose HP maximum rises this way makes a **Constitution save**, taking `34d10` Necrotic damage on a failure or half on a success. Regain HP equal to the total maximum HP restored. Then choose either cloud form anew.
 
 ---
 
@@ -6868,6 +7072,12 @@ Once during Overdrive, activate one eligible charged property without spending c
 ##### Treasure Satellites
 
 Choose up to two eligible attuned weapons, shields, or implements to float as Domain Armaments simultaneously. Each is the actual item and moves independently. Only one makes a Domain Armament Attack from the same Bonus Action. Floating shields may use Guard Mode. Each may be a Remote Technique Origin, but a single technique uses one origin unless it permits more. No property is duplicated.
+
+#### CL23 — The Empty Slot Answers
+When you spend a **Surge Charge**, you may use **Resonant Discharge** to store the spent item in your **Hidden Treasury** and retrieve another in one exchange. If the stored item occupied your bonus attunement slot, you may immediately perform **Resonant Exchange** with the retrieved item for free.
+
+#### CL33 — Treasures in Conjunction
+During **Imperial Treasure Overdrive**, when you spend **Imperial Charge** through one **Treasure Satellite**, you may activate an eligible **Accelerated Activation** property of the other satellite as part of the same action. Pay its normal charges. Either satellite may serve as the origin for both properties, and you choose which resolves first.
 
 ---
 
@@ -7099,6 +7309,12 @@ Speed 60 feet.
 
 When using Grandmaster Intercession, move up to 20 feet without provoking before reducing damage. If ending adjacent to the attacker, it cannot take Reactions until its next turn.
 
+#### CL23 — A Slip Beneath the Wing
+Your ordinary **Shikigami** may carry one **Warding Slip** and place it on a legal target within reach as its commanded action. When an enemy fails to enter that Slip’s ward, your **Binding Vessel** may immediately cast **Binding Cords** at it from the Slip without a command, once per round.
+
+#### CL33 — The Shrine Walks
+When you manifest a Greater Shikigami, you may give it your **Spirit Ward** Anchor. The Ward moves with it and gains the other two configurations while carried. Your ordinary Shikigami’s **Repel Slip** now projects the same Ward in its own radius. A single **Bonus Action** commands both your Greater Shikigami and your Kami Vessel.
+
 ---
 
 ### Ninpō Adept
@@ -7247,6 +7463,12 @@ Once per turn after you hit while a Clone remains, choose one:
 - Immediately attempt to Hide when in a legal position.
 
 Shadow Clone Array creates no additional attacks and does not repeat a weapon-delivered technique.
+
+#### CL23 — Wear the Smoke Mark
+When you apply **Smoke Mark**, you may center **Smoke Veil** on the marked enemy. The Veil follows it until the mark ends, and you may **Shadow Step** to an open space in that Veil from plain sight. The step restores **Vanishing Technique**’s Invisibility immediately if you revealed yourself this turn.
+
+#### CL33 — Leave the Killer Behind
+After **Hidden Strike**, you may leave one active **Shadow Clone** behind and **Shadow Step** for free even if you already stepped this turn. Until your next turn, using **Clone Interposition** with that Clone lets you make one weapon attack from its space against the attacker. This attack qualifies for **Hidden Strike**. An unused Clone rejoins you at the start of your turn.
 
 ### Nine-Arts Transcendent Cultivator
 
@@ -7481,6 +7703,12 @@ Once per turn, activate one qualifying Aspect technique you know or temporarily 
 You still pay optional surcharges, material costs, weapon or item costs, hostile imposed costs, and any cost not defined as the technique’s base activation cost.
 
 Transcendent Free Expression cannot pay for a permanent, Secret, Legendary, strategic-scale, resurrection, Master Expression, or additional-complete-activation effect.
+
+#### CL23 — Turn the Page Midstroke
+When you gain **Recovered Pattern**, you may immediately exchange your prepared **Curriculum Technique** for a recorded one from a different Aspect. If you spend the discount on the new technique, it may use **Shared Origin** or **Carried Movement** as though it were the second half of **Nine Arts Convergence**.
+
+#### CL33 — The Ninth Art
+During **Transcendent State**, mark each different Curriculum Aspect you use for **Art Rotation**, up to four. Once per fight when you mark the fourth, you may activate your **Master Expression** as a **Bonus Action** at full cost, even if already used. Choose one **Principle Fusion** effect from each of the other three Aspects for free, using recorded eligible techniques.
 
 ### Sigil Scribe
 
@@ -7892,6 +8120,12 @@ Once during Array Awakening, activate one Sigil Array pattern centered on yourse
 - Choose the pattern when activated.
 - Detonation resolves immediately and ends.
 - Other patterns remain active for the duration.
+
+#### CL23 — The Second Stroke
+When a **Quick Sigil** is consumed within 60 feet, you may spend 3 Qi to restore your **Breathing Sigil**’s charge immediately. Its bearer may use the spent inscription’s location as the origin of the stored technique until the start of your next turn.
+
+#### CL33 — Write the Last Line First
+When you awaken a **Living Array**, you may store its pattern in a Quick Sigil within 60 feet until **Array Awakening** ends. The next time that Sigil triggers, resolve its effect, then release the pattern once at that point. You may release your unused **Living Technique** there as part of that trigger, paying its usual surcharges and materials.
 
 ### Alchemical Cultivator
 
@@ -8331,6 +8565,12 @@ For the duration:
 - Perfect Refinement applies twice your Proficiency Bonus instead of your Proficiency Bonus.
 - Once during the transformation, refine and immediately administer one Immortal Elixir formula without consuming your maintained Elixir. This temporary Elixir lasts only for its printed duration and disappears if not administered before the end of the current turn.
 
+#### CL23 — Medicine in the Smoke
+When you release a **Smoke Pill**, you may crush a prepared **Field Pill** into it. Each willing ally in the cloud receives that recipe immediately. Choose one recipient for **Mastered Purification**. If you use **Flawless Batch**, the maximized roll applies to every recipient.
+
+#### CL33 — The Cauldron Boils Over
+During **Immortal Cauldron Unsealed**, you may expend your maintained **Immortal Elixir** when you launch an **Explosive Pill**. Allies in the burst drink the Elixir’s effect instead of suffering the explosion. If the Pill deals damage, it deals `30d10` of its printed type, half on a successful save. A Smoke Pill also carries the Elixir in its cloud when released.
+
 ### Cultivator of Seals
 
 **Access Category:** Restricted Scripture  
@@ -8714,6 +8954,12 @@ Knowing the Pillars’ names, observing their order, or guessing their inscripti
 ##### Sealed Passage
 
 A creature or effect cannot teleport, phase, summon, or project through the triangle defined by the three Pillars when its Source CL is lower than yours. Equal or higher authority requires a Cultivation Check against your save DC.
+
+#### CL23 — Write Along the Chain
+You may apply **Sealing Mark** as a **Bonus Action** through your **Chains of Qi** to a creature they Restrain within 60 feet. If it passes the Mark’s save, you may release the Chains to extend the successful-save suppression until the end of your next turn.
+
+#### CL33 — The Fourth Pillar
+When you cast **Heaven-Sealing Edict** on a creature inside your **Prison of Law**, the Prison admits the Edict and becomes its fourth Pillar. It keeps its HP and Prison Clause and shares the Edict’s Concentration. Whenever another Pillar would take damage, you may have the Prison take that damage instead. Breaking the Prison leaves the other three Pillars standing.
 
 ### Paper Cultivator
 
@@ -9158,6 +9404,12 @@ After Paper Exchange destroys a Clone:
 Once during the activation, create a Paper Dragon without using an Action or paying Qi.
 
 It disappears when Paper Heaven ends.
+
+#### CL23 — A Dragon in the Crease
+When **Paper Exchange** destroys your Clone, you may spend 2 Qi to fold the scraps into a **Paper Dragon** in the nearest open space. If you already have one, teleport it there and restore half its maximum HP instead. Either way, it immediately uses **Wingbeat** for free, without a command.
+
+#### CL33 — A Flock of False Bodies
+When you open **Paper Heaven**, give each willing ally inside a Paper Clone in an adjacent open space. These extra Clones last until the field ends. Each ally may use its own Reaction to make **Paper Exchange** for free with its Clone. Each destroyed Clone folds itself anew beside its ally at the start of your turn if that ally is still inside.
 
 ### Mirror Cultivator
 
@@ -9604,6 +9856,12 @@ Echoed Pattern:
 - Uses your Cultivation Attack Modifier and Cultivation Save DC.
 - Does not copy the original technique’s name, tags, item properties, Aspect talents, or secondary effects.
 - Cannot trigger itself or generate additional copies.
+
+#### CL23 — Silver on Both Sides
+When an enemy fails its save against **Reflective Skin**, you may fire **Rebound Ray** from its space without another Reaction. Treat the melee attack as the triggering attack. If the ray hits a second enemy, **Double Reflection** can strike the melee attacker for 0 Qi.
+
+#### CL33 — The Double Keeps the Gesture
+While your **True Doppelganger** stands in **Hall of Mirrors**, it may reuse its **Echoed Pattern** without erasing it. Once per round when the original uses a technique, you may spend 4 Qi to have the double answer with that Pattern immediately after the technique resolves, without a command. **Sovereign Reflection** still expends its Pattern.
 
 ### Calligraphy Cultivator
 
@@ -10080,6 +10338,12 @@ It makes a Charisma saving throw.
 
 Heaven’s Seal suppresses activation. It does not automatically end an existing higher-authority Domain, permanent transformation, Secret Law, or artifact effect.
 
+#### CL23 — A Stroke Through the Margin
+You may store a **Great Character** in a Character Scroll by paying its Qi cost when you write it. The holder may open any of your scrolls as a **Bonus Action**. If the Character requires Concentration, the holder maintains it. Each of your **Gate** exits also serves as an origin for the holder’s Character.
+
+#### CL33 — The Last Stroke of Heaven
+Once per fight when a creature opens one of your scrolls, you may finish its Character in **Heaven’s Script** for free, without an Action. After the scroll resolves, write any one Heaven Character from the holder’s space, even if you already used Heaven’s Script. Enemies Restrained by your **Character of Binding** have Disadvantage on its save.
+
 ### Emotion Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -10470,6 +10734,12 @@ The chosen Heart Anchor then persists until:
 
 A permanent willing Heart Anchor is a cultivated change, not a temporary D&D-style buff. It does not by itself rewrite memories, values, identity, or loyalty.
 
+#### CL23 — Relief Is Contagious
+When you use **Heartmend**, you may start **Emotional Contagion** from the patient as though it had failed a save against Joy or Calm. The patient receives the willing expression of that Pulse. If you ended Frightened or Charmed, every ally reached by the Contagion may also repeat a save against that same condition with Advantage.
+
+#### CL33 — One Heart Beats for Many
+During **Heartweaver**, each enemy that fails its save against **Weather of the Heart** counts as affected by your **Emotional Pulse**. Once per round when one of those enemies fails against **Heartbreak**, divide the Psychic damage it took as healing among willing creatures in the weather. Each recipient also gains one **Heartmend** benefit of your choice.
+
 ### Divination Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -10762,6 +11032,12 @@ Immediately after Rewrite Fate resolves successfully, learn one immediate conseq
 - Whether the result crossed a printed threshold such as Bloodied, broken, or unstable.
 
 Read the Branches does not reveal choices made after the rewritten event.
+
+#### CL23 — The Blow That Never Landed
+When **Predictive Step** turns a hit into a miss or puts the target beyond the attack’s reach or range, you may keep the attacker’s raw d20 as a **Stored Glimpse**. If the attacker is the subject of **Fate’s Thread**, you may keep `21 minus the roll` instead.
+
+#### CL33 — Both Ends of the Thread
+When you apply a **Stored Glimpse** to yourself or an ally, hang its opposite, `21 minus the Glimpse`, on an enemy’s **Fate’s Thread**. Before that enemy rolls its next attack or save, you may substitute that number without counting against your Glimpse limit. The number expires after that roll or when the Thread ends. The Thread holds one number at a time.
 
 ### Painting Cultivator
 
@@ -11438,6 +11714,12 @@ Once during each of your turns while Painted Landscape is active, choose one:
 - Create one 10-foot-long painted bridge, stair, or platform that lasts until the start of your next turn.
 - Shift the field’s center up to 10 feet to another legal point.
 
+#### CL23 — Wet Paint
+When you command your **Living Painting**, you may repaint it as another of its four forms before it moves. It keeps its current HP. Once per round after it uses a form ability, you may change its form again and have it make a **Painted Strike** from its new position.
+
+#### CL33 — The Beast Belongs in the Landscape
+Whichever **Masterpiece Scroll** you open, manifest both a **Guardian Beast** and a **Painted Landscape** for the same cost and Concentration. Choose the missing half when you open it. Each time you **Compose the Scene**, you may also repaint the Guardian as a different Masterpiece Form, keeping its HP, and command it for free.
+
 ### Puzzle Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -11772,6 +12054,12 @@ If the creature re-enters before all Riddles are removed, its remaining Riddles 
 ##### Puzzle, Not Seal
 
 The Palace does not create direct Seal Pillars, chains, or an unconditional binding. Every stage is encoded through visible, interactable logic. Destruction is possible, but understanding the Formation is usually faster than overpowering it.
+
+#### CL23 — A Door for Every Answer
+When you create a **Puzzle Wall**, you may place **Maze of the Mind** on one enemy adjacent to it for 2 Qi without another Action. Every 5-foot opening that creature solves removes one of its Maze Riddles. Whenever it fails the Maze’s repeated save, you may **Rearrange the Wall** immediately for free.
+
+#### CL33 — Four Rooms, One Key
+When you open the **Palace of the Final Riddle**, raise a free **Puzzle Wall** beside each Clue Node. The walls share the Palace’s duration and Concentration. Solving a Final Riddle opens a permanent 5-foot passage of the solver’s choice in the matching wall. When a Node falls or is solved, its wall vanishes. You may teleport each willing ally adjacent to that Node to an open space beside any active Node.
 
 ### Dream Qi Cultivator
 
@@ -12125,6 +12413,12 @@ A creature inside may use its Action to make a Wisdom check or Cultivation Check
 
 Dream Ascension is a temporary lucid world overlay. It does not create contagious Nightmare Seeds, an indefinite prison, fear livestock, or permanent defining-dream theft.
 
+#### CL23 — Pass the Waking Cup
+You may originate **Refine a Waking Dream** from a **Lucid-Linked** ally. When an enemy fails and you choose to recover Qi, you may give that recovery to the ally instead. It regains 2 points in a Path pool of its choice and gains Temporary Hit Points equal to three times your Proficiency Bonus.
+
+#### CL33 — Everyone Dreams the Same Dream
+While your **Dream Anchor** is inside **Dream Ascension**, each **Lucid-Linked** ally may replace one attack on its turn with your **Lucid Strike** for free, using your attack modifier and save DC. Once per round when such a strike inflicts a Distortion, you may immediately **Refine a Waking Dream** on that target without an Action.
+
 ### Mercurial Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -12466,6 +12760,12 @@ When a real item changes visible form:
 - Its actual item identity and properties remain unchanged.
 - It cannot gain an incompatible item property.
 - It returns to its true appearance when Prima Materia ends.
+
+#### CL23 — Pour Off the Alloy
+After **Mercurial Adaptation** reduces damage, you may replace **Adaptive Reposition** with **Quicksilver Step** for free. If you **Carry a Companion**, you may transfer the Adaptation to that companion for its remaining duration. You can then adapt to another element without ending the companion’s Resistance.
+
+#### CL33 — Two States of Matter
+During **Prima Materia**, choose two different **Perfected Adaptation** Forms each turn. When you use **Quicksilver Step**, you may leave either Form on a willing creature adjacent to your departure space and immediately choose a different Form for yourself. The creature keeps the Form until the start of your next turn.
 
 ### Abyssal Depths Cultivator
 
@@ -12833,6 +13133,12 @@ Allies you choose within 10 feet:
 - Gain Resistance to Cold damage.
 - Gain Advantage against forced movement.
 - May move through your space as difficult terrain.
+
+#### CL23 — The Tide Goes Out
+When you use **Flowing Evasion** inside **Moon’s Pull**, you may move to any open space in the field instead of moving 10 feet. Until the start of your next turn, you may reverse each pull in that field into a push of the same distance away from its center.
+
+#### CL33 — The Moon Between Its Jaws
+During **Leviathan’s Womb**, your entire **Moon’s Pull** field is within reach of **Crushing Coil**. When an enemy fails the field’s Strength save, you may coil it for free in place of moving it. That save also serves as its initial Coil save. You may hold up to three creatures in separate Coils.
 
 ### Dragon-Vein Geomancer
 
@@ -13398,6 +13704,12 @@ Dragon Quake deals double damage to:
 
 It does not damage your own Anchors.
 
+#### CL23 — Lay the Road as You Go
+When you use **Dragon-Road Passage**, you may place a new **Vein Anchor** on a visible stable surface within 120 feet of your departure Anchor for 1 Qi as part of the passage. It joins your active **Dragon-Vein Network** immediately. If Connected, it can serve as your destination.
+
+#### CL33 — The Province Moves as One
+Once per round when you travel between **Imperial Anchors**, you may send each willing ally in **Claimed Province** through the Network for free. Each departs from its space and arrives beside an active Imperial Anchor of its choice. At each occupied destination, apply **Harden the Mountain** or **Feed the Forest** to every arriving ally there.
+
 ### Go-Stone Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -13832,6 +14144,12 @@ An ally may destroy Stones, suppress the field, break Concentration, or use an a
 
 The escape exists as a cultivation price. It is not intended to guarantee rapid release.
 
+#### CL23 — Sacrifice at the Cutting Point
+When you **Sacrifice a Stone**, you may slide two Stones connected to it up to 20 feet each along their Board Lines before removing it. If the remaining Stones now Surround an enemy within 10 feet of the sacrifice, you may use **Capture the Group** on it as part of the same Reaction.
+
+#### CL33 — Two Eyes
+Choose two White Stones strictly inside a closed boundary on your **Heavenly Board** as its eyes. When a boundary Stone is destroyed, you may move one eye into the gap immediately. It replaces that Stone for existing captures. While both eyes remain inside, **Take the Entire Group** can also target every other enemy enclosed with its original target. Each saves separately.
+
 ### Tribulation Vessel
 
 **Access Category:** Restricted Scripture  
@@ -14162,6 +14480,12 @@ If Walking Tribulation ends while you have four or more unspent overflow or norm
 All overflow Charges then disappear.
 
 Normal Charges remain, up to your normal maximum.
+
+#### CL23 — Temper on the Scar
+When a calamity matching your **Tribulation Scar** triggers **Furnace Response**, you may consume the Scar in place of one Charge and respond without a Reaction. Apply the Scar’s **Calamity Tempering** benefit as though you had spent a Charge of its type.
+
+#### CL33 — The Last Wave Breaks Outward
+Just before **Walking Tribulation** ends, you may spend all remaining Charges in one free **Tribulation Release** without an Action. With at least four Charges, its damage becomes `34d10` and its radius becomes 60 feet. Resolve **Vessel Breaks Before the Calamity** afterward. A stored **Tribulation Scar** adds its type’s secondary effect without consuming the Scar.
 
 ### Oath-Ledger Cultivator
 
@@ -14516,6 +14840,12 @@ Heaven as Witness enforces accepted or lawfully imposed obligations. It does not
 - Infer an unwitnessed contract.
 - Seize unpledged soul collateral.
 - Replace Karma’s independent cause-and-consequence authority.
+
+#### CL23 — The Beneficiary Collects
+When you spend a **Breach Mark**, the obligation’s beneficiary may receive **Honored Performance** or **Granted Passage** alongside the sanction. If the beneficiary bears a **Fulfillment Mark** for that same obligation, it may instead spend that Mark to make one immediate attack against the breacher with Advantage.
+
+#### CL33 — Every Signature Stands
+During **Heaven as Witness**, choose one accepted **Battlefield Covenant** for **Heavenly Confirmation**. Apply Confirmation separately to every party to that Covenant in the field, choosing each result. Once per fight, four willing parties who each bear a Fulfillment Mark for that Covenant may pool one Mark apiece to qualify one of them for **Final Witness**.
 
 ### Incense Cultivator
 
@@ -15030,6 +15360,12 @@ It makes a Wisdom saving throw.
 - Cannot take Reactions until the start of its next turn.
 
 Ten Thousand Memories is mental cultivation. Whether a society calls it demonic depends on culture, law, lineage, and use rather than an automatic rules tag.
+
+#### CL23 — A Second Breath
+A creature that takes **Deep Inhalation** may exhale the chosen Formula as a **Bonus Action** before the benefit expires. Its breath creates a 15-foot-radius Incense Cloud centered on it until the end of its next turn. The cloud follows it, costs no Dose or Concentration, and can coexist with your own cloud.
+
+#### CL33 — The Palace in a Single Breath
+When you choose a **Palace Decree**, each cloud created by **A Second Breath** also carries that Decree, even outside the Palace. Each creature receives its effects only once. Once per turn when you use **Fragrance Reaction** inside the Palace, you may grant **Deep Inhalation** of any active Formula to one ally there for free without a Bonus Action.
 
 ---
 
@@ -15638,6 +15974,12 @@ During that time:
 
 The needles are a visible medical Qi effect and can be suppressed normally.
 
+#### CL23 — Draw the Poison on the First Beat
+When you use **Physician Bears the Pain** to take an eligible affliction, you may immediately **Extract Affliction** from yourself for free using one Extraction Needle. If you seal it, you may **Redirect Affliction** from that Needle at the next creature you hit with a medical implement, without an Action. If you use **Disruptive Needle** on that hit, use one Constitution save for both effects.
+
+#### CL33 — Nine Needles, Nine Lives
+When **Nine Needles Field** forms, you may send up to eight needles to different willing allies within 60 feet. Each shares the patient’s full field protection. Once per round when one of those allies takes damage, you may recall its needle to the patient. The ally loses the field’s protection and receives **Emergency Acupuncture** and **Open the Twelve Gates** immediately for free.
+
 ### Formation-Breaking Halberd Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -16155,6 +16497,12 @@ An unwilling creature makes a Strength saving throw.
 **Success:** Move it 5 feet instead.
 
 This movement can pull participants out of aura ranges, break physical formations, or expose Anchors.
+
+#### CL23 — Hook the Rear Rank
+When **Crescent Blade** catches a second participant in the struck target’s linked structure, you may apply **Break the Rank** to both for one cost. Resolve each save separately. When you **Drag from Formation**, you may swap the two creatures’ positions instead if both links were severed.
+
+#### CL33 — Cut Down the Next Standard
+When **Behead the Standard** destroys an Anchor, you may immediately attack one revealed redundant Anchor within 120 feet with the same feature for free. During **Ten Armies Collapse**, you may instead make this follow-up against one surviving command node in the field after **Collapse Strikes** break a primary Anchor. Resolve it before **Formation Collapse**. You gain one follow-up per turn.
 
 ### Star-Piercing Greatbow Cultivator
 
@@ -16736,6 +17084,12 @@ The technique:
 - Does not repeat through the Siege Path.
 - Does not apply to Rain of Falling Stars unless its own Source Rule expressly permits area or Barrage delivery.
 
+#### CL23 — Pin the Far Rank
+While Braced, you may use **Sky-Nailing Arrow** on one creature that fails against **Fortress-Piercing Shot**. If it bears your **Star Mark**, you may carry it along the line to the first surviving barrier behind it, up to 60 feet, on a failed Sky Nail save. Apply **Nail to the Earth** there even if it was flying.
+
+#### CL33 — A Constellation of Siege Lines
+Once per fight when you fire **Kill the Star** from your **Celestial Firing Platform**, you may continue the same projectile from the struck target through up to three other targets bearing your **Star Mark**. Choose the order. Each leg extends up to 600 feet and uses **Fortress-Piercing Shot** with `34d10` damage. A surviving barrier stops the entire shot. Each target takes damage only once.
+
 ### Blood-Moon Execution Saber Cultivator
 
 **Access Category:** Restricted Scripture  
@@ -17048,6 +17402,12 @@ On a miss:
 After a hit, remove all Blood-Moon Marks from the target.
 
 A Final Sentence can be repaired only by a Source Rule capable of restoring the destroyed body, cultivation system, identity relationship, or survival authority. Ordinary healing and rest are insufficient unless the damage was only temporary.
+
+#### CL23 — The Wound Signs Again
+When **Close the Wound** prevents an enemy from regaining HP, restore one spent **Blood-Moon Mark** to it. Once per round when this makes it **Condemned**, you may use **Moon-Edged Sentence** against it as a **Reaction** if it is within range.
+
+#### CL33 — The Moon Waits for the Second Pulse
+When **Moon-Edged Sentence** removes three Marks, you may set them aside against that target until the fight ends. You may hold one set. Once per fight when that target’s regeneration or death prevention would activate, spend the set and 8 Qi to resolve **End the Return** against that effect before it activates, without another attack. The target makes the normal Charisma save.
 
 ### Hidden-Thunder Draw Saber Cultivator
 
@@ -17390,6 +17750,12 @@ After every target and effect is resolved:
 4. Gain Stored Thunder equal to the number of hostile cultivation effects severed, maximum your Proficiency Bonus.
 
 One Cut Before Heaven Hears cannot trigger additional attacks, repeat itself, or carry more than one separate weapon-delivered cultivation technique. If you choose to deliver one eligible technique through the cut, pay its full cost plus 2 Qi per additional creature after the first that receives it, declared and paid before resolution.
+
+#### CL23 — Catch the Thunder in the Sheath
+When **Sever the Projectile** succeeds, you may use **Instant Resheathing** at the point of interception and gain 2 Stored Thunder beyond the usual round limit. On your next draw from that point, each point spent on reach also adds its damage die.
+
+#### CL33 — The Duel Lasts One Cut
+When your **Duel Target** triggers **Approaching-Thunder Counter**, you may spend 3 Stored Thunder to use **One Cut Before Heaven Hears** in place of the counterattack, paying the cut’s usual Qi cost. The cutting path must cross the Duel Target. Resolve the cut and your arrival before the triggering act. If you sever its technique, the spent cost is lost.
 
 ---
 
@@ -17989,6 +18355,12 @@ Choose one:
 
 The chosen expression must match the established nature of the lineage.
 
+#### CL23 — Blood Recognizes Blood
+When you spend Ancestral Resonance on your **Bloodline Art**, you may give one willing ally within 60 feet your **Foundational Lineage Gift** until the start of your next turn. If that ally meets your lineage’s **Resonance Trigger** during that time, you gain 1 additional Ancestral Resonance once that round.
+
+#### CL33 — The Ancestor Has Many Heirs
+During **True Ancestor Manifestation**, each willing ally inside your **Ancestral Aura** gains your **Foundational Lineage Gift**. Once per round one such ally may spend 2 of your Ancestral Resonance with your consent to use your **Bloodline Art** from its own space. It supplies the action or Reaction and uses your modifiers, affinity and save DC. You gain **Core-Fusion Response**.
+
 ---
 
 ## Rare Variants
@@ -18348,6 +18720,12 @@ The first time during the activation you would be reduced to 0 Hit Points withou
 
 Each creature makes a Dexterity saving throw and takes half damage on a success.
 
+#### CL23 — Flash Between Seals
+Each step of **Ninefold Flash** may instead carry you beside an enemy bearing your **Thunder Seal** within 90 feet. You may lift one Seal from that enemy in place of spending a Spark. If a different enemy fails against that flash, give it the lifted Seal as well as the usual Seal. You still take at most three steps.
+
+#### CL33 — Nine Bolts, One Sentence
+During **Living Heavenly Tribulation**, **Ninefold Flash** allows up to nine steps instead of three. After your final arrival, choose one enemy that failed against the Flash. Transfer one Thunder Seal from each other enemy that failed to that target, up to its limit. You may immediately use **Sentence the Core** against it without an Action.
+
 ### Black-Sea Leviathan Womb
 
 **Access Category:** Rare Variant  
@@ -18693,6 +19071,12 @@ It makes a Constitution saving throw.
 - Its next Cultivation Point cost before the start of your next turn increases by 2.
 
 A creature at least 6 CL lower than you receives no initial save against Drown the Cultivation while swallowed. A higher-authority escape or protection can still oppose it.
+
+#### CL23 — A Mouth in Every Current
+When **Swallow the Current** protects a creature inside **Gate of the Inner Sea**, store the Current even if damage remains. You may release it through **Abyssal Maw** from any point in the Gate. Each enemy that fails against that Maw gains one additional Depth Mark beyond the usual turn limit.
+
+#### CL33 — Spit Back the Fleet
+As an **Action**, spend 3 Inner-Sea Depth to release any number of swallowed enemies into separate open spaces of your choice inside **World Beneath the Black Sea**. Fire a 60-foot cone of **Abyssal Maw** from each arrival for free. Each enemy saves against only one cone, with Disadvantage where cones overlap. You may release one **Swallowed Current** through all the cones together.
 
 ### Living Quicksilver Immortal Embryo
 
@@ -19101,6 +19485,12 @@ Immortal Reconstitution fails when the effect:
 
 It is not prevented merely by ordinary decapitation, dismemberment, or bodily destruction.
 
+#### CL23 — Each Drop Remembers
+When you create a **Quicksilver Body**, give it one preserved pattern from your **Living Treasury of Forms**. A technique originating there may **Express Pattern** using that pattern without changing your active one. When you **Rejoin**, you may make its pattern active and express it for free on your next technique this turn.
+
+#### CL33 — A Court of Different Faces
+During **Undying Prima Materia**, **Multiple Origins** may include every surviving Body. Each may express its own preserved pattern for free on that activation. Choose which origin’s pattern affects each creature caught in overlapping areas before it saves. A creature caught in three or more areas also loses Reactions until the start of its next turn.
+
 ---
 
 ## Forbidden Variants
@@ -19430,6 +19820,12 @@ On success:
 - It retains Cultivation Point expenditure.
 
 Final Cremation does not permanently erase a true soul, Samsara identity, Secret Law, or artifact-protected existence unless another Source Rule explicitly grants that authority.
+
+#### CL23 — Kindle the Prison
+When **Burn the Scripture** yields Scripture Ash, you may consume it immediately to raise **Cremation Prison** around the target without an Action for 2 Qi. The Furnace Anchor gains Resistance to one damage type used by the burned effect for the Prison’s duration.
+
+#### CL33 — Fire Finds the Missing Page
+When an enemy inside **Cremate Heaven and Earth** activates the technique recorded in your **Scripture Ash**, you may consume the Ash as a **Reaction**. The enemy makes a **Constitution save**. On failure, the technique fails, its cost is spent and the enemy takes `34d10` Fire damage as Cremation Fire. On success, the technique resolves and the enemy takes half damage.
 
 ### Soul-Bound Artifact Cultivator
 
@@ -19815,6 +20211,12 @@ On failure:
 - The bond remains.
 - The source cannot retry until it changes the circumstances, obtains new authority, or a new scene begins.
 
+#### CL23 — A Satellite Takes the Crack
+When you use **Treasure Intercession**, you may shatter a **Soul Satellite** within 60 feet in place of spending Integrity. Add its remaining HP to the damage prevented. The real treasure takes no damage. You still suffer the Psychic damage for losing a Satellite.
+
+#### CL33 — The Treasure Wields Its Bearer
+During **Immortal Treasure Body**, you may use **Treasure Intercession** for an ally within 5 feet of your Soul Treasure or a Satellite. If you shatter a Satellite while inside the treasure, you may emerge in its former space and make one immediate Domain Armament Attack against the source. On a hit, restore 1 Integrity.
+
 ### Venomous Poison Cultivator
 
 **Access Category:** Forbidden Variant  
@@ -20154,6 +20556,12 @@ On a successful initial save:
 - The selected structure is suppressed until the start of its next turn.
 
 Poison the Core cannot permanently erase the structure. It can disable it until treated.
+
+#### CL23 — The Last Drop Changes Color
+When a **Deeply Envenomed** creature fails against **Seed Venom**, replace one of its Stages with the chosen Strain and apply that Strain’s **Plague Effect** immediately. If all three Stages now differ, you may also change its **Meridian Affliction** without waiting for your turn.
+
+#### CL33 — A Kingdom Under the Skin
+During **Venom Possession**, your host carries a second **Plague of One Hundred Meridians** in a 20-foot radius without separate cost or Concentration. Choose a Strain present in the host. When you emerge, you may enter another **Deeply Envenomed** enemy in that radius for 1 Qi without a Bonus Action. Resolve a fresh Possession save. You may change hosts this way once per round.
 
 ### Heart-Stealing Emotion Cultivator
 
@@ -20560,6 +20968,12 @@ On failure:
 - You take `6d10` Psychic damage that cannot be reduced by this variant.
 
 Steal the Defining Heart does not automatically grant command over the entire target. It can remove the emotion that supported its choices, identity, and cultivation systems, which may be equally devastating.
+
+#### CL23 — Pick the Lock with Its Own Key
+You may spend a **Stolen Sentiment** to use **Tear the Anchor** as a **Bonus Action** against its original owner. If the chosen effect is a Heart Anchor tied to that Sentiment, the owner has Disadvantage on the Wisdom save. If you end or suppress the effect, recover the Sentiment.
+
+#### CL33 — A Court for Every Heart
+When you choose a **Heart Court** Law, you may display up to two Stolen Sentiments matching other Court Laws. Those Laws also apply until the start of your next turn. If you spend a displayed Sentiment before then, its Law ends and its original owner takes `6d10` additional Psychic damage the next time you damage it this turn.
 
 ### Nightmare Dream Qi Cultivator
 
@@ -20981,6 +21395,12 @@ On failure:
 
 This feature can inflict permanent psychological and cultivation consequences. It does not automatically steal an entire soul or true identity.
 
+#### CL23 — The Dream Finds Another Sleeper
+When a creature earns the last successful save against your **Nightmare Seed**, you may spend 1 Nightmare Essence to move the Seed to an unseeded enemy within 30 feet. The new host starts with no successes and the Seed’s remaining duration. You may immediately use **Devour Dream** on it as a **Reaction**.
+
+#### CL33 — One Door Out of the Nightmare
+When a creature escapes your **Shared Nightmare Prison**, you may spend 2 Nightmare Essence to draw a different enemy bearing your Seed within 60 feet into the vacated Prison. It makes the normal initial Wisdom save. On failure, consume its Seed and imprison it for the remaining duration. On success, apply the Prison’s successful save effects. Each Prison created by **Dream-Eating Eclipse** can pass this way.
+
 ### Calamity-Devouring Tribulation Vessel
 
 **Access Category:** Forbidden Variant  
@@ -21321,6 +21741,12 @@ Releasing it:
 After release, the permanent Great Pattern becomes unavailable until you survive another Great Calamity or complete a long rest while exposed to a meaningful natural disaster.
 
 Walking Apocalypse does not grant permanent ownership of a Secret Law, true heavenly mandate, or artifact-exclusive property merely because you devoured one expression of it.
+
+#### CL23 — Refine It on the Way Down
+When you **Steal the Tribulation**, you may feed the resulting Devoured Calamity straight into **Calamity Refining Furnace**. Record its Pattern immediately. Until the end of your next turn, you may **Release Calamity Pattern** as a Bonus Action from the original target’s space or your own.
+
+#### CL33 — Two Disasters Meet
+During **Walking Apocalypse**, you may keep both Overflow Calamities until the start of your next turn. When **Eat the Heavenly Decree** succeeds, spend both to release a stored Pattern for its usual Qi cost as part of the Reaction. Aim it at the intercepted effect’s source within 90 feet. Its damage becomes `34d10`. If you release your permanent **Great Pattern**, it remains available.
 
 ### Soul-Collateral Contract Cultivator
 
@@ -21684,6 +22110,12 @@ Breaking the Contract ends future foreclosure. It does not automatically restore
 ##### Contract Is Not Karma
 
 The Contract Court asks whether a valid term was breached and whether named collateral may be foreclosed. It does not decide whether the Contract was just, whether the breacher deserved punishment, or whether unrelated deeds created Karmic Merit or Burden.
+
+#### CL23 — Draw Against the Pledge
+When a party in breach declares a technique that would spend pledged Qi, you may use **Qi Foreclosure** as a **Reaction** before it pays. Spend one Claim from that Contract. If the party can no longer pay, the technique fails. You may give the recovered Qi to the Contract’s named beneficiary instead of keeping it.
+
+#### CL33 — The Anchor Holds the Balance
+When **Contract Court** opens, you may set aside up to four Claims from its Sovereign Contract to shield the named beneficiary inside the Court. Whenever the beneficiary takes damage, spend as many reserved Claims as you choose to reduce it by 30 per Claim. Reserved Claims still count toward **Final Foreclosure**. Release all unspent Claims immediately before Final Foreclosure or when the Court ends.
 
 ---
 
@@ -22132,6 +22564,12 @@ Against an equal/higher, artifact, Immortal, or Secret target:
 While Law of Nonexistence is active, a creature cannot compel you to approach, recognize, name, or emotionally acknowledge it through an effect whose Source CL is lower than yours.
 
 This does not remove your memories or prevent you from choosing to interact.
+
+#### CL23 — The Hand You Left Behind
+When you use **Void Step**, you may make **Empty Palm** from your departure space as part of the same Bonus Action, paying its usual Qi cost. Apply **Trace of Nonexistence** before the attack. If it hits the creature you just marked, choose two different Palm operations.
+
+#### CL33 — A Hole the Shape of a Man
+During **Law of Nonexistence**, when you spend Void Marks on **Erase Cultivation**, you may leave a second **Hollow Field** centered on the target’s space for the rest of the transformation. It stays there without Concentration. You may keep one such field. Where the two fields overlap, enemies save only once, with Disadvantage.
 
 ### Samsara-Wheel Cultivator
 
@@ -22673,6 +23111,12 @@ Against a creature at least 6 CL lower, you may instead return one cultivation s
 
 A state that never actually existed for that creature cannot be invented.
 
+#### CL23 — The Life That Made the Mistake
+When you **Turn the Roll**, you may switch Mantles and gain the new Arrival before the reroll. If the reroll succeeds, hang the departing Mantle on one willing ally within 60 feet. The ally gains its Arrival and active benefits until the start of your next turn.
+
+#### CL33 — Three Lives at the Wheel
+Inside **Ten Thousand Lives Domain**, spend 2 Life Echoes when a **Karmic Return** Pattern resolves to choose a second, different result from Echo, Reverse and Transfer. Resolve both in the order you choose, using different recipients. Pay for a repeated powered technique only once. Neither result can create another Pattern.
+
 ### Karma-Thread Cultivator
 
 **Access Category:** Secret Law  
@@ -23178,6 +23622,12 @@ A persistent Burden Judgment can be broken by:
 - Accepting an equivalent consequence approved by the Judgment’s causal structure.
 
 A promise, contract, political pardon, legal acquittal, or disagreement does not automatically alter cultivated Karma. Only the actual cause, consequence, transferred burden, or a superior causal authority changes the thread.
+
+#### CL23 — Follow the Wound Back
+When you **Return Harm**, you may spend 3 Qi to fasten a **Chain of Consequence** between the source and the creature it hurt as part of the same Reaction. Use the source’s Charisma save against Return Harm for the Chain as well. On success, no Chain forms.
+
+#### CL33 — The Victim Bears the Fruit
+When you **Ripen Burden** during **Heavenly Ripening of Karma**, choose one victim linked to the source by your **Chain of Consequence**. For each Burden you spend, grant that victim a different **Ripen Merit** benefit immediately without spending Merit. If the source harmed several linked victims, you may divide the benefits among them.
 
 ### Heaven-Splitting Conceptual Severance
 
@@ -23787,6 +24237,12 @@ An indefinite Sovereign Severance can be repaired by:
 
 Ordinary healing, rest, retraining, or reacquiring proficiency does not repair an indefinite conceptual cut.
 
+#### CL23 — The Seam Runs Both Ways
+When **Sever Connection** cuts a link, you may place one **Severance Mark** on each endpoint, even if you already marked a target this turn. You may then use **Minor Severance** on either marked endpoint. If you cut a wielder from a Domain Armament, you may instead pull the inert Armament up to 60 feet toward you.
+
+#### CL33 — Cut Along the Fold
+When you use **One Cut Divides Ten Thousand Laws** on a target intersected by **Divide Heaven and Earth**, you may spend three Severance Marks from a second target within 120 feet across the division from you. Apply the same Sovereign Severance to both. Resolve separate attacks or saves and authority contests. The division lets your cut through.
+
 ---
 
 ## Daemonic Subpaths
@@ -24120,6 +24576,12 @@ When the form ends, count the Corruption gained from this Subpath during its dur
 - **Any Furnace Breach occurred:** The second furnace becomes Dormant until you complete a Long Rest and a 1-hour stabilization session. While Dormant, you cannot gain or spend Devil Qi.
 
 An equal- or higher-Source-CL physician, exorcist, seal master, or Daemonic specialist can perform the stabilization session for you.
+
+#### CL23 — A Black Pulse Between Heartbeats
+When you pay for a technique with both ordinary Qi and Devil Qi, you may use **Furnace Motion** before the technique resolves. If you move your Domain Armament this way, you may originate the technique from it without a surcharge and apply **Devil-Qi Augment** for free.
+
+#### CL33 — The Devil Pays the Difference
+During **Demon Emperor’s Second Engine**, when you use **Emperor’s Overdraw**, you may spend 3 Devil Qi in place of each point of Corruption you would gain. If you pay both points this way, you may activate the discounted Action technique as a Bonus Action. At 10 Corruption you still need a **Furnace Breach**.
 
 ### Heaven-Devouring Black Cauldron
 
@@ -24492,6 +24954,12 @@ When the field ends normally, you may spend any remaining Essence to prevent its
 - Uncancelled Essence resolves normally.
 - If you consumed 6 or more total Cultivation Points through the field, gain 1 Corruption when it ends.
 
+#### CL23 — Season the Shell
+After **Swallow the Art**, you may spend one matching Essence you already held to extend **Cauldron Shell** over every ally within 30 feet caught in the same effect. Each gains **Defensive Digestion** against that damage type for this hit without another Reaction or Essence cost.
+
+#### CL33 — Empty the Cauldron
+As an **Action**, spend three different types of Devoured Essence to empty the **Heaven-Devouring Cauldron** in a 90-foot cone from its Anchor. Enemies make a **Constitution save**. On failure, they take `34d10` damage of one spent type and suffer both **Choked Reaction** and **Heavy Digestion**. On success, they take half damage without either refinement. Move the Anchor to any open space in the cone.
+
 ### Demon-Prison Seal Cultivator
 
 **Access Category:** Daemonic Subpath  
@@ -24772,6 +25240,12 @@ When the form ends, check your current Corruption.
 - **10:** Take `4d10` Psychic damage, gain 1 Exhaustion, and the prison becomes Unstable until purified or resealed by an equal- or higher-Source-CL procedure.
 
 While Unstable, opening the Third Chain automatically causes a Broken Chain consequence.
+
+#### CL23 — The Chain Snaps Shut
+When **Demon Projection** hits, you may close one Open Chain to use **Turn the Prison Outward** on the target as part of the hit for 2 Qi. Resolve your Demon Nature’s secondary effect first. If the target passes the prison save, the Chain stays closed and you recover the 2 Qi.
+
+#### CL33 — The King Walks the Cellblock
+During **Demon King Behind the Seal**, you may originate **Demon Projection** from any **Prison Seal Anchor**. Once per turn when you hit a creature outside that Anchor’s prison, its prisoner also takes the Projection’s damage and suffers its secondary effect, including any normal save. **Feeding the Prison** can now open one Chain instead of granting its usual benefit. Pay the normal Corruption price.
 
 ### Calamity Banner Cultivator
 
@@ -25122,6 +25596,12 @@ At normal duration end, if you spent at least 5 Dread during the Procession, cho
 
 This choice is made before resolving the ordinary scene-end Corruption trigger.
 
+#### CL23 — The Standard Changes Hands
+After **Dread Interception**, the protected ally may carry the Banner up to half its Speed without provoking Opportunity Attacks. The Banner stays beside it within your control range. If the source is **Demon-Marked**, the ally may instead make one attack against it and use your **Banner Bite** on a hit for free.
+
+#### CL33 — The Procession Takes Up the Cry
+During **Procession of Ten Thousand Demons**, when a Demon-Marked creature falls to 0 HP, you may spend 2 Dread as part of **Court Collection**. Issue one **Edict of the Calamity Court** to every other Demon-Marked enemy within 30 feet of the fallen creature without a Bonus Action. Each makes its own Wisdom save. The ally you heal may carry the Banner as it moves.
+
 ---
 
 ## Empyreal Administrator
@@ -25203,4 +25683,10 @@ For a brief, decisive interval, make your command visible as a court of protecti
 The first time in each round that each invested creature would take damage, reduce it by your Proficiency Bonus + your Qi Cultivation key ability modifier (minimum 1), after Resistance. The normal once-per-round and non-stacking rules for layers still apply.
 While you maintain this Court and are conscious and able to act, Judgment Saber has a range of 30 feet and uses a ranged Cultivation Attack beyond 5 feet. Censure placed during the Court grants 3d8 Radiant damage instead of 2d8; its dice are fixed when placed, even if the Court ends before the opening is claimed.
 This is a fixed group of invested creatures, not a moving area. Their layers remain when they leave the initial range. All share your one Concentration and end together when it is lost or ten rounds pass. You cannot activate ordinary Empyreal Layer while your Court persists; you may end the Court without an action or Qi cost on your turn. It grants no extra turns, attacks, immunity, authority over allies, or free Aspect access.
+
+### Cultivation Level 23 — The Guard Draws the Saber
+Once per round when your **Empyreal Layer** reduces damage to an ally, you may use **Judgment Saber** as a Reaction against the attacker from that ally’s space. If that ally claims the resulting **Censure**, it regains HP equal to the extra Radiant damage the mark dealt.
+
+### Cultivation Level 33 — A Star Above Each Seat
+During **Court Beneath the Colorless Star**, when an invested ally claims your **Censure**, you may spend 4 Qi to release **White Sun Judgment** centered on that ally without an Action. Each invested ally in the flare may give its new Temporary Hit Points to another member of the Court instead. You may release one such flare per round.
 

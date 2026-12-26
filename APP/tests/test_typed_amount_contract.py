@@ -101,12 +101,12 @@ def test_each_typed_variable_cost_row_caps_scales_and_reads_pool_spent(mechanic_
     source = record["source"]
     lines = (factory_compiler.APP / source["path"]).read_text(encoding="utf-8").splitlines()
     section = "\n".join(lines[source["line"] - 1:source.get("end_line") or source["line"]])
-    printed = re.search(r"up to (your Proficiency Bonus|\d+)", section, re.I)
+    printed = re.search(r"up to (your Proficiency Bonus|\d+|three)", section, re.I)
     if mechanic_id.endswith("#talisman_wall"):  # "1 CP/tag" prints no cap: every tag a character can have prepared
         expected = 14
     else:
         assert printed, f"{mechanic_id}: its Bible section prints no spend cap"
-        expected = "pb" if printed[1].lower() == "your proficiency bonus" else int(printed[1])
+        expected = "pb" if printed[1].lower() == "your proficiency bonus" else int(printed[1].replace("three", "3"))
     cap = part["amount_max"] if part.get("amount_max") is not None else part["amount_max_formula"]
     assert cap == expected, f"{mechanic_id}: typed cap {cap!r}, expected {expected!r}"
 

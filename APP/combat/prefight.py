@@ -6,7 +6,7 @@ two for every fighter, and the player may change them when setting up the fight.
 
 - options(): the buffs a compiled character may start with, stored in its bundle ("prefight": {"options", "picks",
   "chosen"}) by combat/factory_compiler.py. A qualifying buff helps its user or an ally (no attack, save, damage, forced
-  movement, summon or area to place) and lasts 10 minutes or longer.
+  movement, summon, area to place or door to seal) and lasts 10 minutes or longer.
 - choose() / validate(): the AI's two picks, and a player's picks checked against the rules above (no more CP than the
   fighter starts with).
 - cast_all(): as the match is made (Gate2Engine.__init__, after the first turn starts), every fighter's picks are paid
@@ -21,7 +21,8 @@ from typing import Any
 
 MAX_PICKS = 2
 SOURCE = "system:prefight"
-_HARMFUL = {"attack", "save", "damage", "extra_damage", "forced_movement", "zone", "summon", "teleport", "movement"}
+_HARMFUL = {"attack", "save", "damage", "extra_damage", "forced_movement", "zone", "summon", "teleport", "movement",
+            "object_damage", "seal_object", "spatial_absence"}  # a door or another thing to choose; out of the fight
 _LONG_KINDS = {"hours", "days", "until_long_rest", "until_short_rest", "until_dispelled", "permanent"}
 
 

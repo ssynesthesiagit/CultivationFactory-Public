@@ -230,6 +230,22 @@ Manifest the primordial spark of ignition. Choose one mode (creatures within 1 m
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Pass the Coal *(Void Realm, CL 21+)*
+**When you Overheat** | **Cost:** 4 CP
+Plant a *Banked Ember* on a willing ally within 90 feet without using an Action. Until the start of your next turn, that ally can flare it when hit to reduce the damage by `12d10` and make the attacker Kindled. Flaring it takes no action and consumes the ember.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Draw the Wildfire Home *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Extinguish your Burn on up to five enemies in range. From each, draw a line of flame 10 feet wide back to you. Each enemy in one or more lines makes a **Dexterity save**, taking `34d10` Fire damage on a failure or half on a success. An enemy caught in two or more lines saves with Disadvantage. The lines become Fire Terrain for 1 minute.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 ### Inner Furnace *(Body / Close-Range Variant)*

@@ -75,6 +75,20 @@
           "granted_at_cl": 18,
           "minimum_realm_band": "Nascent Soul",
           "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.the_guard_draws_the_saber",
+          "display_name": "The Guard Draws the Saber",
+          "granted_at_cl": 23,
+          "minimum_realm_band": "Void",
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
+        },
+        {
+          "canonical_id": "tianxia.subpath.qi.empyreal_administrator.feature.a_star_above_each_seat",
+          "display_name": "A Star Above Each Seat",
+          "granted_at_cl": 33,
+          "minimum_realm_band": "Heavenly Emperor",
+          "source_cl_basis": "current_effective_owning_path_cl_unless_feature_prints_otherwise"
         }
       ]
     }

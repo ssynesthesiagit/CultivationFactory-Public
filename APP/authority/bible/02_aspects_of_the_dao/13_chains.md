@@ -162,6 +162,22 @@ Drive sky-anchoring chains through the escape routes of an entire battlefield (S
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Take Up the Slack *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 4 CP
+Choose a creature at one end of your Tether. Pull it within 5 feet of the other end and shorten the Tether to 5 feet for its remaining duration. An unwilling creature makes a **Strength save**. On a success neither effect occurs, but you may reel in a willing creature at the opposite end instead.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Last Link Holds *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an attack hits a creature linked by your Tether within 120 feet | **Cost:** 9 CP
+End the Tether. Its two endpoints share a pool of `6 × CL` shield HP until the start of your next turn. Damage to either comes out of the pool first, including the triggering hit. When the shield breaks or expires, you may immediately use *Set the Tether* twice for free.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Iron-Only Scripture:** Physical chains/cords only (no spectral qi links; range limited by physical chain/throw). **Benefit:** Gain **Chain-Breaker's Lesson** or **Weighted Links** free, and `+2 AC` on Chain Objects.

@@ -8,7 +8,7 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
-    "sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
+    "sha256": "9ab4eb35c9ed4b424564a6a5d96e65577021f1b5668c585c16fceec9880668f0",
     "bytes": 11724,
     "line_count": 127
   },
@@ -304,11 +304,24 @@
       ]
     },
     {
+      "cl": 23,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 26,
       "features": [
         {
           "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        },
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.the_sword_arrives_first",
+          "display_name": "The Sword Arrives First"
         }
       ]
     },
@@ -322,6 +335,24 @@
       ]
     },
     {
+      "cl": 31,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade",
+          "display_name": "The Decree Rides the Blade"
+        }
+      ]
+    },
+    {
+      "cl": 33,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 34,
       "features": [
         {
@@ -331,11 +362,29 @@
       ]
     },
     {
+      "cl": 36,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.the_core_never_empties",
+          "display_name": "The Core Never Empties"
+        }
+      ]
+    },
+    {
       "cl": 38,
       "features": [
         {
           "canonical_id": "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 40,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.qi_cultivation.feature.four_swords_four_horizons",
+          "display_name": "Four Swords, Four Horizons"
         }
       ]
     }
@@ -515,7 +564,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
@@ -759,11 +810,95 @@
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.the_sword_arrives_first",
+      "display_name": "The Sword Arrives First",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 26 — The Sword Arrives First",
+          "source_line_start": 129,
+          "source_line_end": 130
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade",
+      "display_name": "The Decree Rides the Blade",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 31 — The Decree Rides the Blade",
+          "source_line_start": 132,
+          "source_line_end": 133
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.the_core_never_empties",
+      "display_name": "The Core Never Empties",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 36 — The Core Never Empties",
+          "source_line_start": 135,
+          "source_line_end": 136
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.qi_cultivation.feature.four_swords_four_horizons",
+      "display_name": "Four Swords, Four Horizons",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 40 — Four Swords, Four Horizons",
+          "source_line_start": 138,
+          "source_line_end": 139
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
     }
   ],
   "counts": {
-    "progression_levels": 25,
-    "unique_feature_records": 19
+    "progression_levels": 30,
+    "unique_feature_records": 23
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",

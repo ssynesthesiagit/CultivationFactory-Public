@@ -101,6 +101,12 @@ The ground in the cone becomes difficult terrain until cleared or repaired. Unat
 
 If you are Huge when you activate this feature, its cone becomes 40 feet.
 
+#### CL23 — A Fistful of Soldiers
+While **Titan's Frame** makes you Huge, each hand can hold two Grappled creatures of Large size or smaller. Spend 1 Stamina for **Crushing Grip** to crush every creature in one hand. You may drag the whole handful at full Speed.
+
+#### CL33 — Piledriver
+When you use **World-Shaking Stomp** while Grappling at least one creature, you may throw every creature in one occupied hand at a point within 60 feet. Place them in open spaces nearest that point. Replace the cone with a 40-foot-radius burst centered there. The Stomp deals `34d10` damage with its usual save and effects. The creatures you threw have Disadvantage on that save.
+
 ## 02. Iron Shirt
 
 *Strike me again. I am still learning your weakness.*
@@ -176,6 +182,12 @@ Until the start of your next turn:
 - Stamina Guard rolls its maximum value on every die.
 
 Only one feature that prevents or replaces the same reduction to 0 Hit Points may resolve.
+
+#### CL23 — The Bell Still Rings
+When **Stamina Guard** stops a melee hit completely, you may make **Bell Strike** as part of the same Reaction. Keep any unused damage reduction, up to 60 points, until the start of your next turn. Apply it automatically against the next damage you take.
+
+#### CL33 — A Bell Without a Clapper
+While **Iron Wall** lasts, you may spend 8 Stamina when **Bell Strike** hits to sound it through every enemy within 30 feet. Each other enemy makes a **Constitution save**. On a failure it takes `34d10` Thunder damage and loses Reactions until your next turn. On a success it takes half damage only. If **Invincible Iron** raised the Wall this round, the toll costs no Stamina.
 
 ## 03. Stone Fist
 
@@ -262,6 +274,12 @@ On a failed save, push the target 30 feet, knock it Prone, and prevent it from t
 
 This feature does not automatically ignore Immunity, an Immortal protection, or a permanent artifact property.
 
+#### CL23 — Find the Mortar
+When **Overwhelming Blow** drives a creature into a solid surface, apply both forms of **Shattering Palm** for free. Use **Break the Guard** on the creature and **Fracture the Structure** on the surface. The surface also takes the unarmed strike's damage, including **Breaking Fist**.
+
+#### CL33 — Through the Breach
+When you destroy a barrier or Formation Anchor with an unarmed strike, you may release **Earth-Shattering Fist** from the breach without an Action or Stamina, once per turn. Its cone extends 60 feet and deals `34d10` damage with its usual save. Creatures whose AC you reduced with **Break the Guard** take the full damage even on a success.
+
 ## 04. Sumo
 
 *The ring is wherever my feet decide it begins.*
@@ -330,6 +348,13 @@ While touching a solid surface:
 When an equal- or higher-CL effect attempts to move or teleport you unwillingly, make an opposed Cultivation Check against its source. On a success, the movement fails; on a failure, it resolves normally.
 
 Once during each of your turns, after willingly moving at least 10 feet, make one unarmed strike against one creature that entered your reach during that movement. This attack follows the Granted Attack rule.
+
+#### CL23 — Straw Boundary
+While Rooted, the outer edge of **Yokozuna Presence** counts as a solid surface for your **Sumo Strike** and **Ring Breaker**. When you push an enemy across it, you may stop it just inside the ring or let it pass. Either choice deals the collision damage plus `4d10` Bludgeoning damage.
+
+#### CL33 — Clear the Ring
+**Action** | **Cost:** 10 Stamina  
+While Rooted, expand **Yokozuna Presence** to 30 feet until your next turn. Use **Ring Breaker** against every enemy inside for free. You stay put. On a failed save, drive the enemy into the boundary for `34d10` Bludgeoning damage and knock it Prone. On a success, push it 10 feet and deal half damage. This replaces all collision damage from the push.
 
 ## 05. Drunken Fist
 
@@ -420,6 +445,12 @@ For the duration:
 
 The reaction-free Falling Fist still follows the Granted Attack rule.
 
+#### CL23 — Wrong Foot
+When you use **Falling Fist** from Prone, you may roll up to 15 feet without provoking Opportunity Attacks before choosing a target. Being Prone gives you Advantage on that strike instead of Disadvantage. On a hit, you may stand and knock the target Prone.
+
+#### CL33 — Pass the Cup
+While **Heavenly Drunk** lasts, when **Empty Cup** turns a hit into a miss, you may swap places with another enemy within 15 feet. It makes a **Dexterity save**. On a failure you swap and the missed attack hits it instead. On a success you stay put and the attack still misses. Either way you may fall Prone and use **Falling Fist** immediately, even if already used this round.
+
 ## 06. Mantis Style
 
 *A small hook in the right joint can move a giant.*
@@ -488,6 +519,12 @@ Choose one:
 - It has Disadvantage on its next Concentration saving throw before the end of your next turn.
 - It has Disadvantage on its next saving throw against being Grappled or Joint Lock before the end of your next turn.
 - It makes a Dexterity saving throw. On a failure, it drops one nonartifact object it is holding.
+
+#### CL23 — The Second Hook
+If you give up the damage dice of the first **Rapid Pincer** strike for **Mantis Hooks**, the second strike can seal the hold. On a hit against the creature you just Grappled, deal an extra `4d10` Piercing damage and use **Joint Lock** for free without a Bonus Action.
+
+#### CL33 — Cut at the Weakest Joint
+Against the subject of **Eye of the Mantis**, your **Mantis Hooks** and **Joint Lock** always target its lowest physical save. When it fails either save, you may apply two different effects from **Death of a Thousand Cuts** without spending Stamina or using up that technique. If it fails both saves on the same turn, it is also **Silenced** until your next turn.
 
 ## 07. Jujutsu
 
@@ -577,6 +614,12 @@ For the duration:
 - Once per round, when a melee attack misses you, redirect it toward another legal creature within the attacker's reach using the original attack roll.
 
 A redirected attack cannot be redirected again.
+
+#### CL23 — Offer the Sleeve
+After applying **Gentle Fist**, you may immediately use **Throw** for its usual cost without a Grapple or Bonus Action. If the target passes the Throw save, you may Grapple it instead of moving it.
+
+#### CL33 — Borrow the Charge
+While **Empty Body** lasts, you may use **Throw** in place of any **Redirect Force** option, without a Grapple, Bonus Action or Stamina. Throw the attacker up to 60 feet on a failed save or 15 feet on a success. If it collides with another enemy, resolve the missed melee attack against that enemy with the original roll, regardless of reach. This uses Empty Body's redirection for the round.
 
 ## 08. Bojutsu
 
@@ -676,6 +719,12 @@ Once per turn after hitting with a Staff attack, choose one:
 - Prevent the target from taking Reactions until the start of its next turn.
 - Gain +1 AC until the start of your next turn.
 
+#### CL23 — Between the Ends
+**Staff Form** grants its reach on every turn. **Deflecting Staff** can protect any ally within that reach. Once per round after you use **Flowing Spin**, keep the staff spinning until your next turn. During that time, Deflecting Staff stops the entire projectile and you may use **Sweeping Strike** against its shooter at any distance.
+
+#### CL33 — Heaven Turns on a Staff
+While **Heavenly Staff Barrier** lasts, you may spend 8 Stamina to turn **Flowing Spin** into a sweep. Make one Staff attack against each enemy within reach. Each hit carries **Sweeping Strike** for free, ignoring its usual limit. You may move each enemy that fails its save to the outer edge of your reach and knock it Prone there.
+
 ---
 
 ## 09. Karate
@@ -762,6 +811,13 @@ On a successful save, it cannot take Reactions until the start of its next turn.
 
 Isshun Sengeki does not ignore Immunity or a permanent artifact defense.
 
+#### CL23 — One Breath, Two Points
+When **Perfect Breath** applies to a hit, choose two areas for **Precision Strike** and pay once. On a failed save apply both effects. On a success apply one of your choices as well as the usual loss of Reactions. If **Focused Strike** rolled doubles, apply both choices even on a success.
+
+#### CL33 — The Instant Before
+**Reaction** | **Trigger:** an enemy within reach starts an attack or technique  
+Use **Isshun Sengeki** before the enemy rolls, paying its normal cost. On a hit, a failed save against the strike also stops the triggering attack or technique. On a success it proceeds normally. If the enemy is still suffering an effect of **Precision Strike**, this use is free and leaves Isshun Sengeki available.
+
 ---
 
 ## 10. Yamabushi
@@ -841,6 +897,12 @@ For the duration:
 - Once per turn when you hit with an unarmed strike or integrated Staff weapon, deal an additional `2d8` Bludgeoning or Force damage.
 
 An equal- or higher-CL effect contests your Cultivation Check when attempting to move or teleport you.
+
+#### CL23 — Beneath the Falls
+Once per turn when **Waterfall Stance** reduces your falling damage, you may use **Mountain's Wrath** on landing without an Action or Stamina. Its damage becomes `26d10`. You may center it at your landing point even if the fall leaves you Prone.
+
+#### CL33 — The Peak Bows
+While **Avatar of the Mountain** lasts, when **Still as the Peak** reduces the cost of **Mountain's Wrath**, you may lift every enemy that fails its save 60 feet and let it fall. Those that succeed take half damage and stay grounded. You may rise and fall with them, landing last. If you trigger **Beneath the Falls** on landing, it deals `34d10` damage.
 
 ---
 
@@ -967,6 +1029,12 @@ At the start of your next turn, if the cocoon has at least 1 Hit Point:
 
 If the cocoon reaches 0 Hit Points, reconstruction fails. You remain at 0 Hit Points and begin making death saving throws at the start of your next turn.
 
+#### CL23 — Shared Marrow
+When you use **Marrow Regeneration**, your **Bone Guard** regains the same number of Hit Points. You may give it a command as part of that Bonus Action. If it already has full Hit Points, it grows a second pair of arms and makes two **Bone Strikes** on its next Attack action.
+
+#### CL33 — The Throne Walks
+When **Sovereign Reconstruction** begins, you may draw your **Bone Guard** into the cocoon. It disappears, granting the cocoon its remaining Hit Points as Temporary Hit Points. The cocoon immediately moves up to the Guard's Speed and makes two **Bone Strikes**. When you emerge, the burst deals `34d10` Piercing damage with the usual save and you may manifest a fresh Guard beside you for free.
+
 ---
 
 ## 12. Kensei
@@ -1064,6 +1132,12 @@ The first time during a turn that a hostile creature enters your reach or starts
 
 - **Failed Save:** It takes `3d8` Force or Slashing damage and either cannot take Reactions or has its Speed reduced by 10 feet until the start of its next turn.
 - **Successful Save:** It takes half damage and its Speed is reduced by 5 feet until the start of its next turn.
+
+#### CL23 — Draw Through the Palm
+During **Flowing Blade Stance**, drawing or stowing a Blade with **Blade Fist** lets you change hands mid-cut. If your next hit this turn switches from unarmed to Blade or Blade to unarmed, apply **Severing Palm** for free, even if you already used it this turn.
+
+#### CL33 — Five Cuts in the Scabbard
+During **Sword Saint Incarnation**, when you hit an enemy bearing two different **Severing Palm** effects with an integrated Blade, you may sheathe it immediately. End those effects and deal `6d10` extra Slashing damage. For each effect ended, you may choose a different enemy within 30 feet and apply that effect to it with the usual save.
 
 ---
 
@@ -1175,6 +1249,12 @@ The first time you hit during each of your turns, deal an additional `3d6` damag
 
 A creature capable of perceiving Invisible creatures can target you normally.
 
+#### CL23 — Leave a Witness
+After **Assassination**, you may use **Shadow Exchange** without a Bonus Action or Stamina. If you have no **Shadow Afterimage**, first create one for free within its normal range. You become **Invisible** until you attack, use a harmful feature or start your next turn.
+
+#### CL33 — The Wrong Assassin
+While **Vanishing Flesh** lasts, an enemy that destroys your **Shadow Afterimage** with an attack exposes itself. As a **Reaction**, teleport to an open space beside that enemy within 60 feet and make one unarmed strike. The hit qualifies for **Assassination** even if the enemy can see you. On a hit, apply **Pressure-Point Strike** with all five effects on a failed save and its usual effect on a success.
+
 ---
 
 ## 14. Gōruden
@@ -1269,6 +1349,13 @@ An equal- or higher-CL effect may move the statue by winning an opposed Cultivat
 
 Only one feature that prevents or replaces the same reduction to 0 Hit Points may resolve.
 
+#### CL23 — Gold Leaf
+When **Radiant Fist** makes a creature shed Dim Light, the light also carries your active **Golden Aura** until the start of your next turn. You may use **Gilded Guard** against damage to any ally in that light. The ally receives the Temporary Hit Points if damage gets through.
+
+#### CL33 — A Thousand Golden Faces
+**Reaction** | **Cost:** 8 Stamina | **Use Limit:** once per fight  
+When an ally inside **Golden Aura** would fall to 0 Hit Points, grant it **Immortal Gold** without spending its Stamina or your own use. While it stands as a statue, you may make unarmed strikes from its space. When it recovers, each other ally within 30 feet of the statue regains the same number of Hit Points.
+
 ---
 
 ## Rare Inheritances
@@ -1345,6 +1432,12 @@ For the duration:
 - Once per turn when you hit with an unarmed strike, deal an additional `3d6` Lightning or Thunder damage.
 
 A hostile creature that starts its turn within 10 feet makes a Constitution saving throw. On a failure, push it 5 feet and prevent it from taking Reactions until the start of its next turn.
+
+#### CL23 — Ride the Fork
+You may end **Storm Step** with **Dragon's Breath** for 2 Stamina without an Action. In place of the cone, you may breathe down a 10-foot-wide line from your departure point through your destination and 30 feet beyond. The line deals `26d10` Lightning damage with the usual save.
+
+#### CL33 — Thunder Follows Lightning
+In **Ryūjin Ascendant Form**, when you breathe Lightning along **Ride the Fork**, you may spend 10 Stamina to send **Dragon's Roar** back along the same line without an Action or expending its use. The Roar deals `34d10` Thunder damage with its usual save and effects. Enemies that failed the Breath save have Disadvantage on the Roar save. You may then return to your departure point for free.
 
 ---
 
@@ -1459,6 +1552,12 @@ You cannot end a turn inside an occupied space or object.
 
 An artifact barrier, spatial lock, or higher-CL phasing barrier prevents passage unless you win an opposed Cultivation Check.
 
+#### CL23 — The Space Between Ribs
+When you use **Phase Flesh**, you may immediately move up to half your Speed through the attacker without provoking Opportunity Attacks. If you emerge within reach of it, make one unarmed strike as part of that Reaction. On a hit, apply **Empty Strike** for free and choose two effects.
+
+#### CL33 — Leave the Soul Behind
+Once per turn during **Empty-World Incarnation**, when you pass through an enemy with **Hollow Step**, you may leave a hollow copy of it in its space until your next turn. Your unarmed strikes against the copy use the enemy's AC and deal their damage and effects to the enemy wherever it moves. **Soul Severance** through the copy costs no Stamina and leaves its normal use available.
+
 ---
 
 ## 17. Oni Blood
@@ -1569,6 +1668,12 @@ During this Oni Form:
 When this Oni Form ends, gain 1 level of Exhaustion and your demonic traits remain impossible to conceal until you complete a full 2-hour Cultivation Session.
 
 Only one feature that prevents or replaces the same reduction to 0 Hit Points may resolve.
+
+#### CL23 — Bite the Mask
+When you test **Blood Hunger**, you may bite down on the mask and attempt restraint. On a success, regain 4 Stamina and gain **Blood Drinker** healing as if you had felled a qualifying enemy. On a failure, keep the usual penalties and immediately move up to your Speed toward a Bloodied enemy without provoking Opportunity Attacks.
+
+#### CL33 — The Hunger Changes Hosts
+In **Oni Form**, whenever you attempt restraint, you may spend 8 Stamina to release **Demon Roar** without an Action or expending its use. On a successful restraint save, replace the cone with a 60-foot burst around you. On a failure, aim the cone at a Bloodied enemy. Either way the Roar deals `34d10` Necrotic damage with its usual save. **Blood Drinker** treats Frightened enemies as Bloodied.
 
 ---
 
@@ -1691,6 +1796,12 @@ When Asura's Rage ends:
 - Become Hell-Signaled.
 - Eat the Flame becomes unavailable until you complete a 10-minute uninterrupted cooling rite after the scene. The rite fails if you take damage, spend Stamina, or perform strenuous activity.
 
+#### CL23 — Swallow the Furnace
+**Eat the Flame** now catches hostile Fire before **Hellwalker** negates it. Calculate its Temporary Hit Points from the incoming Fire damage before Immunity, up to twice your CL. The attacker gains your **Pain Eater** mark even though you took no damage. When you spend that mark, apply **Burning Brand** for free.
+
+#### CL33 — Scars That Open Inward
+During **Asura's Rage**, you may spend 8 Stamina as a **Bonus Action** to consume every **Burning Brand** you placed within 60 feet. Each branded enemy makes a **Constitution save**, taking `34d10` Necrotic damage on a failure or half on a success. End those Brands. Regain Hit Points equal to your CL for each failed save, up to three times your CL.
+
 ---
 
 ## 19. Sky-Treading Tendon School
@@ -1759,6 +1870,12 @@ Once during each of your turns, after moving at least 30 feet before hitting wit
 - **Successful Save:** Push it 10 feet.
 
 If it collides with a solid surface, it and the surface each take additional Bludgeoning damage equal to your Proficiency Bonus.
+
+#### CL23 — Climb the Falling Man
+When **Heaven-Kicking Leg** lifts an enemy, you may use **Pursuit Without Horizon** before it falls, even though you moved it. This pursuit costs no Stamina. If your strike hits, you may kick the enemy another 30 feet straight up and follow it before resolving the fall.
+
+#### CL33 — Heel Above the Clouds
+Once per turn when you follow an enemy upward with **Climb the Falling Man**, you may spend 8 Stamina to dive with it. Drive it straight down up to 120 feet. If it hits ground, it lands Prone and takes `34d10` Bludgeoning damage in place of falling damage. Land beside it unharmed. This descent counts toward **Body Crosses Heaven**.
 
 ---
 
@@ -1860,6 +1977,12 @@ If a barrier survives, your movement ends before it and you take Force damage eq
 
 The destination becomes a 10-foot-radius impact zone of difficult terrain until cleared or repaired.
 
+#### CL23 — Keep the Change
+When **Store the Collision** stops forced movement, gain 1 additional Momentum for every 5 feet stopped, up to 3. You may immediately spend 2 Momentum on **Rebounding Assault** as part of that Reaction, even if none of the movement reached you.
+
+#### CL33 — The Road Doubles Back
+When you launch **Heaven-Returning Impact** with at least 6 Momentum, you may bank off the destination and trace a second line of up to 120 feet in any direction. Both legs use one damage roll of `34d10` Force and the usual save. Each enemy can be hit only once. If you finish in your starting space, recover half the Momentum spent, rounded down.
+
 ---
 
 ## 21. Vermilion Gate Guardian Body
@@ -1948,6 +2071,12 @@ Ranged attacks and effects crossing the boundary grant Three-Quarters Cover to t
 Four visible anchor posts appear at cardinal points. Each has AC equal to your Cultivation Save DC, Hit Points `3 x CL`, Resistance to Bludgeoning, Piercing, Slashing, and Force, and Immunity to Poison and Psychic. Destroying two reduces protection to Half Cover; destroying all four ends the Gate.
 
 You may maintain only one Heaven's Closed Gate.
+
+#### CL23 — The Posts Are Paired
+When you place **Twin Guardian Posts**, link the two thresholds until your next turn. A willing ally crossing one may emerge beside the other without spending additional movement. You may deliver **Guardian at the Gate** from any point on either threshold and direct its 10-foot push toward the other gate.
+
+#### CL33 — Bar the Four Roads
+While **Heaven's Closed Gate** stands, each surviving anchor post can deliver **Guardian at the Gate** using your attack and damage rolls. Once per round per post, when an enemy attacks across the boundary, the nearest surviving post may strike it before the roll, regardless of reach. On a hit, stop that attack and apply one **Twin Guardian Posts** result. This costs you no Reaction.
 
 ---
 
@@ -2054,6 +2183,12 @@ Choose any number of hostile creatures that come within Polearm reach. Each make
 
 When movement ends, enter a guarded stance until the start of your next turn: +2 AC, reach increased by 5 feet, and the first hostile creature entering your reach provokes one Opportunity Attack that does not consume your Reaction. This strike can occur only once and follows the Granted Attack rule.
 
+#### CL23 — The Reed Bends Back
+When **White Wing Crosses the Reed Field** takes you through a creature, you may replace its exit benefit with **Crescent Reaping Circle** for free, even if you already swept this turn. Center the sweep on the space you left. On a failed save, you may pull a target 15 feet toward your new position instead of pushing it.
+
+#### CL33 — Two Banks of the River
+Leave a copy of yourself where **Moon over the Reed Sea** begins. Until the guarded stance ends, you may use **One-Legged Guard** from either position. When it hits, you may swap the protected creature with the copy before the enemy's attack resolves. At the start of your next turn, the copy makes one free **Crescent Reaping Circle** dealing `34d10` Slashing damage with the usual save, then disappears.
+
 ## Additional Restricted Scriptures
 
 ---
@@ -2147,6 +2282,12 @@ The shot:
 
 It does not automatically ignore Immunity, higher-CL permanent barriers, Immortal defenses, or artifact protections.
 
+#### CL23 — Nail the Horizon
+You may fire **Sky-Pinning Arrow** in place of one Bow attack during your Attack action, once per turn. When you fire **Sun-Chasing Line** through a creature still pinned by that arrow, you may turn the line there and extend it another 120 feet in any direction.
+
+#### CL33 — A Constellation Drawn Taut
+**Star-Piercing Shot** can turn twice, each time at a different enemy it strikes. Each turn begins a fresh 300-foot line. Roll `34d10` damage once for the whole shot. Each enemy saves only once. Those that fail also suffer the failed-save effects of **Sky-Pinning Arrow**. Those that succeed take half damage and keep their Speed.
+
 ## 24. Hundred-Venom Body
 
 *What enters my blood becomes mine. What leaves it becomes death.*
@@ -2217,6 +2358,13 @@ Venom Furnace deals `4d6` additional Poison damage.
 
 On a failed save, choose two different Sovereign Venoms. On a successful save, the target still suffers one Venom until the start of its next turn but takes no extra effect beyond the Venom's printed rule.
 
+#### CL23 — Draw the Poison
+You may use **Swallow the Poison** for an ally within 30 feet. Draw all the triggering Acid or Poison damage and the **Poisoned** condition into yourself before applying your defenses. If **Myriad-Venom Immortal** prevents either, your next **Venom Furnace** before your next turn ends applies all three **Sovereign Venoms** even on a successful save.
+
+#### CL33 — Three Sovereigns at War
+**Bonus Action** | **Range:** 60 feet | **Cost:** 8 Stamina  
+End three different **Sovereign Venoms** on one enemy or divided among several. Each donor makes a **Constitution save**, taking `34d10` Poison damage on a failure or half on a success. Each failed save lets you apply all three Venoms to one other enemy within 15 feet of that donor until the end of your next turn.
+
 ## 25. Eight Gates of the Heaven-Defying Body
 
 *The body was built with limits. Limits are only doors that have not been opened.*
@@ -2278,6 +2426,13 @@ While open:
 - Gate damage becomes `1d6` per open Gate.
 
 When Gate damage reduces you to 0 Hit Points, all Gates close, you fall Unconscious, and Blood Pump, Invincible Iron, Crimson Oni, Sovereign Reconstruction, and similar remain-at-1 features cannot prevent this reduction. You are stable unless another effect states otherwise.
+
+#### CL23 — Close One Door
+After taking Gate damage with six or more Gates open, you may close just the highest one. This turn, the additional strike from **Gate of Thunder** deals an extra `5d10` Force damage and scores a critical hit on 17–20. You may reopen the closed Gate on a later turn for 1 Stamina.
+
+#### CL33 — Eight Doors Slam Shut
+**Bonus Action** | **Requirement:** all eight Gates open  
+Close all eight Gates willingly. Before their benefits end, move up to your Speed without provoking Opportunity Attacks and strike the ground. Enemies within 40 feet make a **Strength save**, taking `34d10` Force damage and falling Prone on a failure or taking half damage only on a success. You may reopen the first four Gates once this fight for their usual cost.
 
 ## 26. Hundred-Beast Scripture
 
@@ -2354,6 +2509,12 @@ For the duration:
 - Gain Darkvision 120 feet, Climb Speed equal to Speed, and Fly Speed equal to Speed with Hover.
 
 When the duration ends, choose three Forms to remain active until the start of your next turn.
+
+#### CL23 — Shed the Skin
+When you use **Beast King's Technique**, you may replace its Form with an inactive Form and apply both Beast King effects to the same hit for 1 Stamina total. While all Forms are active, pair any two instead. Both count as chosen for **Sovereign of Ten Thousand Beasts**.
+
+#### CL33 — The Pack Takes Shape
+When you enter **Sovereign of Ten Thousand Beasts**, choose up to five willing allies within 60 feet. Give each a different **Beast Form** until your transformation ends. Each gains its passive benefits and may use its **Beast King's Technique** once per turn for free. Whenever you choose that Form for your own technique, the ally may immediately move up to its Speed without provoking Opportunity Attacks.
 
 ## 27. Nine-Star Meridian Body
 
@@ -2448,6 +2609,12 @@ Once per round when you hit, force a Strength save. On a failure, push or pull 2
 
 Teleportation, spatial displacement, and effects explicitly ignoring gravity still function.
 
+#### CL23 — A Star in Reserve
+When you use **Orbital Body**, you may set the spent Mark in the space you left. Keep up to three such stars until the fight ends. You may spend them as Celestial Marks for **Falling-Star Descent**. If you land on a star you spent, the Descent costs no Stamina and deals `26d10` damage.
+
+#### CL33 — Bring Down the Constellation
+When you enter **Nine-Star Incarnation**, place three stars from **A Star in Reserve** in open spaces within 60 feet, replacing any you had. As a **Bonus Action**, spend all three to resolve **Falling-Star Descent** at each point simultaneously for free. Roll `34d10` damage once. Each enemy saves only once. You may land at any one of the three points or stay aloft.
+
 ## 28. Heaven-Thunder Drum Body
 
 *Every bone is a drum. Every heartbeat is a war declaration.*
@@ -2530,6 +2697,12 @@ Damage equals `8d8 Thunder + 1d8 per Body Beat spent`.
 - **Successful Save:** Half damage, remains standing, no Reactions until the start of its next turn, and normal Concentration procedure.
 
 Permanent anatomy-based flight remains. Unattended objects, temporary barriers, vehicles, structures, and Formation Anchors take double damage.
+
+#### CL23 — The Answering Beat
+When **Internal Echo** detonates, regain its 2 Body Beats outside the normal gain limit. If the triggering act damages you or an ally within 30 feet, you may use **Counter-Resonance** at that range for free. Add the Echo's damage roll to the damage prevented.
+
+#### CL33 — March of the Second Heart
+When **Internal Echo** detonates, you may spend 3 Body Beats and 6 Stamina as a **Reaction** to sound **World-Shaking Cadence** from the Echoing enemy. Keep your remaining Beats. The Cadence deals `34d10` Thunder damage with its usual save. Each other enemy that fails becomes **Echoing** until the end of your next turn.
 
 ## 29. Heaven-Binding Chain Body
 
@@ -2637,6 +2810,13 @@ You and chosen allies ignore movement restrictions. Hostile creatures treat the 
 
 The central anchor has AC equal to your Cultivation Save DC, Hit Points `5 x CL`, Resistance to Bludgeoning, Piercing, and Slashing, Immunity to Poison and Psychic, and occupies the center. Destroying or suppressing it ends the prison.
 
+#### CL23 — Draw the Net
+**Drag the Heavens** may pull two Tethered creatures toward each other instead of toward you. Each moves 20 feet on a failed save or 5 feet on a success. If they collide, both fall Prone and take an extra `4d10` Bludgeoning damage. Refresh both **Meridian Tethers** until the end of your next turn.
+
+#### CL33 — Reel in the Prison
+**Bonus Action** | **Cost:** 8 Stamina  
+Pull every creature bound to your **Heaven-Binding Prison** up to 30 feet toward its anchor. Each makes a **Strength save**. On a failure, it takes `34d10` Force damage and is **Restrained** until the end of its next turn. On a success, it takes half damage and breaks both the restraint and its Prison Tether. The anchor regains 20 Hit Points per broken Tether.
+
 ## 30. Five-Viscera Immortal Furnace
 
 *The heart burns. The lungs ring. The liver grows. The kidneys descend. The spleen makes the center endure.*
@@ -2705,6 +2885,12 @@ All Furnaces remain active and improve:
 - **Spleen:** Once per turn after Stamina Guard or a successful saving throw, gain Temporary Hit Points equal to twice Proficiency Bonus and reduce forced movement by 10 feet until your next turn.
 
 Refine the Impure costs 0 Stamina but remains a Bonus Action.
+
+#### CL23 — Medicine on the Breath
+When your **Liver** restores Hit Points, you may breathe out through the **Lung**. A willing ally within 30 feet regains the same number of Hit Points. If **Kidney** also grants movement, that ally may move the same distance without provoking Opportunity Attacks and stand from Prone.
+
+#### CL33 — The Outer Circuit
+During **Inner Cosmos Furnace**, choose up to four allies within 60 feet at the start of your turn. Until your next turn, **Medicine on the Breath** reaches all four at that range. When **Spleen** grants you Temporary Hit Points, they gain them too. When **Heart** deals damage, each ally's next hit before your next turn deals an extra `5d10` of the same type.
 
 ## 31. Still-Water Draw Body
 
@@ -2791,6 +2977,12 @@ When the line intersects a blocking barrier, make one Draw Weapon attack against
 
 Each creature can be attacked once. Attacks follow the Granted Attack rule.
 
+#### CL23 — Cut Across the Wake
+If **Empty-Scabbard Step** takes you beyond the attacker's reach, you may cut back along your retreat with **One Breath, Three Horizons** as part of the Reaction. Pay its Stamina cost instead of replacing attacks. The line passes through the space you left and deals `26d10` Slashing damage with the usual save.
+
+#### CL33 — The Blade Arrives First
+You may begin **Heaven Divided Before Sound** in **Still-Water Posture** at Speed 0. Resolve its attacks in order along the line before you move. Each counts as **First Cut** and gains the posture's Advantage and hit effects. Delay all movement until the last attack resolves, then follow the line and take the posture's extra movement once.
+
 ## 32. Thousand-Fold Steel Body
 
 *Heat gives shape. Cold preserves it. The hammer removes everything that cannot endure.*
@@ -2869,6 +3061,12 @@ Once per turn on a melee hit, choose one:
 - **Perfect Reed:** Move 20 feet without provoking and through hostile spaces as difficult terrain.
 
 Each option can be selected only once per turn.
+
+#### CL23 — Quench Both Faces
+Each time you use **Quench the Impact**, choose two different Quench benefits. The third Form stores the blow until the end of your next turn. On your next melee hit before then, apply that Form's **Perfect** option for free alongside a different option from **Body Beyond the Hammer**.
+
+#### CL33 — Return to the Anvil
+When you apply two **Perfect** options with **Quench Both Faces**, you may spend 8 Stamina to add the third. Before moving, cut a line 60 feet long and 5 feet wide from the target away from you. Each other enemy in the line makes a **Dexterity save**, taking `34d10` Slashing damage on a failure or half on a success. The cut deals double damage to barriers.
 
 ## 33. Adamant Thunderbolt Body
 
@@ -2963,6 +3161,12 @@ Objects, temporary barriers, vehicles, structures, and Formation Anchors take do
 
 Afterward, gain Resistance to all damage except Psychic and Void until your next turn, and your next unarmed strike before the end of your next turn deals an additional `4d8` Force.
 
+#### CL23 — Ground the Ward
+When **Heaven-Breaking Knuckle** ends a barrier, ward or defensive stance, recover its 2 Thunder Charges outside the normal gain limit. Until the start of your next turn, **Thunder Runs Through Bone** can also reduce damage to an ally within 30 feet of the broken defense.
+
+#### CL33 — Lightning Strikes the Breach
+When you use **Adamantine Descent**, you may leave 2 Thunder Charges in your fist instead of spending them, provided you spend at least 3. The Descent deals `34d10` Lightning damage with its usual save. Before pushing anyone, spend the reserved Charges to apply **Heaven-Breaking Knuckle** to each enemy that failed. Choose two effects per enemy without another save, attack or Stamina cost. **Ground the Ward** refunds at most 2 Charges.
+
 ## 34. Seven-Coiled Serpent Spine
 
 *The body appears still because its violence has not yet reached the surface.*
@@ -3033,6 +3237,12 @@ Once per turn when you hit a Grappled creature, spend 2 Stamina for **Heaven-Swa
 - **Successful Save:** Half damage and Speed halved until your next turn.
 
 At the end of each turn with the Seventh Coil open, take `2d8` Force damage that cannot be reduced, prevented, redirected, absorbed, or used to generate resources.
+
+#### CL23 — Wind Around the Prey
+When **Crowned Serpent** brings you within unarmed reach of the moving enemy, you may open **Heaven-Swallowing Serpent** immediately and attempt to Grapple it without an action. On a successful Grapple, pull it adjacent and apply **Crushing Serpent** damage immediately.
+
+#### CL33 — Unwind the Spine
+After a creature fails its save against **Heaven-Swallowing Constriction**, you may close the top three Coils and release the Grapple. Throw it up to 90 feet in a straight line. It and each other enemy in its path make a **Dexterity save**, taking `34d10` Bludgeoning damage and falling Prone on a failure or taking half damage only on a success.
 
 ## 35. Hundred-Hand Battle Mandala
 
@@ -3132,6 +3342,12 @@ Once per turn after spending at least 4 Battle Hands, choose one:
 
 The additional strike follows the Granted Attack rule and cannot trigger Mandala Completion.
 
+#### CL23 — Two Hands Held Back
+When you hit with three different Weapon Forms on your turn, you may set aside your **Eight-Limb** Completion Effect until your next turn. Spend it when you use **Circle of Uncounted Arms** to choose two different Hands for one Reaction. Apply both before the triggering act resolves.
+
+#### CL33 — Seven Spokes of the Wheel
+During **Thousand-Hand Incarnation**, each different Weapon Form you hit with on your turn counts as one Battle Hand spent toward **Mandala Completion**. If you complete the Mandala with four different Forms, you may spend 4 Battle Hands to apply all four completion options. You may give the movement and AC bonus to two different allies within reach.
+
 ## Additional Rare Inheritances
 
 ---
@@ -3203,6 +3419,12 @@ Consume all Embers. Instead of reaching 0:
 - Move up to your Speed without provoking.
 
 Cannot activate against instant death, total bodily destruction, an effect explicitly preventing recovery, or a reduction that another zero-Hit-Point replacement already resolves.
+
+#### CL23 — Leave the Ashes Running
+When **Ash-Shedding Reversal** turns failure into success, one Ember you spent also pays for **Cinder Blood**. Heal immediately and take **Flame-Wing Rush** in place of the 5-foot step. The Rush's bonus damage lasts until your first unarmed hit or the end of your next turn.
+
+#### CL33 — Nest of Living Coals
+The first three **Rebirth Embers** you spend on **Cinder Blood** or **Ash-Shedding Reversal** each fight settle under your skin. They count toward the cost of **Rebirth from Cinders**. When you rise, consume them with your remaining Embers. The burst deals `34d10` Radiant damage with its usual save. For each settled Ember, one different ally within the burst also gains your **Cinder Blood** healing and **Flame-Wing Rush**.
 
 ## 37. Heaven-Answering Adaptive Body
 
@@ -3282,6 +3504,12 @@ Force and Psychic Adaptations instead reduce the first instance each round by tw
 Return the Lesson deals `4d8` Force instead of `2d8`.
 
 You still cannot adapt to Void, untyped damage, maximum-Hit-Point loss, aging, Realm Suppression, CL reduction, permanent identity rewriting, or an effect explicitly barring adaptation.
+
+#### CL23 — Learn from the Wound
+You may use **Perfect Counter-Evolution** when an ally within 30 feet suffers a qualifying trigger. You learn the Adaptation. The ally gains its benefits against that effect, including the reroll for an affliction. You may **Return the Lesson** to the source as though it had struck you.
+
+#### CL33 — Outgrow the Lesson
+When you **Return the Lesson**, you may surrender one matching Adaptation. For damage, change the hit's damage to that type, ignore Resistance and add `6d10` of that type. For an affliction, end that condition on yourself and every ally within 30 feet. The target makes a **Constitution save**. On a failure it is **Stunned** until your next turn. On a success it loses Reactions until then.
 
 ## 38. White Elephant Sovereign Body
 
@@ -3370,6 +3598,12 @@ Once per turn after moving 20 feet in a straight line, move through hostile spac
 - **Successful Save:** Half damage, moved to nearest legal space, remains standing.
 
 A creature is affected once per turn.
+
+#### CL23 — Remember the Raised Hand
+When you use **Shelter Beneath the Tusks**, the attacker becomes **Remembered** before the attack resolves. Against a creature you already Remembered, you may move up to your Speed to shelter an ally within 60 feet. That movement counts toward **Ivory Charge** against the attacker on your next turn.
+
+#### CL33 — The Herd Goes Through
+During **World-Bearing Elephant King**, when you begin **Sovereign Trampling Advance** toward a Remembered enemy, willing allies within 10 feet may move with you without provoking Opportunity Attacks. Place them in open spaces within 10 feet when you stop. Remembered enemies in your path take `34d10` Bludgeoning damage with the usual save. Each ally you carried may make one melee attack against a Remembered enemy within reach.
 
 ## 39. Thousand-Eyed Calamity Body
 
@@ -3483,6 +3717,12 @@ For the duration:
 - **Successful Save:** Half damage and Appraised until the start of your next turn.
 
 A creature is affected once per use.
+
+#### CL23 — Blink One Eye
+When you use **Eye beneath the Skin**, you may close one Eye to protect an ally within 60 feet instead. If the attack misses, apply **Calamity Appraisal** to the attacker and let the ally move 15 feet without provoking. You may close Eyes this way even during **Thousand-Eyed Revelation**.
+
+#### CL33 — The Last Eye Shuts
+When you **Blink One Eye** during **Thousand-Eyed Revelation**, you may spend 8 Stamina after the attack resolves to release **Calamity Gaze** from the protected ally's space as part of the same Reaction. It deals `34d10` Psychic damage with the usual save. Against enemies already Appraised, you may target each creature's lowest physical save instead of Wisdom and apply **Exposed Meridian** to each for free.
 
 ## 40. Heaven-Devouring Maw Body
 
@@ -3606,6 +3846,12 @@ Deal an additional `10d8` of one consumed type.
 
 Permanent Foundation stages, Methods, Path features, and item properties do not end.
 
+#### CL23 — Chew the Elements Together
+You may mix stored types when you **Regurgitate Calamity**. With at least two different types, deal `26d10` damage of any consumed type with the usual attack or save. With three different types, if you choose the line, you may fire a second line in another direction. A creature in both lines takes damage once.
+
+#### CL33 — A Second Mouth
+When **World-Eating Bite** ends a protection, you may open a second mouth in the target's space. Immediately **Regurgitate Calamity** from there without an Action, using any three of the Essence just consumed without paying again. Each line extends 120 feet. The attack or lines deal `34d10` damage of a chosen consumed type, even if all three match.
+
 ## 41. Black-Thorn Demon Body
 
 *Every wound is a place where the body learns to grow a weapon.*
@@ -3710,6 +3956,12 @@ For the duration:
 A Restrained creature repeats the Dexterity save at the end of each turn, ending the state and falling safely to the nearest legal space on a success.
 
 The thorn forest remains until the start of your next turn and is difficult terrain for hostile creatures.
+
+#### CL23 — Prune the Crown
+When another creature would heal you, you may shed up to three **Demon Spines** before applying **Flesh Rejects Gentleness**. For each Spine shed, choose a different enemy within your reach. It makes the **Thorn-Flesh Armory** save, becoming **Bleeding** on a failure and suffering no effect on a success.
+
+#### CL33 — A Forest in Every Wound
+During **Calamity Briar Incarnation**, when an enemy within 60 feet triggers damage from your **Bleeding**, you may spend 4 Demon Spines as a **Reaction** to grow **Forest of Impalement** from its wound. Center the forest on that enemy's space. Resolve the usual save and effects for `34d10` Piercing damage. Each enemy lifted by the forest restores 1 Demon Spine outside your normal gain limit, up to 3.
 
 ## 42. Ten-Thousand Parasite Vessel
 
@@ -3822,3 +4074,9 @@ If Internal Brood heals you at 0 Hit Points, regain the rolled amount, stand wit
 - **Successful Save:** Half damage, not Infested, and Speed reduced by 5 feet until the start of its next turn.
 
 A creature already Infested when it fails immediately triggers Gnawing Infestation after Brood Tide, then gains a new Infestation.
+
+#### CL23 — The Shell Hatches
+When **Brood Substitution** leaves a **Swarm-Shell**, choose an enemy within 10 feet of it. If the shell survives until your turn starts, it hatches. The enemy makes a **Constitution save**. On a failure it becomes **Infested** until the end of your next turn. On a success regain 1 Brood outside your normal gain limit.
+
+#### CL33 — The Empty Skin Feeds
+During **Ten-Thousand Worm Demon Body**, you may spend 3 Brood when your **Swarm-Shell** hatches to release **Brood Tide** from its space without an Action. Resolve the hatch first. The Tide deals `34d10` Necrotic damage with its usual save and effects. For every **Gnawing Infestation** it triggers, apply a different **Parasite Sovereignty** benefit for free, up to all four, without spending your normal use.

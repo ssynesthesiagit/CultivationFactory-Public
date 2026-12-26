@@ -167,6 +167,22 @@ Open the complete, unvarnished record of one creature's existence (no save):
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Warning Without a Sound *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** while Hidden, you see an enemy force an ally within 90 feet to make a saving throw | **Cost:** 4 CP
+Give the ally Advantage on the save without revealing yourself. If you have Analyzed the enemy and learned its primary attack mode, the ally also takes no damage on a successful save and half damage on a failure.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Strike Between Breaths *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** Weapon range | **Cost:** 10 CP
+Make one weapon attack from Hidden against an Analyzed foe. On a hit deal `30d10` Piercing damage. If *Analyze* revealed its lowest save, the foe must make that save on a hit. On a failure it is Stunned until the end of its next turn. On a success it loses Reactions until then. Attacking your Rival this way leaves you Hidden even on a hit.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Alternative Approach:** Cannot use Investigation/Perception for *Analyze* by default. **Benefit:** Gain **1 bonus Approach talent** and **Expertise** in its skill.

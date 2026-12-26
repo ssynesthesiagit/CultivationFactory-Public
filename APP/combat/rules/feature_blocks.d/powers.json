@@ -1670,7 +1670,7 @@
      ]
     }
    ],
-   "regain": 20
+   "regain_by_cl": [[1, 39, 20], [40, 40, 80]]
   },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
    "block": "condition_immunity",

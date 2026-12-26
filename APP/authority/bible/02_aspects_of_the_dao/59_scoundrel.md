@@ -133,6 +133,21 @@ You reach past steel and armor and rob a sovereign of the very reasons their pow
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Hide in the Opening *(Void Realm, CL 21+)*
+Once per round, when a willing ally hits through your **Exploited Opening**, you may swap places with that ally and become **Hidden** until you attack or your next turn ends. Your first successful *Dirty Trick* while Hidden this way also knocks its target **Prone**.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Nothing Up Either Sleeve *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy within 60 feet spends CP on a technique | **Cost:** 10 CP
+Reach through its sleeve into its reserve. The technique resolves normally. The enemy makes a **Wisdom save**. On a failure steal as many of its remaining CP as it just spent, up to 12, and create an **Exploited Opening** on it. On a success steal up to 3 CP only. Divide the stolen CP among up to two allies within 60 feet.
+
+---
+
 ## Path Synergies & Cultivation Insights
 
 ### Path Synergies

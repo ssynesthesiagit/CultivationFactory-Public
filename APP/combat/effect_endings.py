@@ -1216,13 +1216,13 @@ def _margin(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> in
     return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against).total - dc
 
 
-def unwoven(ctx: Any, bearer: Any, maker: Any, kind: str = "pattern_unwoven") -> None:
-    """Tell the talents that answer it: the user unraveled a pattern. It is about the foe who bears it, else its maker."""
-    from .typed_reactions import on_event
+def unwoven(ctx: Any, bearer: Any, maker: Any, rank: int, kind: str = "pattern_unwoven") -> None:
+    """Tell the talents that answer it: the user unraveled a pattern of this rank. It is about the foe who bears it, else its maker."""
+    from .typed_reactions import on_amount
 
     subject = bearer if bearer is not None and bearer.team_id != ctx.actor.team_id else maker
     if subject is not None and subject.team_id != ctx.actor.team_id:
-        on_event(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": subject, "source_id": ctx.source})
+        on_amount(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": subject, "amount": rank, "source_id": ctx.source})
 
 
 def known_source_cl(engine: Any, item: Any) -> int | None:
@@ -1492,7 +1492,7 @@ def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], 
         if _check(ctx, holder, item, check) >= 0:
             maker = ctx.engine.state.actors.get(str(item.source_actor_id))
             end_pattern(ctx, holder, eff, item)
-            unwoven(ctx, holder, maker)
+            unwoven(ctx, holder, maker, _dc(ctx, item, {"pattern": True}) - 10)
         else:
             note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name}'s check fails to unravel it.", (holder,))
 
@@ -1633,9 +1633,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         for kind, key, item in eligible:
             beaten: list[Any] = []
             label = name(item, kind)
-            graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0 | fields], ...]: the user's CL over the source's
+            graded = eff.get("by_cl_gap")  # [[lowest gap (null: any), "end" | rounds suppressed | 0 | fields], ...]: the user's CL over the source's
             gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item) if graded else 0
-            outcome = next((result for floor, result in graded or () if gap >= floor), 0)
+            outcome = next((result for floor, result in graded or () if floor is None or gap >= floor), 0)
             if isinstance(outcome, dict):  # this tier's own check, outcome and lifetime
                 eff, check, graded = {**eff, **outcome}, outcome.get("check"), None
             save = (getattr(item, "data", None) or {}).get("origin_save") or {} if eff.get("own_save") else {}

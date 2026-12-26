@@ -73,7 +73,8 @@ def absorb(engine: Any, target: Any, pending: int) -> int:
         if left and pending > 0:
             taken = min(left, pending)
             pending -= taken
-            engine._update_condition_data(target, held, {**held.data, "absorbs": left - taken}, held.source_definition_id)
+            engine._update_condition_data(target, held, {**held.data, "absorbs": left - taken, "label": f"{held.data['label'].rpartition(': ')[0]}: {left - taken}"},
+                                          held.source_definition_id)
     return pending
 
 

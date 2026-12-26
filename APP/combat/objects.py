@@ -831,7 +831,7 @@ def _in_ruin(engine: Any, obj: Any, source: str) -> bool:
     inside take double damage"): ``double_damage`` lists their tags, ``double_damage_from`` the only Aspect whose hits count."""
     from . import object_geometry, object_rules, zones
 
-    cells = {(obj.section.x, obj.section.y)} if hasattr(obj, "section") else {(cell.x, cell.y) for cell in object_geometry.target_cells(engine, obj)}
+    cells = {(cell.x, cell.y) for cell in object_geometry.target_cells(engine, obj)}
     return any(cells & {(cell.x, cell.y) for cell in zone.affected_cells}
                and any(object_rules.has_tag(obj, tag) for tag in zone.trigger_profile["profile"]["double_damage"])
                for zone in zones.typed_zones(engine) if (zone.trigger_profile.get("profile") or {}).get("double_damage")
@@ -1206,7 +1206,7 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -
     if isinstance(obj, WallSection):
         engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(),
                              payload={"actor": roll.model_dump(mode="json"), "dc": int(obj.ac), "success": hit, "check": "Attack on a wall section",
-                                      "zone_id": obj.zone.zone_id, "cell": [obj.section.x, obj.section.y]})
+                                      "zone_id": obj.zone.zone_id, "cell": [obj.position.x, obj.position.y]})
         return hit, natural
     engine._append_event("ATTACK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(obj.object_id,),
                          payload={**roll.model_dump(mode="json"), "modified_total": int(roll.total), "target_ac": int(obj.ac), "cover_bonus": 0,

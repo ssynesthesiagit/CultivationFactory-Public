@@ -133,6 +133,21 @@ You speak the primordial syntax beneath all techniques—for one breath, every w
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Spool of Loose Qi *(Void Realm, CL 21+)*
+When *Unweave Pattern* ends a hostile pattern, store its Pattern Rank, up to 8. You may replace the stored number or keep it. Before the fight ends, spend it to reduce the CP cost of one ally’s technique within 60 feet by that amount, to a minimum of 0.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Turbulence in a Single Thread *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Choose an enemy linked to you by *Qi Bond* or inside your *Turbulent Field*. It makes a **Constitution save**, taking `30d10` Force damage on a failure or half on a success. On a failure the next single-target attack technique you use against it before the end of your next turn also strikes one other enemy within 60 feet of it. Roll separately.
+
+---
+
 ## Variant Scriptures
 
 - **Pure Unweaver:** Cannot learn the *Turbulence Package*; start with *Unweaving Package* + 1 bonus Unweaving talent.

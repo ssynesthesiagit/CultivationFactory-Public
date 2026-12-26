@@ -138,6 +138,22 @@ Raise one finger and halt the calamity cold:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Brace From Both Ends *(Void Realm, CL 21+)*
+**When you use Counterpressure** | **Cost:** 5 CP
+Choose a second Pressure Anchor within 90 feet. Apply both *Cushion the Blow* and *Refuse the Movement* to the original target and each ally within 10 feet of the second Anchor affected by the triggering technique. You may bank the combined damage prevented in *Kinetic Reservoir* up to its normal limit.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Distance Between Palms *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Choose two Pressure Anchors in range. Compress a line 20 feet wide between them. Enemies in the line make a **Strength save**. On a failure they take `34d10` Force damage and are pulled to the midpoint or the nearest open space. On a success they take half damage only. You may discharge *Kinetic Reservoir* into one enemy that failed.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Inner Pressure Body:** No external Anchors (body/melee/touch only). **Benefit:** Body Refiners gain Way of Force access immediately using your Body Refining key ability and Stamina, `+1 AC` with *Force Mantle*, and `+PB` melee *Impact* damage.

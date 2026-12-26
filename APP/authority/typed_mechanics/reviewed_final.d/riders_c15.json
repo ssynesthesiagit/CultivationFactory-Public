@@ -5,23 +5,40 @@
    "text_sha256": "4fa540b04a2da4718111feded0fb299e3f3b23977d129414f4fb63de2512024e",
    "effects": [
     {
-     "type": "save",
-     "ability": "str",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_target_state",
+     "states": [
+      "friend"
+     ],
+     "effects": [
       {
        "type": "condition",
        "condition": "bound",
        "applies_to": "target",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/13_chains.md:40",
        "condition_data": {
         "tether_ft": 30
        }
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "otherwise": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "bound",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "condition_data": {
+          "tether_ft": 30
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -53,6 +70,7 @@
     "concentration": false
    },
    "target": {
+    "kind": "any_creature",
     "text": "One creature, object, surface, or point you can see"
    },
    "automation_coverage": "FULL"
@@ -329,7 +347,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
     "line": 66,
     "end_line": 66,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9",
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd",
     "text_sha256": "2a0e68f3fc475951c126cd9314b73f66e75a587d266a3cbe4eb45ca39ee31bb2"
    },
    "activation": {
@@ -469,7 +487,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
     "line": 128,
     "end_line": 128,
-    "file_sha256": "a0ad7ced157b2ac4ceaf5cf4bd8ee95065b0f41b94c5ce9c1169819a1e1d52b9",
+    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd",
     "text_sha256": "c538a26e2f80adca03f12bb5b1051d9567a9bd9a71f511a281dc22cf427fda8e"
    },
    "activation": {
@@ -510,7 +528,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
     "line": 107,
     "end_line": 112,
-    "file_sha256": "e6ff1171c4d01694e331628ff4e071ead24a252a6d9c8395fc62a46db325c510",
+    "file_sha256": "fb4ab392c6a6c2a88c3d3d5efc9b15be300ef141a6ebc44fcc35eb4b150e4b80",
     "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f"
    },
    "activation": {
@@ -654,7 +672,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
     "line": 105,
     "end_line": 105,
-    "file_sha256": "ce4ce505150a1b878e08a56970e27632ca75b1427d9bfe0742fda2abbe46f1e0",
+    "file_sha256": "a2d97fb8c7890fdf24f0c725b8b7f008e20b96ea210581346a4ba24e94526eb8",
     "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384"
    },
    "activation": {
@@ -696,7 +714,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
     "line": 55,
     "end_line": 55,
-    "file_sha256": "531f6e5a2f596d308f5fb4daf0c22f2ae9a42304c2407eb5e2abb490947fd70d",
+    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed",
     "text_sha256": "25dc97d8997f7b32c177bfb481efb51ce115b4d67f6d9e777b6526f27bbfd33d"
    },
    "activation": {
@@ -750,7 +768,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
     "line": 49,
     "end_line": 49,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783",
     "text_sha256": "a6a5b711b154e25210f2bb7a8a116d4d761116ff6e9d737c2d8fa5b50717e756"
    },
    "activation": {
@@ -814,7 +832,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 103,
     "end_line": 103,
-    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc",
+    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016",
     "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd"
    },
    "activation": {
@@ -998,7 +1016,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
     "line": 21,
     "end_line": 27,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783",
     "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7"
    },
    "split_of": "TAL_YIN_SPENDING_A_WANING_MARK",

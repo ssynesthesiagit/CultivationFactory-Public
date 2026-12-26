@@ -7,7 +7,7 @@
    "variant_name": "Bellows Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 245
+    "line": 261
    },
    "access": {
     "kind": "insight_upgrade",
@@ -34,7 +34,7 @@
    "variant_name": "Body as Cauldron",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 203
+    "line": 219
    },
    "access": {
     "kind": "insight_upgrade",
@@ -61,7 +61,7 @@
    "variant_name": "Ashen Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 275
+    "line": 291
    },
    "access": {
     "kind": "insight_upgrade",
@@ -88,7 +88,7 @@
    "variant_name": "Tempered Motion",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 177
+    "line": 193
    },
    "access": {
     "kind": "variant_is_access",
@@ -111,7 +111,7 @@
    "variant_name": "Bone-Axe Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 217
+    "line": 233
    },
    "access": {
     "kind": "named_manual",
@@ -138,7 +138,7 @@
    "variant_name": "Iron-Rain Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 177
+    "line": 193
    },
    "access": {
     "kind": "variant_is_access",
@@ -163,7 +163,7 @@
    "variant_name": "Iron-Saddle Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 191
+    "line": 207
    },
    "access": {
     "kind": "variant_is_access",
@@ -186,7 +186,7 @@
    "variant_name": "Perfected Bearing",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 206
+    "line": 222
    },
    "access": {
     "kind": "variant_is_access",
@@ -211,7 +211,7 @@
    "variant_name": "Unbreakable Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 162
+    "line": 178
    },
    "access": {
     "kind": "variant_is_access",
@@ -234,7 +234,7 @@
    "variant_name": "Furnace Body Hammer Bone",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 197
+    "line": 213
    },
    "access": {
     "kind": "insight_upgrade",
@@ -263,7 +263,7 @@
    "variant_name": "Iron Blood",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 171
+    "line": 187
    },
    "access": {
     "kind": "insight_upgrade",
@@ -290,7 +290,7 @@
    "variant_name": "Mountain-Rooted Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 160
+    "line": 176
    },
    "access": {
     "kind": "variant_is_access",
@@ -314,7 +314,7 @@
    "variant_name": "Iron-Chain Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 178
+    "line": 194
    },
    "access": {
     "kind": "variant_is_access",
@@ -341,7 +341,7 @@
    "variant_name": "Demon Body Furnace",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 177
+    "line": 193
    },
    "access": {
     "kind": "variant_is_access",
@@ -368,7 +368,7 @@
    "variant_name": "Night-Bound Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 171
+    "line": 187
    },
    "access": {
     "kind": "insight_upgrade",
@@ -395,7 +395,7 @@
    "variant_name": "Corpse-Tempered Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 181
+    "line": 197
    },
    "access": {
     "kind": "insight_upgrade",
@@ -422,7 +422,7 @@
    "variant_name": "Ruin-Impact Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 155
+    "line": 171
    },
    "access": {
     "kind": "variant_is_access",
@@ -449,7 +449,7 @@
    "variant_name": "Plague-Bearing Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 154
+    "line": 170
    },
    "access": {
     "kind": "insight_upgrade",
@@ -476,7 +476,7 @@
    "variant_name": "Lucid-Dream Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 167
+    "line": 183
    },
    "access": {
     "kind": "insight_upgrade",
@@ -503,7 +503,7 @@
    "variant_name": "Loose Body, Unbroken Root",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 166
+    "line": 182
    },
    "access": {
     "kind": "variant_is_access",
@@ -526,7 +526,7 @@
    "variant_name": "Split-Meridian Coordination",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 140
+    "line": 156
    },
    "access": {
     "kind": "variant_is_access",
@@ -549,7 +549,7 @@
    "variant_name": "Mountain Body Method",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 162
+    "line": 178
    },
    "access": {
     "kind": "variant_is_access",
@@ -576,7 +576,7 @@
    "variant_name": "Armor as Burden Training",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 135
+    "line": 151
    },
    "access": {
     "kind": "variant_is_access",
@@ -603,7 +603,7 @@
    "variant_name": "Fortune-Tempered Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 170
+    "line": 186
    },
    "access": {
     "kind": "insight_upgrade",
@@ -630,7 +630,7 @@
    "variant_name": "Furnace Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 252
+    "line": 268
    },
    "access": {
     "kind": "insight_upgrade",
@@ -657,7 +657,7 @@
    "variant_name": "Blooming Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 150
+    "line": 166
    },
    "access": {
     "kind": "insight_upgrade",
@@ -684,7 +684,7 @@
    "variant_name": "Iron Reed Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
-    "line": 140
+    "line": 156
    },
    "access": {
     "kind": "variant_is_access",
@@ -707,7 +707,7 @@
    "variant_name": "Force-Tempered Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 153
+    "line": 169
    },
    "access": {
     "kind": "insight_upgrade",
@@ -734,7 +734,7 @@
    "variant_name": "Array Eye Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 177
+    "line": 193
    },
    "access": {
     "kind": "variant_is_access",
@@ -761,7 +761,7 @@
    "variant_name": "Glass-Bone Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 152
+    "line": 168
    },
    "access": {
     "kind": "variant_is_access",
@@ -784,7 +784,7 @@
    "variant_name": "Mountain-Bearing Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 146
+    "line": 162
    },
    "access": {
     "kind": "variant_is_access",
@@ -811,7 +811,7 @@
    "variant_name": "Adamant Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 144
+    "line": 160
    },
    "access": {
     "kind": "variant_is_access",
@@ -834,7 +834,7 @@
    "variant_name": "Hard-Hand Gatherer",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 149
+    "line": 165
    },
    "access": {
     "kind": "variant_is_access",
@@ -862,7 +862,7 @@
    "variant_name": "Predator's Still-Blood Discipline",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 179
+    "line": 195
    },
    "access": {
     "kind": "variant_is_access",
@@ -887,7 +887,7 @@
    "variant_name": "Stomach Furnace Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
-    "line": 137
+    "line": 153
    },
    "access": {
     "kind": "variant_is_access",
@@ -914,7 +914,7 @@
    "variant_name": "Cold-Marrow Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 147
+    "line": 163
    },
    "access": {
     "kind": "variant_is_access",
@@ -941,7 +941,7 @@
    "variant_name": "Mirage Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 154
+    "line": 170
    },
    "access": {
     "kind": "insight_upgrade",
@@ -968,7 +968,7 @@
    "variant_name": "Vessel-Body Imbuement",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 147
+    "line": 163
    },
    "access": {
     "kind": "insight_upgrade",
@@ -995,7 +995,7 @@
    "variant_name": "Inked Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 146
+    "line": 162
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1012,7 +1012,7 @@
    "variant_name": "Iron Body Scripture",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 172
+    "line": 188
    },
    "access": {
     "kind": "variant_is_access",
@@ -1035,7 +1035,7 @@
    "variant_name": "Acrobat of the Crooked Step",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 140
+    "line": 156
    },
    "access": {
     "kind": "variant_is_access",
@@ -1061,7 +1061,7 @@
    "variant_name": "Karmic Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 149
+    "line": 165
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1088,7 +1088,7 @@
    "variant_name": "Vitality-Refining Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 149
+    "line": 165
    },
    "access": {
     "kind": "variant_is_access",
@@ -1115,7 +1115,7 @@
    "variant_name": "Nerve Thunder Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 162
+    "line": 178
    },
    "access": {
     "kind": "variant_is_access",
@@ -1142,7 +1142,7 @@
    "variant_name": "Volcanic Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 141
+    "line": 157
    },
    "access": {
     "kind": "variant_is_access",
@@ -1169,7 +1169,7 @@
    "variant_name": "Iron Marrow Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 141
+    "line": 157
    },
    "access": {
     "kind": "named_manual",
@@ -1196,7 +1196,7 @@
    "variant_name": "Iron Ape Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 137
+    "line": 152
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1213,7 +1213,7 @@
    "variant_name": "Battle Cadence Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 144
+    "line": 159
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1240,7 +1240,7 @@
    "variant_name": "Tendon-Reading Footwork",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 163
+    "line": 179
    },
    "access": {
     "kind": "variant_is_access",
@@ -1261,7 +1261,7 @@
    "variant_name": "Venom Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 152
+    "line": 168
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1288,7 +1288,7 @@
    "variant_name": "Living Bulwark Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 136
+    "line": 151
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1315,7 +1315,7 @@
    "variant_name": "Muscle-Thread Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 155
+    "line": 170
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1344,7 +1344,7 @@
    "variant_name": "Diamond Light Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 144
+    "line": 160
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1371,7 +1371,7 @@
    "variant_name": "Martial Meridian Tool",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 141
+    "line": 156
    },
    "access": {
     "kind": "variant_is_access",
@@ -1388,7 +1388,7 @@
    "variant_name": "Rooted Answer Scripture",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 117
+    "line": 132
    },
    "access": {
     "kind": "variant_is_access",
@@ -1405,7 +1405,7 @@
    "variant_name": "Heavy Dao Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 125
+    "line": 141
    },
    "access": {
     "kind": "variant_is_access",
@@ -1422,7 +1422,7 @@
    "variant_name": "Desert-Hardened Frame",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 141
+    "line": 157
    },
    "access": {
     "kind": "variant_is_access",
@@ -1439,7 +1439,7 @@
    "variant_name": "Street-Hardened Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-    "line": 139
+    "line": 154
    },
    "access": {
     "kind": "variant_is_access",
@@ -1462,7 +1462,7 @@
    "variant_name": "Labor Tempering",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 125
+    "line": 139
    },
    "access": {
     "kind": "variant_is_access",
@@ -1486,7 +1486,7 @@
    "variant_name": "Shadow-Bound Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 136
+    "line": 151
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1513,7 +1513,7 @@
    "variant_name": "Iron-Rim Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 143
+    "line": 158
    },
    "access": {
     "kind": "variant_is_access",
@@ -1536,7 +1536,7 @@
    "variant_name": "Smoke-Lung Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 145
+    "line": 160
    },
    "access": {
     "kind": "variant_is_access",
@@ -1562,7 +1562,7 @@
    "variant_name": "Bone-Still Archer",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 148
+    "line": 164
    },
    "access": {
     "kind": "variant_is_access",
@@ -1587,7 +1587,7 @@
    "variant_name": "Bell-Bone Circulation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 144
+    "line": 160
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1614,7 +1614,7 @@
    "variant_name": "Stone-Bone Source Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 143
+    "line": 159
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1641,7 +1641,7 @@
    "variant_name": "Spatial Meridian Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 146
+    "line": 162
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1662,7 +1662,7 @@
    "variant_name": "Spear-Body Circulation",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 127
+    "line": 142
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1689,7 +1689,7 @@
    "variant_name": "Star-Blooded Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 149
+    "line": 165
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1716,7 +1716,7 @@
    "variant_name": "Iron Sword Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 134
+    "line": 149
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1743,7 +1743,7 @@
    "variant_name": "Talisman Body Variant",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 142
+    "line": 158
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1771,7 +1771,7 @@
    "variant_name": "Tendon-Silk Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 135
+    "line": 151
    },
    "access": {
     "kind": "variant_is_access",
@@ -1798,7 +1798,7 @@
    "variant_name": "Muscle-Memory Rigging",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 131
+    "line": 147
    },
    "access": {
     "kind": "variant_is_access",
@@ -1821,7 +1821,7 @@
    "variant_name": "Black Vein Tempering",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 142
+    "line": 158
    },
    "access": {
     "kind": "variant_is_access",
@@ -1844,7 +1844,7 @@
    "variant_name": "Bark-Bone Graft",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 141
+    "line": 156
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1867,7 +1867,7 @@
    "variant_name": "Hollow-Meridian Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 139
+    "line": 155
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1884,7 +1884,7 @@
    "variant_name": "Frontline Banner Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 137
+    "line": 152
    },
    "access": {
     "kind": "variant_is_access",
@@ -1908,7 +1908,7 @@
    "variant_name": "Tidal Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 146
+    "line": 161
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1936,7 +1936,7 @@
    "variant_name": "Wax-Tempered Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 290
+    "line": 306
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1963,7 +1963,7 @@
    "variant_name": "Grip, Bone, Weight",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/81_weapons.md",
-    "line": 148
+    "line": 163
    },
    "access": {
     "kind": "variant_is_access",
@@ -1980,7 +1980,7 @@
    "variant_name": "Weathered Body Method",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 130
+    "line": 145
    },
    "access": {
     "kind": "named_manual",
@@ -2007,7 +2007,7 @@
    "variant_name": "Iron-Clinch Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 130
+    "line": 146
    },
    "access": {
     "kind": "variant_is_access",
@@ -2031,7 +2031,7 @@
    "variant_name": "Overfull Vessel Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 131
+    "line": 146
    },
    "access": {
     "kind": "insight_upgrade",
@@ -2058,7 +2058,7 @@
    "variant_name": "Still Vessel Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 134
+    "line": 149
    },
    "access": {
     "kind": "insight_upgrade",
@@ -2121,8 +2121,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 281,
-    "file_sha256": "fa8263addd53a79c79c67034701af12add832dabf4842ccfd0df7feeeeec21b7",
+    "line": 297,
+    "file_sha256": "2fab6c4ed16c796c2c2ff3ebe4cfd0bca3720ae7f16c3af33025a78d73d0fc65",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2166,8 +2166,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 156,
-    "file_sha256": "4ecc7eec75af6fd7f42ed1658f302d4a4fa56ecd1727c37b752051d20674a4a5",
+    "line": 172,
+    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794",
     "printed_prerequisite": "Body Refining, Flowers, CL 4+"
    }
   },
@@ -2211,8 +2211,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 159,
-    "file_sha256": "51989991c5226731ce01b7eeecd5771f10c2b091abd463f92014590786c1fa7a",
+    "line": 175,
+    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed",
     "printed_prerequisite": "Body Refining, Force, CL 4+"
    }
   },
@@ -2256,8 +2256,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 259,
-    "file_sha256": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c",
+    "line": 275,
+    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2301,8 +2301,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 148,
-    "file_sha256": "bf685d2e9eaabeb1b4bddd03a5d3bd2ff7bd9645183f66f0d136066aa75b8bef",
+    "line": 163,
+    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f",
     "printed_prerequisite": "Body Refining, CL 6+"
    }
   },
@@ -2346,8 +2346,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 143,
-    "file_sha256": "60b77b67e5dc0632b8ec214832312357e6e50779e28b3119a5c6d19a1ad69053",
+    "line": 158,
+    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2391,8 +2391,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 178,
-    "file_sha256": "9eede55c217f798b6939c0095680233bbc30e777d4983ded8faf6369fa064c48",
+    "line": 194,
+    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba",
     "printed_prerequisite": "Body Refining, Blood, CL 4+"
    }
   },
@@ -2436,8 +2436,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 139,
-    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5",
+    "line": 154,
+    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2481,8 +2481,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 173,
-    "file_sha256": "aa0244766f42483ca307e5d54e28d7a0851b54346599134a2545a17c1aca7259",
+    "line": 189,
+    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4",
     "printed_prerequisite": "Body Refining, Dreams, CL 4+"
    }
   },
@@ -2526,8 +2526,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 160,
-    "file_sha256": "9c5609faa54a73f039dbc7de62911e78d11e03a99d60aa854ba483706f6cc3d2",
+    "line": 176,
+    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2571,8 +2571,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 177,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "line": 193,
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2",
     "printed_prerequisite": "Body Refining, Darkness, CL 4+"
    }
   },
@@ -2616,8 +2616,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 132,
-    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76",
+    "line": 147,
+    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2661,8 +2661,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 139,
-    "file_sha256": "7cc5bf21339ccad664c2f8690360bd8c624f242a6f75c901fef7e3df98ff34c0",
+    "line": 154,
+    "file_sha256": "586184e89255ad927eb7b9a7c417dda333558dc5cb7852be613d3442dfe95bb9",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2706,8 +2706,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 137,
-    "file_sha256": "00c3b73eb1d8434148d84a67141b7c409bc88870af0fb7f2c10ef499e56e90b8",
+    "line": 152,
+    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2757,8 +2757,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 148,
-    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150",
+    "line": 164,
+    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa",
     "printed_prerequisite": "Body Refining, CL 4+, CON 15+"
    }
   },
@@ -2802,8 +2802,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 139,
-    "file_sha256": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7",
+    "line": 154,
+    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242",
     "printed_prerequisite": "Body Refining, Sword, CL 4+"
    }
   },
@@ -2842,8 +2842,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 155,
-    "file_sha256": "831daaa8e08b3ca709e8cfdc89403be10a13af45e95974821990098bdd17b4d4",
+    "line": 171,
+    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088",
     "printed_prerequisite": "Prerequisite: Body Refining, CL 4+"
    }
   }

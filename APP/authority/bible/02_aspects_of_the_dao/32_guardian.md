@@ -132,6 +132,22 @@ Step conceptually between Heaven's blow and everyone behind you:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Debt Paid in Shelter *(Void Realm, CL 21+)*
+**At the end of your turn** | **Range:** 30 ft | **Cost:** 5 CP
+Before you take your Held Harm, remove up to `3 × CL` points from the pool. Give one ally you protected with *Interpose* since the start of your last turn that many Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Gate Marches Out *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP | **Duration:** 1 minute
+Choose an ally in range. You may center your Patrol Zone on that ally and spend Patrol Movement to teleport beside them, paying 5 feet per jump. Once per round when a Challenged foe enters that zone or starts its turn there, you may make a Patrol Response against it. A hit strips its Bonus Action for that turn.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Resilient — The Wall Without a Name:** Forgo *Challenge* and *Patrol* practices. **Benefit:** Gain **Deep Reservoir** free (may take 3× total), and excess healing removes **`+PB`** extra Held Harm.

@@ -125,6 +125,22 @@ Bow politely and place the foe on an impossible stage—it must immediately choo
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Understudy *(Void Realm, CL 21+)*
+**When you use Set the Scene** | **Range:** 60 ft | **Cost:** 4 CP
+Choose a willing ally in range to play the Fool. For *Come Closer*, *Strike the Fool* or *Ignore the Fool*, use that ally in your place when checking whether the Foil fulfills the Proposition. When you *Deliver the Punchline*, the ally receives any movement or damage reduction it would have granted you.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Joke That Takes a Moment *(Heavenly Emperor Realm, CL 31+)*
+**At the start of your turn** | **Range:** 120 ft | **Cost:** 10 CP
+Before *Set the Scene* expires, choose a Foil in range that fulfilled none of its Propositions. It makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Flustered until your next turn. On a success it takes half damage only. You may immediately *Set the Scene* with that Foil for free.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Mock-Praise Remonstrant:** Cannot learn *Grand Entrance* or *Thousand Faces, One Mistake*. **Benefit:** Gain **Excellent Idea** free and `+1` to Jester Save DCs on Mock-Praise Punchlines.

@@ -267,6 +267,22 @@ Light a candle forged from memory and refusal. Choose one effect:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Mold for the Wound *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an Impressed ally within 60 feet takes damage | **Cost:** 5 CP
+Take an Impression of the wound in a fresh Wax Seal. Record the damage taken, up to `4 × CL`. When you use *Kindle Wax* on that seal, the ally also regains the recorded amount as HP. The seal melts unused after 1 minute. Each ally can bear one such seal.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Effigy Holds the Wick *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Kindle a *Wax Effigy* of an Impressed enemy in range. The enemy makes a **Constitution save**. On a failure it takes `30d10` Psychic damage and every Wax Attendant you control may immediately make a *Wax Grasp* against it through the burning likeness, regardless of distance. On a success it takes half damage and only one attendant may strike. The effigy burns away.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 ### Candle-Flesh Body *(Body / Close-Range Variant)*

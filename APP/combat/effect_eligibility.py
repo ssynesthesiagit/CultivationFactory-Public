@@ -340,10 +340,13 @@ LOOKBACK = 80
 
 
 def is_bloodied(creature: Any, hp: int | None = None) -> bool:
-    """Bloodied: still active and at or below half its maximum HP (combat/unmaking.py's test); ``hp``: HP to test instead of its current."""
+    """Bloodied: still active and at or below half its maximum HP (combat/unmaking.py's test), or in a state whose rule is
+    ``counts_bloodied``; ``hp``: HP to test instead of its current."""
+    from .typed_executor import condition_rules
+
     if creature is None or not creature.active or creature.maximum_hp <= 0:
         return False
-    return (creature.current_hp if hp is None else hp) * 2 <= creature.maximum_hp
+    return (creature.current_hp if hp is None else hp) * 2 <= creature.maximum_hp or any(rule.get("counts_bloodied") for rule in condition_rules(creature))
 
 
 def hp_before_attack(ctx: Any, target: Any) -> int:

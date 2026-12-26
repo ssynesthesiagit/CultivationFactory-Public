@@ -108,6 +108,20 @@ Standing before an ancestral tablet, elder council, founding stele, or oath hall
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Place on the Medicine Roster *(Void Realm, CL 21+)*
+When you *Petition the Hall* for medical aid, write one ally’s name on the roster. Keep up to `PB` names. The first time each listed ally becomes Bloodied in the next fight, cross off its name. It regains `3 × CL` HP and ends **Bleeding** and **Poisoned**. Clear the roster after the fight.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Stores Belong to the Line *(Heavenly Emperor Realm, CL 31+)*
+Whenever you complete a **Duty**, set aside Merit Dice from your pool, up to three dice total. At the start of your next fight roll them and bank the sum as CP. Whenever an ally within 120 feet spends CP on a technique, you may refund up to 5 of those CP from this reserve. Unspent points expire after the fight.
+
+---
+
 ## Variant Scriptures
 
 - **Outer Gate Drudge Scripture:** Regain Merit Dice only from humble labor/chores (Disadvantage on formal rank commands); gain *Outer Gate Routine* free and treat `1–2` as `3` on labor petitions.

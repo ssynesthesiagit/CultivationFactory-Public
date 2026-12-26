@@ -161,6 +161,22 @@ Refuse death, seal, or fate itself by devouring the very name binding you:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Mouth Behind the Wound *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy damages you while your Demon Seed is active | **Cost:** 5 CP
+Spend up to three Devoured Essence. Reduce the damage by `4d10` for each spent. If you used Overdraw to pay for this talent, your Demon Seed also swallows one condition the hit would inflict on you.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Seed Finds Another Host *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP | **Duration:** 1 minute
+While your Demon Seed is active, plant an offshoot in one enemy. It makes a **Charisma save**. On a failure it takes `30d10` Psychic damage. At the start of each of its turns, steal 3 CP from it and gain 1 Devoured Essence. It repeats the save at each turn's end, expelling the offshoot on a success. An initial success halves the damage and prevents the infestation.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Inner Demon Scripture:** Use WIS; Advantage reading emotional weakness; failed *Dread Appetite* heals `PB` HP. **Restriction:** Failing a hostile Wisdom save adds **+1 Corruption**.

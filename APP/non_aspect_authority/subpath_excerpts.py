@@ -277,6 +277,27 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
                    "text_sha256": sha256(bible.encode("utf-8")).hexdigest()}
 
 
+def _source_pointer(key: str) -> dict:
+    """Where the Bible prints this Subpath or gift, in the field names a character's record keeps."""
+    _text, where = resolve_bible(key, "")
+    return {"corpus_path": where["path"], "factory_source_path": where["path"],
+            "source_file_sha256": where["file_sha256"], "line_start": where["line"],
+            "line_end": where["end_line"], "section_sha256": where["text_sha256"]}
+
+
+def published_subpaths(app: Path = APP) -> dict:
+    """The Subpath index with the gifts of each Subpath, and every pointer, as the Bible prints them now."""
+    authority = app / "non_aspect_authority/authority"
+    index = json.loads((authority / "Tianxia_Subpath_Tradition_Index_Master_P2B.json").read_bytes())
+    printed = json.loads((authority / "subpath_tradition_index_bible.json").read_bytes())["entries"]
+    gifts = {row["canonical_id"]: row["feature_progression"] for row in printed}
+    for row in index["entries"]:
+        row["feature_progression"] = [{**gift, "source": _source_pointer(gift["canonical_id"])}
+                                      for gift in gifts[row["canonical_id"]]]
+        row["source"] = _source_pointer(row["canonical_id"])
+    return index
+
+
 def bible_section_at_line(rel_path: str | Path, line_start: int) -> BibleSection:
     """Resolve a heading by its one-based start in the PIN-verified book."""
     book = _bible_book(rel_path)

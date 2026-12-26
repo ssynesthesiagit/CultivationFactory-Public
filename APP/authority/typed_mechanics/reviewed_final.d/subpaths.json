@@ -9,9 +9,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 3630,
-    "end_line": 3641,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 3876,
+    "end_line": 3887,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "b0000585616458bca9ff3aaf5229d3c21bef59d9771727512215bc8246459c29"
    },
    "activation": {
@@ -192,9 +192,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 3643,
-    "end_line": 3654,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 3889,
+    "end_line": 3900,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "85d577bab422e2bed2bf7869ef9ac294d9addfb070501b5109e3cc7a9be4c016"
    },
    "activation": {
@@ -260,7 +260,7 @@
        "damage_types": [
         "piercing"
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889"
       },
       {
        "type": "condition",
@@ -269,7 +269,7 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889"
       },
       {
        "type": "mark",
@@ -286,11 +286,11 @@
          "type": "forced_movement",
          "applies_to": "attacker",
          "distance_ft": 5,
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889",
          "direction": "away"
         }
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889"
       }
      ],
      "on_success": [
@@ -300,10 +300,10 @@
        "damage_types": [
         "piercing"
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889"
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3889"
     }
    ],
    "provenance": {
@@ -324,9 +324,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 3656,
-    "end_line": 3667,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 3902,
+    "end_line": 3913,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "ccc6152ae729b1666c895fa436b020ce78da26843317ab8865dcaae08eddb007"
    },
    "activation": {
@@ -380,7 +380,7 @@
        "damage_types": [
         "piercing"
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902"
       },
       {
        "type": "action_restraint",
@@ -389,7 +389,7 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902",
        "ability": "str"
       },
       {
@@ -399,7 +399,7 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902"
       },
       {
        "type": "mark",
@@ -417,7 +417,7 @@
        "damage_types": [
         "piercing"
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902"
       },
       {
        "type": "speed",
@@ -426,10 +426,10 @@
        "duration": {
         "kind": "until_start_of_next_turn"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902"
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902"
     },
     {
      "type": "zone",
@@ -438,7 +438,7 @@
      "duration": {
       "kind": "until_start_of_next_turn"
      },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3902",
      "difficult": "hostile"
     }
    ],
@@ -1775,13 +1775,16 @@
       {
        "type": "state",
        "name": "revealed_disturbance",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn",
-       "label": "Revealed Disturbance: its surface emotion and spiritual afflictions are known"
+       "duration": "until_start_of_your_next_turn"
       }
      ],
      "limit": "once_per_turn",
      "once_group": "witness_note.1"
+    },
+    {
+     "type": "zone",
+     "name": "Threshold Notation",
+     "at_once": "pb"
     }
    ],
    "options": null,
@@ -1815,24 +1818,51 @@
       "duration": {
        "kind": "until_removed"
       },
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2361"
+      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2427"
      }
     ]
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you use Spiritual Sense, Soul Gaze, or another legal diagnostic procedure on a creature or effect",
-    "requirement": null,
-    "source": "model_v2"
+    "economy": "no_action",
+    "button": true
    },
-   "range": null,
-   "area": null,
-   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 10,
+    "feet_by_cl": [
+     [
+      1,
+      10,
+      10
+     ],
+     [
+      11,
+      16,
+      30
+     ],
+     [
+      17,
+      40,
+      60
+     ]
+    ]
+   },
+   "area": {
+    "shape": "square",
+    "size_ft": 5,
+    "placed": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "resonance",
+      "amount": 1
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "scene"
    },
    "target": null,
    "after": null,
@@ -2352,7 +2382,7 @@
           "force",
           "piercing"
          ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:760"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:790"
         }
        ],
        "on_success": [
@@ -2363,10 +2393,10 @@
           "force",
           "piercing"
          ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:760"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:790"
         }
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:760"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:790"
       }
      ]
     }
@@ -3985,7 +4015,7 @@
     "kind": "feet"
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12072",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:12360",
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {
@@ -6946,7 +6976,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:777",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:833",
      "flat": 1,
      "formula": "none",
      "on": "",
@@ -6962,7 +6992,7 @@
      ],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:777",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:833",
      "flat": 0,
      "formula": "none",
      "on": "",
@@ -6976,7 +7006,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:777",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:833",
      "flat": 0,
      "formula": "none",
      "on": "Constitution saving throws caused by extreme cold, high altitude, forced marches, harsh weather, environmental pressure, and mundane exposure",
@@ -8589,9 +8619,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 591,
-    "end_line": 603,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 634,
+    "end_line": 646,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "f7584e9e39bc37a2e2230b960405ddbc26b0d3664878698c8729cf5730956766"
    },
    "activation": {
@@ -8616,7 +8646,7 @@
      "type": "path_passive",
      "kind": "integrated_weapon",
      "group": "staff",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:591"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:634"
     },
     {
      "type": "path_passive",
@@ -8627,7 +8657,7 @@
      },
      "own_turn": true,
      "label": "Staff Form",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:591"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:634"
     }
    ],
    "provenance": {
@@ -10290,7 +10320,7 @@
     "kind": "feet"
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6494",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6686",
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {

@@ -139,6 +139,22 @@ Become an unstoppable storm of collapse:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Hollow Calamity *(Void Realm, CL 21+)*
+**When you shape an area blast** | **Cost:** 5 CP
+Choose a point inside the blast. Everything within 15 feet of that point is untouched by this blast. Each ally sheltered there gains a shield with HP equal to four times the number of Destruction Dice in the blast, lasting until your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Ruin Underfoot *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Consume a foe's Ruin Trace or a Sealed Pearl in range. Fire a 120-foot line, 15 feet wide, from its space. Choose Blast Types as for *Destructive Blast*. Creatures in the line, including its origin, make a **Dexterity save**. On a failure they take `34d10` damage and suffer the blast's secondary effects. On a success they take half damage only.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Unadorned Calamity Scripture:** Use only *Unadorned Ruin* (no other Blast Types). **Benefit:** Gain **Breaching Proof** free at CL 5 and **Calamity Without Ornament** free at CL 15, plus `+1` damage per Destruction Die.

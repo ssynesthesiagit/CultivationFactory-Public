@@ -125,6 +125,22 @@ Speak the first law of erosion—turning fortress walls, stone ridges, and proud
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Dune Turns Over *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 5 CP
+Choose a **Buried** enemy and an open square of your Deep Sand within range. The enemy makes a **Strength save**. On a failure it sinks and emerges **Prone** in that square, still Buried. On a success it stays put. Either way, turn the sand within 10 feet of its starting space into Storming Sand for 1 minute.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Sand Out of Glass *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an attack breaks your *Glass Prison* or hits a creature inside it | **Cost:** 10 CP
+Grind the prison back to sand. Enemies within 30 feet of the prisoner make a **Constitution save**. On a failure they take `30d10` Slashing damage and become **Buried** for 1 minute. On a success they take half damage only. The prisoner saves with Disadvantage. The area becomes Deep Sand for 1 minute.
+
+---
+
 ## Variant Scriptures
 
 - **Gourd-Bound Sand Scripture:** Must carry your prepared sand gourd/urn to spend CP or conjure sand; gain *Hidden Cache of Grains* free and **+2 Sand Terrain squares** on every *Gather Sand*.

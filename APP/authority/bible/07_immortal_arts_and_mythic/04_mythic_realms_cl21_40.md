@@ -71,6 +71,8 @@ Every new **Overall CL** gained from **CL 21 through CL 40** grants (catching up
   - **Action** *(same plane)* or **1-Minute Ritual** *(any known plane)* | **Range:** 30 ft | **Targets:** Yourself plus up to **`2 × PB` willing creatures** and carried objects.
   - **Effect:** Transport instantly to any spatial anchor, Star Anchor, Star Map site, or familiar location you have previously visited or read. Arriving at an unvisited site known only by description requires a `DC 20` Cultivation Check (on failure, arrive safely `1d10` miles away in the nearest open space—never inside solid matter). Blocked only by equal-or-higher-Realm spatial seals.
 
+Levels 21–40 also grant a **Subpath gift** at **CL 23** and **CL 33** (Book 3), a **Path gift** at **CL 26, CL 31, CL 36, and CL 40** (*Cultivator's Handbook*, Chapters 4–6), and open the **Void Realm Talents (CL 21+)** and **Heavenly Emperor Realm Talents (CL 31+)** of every Aspect from which you may learn talents (Book 2). Those Aspect talents are chosen and paid for like any other Aspect talent, and each counts normally toward **Dao Weight**.
+
 ---
 
 ## 4. The Five Realm Gifts (Always On, 0 Cost, No Rest/Weekly/Monthly Limits)

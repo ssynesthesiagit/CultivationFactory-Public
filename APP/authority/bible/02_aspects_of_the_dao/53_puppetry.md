@@ -137,6 +137,21 @@ You reveal that the thread was never merely tied to wood—it was tied to motion
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Reel In the Dancer *(Void Realm, CL 21+)*
+When you spend a Tension Mark on *Tug the Joint*, you may pull an active Puppet Vessel up to 35 feet toward the target instead. If the vessel reaches it, the vessel makes a free *Puppet Strike* with Advantage. This strike adds `4d10` Bludgeoning damage in place of *Thread Snag*.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Understudy Takes the Stage *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** Control Thread range | **Cost:** 10 CP
+Fold an active Puppet Vessel around a willing ally for 1 minute. End **Stunned**, **Dazed** and **Restrained** on the wearer. The folded vessel cannot act or be targeted separately. The wearer gains the vessel’s current HP as Temporary HP for the duration. While these last, the wearer may make a *Puppet Strike* as a Bonus Action using your attack bonus.
+
+---
+
 ## Variant Scriptures
 
 - **Body-as-Puppet Scripture:** Gain *Self-Marionette Method* free (`+5 ft` extra step), but cannot control separate independent vessels (no *Two-Body*, *Battalion*, or *Thousand-Puppet*).

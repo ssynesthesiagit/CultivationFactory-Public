@@ -54,8 +54,8 @@ def _cast(engine, prefix, *contains, cost=None):
                   if c.display_name.startswith(prefix) and all(s in c.display_name for s in contains)
                   and (cost is None or cost in engine.action_catalog[c.source_definition_id].costs)]
     assert candidates, f'No candidate: {prefix} {contains}'
-    candidate = min(candidates, key=lambda c: 0 if c.destination is None else
-                    abs(c.destination.x - foe.x) + abs(c.destination.y - foe.y))
+    candidate = min(candidates, key=lambda c: (FOE not in c.target_ids, 0 if c.destination is None else
+                    abs(c.destination.x - foe.x) + abs(c.destination.y - foe.y)))
     engine.execute_intent(ActionIntent(intent_id='review', decision_id=candidate.decision_id,
         candidate_id=candidate.candidate_id, state_version=candidate.state_version, actor_id=ME,
         target_ids=candidate.target_ids, destination=candidate.destination))

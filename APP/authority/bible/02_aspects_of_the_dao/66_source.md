@@ -123,6 +123,22 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Mountain in a Pebble *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 90 ft | **Duration:** 1 minute | **Cost:** 4 CP
+Set a Source Token beneath one visible enemy, even in open air. It follows that enemy and counts as a Mineral Surface touching it. Your first *Source Pulse* hit against that enemy each turn drives it 30 feet straight down. If it reaches mineral ground, place a *Fetter Seal* there for free.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Wake the Jade Fault *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 150 ft | **Cost:** 11 CP
+Consume one of your Source Seals in range. Buried light runs along a 90-foot line of Mineral Surface from the seal, 15 feet wide. Enemies touching the line make a **Constitution save** for `30d10` Radiant damage, half on a success. If the line reaches another of your Source Seals, you may consume it to fire a free *Source Pulse* at each enemy that failed.
+
+---
+
 ## Variant Scriptures
 
 - **Stone-Bone Source Body *(Body Refining)*:** Unlocks Body Refining access via **your Body Refining key ability & Stamina** for self/touch/held-stone Source talents (no long-range projection until *External Vein Projection*).

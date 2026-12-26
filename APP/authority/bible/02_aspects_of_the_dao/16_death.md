@@ -163,6 +163,22 @@ Open the Ninth Gate in one of two forms (all temporary undead crumble when the m
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Pallbearer's Burden *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a living ally within 60 feet drops to 0 HP | **Cost:** 6 CP
+One of your undead servants within 60 feet teleports beside the ally and carries them up to its Speed without provoking Opportunity Attacks. The ally regains HP equal to the servant's current HP, up to `4 × CL`. The servant loses that many HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Grave at Every Heel *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP | **Duration:** 1 minute
+Choose up to three enemies in range bearing your Grave Mark. A different undead servant of yours rises from the ground beside each and immediately uses *Withering Hand* against it with your attack bonus and damage. For the duration, those servants may replace their first *Grave Strike* or *Grave Assault* each turn with *Withering Hand* against any enemy bearing your Grave Mark.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Funeral Keeper Scripture:** Cannot use Forbidden Death talents. **Benefit:** Gain **Funerary Preservation**, **Quiet Burial**, or **Soul Funeral** free, plus `+PB` on checks guarding corpses or souls.

@@ -147,6 +147,22 @@ Lay your palm upon the earth and invoke **one** sovereign law across the region 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Ridge Remains *(Void Realm, CL 21+)*
+**When you spend a Burden Mark on an Earth Response** | **Cost:** 5 CP | **Duration:** 1 minute
+Raise a stone wall along one edge of a Foundation Space within 60 feet. The wall is 30 feet long and 20 feet high, with AC 18 and `6 × CL` HP. Its top counts as Foundation Spaces. Willing allies along its length may rise with it.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Turn the Mountain Over *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Topple one of your stone walls. Its fallen face becomes Foundation Spaces outside your normal limit for 1 minute. Enemies beneath it make a **Dexterity save**. On a failure they take `30d10` Bludgeoning damage and gain a Burden Mark. On a success they take half damage only. Before each save you may spend a Burden Mark on that enemy to impose Disadvantage.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Mountain-Root Scripture:** No *Projected* Earth talents (body/contiguous surface only). **Benefit:** Gain **Deep Root Stance** (or **Load-Bearing Back**) free and **`+2` to Earth Save DCs** on contiguous ground.

@@ -7,7 +7,7 @@ rolls dice, touches the engine or mutates a fight; each function answers one pri
                                             talent can move (Bible 02_aspects_of_the_dao/28_force.md:21)
   perpendicular_step(origin, aim, position)  the step perpendicular to the line, away from it,
                                             on the side the creature is on (Bible
-                                            03_paths_and_subpaths/01_body_refining_subpaths.md:1854,
+                                            03_paths_and_subpaths/01_body_refining_subpaths.md:1971,
                                             02_aspects_of_the_dao/01_air.md:196)
 
 Used by combat/typed_executor.py block_forced_movement and _push. The Force Limit's realm comes from
@@ -45,7 +45,7 @@ def perpendicular_step(origin: tuple[int, int], aim: tuple[int, int], position: 
 
     Bible 02_aspects_of_the_dao/01_air.md:196 (Heaven-Splitting Gale, "hurled 40 feet perpendicular to
     the line") and
-    03_paths_and_subpaths/01_body_refining_subpaths.md:1854 (Heaven-Returning Impact, "pushed up to 20
+    03_paths_and_subpaths/01_body_refining_subpaths.md:1971 (Heaven-Returning Impact, "pushed up to 20
     feet perpendicular to the line"). The line runs from its user (origin) toward the square it was
     pointed at (aim); the creature stands on one side of it and is moved further to that side. A
     creature exactly on the line has no side; the first grid step of the perpendicular is used.

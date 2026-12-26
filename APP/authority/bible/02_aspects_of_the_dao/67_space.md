@@ -128,6 +128,22 @@ True long-distance teleportation across provinces or to unseen destinations by n
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Leave the Door Ajar *(Void Realm, CL 21+)*
+**Trigger:** you use *Fold Step* | **Cost:** 4 CP
+Leave a pair of linked *Close Gate* portals at your departure and arrival spaces until the start of your next turn without Concentration. When an enemy steps through either portal, you may fire *Spatial Edge* at it from the exit for free, once per round.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Fold the Blade in Half *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** a line or cone technique would hit you or an ally within 120 feet | **Cost:** 12 CP
+Choose a visible point in the area within 120 feet. Shorten the line or cone to that distance from its origin. Up to two enemies within 30 feet of the point make a **Charisma save**. Before the technique resolves, teleport each that failed to an open space you see in the remaining area. Each that passed stays put.
+
+---
+
 ## Variant Scriptures
 
 - **Spatial Meridian Body *(Body Refining)*:** Use **your Body Refining key ability & Stamina** for self-only Fold Arts (cannot learn Gate, creature-holding Pocket, or Domain Arts through this variant).

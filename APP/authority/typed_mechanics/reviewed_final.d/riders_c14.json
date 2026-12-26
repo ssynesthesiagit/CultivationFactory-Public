@@ -113,7 +113,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 101,
     "end_line": 101,
-    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc",
+    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016",
     "text_sha256": "a17a5ce0c9f20db06253b57775a25d88ead5858ca666b4da4a96e228a6567130"
    },
    "activation": {
@@ -221,7 +221,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
     "line": 92,
     "end_line": 92,
-    "file_sha256": "57eef6e8dcd08afad3460dea4c3504e8c87a287d80bdb79dff87ca4b9dcc5d14",
+    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032",
     "text_sha256": "c927ffd9a145a169e4b9c3f66996fb871917988aee0e3c8f9f97338c9b4e2da8"
    },
    "activation": {
@@ -466,7 +466,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
     "line": 146,
     "end_line": 146,
-    "file_sha256": "6b685332e0ccb465be85067b9f8f153967629a037b37bb502b554e559822d05e",
+    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2",
     "text_sha256": "963b5a9000816503bba6c03612905ebe6f7eb9da3775959439ab8c6075437016"
    },
    "activation": {
@@ -754,7 +754,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
     "line": 23,
     "end_line": 23,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4",
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547",
     "text_sha256": "78455ee9395d576ceb47aec179fd7aa25ad33a0618526680d5755277a344012b"
    },
    "activation": {
@@ -986,7 +986,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
     "line": 52,
     "end_line": 52,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4",
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547",
     "text_sha256": "6a4bd41a765638d37d87521fa734daf7f4e999101135029c785b9dc1e3168792"
    },
    "activation": {
@@ -1025,7 +1025,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
     "line": 151,
     "end_line": 151,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4",
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547",
     "text_sha256": "9445b0eabea2e3b2222cd7167a8894528ffff7aefa24860b14b69644cba17963"
    },
    "activation": {
@@ -1075,7 +1075,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
     "line": 80,
     "end_line": 83,
-    "file_sha256": "c5c6af29a12141bb0974b671d0d4f4ca1e333aad33f01b64cf359ab59e90d9c4",
+    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547",
     "text_sha256": "57236146f0b3d9b2b99d412de537cc4591bf83fb90254dd065cf04576c3d2424"
    },
    "activation": {

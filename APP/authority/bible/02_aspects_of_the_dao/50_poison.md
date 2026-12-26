@@ -134,6 +134,22 @@ Target one creature carrying your Dose Mark, Toxin Burden, or Ingrained Toxin. I
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Cure in Every Drop *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 60 ft | **Cost:** 4 CP
+Spend up to three of your Dose Marks on one enemy. For each mark, choose a different ally in range. Each regains `5d10` HP and ends **Poisoned**. If you hold the Antidote Profile for a poison ended this way, that ally also ends all its Toxin Effects.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Second Dose Is Air *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Spend one Toxin Burden or two Dose Marks on one enemy. It exhales a 30-foot cone in a direction you choose. The bearer and enemies in the cone make a **Constitution save**. On a failure they take `30d10` Acid damage and gain one Toxin Burden each. On a success they take half damage and gain one Dose Mark instead.
+
+---
+
 ## Variant Scriptures
 
 - **Venom Body Scripture:** *Deliver the Dose* limited to Touch, weapon, breath, or blood-contact range; gain *Venom Body Method* free.

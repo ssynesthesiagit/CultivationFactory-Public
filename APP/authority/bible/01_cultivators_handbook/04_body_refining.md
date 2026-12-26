@@ -126,6 +126,18 @@ Upon entering the **Mythic Realms (CL 21–40)**, a Body Refiner **wears the Dao
 - **Unshakeable Dao Frame:** Double any Speed bonus granted by your **Dao Body**, and gain **Advantage** on Strength and Constitution saving throws against forced movement, Prone, Grappled, and Restrained.
 - **Internalized Sovereign Presence:** Expand your **Dao Body** aura radius by **`+10 feet`**, and lower-Realm melee attackers that hit you automatically suffer your Leading Dao's **Mark** condition until the start of your next turn (this consequence never triggers a Decree).
 
+### CL 26 — The Ground Walks With You
+Your heel carries your country. Once per turn, when you Dash or Disengage with **Stomping Step**, each enemy within 15 feet of the space where you stop suffers the entry effect of your **Dao Territory**, unless it already suffered it this turn. Until your next turn, enemies you strike with an unarmed strike cannot leave your reach without a successful **Strength save**.
+
+### CL 31 — Judgment by Hand
+When your **Decree** punishes an enemy within your reach, you may deliver it yourself: make one unarmed strike or weapon attack against that enemy for free before it saves. On a hit it has Disadvantage on the Decree's save, and the strike adds your **Dao Body** floor even if you already dealt it this turn.
+
+### CL 36 — What Struck You Breaks
+**Stamina Guard** prevents `3d10` damage for each Stamina spent, and its first use each round costs no Reaction. When it reduces a hit to 0, the attacker takes the damage you prevented, up to `5 × CL`, as one of your Leading Dao types.
+
+### CL 40 — A World Worn as Skin
+**Immortal Regeneration** restores `80` Hit Points and ends one condition of your choice on you. Once per fight, when you would drop to 0 Hit Points, your **Dao World** closes around you like skin: you stay at half your maximum Hit Points instead, and every enemy inside your Dao Territory suffers your Decree.
+
 ---
 
 ## Body Refining Weapon Groups *(for Subpaths & Talents)*

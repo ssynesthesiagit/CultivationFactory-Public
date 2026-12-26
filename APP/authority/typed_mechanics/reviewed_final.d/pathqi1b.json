@@ -4546,7 +4546,7 @@
       "kind": "technique_used",
       "range_ft": 90,
       "requires_mark": "Thunder Seal",
-      "min_cp_cost": 1
+      "cost_least": 1
      }
     ]
    },

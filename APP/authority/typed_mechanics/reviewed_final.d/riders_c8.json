@@ -50,6 +50,18 @@
      "applies_to": "self",
      "formula": "key_ability_modifier",
      "duration": "triggering_attack"
+    },
+    {
+     "type": "condition",
+     "applies_to": "self",
+     "condition": "timed_trait",
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Lingering posture",
+      "rule": {
+       "no_reactions": true
+      }
+     }
     }
    ],
    "options": null,
@@ -91,7 +103,32 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.ancestral_channeler.feature.possession_by_the_past"
+     ],
+     "rewrite": {
+      "then": {
+       "always": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "timed_trait",
+         "duration": "until_start_of_your_next_turn",
+         "condition_data": {
+          "label": "Lingering posture",
+          "rule": {
+           "no_reactions": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.legacy_made_present": {
    "text_sha256": "29a78aaa4bed40021dd883e1bfdc04201e0ec44521e9017b7c2cedd57402c56b",
@@ -8973,9 +9010,7 @@
        "kind": "creature_d20",
        "outcome": "any_after",
        "range_ft": 60,
-       "requires_mark": "Dream Thread",
-       "once": "round",
-       "once_group": "waking_dream_revision"
+       "requires_mark": "Dream Thread"
       }
      },
      "cost": [
@@ -9023,7 +9058,9 @@
         }
        ]
       }
-     ]
+     ],
+     "use_limit": "once_per_round",
+     "once_group": "waking_dream_revision"
     }
    ]
   },
@@ -18527,7 +18564,7 @@
       "Is fate around it ordinary, Restricted, Forbidden, Secret, divine, artifact-level, tribulation-bound, or otherwise distorted?": "The GM answers symbolically but usefully.",
       "What visible sign will precede the next major consequence tied to it?": "The GM answers symbolically but usefully."
      },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3017"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:3101"
     }
    ],
    "options": null,
@@ -18583,8 +18620,8 @@
       "save"
      ],
      "range_ft": 60,
-     "allies_only": true,
-     "includes_self": true
+     "includes_self": true,
+     "allies": true
     }
    },
    "range": null,
@@ -28210,6 +28247,7 @@
     "concentration": false
    },
    "target": {
+    "kind": "ally",
     "text": "One willing creature"
    },
    "after": null,
@@ -32090,11 +32128,11 @@
       },
       {
        "type": "extra_targets",
-       "count": 1,
+       "count": "any",
+       "choose": false,
        "who": "ally",
        "range_ft": 600,
        "bearing_mark": "Carried",
-       "exclude_self": false,
        "effects": [
         {
          "type": "movement",

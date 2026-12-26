@@ -56,7 +56,8 @@ def _sheet(mids: list[str], mechanics: dict[str, dict]) -> dict:
         elif kind == "foundation_feature" and row.get("foundation_id"):
             foundations.append({"foundation_id": row["foundation_id"], "stage": row.get("stage") or "Perfected"})
     stats = {"STR": 14, "DEX": 14, "CON": 14, "INT": 14, "WIS": 14, "CHA": 14}
-    identity = {"proficiency_bonus": 4, "cultivation_level": 10, "path": "Qi Cultivation",
+    identity = {"proficiency_bonus": 9, "cultivation_level": 40, "path": "Qi Cultivation",
+                "path_ids": [f"tianxia.path.{path}" for path in ("body_refining", "qi_cultivation", "spirit_awakening")],
                 "key_ability": path_keys.checked("tianxia.path.qi_cultivation", "INT"),
                 "name": "Card inventory"}
     # A granted Path feature belongs to the Path that grants it, so record that Path and its key the
@@ -235,8 +236,9 @@ def inventory(*, listed_only: bool = True, owned: int = 240) -> list[dict]:
     sources = _source_lines()
     rows: dict[str, dict] = {}
     ids = list(mechanics)
+    talent = next(key for key, row in mechanics.items() if row.get("aspect_id") and row.get("kind") == "talent")  # the Dao that every level past 20 stands on
     for at in range(0, len(ids), owned):
-        _add_cards(rows, compile_character(_sheet(ids[at:at + owned], mechanics), actor_id="actor:factory.card-inventory"), sources, listed_only)
+        _add_cards(rows, compile_character(_sheet(list(dict.fromkeys([talent, *ids[at:at + owned]])), mechanics), actor_id="actor:factory.card-inventory"), sources, listed_only)
     order = {"escape action": 0, "action": 1, "granted action": 2, "reaction": 3,
              "free choice": 4, "setting/toggle": 5, "basic action": 6}
     return sorted(rows.values(), key=lambda row: (order.get(row["kind"], 9), row["body_origin"] != "none",

@@ -286,7 +286,7 @@ def _pay(ctx: Any, action: Any) -> bool:
 
 
 def repeat_technique(ctx: Any, row: dict[str, Any]) -> None:
-    from .borrowed_abilities import go_off
+    from .borrowed_abilities import _start, go_off
     from .gate2_runtime_models import Position
     from .save_context import pick
 
@@ -314,7 +314,7 @@ def repeat_technique(ctx: Any, row: dict[str, Any]) -> None:
         spot = targets[0].position if spot else None
     if targets or spot or action.target_kind == "SELF":
         typed = {**action.parameters["typed"], "numbers": {**action.parameters["typed"].get("numbers", {}), **ctx.numbers}, "use_limit": None}
-        go_off(ctx, action.model_copy(update={"owner_id": ctx.actor.entity_id, "costs": (), "parameters": {**action.parameters, "typed": typed}}), place, targets, spot)
+        go_off(ctx, action.model_copy(update={"owner_id": ctx.actor.entity_id, "costs": (), "parameters": {**action.parameters, "typed": typed}}), _start(place), targets, spot)
 
 
 def undo_technique(ctx: Any, row: dict[str, Any]) -> None:

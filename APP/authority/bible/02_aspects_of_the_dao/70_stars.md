@@ -130,6 +130,22 @@ Point toward any creature, object, or location you can see directly, through a S
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Return to Orbit *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a hit extinguishes a star from your *Constellation Guard* | **Cost:** 4 CP
+Send the falling star at the attacker as a free *Starbolt* if it is in range. On a hit, apply a **Stellar Mark**. If the attacker already bore one, the bolt deals an extra `5d10` Cold damage and the star returns to your Guard.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Missing Star *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Choose an ally in range. Transfer up to seven of your **Stellar Marks** from enemies in range to the ally as a *Constellation Guard* lasting 1 minute without Concentration, one orbiting star per mark. Whenever a hit extinguishes a star, the ally may teleport to an open space within 10 feet of any Star Anchor you can see within 300 feet.
+
+---
+
 ## Variant Scriptures
 
 - **Open-Sky Reliance Scripture:** CP Stars talents require Open Sky or a Star Anchor (*Starbolt* & *Orientation* always work); gain **1 bonus Stars talent**.

@@ -204,6 +204,22 @@ Raise your axe and sever the root holding an army or fortress together:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Turn the Buried Edge *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a Bitten enemy within 90 feet hits an ally | **Cost:** 4 CP
+Consume Bite to twist the attack aside. Subtract your PB from the attack roll, turning the hit into a miss if the new roll falls short. If your axe is lodged in that enemy, the attack misses automatically and the axe returns to your hand.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Single Grain Through Many Trunks *(Heavenly Emperor Realm, CL 31+)*
+**Replaces one attack** | **Cost:** 12 CP
+Make a *Hewing Strike* against a Bitten enemy. On a hit, consume its Bite and those of up to four other enemies within 90 feet of it. Each additional enemy takes the same Hewing secondary effect and makes a **Constitution save** against `34d10` Slashing damage, taking half on a success. On a miss you keep every Bite.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Two-Handed Hewing Doctrine:** Use Way of the Axe talents only while wielding a two-handed axe or poleaxe (no shield/off-hand). **Benefit:** Gain **Two-Handed Commitment** free and **`+PB` damage** on every *Hewing Strike* once per turn.

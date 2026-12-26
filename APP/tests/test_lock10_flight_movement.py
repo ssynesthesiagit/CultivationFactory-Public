@@ -98,6 +98,24 @@ def test_spatial_routes_quote_drag_cost_for_both_walk_and_fly(monkeypatch):
         assert cost <= flight.remaining(e, actor, mode)
 
 
+def test_a_granted_step_over_rough_ground_stays_a_flight(monkeypatch):
+    """A flier's step along the ground was charged as a walk, and the whole action was refused."""
+    from combat import needle
+    from combat.granted_movement import moving_intent
+    from combat.typed_executor import Context, run_effects
+
+    e = duel([])
+    actor = e.state.actors[ME]
+    grant(e, actor)
+    start, source = actor.position, next(a for a in e.action_catalog.values() if a.owner_id == ME)
+    monkeypatch.setattr(e, "_hostile_difficult_cells", lambda subject: {(x, y) for x in range(40) for y in range(40)})
+    monkeypatch.setattr(needle, "ask_movement", lambda *a, option_ids, **k: [option_ids[max(
+        (cell for cell in option_ids if cell.z == 0), key=lambda cell: e.grid.distance_ft(start, cell))]])
+    run_effects(Context(e, actor, source, moving_intent(e, actor, "test:step"), {"numbers": {}}, [], None, {}),
+                [{"type": "move_without_provoking", "distance_ft": 10, "exempt_from": "nobody"}])
+    assert e.grid.distance_ft(start, actor.position) == 10
+
+
 def test_table_flight_altitude_and_allowance_survive_reload(monkeypatch, tmp_path):
     combat, table, mid = table_fight(tmp_path, [])
     def prepare(engine):

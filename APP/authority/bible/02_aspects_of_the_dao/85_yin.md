@@ -118,6 +118,21 @@ You whisper stillness over a sovereign's greatest stroke—refusing to let Heave
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Moon Keeps What It Takes *(Void Realm, CL 21+)*
+Whenever *Diminish Recovery* prevents healing, store that many HP, up to `3 × CL`. When you place a protective **Waning Mark** on a willing ally, you may release all stored HP to heal it. Any HP still stored fade when the fight ends.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### One Breath Short of Winter *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Gather up to five unspent **Waning Marks** from creatures in range. Each mark you remove leaves a 15-foot radius of still air until the start of your next turn. Enemies in those areas make a **Wisdom save**, taking `30d10` Cold damage on a failure or half on a success. Each enemy rolls once. On a failure it is **Dazed** while inside the still air.
+
+---
+
 ## Variant Scriptures
 
 - **Preserving Yin Tradition:** Gain *Moonlit Preservation* free (step up all durations: 7d / 30d / 1 yr) and may make *Withdrawing Thread* nonlethal; halve Yin damage vs living non-hostiles.

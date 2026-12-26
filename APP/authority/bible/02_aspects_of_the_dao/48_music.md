@@ -126,6 +126,21 @@ You sing the counter-melody that erases one foe's resonance while inspiring your
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Pass the Opening Phrase *(Void Realm, CL 21+)*
+When an ally inside your Measure uses Advantage from *Opening Phrase* to hit or pass a save, it may pass the Phrase to another ally in the Measure. The new listener gains both benefits immediately. Each Phrase can change hands twice in total before the start of your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Last Beat Is Yours *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Area:** your Measure | **Cost:** 12 CP
+Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, taking `30d10` Psychic damage on a failure or half on a success. Until the start of your next turn, each enemy that failed hears a rest in place of its next attack. That attack automatically misses and you may immediately play *Resonant Note* against it for free.
+
+---
+
 ## Variant Scriptures
 
 - **War Drum:** Heavy percussion only; gain *Battle Cadence* and *Bell of Warning* free, `+15 ft` Measure radius, and Thunder damage bonuses, but cannot learn *Captivating Melody* or subtle social illusions.

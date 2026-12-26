@@ -24,7 +24,9 @@ The pool first goes through the one selector (combat/target_selection.py) for ``
 ``reached_on_the_way`` (it came within ``range_ft`` as the user walked this turn; "reach" there is the user's melee reach), ``beside_the_way``
 (it was within ``range_ft`` of any square of that walk) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group; ``near_my_zone`` is the same for an area)
 ``from`` (["self", "first", "<area ability>"]: with ``area``, the user picks where the shape starts, itself, the struck creature or one
-of its areas, and which creature it points at; ``may_include_first``: it may catch the struck creature too), ``if_harmed``
+of its areas ("mark:<name>": whatever bears that mark of the user, "summon:<group>": its creatures, "allies"), and which creature it points at; ``to``: the
+same words, for a line that runs from one of these places to one of those, no farther apart than the area is long;
+``may_include_first``: it may catch the struck creature too), ``if_harmed``
 ({"least": 2, "effects": [...]}: when that many of them lost Hit Points to it),
 ``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
 with ``fewest`` nothing happens below that number; ``after_protected``: the ally this Reaction shields is the first of the ``count``;
@@ -85,30 +87,54 @@ def _burst_center(ctx: Any, burst: dict[str, Any]) -> Any:
     return cells[chosen[0]]
 
 
+def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
+    """(label, position) of everything these words name: where a shape may start, or end."""
+    from .action_geometry import marked_places
+    from .gate2_engine import _areas_of
+    from .gate2_runtime_models import Position
+    from .zones import owned
+
+    engine, me, out = ctx.engine, ctx.actor, []
+    for word in words:
+        kind, _, name = word.partition(":")
+        if word == "self":
+            out.append(("you", me.position))
+        elif word == "first":
+            out.append((first.display_name, first.position))
+        elif word == "allies":
+            out += [(other.display_name, other.position) for other in engine.state.actors.values()
+                    if other.active and other is not me and other.team_id == me.team_id]
+        elif kind in ("mark", "summon"):
+            out += [(place["label"], Position(**place["position"])) for place in marked_places(engine, me, {kind: name, "reach_ft": 1000})]
+        else:
+            out += [(zone.trigger_profile.get("name") or "your area", zone.center) for zone in _areas_of(engine, me, word) or owned(engine, me, word)]
+    return out
+
+
 def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
     """Where a shape with several starting places ("from") starts and points, as the user picks it: (the test whether a square is in
     it, whether the struck creature counts). It starts out on the pick that catches the most enemies and the fewest friends."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import in_area
-    from .gate2_engine import _areas_of
 
     engine, me = ctx.engine, ctx.actor
-    starts = [("you", me.position)] if "self" in row["from"] else []
-    if "first" in row["from"]:
-        starts.append((first.display_name, first.position))
-    starts += [(zone.trigger_profile.get("name") or "your area", zone.center) for source in row["from"] for zone in _areas_of(engine, me, source)]
+    starts = _places(ctx, row["from"], first)
     bodies = [other for other in engine.state.actors.values() if other.active]
+    aims = _places(ctx, row["to"], first) if row.get("to") else [(foe.display_name, foe.position) for foe in bodies if foe.team_id != me.team_id]
     ways = {}
     for place, (label, at) in enumerate(starts):
-        for foe in bodies:
-            if foe.team_id == me.team_id or foe.position == at:
+        for goal, (toward, aim) in enumerate(aims):
+            area = row["area"]
+            if row.get("to"):
+                area = {**area, "size_ft": engine.grid.distance_ft(at, aim)}
+            if aim == at or area["size_ft"] > row["area"].get("size_ft", area["size_ft"]):
                 continue
-            inside = lambda cell, at=at, aim=foe.position: in_area(engine, at, aim, cell, row["area"])
+            inside = lambda cell, at=at, aim=aim, area=area: in_area(engine, at, aim, cell, area)
             caught = [other for other in bodies if other is not me and inside(other.position)]
             for struck in (False, True) if row.get("may_include_first") and first in caught and label != first.display_name else (False,):
                 count = sum((1 if other.team_id != me.team_id else 0) for other in caught if struck or other is not first)
-                text = f"From {label} toward {foe.display_name}" + (f", {first.display_name} too" if struck else "") + f" ({count} caught)"
-                ways[f"{place}:{foe.entity_id}:{int(struck)}"] = (count, text, inside, struck)
+                text = f"From {label} {'to' if row.get('to') else 'toward'} {toward}" + (f", {first.display_name} too" if struck else "") + f" ({count} caught)"
+                ways[f"{place}:{goal}:{int(struck)}"] = (count, text, inside, struck)
     if not ways:
         return (lambda cell: False), False
     best = max(ways, key=lambda key: ways[key][0])
@@ -182,13 +208,15 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         marked = longer and any(mark_condition_id(longer["mark"], actor.entity_id) == c.condition_id for one in (first, other) for c in one.conditions.values())
         return int(near_first) + (longer["ft"] if marked else 0)
 
+    shielded = ctx.typed.get("protects") if row.get("after_protected") else None
+
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
         if behind is not None and (other is first or not behind(other)):
             return False
         if burst is not None and engine._distance_actor_to_cell(other, burst) > row["burst"]["radius_ft"]:
             return False
-        if row.get("after_protected") and other.entity_id == ctx.typed["protects"]:
+        if shielded and other.entity_id == shielded:
             return False
         if row.get("affected") and other is not actor:  # "you or one affected ally": whom the triggering use is aimed at
             pending = (getattr(engine, "_typed_pending_technique", None) or {}).get("context")
@@ -251,7 +279,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import needle
 
     options = [other.entity_id for other in others]
-    count = _count(ctx, row, len(options)) - bool(row.get("after_protected"))
+    count = _count(ctx, row, len(options)) - bool(shielded)
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if other.team_id != actor.team_id][:1]
     default_count = None
     automatic = True

@@ -130,6 +130,22 @@ Write the target's True Name across the sky in vermilion-and-gold strokes (Chari
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Draw the Beast Back In *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an attack hits your Painted Beast within 90 feet | **Cost:** 5 CP
+Erase one of your Ink Marks within 90 feet. The beast flattens into a stroke of ink and the attack misses. Redraw the beast beside the erased mark with `8d10` HP restored. It keeps its form and remaining duration.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Scroll Cut Down the Middle *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 10 CP
+Choose two of your Ink Marks in range and draw a single cut between them. Enemies along the 10-foot-wide cut make a **Dexterity save**, taking `30d10` Slashing damage on a failure or half on a success. Erase both marks. A *Scripture Wall* 10 feet high spans the cut for 1 minute without Concentration. Place a new Ink Mark at its midpoint.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Inked Body Scripture *(Body Refining, requires Insight)*:** Use your Body Refining key ability and Stamina; all Ink talents originate from body tattoos, scars, breath, or blood-ink.

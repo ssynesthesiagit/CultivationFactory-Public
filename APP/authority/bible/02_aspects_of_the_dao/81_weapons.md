@@ -141,6 +141,21 @@ When taking a Foundation Weapon Specialty talent from the Weapon Catalogue below
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Tool You Put Away *(Void Realm, CL 21+)*
+Once per round, when you use *Ready the Implement* to change weapon families, remember one Major Method matching the weapon you put away. Before the start of your next turn, you may apply it for free to a hit with the new weapon in addition to that weapon’s own Method.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Armory Opens Outward *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 90 ft | **Duration:** 1 minute | **Cost:** 10 CP
+Choose up to four allies. Each names a different weapon family. While wielding a weapon of that family, each can use *Weapon Guard* to protect any other chosen ally in reach. When that guard turns a hit into a miss, the defender may immediately swap places with the protected ally and gain `5 × PB` Temporary HP.
+
+---
+
 ## Secret Records, Variants, Synergies & Insights
 
 - **Secret Method Records *(GM Approval)*:** *Thousand-Handles Armament Index* (apply a known Profile Specialty to any near-identical weapon daily), *Conduit-Seal Grip Manual* (keep Conduit status even when disarmed), *Ancestral Grip Remembrance* (1/LR read an omen of honor/fear/oaths on an heirloom hit).

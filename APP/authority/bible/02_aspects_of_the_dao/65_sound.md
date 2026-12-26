@@ -127,6 +127,22 @@ You ring the primordial first note that made Heaven take shape—forcing everyth
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Bell for the Wounded *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a creature bearing your Resonance damages an ally within 90 feet of you | **Cost:** 5 CP
+End the Resonance to send a healing vibration through the blow. The ally regains `6d10` HP. Each other ally within 15 feet of the attacker regains half as much. This bone vibration works inside *True Silence*.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Quiet Breaks Outward *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+End your *True Silence*, *Forbidden Silence Field* or *Silence That Swallows Thunder* centered in range. The returning sound strikes enemies within 30 feet of either side of its former boundary. Each makes a **Constitution save**. On a failure it takes `30d10` Thunder damage and is hurled 30 feet away from the center. On a success it takes half damage only. All struck enemies gain Resonance.
+
+---
+
 ## Variant Scriptures
 
 - **Throat-Thunder Body *(Body Refining)*:** Use **your Body Refining key ability** & **Stamina** for Voice/Resonance/Body Resonance; cannot learn Instrument talents; 1/turn add `+PB` Thunder to an unarmed/melee hit.

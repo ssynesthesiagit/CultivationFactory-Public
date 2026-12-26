@@ -17,6 +17,7 @@ APP = Path(__file__).resolve().parents[1]
 if str(APP) not in sys.path:
     sys.path.insert(0, str(APP))
 
+from non_aspect_authority.owner_subpaths import TIERS
 from non_aspect_authority.subpath_excerpts import (
     Heading,
     _books,
@@ -31,7 +32,6 @@ INDEX_EXCERPTS = "subpath_index_excerpts.json"
 OWNER_EXCERPTS = "owner_subpath_excerpts.json"
 _LEADING_NUMBER_RE = re.compile(r"^\d+\s+")
 _CL_RE = re.compile(r"^CL\s*(\d+)\s*(?:\u2014|-|\u2013)\s*(.+)$")
-_TIERS = (3, 6, 10, 14, 18)
 # Bible Book 3 books that carry entries: file, id prefix, owning Path, entry heading level.
 _ENTRY_BOOKS = (
     ("03_paths_and_subpaths/01_body_refining_subpaths.md", "tianxia.subpath.body", "tianxia.path.body_refining", 2),
@@ -65,7 +65,7 @@ def bible_entries(bible: Path) -> list[dict]:
 
     An entry is a heading at its book's entry level carrying CL features;
     the other headings at that level are section groupings. A feature is a
-    CL heading at tiers 3/6/10/14/18 other than a printed Forbidden
+    CL heading at one of the TIERS other than a printed Forbidden
     Consequence block, which is a rider on the tier feature, not a feature.
     """
     entries: list[dict] = []
@@ -92,8 +92,8 @@ def bible_entries(bible: Path) -> list[dict]:
             display_name = re.sub(r"^\d+\.\s*", "", heading.raw)
             canonical_id = f"{prefix}.{_slug(display_name)}"
             tiers = tuple(tier for tier, _name in features)
-            if tiers != _TIERS:
-                raise ValueError(f"{canonical_id}: feature tiers {tiers}, expected {_TIERS}")
+            if tiers != TIERS:
+                raise ValueError(f"{canonical_id}: feature tiers {tiers}, expected {TIERS}")
             if canonical_id in seen:
                 raise ValueError(f"{canonical_id}: duplicate Bible entry heading")
             seen.add(canonical_id)

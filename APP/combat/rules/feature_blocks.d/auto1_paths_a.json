@@ -31,6 +31,16 @@
         ]
       }
     },
+    "tianxia.path.body_refining.feature.what_struck_you_breaks": {
+      "block": "reaction_economy",
+      "grant": "free",
+      "name": "What Struck You Breaks",
+      "covers": {
+        "features": [
+          "tianxia.path.body_refining.feature.stamina_guard"
+        ]
+      }
+    },
     "tianxia.path.body_refining.feature.tempered_response": {
       "block": "save_rescue",
       "abilities": [

@@ -115,8 +115,8 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
     only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only,
     never for a summoned body.
     With ``onto`` "another" the attack goes to a foe of the reactor's instead.
-    With ``summon`` the target's own nearest creature of that group within ``within_ft`` changes places with it instead;
-    ``destroyed``: that creature is gone once the attack is over, hit or miss (typed_reactions.after_d20)."""
+    With ``summon`` the reactor's nearest creature of that group within ``within_ft`` takes it: it steps in (``move_ft``), or changes
+    places with the target; ``destroyed``: that creature is gone once the attack is over, hit or miss (typed_reactions.after_d20)."""
     from . import summons, typed_reactions as reactions
     from .activation_settlement import known_level
     from .typed_executor import commit_reaction_walk, reaction_walks
@@ -137,16 +137,16 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             taker = summons.nearest(engine, bystander, step["summon"], ally, step.get("within_ft")) if step.get("summon") else bystander
         if taker is None:
             continue
-        stood = bystander.position
-        walks = reaction_walks(engine, bystander, int(step.get("move_ft") or 0))
-        path = [stood] if taker is not bystander else None
-        for square in walks if path is None else ():
-            bystander.position = square
-            if (legal_target(engine, attacker, bystander, range_ft)
-                    and (not step.get("move_ft") or engine._distance_actor_to_actor(bystander, ally) <= 5)):
+        steps = taker is bystander or "move_ft" in step  # else it changes places with the target
+        stood, path = taker.position, None if steps else [taker.position]
+        walks = reaction_walks(engine, taker, int(step.get("move_ft") or 0)) if steps else {}
+        for square in walks:
+            taker.position = square
+            if (legal_target(engine, attacker, taker, range_ft)
+                    and (not step.get("move_ft") or engine._distance_actor_to_actor(taker, ally) <= 5)):
                 path = walks[square]
                 break
-        bystander.position = stood
+        taker.position = stood
         if path is None or (taker is bystander and not reactions._asking(engine, bystander, row)
                             and (not ally.primary_combatant or bystander.current_hp <= ally.current_hp)):
             continue
@@ -160,8 +160,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             if not reactions._spend_generic(engine, bystander, row):
                 continue
             reactions.spend_reaction(engine, bystander, row)
-            if taker is bystander:
-                commit_reaction_walk(engine, bystander, row["feature_id"], path)
+            commit_reaction_walk(engine, taker, row["feature_id"], path)
             reactions._run_generic_effects(engine, bystander, attacker, row, [e for e in row["effects"] if e is not step],
                                            intent, protects=ally, recipient=taker, attack_spec=spec)
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),

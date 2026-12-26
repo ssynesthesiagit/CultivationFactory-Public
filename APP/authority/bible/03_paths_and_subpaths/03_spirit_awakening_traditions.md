@@ -165,6 +165,12 @@ The target takes half of `6d10` Psychic damage, suffers one ordinary Spiritual P
 
 While Domain Manifestation is active, you may originate World of One from yourself or your Soul Fragment. A target inside your Domain that bears both your Resonance Mark and Dream Thread cannot benefit from ordinary sleep immunity on the initial save; equal- or higher-authority immunity remains valid.
 
+### CL23 — A Miss in Two Dreams
+When **Dream Stitch** makes an attack miss, you may give both the attacker and its intended victim a **Dream Thread**. The victim may immediately repeat one save against an ongoing effect. Until your next turn, each further miss by that attacker against the same victim grants another such save while both Threads remain.
+
+### CL33 — The Next Sleeper
+When an enemy escapes **World of One**, you may snap a **Dream Thread** on another enemy within 60 feet of it. The second enemy immediately faces World of One with Disadvantage on the initial save. Resolve either result normally. This costs no Action or Resonance and transfers your Concentration to the new prison on a failure. You can pass the dream once per round.
+
 ## 02. Sovereign Will
 
 **Access:** Restricted imperial soul scripture, throne lineage, divine-mandate inheritance, command sect, state cult, or initiation by a sovereign spirit.  
@@ -348,6 +354,12 @@ Once during each activation of Hegemon’s Domain, use Edict of Heaven without s
 #### Price of Tyranny
 
 If you knowingly use Hegemon’s Domain to command a willing ally into direct self-destruction, violate a freely accepted Soul Anchor oath, or enslave an unwilling Complete Soul, your Soul Anchor becomes Strained after the scene. Record the harmed creature, violated relationship, command, and result as a **Tyranny Breach**. The Strain ends only through the **Tyranny Restitution procedure** in the Procedure Addendum. This consequence does not classify every Sovereign Will cultivator as Forbidden; it classifies the abusive act.
+
+### CL23 — The Herald Takes the Floor
+When your Retainer hits a creature with **Spectral Strike**, you may spend 1 Mandate to have it use **Commanding Voice** on that creature for free. The command issues from the Retainer. If the target fails its save, measure **Submission Shock** from either the target or the Retainer and double its radius.
+
+### CL33 — Tribute of the Court
+Whenever an enemy pays **Court Tax** in Stamina, Qi or Resonance, gain 1 Mandate, even if that enemy has already yielded Mandate this fight. Once per round when an enemy takes the tax as damage, you may spend 2 Mandate to add `6d10` Psychic damage and collect the same damage from each other enemy that failed **Court of Submission** since the start of your last turn.
 
 ## 03. Exorcist
 
@@ -546,6 +558,12 @@ Grand Exorcism does not automatically destroy a deity, erase a Secret Law, annul
 #### Domain Integration
 
 When used inside your Domain Manifestation, Grand Exorcism treats every ordinary possession link, invisible hostile spirit, and lower-Source-CL curse Anchor in the Domain as perceived. You may originate the Emanation from yourself or your Soul Fragment.
+
+### CL23 — Spare the Vessel
+When you use **Mind Spike** on a Host carrying a confirmed Intruder, you may direct both the save and all damage to the Intruder. If **Banishment Strike** forces it out, the Host regains Hit Points equal to the damage Mind Spike dealt and may immediately move up to its Speed without provoking opportunity attacks.
+
+### CL33 — Bell of the Empty House
+Each of your **Binding Seal Anchors** can serve as the center of **Purification Bell**. When you ring it through an Anchor, you may break that Anchor after the Bell resolves. If you do, use **Grand Exorcism** for free from the same point against the released spirit and all willing Hosts in range. You may break one Anchor this way per round.
 
 ## 04. Ancestral Channeler
 
@@ -758,6 +776,12 @@ When Ancestral Ascension ends, make a Wisdom saving throw against your own Culti
 - **Failure:** Gain 1 level of Exhaustion and your Soul Anchor becomes Strained until you complete a 1-hour reconciliation rite with the lineage.
 
 If you acted directly against the recorded Lineage Taboo during the activation, the save automatically fails. This automatic failure is waived only when the prohibited act was the sole available way to prevent one of these recorded greater violations: the destruction of a Complete Soul; the permanent severance of the lineage’s recognized Soul Anchor; the death of a protected descendant, adopted successor, sworn kin, or student; or violation of a higher-ranked Duty written into the Lineage Covenant before the scene began.
+
+### CL23 — The Old Guard Changes Hands
+When you use **Possession by the Past**, the Legion shade of the chosen Office may take the lingering posture in your place. That shade cannot move or perform expressions until your next turn. You may still spend any remaining Reactions, including to use Possession by the Past through a different Office.
+
+### CL33 — Three Generations Draw Steel
+During **Ancestral Ascension**, when you command one Legion shade, the other two may each perform **Interpose** or **Ancestral Strike** for free. If two or more shades hit the same enemy, you may spend 1 Favor to teleport one willing ally beside that enemy. The ally may immediately make one melee attack against it with Advantage.
 
 ## 05. Miko
 
@@ -1007,6 +1031,12 @@ A kami cannot use Descent to seize control of the character without a separate h
 
 If Domain Manifestation is active when you use Kami Descent, your Domain becomes recognized sacred territory for the duration. Sacred Ground effects you create inside it use the Domain’s boundary if smaller, and willing spirits inside can communicate through spiritual impression even without a shared language.
 
+### CL23 — The Shrine Sends for You
+When an ally within 60 feet of your **Shrine Anchor** is hit by an attack, you may use your **Reaction** and spend 1 Offering to teleport that willing ally beside the Anchor. If this puts the ally beyond the attack’s reach or range, the attack misses. Give the ally **Brief Purification** for free on arrival.
+
+### CL33 — Procession of Paper Shrines
+During **Kami Descent**, each Offering you spend may call a **Manifest Messenger** beside you, up to three at once. Choose one of your Sacred Grounds for each messenger. Its Ground Blessings also extend 20 feet around that messenger while the Ground lasts. When you use **Brief Purification**, each messenger may repeat it on a different adjacent ally for free. These messengers vanish when the Descent ends.
+
 ## 06. Mudang
 
 **Access:** Restricted spirit-service lineage, village gut tradition, hereditary mediumship, masked ritual house, drum lineage, or initiation by a qualified officiant and consenting spirit court.  
@@ -1222,6 +1252,12 @@ If the Procession is reduced to 0 Hit Points, it disperses and you take `4d10` P
 
 The Procession ends cleanly if dismissed. Invited spirits depart with memory of how they were treated. A spirit is not permanently bound, duplicated, or converted into a companion by this feature.
 
+### CL23 — Change Masks on the Beat
+Whenever you gain **Trance Rhythm** during **Possession Trance**, you may change Guest Seats for free. If your **Spirit Dance** is active, immediately perform a different Dance Step from the one you chose this turn. The departing Guest’s benefits linger until the end of the turn.
+
+### CL33 — Dance of the Carried Village
+Your **Grand Spirit Procession** can carry up to six willing Large or smaller creatures together with **Carry the Living**. When you perform a Dance Step, you may spend 1 Trance Rhythm to have everyone aboard receive its benefits. If you choose **Settling Step**, the Procession also performs **Communal Mending** for each passenger, even those it has already mended this fight.
+
 ## 07. Inner Soul-Gate Ascetic
 
 **Legacy name:** Chakra Ascetic  
@@ -1420,6 +1456,12 @@ While Soul Splitting is active and Crown Opening is not active, you may treat yo
 #### Crown Collapse
 
 If Crown Opening is forcibly broken by an equal- or higher-Source-CL effect, you take `4d10` Psychic damage and cannot activate another Gate Opening until the end of your next turn. Cleanly dismissing it causes no collapse.
+
+### CL23 — Breathe Through the Hurt
+When **Heart Attunement** turns a failure into a success, you may take its recoil as a Resonance Mark on yourself until the end of your next turn instead of taking damage. While you bear your own Mark, **Heart Restoration** becomes a Bonus Action with a range of 30 feet. Using it consumes the Mark.
+
+### CL33 — The Heart Behind the Crown
+While **Crown Opening** lasts, you may spend its once-per-round save correction on an ally within your **Heart Opening**. When you do, resolve **Solar Opening** as though you had passed that save against possession. The ally gains the Temporary Hit Points from both Heart Opening and Root Opening as a single shield.
 
 ## 08. Yokai Channeler
 
@@ -1646,6 +1688,12 @@ Gain one greater expression:
 #### Soul Splitting Expression — Masked Twin
 
 While Soul Splitting is active, your Soul Fragment may display your Tell and use your Spiritual Sense. During Unmasking or True Yokai Form, the fragment may originate one natural-weapon attack you make, but this does not grant an additional attack or separate turn.
+
+### CL23 — The Mask Bites First
+In **True Yokai Form**, you may make a free natural-weapon attack once per round when your lineage catches prey. A Kitsune strikes the enemy marked by **Ninefold Feint**, a Tengu the enemy pushed by **Mountain Wind Cut**, a Kappa the creature caught in its Grapple, and a Jorogumo the enemy Restrained by **Grand Silk**. The attack reaches that creature up to 60 feet away.
+
+### CL33 — Hunt of the Four Courts
+During **Lineage Apotheosis**, Kitsune may spend a Bonus Action to have up to three foxfire doubles each make one natural-weapon attack and vanish. Tengu may retrace **Heaven-Scouring Descent** immediately, attacking the same targets again. Kappa gain reach across their water court for Grapples and pull each catch adjacent. Jorogumo may use a Bonus Action to make one natural-weapon attack against each enemy bound by **Web of a Hundred Names**, regardless of reach.
 
 ## 09. Dream Eater
 
@@ -1880,6 +1928,12 @@ While holding a Devoured Dream, Soul Gaze and spiritual diagnosis can perceive t
 #### Soul Splitting Expression — Mouth Behind Sleep
 
 While Soul Splitting is active, your Soul Fragment may enter the outer threshold of a dream through Dream Walker and may serve as the origin for Nightmare Touch or Sleeping Curse. You still activate the feature once, pay one cost, and cannot affect a target through total cover unless the dream connection already exists.
+
+### CL23 — A Taste of Waking
+When a creature wakes from **Cursed Sleep**, you may use your **Reaction** to release one **Stolen Dream** taken from it. Use **Nightmare Touch** on it for free at up to 60 feet. If it fails the save, it also becomes **Drowsy** as though it had resisted Sleeping Curse.
+
+### CL33 — Eat the Hour Before Dawn
+When you use **Dream Eater Ascension** on a creature bearing your Nightmare Scar, you may consume the Scar in place of choosing a **Consumption**. Roll `34d10` Psychic damage for the technique. On a failed save, steal 3 Resonance for each Dream Morsel spent. On a success, deal half damage and steal no Resonance. You keep any Devoured Dream already held.
 
 ## 10. Soul Warden / Necromancer
 
@@ -2142,6 +2196,12 @@ If the Warden-Wraith is destroyed, you take `6d10` Psychic damage that ignores R
 
 Using Lord of the Dead to release, protect, or lawfully imprison spirits creates no Grave Debt. Each of the following creates 2 Grave Debt when completed: consume an unwilling Complete Soul; create permanent slavery of a Complete Soul; obstruct a recorded rightful afterlife route for personal gain; or weaponize a protected ancestor against its recorded will. One act can create Grave Debt only once under this list, even if several descriptions apply. Higher spiritual authorities may perceive or contest the act according to their Source Rules.
 
+### CL23 — Wake Beside the Fallen
+When **Soul Harvest** or **Capture at the Brink** gives you a Soul Fragment, you may spend it immediately to **Raise Specter** in an empty space beside its source without spending an Action or Resonance. The specter immediately performs **Guard the Threshold** or **Spectral Strike**, according to its kind.
+
+### CL33 — The Scythe Has Two Edges
+When **Warden’s Scythe** hits, you may spend 6 Resonance to deliver **Soul Drain** through the blade. If either effect brings the target to 0 Hit Points, you may use **Capture at the Brink**. If you choose **Death Custody**, divide the damage dealt by the Scythe and Drain as healing among your specters and Warden-Wraith.
+
 ## 11. Halo Eater
 
 **Access:** Forbidden angelic method, stolen shrine scripture, fallen guardian pact, radiant-predator initiation, or the surviving organ of a devoured blessing.  
@@ -2332,6 +2392,12 @@ Empty Heaven Maw cannot consume a deity, moral worth, an entire oath relationshi
 #### Soul Splitting Expression — Hungry Reflection
 
 While Soul Splitting is active, use **Hungry Reflection** as your Subpath Expression. Move your Soul Fragment up to 20 feet. Until the start of your next turn, it may serve as the origin of Taste the Radiance or Bite the Halo. You still activate the chosen feature once, pay one cost, and select one target. The first qualifying radiance you perceive within 15 feet of the fragment before then is visibly outlined to Spiritual Sense, revealing its source direction and broad category; this does not grant additional Stolen Radiance beyond the normal once-per-turn limit.
+
+### CL23 — A Tooth in the Blessing
+When **Taste the Radiance** savors an enemy, you may spend 1 Stolen Radiance to use **Bite the Halo** against it as part of the same Reaction. If the bite ends or suppresses the tasted protection, apply one **Benediction Shape** for free as though that enemy had triggered **Stolen Benediction**.
+
+### CL33 — Fill the Vacant Halo
+Once per round after **Vacant-Halo Tax** allows supernatural healing or Temporary Hit Points through, you may spend 2 Stolen Radiance and choose an ally inside your **Crown of Borrowed Light**. The enemy wearing the halo makes a **Charisma save**. On a failure, your ally receives the entire benefit instead. On a success, the enemy keeps the benefit and your ally receives **Restoring Shape** for free.
 
 ## 12. Choir of the Unopened Eye
 
@@ -2534,6 +2600,12 @@ When Perfect Witness ends, every creature that directly observed the Edict retai
 
 While Soul Splitting is active, use **Second Witness** as your Subpath Expression. Move your Soul Fragment up to 20 feet and choose one subject within 30 feet of it that bears your Witness Note. Until the start of your next turn, the fragment counts as a second witness position for determining whether that subject is within range of Face, Voice, Wound, or Confession Echo notation. This does not place a new Note, duplicate an activation, or permit a statement or event hidden from both positions to be witnessed.
 
+### CL23 — A Hymn at the Crossing
+When an enemy crosses your **Threshold Notation** within 60 feet of you or an **Unopened Eye**, you may use your **Reaction** to sing **Hymn of Stillness** through the threshold for its usual cost. Transfer the Note to the enemy as a **Face Notation** before it saves. On a failure, its movement stops at the threshold.
+
+### CL33 — The Third Side Closes
+**Closed Testimony** now joins all three surviving Eyes in a triangle. Its barriers apply to enemies bearing your Witness Notes regardless of Source CL. A successful save allows passage. When you sing **Hymn of Stillness** at an enemy inside, each Eye may sing it to a different noted enemy inside for free. One **Sustained Refrain** sustains the whole choir, with separate saves.
+
 ## 13. Mercy Flayer
 
 **Access:** Forbidden healer scripture, failed bodhisattva vow, martyr-spirit pact, battlefield revelation, or apprenticeship under a surgeon of soul-scars.  
@@ -2734,6 +2806,12 @@ White Room Mercy is powerful because it creates time and custody. It does not ma
 #### Soul Splitting Expression — Burden-Bearing Double
 
 While Soul Splitting is active, use **Burden-Bearing Double** as your Subpath Expression. Move your Soul Fragment up to 20 feet, then transfer one Mercy Scar you carry to the fragment or return one Scar it carries to you. The Scar still counts against your maximum. While carried by the fragment, it cannot be ruptured for a saving-throw bonus, but Give the Pain a Name and White Room Mercy may treat the fragment as its bearer and origin. If the fragment is destroyed or Soul Splitting ends, the Scar immediately returns to you; if that exceeds your maximum, resolve overflow normally.
+
+### CL23 — Return the Incision
+When **Carry the Failure** turns an ally’s save into a success, you may immediately use **Give the Pain a Name** for free to transfer the new Mercy Scar to the source of the effect. On a failed save, the source also has Disadvantage on its next attack against that ally before the Scar returns.
+
+### CL33 — One Wound for the Whole Room
+When several allies in **White Room Mercy** take damage from the same effect, you can use **Divide the Blow** on all of them with one Reaction. Take only the largest share assigned to you. For each other share, gain one Mercy Scar from bodily injury. Choose the allies you protect before dividing the damage, up to the number of Scars you can still carry plus one.
 
 ## 14. Seraphic Molter
 
@@ -2952,6 +3030,12 @@ When the form ends, choose one cost:
 - manifest a new visible Seraphic Sign until purified.
 
 Secret-Law erasure, divine custody, artifact imprisonment, tribulation destruction, voluntary surrender of identity, and equal- or higher-authority soul destruction can contest the Husk and Ascension Form through their printed procedures. Molting is not universal immortality.
+
+### CL23 — Leave the Skin Standing
+When an attack hits you, you may use your **Reaction** to swap places with a **Cast-Off Self** within 60 feet. The attack hits the Cast-Off instead. If the blow destroys it, you may immediately use **Burn Away the Lesser Self** for free to shed another affliction, taking the usual Molt Debt for the destroyed skin.
+
+### CL33 — The Shape That Climbs Out
+When your **Mortal Name Husk** appears, each **Cast-Off Self** you have within 60 feet may fuse with it. Add each skin’s remaining Hit Points to the Husk’s current and maximum Hit Points. For each skin absorbed, grow one different unused **Ascension Anatomy** until the form ends. These skins count as neither destroyed nor reintegrated.
 
 ## 15. Fate Reader
 
@@ -3175,6 +3259,12 @@ An equal- or higher-Source-CL Secret Law, divine decree, artifact destiny, tribu
 
 Fate Reader changes possibility. It does not erase Karma already earned, invalidate a lawful Soul Contract, or remove the moral and spiritual consequences of the action that created the roll.
 
+### CL23 — Keep the Discarded Die
+Once per round, when **Invoke the Omen** replaces an attack roll or saving throw, you may gain 1 Fate Tension to keep the displaced d20 as your new **Omen die**. You must still be below maximum Fate Tension after paying. You can invoke that die only for a different creature.
+
+### CL33 — Stake the Ending
+When you create a **Borrowed Ending**, you may move your Omen die into its token. While the token lasts, the bearer may invoke that die on its own attack roll or saving throw for free without a Reaction, even if you become Fate-Tangled. If the replacement turns failure into success, the bearer immediately regains `30d10` Hit Points. An unused die expires with the token.
+
 ## 16. Candlemaker
 
 **Access:** Restricted vigil tradition, deathbed apprenticeship, shrine inheritance, imperial witness office, or pact with a lamp-spirit.  
@@ -3367,6 +3457,12 @@ The target makes a Wisdom saving throw.
 
 Last Wick Extinguishes is prepared execution authority, not universal soul erasure. Complete soul destruction, lineage extinction, permanent Method loss, and similar results require a dedicated higher-authority Source Rule or campaign-scale rite.
 
+### CL23 — Feed the Wick
+After **Candle Against the Dark** resolves, you may consume one **Soul-Wick Mark** on the hostile source in place of choosing **Burn Bright** or **Take the Soot**. Restore half the Soul Candle’s maximum Hit Points and give the protected creature a **Black-Wax Seal** even if its reroll failed.
+
+### CL33 — A Life for Three Flames
+When you use **Last Flame** to protect a creature inside your **Thousand-Year Lantern**, choose an enemy in the field with three Soul-Wick Marks. You may consume all three to keep the candle lit at its current Hit Points. If the enemy qualified for **Last Wick Extinguishes** before you spent the Marks, apply its save, damage and suppression for free without spending further Marks or your normal use.
+
 ## 17. Boundary Walker
 
 **Access:** Restricted liminal tradition learned at graves, thresholds, mountain gates, river crossings, city wards, shrine borders, or the edge of a Spirit Domain.  
@@ -3535,6 +3631,12 @@ When the creature returns, place it in the nearest unoccupied space of your choi
 #### Permanent Exile Boundary
 
 Gate of No Return does not permanently exile a major enemy, destroy a route, erase a homeland connection, or close a world-scale Gate. Such outcomes require a dedicated ritual, lawful destination, suitable Anchors, Source CL superiority, and a separate ritual Source Rule.
+
+### CL23 — The Door Opens Elsewhere
+When **Deny Passage** stops a crossing, you may send the traveler through another of your **Threshold Marks** within 90 feet instead of returning it to its starting space. Choose an empty space beside that Mark. You may immediately use **Threshold Step** for free from the same exit, arriving on its opposite side.
+
+### CL33 — The Jailer Walks Both Ways
+While you **Walk the Border**, you may step through an adjacent **Gate of No Return Anchor** as a Bonus Action. You appear beside the exile inside its prison. You and the exile can target each other there. When your turn ends or the prisoner escapes, return beside the Gate’s original space or any of your marked thresholds within 90 feet of it.
 
 ## 18. Knot Weaver
 
@@ -3711,6 +3813,12 @@ Destroying the Anchor ends the Great Knot. Equal- or higher-Source-CL relationsh
 
 Knot of Inevitability cannot command unrelated behavior, invent guilt, establish ownership, rewrite history, or force direct self-destruction. Its authority exists because the target already participates in the relationship being tightened.
 
+### CL23 — Pull Both Ends
+When you spend Knot Tension on **Tie the Moment** to reduce an attack roll or saving throw, keep the amount actually subtracted. Add that amount to the next attack roll or saving throw made by the other creature in the **Observed Tie** before your next turn. Each Tie holds one such bonus, up to 6.
+
+### CL33 — Splice the Living Thread
+When you create a **Great Knot Anchor**, choose a creature in that Tie with a second **Observed Tie**. You may join its two partners within 60 feet of you with a **Guardian Knot** or **Burden Knot** for free, even if they share no direct Tie. Resolve **Binding Knot** saves normally. This Knot can carry damage once per turn and ends if either Tie or the Anchor breaks.
+
 ## 19. Soulstring Dancer
 
 **Access:** Restricted scripture, cursed dance school, theater-spirit pact, execution-stage lineage, or inheritance from a soulstring adept.  
@@ -3859,6 +3967,12 @@ Your Soul Fragment gains the following **Subpath Fragment** option:
 - **Echo the Step:** Move one creature bearing your Choreography String within 30 feet of the fragment by 5 feet along a legal path. A creature can be moved by this fragment option only once per round.
 
 The fragment does not place Strings, consume Strings, or use Final Choreography.
+
+### CL23 — Pass the Leading String
+When **Marionette Defense** redirects an attack, you may tie the spent **Choreography String** to the attacker. If the redirected attack hits, use **Stolen Rhythm** on the attacker for free after the blow lands. Its save determines how many effects you choose and whether it keeps the String.
+
+### CL33 — The Whole Cast Bows
+You can use **Final Choreography** on three enemies in your **Theater of Strings** bearing at least one String each. Assign **Broken Formation**, **Kneeling Beat** and **Crossed Blades** to a different dancer each. Each makes its own **Wisdom save** and loses one String. On a failure, it performs its sequence. On a success, it suffers the usual two Spiritual Pressure effects instead.
 
 ## 20. Grief Eater
 
@@ -4036,6 +4150,12 @@ When the Mourning Field ends, make a Wisdom saving throw against your own Cultiv
 
 **Success:** Retain your identity and release the gathered grief through a visible but harmless funeral sign.  
 **Failure:** Gain a Burden Scar and one level of Exhaustion. The Burden Scar cannot be removed by a short rest or ordinary healing; it requires one Burden Scar treatment procedure.
+
+### CL23 — Sorrow Comes to Supper
+When **Taste of Sorrow** marks a willing ally, you may use **Eat the Bitter Memory** on that ally as part of the same Reaction at its usual cost, regardless of distance. If you **Consume** or **Suppress** the triggering effect, its source becomes Resonance Marked by you until the end of your next turn. During that time, **Weight of Mourning** against that source costs no Sorrow Burden.
+
+### CL33 — Let the Empty Chairs Speak
+When an ally drops to 0 Hit Points inside your **Mourning Field**, you may spend 2 Sorrow Burdens to manifest its empty chair in its space until the start of its next turn. While the chair stands, enemies bearing **Mourning Weight** anywhere in the field are **Frightened** of it. The fallen ally regains `6d10` Hit Points each time one of those enemies fails its repeat save.
 
 ## 21. Mirror Speaker
 
@@ -4276,6 +4396,12 @@ Equal- or higher-Source-CL targets, major enemies, Secret Law practitioners, div
 
 World Behind the Glass does not create a permanent plane, duplicate souls, or replace true mirror, space, imprisonment, or conceptual authority from another Source Rule.
 
+### CL23 — Strike the Silver Side
+When **Inverted Glance** makes an attack miss, you may use **Exchange With the Image** on the protected creature and your Reflection Double for free, with the creature’s consent. If the attacker bears a **Reflection Trace**, the Double may move up to its Speed before the exchange, carrying the ally’s destination with it.
+
+### CL33 — The Prisoner’s Portrait
+When you draw an enemy into a **Reflection Cell**, a second **Reflection Double** steps out in its place. While the prisoner remains inside, each single-target Spirit Awakening technique you use through either Double may also strike a different traced enemy from the other Double for free. Roll attacks or saves separately. When the prisoner returns, its portrait shatters as though reduced to 0 Hit Points.
+
 ---
 
 ## 22. Mushroom Dreamwalker
@@ -4492,6 +4618,12 @@ Once during the activation, when a hostile creature bearing three Dream-Spore Ma
 
 Secret, divine, artifact, reincarnation, true-name, or identity-sealed memories cannot be harvested automatically. Fruiting Body of the Dream creates a spiritual ecology, not unrestricted mind reading, resurrection, or soul consumption.
 
+### CL23 — Where the Third Spore Falls
+When an enemy gains its third **Dream-Spore Mark**, you may consume all three to grow a **Mycelial Node** in an empty space beside it for free. Until the end of your next turn, you can use **Rootline Passage** between that Node and any other Node within 120 feet without preparing a route.
+
+### CL33 — The Forest Dreams in Rings
+When you anchor **Hallucinogenic Bloom** to a Node, you may extend it to every other Node within 120 feet of your **Fruiting Heart**. Each grows a 20-foot-radius copy sustained by the original Anchor. Overlapping Blooms call for one save. For the Heart’s once-per-turn restoration, enemies and allies in any copy count as inside its field.
+
 ---
 
 ## 23. Echo Scribe
@@ -4681,6 +4813,12 @@ You may externalize the Chronicle as a Medium Cultivation Asset in an adjacent s
 While externalized, you may originate Echo Scribe features from it. If destroyed, every unused Living Entry is lost and the activation ends. If kept internal, it cannot be targeted separately but every use of Rewrite the Margin costs 1 additional Resonance.
 
 Chronicle of the Living Soul edits recent spiritual consequence, not settled history. It cannot undo an event after the scene meaningfully changes, resurrect someone whose death is no longer current, restore resources spent before the recorded event, duplicate consumed items, reverse a breakthrough, erase consent, or rewrite the campaign’s past.
+
+### CL23 — Strike the Repeated Line
+After **Written Rebuke** resolves against a named technique, you may enter that technique beside its user’s **Name Entry**. Keep one technique per name. When that enemy next uses it within 60 feet, you may cross out the technique to use Written Rebuke for free. On a failed save, **Strike the Phrase** protects every target of that use.
+
+### CL33 — Corrections in the Same Hand
+Once per round when two or more **Recorded Souls** fail Intelligence, Wisdom or Charisma saves against the same technique, you may bind their **Living Entries** into one page. Immediately use **Rewrite the Margin** at its normal cost, even outside your turn. Consume the page to let each of those creatures reroll with Advantage, keeping the new results.
 
 ---
 
@@ -4888,6 +5026,12 @@ A contribution is valid only when the contributor is willing, can perceive the p
 
 Unbroken Vow preserves through chosen connection. It does not compel affection, prevent a willing departure, create resurrection without a remaining soul, or supersede dedicated Secret Laws of death, karma, fate, time, or conceptual severance.
 
+### CL23 — Take My Place
+When a willing member of your **Devotion Chain** takes damage for another, the pair may swap places immediately after sharing the blow. If both agree, you may spend 1 Devotion to give the one who took the blow **Courage Shared** and let the other move up to half its Speed without provoking opportunity attacks.
+
+### CL33 — Everyone Who Answered
+When you invoke **Unbroken Vow**, each contributor to **Unbroken Bond Field** may teleport to an empty space beside the endangered creature. After contributions are paid, the Vow Bearer may spend 3 Devotion to heal that creature for `30d10` Hit Points. Each contributor now adjacent to it may immediately make one attack against the source of the delayed consequence within reach or range.
+
 ## 25. Thrum of the Grave
 
 **Access:** Restricted grave-singer tradition, burial-drum inheritance, deathwatch sect, battlefield haunting, under-earth spirit pact, or apprenticeship to a keeper of war graves.  
@@ -5091,6 +5235,12 @@ An ordinary creature whose Source CL is at least 5 lower than yours reduced to 0
 Against equal or higher authority, major enemies, divine protection, artifact death wards, Secret immortality, reincarnation authority, complete incorporeality, or explicit immunity to earthbound death effects, use the printed save and damage. On a successful Cultivation Check, you may suppress one relevant protection until the end of the target’s next turn, but you do not erase it permanently.
 
 The Earth Beats Once does not grant ownership of the dead, prevent lawful resurrection after the scene, destroy souls, or overwrite dedicated death, burial, reincarnation, or conceptual laws.
+
+### CL23 — A Drum for a Heart
+You may plant your **Burial Marker Anchor** inside your **Unquiet Echo**. The Drum moves with the Echo. Whenever the Drum prevents healing, you may spend the Gravebeat earned to sound **Grave Cry** against the creature denied healing, even outside your turn. The Echo regains Hit Points equal to the healing prevented.
+
+### CL33 — Fault Beneath the March
+When **Dead March** moves an enemy across a **Grave Fracture**, you may spend 2 Gravebeats to collapse it. Enemies touching the ground within 20 feet of its center make a **Constitution save**. On a failure, they take `34d10` Necrotic damage and fall **Prone**. On a success, they take half damage and remain standing. The Fracture closes. You can collapse one Fracture per turn.
 
 ---
 
@@ -5459,6 +5609,12 @@ A higher-Source-CL Time, Fate, Void, Samsara, Boundary, Seal, Formation, divine,
 - **Realm Suppression:** Time Debt and Temporal Arrears remain. Features above the suppressed effective CL become unavailable. A maintained Well of Hours field ends if suppression makes its CL18 feature unavailable. Existing Deferred Consequences still arrive unless a legal counterprocedure answers them.
 - **Permanent authority:** Completed death, consumed souls, destroyed Foundations, permanent Hidden Injuries, severed cultivation systems, and effects explicitly outside time are never restored by implication. They require express permission and the applicable Cultivation Check or reconstruction procedure.
 
+### CL23 — A Second Paid in Full
+When **Delayed Strike** turns a hit into a miss, you may spend the stolen instant on **Borrowed Second** immediately. Choose an option other than an attack or Mind Spike. This costs no Bonus Action, Resonance or additional Time Debt. The Hourglass Mark’s own cost still applies.
+
+### CL33 — Draw from the Well
+When you **Pay the Second Back** inside your **Well of Hours**, choose a creature in the field with deferred damage. For each point of Time Debt you remove this way, subtract 30 from that damage, to a minimum of 0. If you clear the wound completely, the creature gains one **Friendly Current** benefit. An ally may also teleport to its unoccupied **Round Image** space.
+
 ## 27. Black Current Walker
 
 **Access:** Restricted Black Current lineage, river-infiltrator school, moon-canal shrine, drowned-scout inheritance, or teacher who survived the Black Current.  
@@ -5637,6 +5793,12 @@ You can choose the free River-Cut option only once during the activation.
 Once during the activation, when an ally in the Domain would be reduced to 0 Hit Points, use your Reaction to move it up to 30 feet to a legal space in the Domain. It is reduced to 1 Hit Point instead and becomes unable to benefit from this feature again until it completes a full cultivation session.
 
 A Secret boundary, execution law, anti-escape Anchor, or higher-Source-CL movement prohibition can contest this rescue.
+
+### CL23 — Driftwood Takes the Bend
+When **Turn the Pursuer** catches a creature entering your **Soulwake**, a failed save lets you sweep it along the wake to either end instead of moving it 5 feet. Place it in the nearest open space beside that end. You may use **Carry the Reed** to send a willing adjacent ally to the opposite end.
+
+### CL33 — The River Runs Uphill
+Inside your **Black River Domain**, spend 10 Resonance as a **Bonus Action** at the end of **River-Cut Passage** to retrace its Soulwake. Carry each willing ally you pass to an open space beside any remaining point on the return route. Enemies in or adjacent to the wake make a **Dexterity save**, taking `34d10` Cold damage on a failure or half on a success. The wake then disappears.
 
 ---
 
@@ -5842,6 +6004,12 @@ At the end of the activation, every creature affected by Cut Action From Witness
 
 This capstone does not remove you from history, records, names, karmic consequences, or the memories of creatures outside the Domain.
 
+### CL23 — A Witness Too Late
+When an enemy strikes your **Afterimage Victim**, place an **Unwritten Trace** on it. You may immediately attempt **Slip the Conclusion** against a different Witness within range for free. On a failed save, you become **Hidden** from both Witnesses until you attack or the start of your next turn.
+
+### CL33 — A Knife in Every Blind Spot
+When you use **Empty Space Assassination**, you may consume the **Unwritten Traces** of up to three other enemies inside your **Unwritten Procession**. Each loses its Reactions until the end of your next turn. For each Trace consumed, you may make one weapon attack against a different one of those enemies as you pass within reach. Each hit deals an extra `6d10` Psychic damage.
+
 ---
 
 ## 29. Echo-Step Disciple
@@ -6030,6 +6198,12 @@ If the target’s Source CL is at least 5 lower than yours and it bears your Pur
 #### After the Last Echo
 
 When the State ends, remove every Echo Position and Pursuit Mark you created. You cannot take Reactions until the start of your next turn as your body and soul agree on which position survived.
+
+### CL23 — A Footfall Left Unspent
+When a strike from an **Echo Position** misses during **Three-Step Soul Execution**, keep that position. Until the end of your next turn, you may trigger **Cross the Blade-Hum** from it when the missed target moves within 5 feet of the echo, even if it never enters the space.
+
+### CL33 — The Duel Runs Backward
+When **Moment of the Final Edge** moves your **Pursuit Mark** target along the sequence, you may spend 6 Resonance to retrace it. At each of up to three different Echo Positions, pull the target up to 10 feet toward that position, then make one melee attack against it if within reach. Consume each position you strike from.
 
 ---
 
@@ -6272,6 +6446,12 @@ When the Domain ends, every Near and Far designation created by it ends. Ordinar
 
 Using World Without Between leaves a visible or spiritually perceptible sign of your Permanent Price for the remainder of the scene.
 
+### CL23 — The Reach You Surrender
+When **Make the Blow Far** defeats an attack against a Near ally, you may replace **Far Shore Counter** with a return stroke. For one melee attack, that ally adds the distance between it and the attacker to its reach against that attacker. It may make the attack immediately without a Reaction if it has line of effect.
+
+### CL33 — Every Road Ends at One Door
+You may include your **Far-Side Anchor** in the **Near Constellation** without using a place. While both the Anchor and its Far-Sided prisoner are in **World Without Between**, any Near member may measure the reach or range of attacks against the prisoner to the Anchor instead. The attack must have line of effect to the Anchor and damages only the prisoner.
+
 ---
 
 ## 31. Compass-Breaking Hand
@@ -6509,6 +6689,12 @@ No Direction of Escape cannot follow a creature across planes or into an unknown
 A conflicting Domain that fixes direction, seals movement, controls gravity, establishes absolute geometry, or denies conceptual relation contests by Source CL and then Cultivation Check if necessary. Losing the contest suppresses only the contradictory Compass expression.
 
 When the Domain ends, temporary Bearings and False North end. Creatures are not moved merely because ordinary orientation returns.
+
+### CL23 — The Needle Swings Back
+When **Read Their Bearing** would give you a token you already hold, you may spend the old token immediately to move yourself up to 10 feet in that Bearing relative to the Pole. This costs no Reaction or Resonance and provokes no opportunity attacks from the Pole. If you move into reach, you may make one Martial Strike against it.
+
+### CL33 — North Against North
+When **Compass-Breaking Procession** hits a False North different from your Pole, you may spend one stored Bearing of a kind you did not spend on the attack. Move up to 30 feet in that Bearing relative to your original Pole without provoking opportunity attacks. If you reach it, make one Martial Strike against it and apply all the secondary effects you earned against False North on a hit.
 
 ## 32. Equal Measure Scripture
 
@@ -6749,6 +6935,12 @@ The Domain records hostile consequence, not justice, innocence, ownership, lawfu
 Karma, Oath, Contract, Sovereignty, Fate, divine judgment, artifact law, or higher-Source-CL reciprocity can contest a Debt or answer that directly contradicts its authority. Losing the contest suppresses only that Debt or answer.
 
 When the Domain ends, all Debts end. Your personal Measures remain until the scene ends.
+
+### CL23 — Keep the Difference
+When **Impact Counterweight** reduces damage to 0, keep the unused reduction, up to 30. When **Motion Counterweight** stops forced movement, keep the unused distance, up to 20 feet. Your next **Measured Return** of the matching kind adds that much to its Temporary Hit Points or your movement respectively. Keep one balance of each kind until spent or the fight ends.
+
+### CL33 — Both Pans Full
+When you use **Perfect Recompense**, you may spend a matching Measure alongside each Debt you discharge. For each pair, choose one ally harmed by the blow that created the Debt. **Impact** restores `6d10` Hit Points. **Motion** ends Grappled and Restrained and lets the ally stand. **Intent** ends Charmed and Frightened. Resolve these benefits even if your strike misses.
 
 ## 33. Plain-Truth Fist
 
@@ -7045,6 +7237,12 @@ A creature adjacent to the Stone can use an Action to make Charisma (Deception),
 
 Oath, Contract, Sovereignty, Fate, Mind, illusion, true-name, Secret Law, divine command, artifact, or higher-Source-CL authority contests only the contradictory declaration or revelation. When the Hall ends, declarations and Intents created by it end. Credence remains until the scene ends.
 
+### CL23 — Finish What You Started
+When **Deed Follows Word** misses, you may leave its Credence on the declared subject until the end of your next turn. If you repeat the same declaration against that subject, use the stored Credence toward that deed’s cost. If you change your word, the stored Credence is lost. You may hold up to three points on one subject this way.
+
+### CL33 — A Name Cut in Stone
+When a creature suffers **Contradiction** inside your **Hall of Spoken Deeds**, you may forgo **Contradiction Leaves an Opening** to carve its name into the Witness Stone. Keep one name at a time. Your next **Challenge** against that creature through **Deed Follows Word** consumes the name. On a hit, add `6d10` Force damage and resolve **Final Pronouncement** against it with its usual save, without expending the Hall’s use.
+
 ## 34. Last-Inch Palm
 
 **Access:** Restricted close-contact spirit school, shrine-guardian lineage, exorcist hand tradition, prison-breaker inheritance, or teacher who has cultivated the boundary between touching and not touching.  
@@ -7280,3 +7478,9 @@ This is a contact-bound delay, not time manipulation, and cannot defer an unrela
 Law of Near and Far, Boundary, Space, possession, true-name contact, Domains, Seals, divine touch, artifacts, and higher-Source-CL contact laws contest only the contradictory expression. World of One Handspan cannot reach through total cover, across planes, or into an unknown sealed space.
 
 When the Domain ends, its temporary Handspan subjects end. Your normal Handspan designation remains for its normal duration.
+
+### CL23 — Peel the Fingers Apart
+You may use **Open the Gripping Hand** to free another creature held by your **Handspan Subject** within 30 feet. On a successful escape, you may immediately apply **Cast Beyond Contact** to the holder, pushing it away from the creature you freed instead of away from yourself.
+
+### CL33 — Close the Hand
+When you use **Ten Thousand Hands, One Contact** to strike several enemies, you may spend 8 Resonance after rolling to bring two subjects you hit palm to palm. Pull each up to 20 feet toward the other. If they meet, each makes a **Wisdom save**. On a failure, apply **Hold at the Last Inch** and deal `6d10` extra Force damage. On a success, deal half that extra damage without the hold.

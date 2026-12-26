@@ -51,19 +51,19 @@
       "size": 1607501
     },
     "Tianxia_Path_Index_Master_P2A.json": {
-      "sha256": "41b522f536d9e7f347fcbdc3b077d0e0c547fdaebe075bbfd338ef315c693f38",
+      "sha256": "0dc3524f1ded25c4594ac0c9b0a904ea8d2ad6bdc9e16e7c9c35c9d342002532",
       "size": 30965
     },
     "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
-      "sha256": "dce6726ad6256af4e13e9759144841c43949c522e4b3178970a0a219aa04ca25",
-      "size": 1087915
+      "sha256": "ca87c4126c585e43506f5cf41ecb5f1fcd1ac6f8fd04ca9448f58783a7a41671",
+      "size": 352527
     },
     "Tianxia_Trait_Provenance_v0_6.schema.json": {
       "sha256": "626543fb7837f30e93479bbd1d0fc6876c0750129d3e4779c6c7b64f767310c4",
       "size": 1443
     },
     "body_refining.path_index.p2a.json": {
-      "sha256": "da6f80ac47f0bd0d5f30a4f399669de3a65fe9531bddfce1b000acee6a39fa65",
+      "sha256": "24f10c4a3df66ca4b57d71dcf89a31d6bd95ee9efdffff918a0c8d4c73c150d4",
       "size": 24139
     },
     "open_ended_compatibility_resolver.py": {
@@ -71,11 +71,11 @@
       "size": 8864
     },
     "qi_cultivation.path_index.p2a.json": {
-      "sha256": "ac956a478ba5d69045264a1e5d2f4378eaf5effebffebbd3e559c7fb42c35b5c",
+      "sha256": "125315faa9d34b5a33da919b424ee296bfee89433abf87f9ce25e9b6181d53b7",
       "size": 22505
     },
     "spirit_awakening.path_index.p2a.json": {
-      "sha256": "0bdc9dc1430fb6b235c720da11b903c919fe7a2b4f64197ef2453ca512dee26d",
+      "sha256": "f4cdb92df5cc12c74524b7ebaf635495c9a16ec0104a6c3ede96d9ec071d46ae",
       "size": 20568
     }
   },

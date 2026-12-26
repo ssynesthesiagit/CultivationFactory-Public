@@ -8,7 +8,7 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
-    "sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
+    "sha256": "3919a0a690318b93da7adf3feb56c9437fcead09b02014080fc81b57f3fef834",
     "bytes": 11216,
     "line_count": 143
   },
@@ -314,11 +314,24 @@
       ]
     },
     {
+      "cl": 23,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 26,
       "features": [
         {
           "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        },
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.the_ground_walks_with_you",
+          "display_name": "The Ground Walks With You"
         }
       ]
     },
@@ -332,6 +345,24 @@
       ]
     },
     {
+      "cl": 31,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.judgment_by_hand",
+          "display_name": "Judgment by Hand"
+        }
+      ]
+    },
+    {
+      "cl": 33,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 34,
       "features": [
         {
@@ -341,11 +372,29 @@
       ]
     },
     {
+      "cl": 36,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.what_struck_you_breaks",
+          "display_name": "What Struck You Breaks"
+        }
+      ]
+    },
+    {
       "cl": 38,
       "features": [
         {
           "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 40,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.a_world_worn_as_skin",
+          "display_name": "A World Worn as Skin"
         }
       ]
     }
@@ -588,7 +637,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
@@ -817,11 +868,95 @@
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.the_ground_walks_with_you",
+      "display_name": "The Ground Walks With You",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 26 — The Ground Walks With You",
+          "source_line_start": 129,
+          "source_line_end": 130
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.judgment_by_hand",
+      "display_name": "Judgment by Hand",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 31 — Judgment by Hand",
+          "source_line_start": 132,
+          "source_line_end": 133
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.what_struck_you_breaks",
+      "display_name": "What Struck You Breaks",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 36 — What Struck You Breaks",
+          "source_line_start": 135,
+          "source_line_end": 136
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.body_refining.feature.a_world_worn_as_skin",
+      "display_name": "A World Worn as Skin",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 40 — A World Worn as Skin",
+          "source_line_start": 138,
+          "source_line_end": 139
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
     }
   ],
   "counts": {
-    "progression_levels": 25,
-    "unique_feature_records": 21
+    "progression_levels": 30,
+    "unique_feature_records": 25
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",

@@ -144,11 +144,14 @@ def _ask_paid(ctx, target, row):
     """The option of a paid hit its owner picks, None when it is spent, unaffordable or passed."""
     from .needle import ask, checkpoint_id
 
-    if _paid_already(ctx, row) or any(ctx.actor.resources.get(resource, 0) < amount for resource, amount in row.get("costs") or []):
+    from .event_filters import _in_state
+
+    options = [option["label"] for option in row["options"] if not option.get("while") or _in_state(ctx.engine, ctx.actor, ctx.actor, option["while"])]
+    if not options or _paid_already(ctx, row) or any(ctx.actor.resources.get(resource, 0) < amount for resource, amount in row.get("costs") or []):
         return None
     costs = row.get("costs") or []
     chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "path_hit", row["feature_id"], target.entity_id),
-                 ctx.actor, f"choice:needle.path_hit.{row['feature_id']}", [option["label"] for option in row["options"]],
+                 ctx.actor, f"choice:needle.path_hit.{row['feature_id']}", options,
                  allow_decline=True, target_id=target.entity_id,
                  prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it"
                         f"{' (' + ', '.join(f'{amount} ' + resource.rsplit('.', 1)[-1].replace('_', ' ').title() for resource, amount in costs) + ')' if costs else ''}?")
@@ -201,6 +204,10 @@ def die_twice(ctx, spec):
         first = ctx.engine.rolls[-1].dice[0]
         again = ctx.engine.roller.roll(type(spec)(count=1, sides=spec.sides, modifier=0), actor_id=ctx.actor.entity_id, reason=f"DAMAGE:{row['feature_id']}")
         ctx.engine._record_roll(again)
+        if again.total == first:
+            from .typed_reactions import on_own_event
+
+            on_own_event(ctx.engine, ctx.actor, ctx.target, "rolled_doubles")
         return max(0, again.total - first)
     return 0
 

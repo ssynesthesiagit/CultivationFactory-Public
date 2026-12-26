@@ -152,6 +152,22 @@ Fold one creature into a recursive waking dream (Wisdom save):
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Dream Too Light to Break *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a willing ally bearing your Dream Seed takes damage within 90 feet | **Cost:** 4 CP
+Consume the Seed to reduce the damage by `10d10`. If the ally is asleep, negate the damage instead. They may wake immediately, stand and move up to half their Speed without provoking Opportunity Attacks.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### What Wakes Beside You *(Heavenly Emperor Realm, CL 31+)*
+**When an enemy wakes from Dream Sleep within 120 feet** | **Cost:** 9 CP | **Duration:** 1 minute
+A *Dream Beast* appears beside the waking enemy and immediately makes a *Symbolic Strike* against it. The beast acts on your Bonus Action and needs no Concentration. Once per turn when it hits a Drowsy enemy, it deals an extra `6d10` Psychic damage and may teleport beside another Seeded enemy within 90 feet.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Inner Reverie:** *Dreamscape* is always centered on you (no distant point); apply *Dream Seed* only via touch, melee, or inside your Dreamscape. **Benefit:** Body Refiners gain Way of Dreams access immediately, `+1 AC` inside your Dreamscape, and `+key mod` on *Dream Needle*.

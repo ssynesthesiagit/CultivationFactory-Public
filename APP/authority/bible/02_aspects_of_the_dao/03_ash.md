@@ -256,6 +256,22 @@ Call down the ruin of a vanished age.
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### An Empty Shape in the Soot *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an attack hits you in Ash Terrain | **Cost:** 5 CP
+Consume a Remnant within 60 feet and reform in its unoccupied space. The attack misses. Leave your outline in the ash as a new Remnant. If the attacker bears your Ashen Brand, it becomes Smothered until the end of its next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Every Grave Calls Its Own *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Pair any number of your Remnants in range with different enemies in range bearing your Ashen Brand. Each enemy makes a **Strength save**. On a failure, pull it up to 120 feet toward its Remnant and deal `30d10` Necrotic damage. If it reaches the Remnant, it is Restrained until the end of your next turn. On a success it takes half damage only. Consume the paired Remnants.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 ### Cinder-Flesh *(Body / Close-Range Variant)*
