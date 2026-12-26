@@ -10,7 +10,7 @@
     "home": [48.3, 72.2],
     "world": [24.2, 92.9],
     "town": "Navadvara",
-    "painted": ["Saptasetu", "Nagapora", "Garudanest", "Varanasi", "Kalingapura", "Taihwa", "Pratishthana", "Vaishali", "Rajagriha", "Ujjaya", "Tasila", "Kundavana", "Pushpusti", "Sudarshana", "Kushasthala", "Dantapura", "Nandigrama", "Kanchanagrri", "Tamralaya", "Lohapattana", "Patalakosha", "Sindhuvara", "Ratradwipa"],
+    "painted": ["Rakshasa Bazaar", "Saptasetu", "Nagapora", "Garudanest", "Varanasi", "Kalingapura", "Taihwa", "Pratishthana", "Vaishali", "Rajagriha", "Ujjaya", "Tasila", "Kundavana", "Pushpusti", "Sudarshana", "Kushasthala", "Dantapura", "Nandigrama", "Kanchanagrri", "Tamralaya", "Lohapattana", "Patalakosha", "Sindhuvara", "Ratradwipa"],
     "lost": {"Kingdom of the Monkeys": "jambudvipa", "The Library That Is Burning": "world"},
     "sheet": {"name": "Painted Map of Jambudvipa", "value_gt": 40, "text": "The land with its cities, on cotton stiff with paint. Round each wall runs one line in the colour of that city's law, and the map maker has written beside it what one must not do there."},
     "none": "God-Dealer Potti in Banyan Market sells painted ones, dear, with a god thrown in. A map maker went to the Kingdom of the Monkeys to put it on his, and the monkeys have it now.",

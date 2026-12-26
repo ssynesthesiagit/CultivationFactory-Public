@@ -184,7 +184,7 @@ mortal: anything else. They only hope for it, or have failed; they work for a se
 RANKS = 'root ::= "mortal" | "new disciple" | "loose cultivator"'
 TAKEN = re.compile(r"\b(disciples?|dormitor\w+|cultivat\w+|qi|robes?|took|taken|accepted|passed)\b", re.I)
 KEEP, ENOUGH = 12, 24  # lines kept word for word; summarise once this many are waiting
-PAGES, MORE = 5, 2  # pages of the world book that go with the scene, and those the player's words add
+PAGES, MORE = 5, 4  # pages of the world book that go with the scene, and those the player's words add
 
 
 def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:

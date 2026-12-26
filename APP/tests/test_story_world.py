@@ -1785,10 +1785,11 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
         play.act(who, "A thing.", "TIME | 1 minute", kind="trace", text=new["name"])
     culprit, purse, had = world.thing(new["data"]["did"]), seen()["you"]["coin"], seen()["standing"]["attained"]
     shows = lambda: (world.thing(culprit["id"])["data"].get("level"), len(world.things("kind='item' AND holder=?", culprit["id"])))
-    assert shows() == (None, 0)  # nothing sets them apart, for the game master either
+    level, items = shows()  # they may have won something on a great day in town, as anybody may
+    assert level is None  # nothing sets them apart, for the game master either
     now = play.act(who, "It goes quiet.", "TIME | 1 minute\nCOIN | you | +9 GT | for it", text=f"I do it: Accuse {culprit['name']}")
     assert f"{name} is right" in play.asked[-2] and new["hidden"] in play.asked[-2] and now["you"]["coin"] == purse + 100 * new["data"]["pays"] and now["standing"]["attained"] > had
-    assert shows() == (new["data"]["pays"] // mysteries.PAYS - 1, 1) and world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
+    assert shows() == (new["data"]["pays"] // mysteries.PAYS - 1, items + 1) and world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
 
 
 def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):
