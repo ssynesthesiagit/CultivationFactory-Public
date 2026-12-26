@@ -502,6 +502,7 @@ const said = (who, text) => el("p", { className: "said" }, view.others.length ||
 const signs = name => [...new Intl.Segmenter().segment(name)].map(({ segment }) => el("span", {}, segment));
 const sentence = text => text[0].toUpperCase() + text.slice(1);
 function rolled(roll) {
+  if (roll.paid) return el("div", { className: "roll passed" }, el("span", { className: "die" }, icon("die")), el("p", {}, sentence(roll.text).replace(/[^.!?]$/, "$&.")));
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
     el("p", {}, el("strong", {}, `${roll.skill} ${roll.total}, needed ${roll.dc}. ${roll.passed ? "Success." : "Failure."}`), " ",
       sentence(roll.text.split("At stake: ")[1]).replace(/[^.!?]$/, "$&."), roll.dice.length > 1 ? ` Rolled ${roll.dice.join(" and ")} with ${roll.edge}.` : ""));
@@ -621,7 +622,7 @@ function composer() {
   const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
   tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
   tried.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
-    : storm ? [el("strong", {}, `Heaven's storm, the ${["", "first", "second", "last"][storm.part]} of three. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse.", storm.failed ? " One answer has not held. If another fails, the gate shuts." : ""]
+    : storm ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
     : [el("strong", {}, `The trial, ${event} of 6. `), you.tells ? `${you.tells} ` : "", "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent away.` : ""]);
   instead.replaceChildren(...(inside || []));
 }
@@ -670,7 +671,7 @@ const STANDING = {
 const the = place => place.replace(/^(The )?/, "the ");
 const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
 function standing() {
-  const { kind, merit, heat, attained, needed, ripe, home, city, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
+  const { kind, merit, heat, attained, needed, ripe, home, city, errand, board, costs, shelf, light, books, chamber } = view.standing, { dc, method, off } = view.standing.wall || {}, { level, purse } = view.you, words = STANDING[kind];
   const still = !errand && !view.you.storm && !document.querySelector("#composer").hidden, free = home && still, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const caves = view.caves.toSorted((a, b) => b.mine - a.mine), mine = caves.find(one => one.mine);
@@ -678,11 +679,13 @@ function standing() {
   return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
     needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Core Formation Realm." : "Your qi is settling."),
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
+    view.scars.shuts && attained >= needed ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
   errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : given.with(errand.mate))) : null,
-  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
-    el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
+  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
+    ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
+    el("p", {}, `It takes ten hours and one roll against ${dc}. Failing costs half of your attainment, and often blood or worse.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}${method ? ` Your Method ${method > 0 ? "adds" : "takes"} ${Math.abs(method)}.` : ""}${off ? ` What stays in your body takes ${off}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
     el("div", { className: "act-row" }, button(mine ? "Try in your cave" : words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
   errand ? null : group(given.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
@@ -755,6 +758,18 @@ function leaving() {
       el("fieldset", {}, el("legend", {}, "Hide something here"), things), el("label", { htmlFor: "gold" }, "Gold taels"), gold, el("label", { htmlFor: "where" }, "Where exactly"), where, el("button", {}, "Hide it")));
 }
 
+/** What a night does not take away: exhaustion, injuries that want days of treatment, scars, and what Heaven has given. */
+function stays(idle) {
+  const { worn, marks, gifts } = view.scars;
+  return [worn ? el("p", { className: "at-odds" }, `You are exhausted: −${worn} on every roll. Each night takes back 2 of it.`) : null,
+    marks.length ? group("What stays in your body", marks.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.feels),
+      el("p", { className: "muted" }, `${sentence(one.grade)}. ${one.takes}.${{ qi: " It flares when much qi goes through you.", night: " It costs you hit points every night." }[one.flares] || ""}`),
+      one.days ? el("p", {}, `${one.treats} Medicine or Cultivation against ${one.dc}, easier with somebody at your side.`) : null,
+      one.days && idle ? Object.assign(button(one.ready ? `Treat it, ${one.days === 1 ? "a day" : `${one.days} days`}` : "Not before tomorrow", () => send("treat", one.name)), { disabled: !one.ready }) : null))) : null,
+    gifts.length ? group("What Heaven has left you", gifts.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.text),
+      el("p", { className: "muted" }, `When you miss by 4 or less on ${one.touches.join(" or ")}, it adds 1d4, once between two nights.${one.used ? " Used today." : ""}`)))) : null];
+}
+
 function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
@@ -766,6 +781,7 @@ function you() {
     view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
   idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))) : null,
+  ...stays(idle),
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   group("Treasures", one.items.filter(item => item.treasure).map(item => treasure(item, idle))),

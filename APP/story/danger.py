@@ -50,7 +50,8 @@ Advantage only for what they really have: a tool made for it, a treasure that gi
     ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I throw the purse over the wall and run", "Athletics | fair | wound | Ma the Elder | disadvantage | to be out of the lane before the knife"),
     ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I give him the purse", "NO"))) + "\n"
 ANY = "\nThe dice decide this one in any case: answer with the line, never with NO."
-LINE = '("%s") " | " ("fair" | "hard" | "desperate") " | " ("%s") " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " cell\ncell ::= [^|\\n]+' % ('" | "'.join((*mortal.SKILLS, "Cultivation", "Strength", "Constitution")), '" | "'.join(COSTS))
+SKILL = '("%s")' % '" | "'.join((*mortal.SKILLS, "Cultivation", "Strength", "Constitution"))
+LINE = SKILL + ' " | " ("fair" | "hard" | "desperate") " | " ("%s") " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " cell\ncell ::= [^|\\n]+' % '" | "'.join(COSTS)
 
 GETS = """Somebody in a story wants something from somebody else, and is ready to use force to get it. You read what it is, what has just been told, and what the other one does now. Is there still a reason to use force: YES or NO?
 NO: they get what they want now, or have it already, it is promised to them in earnest, somebody has settled it with them, or they have given it up themselves.
@@ -100,8 +101,7 @@ def rolled(scene, kind: list[str], threat: dict | None = None) -> tuple[dict, st
     skill, ease, cost, whom, edge, stake = kind
     foe = scene.world.thing(threat["who"]) if threat else None if tried or scene.far else next((each for each in scene.people() if named(each["name"], whom)), None)
     stake = stake.rstrip(".") or "how it goes"
-    roll = mortal.check(one, skill, hard(scene, skill, ease, foe), edge) | {"stake": stake}
-    roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
+    roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe), edge), stake)
     if roll["passed"]:
         if threat:
             del scene.party["data"]["threat"]
@@ -131,6 +131,8 @@ def rolled(scene, kind: list[str], threat: dict | None = None) -> tuple[dict, st
 
 def booked(scene, roll: dict) -> None:
     """What a roll has cost, once it is told."""
+    if "gives" in roll:
+        scene.marks.append(treasures.gone(scene.world, scene.world.thing(roll["gives"])))
     if "hours" in roll:
         scene.world.set("clock", scene.world.now + roll["hours"] * HOUR)
     for one in roll.get("minds", ()):

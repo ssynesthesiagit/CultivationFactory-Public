@@ -256,6 +256,10 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
     return f"({one['name']} uses the {item['name']}{f' on {whom}' if on is not one else ''} now, and has {left or 'none'} left. It works, and there is nothing to roll for.{came} What it does, and no more: {says})", use
 
 
+def gone(world, item: dict) -> dict:
+    return _leave(world, item, 0)
+
+
 def _leave(world, item: dict, left: int) -> dict:
     world.change(item["id"], "" if left else "Used up", data={**item["data"], "uses": left}, state="" if left else "gone")
     return {"type": "gone", "text": f"{item['name']}: {f'{left} left' if left else 'used up'}"}

@@ -11,7 +11,7 @@ import re
 from combat.body_variants import inward_line
 from factory_authoring.record_display import record_display
 from rule_files import rule_json
-from . import mortal
+from . import mortal, scars
 from .world import clock_label
 
 RECORD = mortal.APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
@@ -114,8 +114,9 @@ def called(one: dict, words: str) -> tuple[str, dict | None]:
 
 
 def spend(one: dict, this: dict) -> list[dict]:
-    one["data"]["spent"] = one["data"].get("spent", 0) + this["cost"]
-    return [{"type": "coin", "text": f"−{this['cost']} {one['body']['pool']} for {this['name']}"}]
+    """The qi that an art takes. Much of it at once goes through old injuries, and the last of it leaves the body exhausted."""
+    had, one["data"]["spent"] = left(one), one["data"].get("spent", 0) + this["cost"]
+    return [{"type": "coin", "text": f"−{this['cost']} {one['body']['pool']} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + (scars.emptied(one) if had and not left(one) else [])
 
 
 def sheet(one: dict) -> list[str]:
@@ -147,8 +148,7 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     else:
         data["halves"] = {**halves, new["key"]: (days + 1) // 2}
         came = "and it will not come yet. Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was"
-    roll["stake"] = f"{name}, after {counted} of practice"
-    roll["text"] = f"Cultivation {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {roll['stake']}"
+    mortal.staked(roll, f"{name}, after {counted} of practice")
     return roll, f"({one['name']} practised {name} for {counted}, in the hours nobody else wanted, {came}. What it does: {does(new)}{f' What helped them most is what they were shown in a school whose signboard they had handed back: {shown}.' if shown else ''} It is {clock_label(scene.world.now)}.)"
 
 

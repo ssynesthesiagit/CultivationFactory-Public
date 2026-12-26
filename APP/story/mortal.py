@@ -14,7 +14,7 @@ APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
 LANDS = ("empire", "ladder", "yamato", "jambudvipa", "steppe")  # where somebody can be born; everybody counts the years by the first of them
-ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
+ABILITIES = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",
     "Investigation": "INT", "Nature": "INT", "Religion": "INT", "Animal Handling": "WIS", "Insight": "WIS", "Medicine": "WIS",
@@ -291,19 +291,42 @@ def hp(one: dict) -> int:
     return one["body"]["hp"] - one["data"].get("hurt", 0)
 
 
+def able(one: dict, skill: str) -> tuple[str | None, str, int]:
+    """What somebody rolls on: the skill by its right name, the ability under it, and what they add to the die."""
+    has = one["body"]
+    named = "Cultivation" if skill == "Cultivation" and has["level"] else next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
+    ability = has["key"] if named == "Cultivation" else SKILLS.get(named) or next((each for each in ABILITIES if skill.strip().upper().startswith(each)), "WIS")
+    return named, ability, has["skills"].get(named, mod(has["scores"][ability]) + (has["pb"] if named == "Cultivation" else 0)) - off(one, named, ABILITIES[ability])
+
+
+def off(one: dict, *on: str) -> int:
+    """What a body that has gone too far takes from a roll on something: its exhaustion, and the heaviest of its marks that touches this (scars.py)."""
+    data = one["data"]
+    return 2 * data.get("worn", 0) + max((mark["weight"] if mark["weight"] < 3 else max(3, one["body"]["pb"]) for mark in data.get("marks", []) if {*on} & {*mark["touches"]}), default=0)
+
+
 def check(one: dict, skill: str, dc: int, edge: str = "") -> dict:
     """A d20 test. ``skill`` is a skill or an ability. A 20 always does it, so that nothing is quite out of reach."""
-    has = one["body"]
-    named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
-    if skill == "Cultivation" and has["level"]:
-        named = skill
-    ability = has["key"] if named == "Cultivation" else SKILLS.get(named) or next((each for each in ABILITIES if skill.strip().upper().startswith(each)), "WIS")
-    bonus = has["skills"].get(named, mod(has["scores"][ability]) + (has["pb"] if named == "Cultivation" else 0))
+    named, ability, bonus = able(one, skill)
     tilt = "advantage" if edge.lower().startswith("adv") else "disadvantage" if edge.lower().startswith("dis") else ""
     fell = [chance.randint(1, 20) for _ in range(2 if tilt else 1)]
     kept = (max if tilt == "advantage" else min)(fell)
-    return {"skill": named or ability, "ability": ability, "dc": dc, "dice": fell, "kept": kept, "bonus": bonus,
-            "total": kept + bonus, "edge": tilt, "passed": kept == 20 or kept + bonus >= dc}
+    return lifted(one, {"skill": named or ability, "ability": ability, "dc": dc, "dice": fell, "kept": kept, "bonus": bonus,
+                        "total": kept + bonus, "edge": tilt, "passed": kept == 20 or kept + bonus >= dc}, named, ABILITIES[ability])
+
+
+def lifted(one: dict, fell: dict, *on: str) -> dict:
+    """What Heaven has left in somebody (realm.py) helps a roll that misses by little, once between two nights."""
+    gift = next((each for each in one["data"].get("boons", []) if {*on} & {*each["touches"]} and not each.get("used")), None)
+    if gift and not fell["passed"] and fell["dc"] - fell["total"] <= 4:
+        gift["used"], more = True, roll("1d4")[0]
+        fell.update(total=fell["total"] + more, passed=fell["total"] + more >= fell["dc"], gift=f"{gift['name']} gave {more} more")
+    return fell
+
+
+def staked(fell: dict, stake: str) -> dict:
+    """A roll with what was at stake in it, as the player and the game master read it."""
+    return fell.update(stake=stake, text=f"{fell['skill']} {fell['total']} against {fell['dc']}: {'success' if fell['passed'] else 'failure'}. At stake: {stake}" + (f". {fell['gift']}" if "gift" in fell else "")) or fell
 
 
 def hurt(one: dict, amount: int) -> str:
@@ -345,10 +368,13 @@ def cling(one: dict) -> dict:
 
 
 def rest(one: dict, long: bool) -> None:
-    """A night brings everything back. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
+    """A night brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
     data, has = one["data"], one["body"]
     if long:
-        data.update(hurt=0, dice=0, spent=0, breaths=0)
+        sore = max((mark["weight"] for mark in data.get("marks", []) if mark["flares"] == "night"), default=0)
+        data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, spent=0, breaths=0, worn=max(0, data.get("worn", 0) - 1))
+        for gift in data.get("boons", []):
+            gift["used"] = False
         data.pop("dying", None)
         data.pop("tended", None)
         return
