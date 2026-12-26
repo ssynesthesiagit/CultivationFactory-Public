@@ -31,10 +31,10 @@ async function session() { token = (await (await fetch("/api/session")).json()).
 
 /** Every question to the game goes through here. While the game restarts, or the phone has no signal, it is asked again until there is an answer. */
 async function call(path, body, method = "POST") {
-  const away = document.querySelector("#away");
+  const away = document.querySelector("#away"), once = `${Date.now()} ${Math.random()}`; // an answer that is lost on the way is asked for again
   const ask = async () => {
     for (;;) {
-      const answer = await fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify(body) }).catch(() => null);
+      const answer = await fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify({ ...body, once }) }).catch(() => null);
       away.hidden = Boolean(answer) && answer.status !== 502; // 502: the phone's relay finds no game
       if (away.hidden) return answer;
       await new Promise(done => setTimeout(done, 1000));
@@ -205,10 +205,18 @@ async function birth({ world, land, background = "", spent = null, past = null, 
 
 // The play page
 
+/** The whole view of a life, unless another one has been opened in the meantime. */
+async function see(player, mine) {
+  const seen = await call(`/lives/${player}`).catch(() => { if (mine === playing) location.hash = ""; });
+  if (mine !== playing || !seen) return false;
+  view = seen;
+  return true;
+}
+
 async function play(player) {
   const mine = ++playing;
   older = []; card = null; painted.clear();
-  try { view = await call(`/lives/${player}`); } catch { location.hash = ""; return; }
+  if (!await see(player, mine)) return;
   tab = view.standing ? "standing" : "you";
   document.body.dataset.view = "play";
   const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow, onfocus: () => fold(false),
@@ -234,7 +242,8 @@ async function play(player) {
     if (live.error) { wrong(live.error); if (live.lost && !box.value) { box.value = live.lost; grow(); } }
     if (settled) {
       const before = view.fight?.match, last = view.lines.at(-1)?.id || 0;
-      view = await call(`/lives/${player}`); show();
+      if (!await see(player, mine)) return;
+      show();
       const fresh = taste.every && view.lines.find(line => line.kind === "gm" && line.id > last);
       if (fresh) read(fresh.id);
       if (view.fight?.match && !before) board();

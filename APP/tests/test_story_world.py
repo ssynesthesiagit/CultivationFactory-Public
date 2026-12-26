@@ -246,7 +246,7 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     purse, now = seen["you"]["coin"], world.now
     seen = play.act(who, "Persuasion | fair | money | nobody | plain | a lower price", "It costs more now.", "TIME | 1 minute")
     seen = play.act(who, "Persuasion | hard | time | nobody | plain | to be let in", "You wait.", "TIME | 1 day")  # the game has counted both, and nothing is counted twice
-    assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 1 + 6 * 60 + 10) and " against 16: failure" in seen["lines"][-2]["text"]
+    assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 1 + 6 * 60) and " against 16: failure" in seen["lines"][-2]["text"]
     seen = play.act(who, "Athletics | fair | death | nobody | plain | the jump", OSError())  # the game master falls silent after a killing roll
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
     with world.saving():
@@ -509,8 +509,9 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     first, = call.get("/api/story").json()["worlds"]
     begun()
     book_read = [text for text in read if text.startswith("title: none | text: ") and text.removeprefix("title: none | text: ") in book.pages().values()]
-    born = lambda number: call.post("/api/story/lives", json={"world": number, "life": call.get(f"/api/story/draw?region=empire&world={number}").json()}).json()["player"]
+    born = lambda number: call.post("/api/story/lives", json={"once": str(number), "world": number, "life": call.get(f"/api/story/draw?region=empire&world={number}").json()}).json()["player"]
     one = born(0)
+    assert born(0) == one  # the page had not heard the answer and asked again
     call.put("/api/story/masters", json={"id": "luna"})
     new, old = call.get("/api/story").json()["worlds"]
     assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "luna"
@@ -841,6 +842,10 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
             standing.alone(scene, scene.actor)
             scene.on_go([], "Merit Hall")
     assert len(standing.board(scene)) >= 3
+    play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=standing.board(scene)[0]["title"])
+    errand = world.thing(who["player"])["data"]["errand"]
+    play.game.delete(who["player"])
+    assert world.thing(errand["mate"])["place"] == errand["from"]  # nobody is left waiting out there
 
 
 def charts(world, who, land):
@@ -1362,7 +1367,8 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
     looks = "TIME | 1 minute\nPERSON | Old Hu | a porter, sixty | | here\nITEM | " + blade["name"] + " | | Old Hu"
     assert has(play.act(who, "He turns it over and gives it back.", looks, "now back in your hand | YOU", text="I show Old Hu the blade.")) == [blade["name"]]  # a record alone moves no treasure
-    seen = play.act(who, "He has it.", looks, "now in his belt | Hu", text="I give Old Hu the blade.")  # what is given away is off the sheet
+    play.act(who, "He has it.", looks, OSError("now"), text="I give Old Hu the blade.")
+    seen = play.act(who, "now in his belt | Hu", "He bows.", "TIME | 1 minute")  # who has it is asked again, and what is given away is off the sheet
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == []
     assert has(play.act(who, "Nobody saw.", f"TIME | 1 minute\nITEM | {wonder['name']} | from the shelf | you", text="I slip it up my sleeve.")) == [wonder["name"]]
     seen = play.act(who, "He drops.", "TIME | 1 minute\nGONE | Old Hu | killed by a falling beam")
@@ -1401,6 +1407,10 @@ def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play,
         return there[0], seen["stones"]["under"]
 
     assert play.game.view(who["party"], who["player"])["stones"] == {"at": "The Stone Yard"}
+    with world.saving():
+        world.set("stones", [world.now // 1440, [one["name"] for one in stones.bench(scene())[1:]]])
+        assert "nearly bare" in stones.comes(scene(), [])  # late in the day nobody else has bought a stone
+        world.set("stones", [0, []])
     seen = play.act(who, "Awnings.", "TIME | 1 minute", text="Go to The Stone Yard.")
     assert "Somebody else's stone is just under the saw" in play.asked[-2] and seen["place"]["name"] == "The Stone Yard" and len(seen["stones"]["bench"]) == 5  # theirs is gone
     dearest = seen["stones"]["bench"][-1]["name"]
@@ -1520,9 +1530,9 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
     assert seen["fight"]["mine"] is None and seen["you"]["name"] not in str(seen["fight"])
     coin, (names, pays) = seen["you"]["coin"], (seen["fight"]["names"], seen["fight"]["bet"]["pays"])
-    seen = play.act(who, f"{names[0]} loses | 20", "Down.", "TIME | 1 minute", text=f"I bet twenty that {names[0]} loses.")
-    assert seen["you"]["coin"] - coin == 100 * round(20 * (pays[1] - 1)) > 0 and f"had 20 GT on {names[1]}, and is paid" in play.asked[-2]
-    assert coin + 100 * round(20 * (pays[1] - 1)) - play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="bet 0 30")["you"]["coin"] == 3000
+    seen = play.act(who, f"{names[0]} loses | 5", "Down.", "TIME | 1 minute", text=f"I bet five that {names[0]} loses.")
+    assert seen["you"]["coin"] - coin == round(500 * (pays[1] - 1)) > 0 and f"had 5 GT on {names[1]}, and is paid" in play.asked[-2]
+    assert coin + round(500 * (pays[1] - 1)) - play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="bet 0 30")["you"]["coin"] == 3000
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 5})
     seen = play.act(who, "They laugh.", "TIME | 1 minute", text=f"I bet twenty on {names[0]}.")  # nothing to lay, so there is no bet to ask about
@@ -1627,7 +1637,13 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     assert {cave(theirs(), title)["shut"] for title in ("The Cold Cupboard", "The Window")} == {great.FIRST}
     play.act(friend, "They look on.", "TIME | 1 minute", text="I stick my spade before The Cold Cupboard.")
     assert waits()["names"][1] == keeper and theirs()["place"]["name"] == "The Low Cough"
+    play.act(who, kind="fight", text="board")
+    play.act(friend, text="I call out.")
+    assert waits()["match"] and "is still fighting" in play.game.live[who["party"]]["error"]
+    data = world.thing(who["party"])["data"]
+    del data["fight"]["match"]
     with world.saving():
+        world.change(who["party"], data=data)
         world.set("caves", world.setting("caves") | {"The Window": {"who": friend["player"], "since": 0}})
     seen = play.act(friend, "Morning.", "TIME | 1 minute", kind="sleep", text="")
     assert seen["place"]["name"] == "The Window" and "a knock on stone" not in play.asked[-2] and not seen["fight"] and f"{keeper} keeps The Low Cough" in said(seen)
@@ -1723,7 +1739,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     luck(20)
     start, clues = world.now, this["data"]["clues"]
     now = play.act(who, "A room.", "TIME | 5 hours\nGO | Nowhere", kind="trace", text=this["name"])
-    assert clues[0][1] in play.asked[-2] and clues[1][1] not in play.asked[-2] and (now["place"]["name"], world.now) == (clues[0][0], start + 130) and now["riddles"][0]["found"] == [{"place": clues[0][0], "text": clues[0][1]}]
+    assert clues[0][1] in play.asked[-2] and clues[1][1] not in play.asked[-2] and (now["place"]["name"], world.now) == (clues[0][0], start + 120) and now["riddles"][0]["found"] == [{"place": clues[0][0], "text": clues[0][1]}]
     luck(1)  # somebody has noticed it
     now = play.act(who, "A step outside.", "TIME | 1 hour", text=f"I do it: Look into {this['name']}")
     assert clues[1][1] in play.asked[-2] and "Outside waits" in play.asked[-2] and "against 12: failure" in str(now["lines"]) and this["name"] in world.thing(who["party"])["data"]["threat"]["wants"]

@@ -1,6 +1,7 @@
 """The Story's pages and calls."""
 from __future__ import annotations
 
+from concurrent.futures import Future
 from pathlib import Path
 from threading import Lock
 
@@ -18,7 +19,7 @@ STATIC = Path(__file__).parent / "static"
 
 
 def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
-    folder, opened, lock = Path(settings.data_dir) / "story", [], Lock()
+    folder, opened, answers, lock = Path(settings.data_dir) / "story", [], {}, Lock()
 
     def worlds() -> list[Table]:
         with lock:
@@ -32,6 +33,17 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     def table(thing: int) -> Table:
         """The world that something is in."""
         return worlds()[thing // SPAN]
+
+    def once(body: dict, does):
+        """A page that has not heard the answer, on a phone with a weak signal, asks again under the same number and gets that answer."""
+        with lock:
+            first, answer = body["once"] not in answers, answers.setdefault(body["once"], Future())
+        if first:
+            try:
+                answer.set_result(does())
+            except Exception as problem:
+                answer.set_exception(problem)
+        return answer.result()
 
     def living(project: str) -> str | None:
         """Who in The Story this character sheet belongs to: a player's character, until that life is deleted, or one of the world's people."""
@@ -82,7 +94,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
-        return worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past"))
+        return once(body, lambda: worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past")))
 
     @app.get("/api/story/lives/{player}")
     def see(player: int, before: int | None = None) -> dict:
@@ -101,7 +113,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     def turn(player: int, body: dict = Body()) -> dict:
         game = table(player)
         try:
-            game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you"))
+            once(body, lambda: game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you")))
         except ValueError as problem:
             raise HTTPException(409, str(problem)) from problem
         return {"ok": True}

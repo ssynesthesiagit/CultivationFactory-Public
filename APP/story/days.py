@@ -60,7 +60,9 @@ def begin(world: World, land: dict) -> None:
 
 def born(world: World, everybody: list[dict], embed) -> None:
     """Whoever is new among them gets a life of their own, and now and then a treasure that they carry."""
-    new, others = [one for one in everybody if "being" not in one["data"]], mind.lived(world)
+    if not (new := [one for one in everybody if "being" not in one["data"]]):
+        return
+    others = mind.lived(world)
     for one in new:
         mind.begin(one, embed, others)
     with world.saving():

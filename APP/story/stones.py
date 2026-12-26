@@ -32,6 +32,7 @@ HEARS = {"thing": "something that has edges", "alive": "something that holds its
 COMES = """({name} has come to {at}: {about} It is {clock}. {goes} Write how {name} comes in among the people there, what the place is like, and {then}. Stop before {name} does anything.)"""
 THEIRS = "Somebody else's stone is just under the saw: {who} ({looks}) has paid {price} for {stone}, {bed}, and {came}"
 OWN = "{stone}, which is {name}'s, still lies under the saw as they left it, cut a hand deep, and nobody else has got their turn. {window}"
+BARE = "The blocks are nearly bare: most of today's stones have been bought and cut, and the next cart comes tomorrow."
 OTHERS = {"grey": "it is gravel all the way through.", "light": "there is spirit crystal in it, about as much as was paid for it.", "thing": "something falls out of it that somebody has made; {who} puts it under their coat and is gone before anybody has seen it well.",
           "alive": "something in it breathes out, once. {keeper} has it nailed into a crate, and nobody says a word."}
 LOOKS = """{name} is still choosing. This passage answers what they just did or asked, and nothing else happens: what they see, feel or hear on the stones they turn to, or what somebody there says to them about these, right or wrong. Nobody pays for a stone here, and none is cut. 90 words at most, in one or two paragraphs."""
@@ -153,7 +154,9 @@ def comes(scene, marks: list[dict]) -> str:
     if stone := one["data"].get("stone"):
         return tells(OWN.format(stone=stone["name"], name=one["name"], window=stone["window"]), "who has been waiting for them")
     who, _, looks = scene.strangers()[0].partition(", ")
-    theirs = dice.choice(bench(scene)[1:])  # the cheapest is left for whoever has three coppers
+    if not (dear := bench(scene)[1:]):  # the cheapest is left for whoever has three coppers
+        return tells(BARE, f"what {land['keeper']} says to whoever comes this late")
+    theirs = dice.choice(dear)
     world.set("stones", [world.now // DAY, [*_sold(world, world.now // DAY), theirs["name"]]])
     came = OTHERS[theirs["inside"]].format(who=who, keeper=land["keeper"])
     return tells(THEIRS.format(who=who, looks=looks, price=mortal.coins(theirs["price"]), stone=theirs["name"], bed=theirs["bed"], came=came), f"how that stone is cut and what {who} does then")
