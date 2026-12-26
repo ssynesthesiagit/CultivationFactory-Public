@@ -497,7 +497,7 @@ def _walked_cells(ctx: Any, spec: dict[str, Any]) -> tuple[Position, ...]:
 
 def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     """Where its user lays an area on the ground when no button aims it ("at the start of each of your turns, place ..."):
-    ``ask_place`` is how far from its user in feet, or "reach". A line runs across the way from its user, ``size_ft`` long."""
+    ``ask_place`` is how far from its user in feet, or "reach"; ``unoccupied`` leaves out the places where the area would hold a creature. A line runs across the way from its user, ``size_ft`` long."""
     from .gate2_engine import MOVE_QUESTION
     from .needle import cell_id
     from .save_context import pick
@@ -510,6 +510,9 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(actor.position, feet // engine.grid.square_size_ft)
              if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))}
     foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    if spec.get("unoccupied"):  # nobody stands in the area it would fill
+        there = [other.position for other in engine.state.actors.values() if other.active]
+        cells = {key: cell for key, cell in cells.items() if all(engine.grid.distance_ft(cell, one) > spec["size_ft"] for one in there)}
     order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
     name = str(spec["name"])
     chosen = pick(engine, actor, MOVE_QUESTION + "place", name, order, subject=actor, preferred=order[:1], optional=True,

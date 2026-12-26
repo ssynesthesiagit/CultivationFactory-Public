@@ -454,7 +454,8 @@ def _emit(engine: Any, squares: frozenset[tuple[int, int]], bright_ft: int, dim_
     bright_cells = bright_ft // _square(engine)
     top = BRIGHT if bright_cells > 0 else DIM  # the brightest level this source can put on any other square
     width, height = int(engine.grid.width), int(engine.grid.height)
-    rows = _rows_for(radius, bright_cells) if radius > 0 else ()
+    farthest = max(width, height) - 1  # a disc wider than the map lights no more than the map
+    rows = _rows_for(min(radius, farthest), min(bright_cells, farthest)) if radius > 0 else ()
     for sx, sy in sorted(squares):
         if not (0 <= sx < width and 0 <= sy < height):
             continue  # a source stored off the map lights nothing

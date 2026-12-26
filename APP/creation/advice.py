@@ -72,7 +72,7 @@ def techniques(walk: Climb, person: str, model: dict[str, Any] | None) -> list[d
     if not model:
         return smith.compose(len(kept) + count, Random(), kept)[len(kept):]
     asked, shape, take = moves.asked(smith, count, kept, made.append, motif=walk.draft["motif"])
-    answered(model, moves.SYSTEM, person, asked, shape, take, 700)
+    answered(model, moves.SYSTEM, f"{person}\n\n{asked}", shape, take, 700)
     return made
 
 
@@ -82,16 +82,26 @@ def arts(walk: Climb, person: str, model: dict[str, Any] | None) -> list[dict[st
     if not model:
         return shop.compose(shop.places, Random(), kept)[len(kept):]
     asked, shape, take, limit = raising.asked(shop, kept, walk.draft["motif"], walk.have_made("forged"), lambda all_: made.append(all_[-1]))
-    answered(model, raising.SYSTEM, person, asked, shape, take, limit)
+    answered(model, raising.SYSTEM, f"{person}\n\n{asked}", shape, take, limit)
     return made
 
 
-def answered(model: dict[str, Any], system: str, person: str, asked: str, shape: str, take: dict[str, Any], limit: int) -> None:
+def answered(model: dict[str, Any], system: str, asked: str, shape: str, take: dict[str, Any], limit: int) -> None:
     with busy():
-        answer = shaped.ask(model, system, [f"{person}\n\n{asked}"], limit=limit, shape=f"root ::= {shape}\n{WORDS}")
+        answer = shaped.ask(model, system, [asked], limit=limit, shape=f"root ::= {shape}\n{WORDS}")
     for line in answer.split("\n"):
         tag, _, said = line.partition(" | ")
         take[tag](said)
+
+
+def said_anew(design: dict[str, Any], before: dict[str, str], model: dict[str, Any]) -> dict[str, str]:
+    """What a changed technique is for and what one sees of it, in the voice of what was said of it ``before``. Nothing while the AI cannot answer."""
+    words: dict[str, str] = {}
+    if state(model) == "ready":
+        asked = moves.ANEW.format(n=1, name=design["name"], made_of=", ".join(design["made_of"]), lines="\n".join(design["lines"]), **before)
+        take = {"WHY 1": lambda said: words.update(idea=said), "SEEN 1": lambda said: words.update(picture=said)}
+        answered(model, moves.SYSTEM, asked, '"WHY 1 | " said "\\nSEEN 1 | " said', take, 160)
+    return words
 
 
 def question(rules: Any, screen: dict[str, Any], offered: dict[str, str]) -> str:

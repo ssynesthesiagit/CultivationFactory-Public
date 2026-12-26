@@ -1416,7 +1416,7 @@
         "hd": 15,
         "pb": 5,
         "ac": 18,
-        "speed": "0 ft., Swim 150 ft.",
+        "speed": "5 ft., Swim 150 ft.",
         "scores": {
           "STR": 26,
           "DEX": 16,
@@ -1470,7 +1470,7 @@
         "hd": 14,
         "pb": 5,
         "ac": 20,
-        "speed": "0 ft., Swim 100 ft.",
+        "speed": "5 ft., Swim 100 ft.",
         "scores": {
           "STR": 28,
           "DEX": 12,

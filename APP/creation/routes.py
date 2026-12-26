@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from story import models
 
-from . import core, mind
+from . import advice, core, mind
 from .drafts import Drafts
 from .make import make
 from .rules import Rules
@@ -95,6 +95,11 @@ def routes(creation: Creation) -> APIRouter:
     @router.post("/immortal")
     def immortal(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
         return core.immortal(creation.rules(), draft, design, job)
+
+    @router.post("/reword")
+    def reword(design: dict[str, Any] = Body(...), before: dict[str, str] = Body(...)) -> dict[str, str]:
+        """A technique or an Art after a change, said anew: what it is for and what is seen."""
+        return advice.said_anew(design, before, creation.writer())
 
     @router.post("/make")
     def make_character(draft: dict[str, Any] = Body(..., embed=True)) -> dict[str, str]:

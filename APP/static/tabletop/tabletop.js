@@ -158,12 +158,12 @@ function wireMapRuler(viewport) {
 }
 const ruler = wireMapRuler($("#ttViewport"));
 
-function toast(message, error = false) {
+function toast(message, error = false, stays = false) {
   const node = document.createElement("div");
   node.className = `tt-toast${error ? " is-error" : ""}`;
   node.textContent = message;
   $("#ttToasts").appendChild(node);
-  setTimeout(() => node.remove(), 4200);
+  if (!stays) setTimeout(() => node.remove(), 4200);
   return node;
 }
 
@@ -1995,7 +1995,7 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
   const serial = app.lazyChoiceSerial = (app.lazyChoiceSerial || 0) + 1;
   if (needsExpansion) {
     const match = app.matchId, menu = app.menu;
-    const loading = toast(`Loading ${group.label} choices…`);
+    const loading = toast(`Loading ${group.label} choices…`, false, true);
     try {
       const query = new URLSearchParams({source: group.source_definition_id,
         decision_id: menu.decision_id, state_version: menu.state_version});

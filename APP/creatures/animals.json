@@ -604,7 +604,7 @@
       "initiative": 1,
       "hp": 4,
       "hit_dice": "1d6+1",
-      "speed": "0 ft., Swim 30 ft.",
+      "speed": "5 ft., Swim 30 ft.",
       "scores": {
         "STR": 5,
         "DEX": 12,
@@ -5116,7 +5116,7 @@
       "initiative": 3,
       "hp": 26,
       "hit_dice": "4d8+8",
-      "speed": "0 ft., Swim 60 ft.",
+      "speed": "5 ft., Swim 60 ft.",
       "scores": {
         "STR": 14,
         "DEX": 16,
@@ -5801,7 +5801,7 @@
       "initiative": 1,
       "hp": 30,
       "hit_dice": "4d10+8",
-      "speed": "0 ft., Swim 50 ft.",
+      "speed": "5 ft., Swim 50 ft.",
       "scores": {
         "STR": 16,
         "DEX": 12,

@@ -780,21 +780,14 @@ def reposition(ctx, row):
             routes = physical_routes(engine, subject, cells, feet)
             cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
         elif not teleport:
-            for cell in cells:
-                if feet == engine.grid.square_size_ft:
-                    if engine.grid.volume_step_legal(subject.position, cell,
-                            occupied_cells=engine._occupied_volumes_except(subject.entity_id),
-                            footprint=engine._footprint(subject)):
-                        routes[(cell.x, cell.y, cell.z)] = (subject.position, cell)
-                elif subject.position.z == 0:
-                    route = engine.grid.shortest_path(subject.position, cell,
-                        occupied_cells=engine._occupied_cells_except(subject.entity_id),
-                        max_cost_ft=feet, footprint=engine._footprint(subject),
-                        edge_allowed=lambda a, b: engine.grid.volume_step_legal(a, b,
-                            occupied_cells=engine._occupied_volumes_except(subject.entity_id),
-                            footprint=engine._footprint(subject)))
-                    if route is not None:
-                        routes[(cell.x, cell.y, cell.z)] = route[0]
+            around, body = engine._occupied_volumes_except(subject.entity_id), engine._footprint(subject)
+            def fits(a, b):
+                return engine.grid.volume_step_legal(a, b, occupied_cells=around, footprint=body)
+            if feet == engine.grid.square_size_ft:
+                routes = {(cell.x, cell.y, cell.z): (subject.position, cell) for cell in cells if fits(subject.position, cell)}
+            elif subject.position.z == 0:
+                routes = {(cell.x, cell.y, cell.z): route for cell, (route, _) in engine.grid.reachable(subject.position, movement_ft=feet,
+                          occupied_cells=engine._occupied_cells_except(subject.entity_id), footprint=body, edge_allowed=fits).items()}
             cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
         # The settled save, not an unrelated latest journal roll, owns the
         # printed failure-margin exception. Absent metadata remains safe-only.

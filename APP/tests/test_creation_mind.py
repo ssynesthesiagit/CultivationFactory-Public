@@ -157,7 +157,11 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     monkeypatch.setattr(advice.models, "ask", writer(random.Random(1)))
     told = leveling.suggest(made, 5, asked["choices"], "talent:5")
     assert set(told["picks"]) <= {option["id"] for option in step["options"]} and told["why"]
+    # A changed technique is said anew; without the AI the page keeps the words of the rules.
+    changed = {"name": "Old Oar", "made_of": ["Strike"], "lines": ["It hurts."]}, {"idea": "It held.", "picture": "A rope."}
+    assert advice.said_anew(*changed, state.creation.writer()) == {"idea": "A plain sentence.", "picture": "A plain sentence."}
     monkeypatch.setattr(advice, "state", lambda model: "busy")
+    assert not advice.said_anew(*changed, state.creation.writer())
     assert leveling.suggest(made, 5, asked["choices"], "talent:5") == {"picks": step["best"], "why": "", "ai": "busy"}
 
     whole = leveling.look(made, 6, asked["choices"], fill=True)

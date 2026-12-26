@@ -42,7 +42,7 @@ from .physiology import physiology_subject_allowed
 from .spatial_areas import actor_in_area
 from .roll_modifiers import eased
 from .zones import wall_cells_for
-from .sight_lines import answers
+from .sight_lines import answers, walled_off
 from .event_filters import _in_state
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "typed_conditions.json"
@@ -7752,6 +7752,11 @@ def _in_shape(engine: Any, vertex, aim, area: dict[str, Any]) -> Callable[[Any],
     return inside
 
 
+@lru_cache(maxsize=20_000)
+def _square(x: int, y: int, z: int) -> Position:
+    return Position(x=x, y=y, z=z)
+
+
 def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitude: bool = False) -> tuple[Position, ...]:
     """Cells in the area; opt into altitude layers for three-dimensional placement.
 
@@ -7763,9 +7768,13 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
     xs = range(max(0, origin.x - reach), min(engine.grid.width, origin.x + reach + 1))
     ys = range(max(0, origin.y - reach), min(engine.grid.height, origin.y + reach + 1))
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
-    inside = (Position(x=x, y=y, z=z) for z in zs for y in ys for x in xs
-              if in_shape(_Cell(x, y, z)))
-    cells = tuple(inside if area.get("spreads") or area.get("levels") else (cell for cell in inside if _clear_line(engine, origin, cell)))
+    inside = (cell for z in zs for y in ys for x in xs if in_shape(cell := _Cell(x, y, z)))
+    if not area.get("spreads") and not area.get("levels"):
+        hidden = walled_off(engine.grid, origin) if getattr(engine.grid, "blocked", None) else lambda cell: False
+        roof = getattr(engine.grid, "roof_ray_blocked", None)
+        inside = (cell for cell in inside if (_clear_line(engine, origin, cell) if cell.z != origin.z else
+                  not hidden(cell) and not (roof and roof(origin, cell))))
+    cells = tuple(_square(*cell) for cell in inside)
     if area.get('spreads'):
         grid=engine.grid
         if area.get('opening_width_milliinch') is not None:
