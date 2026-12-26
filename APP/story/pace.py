@@ -121,7 +121,7 @@ def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
 
 
 def beat(scene, words: str, ask, away: bool = False) -> dict:
-    """What this passage is to its scene: what the game master is asked for, the moves that are left after it, whether the matter is over with it, and after the last one, where the story goes on.
+    """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``.
     ``away`` if they have turned away from it for certain."""
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
     if other := _turned(scene, words, ask):  # what the players have to say to each other is theirs, and as long as they like
@@ -129,7 +129,7 @@ def beat(scene, words: str, ask, away: bool = False) -> dict:
     if away or left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
-        return {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True, **_onward(scene, words)}
+        return {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True, "onward": True}
     if left == 2:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them
@@ -219,12 +219,12 @@ def begins(scene, more: dict) -> None:
         days.happens(world, more["deal"], world.now, scene.ids)
 
 
-def _onward(scene, words: str) -> dict:
-    """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for."""
+def onward(scene, told: str) -> dict:
+    """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for. Whoever the last one was ``told`` about has had their turn."""
     if scene.rank == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
         return {"leap": bell(scene)}
     (at, when), now = _when(scene), scene.world.now
-    text, place, more = hidden.corner(scene) or _matter(scene, words, at)
+    text, place, more = hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
     ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + signs.shape(scene, at)
@@ -233,7 +233,7 @@ def _onward(scene, words: str) -> dict:
 
 def sets_out(scene) -> dict:
     """Somebody whose story begins on the road looks back at how they woke, and then the first thing comes along."""
-    return {"order": REMEMBERS.format(name=scene.actor["name"]), **_onward(scene, "")}
+    return {"order": REMEMBERS.format(name=scene.actor["name"]), "onward": True}
 
 
 def bell(scene) -> dict:
@@ -278,7 +278,7 @@ def _echo(scene, who: str, other: str) -> dict | None:
     return {"text": ECHO.format(**told), "own": False, "behind": ROOTS.format(**{**told, "ago": told["ago"].lower()})}
 
 
-def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
+def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
     """What comes up then: the text for the game master, the place, and what else the world has to keep of it."""
     world, dice, one, data = scene.world, mortal.chance, scene.actor, scene.party["data"]
     name, promise = one["name"], _due(scene, at)
@@ -291,7 +291,7 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     who = promise and days.between(world, promise)
     town, met = world.town(scene.place["id"]), {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?", one["id"])}
     there = [each for each in days.people(world, scene.land) if each["data"].get("age", 0) >= 15 and "being" in each["data"] and each["place"] != scene.place["id"] and world.town(each["place"]) == town
-             and not named(each["name"], f"{scene.last} {words.title()}")]
+             and not named(each["name"], f"{scene.last} {told}")]
     first = not promise and mysteries.brings(scene)
     if first:
         who = first[0]
@@ -362,7 +362,7 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
     if comes:
         scene.party["data"].pop("behind", None)
         return 0 if great.busy(scene) or scene.actor["data"].get("errand") else 2
-    if "leap" in told and not leapt or "left" not in told and rung(scene):
+    if "onward" in told and not leapt or "left" not in told and rung(scene):
         return 1
     return AFTER[kind] * len(scene.living) or int("threat" in scene.party["data"]) if kind in AFTER and not leapt else told.get("left", scene.party["data"].get("scene", 0))
 

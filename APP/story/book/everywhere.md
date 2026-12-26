@@ -1,7 +1,7 @@
 # True in every land
 
 ## Mortals and cultivators
-Perhaps one person in a thousand ever cultivates. On the islands of Yamato it is one in thirty, all of them Body Refiners, and no other land comes near it. To a mortal, a cultivator is weather that can talk: people step off the road, lower their eyes and hope to be overlooked. A first-year disciple can jump a wall and beat four armed men. Beyond that, mortals stop being able to tell the strong apart and guess by clothes, age and how frightened the others look.
+Perhaps one person in a thousand ever cultivates. On the islands of Yamato one grown person in three carries at least a thread of qi in the body, and no other land comes near it. To a mortal, a cultivator is weather that can talk: people step off the road, lower their eyes and hope to be overlooked. A first-year disciple can jump a wall and beat four armed men. Beyond that, mortals stop being able to tell the strong apart and guess by clothes, age and how frightened the others look.
 
 ## The realms of cultivation
 The ladder everyone can recite: Mortal Realm, Foundation, Core Formation, Nascent Soul, Immortal. A new disciple stands at the first level of the Mortal Realm, so even they are teased as mortals by their seniors. A Foundation cultivator runs a town's worth of business, a Core elder can end a battle, a Nascent Soul ancestor is seen once in a generation. Each realm lives longer than the last.
