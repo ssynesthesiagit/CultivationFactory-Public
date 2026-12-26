@@ -7021,24 +7021,28 @@ def block_opportunity_attack(ctx: Context, effect: dict[str, Any]) -> None:
 
 def reaction_walks(engine: Any, actor: Any, feet: int) -> dict[Any, tuple[Any, ...]]:
     """Every square a step taken as a reaction can reach within ``feet`` (around creatures and walls), nearest first, with
-    the path to it. The square it stands on comes first."""
-    occupied, footprint = engine._occupied_cells_except(actor.entity_id), engine._footprint(actor)
+    the path to it. The square it stands on comes first. On the ground or a roof it stays there; in the air it also goes up and down."""
+    from .falling import supported
+
+    grid, footprint, aloft = engine.grid, engine._footprint(actor), not supported(engine, actor)
+    if aloft or actor.position.z:
+        legal, occupied = grid.volume_step_legal, engine._occupied_volumes_except(actor.entity_id)
+    else:
+        legal, occupied = grid.step_legal, engine._occupied_cells_except(actor.entity_id)
+    ways = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in ((0, -1, 1) if aloft else (0,))]
     walks = {actor.position: (actor.position,)}
-    seen = {(actor.position.x, actor.position.y)}
     frontier = [actor.position]
-    for _ in range(feet // engine.grid.square_size_ft):
+    for _ in range(feet // grid.square_size_ft):
         reached = []
         for cell in frontier:
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    x, y = cell.x + dx, cell.y + dy
-                    if (x, y) in seen or not (0 <= x < engine.grid.width and 0 <= y < engine.grid.height):
-                        continue
-                    step = Position(x=x, y=y)
-                    if engine.grid.step_legal(cell, step, occupied_cells=occupied, footprint=footprint):
-                        seen.add((x, y))
-                        walks[step] = (*walks[cell], step)
-                        reached.append(step)
+            for dx, dy, dz in ways:
+                x, y, z = cell.x + dx, cell.y + dy, cell.z + dz
+                if not (0 <= x < grid.width and 0 <= y < grid.height and z >= 0):
+                    continue
+                step = Position(x=x, y=y, z=z)
+                if step not in walks and legal(cell, step, occupied_cells=occupied, footprint=footprint) and (aloft or supported(engine, actor, step)):
+                    walks[step] = (*walks[cell], step)
+                    reached.append(step)
         frontier = reached
     return walks
 

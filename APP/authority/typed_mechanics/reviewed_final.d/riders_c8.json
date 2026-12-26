@@ -50377,7 +50377,10 @@
        "kind": "ally_damaged",
        "range_ft": 600,
        "where": {
-        "subject": "within 30 of soul_fragment"
+        "near_summon": {
+         "summon": "soul_fragment",
+         "within_ft": 30
+        }
        }
       }
      },

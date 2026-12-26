@@ -901,6 +901,44 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "by": "self",
+     "on": "self",
+     "of": [
+      "tianxia.subpath.body.five_viscera_immortal_furnace.feature.inner_cosmos_furnace"
+     ],
+     "self": "not cl above 32",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "allow_none": true,
+       "count": 1,
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "trigger_damage"
+        },
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "no_opportunity_attacks": true,
+         "optional": true
+        },
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [],
@@ -2912,6 +2950,7 @@
      "range_ft": 60,
      "count": "any",
      "bearing_mark": "Burning Brand",
+     "sight": false,
      "choose": false,
      "effects": [
       {
@@ -3885,7 +3924,7 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "passed",
+     "event": "passed_through",
      "by": "self",
      "on": "enemy",
      "self": [
@@ -4641,11 +4680,20 @@
      ],
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": "speed",
-       "no_opportunity_attacks": true,
-       "optional": true
+       "type": "extra_targets",
+       "who": "hostile",
+       "requires_state": "bloodied",
+       "range_ft": null,
+       "count": 1,
+       "effects": [
+        {
+         "type": "reaction_move",
+         "distance_ft": "speed",
+         "direction": "toward",
+         "as_reaction": false
+        }
+       ],
+       "allow_none": true
       }
      ]
     }
@@ -5039,15 +5087,13 @@
         "type": "gain_resource",
         "applies_to": "self",
         "resource_id": "resource:named.momentum",
-        "formula": "1+trigger_tens_0_1+trigger_tens_5_1",
-        "only_if_zero": true
+        "formula": "1+trigger_tens_0_1+trigger_tens_5_1"
        },
        {
         "type": "choose_effects",
         "name": "Rebounding Assault",
         "count": 1,
         "allow_decline": true,
-        "only_if_zero": true,
         "options": [
          {
           "label": "Rebounding Assault",
@@ -5799,7 +5845,7 @@
           {
            "type": "swap_places",
            "summon": "shadow_afterimage",
-           "within_ft": 15
+           "within_ft": 60
           },
           {
            "type": "condition",
@@ -6447,8 +6493,6 @@
      "while": "rooted_stance",
      "pushed": true,
      "subject": "not within 10",
-     "limit": "once_per_turn",
-     "once_group": "straw_boundary",
      "effects": [
       {
        "type": "damage",
@@ -6505,8 +6549,6 @@
      "while": "rooted_stance",
      "pushed": true,
      "subject": "not within 10",
-     "limit": "once_per_turn",
-     "once_group": "straw_boundary",
      "effects": [
       {
        "type": "damage",
@@ -10595,7 +10637,8 @@
      "type": "on_event",
      "event": "missed",
      "by": "enemy",
-     "on": "self",
+     "on": "team",
+     "to": "actor",
      "answered_with": [
       "tianxia.subpath.qi.divination_cultivator.feature.predictive_step"
      ],
@@ -13669,6 +13712,34 @@
        "type": "note_event",
        "as": "$event:kind",
        "label": "Returned deed"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "noted_event_damaged"
+       ],
+       "effects": [
+        {
+         "type": "paid_option",
+         "name": "Chain of Consequence",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.qi",
+            "amount": 3
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "state",
+           "name": "fasten_chain",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ]
       }
      ],
      "rows": {
@@ -13677,45 +13748,31 @@
         {
          "type": "if_state",
          "names": [
-          "noted_event_damaged"
+          "fasten_chain"
          ],
          "effects": [
           {
-           "type": "paid_option",
-           "name": "Chain of Consequence",
-           "ways": [
-            [
-             {
-              "resource_id": "resource:core.qi",
-              "amount": 3
-             }
-            ]
-           ],
+           "type": "mark",
+           "mark": "Chained Cause",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          },
+          {
+           "type": "with_event",
+           "of": "damaged",
+           "on": "subject",
            "effects": [
             {
              "type": "mark",
-             "mark": "Chained Cause",
+             "mark": "Chained Victim",
              "applies_to": "target",
              "duration": {
               "kind": "minutes",
               "amount": 1
              }
-            },
-            {
-             "type": "with_event",
-             "of": "damaged",
-             "on": "subject",
-             "effects": [
-              {
-               "type": "mark",
-               "mark": "Chained Victim",
-               "applies_to": "target",
-               "duration": {
-                "kind": "minutes",
-                "amount": 1
-               }
-              }
-             ]
             }
            ]
           }
@@ -13729,6 +13786,7 @@
        "type": "remove_condition",
        "applies_to": "self",
        "conditions": [
+        "state.fasten_chain",
         "state.noted_event_damaged",
         "state.noted_event_healed",
         "state.noted_event_temp_hp_gained",
@@ -21168,7 +21226,8 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.both_pans_full": {
    "text_sha256": "6e2c548f78d3e74578842dcc3ef9d773dbbe13b403aeee1c53dbf3740d66045f",
@@ -23672,18 +23731,18 @@
              "duration": {
               "kind": "until_removed"
              }
+            },
+            {
+             "type": "mark",
+             "applies_to": "target",
+             "mark": "Leading String",
+             "duration": {
+              "kind": "until_end_of_turn"
+             }
             }
            ]
           }
          ]
-        },
-        {
-         "type": "mark",
-         "applies_to": "target",
-         "mark": "Leading String",
-         "duration": {
-          "kind": "until_end_of_turn"
-         }
         }
        ]
       }

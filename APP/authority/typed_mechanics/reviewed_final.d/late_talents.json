@@ -1820,7 +1820,7 @@
          "label": "Choose a Threaded enemy within 60 feet",
          "costs": [
           [
-           "resource:core.qi",
+           "cp",
            4
           ]
          ],
@@ -1841,6 +1841,12 @@
              "rule": {
               "counts_bloodied": true
              }
+            },
+            {
+             "type": "state",
+             "name": "price_due",
+             "applies_to": "target",
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           }
@@ -1855,15 +1861,12 @@
      "event": "damaged",
      "by": "self",
      "on": "enemy",
-     "subject": "price_in_red",
-     "unless": "price_paid",
+     "subject": "price_due",
      "effects": [
       {
-       "type": "state",
-       "name": "price_paid",
-       "label": "The Price in Red is paid",
-       "applies_to": "self",
-       "duration": "until_end_of_your_next_turn"
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.price_due"
       },
       {
        "type": "damage",
@@ -3001,24 +3004,44 @@
      "applies_to": "ally"
     },
     {
-     "type": "end_effect",
-     "applies_to": "ally",
-     "conditions": [
-      "dream_sleep",
-      "unconscious"
-     ],
-     "select": "any",
-     "count": "all"
-    },
-    {
-     "type": "stand_up",
-     "applies_to": "ally"
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "distance_ft": "half_speed",
-     "no_opportunity_attacks": true
+     "type": "damage_recipient_effects",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "chooser": "target",
+       "name": "Wake immediately",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Wake and move",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "ally",
+           "conditions": [
+            "dream_sleep",
+            "unconscious"
+           ],
+           "select": "any",
+           "count": "all"
+          },
+          {
+           "type": "stand_up",
+           "applies_to": "ally"
+          },
+          {
+           "type": "movement",
+           "applies_to": "ally",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ],
+         "while_target": "unconscious|dream_sleep"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [],
@@ -6653,8 +6676,10 @@
     {
      "type": "if_state",
      "states": [
-      "empty_handed",
-      "focused"
+      [
+       "empty_handed",
+       "focused"
+      ]
      ],
      "effects": [
       {
@@ -7815,6 +7840,7 @@
             "who": "hostile",
             "count": 3,
             "within_ft_of_first": 30,
+            "range_from_user": false,
             "exclude_first": true,
             "allow_none": true,
             "prefer": "all_hostile",
@@ -8587,6 +8613,7 @@
      "from": [
       "first"
      ],
+     "sight": false,
      "range_ft": 0,
      "area": {
       "shape": "cone",
@@ -9697,6 +9724,7 @@
      "type": "extra_targets",
      "who": "hostile",
      "area_only": true,
+     "sight": false,
      "requires_mark": "Saber Wound",
      "choose": false,
      "count": "any",
@@ -9705,7 +9733,19 @@
        "type": "spend_mark",
        "applies_to": "target",
        "mark": "Saber Wound"
-      },
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "mark": "Saber Wound",
+     "by": "self",
+     "answers_own": true,
+     "of": [
+      "tianxia.talent.sabers.the_crescent_comes_home"
+     ],
+     "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
@@ -11419,6 +11459,18 @@
         [
          {
           "resource_id": "resource:core.qi",
+          "amount": 4
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 4
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
           "amount": 4
          }
         ]
@@ -15426,7 +15478,7 @@
    "target": {
     "kind": "any_creature",
     "any_side": true,
-    "count": 5,
+    "count": 1,
     "requires_mark": "Waning Mark"
    },
    "duration": {
@@ -15434,38 +15486,60 @@
    },
    "effects": [
     {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "mark": "Waning Mark",
+     "of": [
+      "tianxia.talent.yin.one_breath_short_of_winter"
+     ],
+     "answers_own": true,
+     "to": "subject",
+     "effects": [
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Still Air",
+        "center": "target",
+        "shape": "sphere",
+        "size_ft": 15,
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      }
+     ]
+    },
+    {
      "type": "spend_mark",
      "mark": "Waning Mark",
      "applies_to": "target"
     },
     {
-     "type": "zone",
-     "zone_spec": {
-      "name": "Still Air",
-      "center": "target",
-      "shape": "sphere",
-      "size_ft": 15,
-      "duration": {
-       "kind": "until_start_of_your_next_turn"
+     "type": "extra_targets",
+     "who": "any",
+     "count": 4,
+     "range_ft": 120,
+     "sight": false,
+     "bearing_mark": "Waning Mark",
+     "prefer": "all",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Waning Mark",
+       "applies_to": "target"
       }
-     }
+     ]
     },
     {
      "type": "extra_targets",
      "who": "hostile",
      "count": "any",
+     "range_ft": 0,
+     "sight": false,
      "choose": false,
-     "requires_state": [
-      "2 of inside still air|not winter_checked"
-     ],
+     "requires_state": "inside still air",
      "effects": [
-      {
-       "type": "state",
-       "name": "winter_checked",
-       "label": "Winter save",
-       "applies_to": "target",
-       "duration": "until_end_of_turn"
-      },
       {
        "type": "save",
        "applies_to": "target",
