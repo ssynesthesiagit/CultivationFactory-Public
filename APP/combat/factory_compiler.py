@@ -6888,7 +6888,9 @@ def _resolve_targets(modifier: dict[str, Any], modifier_mechanic: dict[str, Any]
     for target in modifier.get("targets") or []:
         candidates = owned_by_name.get(_norm_name(target), [])
         same_aspect = [key for key in candidates if mechanics[key].get("aspect_id") == modifier_mechanic.get("aspect_id")]
-        if not candidates and home:
+        not_owned = not candidates and home and any(row.get("aspect_id") == home and _norm_name(row.get("act_name") or row.get("name")) == _norm_name(target)
+                                                          for row in mechanics.values())  # it means an ability of that name, which this character does not have
+        if not candidates and home and not not_owned:
             # A printed short name ("a Shove" for Brutal Shove; "Mist Basin" for Basin: Mist): the one ability of the
             # talent's own Aspect whose name holds all of its words (owner 2026-09-27, the talent-category audit).
             words = set(_norm_name(target).split())

@@ -280,3 +280,10 @@ def test_a_version_spares_allies_in_an_area():
     f = Fight(["FIRE_BASE_CONFLAGRATION", "version.fire.hearth_flame"], qi=20, cl=10)
     f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith(f"Conflagration at {f.foe.position.x},{f.foe.position.y}")))
     assert f.ally.current_hp == f.ally.maximum_hp and f.foe.current_hp < f.foe.maximum_hp
+
+
+def test_what_changes_an_ability_one_lacks_changes_no_other():
+    """Otherwise a version of Darkness without its areas gets the area's augments on "Hide in Darkness", and some of its fights cannot begin."""
+    f = Fight(["TAL_DARK_MELD", "version.dark.meld_into_dark", "TAL_DARK_HIDE_IN_DARKNESS", "tianxia.talent.dark.darkness_augments_utility"], cl=8)
+    names = {row.display_name for row in f.e.action_catalog.values()}
+    assert "Meld: Hide in Darkness" in names and not [name for name in names if "Greater Darkness" in name or "Directional Darkness" in name]
