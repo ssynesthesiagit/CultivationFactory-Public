@@ -581,6 +581,8 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
     from .typed_executor import _effect_dice, _roll, block_healing, condition_rule_instances, condition_rules
     from .typed_amounts import effect_flat
 
+    if not ctx.actor.active:
+        return  # it has left the fight
     amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
                                                                 formula=eff.get("formula")), "HP_COST")
     if amount > 1:

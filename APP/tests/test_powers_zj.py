@@ -4,6 +4,7 @@ import pytest
 
 from combat import life_state, needle, objects
 from combat.effect_cover import WallSection
+from combat.typed_executor import reaction_walks
 from tests.foundation_fight import *
 from tests.test_cost_alternatives import SWORD_KIT
 
@@ -161,3 +162,12 @@ def test_a_reaction_strike_is_made_with_the_weapon_in_hand(own, signature, force
         script(f.e, [15] * 9)
         answer(who=ME)
         assert {e.payload["damage_type"] for e in f.e.events[before:] if e.event_type == "DAMAGE_COMMITTED" and e.actor_id == ME} == kinds
+
+
+@pytest.mark.parametrize("height", [0, 1])
+def test_a_step_taken_as_a_reaction_starts_at_the_height_of_the_one_who_steps(height):
+    f = fight()
+    f.me.position = f.me.position.model_copy(update={"z": height})
+    above = f.foe.position.model_copy(update={"z": height})
+    walks = reaction_walks(f.e, f.me, 5)
+    assert f.foe.position not in walks and (above in walks) == bool(height)
