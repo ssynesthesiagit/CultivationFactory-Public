@@ -708,7 +708,8 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
                     collect(child)
         collect(row.get("effects") or [])
         text = "\n".join(evidence)
-    costs = costs_text(action.costs if action else row.get("costs"))
+    costs = costs_text(action.costs if action else row.get("costs") and engine.effective_costs(
+        engine.state.actors[context["reactor_id"]], feature, [cost_parts(cost) for cost in row["costs"]]))
     if row.get("resource_id"):
         if row.get("block") == "damage_soak":
             spend = trigger.get("automatic_spend")

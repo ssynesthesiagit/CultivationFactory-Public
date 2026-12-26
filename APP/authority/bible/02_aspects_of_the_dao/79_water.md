@@ -130,7 +130,7 @@ Call the primordial sea across valley, fortress, or mountain pass (`300-ft radiu
 ## Variant Scriptures
 
 - **Source-Bound River Scripture:** Cannot conjure Created Water without an existing Water Source/gourd; gain **`+20 ft` Water range** and **`+PB` damage/healing** when drawing from natural water.
-- **Still-Pool Scripture:** Trade violent waves (*Tidal Wave*, *Tsunami*) for *Still Surface Method* free, **`+2` Save DC** on Mist/Illusion/Scrying, and doubled *Restorative Waters* cleansing.
+- **Still-Pool Scripture:** Trade violent waves (*Tidal Wave*, *Heaven-Falling Tsunami*) for *Still Surface Method* free, **`+2` Save DC** on Mist/Illusion/Scrying, and doubled *Restorative Waters* cleansing.
 - **Salt-Bitter Scripture:** Your water burns wounds with stinging brine—add **`+1d6` Acid/Necrotic** vs Bloodied foes, but lose healing/purification talents.
 - **Mercy-Rain Scripture:** Halve Water damage vs living non-hostile foes; *Cleansing Water* and *Restorative Waters* cost **-1 CP (min 1)** and affect +1 ally.
 - **Vessel-Bound Tidal Scripture:** Channel all CP Water talents through a sacred gourd, jade jar, or fan; gain **+2 max Basins** and *Water Shield* free at CL 5.

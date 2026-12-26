@@ -321,7 +321,7 @@
       "command": "mount",
       "command_range_ft": 1000,
       "requires": [
-        "BEASTMASTERY_BASE_RIDER_PACKAGE"
+        "BEASTMASTERY_BASE_RIDER_PACKAGE#steed"
       ]
     },
     "TAL_DEATH_ROUSE_LESSER_DEAD": {

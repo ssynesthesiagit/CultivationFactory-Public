@@ -2028,7 +2028,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "modifier": null,
    "options": null,
    "after": null,

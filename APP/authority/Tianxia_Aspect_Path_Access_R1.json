@@ -38,7 +38,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 7,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "b84c69913b418f971770d3e719c2d7a88d0a219cd44917d8da97982ab55f5f78",
     "body_refining_variant": {
      "line": 203,
      "variant_id": "tianxia.brvariant.alchemy.body-as-cauldron",
@@ -154,7 +154,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 7,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "body_refining_variant": {
      "line": 174,
      "variant_id": "tianxia.brvariant.beastmastery.iron-saddle-body",
@@ -224,7 +224,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
     "line": 7,
-    "file_sha256": "c36d970bbf9609cad1454ffa293246021648090a48ce8466e83b9705619773a7",
+    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21",
     "body_refining_variant": {
      "line": 197,
      "variant_id": "tianxia.brvariant.blacksmith.furnace-body-hammer-bone",
@@ -943,7 +943,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
     "line": 7,
-    "file_sha256": "47a0be508ca6696a7ab4f9484a3cf736390fb52aca827164d9bbd76443df4202",
+    "file_sha256": "d60643ba80c7885cecc70f3d2df2c400fbcadecbc751d5758fd7eaee344ffa99",
     "body_refining_variant": {
      "line": 140,
      "variant_id": "tianxia.brvariant.jester.acrobat-of-the-crooked-step",
@@ -1060,7 +1060,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
     "line": 7,
-    "file_sha256": "fd79b035273fdf71edc6cfcbf7b228c7ac1651630092e279ed5f474cb69f21c9",
+    "file_sha256": "64473def48b996ce9be7c5558e38271ca467324a028c17ad560df37ecb9fc652",
     "body_refining_variant": {
      "line": 141,
      "variant_id": "tianxia.brvariant.metal.iron-marrow-body",
@@ -1175,7 +1175,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
     "line": 7,
-    "file_sha256": "c90812c8331407ea7936c8e118dc6a416959225cc3179a128cc7af3720c51d34"
+    "file_sha256": "d6e4f26f737030cc1b4d1e2237818094a55721776ea11df6ce3ea99d8a3047fc"
    },
    "type": "Martial Precision Aspect (Acupuncture Gates, Nerve Locks, Meridian Seals, Interrupts & Pulse-Reading)",
    "power": false
@@ -1194,7 +1194,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
     "line": 7,
-    "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80",
+    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5",
     "body_refining_variant": {
      "line": 135,
      "variant_id": "tianxia.brvariant.protection.living-bulwark-body",
@@ -1241,7 +1241,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
     "line": 7,
-    "file_sha256": "360dbf1c0592a96628cbc537590827d2cfb58f73267c3fc819aa4c16bddd0cce"
+    "file_sha256": "e45a0b115636fa6a8c6f60bfc2d4fb2ccc69ad02b16538c36589a73ecf57553d"
    },
    "type": "Meta-Cultivation Power Aspect (Dispelling, Countering, Qi Bonds, Technique Modulation, Multi-Aspect Harmonics & Wild-Qi Control)",
    "power": true
@@ -1513,7 +1513,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
     "line": 7,
-    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9",
+    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150",
     "body_refining_variant": {
      "line": 142,
      "variant_id": "tianxia.brvariant.source.stone-bone-source-body",
@@ -1671,7 +1671,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "line": 7,
-    "file_sha256": "1a81d1facea7a94eed60b7a2cabd07875f36623b2683e5d3a9c73f24e16cde69",
+    "file_sha256": "9ac003faba496b34ab25242e139655b4afbe1270dc875e8434a7c20603a79f64",
     "body_refining_variant": {
      "line": 135,
      "variant_id": "tianxia.brvariant.thread.tendon-silk-body",
@@ -1811,7 +1811,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
     "line": 7,
-    "file_sha256": "c6a5954988fdad3e7714e04b819796fbdbabd7abc1dbc86bee28e7fc874c200b",
+    "file_sha256": "6299fee4594dd0a39751db8060576188451daeefdbfa2052b1935c713c304df4",
     "body_refining_variant": {
      "line": 146,
      "variant_id": "tianxia.brvariant.water.tidal-body",
@@ -1928,7 +1928,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
     "line": 7,
-    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b",
+    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76",
     "body_refining_variant": {
      "line": 131,
      "variant_id": "tianxia.brvariant.yang.overfull-vessel-body",

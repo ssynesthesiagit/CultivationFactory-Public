@@ -3,7 +3,7 @@
   "name": "Jambudvipa",
   "native": "Jambu",
   "hanzi": "閻浮提",
-  "line": "Sixty cities, nine hundred gods and nobody in charge. What you say aloud before witnesses is a wall, and people live behind it.",
+  "line": "A hundred and thirty walled cities, nine hundred gods and nobody in charge. What you say aloud before witnesses is a wall, and people live behind it.",
   "looks": "ancient India, saris, dhotis and turbans, carved stone temples",
   "map": {
     "size": [1248, 2096], "scale": 3.4,
@@ -15,6 +15,7 @@
     "sheet": {"name": "Painted Map of Jambudvipa", "value_gt": 40, "text": "The land with its cities, on cotton stiff with paint. Round each wall runs one line in the colour of that city's law, and the map maker has written beside it what one must not do there."},
     "none": "God-Dealer Potti in Banyan Market sells painted ones, dear, with a god thrown in. A map maker went to the Kingdom of the Monkeys to put it on his, and the monkeys have it now.",
     "by": "by river boat and ox cart, from pilgrims' inn to pilgrims' inn",
+    "gate": "20 | 1 | one for each of its nine gates, and they are not on speaking terms | Whoever has broken their word today puts it right aloud, under the arch, before they pass. The fourth gate is shut at dusk already, and people do not care to say why. | It calls from the fields in voices that one knows, and asks to be let in because it is cold. In the morning neat footprints stand before the gates in a queue.",
     "works": "they rowed, carried a rich pilgrim's bed after him and washed pots in every inn on the way"
   },
   "speech": ["Jambu speech"],
@@ -129,7 +130,7 @@
     "a tiger in a merchant's waistcoat, who bows, gives his name and his street, and asks whether it is true that nobody would miss them"
   ],
   "primer": [
-    "Jambudvipa is a broad hot country in the south-west, behind the Serpent's Spine and the great jungle: red earth, brown rivers, rains that come once a year and are waited for like a guest. Its tools are old: bronze and iron, palm leaves to write on, ox carts, sewn ships, bows, elephants. There is no gunpowder weapon. Nobody rules the whole of it. There are sixty walled temple-cities and as many small kings between them, each with its own calendar, its own gods and its own right answer. They quarrel all day, marry each other, trade, and have never once agreed to be conquered.",
+    "Jambudvipa is a broad hot country in the south-west, behind the Serpent's Spine and the great jungle: red earth, brown rivers, rains that come once a year and are waited for like a guest. Its tools are old: bronze and iron, palm leaves to write on, ox carts, sewn ships, bows, elephants. There is no gunpowder weapon. Nobody rules the whole of it. There are a hundred and thirty walled temple-cities, with small kings between them, and each city belongs to a god, has a law of its own at its gate, and bars that gate at its own hour. They quarrel all day, marry each other, trade, and have never once agreed to be conquered.",
     "In Jambudvipa people trust the voice. What somebody has said aloud before witnesses holds: a sale, a marriage, a threat. Paper is for foreigners. The highest form of it is the vow, and children are taught to be careful with it like with a knife. People argue as others eat. A quarrel about the gods or about a fence may be taken to a public debate, and whoever loses serves the winner's teacher for a year. It is polite to interrupt. To say nothing is taken for a threat.",
     "The walls of the cities are formations, and what they are made of is what the people have promised each other. Every morning before sunrise each house draws its piece of the pattern on its doorstep, in rice flour. As long as enough doorsteps are drawn nothing can come in from outside, and there is a great deal outside at night. By noon ants and sparrows have eaten it. Next morning it is drawn again. A smudged doorstep is a disgrace: somebody in that house has broken their word. A bare one is a hole, and the neighbours will do anything about a hole.",
     "Everybody here has lived before, and the Court of Former Lives keeps account of it. A birth-reader tells people who they were, and by that it is decided which well they drink from, whom they may marry and what they still owe. A debt outlives its debtor, and so does a murder. The rich were saints, every one of them, and have it confirmed again each year for a fee. The poor were always something dreadful. Many see through it, and hardly anybody says so aloud, since what is said aloud holds.",

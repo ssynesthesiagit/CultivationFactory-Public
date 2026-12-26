@@ -346,7 +346,7 @@
   },
   "TAL_SCOUNDREL_FANCY_FOOTWORK": {
    "text_sha256": "f615ea98dc5d980db74460971ec45edbb2e8c900de75e15453d21c31776a4a92",
-   "effects": null,
+   "effects": [],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",

@@ -780,7 +780,8 @@ function you() {
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
     view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
-  idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))) : null,
+  idle && view.wall ? el("p", {}, view.wall) : null,
+  idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button(view.wall ? "Wait for the gate" : "Sleep", () => send("sleep", ""))) : null,
   ...stays(idle),
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
@@ -847,9 +848,9 @@ function map() {
   const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
     className: one.level === undefined ? `city ${one.here ? "here" : ""}` : `stamp ${one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.level ?? "");
   const every = [...cities, ...roads, ...halls], marks = new Map(every.map(one => [one, mark(one)]));
-  const goes = one => one.here ? el("p", { className: "muted" }, "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
+  const goes = one => one.here ? el("p", { className: "muted" }, view.wall || "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
     : busy || one.shut ? null : set(one.level === undefined ? "travel" : one.board ? "hall" : "errand", one);
-  const tells = one => one.level === undefined ? [one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
+  const tells = one => one.level === undefined ? [one.gate ? el("p", {}, one.gate) : null, one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
     el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),
     one.shut && standing ? el("p", { className: "muted" }, one.shut) : null] : one.level === "?" ? [el("p", {}, "It is on no map, and nobody can tell you how deep it goes. What one sees before it is the only warning.")] : [
     el("p", {}, `What lives there has come as far as ${one.rung}. Every move is a roll against `, el("strong", {}, one.hard), one.hard > 20 ? ", and a 20 on the die always does it" : "", `. Fail two of three, and you go home with nothing.`),

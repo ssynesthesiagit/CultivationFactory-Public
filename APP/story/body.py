@@ -12,7 +12,7 @@ import random
 import re
 
 from character_creation import feature_choices
-from combat import portraits, table_advance, table_foundation
+from combat import aspect_versions, portraits, table_advance, table_foundation
 from combat.tabletop import TabletopError
 from creation.climb import Climb
 from creation.dice import Dice
@@ -47,8 +47,9 @@ NONE_MADE = {"forged": []}  # the Story has no question for a Forged Technique y
 
 
 def _choices(level: int, chosen: dict[str, list[str]]) -> dict[str, list[str]]:
-    """What is chosen on the way to a level. In the Story nobody has more arts than their levels give, and nobody enters a second path."""
-    return {"second_path": [], **{f"training:{number}": [] for number in range(1, level + 1)}, "foundation_stage": ["Awakened"], **chosen}
+    """What is chosen on the way to a level. In the Story nobody has more arts than their levels give, and nobody enters a second path
+    or takes a version of an Aspect without being asked."""
+    return {"second_path": [], "versions": [], **{f"training:{number}": [] for number in range(1, level + 1)}, "foundation_stage": ["Awakened"], **chosen}
 
 
 class Bodies:
@@ -68,7 +69,7 @@ class Bodies:
         learned = [held["background_talent_record_id"], *held["learned_talent_record_ids"]]
         return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": 12 if one["data"]["path"] == "Body Refining" else 8,
                 "pool": stats["primary_resource"]["name"], "most": stats["primary_resource"]["maximum"], "key": sheet_key(sheet), "scores": table_advance.current_scores(sheet),
-                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned), "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
+                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned) - len(aspect_versions.held(learned)), "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
                 "arts": [*sheet["path_and_subpath"]["path_feature_record_ids"], *held["automatic_aspect_component_record_ids"], *learned],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
                 "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
@@ -115,7 +116,7 @@ class Bodies:
         data, path, insight = one["data"], "tianxia.path." + mortal.slug(one["data"]["path"]), "tianxia.origin_insight." + mortal.slug(one["data"]["insight"]["name"])
         raised, first, second = mortal.raised_by(data), *learned
         return self._make(one["name"], data["aspect"], 1, {
-            "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second],
+            "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second], "versions": [],
             "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{raised}:2"], "origin": [insight], "origin_skill": self._born_with(insight, data),
             "scores": [f"{key}:{score - 2 * (key == raised)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
 

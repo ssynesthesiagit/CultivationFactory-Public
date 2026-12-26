@@ -166,7 +166,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 37,
     "end_line": 37,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "b84c69913b418f971770d3e719c2d7a88d0a219cd44917d8da97982ab55f5f78",
     "text_sha256": "10830dcea9daccdb516c6361f263e10cb74d863288390900a5c374977a1537d6"
    },
    "activation": {
@@ -283,7 +283,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 32,
     "end_line": 35,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400"
    },
    "activation": {
@@ -325,7 +325,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "line": 84,
     "end_line": 84,
-    "file_sha256": "08ecebfd3095d723e33cee70a5413e466564a002ff410a070fcde22639de02d0",
+    "file_sha256": "b84c69913b418f971770d3e719c2d7a88d0a219cd44917d8da97982ab55f5f78",
     "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
    },
    "activation": {
@@ -523,7 +523,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 46,
     "end_line": 46,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4"
    },
    "activation": {
@@ -578,7 +578,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 126,
     "end_line": 126,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "ba8e90373de18dd63ac68bae0160206a1144838f9a6e435ebfaa924555f98e6d"
    },
    "activation": {
@@ -621,7 +621,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 48,
     "end_line": 48,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52"
    },
    "activation": {
@@ -724,7 +724,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 50,
     "end_line": 50,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b"
    },
    "activation": {
@@ -1360,7 +1360,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
     "line": 57,
     "end_line": 57,
-    "file_sha256": "038344bccec8f0f346d27258869c54a8e68b58038ad740b478ee4614477c9fe0",
+    "file_sha256": "3fac6c2e12fff4d0077ef957c6d9baeeaeec96f49a06b10609095453cf96bb9a",
     "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e"
    },
    "activation": {
@@ -1657,7 +1657,7 @@
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
     "line": 76,
     "end_line": 76,
-    "file_sha256": "c36d970bbf9609cad1454ffa293246021648090a48ce8466e83b9705619773a7",
+    "file_sha256": "07b01b457d37d2d225389e3db779459c23f65518007c5bb44ed1c9c9ff995f21",
     "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
    },
    "activation": {

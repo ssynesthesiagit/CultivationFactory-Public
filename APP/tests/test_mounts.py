@@ -125,6 +125,19 @@ def test_a_riderless_character_has_no_mount():
     assert not [a for a in e.state.actors.values() if (a.summon or {}).get("mountable")]
 
 
+@pytest.mark.parametrize("walked, more", [(True, 8), (False, 0)])  # PB 4 twice at CL 10
+def test_an_offensive_rider_keeps_the_steed_and_gives_up_only_skillful_riding(walked, more):
+    e = fight(rider_bundle(["version.beastmastery.offensive_rider"]), foe_at=(4, 12) if walked else (4, 8))
+    me, mount, foe = actors(e)
+    assert mounts.mount_of(e, me) is mount and not [row for row in e.typed_passive_rows[ME] if row.get("block") == "save_damage_scale"]
+    foe.armor_class = 1
+    if walked:
+        walk(e, (3, 10))
+    take(e, "Unarmed Strike", FOE)
+    rolled = [ev.payload["total"] for ev in e.events if ev.event_type == "DAMAGE_ROLLED"]
+    assert foe.maximum_hp - foe.current_hp == rolled[0] + more
+
+
 def test_the_mount_follows_the_riders_move_at_the_mounts_speed(plain_bundle):
     e = fight(plain_bundle)
     me, mount, _ = actors(e)

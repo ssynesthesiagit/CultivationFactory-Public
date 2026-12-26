@@ -141,7 +141,7 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
 
 def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """What the owner's Path takes off one of its techniques each turn (trait ``technique_cheaper``: {"of" (an Aspect, abilities, improvements or tags),
-    "amount", "minimum"}), while this turn's use is left. Only a technique it makes cheaper spends the use."""
+    "amount", "minimum"}), while this turn's use is left ("once": "fight": the fight's). Only a technique it makes cheaper spends the use."""
     from .effect_eligibility import once_gate
     from .event_filters import _names
     from .source_compilation import _traits
@@ -154,7 +154,7 @@ def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {"source": source_id, "aspect": _aspect(source_id)}
     own = {*_names(typed), *str((typed.get("modifier") or {}).get("id")).split("+"), typed.get("aspect")}
     return next(((key, row) for row in traits
-                 if own & set(row["of"]) and not once_gate(engine, actor, key := f"cheaper:{row['feature_id']}", "turn")), None)
+                 if own & set(row["of"]) and not once_gate(engine, actor, key := f"cheaper{'_round_fight' if row.get('once') == 'fight' else ''}:{row['feature_id']}", "turn")), None)
 
 
 def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:

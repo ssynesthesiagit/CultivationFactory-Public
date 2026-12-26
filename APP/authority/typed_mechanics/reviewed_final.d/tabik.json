@@ -986,7 +986,7 @@
      }
     ]
    },
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Dirty Trick or Steal",

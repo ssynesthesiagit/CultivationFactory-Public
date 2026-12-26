@@ -250,13 +250,16 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         if asks := contracts()[key].get("acquisition"):
             answers.setdefault(asks.get("aspect_id") or asks["talent_id"], []).append({"feature_id": key, "choice": choice})
     gained = {cl: trained(menus, choices, cl) for cl in span}
-    now = {key for lists in gained.values() for ids in lists for key in ids}
+    # The versions of Aspects, and the talents they bring, are chosen once for all these levels.
+    versions = [key for slot, picked in choices.items() if slot == "versions" or slot.startswith("gift:") for key in picked]
+    now = {*versions, *(key for lists in gained.values() for ids in lists for key in ids)}
     table = {**saved, "levels": [], "feature_picks": {**saved["feature_picks"], **{key: pick for key, pick in picks.items() if not contracts()[key].get("acquisition")}},
              "feature_choices": [*saved["feature_choices"], *(row for key, given in answers.items() if key not in now for row in given)]}
 
     def learned(record_id: str, cl: int, **more: Any) -> dict[str, Any]:
         return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
 
+    table["talents"] = [*saved["talents"], *(learned(key, span[0] if climbing else 1, gm=False) for key in versions)]
     paths = list(choices["path"])
     for cl in span:
         before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbing and cl == span[0] else table).items() if key not in ("levels", "notes")}

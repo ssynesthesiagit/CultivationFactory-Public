@@ -29,6 +29,7 @@ from stage2.formulas import evaluate_formula
 from stage2.insight_authority import insight_resources
 from projector import path_feature_statistics
 
+from . import aspect_versions
 from .ability_scores import ABILITIES, base_scores as current_scores, score_modifier as ability_modifier
 from .realm_bands import REALMS, realm_of
 from .sheet_fields import (
@@ -628,6 +629,8 @@ def talent_status(record: dict[str, Any], have: dict[str, Any]) -> dict[str, Any
     if str(record.get("prerequisite_evaluation_status") or "").startswith("UNRESOLVED"):
         gm = True
         reasons.append(f"GM: {record.get('raw_prerequisite_text') or 'prerequisite the rules cannot check'}")
+    if version := aspect_versions.closed(record["canonical_talent_id"], have["talents"]):
+        reasons.append(f"closed by {version}")
     hard = [reason for reason in reasons if not reason.startswith("GM: ")]
     return {"legal": not hard and not gm, "gm": gm and not hard, "reasons": reasons}
 
@@ -939,6 +942,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     for row in table["talents"]:
         if row.get("id") and (row["id"] not in learned or feature_choices.repeatable(row["id"])):
             learned.append(row["id"])
+    gone = aspect_versions.given_up(learned)
+    automatic = [key for key in automatic if key not in gone]
     block.update({"aspect_record_ids": aspects, "automatic_aspect_component_record_ids": automatic, "learned_talent_record_ids": learned})
     existing_forged = out.get("forged_techniques")
     added_forged = [row["technique"] for row in table["forged"] if isinstance(row.get("technique"), dict)]

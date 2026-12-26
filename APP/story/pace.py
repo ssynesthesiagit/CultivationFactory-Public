@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, dao, days, fight, great, hidden, mind, mortal, mysteries, signs, standing
+from . import atlas, book, danger, dao, days, fight, great, hidden, mind, mortal, mysteries, signs, standing, walls
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -105,7 +105,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), "accuse": 1}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), "accuse": 1}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -224,6 +224,8 @@ def onward(scene, told: str) -> dict:
     """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for. Whoever the last one was ``told`` about has had their turn."""
     if scene.rank == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
         return {"leap": bell(scene)}
+    if walls.barred(scene):
+        return {"left": 0, "leap": walls.dawn(scene)}
     (at, when), now = _when(scene), scene.world.now
     text, place, more = hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
@@ -343,7 +345,8 @@ def go(scene, leap: dict) -> list[dict]:
     if "hidden" in leap:
         hidden.lies(scene, leap["hidden"], atlas.spot(scene), near=True)
     town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city
-    scene.on_go([], leap["place"]["name"], leap["place"]["about"], town)
+    scene.on_go(gone := [], leap["place"]["name"], leap["place"]["about"], town)
+    marks += [mark for mark in gone if mark["type"] != "go"]  # where they are stands over the passage
     begins(scene, leap)
     if "promise" in leap:
         promise = world.thing(leap["promise"])

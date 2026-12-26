@@ -9,7 +9,7 @@ from typing import Any, Callable, Iterable
 
 import path_keys
 from character_creation import acquisition_choices, feature_choices
-from combat import table_advance, table_foundation, table_growth
+from combat import aspect_versions, table_advance, table_foundation, table_growth
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
@@ -30,6 +30,7 @@ CAP = 20
 RISE_LEVELS = (4, 8, 12, 16, 19)
 INWARD = ("An Aspect teaches you its base arts at once, and opens the rest of its arts to you. A Body Refiner's Qi stays in the body: arts that others "
           "send out work by touch or around you, and most Aspects strengthen your body in return.")
+VERSIONS = "A version changes one of your Aspects: you give something up and gain something for it. Each Aspect has one at most, and it stays."
 
 Option = dict[str, Any]
 Why = Callable[[str], str | None]
@@ -88,6 +89,7 @@ class Walk:
         self.dao()
         for cl in range(1, self.level + 1):
             self.grow(cl)
+        self.versions()
         self.craft()
         self.gear()
 
@@ -354,6 +356,32 @@ class Walk:
             picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
         open_ids = set() if self.quiet else {*legal(picked), *picked}
         return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else "No room or budget left for it.", True, None, **extra)
+
+    def versions(self, began: int = 0) -> None:
+        """A version for each Aspect that has none yet, once its other arts are known, and the talents that versions bring.
+        ``began``: the level up to which those held before have brought theirs."""
+        name, label, known, picked = "versions", "Versions of your Aspects", self.have["talents"], []
+        before, options = aspect_versions.held(known), [row for key in sorted(self.have["aspects"]) for row in self.menus.versions.get(key, ())]
+        aspect_of = {row["id"]: row["group"] for row in options}
+        if wanted := self.wanted.get(name):
+            last = {aspect_of.get(key, key): key for key in wanted}.values()  # of two for one Aspect
+            self.dropped += [{"slot": name, "label": label, "id": key, "name": self.menus.names[key], "why": "Each Aspect has one version at most."} for key in wanted if key not in last]
+            self.wanted = {**self.wanted, name: [*last]}
+        if needs := len({*aspect_of.values()}) - len(before):
+            picked = self.slot("arts", name, label, options, needs=needs, optional=True, level=self.level, line=VERSIONS, why=lambda key: aspect_versions.refused(key, known))
+        known.update(picked)
+        for key, row in sorted({**before, **aspect_versions.held(picked)}.items()):
+            for number, gift in enumerate(row["version"].get("gives", ())):
+                if (began if key in before else 0) < gift["from_cl"] <= self.level:
+                    self.gift(f"gift:{key}:{number}", row, gift["of"])
+
+    def gift(self, name: str, version: dict[str, Any], of: list[str]) -> None:
+        """A talent for nothing: the printed one, one of several, or, when none of those is left, any other of the Aspect."""
+        left = [key for key in of if key not in self.have["talents"] and (len(of) == 1 or self.why_talent(key) is None)]
+        left = left or [key for key in self.near(version["aspect_id"]) if self.why_talent(key) is None]
+        if left:
+            for record_id in self.one_or_ask("arts", name, f"Talent from {version['name']}", [self.menus.talents[key]["option"] for key in left], level=self.level):
+                self.learn_talent(record_id, self.level)
 
     def craft(self) -> None:
         """What the finished character makes of its arts: Forged Techniques from level 5, one Immortal Art with each level from 15 on."""

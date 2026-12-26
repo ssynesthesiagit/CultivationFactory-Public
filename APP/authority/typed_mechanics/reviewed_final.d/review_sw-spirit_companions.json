@@ -1079,7 +1079,7 @@
    ]
   },
   "tianxia.talent.stars.constellation_that_names_the_unreachable": {
-   "effects": null,
+   "effects": [],
    "options": [
     {
      "label": "Against a creature",

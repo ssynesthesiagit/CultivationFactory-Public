@@ -2266,7 +2266,7 @@
     "concentration": false
    },
    "target": null,
-   "effects": null,
+   "effects": [],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:146",
    "origin": "reviewed",

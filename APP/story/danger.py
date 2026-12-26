@@ -6,7 +6,7 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import days, fight, mind, mortal, roads, treasures
+from . import days, fight, mind, mortal, roads, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -131,6 +131,7 @@ def rolled(scene, kind: list[str], threat: dict | None = None) -> tuple[dict, st
 
 def booked(scene, roll: dict) -> None:
     """What a roll has cost, once it is told."""
+    walls.holds(scene, roll)
     if "gives" in roll:
         scene.marks.append(treasures.gone(scene.world, scene.world.thing(roll["gives"])))
     if "hours" in roll:

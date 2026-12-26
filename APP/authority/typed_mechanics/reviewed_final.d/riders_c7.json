@@ -6136,7 +6136,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -7766,7 +7766,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -14537,7 +14537,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -32295,7 +32295,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -32551,7 +32551,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": null,
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },

@@ -190,7 +190,7 @@ Condense an entire Realm crossing into a single glowing elixir:
 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
-- **Field Alchemist:** Trade high-tier Rare+ pill crafting (until unlocked by story) for **Furnace Vent**, **Numbing Smoke**, and **`+2 × PB`** max Reagent Stock.
+- **Field Alchemist:** Trade high-tier Rare+ pill crafting (until unlocked by story) for **Furnace Vent**, **Choking Smoke Pellet**, and **`+2 × PB`** max Reagent Stock.
 - **Pill Hall Traditionalist:** Trade combat Action *Field Formulae* for **Batch Refinement** (or *Rapid Refinement* below CL 5) and **`+2`** to all workshop Alchemy Checks.
 - **Poison Furnace:** Medicinal pills cost `+25%`, but gain **Poison Pill** (or *Corrosive Distillate* below CL 5) free and **ignore Poison Resistance** on Alchemy talents.
 

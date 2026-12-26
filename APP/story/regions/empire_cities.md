@@ -241,3 +241,11 @@ Pine Surf, the last harbour of the north-east, under the Whisperpine Cliffs. The
 - The wind in the pines sounds like a crowd that has just been told something. People stop on the street and wait for the end of it.
 - Ships for the islands leave from here with those who do not want to be seen at Yanpu.
 - The Empire ends at the last house. It has a sign on it that says so, and on the back of the sign the forest people have written an answer that nobody has had translated.
+
+## Jade Law City
+6 | 71.2 60.8 | by the market barges on the capital canal
+Warrant Painter Du | A man of 47 with fine arched brows and a tuft of brush hair tucked behind his ear. | He gives every wanted man his own nose. His younger brother used Red Furnace Hunger in the market and Du needs the stallholders to be a little uncertain.
+Here a weak man can have an afternoon of prodigious strength on the blood of a neighbour. Use Red Furnace Hunger in public and the formation under the market feels the rush of blood qi through the paving. A witness can set the watch on him too.
+- A warrant for the man's death travels to the gates in a red tube. A runner with a good pair of legs can sometimes get there ahead of his face.
+- The stallholders get his likeness and risk losing their pitches if they sell him even a pear. One fruit woman has her whole family studying noses.
+- Blood from the butchers runs in a separate gutter down to the canal. A paving man has opened the channel and found a pair of human footprints in the bottom pointing uphill.

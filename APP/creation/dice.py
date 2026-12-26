@@ -31,7 +31,7 @@ class Dice:
     def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
         """``needs`` different options for this slot, the fitting ones more often."""
         if optional:
-            needs = 0 if name in ("wielded", "second_path") else 1
+            needs = 0 if name in ("wielded", "second_path", "versions") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -163,7 +163,10 @@ class Dice:
             fit *= 0.01
         return fit
 
-    _aspect_talent = _bonus = _talent
+    _aspect_talent = _bonus = _gift = _talent
+
+    def _versions(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return 12.0 if self.main(walk, option) else 1.0
 
     # ------------------------------------------------------------------ the few that are not a plain list
 

@@ -321,7 +321,9 @@ def copies(items):
     for item in items:
         source = item.get("item_id")
         properties = str(catalog.get(source, {}).get("properties") or "")
-        if not re.search(r"\bThrown\b", properties, re.I):
+        # a thrown weapon leaves the hand, and two alike in one hand each are a pair (a Paired weapon is its own)
+        if not re.search(r"\bThrown\b", properties, re.I) and (
+                catalog.get(source, {}).get("attack_kind") != "melee" or re.search(r"\b(Two-Handed|Paired(?! Method))\b", properties, re.I)):
             out.append(item)
             continue
         changed = True

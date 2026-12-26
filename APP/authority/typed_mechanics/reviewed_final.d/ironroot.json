@@ -504,7 +504,7 @@
   },
   "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
    "text_sha256": "f4ab549a947025be5ef30be082b79cd27d9c50188c24678520d398a19269987a",
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,

@@ -1965,7 +1965,7 @@ def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]
 
 def _paid_as_able(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, Any]:
     """"1 CP or Focus": the row at the first of its printed prices the creature can pay now."""
-    price = next((price for price in (row["costs"], *row["or_costs"]) if _generic_affordable(engine, actor, {"costs": price})), None) if row.get("or_costs") else None
+    price = next((price for price in (row["costs"], *row["or_costs"]) if _generic_affordable(engine, actor, {**row, "costs": price})), None) if row.get("or_costs") else None
     return row if price is None else {**row, "costs": price}
 
 
@@ -1992,11 +1992,15 @@ def _holds(engine: Any, actor: Any, resource_id: str, amount: int = 1) -> bool:
     return answer is None or bool(answer)
 
 
+def _listed_costs(row: dict[str, Any]) -> tuple[tuple[str, int], ...]:
+    return tuple((cost["resource_id"], int(cost.get("amount") or 0)) for cost in map(cost_dict, row.get("costs") or []))
+
+
 def _generic_affordable(engine, actor: Any, row: dict[str, Any]) -> bool:
     from .deferred_damage import reservable
     from .mark_limits import payable
 
-    return all(_holds(engine, actor, cost_dict(cost)["resource_id"], cost_dict(cost)["amount"]) for cost in row.get("costs") or []) \
+    return all(_holds(engine, actor, pool, amount) for pool, amount in engine.effective_costs(actor, row["feature_id"], _listed_costs(row))) \
         and all(payable(engine, actor, effect) for effect in row.get("effects") or [] if effect.get("type") == "spend_mark" and (effect.get("within_ft") or effect.get("applies_to") == "self")) \
         and reservable(engine, actor, row.get("effects") or [], row.get("numbers") or {})
 
@@ -2131,14 +2135,12 @@ def _spend_once(engine: Any, actor: Any, row: dict[str, Any]) -> None:
 def _spend_generic(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
     # _open has reserved this use before payment can open nested checkpoints.
     _spend_once(engine, actor, row)
-    costs = [cost_dict(raw) for raw in row.get("costs") or []]
-    for raw_cost in costs:
-        cost = cost_dict(raw_cost)
-        if cost["resource_id"] == "movement":
+    listed = _listed_costs(row)
+    for resource_id, amount in listed:
+        if resource_id == "movement":
             from .flight import restrict
-            restrict(engine, actor, cost["amount"])
-        elif cost.get("amount"):
-            engine._spend_resource(actor, cost["resource_id"], cost["amount"], row["feature_id"])
+            restrict(engine, actor, amount)
+    engine._spend_costs(actor, [(pool, amount) for pool, amount in listed if pool != "movement" and amount], row["feature_id"])
     if not row.get("free"):
         return _notify_reaction_committed(engine, actor, row)
     if any(cost_dict(cost).get("amount") for cost in row.get("costs") or []):

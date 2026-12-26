@@ -49,7 +49,7 @@ from .display_text import augment_toggle_label
 from .effect_rows import walk_effects as _walk
 from .gate2_runtime_models import ActionDefinition, ActorTemplate, DiceSpec, EconomyKind, ResourceDefinition
 from .on_hit_data import require_on_hit
-from .body_variants import BESIDE, REACH, inward, path_synergies, reach_of_rules, reaction_reach
+from .body_variants import BESIDE, REACH, far, inward, path_synergies, reach_of_rules, reaction_reach
 from .chosen_system import system_of
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
@@ -238,6 +238,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
             weight += pounds * row["quantity"]
         items.append({"key": row["key"], "item_id": row["item_id"], "name": row["name"], "quantity": row["quantity"],
                       "weight_lb": f"{(pounds or 0) * row['quantity']:g}", "kind": "armor" if row["category"] else "item",
+                      **({"category": row["category"]} if row["category"] else {}),  # light, medium, heavy or shield
                       "worn": row["key"] == worn or row["key"] in worn_treasures,
                       **({"body_slot": row["body_slot"]} if row.get("body_slot") else {}),
                       **({"ability_enhancement": row["ability_enhancement"]} if row.get("ability_enhancement") else {}),
@@ -1076,6 +1077,7 @@ def _named_pools(ids: list[str], mechanics: dict[str, Any], resources: dict[str,
             if feature_id in ids:
                 maximum = max(maximum, _named_amount(raised, numbers, maximum))
         more = sum(_named_amount(amount, numbers, 0) for feature_id, amount in (definition.get("more_if_owned") or {}).items() if feature_id in ids)  # "+2 Prepared Limit"
+        more += sum(_named_amount(((mechanics.get(key) or {}).get("pools") or {}).get(name.lower()), numbers, 0) for key in ids)  # what an owned ability adds to this pool
         maximum += more
         initial = maximum if definition.get("start") == "max" else min(maximum, _named_amount(definition.get("start"), numbers, 0) + (more if definition.get("start") else 0))
         resource_id = "resource:named." + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
@@ -1433,12 +1435,37 @@ def of_level(node: Any, cl: int) -> Any:
                           if key in ("options", "answers", "while_active") and isinstance(value, list) else value, cl) for key, value in node.items()}
 
 
+_DICE = (4, 6, 8, 10, 12)
+
+
+def _rolled(damage: dict[str, Any], step: int = 0, dice: int = 0, each: int = 0) -> None:
+    """This damage with dice so many sizes bigger or smaller, so many more of them, and so much more for each die."""
+    size = lambda sides: _DICE[max(0, min(4, _DICE.index(sides) + step))]
+    if damage.get("dice"):
+        damage["dice"] = {"count": damage["dice"]["count"] + dice, "sides": size(damage["dice"]["sides"])}
+    if damage.get("dice_by_cl"):
+        damage["dice_by_cl"] = [[low, high, count + dice, size(sides)] for low, high, count, sides in damage["dice_by_cl"]]
+    if each:
+        damage["flat_by_cl"] = [[low, high, count * each] for low, high, count, _ in damage.get("dice_by_cl") or [(1, 40, damage["dice"]["count"], 0)]]
+
+
+def _without(rows: list[Any], kinds: list[str]) -> list[Any]:
+    """These effects without those of these types, however deep they lie."""
+    return [{key: _without(value, kinds) if isinstance(value, list) else value for key, value in row.items()} if isinstance(row, dict) else row
+            for row in rows if not (isinstance(row, dict) and row.get("type") in kinds)]
+
+
+def _listed(states: str | list[str] | None) -> list[str]:
+    return [states] if isinstance(states, str) else list(states or [])
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
     thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do, "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
-    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
+    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
+    no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
 
@@ -1471,6 +1498,24 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for part in [part for part in (record, *(record.get("options") or [])) if part.get("cost")] if upgrade.get("or_pays") else ():
             part["cost"] = [*part["cost"], *([{**price, "resource": upgrade["or_pays"]} if price["resource"] == "cp" else price for price in way]
                                           for way in part["cost"] if any(price["resource"] == "cp" for price in way))]
+        if upgrade.get("needs"):
+            record["activation"]["needs"] = [*_listed(record["activation"].get("needs")), upgrade["needs"]]
+        if upgrade.get("at_most_ft"):
+            for part in (record, *(record.get("options") or [])):
+                if far(part.get("range"), upgrade["at_most_ft"]):
+                    part["range"] = {"kind": "feet", "feet": upgrade["at_most_ft"]}
+        if upgrade.get("aim"):
+            for part in (record, *(option for option in record.get("options") or [] if option.get("target"))):
+                part["target"] = {**(part.get("target") or {}), **upgrade["aim"]}
+        if upgrade.get("drop"):
+            for part, own in [(part, own) for part in (record, *(record.get("options") or []), record.get("modifier") or {}) for own in ("effects", "options") if part.get(own)]:
+                part[own] = _without(part[own], upgrade["drop"])
+        if upgrade.get("damage"):
+            for row in _every_row([record.get(part) for part in ("effects", "options", "modifier", "answers", "attack")]):
+                if row.get("type") in ("damage", "extra_damage"):
+                    _rolled(row, **{word: upgrade["damage"].get(word, 0) for word in ("step", "dice", "each")})
+                    if row.get("damage_types") and upgrade["damage"].get("types"):
+                        row["damage_types"] = upgrade["damage"]["types"]
         for number, more in (upgrade.get("numbers") or {}).items():
             record["more_numbers"] = {**record.get("more_numbers", {}), number: record.get("more_numbers", {}).get(number, 0) + more}
         if upgrade.get("rewrite"):
@@ -1548,10 +1593,11 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
     for target, upgrade in ((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids):
         for part, words in {**{part: upgrade.get(part) or {} for part in ("zone", "attack", "shield_face")}, **(upgrade.get("rows") or {})}.items():
-            # last: every button the others added makes the changed area, attack or Face too
-            for effect in _walk([*changed[target]["effects"], *(changed[target].get("options") or []), *(changed[target].get("while_active") or [])]) if words else ():
+            # last: every button the others added makes the changed area, attack or Face too, as does each choice of a menu and what a zone
+            # does. A list gets longer; a table by level is replaced.
+            for effect in list(_every_row([changed[target]["effects"], changed[target].get("options"), changed[target].get("while_active")])) if words else ():
                 if effect.get("type") == part:
-                    effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) else copy.deepcopy(more)
+                    effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
                                    for key, more in words.items()})
         for word, more in (upgrade.get("by_label") or {}).items():
             for option in changed[target].get("options") or []:
@@ -2621,7 +2667,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     held = {picked(owner_sheet, key): mechanics[key]["holds"] for key in ids if "holds" in (mechanics.get(key) or {})}
     ids += held
     mechanics = {**mechanics, **{part: held_record(mechanics[part], how) for key, how in held.items() for part in mechanics[key].get("split_into", [key])}}
-    ids = [child for key in ids for child in ([f"{forms[key]}#{picked(owner_sheet, key)}"] if key in forms else (mechanics.get(key) or {}).get("split_into", [key]))]
+    versions = [mechanics[key]["version"] for key in ids if "version" in (mechanics.get(key) or {})]
+    ids += [key for version in versions for key, level in version.get("brings", {}).items() if numbers["cl"] >= level]
+    gone = {key for version in versions for word in ("never", "without") for key in version.get(word, ())}
+    ids = [child for key in ids for child in ([f"{forms[key]}#{picked(owner_sheet, key)}"] if key in forms else (mechanics.get(key) or {}).get("split_into", [key])) if child not in gone]
     if any(key.startswith("insight.") and key not in admitted_insights for key in ids):
         ids = _admit_insight_ids(ids, mechanics, diagnostics, insight_boundaries)
     # Acquisition namespaces can describe the same owned record (including an
@@ -3124,7 +3173,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                         choosable.append(choice_entry)
                 else:
                     skipped["passive"].append(mechanic["name"])
-            elif not mechanic.get("modifier") and mechanic_id not in blocks["defended"]:
+            elif not mechanic.get("modifier") and "version" not in mechanic and mechanic_id not in blocks["defended"]:
                 skipped["passive"].append(mechanic["name"])
             continue
         options = mechanic.get("options") or []
@@ -3381,7 +3430,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for row in blocks["passives"]:
         if row["block"] != "natural_weapon":
             continue
-        dice, _ = _dice(str(row.get("dice") or "1d4") + " Bludgeoning")
+        grown = next((f"{count}d{sides}" for low, high, count, sides in row.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None)
+        dice, _ = _dice(f"{grown or row.get('dice') or '1d4'} Bludgeoning")
         made = row.get("made")  # a weapon a technique makes: held while its state lasts, struck with the Cultivation Attack bonus
         if made:
             attack = {"type": "attack", "attack_kind": "weapon", "count": attacks, "on_hit": [{"type": "damage", "weapon_damage": True}, *passive_on_hit("weapon")]}

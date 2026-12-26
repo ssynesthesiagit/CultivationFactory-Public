@@ -1053,7 +1053,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.combat_strokes_mobility#ink_cloud": {
-   "effects": null,
+   "effects": [],
    "options": [
     {
      "label": "Lightly Obscured",

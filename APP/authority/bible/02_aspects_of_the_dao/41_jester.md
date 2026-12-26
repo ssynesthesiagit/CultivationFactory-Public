@@ -111,7 +111,7 @@ Stand lightly outside every grave rule of dignity (grounded acrobatics, impossib
 **Prerequisite:** CL 15+
 - **Mocking Heaven's Decree (*Reductio ad Absurdum*, Reaction, 60 ft, Expend Focus, 1/LR):** When any foe activates a Domain, Realm Evolution, or 5+ CP technique, force a choice: **abandon it** **or** resolve it and take **`10d10` Psychic damage**, **Flustered**, lose its Bonus Action next turn, and suffer **Disadvantage on all rolls** until end of its next turn.
 - **The Whole Court Laughs (*Court of Words*, Reaction, Expend Focus, 1/SR):** When a Foil rolls a nat 1 or misses/fails by 5+, Charisma save: **Fail** = **`8d10` Psychic**, **Flustered**, Speed **0**, and **no Bonus Actions** until end of your next turn.
-- **Ten-Thousand Masks Procession (*Thousand Faces*, Action, 60-ft aura, Conc 1 min, Expend Focus, 1/LR):** Allies gain `+15 ft` Speed, Advantage vs Charmed/Frightened, and free 10-ft shifts when foes get Flustered; enemies entering/starting turn save (Wisdom) or take **`6d8` Psychic** and become **Flustered** + `−10 ft` Speed (half damage on pass).
+- **Ten-Thousand Masks Procession (*Thousand Faces, One Mistake*, Action, 60-ft aura, Conc 1 min, Expend Focus, 1/LR):** Allies gain `+15 ft` Speed, Advantage vs Charmed/Frightened, and free 10-ft shifts when foes get Flustered; enemies entering/starting turn save (Wisdom) or take **`6d8` Psychic** and become **Flustered** + `−10 ft` Speed (half damage on pass).
 
 ---
 
@@ -127,7 +127,7 @@ Bow politely and place the foe on an impossible stage—it must immediately choo
 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
-- **Mock-Praise Remonstrant:** Cannot learn *Grand Entrance* or *Thousand Faces*. **Benefit:** Gain **Excellent Idea** free and `+1` to Jester Save DCs on Mock-Praise Punchlines.
+- **Mock-Praise Remonstrant:** Cannot learn *Grand Entrance* or *Thousand Faces, One Mistake*. **Benefit:** Gain **Excellent Idea** free and `+1` to Jester Save DCs on Mock-Praise Punchlines.
 - **Actor of Borrowed Robes:** Cannot learn *Ridiculous Weapon* or *Thrown Slipper Rebuke*. **Benefit:** Gain **Borrowed Expression** free and halve observation time for studied roles.
 - **Dancing Acrobat:** Foils must physically **see** you (audio-only Punchlines disabled). **Benefit:** Gain **Pratfall Exit** or **Dancing Fool** free and **`+10 ft` Speed**.
 

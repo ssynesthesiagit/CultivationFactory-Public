@@ -9,13 +9,13 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, scars, souls, standing, stones, treasures, trial, voice, war
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, scars, souls, standing, stones, treasures, trial, voice, walls, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
     "rest": ["TIME", "REST", "HEAL"],
-    "sleep": ["TIME", "REST", "HEAL", "GO"],
+    **dict.fromkeys(("sleep", "gate"), ["TIME", "REST", "HEAL", "GO"]),
     "open": ["COIN", "GO"],
     "errand": ["GO"],
     "again": ["GO", "HEAL"],
@@ -35,7 +35,7 @@ SETTLED = {
     "settle": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("cross", "travel"), ["TIME", "REST", "GO", "COIN"]),
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
-ROOM = {"cross": "230 words at most, in four", **dict.fromkeys(("travel", "hall", "sign", "cave", "trace", "accuse"), "200 words at most, in three or four")}  # a passage of this kind has more to tell than the others
+ROOM = {**dict.fromkeys(("cross", "gate"), "230 words at most, in four"), **dict.fromkeys(("travel", "hall", "sign", "cave", "trace", "accuse"), "200 words at most, in three or four")}  # a passage of this kind has more to tell than the others
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
@@ -265,6 +265,8 @@ class Table:
                 meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | mysteries.meant(scene, text))))
                 if meant and kind == "you":
                     kind, text = meant
+                if kind == "sleep" and walls.barred(scene):
+                    kind = "gate"
                 if kind == "know":
                     text = f"{self._judge(dao.HOLDS, dao.claim(scene.actor, text), dao.VERDICT)} {text}"
                 untold = scene.party["data"].get("untold", [])
@@ -681,6 +683,11 @@ class Table:
         return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking in a sentence.{odds}{own}{dreamt} "
                 f"{caves.called(scene) or pace.wakes(scene)})")
 
+    def _gate(self, party_id: int, scene: gm.Scene, _) -> str:
+        """Whoever sleeps before a barred gate waits for it."""
+        told = self._rolled(party_id, scene, walls.night)
+        return f"({told}{'' if scene.fell else ' ' + pace.wakes(scene)})"
+
     def _join(self, party_id: int, scene: gm.Scene, friend: str) -> str:
         """Somebody comes in who is known to the others from an earlier road together, or a stranger to them."""
         one, world = scene.actor, self.world
@@ -956,7 +963,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None, "nature": dao.view(one),
-            "standing": standing.view(scene), "scars": scars.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "scars": scars.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "wall": walls.view(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),

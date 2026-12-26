@@ -137,7 +137,7 @@ You speak the primordial syntax beneath all techniques—for one breath, every w
 
 - **Pure Unweaver:** Cannot learn the *Turbulence Package*; start with *Unweaving Package* + 1 bonus Unweaving talent.
 - **Gentle Circuit Keeper:** Cannot learn *Draw Current* or *Turbulent Backlash*; gain *Feed Current* free and `+PB` Temp HP to allies you feed CP.
-- **Unstable Meridian Savant:** Must start with *Turbulence Package*; *Turbulent Field* gains `+5 ft` radius (`+1d8` damage), but your first CP Qiweaving activation each combat triggers a wild-Qi surge check on yourself.
+- **Unstable Meridian Savant:** Must start with *Turbulence Package*; *Turbulent Field* gains `+5 ft` radius (`+1d8` damage), but on your first CP Qiweaving activation each combat you must pass a Constitution saving throw against your own Cultivation Save DC or take *Turbulent Field* backlash (`1d8` Force; `2d8` CL 5, `3d8` CL 11, `4d8` CL 17, as *Turbulent Field*) and suffer Disadvantage on Concentration saves until the start of your next turn.
 - **Martial Meridian Tool:** Trade *Minor Qi Arts* for *Conductive Touch* free; channel Way of Qiweaving cleanly through fists, needles, talisman brushes, or weapons *(Body Refining gateway)*.
 
 ---
