@@ -26,7 +26,7 @@ In at the old drift, out at the pass, before the customs hut opens. The buyer is
 ## Get a load down that was hung up wrong
 The Basket House | 4 | 3
 It hangs from the end of the great beam, over nothing, and the winch cannot reach it. Go out there on your stomach. The guild need not know.
-- It is a coffin, and it is not nailed down, and it has begun to swing in time with something.
+- It is a coffin, and it is not nailed down, and it swings in time with something.
 - The beam has a crack, and there is a hand in it, big and tired, which is holding it together from the other side of the wall.
 - It is the guild's fund for widows, and somebody has hung it out there so that he can say tomorrow that it has fallen.
 
@@ -55,7 +55,7 @@ Three short, one long, nine nights now. That is our sign for: do not come. I hav
 The Toll Landing | 3 | 1
 Stand on the landing, say that you know the man, and that he has always limped. Limp a little yourself. It looks natural then.
 - The man has been standing there for three days with nine witnesses, and all of them limp on a different leg.
-- He does not exist. A coat is standing there, very well stuffed, and the clerk has begun to have his doubts, and is stubborn.
+- He does not exist. A coat is standing there, very well stuffed, and the clerk has his doubts, and is stubborn.
 - One does know him. One has seen him only a short time ago, in salt, with coins on his eyes.
 
 ## Hold a place in the queue

@@ -9,7 +9,7 @@ Granny Two-Notes | A tiny old woman of 77 in a coat of rib bones, who plays the 
 A whole herd of something very large lies here, so long dead that only the ribs still stand, in rows, higher than tents. In an east wind it whistles a tune, and whoever has heard it through goes on whistling it.
 - The tune has changed. It has words since the last moon, and it is somebody's travel plan.
 - Children from the Tail live in the smallest skull and do not want to be found by the one who lives in the largest.
-- One of the skeletons has begun to grow meat, at the back, where people seldom go.
+- One of the skeletons grows meat, at the back, where people seldom go.
 
 ## Kettle Hill
 2 | 35.6 73.2 | with a cart, along the black track
@@ -63,7 +63,7 @@ The wind on the Steppe has a house: a pass between two black rocks in the north-
 7 | 58.8 45.3 | on horseback, then on a raft of bundled reeds
 Raft-Mother Nuurmaa | A brown old woman of 69 who has never stood on land and holds her nose when somebody mentions it. | Her village has been resting on somebody's back since her childhood, and she scratches it with a pole every evening, at the right spot.
 The Reed Lake tent live on floating islands of reed, with their cows, and move by hoisting the houses' felt walls as sails. They fish by night with fire. They say that the lake is a guest here, and that its three days are not over yet.
-- It is the third day. The water has begun to pack.
+- It is the third day. The water is packing.
 - One of the islands came back after nine years, with everybody on it in good health, and all of them speak as one.
 - Something down there is copying the fires, one by one, and gets better at it.
 

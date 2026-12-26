@@ -856,6 +856,7 @@ def charts(world, who, land):
 def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(danger, "presses", lambda *_: None)  # and nobody in these towns would use force
     for land in mortal.LANDS:
         roads_, cities, sheet = atlas.read(land, "roads"), atlas.read(land, "cities"), mortal.region(land)["map"]
         assert len(cities) >= 10 and not roads_.keys() & cities.keys() and set(sheet["painted"]) <= roads_.keys() | cities.keys() and sheet["lost"].keys() <= roads_.keys()
@@ -1734,7 +1735,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     [one], [this] = seen()["riddles"], mysteries.open_(world, "empire")
     culprit, others = world.thing(this["data"]["did"]), [world.thing(each) for each in this["data"]["who"] if each != this["data"]["did"]]
     assert (one["title"], one["here"], one["more"], one["found"], len(one["who"])) == (this["name"], True, True, [], 3) and "{" not in "".join(each["about"] + each["hidden"] for each in (this, culprit, *others)) and not any(each["say"] for each in one["who"])
-    assert this["hidden"] in culprit["hidden"] and not any(this["hidden"] in str(each) for each in (one, *others)) and all(days.needed(world, mortal.region("empire"), each) for each in (culprit, *others))
+    assert not any(this["hidden"] in str(each) for each in (one, culprit, *others)) and this["hidden"] not in mysteries.page(gm.Scene(world, who["party"], who["player"])) and all(days.needed(world, mortal.region("empire"), each) for each in (culprit, *others))
     luck = lambda rolled: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: rolled if (low, high) == (1, 20) else low)
     luck(20)
     start, clues = world.now, this["data"]["clues"]
@@ -1768,7 +1769,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     culprit, purse, had = world.thing(new["data"]["did"]), seen()["you"]["coin"], seen()["standing"]["attained"]
     now = play.act(who, "It goes quiet.", "TIME | 1 minute\nCOIN | you | +9 GT | for it", text=f"I do it: Accuse {culprit['name']}")
     assert f"{name} is right" in play.asked[-2] and new["hidden"] in play.asked[-2] and now["you"]["coin"] == purse + 100 * new["data"]["pays"] and now["standing"]["attained"] > had
-    assert world.thing(new["id"])["state"] == "solved" and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
+    assert world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
 
 
 def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):

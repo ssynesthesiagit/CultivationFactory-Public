@@ -14,10 +14,10 @@ Lesson: to stand on one leg in moving water until the water goes round it by its
 
 ## The Carpenter's Floor
 1 | 49.0 74.3 | Way of the Iron Fist | up the timber road, following the noise
-Master Heita | A broad woman of 44 with a pencil behind each ear and a thumb that has been hit too often. | She was paid for the house nine years ago, by a widower who wanted to marry in it. He is still waiting, and so is she, and neither of them has said a word about it.
+Master Heita | A broad woman of 44 with a stick of charcoal behind each ear and a thumb that has been hit too often. | She was paid for the house nine years ago, by a widower who wanted to marry in it. He is still waiting, and so is she, and neither of them has said a word about it.
 Apprentice with a hammer in the belt and plaster in the hair
 A house that has been nearly finished for nine years. The pupils build in the morning and fight in the afternoon, and every bout goes through at least one wall. Whoever has lost puts it up again.
-Board: a smooth cedar board with a carpenter's pencil on a string beside it, for whatever still has to be corrected
+Board: a smooth cedar board with a stick of charcoal tied to a string beside it, for whatever still has to be corrected
 Between: Two pupils hang a door back in its frame, look at it from a distance, and take it out again
 Lesson: to find with two knuckles where a wall has its beam, and a person too
 

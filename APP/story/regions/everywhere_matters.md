@@ -7,11 +7,11 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - {who} was once promised to the groom, and has a sentence ready.
 - The question is meant seriously. One of the two is being forced, and only the mortal witness is allowed to say so.
 
-## {who} has sold their shadow. It was a good price, and there was a year on it to buy it back, and the year is up at sundown. The buyer sits on the last stall in the market and is in no hurry. They want {name} to do the bargaining, because the buyer always knows what {who} is going to say. {name} can keep everything that is saved. Dogs have begun to howl at {who} already, and children to walk through them.
+## {who} has sold their shadow. It was a good price, and there was a year on it to buy it back, and the year is up at sundown. The buyer sits on the last stall in the market and is in no hurry. They draw {name} aside before the buyer can hear. "You bargain." The buyer always knows what {who} is going to say. {name} can keep everything that is saved. Dogs have begun to howl at {who} already, and children to walk through them.
 - The buyer knows it all in advance because the shadow tells him. It is happy there, and does not wish to come back.
 - He does not want money. He is after a second one, and he has been looking at the ground behind {name}.
 
-## Somebody has paid {who} two gold to sit in a certain chair tonight, between the evening bell and midnight, and to answer to a certain name. {who} has found out that the last three who sat in it have moved away without taking their things. They cannot give the money back, since it is spent. They want {name} to sit there with them and answer in turns, so that whatever is asking gets muddled. {name} gets the good coat of the last one.
+## Somebody has paid {who} two gold to sit in a certain chair tonight, between the evening bell and midnight, and to answer to a certain name. {who} has found out that the last three who sat in it have moved away without taking their things. They cannot give the money back, since it is spent. They make room on the chair for {name}. "We can answer in turns. That ought to muddle it." {name} gets the good coat of the last one.
 - An old woman comes and talks to her dead son for three hours. That is all. The other three could not bear it, and left out of shame.
 - The name belongs to somebody who is due tonight. Whoever answers to it goes along.
 
@@ -27,15 +27,15 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - The gardener is still there. He was told a thousand years ago to let nobody in, and he has been longing for company for nine hundred and ninety of them.
 - The hour in there is a year out here, and {who} knew it.
 
-## Somebody tied a red thread around the well rope yesterday, and today a quiet person in grey is sitting next to {who} everywhere. A knife has been ordered, and by custom {who} may know it from noon on. Nobody who is laughing at that moment is killed; that is the rule of the guild. {who} is not a cheerful person. They want {name} to make them laugh until midnight, at any price, and the thing is that they are paying by the hour.
+## Somebody tied a red thread around the well rope yesterday, and today a quiet person in grey is sitting next to {who} everywhere. A knife has been ordered, and by custom {who} may know it from noon on. Nobody who is laughing at that moment is killed; that is the rule of the guild. {who} is not a cheerful person. "Make me laugh till midnight, {name}. Name your price." They count out the first hour's pay.
 - {who} tied the thread themselves, half a year ago, on a very bad day, and had forgotten it. It can be untied by the one who tied it.
-- The quiet person has been in the trade for thirty years, has never seen anybody try so hard, and has begun to laugh as well. That has never happened, and there is no rule for it.
+- The quiet person has been in the trade for thirty years, has never seen anybody try so hard, and laughs as well. That has never happened, and there is no rule for it.
 
 ## In the pond by the road the picture blinks later than one does. {who} has found that out, and has been making a living of it: people pay a copper to be frightened. Since noon, however, {who}'s own picture has been standing at the edge with folded arms, and it will not come when {who} does. It has told {who} what it wants. It wants a picture of its own, and it has chosen {name}. If {name} looks in for as long as one can hold one's breath, it goes back to work. {who} offers a whole day's takings.
 - It wants to be seen by somebody once. Nobody ever looks at the picture; they are all looking at themselves.
 - When one has looked long enough one is standing on the other side, and up there somebody is dusting off {name}'s knees.
 
-## A very tired old woman has asked {who} to hold something for her, just for an hour, and has gone to lie down in the shade. It is a key as long as a hand. {who} cannot let go of it any more. It is getting warmer, and from far off, from above, somebody has begun to knock. {who} would like {name} to wake the old woman. She sleeps with a smile, she has not slept for eleven hundred years, and {who} has a feeling that one ought to ask her something first. For that they want to have {name} beside them.
+## A very tired old woman has asked {who} to hold something for her, just for an hour, and has gone to lie down in the shade. It is a key as long as a hand. {who} cannot let go of it any more. It is getting warmer, and from far off, from above, somebody knocks. {who} would like {name} to wake the old woman. She sleeps with a smile, she has not slept for eleven hundred years, and {who} has a feeling that one ought to ask her something first. For that they want to have {name} beside them.
 - It fits every lock there is. She has kept it from being used, and all her trouble is that people have always been so polite as to give it back.
 - The knocking comes from this side. She is only the last in a long row of those who were asked to hold it for a moment.
 
@@ -47,17 +47,25 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - He is always the same one. A story has caught him, he has to say these words in every town, and he has not had a hot meal for eighty years.
 - He was sent. Whoever gets up and strikes him gets a letter from a great house tomorrow, with a duel in it, and {who} is paid for each one.
 
-## There is a second set of footprints beside {who}'s, and it has been there since the crossroads. It is polite. It stops when they stop. {who} has talked to it, as one should, about the weather, the harvest and their mother, for eleven miles, and has nothing left to say. There are two miles to the bridge. They want {name} to come along and go on talking, and must not be left alone with it before then. The footprints have just moved over to {name}'s side, with interest.
+## There is a second set of footprints beside {who}'s, and it has been there since the crossroads. It is polite. It stops when they stop. {who} has talked to it, as one should, about the weather, the harvest and their mother, for eleven miles, and has nothing left to say. There are two miles to the bridge. "Walk with me as far as the bridge, {name}. Keep talking. I daren't be alone with it." The footprints have just moved over to {name}'s side, with interest.
 - It would like to hear how a certain story ends. It died in the middle, and has been walking beside people for a hundred years to find somebody who knows it.
 - It is keeping count of lies. Anybody who gets to the bridge without one may ask it something, and {who} has three so far.
 
-## {who} is being followed by a very small storm. It is about as big as a cartwheel, it hangs over them, and it rains and flashes in it. It was meant for a master two streets away who was breaking through and ducked. Heaven does not take such a thing back. {who} has heard that a bolt must have a fault to go for, and that it will take somebody else's if that is greater. They have been walking after people all day long, hopefully. They want {name} to help them find someone who deserves it, by evening, because it is growing.
+## {who} is being followed by a very small storm. It is about as big as a cartwheel, it hangs over them, and it rains and flashes in it. It was meant for a master two streets away who was breaking through and ducked. Heaven does not take such a thing back. {who} has heard that a bolt must have a fault to go for, and that it will take somebody else's if that is greater. They have been walking after people all day long, hopefully. They look up at the storm and then at {name}. "Help me find somebody who deserves it before dark. It's growing."
 - It has already taken its aim, and it is the master who ducked. It is only waiting until {who} leads it to his door.
 - It has grown fond of {who}. When it has to strike in the end it will do it as gently as it can, and somebody will come out of it who can do things.
 
-## In the snow, or what lies there like snow this morning, people are walking who went by years ago, half transparent, about their business. They come past every hour. {who} has recognised one: themselves, twelve years younger, running, with something under the coat, and looking over their shoulder in terror. They do not remember it. They want {name} to run beside it when it comes by the next time and see where it goes, because {who} gets sick when they try. They promise half of what was under the coat.
+## In the snow, or what lies there like snow this morning, people are walking who went by years ago, half transparent, about their business. They come past every hour. {who} has recognised one: themselves, twelve years younger, running, with something under the coat, and looking over their shoulder in terror. They do not remember it. "When it comes by again, {name}, run beside it and see where it goes." When {who} tries to follow, they are sick. They promise half of what was under the coat.
 - It was a child, and it was brought to safety. {who} paid for forgetting it, so that nobody would be able to ask them.
 - It is running away from {name}, who can be seen quite clearly, eleven steps behind.
+
+## A flea has got into a cultivator's blood and taken up the same art. Each time it jumps it travels about thirty yards and lands with the weight of a bullock. The last jump went through a mule. Flat on the ground, {who} is pushing a warm sausage along on the end of a stick. They want {name} to prick it and run. The cultivator pays for each flea brought back alive. He has just begun to scratch the other leg.
+- The cultivator breeds them for war and pays to get the breeding females back. The males die after a single jump.
+- The cultivator caught them dressing the sores of a sick mule. He can draw the qi out of a whole brood through a single live flea.
+
+## A man with a flute is playing for the first time since his stroke. His wife sits opposite him working the fingers of his left hand. People stop to listen. From under her elbow {who} slides a page of music towards {name}. They want it turned over before he gets to the bottom. On the back is the tune his wife walked in to at their wedding. She has just caught sight of it and taken her hand away. He plays on one note.
+- His wife chose the tune for his first solo. She felt him move his fingers and let go so he could earn his first supper since the stroke.
+- He chose the tune to make his wife play at being married to him for one more evening. She has agreed to stay until he can earn his supper alone.
 
 # A town
 
@@ -65,7 +73,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - It is pointing at the house of whoever left it by the road, forty years ago. The door is open, and somebody old is laying the table for one more.
 - It never wanted to arrive anywhere. It wants to be asked what its name is, and nobody has thought of it.
 
-## A tea kettle turned a hundred years old this morning and has opened its eyes. It belongs to {who}, who had a cheat for a grandfather, a drunkard for an uncle and a secret of their own, and the kettle was there for all of it. It has begun to tell the neighbours, in order. It is at the grandfather. {who} would like {name} to talk it round, buy it or drop it, and offers three silver, before it gets to last autumn.
+## A tea kettle turned a hundred years old this morning and has opened its eyes. It belongs to {who}, who had a cheat for a grandfather, a drunkard for an uncle and a secret of their own, and the kettle was there for all of it. It is telling the neighbours, in order. It is at the grandfather. {who} would like {name} to talk it round, buy it or drop it, and offers three silver, before it gets to last autumn.
 - The kettle has only one wish. It wants tea made in it again, properly, and the family has been using a newer one.
 - What happened last autumn was done by a neighbour. The kettle saw it, and {who} has been thinking for months that it was they themselves.
 
@@ -85,7 +93,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - The fish is quite all right. The bride's jewel was swallowed by one of them, and with it the letter that was rolled up in the ring.
 - It is meant for the father, and the cook is his daughter. She has reasons, and she will tell {name} what they are if asked.
 
-## The butcher's scales have been getting lighter since yesterday: everything the man owns weighs a little less each hour. This morning a cow of his drifted against the roof. {who} works for him and has to hold on to him by the belt. The Weigher does that to cheats, and there is only one thing for it: all whom he has cheated must be asked for their pardon before sunset, and there is a list. They want {name} to run one half of it. {name} may keep every copper that people refuse to take back.
+## The butcher's scales have been getting lighter since yesterday: everything the man owns weighs a little less each hour. This morning a cow of his drifted against the roof. {who} works for him and has to hold on to him by the belt. The Weigher does that to cheats, and there is only one thing for it: all whom he has cheated must be asked for their pardon before sunset, and there is a list. They tear the list in two and hand {name} half. "Run." {name} may keep every copper that people refuse to take back.
 - Everybody forgives him but one, and she would like to see him go up.
 - The butcher has cheated nobody. The scales are false by the guild's order, and the guild has eleven members at a table next door, holding on.
 
@@ -101,11 +109,11 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - It is the brother. He has died, and is still being counted.
 - They need one more by evening. The cloth is the uniform, and it is {who}'s size.
 
-## The skeleton in the cave has turned down everybody. It holds out a jade slip, asks one question in a dry voice, and slaps those who answer cleverly. A clan has been raising a girl for this for fifteen years, exactly to its taste, and today she was slapped too. {who} is her nurse. They want {name} to go in before the clan loses patience with the child, and to say whatever comes into {name}'s head. The clan pays a gold tael for whatever works. The girl is sitting outside on a stone and is happy for the first time.
+## The skeleton in the cave has turned down everybody. It holds out a jade slip, asks one question in a dry voice, and slaps those who answer cleverly. A clan has been raising a girl for this for fifteen years, exactly to its taste, and today she was slapped too. {who} is her nurse. They point {name} towards the cave. "Go in before they lose patience with the child." Whatever comes into {name}'s head will do for an answer. The clan pays a gold tael for whatever works. The girl is sitting outside on a stone and is happy for the first time.
 - It asks what one had for breakfast. It died alone, and everybody has always told it about the Dao.
 - It has already chosen: the girl, as she came out laughing. Now she would have to be told.
 
-## {who} has caught a fox in a trap by the henhouse, and it has offered them its debts. Half the town owes it a favour: the judge, the midwife, two honest widows. {who} would only have to let it go. They have thought about it, and got frightened, and now they want {name} to do the bargaining, for foxes are bad at saying no to strangers. Whatever {name} gets out of it is shared. The fox has begun to cry in a very practised way, and one of the honest widows is coming up the path.
+## {who} has caught a fox in a trap by the henhouse, and it has offered them its debts. Half the town owes it a favour: the judge, the midwife, two honest widows. {who} would only have to let it go. They have thought about it, and got frightened, and now they want {name} to do the bargaining, for foxes are bad at saying no to strangers. Whatever {name} gets out of it is shared. The fox cries in a very practised way, and one of the honest widows is coming up the path.
 - All it says is true, and the favour that the widow owes it is the killing of whoever finds out about it.
 - It let itself be caught. It is old, and has been looking for somebody to whom it could leave all that.
 
@@ -113,11 +121,11 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - He leaves it out because he has forgotten it. It was his wife's part. He would be free if he heard it from somebody who does not fall down.
 - It is always another note. Put together they make the end of the tune, and somebody is writing it down across the street, with three crosses on the page.
 
-## A Lantern barge has tied up for the night, and in the morning something is always left on the landing that somebody in town has been needing for years. This time it is a child of four, washed and combed, with a label: For {who}. They have lived alone for twenty years and they are standing in front of it as before a judge. They want {name} to take the child back before the last light is round the bend. {name} may ask the Lantern People for anything that is not nailed down. The child has taken {name} by the finger, to be on the safe side.
+## A Lantern barge has tied up for the night, and in the morning something is always left on the landing that somebody in town has been needing for years. This time it is a child of four, washed and combed, with a label: For {who}. They have lived alone for twenty years and they are standing in front of it as before a judge. "Take the child back, {name}, before that last light goes round the bend." {name} may ask the Lantern People for anything that is not nailed down. The child has taken {name} by the finger, to be on the safe side.
 - Twenty years ago {who} was left on a landing too, somewhere else, with a label, and ran away from the people it was for.
 - The label has been rubbed out and written over. It was meant for somebody who has already been waiting for half an hour behind the shed, crying.
 
-## The gods of three small shrines are on strike. They have sat down in the road, about knee high, and will let no cart through until somebody has listened to them. {who} is a carter with melons, and it is hot. They want {name} to hear the gods out, for the gods have turned down {who} on account of something about a melon rind. Nobody has talked to these three in years, and they speak all at once. {who} gives a tenth of the load, and there will be a great many flies about it if it takes longer than until noon.
+## The gods of three small shrines are on strike. They have sat down in the road, about knee high, and will let no cart through until somebody has listened to them. {who} is a carter with melons, and it is hot. "Will you hear the gods out, {name}?" The gods have turned {who} down over a melon rind. Nobody has talked to these three in years, and they speak all at once. {who} gives a tenth of the load, and there will be a great many flies about it if it takes longer than until noon.
 - They have seen something come up the road at night, for four nights, and nobody asked them. It is nearly here.
 - They have been offered a better place, by somebody who collects gods, and they would like to be asked to stay.
 
@@ -137,7 +145,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - He is looking for the real one, he has recognised it too late, and he is by no means the only one.
 - {who} knows it already. They want somebody to say it, so that it need not be them.
 
-## Two people with paper faces have rented the same room from {who}, and a third is on the stairs. All of them pay in advance, in gold, and all of them have asked, quite by the way, about the old bowl in which {who} feeds the cat. {who} is not stupid. They want {name} to sit in the kitchen tonight, with the cat, and at midnight to hold an auction. One tenth is {name}'s. The cat has never been so fat, now that one comes to think of it.
+## Two people with paper faces have rented the same room from {who}, and a third is on the stairs. All of them pay in advance, in gold, and all of them have asked, quite by the way, about the old bowl in which {who} feeds the cat. {who} is not stupid. They pull a kitchen stool out for {name}. "Sit here with the cat tonight. At midnight open the bidding." One tenth is {name}'s. The cat has never been so fat, now that one comes to think of it.
 - The bowl does fill up by itself, and whoever eats out of it is never full. The cat is eleven years old and has been hungry for ten of them.
 - It is the cat they have come for.
 
@@ -148,6 +156,14 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 ## A grown-up person has knocked at {who}'s door, forty years old, with a beard, and says that he is {who}'s child who will be born in the spring. He knows the tune {who} hums. He has come a long way, he has an hour, and he asks {who} not to do something next week, and cannot say what, because his mouth shuts when he tries. {who} is beside themselves. They want {name}, who has nothing to do with it, to ask him questions to which he can nod. They will do for {name} whatever he nods to.
 - It works, and he grows paler with each nod. If nothing happens next week, he will be somebody else.
 - He is no one's child. He goes from door to door with it, wherever a cradle stands ready, and he is sick for somebody to call him so.
+
+## In the square a man is having his statue made a little taller. The sculptor has sawn him through at the waist and is fitting in a course of bricks. There is just room inside for the small boy who has been throwing dung at it. A pair of toes sticks out of the join. From the scaffold {who} lowers a bucket to {name}. They want the mortar sent up. The man sits opposite with his purse open, paying each helper as the bucket passes his window.
+- The toes belong to the sculptor's daughter. She climbed in to brace the statue after the boy knocked out a prop. She needs mortar to hold the bricks while she climbs out through the back.
+- The toes belong to the boy. The sculptor's daughter lured him in to recover a sling. Her father bricked up the opening at the back while the boy was looking for it.
+
+## When the funeral passes the cookshop the bearers lower the coffin to let the widow have a good kick at it. She gives it two. The lid rises an inch and a smell of roast duck comes out. On the far side {who} is paying out a cord across the street at ankle height. They want {name} to lift the far end when the bearers start again. The hungry crowd behind the coffin has been following it since the ovens opened.
+- The widow is smuggling food past a siege ration for the officers. The bearers took the ducks out of the ovens where the street bakes its bread.
+- The widow stuffed the coffin with the ducks that killed her husband to take them to the magistrate. The cook hired {who} to scatter the evidence among the hungry.
 
 # The road
 
@@ -161,7 +177,7 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 
 ## {who} is going the same way, does not like to walk alone, and pays for company with half of what they have to eat. By noon it shows that they look at the road behind them more than at the one in front. At the fork they want to take the long way round, and offer {name} a silver to come with them.
 - A court has awarded somebody {who}'s right hand, and that somebody is an hour behind. {who} thinks the judgment unfair, and is wearing gloves.
-- Nobody is following. {who} robs people on the long way round, together with a cousin, and has begun to like {name}.
+- Nobody is following. {who} robs people on the long way round, together with a cousin, and likes {name}.
 
 ## The inn is full. {who} has the last bed, which is wide, and shares it for two coppers with someone who does not snore and asks nothing about the box. In the night something knocks in the box, politely, three times. {who} lies there with their eyes shut and breathes too evenly for someone asleep.
 - A small spirit is on its way home in it, and only wants to know whether they are there yet.
@@ -199,6 +215,14 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - It is somebody who looked like that sixty years ago. The house still pays, and still does not know why it was so angry.
 - {who} painted it. This is how they get into conversation with people who can look after themselves.
 
+## The bridge keeper's daughter has learnt to swim. From the bank her father claps as she goes under the rope for the ninth time with a passenger on her back. The bridge itself lies in a heap of good dry timber. On the other bank {who} has got a plank across the narrowest part. They want {name} to sit on the near end while the baggage goes over. The heaviest load is a grindstone. The girl has started back for it.
+- The father took the bridge apart to keep his daughter in work. He taught her that a stone weighs less than a person once it is under water.
+- The girl pulled the bridge down to stop the miller taking the last stone from the village. He has hired {who} to get it across while she swims.
+
+## From a ditch beside the road comes a very good imitation of a woman in labour. The man doing it pauses now and then to spit out a grass seed. Behind him {who} waves a line of washing at {name}. They need it pulled tight across the road. A litter with a midwife in it is coming over the rise at a run. Further along the road a woman under a cart has bitten clean through a leather strap.
+- The bearers ran past the cart once already. The woman's husband is copying the cries she made with their first child because this time she is too weak to call out.
+- The woman under the cart escaped from the watch by biting through her bonds. Her brother is imitating her cries to stop the litter. They want the infant the midwife is taking to its father.
+
 # Another way
 
 ## {who} has heard {name} ask one question too many, and sits down across from them with a bowl, uninvited. They know of a way to qi that needs no trial: {way} They have told it quietly, and now they hold out a hand. It costs two silver to have been told. Otherwise they will tell it again, louder, with {name}'s name in it, and at the door somebody with an office is just shaking out his coat.
@@ -232,3 +256,11 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 ## The man in the corner has a fever, and everybody has moved their mats away from him. He talks in it, clearly and in the right order, always the same thing: {way} He has been there. He goes through what he did wrong, step by step. {who} sits beside him, wipes his face and lets out the other stool, at five copper the hour. The next hour is still free, {who} says to {name}. He will hardly last for two.
 - He has it the wrong way round. What he calls his mistake was the only thing that he did right.
 - He is quite well. {who} and he live by it, and go from inn to inn, and what he tells is true all the same.
+
+## A girl is selling little clay figures of herself getting qi. Under the counter {who} shows {name} the figures in order. {way} The last has both hands over its face. With a wet thumb they smooth the clay away between the fingers. They want {name} to distract the girl by asking how much she charges for a lesson. Under the hands are the marks of what went wrong. She is dropping the unsold figures into a bucket of water, one by one.
+- The girl put the marks there to warn buyers which channels she burnt. Her teacher has come to collect the takings and ordered her to drown the evidence.
+- The girl sealed a scrap of her spirit behind each pair of hands to keep it from her teacher. He sent {who} to open the last one so he could call her back.
+
+## The blindfold comes off a man who has just learnt to use qi and he cries out with pleasure at the sight of his own knees. Beside him {who} explains how he got it. {way} They unpick the stitches in a second blindfold. They want {name} to wear it inside out for the next lesson and tell them what can be seen through the lining. The other pupils say the teacher takes an eye for peeping. On his knees the first man is reading something aloud.
+- The teacher sewed the lesson into the lining to reward a pupil who dared to look. The first man can now read the course of every channel in his body.
+- The teacher stitched a charm inside the cloth to take the eyes of anyone who looks through it. The first man is reading the last words the teacher let him see. They are stitched into his knees.

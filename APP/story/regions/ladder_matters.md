@@ -16,7 +16,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - They do it in every town. She will pay {name} half if they look worried enough.
 - They do it in every town, and this time she has greased the ninth hook.
 
-## Two candidates have agreed that they will swap names for the trial, since one is lucky and the other strong, and they have asked {name} to be the witness, because {name} has an honest face and nobody knows them. They have written it down. Now the strong one wants out of it, since the lucky one has cut himself while shaving. Each of them is holding on to the same piece of paper. They want {name} to say which of them is which.
+## Two candidates have agreed that they will swap names for the trial, since one is lucky and the other strong, and they have asked {name} to be the witness, because {name} has an honest face and nobody knows them. They have written it down. Now the strong one wants out of it, since the lucky one has cut himself while shaving. Each of them is holding on to the same piece of paper. Both turn to {name}. "Which of us is which?"
 - Something in the mountain has been answering to both names since the ink dried.
 - The lucky one is lying about his luck. He has been in twice, and came out twice, and each time in somebody else's place.
 
@@ -24,7 +24,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - She is one of them, and she does nobody any harm. She only wants to go home, through the mountain, and does not know anybody whom she could ask to come along.
 - The porter is weighing people for somebody. He gets a silver for each one whom he can keep awake and talking until the lamp goes out.
 
-## The stove on its chain in the middle of the Nine Hooks has begun to swing, a little, and then more, and nobody has touched it. Forty people watch the coals. Hook-Mother Fang has climbed onto the table and holds the chain with both hands, and would like somebody light to go up it and look at what is holding the other end. She is looking at {name}. She says that it is probably only the wind, and says it in the voice in which one says that to children.
+## The stove on its chain in the middle of the Nine Hooks swings, a little, and then more, and nobody has touched it. Forty people watch the coals. Hook-Mother Fang has climbed onto the table and holds the chain with both hands, and would like somebody light to go up it and look at what is holding the other end. She is looking at {name}. She says that it is probably only the wind, and says it in the voice in which one says that to children.
 - A small somebody sits up there with a file, and has nearly done it. They have been told that they may have what falls.
 - The beam is warm. The house has been nailed to a mouth that everybody had thought was shut.
 
@@ -44,6 +44,14 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - It is a good lamp, and it was made from her son's. She gives it to whoever would have been his friend.
 - Lamp-Warden Shuang has had this woman put out of the town four times. Those who took a lamp from her all came out, all by the same mouth, and it was not one that anybody knew.
 
+## Hook-Mother Fang is putting an egg to bed at the Nine Hooks. She tucks the blanket under it and hangs the hammock where the candidates can see. Whoever can get in beside it and wake up with it whole gets a hot breakfast and a lesson in turning over on a ledge. So far she has had enough broken eggs to feed the house. She holds the hammock open for {name}. Something inside the egg taps twice, very distinctly, for all clear.
+- A miner sent Fang a tame rock chick which answers knocks from buried men. She wants a candidate to hatch it in time for the last day of a search.
+- Fang bought the egg from a digger whose fingers had been eaten down to the nails. The thing inside taps to get a warm hand laid over the shell.
+
+## Halfway through the goat stew the cook starts to whistle. Hook-Mother Fang gets a whole turnip into his mouth before the second voice comes in under the floor. It carries on alone, very sweetly. The cook holds his knife out by the blade to {name} and points at the cord round his neck. His soup cup is pulling him through a gap in the boards by the chin. At the other end of the table every cup has started to slide.
+- The cook taught a landlord the dinner call and promised it the first person to cut a cord. It has been practising for a month to get the tune right.
+- A landlord learnt the call from the cook to warn him when the floor nails work loose. It is pulling the cups towards the beam that will hold.
+
 # A town
 
 ## Something is falling, and it is whistling, and {who} has pulled {name} under a beam by the sleeve. It was a cooking pot, and it has gone through the roof of the house below. Voices come up from there. The pot was {who}'s. They want {name} to go down and be the stranger who dropped it, because a stranger only pays for a roof, and a neighbour here pays with a rung of his house. They will make it good, they say, and they have begun to cry.
@@ -55,7 +63,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The woman knows what it is. She has been waiting for years for somebody to take it away, and is only pretending to be asleep.
 
 ## The rent of a whole row of houses goes by the rung, and overnight the row has slipped down by two. The landlord has been here with his tape and says that this is nothing to him. {who} lives in the lowest of them. They have found out why it slips, and it is not the nails. They want {name} to come along into the space behind the houses, between the back walls and the rock, tonight, with a lamp, because one of the two has to hold it.
-- The rock has moved away from the houses. There is a gap by now into which a person fits, and somebody has begun to furnish it.
+- The rock has moved away from the houses. There is a gap by now into which a person fits, and somebody is furnishing it.
 - The landlord pulls the nails himself, two each night, since the higher houses are let better when there is a view.
 
 ## A load has got stuck in the middle of the ladder: a bridal bed, with curtains, and forty people above it and sixty below. Two porters are swearing. In the bed sits the bride, who has bolted the frame with her legs. She will go neither up nor down. {who} is the bridegroom's best man and has been sent to talk to her, and he has just been hit with a shoe. He begs {name} to try it. She has said that she will only speak to somebody who has no opinion about it.
@@ -64,25 +72,25 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 
 ## Eleven people have dreamt the same thing in one night, and {who} is going from house to house and asks for more of it. There was a stair in it, and somebody at the end who was counting. {who} has written it all down, and it makes a plan of the town, with one house too many. They stand before {name} with the paper. They only want to know what number was said when it came to them, and they have already gone pale before {name} opens their mouth.
 - The house too many stands. It is the one from which {who} came this morning, and they cannot remember having lived there before last night.
-- The one who counts is the ladder. It has begun to count the people instead of the other way round, and it wants to come out even.
+- The one who counts is the ladder. It counts the people instead of the other way round, and it wants to come out even.
 
 ## A well-dressed man from the plain has stopped in the middle of the market with both arms round a post. He has looked down. He does not hear anybody, and he is sweating, and in his purse is the money for the guild's winch rope, as {who} knows, who is standing beside {name} and has seen it too. {who} says that somebody ought to help the poor man. They say it in a certain way, and there are two more people who have stopped, and they are listening to find out how {name} takes it.
 - The man is no merchant. He is from the Audit, and would like to know who helps, and who helps himself.
 - He is afraid of the ladder since he saw his own face in the mist down there, looking up, quite close under the last rung.
 
-## There is a hook too many in the Basket House. The dead porters' hooks hang from the beam, a hundred and forty, and nobody touches them, and this morning there are a hundred and forty-one. The new one has a name on it, and it is {who}'s. They are in excellent health. The guild has sent them home, politely, with pay. Nobody will share a rope with them. They want {name} to go up the ladder with them once, all the way, in front of everybody, and down again.
+## There is a hook too many in the Basket House. The dead porters' hooks hang from the beam, a hundred and forty, and nobody touches them, and this morning there are a hundred and forty-one. The new one has a name on it, and it is {who}'s. They are in excellent health. The guild has sent them home, politely, with pay. Nobody will share a rope with them. They offer {name} the loose end. "Once up the ladder with me, all the way and down again. Let them see us."
 - The guildmaster hung it there. He had to have somebody off the rope before tomorrow, and this was the kindest way that he could think of.
 - It has hung there for thirty years, on the back row, for their grandfather, who had the same name. The one who has turned it round so that one can read it is standing among those who are so very sorry.
 
-## {who} sells breath in stoppered jars, and business is good, and one of the jars has begun to talk. It says what people in the street are about to say, a moment before. {who} has wrapped it in a cloth, and it goes on through the cloth. They would like to be rid of it, and would like to have a good price for it. They have come to {name}, and before they can open their mouth the jar says: no, thank you.
+## {who} sells breath in stoppered jars, and business is good, and one of the jars talks. It says what people in the street are about to say, a moment before. {who} has wrapped it in a cloth, and it goes on through the cloth. They would like to be rid of it, and would like to have a good price for it. They have come to {name}, and before they can open their mouth the jar says: no, thank you.
 - There is a person in it, who has run away from the mountain, and is terribly afraid and cannot stop talking when they are.
 - It says only what people do not want to say. In a town in which all are in debt to one another nobody has thought of this until now.
 
-## The rope that goes along the gallery has been cut, in the fog, at the place where it goes round the corner, and two have walked on where it led. {who} is standing there with the end in their hand. The cut is a clean one. They have found something on the planks, and hold it in their closed fist, and look at the row of people who have come running, one after the other. Then they look at {name}, who has only just come. They want {name} to look at it before anybody else does.
+## The rope that goes along the gallery has been cut, in the fog, at the place where it goes round the corner, and two have walked on where it led. {who} is standing there with the end in their hand. The cut is a clean one. They have found something on the planks, and hold it in their closed fist, and look at the row of people who have come running, one after the other. Then they look at {name}, who has only just come. They shield the fist with their body and open it a crack for {name} alone.
 - It is a button from the coat of the captain of the watch. He is standing in the row, and he has his hand over the place.
 - It is a tooth, a child's. The children of the Lower Rungs have gone hungry this winter, and somebody has explained to them how one helps the wind.
 
-## {who} has a debt with the First Tenant. As a child they prayed for something in the temple, and got it, and now they are to come and settle. There was a slip of paper in the cup. They have asked the nun, and the nun has never seen the handwriting. They want {name} to go with them, since the slip says: with one witness, who eats well. They have already bought a cake. The hour that is named on it is after midnight, and the door is said to stand open.
+## {who} has a debt with the First Tenant. As a child they prayed for something in the temple, and got it, and now they are to come and settle. There was a slip of paper in the cup. They have asked the nun, and the nun has never seen the handwriting. They show {name} the last line of the slip. "Bring one witness who eats well." They have already bought a cake. The hour that is named on it is after midnight, and the door is said to stand open.
 - It wants to be called on. Nobody has sat with it for a very long time, and it has got out two cups.
 - It was the nun, who has seen that the donation box is getting empty. She will be hidden behind the chair, and the chair will not be empty.
 
@@ -100,11 +108,19 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 
 ## Two houses share one chimney, and in the one they are laying out a dead man and in the other a child is being born, and the smoke will go up for only one of the two. The midwife and the old nun have both been standing on the plank in between for an hour and do not give way. {who} has been sent out by both sides to find a third person whom nobody is related to. They have found {name}. Both families have opened the window, and everybody can hear every word.
 - The dead man is not dead. He is ashamed to make so much fuss, and would be glad if somebody noticed it.
-- It is the same soul, says the nun, and it has to go up before it can come down. The midwife has begun to suspect it, too.
+- It is the same soul, says the nun, and it has to go up before it can come down. The midwife suspects it, too.
+
+## The new public privy has a view down six hundred rungs. From five hundred and ninety of them the view is mutual. A deputation of washerwomen has brought a reed screen and {who} has climbed out to tie it on. They need {name} to hold the other end against the wind. The man who paid for the privy has arrived with a saw. His name is carved on the underside of the seat in letters a foot high.
+- The donor himself put the letters there to advertise his timber yard. He means to saw off the whole floor and take it home if the women cover his name.
+- The washerwomen carved the name to shame the donor for keeping their wages. He has brought the saw to cut it off and will pay up if the screen hides him from the guild.
+
+## At the Salt Cellar a family is having its ancestors taken in a little at the waist. The tailor has his knee in a great-aunt's back and the new widow is counting out the inches she needs for her husband. Beside the niche {who} unfolds a carpenter's rule. They want {name} to measure from inside while they push the partition towards the next family. Somebody on the far side pushes back. The widow has begun unlacing her husband's best boots.
+- The next family stole a foot of the niche during the funeral. They are pushing back to hide the fresh mortar until it sets.
+- The widow sold the space to the next family to pay for the boots. Their youngest is wedged behind the partition trying to keep the stone off his fingers.
 
 # The sect
 
-## It is {name}'s and {who}'s turn to sit by the third of the Shut Mouths and write down what they hear. The slate from last night is blank, and those who were on duty say that they heard nothing, both of them, in the same words. Now {who} has their ear to the wall and has begun to write. They write quickly and do not look at the slate. They have not noticed that the chalk is used up. If {name} stops them the watch is broken, and Mason Hei will want to know why.
+## It is {name}'s and {who}'s turn to sit by the third of the Shut Mouths and write down what they hear. The slate from last night is blank, and those who were on duty say that they heard nothing, both of them, in the same words. Now {who} has their ear to the wall and writes quickly without looking at the slate. They have not noticed that the chalk is used up. If {name} stops them the watch is broken, and Mason Hei will want to know why.
 - Behind the wall somebody dictates. It is a good book, and has only one chapter missing, and that is the one about how one gets out.
 - {who} is writing down what they themselves will say to {name} tomorrow. The two from last night have read theirs, and that is why they are so quiet.
 
@@ -116,7 +132,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - There is a nest in it, of ducks. They have come a long way, from underneath, and the oldest has a ring round its foot with a year on it that has not come yet.
 - Somebody down there has put a lid on it as well, and is standing behind it with two hundred hungry people.
 
-## In the Drip Library one word has worn away overnight in all forty thousand slates, and it is the same one. Nobody can say which it was. The sentences have closed up, and one only notices that they limp. {who} noticed it first, and since then has been asking people for something, with their hands, and does not get further. They have dragged {name} to the shelf. They want {name} to read aloud, as fast as they can, and to stop where it hurts.
+## In the Drip Library one word has worn away overnight in all forty thousand slates, and it is the same one. Nobody can say which it was. The sentences have closed up, and one only notices that they limp. {who} noticed it first, and since then has been asking people for something, with their hands, and does not get further. They have dragged {name} to the shelf. They point from {name}'s mouth to the first word and race a finger along the line. In the dust they write, "Read aloud as fast as you can. Stop where it hurts."
 - It is the word for what one says to a guest when he has to leave. Somebody in the mountain does not want to hear it any more.
 - {who} has cut it out themselves, by night, for a wager, in one book, and does not understand what the others are doing.
 
@@ -132,7 +148,7 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - It is happier there. {who} was always sending it ahead when there was something to be afraid of.
 - Whoever has two shadows has two landlords. He will come for the rent tonight, and it is a night's sleep.
 
-## At the head of the Long Draught a list has been hung up: who has snored, who has talked in their sleep, and what. It is quite complete, and in a neat hand. Two engagements and one friendship have ended over it since breakfast. {who} stands in front of it and reads their own entry for the ninth time. They want {name} to take the thing down before the elders walk by, while everybody is looking, since everybody is looking. Below, there is a line for the coming night, with {name}'s name, and it has been filled in.
+## At the head of the Long Draught a list has been hung up: who has snored, who has talked in their sleep, and what. It is quite complete, and in a neat hand. Two engagements and one friendship have ended over it since breakfast. {who} stands in front of it and reads their own entry for the ninth time. They point out the fastening to {name}. "Take it down. Let them look. The elders will be along in a moment." Below, there is a line for the coming night, with {name}'s name, and it has been filled in.
 - Cousin Draught has learnt to write. It is proud of it, and wishes to be useful.
 - Old Zhong writes it, who does not sleep much, and thinks that they ought to hear what they are saying to one another.
 
@@ -160,6 +176,14 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - It has only been listening. Somebody has been weeping, very quietly, in the third row, and it did not want to miss anything.
 - It is a drill. The elders do it every nine years, with their fingers crossed, to find out who goes. This time they have not ordered one.
 
+## One of the caves in the Let Rooms opens into a summer meadow. The junior set to scythe it this morning is coming back across the grass with a long beard and a little girl on each shoulder. His wife stands by a hayrick waving him on. At the sill {who} is picking apart the knot in his guide thread. They want {name} to pull him across before the meadow folds up. Each time he sets the girls down they run back to their mother.
+- The wife sent the girls away because winter inside lasts eighty years. She has tied herself to the hayrick to keep from running after them.
+- The wife catches disciples with a whole marriage in an afternoon. The girls are the hooks and she can pull the dormitory into her meadow by either one.
+
+## A junior disciple is getting married in the practice cave. So far he has married the same woman seventeen times. Each time he lifts her veil the landlord cries with pleasure and puts them back at opposite ends of the aisle. The bride has worn through her shoes. As the couple pass {name}, {who} slips out of the procession. They have a pin to fasten the veil down. The landlord gives a day of merit for each wedding and the groom has begun to limp.
+- The bride asked the landlord for another wedding each time her father failed to reach the cave. His porters have just put him down for a rest at the last bend.
+- The landlord stole the wedding from the couple to entertain his blind mother with the music. A wedding ends here as soon as somebody kisses through a veil.
+
 # Ashore
 
 ## The rail ends here, and {name} has stepped out on a plank for the first time, and everybody on the gallery has stopped to watch, because people from the flat country always do the same thing: they look down. {who} has the bets. It is four to one for being sick and nine to one for going back. {who} has a kind face and whispers to {name} what they would pay them for which of the two. A child is standing at the far end of the plank and eats a pear, and does not hold on to anything.
@@ -181,3 +205,11 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 ## {name} has asked the way and has been told: straight on, up. The street has ended in front of a wall of rock with a rope hanging down it. {who} is hanging in that rope by one leg, reads a letter and says good day. They could show {name} the inside way, which is shorter and has a roof. It costs nothing. One only has to hold one's hand out in the dark the whole time, and somebody will take it. {who} says somebody, and does not say who. They themselves always go round the outside.
 - It is a very old custom, and there is a very old man in there, who walks to and fro and has thought for sixty years that he is showing people the way.
 - {who} gets a copper for each one. They have wondered since the spring why those who go in on this side are never heard to complain.
+
+## Down at the foot of the ladder a porter has taken off his glove and is milking a goat into it. He pours the milk over the first rung. A dozen porters behind him do the same. With a rag in each hand {who} steps into the path of {name}, fresh from the plain. They offer one rag and start polishing. A man with a bill of sale is waiting to climb. Above, a woman in labour is being carried down feet first on a door.
+- The creditor paid the porters to grease the rung and bring the door down. The mother's death will give him the child.
+- The porters poured milk to show the bearers where the rock has split behind the rung. Wiping it away will hide the fracture and let the creditor climb straight into the path of the door.
+
+## Visitors to the cliff are queuing up to have their ears boxed. Each gets a slap on one side at the foot of the steps and another on the far side of the first gallery. In between, a boy asks how many bells they hear. When it comes to {name}, {who} steps out of the queue. They show a smear of blood on a fingertip and hold up five fingers behind the boy's back. Four bells hang above him. A wrong answer means a two-day detour.
+- A landlord pays the boy to send anyone who says five up a passage that ends in its kitchen. It has cut the bell rope to catch people who take advice.
+- The boy's father robs travellers sent the long way round for saying four. He tied a rag round the fifth bell under the steps.

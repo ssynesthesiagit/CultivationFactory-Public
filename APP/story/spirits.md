@@ -101,7 +101,7 @@ Secret: grown in the first ice on a pond in which, to her shame, nobody ever dro
 > There was ice on one bucket this morning, thin as paper, with the print of a hand on the inner side.
 
 ## The Straw General
-A broad man in patched armour, dry as August, to whom the crows make way.
+A broad man in patched armour sheds chaff at every bow. The crows make way.
 Secret: grown in a scarecrow that saw a whole battle and could not leave its post.
 > Crows have been standing in ranks on the granary roof, and one of them inspects the others.
 
@@ -113,7 +113,7 @@ Secret: grown in the first bucket ever drawn from the oldest well.
 ## The Ash Scholar
 A courteous grey man with no eyebrows, who leaves fingerprints that can almost be read.
 Secret: grown in the burning of a library, somewhere between the poems and the tax rolls.
-> The soot on the walls has begun to scan. The scholars call it weak in the third line.
+> The soot on the walls scans. The scholars call it weak in the third line.
 
 ## Mother Enough
 A very thin old woman who carries a ladle, wants to feed everybody, and scrapes when she laughs.

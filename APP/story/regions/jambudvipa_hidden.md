@@ -6,9 +6,9 @@ is left there for whoever comes through.
 
 ## The Inn in the Roots
 1 | in among the hanging roots of a banyan, always keeping to the left
-Root-Wife Tulika | A laughing woman of 60 with bark up to her elbows and a ladle in her belt. | She waters the tree with what the guests have dreamed. It has a taste for the bad ones, and she has begun to cook accordingly.
+Root-Wife Tulika | A laughing woman of 60 with bark up to her elbows and a ladle in her belt. | She waters the tree with what the guests have dreamed. It has a taste for the bad ones, and she cooks accordingly.
 One goes in under the roots of a single banyan, and at noon one is still walking. In the middle hang hammocks for two hundred, and a night costs one dream. Most of those who come out again look well rested, and cannot say any more what they were afraid of as children.
-- The tree has begun to have nightmares.
+- The tree has nightmares.
 - The hammock at the far end has taken root, and so has the guest in it.
 - Somebody has been paying with other people's dreams, and the other people have come to ask for them.
 Left there: to let one half of the body rest while the other half fights
@@ -19,14 +19,14 @@ Lamp-Boy Bittu | A boy of ten with burned fingertips, who counts under his breat
 Below the water the stepwell goes on, and is dry, and on every step stands a small clay lamp. It is pleasantly cool there. People come up again who only went down for water, a little unsure how long they were gone, and most of them still have their jar.
 - Some of the lamps have been burning down too fast since yesterday. It is a whole village.
 - On the lowest step sits a woman who is looking for her own lamp, in order to put it out.
-- The draught comes from below. Somebody down there has begun to breathe in.
+- The draught comes from below. Somebody down there is breathing in.
 Left there: to carry a flame through water without looking at it
 
 ## The Weighing House
 4 | along a wall of the old customs, until it ends, and then a hundred paces on
 Assessor Tuo | A dry man of 55 in Empire silk gone green with the damp, with a seal on a string round his neck. | He was sent to weigh what has been taken out of this country. He would like to lay himself in the other pan, and has found that he is too light.
 In the forest stands a customs house with one great scale in it. In the one pan lie tusks, temple bells, bales of cloth and a river. The other is empty and hangs under the roof. Forty guards were posted here. Their coats hang on the hooks by the door, and have rotted through at the shoulders.
-- The full pan has begun to sink by itself, and the floor with it.
+- The full pan sinks by itself, and the floor with it.
 - Those who were taken along with the goods have come to be weighed as well, and stand in a long line, and are very quiet.
 - The scale has asked for them, by weight, to the ounce.
 Left there: to weigh as much as a house for as long as somebody pushes
@@ -36,7 +36,7 @@ Left there: to weigh as much as a house for as long as somebody pushes
 The Rain's Husband | A man of 40, as grey and soft as bread in water, who shouts over a noise that only he hears. | He married it, so that it would not go on to the next valley. Everybody whom he knew was at the wedding, and drowned there.
 One cloud has been standing over one valley for seventy years, and it rains so thickly there that the valley is full of it to the brim, and yet it is no lake. Whoever goes in swims in rain. What is washed out at the lower end is clean white bone, sorted by size.
 - The rain is expecting, and the nights are getting louder.
-- He has begun to build a roof, in secret, out of what he has found on the ground.
+- He is building a roof, in secret, out of what he has found on the ground.
 - Up in the cloud sits somebody with a drum, who is getting tired.
 Left there: to walk between the drops
 
@@ -44,7 +44,7 @@ Left there: to walk between the drops
 8 | through a picture on the wall of a ruined rest house, by the door in the picture
 The Painter Without Hands | An old man whose arms end in two brushes. | A prince had his hands cut off, so that he should never paint a second palace. He has painted the prince into it since, and has left out the mouth.
 A palace on a wall, in which everything is flat until one has walked past it. The colours are quite fresh. Along the road in the picture there are travellers, and the terror in their faces is very well observed. The last twelve of them wear the badge of a great sect.
-- The paint has begun to run at the lower edge, where he has put the tigers.
+- The paint has run at the lower edge, where he has put the tigers.
 - One of the travellers has got an arm out on this side.
 - He has sketched them already. Only the eyes are still missing.
 Left there: to turn so thin that a blow finds nothing to land on

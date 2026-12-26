@@ -236,7 +236,7 @@ Cold Bay, where the sea freezes in the eleventh month and stays so until people 
 
 ## Songtao
 9 | 97.5 21.9 | by ship up the cold coast
-Mast-Master Oun | A silent woman of 49 with resin in her hair, from the forest people, in an imperial coat that she wears inside out. | The pines whisper names at night, and on the next day she has those trees felled first. She has begun to hear her own.
+Mast-Master Oun | A silent woman of 49 with resin in her hair, from the forest people, in an imperial coat that she wears inside out. | The pines whisper names at night, and on the next day she has those trees felled first. She hears her own.
 Pine Surf, the last harbour of the north-east, under the Whisperpine Cliffs. The masts of all the great ships come from here, and the wood never quite keeps still again.
 - The wind in the pines sounds like a crowd that has just been told something. People stop on the street and wait for the end of it.
 - Ships for the islands leave from here with those who do not want to be seen at Yanpu.

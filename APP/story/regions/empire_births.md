@@ -2,7 +2,7 @@ Where a life comes from, why it takes the trial and whom it has, for each backgr
 A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
-home | Xiazhou, a town of umbrella makers two days down the canal
+home | Xiazhou, a town of umbrella makers down the canal
 home | the Sixth Ward of Changping, where the dye works drain
 home | a tenant farm outside Lianshui
 home | the barge Fourth Daughter, wherever she was moored
@@ -16,7 +16,7 @@ reason | Owes four years' wages to a labour broker who bought the family's debt.
 reason | A younger sister needs medicine that only the Granary makes. || The sister is {girl}, twelve, who coughs grey and hides the cloth. Mother, {woman}, alive, sits with her. Father, {man}, dead two years, had the same cough. || The sister is {girl}, eight, who has not stood up since spring. Both parents are dead. A neighbour, {woman}, looks after her for a silver a month.
 reason | Was accused of a theft in the last town and left before the hearing.
 reason | Has already spent a patron's advance, and the contract names the penalty.
-reason | A grandfather passed this trial, came home once, and would not speak of it. || The grandfather was {man}, dead four years, buried with something in his fist that nobody could open. Mother, {woman}, his daughter, is alive and forbade the climb. No father to speak of, no brothers, no sisters. || The grandfather was {man}. He came home, planted one pear tree and walked off again, and nobody has seen him since. Father, {boy}, alive, waters the tree. Mother, {woman}, alive, wants to cut it down.
+reason | A grandfather passed this trial, came home once, and would not speak of it. || The grandfather was {man}, dead four years, buried with something in his fist that nobody could open. Mother, {woman}, his daughter, is alive and forbade the climb. No father to speak of. || The grandfather was {man}. He came home, planted one pear tree and walked off again, and nobody has seen him since. Father, {boy}, alive, waters the tree. Mother, {woman}, alive, wants to cut it down.
 reason | Lost a wager, and this was the wager.
 reason | The magistrate offered the trial or the levy.
 reason | Dreams of the Stair every winter and has never told anyone.
@@ -32,17 +32,17 @@ kin | Father, {man}, drowned nine years ago. Mother, {woman}, married again, to 
 kin | Mother, {woman}, dead of lung rot since last winter. Father, {man}, alive, and drinks. A little brother, {boy}, nine years old, does the work of both.
 kin | A mother, {woman}, who washes for other people and names no father. A blind grandmother, {girl}, who still decides everything.
 kin | Father, {man}, and mother, {woman}, both alive and not on speaking terms for four years. Two small sisters, {girl} and a baby, who carry the messages.
-kin | Father, {man}, hanged for salt that was not his. Mother, {woman}, alive, who has not said his name since. No brothers, no sisters.
-kin | Mother, {woman}, died giving birth. Father, {man}, alive, who says so on every birthday. An older sister, {girl}, who did the raising and is married two towns away.
+kin | Father, {man}, hanged for salt that was not his. Mother, {woman}, alive, who has not said his name since.
+kin | Mother, {woman}, died giving birth. Father, {man}, alive, who tells the story each year when the family sweeps her grave. An older sister, {girl}, who did the raising and is married two towns away.
 kin | Both parents dead of the flood fever ten years ago. An uncle, {man}, took over the bed, the tools and the upbringing, in that order. He is alive and counts what it cost.
 kin | Father, {man}, went out for lamp oil seven years ago and was seen last month, two provinces off. Mother, {woman}, still sets his bowl.
 kin | Father, {man}, alive, mother, {woman}, alive, five children at one table. The next one down, {girl}, was promised the bunk that is free now.
 kin | A twin, {boy}, dead at eleven under the ice. Father, {man}, and mother, {woman}, both alive, who sometimes use the wrong name.
 kin | Mother, {woman}, alive, sells soup from a handcart. Father, {man}, dead three years, still owes half the street. A younger brother, {boy}, wants to come along and was told no.
-kin | Father, {man}, alive, a quiet man who was somebody's guard once and will not say whose. Mother, {woman}, dead so long that there is only her comb. No brothers, no sisters.
+kin | Father, {man}, alive, a quiet man who was somebody's guard once and will not say whose. Mother, {woman}, dead so long that there is only her comb.
 kin | An older sister, {girl}, climbed the same trial two years ago, failed, and came home without a word. Father, {man}, alive. Mother, {woman}, alive, who packed the bundle herself.
 kin | A match was made last spring, and the red paper came back with it. Father, {man}, and mother, {woman}, both alive, have not forgiven that. One brother, {boy}, older, who laughed.
-kin | Grandfather, {man}, eighty, who did the raising and has begun to forget who is who. Parents long dead of the same bad winter. No brothers, no sisters.
+kin | Grandfather, {man}, eighty, who did the raising and forgets who is who. Parents long dead of the same bad winter.
 against | Was three coppers short of the registration fee, and the registrar does not lend.
 against | Saw last year's failures being carried down, and counted them.
 against | The form asks for the family name, and that name is on another list up there.
@@ -51,7 +51,7 @@ against | Was told by a blind woman on the road which step it would be, and she 
 against | Stood in the line for a day and a half, and sold the place in it to somebody who wept.
 
 ## Abandoned Orphan
-home | a monastery orphanage at Qingtai || No parents that anybody knew of. An old monk, {man}, alive, did the raising and the beating. A foundling girl, {girl}, two years younger, shared the blanket and is still there. || Left at the monastery gate in a rice basket. The basket is all there is of father and mother. A cook, {woman}, alive, saved the crusts. No brothers, no sisters.
+home | a monastery orphanage at Qingtai || No parents that anybody knew of. An old monk, {man}, alive, did the raising and the beating. A foundling girl, {girl}, two years younger, shared the blanket and is still there. || Left at the monastery gate in a rice basket. The basket is all there is of father and mother. A cook, {woman}, alive, saved the crusts.
 home | the space under the Bell Bridge in Changping, eleven children and one blanket
 home | a beggars' loft over the fish market in Nanpu, where the rent was whatever had been lifted that day
 reason | Wants never again to be hungry in sight of a full storehouse.
@@ -60,7 +60,7 @@ reason | Heard that the sect writes every disciple's name in a book, and has nev
 reason | Promised a friend who lay dying to make the climb that the friend had signed up for.
 reason | Is wanted by somebody whose men do not climb stairs.
 kin | Father and mother unknown. A midwife, {woman}, dead now, remembered only that it was snowing. A boy called {boy}, alive, shared the food for six years and counts as a brother.
-kin | Mother, {woman}, left for one night's work eleven years ago and did not come back. Nobody ever named a father. No brothers, no sisters.
+kin | Mother, {woman}, left for one night's work eleven years ago and did not come back. Nobody ever named a father.
 kin | Father, {man}, sold his child to a beggar master for four silver and is dead of drink since. The mother was never spoken of. A girl from the same loft, {girl}, alive, is the nearest thing to a sister.
 
 ## Cursed Bloodline
@@ -71,8 +71,8 @@ reason | The exorcist took the money, ran in the night, and left a slip of paper
 reason | A calf was born wrong in the next house, and the neighbours have begun to look for a cause.
 reason | Dreams of the Stair every winter and has never told anyone.
 reason | Was turned down by two lesser sects and has the stamped refusals to prove it.
-kin | Father, {man}, dead before thirty like his own father, with the black mark up to the throat. Mother, {woman}, alive, who married in and has been counting birthdays since. A younger brother, {boy}, clean so far.
-kin | Mother, {woman}, alive, who carries the blood and wears gloves. Father, {man}, alive, who sleeps at the other end of the house. No brothers, no sisters, by agreement.
+kin | Father, {man}, dead before thirty like his own father, with the black mark up to the throat. Mother, {woman}, alive, who married in and has been counting the winters left to each child ever since. A younger brother, {boy}, clean so far.
+kin | Mother, {woman}, alive, who carries the blood and wears gloves. Father, {man}, alive, who sleeps at the other end of the house. They agreed to stop at one child.
 kin | Everybody else with the mark is dead: mother, {woman}, and a twin, {girl}. Father, {man}, alive, has no mark and has stopped eating at the same table.
 
 ## Dream-Touched
@@ -92,7 +92,7 @@ reason | Found a Granary disciple's tally in a wolf's den, and would like to kno
 reason | Dreams of the Stair every winter and has never told anyone.
 kin | An old woman, {woman}, who said that she was an aunt and was probably lying, did the raising. She died in the first frost and is buried behind the woodpile. Nobody else.
 kin | A hermit, {man}, dead since spring, did the raising and spoke on feast days. Father, {boy}, and mother, {woman}, both alive, gave him their sixth child and live four valleys off. The brothers and sisters are strangers.
-kin | Father, {man}, alive, went up the mountain from a debt and has never come down. Mother, {woman}, alive, went back to the town nine years ago. No brothers, no sisters.
+kin | Father, {man}, alive, went up the mountain from a debt and has never come down. Mother, {woman}, alive, went back to the town nine years ago.
 
 ## Imperial Scholar
 home | two rented rooms behind the examination hall in Changping
@@ -103,7 +103,7 @@ reason | Read in an old gazetteer that the Stair had five thousand steps, and no
 reason | Corrected a magistrate in front of people, and was right.
 reason | Was given the choice between copying tax rolls for life and one climb.
 kin | Father, {man}, alive, a county clerk who copied by night to pay for the school. Mother, {woman}, alive, who cannot read and keeps every page. A younger brother, {boy}, was taken out of school so that there was money for one.
-kin | Father, {man}, passed the examination on the sixth try and died of the banquet. Mother, {woman}, alive, still owes for the banquet. No brothers, no sisters.
+kin | Father, {man}, passed the examination on the sixth try and died of the banquet. Mother, {woman}, alive, still owes for the banquet.
 kin | Mother, {woman}, dead. Father, {man}, alive, a magistrate, who introduces his child as a colleague's. An older sister, {girl}, alive, who wrote half the essays and got none of the stamps.
 
 ## Jambudvipan Mystic
@@ -112,10 +112,10 @@ home | a pilgrims' inn at Shimen Pass that was meant to be for one night
 reason | Follows a vow to pray once on every holy stair between the two seas, and this is the ninth.
 reason | Heard from an old pilgrim that the Stair is a prayer which somebody built by mistake.
 reason | The permit for foreign rites has run out, and a disciple needs none.
-reason | Owes a ship's master for the crossing, and he has begun to describe the other ways to pay.
+reason | Owes a ship's master for the crossing, and he describes the other ways to pay.
 reason | Dreams of the Stair every winter and has never told anyone.
 kin | Father, {man}, alive, came up from Jambudvipa with one bag and guides pilgrims. Mother, {woman}, alive, is from the next street, and her family has yet to come to dinner. A small sister, {girl}, speaks both languages and translates neither of them fairly.
-kin | A teacher, {woman}, dead on the road below the pass, bought a child out of a famine and called it a pupil. Father and mother are in Jambudvipa, if they are anywhere. No brothers, no sisters.
+kin | A teacher, {woman}, dead on the road below the pass, bought a child out of a famine and called it a pupil. Father and mother are in Jambudvipa, if they are anywhere.
 kin | Grandmother, {woman}, alive, blind, who knows four thousand verses and will not be corrected. Father, {man}, alive, who sells incense and believes in nothing. Mother, {girl}, dead in childbed, and the baby with her.
 
 ## Merchant Clan Scion
@@ -140,7 +140,7 @@ reason | Struck an officer, who was polite enough to offer a head start.
 reason | An officer's child gets a post and a soldier's child gets a spear. The sect is said not to ask.
 reason | Lost a wager, and this was the wager.
 kin | Father, {man}, alive, a sergeant, who inspects the beds when he visits. Mother, {woman}, alive, who sews for the whole company. An older brother, {boy}, killed in his first month.
-kin | Mother, {woman}, alive, an archer on the wall, who will not say how many. Father, {man}, dead of camp fever with his boots on. No brothers, no sisters.
+kin | Mother, {woman}, alive, an archer on the wall, who will not say how many. Father, {man}, dead of camp fever with his boots on.
 kin | Father, {man}, missing with his whole company for three years. The pay still comes, and nobody asks. Mother, {woman}, alive, spends it quickly. A little sister, {girl}, eight, who salutes.
 
 ## Northern Steppe Rider
@@ -153,7 +153,7 @@ reason | The shaman threw the bones four times and got a stair each time.
 reason | Won a race against an officer's son, and was advised to be elsewhere.
 kin | Father, {man}, alive, who sells horses to the army that killed his brothers. Mother, {woman}, alive, who says their names at every meal. A younger brother, {boy}, twelve, already the better rider.
 kin | Grandfather, {man}, alive, a chief of forty tents once and of three now. Father and mother died in the white winter, and the herd with them. A cousin, {girl}, alive, was raised in the same tent.
-kin | Mother, {woman}, alive, who led the camp south for grain and is cursed for it. Father, {man}, alive, stayed in the north. No brothers, no sisters.
+kin | Mother, {woman}, alive, who led the camp south for grain and is cursed for it. Father, {man}, alive, stayed in the north.
 
 ## Puppeteer's Child
 home | a painted cart, wherever the last fair was
@@ -163,7 +163,7 @@ reason | Played a magistrate so well that the magistrate recognised himself.
 reason | Heard that somebody on the upper terraces makes a puppet walk without strings.
 reason | The theatre has lost its licence, and the family of a disciple is never asked for one.
 reason | Lost a wager, and this was the wager.
-kin | Father, {man}, alive, a puppeteer, who is easier to talk to with one on his hand. Mother, {woman}, dead, and he still does her voice. No brothers, no sisters.
+kin | Father, {man}, alive, a puppeteer, who is easier to talk to with one on his hand. Mother, {woman}, dead, and he still does her voice.
 kin | Mother, {woman}, alive, a puppeteer with a bad wrist. Father, {man}, alive, who carved for her, went blind, and carves still. A younger sister, {girl}, has the small parts.
 kin | Father, {man}, a puppeteer, hanged for a play about a governor. Mother, {woman}, alive, burned that cast and sells the others one by one. An older brother, {boy}, went to sea.
 
@@ -177,7 +177,7 @@ reason | Was sent to climb by the school, has to write it a letter every month, 
 reason | Is wanted by somebody whose men do not climb stairs.
 kin | A master, {woman}, alive, who calls everybody cousin. Father and mother were never mentioned, and asking cost a meal. Another apprentice, {boy}, alive, sleeps lightly in the next bed.
 kin | Father, {man}, alive, who cooks noodles and keeps his fingernails very clean. Mother, {woman}, dead on an errand. An older sister, {girl}, alive, on an errand.
-kin | Grandfather, {man}, alive, who came over from Yamato in a barrel and trains children for rent. Father and mother went back there to settle something, and there has been no word in five years. No brothers, no sisters.
+kin | Grandfather, {man}, alive, who came over from Yamato in a barrel and trains children for rent. Father and mother went back there to settle something, and there has been no word in five years.
 
 ## Temple Initiate
 home | the temple of the Drowned Bell outside Lianshui
@@ -202,7 +202,7 @@ reason | An ancestor made this climb, and his tablet has fallen over on three mo
 reason | Broke an engagement with a clan that keeps lists.
 reason | Was turned down by two lesser sects, although the clan had paid both of them.
 kin | Father, {man}, alive, head of the clan, who has not been told. Mother, {woman}, alive, who packed the bundle and said nothing. A younger brother, {boy}, fourteen, whom the elders like better.
-kin | Grandmother, {woman}, alive, rules the clan from her bed. Father, {man}, dead in a duel over one word. Mother, {girl}, alive, was sent back to her own people. No brothers, no sisters, and that is the trouble.
+kin | Grandmother, {woman}, alive, rules the clan from her bed. Father, {man}, dead in a duel over one word. Mother, {girl}, alive, was sent back to her own people. The trouble is that there is only one child.
 kin | Father, {man}, and mother, {woman}, both alive, who speak to each other through the steward. An older sister, {girl}, was the heir until she walked out of the gate two years ago, and nobody may say her name.
 
 ## Exiled Noble
@@ -215,7 +215,7 @@ reason | Swore on a grave to come back strong enough to ask one question at cour
 reason | Is wanted by somebody whose men do not climb stairs.
 kin | Father, {man}, beheaded for a letter that he may even have written. Mother, {woman}, alive, who still dresses for a court six hundred miles away. An old steward, {boy}, alive, unpaid for four years.
 kin | Father, {man}, alive, in exile on a salt island, with leave to write once a year. Mother, {woman}, dead of the journey. A sister, {girl}, was kept at court, and her letters are too cheerful.
-kin | The house fell, and thirty people with it: father, {man}, mother, {woman}, and all the servants. An uncle, {boy}, alive, signed the accusation and kept the land. No brothers, no sisters.
+kin | The house fell, and thirty people with it: father, {man}, mother, {woman}, and all the servants. An uncle, {boy}, alive, signed the accusation and kept the land.
 
 ## Furnace Laborer
 home | Hekou, a mining town that ran out of ore
@@ -249,7 +249,7 @@ reason | Heard an elder talk in his bath, and it will be safer under another sec
 reason | The old sect was dissolved for arrears, and its servants were listed with the furniture.
 reason | Was told by a disciple that servants have no roots, and has money on it.
 reason | Wants never again to be hungry in sight of a full storehouse.
-kin | Mother, {woman}, alive, washes for the same sect and bows to everybody by habit. Nobody names the father, and she never looks at one of the windows. No brothers, no sisters.
+kin | Mother, {woman}, alive, washes for the same sect and bows to everybody by habit. Nobody names the father, and she never looks at one of the windows.
 kin | Sold to the sect at seven by the father, {man}, alive, who comes every year to ask whether there is more to be had. Mother, {woman}, dead before that. A sister, {girl}, was sold somewhere else.
 kin | Father, {man}, dead, because a disciple practised on the wrong side of a screen. Mother, {woman}, alive, was paid for him and has never touched the money. A small brother, {boy}, runs errands in the same yard.
 
@@ -266,7 +266,7 @@ home | a block-printer's loft in Changping
 
 ## Wandering Healer
 home | the road, and a room in Lianshui when it rains
-home | Xiazhou, a town of umbrella makers two days down the canal
+home | Xiazhou, a town of umbrella makers down the canal
 reason | Nineteen names are on the list of lost patients, and eleven of them drank from the same river.
 reason | Told a rich family the truth about a death, and they have paid for another truth since.
 reason | The last page of the teacher's notes says only: ask at the Granary.
@@ -313,7 +313,7 @@ reason | Was accused of a theft in the last town, and it was somebody else for o
 home | the craftsmen's lanes of Changping, where every street has a sound of its own
 home | a workshop in Xiazhou with the family's tools painted on the door
 kin | Father, {man}, alive, the best hand in three towns until it began to shake. Mother, {woman}, alive, does the fine work now and signs with his name. A younger brother, {boy}, sweeps the floor.
-kin | Mother, {woman}, alive, runs the workshop, breaks what is not good enough, and has praised nothing yet. Father, {man}, dead, kept her books. No brothers, no sisters.
+kin | Mother, {woman}, alive, runs the workshop, breaks what is not good enough, and has praised nothing yet. Father, {man}, dead, kept her books.
 kin | Father, {man}, alive, works by touch since the fire took his eyes. Mother, {woman}, dead in the same fire. An older sister, {girl}, alive, runs the shop and the father.
 
 ## Border Scout
@@ -360,7 +360,7 @@ reason | A condemned man said one sentence about the Stair, quite calmly, and no
 reason | The office goes from parent to child, and only a sect's roll breaks the line.
 reason | Would like to live in one street where the neighbours say good morning.
 kin | Father, {man}, alive, the executioner, who is gentle with everything at home. Mother, {woman}, alive, an executioner's daughter herself. A younger brother, {boy}, faints at the sight, and is next in line.
-kin | Father, {man}, the executioner, died in the winter after he had to do a man he knew. Mother, {woman}, alive, keeps his book of names. No brothers, no sisters.
+kin | Father, {man}, the executioner, died in the winter after he had to do a man he knew. Mother, {woman}, alive, keeps his book of names.
 kin | Grandfather, {man}, alive, was the executioner and still sharpens things. Father, {boy}, alive, is the executioner now and has a cup of his own at the inn. Mother, {woman}, alive, left as soon as she found out what he did.
 
 ## Corpse Carrier
@@ -380,7 +380,7 @@ reason | The stable had one mouth too many, and it was the biggest.
 reason | Heard that the strongest people in the Empire carry water on those terraces, and wants to see one.
 reason | Lost a wager, and this was the wager.
 kin | Father, {man}, alive, a dock porter from Yamato, who bets on every bout and loses on most. Mother, {woman}, alive, cooks for the stable. An older brother, {boy}, was the stable's hope until his knee went.
-kin | Given to the stable at nine for being big. Mother, {woman}, alive, a small woman, comes to every bout and keeps her eyes shut. Father, {man}, lost at sea. No brothers, no sisters.
+kin | Given to the stable at nine for being big. Mother, {woman}, alive, a small woman, comes to every bout and keeps her eyes shut. Father, {man}, lost at sea.
 
 ## Ronin's Child
 home | the Yamato quarter of Nanpu, over a shop that mends umbrellas
@@ -391,8 +391,8 @@ reason | No lord will take the family on, and a sect asks for no references.
 reason | Is looking for a master who will not die and leave a household out in the rain.
 reason | Is wanted by somebody whose men do not climb stairs.
 kin | Father, {man}, alive, served a lord who is dead, and still rises at that lord's hour. Mother, {woman}, dead on the crossing. A younger sister, {girl}, ten, speaks no Yamato.
-kin | Mother, {woman}, alive, was dismissed with a polite letter and teaches merchants' sons to hold a stick. Father, {man}, dead, because he answered the letter. No brothers, no sisters.
-kin | Father, {man}, alive, guards a warehouse by night and lies about it by day. Mother, {woman}, alive, sold his good sword and has not told him. No brothers, no sisters.
+kin | Mother, {woman}, alive, was dismissed with a polite letter and teaches merchants' sons to hold a stick. Father, {man}, dead, because he answered the letter.
+kin | Father, {man}, alive, guards a warehouse by night and lies about it by day. Mother, {woman}, alive, sold his good sword and has not told him.
 
 ## Tide Diver
 home | the divers' beach north of Nanpu, where the women own the boats
@@ -402,8 +402,8 @@ reason | Three tax offices claim the beach, and each of them has taken its half.
 reason | Owes a drowned man a promise, and has met him twice since.
 reason | Has already spent a patron's advance, and the contract names the penalty.
 kin | Mother, {woman}, alive, the deepest diver on the beach, and deaf from it. Father, {man}, alive, holds her rope. A younger sister, {girl}, eleven, is already down to four fathoms.
-kin | Mother, {woman}, went down for a bet nine years ago, and the rope came up cut. Father, {man}, alive, still has the rope. No brothers, no sisters.
-kin | Grandmother, {woman}, alive, dives at seventy. Father, {man}, dead in a squall. Mother, {girl}, alive, married inland and is not spoken of. No brothers, no sisters.
+kin | Mother, {woman}, went down for a bet nine years ago, and the rope came up cut. Father, {man}, alive, still has the rope.
+kin | Grandmother, {woman}, alive, dives at seventy. Father, {man}, dead in a squall. Mother, {girl}, alive, married inland and is not spoken of.
 
 ## Elephant Keeper
 home | a festival yard in Nanpu that smells of hay and elephants
@@ -413,8 +413,8 @@ reason | A parade went through a governor's wall, and the governor was behind it
 reason | The festival office has stopped paying for hay.
 reason | Dreams of the Stair every winter and has never told anyone.
 kin | Father, {man}, alive, came up from Jambudvipa with four elephants. Mother, {woman}, alive, keeps the books and is feared by all four. An older brother, {boy}, has the biggest one.
-kin | Father, {man}, dead, because the old bull leaned. Mother, {woman}, alive, has forgiven the bull. No brothers, no sisters.
-kin | An uncle, {man}, alive, did the raising, by the same method as with the calves. Father and mother went back to Jambudvipa with a prince's procession and send a garland each year. No brothers, no sisters.
+kin | Father, {man}, dead, because the old bull leaned. Mother, {woman}, alive, has forgiven the bull.
+kin | An uncle, {man}, alive, did the raising, by the same method as with the calves. Father and mother went back to Jambudvipa with a prince's procession and send a garland each year.
 
 ## Formation Mason
 home | the masons' sheds at Zaolin, beside a temple that has been unfinished for sixty years
@@ -432,7 +432,7 @@ reason | Let the flame die one night, lit it again with a tinderbox, and has tol
 reason | The ward office wants the temple's plot for a tax hall, and a disciple's word would stop it.
 reason | Sold a coal from the altar to a stranger, and four houses have burned since.
 kin | Father, {man}, alive, a priest whose people came with the caravans. Mother, {woman}, alive, trims the lamps and the father. A younger brother, {boy}, thirteen, wants the ember pot and was told to wait.
-kin | Grandmother, {woman}, alive, has not let the flame out of her sight in fifty years. Father, {man}, and mother, {girl}, are dead since the roof came down. The flame was saved. No brothers, no sisters.
+kin | Grandmother, {woman}, alive, has not let the flame out of her sight in fifty years. Father, {man}, and mother, {girl}, are dead since the roof came down. The flame was saved.
 
 ## Blood-Debt Hostage
 home | the tents of another clan under the wall at Shimen Pass, as a guest who may not leave
@@ -441,7 +441,7 @@ reason | Found the rope cut and a horse saddled one night, and does not know who
 reason | A sect's roof is neutral ground, and neither clan will ride up four thousand steps.
 reason | The debt may be paid in blood or in service, and the Granary takes service.
 kin | Father, {man}, alive, a chief, gave the hostage and got his peace. Mother, {woman}, alive, has not spoken to him since. An older brother, {boy}, broke the peace last spring.
-kin | Father, {man}, and mother, {woman}, died keeping the oath. An old woman of the other clan, {girl}, alive, did the raising, and kindly, which makes it harder. No brothers, no sisters.
+kin | Father, {man}, and mother, {woman}, died keeping the oath. An old woman of the other clan, {girl}, alive, did the raising, and kindly, which makes it harder.
 
 ## Storm-Struck
 reason | Was struck by lightning on a clear day, and has been walking towards the same cloud since.

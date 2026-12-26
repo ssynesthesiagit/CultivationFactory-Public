@@ -34,7 +34,7 @@ Four at the poles, no lamps, no stops. She will not speak. If the litter gets li
 The Reading House | 7 | 2
 A man has had a deed cut that belongs to somebody else. Bring it back. The puppet has a jar for it.
 - The one who did the deed gave it away, to somebody who needed it more, and has let the family believe it was stolen.
-- He has begun to live up to it. He is out at this moment, in the storm, with a rope around his waist, because people expect it of him.
+- He lives up to it. He is out at this moment, in the storm, with a rope around his waist, because people expect it of him.
 - The deed was done by neither of the two. The person concerned is mending nets twenty steps away and has laughed about it for years.
 
 ## Lose at shells

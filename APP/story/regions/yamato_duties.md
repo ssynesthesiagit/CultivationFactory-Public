@@ -12,7 +12,7 @@ Forty baskets before the tide turns. What is heavy stays in the pan and goes to 
 The Great Furnace | 8 | 2
 Two at a time, one foot after the other, for as long as the singing goes on. Whoever stops lets the fire drop, and pays for it.
 - The board on the other side goes down a little before anybody has stepped on it.
-- The furnace has begun to breathe by itself, and the bellows only keep it from noticing.
+- The furnace breathes by itself, and the bellows only keep it from noticing.
 - One of the swords in the charge has not melted. It stands upright in the fire and turns toward whoever is treading.
 
 ## Sweep the ash from the Upper Wall

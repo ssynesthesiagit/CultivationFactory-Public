@@ -31,7 +31,7 @@ Hekou ran out of ore, and its people went away in one summer. The lift still goe
 4 | 60.5 74.3 | into the hills
 The One Who Answers | It stands as far off as one can just make out, and has borrowed a coat. | It has learned to speak from the dying, and so it knows only what the dying say. It would give a great deal for an ordinary conversation.
 The hill people stop their ears with wax before the first trees. Something in there calls by name, in the voice of whoever one has buried.
-- The voice has been right about everything so far, and it has begun to talk about next year.
+- The voice has been right about everything so far, and it talks about next year.
 - The wax is what it waits for. It has moved the path, and whoever cannot hear walks straight to it.
 - Everybody who ever answered is still in there, well fed and glad, and will hear nothing of going home without the one who called.
 
@@ -125,7 +125,7 @@ On the cliffs over the north-eastern sea stand pines that keep what is whispered
 
 ## Penglai
 16 | 84.9 14.9 | by ship, and it has to come to meet one
-The Host of Penglai | Somebody very old in the body of a boy of 10, in good silk, who has forgotten to breathe between the sentences. | Nobody grows older here because the island eats the days. It is full. It has begun to give some back, all at once.
+The Host of Penglai | Somebody very old in the body of a boy of 10, in good silk, who has forgotten to breathe between the sentences. | Nobody grows older here because the island eats the days. It is full. It is giving some back, all at once.
 An island in the northern sea that is not always there, with white roofs, peach trees and music. Whoever has found it says that they were given supper. Their grandchildren say it.
 - Supper is on the table, and beside each plate stands the guest who sat there last.
 - The island is leaving. It has pulled up its harbour, and there is a shadow under it, going down a long way, with a chain.

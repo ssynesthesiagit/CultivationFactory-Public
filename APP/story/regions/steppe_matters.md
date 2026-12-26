@@ -20,11 +20,11 @@
 - It is a custom. Somebody arrives with thirty people on every such evening, and Oyuna looks to see who goes out.
 - They are not from any clan. They have eaten nothing for three hundred years, and in the bags there is nothing but earth.
 
-## A girl of twelve has been sitting beside the door since noon with a bow that is much too big. She has a black braid behind the ear, her first. Tonight she will kill somebody, she says politely when she is asked, as soon as he comes in, and she asks people to sit a little farther to the left. She has never done it. She has practised on a sack. She asks {name} whether one closes one's eyes beforehand. From outside there are steps, slow ones, and she has begun to tremble and has put an arrow on the string.
+## A girl of twelve has been sitting beside the door since noon with a bow that is much too big. She has a black braid behind the ear, her first. Tonight she will kill somebody, she says politely when she is asked, as soon as he comes in, and she asks people to sit a little farther to the left. She has never done it. She has practised on a sack. She asks {name} whether one closes one's eyes beforehand. From outside there are steps, slow ones, and she trembles and has put an arrow on the string.
 - The one who is coming in was told that she would be sitting here. He has left his coat open.
 - She has got the wrong tent. It is the one with the blue patch, and somebody is standing in there, waiting for a grown man.
 
-## One can hear something under the ground if one puts one's ear to the floor mat. An old man in the row has shown it to {name}. It goes tock, a long pause, tock. The whole row is lying with one ear to the ground by now, and somebody has begun to count between the beats. There are eighty. Last night, says the old man, there were ninety. He is cheerful about it. When it gets to be none, one will probably know what it was. Oyuna has come along the row and has struck them all over the head with the ladle, and she was very pale.
+## One can hear something under the ground if one puts one's ear to the floor mat. An old man in the row has shown it to {name}. It goes tock, a long pause, tock. The whole row is lying with one ear to the ground by now, and somebody counts between the beats. There are eighty. Last night, says the old man, there were ninety. He is cheerful about it. When it gets to be none, one will probably know what it was. Oyuna has come along the row and has struck them all over the head with the ladle, and she was very pale.
 - It is the City. It has a loose wheel, and the ground carries it a long way, and nobody up there knows about it.
 - She has lain with her ear on that spot for thirty years. She knows what it is. It is not getting faster, it is coming nearer.
 
@@ -38,7 +38,7 @@
 
 ## {name} has got something wrong already. They have hung up their bowl on the hook beside the door, as one does with bowls. It is the hook of the one who does not come back. Each evening it is left empty, or else it is somebody. The whole row has seen it. The woman in the place next to {name} says in a quiet voice that one can pass it on; whoever eats from it next has it. She has quite a good appetite herself, she says, and no children. She has already held out her hand, and with the other she has pulled a small boy behind her.
 - There is no such hook. She has a full belly tonight on account of it, and yesterday as well.
-- She has lain here for eight evenings and has taken it over each time. She has begun to wonder whether she can still do otherwise.
+- She has lain here for eight evenings and has taken it over each time. She wonders whether she can still do otherwise.
 
 ## A blind man with a fiddle has come in, and for a bowl he sings each of the candidates' coming day. It is a joke. He sings of a fat one who is carried across the river by a foal. They have all laughed, and have pushed money at him. With {name} he has begun quite cheerfully. In the third verse he has lost his way. He has started again and has got stuck in the same place, and he wipes his face and says that it is the damp, the string is damp. He gives {name} their money back.
 - His third verse has never worked. He made it up when he was drunk, and in there he always thinks of his son.
@@ -56,9 +56,13 @@
 - The rule does not exist. The one with the stone has read it out to the other one, who cannot read.
 - Both of them were asking for the other's sake. He has the stone for his own foot.
 
+## In the Stranger's Tent a mother has brought her son round to be insulted. The candidates have done their best. At the sixth mention of his ears he went outside and took a knife to the straps of their saddles. Tent-Mother Oyuna lays an awl and a hank of rawhide beside {name}. She wants one saddle mended for the morning ride. The mender gets first pick of the horses. Six candidates have their hands on the same bridle. Outside, the boy is putting the scraps of leather back in order of length.
+- Oyuna told the boy to cut the straps where the rot had got in. His father sold the saddles and he is afraid of what a needle will show.
+- The straps were sound. The boy cut them to keep his sister out of the ride after she showed him the sores on the horse's back.
+
 # Anywhere
 
-## {who} has got off the horse because the horse has stopped. It has stopped in front of {name}, and it will not go on. It has looked at them and has begun to breathe in time with them. {who} has pulled, begged and offered a carrot. They are getting red in the face, since people have stopped to watch and everybody knows what it means. By custom the horse belongs from now on to whoever it has chosen, or at least the question has been put. {who} has raised it by hand. They have not said anything yet. They have put one hand on its neck.
+## {who} has got off the horse because the horse has stopped. It has stopped in front of {name}, and it will not go on. It has looked at them and breathes in time with them. {who} has pulled, begged and offered a carrot. They are getting red in the face, since people have stopped to watch and everybody knows what it means. By custom the horse belongs from now on to whoever it has chosen, or at least the question has been put. {who} has raised it by hand. They have not said anything yet. They have put one hand on its neck.
 - It did not choose anybody. {name} smells of something that it was promised as a foal.
 - It has done this before, in three other towns. {who} shares with it, and is very good at the part with the hand.
 
@@ -70,7 +74,7 @@
 - They have been over there for nine years. They have used the word "this morning" to somebody each day.
 - {name} is the one who is inside, and {who} has seen it, and is trying to find a gentle way.
 
-## A dead man is sitting on his horse in the middle of the way, quite upright, hat on, and the horse is grazing. {who} has got there just before {name}. By law whoever finds a dead rider has to lead him home, or take over his oaths; there is no third thing. He has nineteen braids. {who} has begun to read them, and at the seventh they have stopped and let it drop. It would be fair, they say, to draw lots. They have already pulled out two stalks of grass. One of them is shorter, and {who} has a thumb on it.
+## A dead man is sitting on his horse in the middle of the way, quite upright, hat on, and the horse is grazing. {who} has got there just before {name}. By law whoever finds a dead rider has to lead him home, or take over his oaths; there is no third thing. He has nineteen braids. {who} reads the first six. At the seventh they stop and let the braid drop. It would be fair, they say, to draw lots. They have already pulled out two stalks of grass. One of them is shorter, and {who} has a thumb on it.
 - The seventh braid is a black one, and it has {who}'s name on it. Whoever takes it over would have to kill them.
 - He has been led home four times already. His people put him back on the horse each time and turned it round.
 
@@ -90,7 +94,7 @@
 - The host is very shy. He has only the one foot, and one eye, and is behind the tent and hopes very much that they will stay.
 - For three days it is quite wonderful. The table is always laid for one more than there are people.
 
-## {who} has a splinter of bone in the arm that has begun to move. It was an arrow, years ago. Now it is travelling, a finger's breadth a day, up towards the shoulder and to the heart, and it has a direction. If one turns {who} round, it turns too. They have found that out this morning. It has nothing to do with the heart, then, they say, with great relief. It wants to go somewhere. They have drawn a line on the ground with a stick. It leads past {name}, exactly. Now {name} has taken a step to one side, and {who} has said "oh".
+## {who} has a splinter of bone in the arm that moves. It was an arrow, years ago. Now it is travelling, a finger's breadth a day, up towards the shoulder and to the heart, and it has a direction. If one turns {who} round, it turns too. They have found that out this morning. It has nothing to do with the heart, then, they say, with great relief. It wants to go somewhere. They have drawn a line on the ground with a stick. It leads past {name}, exactly. Now {name} has taken a step to one side, and {who} has said "oh".
 - It was made from a bone of the archer, and he wants it back, and {name} is standing in between.
 - It is looking for the person who set free the arrow, and he is a relation of {name}'s, or she.
 
@@ -110,9 +114,17 @@
 - He takes whoever says yes at his word. He has had four families, and has left all of them with the silver.
 - The bag is not {who}'s. They were caught at it by the boy.
 
-## The wind has died down. On the Steppe that does not happen. The horses have lifted their heads, the smoke goes straight up, and one hears somebody cough a mile away. {who} has turned pale and has begun to talk, very fast, about anything, sheep, prices, their knee. One must not leave it empty, they say between two words; when it is so quiet, the thing that is otherwise drowned out can be heard. They have been talking for a good while. Their voice is giving out. They are making signs to {name}, urgently, that it is {name}'s turn.
+## The wind has died down. On the Steppe that does not happen. The horses have lifted their heads, the smoke goes straight up, and one hears somebody cough a mile away. {who} has turned pale and talks, very fast, about anything, sheep, prices, their knee. One must not leave it empty, they say between two words; when it is so quiet, the thing that is otherwise drowned out can be heard. They have been talking for a good while. Their voice is giving out. They are making signs to {name}, urgently, that it is {name}'s turn.
 - It can be heard all the same. It is somebody asking a question, and it is a kind one.
 - It is an old trick of {who}'s family. They have learned a great deal in this way about what strangers talk of when they are afraid.
+
+## A sheep from the middle of the flock lies open at the throat. While the riders get their bows, {who} is driving the outer sheep round the patch of blood until it lies at the edge. They need {name} in the gap with a coat spread wide. A sheep from the edge counts as rent. The youngest rider has brought down a bundle of wolfskins for the dogs to smell. A short way off a very old wolf is trying to get the wool out of his gums.
+- The old wolf went into the flock to pull a sick ewe away from the lambs. The herder cut her throat and called for a hunt to hide the spots under the fleece.
+- The wolf killed the ewe to show the raiders where to turn into the flock. The raiders promised {who} the pick of the horses if the dogs stay home.
+
+## With each sneeze a little hare drops off the shoulder of a rider. Six are sitting in the grass already. The rider has begun to give the same answer to every question, even the one about where it hurts. Kneeling with a coat spread across their knees, {who} is beckoning the hares into the sleeves. They want {name} to put one back before the rider forgets how to swallow. In the distance a line of children comes picking its way through the grass with bread.
+- The rider stole the children's shoulder souls to sell to a drummer. His own is still sitting under his collar and bites when another comes near.
+- The rider carried the souls out of a burning tent for the children. His own jumped down first to show the others how and is hiding in the bread bag.
 
 # A town
 
@@ -140,7 +152,7 @@
 - The children know about the paper. It was she who had the idea of changing.
 - The paper is forged. Somebody wants to see whether they really would do it, and he is a guest at the Stone House.
 
-## The dogs of the town are sitting in a circle around {who}, forty of them, quite quietly, and are looking at them. They have been doing it for an hour. {who} has not moved. They are very polite to the dogs. They came back from a ride last night, slept, got up, and everything has been a little loud since then, they say, and one hears everybody's heart. They have not eaten yet today. They ask {name}, quietly and out of the corner of the mouth, whether there is anything to be seen on them. A drummer has been sent for. One of the dogs has begun to wag its tail.
+## The dogs of the town are sitting in a circle around {who}, forty of them, quite quietly, and are looking at them. They have been doing it for an hour. {who} has not moved. They are very polite to the dogs. They came back from a ride last night, slept, got up, and everything has been a little loud since then, they say, and one hears everybody's heart. They have not eaten yet today. They ask {name}, quietly and out of the corner of the mouth, whether there is anything to be seen on them. A drummer has been sent for. One of the dogs wags its tail.
 - {who} died last night, of a fall, and has not noticed. The dogs have, and they are only being kind.
 - Something has ridden back in {who}'s coat. The real one is on foot and will be here in an hour.
 
@@ -168,7 +180,7 @@
 - He has a third one, and she is standing in front of the curtain and is the only one who is not crying.
 - He really was dead. {who} had tried something out on him. It would be important that he did not get up now.
 
-## A salt carrier has sold {who} a wind. It is in a leather sack, tied up well, and it cost nine silver. {who} has a mill in mind, the first one on the Steppe. Now the sack has begun to jerk, and it is pulling northwards, and it has already pulled {who} down three streets on their stomach. It is a child, somebody has called out, there is a child in there! It does sound like that. {who} is holding on with both hands, for it cost nine silver. They call to {name} that they should sit down on it.
+## A salt carrier has sold {who} a wind. It is in a leather sack, tied up well, and it cost nine silver. {who} has a mill in mind, the first one on the Steppe. Now the sack jerks, and it is pulling northwards, and it has already pulled {who} down three streets on their stomach. It is a child, somebody has called out, there is a child in there! It does sound like that. {who} is holding on with both hands, for it cost nine silver. They call to {name} that they should sit down on it.
 - It is a young one. Its mother has noticed it by now, and on the horizon there is a black edge.
 - It is a child. It says so with a great many voices, and it has practised that.
 
@@ -195,6 +207,14 @@
 ## A rider has come from the Dun Horses, on a foaming horse, and has fallen down in the middle of the market. He got out half a sentence: "Not the boy, he is", and then nothing. {who} was the nearest, and heard it. Now all of them want to know what he said. The watch wants to know, and so do the three men of the Hostage Tents, and a gentleman from the Stone House, who has offered money. {who} has said that he only asked for water. {name} was standing beside them and has heard it too. {who} is looking at {name}, over all the heads.
 - He is not dead. He can hear quite well who asks and how, and it is for that that he was sent.
 - There is a second half. It is written on the inside of his belt, and {who} has just stood on it.
+
+## At the wrestling ground a tooth has landed in the bowl of curds in front of {name}. The champion goes on smiling, with a space just wide enough. By the law of the Grass a tooth costs a cow. Before the umpire can push through the crowd {who} dips a spoon into the bowl. They want {name} to swallow. The little wrestler who threw the champion is dancing past the benches with his prize, a calf still trying to suck his elbow.
+- The champion spat out his son's milk tooth. He collects a cow at every fair and pockets the tooth after supper.
+- The little wrestler wrapped a strip of iron round his knuckles to win the calf. The tooth has a sliver of it stuck in the root.
+
+## The Bureau has sent out a schoolmaster to teach the families it settled last spring. He sits on his stove in the market with a map across his knees. A dozen children crouch behind the stove putting on each other's hats. At the end of each lesson {who} walks them round to the front again. They have a hat for {name} and a place at the adults' lesson. The clerk counting heads has nearly reached the number that earns the town its winter grain.
+- The clerk knows each child by name. He put up the grain himself after the frost and needs a full roll to keep his place at the Bureau.
+- The clerk has already sold the grain. He needs the marks of grown pupils on the roll to prove the families have taken up land and owe the Empire rent.
 
 # The sect
 
@@ -230,7 +250,7 @@
 - It means that they will be asked tonight for something that one cannot refuse. The arrow is a kind of invitation.
 - It was meant for the neighbour. He turned it round in time, scratched at it, and gave them the second piece of meat.
 
-## Wagon-Father Ganzorig has nailed the shutters shut, on the left, as always. {who} sleeps there. In the night somebody spoke to them through the crack, from outside, in the Rut, quite near, at the speed of the wagon. It was their mother. She has been dead for three years. She only wanted to know whether they were eating enough. {who} has got a claw hammer. They are sitting before the shutter and have not begun. They are not stupid, they say. They would only like somebody to hold on to their belt. Outside it has begun to snow, and somebody is coughing.
+## Wagon-Father Ganzorig has nailed the shutters shut, on the left, as always. {who} sleeps there. In the night somebody spoke to them through the crack, from outside, in the Rut, quite near, at the speed of the wagon. It was their mother. She has been dead for three years. She only wanted to know whether they were eating enough. {who} has got a claw hammer. They are sitting before the shutter and have not begun. They are not stupid, they say. They would only like somebody to hold on to their belt. Outside it is snowing, and somebody is coughing.
 - Ganzorig is awake. He is lying there with his eyes shut and would like for once not to be the one who has to say it.
 - It is she. In the Rut go all those who were left lying, and they are not bad. One must not give them a hand.
 
@@ -262,7 +282,7 @@
 - They are those who will be here in a hundred years. They are very pleased to see the fog, for one can look back then.
 - It is the first nineteen again, from the other side. They have met themselves, the ring is closed, and somebody has got to let go.
 
-## {who} has made a promise to a rider who is dying. He is lying in the Marrow Tents and will not get up again, and he wants to be left in the Rut, as is the custom, but at a certain place, where the red stone is. It comes by tonight. Then it will not come by for a year. Marrow-Mother Zaya will not let him go; she thinks that she can get him through. He thinks so too, says {who}, that is the bad thing about it. He has said: hurry. They need one more person for the stretcher. He has a hand under the blanket and will not say what is in it.
+## A fist knocks against the underside of a blanket in the Marrow Tents. "There," says the dying rider. Through the flap a red stone shows above the grass. The City will pass it once tonight and once again in a year. {who} promised to lay him in the Rut beside it when his time came. Marrow-Mother Zaya bars the way with a steaming cup. "By morning I can have you on your feet." "I know," he says. "Hurry." {who} lifts one end of the stretcher. "Give me a hand with the other end." The stone is already slipping past the flap. Asked what he has in his fist, the rider only closes it tighter.
 - There is somebody at the red stone. She has been waiting for nine years, and he has gone past her nine times and looked the other way.
 - What he has in his hand has kept him alive, and does not belong to him. He would like to put it back, and then he is finished.
 
@@ -278,6 +298,10 @@
 - The one with the arrow is not the right one. He has been answering all the letters for a year, since he can write.
 - Over there it is indeed the custom. By sunset an answer has to have been shot back, and she aims better.
 
+## An arrow comes round the feed wagon at a walk. A junior rider behind it is purple with the effort of keeping it slow. Each time the ox at the yoke takes a step the point gains a finger on its flank. Alongside the wheel {who} has opened a sack of millet. They want {name} to throw a handful in the rider's face. He has to see what he shoots at to steer. Straight ahead, the children of the Tail are racing the arrow.
+- The rider shot at a sack on a dare. He is spending the last of his qi to steer the arrow into the ox instead of the children. Blinding him sends it straight.
+- The rider aimed at a child who caught him selling fodder. His teacher taught him to drop an arrow by shutting his eyes.
+
 # Their own past
 
 ## A rider has come through the camp with a string of horses for sale, and one of them has stopped and called out, as horses do to those whom they know. It is an ugly brown one. It has pushed its head under {name}'s arm. {who} has bought the string this morning, all of it, honestly, from a man in the south. They would sell the brown one, for a horse that is so fond of somebody is of no use to them. But they have found something in its mane, plaited in, quite small, such as is done where {name} comes from, and they ask whether one ought to know what that means.
@@ -292,7 +316,7 @@
 - He has sung it at forty fires. He was paid for it. Somebody wants to see at which one a person's face changes.
 - It was told to him by somebody who was standing outside the door. Up to now {name} had thought that nobody was.
 
-## {who} has the custom of putting a bowl down for the dead at each meal, and saying their names. They have a good many. Today they have come up to {name}, a little shy, with the bowl in their hand. Somebody new has begun to come to it. It is nobody of theirs. They have asked, as one does, by throwing bones, and it was {name}'s name that came out, and a word. They have learned the word by heart without understanding it. They have said it now. It is a pet name. And the bowl, they say, is empty each time, and all of the others go hungry.
+## {who} has the custom of putting a bowl down for the dead at each meal, and saying their names. They have a good many. Today they have come up to {name}, a little shy, with the bowl in their hand. Somebody new comes to it. It is nobody of theirs. They have asked, as one does, by throwing bones, and it was {name}'s name that came out, and a word. They have learned the word by heart without understanding it. They have said it now. It is a pet name. And the bowl, they say, is empty each time, and all of the others go hungry.
 - They have followed {name} for a long way and do not know that they are dead. Nobody has told them, and somebody would have to.
 - It is not the one who says so. It has heard the name somewhere along the way, and noticed that it worked.
 
@@ -312,13 +336,17 @@
 - It is really only about the spoon. There is something engraved on it, and at home they have been looking for that for years.
 - It is what they always asked before they became angry. Whoever knows it knows how much time there is.
 
+## A singer has reached the part of the law where somebody gave a stranger shelter and was killed on the fourth morning. For the stranger he sings {name}. A child mouths the verse beside him, getting every word right a little ahead of him. From the other side of the fire {who} passes {name} a cup of salt tea. They want the song interrupted with news of where {name} really was that winter. The host's eldest has begun to sort the red beads.
+- The eldest paid the singer to put a stranger's name in the verse so he could claim nine horses for the killing. The child heard them practising.
+- The singer is singing of a grandparent of the eldest who bore the same name as {name}. The child begged for the old verse because its last line names the real killer. Interrupting a law song leaves the charge where it stands.
+
 # Ashore
 
 ## {name} has stepped on a threshold. It is a piece of wood, no more. The whole tent has stopped chewing. By law it is as if one had put one's foot on somebody's neck, and the person whose neck it is stands up, and it is {who}. They have to do something now, as everybody is looking. They have picked up the axe, and gone up to {name}, and have asked them in a loud voice whether they come from abroad. And then very quietly: say something, whatever it is, in your own language, and fall down, and let it look like an illness. The grandfather is reaching for his bow.
 - The law makes an exception for the mad. They are fed and never allowed to leave.
 - Grandfather has recognised the way of walking. He has waited for sixty years for somebody to step on that threshold in just such a way.
 
-## {name} has been asked where they live, and has said a place. It is a word that they do not have here. They have asked again and again: and in the winter? And when the grass is gone? Now they understand it. They have become very quiet, and {who} has put an arm round {name}. They have called the grandmother. Somebody has begun to cook something. You poor thing, says {who}. The whole life in the same spot? They have decided, all of them together, that {name} must not go back there. They mean it very sincerely, and somebody has already taken the shoes away.
+## {name} has been asked where they live, and has said a place. It is a word that they do not have here. They have asked again and again: and in the winter? And when the grass is gone? Now they understand it. They have become very quiet, and {who} has put an arm round {name}. They have called the grandmother. Somebody is cooking something. You poor thing, says {who}. The whole life in the same spot? They have decided, all of them together, that {name} must not go back there. They mean it very sincerely, and somebody has already taken the shoes away.
 - It is a kindness, and it can take years. They have two others in the camp whom they have saved.
 - They know a cure for it. It takes one night, on a horse that does not stop, and nobody has ever ridden it to the end.
 
@@ -345,3 +373,7 @@
 ## They have built {name} a tent. All of them together, singing, in an hour, for the newcomer, white, with a stove and furs, as is done here for everybody who comes from far off. It is a beautiful tent. {name} has slept in it. On the next morning they were gone, the whole camp, forty tents, and there is only grass, and in the middle of it that one tent. {who} has stayed. They were asleep, they say, and it sounds as if they had practised it. There is smoke in the west, and dust under the smoke. By custom, says {who}, whoever is coming there takes the first tent that he finds, and then lets the others go.
 - {who} stays each time. They have a horse for two in the hollow, and look first to see whether the newcomer cries.
 - They were not running away. They were going ahead, and {who} was to say so, and has forgotten it, and those over there are the ones bringing the breakfast.
+
+## The first person to welcome {name} to the Steppe is a boy riding a stick. He asks how many spears came over the hill with the baggage. At the word spears {who} claps a hand over his mouth. They offer {name} a turn on a real horse to ride the little messenger back to his mother. Over the ridge a row of lances is coming into view. The boy has a red arrow down one trouser leg.
+- The boy took the war arrow from his father's tent to play at calling up riders. The lancers are his uncles trying to catch him before he hands it over.
+- His mother gave him the arrow and sent him out on a stick after the raiders took the horses. The lancers are following him to finish off the camp.

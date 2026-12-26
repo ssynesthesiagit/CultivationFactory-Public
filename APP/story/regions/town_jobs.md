@@ -91,7 +91,7 @@ The Big House of {town} | 9 | 2
 Their father will be dead within the day, the doctor has sworn to it. Until he has said who gets what, neither of the two may kill the other.
 - The father has never been better, and has sold the seats by the window.
 - Each brother has begged in secret that the other be kept alive. It is the sister who has the knife.
-- The father died a week ago. Whoever speaks for him behind the curtain is getting better at it, and has begun to have wishes.
+- The father died a week ago. Whoever speaks for him behind the curtain is getting better at it, and has wishes.
 
 ## Go in after the last one
 The Hole under {town} | 8 | 3

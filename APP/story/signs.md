@@ -5,7 +5,7 @@ each of them a way for a matter to turn at that hour of the day. -->
 Above the clouds are more clouds, and something is climbing through them.
 Everything wants to go up today, and whoever is strong is asked to show it.
 - the strength for it is there and the hour is wrong: whatever {name} shows now is seen by the wrong people
-- somebody who matters has noticed {name}, and from now on it counts who stands next to whom
+- a powerful visitor pats the seat beside them for {name} and tells the man sitting there to wait outside
 - the work is done and the danger comes after it, now that everybody wants to rest
 - there is a gap to leap or to walk away from, and standing at its edge is worse than either
 - for a moment everybody looks to {name}, and whatever is said now will be done
@@ -79,7 +79,7 @@ Everybody is looking for somebody to belong to today, and latecomers get the wor
 - it comes out what sort of people {name} has fallen in with
 - somebody outside the circle is worth more than those in it, and to say so would cost {name} their place
 - one of them wants to leave, and the others look to {name} to keep them
-- they have all agreed and nobody has said who leads, and it has begun to go wrong
+- they have all agreed and nobody has said who leads, and it has gone wrong
 
 ## 9 小畜 Small Store
 Thick clouds drive in from the west, and there is no rain.
@@ -118,7 +118,7 @@ Nothing gets through to anybody today, and the wrong people do well out of it.
 - a little flattery would get {name} through, and everybody else here has paid it
 - somebody is ashamed of what they have come for, and hides it badly
 - an order has come from very high up, and it is the right one, for the wrong reason
-- it could all still be lost, and somebody has begun to celebrate
+- it could all still be lost, and somebody is celebrating
 - what was shut against {name} is being broken open, and those who shut it are still inside
 
 ## 13 同人 Fellows
@@ -138,7 +138,7 @@ There is plenty here today, and it asks to be used before it goes bad.
 - a great deal is put into {name}'s hands at once, and somebody has to be trusted with half of it
 - it would be right to give it away, and it is more than {name} will ever have again
 - somebody rich says that they have nothing, and {name} has seen the storehouse
-- it all holds together because people trust one face, and that face has begun to harden
+- it all holds together because people trust one face, and that face hardens
 - help comes with no price on it, and nobody dares to believe that
 
 ## 15 謙 The Low Mountain
@@ -186,7 +186,7 @@ The bank leans over the water, and the water is rising to meet it.
 Something great comes closer today and is friendly, and it will not stay so.
 - it can only be done by two who would never have chosen each other
 - it is going to work, and the only thing against it is that it has always been done otherwise
-- it comes too easily, and somebody has begun to be careless with other people's share
+- it comes too easily, and somebody is careless with other people's share
 - somebody has come all this way only for {name}, and is not what {name} expected
 - the right one for it is somebody else, and it is for {name} to let them
 - somebody comes back to those whom they had left behind, with full hands and too late
@@ -359,7 +359,7 @@ Somebody dark is in charge today, and whoever has any light in them hides it.
 - the one who is behind it all is within reach, and it must not be done in a hurry
 - somebody has served in that house, and knows what is wanted there in the end
 - somebody plays the fool to stay alive, and {name} has seen through it
-- it has never stood so high as now, and somebody has begun to be afraid for it
+- it has never stood so high as now, and somebody is afraid for it
 
 ## 37 家人 The Household
 Wind comes out of the fire, and the whole house smells of what is cooking.
@@ -464,7 +464,7 @@ It goes upward today by small steps, and somebody great has to be asked.
 ## 47 困 Hemmed In
 There is no water in the lake; it has all gone underneath.
 Somebody is at the end of their means today, and what they say about it is not believed.
-- somebody has sat down in their misery and has begun to furnish it
+- somebody has sat down in their misery and has furnished it
 - {name} has all that they need, and is stuck, and then somebody with an office comes to the door
 - {name} leans on something that does not hold, and those at home have not waited
 - help has set out and takes its time, for it is ashamed of coming with so little

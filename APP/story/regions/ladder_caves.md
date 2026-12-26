@@ -16,7 +16,7 @@ In it lives a family of mice in mourning, some sixty of them, with white threads
 
 ## The Cold Cupboard
 2 | Way of Ice
-Tan Blue-Nose | A silent man of 26 with his sleeves pulled over his hands, who breathes white in midsummer. | He has told her about summer for two years, and has none left that he has not told. Lately he has begun to make them up, and she has noticed.
+Tan Blue-Nose | A silent man of 26 with his sleeves pulled over his hands, who breathes white in midsummer. | He has told her about summer for two years, and has none left that he has not told. He invents his summers now. She noticed.
 Two paces deep and as high as a coffin, with frost on the walls that grows in ferns. The breath comes out of a crack at the back, as thin as a needle, and one can hang meat in it.
 In it lives a girl nine fingers high, made of rime. The rule is that she is told something about summer each night before the light goes out, and that it is true, and that it is not the one with the peaches again.
 
@@ -28,7 +28,7 @@ In it lives a water spirit that has been divided over a question since before th
 
 ## The Cellar of Wine That Was
 3 | Way of Smoke
-Master Kong Lately | A gentleman of 31 with stained cuffs, a beautiful voice and yesterday's beard, who is always just about to begin. | There has been no wine in there for three hundred years. He is drunk on what it remembers, and has begun to remember it as well: a wedding, and who was not invited.
+Master Kong Lately | A gentleman of 31 with stained cuffs, a beautiful voice and yesterday's beard, who is always just about to begin. | There has been no wine in there for three hundred years. He is drunk on what it remembers, and remembers it as well: a wedding, and who was not invited.
 Broken jars stand along both walls as high as a man, all empty. The breath of the mountain comes through them, and by midnight the air alone is enough to make one sing.
 In it lives a spirit with a red nose and nothing much behind it, who was the best year that they ever had. The rule is that an empty cup is set out for it in the evening, and that one asks in the morning how it was.
 
@@ -64,7 +64,7 @@ In it lives a porter of grey stone, as high as a child, who sits beside the door
 
 ## The Tooth
 8 | Way of the Saber
-Old Bai Comfortable | A lean, scarred man of 58 with very good manners, who sleeps on a saber. | He answers yes, each night. On one night in the second year he answered that the pillow was a little hard, and it has been trying to help him ever since.
+Old Bai Comfortable | A lean, scarred man of 58 with very good manners, who sleeps on a sabre. | He answers yes, each night. On one night in the second year he answered that the pillow was a little hard, and it has been trying to help him ever since.
 A white cave with a white floor, smooth, narrow at the top and wide at the bottom, and there are thirty-one more like it on this side of the shaft, in a row, in a curve. Nobody says it aloud.
 In it lives a polite voice, very low, very near, that asks before midnight whether one is comfortable. The rule is that one is, and thanks it.
 

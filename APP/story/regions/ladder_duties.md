@@ -19,7 +19,7 @@ One night, two stools, one slate. Write down what is heard behind the third wall
 The Drip Library | 6 | 1
 Wipe each spout, empty each basin, and turn no slate over that lies on its face.
 - One drip has stopped. Under it a word stands there whole that has been unreadable for three hundred years, and Slate-Cutter Yao must not see it.
-- The basins are full of small dry letters that have been washed out, and somebody has begun to lay them out into a sentence.
+- The basins are full of small dry letters that have been washed out, and somebody has arranged them in a sentence.
 - One slate that lies on its face is breathing against the shelf, and it has got a little farther toward the edge than it was at the beginning.
 
 ## Take the rent round

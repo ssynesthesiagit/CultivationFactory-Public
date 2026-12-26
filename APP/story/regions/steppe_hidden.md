@@ -18,7 +18,7 @@ Left there: to come in out of the wind wherever one stands
 Groom Without a Horse | A man of 45 with bent legs, who carries his saddle himself. | He was thrown, and was too proud to say so. The horse has been telling it to the others ever since.
 In a hollow with good grass stand all the horses that ever ran away from somebody. They look up when a rider comes. Those who went in to fetch one back have mostly come out again on foot, and thoughtful. A few came out in a halter.
 - They hold court tonight. The horse that they have come on is a witness.
-- The grass is so good here because of what lies under it, and that has begun to push.
+- The grass is so good here because of what lies under it, and that pushes.
 - A foal has been born with hands, and the mares have nobody whom they can ask about it.
 Left there: to be carried by whatever tries to throw one
 
@@ -64,7 +64,7 @@ The Seamstress of the Upper Side | A woman with eleven fingers on each hand, see
 Here the sky is fastened to the ground, and the seam has come open by a hand's breadth. It is dark behind it, and something is leaning against it. Stars have fallen out and lie in the grass, burned out, as big as sheep. A clan of ninety tents was camped here. One finds the left half of everybody.
 - Something has got a finger through.
 - She has sewn somebody in by mistake, and they are knocking.
-- The thread leads back to a ball, and at the other end somebody has begun to wind it up.
+- The thread leads back to a ball, and at the other end somebody is winding it up.
 Left there: to cut a thing where it has been sewn together
 
 ## Where the Horizon Has Been Eaten

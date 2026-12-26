@@ -19,7 +19,7 @@ Master Nobody Yet | A grey robe that kneels very straight, its sleeves on its kn
 A training hall under the cedars, swept, with one wooden sword on the rack. On a slate stand the names of all who came to learn here, and behind each of them what they went home with: a nose, two ribs, a nose. Behind the last one stands nothing.
 - The wooden sword has been used on somebody, and has not been wiped.
 - Another pupil sits in the corner. They have been waiting two years for somebody to practise with, and have thought of nothing else.
-- The robe has begun to teach the cedars, and they are quick.
+- The robe teaches the cedars, and they are quick.
 Left there: to hit late, and once, and to mean it
 
 ## The Salted House
@@ -35,7 +35,7 @@ Left there: to hold on with the bones when the hands have let go
 5 | through a red gate in a bean field, walking backwards
 The Taker | A mountain of a man with a white cloth over his face, a cleaver, and very clean nails. | He weighs whoever prays here, and takes what they have too much of. He has never yet taken the wrong thing.
 Here fighters gave a part of themselves and got a stronger one for it. On the shelves lie hands, jaws and ribs, each with a wooden tag, and somebody dusts them. The newest still wear their rings, and the crests on the rings are those of men about whom there are songs.
-- A hand on the top shelf has begun to write.
+- A hand on the top shelf writes.
 - He has run out of strong ones, and has been giving people whatever fits.
 - Somebody has come to fetch the arm that he left here thirty years ago, and the arm would rather stay.
 Left there: to let a bone break where one wants it, so that it grows back harder
@@ -45,7 +45,7 @@ Left there: to let a bone break where one wants it, so that it grows back harder
 General Morokage of Both Sides | A gaunt man of 60 in armour that is blue on the left and red on the right. | Both lords had bought him. He sent word to each of them that the other would strike first, and rode into the fog.
 In a fold of the fog two armies have been standing across from each other for two hundred years, and wait for the signal. They are alive, and very stiff, and very angry. The strip of grass between them is black with the crows that have tried to fly across.
 - The signal was to be a loud noise. Any will do.
-- One of the armies has begun to dig, with its hands, and is almost across.
+- One of the armies is digging, with its hands, and is almost across.
 - A rider has been coming towards them all that time with the word that it is off. He is in sight now, and somebody has laid an arrow on the string.
 Left there: to stand like a whole rank when one is alone
 
@@ -63,7 +63,7 @@ Left there: to settle which way is down, for somebody else
 Old Hagane | A body like an anvil with arms, scaled all over with the edges of blades, who sits in the dark and chews. | He wanted to make a blade that could not be broken, and found out that it would have to be himself. Now he cannot stop growing edges.
 Around the hole stand sword hilts in the ash, some thousands of them, without their blades, and the marks of the teeth are the same on all. In one winter the heads of three clans came here with their best men, and he has stopped up the draught with their banners. The chewing can be heard from the pass.
 - His last apprentice is alive in there, feeds him, sword by sword, and has come to the end of the pile.
-- He has lost a tooth. It lies in the passage, as long as a boat, and is looking for a hand.
+- He has lost a tooth. It fills the passage from the threshold to the turn. The root feels about for a hand.
 - He has begun on the mountain itself, and behind it is the sea.
 Left there: to turn an edge with the bare skin
 

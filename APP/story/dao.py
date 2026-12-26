@@ -36,7 +36,7 @@ ASTRAY = 3  # so much at odds with themselves, and their qi may go the wrong way
 CHOICES = """
 {ways}. These words are for you alone: write the deed itself, as plain and concrete as what stands before the character, and never name its way."""
 AWAY = """
-AWAY leaves all of this where it is and goes after something else that {name} wants for themselves: where to, and what for."""
+AWAY turns its back on all of this, for something else that {name} wants for themselves: where to, and what for, with none of the people and things of this passage in it."""
 
 ANSWERED = "What goes on: {before}\nWhat they do: {does}\nAnswer:"
 JUDGE = """You read what somebody does at a moment that counts, and say in which of these ways they do it. Go by the deed, not by how it is put.

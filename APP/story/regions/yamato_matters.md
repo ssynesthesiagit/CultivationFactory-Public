@@ -4,15 +4,15 @@ drawn, and comes out when the matter turns.
 
 # The first evening
 
-## A sword is lying on {name}'s mat at the Borrowed Mat, a good one, wrapped in a child's blanket, and nobody in the room has put it there. Grandmother Ine, who keeps the house, wants it gone before she locks up, because a sword without an owner brings one. A one-eyed candidate by the fire offers two silver for it as it lies, unseen. Out in the yard somebody is asking from mat to mat whether anybody has seen a child.
+## A sword is lying on {name}'s mat at the Borrowed Mat, a good one, wrapped in a child's blanket, and nobody in the room has put it there. Grandmother Ine stands by the door with the key. "Get it out before I lock up. A sword without an owner brings one." A one-eyed candidate by the fire offers two silver for it as it lies, unseen. Out in the yard somebody is asking from mat to mat whether anybody has seen a child.
 - The sword is a retainer's, and he sold it this afternoon. He is the one who is asking, and the child has been sent to buy it back with what she could find.
 - The blanket is warm. Whoever carried it here is still under the floor, very quiet, and does not want to be a retainer's heir.
 
-## A candidate has drawn a line of soot around his mat and says that whoever crosses it owes him a finger. It runs straight across the only way to the privy, and forty people have been drinking tea. Grandmother Ine, who keeps the house, will not have blood on her straw. She offers {name}, who has the mat beside him, a bowl of rice with an egg on it if the line is gone by the time she has counted her sandals.
+## A candidate has drawn a line of soot around his mat and says that whoever crosses it owes him a finger. It runs straight across the only way to the privy, and forty people have been drinking tea. Grandmother Ine turns up a corner of the mat to show how clean the straw is. She will have it kept free of blood. She offers {name}, who has the mat beside him, a bowl of rice with an egg on it if the line is gone by the time she has counted her sandals.
 - He is frightened out of his wits. He has been told that somebody will come for him in the night, and he wants to hear a finger's worth of noise first.
 - He drew it around himself so that he could not get out. He walks in his sleep, and at the last inn he did it with a knife.
 
-## The ash has been falling since noon, and the roof has begun to talk. Somebody has to go up and sweep it, in the dark, with a rope around the waist. Grandmother Ine, who keeps the house, takes a night's straw off the bill for it. She holds the broom out to {name}. The man who would hold the rope is the one who lost his rice to {name}'s neighbour an hour ago, and he is not over it yet.
+## The ash has been falling since noon, and the roof talks. Somebody has to go up and sweep it, in the dark, with a rope around the waist. Grandmother Ine runs a wet thumb over the reckoning. "That takes a night's straw off the bill." She holds the broom out to {name}. The man who would hold the rope is the one who lost his rice to {name}'s neighbour an hour ago, and he is not over it yet.
 - There is somebody up there already, sweeping. They have been at it for sixty years and would be glad of help.
 - The man with the rope would hold it if it cost him both hands. He dropped somebody once.
 
@@ -24,7 +24,7 @@ drawn, and comes out when the matter turns.
 - The son stood on the sand last year. She has come every evening since, and the young man behind the bundle is a different one each time, and plays along if he is hungry.
 - He owes his life to somebody up there and means to go and pay with it. She has understood that better than he has.
 
-## The bath behind the Borrowed Mat is full of hot water, and nobody goes in. A man's clothes are lying folded beside it, with his sword on top. Grandmother Ine, who keeps the house, wants to know whether he is in there. She cannot see to the bottom for steam and her arms are too short. {name} can have the first hot bath of the evening for reaching in. The others have all got very interested in their feet.
+## The bath behind the Borrowed Mat is full of hot water, and nobody goes in. A man's clothes are lying folded beside it, with his sword on top. Grandmother Ine squats on the edge of the bath. "Is he in there?" She cannot see to the bottom for steam and her arms are too short. {name} can have the first hot bath of the evening for reaching in. The others have all got very interested in their feet.
 - He is sitting under the water and practising. He has been at it since noon and is nearly there.
 - He has gone out by the drain, which is as wide as a hand. He folded his clothes first, out of politeness.
 
@@ -36,11 +36,11 @@ drawn, and comes out when the matter turns.
 - He plays what the puppet wants. He has never known the third act beforehand, and he is sweating.
 - Somebody paid him this afternoon to see how {name} would take it, and is sitting in the second row.
 
-## The candidate at the next mat has died: a cough, then none. Grandmother Ine, who keeps the house, closes his eyes and asks who will take his number onto the sand, since the House lets no number go empty: if one is missing, all those after it are sent home. {name} is the next one after it. A boy who was too young to be let in this morning is standing in the door in his best clothes.
+## The candidate at the next mat has died: a cough, then none. Grandmother Ine kneels between the mats to close his eyes. She asks who will take his number onto the sand, since the House lets no number go empty: if one is missing, all those after it are sent home. {name} is the next one after it. A boy who was too young to be let in this morning is standing in the door in his best clothes.
 - The dead man sold his number yesterday evening, twice. The other buyer is on the way here with a receipt cut into his arm.
 - He is breathing, once in a while. It is a thing that they teach on the west coast, for people who do not want to be found by somebody in the room.
 
-## Somebody has been cutting hair. Eleven sleepers have woken up without their topknots, and the hair is lying in the yard, tied into one rope, and one end of it goes down into the ash heap. The rope moves now and then. Those who have lost theirs want to pull. Grandmother Ine, who keeps the house, says that in her mother's time they let it go. {name} has still got all of theirs, and everybody has noticed.
+## Somebody has been cutting hair. Eleven sleepers have woken up without their topknots, and the hair is lying in the yard, tied into one rope, and one end of it goes down into the ash heap. The rope moves now and then. Those who have lost theirs want to pull. From the inn door Grandmother Ine says, "When my mother kept this house we let it go." {name} has still got all of theirs, and everybody has noticed.
 - It is a present. Something down there has heard that people are going up the mountain tomorrow, and is making them something to hold on to.
 - A wigmaker lives on the other side of the heap. He has got greedy, and he is stuck.
 
@@ -48,17 +48,21 @@ drawn, and comes out when the matter turns.
 - The mapmaker sells it to everybody and writes in the names from the inn's own list. It is meant to make them careful, and three out of four of them come down alive.
 - The ink on the first name is still wet, and it is the mapmaker's.
 
-## An old wrestler wants to know before he dies whether anybody can still push him over. He has sat down in the doorway of the Borrowed Mat, and nobody gets in or out. Whoever moves him may have his belt, which has silver on it. Grandmother Ine, who keeps the house, has tried hot tea. Behind him in the street two guards are waiting with somebody's supper, and a woman who is about to have a child. He has just waved to {name}.
+## An old wrestler wants to know before he dies whether anybody can still push him over. He has sat down in the doorway of the Borrowed Mat, and nobody gets in or out. Whoever moves him may have his belt, which has silver on it. An empty cup stands by his knee. Grandmother Ine has tried hot tea. Behind him in the street two guards are waiting with somebody's supper, and a woman who is about to have a child. He has just waved to {name}.
 - He has been dead since the tea. It was a very good seat, and nobody likes to say it.
 - He gets up for a child, for a dog, for anybody who asks him to. In forty years nobody has thought of asking.
 
-## A letter from the castle has been handed in for the candidate who is to be let through tomorrow, whatever they do. There is no name on it. Forty people know that by now, and it is lying on the lid of the rice pot. Grandmother Ine, who keeps the house, cannot read and will not have it opened. She gives it to {name} to hold until morning, because {name} looks as if they could stay awake. She has lent them the poker as well.
+## A letter from the castle has been handed in for the candidate who is to be let through tomorrow, whatever they do. There is no name on it. Forty people know that by now, and it is lying on the lid of the rice pot. Grandmother Ine guards it with the poker. She cannot read and she means to keep it sealed. She gives it to {name} to hold until morning, because {name} looks as if they could stay awake. She lends them the poker as well.
 - It is from Mistress Shiori, and there is nothing in it. She sends one every year, to see in the morning who still has all their teeth.
 - It is addressed on the inside, and to Grandmother Ine.
 
-## There is singing in the ash heap, a woman's voice, a lullaby, and the smallest of the candidates knows it. His mother sang it. He has begun to dig with a rice bowl. The others would like him to stop, some for his sake and some because of the sixty feet of ash that stand over the yard. He has asked {name} to hold the lamp. He is already in up to the shoulders, and the singing has got to the second verse.
+## There is singing in the ash heap, a woman's voice, a lullaby, and the smallest of the candidates knows it. His mother sang it. He is digging with a rice bowl. The others would like him to stop, some for his sake and some because of the sixty feet of ash that stand over the yard. He has asked {name} to hold the lamp. He is already in up to the shoulders, and the singing has got to the second verse.
 - There is a kitchen down there with a fire in it. She is singing for a child of her own, and takes him for it.
 - It is a pipe from the old quarter that carries voices. The one who sings sits at the other end, a street away, and has been singing down it every night since he was lost.
+
+## Grandmother Ine has got as far as the knees in her apology to the guest at the Borrowed Mat. He has got as far as the floor in his apology for making her apologise. Under his nose, coming through the mat, is the point of a sword. Ine catches {name}'s eye and tips her head towards the cellar stairs. She puts the key to her own room on the top step for payment. Down below somebody is feeling about for the guest with the blade.
+- The guest hired a boy to prick him in front of witnesses so he could blame the house and claim it for the insult.
+- Ine's daughter is under the floor. She recognised the man who sold her to the castle for a second seven years and has come home a day early.
 
 # Anywhere
 
@@ -78,7 +82,7 @@ drawn, and comes out when the matter turns.
 - There is nobody in the litter but a clerk with a list of people of that name, and {who}'s is the last without a line through it.
 - The other one is {who}'s mother's first child. She was told that it had died.
 
-## Two brothers have fought a duel over a sword for nine years, on every third of the month, and both of them are by now too good for it ever to end. {who} is married to the one and used to be engaged to the other. They want {name} to steal the sword while the two are bowing to each other, which takes as long as it takes to boil an egg. It may be kept. The brothers must never find out who it was.
+## Two brothers have fought a duel over a sword for nine years, on every third of the month, and both of them are by now too good for it ever to end. {who} is married to the one and used to be engaged to the other. "Steal the sword when they bow, {name}. You could boil an egg in the time they take." It may be kept. The brothers must never find out who it was.
 - The brothers know that the sword is worthless. It is the only hour in the month that they spend together.
 - The sword has been choosing between them for nine years, and it is bored. It likes the look of {name}.
 
@@ -94,11 +98,11 @@ drawn, and comes out when the matter turns.
 - The owner has ten. He is having himself changed over, piece by piece, because the puppet does not have the illness.
 - The finger belongs to {who}. They have not looked at their own hands since the morning, and one can see now that they do not want to.
 
-## {who} knows a blade by its sound, and has heard one in this street that they buried with a friend. It is hanging at the hip of a pleasant young man who is buying sweets. {who} wants to know where he has it from, and has a temper. They want {name} to do the asking. For that they will teach {name} the one cut that the friend was known for.
+## {who} knows a blade by its sound, and has heard one in this street that they buried with a friend. It is hanging at the hip of a pleasant young man who is buying sweets. {who} wants to know where he has it from, and has a temper. They steer {name} towards the sweet stall. "You ask him." For that they will teach {name} the one cut that the friend was known for.
 - The young man bought it at the castle's furnace, new, with a bill. It is new. It remembers.
 - The friend is not in the grave. He sold the sword for the passage money, and {who} has been bringing flowers.
 
-## There is a crab in {who}'s bucket with a face on its back, and the face is that of the provincial governor. They can sell it to his friends for five gold or to his enemies for six. Until they have decided, somebody has to hold the bucket, for it bites and has begun to give orders. {name} gets the claws. A servant in the governor's colours is going from stall to stall and looking into the buckets.
+## There is a crab in {who}'s bucket with a face on its back, and the face is that of the provincial governor. They can sell it to his friends for five gold or to his enemies for six. Until they have decided, somebody has to hold the bucket, for it bites and gives orders. {name} gets the claws. A servant in the governor's colours is going from stall to stall and looking into the buckets.
 - The governor has been a crab since the last new moon. The one in the palace nods, signs, and is much better liked.
 - Every crab from that bay has a face. The divers know whose, and do not eat them.
 
@@ -106,7 +110,7 @@ drawn, and comes out when the matter turns.
 - Three creditors know of it. One of them has bought a cork.
 - By the same law whoever digs somebody up is their child. {who} is rich, alone, and shy about asking.
 
-## {who} has a dog that has stood before the same wall for four days and does not bark. The wall has no door. They would like to know, and would like somebody else to know it first. They give {name} the hammer, and stand quite far back with the lead in their hand. The house on the other side belongs to a judge. The dog has begun to wag its tail.
+## {who} has a dog that has stood before the same wall for four days and does not bark. The wall has no door. They would like to know, and would like somebody else to know it first. They give {name} the hammer, and stand quite far back with the lead in their hand. The house on the other side belongs to a judge. The dog wags its tail.
 - Behind the wall is a room, and in it a table, and at the table the judge's brother, who went to sea.
 - The dog is looking at the wall because of what stands behind {who}.
 
@@ -150,17 +154,25 @@ drawn, and comes out when the matter turns.
 - The young one is {who}'s child and does not know it. {who} has known it since they saw them stand.
 - The young one knows about the knees. Somebody at the castle has sent them, to find out whether {who} tells people how it is done.
 
+## Out of a heap of discarded tools a pair of tongs walks up to {name} on its handles and opens wide. Between the jaws sits a burning coal. Beside the heap {who} is beating out little round fires with a potsherd. They want {name} to take the coal on the shard and walk away with it. The tongs follow the fire. Behind them a hundred years' worth of kitchen knives are trying out their legs.
+- The knives hunted the tongs out for carrying fire to the smith who melts old tools down. They will follow the coal to his door and kill him.
+- The knives chose the tongs to carry the last coal from a burnt house. Whoever takes it in gets a kitchen full of servants for the price of a hearth.
+
+## A retainer has spent half an hour with a splinter of bamboo in his cheek, eating politely round it. His sword is an inch out of its sheath. Across the meal cloth {who} is making a great business of picking bones out of a fish. They push a piece with all the bones in it towards {name}. A good loud choking fit would give the man time to put his sword away and save the company a duel. His host has begun to ask him where he had it made.
+- The retainer pawned his steel to pay for his wife's burial. His host has invited the pawnbroker to supper for the fun of seeing which man draws first.
+- The retainer still has his steel. He fitted the bamboo blade for the inspection at the gate. The retainer wants everybody looking away while he slips it out and fits a steel blade to the hilt.
+
 # A town
 
-## The lord's rice is being given out, and it is short: there are sixty people in the row, and the sack is down to twenty bowls. {who} has the ladle and has just seen it. They want {name} to begin a quarrel, any quarrel, a loud one, so that the row breaks up before anybody counts. {who} would take the blows for it later. The ones at the back are the old people and have already begun to look at the sack.
+## The lord's rice is being given out, and it is short: there are sixty people in the row, and the sack is down to twenty bowls. {who} has the ladle and has just seen it. "Pick a quarrel, {name}. Loud enough to break up the line before anybody counts." {who} would take the blows for it later. The ones at the back are the old people and have already begun to look at the sack.
 - The steward has sold the other two sacks, and stands at the window to see whether {who} will say so.
 - {who} has eaten from it. It was one bowl on each of nine evenings, and they had never stolen before.
 
-## A sword polisher has died with eleven blades in his house, and each one belongs to somebody who has told everybody that it is hanging at home. {who} is the widow's neighbour. They want {name} to carry them back tonight, through eleven back doors, without having seen anything. Each door is worth a silver. It has begun to rain, there are two watchmen in the street, and one of the eleven is the captain of the watch.
+## A sword polisher has died with eleven blades in his house, and each one belongs to somebody who has told everybody that it is hanging at home. {who} is the widow's neighbour. They lay the first blade across {name}'s path. "Eleven back doors tonight. Take each sword home. You saw nothing." Each door is worth a silver. It is raining, there are two watchmen in the street, and one of the eleven is the captain of the watch.
 - One of the eleven has already been paid for by somebody who wants to show it in public tomorrow.
 - There were twelve. The twelfth killed the polisher, and its owner is waiting at home to see whether anybody comes.
 
-## Every night at the hour of the ox there is one more house in Barnacle Row than in the daytime. {who} lives next to it. There is a light in it, and somebody is frying fish. {who}'s mother-in-law has gone over to borrow salt. They want {name} to go and fetch her before it gets light, for the house is always gone at dawn, and everything in it. She is a dreadful woman, says {who}, but that is no reason.
+## Every night at the hour of the ox there is one more house in Barnacle Row than in the daytime. {who} lives next to it. There is a light in it, and somebody is frying fish. {who}'s mother-in-law has gone over to borrow salt. "Fetch her back before first light, {name}. At dawn the house goes, with everything in it." She is a dreadful woman, says {who}, but that is no reason.
 - It is the house that the wave took thirty years ago. They fry fish every night and lay one place too many, and she has sat down on it.
 - She has been over there every night for a month. She has a much better opinion of herself in that house, and does not mean to come back.
 
@@ -184,11 +196,11 @@ drawn, and comes out when the matter turns.
 - {who} would be glad to lose. They have been waiting for a storm for a month.
 - The bandage has nothing under it. There is somebody in the next bay who should not meet either of the two.
 
-## {who} has been taken for a hero. It was dark, there was a drowning child, somebody pulled it out and went away, and {who} was standing there, wet for other reasons. There has been a feast. Tonight they are to have it cut into their arm, before everybody, and the reader will feel at once that it is not true. They want {name} to be the one who really did it. {name} would get the feast, the arm and a small pension. {who} would get to go on living here.
+## {who} has been taken for a hero. It was dark, there was a drowning child, somebody pulled it out and went away, and {who} was standing there, wet for other reasons. There has been a feast. Tonight they are to have it cut into their arm, before everybody, and the reader will feel at once that it is not true. They try the story on {name}. "You were the one who pulled the child out. How does that sound?" {name} would get the feast, the arm and a small pension. {who} would get to go on living here.
 - The child knows who it was. It has been asked by that person not to say so, and is about to burst.
 - Nobody pulled it out. It came out by itself, two days after it went in.
 
-## Four pall bearers are needed and there are three, and the coffin is as heavy as a boat. {who} is one of the three and pays a silver, because the dead man has to be over the bridge by noon, before his family hears of it. If {name} asks what is in there, {who} says: her husband. The bridge has begun to bend. From the other side a second funeral is coming, with drums, and theirs has a coffin that is quite light.
+## Four pall bearers are needed and there are three, and the coffin is as heavy as a boat. {who} is one of the three and pays a silver, because the dead man has to be over the bridge by noon, before his family hears of it. If {name} asks what is in there, {who} says: her husband. The bridge bends. From the other side a second funeral is coming, with drums, and theirs has a coffin that is quite light.
 - The two undertakers have mixed them up. In the light one are his clothes, and in the heavy one is the money of a temple.
 - He is in there, and so is his horse, and neither of them wanted to go without the other. The horse is not dead.
 
@@ -196,19 +208,19 @@ drawn, and comes out when the matter turns.
 - What he has done is not done yet. He wants to be forgiven first, and it is going to happen in this market.
 - He killed the wife of somebody here, and that person has come by every day and bought radishes, and has said nothing.
 
-## The puppet theatre has sold out, and the hero has not come. He has gone out by himself: the box is empty and the strings have been bitten through. {who} is the cashier. There are sixty people inside, and the front row has the Salt Crows in it. They want {name} to go on in the hero's jacket, with strings on, and move as little as possible. There are three silver in it, and people will throw oranges.
+## The puppet theatre has sold out, and the hero has not come. He has gone out by himself: the box is empty and the strings have been bitten through. {who} is the cashier. There are sixty people inside, and the front row has the Salt Crows in it. They hold the hero's jacket up against {name}. "The strings stay on. Move as little as you can." There are three silver in it, and people will throw oranges.
 - He has not gone far. He sits in the fourth row, in a hat, and has always wanted to see it.
 - Somebody has been paid to shoot at the hero in the third act. It was cheaper to miss a puppet.
 
-## A chimney in the Ashfall Quarter has begun to smoke that has not smoked for sixty years, and the family that owns the house underneath has two living members. They have not spoken for thirty years. {who} is one of the two. They want {name} to go down with them, on a ladder, as a witness, because the other one is already down there. Whatever is on the shelves is half {who}'s, and {name} may have the kettle.
+## For the first time in sixty years smoke rises from a chimney in the Ashfall Quarter. Two members of the family that owns the house are still alive. They have not spoken for thirty years. {who} is one of the two. They steady the ladder for {name}. "Come down with me. I need a witness. The other one's down there already." Whatever is on the shelves is half {who}'s, and {name} may have the kettle.
 - Somebody has been living down there since the ash fell. She was four then, and has kept the fire in, as she was told to.
 - The other one lit it, to get {who} to come. There is tea.
 
-## The watch has caught somebody in a mask on the roof of the rice store, and it is {who}'s sister, and the mask will not come off. {who} has until the captain has finished his supper. They want {name} to swear that the two of them were together all evening, playing cards. {name} would have to know which cards. For that {who} would show {name} the way over the roofs, which is worth something in this town. The sister has begun to speak in a man's voice.
+## The watch has caught somebody in a mask on the roof of the rice store, and it is {who}'s sister, and the mask will not come off. {who} has until the captain has finished his supper. "We played cards all evening, {name}. Will you swear to it?" {name} would have to know which cards. For that {who} would show {name} the way over the roofs, which is worth something in this town. The sister speaks in a man's voice.
 - It is the voice of the thief to whom the mask belonged. He was beheaded in it, and he is not at all finished.
 - She has been stealing the rice for the line in front of the castle, and the captain has known it since autumn. He is eating slowly.
 
-## {who} has grown a melon with the lord's crest on the rind. Nobody painted it there. It is either a great blessing or a beheading, and they do not know who decides. They want {name} to carry it to the castle for them, or to eat it with them, now, quickly, rind and all. The neighbour has seen it over the fence and has run off without shutting his door.
+## {who} has grown a melon with the lord's crest on the rind. Nobody painted it there. It is either a great blessing or a beheading, and they do not know who decides. They offer the melon to {name}. "Take it to the castle for me. Or help me eat it. Now, rind and all." The neighbour has seen it over the fence and has run off without shutting his door.
 - The neighbour also has one. His has a different lord's crest on it, and he has run to compare.
 - It is the lord's. He was buried in that field in secret two years ago, and {who} has always wondered why it grows so well there.
 
@@ -216,7 +228,7 @@ drawn, and comes out when the matter turns.
 - The inspector has known from the first day. He needs a scar himself, one, and has not found the courage to ask for it.
 - One of the children has told him already, and has been given a paper of sweets, and is hiding under the floor.
 
-## The rope over the gorge is the only way before the snow, and there is somebody sitting in the middle of it who has lost their nerve. {who} is next in the row, with medicine on their back. They have forty people behind them. They want {name} to go out and talk the one in the middle over, or past. The rope has been mended once. Whoever is out there has begun to sing, and {who} says that they know the song, and that it has only four verses.
+## The rope over the gorge is the only way before the snow, and there is somebody sitting in the middle of it who has lost their nerve. {who} is next in the row, with medicine on their back. They have forty people behind them. They want {name} to go out and talk the one in the middle over, or past. The rope has been mended once. Whoever is out there sings, and {who} says that they know the song, and that it has only four verses.
 - The one on the rope has sworn to jump on the last word, and keeps on finding new verses, and is grateful for any suggestion.
 - {who} is what they are afraid of. They saw who was next in the row.
 
@@ -232,13 +244,17 @@ drawn, and comes out when the matter turns.
 - She sold what was following her. It was very glad to be asked in.
 - She has sold too much. There is no more of her now than what one sees at noon, and she will not be here in winter.
 
+## For the price of a bath a man can see the governor's bare back this evening. The bath keeper has put a second bench on top of the first. At the foot of it {who} is handing out bits of charcoal. They have saved {name} a seat and a strip of cloth to copy the marks below the governor's shoulder. Men from the fishing quarter will buy a good likeness. The governor's servant has just bought up all the towels.
+- The governor bought a strip of skin to hide a flogging. The seller's widow needs a drawing of the birthmark to claim the price he was promised.
+- The governor had a chart of the reef cut into his back for a landing at low tide. The buyers intend to sell the defenders' only way out to the besieging ships.
+
 # The sect
 
-## The night watch on the Upper Wall goes up in pairs, tied together, and {who}'s partner has not been heard from since the bell. The rope goes over the edge and is tight. {who} would like not to pull it in alone. They have come to fetch {name} out of bed for it, in socks, because the officer must not know that one of the two had untied the knot for a moment. There is something on the rope. It has begun to climb.
+## The night watch on the Upper Wall goes up in pairs, tied together, and {who}'s partner has not been heard from since the bell. The rope goes over the edge and is tight. {who} would like not to pull it in alone. They have come to fetch {name} out of bed for it, in socks, because the officer must not know that one of the two had untied the knot for a moment. There is something on the rope. It is climbing.
 - It is the partner. What was tied to {who} for the last hour, in the dark, and answered nicely, was something else.
 - The partner went down to look at a light. He has found out what the guards are there for, and would rather not come up again.
 
-## {who} has been given the honour of tasting the new steel: one lies down, and an elder lays the blade on one's tongue, and one says what one sees. They saw something, and they have told the elder something different. Now they are to do it again in front of witnesses. They want {name} to do it in their place and see it too, so that there are two of them. {name} gets the notches for it.
+## {who} has been given the honour of tasting the new steel: one lies down, and an elder lays the blade on one's tongue, and one says what one sees. They saw something, and they have told the elder something different. Now they are to do it again in front of witnesses. "Lie down in my place, {name}. If you see it too, there'll be two of us." {name} gets the notches for it.
 - They saw a grave with their own name on it, and the sword was sticking in it. It will be forged in spring.
 - The blade remembers whose it was. It was Elder Brother So-and-so's, and he did not die as the wall says.
 
@@ -250,7 +266,7 @@ drawn, and comes out when the matter turns.
 - The water is cold because the mountain has breathed in. In a little while it will breathe out.
 - {who} is not {who}. The real one is still up on the wall, and the water has noticed.
 
-## {who} can do the third stance at last and cannot get out of it. They have stood since yesterday in the corner of the yard, with one arm up, and have been greeted by several elders. Nobody may know. They want {name} to bring them soup and hold it for them, and to find in the Breath Store how one stops. The scroll about that has a hole in it. In the hole somebody has written: ask the man on the roof.
+## {who} can do the third stance at last and cannot get out of it. They have stood since yesterday in the corner of the yard, with one arm up, and have been greeted by several elders. Nobody may know. They call softly to {name}. "Bring soup. You'll have to hold the bowl. Then go to the Breath Store and find out how to stop." The scroll about that has a hole in it. In the hole somebody has written: ask the man on the roof.
 - The man on the roof has been standing there for eleven years. From a distance one takes him for an ornament.
 - One stops by being hit in the right place. The scroll keeper cut it out himself, and is waiting for somebody to come and ask him nicely.
 
@@ -270,7 +286,7 @@ drawn, and comes out when the matter turns.
 - Somebody has scratched it in who owes them a blow and would like to see them walk on tiptoe for two days.
 - It is right about the day, and it has the wrong one of the two. The names were read out in the dark.
 
-## A hostage's father has broken the peace, so says a rider, and by custom Lady Sayo's hair is to be sent home to him tomorrow with the head attached. The council sits tonight. {who} has the watch in front of her door. They want {name} to come by with a jug of sake that {who} is allowed to be fooled with. After that it would be up to {name}. {who} has not mentioned that somebody would have to lie on her mat until morning.
+## A hostage's father has broken the peace, so says a rider, and by custom Lady Sayo's hair is to be sent home to him tomorrow with the head attached. The council sits tonight. {who} has the watch in front of her door. "Bring a jug of sake past the door, {name}." A jug of sake is one of the few things {who} is allowed to be fooled with. After that it would be up to {name}. {who} has not mentioned that somebody would have to lie on her mat until morning.
 - The rider was sent by the steward. If the hostage is dead, nobody will ask any more where the rice from her father went.
 - She has known since the morning. She has made her own arrangement with somebody in the council, and it is not kind to whoever comes with a jug.
 
@@ -286,7 +302,7 @@ drawn, and comes out when the matter turns.
 - The current is new. The bay has been drawing things towards the middle since the autumn.
 - {who} has asked three others before {name}, and one of them said yes, and that is who was in the water last month.
 
-## The House serves a soup on the day of the dead that is cooked from what the disciples have brought from home, a pinch from each. {who} is on kitchen duty, and it has gone wrong. Whoever tastes it remembers something that happened to another person here. They have tasted four times. They want {name} to taste as well and to say what they get, because {who} has just remembered burying somebody under the training yard, and it was a small person.
+## The House serves a soup on the day of the dead that is cooked from what the disciples have brought from home, a pinch from each. {who} is on kitchen duty, and it has gone wrong. Whoever tastes it remembers something that happened to another person here. They have tasted four times. They offer the spoon to {name}. "Tell me what you remember." {who} has just remembered burying somebody under the training yard, and it was a small person.
 - It was a dog, and the disciple who did it still cannot speak of it.
 - Somebody else has been in and tasted while {who} was away, and has left the spoon lying across the pot, very neatly, as one is taught to in the inner House.
 
@@ -294,25 +310,33 @@ drawn, and comes out when the matter turns.
 - Something in the cellar counts along with him, a little ahead.
 - He does not need anybody to hold his hand. He wants a witness who will say afterwards that nobody was in there and that nobody had to be let out.
 
-## A master from another school has laid down his sandals at the gate and asked for a bout, as he has done at eleven other schools. He takes the board with the name with him when he has won. The strong ones are all on the mountain. {who} is officer of the day by an oversight. They want {name} to go and drink tea with him, slowly, until somebody comes back who can hold a sword, and there are four notches in it. He does not drink tea. He has looked at {name}'s feet, and stood up.
+## A master from another school has laid down his sandals at the gate and asked for a bout, as he has done at eleven other schools. He takes the board with the name with him when he has won. The strong ones are all on the mountain. {who} is officer of the day by an oversight. They offer {name} four notches. "Drink tea with him. Slowly. We need time for somebody who can hold a sword to get back." He does not drink tea. He has looked at {name}'s feet, and stood up.
 - He is ill and will not see the spring. He is looking for a school that beats him, so that he can leave it his twelve boards.
 - He was a disciple here. On the back of the board there is something that he wrote as a boy, and he would only like to see it.
 
-## Scroll Keeper Soan has dropped his glove. {who} picked it up and has seen the palm of his hand, and there was writing on it, going up into the sleeve. He knows that they saw it. He has invited them for tea this evening, alone. They want {name} to be under the floor of the tea room. {who} has oiled the board. If it goes well they will tell {name} what they read, and if it goes badly {name} will hear it.
+## Scroll Keeper Soan has dropped his glove. {who} picked it up and has seen the palm of his hand, and there was writing on it, going up into the sleeve. He knows that they saw it. He has invited them for tea this evening, alone. "There's room under the floor of the tea room, {name}. Will you be there?" {who} has oiled the board. If it goes well they will tell {name} what they read, and if it goes badly {name} will hear it.
 - He wants somebody to read his back to him. He has been trying for six years with two mirrors, and one character stands on its head.
 - He has had tea with four disciples. He writes on, when he runs out of room.
 
-## The washing of the upper House has come back from the washhouse with one jacket too many. It is cut for somebody eight feet tall, and it is mended in many places, very finely, by somebody with small stitches. {who} was supposed to count. They want {name} to help carry it to wherever it belongs, because it is on the list. The list says: lower hall, for the gentleman, no starch. They have a lamp and a basket.
+## The washing of the upper House has come back from the washhouse with one jacket too many. It is cut for somebody eight feet tall, and it is mended in many places, very finely, by somebody with small stitches. {who} was supposed to count. They hold a sleeve out to {name}. "Help me carry it. It's on the list so it must belong somewhere." The list says: lower hall, for the gentleman, no starch. They have a lamp and a basket.
 - Mistress Shiori has been doing the mending for thirty years. She would be much embarrassed.
 - It has been worn this week. There is a disciple's tag in the pocket, and a peg that has been empty for five days.
 
-## Someone has laid a hand on {name}'s merit. Gorobei the tag keeper has shown them the peg: there were more notches on it yesterday, and they have been filled in with wax and ash, very well done. {who} knows who can do such a thing, and would tell. They want {name} to do nothing to that person. They want to be shown how they can be helped. It is somebody whom they share a bowl with.
+## Someone has laid a hand on {name}'s merit. Gorobei the tag keeper has shown them the peg: there were more notches on it yesterday, and they have been filled in with wax and ash, very well done. {who} knows who can do such a thing, and would tell. "Give me your word you'll leave them be, {name}." They want to be shown how they can be helped. It is somebody whom they share a bowl with.
 - It is somebody who has to pay a debt collector at the foot of the stair every tenth day, so that a certain letter is not sent up.
 - {who} did it themselves, and is telling it as well as they can.
 
-## A swallow has built its nest in the mouth of the bell on the third wall, and the bell is to be struck tomorrow for the lord's birthday. An order is an order. {who} has the log. They want {name} to find a reason by the morning: a crack, an omen, a better bell. The officer has already said that he can find a disciple for whom it is only a bird. There are five of them in the nest, and one has looked out.
+## A swallow has built its nest in the mouth of the bell on the third wall, and the bell is to be struck tomorrow for the anniversary of the lord's accession. An order is an order. {who} has the log. They put an ear to the bronze. "Find me a reason by morning, {name}. A crack will do, or an omen, or a better bell." The officer has already said that he can find a disciple for whom it is only a bird. There are five of them in the nest, and one has looked out.
 - That bell has not been struck for eleven years. It was the swallow that was put there, as an excuse, and it was {who}'s teacher who did it.
 - If it is not struck, somebody below will take it that the lord is dead, and that is the sign they have been waiting for.
+
+## The bruise comes up a little before the blow. A kitchen boy has spotted this and can stop the best stroke of the House with a ladle. Down in the yard {who} is washing the purple off his practice partner with vinegar. They want {name} to take the next stroke on bare skin, in front of the elders. A place in the senior class goes to whoever shows how he does it. The boy has just sent for his mother to watch.
+- The boy painted his partner with plum juice to win a place in the House. The next blow will land at full strength on whoever exposes him.
+- The master drives qi ahead of his fist to mark the place he means to hit. The boy brought his mother because she learnt the counterstroke in the kitchens and was flogged for teaching it.
+
+## At the castle forge the new swords have taken to bending round the neck of the straw man. They spring straight again on the far side. The smith has sent for a condemned thief to settle whether it is the straw. Meanwhile {who} is stuffing a spare jacket with hot offal. They want {name} inside the straw man to give it a pulse through the neck. The thief has offered his one useful possession, the key to the steward's wine cellar.
+- The smith bound a shrine guardian into the steel to spare living throats. He wants the thief killed with an older blade to hide what he did from the lord.
+- The smith taught the steel to curl round cold things so it would slip past armour. He sent for the thief to show the lord what it does on reaching warm flesh.
 
 # Their own past
 
@@ -336,7 +360,7 @@ drawn, and comes out when the matter turns.
 - They want {name} to do for a stranger tonight what was not done then. They have somebody in mind, and there is not much time.
 - They bought it so that nobody else would. They would like to cross it out, and need {name} to say aloud what it was for.
 
-## In the inn a man is letting himself be called by the name of {name}'s dead relative, and he knows everything: the dog, the well, the nickname. {who} rents him the bed and has begun to believe him. He is waiting for {name}. He wants to be forgiven for having been dead so long, he says, and he would like to come along. {who} would like to know from {name} who is to pay for the bed.
+## In the inn a man is letting himself be called by the name of {name}'s dead relative, and he knows everything: the dog, the well, the nickname. {who} rents him the bed and believes him. He is waiting for {name}. He wants to be forgiven for having been dead so long, he says, and he would like to come along. {who} would like to know from {name} who is to pay for the bed.
 - He shared a cell with the real one for two years and had nothing to listen to but that.
 - It is the real one. He is dead, and has only not managed to explain the second part.
 
@@ -344,9 +368,13 @@ drawn, and comes out when the matter turns.
 - It says: thank you. Without that day they would still be there.
 - It says what the thing would have cost if it had been paid for at the time, and that by this the two of them are strangers.
 
-## {who} is about to marry somebody from {name}'s home, and has been told by a matchmaker to ask a person who will not be polite about it. That is {name}, who knows the bridegroom. {who} has three questions. Does he drink, does he hit, and what became of the first one? They have brought dried fish as a present, and the matchmaker is sitting two tables off and has her hand up to her ear.
+## {who} sets a parcel of dried fish before {name}. "The matchmaker says my bridegroom comes from the same place as you. She says he may have buried one wife already." Two tables away the matchmaker picks a bone from a fish she finished some time ago. {who} leans close to {name}. "Does he drink? Does he hit? Where did they bury her?" They push the parcel across. "The fish is yours either way. I marry him at dusk."
 - There was no first one. Somebody has said so to {who} in confidence, and it was the bridegroom, so that they would think again.
-- The bridegroom is the one on whose account {name} left.
+- The bridegroom paid the matchmaker to learn why {name} left.
+
+## Somebody has been tying bad fortunes to a young tree along the way that {name} came. The tree has pulled up its roots and caught up. Every slip bears the same neat drawing of {name} from behind. Kneeling in the dirt, {who} is loosening the first knot. They want {name} to pick one misfortune to take back before the trunk splits. A broken leg hangs quite low. Higher up the branches are weighed down with wet black hair.
+- A shrine maiden hung the fortunes there to spare {name} what she saw coming. The tree walked all this way to give back the one it can bear least, a forest fire.
+- A forger copied the drawing from a traveller's sketch to pass his customers' troubles to a stranger. The tree has followed {name} to point him out in the crowd.
 
 # Ashore
 
@@ -354,7 +382,7 @@ drawn, and comes out when the matter turns.
 - The watchman takes {name} for an inspector come in secret, and has a great deal to confess.
 - A real inspector is standing in the crowd with his sleeves down. He finds it most instructive.
 
-## {name} has thanked somebody for a cup of water, in the way that one does at home, and {who} has begun to weep. Here one says those words to a person whose life one takes over, with house, debts and feuds. There were four witnesses. {who} is a poor eel seller with a very long feud. They have already sent the children to fetch {name}'s bundle. An old man in the door across the street has seen it all, and is sharpening something.
+## {name} has thanked somebody for a cup of water, in the way that one does at home, and {who} weeps. Here one says those words to a person whose life one takes over, with house, debts and feuds. There were four witnesses. {who} is a poor eel seller with a very long feud. They have already sent the children to fetch {name}'s bundle. An old man in the door across the street has seen it all, and is sharpening something.
 - {who} knows quite well what a foreigner means by it. They have been giving water to people off the ships for three years.
 - By the same custom the feud is over if the new head of the house and the old man drink from one cup. Nobody has been willing to do it for forty years.
 
@@ -381,3 +409,7 @@ drawn, and comes out when the matter turns.
 ## The ash falls on everybody, but where {name} walks it stays up. It hangs in the air around them like flour. People have noticed, and a woman has held out her baby to be touched. {who}, from the shrine, is pushing through with an umbrella and an expression. They want {name} under a roof before anybody up at the castle looks out of a window. They would explain it there, over something hot. They have shut their umbrella, and the ash does fall on it.
 - The mountain does that with those whom it has not smelled before. It is tasting. By tomorrow it will have made up its mind.
 - It is not {name}. It is something in {name}'s bundle, brought from the other side without knowing it.
+
+## Half the quay kneels to welcome the lord's son home from the Shogun's court. The rest are getting up again. The boy has stopped on the gangplank to let a limping sailor go first and the sailor has stopped for him. The tide is pulling the plank off its peg. Just beside {name}, {who} unfolds a carrying chair. They duck under the front pole and leave the rear one raised. The boy could come ashore on somebody else's feet. The last two men to kneel get the flat of the steward's sword.
+- The sailor stole the boy's place in the only boat off a wreck and broke his leg jumping in. He wants the boy carried past to put a knife in the only witness.
+- The sailor went lame carrying the boy out of a wreck. The lord ordered the last men ashore flogged and the boy is trying to take the sailor's place.

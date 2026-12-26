@@ -4,7 +4,7 @@ drawn, and comes out when the matter turns.
 
 # The first evening
 
-## The shed has no walls, so before dark somebody draws a line of flour around all forty pillars. Tonight's flour has got wet. Grandmother Ponni, who keeps the shed, has half a bag of the good kind left, and it reaches for thirty. She wants {name} to say which ten beds will be outside, since {name} is new and has no friends here. {name} gets supper for it and a bed in the middle. The people in the last row have understood and are getting up.
+## The shed has no walls, so before dark somebody draws a line of flour around all forty pillars. Tonight's flour has got wet. Grandmother Ponni shakes out the corners of the flour sack by the beds. Half a bag of the good kind will do thirty pillars. She wants {name} to say which ten beds will be outside, since {name} is new and has no friends here. {name} gets supper for it and a bed in the middle. The people in the last row have understood and are getting up.
 - The flour did not get wet by itself. One of the candidates poured water on it, because he wants to see what comes when there is no line.
 - Ponni has a second bag under her bed. She does this with somebody new each week and remembers what they said.
 
@@ -12,19 +12,19 @@ drawn, and comes out when the matter turns.
 - The large god is hollow, and somebody is sitting in it who has not paid for his bed.
 - The small god is the older one by far. The others have been leaning away from it since it was put down.
 
-## Two candidates have been arguing since noon about whether a man may lie to save a life, and now they want a judge. They have picked {name}. Each of them has staked his place in tomorrow's trial on it. The whole shed has moved its beds closer. Grandmother Ponni, who keeps the shed, promises whoever ends it before the lamps go out a bowl of rice pudding. The louder one has a knife in his belt and has just said, very calmly, that he is only asking.
+## Two candidates have been arguing since noon about whether a man may lie to save a life, and now they want a judge. They have picked {name}. Each of them has staked his place in tomorrow's trial on it. The whole shed has moved its beds closer. From her place by the pot Grandmother Ponni promises whoever ends it before the lamps go out a bowl of rice pudding. The louder one has a knife in his belt and has just said, very calmly, that he is only asking.
 - He has hidden somebody at home, and the soldiers will ask him about it. He does not want to win. He wants to be told what to do.
 - They are brothers, and travel from shed to shed with it. By the end somebody has always bet money.
 
-## A crow has come down on the cook pot and has read out, in a clear voice, a summons to the Court of Former Lives, for the person in {name}'s bed. It says that they drowned a man last time. The bed was somebody else's until this morning. Grandmother Ponni, who keeps the shed, wants no bailiffs at her pot. The crow has to have an answer before it is quite dark, and it takes a thumbprint in soot. Behind it on the roof beam sit two more, as witnesses.
+## A crow has come down on the cook pot and has read out, in a clear voice, a summons to the Court of Former Lives, for the person in {name}'s bed. It says that they drowned a man last time. The bed was somebody else's until this morning. Grandmother Ponni spreads both arms over the pot. "The bailiffs can stay outside." The crow has to have an answer before it is quite dark, and it takes a thumbprint in soot. Behind it on the roof beam sit two more, as witnesses.
 - The summons is for the one who had the bed before. He knew of it, sold {name} the place cheaply, and is watching from the end of the row.
 - The drowned man has asked for it himself. He is quite friendly about it, and he only wants to know where the ring went.
 
-## A woman goes from bed to bed with a tray of small empty jars and asks people for their dream of tonight. She pays a silver, in advance, and wants nothing but that one should sleep as usual. Nine have already sold. When she comes to {name} she looks up and offers three. Grandmother Ponni, who keeps the shed, has stopped stirring. The boy in the next bed sold his yesterday. He has been sitting there with his eyes open since then, and smiles when he is spoken to.
+## A woman goes from bed to bed with a tray of small empty jars and asks people for their dream of tonight. She pays a silver, in advance, and wants nothing but that one should sleep as usual. Nine have already sold. When she comes to {name} she looks up and offers three. Grandmother Ponni's ladle stands still in the pot. The boy in the next bed sold his yesterday. He has been sitting there with his eyes open since then, and smiles when he is spoken to.
 - She belongs to the Soft Hands, and has been told to look for one dream in particular. Somebody has dreamed the way into the Quiet Ward.
 - The boy is well. He is the seventh child of a family that lives by it, and he has just had his first night without one.
 
-## Somebody has died in the bed beside {name}'s, quietly, before supper, and the others have only now noticed. He had come for the trial. In his hand is a clay seal for tomorrow with a low number on it, and three people have seen it. Whoever has the number goes first, before the turtles are tired. Grandmother Ponni, who keeps the shed, says that whoever washes him may keep what he has. It takes an hour, and the river is dark. The three have taken off their sandals.
+## Somebody has died in the bed beside {name}'s, quietly, before supper, and the others have only now noticed. He had come for the trial. In his hand is a clay seal for tomorrow with a low number on it, and three people have seen it. Whoever has the number goes first, before the turtles are tired. Grandmother Ponni puts a basin at the foot of the bed. "Whoever washes him keeps what he has." It takes an hour, and the river is dark. The three have taken off their sandals.
 - He is not dead. He holds his breath, as the wrestlers teach it, to see who will reach for his hand.
 - The number was sold to him by somebody who sells it every evening. Each time he has got it back by morning.
 
@@ -52,34 +52,37 @@ drawn, and comes out when the matter turns.
 - He really is worried. Somebody stole for him once when he was small, and he has never been able to pay it back.
 - He sells to the bailiffs as well, and the price has to do with what gets found on whom tomorrow morning.
 
-## Grandmother Ponni, who keeps the shed, has hit the pot with her ladle: somebody has eaten twice. That is allowed. But somebody has eaten twice and said that it was the first time, aloud, in front of the whole row, and the flour line by the third pillar has begun to run like milk. It has to be cleared up before dark. She looks along the row. The one with the full cheeks is a father with three thin children. He is looking at {name}, who has seen it.
+## A blow from Grandmother Ponni's ladle makes the pot ring down the length of the shed. Somebody has eaten twice. That is allowed. But somebody has eaten twice and said that it was the first time, aloud, in front of the whole row, and the flour line by the third pillar runs like milk. It has to be cleared up before dark. She looks along the row. The one with the full cheeks is a father with three thin children. He is looking at {name}, who has seen it.
 - The line is running because of somebody else. There is a man in the row who has said that he is a pilgrim.
 - The children are hired. He takes them from shed to shed, and they get a third.
 
-## A pilgrim is measuring the way to the temple with his body: he lies down, makes a mark with his nose, gets up and steps onto the mark. After eleven months he has arrived at {name}'s bed, and it is standing exactly in his line. It is nailed to the floor. He may go neither around nor over it, he says, and he does not ask anybody for anything. Behind him are forty followers with torches, and they do ask. Grandmother Ponni, who keeps the shed, wants to know who will pay for the bed.
+## A pilgrim is measuring the way to the temple with his body: he lies down, makes a mark with his nose, gets up and steps onto the mark. After eleven months he has arrived at {name}'s bed, and it is standing exactly in his line. It is nailed to the floor. He may go neither around nor over it, he says, and he does not ask anybody for anything. Behind him are forty followers with torches, and they do ask. Grandmother Ponni taps a nail head with her toe. "Who pays for the bed?"
 - He could have gone past on the left at the beginning of the row. He has wanted to lie down in a bed for eleven months, only once, and he cannot say it.
 - The followers have a bet with those of another saint, who is coming from the south, and he is already at the Wet Ward.
 
+## Grandmother Ponni has a candidate by the ears over a leaf of burnt lentils. He has just told her, in front of two crows, that he will eat here every day of his life. A third crow edges along the beam. With three witnesses the compliment will hold in court. The boy has slid his fried onions across to {name} and is looking from the bird to the broom. Ponni keeps a second helping for anybody who hurts her birds.
+- The boy came with the debt collector to seize Ponni's cooking pot. A promise to eat here would keep him from taking it.
+- The boy came alone with his kitchen wages. Ponni paid the crows in onions to help her keep him buying meals long after he leaves.
 
 # Anywhere
 
-## {who} said aloud in a rage this morning, before witnesses, that they would eat their hat, and it is a big one, with brass on it. It has to be done before sunset. Half of it is gone. They are asking {name} to take a piece, since nobody has said that they must eat it alone. The witnesses are sitting there with their arms folded, and one of them is the hatter. {who} is offering a silver a mouthful and has begun to sweat.
+## {who} said aloud in a rage this morning, before witnesses, that they would eat their hat, and it is a big one, with brass on it. It has to be done before sunset. Half of it is gone. They are asking {name} to take a piece, since nobody has said that they must eat it alone. The witnesses are sitting there with their arms folded, and one of them is the hatter. {who} is offering a silver a mouthful and is sweating.
 - The hatter lines his hats with something. He has never told a customer, for who could have known.
 - {who} had been told that a certain person in the city would die today if that hat was seen on the street in the evening.
 
-## Something has followed {who} home from the Yard of Dismissed Gods, about knee high, made of painted wood, and it now stands beside them wherever they stop. It says nothing. {who} gave it a flower once, out of pity. They have to go to a wedding tonight, and it has put on a garland. They want {name} to take it by the hand, just as far as the next corner, and to be kinder to it than they were. It has just looked up at {name}.
+## Something has followed {who} home from the Yard of Dismissed Gods, about knee high, made of painted wood, and it now stands beside them wherever they stop. It says nothing. {who} gave it a flower once, out of pity. They have to go to a wedding tonight, and it has put on a garland. "Take its hand, {name}. Just to the corner. Be kinder than I was." It has just looked up at {name}.
 - It was the god of lost children, and it was dismissed because it always found them. Some of the parents had not been looking.
 - It goes with whoever is going to need it. It has never been wrong, and {who} has just begun to walk faster.
 
-## {who} is being hunted by the husband they had last time. He is seventy, he has found them after forty years, and he is very happy. He has kept their earrings. {who} remembers nothing at all and does not want to hurt him. They want {name} to say that {name} was the one, only for an hour, and to let him tell it from the beginning. He has brought sweets. He is coming across the street with his arms open, and there are tears in his moustache.
+## {who} is being hunted by the husband they had last time. He is seventy, he has found them after forty years, and he is very happy. He has kept their earrings. {who} remembers nothing at all and does not want to hurt him. They whisper to {name}. "Say it was you. Give him an hour." All {name} need do is let him tell it from the beginning. He has brought sweets. He is coming across the street with his arms open, and there are tears in his moustache.
 - He goes to somebody else each week. The birth-reader has told him three times that his wife has not come back, and he cannot hear it.
 - He has recognised the right one. It is {name}, and he stops in the middle of the street.
 
-## {who} has bought a jar with a dream in it, for a great deal of money, and does not dare to drink it alone. It was sold to them as the happiest night of somebody's life. They want {name} to sit beside them, hold their wrist, and wake them if they call out in any voice but their own. It takes an hour, and it is worth four silver to them. The wax on the stopper has been broken once already and pressed shut again with a thumb.
+## {who} has bought a jar with a dream in it, for a great deal of money, and does not dare to drink it alone. It was sold to them as the happiest night of somebody's life. They offer {name} a wrist. "Sit by me and hold on. If you hear another voice come out of me, wake me." It takes an hour, and it is worth four silver to them. The wax on the stopper has been broken once already and pressed shut again with a thumb.
 - It is the seller's own. He sold it to pay a doctor, and he comes by every day and asks whether it has been drunk.
 - The happiest night of that person's life was the one in which they got rid of somebody.
 
-## An ox has lain down across the lane with its load, and it is the sort of ox that nobody may hit, for it has a brass plate on its horn with the name of a temple. Behind it stand eleven carts, a bride and a corpse. {who} has the corpse. It is hot. They want {name} to talk to the ox, since they have tried everything, and there are three silver collected in a hat for whoever gets it on its feet. It looks at {name} and goes on chewing.
+## An ox has lain down across the lane with its load, and it is the sort of ox that nobody may hit, for it has a brass plate on its horn with the name of a temple. Behind it stand eleven carts, a bride and a corpse. {who} has the corpse. It is hot. They pass a hat to {name}. "Will you talk to the ox? I've tried everything." There are three silver in the hat for whoever gets it on its feet. It looks at {name} and goes on chewing.
 - It has been listening to what the drivers have been saying behind it about the load, and it would like a guard to look under the melons.
 - It is tired, and it wants somebody to say so aloud. In nineteen years nobody ever has.
 
@@ -91,7 +94,7 @@ drawn, and comes out when the matter turns.
 - The book does nothing. The street has been ashamed since then, each one alone, and nobody wants to be the first who sings it wrong.
 - The officer cannot get past the second line either. He has had it read to him forty times, and he would pay a great deal to hear how it ends.
 
-## Two families have been waiting since noon for {who} to say who is in the right about a mango that hangs over a wall. {who} is respected by both. They have found out that they planted the tree themselves as a child, by mistake, and that both families are living in houses that belong to {who}. They do not want to have them. They want {name} to come in with bad news, any news at all, and call them away. The mango is ripe. It is going to fall by itself within the hour, on one side or the other.
+## Two families have been waiting since noon for {who} to say who is in the right about a mango that hangs over a wall. {who} is respected by both. They have found out that they planted the tree themselves as a child, by mistake, and that both families are living in houses that belong to {who}. They do not want to have them. They whisper to {name} on the way in. "Fetch me out of here with bad news. Make some up." The mango is ripe. It is going to fall by itself within the hour, on one side or the other.
 - Both families know it, and have for years. They keep the quarrel up so that nobody will look into the deeds.
 - A child from each side has eaten of it already, together, on the wall. They are being called for supper and are not answering.
 
@@ -107,7 +110,7 @@ drawn, and comes out when the matter turns.
 - The miller has been missing three, and says nothing, as he is afraid of being replaced. It got caught. The wall has never been stronger than with that flour.
 - It is somebody's idea. There are nine sacks in which there is something of a person, one for each gate.
 
-## A holy man has not spoken for thirty years, and today he has said a word. There were six people there, and they have heard six different ones. {who} was one of them. By evening there will be six schools, and two of them have sticks already. They want {name} to go in to him with a bowl of milk and ask him what it was. He receives nobody who believes anything. {who} has looked at {name} for a while and thinks that it could work.
+## A holy man has not spoken for thirty years, and today he has said a word. There were six people there, and they have heard six different ones. {who} was one of them. By evening there will be six schools, and two of them have sticks already. They put a bowl of milk within reach of {name}. "Take him that and ask him what it was." He receives nobody who believes anything. {who} has looked at {name} for a while and thinks that it could work.
 - He sneezed. He has been trying to think of a way to say so.
 - He said a name, and the one whose name it is has been sitting in front of him for thirty years, waiting for it. She was the seventh, and she has gone.
 
@@ -119,10 +122,17 @@ drawn, and comes out when the matter turns.
 - The birth-reader has been paid to get them out of the house until the evening bell.
 - The blow is real, and so is the debt. It was given on this spot, to somebody who was just as polite, and who is standing in the crowd with a brick.
 
+## Rain has got into a vow. A woman who swore into a handful of water to carry her husband wherever he wished to go has him quite comfortably on her back. Now every drop that hits the ground produces another husband, naked and anxious to get up. Under a palm leaf {who} is making room for {name}. They want help stretching a cloth over the wife. There is room under it for her and one husband. The rest are asking for their clothes.
+- Her husband hired a rain spirit to make copies of himself for the levy. The first one to dry under cover will take his place at the front tomorrow.
+- The woman asked the rain to wash her husband out of the vow after he drowned. Every copy that dries on her back binds her to carry him for another life.
+
+## For six miles a pilgrim has been rolling along on his side, taking care to go round each patch of thorns. A band of spearmen is keeping pace behind him. Twice now {who} has laid a board across a ditch for him. They want {name} at the other end for the next crossing. The spearmen are already lowering their points. Pilgrims have right of way. On the far bank a farmer is hacking at the last footbridge with a hoe, and his daughters are helping.
+- The spearmen hired the pilgrim to get them past the farm guards and into the grain sheds before the truce ends.
+- The pilgrim is leading the spearmen away from the village by the longest road he knows. The farmer has sold them a shorter way through his yard if the bridge goes.
 
 # A town
 
-## There is a bare doorstep in this street, and it is almost dark. {who} lives next door. They have knocked, and they have called. An old man lives in there, always the first to draw, and he argues. {who} does not dare to go in, and the watch will take an hour. They want {name} to climb over the back wall and draw it from the inside, for one can do that, if one knows the pattern. {who} is drawing it in the air with a finger, and it has nine turns. Something at the end of the lane has sat down to wait.
+## There is a bare doorstep in this street, and it is almost dark. {who} lives next door. They have knocked, and they have called. An old man lives in there, always the first to draw, and he argues. {who} does not dare to go in, and the watch will take an hour. "Over the back wall, {name}. You can draw it from inside if you know the pattern." {who} is drawing it in the air with a finger, and it has nine turns. Something at the end of the lane has sat down to wait.
 - He is sitting behind the door in good health. He has lost an argument with himself about whether anybody would come.
 - Nobody has lived there for a year. Somebody drew it all the same, each morning, and {who} has always been so pleased with him.
 
@@ -146,7 +156,7 @@ drawn, and comes out when the matter turns.
 - He bit so that he would lose it. He does not wish to vote, and does not wish to say so either.
 - The one with the tooth in the leg had been sent to be bitten. He is asking three gold now, and there are two parties.
 
-## {who} was at the Birth Office and has been told that they were the great poet Bhanu last time. They have had a letterhead made and given up their work. Now a second one has been told so, too, and there is to be a debate about it tonight on the stones. The loser is nobody. {who} has never written a line. They want {name} to stand in the front row and faint at the right place. It is worth a silver, and a poem. They have already begun the poem.
+## {who} was at the Birth Office and has been told that they were the great poet Bhanu last time. They have had a letterhead made and given up their work. Now a second one has been told so, too, and there is to be a debate about it tonight on the stones. The loser is nobody. {who} has never written a line. They point out a place in the front row to {name}. "Stand there. I'll show you where to faint." It is worth a silver, and a poem. They have already begun the poem.
 - There is a third. She sells fish, she has not been told anything, and people walk around her stall weeping without knowing why.
 - The birth-reader does it with everybody who has saved up a certain sum.
 
@@ -154,11 +164,11 @@ drawn, and comes out when the matter turns.
 - The Soft Hands are bottling it. Two hundred happy people in one night: that is a year's supply, and they will leave a present.
 - The bride did it. She has to be out of the city before anybody wakes, and the one in the cupboard is packing.
 
-## Somebody has laid a stone from the temple hill on {who}'s doorstep in the night, dressed, square, as heavy as a calf, with a flower on it. It is the third. {who} knows that whoever is found with one loses a hand. They cannot lift it alone. The river is four streets away, and the morning watch is two. They want {name} to take the other end. They have wrapped it in a baby's blanket and have thought of a name for it, in case somebody asks.
+## Somebody has laid a stone from the temple hill on {who}'s doorstep in the night, dressed, square, as heavy as a calf, with a flower on it. It is the third. {who} knows that whoever is found with one loses a hand. They cannot lift it alone. The river is four streets away, and the morning watch is two. They crouch and beckon to {name}. "Take the other end." They have wrapped it in a baby's blanket and have thought of a name for it, in case somebody asks.
 - The stones are brought to people who are missing something from the house. {who}'s back wall has been open since the flood.
-- The stone is warm. By the third street it is heavier, and by the fourth it has begun to breathe.
+- The stone is warm. By the third street it is heavier, and by the fourth it breathes.
 
-## The monkeys have gone on strike. Nothing has been stolen in Banyan Market for two days, and prices have collapsed, since nobody trusts goods that not even a monkey will take. {who} is the speaker of the stallholders. They want {name} to talk to the monkeys' council, which will only receive people with something in their pocket. They demand to have the licence extended until sunset. The talks have failed twice, and one side has begun to throw things.
+## The monkeys have gone on strike. Nothing has been stolen in Banyan Market for two days, and prices have collapsed, since nobody trusts goods that not even a monkey will take. {who} is the speaker of the stallholders. "Will you speak to the monkeys' council, {name}?" The council only receives people with something in their pocket. They demand to have the licence extended until sunset. The talks have failed twice, and one side is throwing things.
 - They are afraid. Somebody has been buying young ones since the new moon, and the market has not noticed that it is getting quieter.
 - The stallholders have been selling stolen goods as stolen goods, at a higher price, and the monkeys want their share.
 
@@ -166,7 +176,7 @@ drawn, and comes out when the matter turns.
 - The ferryman has dreamed nothing. He has been paid to leave one of the five on the bank.
 - Two of the others have pressed something into the last person's hand as well.
 
-## A trial has been going on for thirty years about whose turn it is to pay for a lamp. All those who began it are dead. {who} belongs to the one party and is married into the other, and each evening husband and wife have to sit across from each other for an hour and be bitter. Tonight the judgement is to be given. They are terrified. They want {name} to set fire to the files, only the last box, for the house and two pensions hang on it. The caretaker takes a walk at nine. He has said so to everybody.
+## A trial has been going on for thirty years about whose turn it is to pay for a lamp. All those who began it are dead. {who} belongs to the one party and is married into the other, and each evening husband and wife have to sit across from each other for an hour and be bitter. Tonight the judgement is to be given. They are terrified. They slip a taper across to {name}. "Burn the files in the last box. Just that one. The house and two pensions hang on it." The caretaker takes a walk at nine. He has said so to everybody.
 - There is a judgement in the last box already. It was given on the first day, and it was very sensible.
 - The lamp burns for somebody in the Quiet Ward, and if nobody is quarrelling about it any longer, nobody will light it.
 
@@ -182,19 +192,19 @@ drawn, and comes out when the matter turns.
 - The man at the ropes was told this morning that he himself was a murderer. He has not said so to anybody, and he is thirsty.
 - The water is at the same height everywhere. Somebody has been cutting ropes shorter, by a hand each night.
 
-## An elephant has gone to law against {who}. He has been insulted, he says, eleven years ago, on a Tuesday, and now he has time. {who} remembers nothing, and he remembers everything: the words, the weather, who laughed. There was somebody there from whose face one could see that they were ashamed, and he wants that one as a witness. He says that it was {name}, or somebody with that face. {who} is very pale. The advocate has begun to peel a nut.
+## An elephant has gone to law against {who}. The insult, he says, came eleven years ago on the first morning of the floods. He has time for it now. {who} remembers nothing, and he remembers everything: the words, the weather, who laughed. There was somebody there from whose face one could see that they were ashamed, and he wants that one as a witness. He says that it was {name}, or somebody with that face. {who} is very pale. The advocate peels a nut.
 - He wants to have it over with. He has a bad heart, and there are nine more on his list, and to one of them he owes the apology.
 - What {who} said was an order, and somebody was trampled for it. The elephant has always said that he misheard.
 
-## Somebody has bricked up a door in the night, in a quite ordinary street, and behind it people are singing. {who} lives across from it. There were neighbours in there, with a birthday. They have been told by the watch that there has never been a door. The mortar is still wet. {who} has a chisel and wants {name} to hold the lamp. In a bucket stands what was left over, and there is a brush in it for painting the date on, and the date has already been painted: eighty years ago.
+## {who} lives across the street from a house where the neighbours held a wedding feast last night. By dawn somebody had bricked up the door. Inside they are still singing the verse about the groom's equipment. "There was never a door there," said the watchman. "I grew up in this street." {who} sets a chisel to the bottom course and offers {name} the lamp. "Hold it steady." The mortar is wet. The mason left a brush in the bucket. The date he painted on the bricks is eighty years ago today.
 - The line on their doorstep was gone by midnight. The watch did what has to be done, quickly, and will not speak of it.
 - It is not a wall. It has been painted on, very well, and whoever stands behind it is waiting to see who comes with a chisel.
 
-## {who} has won a wife at dice, a kingdom and a cough. They have the cough already. The one from whom they won it is dancing on the porch. The kingdom is a village, and it is under water till autumn. The wife will be here in an hour, with brothers. {who} would like to lose it all again, only nobody will play with them, since they have not lost a throw in nine days, whatever they do. They want {name} to play against them. {name} can hear that it is a bad cough.
+## {who} has won a wife at dice, a kingdom and a cough. They have the cough already. The one from whom they won it is dancing on the porch. The kingdom is a village, and it is under water till autumn. The wife will be here in an hour, with brothers. {who} would like to lose it all again, only nobody will play with them, since they have not lost a throw in nine days, whatever they do. They shake the dice and offer {name} a game. {name} can hear that it is a bad cough.
 - The dice are of bone, and the one whose bones they are has taken a liking to {who}.
 - The wife has arranged it. She has been trying for two years to be lost to somebody bearable.
 
-## A teacher and his nine pupils have starved themselves to the point where they can no longer stand, to prove that hunger is an idea. They are quite cheerful. The youngest one is a relative of {who}'s, who has brought a pot of rice, and nobody will touch it before the teacher does, and he will only eat if he is refuted. {who} has tried till they wept. They want {name} to do it. There are only two sentences left in the teacher, by the look of him, and he is smiling at {name} and is ready.
+## A teacher and his nine pupils have starved themselves to the point where they can no longer stand, to prove that hunger is an idea. They are quite cheerful. The youngest one is a relative of {who}'s, who has brought a pot of rice, and nobody will touch it before the teacher does, and he will only eat if he is refuted. {who} has tried till they wept. They turn the pot round so the handle faces {name}. "See if you can prove him wrong." There are only two sentences left in the teacher, by the look of him, and he is smiling at {name} and is ready.
 - He has known since yesterday that he is wrong. He is ashamed, on account of the tenth pupil, who was buried this morning.
 - One of the nine has eaten every night. He has been thinking of how to say it, and he gets thinner from it.
 
@@ -202,10 +212,13 @@ drawn, and comes out when the matter turns.
 - She is one of the best. The line asks for something else: whether she wishes everybody well in there. There is a man in the house whom she knows.
 - What is outside has the midwife's shape and bag. The real one is sitting on a step two streets away and cannot remember where she was going.
 
+## The baker's dough has learnt to rise through stone. Small white fists punch out between the paving slabs, each with a currant in it. One has caught a bailiff by the ankle. With a bucket of scalding water {who} runs up to {name}. They need somebody to lift the lid off the kneading trough. A temple cook has bid a year's flour to whoever brings him the leaven alive. Under the street the first batch has reached the foundations of the houses.
+- The baker fed a pinch of a cultivator's rising powder to the dough to fill a short measure. The powder will lift the houses clear off their footings when the ovens get hot.
+- The earth spirit under the bakery sent its children up through the dough to plug a crack above a buried stream. Scalding the mother will let the street fall in.
 
 # The sect
 
-## Nine teachers have given {who} nine contradictory orders, and all of them are for tonight. They have got through seven. Now there are two left: one is to carry the lamp from the oldest hall down to the river, and the other is to see to it that it is not moved from its place. Both of them have been said aloud, and {who} has answered yes both times. They want {name} to do the second one, with all their strength, while they do the first. There is oil in it, two spoons.
+## Nine teachers have given {who} nine contradictory orders, and all of them are for tonight. They have got through seven. Now there are two left: one is to carry the lamp from the oldest hall down to the river, and the other is to see to it that it is not moved from its place. Both of them have been said aloud, and {who} has answered yes both times. They reach for the lamp. "Stop me, {name}. Use all your strength." There is oil in it, two spoons.
 - The two teachers have a bet about what a pupil will do. It has been running since before {who} was born, and it is about something else.
 - Somebody else needs the lamp gone from its place for one hour. Only one of the orders came from a teacher.
 
@@ -229,7 +242,7 @@ drawn, and comes out when the matter turns.
 - It works with everybody who believed them for a moment. There are nine who have not been seen since supper.
 - They had found out that a certain person would come for them tonight, and that was the only way they could think of.
 
-## A crocodile from the Beast Court has invited {who} to supper. It is a great honour. It has been stated that they are to be the guest. {who} has looked it up, and in the old tongue "guest" and "course" are one word. One cannot refuse, for one has to sit beside him in class. They want {name} to come along as a cousin, eat slowly, and pay attention to who gets the big plate. {who} has put on everything they own that tastes bad.
+## A crocodile from the Beast Court has invited {who} to supper. It is a great honour. It has been stated that they are to be the guest. {who} has looked it up, and in the old tongue "guest" and "course" are one word. One cannot refuse, for one has to sit beside him in class. "Come as my cousin, {name}. Eat slowly and watch who gets the big plate." {who} has put on everything they own that tastes bad.
 - He is lonely. He has practised sitting on a chair for it, and has had the word explained to him, and would like to laugh about it with somebody.
 - It is about somebody else. He has a jar in the pool from which he hears a voice at night, and he cannot open it with those hands.
 
@@ -237,7 +250,7 @@ drawn, and comes out when the matter turns.
 - It is the hand of whoever takes the stones away. It has asked for help for the first time in nine hundred years.
 - {who} wrote the back themselves. They were afraid to go alone, and thought that forty is enough for two.
 
-## {who} has been in one of the Egg Cells for three days, and the mud on the hole has been broken from outside, much too early. They sat there and had almost got it. They say that it was a voice that called them by name. They want {name} to sit in front of the cell tonight and hold their tongue whatever happens, and to hit whoever comes. They would give the first thing that they learn in there. It is said of the last one who sat watch before a cell that he knocked himself.
+## {who} has been in one of the Egg Cells for three days, and the mud on the hole has been broken from outside, much too early. They sat there and had almost got it. They say that it was a voice that called them by name. "Sit outside the cell tonight, {name}. Hold your tongue whatever happens. Hit whoever comes." They would give the first thing that they learn in there. It is said of the last one who sat watch before a cell that he knocked himself.
 - It will be {name}'s own voice that calls from the passage at midnight, quite friendly, and says that it is all right now.
 - Somebody has sat in there before {who}, has not come out, and is asking for it to be shut at last.
 
@@ -245,11 +258,11 @@ drawn, and comes out when the matter turns.
 - He really does not know how it goes. The whole Lodge has been breathing wrongly for three years after a drawing, and two have gone blind.
 - The scribe is drawing the staircases.
 
-## {who} is to be asked tonight before all the nine teachers what they have seen on the third stair, and they have seen a teacher weep. They promised him, aloud, to say nothing. They will be asked, aloud, for the truth. Their lamp has begun to smoke. They want {name} to come into the hall at the moment when the question is put, with some great misfortune. A small one would do as well. They have a goat ready.
+## {who} is to be asked tonight before all the nine teachers what they have seen on the third stair, and they have seen a teacher weep. They promised him, aloud, to say nothing. They will be asked, aloud, for the truth. Their lamp smokes. "The moment they put the question, {name}, come into the hall with news of a great misfortune." A small one would do as well. They have a goat ready.
 - He was weeping for joy. He has proved himself wrong after forty years, and it would mean closing one of the nine stairs.
 - He wept because {who} looks like somebody. He wants the question to be put, and he has arranged it himself.
 
-## In the House of Oils an old patient is lying who will not die before he has won an argument, and he has asked for somebody young. {who} has been with him for two nights and has lost each time, and every time it does him good. He is getting better by it. He is in terrible pain. They want {name} to go in and lose properly: it must be a good fight, and he must notice nothing. He was a teacher, and he does notice. The oil for it has been measured out already.
+## In the House of Oils an old patient is lying who will not die before he has won an argument, and he has asked for somebody young. {who} has been with him for two nights and has lost each time, and every time it does him good. He is getting better by it. He is in terrible pain. "Give him a good fight, {name}, and lose. He'll know if you let him win." He was a teacher, and he does notice. The oil for it has been measured out already.
 - He knows that they are letting him win. He is waiting for one who does not, since he would like to be beaten honestly and sleep.
 - He is arguing that what is above the cloud should be let down at last. If he wins, it counts.
 
@@ -261,11 +274,11 @@ drawn, and comes out when the matter turns.
 - The well does not keep vows. It gives them out. The old hall was built around it by people who needed something to live for.
 - An elder is sitting halfway down on a ledge and does the voices, so that people reflect. He has a cold and got the leaf wrong.
 
-## Steward Dhanraj has a stone too many. He is supposed to report how many are missing, and this morning there was one more than yesterday, in the middle of the third stair, already mortared in, and it was in the right place. It has a face. {who} has been ordered to knock it out before the teachers come by and quarrel over what it means. They have held the chisel to it twice, and it shuts its eyes. They want {name} to do it, or to say that one does not do such a thing.
+## Steward Dhanraj has a stone too many. He is supposed to report how many are missing, and this morning there was one more than yesterday, in the middle of the third stair, already mortared in, and it was in the right place. It has a face. {who} has been ordered to knock it out before the teachers come by and quarrel over what it means. They have held the chisel to it twice, and it shuts its eyes. They offer the chisel to {name}. "You do it. Or tell me it's wrong."
 - It is the first stone that has ever stayed where it was put by the ones who take the others. They have been trying it for a long time.
 - The face is a mason's who fell on this spot a hundred years ago. He would like the stair to be a hand wider here.
 
-## {who} has discovered that the debates on the Told Floor are arranged. The three drummers do not drum what they see. They drum it a moment before. {who} was there with their eyes open, against the rule, and has seen how the fighters followed the drum like calves. Tomorrow {who} is to fight. They want {name} to sit down beside the third drummer and spill something at the right moment, hot tea if possible. Senior Brother Virata has bet eighty spoons on the other one.
+## {who} has discovered that the debates on the Told Floor are arranged. The three drummers do not drum what they see. They drum it a moment before. {who} was there with their eyes open, against the rule, and has seen how the fighters followed the drum like calves. Tomorrow {who} is to fight. They mark a place beside the third drummer for {name}. "Sit here and spill something when the time comes. Hot tea would be best." Senior Brother Virata has bet eighty spoons on the other one.
 - The drummers do not know it. They hear it a moment earlier, from below, and have never dared to ask who is down there and keeps time.
 - It works only with people who doubt. {who} has been told so on purpose, by the one against whom they are fighting.
 
@@ -285,6 +298,13 @@ drawn, and comes out when the matter turns.
 - It has been written from inside, through the wood, by the book that stands behind it.
 - It is a love letter. Somebody has finished with somebody, and used up all of the lamp black for it, and one of the nine is weeping.
 
+## On the Pupils' Roof a moth with the abbot's face is drinking the oil out of the poorest pupil's lamp. It wipes its chin with a foreleg between mouthfuls. The pupil has gone slack on his mat. Beside him {who} is winding a wet cloth round a hand. They want {name} to hold a better lamp over the parapet to tempt it away. The lamps there belong to the teachers. Each has its owner's face looking out through the flame.
+- The abbot sent his spirit in the moth to draw off the excess heat that was cooking the boy. A teacher's lamp will burn him to ash.
+- The boy bred the moth to steal the abbot's heat and it came home hungry. A single mouthful from the abbot's lamp will feed them both for a year.
+
+## Nine pupils stand in oil up to the ankles, trying to throw a teacher out of a circle. He has kept a vow to stay where his wife left him for thirty years and weighs about as much as the hall. At the edge {who} holds up one end of a measuring cord for {name}. They propose to move the circle. The prize is a lesson each in standing one's ground. The wife has arrived with a stool and some mending.
+- The wife drew the circle to give her husband a way to lose in public. She promised to move back into the hall the day somebody beat him.
+- The teacher drew it round a fever spirit to keep it between his feet. He has been waiting thirty years for his wife to come close enough to push her in.
 
 # Their own past
 
@@ -320,6 +340,9 @@ drawn, and comes out when the matter turns.
 - The stranger had somebody read out to them where {name} would be on which day. They have paid at four more doors, and those lie farther on.
 - It has been drawn from the inside. It is not so that {name} finds in. It is so that something else that goes by that name stays out.
 
+## A turtle has put in a claim for carrying {name} across a river in a former life. She has brought the river in her mouth to help with the date. Already the water is up to the ankles of the clerk taking evidence. On the last patch of dry ground {who} spreads a mat. They want {name} to stand on it and renounce a second reading before witnesses. One reading gets the fare paid today from temple funds. The turtle has to open her mouth to say how much.
+- The temple owes the turtle for carrying refugees. She picked a passenger whose second reading would expose the treasurer who pocketed the fares.
+- The clerk taught the turtle to claim the same fare from each new arrival. The first reading costs the temple a copper and the second entitles the clerk to a share of the passenger's goods.
 
 # Ashore
 
@@ -331,7 +354,7 @@ drawn, and comes out when the matter turns.
 - Nothing has come to that door for thirty years, and the street knows it. It is how one gets to know strangers here.
 - The line had been broken since yesterday, from inside. {who} was very glad about the sandal.
 
-## A child has asked {name} which god they have, and {name} had no quick answer. Now nine people are around them with nine gods, all very friendly, all speaking at once, and each has begun to hang something around {name}'s neck. {who} has pulled {name} by the sleeve into a doorway. It is not dangerous, {who} says. But by the ninth garland one belongs to somebody, and four of those out there do not get on. They have a spare one, quite a small one, that asks for almost nothing. For a silver.
+## A child has asked {name} which god they have, and {name} had no quick answer. Now nine people are around them with nine gods, all very friendly, all speaking at once, and each is hanging something around {name}'s neck. {who} has pulled {name} by the sleeve into a doorway. It is not dangerous, {who} says. But by the ninth garland one belongs to somebody, and four of those out there do not get on. They have a spare one, quite a small one, that asks for almost nothing. For a silver.
 - {who} has had it for years and cannot get rid of it. What it asks for is that somebody listens to it at night.
 - One of the nine means it quite seriously. Her god has told her that somebody would come off a ship today with nobody.
 
@@ -354,3 +377,7 @@ drawn, and comes out when the matter turns.
 ## At the foot of the quay lies a stone on which strangers are weighed against flour. It is an old custom, and it brings luck. {name} has sat down on the scale, as everybody was laughing and holding out their hands. The scale has not moved. {who} has laid on another sack, and then a third. It has got quieter. Now {who} has asked, in quite another tone, whether {name} has died at some point, recently. There is no harm in it. It is only that then one sits on the other side.
 - The scale has been stuck since the rains. {who} has said it to every tenth one, as a joke, and has just seen {name}'s face.
 - It weighs what somebody has left to lose. It has happened once before, and that one owned half the city a year later.
+
+## It takes four men to unload the elephant's parasol. The elephant steps ashore by herself and sits down hard on the tail of a man who has just welcomed {name} to the country. He had it tucked up neatly under his cloth. From behind the bales {who} rolls a length of sugar cane towards {name}. They want the elephant coaxed to her feet before she gives evidence. The man has holes punched in his ears for the earrings worn by the harbour judges.
+- The elephant caught a monkey wearing the judge's clothes to collect a landing tax from strangers. He hid the judge under the bales.
+- A merchant bribed the elephant to expose the judge after he ruled against him. The judge was born to a monkey mother and has kept his tail hidden since the last election.
