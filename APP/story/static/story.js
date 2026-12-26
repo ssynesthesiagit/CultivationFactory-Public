@@ -144,7 +144,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
     try {
       const made = await call("/who", { life: { ...from.drawn, start: now().start }, text: from.who, world: world.number });
       await birth({ ...from, spent, start, background: background && made.background, drawn: made, who: "", before: from });
-    } catch (problem) { wrong.textContent = problem.message; write.disabled = begin.disabled = other.disabled = told.readOnly = false; write.textContent = offer(); }
+    } catch (problem) { wrong.textContent = problem.message; write.disabled = other.disabled = told.readOnly = false; write.textContent = offer(); settle(); }
   });
   const wrong = el("p", { className: "wrong", role: "alert" });
   const starts = past ? "Open your eyes" : "Begin this life";
@@ -172,13 +172,15 @@ async function birth({ world, land, background = "", spent = null, past = null, 
   const buy = (key, by) => { bought[key] += by; spent = bought; settle(); };
   const rows = Object.keys(life.abilities).map(key => ({ key, bonus: el("strong"), score: el("span"),
     more: el("button", { type: "button", ariaLabel: `Raise ${key}`, onclick: () => buy(key, 1) }, "+"), less: el("button", { type: "button", ariaLabel: `Lower ${key}`, onclick: () => buy(key, -1) }, "−") }));
-  const lifts = el("select", { id: "rise", onchange: event => { rise = event.target.value; settle(); } }, rises.map(one => el("option", { value: one, selected: one === rise }, `+2 ${one}`)));
+  const pairs = rises.flatMap((one, at) => rises.slice(at + 1).map(other => [`${one} ${other}`, `+1 ${one}, +1 ${other}`]));
+  const lifts = el("select", { id: "rise", onchange: event => { rise = event.target.value; settle(); } }, [...rises.map(one => [one, `+2 ${one}`]), ...pairs].map(([value, text]) => el("option", { value, selected: value === rise }, text)));
   /** Everything the points and the background's increase decide: the scores, the hit points, and what can still be bought. */
   function settle() {
     const free = POINTS - Object.values(bought).reduce((sum, score) => sum + COST[score], 0);
     left.textContent = free === 1 ? "1 point left" : `${free} points left`;
+    begin.disabled = free > 0;
     for (const { key, bonus, score, more, less } of rows) {
-      life.abilities[key] = bought[key] + (key === rise ? 2 : 0);
+      life.abilities[key] = bought[key] + (key === rise ? 2 : Number(rise.split(" ").includes(key)));
       bonus.textContent = mod(life.abilities[key]);
       score.textContent = life.abilities[key];
       more.disabled = !(COST[bought[key] + 1] - COST[bought[key]] <= free);
@@ -196,7 +198,7 @@ async function birth({ world, land, background = "", spent = null, past = null, 
     el("div", { className: "birth-facts" },
       el("div", { className: "points-row" }, left, button("Set all to 8", () => { for (const { key } of rows) bought[key] = 8; spent = bought; settle(); }, "quiet")),
       el("ul", { className: "scores" }, rows.map(({ key, bonus, score, more, less }) => el("li", {}, el("span", {}, key), more, bonus, score, less))),
-      el("p", { className: "points-how" }, "A step up to 13 costs 1 point, to 14 or 15 it costs 2."),
+      el("p", { className: "points-how" }, "A step up to 13 costs 1 point, to 14 or 15 it costs 2. All 27 have to be spent before the life begins."),
       el("label", { htmlFor: "rise" }, `${life.background} adds`, lifts),
       el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
         field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")), field(`From home: ${life.keepsake.name}`, life.keepsake.text))),
@@ -422,8 +424,9 @@ function forming() {
   const reach = reaching(view.standing.ripe);
   const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", `${reach.text()} | ${form.querySelector("[name=form]:checked").value}`); } },
     el("p", { className: "dao" }, "The storm is over, and something in you is open and waits for a form."),
-    el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
-      el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()), does(one))))),
+    el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once. A crack makes the next breakthroughs harder until days of treatment have closed it."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
+      el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()),
+        el("span", { className: one.crack ? "at-odds" : "deed" }, one.crack ? `You have not proved it, so it forms with a crack. ${one.crack}` : "It takes its form whole."), does(one))))),
     reach.all, el("button", { className: "primary" }, "Let it take this form"));
   return form;
 }
@@ -621,7 +624,7 @@ function composer() {
   instead.hidden = !inside?.length;
   const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
   tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
-  tried.replaceChildren(...errand ? [el("strong", {}, `${STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
+  tried.replaceChildren(...errand ? [el("strong", {}, `${errand.proves ? `To prove ${errand.proves}` : STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
     : storm ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
     : [el("strong", {}, `The trial, ${event} of 6. `), you.tells ? `${you.tells} ` : "", "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent away.` : ""]);
   instead.replaceChildren(...(inside || []));
@@ -682,7 +685,7 @@ function standing() {
     view.scars.shuts && attained >= needed ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
-  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : given.with(errand.mate))) : null,
+  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.proves ? `To prove ${errand.proves}` : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.proves ? `${errand.mate} went with you. Walk away from it or fail two rolls, and this way of proving it is gone.` : given.with(errand.mate))) : null,
   ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
     el("p", {}, `It takes ten hours and one roll against ${dc}. Failing costs half of your attainment, and often blood or worse.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}${method ? ` Your Method ${method > 0 ? "adds" : "takes"} ${Math.abs(method)}.` : ""}${off ? ` What stays in your body takes ${off}.` : ""}`),
@@ -770,6 +773,18 @@ function stays(idle) {
       el("p", { className: "muted" }, `When you miss by 4 or less on ${one.touches.join(" or ")}, it adds 1d4, once between two nights.${one.used ? " Used today." : ""}`)))) : null];
 }
 
+/** The Foundations that are forming: what somebody has seen of each, what it is called, and how it is proved. */
+function grows(idle) {
+  const { all, town } = view.forming;
+  return all.length ? group("What is forming in you", all.map(one => el("li", { className: "entry" }, el("strong", {}, one.name || "It has no name yet"), el("p", {}, one.sign), ...one.named ? [
+    el("p", {}, one.about), el("p", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()), does(one),
+    one.proved ? el("p", { className: "deed" }, "Proved. It will take its form whole.") : one.proofs.length ? el("p", {}, `A Foundation takes its form after Heaven's storm, at level 5. It has to hold in earnest before that. ${one.proofs.length > 1 ? "There are two ways to prove it, and one is enough" : "One way to prove it is left"}. Fail two rolls or walk away, and that way is gone.`)
+      : el("p", { className: "at-odds" }, `It could not be proved, and can only form with a crack. ${one.crack}`),
+    ...one.proofs.map(proof => el("div", { className: "entry" }, el("strong", {}, proof.title), el("p", {}, proof.about), el("p", { className: "muted" }, `${proof.place}, ${proof.hours} hours. It may turn ugly.`),
+      idle && (proof.here ? button("Prove it here", () => send("errand", proof.title)) : el("p", { className: "muted" }, "You need a town around you for this."))))]
+    : [idle && (town ? Object.assign(button(one.ready ? "Ask what it is, 1 hour" : "Ask again tomorrow", () => send("name", "")), { disabled: !one.ready }) : el("p", { className: "muted" }, "Somebody in a town may know what it is.")), el("p", { className: "muted" }, "Medicine, Cultivation or Insight against 12.")]))) : null;
+}
+
 function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
@@ -780,9 +795,10 @@ function you() {
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
     view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
-  idle && view.wall ? el("p", {}, view.wall) : null,
-  idle ? el("div", { className: "act-row" }, button("Rest an hour", () => send("rest", "")), button(view.wall ? "Wait for the gate" : "Sleep", () => send("sleep", ""))) : null,
+  idle && view.wall.text ? el("p", {}, view.wall.text) : null,
+  idle ? el("div", { className: "act-row" }, ...view.wall.shut ? [button("Wait for the gate", () => send("sleep", ""))] : [button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))]) : null,
   ...stays(idle),
+    grows(idle),
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   group("Treasures", one.items.filter(item => item.treasure).map(item => treasure(item, idle))),
@@ -848,7 +864,7 @@ function map() {
   const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
     className: one.level === undefined ? `city ${one.here ? "here" : ""}` : `stamp ${one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.level ?? "");
   const every = [...cities, ...roads, ...halls], marks = new Map(every.map(one => [one, mark(one)]));
-  const goes = one => one.here ? el("p", { className: "muted" }, view.wall || "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
+  const goes = one => one.here ? el("p", { className: "muted" }, view.wall.text || "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
     : busy || one.shut ? null : set(one.level === undefined ? "travel" : one.board ? "hall" : "errand", one);
   const tells = one => one.level === undefined ? [one.gate ? el("p", {}, one.gate) : null, one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
     el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),

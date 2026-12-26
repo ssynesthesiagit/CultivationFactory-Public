@@ -78,7 +78,7 @@ def cities(scene) -> list[dict]:
     """The home town and the cities, for the map."""
     one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
     home = {"title": sheet["town"], "about": next(place["about"] for place in scene.land["places"] if place["name"] == sheet["town"]), "by": atlas.where(scene).get("by", ""), "at": sheet["home"]}
-    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "been": town is home or town["title"] in one.get("been", []), "here": town["at"] == now, "gate": walls.told(scene, town)}
+    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "been": town["title"] in (home["title"], *one.get("been", [])), "here": town["at"] == now, "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.read(scene.land["key"], "cities")))]
 
 
@@ -113,7 +113,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
         scene.on_go(marks, place["name"])
         world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
     return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves.get("title") or land["map"]["town"], by=by, days=atlas.label(far), how=how, when=clock_label(world.now),
-                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else pace.wakes(scene))
+                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else pace.wakes(scene, marks))
 
 
 def go(scene, marks: list[dict], title: str) -> str:
@@ -134,7 +134,7 @@ def go(scene, marks: list[dict], title: str) -> str:
     scene.on_go(marks, start["name"])
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
     if been:
-        hand = pace.wakes(scene)
+        hand = pace.wakes(scene, marks)
     else:
         new = mortal.chance.choice(scene.strangers()).rpartition(", ")[0]
         more = pace.drawn(world, land["key"], one["name"], new.partition(",")[0], "Ashore")

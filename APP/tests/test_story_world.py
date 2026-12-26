@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -46,12 +46,18 @@ class Sheets:
         mine["arts"], mine["open"] = [*mine["arts"], art], [key for key in mine["open"] if key != art]
         one["body"] = self.of(one)
 
+    FORMS = [{"id": name, "name": name, "grade": grade, "about": "It is calm.", "saying": "", "does": []} for name, grade in
+             (("Heaven Tyrant Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
+
     def ahead(self, one):
-        return {"arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": [], "foundations": []}
+        return {"arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": [], "foundations": self.FORMS * (one["body"]["level"] == 4)}
+
+    def forms(self, one):
+        return self.FORMS
 
     def rise(self, one, art, *chosen):
         self.rose.append(chosen)
-        self.kept[one["data"]["project"]].update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation={"name": "Still Lake", "about": "It is calm.", "saying": "", "does": []} if len(chosen) > 3 else None)
+        self.kept[one["data"]["project"]].update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation=next((form for form in self.FORMS if form["id"] == chosen[-1]), None))
         self.learn(one, art)
 
     def end(self, one):
@@ -176,7 +182,9 @@ def test_every_background_draws_a_complete_mortal():
     for land, past in itertools.product(mortal.LANDS, mortal.backgrounds()):
         life = mortal.draw(land, past["name"])
         assert sum(cost[score] for score in life["bought"].values()) == 27 and life["rise"] in life["rises"]
-        assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == life["rise"]
+        assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == {life["rise"]: 2}
+        two = {key: score + (key in life["rises"][:2]) for key, score in life["bought"].items()}
+        assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
         fits = mortal.births(land, past["name"])
@@ -960,19 +968,20 @@ def test_a_walled_city_bars_its_gate_and_somebody_who_comes_too_late_is_outside(
     assert "THE WALL OF Navadvara" in walls.page(gm.Scene(world, who["party"], who["player"]))
     seen = late("Kosal")
     left = seen["you"]["coin"]
-    assert (seen["place"]["name"], seen["map"]["in"]) == ("Before the Gate of Kosal", "") and next(one for one in seen["cities"] if one["here"])["title"] == "Kosal" and "opens at first light" in seen["wall"]
+    assert (seen["place"]["name"], seen["map"]["in"]) == ("Before the Gate of Kosal", "") and next(one for one in seen["cities"] if one["here"])["title"] == "Kosal" and seen["wall"]["shut"] and "opens at first light" in seen["wall"]["text"]
     assert "The gate of Kosal is barred until first light" in play.asked[-2] and "what kind of town it is" not in play.asked[-2]
     seen = play.act(who, "You knock, and somebody laughs.", "TIME | 1 minute\nGO | Kosal")  # a passage that says so opens no gate
     assert seen["place"]["name"] == "Before the Gate of Kosal" and "THE GATE OF Kosal IS BARRED" in play.asked[-2]
     falls(20)
     seen = play.act(who, "Athletics | fair | scratch | nobody | plain | to get over the wall", "On top of the wall.", "TIME | 1 minute")
     seen = play.act(who, "Down on the other side.", "TIME | 1 minute\nGO | Kosal")  # the way down is told in a passage of its own
-    assert (seen["place"]["name"], seen["you"]["coin"], seen["wall"]) == ("Kosal", left, "")  # nobody asks for a toll up there
+    assert (seen["place"]["name"], seen["you"]["coin"], seen["wall"]) == ("Kosal", left, {})  # nobody asks for a toll up there
     assert "THE WALL OF Kosal" in walls.page(gm.Scene(world, who["party"], who["player"]))
-    seen = late("Saptasetu")
+    assert next(one for one in late("Saptasetu")["cities"] if one["title"] == "Kosal")["been"]
+    seen = play.game.view(who["party"], who["player"])
     falls(1)
     left, hp = seen["you"]["coin"], seen["you"]["hp"]
-    seen = play.act(who, "Feet in the water, and then the gate.", "TIME | 1 hour", kind="sleep", text="")
+    seen = play.act(who, "Feet in the water, and then the gate.", "TIME | 1 hour", kind="rest", text="")  # an hour's rest is a night there
     assert (seen["place"]["name"], seen["you"]["coin"], seen["you"]["hp"], world.now % 1440) == ("Saptasetu", left - 2, hp - 2, 5 * 60) and "It found them before they saw it" in play.asked[-2] and walled["Saptasetu"]["lines"][0] in play.asked[-2]
     monkeypatch.setattr(walls, "COMES", (9, 20))
     assert walls.hours(gm.Scene(world, who["party"], who["player"]), walled["Saptasetu"]) == [9]  # whoever has been there knows better
@@ -1185,18 +1194,24 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     for _ in range(3):
         seen = play.act(who, *told, kind="treat", text=held["name"])
     assert world.now >= began + (7 + 3 + 1) * 1440 and (seen["you"]["open"], len(seen["scars"]["gifts"]), seen["you"]["light"]) == (2, 1, ["1d8", "1d4"])
-    seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art} |  |  |  | A-LAKE")
-    assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Still Lake" and "the Still Lake. It is calm." in play.asked[-2] and "open" not in seen["you"]
+    seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art} |  |  |  | Sword Bones")
+    assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Sword Bones" and "the Sword Bones. It is calm." in play.asked[-2] and "open" not in seen["you"]
 
     mine["level"] = 4
     with world.saving():
-        world.change(who["player"], data={**data(), "marks": [], "boons": []})
-        world.feels(world.add("person", "Old Hu", "A cook.", place=world.thing(who["player"])["place"], region="empire"), me["id"], 4, "They carried him home.")
+        world.change(who["player"], data={**data(), "marks": [], "boons": [], "attained": 3800})
+        world.feels(hu := world.add("person", "Old Hu", "A cook.", place=(there := world.thing(who["player"])["place"]), region="empire"), me["id"], 4, "They carried him home.")
     for how in ("guard", "ward", "read"):
         play.act(who, *told, kind="ready", text=how)
     assert "Bring the lamp back" in play.asked[-2] and {*data()["ready"]} == {"guard", "ward", "read"}
+    with world.saving():
+        world.change(hu, place=world.add("place", "The Kitchens", "", place=world.town(there), region="empire"))
+        world.change(hu, state="dead")
+    assert "has died since" in str(play.game.view(who["party"], who["player"])["standing"]["ripe"]["readies"])
+    with world.saving():
+        world.change(hu, state="")
     trying = storm()
-    assert "ready" not in data() and trying["guard"]["name"] == "Old Hu" and trying["dc"] == 11
+    assert "ready" not in data() and trying["guard"]["name"] == "Old Hu" and trying["dc"] == 11 and world.thing(hu)["place"] == there  # it breaks, and he comes
     answers(False, "MET Cultivation", "He falls.", "It says: the lamp.")
     assert "Old Hu, who has stood guard until now, steps in" in play.asked[-3] and (data()["storm"]["won"], data()["storm"]["lost"], data()["hurt"]) == (0, 0, 0)
     answers(False, "It burns.", "It has your face.", text="I never swore anything.")
@@ -1207,6 +1222,61 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     seen = answers(True, "MET Athletics", "It breaks.", "The sky clears.")
     edges = [line["data"]["edge"] for line in seen["lines"] if line["kind"] == "roll" and "storm" in str(line["data"].get("stake")) + "storm" * ("lets go" in line["text"])]
     assert edges[-5:] == ["advantage", "disadvantage", "advantage", "", ""] and seen["you"]["open"] == 1 and len(seen["scars"]["gifts"]) == 1 and not seen["scars"]["marks"]
+    with world.saving():
+        world.change(who["player"], data={**data(), "attained": 2850})  # a night in which qi went wrong
+    assert play.game.view(who["party"], who["player"])["standing"]["ripe"]
+
+
+def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # no summary in between
+    monkeypatch.setattr(forming, "SHOWS", 1)  # whatever can show itself does
+    monkeypatch.setattr(danger, "hunts", lambda *_: None)
+    who, world = disciple(play, coin=900)
+    mine, told, falls = next(iter(world.bodies.kept.values())), ("Done.", "TIME | 1 minute"), lambda die: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: die if (low, high) == (1, 20) else low)
+    does = lambda kind, text="": play.act(who, *told, kind=kind, text=text)
+    assert not does("sleep")["forming"]["all"]  # nothing shows in whoever is new to it
+    mine["level"] = 3
+    first, alone = (seen := does("sleep"))["forming"]["all"][0], [line["who"] for line in seen["lines"] if "Something is forming" in line["text"]]
+    assert alone == [who["player"]]  # a friend beside them reads nothing of it
+    assert first["sign"] in play.asked[-2] and "Iron Oath Skin" not in str(first) + play.asked[-2] and len(does("sleep")["forming"]["all"]) == 1
+    falls(1)
+    seen = does("name")
+    assert not seen["forming"]["all"][0]["ready"] and "Nobody knows it" in play.asked[-2] and not forming.meant(gm.Scene(world, who["party"], who["player"]), "")
+    falls(20)
+    [first] = does("name")["forming"]["all"]
+    proof, other = first["proofs"]
+    assert first["name"] == "Iron Oath Skin" and forming.texts()[1]["Iron Oath Skin"]["named"] in play.asked[-2] and "whoever comes along" in proof["about"].lower() + other["about"].lower()
+
+    def tries(title, die):
+        seen = does("errand", title)
+        assert seen["standing"]["errand"]["proves"] and "{" not in play.asked[-2] and seen["standing"]["errand"]["mate"] in seen["standing"]["errand"]["about"]
+        falls(die)
+        for more in ((), (), ("It is over.",)):
+            seen = play.act(who, "Athletics | fair | scratch | nobody | plain | to hold on", told[0], *more, told[1])
+        return seen
+
+    seen = tries(proof["title"], 1)
+    assert [left["title"] for left in seen["forming"]["all"][0]["proofs"]] == [other["title"]] and seen["standing"]["errand"] is None
+    seen = tries(other["title"], 20)
+    assert seen["forming"]["all"][0]["proved"] and seen["standing"]["attained"] == 150 and "Iron Oath Skin" in play.asked[-3]
+    assert [form["named"] for form in does("sleep")["forming"]["all"]] == [True, False]  # with one thing settled the next may come
+    mine["level"] = 4
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"open": 1, "attained": 3800})
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert forming.storms(scene.actor) == forming.texts()[1]["Iron Oath Skin"]["storm"]
+    seen, art = play.game.view(who["party"], who["player"]), mine["open"][0]
+    assert [(form["name"], bool(form["crack"])) for form in seen["standing"]["ripe"]["foundations"]] == [("Iron Oath Skin", False), ("Weak Reed Tendons", True)]
+    kept = world.thing(who["player"])["data"]
+    seen = does("settle", f"{art} |  |  |  | Weak Reed Tendons")
+    crack = forming.texts()[1]["Weak Reed Tendons"]["crack"][0]
+    assert [(mark["name"], mark["grade"]) for mark in seen["scars"]["marks"]] == [(crack, "notable")] and crack in play.asked[-2] and not seen["forming"]["all"]
+    mine.update(level=4, open=[art])
+    with world.saving():
+        world.change(who["player"], data=kept | {"open": 0})
+    assert [form["name"] for form in play.game.view(who["party"], who["player"])["standing"]["ripe"]["foundations"]] == ["Heaven Tyrant Body", "Iron Oath Skin", "Weak Reed Tendons"]  # a great one, for whoever Heaven could not shake
+    seen = does("settle", f"{art} |  |  |  | Iron Oath Skin")
+    assert seen["arts"]["foundation"]["name"] == "Iron Oath Skin" and not seen["scars"]["marks"]
 
 
 def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_it_hid(play, monkeypatch):

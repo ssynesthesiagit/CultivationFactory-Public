@@ -210,8 +210,7 @@ def offered(world: World, what: str, where: str, at: int) -> list[dict]:
     """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet. A sale has one thing that hardly anybody there can pay for."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
     kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
-    every = [next(one for one in iter(lambda: treasures.draw(dice, grade, kind), None) if "uses" in one["data"] or one["name"] not in there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))]
-    return sorted(every, key=lambda one: one["worth"])
+    return sorted((treasures.draw(dice, grade, kind, there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))), key=lambda one: one["worth"])
 
 
 def over(world: World, where: str, day: int) -> None:

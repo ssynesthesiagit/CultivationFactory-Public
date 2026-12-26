@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import itertools
 import json
 from pathlib import Path
 import random
@@ -191,10 +192,11 @@ def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tup
     return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'] + tables()['Quirks'])}, {dice.choice(land['wants'] + tables()['Wants'])}"
 
 
-def raised_by(data: dict) -> str:
-    """The ability that the background raised by 2: without it, the scores are what 27 points buy."""
+def raised_by(data: dict) -> dict[str, int]:
+    """What the background raised, one ability by 2 or two by 1: without it, the scores are what 27 points buy."""
     past = next(row for row in backgrounds() if row["name"] == data["background"])
-    return next(key for key in past["abilities"] if sum(COST.get(score - 2 * (each == key), 99) for each, score in data["abilities"].items()) == 27)
+    ways = [*({key: 2} for key in past["abilities"]), *(dict.fromkeys(pair, 1) for pair in itertools.combinations(past["abilities"], 2))]
+    return next(way for way in ways if sum(COST.get(score - way.get(key, 0), 99) for key, score in data["abilities"].items()) == 27)
 
 
 def kits(path: str) -> dict[str, str]:

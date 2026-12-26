@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from . import arts, danger, dao, mortal, scars, treasures
+from . import arts, danger, dao, forming, mortal, scars, treasures
 from .trial import STAY
 
 RACE = 3  # so many answers that hold, or that do not, and it is over
@@ -108,12 +108,21 @@ def foreseen(scene) -> dict:
     return {"forms": [_force(scene.actor), form], "given": given, "held": held}
 
 
+def guard(scene) -> dict | None:
+    """Whoever has promised to stand guard, where they can be there in time."""
+    world, asked = scene.world, scene.actor["data"].get("ready", {}).get("guard")
+    them = asked and world.thing(asked["id"])
+    return them if them and not them["state"] and (them["id"] in scene.ids or world.town(them["place"]) == world.town(scene.place["id"])) else None
+
+
 def storm(scene) -> dict:
     """The whole of it, laid out before it breaks. What was made ready (standing.prepare) goes into it and is used up."""
-    one, name, own = scene.actor, scene.actor["name"], mortal.chance.choice
+    one, name, own, by = scene.actor, scene.actor["name"], mortal.chance.choice, guard(scene)
     data, ready = one["data"], one["data"].pop("ready", {})
-    if "guard" in ready and scene.world.thing(ready["guard"]["id"])["state"]:  # dead since, or gone for good
-        del ready["guard"]
+    if by and by["id"] not in scene.ids:
+        scene.world.change(by["id"], place=scene.place["id"])
+    elif not by:
+        ready.pop("guard", None)
     seen = ready.get("read") or foreseen(scene)
     others = [each for each in holds(scene) if each[2] != seen["held"]]
     force, personal = seen["forms"]
@@ -127,7 +136,7 @@ def storm(scene) -> dict:
     face = f"{name} once did this, against everything else they have done: {deed}" if (deed := dao.against(one)) else f"{name} may yet come to this. {dao.aspects()[data['aspect']]['shadow']}"
     sore = max(data.get("marks", []), key=lambda mark: mark["weight"], default=None)
     stages = [stage(force, blows[0]), stage(personal, drawn(personal), seen["held"]), stage("Heart Demon", drawn("Heart Demon"), face),
-              stage(force, blows[1], **({"sore": f" It goes for what is hurt in them already, {sore['name']}: {sore['feels']}", "more": sore["weight"]} if sore else {})),
+              stage(*("Foundation Trial", form) if (form := forming.storms(one)) else (force, blows[1]), **({"sore": f" It goes for what is hurt in them already, {sore['name']}: {sore['feels']}", "more": sore["weight"]} if sore else {})),
               stage(others[0][0], drawn(others[0][0]), others[0][2]) if others else stage(force, blows[2]), stage(force, blows[3])]
     dc, dice = next((dc, dice) for most, dc, dice in BEARS if weighs(scene) <= most)
     left = lambda key: (row := dict(zip(("name", "touches", "text"), own([row for form in seen["forms"] for row in forms()[form][key]]).format(**given).split(" | ")))) | {"touches": row["touches"].split(", ")}

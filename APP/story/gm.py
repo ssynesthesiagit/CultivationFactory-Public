@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, scars, signs, souls, standing, stones, treasures, walls
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, great, halls, mind, mortal, mysteries, roads, roots, scars, signs, souls, standing, stones, treasures, walls
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -385,7 +385,7 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pool"]:
             lines += arts.sheet(one)
-        lines += scars.sheet(one)
+        lines += scars.sheet(one) + forming.sheet(one)
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
@@ -681,6 +681,9 @@ class Scene:
                 if one not in self.ids:
                     world.change(one, place=found["id"])
             marks.append({"type": "go", "text": found["name"]})
+        if town := atlas.here(self):
+            for one in self.living:
+                one["data"]["been"] = list({*one["data"].get("been", []), town["title"]})
         world.learns(self.ids, found["id"])
 
     def _known(self, name: str, kind: str) -> dict | None:

@@ -55,8 +55,8 @@ def opens(this: dict, now: int) -> int:
 
 
 def knows(scene, town: dict) -> bool:
-    """Whether they know what is usual at a city's gate: from having been there, or from a map."""
-    return town["title"] in scene.actor["data"].get("been", []) or scene.land["key"] in atlas.maps(scene)
+    """Whether they know what is usual at a city's gate: from having been there, from standing before it, or from a map."""
+    return town["title"] in (*scene.actor["data"].get("been", []), atlas.before(scene).get("title")) or scene.land["key"] in atlas.maps(scene)
 
 
 def hours(scene, town: dict) -> list[int]:
@@ -66,10 +66,8 @@ def hours(scene, town: dict) -> list[int]:
 
 
 def eyes(scene, town: dict) -> str:
-    """How they see a town: for the first time, or again. From now on they have been there."""
+    """How they see a town: for the first time, or again."""
     been, name = town["title"] in scene.actor["data"].get("been", []), scene.actor["name"]
-    for one in scene.living:
-        one["data"]["been"] = list({*one["data"].get("been", []), town["title"]})
     return AGAIN.format(name=name) if been or not town.get("lines") else NEW.format(name=name, spots=" ".join(town["lines"]))
 
 
@@ -160,8 +158,11 @@ def told(scene, town: dict) -> str:
     return "" if not this else f"It belongs to a god: {this['god']}. {this['hours']} The toll is {this['toll']}. The law at the gate: {this['law']}" if knows(scene, town) else "It has a wall, and you do not know when its gate is barred."
 
 
-def view(scene) -> str:
-    """For the page: what it means to wait where they are."""
-    if not (this := barred(scene)):
-        return ""
-    return f"You are outside the wall of {this['title']}. The gate opens at {this['opens']}." + ("" if this["opens"] == "dusk" else f" Whoever waits for it sleeps on the ground and rolls Perception or Survival against {this['hard']}. What walks here at night costs {this['harm']} hit points and the night's rest.")
+def view(scene) -> dict:
+    """For the page: what it means to be outside a wall, and to wait there."""
+    if not (this := gate(atlas.before(scene))):
+        return {}
+    outside = f"You are outside the wall of {this['title']}. "
+    if not shut(this, scene.world.now):
+        return {"shut": False, "text": f"{outside}The gate is open."}
+    return {"shut": True, "text": f"{outside}The gate opens at {this['opens']}." + ("" if this["opens"] == "dusk" else f" Whoever waits for it sleeps on the ground and rolls Perception or Survival against {this['hard']}. What walks here at night costs {this['harm']} hit points and the night's rest.")}
