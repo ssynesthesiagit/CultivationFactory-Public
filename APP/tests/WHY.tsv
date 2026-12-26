@@ -150,7 +150,7 @@ APP/tests/test_l18_standard_conditions_table.py	Stunned speed and poisoned grapp
 APP/tests/test_l21_spark_instrument_table.py	Uncharged Flash applies no spark; charged needle not double-ridden	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_labelleak_player_evidence.py	A rider is explained by its printed rule, not a file path	APP/combat/loadout.py:rule_text
 APP/tests/test_lighting_model.py	Light levels and radii match the lighting spec	APP/combat/lighting.py:field
-APP/tests/test_lock10_areas.py	Round and square areas measure in three dimensions	APP/combat/spatial_areas.py:zone_contains
+APP/tests/test_lock10_areas.py	Round and square areas measure in three dimensions; a mile of darkness keeps out of a closed room and is worked out at once	APP/combat/spatial_areas.py:zone_contains, reaches
 APP/tests/test_lock10_flight_movement.py	Flight pays movement, provokes leaving reach upward	APP/combat/flight.py:allowance
 APP/tests/test_lock10_jump.py	High jumps pay Strength movement and land safely	APP/combat/flight.py:step_cost
 APP/tests/test_lock10_space.py	Altitude volumes, distance and cover in three dimensions	APP/combat/space.py:volume

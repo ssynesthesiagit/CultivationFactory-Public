@@ -570,7 +570,7 @@ class Forge:
             design = self.fitted(design)
             return {**head, "design": self.shown(design, have), "groups": self.groups(design)}
         used, found, random = {each["job"] for each in have}, [], chance.Random()
-        for each in [job] if job else sorted(set(self.leaning) - used, key=self.leaning.get, reverse=True):
+        for each in [job] if job else sorted(set(self.leaning) - used or self.leaning, key=self.leaning.get, reverse=True):
             found += self.best(each, random, apart=[*have, *found], count=4 if job else 1, least=0 if job else 0.25)
         offers: list[dict[str, Any]] = []
         for each in found:  # no two named alike

@@ -1,7 +1,7 @@
 """Volume membership for areas; stored cells remain compact drawing projections."""
-from heapq import heapify, heappop, heappush
+from collections import deque
+from functools import cache
 from itertools import product
-from threading import RLock
 
 from .area_projection import cells as area_cells, geometry_key
 from .gate2_runtime_models import Position
@@ -11,64 +11,89 @@ from .read_queries import memo, presentation_active, presentation_memo, shared_q
 from .volume_queries import positions
 
 
-def reaches(engine, vertex, aim, destination, area):
+def reaches(engine, vertex, aim, destination, area, *, everywhere=False):
+    """Whether an area gets to one cube. ``everywhere``: it lies on the map and is asked about square after square."""
     from .typed_executor import in_area
     if not in_area(engine, vertex, aim, destination, area):
         return False
     if not area.get('spreads'):
         return True
-    minimum=area.get('opening_width_milliinch')
+    grid, minimum = engine.grid, area.get('opening_width_milliinch')
     if minimum is not None:
         from .opening_passage import grid_with_minimum
-        grid=grid_with_minimum(engine,minimum)
-        if grid is not engine.grid:
-            return _Spread(point(aim)).reaches(engine,grid,vertex,aim,area,point(destination))
-    if not (vertex.z or aim.z or destination.z or engine.grid.finite_heights):
+        grid = grid_with_minimum(engine, minimum)
+    if grid is engine.grid and not (vertex.z or aim.z or destination.z or grid.finite_heights):
         return destination in area_cells(engine, vertex, aim, area)
-    # Only height-aware spreading needs volume search. Flat darkness
-    # keeps its plane projection; this search ends as soon as it connects.
-    known, key = answers(engine.grid), ('spread', point(vertex), point(aim), geometry_key(area))
-    with _SPREADING:
-        spread = known.setdefault(key, _Spread(point(aim)))
-        return spread.reaches(engine, engine.grid, vertex, aim, area, point(destination))
-
-
-_SPREADING = RLock()
-_OFFSETS = tuple(d for d in product((-1, 0, 1), repeat=3) if any(d))
-
-
-class _Spread:
-    """An area walking outwards cube by cube, towards the cube asked about first; the next question walks on from there."""
-
-    def __init__(self, start):
-        self.edge, self.seen = {start}, {start}
-
-    def reaches(self, engine, grid, vertex, aim, area, target):
-        from .typed_executor import in_area
-        cell = point(aim)  # an open straight walk from the middle settles it; only something in the way needs the full spread
-        while cell != target and target not in self.seen:
-            nxt = tuple(a + (b > a) - (b < a) for a, b in zip(cell, target))
-            if not (in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt)):
-                break
-            cell = nxt
-        if cell == target or target in self.seen:
+    # Only height-aware spreading needs volume search. Flat darkness keeps its plane projection.
+    known = answers(grid) if grid is engine.grid else {}
+    if 'ceiling' not in known:
+        known['ceiling'] = grid.altitude_ceiling_z
+    x, y, z = target = point(destination)
+    top = max(known['ceiling'], vertex.z, aim.z, z)  # the sky above is as open as the first level over the roofs
+    key = ('spread', point(vertex), point(aim), geometry_key(area), top)
+    spread = known.get(key)
+    if spread is None:
+        if not everywhere and _straight(engine, grid, vertex, aim, area, target):
             return True
-        gap = lambda cube: sum((a - b) ** 2 for a, b in zip(cube, target))
-        nearest = [(gap(cube), cube) for cube in self.edge]
-        heapify(nearest)
-        while target not in self.seen and nearest:
-            cell = heappop(nearest)[1]
-            self.edge.remove(cell)
-            for delta in _OFFSETS:
-                nxt = tuple(a+b for a, b in zip(cell, delta))
-                if nxt in self.seen or min(nxt) < 0 or nxt[0] >= grid.width or nxt[1] >= grid.height:
-                    continue
-                # A blocked approach does not forbid another route to nxt.
-                if in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt):
-                    self.seen.add(nxt)
-                    self.edge.add(nxt)
-                    heappush(nearest, (gap(nxt), nxt))
-        return target in self.seen
+        spread = known[key] = _spread(engine, grid, vertex, aim, area, top)
+    return bool(spread.get((x, y), 0) >> z & 1)
+
+
+def _straight(engine, grid, vertex, aim, area, target):
+    """An open straight walk from the middle settles it; only something in the way needs the full spread."""
+    from .typed_executor import in_area
+    cell = point(aim)
+    while cell != target:
+        nxt = tuple(a + (b > a) - (b < a) for a, b in zip(cell, target))
+        if not (in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt)):
+            return False
+        cell = nxt
+    return True
+
+
+_AROUND = tuple(product((-1, 0, 1), repeat=2))
+
+
+def _spread(engine, grid, vertex, aim, area, top):
+    """Every cube an area walks to from its middle, step by step as in grid.volume_step_legal: square -> one bit for each height."""
+    from .typed_executor import _Cell, _in_shape
+    inside, heights, roofs = _in_shape(engine, vertex, aim, area), range(top + 1), grid.roof_geometry.by_cell
+    every = (1 << top + 1) - 1
+
+    @cache
+    def free(cell):  # nothing solid in the cube
+        if not grid.in_bounds(cell):
+            return 0
+        if cell not in grid.blocked and cell not in roofs:
+            return every
+        return sum(1 << z for z in heights if grid.volume_legal((*cell, z)))
+
+    @cache
+    def lid(cell):  # a roof between the cube and the one above it
+        return sum(1 << z for z in heights if grid.roof_step_blocked((*cell, z), (*cell, z + 1))) if cell in roofs else 0
+
+    @cache
+    def shape(cell):
+        return sum(1 << z for z in heights if inside(_Cell(*cell, z)))
+
+    found, waiting = {(aim.x, aim.y): 1 << aim.z}, deque([(aim.x, aim.y)])
+    while waiting:
+        x, y = here = waiting.popleft()
+        for dx, dy in _AROUND:
+            to = (x + dx, y + dy)
+            crossed = {to, (x + dx, y), (x, y + dy)} if dx and dy else {to}  # a slanting step does not squeeze past a corner
+            level, shut = every, lid(here)
+            for cell in crossed:
+                level &= free(cell)
+                shut |= lid(cell)
+            side, slope = found[here], level & free(here)
+            if to != here:
+                side &= level
+            new = (side | (side & ~shut) << 1 & slope | side >> 1 & ~shut & slope) & shape(to) & ~found.get(to, 0)
+            if new:
+                found[to] = found.get(to, 0) | new
+                waiting.append(to)
+    return found
 
 
 def actor_in_area(engine, actor, vertex, aim, area):
@@ -190,9 +215,9 @@ def positions_inside_zone(engine, positions, zone):
             and spec.get('size_ft')):
         vertex = position(spec.get('area_vertex', point(zone.center)))
         if clip:
-            return any((x, y) in columns and reaches(engine, vertex, zone.center, position((x, y, z)), spec)
+            return any((x, y) in columns and reaches(engine, vertex, zone.center, position((x, y, z)), spec, everywhere=True)
                        for x, y, z in volume)
-        return any(reaches(engine, vertex, zone.center, position(cell), spec) for cell in volume)
+        return any(reaches(engine, vertex, zone.center, position(cell), spec, everywhere=True) for cell in volume)
     # Explicit painted terrain stays on its stated plane. Radius-backed native
     # zones and plug-in auras also extend above/below the recorded center.
     if spec.get('wall'):

@@ -88,3 +88,15 @@ def test_spreading_area_reaches_above_finite_wall():
     e.grid = grid(height_ft=5)
     origin = Position(x=2,y=3,z=1)
     assert reaches(e, origin, origin, Position(x=4,y=3,z=1), {'shape':'sphere','size_ft':10,'spreads':True})
+
+
+def test_a_mile_of_spreading_darkness_stays_out_of_a_closed_room():
+    """Its sky is not walked cube by cube: one closed room under it once held a fight up for minutes."""
+    from combat.roof_geometry import RoofGeometry
+    from combat.spatial_areas import reaches
+    e, here = duel([]), Position(x=1, y=1)
+    walls = [{'x': x, 'y': y} for x in range(4, 7) for y in range(4, 7) if (x, y) != (5, 5)]
+    e.grid = grid(height_ft=10, cells=walls)
+    e.grid.roof_geometry = RoofGeometry([{'height_ft': 10, 'cells': [*walls, {'x': 5, 'y': 5}]}])
+    dark = [reaches(e, here, here, Position(x=5, y=5, z=z), {'shape': 'sphere', 'size_ft': 5280, 'spreads': True}, everywhere=True) for z in (0, 1, 2, 900)]
+    assert dark == [False, False, True, True]

@@ -110,7 +110,7 @@ class Workshop:
             design = self.fitted(design)
             return {**head, "design": self.shown(design, have), "groups": self.groups(design)}
         used, found, dice = {each["job"] for each in have}, [], chance.Random()
-        for each in [job] if job else sorted(set(self.leaning) - used, key=self.leaning.get, reverse=True):
+        for each in [job] if job else sorted(set(self.leaning) - used or self.leaning, key=self.leaning.get, reverse=True):
             found += self.best(each, dice, apart=[*have, *found], count=4 if job else 1)
         return {**head, "suggestions": [self.shown({**each, "name": "", "idea": "", "picture": ""}, have) for each in found]}
 
