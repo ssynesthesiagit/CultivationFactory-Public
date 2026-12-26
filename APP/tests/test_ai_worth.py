@@ -213,17 +213,17 @@ def test_a_spent_work_budget_keeps_every_area_ability_and_every_square(tmp_path,
     policy, _ = combat.policies.for_actor(OWNER)
     context = build_decision_context(engine, policy, for_ai=True, placement_previews=False)
     roots = [c for c in context.legal_candidates if c.metadata.get("placement_picker")]
-    exact, calls = placement_menu.exact, []
+    cells, looked = placement_menu.cells, []
 
-    def counted(engine, root, point, **kwargs):
-        calls.append(point)
-        return exact(engine, root, point, **kwargs)
-    monkeypatch.setattr(placement_menu, "exact", counted)
+    def counted(engine, root, *, squares):
+        looked.extend(squares)
+        return cells(engine, root, squares=squares)
+    monkeypatch.setattr(placement_menu, "cells", counted)
     bounded = placement_menu.annotate(engine, context, budget=WorkBudget(0))
     assert roots and [c.candidate_id for c in bounded.legal_candidates] == [c.candidate_id for c in context.legal_candidates]
     assert all(c.metadata.get("placement_evaluation") for c in bounded.legal_candidates if c.metadata.get("placement_picker"))
-    assert len(calls) <= len(roots) * (len(context.actors) + 1), "it looks no further after the budget is spent"
-    assert exact(engine, roots[0], Position(x=FAR["x"] - 1, y=FAR["y"], z=0)) is not None
+    assert 0 < len(looked) <= len(roots) * (len(context.actors) + 1), "it looks no further after the budget is spent"
+    assert placement_menu.exact(engine, roots[0], Position(x=FAR["x"] - 1, y=FAR["y"], z=0)) is not None
 
 
 # ---- what it keeps from earlier fights

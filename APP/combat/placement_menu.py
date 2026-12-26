@@ -7,9 +7,14 @@ choice before paying or resolving the action. Exact-cell intents remain native.
 
 from contextlib import contextmanager
 from contextvars import ContextVar
+from .gate2_runtime_models import ActionIntent, Position
+from .canonical import canonical_sha256
+from .action_legality import vetoed as candidate_vetoed
+import json
 
 _QUERY = ContextVar('placement_menu_query', default=False)
 _RANGE = ContextVar('placement_menu_range', default=None)
+_SQUARES = ContextVar('placement_menu_squares', default=None)
 _PREVIEW_AIM = ContextVar('placement_menu_preview_aim', default=None)
 _FOES_ONLY = ContextVar('placement_menu_foes_only', default=False)
 CHOICE = 'choice:placement_menu.square'
@@ -59,6 +64,15 @@ def axes(grid, intent, levels):
     return (pos.x,), (pos.y,), (pos.z,)
 
 
+def squares(grid, intent, levels):
+    """What the native square loop looks at: the square aimed at, the squares search() asks about, or all in range."""
+    asked = _SQUARES.get()
+    if intent is None and asked is not None:
+        return [position for position in asked if position.z in levels]
+    xs, ys, zs = axes(grid, intent, levels)
+    return (Position(x=x, y=y, z=z) for y in ys for x in xs for z in zs)
+
+
 @contextmanager
 def query():
     token = _QUERY.set(True)
@@ -82,7 +96,6 @@ def representative(engine, actor, action, candidate, *, intent=None):
     """Return a legal placeholder, or None; absent query preserves enumeration."""
     if not _QUERY.get() or intent is not None:
         return None
-    from .action_legality import vetoed as candidate_vetoed
     if candidate_vetoed(engine, actor, candidate, action):
         return None
     root = engine._candidate(candidate.kind, actor, action.source_definition_id,
@@ -92,28 +105,8 @@ def representative(engine, actor, action, candidate, *, intent=None):
     return root
 
 
-def exact(engine, root, position, *, cache=None):
-    """Fresh authoritative candidates at any chosen cell, without menu caches.
-
-    ``cache`` is an optional annotation-pass dictionary. Native identity ignores
-    the issuing root and its option set, so several option roots of one ability
-    ask the same exact-cell question; one read-only answer serves them all for
-    the unchanged state. Execution and explicit aims never pass a cache. The
-    cache omits the caller's knowledge view because one annotate() pass uses a
-    single view for every root; do not share one cache across views.
-    """
-    from .gate2_runtime_models import ActionIntent
-    from .canonical import canonical_sha256
-    cache_key = None
-    if cache is not None:
-        import json
-        origin = root.metadata.get('effect_origin')
-        cache_key = (engine.state.state_version, engine.state.event_sequence, root.actor_id,
-                     root.source_definition_id, str(root.kind),
-                     json.dumps(origin, sort_keys=True, default=str),
-                     position.x, position.y, position.z)
-        if cache_key in cache:
-            return cache[cache_key]
+def exact(engine, root, position):
+    """The fresh, authoritative candidate at one chosen square, or None."""
     identity = engine._candidate_identity(root.kind,
         engine.state.actors[root.actor_id], root.source_definition_id, (), position)
     # Preserve the origin sealed into the placeholder identity.
@@ -124,26 +117,42 @@ def exact(engine, root, position, *, cache=None):
     hint = ActionIntent(intent_id='intent:placement-query', candidate_id=cid,
         decision_id=root.decision_id, state_version=root.state_version,
         actor_id=root.actor_id, target_ids=(), destination=position, option_ids=())
-    from .action_legality import vetoed as candidate_vetoed
     actor = engine.state.actors[root.actor_id]
     action = engine.action_catalog[root.source_definition_id]
     # The unchanged-state placeholder has already passed the global turn,
     # loadout and action gates. Recheck this action's native costs, geometry and
     # engine cell gates without walking every unrelated action in its catalog.
-    found = next((c for c in engine._action_candidates(actor, action, intent=hint)
-                  if c.candidate_id == cid and c.destination == position
-                  and not (foes_only() and c.metadata.get('empty_area'))  # search() passes over a square that catches no one
-                  and not candidate_vetoed(engine, actor, c, action)), None)
-    if cache_key is not None:
-        cache[cache_key] = found
-    return found
+    return next((c for c in engine._action_candidates(actor, action, intent=hint)
+                 if c.candidate_id == cid and c.destination == position
+                 and not candidate_vetoed(engine, actor, c, action)), None)
 
 
-def cells(engine, root, *, origins=None):
+def _spot(position):
+    return position.x, position.y, position.z
+
+
+def _origin(candidate):
+    return json.dumps(candidate.metadata.get('effect_origin'), sort_keys=True, default=str)
+
+
+def _rows_at(engine, root, points, held):
+    """{square: legal row} of this placeholder at the points. ``held`` keeps every ability's rows for one read-only pass:
+    the roots of one ability (its options, its origins) ask about the same squares."""
+    asked, found = held.setdefault(root.source_definition_id, (set(), {}))
+    fresh = [point for point in points if _spot(point) not in asked]
+    if fresh:
+        asked.update(map(_spot, fresh))
+        for row in cells(engine, root, squares=fresh):
+            found[_origin(row), _spot(row.destination)] = row
+    origin = _origin(root)
+    return {_spot(point): found.get((origin, _spot(point))) for point in points}
+
+
+def cells(engine, root, *, squares=None):
     """Exhaustive legal second-stage choices, including represented altitudes.
 
-    ``origins`` optionally batches roots of the same source; None keeps this
-    root alone. Inside a caller's unchanged read-only candidate pass the pass
+    ``squares`` asks about these squares only, from every origin of the ability; None is every square from this
+    root's origin. Inside a caller's unchanged read-only candidate pass the pass
     is joined with its declared invariant caches; an ordinary picker owns a
     fresh scope. Every action/origin still has its separate geometry frame.
     """
@@ -157,22 +166,24 @@ def cells(engine, root, *, origins=None):
     # caller's observed-knowledge scope and the native altitude/range gates.
     token = _QUERY.set(False)
     range_token = _RANGE.set((engine, actor, action))
+    squares_token = _SQUARES.set(squares)
     try:
         with candidate_pass(engine):
             rows = engine._action_candidates(actor, action)
     finally:
+        _SQUARES.reset(squares_token)
         _RANGE.reset(range_token)
         _QUERY.reset(token)
-    origins = (root.metadata.get('effect_origin'),) if origins is None else origins
+    origin = root.metadata.get('effect_origin')
     # Actor-and-ability vetoes do not vary across this action's squares: ask once.
     blocked = action_vetoed(engine, actor, action)
     for row in rows:
-        if (row.destination is not None and row.metadata.get('effect_origin') in origins
+        if (row.destination is not None and (squares is not None or row.metadata.get('effect_origin') == origin)
                 and not candidate_vetoed(engine, actor, row, action, action_blocked=blocked)):
             yield row
 
 
-def search(engine, root, context, *, budget=None, exact_cache=None):
+def search(engine, root, context, *, budget=None, held=None):
     """Score every known creature's square and a rotating, well-spread sample, then the best one's neighbours.
 
     The sample is a ranking heuristic, not the legal choice set: an area that
@@ -180,23 +191,19 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     Scores use the ordinary controller unchanged; exhaustive choices remain
     available through cells() and explicit aims through exact().
 
-    ``exact_cache`` is the annotation pass's read-only exact-cell sharing (see
-    exact()); None gives every probe its own fresh query. When the caller
-    (annotate()) already owns one immutable candidate pass, search joins it, so
-    the option roots of every ability share declared pass-invariant perception
-    instead of reopening it per root. Nothing survives the pass.
+    ``held`` are the rows annotate()'s one read-only pass has already looked up (see _rows_at); the option roots of an
+    ability ask about the same squares.
 
     Optional deterministic work budget (see work_budget) bounds the search after
     the known creatures' squares; it never bounds the legal choices.
     """
-    from .gate2_runtime_models import Position
     from .gate4_controller import LocalDeterministicController, _option_sets
     from .candidate_knowledge import query as observed
     actor = engine.state.actors[root.actor_id]
     action = getattr(engine, "action_catalog", {}).get(getattr(root, "source_definition_id", None))
     if action is not None and ((action.parameters.get("typed") or {}).get("area") or action.radius_ft):
         from .relations import relation, ENEMY
-        # Ordinary harmful empty areas are already vetoed in probe(). With
+        # Ordinary harmful empty areas are already passed over in probe(). With
         # no perceived/remembered enemy there can be no admissible hit. Avoid
         # rebuilding an exhaustive menu to rediscover that fact. Explicit
         # terrain/setup opt-ins and every cells()/exact() aim remain untouched.
@@ -245,25 +252,27 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
         # and engine play placed the zone on different squares).
         return min(safe or scored, key=lambda item: (
             -item[0], item[2].destination.x, item[2].destination.y, item[2].destination.z))[2] if scored else None
-    def probe(point):
-        key = (point.x, point.y, point.z)
-        if key in seen or not (0 <= point.x < width and 0 <= point.y < height):
+    held = {} if held is None else held
+    def probe(points, *, bounded=True):
+        """Score the squares not looked at yet; the squares of a bounded look are weighed while the budget lasts."""
+        points = [p for p in points if 0 <= p.x < width and 0 <= p.y < height]
+        new = [p for p in points if _spot(p) not in seen and (in_bounds is None or in_bounds(p))]
+        bounded = bounded and budget is not None
+        if bounded and scored and not budget.open():
             return
-        seen.add(key)
-        if in_bounds is not None and not in_bounds(point):
-            return  # outside the printed range: no native aim can exist here
-        row = exact(engine, root, point, cache=exact_cache)
-        if row is None:
-            return
-        from .gate2_engine import ai_candidate_vetoed
-        action = engine.action_catalog[root.source_definition_id]
-        if (ai_candidate_vetoed(engine, actor, row, action)
-                or row.metadata.get('empty_area')):
-            return
-        row = row.model_copy(update={'metadata': {**shared, **row.metadata}})
-        scores = [controller._score_candidate(context, row, options, strike_available=strike_available)
-                  for options in _option_sets(row)]
-        scored.append((max(s.total for s in scores), row.candidate_id, row))
+        rows = _rows_at(engine, root, new, held)
+        for point in points:
+            if bounded and scored and not budget.step():
+                return
+            row = None if _spot(point) in seen else rows.get(_spot(point))
+            seen.add(_spot(point))
+            if row is None or row.metadata.get('empty_area') or ai_candidate_vetoed(engine, actor, row, action):
+                continue
+            row = row.model_copy(update={'metadata': {**shared, **row.metadata}})
+            scores = [controller._score_candidate(context, row, options, strike_available=strike_available)
+                      for options in _option_sets(row)]
+            scored.append((max(s.total for s in scores), row.candidate_id, row))
+    from .gate2_engine import ai_candidate_vetoed
     from .read_queries import candidate_pass
     # One immutable ranking query: share only declared pass-invariant facts
     # across sampled aims, exactly as cells()/native_rows() do. Shot geometry
@@ -272,21 +281,13 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     # for every root; candidate_pass joins it instead of reopening it.
     with observed(engine), candidate_pass(engine), _searching(action):
         # These are already projected creatures, not hidden battlefield positions.
-        for point in [*(a.position for a in context.actors),
-                      Position.model_validate(root.metadata['placement_witness'])]:
-            probe(point)
-        for point in points:
-            if scored and budget is not None and not budget.step():
-                break
-            probe(point)
+        probe([*(a.position for a in context.actors),
+               Position.model_validate(root.metadata['placement_witness'])], bounded=False)
+        probe(points)
         if scored:
             best = best_row().destination
-            for dy in range(-2, 3):
-                for dx in range(-2, 3):
-                    if budget is not None and not budget.step():
-                        break
-                    if 0 <= best.x + dx < width and 0 <= best.y + dy < height:
-                        probe(Position(x=best.x + dx, y=best.y + dy, z=best.z))
+            probe([Position(x=best.x + dx, y=best.y + dy, z=best.z) for dy in range(-2, 3) for dx in range(-2, 3)
+                   if best.x + dx >= 0 and best.y + dy >= 0])
     return best_row()
 
 
@@ -297,17 +298,17 @@ def annotate(engine, context, *, budget=None):
     Every root is still tried at each known creature's square.
     """
     candidates = []
-    # Option roots of one ability ask identical exact-cell questions; share the
-    # read-only answers for this pass only. One immutable candidate pass spans
+    # Option roots of one ability ask about the same squares; share the
+    # read-only rows for this pass only. One immutable candidate pass spans
     # every root, so declared pass-invariant perception (who can see whom) is
     # worked out once for the decision instead of once per option.
     from .read_queries import candidate_pass
-    exact_cache = {}
+    held = {}
     with candidate_pass(engine):
         for root in context.legal_candidates:
             if root.metadata.get('placement_picker'):
                 best = search(engine, root, context, budget=budget,
-                              exact_cache=exact_cache)
+                              held=held)
                 if best is None:
                     # A miss is not a usable preview. Retain authority for explicit
                     # seats, while the local controller can distinguish AI

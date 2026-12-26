@@ -7,7 +7,8 @@ printed name. A plain attack needs no row. A row is the parts of an ability reco
   "then": [...]           what a hit does besides the printed damage; in an art, what its one melee attack does ("$strike")
   "or": "bloodied"        the state in which the second printed damage is dealt instead of the first
   "strikes": ["Bite", ...]  what it does in this one Action, one after the other: each attack after the first may go to another enemy in its reach
-  "economy", "needs", "when"  its activation: what it costs when the section does not say it, a state its user must be in, the trigger of a Reaction
+  "economy", "needs", "when", "button"  its activation: what it costs when the section does not say it, a state its user must be in, the trigger of a Reaction, a free
+                          act of its own turn ("no_action")
   "uses": "breath"        the use it shares with its other abilities that name the same one
   "story": true           nothing that happens in a fight
 "$hurt", "$hurt2" ... stand for the printed damages in their order, as damage effects; "$dice" and "$flat" for the first dice it prints; "$hit_die" for one of its Hit Dice (their pool: "hit_dice"); "$me" for the
@@ -47,13 +48,15 @@ DICE = r"(\d+)d(\d+)(?: ?([+−–-]) ?(\d+))?"
 HURT = re.compile(rf"(?:(?:\d+ \()?{DICE}\)?|(\d+)(?= \w+ damage)) ({TYPES})\b")  # "7 (1d8 + 3) Slashing", "11d8 Bludgeoning", "1 Piercing damage"
 
 
-def _card(body: dict[str, Any], cl: int = 0) -> dict[str, Any]:
+def _card(body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None) -> dict[str, Any]:
     """What the fighter picker shows of a creature. The bodies of the first pages have a Challenge Rating, the others the strength of a Cultivation Level."""
     group = "Dragon" if body["kind"] == "Dragon" else "Spirit Beast" if body["cr"] == "—" else "Animal"
     least = 4 * body["pb"] - 7 if body["cr"] == "—" else max(1, int(Fraction(body["cr"])))
     strength = f"CL {least}–{least + 3}" if body["cr"] == "—" else f"CR {body['cr']}"
+    if divine:
+        group, least, strength = f"Divine beast of {divine['aspect']}", divine["source_cl"], f"CL {divine['source_cl']}"
     return {"path": group, "paths": [group], "cultivation_level": max(cl, least),
-            "line": " · ".join([strength, group, body["size"], f"{body['hp']}\u00a0HP", *([f"cultivates at CL {cl}"] if cl else [])])}
+            "line": " · ".join([strength, group, *([template["name"]] if template else []), body["size"], f"{body['hp']}\u00a0HP", *([f"cultivates at CL {cl}"] if cl else [])])}
 
 
 @lru_cache(maxsize=1)
@@ -61,15 +64,25 @@ def kinds() -> list[dict[str, Any]]:
     """Every body of the bestiary, for the fighter picker."""
     bodies = [*((animal, False, body) for animal, body in beast.ANIMALS.items()), *((animal, False, beast.spirit_body(animal)) for animal in beast.SPIRITS),
               *((animal, adult, beast.dragon_body(animal, adult=adult)) for animal in beast.DRAGONS for adult in (False, True))]
-    return [{"kind": f"{animal}{'.adult' if adult else ''}", "animal": animal, "adult": adult, "display_name": body["name"], **_card(body)}
+    return [{"kind": f"{animal}{'.adult' if adult else ''}", "animal": animal, "adult": adult, "display_name": body["name"], "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(body)}
             for animal, adult, body in sorted(bodies, key=lambda row: row[2]["name"])]
+
+
+def bodies() -> dict[str, str]:
+    """The stronger bodies any creature can have, for the fighter picker."""
+    return {key: row["name"] for key, row in beast.TEMPLATES.items()}
+
+
+def divinities() -> dict[str, str]:
+    """The Aspects a Divine beast can be of, for the fighter picker."""
+    return {aspect: row["aspect"] for aspect, row in sorted(beast.DIVINE["aspects"].items(), key=lambda one: one[1]["aspect"])}
 
 
 @lru_cache(maxsize=512)
 def made(project_id: str, written: str) -> dict[str, Any]:
     """A creature among the fighters, for the fighter picker."""
     creature = beast.build(**json.loads(written)["beast"])
-    return {"project_id": project_id, "display_name": creature["name"], "creature": True, **_card(creature["body"], (creature.get("cultivation") or {}).get("cl", 0))}
+    return {"project_id": project_id, "display_name": creature["name"], "creature": True, **_card(creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
 
 
 @lru_cache(maxsize=None)
@@ -103,6 +116,21 @@ def _filled(part: Any, words: dict[str, Any]) -> Any:
     if isinstance(part, list):
         return [_filled(value, words) for value in part]
     return words[part[1:]] if isinstance(part, str) and part[:1] == "$" else part
+
+
+def _until_undone(row: dict[str, Any]) -> dict[str, Any]:
+    """Law, Refusal and Miracle of a Divine beast hold until somebody fulfils its opening, which can be done once."""
+    def bound(line: dict[str, Any]) -> dict[str, Any]:
+        own = line.get("self") or []
+        return {**line, "self": [*([own] if isinstance(own, str) else own), "not undone"]} if "block" in line or line["type"] == "on_event" else line
+
+    return {"needs": "not undone", **row, **{part: [bound(line) for line in row[part]] for part in ("blocks", "effects") if part in row}}
+
+
+def _with_strokes(row: dict[str, Any]) -> dict[str, Any]:
+    if "options" in row:
+        return {**row, "options": [_with_strokes(option) for option in row["options"]]}
+    return {**row, "effects": [*row["effects"], "$another_stroke", "$another_stroke"]}
 
 
 def _another(effect: dict[str, Any], range_ft: int, asked: str | None = None) -> dict[str, Any]:
@@ -159,12 +187,17 @@ class _Body:
             self.add("Weight of years", age["weight"], "passive", table["template"]["Weight of years"])
             self.add(age["trait"], age["rule"], "passive", table["template"].get(age["trait"]) or {}, rule=beast.TEMPLATES[age["id"]]["rule"])
         if divine := made.get("divine"):
-            self.own = {"pb": self.own["pb"], "attack_bonus": divine["attack"], "save_dc": divine["dc"], "key_mod": divine["attack"] - self.own["pb"]}
+            self.own = {"cl": divine["source_cl"], "pb": self.own["pb"], "attack_bonus": divine["attack"], "save_dc": divine["dc"], "key_mod": divine["attack"] - self.own["pb"]}
             stroke = {"type": "attack", "attack_kind": "cultivation", "count": 1, "name": divine["stroke"], "reach_ft": 240, "on_hit": _damages(f"{divine['damage']} {divine['damage_type']}"), "on_miss": []}
             words = {**divine, "stroke": stroke, "another_stroke": _another(stroke, 240)}
             for part, name, economy in (("manifest", divine["stroke"], "action"), ("refusal", "Refusal", "reaction"), ("law", f"The Law: {divine['title']}", "passive"),
                                         ("miracle", f"The Miracle: {divine['title']}", "action"), ("break", "The opening", "passive")):
-                self.add(name, divine[part], economy, {**table["divine"].get(part, {}), **table["divine"].get(f"{divine['id']}.{part}", {})}, more=words)
+                row = {**table["divine"].get(part, {}), **table["divine"].get(f"{divine['id']}.{part}", {})}
+                if part != "manifest":
+                    row = _until_undone(row)
+                if part == "miracle" and "story" not in row:  # it takes the place of one of the three strokes
+                    row = _with_strokes(row)
+                self.add(name, divine[part], economy, row, more=words)
         if practice := made.get("cultivation"):
             art = practice["dao"]
             self.own = {"pb": practice["pb"], "attack_bonus": practice["attack"], "save_dc": practice["dc"], "key_mod": practice["attack"] - practice["pb"]}
@@ -228,7 +261,7 @@ class _Body:
             first, *more = row["strikes"]
             parts["range"] = {"kind": "feet", "feet": self.strikes[first]["reach_ft"] or self.strikes[first]["range_ft"]}
             effects = [self.done[first], *(self.again(one) for one in more), *effects]
-        activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading")) if name in parts}}
+        activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading"), ("button", "button")) if name in parts}}
         if shared := parts.pop("uses", None):
             self.pools[shared.title()] = 1
             cost = [[*(parts.pop("cost", None) or [[]])[0], {"resource": shared, "amount": 1}]]

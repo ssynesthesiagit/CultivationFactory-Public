@@ -18,8 +18,8 @@ from typing import Any
 
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section
 
-from . import chosen_system
-from .typed_executor import rules
+from . import chosen_system, effect_eligibility as menus
+from .typed_executor import rules, CONDITION_PREFIX
 from .display_text import ends_sentence, one_paragraph, plain
 
 _BIBLE = Path(__file__).resolve().parents[1] / "authority/bible"
@@ -408,16 +408,11 @@ the rest stay.  Concentration, the start of the applier's next turn and the rest
 
 
 import copy
-from typing import Any
-
-from . import effect_eligibility as menus
 
 NAME = "affliction"
 
 
 def condition_id() -> str:
-    from .typed_executor import CONDITION_PREFIX
-
     return CONDITION_PREFIX + NAME
 
 
@@ -500,7 +495,6 @@ def run_affliction(ctx: Any, eff: dict[str, Any]) -> None:
 
 def _companions(engine: Any, actor: Any, data: dict[str, Any], source: str, setter: str, expires: str) -> None:
     from .effect_endings import apply_condition_preserving_clock
-    from .typed_executor import CONDITION_PREFIX
 
     chosen, parts = data["picks"], data["parts"]
     parent = next((c for c in actor.conditions.values() if c.condition_id == condition_id()

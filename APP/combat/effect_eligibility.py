@@ -10,6 +10,8 @@ import copy
 from contextlib import contextmanager
 from dataclasses import replace
 from typing import Any
+from .event_filters import _in_state, last_turn
+from .typed_executor import condition_rules
 
 
 @contextmanager
@@ -75,7 +77,6 @@ def modifier_gate(engine, actor, effect, *, spend=False):
     """Check or spend an effect's modifier gate. A held rule "used_twice" that names it gives it a second use."""
     if not effect.get('modifier_once'):
         return False
-    from .typed_executor import condition_rules
 
     key, period = modifier_key(effect), effect.get('modifier_once_period')
     if (once_gate(engine, actor, key, period)
@@ -232,9 +233,6 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
 
 def open_to(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """A rule's ``closed_to``: whoever is in these states cannot aim at the creature directly."""
-    from .event_filters import _in_state
-    from .typed_executor import condition_rules
-
     for target in (engine.state.actors.get(key) for key in candidate.target_ids or ()):
         if target is not None and target is not actor and any(
                 _in_state(engine, target, actor, rule["closed_to"]) for rule in condition_rules(target) if rule.get("closed_to")):
@@ -244,9 +242,6 @@ def open_to(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
 
 def fresh(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """A rule's ``no_repeats``: no action, attack or technique that the creature used on its previous turn."""
-    from .event_filters import last_turn
-    from .typed_executor import condition_rules
-
     if action is None or action.economy == "NONE" or (action.parameters or {}).get("blessing") or not any(
             rule.get("no_repeats") for rule in condition_rules(actor)):
         return None

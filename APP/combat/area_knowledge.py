@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 from rule_files import rule_json
 from .read_queries import invariant_memo
+from .targeting import directional_area_aim
+from .senses import perceives_cell
 
 STAMP = 'area_knowledge_policy'
 ORIGIN_AUTHORITY = 'area_origin_permissions'
@@ -113,10 +115,8 @@ def requires_seen_origin(engine, action):
 
 def origin_allowed(engine, actor, action, destination):
     """Square sight only; callers also enforce range and line of effect."""
-    from .targeting import directional_area_aim
     if directional_area_aim(action):
         return True  # its cell chooses a direction, not a point origin
-    from .senses import perceives_cell
     return (not enabled(engine) or not requires_seen_origin(engine, action) or
             perceives_cell(engine, actor, destination))
 

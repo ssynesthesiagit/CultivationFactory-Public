@@ -23,6 +23,11 @@ from dataclasses import dataclass
 from .gate2_runtime_models import CandidateKind
 from .read_queries import candidate_pass, pure
 from .relations import ALLY, ENEMY, ordinary_turn, relation
+from .falling import required, supported
+from .flight import profile
+from .attack_reach import maximum
+from .target_knowledge import is_attack
+from .effect_endings import NATIVE_SOURCE_START, NATIVE_HOLDER_END, NATIVE_SOURCE_TURN
 
 
 METADATA_KEY = 'flight_tactics'
@@ -88,7 +93,6 @@ def project_at(view, actor_id, candidate):
 
 
 def _damaging(action):
-    from .target_knowledge import is_attack
     return bool(is_attack(action) or action.damage is not None
                 or int(action.parameters.get('expected_damage') or 0) > 0)
 
@@ -152,7 +156,6 @@ def highest_useful(engine, actor):
     Height earns nothing by itself (gate4_controller._flight_move_value), so the search stops above every wall,
     roof and perceived foe, one square out of that foe's melee reach. People keep the whole sky.
     """
-    from .attack_reach import maximum
     from .candidate_knowledge import roster
     size = engine.grid.square_size_ft
     top = max(actor.position.z, engine.grid.altitude_ceiling_z)
@@ -193,7 +196,6 @@ def _expiry_due(view, holder, row, checkpoint):
 
 def _expiry_family(row, checkpoint):
     """Native sweep order: legacy rows, source/holder rows, then named hooks."""
-    from .effect_endings import NATIVE_SOURCE_START, NATIVE_HOLDER_END, NATIVE_SOURCE_TURN
     if row.expires_on in _LEGACY_EXPIRIES[checkpoint]:
         return 0
     if (row.expires_on in {NATIVE_SOURCE_START, NATIVE_HOLDER_END}
@@ -231,7 +233,6 @@ def _expiry_can_fall(view, actor, field, keys):
     if len(keys) > EXPIRY_SUBSET_LIMIT:
         return True
     from .candidate_knowledge import perceived_ids, query
-    from .falling import required
     records = getattr(actor, field)
     permitted = perceived_ids(view)
     for mask in range(1, 1 << len(keys)):
@@ -280,8 +281,6 @@ def _flight_expiry(engine, actor_id, air_position, perceived_actor_ids, *, budge
 
 
 def _expiry_plan(view, actor_id, air_position, *, budget=None):
-    from .falling import required
-    from .flight import profile
     from .turn_decisions import omits_turn
     actor = view.state.actors[actor_id]
     clocked = {field: [key for key, row in getattr(actor, field).items() if _clocked(row)]
@@ -355,7 +354,6 @@ def _descent_steps(view, actor, prefix, *, epochs=(), budget=None):
     terrain, dragging, and payment are all the engine's own answers.  This is
     a known route, not a claim to have found the globally shortest landing.
     """
-    from .falling import supported
     path = list(prefix)
     if not path or path[0] != actor.position:
         return None
@@ -398,7 +396,6 @@ def _descent_steps(view, actor, prefix, *, epochs=(), budget=None):
 def _path_steps(view, actor, path, *, budget=None):
     from .granted_movement import native_path_cost
     from .flight import step_cost
-    from .falling import required
     # Native whole-path admission keeps the actor at the path origin. Actual
     # flight rechecks local support/capabilities after each committed step. A
     # future landing quote must also survive every waypoint in every epoch.
@@ -427,7 +424,6 @@ def _path_steps(view, actor, path, *, budget=None):
 
 def _landing_plan(view, actor, moves, *, epochs=(), budget=None):
     """Best of at most sixteen native descent quotes, with distinct columns."""
-    from .falling import supported
     if supported(view, actor):
         return ()
     plans = []
@@ -484,8 +480,6 @@ def _position_safety(view, actor, flight_start):
     zones. Every such answer is keyed by the creature and its square, so the
     caller may change only mover.position between squares of one read frame.
     """
-    from .falling import required
-    from .flight import profile
     return required(view, actor), profile(view, actor) if flight_start else None
 
 
@@ -553,8 +547,6 @@ def _geometric(view, actor, position, foes, own_attacks, enemy_attacks,
     Reach/range limits depend on the creature and weapon, not on the square
     being priced, so the caller computes them once for all destinations.
     """
-    from .attack_reach import maximum
-    from .falling import supported
     distances = {foe.entity_id: view._distance_actor_to_actor(actor, foe, actor_position=position)
                  for foe in foes}
     if own_limits is None:
@@ -681,7 +673,6 @@ def _assess(view, actor, foes, own_attacks, own_limits, enemy_attacks, basic, *,
     """Exact prospective native attacks plus perceived melee threat geometry."""
     from .action_geometry import choices
     from .attack_reach import melee
-    from .falling import required
     from .motion import movement_row
     from .target_knowledge import can_see, knowledge
     from .targeting import in_range, reason
@@ -752,8 +743,6 @@ def annotate(engine, candidates, actor_id, known_actors, *, budget=None):
     """
     if not ordinary_turn(candidates):
         return candidates
-    from .flight import profile
-    from .falling import supported
     from .target_knowledge import knowledge
     actor = engine.state.actors[actor_id]
     capability = profile(engine, actor)
@@ -780,14 +769,12 @@ def annotate(engine, candidates, actor_id, known_actors, *, budget=None):
 def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *, budget=None):
     from .candidate_knowledge import query
     from .flight import remaining
-    from .falling import supported, required
     actor = view.state.actors[actor_id]
     foes = tuple(view.state.actors[other.entity_id] for other in foes)
     own_attacks = attacks_of(view, actor, own=True)
     enemy_attacks = {foe.entity_id: attacks_of(view, foe, own=False) for foe in foes}
     moves = [candidate for candidate in candidates
              if candidate.kind == CandidateKind.MOVE and candidate.destination is not None]
-    from .attack_reach import maximum
     own_limits = tuple(maximum(view, actor, action) for action in own_attacks)
     enemy_limits = {foe.entity_id: tuple(maximum(view, foe, action)
                                          for action in enemy_attacks[foe.entity_id])

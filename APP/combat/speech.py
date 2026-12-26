@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from rule_files import rule_json
+from .typed_executor import condition_rules
 
 SILENCED = "condition:typed.silenced"
 _RULES = Path(__file__).resolve().parent / "rules" / "speech.json"
@@ -23,8 +24,6 @@ def rules() -> dict[str, Any]:
 
 def silenced(actor: Any) -> bool:
     """Silenced, or inside an area whose rule silences (Quiet Mandate Edict's zone "inside" rule {"silenced": true})."""
-    from .typed_executor import condition_rules
-
     return any(condition.condition_id == SILENCED for condition in actor.conditions.values()) or any(
         rule.get("silenced") for rule in condition_rules(actor))
 

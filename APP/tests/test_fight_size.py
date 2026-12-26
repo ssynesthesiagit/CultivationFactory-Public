@@ -101,6 +101,8 @@ def test_overflow_placement_respects_large_footprint_hazards_and_front_line(tmp_
     assert all(0 <= cx < grid.width and 0 <= cy < grid.height for cx, cy in cells)
     assert not cells & grid.blocked and not cells & grid.qi_hazard and not cells & taken
     assert x + 1 <= 2
+    grid.terrain_spans["WATER"] = {(x, y): [(0, 0)] for x in range(12, 15) for y in range(5, 8)}
+    assert service._free_spot(grid, (1, 6), taken, footprint=2, swims=True) == (12, 6), "a shark cannot move on dry land"
 
 
 def _set_owner_size(data, pid, size):

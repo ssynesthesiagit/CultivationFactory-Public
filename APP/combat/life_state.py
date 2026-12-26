@@ -59,6 +59,7 @@ from typing import Any, Callable
 
 from .history_feed import note
 from . import typed_executor
+from .relations import relation, ENEMY
 
 DEATH_SAVES_FOR_ALL = False  # True: every creature reduced to 0 Hit Points is Dying (the 2024 rule); False: only those with the abilities below
 DC = 10
@@ -950,7 +951,6 @@ def dead_ai(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
     if engine.state.rules.get("zero_hp") == "dying_2024":
         targets = [engine.state.actors[i] for i in candidate.target_ids or () if i in engine.state.actors]
         damaging = (action is not None and (action.attack_bonus is not None or action.damage is not None)) or int((candidate.metadata or {}).get("expected_damage") or 0) > 0
-        from .relations import relation, ENEMY
         if damaging and targets and all(t.life_state in ("DYING", "STABLE") and relation(engine, actor, t) == ENEMY for t in targets):
             return False
     return None

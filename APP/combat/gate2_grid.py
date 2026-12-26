@@ -10,7 +10,7 @@ from types import MappingProxyType
 from typing import Any, Callable, Iterable
 
 from .gate2_runtime_models import Position
-from .space import point, position, projection, volume, ray as spatial_ray
+from .space import point, position, projection, volume, ray as spatial_ray, effect_ray
 from .motion import terrain_cost
 from .resonance import normalize_media
 from .roof_geometry import RoofGeometry
@@ -675,7 +675,6 @@ class SquareGrid:
 
     def effect_ray_cells(self, start: Position, end: Position) -> tuple[tuple[int, int, int], ...]:
         """Physical area ray; all crossed voxel interiors, with integer tie rules."""
-        from .space import effect_ray
         return effect_ray(start, end)
 
     def ray_cells(self, start: Position, end: Position) -> tuple[tuple[int, int], ...]:

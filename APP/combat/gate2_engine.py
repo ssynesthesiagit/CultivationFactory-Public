@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .relations import relation, ALLY, ENEMY
+from .relations import relation, ALLY, ENEMY, enabled
 from .read_queries import candidate_pass, memo, read_frame
 
 import copy
@@ -40,13 +40,14 @@ from .gate2_runtime_models import (
     TerminalResult,
     ZoneState,
 )
-from . import candidate_knowledge, cell_placement, flight, lazy_menu, movement_menu, object_interaction
-from . import objects, phasing, posture, typed_reactions
-from .action_geometry import record_for
-from .action_legality import action_vetoed, deny
-from .area_knowledge import origin_allowed, preview_engine
+from . import (
+    candidate_knowledge, cell_placement, flight, lazy_menu, movement_menu, object_interaction, objects, phasing, posture,
+    typed_reactions, carry, spatial_areas, area_safety, life_state, mounts)
+from .action_geometry import record_for, activate, choices, valid as origin_valid, distance
+from .action_legality import action_vetoed, deny, cannot_pay
+from .area_knowledge import origin_allowed, preview_engine, enabled as area_knowledge_enabled
 from .area_safety import preview
-from .attack_reach import maximum as attack_maximum
+from .attack_reach import maximum as attack_maximum, maximum
 from .candidate_knowledge import roster
 from .creature_passage import geometry, own_grid
 from .dynamic_size import CATEGORIES, current_category, steps
@@ -57,18 +58,22 @@ from .movement_routes import merge_modes, native_selector, threat_metadata, trav
 from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
-from .placement_menu import axes, foes_only, representative
+from .placement_menu import foes_only, representative, squares
 from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
-from .shot_geometry import receipt as shot_receipt
+from .shot_geometry import receipt as shot_receipt, scope, route, valid, length
 from .space import gap, point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
 from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
-from .typed_executor import _area_targets, away, presence
+from .typed_executor import _area_targets, away, presence, CP_POOLS, cp_locked, condition_rule_instances
 from .voluntary_movement import approach_bar, edge_predicate, path_allowed
 from .weapon_delivery import weapon_disabled
 from .zones import hazard_test
+from .technique_costs import effective
+from .cost_reductions import capped, resource
+from itertools import product
+from .condition_requirements import condition_present
 
 SYSTEM_MATCH = "system:combat.match"
 SYSTEM_INITIATIVE = "system:combat.initiative"
@@ -94,8 +99,6 @@ def ai_candidate_vetoed(engine: Any, actor: ActorState, candidate: LegalCandidat
     Every rule is asked (no short-circuit, as the ai_candidate_allowed hook did); a rule vetoes by returning False.
     """
     from . import ai_tactics
-    from . import spatial_areas, area_safety, life_state, mounts
-    from . import carry
 
     args = (engine, actor, candidate, action)
     replies = (
@@ -121,7 +124,6 @@ def turn_start_rules(engine, actor) -> None:
     from . import typed_executor as spatial_absence
     from . import typed_executor
     from . import penalty_instances
-    from . import area_safety
     from . import settings_service
     from . import terrain_patches
     from . import item_uses
@@ -274,7 +276,6 @@ def periodic_damage(engine: Any, actor: Any) -> None:
     ordinary typed path, so its own damage reactions, the best of a listed choice of damage types
     and the damage-dealt riders all answer exactly as they would to a spell."""
     from . import typed_executor as te
-    from .gate2_runtime_models import ActionIntent
     from .damage_context import lasting
 
     for instance_id, condition in list(actor.conditions.items()):
@@ -585,6 +586,9 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
                    tests_concentration=not eff.get("untested") and not (overheat and holding is not None and holding.source_definition_id == ctx.source))
     if lost and eff.get("restore_times"):
         block_healing(ctx, {"type": "healing", "applies_to": "target", "flat": lost * int(eff["restore_times"])})
+    if lost and not ctx.actor.current_hp:
+        ctx.engine._defeat(ctx.actor, ctx.source)
+        ctx.engine._check_victory()
 
 
 def dealt_since(engine: Any, actor: Any, target: Any, roll: str, roller: Any, source: str | None = None, kinds: Any = None) -> int:
@@ -665,8 +669,6 @@ def armor_ac_lost(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def _roll(engine: Any, actor_id: str, dice: str, reason: str) -> int:
-    from .gate2_runtime_models import DiceSpec
-
     count, sides = (int(part) for part in dice.split("d"))
     roll = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=actor_id, reason=reason)
     engine._record_roll(roll)
@@ -1058,7 +1060,6 @@ class Gate2Engine:
         return volume(self, actor)
 
     def _effect_distance(self, actor, target):
-        from .action_geometry import distance
         return distance(self, actor, target)
 
     def _effect_distance_to_cell(self, actor, cell):
@@ -1790,7 +1791,6 @@ class Gate2Engine:
                 options = [Position(x=other.position.x + dx, y=other.position.y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
                            if (dx or dy) and other.position.x + dx >= 0 and other.position.y + dy >= 0]
                 if actor.position.z or other.position.z:
-                    from itertools import product
                     options = [Position(x=other.position.x+dx, y=other.position.y+dy, z=other.position.z+dz)
                                for dx,dy,dz in product((-1,0,1), repeat=3) if (dx or dy or dz)
                                and min(other.position.x+dx, other.position.y+dy, other.position.z+dz) >= 0]
@@ -1982,7 +1982,6 @@ class Gate2Engine:
 
         A candidate's identity is hashed inside its origin's scope, so anything that re-derives an identity walks here.
         """
-        from .action_geometry import activate, choices
         with activate(self, actor, action.source_definition_id, None):
             starts = choices(self, actor, action)
         for origin in starts:
@@ -1990,7 +1989,6 @@ class Gate2Engine:
                 yield origin
 
     def _action_candidates_at_origin(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
-        from .shot_geometry import scope
         with scope(self, actor, action):
             return self._action_candidates_impl(actor, action, intent=intent)
 
@@ -2048,7 +2046,6 @@ class Gate2Engine:
         if weapon_disabled(actor, action.source_definition_id):
             return deny(source, 'WEAPON_DISABLED', 'The weapon needed for this action is unavailable; recover it before attacking with it.')
         needs_disabled = action.parameters.get("requires_disabled_action")
-        from . import carry
         if (needs_disabled or action.parameters.get("requires_dropped_nearby")) and carry.barred_from_picking_up(actor):
             return deny(source, 'DROPPED_WEAPON', 'Something keeps you from picking it up right now.')
         if needs_disabled and not any(c.data.get("disables_action") == needs_disabled and isinstance(c.data.get("dropped_at"), dict)
@@ -2088,78 +2085,74 @@ class Gate2Engine:
             return [self._candidate(kind, actor, action.source_definition_id, action.display_name, target_ids=(actor.entity_id,), option_ids=options)]
         if action.target_kind == "CELL":
             out = []
-            from .area_knowledge import enabled as area_knowledge_enabled
             placement = cell_placement.profile(self, actor, action)
             max_cells = (action.range_ft or 0) // self.grid.square_size_ft
+            start = self._effect_volume(actor)
             radius_cells = (action.radius_ft or 0) // self.grid.square_size_ft
-            from itertools import product
             levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
-            xs, ys, zs = axes(self.grid, intent, levels)
-            for y in ys:
-                for x, z in product(xs, zs):
-                    pos = Position(x=x, y=y, z=z)
-                    if intent is not None and pos != intent.destination:
-                        continue
-                    if (
-                        self._effect_distance_to_cell(actor, pos) <= max_cells * self.grid.square_size_ft
-                        and (not aim_requires_line_of_effect(action)
-                             or line_of_effect(self, actor, destination=pos))
-                        and origin_allowed(self, actor, action, pos)
-                    ):
-                        area = None
-                        if action.radius_ft is not None:
-                            area = CandidateAreaProjection(
-                                center=pos,
-                                radius_cells=radius_cells,
-                                affected_cells=self.grid.cells_in_radius(pos, radius_cells),
-                            )
-                        metadata = None
-                        shape, safety, warning = {}, {}, ''
-                        if placement is not None:
-                            if not cell_placement.legal(self, actor, action, pos, placement=placement, preview=True):
-                                continue
-                            metadata = cell_placement.metadata(self, actor, action, placement=placement)
-                        elif action.resolution_kind == "TYPED":
-                            # Typed area abilities: only squares whose area catches an enemy,
-                            # and the AI's damage estimate counts the enemies caught.
-                            shape = (action.parameters.get("typed") or {}).get("area") or {}
-                            if shape.get("size_ft"):
-                                # Counted in the shape it lands in: a line or cone
-                                # runs from the caster through this square, not a circle around it.
-
-                                caught, safety, warning = preview(self, actor, action, pos, foes_only=foes_only(),
-                                                                  actors=candidate_knowledge.roster(self))
-                            else:
-                                caught = self._typed_hostiles_within(actor, pos, action.radius_ft or 0)
-                            if not caught:
-                                if not area_knowledge_enabled(self) and not (action.parameters.get("typed") or {}).get("zone_spec"):
-                                    continue
-                                # Players may legally blast a seen empty square. Knowledge-only
-                                # empty-area metadata keeps the existing AI filter inert there.
-                                # Cell actions that are not area effects (for example, a teleport landing)
-                                # can opt out of this AI-only empty-area marker with ai_empty_area_filter=False.
-                                if action.parameters.get("ai_empty_area_filter", True):
-                                    metadata = {"expected_damage": 0, "hostiles_in_area": 0, "empty_area": True}
-                            else:
-                                metadata = {"expected_damage": int(action.parameters.get("expected_damage") or 0) * caught,
-                                            "hostiles_in_area": caught}
-                        if action.resolution_kind == 'TYPED' and shape.get('size_ft'):
-                            metadata = {**(metadata or {}), **safety}
-                        else:
-                            warning = ''
-                        # Estimate using observed occupants first. Empty damage
-                        # areas need no additional terrain sight query.
-                        if ((action.radius_ft is not None or (action.parameters.get('typed') or {}).get('area'))
-                                and not candidate_knowledge.aim_allowed(self, actor, pos, action)):
+            for pos in squares(self.grid, intent, levels):
+                if intent is not None and pos != intent.destination:
+                    continue
+                if (
+                    self.grid.distance_between_cell_sets(start, (pos,)) <= max_cells
+                    and (not aim_requires_line_of_effect(action)
+                         or line_of_effect(self, actor, destination=pos))
+                    and origin_allowed(self, actor, action, pos)
+                ):
+                    area = None
+                    if action.radius_ft is not None:
+                        area = CandidateAreaProjection(
+                            center=pos,
+                            radius_cells=radius_cells,
+                            affected_cells=self.grid.cells_in_radius(pos, radius_cells),
+                        )
+                    metadata = None
+                    shape, safety, warning = {}, {}, ''
+                    if placement is not None:
+                        if not cell_placement.legal(self, actor, action, pos, placement=placement, preview=True):
                             continue
-                        out.append(self._candidate(
-                            kind, actor, action.source_definition_id,
-                            f"{action.display_name} at {x},{y}" + (f" — {warning}" if warning else ''),
-                            destination=pos, area=area, metadata=metadata,
-                        ))
-                        root = representative(self, actor, action, out[-1], intent=intent)
-                        if root is not None:
-                            return [root]
+                        metadata = cell_placement.metadata(self, actor, action, placement=placement)
+                    elif action.resolution_kind == "TYPED":
+                        # Typed area abilities: only squares whose area catches an enemy,
+                        # and the AI's damage estimate counts the enemies caught.
+                        shape = (action.parameters.get("typed") or {}).get("area") or {}
+                        if shape.get("size_ft"):
+                            # Counted in the shape it lands in: a line or cone
+                            # runs from the caster through this square, not a circle around it.
+
+                            caught, safety, warning = preview(self, actor, action, pos, foes_only=foes_only(),
+                                                              actors=candidate_knowledge.roster(self))
+                        else:
+                            caught = self._typed_hostiles_within(actor, pos, action.radius_ft or 0)
+                        if not caught:
+                            if not area_knowledge_enabled(self) and not (action.parameters.get("typed") or {}).get("zone_spec"):
+                                continue
+                            # Players may legally blast a seen empty square. Knowledge-only
+                            # empty-area metadata keeps the existing AI filter inert there.
+                            # Cell actions that are not area effects (for example, a teleport landing)
+                            # can opt out of this AI-only empty-area marker with ai_empty_area_filter=False.
+                            if action.parameters.get("ai_empty_area_filter", True):
+                                metadata = {"expected_damage": 0, "hostiles_in_area": 0, "empty_area": True}
+                        else:
+                            metadata = {"expected_damage": int(action.parameters.get("expected_damage") or 0) * caught,
+                                        "hostiles_in_area": caught}
+                    if action.resolution_kind == 'TYPED' and shape.get('size_ft'):
+                        metadata = {**(metadata or {}), **safety}
+                    else:
+                        warning = ''
+                    # Estimate using observed occupants first. Empty damage
+                    # areas need no additional terrain sight query.
+                    if ((action.radius_ft is not None or (action.parameters.get('typed') or {}).get('area'))
+                            and not candidate_knowledge.aim_allowed(self, actor, pos, action)):
+                        continue
+                    out.append(self._candidate(
+                        kind, actor, action.source_definition_id,
+                        f"{action.display_name} at {pos.x},{pos.y}" + (f" — {warning}" if warning else ''),
+                        destination=pos, area=area, metadata=metadata,
+                    ))
+                    root = representative(self, actor, action, out[-1], intent=intent)
+                    if root is not None:
+                        return [root]
             return out or deny(source, 'NO_AREA', 'No square within range has a clear line of effect and an eligible target or permits this area effect.')
         if action.target_kind == "HOSTILE_ENTITY":
             targets = [a for a in self.state.actors.values() if relation(self, a, actor) == ENEMY]
@@ -2258,7 +2251,6 @@ class Gate2Engine:
             utility = typed_action.parameters.get('rider_utility')
             if type(utility) is int and utility:
                 metadata = {**(metadata or {}), 'rider_utility': utility}
-        from .relations import enabled
         if typed_action is not None and enabled(self) and int((metadata or {}).get('expected_damage') or 0) > 0:
             shape = (typed_action.parameters.get('typed') or {}).get('area') or {}
             if shape.get('size_ft'):
@@ -2997,7 +2989,6 @@ class Gate2Engine:
         return done
 
     def _resolve_action_at_origin(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
-        from .shot_geometry import scope, route, valid
         bound = candidate.metadata.get('shot_geometry')
         with scope(self, actor, action, bound):
             if bound and bound.get('route'):
@@ -3076,7 +3067,6 @@ class Gate2Engine:
         if getattr(action.economy, "value", action.economy) != "REACTION":
             from . import loadout, equipment_properties as ammunition
             from .attack_reach import attack_in_current_reach
-            from . import carry
             effect = next((row for row in typed.get("effects") or []
                            if isinstance(row, dict) and row.get("type") == "attack"), {})
             ctx = Context(self, actor, action, intent, typed, [target], target)
@@ -3770,7 +3760,6 @@ class Gate2Engine:
 
     def effective_costs(self, actor, source_id, listed_costs):
         """Public pure cost query for native and plug-in affordability/payment."""
-        from .technique_costs import effective
         return effective(self, actor, source_id, listed_costs)
 
     def _spend_resource(self,actor:ActorState,resource_id:str,amount:int,source_id:str) -> None:
@@ -3803,7 +3792,6 @@ class Gate2Engine:
         current=actor.resources.get(resource_id);maximum=actor.resource_maximums.get(resource_id)
         if current is None or maximum is None or amount<0:raise ValueError("unknown resource")
         from .cost_reductions import regain_barred, regained
-        from .typed_executor import CP_POOLS
         blocked_cp = amount > 0 and resource_id in CP_POOLS and regain_barred(self, actor, source_id)
         if blocked_cp:
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
@@ -4119,7 +4107,6 @@ class Gate2Engine:
             sources.update(m for m in modes if m in {"ADVANTAGE", "DISADVANTAGE"})
             from .roll_reasons import remember, source, condition_source
             remember(self, [source(self, m, effect='Check-specific effect') for m in modes])
-            from .typed_executor import condition_rule_instances
             for condition, row in condition_rule_instances(actor, engine=self):
                 table = row.get('check_mode') or {}
                 for key in (ability, skill, 'ALL'):
@@ -4511,14 +4498,11 @@ class Gate2Engine:
         word such as "state"). The matcher is shared with the AI planner -- see
         combat/condition_requirements.py -- so legality and planning cannot disagree.
         """
-        from .condition_requirements import condition_present
         return condition_present(actor, condition_id)
     def _can_pay(self,actor:ActorState,costs:Iterable[tuple[str,int]],*,source_id:str|None=None) -> bool:
         quoted = self.effective_costs(actor, source_id, costs) if source_id is not None else tuple(costs)
         totals = {}
         for rid, amount in quoted:totals[rid] = totals.get(rid, 0) + amount
-        from .cost_reductions import capped
-        from .typed_executor import CP_POOLS, cp_locked
         if capped(actor, sum(amount for rid, amount in totals.items() if rid in CP_POOLS)):
             return False
         locked = [rid for rid, amount in totals.items() if amount and cp_locked(actor, rid)]
@@ -4526,24 +4510,18 @@ class Gate2Engine:
             return True
         if source_id is None:
             return False
-        from .action_legality import cannot_pay, deny
         if locked:
-            from .resource_labels import resource_name
             deny(source_id, "COST", f"{actor.display_name} can't spend {resource_name(locked[0])} right now.")
             return False
         cannot_pay(self, actor, source_id, totals, alternatives_checked=True)
         return False
     def _target_in_range(self,actor:ActorState,target:ActorState,action:ActionDefinition) -> bool:
-        from .attack_reach import maximum
         max_ft=maximum(self,actor,action)
-        from .action_geometry import valid as origin_valid
         if not origin_valid(self, actor, action):
             return False
-        from .typed_executor import condition_rule_instances
         aspect = (action.parameters.get("typed") or {}).get("aspect")
         if aspect and any(rule.get("in_reach_of") == aspect and held.source_actor_id == actor.entity_id for held, rule in condition_rule_instances(target)):
             return True  # its maker's techniques of this Aspect reach it wherever it is
-        from .shot_geometry import route, valid, length
         routed = route(self, actor, target, action)
         if routed:
             return valid(self, actor, target, routed) and (max_ft is None or length(self, routed) <= max_ft)
@@ -4716,7 +4694,6 @@ class Gate2Engine:
         and identify the grant in the log. Save-bonus statuses apply to the roll
         (combat/save_adjustments.py); a success removes the exact instance.
         """
-        from . import typed_reactions
         from .save_adjustments import native_repeat_scope
         dc = int(repeat.get("dc") or 10)
         named = [c.condition_id.rsplit(':', 1)[-1].rsplit('.', 1)[-1]]
@@ -4856,7 +4833,6 @@ def receipt_flags(engine, target, source_id, source_actor_id):
 
 
 # --- Temporary benefit suppression.
-from .cost_reductions import resource
 
 
 SUPPRESSED = "condition:typed.benefit_suppressed"

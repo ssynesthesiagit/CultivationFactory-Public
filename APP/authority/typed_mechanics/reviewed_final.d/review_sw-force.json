@@ -2595,7 +2595,6 @@
     "shape": "line",
     "size_ft": 30,
     "width_ft": 5,
-    "preserve_size": true,
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:87",
     "source": "text"
    },

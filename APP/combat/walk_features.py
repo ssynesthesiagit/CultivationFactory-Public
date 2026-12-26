@@ -6,6 +6,7 @@ the feature definitions live here. Integer differences only: no engine access,
 unseen bounds or future rolls.
 """
 from .ai_observation import point
+from .gate4_controller import native_flight_position_value
 
 
 def occupied_harm(frame):
@@ -19,9 +20,8 @@ def movement_features(frame, candidate):
     if candidate.destination is None:
         return {}
     destination = point(candidate.destination)
-    squares = {s.position: s for s in frame.squares}
-    square = squares.get(destination)
-    current = squares.get(frame.position)
+    square = frame.square_at.get(destination)
+    current = frame.square_at.get(frame.position)
     damage = occupied_harm(frame)
     distance = max(abs(destination[i] - frame.position[i]) for i in (0, 1))
     # Require actual horizontal displacement, not unsafe guessed vertical escape.
@@ -42,7 +42,6 @@ def movement_features(frame, candidate):
         before = min(max(abs(frame.position[i] - c.position[i]) for i in range(3)) for c in creatures)
         after = min(max(abs(destination[i] - c.position[i]) for i in range(3)) for c in creatures)
         approach = max(-5, min(5, before - after))
-    from .gate4_controller import native_flight_position_value
     return {'escape': max(0, escape), 'stay': stay, 'approach': approach,
         'cover': 8 * (int(bool(square and square.cover)) - int(bool(current and current.cover))),
         'flight': native_flight_position_value(candidate)}

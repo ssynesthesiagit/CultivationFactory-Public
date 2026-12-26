@@ -10,7 +10,7 @@ An area with ``divides`` {"what": ...} parts what is on either side of it for on
   effects  every effect
   ranged   ranged attacks, areas and techniques that reach beyond a touch
 
-An area with ``edge`` is divided from the ground around it instead: it stops what its owner's enemies send in from outside.
+An area with ``edge`` is divided from the ground around it instead: it stops what its owner's enemies send in from outside; with "both", what anybody sends across it.
 
 Whoever stands in the plane's own squares stands on neither side. Where ``contested``, a user whose Cultivation Level is not
 below the owner's may carry one activation across with a Cultivation Check against the owner's save DC; with "equal" only an
@@ -19,6 +19,10 @@ equal needs that check and a higher one simply crosses.
 from __future__ import annotations
 
 from typing import Any, Iterator
+from .action_geometry import point
+from .typed_executor import walk_effects
+from .zones import typed_zones
+from .control_flow import while_listing
 
 HEALING = frozenset({"healing", "temp_hp", "remove_condition", "end_effect", "gain_resource", "stabilize"})
 COMMANDS = frozenset({"bearer_action", "summon_takes", "with_reaction"})
@@ -36,7 +40,7 @@ def between(engine: Any, actor: Any, start: Any, end: Any, *kinds: str) -> Itera
             continue
         if divides.get("edge"):
             inside = [(at.x, at.y) in {(cell.x, cell.y) for cell in zone.affected_cells} for at in (start, end)]
-            if inside == [False, True] and hostile_to(engine, zone, actor):
+            if inside == [False, True] and hostile_to(engine, zone, actor) or divides["edge"] == "both" and inside[0] != inside[1]:
                 yield zone
             continue
         way = set(crossed_cells(start, end)) - {(start.x, start.y), (end.x, end.y)} if way is None else way
@@ -86,10 +90,6 @@ def crosses(engine: Any, zone: Any, actor: Any, seen: dict[Any, bool] | None) ->
 
 def refused(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
     """An effect whose straight way to its subject passes a division it cannot cross."""
-    from .action_geometry import point
-    from .control_flow import while_listing
-    from .zones import typed_zones
-
     if subject is ctx.actor or not any(zone.trigger_profile.get("divides") for zone in typed_zones(ctx.engine)):
         return None
     kinds = [*_relations(ctx.action), *(["healing"] if effect.get("type") in HEALING else ()), *(["command"] if effect.get("type") in COMMANDS else ())]
@@ -101,10 +101,6 @@ def refused(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
 
 def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """No button for what cannot reach its target, its landing place or, from a remote origin, the origin itself."""
-    from .action_geometry import point
-    from .typed_executor import walk_effects
-    from .zones import typed_zones
-
     if action is None or not any(zone.trigger_profile.get("divides") for zone in typed_zones(engine)):
         return None
     start = point(engine, actor)

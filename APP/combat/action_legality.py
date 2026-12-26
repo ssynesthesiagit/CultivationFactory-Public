@@ -9,8 +9,11 @@ from contextvars import ContextVar
 from contextlib import contextmanager
 from copy import deepcopy
 from typing import Any
-from .read_queries import candidate_pass
+from .read_queries import candidate_pass, invariant_query
 from . import action_variants, armour, light_sources, mark_limits, voluntary_movement
+from .typed_executor import condition_rules, condition_rule_instances
+from .event_filters import suits
+from .weapon_delivery import weapon_identity
 
 _QUERY = ContextVar('action_availability', default=None)
 
@@ -92,7 +95,6 @@ def action_vetoed(engine, actor, action):
     instead of repeating the same checks for every target or square. One pass
     over the candidates asks the rules once for each action.
     """
-    from .read_queries import invariant_query
     return invariant_query(engine, ('action_vetoed', id(actor), id(action)), lambda: any(
         rule(engine, actor, None, action) is False for rule in _action_rules()), refs=(actor, action))
 
@@ -490,7 +492,6 @@ def _answer(copied, actor_id, source_id, available, observation):
         return no('TURN', "Wait for this fighter's turn.")
     if not actor.active or actor.life_state in ('DYING', 'STABLE'):
         return no('INACTIVE', 'This fighter cannot act while inactive or dying.')
-    from .typed_executor import condition_rules
     if any(row.get('no_actions') for row in condition_rules(actor)):
         return no('NO_ACTIONS', 'A current condition prevents this fighter from taking actions.')
     if 'result' in observation:
@@ -609,8 +610,6 @@ def _move_or_action_only(engine: Any, actor: Any) -> bool:
     which (``move_or_action_only``), read through the general condition
     reader, so a new printed Daze variant is data, not a new gate.
     """
-    from .typed_executor import condition_rules
-
     return any(rule.get("move_or_action_only") for rule in condition_rules(actor))
 
 
@@ -626,8 +625,6 @@ def dazed_one_action(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
     A move-or-action Daze (see ``_move_or_action_only``) instead allows only
     its Move or its Action: no Bonus Action, and no Action once it has moved.
     """
-    from .typed_executor import condition_rules
-
     dazed = holds(actor)
     if action is None or not dazed and not any(rule.get("one_act") for rule in condition_rules(actor)):  # Creeping Lethargy: that alone
         return None
@@ -672,9 +669,6 @@ def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
 def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL") or not actor.conditions:
         return None
-    from .event_filters import suits
-    from .typed_executor import condition_rule_instances
-    from .weapon_delivery import weapon_identity
 
     typed = (action.parameters or {}).get("typed") or {}
     rules = [rule for held, rule in condition_rule_instances(actor)  # one tied to a weapon speaks of that weapon only
@@ -691,7 +685,6 @@ def no_area_outside(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     """A creature held so that it reaches nobody (condition rule ``target_within_ft`` 0, Void Prison) strikes no area either."""
     if action is None or not actor.conditions or not (((action.parameters or {}).get("typed") or {}).get("area") or {}).get("size_ft"):
         return None
-    from .typed_executor import condition_rules
 
     return False if any(rule.get("target_within_ft") == 0 for rule in condition_rules(actor)) else None
 
@@ -701,7 +694,6 @@ CONDITION = "condition:typed.no_bonus_actions"
 
 def no_bonus_actions(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     if action is not None and str(action.economy) == "ACTION" and actor.conditions:
-        from .typed_executor import condition_rules
 
         return False if any(rule.get("loses_action") for rule in condition_rules(actor)) else None
     if str(getattr(candidate, "kind", "")) != "BONUS_ACTION" or not actor.conditions:
@@ -731,6 +723,5 @@ def no_dash(engine: Any, actor: Any, candidate: Any, action: Any) -> bool:
         rule_name = "no_dash"
     if rule_name is None:
         return True
-    from .typed_executor import condition_rules
 
     return not any(rule.get(rule_name) for rule in condition_rules(actor))

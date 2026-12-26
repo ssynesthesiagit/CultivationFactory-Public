@@ -548,9 +548,9 @@ def create_app(
 
     @app.get("/api/combat/creatures")
     def combat_creatures() -> dict[str, Any]:
-        from combat.creatures import beast, kinds
+        from combat.creatures import beast, bodies, divinities, kinds
 
-        return {"kinds": kinds(), "made": combat.creatures_made(), "credit": beast.FAUNA["attribution"]}
+        return {"kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": combat.creatures_made(), "credit": beast.FAUNA["attribution"]}
 
     @app.post("/api/combat/creatures")
     def combat_creature_add(body: CombatCreatureRequest) -> dict[str, Any]:

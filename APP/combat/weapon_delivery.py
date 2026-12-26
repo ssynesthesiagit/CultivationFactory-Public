@@ -4,6 +4,7 @@ attack_provenance adapts native/spec packets; the typed-hit adapters at the
 end of this module adapt typed hit Contexts. Hand occupancy shares the physical-weapon ancestry queries. None of
 these callers owns another copy of the delivery or identity rules.
 """
+from .read_queries import shared_query
 
 
 def weapon_variant_base(parameters):
@@ -56,7 +57,6 @@ def weapon_disabled(actor, source):
 
 
 def available_weapons(engine, actor, words=(), *, include_busy=False, include_native=False):
-    from .read_queries import shared_query
     words = tuple(words)
     return shared_query(engine, ('available_weapons', id(actor), words, include_busy, include_native),
                         lambda: _available_weapons(engine, actor, words, include_busy=include_busy,
@@ -122,7 +122,6 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     from .catalog_queries import catalog_fact
     from .condition_requirements import condition_present
     from .item_uses import retirement_record
-    from .read_queries import shared_query
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
                 or c.condition_id == "condition:typed.disarmed"}

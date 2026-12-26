@@ -15,6 +15,7 @@ from .relations import ALLY, relation
 from .source_compilation import has_trait
 from .movement_passage import free_through, passable
 from .movement_routes import route_permission
+from .typed_executor import condition_rules
 
 
 def _cost(value):
@@ -331,7 +332,6 @@ def through(engine, mover, occupant):
 
 
 def protection(engine, reactor, mover):
-    from .typed_executor import condition_rules
     height = (mover.position.z - reactor.position.z) * engine.grid.square_size_ft
     if any(rule.get('no_oa_below_ft') and height >= rule['no_oa_below_ft'] for rule in condition_rules(mover)):
         return False  # treading the sky: nothing that far below strikes at it

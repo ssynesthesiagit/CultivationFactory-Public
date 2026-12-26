@@ -7,6 +7,8 @@ ignore_sight routes are for source-backed attacks that need location, not sight.
 from contextlib import contextmanager
 from copy import deepcopy
 from .gate2_runtime_models import Position
+from .attack_reach import maximum
+from .effect_cover import rays
 
 
 @contextmanager
@@ -85,8 +87,6 @@ def bent(engine, actor, target, action):
     """The shortest way round what stands between them for a ranged weapon attack of one whose shots bend (condition rule
     ``bends``: how often), turning at most 90 degrees at the corners of walls, or off an enemy whose AC the roll must also beat
     (rule ``bends_off``). None: the straight way is open, or no way is."""
-    from .attack_reach import maximum
-    from .effect_cover import rays
     from .typed_executor import condition_rules
 
     turns_left=bends(actor, action)

@@ -7774,8 +7774,7 @@
      "set": {
       "area": {
        "shape": "sphere",
-       "size_ft": 120,
-       "preserve_size": true
+       "size_ft": 120
       }
      },
      "options": [
@@ -14997,8 +14996,7 @@
    "area": {
     "shape": "sphere",
     "size_ft": 120,
-    "centered_on_self": false,
-    "preserve_size": true
+    "centered_on_self": false
    },
    "cost": [
     [
@@ -15281,8 +15279,7 @@
    "area": {
     "shape": "sphere",
     "size_ft": 120,
-    "centered_on_self": false,
-    "preserve_size": true
+    "centered_on_self": false
    },
    "cost": [
     [
@@ -162354,8 +162351,7 @@
       "type": "zone",
       "area": {
        "shape": "sphere",
-       "size_ft": 10560,
-       "preserve_size": true
+       "size_ft": 10560
       },
       "bars_shapes": [
        "TAL_DARK_HUNGRY_DARKNESS"
@@ -196451,8 +196447,7 @@
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 5280,
-    "preserve_size": true
+    "size_ft": 5280
    },
    "cost": [
     [

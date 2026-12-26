@@ -5,6 +5,7 @@ only personally located positions/names and uncertainty, never HP, defenses,
 resources or features. Journal receipts preserve personal memory on reload.
 Unknown terrain and incomplete area boundaries remain explicitly unknown.
 """
+from functools import cached_property
 from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
@@ -49,6 +50,11 @@ class OwnKnowledgeFrame(FrozenFrame):
     # Own native occupied volume, relative to the anchor. Pure movement
     # evaluators/menu providers translate it without reading engine truth.
     footprint_offsets: tuple[tuple[int, int, int], ...] = ((0, 0, 0),)
+
+    @cached_property
+    def square_at(self):
+        """Its squares by their place."""
+        return {square.position: square for square in self.squares}
 
     def occupied_at(self, anchor):
         """Translate this creature's known volume to a proposed anchor."""

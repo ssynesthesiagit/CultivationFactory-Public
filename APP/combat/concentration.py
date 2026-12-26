@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from rule_files import rule_json
+from .gate2_runtime_models import ConcentrationState
 
 HELD = "condition:typed.concentration_held"
 _RULES = Path(__file__).resolve().parent / "rules" / "concentration.json"
@@ -151,8 +152,6 @@ def selection_limit(cl: int, maximum_picks: int, configured: dict[str, Any] | No
 
 def held(actor: Any) -> list[tuple[str, Any]]:
     """The older ones it still holds, oldest first: (condition instance id, ConcentrationState)."""
-    from .gate2_runtime_models import ConcentrationState
-
     rows = [(iid, ConcentrationState.model_validate((condition.data or {}).get("held") or {}))
             for iid, condition in actor.conditions.items() if condition.condition_id == HELD and (condition.data or {}).get("held")]
     return sorted(rows, key=lambda row: row[1].started_sequence)
@@ -323,7 +322,6 @@ def end_held(engine: Any, actor: Any, instance_id: str, reason: str, *, retain_z
     condition = actor.conditions.get(instance_id)
     if condition is None:
         return
-    from .gate2_runtime_models import ConcentrationState
 
     state = ConcentrationState.model_validate((condition.data or {}).get("held") or {})
     source = state.source_definition_id

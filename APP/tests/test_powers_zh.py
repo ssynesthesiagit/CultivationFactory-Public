@@ -220,8 +220,8 @@ def test_only_the_lowest_ability_saves_worse(monkeypatch):
     """Catches: Disadvantage on every save, or on none."""
     f = Fight([LINE], cl=20, primary="Qi")
     run(f, ME, {"type": "roll_modifier", "roll": "save", "consume": "until_expiry", "duration": "one_minute", "applies_to": "target", "mode": "DISADVANTAGE", "against": ["WEAKEST"]}, by=FOE)
-    from combat import ability_checks
-    monkeypatch.setattr(ability_checks, "ability_modifier", lambda actor, ability, **_: 4 if ability == "STR" else 0)
+    from combat import typed_executor
+    monkeypatch.setattr(typed_executor, "ability_modifier", lambda actor, ability, **_: 4 if ability == "STR" else 0)
     for ability, failed in (("STR", False), ("DEX", True)):
         f.e._active_intent = f._intent(FOE, ME)
         script(f.e, [20, 1])

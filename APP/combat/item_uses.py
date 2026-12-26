@@ -6,7 +6,7 @@ Tool-check effects opt in with tool_item_key; without that explicit provenance a
 check does not claim to use an inventory tool. No ability ids occur here.
 """
 from . import armour, carry
-from .weapon_delivery import physical_weapon_id
+from .weapon_delivery import physical_weapon_id, weapon_identity
 
 
 def carried_item(engine, owner_id, key):
@@ -116,7 +116,6 @@ def destroy(engine: Any, owner: Any, *, source: str, key: str = "",
     exact action identity. Custody never changes the original inventory owner.
     Old placement/readiness receipts are history, not a way to recreate an item.
     """
-    from . import carry
     if weapon and not key:
         owner, weapon = _weapon_owner(engine, owner, weapon)
     item = carry.item_of(carry.carried_identity(engine, owner.entity_id),
@@ -181,7 +180,6 @@ def last_weapon(engine: Any, holder: Any) -> str:
 def strike_weapon(ctx: Any, eff: dict[str, Any]) -> None:
     """The weapon the target last attacked with: a plain one is destroyed, a magical one suffers the row's ``effects``
     (their roll_modifier rows speak of that weapon alone). Artifacts and its own body take nothing."""
-    from . import carry
     from .typed_executor import run_effects
 
     engine, holder = ctx.engine, ctx.target
@@ -284,7 +282,6 @@ def _destroyed_delivery(engine: Any, actor: Any, action: Any) -> bool:
     """Whether the weapon this action delivers is retired: read on that weapon's owner only."""
     if action is None:
         return False
-    from .weapon_delivery import weapon_identity
     typed = (action.parameters or {}).get("typed") or {}
     weapon = weapon_identity(engine, action.source_definition_id, typed, action.parameters, owner_id=actor.entity_id)
     return bool(weapon and weapon_destroyed(engine, actor, weapon))
@@ -382,8 +379,6 @@ def suppress_item(ctx, eff):
 
 def weapon_item(engine, actor, action):
     """Original inventory identity, including a borrowed weapon's attack variants."""
-    from .weapon_delivery import physical_weapon_id
-
     physical = ((action.parameters or {}).get("requires_held_weapon") or
                 physical_weapon_id(action.source_definition_id, action.parameters))
     original = engine.action_catalog.get(physical) or action

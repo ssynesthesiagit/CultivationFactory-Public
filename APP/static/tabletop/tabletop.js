@@ -4090,11 +4090,12 @@ async function buildFightBuilder() {
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
   };
-  const makeCreature = async (kind, {core, cl}) => {
+  const makeCreature = async (kind, {template, core, divine, cl}) => {
     const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
+    const words = template ? `${bestiary.bodies[template]} ${kind.display_name}` : kind.display_name;
     try {
-      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, core, cl,
-        name: core === "base" && !cl ? creatureName(kind.display_name, lineup) : null}});
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, template, core, divine, cl,
+        name: divine ? creatureName(`${words} of ${bestiary.divinities[divine]}`, lineup) : core === "base" && !cl ? creatureName(words, lineup) : null}});
       if (!characters.some(known => known.project_id === row.project_id)) {
         characters.push(row);
         for (const slot of sides.flatMap(side => side.slots)) slot.who.append(new Option(row.display_name, row.project_id));
@@ -4160,7 +4161,7 @@ async function buildFightBuilder() {
     const choose = (entry, added) => {
       let target = entry;
       fighterPicker.open({
-        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, credit: bestiary.credit, makeCreature, teamName: title, mode: splitSetupControl(entry.control.value).mode,
+        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, bodies: bestiary.bodies, divinities: bestiary.divinities, credit: bestiary.credit, makeCreature, teamName: title, mode: splitSetupControl(entry.control.value).mode,
         taken: new Set(sides.flatMap(other => other.slots)
           .filter(other => other !== entry && other.who.value).map(other => other.who.value)),
         onPick: pick => {

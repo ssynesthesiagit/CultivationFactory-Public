@@ -14,7 +14,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
-from .weapon_delivery import delivery_kind, weapon_identity
+from .weapon_delivery import delivery_kind, weapon_identity, available_weapons
+from .read_queries import shared_query, fresh_reads
 
 PREFIX = "condition:typed."
 DROPPED = PREFIX + "dropped_item"
@@ -226,7 +227,6 @@ def refresh(engine: Any, actor: Any, source: str) -> None:
     load_markers = {c.condition_id for c in actor.conditions.values()}
     prior_over = (ENCUMBERED in load_markers or
                   (UNBURDENED not in load_markers and bool(carrying.get("over"))))
-    from .read_queries import fresh_reads
     from .speed_contributions import effective_speed
     with fresh_reads():
         speed_before = effective_speed(engine, actor, prior_overloaded=prior_over)
@@ -246,7 +246,6 @@ def refresh(engine: Any, actor: Any, source: str) -> None:
 def _adjust_this_turn(engine: Any, actor: Any, change: int, source: str) -> None:
     """Dropping or picking up gear during its own turn changes the movement it has left by the difference in Speed at once
     ("adjust the movement left this turn by the difference"), never below none."""
-    from .movement_budget import speed_changed
     speed_changed(engine, actor, change, source, reason='load')
 
 
@@ -397,7 +396,6 @@ def item_constraints(record: dict[str, Any]) -> dict[str, int]:
 # replace the already-granted allowance too. Both use the same live Speed and
 # movement_budget.speed_changed contract, including cold event replay.
 from .movement_budget import speed_changed
-from .read_queries import fresh_reads
 
 
 def encumbered_applied(engine, event):
@@ -418,17 +416,11 @@ def encumbered_applied(engine, event):
 
 
 
-from typing import Any
-
-
-
-
 def grip_unavailability(engine: Any, actor: Any, action: Any) -> str | None:
     """Explain a grip choice using the same occupancy as execution and hover."""
     grip = action.parameters.get("equipment_grip") if action is not None else None
     if not grip:
         return None
-    from .weapon_delivery import available_weapons
     weapon = grip["weapon"]
     if weapon not in available_weapons(engine, actor, include_busy=not grip["held"]):
         return "This weapon is not in your possession or cannot be used."
@@ -486,7 +478,6 @@ def require_free_hands(engine: Any, actor: Any, candidate: Any, action: Any) -> 
 
 def explain_weapon_hands(engine: Any, actor: Any, candidate: Any, action: Any) -> str | None:
     """Explain the same physical-weapon gate, without relaxing Two-Handed."""
-    from .weapon_delivery import available_weapons
     if action is None or not supports_grips(engine, actor):
         return None
     typed = action.parameters.get("typed") or {}
@@ -842,7 +833,6 @@ def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None
 
 
 import re
-from typing import Any
 from .catalog_queries import catalog_fact, owned_actions
 
 HANDS = ("hand:left", "hand:right")
@@ -891,7 +881,6 @@ def holding_hands(engine: Any, identity: str) -> int:
 
 def weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
     """Readied physical weapons, with persisted Draw/Stow overriding legacy defaults."""
-    from .read_queries import shared_query
     return shared_query(engine, ('weapon_grips', id(actor)),
                         lambda: _weapon_grips(engine, actor), refs=(actor,))
 
@@ -921,7 +910,6 @@ def _default_grips(engine: Any, actor: Any) -> set[str]:
 def _weapon_grips(engine: Any, actor: Any) -> dict[str, int]:
     if not supports_grips(engine, actor):
         return {}  # Default-inert for historical catalogs, not a bundle migration.
-    from .weapon_delivery import available_weapons
     defaults = catalog_fact(engine, ('default_grips', actor.entity_id), lambda catalog: _default_grips(engine, actor))
     choices = actor.equipment_readiness
     out = {}
@@ -1105,7 +1093,6 @@ def versatile_die_sides(engine: Any, actor: Any, action: Any) -> int | None:
 def weapon_allowed(engine: Any, actor: Any, action: Any, *, effect: dict[str, Any] | None = None) -> bool | None:
     if not supports_grips(engine, actor):
         return None
-    from .weapon_delivery import available_weapons
     requirement = weapon_requirement(engine, action, effect=effect)
     if requirement is None:
         return None
@@ -1134,8 +1121,6 @@ def weapon_allowed(engine: Any, actor: Any, action: Any, *, effect: dict[str, An
     flexible = "versatile" in properties.lower() and not re.search(r"\bTwo-Handed\b", properties, re.I)
     return weapon_capacity(engine, actor, identity, occupied=occupied) >= (1 if flexible else count)
 
-
-from typing import Any
 
 from . import needle
 

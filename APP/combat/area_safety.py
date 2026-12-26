@@ -8,7 +8,7 @@ activation cost, separate from collateral harm caused by the chosen placement.
 """
 from dataclasses import replace
 from .effect_harm import rows, classify_effect
-from .read_queries import pure
+from .read_queries import pure, projected_pass
 from . import zones
 from .creature_types import matches
 from .area_recipients import delayed_area_context, harmful_effect_scope
@@ -18,6 +18,7 @@ from .spatial_areas import zone_contains
 from .speech import can_hear_from
 from .source_expressions import numbers_of
 from .typed_executor import Context, _area_targets, effect_subjects, save_subjects
+from .area_knowledge import preview_engine
 
 
 def harmful_effect(ctx, row, *, saving_throw=False):
@@ -92,13 +93,11 @@ def preview(engine, actor, action, destination, *, actors=None, foes_only=False)
     self costs, and grants no targeting or execution authority.
     ``foes_only``: the caller has no use for a square that catches no enemy, so its risk is not worked out.
     """
-    from .area_knowledge import preview_engine
     typed = action.parameters.get('typed') or {}
     area = typed.get('area') or {}
     if action.resolution_kind != 'TYPED' or not area.get('size_ft'):
         return None
     projection = preview_engine(engine, actor)
-    from .read_queries import projected_pass
     with projected_pass(engine, projection):
         return _preview(projection, actor, action, destination, actors=actors, foes_only=foes_only)
 
@@ -412,8 +411,6 @@ def _row(action: Any) -> dict[str, Any] | None:
 
 def _construct(engine: Any, cell: Any) -> Any | None:
     """A summoned construct standing on ``cell``."""
-    from .creature_types import matches
-
     for actor in sorted(engine.state.actors.values(), key=lambda row: row.entity_id):
         if actor.active and actor.summon is not None and matches(actor, ["construct"]) and \
                 engine._footprint_intersects(actor, (cell,)):
@@ -852,8 +849,6 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
     """End what ``row`` names on ``cells`` (only ``owner_id``'s, when given); the ids that withstood its check."""
     from .on_hit_data import roll_aspect
 
-    from .source_expressions import numbers_of
-
     engine, here, tiers, held = ctx.engine, {(c.x, c.y) for c in cells or ()}, row.get("by_cl_gap"), []
     for zone in zones.typed_zones(engine):
         covered = [c for c in zone.affected_cells if cells is None or (c.x, c.y) in here]
@@ -898,10 +893,11 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
 
 def end_areas(ctx: Any, row: dict[str, Any]) -> None:
     from .action_geometry import point
-    from .typed_executor import area_cells
+    from .typed_executor import _declared_subjects, area_cells
 
     if row.get("everywhere"):
-        _end_kinds(ctx, row, None, owner_id=ctx.target.entity_id if row.get("theirs") else None)
+        for owner_id in [who.entity_id for who in _declared_subjects(ctx, row, harmful=False)] if row.get("theirs") else [None]:
+            _end_kinds(ctx, row, None, owner_id=owner_id)
         return
     if row.get("own"):  # the user takes down its own areas of that name
         mine = zones.owned(ctx.engine, ctx.actor, row["own"])[-1 if row.get("newest") else 0:]
@@ -936,8 +932,6 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
 
 def standing_dispels(engine: Any) -> None:
     """Each standing area with ``dispels`` ends what has come inside it. One that withstood the check is not asked again."""
-    from .typed_executor import Context
-
     for zone in zones.typed_zones(engine):
         row = zone.trigger_profile.get("dispels")
         if not row or not zone.active:
@@ -992,15 +986,11 @@ def is_corpse(other):
 
 def held_down(engine, body):
     """Whether this corpse lies in an area whose profile says ``no_rising``: corpses there cannot be animated."""
-    from . import zones
-
     return any((zone.trigger_profile.get("profile") or {}).get("no_rising") and zones._inside(engine, body, zone) for zone in zones.typed_zones(engine))
 
 
 def remains(engine, actor):
     """Corpses, creatures at 0 HP, undead and the actor's own creatures."""
-    from .creature_types import matches
-
     return [other for other in engine.state.actors.values() if other is not actor and (
         other.current_hp <= 0 or other.active and (matches(other, ["undead"]) or (other.summon or {}).get("owner") == actor.entity_id))]
 
@@ -1019,7 +1009,6 @@ def on_own_ground(engine, actor, candidate, action):
     area = getattr(candidate, "area", None)
     if not spec.get("on_own") or area is None or area.center is None:
         return None
-    from . import zones
 
     return None if any((cell.x, cell.y) == (area.center.x, area.center.y) for zone in zones.owned(engine, actor, spec["on_own"])
                        for cell in zone.affected_cells) else False

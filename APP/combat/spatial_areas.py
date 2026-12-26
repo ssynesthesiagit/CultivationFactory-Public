@@ -7,7 +7,7 @@ from .area_projection import cells as area_cells, geometry_key
 from .gate2_runtime_models import Position
 from .sight_lines import answers
 from .space import point, position
-from .read_queries import memo
+from .read_queries import memo, presentation_active, presentation_memo, shared_query
 from .volume_queries import positions
 
 
@@ -108,7 +108,6 @@ def zone_contains(engine, actor, zone, *, at=None):
     it never invents altitude, so a retained wall section or single space still
     reports membership strictly inside its own recorded extent.
     """
-    from .read_queries import presentation_active, presentation_memo
     if not presentation_active(engine):
         return positions_inside_zone(engine, engine._actor_volume(actor, at), zone)
     positions = tuple(engine._actor_volume(actor, at))
@@ -127,8 +126,6 @@ def _zone_columns(engine, zone):
     for many projected creatures and path cells. Hold the area for the frame so
     an id cannot be reused, and return immutable data.
     """
-    from .read_queries import shared_query
-
     def build():
         spec = zone.trigger_profile
         columns = {(cell.x, cell.y) for cell in zone.affected_cells}
@@ -387,7 +384,6 @@ def movable(engine, actor, source):
 
 def translation(engine, zone, aim, maximum, minimum=0):
     """Pure translated positions, or None when any part lacks a continuous surface."""
-    from .gate2_runtime_models import Position
     if aim.z != zone.center.z or aim == zone.center or not minimum <= engine.grid.distance_ft(zone.center, aim) <= maximum:
         return None
     # A rigid area can turn a corner, but cannot cut a diagonal through solids.
@@ -606,7 +602,6 @@ def move_surface(ctx, row):
 # Bounds-safe map positions. Bounds are
 # checked on integers before constructing the validated Position; callers still
 # check blocked squares, occupancy, footprints and movement rules themselves.
-from .gate2_runtime_models import Position
 
 
 def map_position(engine, x: int, y: int, *, z: int = 0):

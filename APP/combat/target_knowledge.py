@@ -18,6 +18,7 @@ from .read_queries import pure, memo, invariant_query, read_frame
 from .shot_geometry import sight_action
 from .space import point
 from .stealth import hidden
+from .typed_numbers import authority_mechanics
 
 
 OBSERVATIONS_AFTER = 'observations_after'
@@ -99,7 +100,6 @@ def _unseen_target_clause(action: Any) -> dict[str, Any] | None:
     if not isinstance(target_spec, dict):
         source = str(typed.get('option_of') or typed.get('source') or '').split('#', 1)[0]
         if source:
-            from .typed_numbers import authority_mechanics
             target_spec = (authority_mechanics().get(source) or {}).get('target')
     clause = target_spec.get('unseen_exception') if isinstance(target_spec, dict) else None
     return clause if isinstance(clause, dict) else None

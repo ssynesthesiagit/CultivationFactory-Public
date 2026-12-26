@@ -182,6 +182,9 @@ from __future__ import annotations
 
 import itertools
 from typing import Any
+from .attack_delivery import is_ranged
+from .source_expressions import is_path_or_subpath_feature
+from .mark_limits import count
 
 WEAPON_ATTACKS = {"weapon", "weapon_ranged", "unarmed"}
 
@@ -617,8 +620,6 @@ def _from_armament(typed: dict[str, Any]) -> bool:
 
 
 def _names(typed: dict[str, Any]) -> set[Any]:
-    from .attack_delivery import is_ranged
-    from .source_expressions import is_path_or_subpath_feature
     from .typed_reactions import _source_attack_kinds
 
     kinds = _source_attack_kinds(typed)
@@ -923,9 +924,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("alike "):
         from .kept_kinds import kept
 
-        _, count, pool = state.split(" ")
+        _, least, pool = state.split(" ")
         kinds = kept(engine, who, pool)
-        return max(map(kinds.count, kinds), default=0) >= int(count)
+        return max(map(kinds.count, kinds), default=0) >= int(least)
     if state.startswith("kept "):
         from .kept_kinds import kept
 
@@ -944,8 +945,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return held(who, capacity(engine, who)[0]) > 0
     if state.startswith("holding "):
-        _, count, pool = state.split(" ")
-        return int(who.resources.get(pool) or 0) >= int(count)
+        _, least, pool = state.split(" ")
+        return int(who.resources.get(pool) or 0) >= int(least)
     if state.startswith("wielding "):
         return any(suits(action.parameters["typed"], set(state[9:].split(","))) for action in weapons_in_hand(engine, who))
     if state == "paired":
@@ -1044,7 +1045,6 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return bears_mark(who, owner.entity_id)
     if state.startswith("marked "):  # "marked 2 contagion token": that many of them
-        from .mark_limits import count
         from .typed_executor import bears_mark
 
         number, _, mark = state[7:].partition(" ")
@@ -1541,7 +1541,6 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         from .action_availability import is_opened
         from .chosen_system import system_of
         from .factory_compiler import with_aspect_weapon
-        from .source_expressions import is_path_or_subpath_feature
         from .typed_reactions import _aspect, _source_attack_kinds, _typed
 
         typed = event.get("typed") or _typed(engine, event.get("via") or event.get("source_id"))  # via: the action that delivered a named rider
@@ -1739,8 +1738,6 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("actor") and not _in_state(engine, owner, actor, line["actor"]):
         return False
     if line.get("mark_count"):
-        from .mark_limits import count
-
         if count(engine, owner, subject, line["mark"]) < line["mark_count"]:
             return False
     if line.get("kinds"):

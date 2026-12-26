@@ -130,7 +130,7 @@ async function builder() {
     api: async (path, options) => {
       if (path.endsWith("factory-characters")) return [...ROWS];
       if (path === "/api/combat/creatures") {
-        if (!options) return {kinds: [WOLF], made: []};
+        if (!options) return {kinds: [WOLF], bodies: {ancient: "Ancient"}, divinities: {fire: "Fire"}, made: []};
         made.push(JSON.parse(JSON.stringify(options.body)));
         return {project_id: `beast-${made.length}`, display_name: options.body.name, creature: true};
       }
@@ -242,8 +242,10 @@ test("a creature is made on the server when it is picked, and fights like any ot
   const second = picker.opened.at(-1);
   second.onPick({pid: await second.makeCreature(WOLF, {core: "base", cl: 0}), mode: "LOCAL_AUTO"});
   await second.makeCreature(WOLF, {core: "tennin", cl: 7});
-  assert.deepEqual(made.map(({name, core, cl}) => [name, core, cl]), [["Wolf", "base", 0], ["Wolf 2", "base", 0], [null, "tennin", 7]],
-    "a second one is told apart; one with a Core or a Path of its own gets its name from the server");
+  await second.makeCreature(WOLF, {core: "base", divine: "fire", cl: 0});
+  await second.makeCreature(WOLF, {template: "ancient", core: "base", cl: 0});
+  assert.deepEqual(made.map(({name, core, cl}) => [name, core, cl]), [["Wolf", "base", 0], ["Wolf 2", "base", 0], [null, "tennin", 7], ["Wolf of Fire", "base", 0], ["Ancient Wolf", "base", 0]],
+    "a second one is told apart, a Divine beast is named for its Aspect; one with a Core or a Path of its own gets its name from the server");
   await create.click();
   assert.deepEqual(posts[0].opponent_actor_ids, ["actor:factory.beast-1", "actor:factory.beast-2"]);
   assert.ok(!picker.opened.at(-1).characters.some(row => row.creature), "creatures are not among the characters");

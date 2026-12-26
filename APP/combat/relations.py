@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from .relation_models import Relations
+from .effect_eligibility import source_ability
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
 NEUTRAL_TEAM = 'team:neutral'
@@ -327,8 +328,6 @@ def _spares(engine: Any, actor: Any, source_id: str, candidate: Any, action: Any
 
 def silenced(engine: Any, actor: Any, source: str) -> bool:
     """Whether a bar's ``ability`` keeps the creature from using this ability."""
-    from .effect_eligibility import source_ability
-
     return any(bar.get("ability") == source_ability(engine, source) for _, _, bar in bars(actor))
 
 
@@ -578,8 +577,6 @@ def _declarations(engine: Any, attacker: Any, defender: Any) -> list[tuple[Any, 
 
 def _ability_name(engine: Any, held: Any) -> str:
     """The readable name of the ability whose bar this is, for the forced-miss receipt and the condition labels."""
-    from .effect_eligibility import source_ability
-
     printed = source_ability(engine, held.source_definition_id)
     action = next((a for a in engine.action_catalog.values()
                    if str(((a.parameters or {}).get("typed") or {}).get("source") or "") == printed), None)

@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator, field_valida
 
 from .models import StrictModel
 from .relation_models import RelationChange, Relations
+from .position_observers import current
 
 
 class RuntimeModel(BaseModel):
@@ -238,7 +239,6 @@ class ActorState(RuntimeModel):
 
     def __setattr__(self, name, value):
         if name == "position" and "position" in self.__dict__:
-            from .position_observers import current
             observer = current()
             if observer is not None:
                 # Validate the immutable value before asking a live execution

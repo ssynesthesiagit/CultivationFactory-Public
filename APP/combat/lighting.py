@@ -62,7 +62,9 @@ import math
 from dataclasses import dataclass
 from typing import Any, Iterable, NamedTuple
 
-from .read_queries import pure
+from .read_queries import pure, shared_query
+from . import senses, zones
+from .gate2_runtime_models import Position
 
 #: The three light levels (spec §2.2).
 BRIGHT, DIM, DARK = 2, 1, 0
@@ -209,8 +211,6 @@ def declared(engine: Any, *, include_projected_zones: bool = True) -> bool:
     declaration query too; otherwise checking for sources re-enters that
     projection before the query can be memoized.
     """
-    from .read_queries import shared_query
-
     tabletop = _tabletop(engine)
     if tabletop.get("ambient") or tabletop.get("lights") or tabletop.get("ambient_regions") or _override(engine) or _dimming(engine):
         return True
@@ -222,13 +222,10 @@ def declared(engine: Any, *, include_projected_zones: bool = True) -> bool:
 def sources(engine: Any) -> tuple[LightSource, ...]:
     """Every contributing source (spec §4.1 step 1), in one stable order: ambient regions, map lights, carried
     lights, area lights, then the lights of printed abilities' lasting states."""
-    from .read_queries import shared_query
-
     return shared_query(engine, ("lighting.sources",), lambda: tuple(_sources(engine)))
 
 
 def _sources(engine: Any, *, include_projected_zones: bool = True) -> list[LightSource]:
-    from . import zones
     from .light_sources import printed_light_sources
 
     out: list[LightSource] = []
@@ -299,8 +296,6 @@ def field(engine: Any) -> dict[tuple[int, int], int]:
     A square absent from the answer carries the ambient level, which is the floor (§2.4.4); that is also what lets a
     map with no light data answer without walking its squares.
     """
-    from .read_queries import shared_query
-
     return shared_query(engine, ("lighting.field",), lambda: _field(engine))
 
 
@@ -316,8 +311,6 @@ def base(engine: Any, x: int, y: int) -> int:
 
 def _base_bytes(engine: Any) -> bytes:
     """The base field as one byte per square, row-major: computed once per pass and shared by every viewer (§6.1)."""
-    from .read_queries import shared_query
-
     return shared_query(engine, ("lighting.bytes",), lambda: _paint(engine))
 
 
@@ -538,7 +531,6 @@ def _position_of(value: Any) -> Any:
     """A Position or a 2-D map square, which is explicitly the authored ground layer."""
     if hasattr(value, "x") and hasattr(value, "y"):
         return value
-    from .gate2_runtime_models import Position
 
     if len(value) == 3:
         x, y, z = value
@@ -555,8 +547,6 @@ def seen_level(engine: Any, viewer: Any, position: Any) -> int:
     viewer is the creature whose eyes are being asked; None asks about the square alone (no Darkvision, and no
     viewer-specific suppression), which is what a caller with no creature in hand means.
     """
-    from .read_queries import shared_query
-
     point = _position_of(position)
     # The altitude is part of the answer: Darkvision measures 3D distance to the square (_feet_to), so a flier's square
     # and the ground square under it are different questions. The viewer's own position is a projected input too.
@@ -592,8 +582,6 @@ def _area_dark(engine: Any, viewer: Any, point: Any, *, subject: Any = None) -> 
     Creature concealment keeps the subject in the query so target-qualified exemptions are not lost by replacing the
     creature with an anonymous terrain probe. Scalar square queries remain subject-free.
     """
-    from . import senses, zones
-
     if not zones.heavy_zones(engine):
         return False
     probe = subject if subject is not None else senses.cell_probe(_position_of(point))
@@ -604,28 +592,20 @@ def _area_dark(engine: Any, viewer: Any, point: Any, *, subject: Any = None) -> 
 
 def _darkvision(engine: Any, viewer: Any, point: Any) -> int:
     """How far this viewer's Darkvision reaches toward one square, Pure Darkness and Clearsight included (§2.8)."""
-    from .read_queries import shared_query
-
     if not _pure_zones(engine):
         # With no Pure Darkness on the table the range is the creature's own, so one answer serves every square.
         return shared_query(engine, ("lighting.darkvision", id(viewer)),
                             lambda: _darkvision_range(engine, viewer), refs=(viewer,))
-    from . import senses
 
     return int(senses.reach(engine, viewer, "darkvision", senses.cell_probe(_position_of(point))) or 0)
 
 
 def _darkvision_range(engine: Any, viewer: Any) -> int:
-    from . import senses
-
     return int(senses.reach(engine, viewer, "darkvision", viewer) or 0)
 
 
 def _pure_zones(engine: Any) -> list[Any]:
     """Areas of Pure Darkness, which a plain Darkvision row does not see through at all (spec §2.8)."""
-    from . import senses, zones
-    from .read_queries import shared_query
-
     return list(shared_query(engine, ("lighting.pure",),
                              lambda: [zone for zone in zones.typed_zones(engine) if senses.pure_zone(zone)]))
 
@@ -636,8 +616,6 @@ def _feet_to(engine: Any, viewer: Any, point: Any) -> int:
 
 def _view_bytes(engine: Any, viewer: Any) -> bytes:
     """One viewer's resolved field, one byte per square, row-major: shared inside one pass (§6.1)."""
-    from .read_queries import shared_query
-
     return shared_query(engine, ("lighting.view", _viewer_key(viewer)),
                         lambda: _view(engine, viewer), refs=(viewer,) if viewer is not None else ())
 
@@ -648,8 +626,6 @@ def _view(engine: Any, viewer: Any) -> bytes:
     Each square is queried at its own terrain altitude, or ground level when no
     elevated surface is authored. Darkvision never substitutes the viewer's altitude.
     """
-    from . import zones
-
     width, height = int(engine.grid.width), int(engine.grid.height)
     dark, levels = zones.dark_squares(engine, viewer), bytearray(_base_bytes(engine))
     reach = _darkvision(engine, viewer, viewer.position) if viewer is not None else 0
@@ -688,8 +664,6 @@ def heavily_obscured(engine: Any, viewer: Any, position: Any, *, subject: Any = 
 
 def perceivable(engine: Any, viewer: Any, position: Any, *, subject: Any = None) -> bool:
     """Whether one exact 3-D cell is both physically reachable by sight and not Dark to this viewer."""
-    from . import senses
-
     point = _position_of(position)
     probe = senses.cell_probe(point)
     # This endpoint is a cell of a creature, not an empty terrain surface.
@@ -706,8 +680,6 @@ def creature_heavily_obscured(engine: Any, viewer: Any, creature: Any) -> bool:
     Light and sight use the same occupied volume and a cell counts only when both rules agree on that exact cell.
     Keep the creature as the subject of its darkness query so typed exemptions remain effective.
     """
-    from . import senses
-
     cells = getattr(creature, "face", None) or (engine._actor_volume(creature) if (
         creature.position.z or engine.grid.finite_heights
     ) else engine._actor_cells(creature))
@@ -739,8 +711,6 @@ def perception_mode(engine: Any, actor: Any) -> str:
     Darkvision can see through this Darkness") is not made to look through Dim Light for that check: the Darkness is
     the printed answer, and the Dim level it leaves behind is Darkvision's raise (spec §2.8, E10), not a penalty.
     """
-    from . import zones
-
     if not dim(engine, actor, actor.position):
         return "NORMAL"
     if zones.pierced_cell(engine, actor, _probe_of(actor.position)):
@@ -749,7 +719,6 @@ def perception_mode(engine: Any, actor: Any) -> str:
 
 
 def _probe_of(position: Any) -> Any:
-    from . import senses
     return senses.cell_probe(_position_of(position))
 
 
