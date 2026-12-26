@@ -57,6 +57,11 @@ def test_a_talent_is_legal_only_when_its_prerequisites_hold():
     record["typed_constraints"].append({"kind": "structural_authority", "scope": "acquisition", "raw_text": "a Sect's permission"})
     have["cl"] = 10
     assert table_advance.talent_status(record, have) == {"legal": False, "gm": True, "reasons": ["GM: a Sect's permission"]}
+    record["typed_constraints"][-1] = {"kind": "acquisition_provenance", "scope": "acquisition", "raw_text": "a lost scripture"}
+    assert not table_advance.talent_status(record, have)["legal"]
+    assert table_advance.talent_status(record, have, won=True)["legal"]  # a Mythic milestone brings the scripture along
+    have["cl"] = 4
+    assert table_advance.talent_status(record, have, won=True)["reasons"] == ["needs CL 5"]
 
 
 def test_learning_at_the_table_is_rules_checked_and_the_gm_can_grant_past_them(tmp_path, catalog):

@@ -25,6 +25,7 @@ from factory_authoring import names
 from factory_authoring.starting_kits import background_kit, item_definition, kit_places
 from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
+from proficiency_bonus import ability_cap
 from story import models
 
 from . import core, moves, raising, shaped, sheet
@@ -102,7 +103,7 @@ def raises(keys) -> list[dict[str, int]]:
     return [{key: 2} for key in keys] + [{one: 1, two: 1} for one, two in combinations(keys, 2)]
 
 
-def spend(order: list[str], background: list[str], rises: int, insights: int = 0) -> tuple[dict[str, int], dict[str, int], list[dict[str, int]]]:
+def spend(order: list[str], background: list[str], rises: list[int], insights: int = 0) -> tuple[dict[str, int], dict[str, int], list[dict[str, int]]]:
     """The 27 points, the background's increase and the increases at later levels that serve this order of abilities best,
     where ``insights`` more points come to the main ability."""
     best = None
@@ -112,8 +113,8 @@ def spend(order: list[str], background: list[str], rises: int, insights: int = 0
         base = dict(zip(order, bought))
         for first in raises(background):
             scores, later = {key: base[key] + first.get(key, 0) + insights * (key == order[0]) for key in base}, []
-            for _ in range(rises):
-                able = [up for up in raises(order) if all(scores[key] + more <= 20 for key, more in up.items())]
+            for cl in rises:
+                able = [up for up in raises(order) if all(scores[key] + more <= ability_cap(cl) for key, more in up.items())]
                 later.append(max(able, key=lambda up: value({key: scores[key] + up.get(key, 0) for key in scores}, order)))
                 scores = {key: scores[key] + later[-1].get(key, 0) for key in scores}
             if best is None or value(scores, order) > best[0]:
@@ -337,7 +338,7 @@ class Character:
             self.score()
 
         self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], weapons=", ".join(weapons), lives="; ".join(f"{main} for {', '.join(names)}" for main, names in raising.items()),
-                                  second=f"SECOND | {('an Aspect', 'two different Aspects', 'three different Aspects')[others - 1]} they learned later, with ; between them: what else the idea names, or what helps the first do its work\n" if trained else ""),
+                                  second=f"SECOND | {'an Aspect' if others == 1 else f'{others} different Aspects'} they learned later, with ; between them: what else the idea names, or what helps the first do its work\n" if trained else ""),
                  shape, {"DEED": self.why("dao"), "ASPECT": lambda name: self.put("dao", {"aspect": [known["aspects"][name]]}), "SECOND": second_aspect,
                          "PATH": path, "WHY PATH": self.why("path"), "ABILITIES": abilities, "BACKGROUND": life,
                          "WEAPON": lambda name: self.put("gear", arms(here["path"]["id"], here["life"]["background"][0], self.draft["level"])[name]),
@@ -349,9 +350,9 @@ class Character:
         picks = self.draft["choices"]
         if "scores" in self.fixed:
             return
-        rises = [name for name in (f"rise:{cl}" for cl in RISE_LEVELS if cl <= self.draft["level"]) if name not in self.fixed and ":" in picks.get(name, [":"])[0]]
+        rises = {f"rise:{cl}": cl for cl in RISE_LEVELS if cl <= self.draft["level"] and f"rise:{cl}" not in self.fixed and ":" in picks.get(f"rise:{cl}", [":"])[0]}
         more = sum(picks[name] == [f"{self.order[0]}:1"] for name in picks if name.startswith("rise_ability:"))
-        bought, first, later = spend(self.order, self.rules.menus.background_abilities(picks["background"][0]), len(rises), more)
+        bought, first, later = spend(self.order, self.rules.menus.background_abilities(picks["background"][0]), list(rises.values()), more)
         listed = lambda gains: [f"{key}:{number}" for key, number in gains.items()]
         self.put("body", {"scores": listed(bought), "background_ability": listed(first), **{name: listed(gains) for name, gains in zip(rises, later)}})
 

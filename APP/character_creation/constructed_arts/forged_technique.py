@@ -93,10 +93,6 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
     project_id = _clean_text(request.get("project_id"), "project_id", maximum=200)
     cl = request.get("cl")
     pb = request.get("pb")
-    if type(cl) is not int or not 1 <= cl <= 20:
-        raise _invalid("CL must be an integer from 1 to 20.", field="cl", value=cl)
-    if type(pb) is not int or not 2 <= pb <= 6:
-        raise _invalid("Proficiency Bonus must be an integer from 2 to 6.", field="pb", value=pb)
     path_id = _clean_id(request.get("path_id"), "path_id")
     key_ability = request.get("key_ability")
     if key_ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:

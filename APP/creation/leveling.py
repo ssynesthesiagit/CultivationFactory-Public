@@ -6,13 +6,13 @@ from typing import Any
 from fastapi import APIRouter, Body
 
 from combat import table_advance
+from combat.realm_bands import TOP
 from story import models
 
 from . import advice, climb
 from .drafts import Drafts
 from .sheet import summed
 
-TOP = 20
 Made = dict[str, list[dict[str, Any]]] | None  # the arts it makes itself, by kind
 
 

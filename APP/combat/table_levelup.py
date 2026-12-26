@@ -26,8 +26,11 @@ from . import table_advance as ta
 from . import table_foundation
 from .ability_checks import proficiency_rank
 from .armour import UNARMORED_AC_RULE
+from .realm_bands import TOP
 
 ROOT = Path(__file__).resolve().parents[1]
+# More Hit Points with each level of a Mythic Realm, beside the hit die and Constitution (Bible, Immortal Arts and Mythic, 04, part 3).
+MYTHIC_VITALITY = {"Void": 2, "Dao Lord": 2, "Heavenly Emperor": 4, "Primordial": 4, "Transcendence": 6}
 
 
 def reject(message: str) -> None:
@@ -93,8 +96,8 @@ def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int) -> str:
         path_keys.checked(pid, add.get("key_ability") or None)
     except FoundryError as exc:
         return exc.message
-    if not 2 <= cl <= 20:
-        return "A Path can only be added at cultivation level 2 through 20."
+    if not 2 <= cl <= TOP:
+        return f"A Path can only be added at cultivation level 2 through {TOP}."
     return ""
 
 
@@ -128,8 +131,8 @@ def _catch_up_entry(record: dict[str, Any], cl: int) -> dict[str, Any]:
 def authority(sheet: dict[str, Any], cl: int, add: str = "") -> dict[str, Any]:
     paths = list(dict.fromkeys(ta.known(sheet)["paths"] + ([add] if add else [])))
     records = [published_path_records()[key] for key in paths if key in published_path_records()]
-    if not paths or len(records) != len(paths) or not 2 <= cl <= 20:
-        reject("Level up needs a published Path and a next cultivation level from 2 through 20.")
+    if not paths or len(records) != len(paths) or not 2 <= cl <= TOP:
+        reject(f"Level up needs a published Path and a next cultivation level from 2 through {TOP}.")
     entries = [_catch_up_entry(record, cl) if pid == add else native_path_progressions([record], cl)[0]
                for pid, record in zip(paths, records)]
     entries.sort(key=lambda entry: entry["path_id"])
@@ -265,7 +268,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
         path_auths = [row["compatibility"]["factory"]["stage2_authority"] for row in plan["path_records"]]
         hp_auth = max(path_auths, key=lambda a: evaluate_formula(a["hp_level1_formula"]["root"], context).value)
         hp_result = evaluate_formula(hp_auth["hp_later_formula"]["root"], context)
-        gain = max(1, hp_result.value)
+        gain = max(1, hp_result.value) + MYTHIC_VITALITY.get(ta.realm_of(cl), 0)
         hp = block.setdefault("hit_points", {})
         hp["maximum"] = int(hp.get("maximum") or 0) + gain
         if isinstance(hp.get("build_state_current"), int):
@@ -273,6 +276,11 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
         hp.setdefault("progression", {}).setdefault("levels", []).append(
             {"cl": cl, "gain": gain, "maximum": hp["maximum"], "formula_trace": hp_result.trace})
         ta._recompute_resources(block, old, context)
+        if ta.realm_of(cl) in MYTHIC_VITALITY and ta.realm_of(cl) != ta.realm_of(cl - 1):  # each Mythic Realm widens every pool by 2
+            primary = block.get("primary_resource") or {}
+            for pool in [primary, *(primary.get("definitions") or [])]:
+                for field in ("max", "maximum", "current", "build_state_current"):
+                    ta._bump(pool, field, 2)
         delta_pb = context["pb"] - old["pb"]
         if delta_pb:
             for field in ("technique_attack_bonus", "technique_save_dc"):

@@ -3455,7 +3455,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         typed = {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": attacks,
                               "on_hit": [{"type": "damage", "weapon_damage": True}, *extra_hits]}],
                  "numbers": {**numbers, "attack_bonus": pb + bonus},
-                 "weapon": {"ability": ability, "damage": {"count": dice.count, "sides": dice.sides, "modifier": bonus}, "damage_type": types[0],
+                 "weapon": {"ability": ability, "ability_modifier": bonus, "damage": {"count": dice.count, "sides": dice.sides, "modifier": bonus}, "damage_type": types[0],
                             **({"damage_types": types} if len(types) > 1 else {})},
                  "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": row["feature_id"], "attack_action": True}
         actions.append(ActionDefinition(
@@ -3495,7 +3495,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             extra_hits = passive_on_hit("unarmed")
             typed = {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": attacks, "on_hit": [{"type": "damage", "weapon_damage": True}, *extra_hits]}],
                      "numbers": {**numbers, "attack_bonus": pb + bonus},
-                     "weapon": {"ability": ability, "damage": {"count": count, "sides": sides, "modifier": bonus}, "damage_type": "BLUDGEONING"},
+                     "weapon": {"ability": ability, "ability_modifier": bonus, "damage": {"count": count, "sides": sides, "modifier": bonus}, "damage_type": "BLUDGEONING"},
                      "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": "tianxia.aspect.iron_fist", "attack_action": True}
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.natural.iron_fist_aspect", display_name="Unarmed Strike (Iron Fist)", owner_id=actor_id,
@@ -5668,7 +5668,7 @@ def unarmed_strike_weapon(strength: int) -> dict[str, Any]:
     object. The sealed roller deals ``fixed_damage`` plus
     the die's modifier, so Strength is counted once, in ``fixed_damage`` (hunt 53: a modifier of Strength here dealt
     1 + twice Strength); later damage bonuses add to the modifier as usual."""
-    return {"damage": {"count": 1, "sides": 2, "modifier": 0}, "fixed_damage": max(0, 1 + strength),
+    return {"ability_modifier": strength, "damage": {"count": 1, "sides": 2, "modifier": 0}, "fixed_damage": max(0, 1 + strength),
             "damage_type": "BLUDGEONING", "damage_types": ["BLUDGEONING"]}
 
 
@@ -6011,7 +6011,7 @@ def _improvised_weapon(short: str, actor_id: str, numbers: dict[str, int], pb: i
                                                      *(row["ability"] for row in own if row.get("ability"))))
     near_ft = max([20, *(int(row.get("thrown_ft") or 0) for row in own)])
     to_hit = strength + (pb if proficient else 0) + trained_hit
-    weapon = {"damage": {"count": dice.count, "sides": dice.sides, "modifier": strength + magic}, "damage_type": "BLUDGEONING", "damage_types": ["BLUDGEONING"],
+    weapon = {"ability_modifier": strength, "damage": {"count": dice.count, "sides": dice.sides, "modifier": strength + magic}, "damage_type": "BLUDGEONING", "damage_types": ["BLUDGEONING"],
               "properties": "Improvised"}
     per_hit = dice.count * (dice.sides + 1) // 2 + strength + magic
     for held in (row["in_state"] for row in own if row.get("in_state")):

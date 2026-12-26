@@ -58,6 +58,16 @@ def test_an_art_is_an_ability_of_its_own_in_a_fight():
     assert "It can't Hide" in [line for rule in condition_rules(seen.foe) for line in condition_text.mechanics(rule)]
 
 
+def test_a_wounded_soul_saves_worse():
+    fight = Fight([IGNITE.partition("@")[0]], cl=20, score=40, qi=30, arts=[art(IGNITE, "SOUL", ["soul_strike", "soul_wound"], ["shared_wound", "soul_backlash"])])
+    script(fight.e, [19, 19, *[1] * 12, 10])
+    fight.me_uses("The Art", FOE)
+    before = len(fight.e.events)
+    fight._give(FOE, {"type": "save", "ability": "wis", "dc": 15, "applies_to": "target", "on_fail": [], "on_success": []})
+    saved = next(event for event in fight.e.events[before:] if event.event_type == "SAVE_ROLLED")
+    assert saved.payload["dc"] == 15 + 4  # its bonus counts against the DC: less by the Proficiency Bonus of this fighter
+
+
 def test_an_art_that_answers_is_a_reaction():
     fight = Fight([IGNITE.partition("@")[0]], cl=15, score=20, qi=30, arts=[art(IGNITE, "REFLECTION", ["mirror_defense"], ["shattering_medium"])])
     assert [row["name"] for row in fight.e.typed_reaction_rows[ME]] == ["The Art", "Opportunity Attack"]

@@ -37,6 +37,7 @@ from .sheet_fields import (
     saving_throw_totals, skill_rows,
 )
 import path_keys
+from proficiency_bonus import ability_cap
 from rule_files import rule_json
 
 SCHEMA = "TianxiaTableAdvancement.v1"
@@ -180,7 +181,7 @@ def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
             if any(not isinstance(value, int) or isinstance(value, bool) or not 8 <= value <= 15 for value in changes.values()):
                 reasons.append("a respec base score must be between 8 and 15")
             bonuses = respec_bonuses(sheet) if earned_bonuses is None else earned_bonuses
-            cap = int(level_increase_rule(sheet).get("cap", 20))
+            cap = ability_cap(cl)
             if any(not 1 <= int(changes[a]) + bonuses.get(a, 0) <= cap for a in ABILITIES):
                 reasons.append(f"resulting scores, including earned increases, must be between 1 and the published cap of {cap}")
     elif entry.get("reason") == "level_increase":
@@ -196,7 +197,7 @@ def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
             reasons.append("This level does not offer an Insight selection.")
         if (len(changes) != 1 or any(a not in rule.get("allowed_abilities", []) or n != rule.get("amount")
                                     for a, n in changes.items())
-                or any(scores.get(a, 0) + n > rule.get("cap", 20) for a, n in changes.items())):
+                or any(scores.get(a, 0) + n > ability_cap(at) for a, n in changes.items())):
             reasons.append("Choose the Insight's published ability increase below its score limit.")
     else:
         reasons.append("choose a respec or a level increase")
@@ -579,10 +580,14 @@ def _holds(constraint: dict[str, Any], have: dict[str, Any]) -> bool | None:
     return None
 
 
-def talent_status(record: dict[str, Any], have: dict[str, Any]) -> dict[str, Any]:
-    """{"legal": bool, "gm": bool, "reasons": [...]} for learning one catalog talent now."""
+def talent_status(record: dict[str, Any], have: dict[str, Any], won: bool = False) -> dict[str, Any]:
+    """{"legal": bool, "gm": bool, "reasons": [...]} for learning one catalog talent now.
+
+    ``won``: a milestone of the Mythic Realms stands for the scripture or the approval a Secret Inheritance asks for.
+    """
     constraints = [row for row in (record.get("typed_constraints") or [])
-                   if isinstance(row, dict) and row.get("scope", "acquisition") == "acquisition"]
+                   if isinstance(row, dict) and row.get("scope", "acquisition") == "acquisition"
+                   and not (won and row.get("kind") == "acquisition_provenance")]
     reasons: list[str] = []
     gm = False
     names = {row.get("target_id"): row.get("display_name") or row.get("raw_text") for row in constraints}
@@ -802,7 +807,6 @@ def _ability_history(sheet: dict[str, Any], entries: list[dict[str, Any]], *, ne
     events = [(cl, 0, i, deltas) for i, (cl, deltas) in enumerate(sealed)]
     events += [(row["cl"], 1, i, row) for i, row in enumerate(entries)]
     consumed = set(recorded_ability_increase_cls(sheet))
-    cap = int(level_increase_rule(sheet).get("cap", 20))
     last_change: dict[str, int] = {}
     projectable = True
     for cl, source, index, value in sorted(events, key=lambda event: event[:3]):
@@ -815,7 +819,7 @@ def _ability_history(sheet: dict[str, Any], entries: list[dict[str, Any]], *, ne
                     # increase. Attribute that conflict to the table change;
                     # never silently discard the sealed benefit.
                     cause = last_change.get(a)
-                    if cause is not None and not 1 <= scores[a] <= cap:
+                    if cause is not None and not 1 <= scores[a] <= (cap := ability_cap(cl)):
                         status = rows[cause]["status"]
                         message = f"a later recorded ability increase would exceed the published cap of {cap}"
                         if message not in status["reasons"]:

@@ -874,7 +874,7 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
     through its target, which goes to the space the user came from."""
     from .gate2_engine import _areas_of, put_area
     from .summons import nearest
-    from .typed_executor import effect_subjects, teleport_subject
+    from .typed_executor import effect_subjects, land, teleport_refused, teleport_subject
 
     me = ctx.actor
     if eff.get("area_source"):
@@ -907,10 +907,10 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
     if other is None:
         return
     there, here = other.position, type(me.position).model_validate(eff["from"]) if eff.get("from") else me.position
-    if me.position != there:
-        teleport_subject(ctx, me, there, past=(other.entity_id,))
-    if me.position == there:
-        teleport_subject(ctx, other, here)
+    if not teleport_refused(ctx, other, here, past=(me.entity_id,)) and (me.position == there or not teleport_refused(ctx, me, there, past=(other.entity_id,))):
+        if me.position != there:
+            land(ctx, me, there)
+        land(ctx, other, here)
 
 
 def catch_hold(ctx: Any, row: dict[str, Any]) -> None:

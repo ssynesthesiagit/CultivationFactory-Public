@@ -231,6 +231,12 @@ def test_a_swap_and_a_mark():
     start, stamina = f.me.position, f.me.resources[STAMINA]
     press(f, "Shadow Exchange")
     assert f.me.position != start and f.me.resources[STAMINA] == stamina - 1
+    image = next(who for who in f.e.state.actors if "afterimage" in f.e.state.actors[who].display_name.lower())
+    f._give(image, {"type": "condition", "condition": "teleport_bound", "applies_to": "target"})
+    my_turn(f)
+    stood = {who.entity_id: who.position for who in f.e.state.actors.values()}
+    press(f, "Shadow Exchange")
+    assert {who.entity_id: who.position for who in f.e.state.actors.values()} == stood  # nobody moves when one of the two cannot
     f = owns("mantis_style")
     press(f, "Eye of")
     f.me_hits(), f.me_hits()

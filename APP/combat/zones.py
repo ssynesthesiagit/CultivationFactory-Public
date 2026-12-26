@@ -2615,7 +2615,7 @@ def edges_refused(engine: Any, mover: ActorState) -> Callable[[Position, Positio
     if not any(key.startswith("edge_save:") and not passed for key, passed in mover.turn_flags.items()):
         return None
     rows = [(zone, row["rule"]["save_to_cross"]["way"]) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or []
-            if mover.turn_flags.get(_edge_key(row, zone)) is False]
+            if (row.get("rule") or {}).get("save_to_cross") and mover.turn_flags.get(_edge_key(row, zone)) is False]
     return lambda start, end: any(_crosses(engine, mover, zone, way, start, end) for zone, way in rows)
 
 

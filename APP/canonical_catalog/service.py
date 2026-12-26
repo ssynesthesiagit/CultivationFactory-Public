@@ -9,6 +9,7 @@ from typing import Any, Callable, Mapping
 
 from app.core import FoundryError
 from aspect_component_authority import build_aspect_automatic_component_authority
+from combat.realm_bands import REALMS
 from rule_files import rule_json
 
 
@@ -16,7 +17,7 @@ CANONICAL_STATUS = "CAT3_P1R_CANONICAL_CATALOG_SOURCE_READY_FOR_INDEPENDENT_REVI
 AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "catalog_authority.v1.json"
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
 EXPECTED_ASPECTS = 85
-REALM_ENTRY_CL = {"Mortal": 1, "Foundation": 5, "Core Formation": 10, "Nascent Soul": 15, "Immortal": 20}
+REALM_ENTRY_CL = dict(REALMS)
 
 
 def _authored_insights() -> list:
@@ -88,18 +89,6 @@ def structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[s
                         ("clause_id", "alternative_id", "scope", "source_provenance"))):
             matches.append(REALM_ENTRY_CL[realm])
     return matches[0] if len(matches) == 1 else None
-
-
-def _realm_for_cl(target_cl: int) -> str:
-    if target_cl >= 20:
-        return "Immortal"
-    if target_cl >= 15:
-        return "Nascent Soul"
-    if target_cl >= 10:
-        return "Core Formation"
-    if target_cl >= 5:
-        return "Foundation"
-    return "Mortal"
 
 
 def _base_ability_row(row: dict[str, Any]) -> dict[str, Any]:

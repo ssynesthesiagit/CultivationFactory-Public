@@ -12,7 +12,6 @@ import path_keys
 from character_creation import feature_choices
 from combat import immortal, table_advance, table_foundation, table_growth, table_method
 from combat.table_levelup import entered_subpaths
-from combat.tabletop import sheet_summary
 
 from app.core import canonical_json
 
@@ -32,7 +31,7 @@ PURPOSE = {
     "scar": "The mark the void leaves on you.",
     "foundation": "What your power stands on from now on.",
     "foundation_stage": "How well the Foundation was laid.",
-    "rise": "Raise one score by 2, two scores by 1, or take an Insight.",
+    "rise": "Raise one score by 2, two scores by 1, or take an Insight. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
     "training": "Up to three more arts, if you trained for them: talents, or a new Aspect.",
     "bonus": "A new Aspect brings one of its talents.",
@@ -188,7 +187,7 @@ class Climb(Walk):
         row["options"] = [option for option in options if option["id"] in picked or why(option["id"]) is None]
         kind = name.split(":")[0]
         if kind == "rise":
-            row["options"] = [{**option, "group": "Ability scores" if ":" in option["id"] else "Insights"} for option in row["options"]]
+            row["options"] = [{**option, "group": "Ability scores" if ":" in option["id"] else option.get("group", "Insights")} for option in row["options"]]
         row["label"] = LABELS.get(kind, label)
         row.setdefault("line", PURPOSE.get(kind, ""))
         row.update(self.advice(name, row["options"], needs, optional))
@@ -256,7 +255,7 @@ def look(rules: Any, now: dict[str, Any], draft: dict[str, Any]) -> dict[str, An
     after, table = climbed(rules, now, walk)
     brings = [{"level": row["cl"], "features": [{"id": each["id"], "name": each["name"], "line": line(rules.menus.text(each["id"])["text"])} for each in row["features"] if not each["id"].endswith(TIMETABLE)]}
               for row in table["levels"][len(now["saved"]["levels"]):]]
-    old, new = sheet_summary(now["sheet"]), sheet_summary(after)
+    old, new = sheets.summed(now["sheet"]), sheets.summed(after)
     rises = [["Hit points", old["hit_points"]["maximum"], new["hit_points"]["maximum"]], ["Proficiency bonus", old["proficiency_bonus"], new["proficiency_bonus"]]]
     had = {pool["name"]: pool["maximum"] for pool in old["resources"]}
     rises += [[pool["name"], had.get(pool["name"], 0), pool["maximum"]] for pool in new["resources"]]

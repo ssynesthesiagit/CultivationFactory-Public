@@ -6,10 +6,11 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from app.core import FoundryError
+from combat.realm_bands import REALMS, realm_of
 
 FORGING_AUTHORITY_SCHEMA = "TianxiaFoundry.ForgedTechniqueAuthority.v1"
 FORGING_AUTHORITY_FILENAME = "Tianxia_Forged_Technique_Authority_R1.json"
-REALM_ORDER = ("Mortal", "Foundation", "Core Formation", "Nascent Soul", "Immortal")
+REALM_ORDER = tuple(name for name, least in REALMS if least <= 20)  # the forging tables end with the Immortal Realm
 
 
 def forging_authority_path(root_dir: Path) -> Path:
@@ -34,15 +35,8 @@ def load_forging_authority(root_dir: Path) -> dict[str, Any]:
 
 
 def realm_for_cl(cl: int) -> str:
-    if cl >= 20:
-        return "Immortal"
-    if cl >= 15:
-        return "Nascent Soul"
-    if cl >= 10:
-        return "Core Formation"
-    if cl >= 5:
-        return "Foundation"
-    return "Mortal"
+    """The realm whose row of the forging tables holds at this level."""
+    return realm_of(min(cl, 20))
 
 
 def realm_at_least(realm: str, minimum: str) -> bool:

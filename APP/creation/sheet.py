@@ -156,8 +156,8 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
 
 
 def trained(menus: Any, choices: dict[str, list[str]], cl: int) -> tuple[list[str], list[str]]:
-    """The new Aspects and the talents of one level: its extra arts first, then its own talent."""
-    aspects, talents = [], []
+    """The new Aspects and the talents of one level: what its rise brought, its extra arts, then its own talent."""
+    aspects, talents = [], [key for key in choices.get(f"rise:{cl}", []) if key in menus.talents]
     for record_id in choices.get(f"training:{cl}", []):
         if record_id in menus.talents:
             talents.append(record_id)
@@ -282,7 +282,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         gains = numbers(rise) if rise and ":" in rise[0] else {}
         if sum(gains.values()) == 2:  # a lone +1 waits for its second
             table["abilities"] = [*table["abilities"], {"type": "ability", "reason": "level_increase", "cl": cl, "changes": gains, "at": at}]
-        elif rise and not gains:
+        elif rise and rise[0] in menus.insights:
             table["insights"] = [*table["insights"], {"id": rise[0], "name": names[rise[0]], "text": insight_text(menus.insights[rise[0]]["record"]), "cl": cl, "source": "level",
                                                       "note": "", "choice": "", "parameters": {}, "gm": False, "at": at}]
             if choices.get(f"rise_ability:{cl}"):

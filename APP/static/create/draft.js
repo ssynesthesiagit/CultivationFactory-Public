@@ -11,7 +11,7 @@ export function taking(slots, choices, option) {
     const beside = option.id.endsWith(":1") ? picksIn(slots[0], choices).filter(id => id.endsWith(":1")).slice(-1) : [];
     return {slot: slots[0].slot, picks: [...beside, option.id]};
   }
-  const free = [...slots].sort((a, b) => first(a) - first(b)).find(slot => picksIn(slot, choices).length < slot.needs && (option.cl || 1) <= (slot.level || 20) && (!slot.group || slot.group === option.group));
+  const free = [...slots].sort((a, b) => first(a) - first(b)).find(slot => picksIn(slot, choices).length < slot.needs && (option.cl || 1) <= (slot.level || 40) && (!slot.group || slot.group === option.group));
   return free ? {slot: free.slot, picks: [...picksIn(free, choices), option.id]} : null;
 }
 

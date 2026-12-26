@@ -8,7 +8,7 @@ from typing import Any
 
 from app.core import FoundryError, sha256_json
 import path_keys
-from canonical_catalog.service import _realm_for_cl
+from combat.realm_bands import realm_of
 from catalog_authority.aspect_identity import aspect_display_label
 from character_creation.starting_proficiency_authority import (
     _tool_key,
@@ -3092,7 +3092,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         resource = out["resources_after"][primary_resource_id(out.get("resources_after") or {})]
         levels.append({
             "cl": cl,
-            "realm": _realm_for_cl(cl),
+            "realm": realm_of(cl),
             "pb": out["pb"],
             "hp": {"gain": out["hp_after"]["last_gain"], "max_after_level": hp_total, "formula_id": out["hp_after"]["last_formula_id"]},
             "resource": {"resource_id": resource["resource_id"], "maximum": resource["maximum"], "current_after_event": resource["current"], "formula_id": resource["formula_id"]},
@@ -3412,7 +3412,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "creature_type": rules_by_id["tianxia.core.human.creature_type.v1"]["typed_value"],
             "size": rules_by_id["tianxia.core.human.size.v1"]["typed_value"],
             "cl": target_cl,
-            "realm": _realm_for_cl(target_cl),
+            "realm": realm_of(target_cl),
             "path": path_event["subject"]["display_name"],
             "path_id": path_event["subject"]["record_id"],
             "paths": deepcopy(path_selection_rows),

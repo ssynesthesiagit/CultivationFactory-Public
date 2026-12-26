@@ -70,13 +70,13 @@ def test_sealed_insight_increases_survive_respec_and_cold_service_reload(tmp_pat
 @pytest.mark.parametrize("source", ["sealed", "table", "mixed"])
 def test_respec_final_cap_includes_all_preserved_increases(tmp_path, source):
     base = installed_sheet()
-    # The reset is taken after both CL4/CL8 choices, not backdated before CL8.
-    base["identity"]["cultivation_level"] = 12
-    reset_entry = {**reset(), "cl": 12}
-    # Creation background +2, two sealed level choices +2, or prior table +2s:
-    # six earned CON points make a legal 15 base become an illegal final 21.
+    # The reset is taken after the CL 4, 8, 12 and 16 choices, not backdated before them.
+    base["identity"]["cultivation_level"] = 16
+    reset_entry = {**reset(), "cl": 16}
+    # Creation background +2 and four level choices of +2, sealed or from the table: ten earned
+    # CON points make a legal 15 base an illegal final 25 (the cap at CL 16 is 24).
     base["background_and_origin"] = {"background": {"ability_score_change": {"CON": 2}}}
-    sealed_count = {"sealed": 2, "mixed": 1, "table": 0}[source]
+    sealed_count = {"sealed": 4, "mixed": 2, "table": 0}[source]
     base["advancement_history"] = history([
         (4 + i * 4, selection(f"asi-{i}", "ability_score_change", deltas={"CON": 2}))
         for i in range(sealed_count)
@@ -85,7 +85,7 @@ def test_respec_final_cap_includes_all_preserved_increases(tmp_path, source):
     service = growth_service(tmp_path)
     service.buttons.save_advancement(PID, {"abilities": [
         {"reason": "level_increase", "cl": 4 + i * 4, "changes": {"CON": 2}}
-        for i in range(sealed_count, 2)
+        for i in range(sealed_count, 4)
     ]})
     before = deepcopy(service.buttons.get(PID)["advancement"])
     with pytest.raises(TabletopError, match="cap"):
@@ -96,15 +96,15 @@ def test_respec_final_cap_includes_all_preserved_increases(tmp_path, source):
     assert result["added"]["abilities"][-1]["gm"] is True
     assert result["added"]["abilities"][-1]["status"]["legal"] is False
     cold = growth_service(tmp_path)
-    assert ta.current_scores(cold.combat._factory_owner_sheet(PID))["CON"] == 21
+    assert ta.current_scores(cold.combat._factory_owner_sheet(PID))["CON"] == 25
 
     # A later legal reset remains valid and doesn't count earlier resets as gains.
     safe = {**reset_entry, "changes": {"STR": 8, "DEX": 15, "CON": 14, "INT": 13, "WIS": 12, "CHA": 10}}
     result = cold.add_ability(PID, safe)
     assert result["added"]["abilities"][-1]["gm"] is False
     assert result["added"]["abilities"][-1]["status"]["legal"] is True
-    assert result["ability_panel"]["respec_bonuses"]["CON"] == 6
-    assert ta.current_scores(growth_service(tmp_path).combat._factory_owner_sheet(PID))["CON"] == 20
+    assert result["ability_panel"]["respec_bonuses"]["CON"] == 10
+    assert ta.current_scores(growth_service(tmp_path).combat._factory_owner_sheet(PID))["CON"] == 24
 
 
 def test_owned_ac_bonus_survives_path_baseline_path_across_cold_resets(tmp_path):
@@ -196,15 +196,15 @@ def test_grow_respec_renders_base_earned_and_final_scores_and_cap(tmp_path):
         assert.ok(output.includes('Constitution: base 14 +3 earned = final 17'), output);
         assert.ok(output.includes('Point-buy legal: 27 points.'), output);
         // Reload a server panel after further earned increases.
-        data.ability_panel.respec_bonuses.CON = 7;
+        data.ability_panel.respec_bonuses.CON = 9;
         await grow.loadGrow();
         // Re-select GM respec so the reloaded panel renders through the same
         // ability-block patch path as the first phase.
         handlers.click({target: {closest: selector => selector === '[data-grow-ability-mode]'
           ? {dataset: {growAbilityMode: 'gm_respec'}} : null}});
         output = rendered.map(text).join('');
-        assert.ok(output.includes('Constitution: base 14 +7 earned = final 21'), output);
-        assert.ok(output.includes('Final scores, including earned increases, must be between 1 and 20.'), output);
+        assert.ok(output.includes('Constitution: base 14 +9 earned = final 23'), output);
+        assert.ok(output.includes('Final scores, including earned increases, must be between 1 and 22.'), output);
         assert.ok(output.includes('GM override'), output);
       })().catch(error => {console.error(error); process.exitCode = 1});
     """

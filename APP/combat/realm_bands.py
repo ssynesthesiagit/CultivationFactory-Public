@@ -1,12 +1,11 @@
-"""The Cultivation Level bands of the four printed realms, in one table.
-
-Users: combat/table_advance.py (realm_of, and the Realm check in its constraint reader) and
-combat/forced_movement_rules.py (the Force Limit, which is keyed by realm). Pure: no imports and no
-engine state, so the rules math can read it without pulling in the sheet code.
+"""The Cultivation Level bands of the ten printed realms, in the one table everything reads. Pure: no imports and no engine
+state, so the catalogs and the rules math can read it without pulling in the sheet code.
 """
 
 # (realm, lowest Cultivation Level in it), lowest first.
-REALMS = (("Mortal", 1), ("Foundation", 5), ("Core Formation", 10), ("Nascent Soul", 15), ("Immortal", 20))
+REALMS = (("Mortal", 1), ("Foundation", 5), ("Core Formation", 10), ("Nascent Soul", 15), ("Immortal", 20),
+          ("Void", 21), ("Dao Lord", 26), ("Heavenly Emperor", 31), ("Primordial", 36), ("Transcendence", 40))
+TOP = 40  # the last printed level
 
 
 def realm_of(cl: int) -> str:

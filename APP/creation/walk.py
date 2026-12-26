@@ -10,14 +10,15 @@ from typing import Any, Callable, Iterable
 import path_keys
 from character_creation import acquisition_choices, feature_choices
 from combat import aspect_versions, table_advance, table_foundation, table_growth
+from combat.realm_bands import TOP
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin_cc, highest_path, item_definition, kit_places
 from non_aspect_authority.foundation_features import expression_choice
 from non_aspect_authority.foundation_mechanics import initial_foundation_options, stage_at, verified_foundation_records
-from proficiency_bonus import proficiency_bonus
-from stage2.ability_changes import published_path_records
+from proficiency_bonus import ability_cap, proficiency_bonus
+from stage2.ability_changes import ability_change_rule, published_path_records
 
 from .dice import Dice
 from .menus import SCORE_RISES, kit_label, line, weapon_line
@@ -26,8 +27,7 @@ from .rows import ABILITIES, numbers, path_level
 CHAPTERS = (("idea", "Idea"), ("path", "Path"), ("dao", "Dao"), ("origin", "Origin"), ("body", "Body"), ("arts", "Arts"), ("gear", "Gear"), ("person", "Person"))
 POINTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 BUDGET = 27
-CAP = 20
-RISE_LEVELS = (4, 8, 12, 16, 19)
+RISE_LEVELS = ability_change_rule([])["allowed_cls"]
 INWARD = ("An Aspect teaches you its base arts at once, and opens the rest of its arts to you. A Body Refiner's Qi stays in the body: arts that others "
           "send out work by touch or around you, and most Aspects strengthen your body in return.")
 VERSIONS = "A version changes one of your Aspects: you give something up and gain something for it. Each Aspect has one at most, and it stays."
@@ -140,8 +140,7 @@ class Walk:
         def reason(record_id: str) -> str | None:
             if ":" not in record_id:
                 return why(record_id)
-            key, plus = record_id.split(":")
-            return f"No score rises above {CAP}." if scores.get(key, 0) + int(plus) > CAP else None
+            return self.above_cap(scores, record_id)
 
         first = (self.wanted.get(name) or [""])[0]
         shown = [*options, *more]
@@ -150,6 +149,11 @@ class Walk:
             shown = [row for row in shown if row["id"].partition(":")[2] == first.partition(":")[2]]
         needs = 2 if first.endswith(":1") else 1
         return self.slot(chapter, name, label, shown, needs=needs, why=reason, **extra)
+
+    def above_cap(self, scores: dict[str, int], rise: str) -> str | None:
+        key, plus = rise.split(":")
+        cap = ability_cap(self.have["cl"])
+        return f"No score rises above {cap} in this Realm." if scores.get(key, 0) + int(plus) > cap else None
 
     # ------------------------------------------------------------------ the steps
 
@@ -285,21 +289,25 @@ class Walk:
 
         def why(record_id: str) -> str | None:
             if record_id not in verdicts:
-                verdicts[record_id] = self.why_insight(record_id, sheet)
+                verdicts[record_id] = self.why_insight(record_id, sheet) if record_id in self.menus.insights else self.why_inheritance(record_id)
             return verdicts[record_id]
 
-        self.note(cl, self.menus.insights, why)
-        picked = self.rise("arts", f"rise:{cl}", f"Rise of level {cl}", list(ABILITIES), self.scores, [row["option"] for row in self.menus.insights.values()], why, level=cl, shared="insights")
+        others = [*(row["option"] for row in self.menus.insights.values()), *(self.menus.inheritances if cl > 20 else ())]
+        self.note(cl, (row["id"] for row in others), why)
+        picked = self.rise("arts", f"rise:{cl}", f"Rise of level {cl}", list(ABILITIES), self.scores, others, why, level=cl, shared="insights")
         if not picked:
             return
         if ":" in picked[0]:
             gains = numbers(picked)
+        elif picked[0] in self.menus.talents:
+            self.learn_talent(picked[0], cl)
+            return
         else:
             self.insights.append(picked[0])
             rule = self.menus.insight_rise(picked[0])
             options = [{"id": f"{key}:{rule['amount']}", "name": f"{path_keys.ABILITY_NAMES[key]} +{rule['amount']}"} for key in rule["allowed_abilities"]] if rule else []
             gains = numbers(self.one_or_ask("arts", f"rise_ability:{cl}", f"Score raised by {self.menus.names[picked[0]]}", options, level=cl,
-                                            why=lambda key: f"No score rises above {CAP}." if self.scores[key[:3]] + int(key[4:]) > CAP else None)) if options else {}
+                                            why=lambda key: self.above_cap(self.scores, key))) if options else {}
             self.pick_feature("arts", {"canonical_id": picked[0], "display_name": self.menus.names[picked[0]]}, cl)
         for key, plus in gains.items():
             self.scores[key] += plus
@@ -343,7 +351,7 @@ class Walk:
         for record_id in self.slot(chapter, name, label, options, why=why, shared="talents", level=cl, **extra):
             self.learn_talent(record_id, cl)
 
-    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], rolled: int = CAP, **extra: Any) -> list[str]:
+    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], rolled: int = 99, **extra: Any) -> list[str]:
         """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse."""
         names = {row["id"]: row["name"] for row in options}
         picked: list[str] = []
@@ -496,17 +504,21 @@ class Walk:
         status = table_advance.aspect_status(aspect_id, have)
         return None if status["legal"] else sentence(status["reasons"])
 
-    def why_talent(self, record_id: str) -> str | None:
+    def why_inheritance(self, record_id: str) -> str | None:
+        """A rise of the Mythic Realms may bring a Secret Inheritance."""
+        return self.why_talent(record_id, won=True) if self.have["cl"] > 20 else "Won in play, or taken with a rise from level 22 on."
+
+    def why_talent(self, record_id: str, won: bool = False) -> str | None:
         row = self.menus.talents[record_id]
         if record_id in self.have["talents"]:
             return "Already known."
-        if not row["open"]:
-            return "A secret inheritance, only won in play."
+        if not row["open"] and not won:
+            return "A secret inheritance, won in play or taken with a rise from level 22 on."
         if row["aspect"] not in self.have["aspects"]:
             return f"Needs {row['option']['group']}."
         if row["minimum"] > self.have["cl"]:
             return f"Needs level {row['minimum']}."
-        status = table_advance.talent_status(row["record"], self.have)
+        status = table_advance.talent_status(row["record"], self.have, won=won)
         if not status["legal"]:
             return sentence(status["reasons"])
         refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"])
@@ -580,7 +592,8 @@ class Walk:
         }
         if self.have["paths"] and self.level >= RISE_LEVELS[0]:
             sheet = self.insight_sheet()
-            lists["insights"] = {key: state(key, lambda key: self.why_insight(key, sheet)) for key in self.menus.insights}
+            lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, sheet)) for key in self.menus.insights},
+                                 **{row["id"]: state(row["id"], self.why_inheritance) for row in self.menus.inheritances}}
         if self.have["paths"]:
             self.suggest(lists)
         return lists
@@ -604,7 +617,7 @@ class Walk:
             return []
         wanted = [rule["target_id"] for rule in row["record"].get("typed_constraints") or []
                   if rule.get("kind") == "talent" and rule.get("target_id") in self.menus.talents and rule["target_id"] not in self.have["talents"]]
-        ready = {**self.have, "cl": 20, "talents": self.have["talents"] | set(wanted)}
+        ready = {**self.have, "cl": TOP, "talents": self.have["talents"] | set(wanted)}
         return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"]) else []
 
     def look(self) -> dict[str, Any]:

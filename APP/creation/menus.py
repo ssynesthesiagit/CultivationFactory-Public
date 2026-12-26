@@ -204,6 +204,7 @@ class Menus:
                            "does": purpose(row["canonical_talent_id"], text)},
             }
         self.talent_options = [row["option"] for row in sorted(self.talents.values(), key=lambda row: (row["option"]["group"], row["minimum"], row["option"]["name"]))]
+        self.inheritances = [{**row["option"], "line": f"{row['option']['group']}. {row['option']['line']}", "group": "Secret Inheritances"} for row in self.talents.values() if not row["open"]]
         self.talents_of: dict[str, list[str]] = {}
         for option in self.talent_options:
             self.talents_of.setdefault(self.talents[option["id"]]["aspect"], []).append(option["id"])
@@ -221,7 +222,7 @@ class Menus:
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
-            "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()],
+            "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
@@ -272,8 +273,9 @@ class Menus:
         return ", ".join(path_keys.path_name(path_id) for path_id in entry["primary"])
 
     def insight_rise(self, insight_id: str) -> dict[str, Any] | None:
-        """The score rise an Insight brings: its abilities, amount and limit."""
-        return compile_insight_stage2_authority(self.insights[insight_id]["record"], insight_id).get("ability_change")
+        """The score rise an Insight brings: its abilities and amount."""
+        row = self.insights.get(insight_id)  # a Secret Inheritance raises no score
+        return compile_insight_stage2_authority(row["record"], insight_id).get("ability_change") if row else None
 
     def background_skills(self, background_id: str) -> list[str]:
         return self.rules.authority.backgrounds[background_id]["skills"]["fixed_skill_names"]

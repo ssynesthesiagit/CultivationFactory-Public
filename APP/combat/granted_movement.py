@@ -875,7 +875,7 @@ def reposition(ctx, row):
             continue
         if teleport:
             forced = row.get("forced") if isinstance(row.get("forced"), bool) else None
-            teleport_subject(ctx, subject, destination, movement_context="FORCED",
+            teleport_subject(ctx, subject, destination,
                              unwilling=bool(row.get("unwilling", row.get("applies_to") == "target")),
                              forced=forced)
         else:

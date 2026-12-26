@@ -177,7 +177,7 @@ class TabletopAbilityRequest(StrictModel):
 
     reason: str = Field(pattern="^(gm_respec|level_increase)$")
     changes: dict[str, int] = Field(min_length=1, max_length=6)
-    cl: int = Field(ge=1, le=20)
+    cl: int = Field(ge=1, le=40)
     note: str = Field(default="", max_length=240)
     gm: bool = False
 

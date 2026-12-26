@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import Database, FoundryError, canonical_json, sha256_json, utcnow
+from combat.realm_bands import REALMS, TOP
 from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
 from .semantic_validator import NonaspectsemanticStateValidator
 from .owner_subpaths import load_owner_subpaths
@@ -32,7 +33,7 @@ COMPACT_TO_CANONICAL = {compact: canonical for compact, canonical, *_ in PATH_OR
 CANONICAL_TO_COMPACT = {canonical: compact for compact, canonical, *_ in PATH_ORDER}
 PATH_NAMES = {canonical: name for _, canonical, name, _, _ in PATH_ORDER}
 RESOURCE_BY_PATH = {canonical: {"resource_id": rid, "resource_name": name} for _, canonical, _, rid, name in PATH_ORDER}
-REALM_BOUNDARIES = (5, 10, 15, 20)
+REALM_BOUNDARIES = tuple(least for _, least in REALMS[1:])
 
 
 def _read_json(path: Path) -> Any:
@@ -719,7 +720,6 @@ class NonAspectAuthorityService:
                 "allowed_cls": granted_at_cl,
                 "allowed_deltas": [1, 2],
                 "budget": 2,
-                "cap": 20,
             }
         if feature_kind == "subpath_selection":
             allowed_kinds.append("subpath_acquisition")
@@ -1218,8 +1218,8 @@ class NonAspectAuthorityService:
         return int(choice.get("minimum_cl") or choice.get("prerequisites", {}).get("minimum_cl") or choice.get("prerequisites", {}).get("selection_level") or 3)
 
     def blank_state(self, project_id: str, target_cl: int = 1) -> dict[str, Any]:
-        if not isinstance(target_cl, int) or not 1 <= target_cl <= 20:
-            raise FoundryError("NS1R_TARGET_CL_INVALID", "Target CL must be from 1 through 20.")
+        if not isinstance(target_cl, int) or not 1 <= target_cl <= TOP:
+            raise FoundryError("NS1R_TARGET_CL_INVALID", f"Target CL must be from 1 through {TOP}.")
         paths = []
         for compact, canonical, name, rid, rname in PATH_ORDER:
             profile = self.path_profiles[canonical]
@@ -1394,8 +1394,8 @@ class NonAspectAuthorityService:
         _unique_strings(ids, code="NS1R_DUPLICATE_PATH_ID", field="Path")
         if set(ids) != set(CANONICAL_TO_COMPACT):
             raise FoundryError("NS1R_PATH_TRACK_SET_INVALID", "The persistent Path tracks must be exactly the three orthodox Paths.", details={"path_ids": ids})
-        if not isinstance(state.get("target_cl"), int) or not 1 <= state["target_cl"] <= 20:
-            raise FoundryError("NS1R_TARGET_CL_INVALID", "Target CL must be from 1 through 20.")
+        if not isinstance(state.get("target_cl"), int) or not 1 <= state["target_cl"] <= TOP:
+            raise FoundryError("NS1R_TARGET_CL_INVALID", f"Target CL must be from 1 through {TOP}.")
         for row in rows:
             attainment = row.get("attainment")
             if not isinstance(attainment, int) or not 0 <= attainment <= state["target_cl"]:
