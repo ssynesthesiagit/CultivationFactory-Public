@@ -79,8 +79,10 @@ def writer(folder: Path) -> dict | None:
     return next((row for row in listed(folder) if row.get("key") and ready(row)), None) if local(now) else now
 
 
-def silent(row: dict) -> str:
-    return f"{row['name']} is not answering. {'Start it' if local(row) else 'Try again'}, or choose another game master."
+def silent(row: dict, problem: OSError) -> str:
+    """What the player reads when no answer came. ChatGPT says itself what is wrong, and until when a plan is used up."""
+    why = "chatgpt" in row and str(problem) or ("Start it." if local(row) else "Try again.")
+    return f"{row['name']} is not answering. {why} You can also choose another game master."
 
 
 def ahead(row: dict, system: str, page: str) -> None:

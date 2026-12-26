@@ -516,8 +516,9 @@ def test_luna_answers_several_questions_at_once(tmp_path, monkeypatch):
         first, second = both.submit(models.ask, row, "Tell.", ["first"]), both.submit(models.ask, row, "Tell.", ["a", "b", "second"])
     assert (first.result(), second.result()) == ("gpt-6-luna / first.", "gpt-6-luna / user: a / assistant: b / second.")
     assert models.ask(row, "Tell.", ["more"], lambda text: True) == "gpt-6-luna / more"  # it has said enough
-    with pytest.raises(OSError, match="used up"):
+    with pytest.raises(OSError) as problem:
         models.ask(row, "Tell.", ["last"])
+    assert models.silent(row, problem.value) == "Luna is not answering. The plan is used up. You can also choose another game master."
 
 
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):

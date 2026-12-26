@@ -90,7 +90,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
             with busy():
                 return slip.written(model, body["life"], body["text"], worlds()[body["world"]].world)
         except OSError as problem:
-            raise HTTPException(503, models.silent(model)) from problem
+            raise HTTPException(503, models.silent(model, problem)) from problem
 
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
