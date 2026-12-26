@@ -52,7 +52,6 @@ Shared helper: ``deal`` (sky_treading.py and sumo.py: the map object a collision
 Heaven Divided Before Sound's line).
 Shared helpers ``technique_damage_row`` and ``roll_technique_attack`` are used by
 force_second_pass for native object targeting, rather than duplicating the object attack roll.
-Shared helper: ``attack_group`` (needle_opening.py: the One Opening Beneath Heaven's object branch keys its attack kind the same way).
 Shared helper: ``rectangular_footprint`` (object_rules.geometry: the spiritual-object movement
 proxy uses the same explicit dimensions a targeting consumer sees).
 """
@@ -71,7 +70,6 @@ from .footprints import ActorFootprintDefinition
 
 BLOCK = "object_damage"
 SOURCE = "system:battlefield.object"
-_AXE_WORDS = ("axe", "hatchet", "francisca", "tomahawk")
 # ------------------------------------------------------------------------------------------------ the map's objects
 def rectangular_footprint(obj: Any, *, grid: Any = None) -> Any:
     """The sealed body footprint a map object's explicit dimensions describe, or ``None``.
@@ -291,11 +289,12 @@ def _rows(engine: Any, actor_id: str, on: str) -> list[dict[str, Any]]:
             and (not row.get("self") or _in_state(engine, actor, actor, row["self"]))]
 
 
-def attack_group(row: Any, typed: dict[str, Any], attack: dict[str, Any]) -> str:
+def attack_group(typed: dict[str, Any], attack: dict[str, Any]) -> str:
+    from weapon_requirements import weapon_groups
+
     if attack.get("attack_kind") == "unarmed":
         return "unarmed"
-    text = f"{row.display_name} {typed.get('source') or ''}".lower()
-    return "axe" if typed.get("aspect") == "tianxia.aspect.axes" or any(word in text for word in _AXE_WORDS) else "weapon"
+    return "axe" if str(typed["weapon"].get("implement_id")).split(".")[-1] in weapon_groups()["axe"] else "weapon"
 
 
 def paid_attacks(info: dict[str, Any], action: Any, group: str) -> list[Any]:
@@ -333,7 +332,7 @@ def object_actions(info: dict[str, Any]) -> list[Any] | None:
                 and not typed.get("variant_of") and not str(typed.get("source") or "").startswith("improvised")
                 and "#" not in row.source_definition_id and not (row.parameters or {}).get("requires_condition")):
             value = (int(row.parameters.get("expected_damage") or 0), row.source_definition_id, row, typed, attack)
-            group = attack_group(row, typed, attack)
+            group = attack_group(typed, attack)
             if group not in best or value[:2] > best[group][:2]:
                 best[group] = value
     unarmed_talent = any(row.get("block") == BLOCK and row.get("on") == "attack" and row.get("weapon") == "unarmed" for row in info.get("passives") or [])

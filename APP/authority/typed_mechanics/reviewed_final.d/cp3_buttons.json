@@ -575,7 +575,8 @@
      "duration": "one_minute"
     },
     {
-     "type": "ignore_difficult",
+     "type": "condition",
+     "condition": "ignore_difficult",
      "applies_to": "self",
      "duration": "one_minute"
     },

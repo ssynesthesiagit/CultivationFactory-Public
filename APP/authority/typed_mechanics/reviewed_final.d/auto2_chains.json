@@ -75,7 +75,9 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "chains_spatial_lock",
+       "type": "state",
+       "name": "chain_script_seal",
+       "label": "Chain-Script Seal",
        "applies_to": "target",
        "duration": {
         "kind": "minutes",

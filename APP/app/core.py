@@ -201,7 +201,6 @@ class Settings:
     db_path: Path
     inbox_dir: Path
     exports_dir: Path
-    packs_dir: Path
     vendor_dir: Path
     logs_dir: Path
     backups_dir: Path
@@ -220,7 +219,6 @@ class Settings:
             db_path=data / "foundry.sqlite3",
             inbox_dir=data / "inbox",
             exports_dir=data / "exports",
-            packs_dir=data / "content_packs",
             vendor_dir=data / "vendor",
             logs_dir=data / "logs",
             backups_dir=data / "backups",
@@ -233,7 +231,6 @@ class Settings:
             self.data_dir,
             self.inbox_dir,
             self.exports_dir,
-            self.packs_dir,
             self.vendor_dir,
             self.logs_dir,
             self.backups_dir,

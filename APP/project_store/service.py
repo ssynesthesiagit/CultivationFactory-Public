@@ -8,7 +8,6 @@ import zipfile
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from copy import deepcopy
-from pathlib import Path
 from typing import Any, BinaryIO
 
 from app.power_band import DEFAULT_POWER_BAND
@@ -249,7 +248,6 @@ class ProjectStore:
                     "INSERT INTO character_builder_temporary_delete_authorizations(project_id,reason,authorized_at) VALUES(?,?,?)",
                     (project_id, reason, utcnow()),
                 )
-                conn.execute("DELETE FROM ai_provider_runs WHERE project_id=?", (project_id,))
                 deleted = conn.execute("DELETE FROM projects WHERE project_id=?", (project_id,)).rowcount
                 if deleted != 1:
                     raise FoundryError(

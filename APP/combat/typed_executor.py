@@ -3936,15 +3936,13 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
             continue
         # Condition state the row's own data asks for, attached without replacing condition save, immunity or
         # reaction handling: a charm bar's declaration DC and judged wound (combat/relations), a physical
-        # grapple's part (posture), a hold linked to its parent
-        # (linked_holds) and a source restraint's escape (restraint_riders). No answer, or more than one, keeps the
+        # grapple's part (posture) and a source restraint's escape. No answer, or more than one, keeps the
         # defaults; a lone False means the condition does not land.
         from .relations import captivate, declare_dc, judged_wound
         from .posture import record_grappling_part
 
         answers = (declare_dc(ctx, subject, effect), judged_wound(ctx, subject, effect),
-                   record_grappling_part(ctx, subject, effect),
-                   linked_state(ctx, subject, effect), action_escape_state(ctx, subject, effect))
+                   record_grappling_part(ctx, subject, effect), action_escape_state(ctx, subject, effect))
         states = [state for state in answers if state is not None]
         if len(states) == 1:
             if states[0] is False:
@@ -8168,14 +8166,6 @@ def _exhaustion_attack_penalty(ctx: Any, actor: Any) -> int | None:
 def _exhaustion_check_penalty(ctx: Any, actor: Any) -> int | None:
     lvl = counted_level(actor)
     return -2 * lvl if lvl else None
-
-
-
-
-
-
-def linked_state(ctx, subject, row):
-    return None
 
 
 def release_dependents(engine, event_type, kwargs):
