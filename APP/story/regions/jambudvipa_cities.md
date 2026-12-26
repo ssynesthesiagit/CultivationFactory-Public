@@ -433,3 +433,291 @@ The ground there knows what binds two people: a marriage mark, a child taken in 
 - In the Severance Yard one can be cut loose from anybody, a husband, a mother, a lord, a twin. The knife is blunt on purpose.
 - On market days children without parents are carried round the fire, and people who have only stopped to look go home with one.
 - The judges are women and the clerks are widowers. Men of rank make a detour of three days round the city.
+
+## Kushapura
+5 | 66.5 49.0 | by punt through the cut reeds
+Mistress of the Cut Veni | A short woman of 46 with a thumb of horn, who can plait a basket behind her back. | She has been paying the wages of a dead family for nine seasons. The marsh accepts their mark alone on the best ground.
+The guilds give out turns in the Cutting Marsh. A reed cut on the stroke will carry a man for a season. Cut it early and see what the man says.
+- The decks of half the river boats are laid in Mat Lanes. At Thatch Yard they will patch a roof or stop a flood with the same bundle.
+- The strangers who stand in the stink of the Pulp Pools for a pittance have gone missing in the flood. Charms written on the last cheap paper let the very thing in.
+- One bed has begun drawing qi. The guild has put a watch on it, and the poor have gone back to sleeping on the ground.
+
+## Aushadhavana
+8 | 50.6 56.8 | with the bark gatherers, under cloth against the flies
+Grandmother Ila of the Poison Kitchens | A small woman of 72 with a spoon tied to each wrist who labels even her lunch. | The bark that mends an old hurt came from a forest healer. Ila let the prince's doctors take the credit in return for the trees.
+In the Labelled Groves a fever tree puts on a year's bark in a season if it has the right shade. The elder women decide who may strip it. Lately the trees have been turning their smooth side to a liar.
+- In the Guide Houses they know which wild root draws venom and how much of it will stop a heart.
+- Doctors from the towns work beside the very people whose cures they laugh at. The gatherers sleep outside in the Patient Camps with sores up to the shoulder.
+- The poor say they taste a new draught a week before the grand folk. The spoons are of the same size.
+
+## Rakshasa Bazaar
+13 | 29.3 50.6 | by the western caravan road under a hired name
+Price Judge Rakta | A man of 61 in a white mask, with a little balance hung from one ear. | He has paid ransom twice for the same child. He saw her yesterday carrying the keys of the Measured Feast.
+At Red Canopy Market the stones remember who witnessed a bargain and take the price of a broken one out of the party at fault. Exiles guard the caravans and respectable people come to buy a monster's liver.
+- Give the keeper of Mask Streets your true name once. The name hired in exchange is the only one you may use inside.
+- The court called the Measured Feast reckons what is owed for an injury. A rich patron can buy the debt before the wound is given.
+- A house that undertakes to protect a family keeps its word down to the last child. It expects the family to do likewise.
+
+## Kapalika Hold
+9 | 36.3 53.4 | by the southern road, behind the covered carts
+Keeper of the Skull Lamps Malini | A woman of 55 with two bare patches where her eyebrows were, who smells of burnt cloves. | She has burnt the same man's remains twice. His lamp has stayed alight and he has written to ask for the ash.
+The Skull-Lamp Covenant rules a fort that takes the plague dead and clears battlefields for towns whose gates are shut to its people. In Lamp Court a flame comes up in a skull when the right to a body has been witnessed.
+- At the Ash Kilns they burn bone for charms and keep the dearer ash for medicine. Varanasi says they burn away the right to speak for the dead and keep that too.
+- In the Quiet Stockade each prisoner knows who will have the body. A cart has arrived from the wars with six men still living on the rolls.
+- The families of Scavenger Rows have put the poles down till the masters agree to walk ahead of them into a stricken house.
+
+## Pishachipura
+8 | 34.5 48.0 | at dusk with the bread carts
+Night Registrar Ketu | A sleepy man of 42 with flour on his cuffs, who puts the lamp behind a visitor. | His youngest child has inherited a duty written under the gate. He knows one word of it, which means open.
+The bakers light up at dusk and the Moonless Court sits at moonrise. The Closed Maw Gate shuts itself for every feast held in daylight. It has taken to opening at noon.
+- In Night Worker Lanes a child learns the marks for a debtor and a prisoner before learning to count. To take either for a dead man is a capital mistake.
+- Black Medicine Row will sell a cure to a city that has banned it, provided the buyer brings a plain jar.
+- A porter under the court's protection has been found drained in the watch house. The judges have sent for the eldest of a family whose name even the watch say softly.
+
+## Shonitakund
+9 | 43.0 51.2 | by cart across the red clay
+Surgeon Aruni | A grey woman of 58 who keeps her fingernails white and her accounts in red. | Everyone she saved from the plague with the new draught has come back hungry. She has begun to feel it herself.
+In the Red Basin a bowl of blood stays warm for days if set on the clay. The Basin Court requires the giver's mark. It accepts a mark made to save the family house.
+- The Red Clinics take soldiers straight off the field. The officers have sold rights which the soldiers' mothers say they kept.
+- The men of the Butcher Terraces salt meat for the army. They will fine a surgeon for wasting a drop which he says would foul the whole jar.
+- In Client Rows a family has gone to law over a debt of blood still being collected from children born since it was paid.
+
+## Nishachara Ford
+7 | 45.5 46.4 | by night, following a dark lantern
+Patrol Mistress Kala of the Ford | A square woman of 39 whose shadow goes a step ahead on a narrow path. | She has seen a caravan travelling along the shadows of her men. It paid the full toll and was given up for lost last year.
+A fort on a crossing that opens at sundown and shuts before first light. People pay the guards of the Shadow Piers twice what a daylight escort costs and spit after them from a safe distance.
+- A messenger sleeps in the windowless Courier Rooms. The letter has a room to itself.
+- The innkeepers of Mortal Inn Row keep the true accounts under the boards, including what the smugglers pay.
+- A school of good repute had the Night Gate shut for three nights. By the second morning they had to lend men to carry the bodies.
+
+## Saptakunda
+8 | 56.8 64.7 | on foot with the bath pilgrims
+Water Witness Reva | A woman of 48 with white lines on her arms to show how deep a bather went. | A pupil who missed out the Root Well came up alive. Under her fingers the pulse felt like a fist knocking under a floor.
+In Seven Wells Court the water rises to meet a bather. Each well answers a little wide of where the forest elders would expect it to. They say the water has good manners.
+- At the Initiate Hostels a hunter shares a mat with a feverish student. Wash in the order given by the Water Witness Houses.
+- A physician wishes to charge for the order itself. From the Naga Gallery comes word that one whole well belongs to Nagapora.
+- A man trained only in qi stepped in yesterday and was greeted by the water like a child come home from the forest.
+
+## Vanara-Kosha
+9 | 48.5 64.9 | up a living bridge from the fruit stalls
+Fruit Warden Kapi | A grey monkey with a string of counting beads round his waist who laughs at the price before hearing it. | He has found the missing treasury tree a day's walk away. It was putting one foot very carefully in front of the other.
+The Vanara houses keep their wealth inside living trunks. The bridges know when a load of fruit goes by. One of the Fruit Vaults has been emptied without a tremor in a rope.
+- At the Lower Exchange a man can sell resin or hire a runner to take a message over the forest. The traders want a stair to the Rope Courts.
+- A plaintiff has to keep his balance while speaking. Ask before taking fruit. A theft ordered to check the count is paid work.
+- Human children from below have begun beating the young monkeys at the Falling School. Their mothers have been up twice to complain.
+
+## Amrapura
+5 | 68.2 32.0 | with the fruit carts, before the heat
+Graft Mother Amba | A woman of 62 with a little knife on a cord and mango juice on her chin. | She has been taking shoots from the old tree over the wall. They all flower on the day the man under it was buried.
+The orchard families fix the picking day by the smell of the old wall. Inside it every graft takes the season of the tree it came from.
+- The pickers sleep in long sheds with a trough of water down the middle for the fruit that falls in the night.
+- A buyer may press a mango once. A second thumb mark costs the price of the basket.
+- Masters come for a taste from the oldest trees at the summer feast. This year the merchants have declared the fruit ripe and the pickers have all gone home.
+
+## Ghantapura
+6 | 73.5 28.8 | by cart, with wool in the ears
+Bell Founder Mani | A bald man of 56 with a little burn on each cheek, who listens to a bell with his teeth. | He cast the alarm for the north gate twice. Both bells have been answering a third in the earth.
+A ward of founders grown into a town. The clay of the old pits keeps the first note sounded over a mould. The elders have a man paid to keep the dogs away.
+- Ox bells cost little. A temple bell costs as much as the tower it hangs in.
+- Never try a new alarm within the wall. The watch comes running and charges for the run.
+- The garrison has sent its bells back in a cart. Every one of them rang for the cart.
+
+## Chatragrama
+4 | 77.3 44.7 | on the road of the umbrella sellers
+Cloth Tester Valli | A woman of 44 in a fine oiled cape, who stands under the eaves in the rain on purpose. | A case she sold to a judge keeps the outside dry. The writing inside has all run down to one end.
+A market under roofs of oiled cloth. The frame makers have the first voice there since they own the reeds and can fold up the market.
+- A roll of papers travels in a long case and a charm in a little one worn against the breast.
+- The rain runs off a seam sewn under the old awning even when the cloth on either side has worn through.
+- Open an umbrella over a customer and the sale is made. In a late monsoon the sellers follow strangers about in pairs.
+
+## Devakulam
+5 | 52.8 38.1 | barefoot from the last stretch of flooded field
+Tank Trustee Kalaivani | A woman of 50 who holds a white cup against the sun before drinking. | She has let water out to her brother's rice by night. The wet line on the steps has kept the shape of her hand.
+One tank for the temple and the fields. The water clears while the shrine door stands open, and the priest is paid by the hour.
+- On feast mornings the first bather gets a garland. The last has to fish out the flowers.
+- A washer family has as much say as a priest about soap. Both resent the farmer who put it to a vote.
+- The trustees have locked the door till the bill is settled. The rice is high and the water is green.
+
+## Tumbapura
+4 | 55.0 26.1 | by bullock cart to the rattling sheds
+Gourd Buyer Tumbi | A lean man of 33 who taps a visitor's water bottle before offering a drink. | A dry gourd from the highest beam has sounded full since the last funeral. He knows the voice.
+Where the drying frames stand inside the old wall a gourd cured through the hottest days keeps its skin whole for years. The frame owners choose the headman.
+- A long one goes to the players of strings. A round one will carry enough water for the road.
+- Ask before cutting a stopper. Some of the little ones have a charm inside, put in when they were green.
+- The physicians are buying back a whole crop of bottles. A knock at the surgery sets them all rattling.
+
+## Vajragrama
+7 | 59.8 16.3 | up the quarry track behind the empty sledges
+Stone Hearer Hira | A man of 64 with a split lip, who hums into cracks. | He has heard the weight of a city in a stone still fast in the hill. It comes off at night.
+The elders of the quarry allot a face to each family. A cut block laid on the weighing floor remembers the heaviest load it has borne.
+- The stones that sing go under gates to hold a pattern. A miller wants one as quiet as a sleeping ox.
+- Never walk between a cutter and a stone he has struck once. The second blow may come from the stone.
+- The builders of a bridge want their money back. The piers remember a much wider river and have begun to lean apart.
+
+## Pushpavana
+3 | 46.0 36.8 | with the women who bring flowers before dawn
+Garland Seller Malli | A girl of 19 with one yellow hand and a needle as long as a finger. | She knows the face of the next dead man in the ward by which buyer comes to her in a dream. Last night she came herself.
+The garden ward supplies the morning flowers of half a dozen towns. The sellers choose their eldest by the number of dawns she has come to market.
+- A basket left on the old flags stays cool till sunrise. After that the perfume boilers get what is left.
+- Never put a funeral string down on the temple side of the lane.
+- Two shrines have ordered the same white buds for tomorrow and the funeral women have already paid for them.
+
+## Meghagrama
+5 | 73.0 15.2 | on mule back into low cloud
+Well Keeper Megha | A man of 48 with a felt hat thick with moss, who dries his sleeves at every fire. | He has been putting water into the cloud well. He is afraid the village below will come up and look.
+The hill families stretch cloth above the old wells. When cloud crosses the rim the water runs down the sides and the keeper calls the houses in turn.
+- Travellers pay for a bed with a view. A room in which a coat will dry costs more.
+- A man selling a house must let the buyer put a thumb into the end of each rafter.
+- There has been cloud for thirty days and the rope comes up dry. The roofers are asking to be paid in water.
+
+## Kukkutapatha
+4 | 30.0 26.0 | by post cart in the dark
+Post Mistress Usha | A brisk woman of 40 who keeps a red cock under her arm while taking fares. | Her bird has been crowing at a rider who comes in after the last cart leaves. He carries tomorrow's letters.
+The market opens at the first crow and the messengers leave at the second. The arch over the road carries the sound as far as the furthest camp.
+- A buyer can get a hen plucked and boiled while the cart is being loaded.
+- Keep a strange cock covered till the post has gone. A false start costs the feed of every team on the road.
+- The caravan heads want a third call for the late carts. By then the oxen will have to walk in the heat.
+
+## Karpasapura
+4 | 63.4 25.0 | along the white hedges, with a cloth over the mouth
+Spinner Pattu | A woman of 39 with lint on her eyelashes and a voice that goes halfway through a word. | She has been sowing the seed out of the sweepings. The new bushes grow cotton in the colours of the cloth sold that day.
+A town of rollers worked by hand. On the old floors the seed comes away clean and the fluff gets everywhere else.
+- The women who own the wheels sit in judgement at noon, when the others stop coughing long enough to give evidence.
+- The cheap cloth is sold by the arm. The seller provides the arm.
+- Never pocket a seed. The grower and the spinner are both suing for it and will join forces against a stranger.
+
+## Ikshuvana
+5 | 66.5 41.6 | along the ditch between the cane rows
+Cane Elder Karumbu | A broad man of 57 with sweet breath and a stick bent round his wrist. | He sold the same standing crop twice. He has spent the money on men to keep the buyers apart.
+In the old groves the cane hardens from the foot up. The elders walk the rows at daybreak biting off a little to say how far it has got.
+- A sugar boiler wants the crop early. The staff men will pay to have it stand.
+- To cut before the call is to pay both prices.
+- A troop has come to take delivery of its practice rods. The confectioners have a receipt and the only bridge.
+
+## Shilpakuta
+6 | 57.8 33.4 | up the hill past the little painted horses
+Kiln Judge Rupa | A woman of 53 with a bronze fingernail who turns every image round to see the back. | She has found the same tiny face on the backs of the last nine gods. It is the boy who sweeps out the kiln.
+Every trade has a turn at the hill kilns. Heat goes round the ring of hearths once, and whoever is late must answer to all the others.
+- Stone cutters bring their chisels to the bronze men and complain about the toys underfoot.
+- A painter may give an image eyes only after the toy sellers have taken their things away.
+- A dozen small clay horses have gone downhill by themselves. The painters are being charged for the damage to the stalls.
+
+## Parnashala
+3 | 59.6 70.7 | by reed boat between roofs
+Roof Mother Ilai | A woman of 60 with a little green knife who looks up whenever anybody offers her a seat. | She has been putting a second roof under the first in the pilgrims' shed. Something comes down with the rain and goes to sleep between them.
+In the marsh a roof goes up before a wall. The families that tie leaves over the old posts get the first dry places when the water comes.
+- A leaf folded there sheds rain long after it has gone brown. The roofers take their pay by the dry mat.
+- Leave the highest shed open for travellers caught out in a flood.
+- A merchant has filled it with his bales. The roofers are undoing one knot an hour.
+
+## Vamsapura
+4 | 71.8 36.4 | by raft, sitting on next year's scaffolding
+Rod Cutter Venu | A man of 45 with a flute in his sash who can tell the length of a pole by the sound of it falling. | He has cut twelve rods from one stem. Every one fits the mark on the wall and none fits another.
+The bamboo guild keeps a cut in the stone gate for the common measure. A pole laid there takes the length between the cuts.
+- The builders get the long pieces. Flute makers stand by the saw for the ends.
+- A schoolmaster may take the crooked ones for nothing. Boys go round in the morning trying to straighten them.
+- The canal men have sent back their markers. By the new ones the river is already over the houses.
+
+## Kshetrapala Watch
+5 | 81.3 31.6 | between the fields, bowing to the men of straw
+Field Warden Kaveri | A woman of 47 in a patched coat with a tame crow that keeps out of her reach. | All the scarecrows in her own field have turned to face the shrine. She has buried last year's rent under it.
+At harvest the shrine wardens take a farmer and a maker of straw men along each boundary. The spirit in the stone chooses which face it will wear for the season.
+- Put an old coat on the figure. A new one gives the spirit ideas about the rent.
+- Moving a peg after the bargain lets the birds in on both sides.
+- A widow has recognised her husband's face above a neighbour's millet and wants his share of the grain.
+
+## Navasala
+6 | 61.0 21.2 | by post cart from the district courts
+Keeper of Keys Nava | A neat man of 52 in a wedding coat, who carries a little slate to say where he is wanted. | He has had a tenth key since childhood. It turns in every lock from the inside.
+The clerks let out nine old halls by the day. A business declared at the threshold has the use of the whole floor until it is finished.
+- The grain is carried out for weddings and put back round the sleeping guests.
+- Never offer a plea in a hall hired for a market. The highest bidder gets it.
+- A court has adjourned for a year. The men who paid to sleep there have set up their beds on the bench.
+
+## Patalakupa
+5 | 26.8 33.6 | over dry stone with an empty skin
+Rope Mistress Rajju | A woman of 41 with a ball of twine at her belt who pays it out while people speak. | She has tied a knot for every voice that has come back up in place of her own. The last one asked her to pull.
+A single well gives the best water on the dry road. The houses that supply the rope take turns ruling, a year for each length they put in.
+- A bucket lowered at first light comes up in time to cook the rice at noon.
+- Never call a name down the shaft. The echo has trouble with names and sometimes gets the right one on the third try.
+- The water is as sweet as ever. The last two buckets have come up with a fresh coil of rope laid neatly on top.
+
+## Yakshapura
+10 | 64.8 56.5 | by the forest road to the gate with four low arches
+Seal Keeper Yakshini Bela | A tall woman with bark on her forearms, who gives up her chair to a small cloud when it rains. | Her own seal belongs to the tree in the yard. It has begun calling for its chair.
+In the old paving a seal of the Builders answers a household that comes to claim its place. The houses of the yakshas sit with human families and beasts on a bench wide enough for the river.
+- A spirit may keep house in a well and let the upper rooms. Ask leave before drawing.
+- The name of a talking beast is heard before witnesses as elsewhere. The mark under the paw settles where the beast may vote.
+- A merchant has sold the yard to pay his debts. The trees have appeared together to ask what he thought he owned.
+
+## Darbhapura
+4 | 36.4 39.8 | by the grass road, past the last field of grain
+Mat Elder Kusha | A woman of 68 with green nails, who can tie a knot with the toes of either foot. | A mat rolled away after a funeral has come back on its own three times. She is laying out a place for it at supper.
+The grass families of Darbhapura supply the little twists worn at an initiation and the seats used at a funeral. A blade bent across the old sill keeps the shape of a vow.
+- Buy the grass before hiring the singers. They are paid while they wait.
+- Never take a funeral bundle to a first lesson. The grass knows when it was cut.
+- The temples have ordered seats from Kushasthala this season. The families want to know who is to undo the vows already tied.
+
+## Vardhana Gate
+8 | 87.5 25.0 | by the eastern carters' road, with the load written down
+Tax Warden Satyaki | A thin man of 49 who answers a question only after eating a pinch of salt. | He has told the gate the same lie every morning for eleven years, and it has opened. He thinks that whatever lies underneath has grown fond of him.
+The eastern wall opens for a carter who says truthfully what is on the cart. Everybody else goes round through the tax courts, forty of them, each with a clerk and a bench.
+- Outside the wall there is a street of people who write out what a carter may honestly say. They charge by the word.
+- A cart can be three days in the courts and come out beside the place where it went in, a good deal lighter.
+- Children play at the gate by telling it their names. It has shut on one of them, and the mother has been asking the neighbours about it.
+
+## Nalikera Shell
+7 | 47.5 84.0 | by river boat in the rain, lying down
+Head Midwife Thulasi | A calm woman of 63 with wet sleeves, who hums while other people scream. | She goes down alone each evening to listen at the smallest shell. It has begun to hum along.
+A city of healers in rings of old white shell, one inside the other, where the rain runs down the inside of the walls. People are carried in from all over the south and most of them walk home.
+- Pain is washed off into the gutters at the Rain Steps. Nobody drinks from a gutter here, and the dogs do not either.
+- The healers take no money from the poor. They ask for a day's work on the drains.
+- A mason has offered to build a new ring outside the others. The midwives asked him how soon, before he had named a price.
+
+## Ketu-Market of Red Dust
+9 | 17.5 24.2 | with a caravan, a cloth over nose and mouth
+The Third Mask | Somebody of about 50 behind a mask of red clay, with a cough that every trader can imitate. | The mask is older than the office. The one who wears it has forgotten the face of the one before, and has been told that this is usual.
+Whoever wants to sell an old thing here must first win it in court. The masked judges hear in the morning where it comes from, and what they have confirmed goes under the hammer in the afternoon.
+- A bid may be money, a service, or a witness whom nobody expected.
+- In the Lane of Second Histories they sell the wrapping, the dust and the letter that belong to an old sword. The sword is bought elsewhere.
+- Two families have each won the same crown on two mornings running. The judges have asked to see the crown again.
+
+## Suryapatha Spire
+9 | 37.5 17.0 | up the ramp, before the stone gets hot
+Spear Aunt Arka | A burnt woman of 58 who stands in the sun as others stand in a doorway. | Her tower throws the shadow of a much taller one. She has begun going up at noon to look for the missing storeys.
+Nine towers grow out of one block of yellow stone, and the city lives on the stairs. The higher somebody lives, the hotter it is and the more they are listened to.
+- Water goes up on people's heads. Whoever carries it may speak to anybody they meet on the way.
+- An oath is sworn with a hand round a spear that has stood in the sun since morning. The short ones are kept best.
+- Nobody pitches a stall in the shadow of the fifth tower. Milk turns there, and a dog that slept in it got up grey.
+
+## Matsya Lower Wall
+7 | 72.0 57.5 | by canal boat, low in the water
+Scale Turner Meenakshi | A round woman of 45 with webbed gloves, who asks every boat how deep it is before she looks at it. | She has turned back an empty ferry three nights running. It sits as deep as one with sixty men aboard.
+A city of canals, laid out in stone scales like the side of a fish. By lifting the right scale one can make a canal run the other way, and the families who may do so are asked to a great many weddings.
+- The ferries belong to spirits, who take a wet footprint for the fare and keep all of them.
+- Half of the old town lies under the lower wall. In a dry month one can see the washing lines.
+- A man mending a scale found a spear leaning against the underside. It was dry, and somebody had polished it that week.
+
+## Black Banyan Ward
+10 | 29.5 46.5 | on foot at dusk, behind the families with bundles
+Keeper of the Hunger Book Vata | A soft-spoken man of 52 who fills everybody's bowl before his own, and never eats. | His own thumb is on the first page. He would like somebody to burn the book, and cannot say so within the walls.
+Whoever is turned away elsewhere is let in here, and whatever was after them stays outside. For this one puts a thumb in the hunger book. The masters of the ward are a school that other cities do not name at table.
+- The gates have held against an army and against something that ate the army. The people of the ward are proud of it and count their children twice.
+- A bed, a bowl and a place in the queue are free. Leaving has a price, and nobody can remember what it was.
+- The roots of the banyan come up through the floors. The old people move their mats away from them at night without waking.
+
+## Aster-Bridge City
+9 | 63.0 10.0 | up the mountain road, and on foot at the end
+Toll Captain Setu | A man of 44 with two watch rattles, one for each half of the night. | He has a wife on this side and another on the far one, who died three hundred years ago and expects him the night after next.
+The town stands on one long arch between two cliffs, and nobody has heard a stone reach the bottom. The two cliffs do not quite belong to the same time. By day this is a matter for scholars.
+- Every second midnight the far half of the arch goes back to a king who has long been dust. Whoever is over there then had better know how to greet him.
+- Money changers sit in the middle, on the crack.
+- An heir has gone over to ask his ancestor whom he meant in his will. The ancestor has come back with him, and wants to see what has been done with the house.
+
+## White Yaksha Court
+11 | 76.5 23.5 | by the white avenue, washed and in one's best clothes
+Lord of the Doorstep Shvetaka | A very beautiful man of 70 who looks 30 and pours the tea himself. | He has not dared to refuse a guest since he was a boy. One of those now in the house has stayed for nineteen years and has begun giving orders to the cook.
+Beauty has the first word here, good manners the second, and the duel the last. A guest is sacred from the first cup of tea, whatever he has done, and whoever offends one is sorry for it before the evening.
+- Blood is drawn once, where it can be seen, and both sides dress for it.
+- Poor people come to the kitchen door by the back lane. They too must be given the best there is, and the city has grown very careful about its back lanes.
+- On nights when a guest has been badly treated, one can hear knocking under the throne room. The palace sends somebody down with tea.

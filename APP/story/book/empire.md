@@ -60,6 +60,9 @@ Dragon veins run under the land, and the state measures them. Each quarter pays 
 ## Vein inspectors
 Grey coats, long brass needles, muddy knees. They read the dragon vein at set wells and write the figure in a locked book. Dogs follow them and whine. An inspector who reports a falling vein is blamed for it, so the wise ones copy last year's number. The honest ones have a way of slipping into wells.
 
+## The inspector at the shrine
+The censor's clerk travels with a brass weight and a copy of the roll of gods. He weighs the grain offered at each shrine and asks after the last crop of children. A shrine with a gift for finding unusual roots can lose its licence for sending a child up a mountain before the Audit has seen it. The clerk compares the names with the sect's kitchen bills. A temple that governs a town abroad gives him particular trouble. In one district he has entered a whole embassy as itinerant priests, with an elephant as their place of worship. A pupil who woke the soul there has been offered a post under watch at the capital.
+
 ## Magistrates and the courts
 Both sides kneel, both pay, and the loser pays again. Torture is lawful for witnesses, to help the memory. The magistrate decides on papers first and gifts second. Poor men confess to things because the cell has a stove. A cultivator can be tried only before an elder of their own sect, so none ever is. If a disciple kills a mortal in the street, the sect sends 5 ST and a bag of rice.
 
@@ -75,10 +78,16 @@ Every third year anyone may sit the exam, locked in a cell with a bucket for thr
 ## Army and levy
 Each household owes one body for two years, or 20 GT instead. The levy digs, marches and dies of fever in the northern forts. Recruiters come to boarding houses at the end of the month, when beds fall due, with a jar of wine and a rope. Men have cut off a thumb to stay home. A missing thumb is now punished as theft from the Throne.
 
+## Who commands at a fort
+A captain takes the wall by examination. He must string a bow and get a load of damp grain through two districts on paper without losing any of it. The soldiers belong to him. The cultivators belong to the officer whose seal hangs in the shrine, and come when the beacon burns green. A row of such forts guards a road closed at both ends since before the levy began. The villages cart rice to them in winter and petition for their removal in spring. One captain passed first in his year and has been asking for a look at the road. The shrine officer has sent him a drawing of the gate, from his own side.
+
 # Living here
 
 ## The canal cities
 Nine great cities sit on the Long Canal: Changping of the dye works, Donglin of the old clans, Hekou that ran out of ore, and the rest. Grain goes down the canal and bodies come up it. Each has walls, a red archive hall, a white tower of the Granary and a field outside the gate where the unclaimed are put.
+
+## The canal as an account book
+The nine cities together make up one great account of the Vermilion Audit. A tower enters a household by the smoke of its cook fire. A bridge enters a sentence by the weight that goes over and fails to come back. On the upper floors of the red halls men look at the stars through bamboo tubes and reckon what ought to be in the public granaries. The Audit takes credit for every barge that gets through and every quarrel between sects that ends before the harvest. It has some right to. A lock keeper who holds up the army rice for an afternoon can make two elders meet before supper. Secret: there is a province trying to get itself struck out on purpose. Its people have heard what became of the old debts in the last one.
 
 ## Travel and distances
 Barges carry most people: 3 CC a day on deck with your own blanket. A post horse is 1 ST a stage. From Baizha one can take a barge to Xiazhou, Changping or the capital. Whoever walks needs four times as long, and most people walk. Bandits work the roads by night and toll-men by day. A traveller alone is assumed to have nobody who will come looking.
@@ -143,8 +152,17 @@ A street doctor takes the pulse, names a phase and sells a bitter tea for 3 CC. 
 ## Clans and ancestors
 A clan is a hall, a register, a graveyard and a grudge. It pays school fees, arranges marriages, hides its criminals and drowns its shame in the pond behind the hall. A quarrel between two clans can run eighty years and nobody will remember the goose. Being cut from the clan book is worse than prison. A person without a clan can be hurt without anyone needing to answer.
 
+## When the dead object to a marriage
+Some halls will let a couple swear their vows only if the two family arts can live under one roof. A younger son has hired a paper maker to prove that the contract his sister brought home was copied on a sheet thinner than the one she signed. Inside the fold of the sheet is a little seal that calls up a curse on the day the dowry changes hands. Secret: the seal collects on a promise the founder made to get out of a forbidden valley. The elders scraped the bargain off the family tablets and taught the children a better story in their sleep. Now a tablet has answered a child aloud. Every night another name comes off the wood by itself.
+
 ## The great houses
 A few houses are old or strong enough to hold whole provinces for the Throne, with their own soldiers, courts and weather. They marry the way others sign treaties and hate into the fourth generation. The canal knows them by their barges: the Sun in red lacquer, the Yao in a white that hurts to look at, the old houses of Donglin with antlers on the prow. A house servant sits above a magistrate at dinner. Commoners taken into a house sign their own name away, and mothers pray for it.
+
+## The poor relations at the border
+The family in the capital keeps the ancestral rites. A younger branch gets a patch of border to defend and a letter each year advising economy. These are the people who will put up a stranger with a grievance against the head of the house. They know a cousin in exile who still does the family art as it was first taught, and sometimes bring home a foreign book that does it better. A promising outsider may be offered adoption. The advantages are real, and the new relation is given the honour of trying any old thing that has begun to stir in the treasury, while the heir watches through a hole.
+
+## What the marriage clerks look for
+A family with a mark in the eye hires a doctor for the headaches that come with seeing too far. A family whose blood smells of hot iron pays him to keep quiet about it. The smell fetches a good price among makers of pills. A shadow that goes hunting alone is useful to a spy until something comes home in it. People whose breath smells of incense do well with qi so long as they stay near the trees that give the gum. The marriage clerks keep samples. A merchant family pays them to file its drop of demon blood under a servant's name. One has asked for a second look at a newborn whose shadow has the horns of the house his grandfather paid to have wiped out.
 
 ## The Sun family
 The Throne once paid a general named Sun with a province it did not own: the jungle in the south-west, drawn on a map. It was meant as an insult. The family went and took it, river by river, over four generations. The Suns are loud, open-handed and quick to bleed. They cultivate qi by the Empire's own book and will show anyone the book. The jungle clans are barbarians to them, a people to be fed, taught and taxed, and a Sun would sooner die than sit at a clan fire and learn. They buy the clans' medicines, venoms and beasts for salt. They fast before a hunt, breathe to a drum and paint their hands for a wedding, and every bit of it is an old Sun tradition. Ask how old and the table goes quiet. Secret: the Sun arts stopped matching their scrolls long ago. Jungle food, clan nurses, traded cures and borrowed drums have got into the family's qi, and it turns in the body the way the clans' power does. The clans can hear it. The Suns take the very idea as filth, and the auditor who wrote it down was challenged by nine of them in one morning.
@@ -189,6 +207,9 @@ The Wet Rope Society runs the haulers, the night locks and a burial fund. Second
 
 ## The night market's back rows
 Past the lamp with green paper, illegal things are sold without a stamp: manuals by weight, filed swords, grave jade, sect rice by the cup, a finger of somebody holy, people. Pay first and never ask from whom. A third of it is real. When a green postal cap walks through, everybody goes quiet, and one stall is always gone by morning.
+
+## What one can buy behind the stalls
+A man who has been refused a teacher can get the same teacher after dark by paying for the lamp. There is a counter for getting out of oaths. The broker takes a wax print of an ancestor's tablet and asks how much of the family is still alive. A poacher sells the parts the beast keepers have to count in the morning. For a stolen book the customer can get a lesson thrown in, for a ghost a jar with a good lid. The people who set up private wards without leave know the position of every official one. Inspectors sometimes pay them to find a line that has gone astray under a new street.
 
 ## Low Water and the Sleeve Sale
 The notices for the fifteen days of the season leave out the best nights. On the fourth, things that cannot be sold by daylight are sold at the Green Lamp by bids that are pressed on Granny Moth's fingers inside her sleeve. On the ninth, in seasons without war, the Wet Rope drains the old lock and lets cultivators without papers fight in it: three bouts in a row, 8, 20 and 45 GT for whoever wins them, and a treasure for all three. The crowd sits along the rim. Half of the lock guard is in it, out of uniform.
@@ -285,6 +306,39 @@ Signs anyone may notice: needles stuck at one figure, wells tasting of iron, fro
 ## Sect life
 Outer disciples haul, sweep and copy, and live in dormitories. Inner disciples have a teacher and a room. Core disciples have a future. Elders have factions. Duties earn merit, and merit buys pills, lessons, a night in a spirit chamber. Merit can be stolen, bullied or bought, and a junior who dies on duty leaves theirs to the senior who reports it.
 
+## The people who come looking for pupils
+A cart from a mountain school comes round with the seed sellers. The headman recommends children and the visitor looks at their gums. Some have already had their roots tested, which entitles them to stand in a shorter queue. On the mountain one passes a gate that feels how heavily the soul sits in the body. A stair tries the weak places one by one. A clever child turned back there can often beat all the ones admitted. One such girl now guides people into the forbidden ground behind the school. Her mother has the refusal in a frame. It gives the length of her daughter's life as a reason, and the date is past.
+
+## How the mountain keeps its pupils
+A new hand on a medicine terrace sleeps under a different window every night. In the morning the gardener asks where the joints ache and moves the shutters to suit the crop. A row of sore knees once led a digging party to the seal that the school had been built to watch. The work behind the peak is now done by a permanent crew, under sentence for trespass. Secret: the crew brings back earth from the very place the elders forbid the villagers to enter. The first beds to get it grow the medicine reserved for the next head of the school. An outer pupil has been stealing it to give to the gardeners.
+
+## The last page of a lesson
+A pupil asking why a lesson ends in the middle of a breath is told to come back after promotion. A rival school has been sending complete copies downriver at its own expense. On the high peak they teach that the breath must rise, and across the gully that it must sink. The young have found a way of doing both and are waiting for a name for it. The cave where the lesson is cut in the wall corrects a wrong reading by closing on the reader's chest. Secret: the only living witness to the first lesson was made keeper of the prison caves for life. He has the founder for a prisoner. The old man says both readings are wrong.
+
+## What an orthodox sect promises
+At the spring hearing the head of an orthodox house reads out the undertakings made to its neighbours. Those who farm under the mountain may come inside in a war. The school will answer for any of its people who take a mortal to pieces for the good of their cultivation, even where the mortal agreed to it. Duels require witnesses. Somebody reads the names of the allies to whom help is owing, and the rules left by the founders. One may then bring a complaint to the Discipline Hall. There is a fee for the hearing, waived in urgent cases or on the word of a deacon. Where a disciple has already avenged a wrong, the family generally pays the fee. It costs considerably less to have the act entered as a punishment.
+
+## Who may give orders on a mountain
+A Foundation man who has spent eleven years in the outer dormitory may still have to ask a mortal for the key to the hay barn. The woman who has it came with the farm, remembers the last two masters as boys and decides which of the sect beasts can stand another journey. A new pupil sent to help her generally learns this in the course of the morning. Her children may eat on the mountain. To borrow a manual or go out after a beast for the reward they need leave to study. A village may put a promising child forward, and a deacon may stand for an orphan. Once accepted, each gets a book on loan with the bedding. The name inside the cover tells them who will pay if they run away.
+
+## How to get into the inner court
+At some schools there is an examination once a year. At others a season of good reports will do, especially if one of them says who saved the herb garden when the bank went. Laying a foundation gets a name discussed. A recommendation from a hall that has lost its only beast doctor gets it discussed before dinner. An inner disciple may take a junior into the fields to teach, and has the use of caves kept clear for practice. There is better paid work beyond the pass. At the clinic the inner robe goes straight to the front. Its owner must report any suspect teaching to the hall. A junior's bad manners in public will also be laid at the teacher's door.
+
+## Whose pupil
+A school chooses its core with an eye to who will hold the mountain next. A girl who can mend a formation under water may get a walled court and a guard before the champion of her year. Her attendants get offers of money for word of how she slept. If she insults somebody at dinner, two halls may have to settle it, and when she rises a whole branch of the family may come up to live. A personal disciple is taken by a particular teacher, sometimes straight from the gate. They use the teacher's stores and sit in on the division of the inheritance. When an old enemy comes in at the gate and asks for the youngest representative of that line, the porter knows exactly where to send him.
+
+## What the halls pay for
+Where a school changes merit for money the clerk takes a handsome cut either way. A father who buys enough merit for a winter coat and changes his mind at the same counter has enough left for the sleeves. Private transfers go through the clerk too. A gift to a judge goes through a cousin. There is a small allowance each month in some houses, more for the best of the outer room and considerably more upstairs. A deacon draws for a whole hall. Sometimes the thumbprints for receipt are collected early and the money is late. One can spend merit on a new hoe or a letter home. To put up a visitor one pays for the bed and whatever the visitor ate, which accounts for the small bowls in the Guest Hall.
+
+## Bringing back a duty
+The Mission Hall hears both accounts when two people come back with one dead wolf. A good map of the den will sometimes earn as much as the hide. Bringing a disciple home alive earns something too. There are charges for leaving work undone and for damage to borrowed gear. On a dangerous trial the hall takes a bond in advance, as it has had trouble collecting afterwards. A basket of scarce herbs buys credit too. There is a reward for finding theft in the accounts. Whoever finds it may have to ask the thief for the reward. A loose cultivator asking to stay takes the matter to the Guest Hall, where merchants and the envoys of other mountains wait. Here too a dismissed disciple may sit with a list of good works and wait for somebody inside to ask for them by name.
+
+## The yearly assessment
+Where a contest decides promotion, the clerk checks outer tokens at dawn and calls out the rules. There is a run carrying water, after which the judges from the two courts put up the pairs. Healers sit beside the formation that stops a killing blow. To damage it can cost a hand. Poison has its own afternoon. A blow after surrender can cost a pupil a place. A forbidden art or a visit to an opponent's family with a rope can mean expulsion. Beside the yard somebody is judging the roots dug up by the gatherers, down to the last hair. A fine reading of a hard passage can win a better bed or first choice of duties. The names go up in order. A ticket to hear an elder in private is slipped under the door.
+
+## The two medicine doors
+At the Pill Hall every basket from the guarded beds is weighed and the picker signs beside the weight. Somebody from the furnaces splits a root and smells it before the picker can go. Round the corner at the Medicine Hall they wish the furnaces would put the name of the picker on the jar as well. Here they set bones after a fight and keep the antidotes. A boy who helps there can tell the outer room before supper which elder has had another bad turn. Once, when a whole patrol came in on hurdles, the boy went round to the other door and recognised the smell coming off the cauldron.
+
 ## Those without a sect
 Sectless cultivators learn from scraps: a found manual, a dying stranger, a book bought by weight. They sell charms, guard caravans, hunt spirit beasts and move on when noticed. Sects call them loose, stray or wild. Most die young and alone of something a sect physician could have mended in an afternoon. A few are very old, and those are worth fearing.
 
@@ -303,6 +357,9 @@ Everything in the sect is paid in merit: ink in a ledger, one line for each disc
 ## The Threshing and the Chaff Sale
 Every season of fifteen days has its fixed days in the sect. On the fourth evening Ledger Uncle Bo sells what disciples who are no longer on the roll have left behind, for merit, to whoever lays the most tallies on the scale. On the ninth, in seasons without war, outer disciples may put their names down at noon for the Threshing: three bouts in a row on the threshing floor, each until one is down, weighed before and after. Merit is paid for every bout that is won, 3, then 5, then 9, and whoever wins all three takes home a treasure. Elders come to watch, and remember who they saw.
 
+## How an elder gives a lesson in the yard
+An elder can put away enough strength to give a Foundation pupil a fair chance of landing a blow. The pupil who lands it discovers how hard an elder still is. Anyone with good manners can draw in their presence and look ordinary in the street while keeping the full use of their hands. For a trial with plain steel a strip of paper round the hilt keeps a sword from flying or turning a blow on its own. In the Four-Gate Suppression Array the sand inside the ring holds the feet like mud. Getting out of the ring answers very well. Knocking a peg out of any gate frees everybody, and the usher brings round the bill.
+
 ## Seniors and juniors
 Whoever climbed earlier is Senior Brother or Senior Sister, whoever came later is Junior, whatever their age. A junior carries, pours, and does not contradict in front of others. A senior is supposed to teach in return. Many take a share of a junior's merit and call it a lesson. Fights are forbidden after dark and arranged for noon. Killing a fellow disciple costs the arm that did it, if somebody reports it, and there is a price for not reporting. Whoever makes a senior lose face will be sent on duties with a friend of that senior.
 
@@ -318,6 +375,45 @@ The sect moves to a drum: step, bend, plant, breathe. Heads are counted at dawn 
 ## The Scripture Pavilion
 Nine floors on a terrace of their own, at the end of a chain bridge that is taken up at dusk. The first floor is for outer disciples: rice, weather, herbs, the laws, the histories the Throne has approved, and eleven hundred volumes of accounts, in which most of the truth about the sect can be found by anyone who can add. The second floor asks for a brass measure, the third for an elder's note. Pages that were cut out leave a strip of paper at the spine, and the clerk writes down who held the book last. Reading by one's own light is a whipping matter.
 
+## Where the sect tries out a new book
+In a rich sect the Experimental Method Pavilion faces the Disciple Deviation Clinic across a narrow yard. There is a covered walk. At the Scripture Verification Hall two readers argue the point on a platform, then send for a pupil. A good result goes on jade and is put away in the archive. The other kind walks to the Foundation Correction Hall if it still can. A clerk of the Failed Manual Suppression Bureau buys up bad copies. In the Lineage Patent Office the first teacher to get a pupil through the lesson can claim the fees. The prison for forbidden enquiries is said to have the best library of the lot. People in the other offices send down questions in the laundry.
+
+## Who owns an art that began as a fraud
+A hedge teacher sells a page of nonsense. An able pupil, trying to make the two halves agree, finds a way of hardening the skin without costly pills. A second pupil reads it differently and can do the same thing on ground the sect has used up. The teacher now has two schools claiming him and the families of his earlier pupils asking where he lives. An elder offers to pay for the paper. An auction house sends a guard for the pupil. A workshop with its shutters up offers to take the injury out of anybody who will let it keep what comes out. The pill sellers have the best offer. They will pay for every copy, including the one on the teacher's back.
+
+## Why the elders sometimes burn a sound book
+A method that feeds on thin ground can empty the dormitories of a mountain in a season. A spirit that answers in spite of the vows sworn at admission makes the elders nervous. A new way through a ward makes them very nervous indeed. Two pupils who have put together a method from the teachings of different lands may be risking a hidden injury every time they practise. They may equally have found the correction that an old school has been missing. The usual way to settle it is to have each teach a stranger. There have been cases where the book was burnt and the inventor died in disgrace and the stranger drew a handsome allowance till the end of his days.
+
+## The two books of the gate
+The Iron Bridge Ox-Shoulder Manual was drawn by a village carpenter who served a levy guarding a crossing. His men could hold a man down and still have a shoulder free to take the weight of the next one. The village keeps his boards under the bridge, drawings down, where a man in a boat can study them for the price of the ferry. The Black Tiger Gate-Breaking Manual belongs to the other bank. A robber taught the rush to pit fighters after he lost a leg. The copy in the stakes box shows him with both feet planted. Anyone who tries it that way gets to the gate with one hip already numb.
+
+## How messengers cross a roof
+A dancer who carried letters out of a besieged town wrote the White Crane Crossing Water Manual on the backs of her parts. The players keep them rolled round a rafter above the stage. In the scene on the pond she turns a sword aside with a sleeve and steps on the flat of it. Scouts pay to see that piece from above. The Hundred-Step Rope Courtyard Manual was put together by a relay of post boys. It hangs in the loft of an old post house, a long red cord with a drawing at each knot. The largest wall in the pictures has ears. The boys used to practise on the porter as he went by with his load.
+
+## What the gaolers learn
+The woman who wrote the Seven Coils Prison-Yard Manual was paid for each prisoner she brought to court able to lift a brush. The elbows in her diagrams are very carefully drawn. A copy lies under the gaol register, with little holes where the guards stand pins to see how a line can close round a man. A captain of militia took the same trouble over a strip of road the width of a cart. His Storm Drum Spear Manual is pasted inside the drum that travelled with the standard. Strike the hide where the point of a spear shows through and every old man in the guardroom puts his rear foot back.
+
+## Two books found in wine shops
+A beggar dictated the Drunken Moon Beggar Manual to a potboy over a succession of unpaid drinks. The account hangs behind the wine jars. Read straight down and one learns to stagger cleverly into a fist. Read across to the sums the boy put in when the beggar was looking the other way and one sees when to duck. The ferryman who wrote the Laughing Sage's River Staff kept his copy on the underside of a bench at the landing. He liked a passenger to put a foot on the gunwale first. He could borrow the push to vault ashore and be waiting on the bank to sell the passenger a dry coat.
+
+## The physician's two hands
+A court physician left the Jade Needle Quiet-Hand Manual in the lining of her case. The case is at a pawnbroker's near the execution ground. The hand that takes the pulse in the first picture closes the patient's breath in the last. The man who bought the needles has been back twice to ask about the case. In the marshes a catcher of snakes made the Green Serpent Coil Manual by inking his arms and rolling them over cloth. The cloth dries on a pole by the venom sellers. Where two prints cross, a finger holds the arm still while a fang goes in. The sellers let people handle the clean end.
+
+## The wardens' books
+A bell founder wrote the Golden Bell Rooted Mountain Manual for the men who guarded his temple. The bronze copy hangs above their heads. When a ram hits the doors the wardens take the weight on their shields and the bell sends it back along the shaft. The Temple Shield Warden Manual came from a woman who earned her living getting pilgrims out of a crush. Her old shield hangs in the pilgrims' hostel with the lessons painted inside. The first picture shows how to catch a raised blade. In the next the warden has turned sideways to make a passage. The same frightened little man goes through in every picture, getting older.
+
+## Books for a night journey
+A bearer of coffins wrote the Red Lantern Ghost-Step Manual on the leaves of a funeral lantern. At the market of the dead one can hire it to ask the roadside dead for a guide. A moth comes back when called and settles on whichever of the bearer's shadows is safe to follow. The Dream-River Exorcist Manual lies in a bolster at a lodging house where people pay to be rid of a nightmare. The woman who sewed it in used to sit by a sleeper with a light between them. Through the eyes of the thing that haunted the bed she could see a little court in the dream and hear its petition. Often it wanted the room.
+
+## Shrine Fox Companion Steps
+The keeper of a little shrine wrote Shrine Fox Companion Steps after a magistrate hired her to find out who was eating the offerings. Her book is folded under the foot of the altar that comes up short. One begins by hiding a cup of something good and bowing low enough to see who takes it. For one promise the fox will ride in a sleeve and speak very softly about whatever went on in the shrine after dark. When the incense catches it can step through the smoke in the keeper's likeness. Secret: the magistrate's report and the book are in the same very small hand. The keeper signed her receipts with a cross.
+
+## Two swords that can be left at the door
+The Mirror-Sword Shadow Fragment is a sliver of jade set in a barber's glass. A duellist cut the lesson into it while waiting for a man who had sent word he would come alone. Draw very slowly in front of the glass and a second figure steps out behind the reflection to finish the cut. The Sword-Bone Courtyard Manual was written by a fencing master whose pupils had to surrender their steel when they went to court. His copy lies under the stone where they knelt to do it. In the pictures a blade grows up the bare forearm like a second bone. The master marks on his own wrist the place where a stroke will part a channel.
+
+## What the copyists keep
+A hall that lends books takes a deposit, and charges again for permission to copy. Bringing in a book of one's own sometimes buys a morning with the maps. A patron can get a reader into the room where the beast keepers mark the winter dens. The drawers under the desks hold the patterns for wards and the pill recipes that went wrong. These are much in demand with people making small changes to a recipe that went right. A copyist may have sworn to take nothing written out of the room. At one school the boys who sweep there have learnt to whistle a very long tune. A man in the alley writes down the intervals.
+
 ## The Spirit Chambers and breaking through
 Attainment is what a body has gathered and a mind has understood. When there is enough of it, a cultivator sits down for ten hours and tries to become more than they were. It shows: heat, frost, a smell of wet stone, things in the room leaning toward them. Whoever fails loses half of what they had, and some lose more. In the dormitory nineteen others breathe, cough and watch. A chamber in the rock has a door and quiet, and stands where the vein comes closest. The list for the chambers is long, and gets shorter for whoever pays. Four steps lead through the mortal realm. The fifth lays a foundation, and most disciples never see it.
 
@@ -326,6 +422,9 @@ Growing things, healing, weather, protection, and Hunger under strict law: how t
 
 ## The floating terraces
 Hundreds of green steps of stone and water, roped to each other and to nothing else, a mile up in the cloud. Water runs from the top one to the lowest and falls on Baizha as drizzle. By day there is singing, on a count. Those who fall are not looked for. The highest seven are kept dark, fenced with paper seals, and their rice is harvested at night.
+
+## The lake on the terraces
+There is a lake up there. People see the underside of it from a barge, a round patch of dark in the cloud, and give it credit for the rain. The Granary keeps beasts on its islands and grows medicines in the mist. A butcher marks a joint according to what the beast ate last. Those marked with a little open mouth go to the locked kitchens. In a dry year the water sinks so far that people on the bank can read the marks through it. An old boatman has taken to drawing them in the dust outside the white towers, beside the names of the cities to which he delivered the sacks.
 
 ## Elders of the Granary
 Granary Mother Mi Qiuyan, Nascent Soul, has stayed in the lotus pagoda for eleven years. Elder Fan runs the trial, round, jolly and exact, and weighs people with a look. Elder Dou keeps the kitchens, thin as a chopstick, gentle with children, never seen to eat. The three send each other notes and are never in one room.
@@ -409,6 +508,9 @@ The western mountains, where the great sects live, as far from the tax as qi can
 ## The Dust
 A yellow plain where a sea was once, with ribs in it that people use for barns. It rains for a week in spring, everybody runs out with bowls, and what comes up afterwards has to feed four towns until the next year. The graves have to be nailed down because of the wind. The caravans for the west start here, camels, tea bricks, bells, guards with scarves up to the eyes, and at the first well each man hands over his name on a slip, in case. The Dust makes the Empire's best soldiers and its best storytellers, both out of the same material, which is waiting.
 
+## What comes out of the Black Bell Battlefield
+A broken spearhead is cheap at the edge of the field. The dear part is having the oath taken out of it. A man who carried one home in his pack spent the next twenty years trying to kill a family he had never heard of, and put it in his will. There are orders of battle on scraps of hide for sale there too. Laid in the right order they teach the spear work of an emperor's guard. A younger branch of a great house will pay for the scrap that orders a retreat. They need their founder's mark on it to prove he deserted his friends before the rout. Only the loyal branches still owe soldiers.
+
 ## The Cold Commandery
 Nine forts, a wall between them, and north of it the grass. The levy spends its two years there. The snow comes in the ninth month and the pay in the fourth. Soldiers sleep in rows and turn over on command, because there is not enough blanket for opinions. Now and then riders of the Steppe come up to the wall, look at it, ask what it is for and trade a horse for a kettle. The commanders write that all is calm. Their letters have been growing more alike since the year before last, down to the blots.
 
@@ -464,6 +566,9 @@ An office can be abolished only by the office that founded it, and many of those
 
 ## The court calendar and the reign names
 Each reign has a name, chosen by a committee for its good omens, and a change of name forgives certain debts and no others. The poor count years by what happened: the year of the eels, the year the bridge fell, the year they came for the bells. It is a punishable offence to use a reign name with a certain tone. The names are taken from a list that the First Emperor wrote for his descendants, ten thousand years of them, all lucky. A librarian worked out how many are left on it. He now breeds bees, a long way from any library, and starts whenever he hears a page being turned.
+
+## Days the court keeps clear
+The almanac goes first to the river shrines. They need time to buy an ox, and there have been years when every shrine was ordered to appease its river on the same morning. The gates shut for an eclipse. A sect can apply to have a stretch of bank cleared for a dangerous breakthrough and the astrologers give it a day. They watch for roads moving among the stars, a matter entered on the public copy as repairs to bridges. A censor with an edict can put off an elder's sitting. One old man made him stay and keep him company until the next good day. The censor's son now comes to relieve him in the afternoons.
 
 # How the Empire came to be
 
@@ -540,11 +645,20 @@ The ninth licence is worth a province. Since the Nine Fallen Halls came down it 
 ## Small sects
 For each great sect there are fifty small ones: three rooms, a goat, a master with a cough and a secret art that he saw once through a fence. They cannot afford a licence and call themselves a wrestling club, a choir, a society for the improvement of handwriting. Some are fraud and most are family. They adopt whoever nobody wants and fall apart over the inheritance of a teapot. Now and then a real master sits in one of them, for the quiet, and lets himself be scolded about the washing up. The great sects send somebody round once a year to look at the pupils, in the way one looks at a neighbour's plums.
 
+## Cloud River Sect
+In the register it is a society for the study of clouds. The Cloud River Sect gives an outer disciple a morning with a book for one merit token. A win in the trial yard can earn a sitting with the Inner Hall Jade Slip. To practise the Inner Gate Cloud Seal one must belong to the inner court and get the assent of the elder of Cloud Hall. Copies are easy to steal. The hand of the pupil who used one is usually still blue when the elder comes round. Secret: the marks down the edge of the cheap outer book give the Moon-Under-Reed Hand. The elder has been waiting for somebody to ask why the marks move when the book is shut.
+
+## The Three-Year Protection Vow
+A family that can get an elder to teach its heir will sometimes find room for a second pupil. Before witnesses the second swears to bring the first home from every duty for three years. There are families that pay the guard's debts as well and send a note to the shops asking for the house price. The guard may shelter under the family name when the magistrate comes asking. In the next town a rival house may be offering money for the same head. Desertion shuts the elder's door. The breath catches every time the deserter goes over a lesson learnt inside it. At the end of service the witnesses come back to hear the heir give release. Prudent guards choose young witnesses.
+
 ## Manners between disciples of two sects
 Name, sect, master, in that order, and the hand open. Whoever climbed earlier is senior, across all sects, and the junior offers the first cup. One never asks after a missing colleague. A disagreement is put off to a later date, with a place, and in the meantime both sides may eat at the same table and usually do. A duel has a witness from a third sect, who is paid by the loser. To lay hands on a disciple of a great sect is to have eleven thousand enemies who have never met you and who all have a day off now and then.
 
 ## How sects go to war
 With an invitation. An elder writes to an elder that it would be a pleasure to see the famous plum trees, and the answer says that this year they have hardly flowered. After the third letter the prices of rice, talismans and bandages rise in all the villages in between. Then disciples are missing on both sides, in twos, while on duty. Actual battles are rare, short and seen from four counties away. In the end some third party gives a dinner, two children are betrothed, and it is found that the map has always looked like that.
+
+## When the roads are closed
+A third party keeps the letters and witnesses the grievance. Then the villages between the mountains get a day to clear the road. Anybody hurt after that has a claim on both sides, and before that on the side that struck first, down to the next life. Outer pupils are usually sent home. If they stay, somebody means to leave a mountain empty. The elders vote before they wake the ground, unless the founder's seal has answered first. A school that brings out the old weapon before it has raised its defences is in desperate trouble. At the peace dinner they settle who keeps the bodies and the books, and how much medicine goes home with each hostage. An invitation to a friendly bout often keeps the best one there another year.
 
 ## The List of Heaven's Regard
 Once a year, on the day of the first frost, the Iron Abacus publishes a sheet with a hundred names on it: the hundred cultivators under thirty for whom the most is to be expected, in order. It is copied by hand through one night and by noon it hangs in every teahouse. Fortunes are bet on it. Families have themselves announced by the number. Whoever stands on it for the first time gets nine proposals of marriage, a flood of cousins and, within the month, the first challenge from somebody who stands below. The Abacus says it only does the sum. The year before last the first line was left empty, with a note: "Known to us."
@@ -576,6 +690,15 @@ Everywhere on the canal there are a few who do not say where they come from, bec
 
 ## Manuals that write back
 There are forbidden books that nobody has written. They turn up in a chest, in a wall, on the stall of a man who has gone to fetch change. They teach well, patiently and with an eye for the reader's faults, and answer in the margin. Pupils of such a book make quick progress. They become a little like it: a certain dryness, a dislike of damp. On the last page there is usually a request. The sects burn these books and first copy out the exercises.
+
+## The Black Sutra Echo
+A reader who goes straight from the Black Sutra to the yard without the prescribed washing may do very well there. Afterwards the writing stands out in the air about the reader. Even an evening spent over a related lesson can bring it up again. At a school very particular about purity somebody will be sent for a screen, and somebody else for the head of the family. A few days of cleansing under supervision generally clear the air. Getting a teacher to take the pupil back is a separate expense. Secret: when the writing runs to the end of the page it gives the author leave to ask a service. The last few characters usually show on the screen.
+
+## Ash-Hunger Circulation
+A cold hearth can put strength back into a person who has learnt Ash-Hunger Circulation. So can the leavings of a funeral fire. The difficulty is that what was spoilt before it burnt goes in too. A man comes off a long road quite fresh and sits down to supper with smoke under his nails. By morning the flesh there may be dead. Another mouthful can get him on his feet again, and the next time he falls a whole street can smell him. A healer needs the better part of a week with clean fire or running water to draw it off. There are pupils who have learnt to bear it from a book kept at the furnaces under seal.
+
+## The Blood-Eating Furnace
+It is said that a person who has been turned back at the same step for half a lifetime can force a way through in an evening with the Blood-Eating Furnace. It brings a very heavy sky down over the house. The first people a pupil can hear under it are the friends who have come to keep watch. Their pulses sound quite distinct and the pupil knows exactly how much strength each has to spare. Some have come out with a scar that warns them when a friend is bleeding a long way off. Others have had to be hunted down before the hunger came back. In the villages the watch is asked to give its names before going in and to answer in the same order afterwards.
 
 # The Long Canal
 
@@ -674,6 +797,9 @@ Nobody in the registry will say how many arts there are. They say five houses, a
 ## Arts that need a permit: the third shelf
 On the third shelf lie death, dreams, fate, karma, the stars, the void, distance, the pure sun and the pure moon, friendships with spirits, demon arts, and whatever a soul can do with a shadow or a doll. What of it is allowed depends on the province and the year. Some things need a permit, others a supervisor, others a funeral. Small sects have lost their mountain because the list was changed while the elders were at breakfast. In the archives they know what these arts have in common: they work, and they fit nowhere. For somebody who is friends with a spirit the form would need a sixth column, with room for two signatures. Secret: a permit is granted to everybody who applies for one, and within the month they have a new neighbour, who is quiet, helpful and good with children.
 
+## Books the law knows by heart
+A family may hide a perfectly lawful trick for keeping pears through the winter in a vault behind a false ancestor. Everybody in Jade Law City knows how Red Furnace Hunger begins. It lets a weak man borrow a very strong afternoon from somebody else's blood. A witness can have him taken up, and there is a formation under the market that feels the rush through the soles of his feet. A warrant for his death goes to the gates and his likeness to the stallholders, who may lose their places for selling him so much as a pear. There are books both hidden and forbidden. A sealed teacher in one will tell a dying reader how to get well by morning. It asks where the reader's friends are sleeping.
+
 ## How the army briefs
 Before a march an officer of the Phase Bureau steps in front of the troops with a painted board. The enemy is Water, because he comes at night. So we are Earth, we stand, and we bring spades. The board has pictures for those who cannot read. The bureau has won more wars than the generals like to hear. Against the Steppe it has a board on which there is a horse and a great deal of white paint, and it has been painted over eleven times. The last version says that the enemy has too little Earth. The officers' private opinion is that the enemy has read it.
 
@@ -704,6 +830,9 @@ The Empire does not deny that people breathe differently abroad. It has a regist
 
 ## The Zhen of the Glass Tide
 A noble family of the eastern coast, whose houses are built out over still water. They know people by their reflection and cannot remember a face, and so a guest is asked to lean over a bowl before dinner. They marry by writing the contract with a wet finger on a full bowl in front of witnesses, and no such contract has ever been disputed. They deal in mirrors, dreams and other people's secrets, and the Jade Curtain is a good customer. None of them has a mirror in the bedroom. Secret: a reflection can be kept when its owner has gone. The family has a cellar with eleven hundred bowls in it, each with a cloth over it, and at night some of them talk.
+
+## A question for the first Zhen
+When the Zhen cannot settle who is to inherit they go down with a lamp and take the cloth off the oldest bowl. The servant who holds the light is chosen for a steady hand and a poor memory. The family ask for advice about tides first, so that anyone listening at the stair will go away. The answers are good, and sometimes they save a whole fleet. Secret: the first of the house still looks up out of that water. Now and then she asks an heir to lean closer. The one who straightens up knows the way about the cellar in the dark, and can remember the faces of the servants.
 
 ## Folds that pay tax
 The Empire keeps a list of its folds, ninety-one of them, and taxes them as farmland. The Study of the Ninth Secretary is on it: the inside of a painting in an inn at Sanhui, with a hut, a pine and a lake, where an official has been hiding from his superiors for two hundred years and still works through his files. The Orchard Behind Noon opens in a wall in Wufeng when the shadows are shortest, and shuts when they are as long as a hand. The Spare Palace was made for an emperor who trusted nobody. It is heated, furnished and guarded, and every emperor since has gone there once to look, and has come back and said nothing. A fold that is missing from the list belongs to whoever finds it and can hold their tongue. Secret: the list has ninety-two entries. The clerks have orders to count again until it is right.
