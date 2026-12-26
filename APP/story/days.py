@@ -59,13 +59,18 @@ def begin(world: World, land: dict) -> None:
 
 
 def born(world: World, everybody: list[dict], embed) -> None:
-    """Whoever is new among them gets a life of their own, and now and then a treasure that they carry."""
-    if not (new := [one for one in everybody if "being" not in one["data"]]):
+    """Whoever is new among them gets a life of their own, and now and then a treasure that they carry. Whoever was shaken may be somebody else now."""
+    new, shaken = [one for one in everybody if "being" not in one["data"]], [one for one in everybody if "shaken" in one["data"]]
+    if not new + shaken:
         return
     others = mind.lived(world)
     for one in new:
         mind.begin(one, embed, others)
+    for one in shaken:
+        mind.turns(one, embed)
     with world.saving():
+        for one in shaken:
+            world.change(one["id"], data=one["data"])
         for one in new:
             world.change(one["id"], data=one["data"])
             treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])

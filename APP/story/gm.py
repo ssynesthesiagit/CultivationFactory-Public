@@ -94,7 +94,7 @@ ITEM | name | what it is | who has it now: a name, or here (a thing that fits in
 GONE | person or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
 FACT | name of a person, place or item | something learned that will still be true next month; what somebody only claims stays theirs: Li says that the well is dry (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
-FEELS | person | +1 | why, toward the character acting (from -3 to +3, only if it changed)
+FEELS | person | +1 | why (for everyone to whom the character acting has done good or harm in this passage; + or - 1: a kindness or a slight, 2: real help or real harm, 3: what they will not forget as long as they live, such as a life saved, a friend sold)
 PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
 DONE | words of the promise | kept or broken
 HEAL | who | what was done for the wound: a salve, a bandage, a doctor's needle (only for a wound that gets better, once between two nights; a fresh one needs no line, the game has counted it)

@@ -17,6 +17,7 @@ import threading
 import time
 
 HOUR, DAY = 60, 1440
+DEEP = 4  # from here on, somebody trusts or hates
 COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)} \
     | {word: number for number, word in zip(range(20, 101, 10), "twenty thirty forty fifty sixty seventy eighty ninety hundred".split())} | {"dozen": 12, "an": 1, "a": 1}
 
@@ -192,6 +193,9 @@ class World:
         self.db.execute(f"UPDATE thing SET {','.join(f'{key}=?' for key in fields)} WHERE id=?", (*fields.values(), thing_id))
         if why:
             self.note(thing_id, why, kind="change")
+        if fields.get("state") == "dead":
+            for row in self.rows("SELECT person FROM bond WHERE toward=? AND score>=?", thing_id, DEEP):
+                self._shaken(row["person"], f"What broke them was the death of {self.thing(thing_id)['name']}.")
         if "name" in fields or "about" in fields:
             row = self.thing(thing_id)
             self._index(f"t{thing_id}", f"{row['name']}. {row['about']}")
@@ -266,7 +270,18 @@ class World:
         return row["score"] if row else 0
 
     def feels(self, person: int, toward: int, change: int, why: str) -> None:
-        self.db.execute("INSERT OR REPLACE INTO bond VALUES(?,?,?,?)", (person, toward, max(-10, min(10, self.bond(person, toward) + change)), why.rstrip(".")))
+        before, by = self.bond(person, toward), self.thing(toward)["name"]
+        if change <= -3 and before >= DEEP:
+            self._shaken(person, f"What broke them was {by}: {why.rstrip('.')}.")
+        elif change >= 3 and abs(before) >= DEEP:  # an enemy spares them, or somebody stands by them once more
+            self._shaken(person, f"What brought them back was {by}: {why.rstrip('.')}.", good=True)
+        self.db.execute("INSERT OR REPLACE INTO bond VALUES(?,?,?,?)", (person, toward, max(-10, min(10, before + change)), why.rstrip(".")))
+
+    def _shaken(self, person: int, what: str, good: bool = False) -> None:
+        """Something so big has happened to somebody that they may not be the same after it (``mind.turns``)."""
+        one = self.thing(person)
+        if one["state"] == "" and one["data"].get("wrong") is good:  # nobody breaks twice, and only who is broken can be brought back
+            self.change(person, data={**one["data"], "shaken": what})
 
     def learns(self, who: list[int], thing_id: int) -> None:
         self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
