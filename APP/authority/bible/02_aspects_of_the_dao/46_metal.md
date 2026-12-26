@@ -129,7 +129,7 @@ Your flesh becomes indestructible celestial bronze-and-starlight metal surrounde
 - **Iron Body Only:** You cannot make ranged Metal attacks beyond 15 feet; gain *Iron Skin Moment* and *Iron-Bone Internal Method* (when eligible) free, plus `+1 AC`.
 - **Needle Ascetic:** You cannot create walls, bells, or Heavy metal barriers; gain `+30 ft` range on *Needle Flick* and *Hundred Needles Fan* free at CL 5.
 - **Loadstone Vow:** You cannot deal Slashing damage with Way of Metal (Bludgeoning/magnetic control only); gain *Loadstone Tug* free and double magnetic push/pull distances.
-- **White Tiger Slaughter:** Gain *White Tiger Glance* free and `+1d6` vs Bloodied foes, but you lose all defensive Metal talents (*Iron Skin*, *Bell-Metal Counter*, *Ore-Root*).
+- **White Tiger Slaughter:** Gain *White Tiger Glance* free and `+1d6` vs Bloodied foes, but you lose all defensive Metal talents (*Iron Skin Moment*, *Bell-Metal Counter*, *Ore-Root Snare*).
 - **Ore-Root Mine:** You draw Metal directly from raw stone and earth—gain *Ore-Sense Breath* free and `+2` Save DC while touching earth/stone, but your Metal talents cost +1 CP while airborne or over open water (resolved via *Open the Outer Ore* Insight).
 
 ---

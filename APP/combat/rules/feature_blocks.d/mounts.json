@@ -1,6 +1,6 @@
 {
   "features": {
-    "BEASTMASTERY_BASE_RIDER_PACKAGE": {
+    "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding": {
       "block": "save_damage_scale",
       "on": "mount",
       "ability": "dex",

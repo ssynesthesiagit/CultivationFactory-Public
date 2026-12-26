@@ -955,7 +955,7 @@
   },
   "tianxia.talent.blood.blood_armament": {
    "text_sha256": "743348d4a5906077603a1a76a221e25421415b85ce1c8992f4c7ea3c3f3afbfb",
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "requirement": null,

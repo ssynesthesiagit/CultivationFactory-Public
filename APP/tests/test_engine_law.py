@@ -34,8 +34,7 @@ CORE_ID_DEBT = {
         "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": 2,
         }),
     "summons": Counter({"tianxia.talent.death.deathless_guard_corpse_command": 2,
-                         "tianxia.talent.beastmastery.lookout_mount_training": 1,
-                         "BEASTMASTERY_BASE_RIDER_PACKAGE": 2}),
+                         "tianxia.talent.beastmastery.lookout_mount_training": 1}),
 }
 ID_PATTERN = re.compile(r"TAL_[A-Z0-9_]+|tianxia\.talent\.|foundation\.|[A-Z0-9_]+_BASE_[A-Z0-9_]+")
 

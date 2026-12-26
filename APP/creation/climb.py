@@ -37,6 +37,7 @@ PURPOSE = {
     "training": "Up to three more arts, if you trained for them: talents, or a new Aspect.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
+    "gift": "Your version of the Aspect brings this talent.",
     "forged": "Moves nobody else has, made from the arts you know.",
     "immortal": "An ability you have, raised by a Dao. One comes with each level from 15 on.",
 }
@@ -78,6 +79,7 @@ class Climb(Walk):
             if cl == first:
                 self.second_path(cl)
             self.grow(cl)
+        self.versions(first - 1)
         self.craft()
 
     def stand(self) -> None:

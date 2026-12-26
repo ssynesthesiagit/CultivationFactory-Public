@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, hidden, mortal, pace, roads, standing
+from . import atlas, great, hidden, mortal, pace, roads, standing, walls
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -17,12 +17,10 @@ FIRST = """{name} has never been in {land}. Show it as somebody from {home} sees
 FOREIGN = " They hear at the first word that {name} comes from another land, and treat them so."
 TRAVELS = """({who} {goes} from {leaves} to {place}, {by}: {days} on the way. {how} It is {when} when they arrive. Tell the way first, in two or three sentences, with one thing from it close up: {sight}. \
 Then {place}. {looks} {eyes} {hand})"""
-NEW = "{name} has never been here: show by these what kind of town it is, and say in plain words what they are. {spots}"
 CITIES = "OTHER TOWNS that people here speak of, with the days on horses and boats, which cost money, and the days on foot: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there. {map}"
 CHARTED, BARE = "{name} has a painted map of the land.", "{name} has no map of the land, and whoever is asked for the way only points. {none}"
 SAILS = "ship sail sea caravan sledge passage"  # whoever says one of these may mean any of the lands
 MANY = 8  # as many towns do people speak of
-AGAIN = "{name} has been here before: show what is still the same and one thing that has changed."
 
 
 def every(scene) -> dict[str, dict]:
@@ -80,7 +78,7 @@ def cities(scene) -> list[dict]:
     """The home town and the cities, for the map."""
     one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
     home = {"title": sheet["town"], "about": next(place["about"] for place in scene.land["places"] if place["name"] == sheet["town"]), "by": atlas.where(scene).get("by", ""), "at": sheet["home"]}
-    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "been": town is home or town["title"] in one.get("been", []), "here": town["at"] == now}
+    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "been": town is home or town["title"] in one.get("been", []), "here": town["at"] == now, "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.read(scene.land["key"], "cities")))]
 
 
@@ -102,17 +100,20 @@ def travels(scene, marks: list[dict], title: str) -> str:
     if met := hidden.crosses(scene, marks, town, leaves.get("title") or land["map"]["town"], foot):
         return met
     far, by, how = atlas.sets_out(scene, marks, town, foot)
-    scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)
+    scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice(walls.hours(scene, town)) * HOUR)
     sight = mortal.chance.choice(land["wayside"]).rstrip(".")
-    place = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town)
+    place, wall = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town), walls.gate(town)
     world.happened(f"{who} left for {title}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
-    scene.on_go(marks, place["name"])
-    world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
-    been = back or title in one["data"].get("been", [])
-    for each in scene.living:
-        each["data"]["been"] = list({*each["data"].get("been", []), title})
+    if late := walls.shut(wall, world.now):
+        eyes = walls.late(scene, marks, wall)
+        pace.begins(scene, {})
+    else:
+        eyes = walls.enters(scene, town)
+        walls.pays(scene, marks, wall)
+        scene.on_go(marks, place["name"])
+        world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
     return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves.get("title") or land["map"]["town"], by=by, days=atlas.label(far), how=how, when=clock_label(world.now),
-                          sight=sight, place=place["name"], looks=place["about"], eyes=AGAIN.format(name=one["name"]) if been else NEW.format(name=one["name"], spots=" ".join(town["lines"])), hand=pace.wakes(scene))
+                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else pace.wakes(scene))
 
 
 def go(scene, marks: list[dict], title: str) -> str:
@@ -141,4 +142,4 @@ def go(scene, marks: list[dict], title: str) -> str:
         hand = pace.HAND.format(matter=more["text"], name=one["name"], record=f"{one['name']} has never seen them before: {new}")
     return GOES.format(who=who, goes="leave" if len(scene.living) > 1 else "leaves", leaves=leaves["name"], by=way["by"], days=far, when=clock_label(world.now), about=way["about"], sight=mortal.chance.choice(way["sights"]),
                        fare=fare, place=start["name"], looks=start["about"],
-                       eyes=(AGAIN if been else FIRST + FOREIGN * (home["speech"] != land["speech"])).format(name=one["name"], land=land["name"], home=home["name"]), hand=hand)
+                       eyes=(walls.AGAIN if been else FIRST + FOREIGN * (home["speech"] != land["speech"])).format(name=one["name"], land=land["name"], home=home["name"]), hand=hand)

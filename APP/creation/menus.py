@@ -10,7 +10,7 @@ from typing import Any
 import path_keys
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat import summons
+from combat import aspect_versions, summons
 from combat.table_advance import base_abilities, base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
@@ -214,6 +214,10 @@ class Menus:
             row["canonical_insight_id"]: {"record": row, "option": {"id": row["canonical_insight_id"], "name": row["display_name"], "line": insight_line(row)}}
             for row in rules.catalog.list_insights()["records"] if row["selectable"]
         }
+        # The versions of each Aspect, with all that is printed: what one gives up stands beside what it brings.
+        self.versions: dict[str, list[dict[str, Any]]] = {}
+        for key, row in aspect_versions.every().items():
+            self.versions.setdefault(row["aspect_id"], []).append({"id": key, "name": row["name"], "line": plain_text(re.sub(r"^\W*\*\*[^*]+\*\*\s*", "", printed[key])), "group": records[row["aspect_id"]]["display_name"]})
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
@@ -221,7 +225,7 @@ class Menus:
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
-        self.names.update({row["id"]: row["name"] for row in self.methods})
+        self.names.update({row["id"]: row["name"] for row in (*self.methods, *(one for rows in self.versions.values() for one in rows))})
 
     @cached_property
     def subpath_aspects(self) -> dict[str, set[str]]:

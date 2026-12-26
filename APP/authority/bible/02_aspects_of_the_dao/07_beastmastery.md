@@ -180,7 +180,7 @@ Use the following statistics for common mounts, hunting beasts, and Tame Creatur
 
 - **Beast Companion *(Tamer)*:** Maintain only **one** Tame Creature (Medium or smaller, CR 1/4 or lower), which becomes a scaling **Bonded Companion** with Beast Nature and automatic Realm Evolutions (see Book 3: *Bonded Companions*).
 - **Monster Tamer *(Tamer)*:** Cannot Tame ordinary Beasts (cannot combine with *Beast Companion*). **Benefit:** Gain **Broad Skills** free and specialize in Monstrosities, spirit beasts, and magical fauna.
-- **Offensive Rider *(Rider)*:** Forgo *Skillful Riding*. **Benefit:** Gain **Skirmish Rider** free, and whenever your mount moves 20+ feet before you hit in melee, add **`+PB`** to damage (`+2 × PB` at CL 10).
+- **Offensive Rider *(Rider)*:** Forgo the *Rider Package* base evasion ability. **Benefit:** Gain **Skirmish Rider** free, and whenever your mount moves 20+ feet before you hit in melee, add **`+PB`** to damage (`+2 × PB` at CL 10).
 - **Gentle Herdkeeper *(Tamer)*:** Cannot learn Coercive talents. **Benefit:** Gain **Wild Speaker** or **Trainer** free, halve Tame training time (4 hours), grant Tame Creatures **`2 × PB` Temporary HP** after Long Rests, and gain Advantage on Animal Handling checks to calm, heal, or negotiate.
 
 ---

@@ -4312,7 +4312,7 @@
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_footing": {
    "text_sha256": "2eb6714f86e5df9ca06e3d4587495c8a9ab7a21f5bcb707b1deb429f363fcd38",
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -39088,7 +39088,7 @@
   },
   "tianxia.talent.blacksmith.strike_the_hidden_flaw_in_heaven_s_tool": {
    "text_sha256": "bef78a7b78d8dd4f3915f0b8bf0cf045fd3705a93a5499f3f0697f64f4cc52aa",
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -159326,7 +159326,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks": {
-   "text_sha256": "cb4390e3ad9830be5315d462dd3b9da9a858a99229a804bc95d725f006cb0234",
+   "text_sha256": "db8181d04e0f47c5d58ee024fe7fa88f5bb0e0e2cd44451d7680ac0fd5b174b0",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -179529,7 +179529,7 @@
   },
   "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze": {
    "text_sha256": "06122aa4f1ee6a60ff8a3b1d9716287489a4a1288d2cde00dbdb98b330030188",
-   "effects": null,
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,

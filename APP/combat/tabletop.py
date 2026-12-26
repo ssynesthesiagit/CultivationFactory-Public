@@ -2899,7 +2899,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             status = "info"
         elif button:
             status = _button_status(button)
-        elif record_id in automated:
+        elif record_id in automated or kind == "Version":
             status = "auto"
         else:
             status = "gm"
@@ -2962,7 +2962,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             # its canonical id). Listing it would repeat one printed talent or show a bare id.
             continue
         kind = "Background talent" if record_id == background_id else (
-            {"base_ability": "Base ability", "path_synergy": "Path bonus"}.get(info.get("kind"), "Talent"))
+            {"base_ability": "Base ability", "path_synergy": "Path bonus", "aspect_version": "Version"}.get(info.get("kind"), "Talent"))
         extra_rows.append(({"record_id": record_id, "display_name": info.get("name") or record_id,
                             "full_description": info.get("description") or "", "one_line_description": "",
                             "acquisition_cl": added_cls.get(record_id), "parent_aspect_id": info.get("aspect_id")}, kind))

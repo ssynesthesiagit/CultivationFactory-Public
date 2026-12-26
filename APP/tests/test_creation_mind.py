@@ -195,3 +195,22 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"], raised["name"]]
     table.undo_level(made)  # it goes with its level
     assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"]]
+
+
+def test_a_version_of_an_aspect_closes_what_it_gives_up_and_brings_its_gift(catalog_environment):
+    """Otherwise the player pays for a version and keeps what it should cost, or never gets the talent it promises."""
+    state = create_app(catalog_environment["settings"]).state
+    rules, table = state.creation.rules(), state.agent_seats.table
+    version, home = "version.athletics.pure_physical_discipline", "tianxia.aspect.athletics"
+    plain = core.fill(rules, {"id": "x", "level": 3, "power": "supporting", "choices": {"path": ["tianxia.path.body_refining"], "aspect": [home]}}, seed=3)
+    assert "versions" not in plain["choices"]  # nobody gives something up unasked
+    chosen = {**plain, "choices": {**plain["choices"], "versions": [version]}}
+    gift, = (slot for slot in Walk(rules, rules.menus, chosen).missing if slot.startswith("gift:"))
+    draft = core.fill(rules, chosen, seed=3)
+    project = state.creation.make(draft)
+    have = table_advance.known(table.combat._factory_owner_sheet(project))["talents"]
+    assert version in have and draft["choices"][gift][0] in have
+    offered = {row["id"]: row for row in table.advancement(project)["talents"]}
+    closed, = (row for key, row in offered.items() if "flash_step" in key and row["aspect_id"] == home)
+    others = [row for key, row in offered.items() if key.startswith("version.athletics.")]
+    assert "closed by Pure Physical Discipline" in closed["reasons"] and not any(row["legal"] for row in others)

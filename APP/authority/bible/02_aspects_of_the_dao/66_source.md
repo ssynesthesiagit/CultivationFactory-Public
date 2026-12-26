@@ -131,7 +131,8 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 - **Marked Source-Seal Scripture:** Warning/Reading seals are visibly glowing and last **10 minutes** (Advantage reading your own seals).
 - **Terrain-Bound Source Scripture:** Add **`+PB` damage** to *Source Pulse* and cast *Source Seal* at 30 ft on continuous stone; cannot use CP Source talents off mineral ground.
 - **Conservative Sealstone Scripture:** *Stillness Seal* lasts **10 minutes**; 1/SR prevent a triggered source hazard/cursed stone discharge within 30 ft.
-- **Bright Source / Heavy Vein Methods:** Default *Bright Source* deals **Radiant** (`+PB` vs undead/constructs/coffin-stone guardians); *Heavy Vein* deals **Bludgeoning** and increases *Source Pulse* slow to **-15 ft**.
+- **Bright Source Method:** Trade *Source Pulse*'s default Bludgeoning/Force choice for **Radiant** damage, adding **`+PB` damage** against undead, constructs, and coffin-stone guardians.
+- **Heavy Vein Method:** Trade *Source Pulse*'s Radiant/Force flexibility for **Bludgeoning** damage, increasing *Source Pulse*'s Speed reduction to **`-15 feet`**.
 - **Blood-Dust Source Scripture *(Forbidden)*:** Mix blood/bone dust for **`+1` Save DC** on sealing talents (1/SR), drawing dark-sect stigma.
 
 ---

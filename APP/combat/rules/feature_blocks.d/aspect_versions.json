@@ -1,0 +1,1058 @@
+{
+ "features": {
+  "version.athletics.pure_physical_discipline": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
+  },
+  "version.protection.protected_soul": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.protection"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "keeps_compiling": true,
+     "defenses": [
+      {
+       "kind": "save_advantage",
+       "against": [
+        "concentration"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "version.force.returning_wave_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "TAL_FORCE_COUNTERPRESSURE"
+     ],
+     "amount": 99,
+     "minimum": 0,
+     "once": "fight"
+    }
+   ]
+  },
+  "version.air.breath_bound_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Breath-Bound Scripture",
+     "op": "bonus",
+     "abilities": [
+      "CON"
+     ],
+     "against": [
+      "breath",
+      "gas",
+      "concentration"
+     ],
+     "bonus": [
+      2
+     ]
+    }
+   ]
+  },
+  "version.air.sleeve_fan_dependency": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "AIR_BASE_GATHER_CURRENT",
+      "tianxia.talent.air.wind_wall_guard_current"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.alchemy.poison_furnace": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "POISON"
+     ],
+     "where": {
+      "aspects": [
+       "tianxia.aspect.alchemy"
+      ]
+     }
+    }
+   ]
+  },
+  "version.athletics.tool_path_acrobat": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Tool-Path Acrobat",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "athletics",
+      "acrobatics"
+     ],
+     "limit": "turn"
+    }
+   ]
+  },
+  "version.barrage.archer_s_rhythm": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "range_reach",
+     "ft": 30,
+     "group": "bow"
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "keeps_compiling": true,
+     "defenses": [
+      {
+       "kind": "ignore_cover",
+       "amount": 2,
+       "where": {
+        "with": [
+         "bow",
+         "crossbow"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "version.barrage.mobile_fusillade": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ],
+   "also": [
+    {
+     "block": "motion",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "kind": "oa_disadvantage",
+       "self": "wielding ranged"
+      }
+     ]
+    }
+   ]
+  },
+  "version.berserker.pain_forged_body": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": [
+      "adrenaline",
+      "bloodied"
+     ]
+    }
+   ]
+  },
+  "version.blood.physician_s_lineage": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "BLOOD_BASE_COAGULATE",
+      "tianxia.talent.blood.blood_mending",
+      "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#blood_hound",
+      "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension#bloodline_ascension",
+      "tianxia.talent.blood.open_the_veins_bloodline_awakening#bloodline_awakening",
+      "tianxia.talent.blood.shared_veins_bloodline_reading_rites#bloodline_reading",
+      "tianxia.talent.blood.shared_veins_bloodline_reading_rites#shared_veins"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.daemonic_cultivation.corpse_demon_scripture": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "NECROTIC"
+     ],
+     "requires_self": "demon_seed"
+    }
+   ]
+  },
+  "version.dark.meld_into_dark": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "DARK_BASE_MELD_TAGS",
+      "TAL_DARK_MELD",
+      "TAL_DARK_PERSISTENT_MELD",
+      "tianxia.talent.dark.eternal_darkness_shadow_walker#shadow_walker",
+      "tianxia.talent.dark.lightless_penumbra_meld_augment",
+      "tianxia.talent.dark.rapid_meld_cl_5",
+      "version.dark.meld_into_dark"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.dark.shadow_dependence": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.dark.darkness_augments_utility#directional_darkness",
+      "tianxia.talent.dark.darkness_augments_utility#greater_darkness",
+      "tianxia.talent.dark.darkness_augments_utility#obfuscation"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.dreams.keeper_of_quiet_dreams": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "DREAMS_BASE_RESTFUL_DREAM",
+      "tianxia.talent.dreams.dream_road_thousand_night_repose_rites",
+      "tianxia.talent.dreams.dream_road_thousand_night_repose_rites#dream_road",
+      "tianxia.talent.dreams.dream_road_thousand_night_repose_rites#thousand_night_repose",
+      "tianxia.talent.dreams.dream_ward_reaction_30_ft_1_cp",
+      "tianxia.talent.dreams.dream_whisper_rite_10_min_same_plane_1_cp",
+      "tianxia.talent.dreams.gentle_awakening_action_touch",
+      "tianxia.talent.dreams.lucid_escape_waking_dream_passage_dreamwalk",
+      "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.drunken_style.prop_bound_fool": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Prop-Bound Fool",
+     "op": "bonus",
+     "rolls": [
+      "attack"
+     ],
+     "weapon": [
+      "improvised"
+     ],
+     "bonus": [
+      1
+     ]
+    }
+   ]
+  },
+  "version.dual_wielding.skirmisher_s_pair": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10,
+     "self": [
+      "paired",
+      "not heavy_armor"
+     ]
+    }
+   ]
+  },
+  "version.earth.mountain_root_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Mountain-Root Scripture",
+     "who": "enemy",
+     "op": "bonus",
+     "bonus": [
+      2
+     ],
+     "aspect": "tianxia.aspect.earth",
+     "self": "grounded"
+    }
+   ]
+  },
+  "version.flowers.rooted_garden": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.flowers"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.force.still_air_architect": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.force.barriers_counters_movement#momentary_rampart",
+      "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall",
+      "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air",
+      "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.dual_wielding.matched_blades_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Matched Blades",
+     "op": "bonus",
+     "who": "self",
+     "rolls": [
+      "attack"
+     ],
+     "when": "before",
+     "self": "paired",
+     "other": "struck 1",
+     "bonus": [
+      1
+     ]
+    }
+   ]
+  },
+  "version.guardian.resilient_the_wall_without_a_name": {
+   "block": "held_harm",
+   "per_cl": 1,
+   "keeps_compiling": true
+  },
+  "version.guardian.without_delay_the_immediate_sentinel": {
+   "block": "held_harm",
+   "times": 0,
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "initiative",
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "version.ice.snow_seal_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Snow-Seal",
+     "op": "bonus",
+     "who": "enemy",
+     "aspect": "tianxia.aspect.ice",
+     "roller": "marked fracture mark",
+     "bonus": [
+      2
+     ]
+    }
+   ]
+  },
+  "version.imbuement.vessel_focus_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.imbuement"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.imbuement.touch_only_inscription": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.imbuement.touch_carried_mandate_1_cp_on_weapon_unarmed_spell_hit"
+     ],
+     "amount": 99,
+     "minimum": 0,
+     "once": "fight"
+    }
+   ]
+  },
+  "version.ink.brush_bound_calligrapher": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "more": {
+    "ink mark": 2
+   }
+  },
+  "version.ink.blood_ink_heresy": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Blood-Ink Heresy",
+     "op": "disadvantage",
+     "who": "enemy",
+     "when": "before",
+     "limit": "round",
+     "of": [
+      "tianxia.talent.ink.combat_strokes_mobility#binding_script",
+      "tianxia.talent.ink.combat_strokes_mobility#hooked_character",
+      "tianxia.talent.ink.ink_domain",
+      "tianxia.talent.ink.ink_domain#ink_domain",
+      "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush",
+      "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison",
+      "tianxia.talent.ink.seals_scripts#soul_staining_ink",
+      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes",
+      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes",
+      "tianxia.talent.ink.true_name_calligraphy",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "hp_cost",
+        "formula": "pb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "version.iron_fist.iron_wall_boxer": {
+   "block": "natural_weapon",
+   "name": "Iron Wall",
+   "dice_by_cl": [
+    [
+     1,
+     4,
+     1,
+     8
+    ],
+    [
+     5,
+     9,
+     1,
+     10
+    ],
+    [
+     10,
+     14,
+     1,
+     12
+    ],
+    [
+     15,
+     40,
+     2,
+     6
+    ]
+   ],
+   "abilities": [
+    "STR",
+    "DEX",
+    "CON"
+   ]
+  },
+  "version.iron_fist.kicking_tempest_scripture": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
+  },
+  "version.jester.dancing_acrobat": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
+  },
+  "version.karma.blood_price_ledger": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "more": {
+    "debt imprint": 1
+   },
+   "also": [
+    {
+     "block": "mark_caps",
+     "keeps_compiling": true,
+     "more": {
+      "grace imprint": 1
+     }
+    }
+   ]
+  },
+  "version.life.rooted_infirmary_bound_medicine_quiet_clinic": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.life"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.lightning.grounded_conductor": {
+   "block": "condition_immunity",
+   "keeps_compiling": true,
+   "conditions": [
+    "forced_movement"
+   ],
+   "self": "grounded",
+   "also": [
+    {
+     "block": "passive_traits",
+     "keeps_compiling": true,
+     "passive_traits": [
+      {
+       "kind": "technique_cheaper",
+       "of": [
+        "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward",
+        "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge"
+       ],
+       "amount": 1,
+       "minimum": 0
+      }
+     ]
+    }
+   ]
+  },
+  "version.magma.obsidian_glass": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac",
+     "amount": 1
+    }
+   ]
+  },
+  "version.metal.iron_body_only": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac",
+     "amount": 1
+    }
+   ]
+  },
+  "version.metal.ore_root_mine": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Ore-Root Mine",
+     "op": "bonus",
+     "who": "enemy",
+     "aspect": "tianxia.aspect.metal",
+     "self": "grounded",
+     "bonus": [
+      2
+     ]
+    }
+   ]
+  },
+  "version.monkey_style.golden_hoop_staff": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Golden Hoop Staff",
+     "op": "bonus",
+     "rolls": [
+      "attack"
+     ],
+     "weapon": [
+      "staff"
+     ],
+     "bonus": [
+      1
+     ]
+    }
+   ]
+  },
+  "version.monkey_style.peach_thief": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Peach-Thief",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "sleight_of_hand",
+      "stealth"
+     ]
+    }
+   ]
+  },
+  "version.monkey_style.cloud_skipping": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 10
+    }
+   ]
+  },
+  "version.monkey_style.beast_brother_ape": {
+   "block": "natural_weapon",
+   "name": "Ape Fist",
+   "dice_by_cl": [
+    [
+     1,
+     4,
+     1,
+     8
+    ],
+    [
+     5,
+     9,
+     1,
+     10
+    ],
+    [
+     10,
+     14,
+     1,
+     12
+    ],
+    [
+     15,
+     40,
+     2,
+     6
+    ]
+   ],
+   "abilities": [
+    "STR",
+    "DEX"
+   ]
+  },
+  "version.music.soloist": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.aspect.music"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.protection.limited_protection_aegis": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "PROTECTION_BASE_AEGIS",
+      "PROTECTION_BASE_ARMORED_AEGIS",
+      "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#heaven_sheltering_aegis"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.protection.limited_protection_ward": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "PROTECTION_BASE_WARD",
+      "PROTECTION_BASE_BARRIER_WARD",
+      "tianxia.talent.protection.counter_magic_exclusion_wards#exclusion",
+      "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#citadel_of_one_breath"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  },
+  "version.radiance.blinding_mercy_variant": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_cleansing_wave",
+      "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_gate_ward",
+      "tianxia.talent.radiance.core_solar_exorcism_arts#halo_of_the_merciful_sovereign",
+      "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp",
+      "tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart",
+      "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp",
+      "tianxia.talent.radiance.mercy_of_morning_ward_bonus_action_30_ft_1_cp",
+      "tianxia.talent.radiance.sovereign_dawn_arts#resurrection_of_the_morning_breath",
+      "version.radiance.gentle_dawn_variant"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.shadow.born_in_absence": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Born in Absence",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "skills": [
+      "stealth"
+     ],
+     "self": "magical_darkness|inside darkness"
+    }
+   ]
+  },
+  "version.shield.passive_blocker": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": [
+      "shielded",
+      "unmoved"
+     ]
+    }
+   ]
+  },
+  "version.sniper.close_quarters_shooter": {
+   "block": "attack_mode_removal",
+   "remove": [
+    "DISADVANTAGE:close"
+   ]
+  },
+  "version.sound.bell_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#bell_of_clarity",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#bell_that_breaks_the_formation",
+      "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.sound.voiceless_sound_scripture": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#steal_voice"
+     ]
+    }
+   ]
+  },
+  "version.sound.echo_hermit_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#echo_decoy",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#resonance_mirror",
+      "tianxia.talent.sound.sovereign_sound_cataclysms#ten_thousand_echoes_field"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.space.threshold_duelist_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.space.folded_reach_bonus_action_1_cp"
+     ],
+     "amount": 99,
+     "minimum": 0,
+     "once": "fight"
+    }
+   ]
+  },
+  "version.spear.heavy_profound_spear": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "effective_size",
+     "steps": 1,
+     "roles": [
+      "resist"
+     ],
+     "purposes": [
+      "shove"
+     ]
+    }
+   ]
+  },
+  "version.spear.cavalry_spear_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "opportunity_reach",
+     "ft": 5,
+     "group": "spear",
+     "self": "mounted"
+    }
+   ]
+  },
+  "version.sword.ten_thousand_sword_controller": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.thread.red_thread_oath_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Red-Thread Oath",
+     "op": "advantage",
+     "who": "ally",
+     "rolls": [
+      "save"
+     ],
+     "range_ft": 30,
+     "roller": "marked Thread Line",
+     "against": [
+      "charmed",
+      "frightened"
+     ]
+    }
+   ]
+  },
+  "version.water.mercy_rain_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+      "tianxia.talent.water.living_current_water_pressure#restorative_waters"
+     ],
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
+  "version.wax.honeyed_soft_wax_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Honeyed Soft Wax",
+     "op": "disadvantage",
+     "who": "enemy",
+     "rolls": [
+      "check"
+     ],
+     "against": [
+      "grappled",
+      "restrained"
+     ],
+     "roller": "inside soft wax"
+    }
+   ]
+  },
+  "version.weather.courtyard_weather_scripture": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Courtyard Weather",
+     "who": "enemy",
+     "op": "penalty",
+     "bonus": [
+      1
+     ],
+     "aspect": "tianxia.aspect.weather",
+     "self": "inside wind weather|inside rain weather|inside cold weather|inside heat weather|inside dry weather|inside thunder weather"
+    }
+   ]
+  },
+  "version.weather.vessel_bound_weather_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.weather.foundation_atmospheric_control#sudden_shift"
+     ],
+     "amount": 99,
+     "minimum": 0,
+     "once": "fight"
+    }
+   ]
+  },
+  "version.wrestling.mountain_wrestling_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "effective_size",
+     "steps": 1,
+     "roles": [
+      "act",
+      "resist"
+     ],
+     "purposes": [
+      "grapple",
+      "shove",
+      "forced",
+      "prone",
+      "comparison",
+      "brutal_shove",
+      "overrun",
+      "carrying",
+      "dragging",
+      "wrestling",
+      "living_weapon"
+     ]
+    }
+   ]
+  },
+  "version.yin.waning_assassin": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "more": {
+    "waning mark": -1
+   }
+  },
+  "version.earth.road_builder_scripture": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": [
+      "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent",
+      "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation"
+     ],
+     "amount": 1,
+     "minimum": 0
+    }
+   ]
+  }
+ }
+}

@@ -136,8 +136,8 @@ You touch the impossible silent instant before an enemy's next breath even begin
 
 ## Variant Scriptures
 
-- **Physician's Hand:** Learn *Gentle Release* instead of *Numbing Point* at CL 1; gain `+key mod` on all healing/diagnostic checks, but closing a Seal on an unwilling enemy requires expending Martial Focus.
-- **Killer's Hand:** Cannot learn *Gentle Release*, *Life Gate Touch*, or *Return the Broken Pulse*; your first Point applied each round to a Bloodied target deals **`+PB` Psychic or Necrotic** (`+2d6` at CL 10).
+- **Physician's Hand:** Learn *Pulse Diagnosis & Gentle Release* instead of *Numbing Point* at CL 1; gain `+key mod` on all healing/diagnostic checks, but closing a Seal on an unwilling enemy requires expending Martial Focus.
+- **Killer's Hand:** Cannot learn *Pulse Diagnosis & Gentle Release*, *Life Gate Touch*, or *Return the Broken Pulse*; your first Point applied each round to a Bloodied target deals **`+PB` Psychic or Necrotic** (`+2d6` at CL 10).
 - **Weapon-Point Stylist:** Trade Medicine/Sleight of Hand proficiency to treat any melee attacks with one chosen precise weapon (dagger, shortsword, spear, whip, jian, needle-ring) as *Precision Contact*.
 
 ---

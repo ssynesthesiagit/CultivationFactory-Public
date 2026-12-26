@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, scars, signs, souls, standing, stones, treasures
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, scars, signs, souls, standing, stones, treasures, walls
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -484,7 +484,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), great.page(self), mysteries.page(self), caves.page(self), stones.page(self), roads.page(self), halls.page(self), crossing.page(self)))
+        out += filter(None, (standing.offers(self), great.page(self), mysteries.page(self), caves.page(self), stones.page(self), roads.page(self), halls.page(self), walls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -664,6 +664,8 @@ class Scene:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = self._known(name, "place")
+        if not walls.lets(self, marks, world.thing(world.town(found["id"]))["name"] if found else inside):
+            return
         if not found:
             parent = self._known(inside, "place") if inside else None
             if not parent and inside:

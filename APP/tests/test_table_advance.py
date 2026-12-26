@@ -44,7 +44,7 @@ def _service(tmp_path, catalog):
 
 
 def test_a_talent_is_legal_only_when_its_prerequisites_hold():
-    record = {"typed_constraints": [{"kind": "minimum_cl", "value": 5, "scope": "acquisition"},
+    record = {"canonical_talent_id": "TAL_Y", "typed_constraints": [{"kind": "minimum_cl", "value": 5, "scope": "acquisition"},
                                     {"kind": "owning_aspect", "target_id": "tianxia.aspect.stars", "scope": "acquisition"},
                                     {"kind": "talent", "target_id": "TAL_X", "alternative_id": "a1", "scope": "acquisition", "display_name": "X"}],
               "prerequisite_clauses": [{"alternatives": [{"alternative_id": "a1"}], "body": "X, CL 5+", "scope": "acquisition"}]}

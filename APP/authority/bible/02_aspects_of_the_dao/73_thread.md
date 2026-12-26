@@ -124,7 +124,7 @@ You pluck one fundamental causal thread uniting two things on the battlefield—
 - **Qi-Silk Scripture:** Qi Threads cost CP unless melee weapon hits; gain **`+15 ft` Qi Thread range** and turn Qi Threads invisible at will.
 - **Needle-Mender Scripture:** *Cutting Thread* drops 1 die step (`d6`); *Surgeon's Stitch* & *Meridian Stitch* heal **`+PB` extra HP** and grant Advantage diagnosing injuries/poisons.
 - **Razor-Silk Scripture:** Healing talents cannot restore CP/Exhaustion; 1/turn add **`+PB` Slashing** when cutting a creature already tethered by your Thread Line.
-- **Red-Thread Oath Scripture:** Cannot use *Borrowed Limb*; *Red Thread of Debt* lasts **7 days** and tethered allies within 30 ft gain Advantage vs Charmed/Frightened.
+- **Red-Thread Oath Scripture:** Cannot use *Borrowed Limb Scripture*; *Red Thread of Debt* lasts **7 days** and tethered allies within 30 ft gain Advantage vs Charmed/Frightened.
 - **Body Loom Scripture *(Body Refining)*:** External anchors capped at 30 ft without CP; use **your Body Refining key ability** for all Thread rolls/DCs and gain **`PB` Temp HP** (1/round) on *Threaded Strike*.
 
 ---

@@ -9,6 +9,7 @@ from tests.h1_support import mechanics, script
 
 QI = "resource:core.qi"
 UNTIL = {"duration": "until_removed", "applies_to": "target"}
+FORCE = "tianxia.talent.force."
 WHIP, STEP = "tianxia.talent.water.living_current_water_pressure#water_whip", "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step"
 
 
@@ -258,3 +259,24 @@ def test_a_critical_hit_on_an_ally_becomes_a_hit():
     beside = typed_reactions.offer_critical_hit(f.e, f.foe, f.ally)
     f.ally.position = f.me.position.model_copy(update={"y": f.me.position.y + 4})
     assert (beside, typed_reactions.offer_critical_hit(f.e, f.foe, f.ally)) == (False, True)
+
+
+@pytest.mark.parametrize("version, first, more", [("version.force.returning_wave_scripture", 0, 4), (None, 1, 0)])
+def test_a_version_makes_a_reaction_free_once_and_adds_to_what_is_stored(version, first, more):
+    """Otherwise a Reaction asks its full price whatever makes it cheaper, and "+PB stored" empties the whole store."""
+    f = Fight([FORCE + "kinetic_reservoir_unbroken_brace_rebounding_passage", "TAL_FORCE_COUNTERPRESSURE", "TAL_FORCE_IMPACT", *filter(None, [version])], qi=20, cl=10)
+    for spent in (first, first + 1):
+        f.foe_hits(24, "SLASHING", who=ME)
+        assert f.pool("qi") == 20 - spent
+        f.next_round()
+    f.foe_hits(24, "SLASHING", who=ME)
+    stored = next(c.data["holds"] for c in f.me.conditions.values() if c.condition_id.endswith("kinetic_reservoir"))
+    f.me_uses("Impact: Melee", target=FOE)
+    assert [e.payload["hp_damage"] for e in f.e.events if e.payload.get("damage_label") == "Kinetic Reservoir"] == [stored + more]
+
+
+def test_a_version_spares_allies_in_an_area():
+    """Otherwise Hearth Flame gives up its bigger dice for nothing: its fire burns friends as before."""
+    f = Fight(["FIRE_BASE_CONFLAGRATION", "version.fire.hearth_flame"], qi=20, cl=10)
+    f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith(f"Conflagration at {f.foe.position.x},{f.foe.position.y}")))
+    assert f.ally.current_hp == f.ally.maximum_hp and f.foe.current_hp < f.foe.maximum_hp

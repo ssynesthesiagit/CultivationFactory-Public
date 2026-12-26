@@ -122,7 +122,8 @@ For one transcendent heartbeat, your promise outlasts catastrophe itself:
 
 ## Variant Scriptures
 
-- **Limited Protection:** Choose **Aegis** (keeps Succor) OR **Ward** (keeps Barrier); lose the unchosen half, and permanently **reduce all CP costs on your chosen half by 1 (min 0)**.
+- **Limited Protection — Aegis:** Give up **Ward** (and Barrier talents); permanently **reduce all CP costs on Aegis and Succor talents by 1 (min 0)**.
+- **Limited Protection — Ward:** Give up **Aegis** (and Succor talents); permanently **reduce all CP costs on Ward and Barrier talents by 1 (min 0)**.
 - **Protected Soul:** Your Aegises only affect **yourself**, and your Wards end if you leave them; in exchange, self-Aegises last **8 hours**, reduce Aegis/Ward CP cost by **1 (min 0)** once per turn, and grant **Advantage on Concentration saves** for Protection effects.
 
 ---

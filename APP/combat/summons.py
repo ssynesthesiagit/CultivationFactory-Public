@@ -319,7 +319,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     # Mounts (combat/mounts.py): a rider with the Rider Package starts the fight in the saddle of a
     # Large beast; the sheet's ``mount`` pick ("" = none) replaces the default.
     options["mounts"] = [{"key": key, "name": row["name"]} for key, row in (table.get("beasts") or {}).items() if row.get("mountable")]
-    if "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned and all(need in owned for need in (table["sources"].get("rider") or {}).get("requires") or []):
+    rider = owned >= set(table["sources"]["rider"]["requires"])
+    if rider:
         chosen_mount = plan["mount"] if "mount" in plan else table.get("mount_default", "")
         if chosen_mount in (table.get("beasts") or {}) and table["beasts"][chosen_mount].get("mountable"):
             groups.append((f"mount.{chosen_mount}", "rider", table["sources"]["rider"], table["beasts"][chosen_mount], 1))
@@ -327,7 +328,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         else:
             options["mount"] = ""
     trained = "tianxia.talent.beastmastery.lookout_mount_training" in owned  # 07_beastmastery.md, Mount Training
-    riding = trained or "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned
+    riding = trained or rider
     for key, source_id, source, creature, count in groups:
         extra = [row for row_id, row in (table.get("improvements") or {}).items() if row_id in owned and {*([row["creature"]] if isinstance(row["creature"], str) else row["creature"])} & {key, source.get("family"), source.get("kin")}]
         for index in range(max(0, count)):

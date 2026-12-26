@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, war
+from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -945,6 +945,42 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     assert not crossing.meant(scene, "I travel to Xiazhou and sail to Yamato.") and not roads.page(scene)
     assert not play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")["stays"]
     assert play.act(friend, "The barge, for two.", "TIME | 1 hour", kind="travel", text="Xiazhou")["place"]["name"] == "Xiazhou"
+
+
+def test_a_walled_city_bars_its_gate_and_somebody_who_comes_too_late_is_outside(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(danger, "presses", lambda *_: None)  # and nobody there would use force
+    monkeypatch.setattr(walls, "COMES", (20,))
+    walled = atlas.read("jambudvipa", "cities")
+    assert all(walls.gate(town)["law"] for town in walled.values())
+    who, world = disciple(play, land="jambudvipa", coin=1000)
+    late = lambda title: play.act(who, "The dyke road.", "TIME | 1 hour", kind="travel", text=title)
+    falls = lambda die: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: die if (low, high) == (1, 20) else low)
+    assert "THE WALL OF Navadvara" in walls.page(gm.Scene(world, who["party"], who["player"]))
+    seen = late("Kosal")
+    left = seen["you"]["coin"]
+    assert (seen["place"]["name"], seen["map"]["in"]) == ("Before the Gate of Kosal", "") and next(one for one in seen["cities"] if one["here"])["title"] == "Kosal" and "opens at first light" in seen["wall"]
+    assert "The gate of Kosal is barred until first light" in play.asked[-2] and "what kind of town it is" not in play.asked[-2]
+    seen = play.act(who, "You knock, and somebody laughs.", "TIME | 1 minute\nGO | Kosal")  # a passage that says so opens no gate
+    assert seen["place"]["name"] == "Before the Gate of Kosal" and "THE GATE OF Kosal IS BARRED" in play.asked[-2]
+    falls(20)
+    seen = play.act(who, "Athletics | fair | scratch | nobody | plain | to get over the wall", "On top of the wall.", "TIME | 1 minute")
+    seen = play.act(who, "Down on the other side.", "TIME | 1 minute\nGO | Kosal")  # the way down is told in a passage of its own
+    assert (seen["place"]["name"], seen["you"]["coin"], seen["wall"]) == ("Kosal", left, "")  # nobody asks for a toll up there
+    assert "THE WALL OF Kosal" in walls.page(gm.Scene(world, who["party"], who["player"]))
+    seen = late("Saptasetu")
+    falls(1)
+    left, hp = seen["you"]["coin"], seen["you"]["hp"]
+    seen = play.act(who, "Feet in the water, and then the gate.", "TIME | 1 hour", kind="sleep", text="")
+    assert (seen["place"]["name"], seen["you"]["coin"], seen["you"]["hp"], world.now % 1440) == ("Saptasetu", left - 2, hp - 2, 5 * 60) and "It found them before they saw it" in play.asked[-2] and walled["Saptasetu"]["lines"][0] in play.asked[-2]
+    monkeypatch.setattr(walls, "COMES", (9, 20))
+    assert walls.hours(gm.Scene(world, who["party"], who["player"]), walled["Saptasetu"]) == [9]  # whoever has been there knows better
+    monkeypatch.setattr(walls, "COMES", (20,))
+    left = late("Talapur")["you"]["coin"]
+    scene_is(play, who, 1)
+    seen = play.act(who, "That is settled.", "The bar comes off.", "TIME | 1 minute")
+    assert (seen["place"]["name"], seen["you"]["coin"]) == ("Talapur", left - walls.gate(walled["Talapur"])["cost"]) and "The bar comes off the gate of Talapur" in play.asked[-2]
 
 
 def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):

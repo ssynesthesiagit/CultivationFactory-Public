@@ -1288,7 +1288,7 @@
    "variant_name": "Living Bulwark Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 135
+    "line": 136
    },
    "access": {
     "kind": "insight_upgrade",
@@ -1364,6 +1364,23 @@
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
    }
+  },
+  "tianxia.brvariant.qiweaving.martial-meridian-tool": {
+   "aspect_id": "tianxia.aspect.qiweaving",
+   "aspect_name": "Qiweaving",
+   "variant_name": "Martial Meridian Tool",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
+    "line": 141
+   },
+   "access": {
+    "kind": "variant_is_access",
+    "insight_id": null,
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": null
+   },
+   "key_ability": null,
+   "payment": null
   },
   "tianxia.brvariant.retribution.rooted-answer-scripture": {
    "aspect_id": "tianxia.aspect.retribution",
@@ -1597,7 +1614,7 @@
    "variant_name": "Stone-Bone Source Body",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 142
+    "line": 143
    },
    "access": {
     "kind": "insight_upgrade",
@@ -2419,8 +2436,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 138,
-    "file_sha256": "19476b55776fcde75af2bc7915e9e76d57c377cc68b753ec0bd8a410c5258b80",
+    "line": 139,
+    "file_sha256": "aa3d7e9e3272a0654123f0c376669c87d7d593539a486db9a2e8dea01543a7a5",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2600,7 +2617,7 @@
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
     "line": 132,
-    "file_sha256": "dfb1d4f9d9c7766c8cfadf1fd5a2d132d3a781b2c68777c3c86a5362fb7ae69b",
+    "file_sha256": "0dd23065c2a62c430ed9460f0a965084fb49992894dc996263f7820d84075e76",
     "printed_prerequisite": "Body Refining, CL 4+"
    }
   },
@@ -2740,8 +2757,8 @@
    },
    "source_provenance": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 147,
-    "file_sha256": "99724788c569acd4319ac2b9394fe08ae4998143909714ec07eb5c7ffcf71db9",
+    "line": 148,
+    "file_sha256": "4cec4bdb6a39c7c24d4f1ecb81c8fa5430fbfa930c7fcf01064cb938cd6fd150",
     "printed_prerequisite": "Body Refining, CL 4+, CON 15+"
    }
   },

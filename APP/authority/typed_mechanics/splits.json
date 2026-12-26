@@ -1,4 +1,5 @@
 {
+ "BEASTMASTERY_BASE_RIDER_PACKAGE": {"text_sha256": "7b226c65eddf627ea47506b4b27f51951103020e3c49e3f1d2ba26e03f0af7ea", "reviewer": "claude", "reviewed_on": "2026-12-25", "abilities": [{"key": "steed", "name": "Rider Package", "text_lines": [0], "text_sha256": "4058893b07faf0a1e350d37e519de833d237e1b1e58a36c2dbc85fc3f481b3ec"}, {"key": "skillful_riding", "name": "Skillful Riding", "text_lines": [1], "text_sha256": "0b29bacfefd78dd1bb17bcf808180d796fac3358446a76dc056654b1c2aa6ff4"}]},
   "YIN_BASE_MARK_THE_WANING": {
     "text_sha256": "401a1a8f908fa69224c689f1edb38af5038fbe1abff8a57a7d20d807c96a9800",
     "reviewer": "claude",
@@ -14393,7 +14394,7 @@
     ]
   },
   "tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks": {
-    "text_sha256": "cb4390e3ad9830be5315d462dd3b9da9a858a99229a804bc95d725f006cb0234",
+    "text_sha256": "db8181d04e0f47c5d58ee024fe7fa88f5bb0e0e2cd44451d7680ac0fd5b174b0",
     "reviewer": "deepseek-harness",
     "reviewed_on": "2026-12-16",
     "abilities": [
@@ -14420,7 +14421,7 @@
       {
         "key": "ten_thousand_masks_procession",
         "name": "Ten-Thousand Masks Procession",
-        "text_sha256": "dfa24731f0272c3aa3a8dcbe4346e63de96afd01c8f77c7a15fb2dc413f899f1",
+        "text_sha256": "9f84a3ac2ea8d938f21e8f00bb05d666f1ac60f2f409c2c68f0deab089fb01eb",
         "text_lines": [
           0,
           1,

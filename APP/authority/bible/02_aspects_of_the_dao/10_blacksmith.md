@@ -187,7 +187,7 @@ Read and strike the hidden seam of a creature's gear, Construct, Formation, Barr
 - **Wandering Anvil Scripture:** Permanent workshops require 1 hour adaptation before use. **Benefit:** Gain **Portable Forge Kit** free and prep `+2` extra items per Short Rest.
 - **Imperial Armorer Scripture:** Disadvantage working stolen/unregistered items until logged (10 min). **Benefit:** Gain **Sect Armorer's Ledger** free (`+2` extra items).
 - **Blood-Quench Scripture:** First extended Temper or Tempering Sequence per scene costs `PB` Necrotic HP (cannot be reduced). **Benefit:** Gain **Quench in Breath** free with **double reduction**.
-- **Cold Forge Scripture:** Cannot produce open flame with *Spark Without Furnace* or use *Roaring Flame*. **Benefit:** Gain **Workman's Eye** free and work completely silently; *Forge-Strike* may deal **Cold or Force** damage.
+- **Cold Forge Scripture:** Cannot produce open flame with *Spark Without Furnace* or use *Dragon-Bellows Method*. **Benefit:** Gain **Workman's Eye** free and work completely silently; *Forge-Strike* may deal **Cold or Force** damage.
 - **Spirit-Smith Scripture:** Disadvantage forcing an item against its revealed spiritual resistance. **Benefit:** Gain **Spirit-Listening Tap** free (when eligible) and ask one yes/no question before any permanent craft project.
 
 ---

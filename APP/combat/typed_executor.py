@@ -606,6 +606,8 @@ class Context:
 
     def formula(self, name: str | None) -> int:
         from .typed_amounts import formula_value
+        if "+" in str(name) and formula_value(name, self.numbers, unknown=None)[0] is None:  # "held_in_kinetic_reservoir+pb": one of the amounts below and more
+            return sum(map(self.formula, name.split("+")))
         if name == "mount_str":  # "+ mount STR"
             from .ability_checks import ability_modifier
             from .mounts import mount_of
@@ -2836,7 +2838,7 @@ def resolve_attack_damage(ctx: Context, effect: dict[str, Any]) -> tuple[Any, li
         damage_type = kinds[0] if printed else weapon.get("damage_type") or "UNTYPED"
     else:
         spec = _effect_dice(ctx, damage)
-        dice = ctx.dice(spec, flat=int(damage.get("flat") or 0), formula=damage.get("formula"))
+        dice = ctx.dice(spec, flat=effect_flat(damage, ctx.numbers), formula=damage.get("formula"))
         if isinstance(dice, FlatAmount):  # an attack always rolls: weapon dice plus the fixed bonus
             base = DiceSpec(**weapon["damage"]) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
             dice = DiceSpec(count=base.count, sides=base.sides, modifier=base.modifier + dice.modifier)

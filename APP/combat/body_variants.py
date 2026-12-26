@@ -57,8 +57,8 @@ def inward_aspects(owner_sheet: dict[str, Any]) -> set[str]:
             and body_refining_variants.selected(key, owner_sheet)}
 
 
-def _far(reach: Any) -> bool:
-    return isinstance(reach, dict) and (reach.get("kind") in ("sight", "unlimited") or (reach.get("feet") or 0) > REACH or bool(reach.get("feet_by_cl")))
+def far(reach: Any, ft: int = REACH) -> bool:
+    return isinstance(reach, dict) and (reach.get("kind") in ("sight", "unlimited") or (reach.get("feet") or 0) > ft or bool(reach.get("feet_by_cl")))
 
 
 def _helps(node: Any) -> bool:
@@ -142,7 +142,7 @@ def _inward(row: dict[str, Any]) -> dict[str, Any]:
         out["modifier"] = _modifier(row["modifier"])
     if (row.get("activation") or {}).get("economy") == "reaction":
         return out
-    if _far(row.get("range")) and (effects or not row.get("options")) and not any(_is_self_teleport(effect) for effect in effects):
+    if far(row.get("range")) and (effects or not row.get("options")) and not any(_is_self_teleport(effect) for effect in effects):
         area = row.get("area") if (row.get("area") or {}).get("size_ft") else None
         if not (area and area.get("centered_on_self")):
             out["range"] = _reach(area)

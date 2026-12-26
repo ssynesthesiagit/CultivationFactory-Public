@@ -20,6 +20,7 @@ FOOT, RIDE = 27, 97  # kilometres in a day: fifty li on foot, or six posts of th
 FARE = 20  # copper cash for a day of riding
 TIANXIA = [1444, 1076]  # the size of that painting
 NEAR = 4  # days of riding: that far around everybody knows the names
+OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
 WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
 
 
@@ -27,8 +28,8 @@ WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
 def read(region: str, kind: str) -> dict[str, dict]:
     """The "roads", the "cities" or the "hidden" places of a land."""
     text = (mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
-    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M)} | ({"at": [float(left), float(top)]} if left else {"teaches": teaches})
-            for title, level, left, top, by, keeper, about, lines, teaches in re.findall(r"^## (.+)\n(\d+) \| (?:([\d.]+) ([\d.]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?", text, re.M)}
+    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M), "gate": gate} | ({"at": [float(left), float(top)]} if left else {"teaches": teaches})
+            for title, level, left, top, by, keeper, about, lines, teaches, gate in re.findall(r"^## (.+)\n(\d+) \| (?:([\d.]+) ([\d.]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?(?:Gate: (.+))?", text, re.M)}
 
 
 def way(region: str, at: list, start: list | None = None) -> float:
@@ -64,6 +65,12 @@ def here(scene, kind: str = "cities") -> dict:
     return read(scene.land["key"], kind).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"], {})
 
 
+def before(scene) -> dict:
+    """The walled city before whose gate they are, outside (walls.py)."""
+    name = scene.world.thing(scene.world.town(scene.place["id"]))["name"]
+    return read(scene.land["key"], "cities").get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
+
+
 def found(scene) -> dict[str, dict]:
     """The places on no map that somebody in this world has stumbled on so far, with the spot where that was, and what else ``roads.marked`` has kept."""
     return {title: one for title, one in scene.world.setting("found", {}).items() if one["land"] == scene.land["key"]}
@@ -71,7 +78,7 @@ def found(scene) -> dict[str, dict]:
 
 def where(scene) -> dict:
     """The city, the far place or the place on no map that they are at. Around the home town, and on the road there, they are as good as at home."""
-    if there := here(scene) or here(scene, "roads"):
+    if there := here(scene) or before(scene) or here(scene, "roads"):
         return there
     there = found(scene).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
     return there | {"by": scene.land["map"]["by"]} if there else {}
