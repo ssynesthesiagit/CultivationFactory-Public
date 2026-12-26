@@ -9617,17 +9617,6 @@
     }
    ]
   },
-  "insight.embodied-domain": {
-   "block": "motion",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "kind": "ignore_difficult",
-     "magical": true,
-     "while": "condition:typed.embodied_domain_ground"
-    }
-   ]
-  },
   "tianxia.talent.athletics.flowing_pursuit_motion": {
    "block": "d20_rewrite",
    "keeps_compiling": true,

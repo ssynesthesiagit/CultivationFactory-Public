@@ -2,6 +2,7 @@
 import re
 
 from combat import needle
+from combat.flight import profile
 from combat.gate2_runtime_models import Position
 from combat.movement_speeds import speed
 from tests.foundation_fight import Fight
@@ -90,6 +91,19 @@ def test_a_state_can_hold_a_climb_or_swim_speed():
     fight = _fight("monkey_style.seventy_two_earthly_transformations")
     fight.me_uses("Seventy-Two Earthly Transformations: Aquatic Beast")
     assert speed(fight.e, fight.me, "swim") == 60
+
+
+def test_who_flies_on_wings_of_its_own_hovers_with_powerful_wings():
+    hovers = []
+    for more in ((), ("athletics.powerful_wings_technique",)):
+        bird = _fight("monkey_style.seventy_two_earthly_transformations", *more)
+        bird.me_uses("Seventy-Two Earthly Transformations: Golden Cicada, Sparrow or Fish")
+        eater = _fight("hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#nine_beast_sovereign_course", *more)
+        eater.me.resources["resource:named.satiety"] = 4
+        eater.me_uses("Digestive Mantle: Iron Stomach")
+        eater.me_uses("Nine-Beast Sovereign Course: Winged Hunger")
+        hovers.append([profile(fight.e, fight.me).hover for fight in (bird, eater)])
+    assert hovers == [[False, False], [True, True]]
 
 
 def test_the_war_ape_reaches_25_feet_and_hits_harder():

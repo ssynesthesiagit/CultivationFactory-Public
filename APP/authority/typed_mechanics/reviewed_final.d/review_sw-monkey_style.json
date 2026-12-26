@@ -1559,8 +1559,12 @@
      "duration": "concentration"
     },
     {
-     "type": "condition",
-     "condition": "ignore_difficult",
+     "type": "state",
+     "name": "immortal_march",
+     "label": "March of the Immortal Host",
+     "rule": {
+      "ignore_difficult": true
+     },
      "applies_to": "allies_in_area",
      "duration": "concentration"
     },

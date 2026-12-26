@@ -1073,7 +1073,8 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
 
     ``speed_ft`` is feet or "walk" (Fly Speed equal to live walking Speed).
     ``state`` puts the flight on that ability state, so whatever ends the state
-    ends the flight. ``body_stays`` means only a projection travels: ending it
+    ends the flight. ``wings`` says it flies on wings of its own body.
+    ``body_stays`` means only a projection travels: ending it
     puts the holder back where the flight began."""
     from .condition_requirements import remove_instance
     from .typed_executor import CONDITION_PREFIX, effect_expiry
@@ -1094,6 +1095,8 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
     expires = effect_expiry(ctx, row, subject, condition=True)
     if not expires:
         raise ValueError("A fixed flight grant requires a finite ability duration")
+    if row.get("wings"):
+        grant["physical_wings"] = 1
     if row.get("body_stays"):
         grant["returns_to"] = subject.position.model_dump(mode="json")
     # A second copy of this source refreshes it; another active flight source

@@ -196,6 +196,7 @@
        "type": "general_flight",
        "applies_to": "self",
        "speed_ft": 90,
+       "wings": true,
        "duration": {
         "kind": "minutes",
         "amount": 10
@@ -664,6 +665,7 @@
          "type": "general_flight",
          "applies_to": "self",
          "speed_ft": 90,
+         "wings": true,
          "duration": {
           "kind": "minutes",
           "amount": 10
