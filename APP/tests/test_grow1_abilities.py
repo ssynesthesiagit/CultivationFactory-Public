@@ -160,8 +160,8 @@ def installed_sheet():
         "name": "Qi", "maximum": 8, "build_state_current": 6,
         "definitions": [
             {"resource_id": "tianxia.resource.qi", "name": "Qi", "max": 8, "current": 6,
-             "formula_id": "c1a.qi.maximum", "authority_components": [
-                 {"role": "path_base", "formula_id": "c1a.qi.maximum", "value": 8}]},
+             "formula_id": "ns1r.tianxia.path.qi_cultivation.resource.maximum", "authority_components": [
+                 {"role": "path_base", "formula_id": "ns1r.tianxia.path.qi_cultivation.resource.maximum", "value": 8}]},
             {"resource_id": "tianxia.resource.resonance", "name": "Resonance", "max": 5, "current": 5,
              "base_formula": {"root": {"op": "add", "terms": [
                  {"op": "constant", "value": 4}, {"op": "ability_modifier", "ability": "WIS"}]}}},
@@ -190,7 +190,7 @@ def growth_service(data_root):
     return service
 
 
-@pytest.mark.parametrize("formula_id", ["c1a.qi.maximum", "ns1r.tianxia.path.qi_cultivation.resource.maximum"])
+@pytest.mark.parametrize("formula_id", ["ns1r.tianxia.path.qi_cultivation.resource.maximum"])
 def test_saved_growth_reloads_recalculates_compiled_pools_and_removes(tmp_path, formula_id):
     from combat.factory_compiler import compile_character
 

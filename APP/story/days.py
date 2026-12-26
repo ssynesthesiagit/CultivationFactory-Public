@@ -288,7 +288,7 @@ def due(scene) -> str:
         if data.get("due", world.now + 1) <= world.now and world.now - data.get("called", -DAY) >= DAY and (one := between(world, promise)) and "being" in one["data"]:
             with world.saving():
                 world.change(promise["id"], data={**data, "called": world.now})
-            how = mind.HOW[mind.does(one, "asking", world.bond(one["id"], scene.actor["id"]))]
+            how = mind.HOW[mind.toward(scene, one, "asking")]
             return DUE.format(who=promise["name"], what=promise["about"], name=one["name"], how=how, record=scene.person(one, True))
     return ""
 

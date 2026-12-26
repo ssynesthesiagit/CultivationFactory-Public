@@ -1,6 +1,5 @@
 let token = null;
 let selectedProject = null;
-let lastPackValidation = null;
 const pretty = value => JSON.stringify(value, null, 2);
 
 function clearNode(node) {
@@ -570,118 +569,10 @@ async function loadCatalog(event) {
   }
 }
 
-async function loadPacks() {
-  setScreenState("packsScreenState", "loading", "Loading required and optional content packs…");
-  try {
-    const rows = await api("/api/content-packs");
-    const body = document.getElementById("packRows"); clearNode(body);
-    for (const row of rows) {
-      const tr = document.createElement("tr");
-      appendTextCell(tr, row.pack_id, true); appendTextCell(tr, row.version); appendTextCell(tr, friendlyLabel(row.lifecycle_state)); appendTextCell(tr, row.authority === "canonical" ? "Main rules" : friendlyLabel(row.authority));
-      appendTextCell(tr, row.trust_state === "trusted_core" ? "Built in" : friendlyLabel(row.trust_state || "none")); appendTextCell(tr, row.selectable === true ? "yes" : "no"); appendTextCell(tr, row.record_count);
-      tr.onclick = async () => {
-        try { document.getElementById("packResult").textContent = pretty(await api(`/api/content-packs/${encodeURIComponent(row.pack_id)}/${encodeURIComponent(row.version)}`)); }
-        catch (error) { document.getElementById("packResult").textContent = plainAPIError(error, "That content pack could not be opened."); }
-      };
-      body.appendChild(tr);
-    }
-    const optional = rows.filter(row => row.authority !== "canonical");
-    if (!optional.length) setScreenState("packsScreenState", "empty", rows.length ? "The required core content is installed. No additional content packs are installed." : "No content packs are registered yet. First-run initialization may still be completing.", loadPacks);
-    else setScreenState("packsScreenState", "loaded", `${rows.length} content packs loaded.`);
-    return rows;
-  } catch (error) {
-    setScreenState("packsScreenState", "error", "Manage Content could not load the local pack registry. Other tabs remain available.", loadPacks, error);
-    throw error;
-  }
-}
-
-async function packOperation(action) {
-  const filename = document.getElementById("packFilename").value.trim();
-  if (action === "install" && (
-    !lastPackValidation
-    || lastPackValidation.filename !== filename
-    || lastPackValidation.result.trust_state !== "trusted_signed"
-  )) {
-    document.getElementById("packResult").textContent = "Check a signed pack first, then install it here. For a pack without a signature, use the trust option below.";
-    return;
-  }
-  try {
-    const result = await api(`/api/content-packs/${action}`, {method: "POST", body: JSON.stringify({package_name: filename})});
-    if (action === "validate") {
-      lastPackValidation = {filename, result};
-      document.getElementById("installPack").disabled = !(result.valid && result.trust_state === "trusted_signed");
-      document.getElementById("installTrustedPack").disabled = !(result.valid && result.package_identity && result.package_identity.archive_sha256);
-    }
-    document.getElementById("packResult").textContent = pretty(result); await loadPacks(); await loadCatalog();
-  } catch (e) { document.getElementById("packResult").textContent = e.message; }
-}
-
-async function installExactTrustedPack() {
-  const filename = document.getElementById("packFilename").value.trim();
-  const actor = document.getElementById("packApprover").value.trim();
-  if (!lastPackValidation || lastPackValidation.filename !== filename || !lastPackValidation.result.valid) {
-    document.getElementById("packResult").textContent = "Check this file first, then trust it.";
-    return;
-  }
-  if (!actor) {
-    document.getElementById("packResult").textContent = "A named local approver is required.";
-    return;
-  }
-  const digest = lastPackValidation.result.package_identity.archive_sha256;
-  try {
-    const challengeResult = await api("/api/content-packs/exact-trust-challenge", {
-      method: "POST", body: JSON.stringify({package_name: filename})
-    });
-    const challenge = challengeResult.challenge;
-    const result = await api("/api/content-packs/install", {
-      method: "POST",
-      body: JSON.stringify({
-        package_name: filename,
-        human_trust: {
-          archive_sha256: digest,
-          approved_by: actor,
-          confirmation: `TRUST_LOCAL_CONTENT_PACK:${digest}`
-        },
-        challenge_id: challenge.challenge_id,
-        nonce: challenge.nonce
-      })
-    });
-    document.getElementById("packResult").textContent = pretty(result);
-    lastPackValidation = null;
-    document.getElementById("installTrustedPack").disabled = true;
-    await loadPacks(); await loadCatalog();
-  } catch (e) { document.getElementById("packResult").textContent = e.message; }
-}
-
 document.getElementById("catalogSearch").addEventListener("submit", loadCatalog);
-document.getElementById("validatePack").onclick = () => packOperation("validate");
-document.getElementById("installPack").onclick = () => packOperation("install");
-document.getElementById("installTrustedPack").onclick = installExactTrustedPack;
-document.getElementById("packFilename").addEventListener("input", () => {
-  lastPackValidation = null;
-  document.getElementById("installPack").disabled = true;
-  document.getElementById("installTrustedPack").disabled = true;
-});
-document.getElementById("foundationHandoffAction").addEventListener("submit", async event => {
-  event.preventDefault();
-  try {
-    const result = await api("/api/foundation-packs/prepare", {
-      method: "POST",
-      body: JSON.stringify({
-        package_name: document.getElementById("foundationHandoffFilename").value.trim(),
-        output_name: document.getElementById("foundationPackOutput").value.trim(),
-        authorize_stage_repairs: document.getElementById("authorizeFoundationRepairs").checked
-      })
-    });
-    document.getElementById("packFilename").value = result.output_name;
-    lastPackValidation = null;
-    document.getElementById("installTrustedPack").disabled = true;
-    document.getElementById("packResult").textContent = pretty(result);
-  } catch (e) { document.getElementById("packResult").textContent = e.message; }
-});
 document.getElementById("refreshAll").onclick = async () => {
   closeAdvancedProductMenu();
-  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks(), renderCharacterLibrary()]);
+  await Promise.allSettled([loadStatus(), loadCatalog(), renderCharacterLibrary()]);
 };
 
 function friendlyLabel(value) {
@@ -905,7 +796,7 @@ document.getElementById("refreshCharacters").addEventListener("click", () => { v
     return;
   }
   await renderCharacterLibrary().catch(() => {});
-  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks()]);
+  await Promise.allSettled([loadStatus(), loadCatalog()]);
 })();
 
 

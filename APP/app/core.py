@@ -548,19 +548,3 @@ class Database:
                 )
         except Exception:
             pass
-
-
-def safe_basename(value: str) -> str:
-    p = Path(value)
-    if p.name != value or value in {"", ".", ".."}:
-        raise FoundryError("UNSAFE_FILENAME", "Only a plain filename is allowed.", details={"value": value})
-    return value
-
-
-def resolve_inside(base: Path, name: str) -> Path:
-    safe_basename(name)
-    target = (base / name).resolve()
-    base_resolved = base.resolve()
-    if target.parent != base_resolved:
-        raise FoundryError("PATH_OUTSIDE_ALLOWED_ROOT", "The requested file is outside the allowed directory.")
-    return target

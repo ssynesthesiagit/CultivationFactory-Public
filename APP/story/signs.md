@@ -1,8 +1,7 @@
-<!-- The sixty-four signs, in our own words. Under each title: what the player reads, what the day is like for the storyteller, and its six lines from the bottom up,
+<!-- The sixty-four signs, in our own words. Under each title: what the day is like for the storyteller, and its six lines from the bottom up,
 each of them a way for a matter to turn at that hour of the day. -->
 
 ## 1 乾 Heaven
-Above the clouds are more clouds, and something is climbing through them.
 Everything wants to go up today, and whoever is strong is asked to show it.
 - the strength for it is there and the hour is wrong: whatever {name} shows now is seen by the wrong people
 - a powerful visitor pats the seat beside them for {name} and tells the man sitting there to wait outside
@@ -12,7 +11,6 @@ Everything wants to go up today, and whoever is strong is asked to show it.
 - it has gone one step too high, and everybody who was left below remembers it
 
 ## 2 坤 Earth
-The field takes whatever falls on it, and in spring it answers.
 The day belongs to whoever carries, serves and waits, and it wears them thin.
 - one small cold thing shows how bad this is going to become, and only {name} has seen it
 - it is going well by itself, and somebody is about to help it along with force
@@ -22,7 +20,6 @@ The day belongs to whoever carries, serves and waits, and it wears them thin.
 - two who have both given way for years stop giving way, and {name} stands between them
 
 ## 3 屯 Sprouting
-A blade of grass comes up under a cartwheel.
 Everything is beginning at once, in a muddle, and nothing has hold of the ground yet.
 - it cannot be done alone, and those who could help have a reason to refuse
 - help comes, and it looks exactly like an attack
@@ -32,7 +29,6 @@ Everything is beginning at once, in a muddle, and nothing has hold of the ground
 - somebody who has been strong until now sits down and cannot go on
 
 ## 4 蒙 Unlit
-A spring comes out of the hill and does not know yet which way is down.
 Somebody does not know what they are doing today, and it is hard to say who.
 - somebody has to be stopped from a foolish thing, and the way that works at once will leave a mark on them
 - the slow and tiresome one turns out to be the only one who trusts {name}
@@ -42,7 +38,6 @@ Somebody does not know what they are doing today, and it is hard to say who.
 - a lesson is given with a blow, and {name} is asked to hold the one who gets it
 
 ## 5 需 Waiting
-Clouds stand over the river, and the ferry is tied up on the other side.
 What everybody waits for is on its way, and the waiting shows what they are made of.
 - nothing has happened yet, and the hard part is to go on with an ordinary day in front of somebody who is watching
 - people begin to say aloud that {name} is doing nothing
@@ -52,7 +47,6 @@ What everybody waits for is on its way, and the waiting shows what they are made
 - strangers arrive whom nobody has sent for, and everything hangs on how they are received
 
 ## 6 訟 Dispute
-The sky turns west and the water runs east.
 Everybody is a little in the right today, and the quarrel feeds on it.
 - it could still be dropped, and somebody has just said the word that makes that hard
 - the other side is far stronger, and it is {name}'s people who would pay for going on
@@ -62,7 +56,6 @@ Everybody is a little in the right today, and the quarrel feeds on it.
 - the prize is handed over in front of everybody, and the loser smiles
 
 ## 7 師 The Host
-Under the ground there is water, and under the village there are soldiers.
 Many have to move as one today, and it matters who gives the word.
 - it begins in disorder, and somebody has to be told so to their face
 - two orders have come, both from above, and they say opposite things
@@ -72,7 +65,6 @@ Many have to move as one today, and it matters who gives the word.
 - it is over and the rewards are given out, and somebody small has been given far too much
 
 ## 8 比 Side by Side
-Water lies on the ground, and neither asks whose it is.
 Everybody is looking for somebody to belong to today, and latecomers get the worst of it.
 - somebody offers {name} plain friendship and has nothing to go with it
 - somebody can tell that {name} is only half with them, and says so
@@ -82,7 +74,6 @@ Everybody is looking for somebody to belong to today, and latecomers get the wor
 - they have all agreed and nobody has said who leads, and it has gone wrong
 
 ## 9 小畜 Small Store
-Thick clouds drive in from the west, and there is no rain.
 Something small is holding back something great today, and it cannot hold for ever.
 - the way back is still open, and nobody would think the less of {name} for taking it
 - somebody lays a hand on {name}'s arm and asks them to let it be, for their own sake
@@ -92,7 +83,6 @@ Something small is holding back something great today, and it cannot hold for ev
 - the hard part is done, and whoever goes on now for a little more loses all of it
 
 ## 10 履 Treading
-Somebody has stepped on the tiger's tail, and the tiger is thinking about it.
 The strong are close and in a mood today, and everything depends on manners.
 - the plain way to do it is open, and everybody here would think {name} simple for taking it
 - somebody who wants nothing at all from anybody knows the answer, and asks {name} why they want it
@@ -102,7 +92,6 @@ The strong are close and in a mood today, and everything depends on manners.
 - somebody counts up for {name} what each step on the way here has cost, and whom
 
 ## 11 泰 Open Passage
-Heaven has come down under the earth, and everything passes through.
 Doors open today, and whoever goes in takes others along.
 - a door opens for {name}, and those who have hung on to them until now expect to come in too
 - to get this done they need the rough one whom nobody wants at the table
@@ -112,7 +101,6 @@ Doors open today, and whoever goes in takes others along.
 - what protected them has come down, and those who gave the orders are giving them still
 
 ## 12 否 Shut
-The sky goes up, the ground goes down, and the birds between them stop singing.
 Nothing gets through to anybody today, and the wrong people do well out of it.
 - to stay clean of it {name} would have to give up the place, and others would have to go too
 - a little flattery would get {name} through, and everybody else here has paid it
@@ -122,7 +110,6 @@ Nothing gets through to anybody today, and the wrong people do well out of it.
 - what was shut against {name} is being broken open, and those who shut it are still inside
 
 ## 13 同人 Fellows
-A fire on the open plain, and people come to it from every side.
 Strangers could become one company today, if they can stand each other in the light.
 - everybody can see now who goes in with whom
 - they mean to keep it among their own, and {name} could be counted as one of them
@@ -132,7 +119,6 @@ Strangers could become one company today, if they can stand each other in the li
 - everybody is friendly here, and nobody would lift a hand
 
 ## 14 大有 Great Holding
-The sun stands high, and you can see what everybody has.
 There is plenty here today, and it asks to be used before it goes bad.
 - nothing has gone wrong yet, and somebody has come in who cannot bear to see it
 - a great deal is put into {name}'s hands at once, and somebody has to be trusted with half of it
@@ -142,7 +128,6 @@ There is plenty here today, and it asks to be used before it goes bad.
 - help comes with no price on it, and nobody dares to believe that
 
 ## 15 謙 The Low Mountain
-There is a mountain inside the earth, and people walk over it.
 What stands high is brought down today, and what is low fills up.
 - somebody with every right to go first asks to go last, and there is not enough for all
 - the quiet one speaks, once, and it is the thing that counts
@@ -152,7 +137,6 @@ What stands high is brought down today, and what is low fills up.
 - the one who has to be called to account is one of {name}'s own
 
 ## 16 豫 Gladness
-Thunder comes out of the ground, and somebody has already begun to drum.
 There is a feast in the air today, and people will follow anybody who beats time.
 - somebody boasts of their luck, and the wrong ear is close by
 - everybody is still laughing, and {name} has understood what is coming
@@ -162,7 +146,6 @@ There is a feast in the air today, and people will follow anybody who beats time
 - the feast is over and nobody will say so
 
 ## 17 隨 Following
-The thunder has gone to sleep at the bottom of the lake.
 Whoever wants to be followed has to follow first, and by evening it is clear whom.
 - the rules have changed, and what {name} came to do has to be done with strangers now
 - to keep hold of the younger one, {name} would have to let go of the older
@@ -172,7 +155,6 @@ Whoever wants to be followed has to follow first, and by evening it is clear who
 - somebody could go free and will not, and it is {name} who holds the rope
 
 ## 18 蠱 Rot in the Bowl
-The wind lies at the foot of the mountain, and the bowl has not been washed for years.
 Somebody has let something go bad, and today it lands on whoever comes after.
 - an old wrong of the one who raised them comes out, and the child is standing there
 - an old wrong comes out that was done from love, and hardness would only break something
@@ -182,7 +164,6 @@ Somebody has let something go bad, and today it lands on whoever comes after.
 - somebody lays down their office over it, and the keys are on the table
 
 ## 19 臨 Drawing Near
-The bank leans over the water, and the water is rising to meet it.
 Something great comes closer today and is friendly, and it will not stay so.
 - it can only be done by two who would never have chosen each other
 - it is going to work, and the only thing against it is that it has always been done otherwise
@@ -192,7 +173,6 @@ Something great comes closer today and is friendly, and it will not stay so.
 - somebody comes back to those whom they had left behind, with full hands and too late
 
 ## 20 觀 Looking
-Wind goes over the land and moves every blade, and stays with none.
 Everybody is watching everybody today, and the one who is watched most shapes the rest.
 - everybody here has seen it and has understood it as a child would
 - somebody has looked through the crack in the door and tells it as if they had been in the room
@@ -202,7 +182,6 @@ Everybody is watching everybody today, and the one who is watched most shapes th
 - somebody who has nothing to do with it any more tells {name} what it looks like from there
 
 ## 21 噬嗑 The Bite
-Something is stuck between the teeth, and the mouth cannot close.
 One hard thing stands between everybody and an end to it today, and somebody will have to bite.
 - it is a first offence, and it is up to {name} whether it stays a small one
 - the guilt is so plain that everybody wants to go further than is right
@@ -212,7 +191,6 @@ One hard thing stands between everybody and an end to it today, and somebody wil
 - somebody has been warned for the last time and has not even heard it
 
 ## 22 賁 Ornament
-Fire at the foot of the mountain, and for an hour every stone is beautiful.
 Everything has been dressed up today, and small things can be done that way and great ones cannot.
 - somebody turns down an easy way to arrive, and expects the same of {name}
 - everybody is talking of how it looks, and only {name} has asked what it is
@@ -222,7 +200,6 @@ Everything has been dressed up today, and small things can be done that way and 
 - the paint comes off in front of everybody, and what is under it was better
 
 ## 23 剝 Peeling
-The mountain rests on the earth, and the rain takes a little of it every night.
 Something is being taken away layer by layer today, and it is no time to go anywhere.
 - those at the bottom have been got at first, and nobody at the top has been told
 - the one whom {name} leaned on in this has gone
@@ -232,7 +209,6 @@ Something is being taken away layer by layer today, and it is no time to go anyw
 - one good thing is left, and there are two who would live on it
 
 ## 24 復 Return
-Under the snow, on the shortest day, something knocks once.
 What was lost turns round today and is on its way back, and must not be hurried.
 - it has only just gone wrong, and one word now would put it right
 - somebody comes back for the sake of one good person, and that person has changed
@@ -242,7 +218,6 @@ What was lost turns round today and is on its way back, and must not be hurried.
 - the time for turning back has gone by, and somebody still believes in it
 
 ## 25 无妄 Without Guile
-Thunder walks under the open sky, and each thing is what it is.
 Whoever has an eye on something gets it wrong today, and whoever has none is not safe either.
 - the first thing that comes to mind is right, and everybody advises {name} to think it over
 - somebody does good work and does not ask what for, and that makes the clever ones uneasy
@@ -252,7 +227,6 @@ Whoever has an eye on something gets it wrong today, and whoever has none is not
 - {name} has done everything right, and the next right thing would ruin it
 
 ## 26 大畜 Great Store
-Heaven has been shut up inside the mountain, and it is kicking.
 A great force is being held back today, and it grows by that.
 - whoever goes on now will be hurt, and somebody calls it courage
 - it has broken down, and it is the best thing that could have happened to them
@@ -262,7 +236,6 @@ A great force is being held back today, and it grows by that.
 - everything that stood in the way is gone, and now {name} has to want it
 
 ## 27 頤 Jaws
-Thunder under the mountain: something is chewing.
 It is about who feeds whom today, and with what, and what comes out at the mouth.
 - somebody has enough of their own and stares at what {name} has
 - somebody who should be looking after others comes to be looked after
@@ -272,7 +245,6 @@ It is about who feeds whom today, and with what, and what comes out at the mouth
 - everybody here is fed by one person, and that one has just seen the bottom of the jar
 
 ## 28 大過 The Ridge Beam
-The lake has risen over the trees, and the roof is heavier than its beam.
 There is too much of something today, and it is bending already.
 - somebody is so careful with it that the others laugh, and they are right to be careful
 - somebody old begins again with somebody young, and people stare
@@ -282,7 +254,6 @@ There is too much of something today, and it is bending already.
 - somebody goes in over their head, knowing it, for the sake of the thing itself
 
 ## 29 坎 Pit upon Pit
-Water goes over the edge, fills the hole, and goes on.
 There is danger today and another behind it, and the only way is through.
 - somebody has got used to it, and has stopped seeing the way out
 - there is only something small to be had here, and it is dangerous all the same
@@ -292,7 +263,6 @@ There is danger today and another behind it, and the only way is through.
 - somebody has been put away where nobody asks after them, and they have seen {name}
 
 ## 30 離 Fire that Clings
-Two suns come up, one behind the other.
 Everything can be seen today, and it burns up whatever it lives on.
 - they all talk at once and run in all directions, and somebody will be stepped on
 - for a moment everything is in its right proportion, and {name} can see how small their own part is
@@ -302,7 +272,6 @@ Everything can be seen today, and it burns up whatever it lives on.
 - the one who led them has been taken, and those who only followed are waiting for {name}'s word
 
 ## 31 咸 Touch
-There is a lake on the top of the mountain, and neither has said a word.
 Something moves between people today before either of them has decided on it.
 - somebody wants something from {name} and has not noticed it themselves yet
 - everything in {name} is ready to run, and whoever runs now runs too soon
@@ -312,7 +281,6 @@ Something moves between people today before either of them has decided on it.
 - fine words are made about it, very many, and somebody believes them
 
 ## 32 恆 Lasting
-Thunder and wind have been married longer than anybody can remember.
 What has held for a long time is asked today whether it will go on.
 - somebody wants a promise for ever, on the first day
 - it can be left just as it is, and nobody has won
@@ -322,7 +290,6 @@ What has held for a long time is asked today whether it will go on.
 - somebody cannot leave it in peace, and that is what will bring it down
 
 ## 33 遯 Withdrawing
-Heaven draws back from the mountain, and the mountain cannot follow.
 The small ones are coming up today, and to go in good time is no flight.
 - {name} is the last of those who leave, and the others have not looked round
 - somebody holds on to {name} and will not be shaken off
@@ -332,7 +299,6 @@ The small ones are coming up today, and to go in good time is no flight.
 - somebody is free of it all and leaves with a light heart, and leaves it to {name}
 
 ## 34 大壯 Great Strength
-Thunder walks across heaven and does not look down.
 There is more strength than sense here today, and a hedge standing in front of it.
 - somebody is all legs and no head, and they are {name}'s side
 - it gives way at the first push, and to stop there is the difficulty
@@ -342,7 +308,6 @@ There is more strength than sense here today, and a hedge standing in front of i
 - it can go neither forward nor back, and somebody has to be the first to say so
 
 ## 35 晉 Sunrise
-The light comes up over the ground, and horses are given away.
 Somebody is getting on in the world today, in full view, and it goes fast.
 - {name} is pushed back in front of others, by somebody who has never heard of them
 - somebody has risen and is sad about it, and only {name} has seen that
@@ -352,7 +317,6 @@ Somebody is getting on in the world today, in full view, and it goes fast.
 - somebody turns their new strength on their own people
 
 ## 36 明夷 The Light Wounded
-The sun has gone into the ground, and somebody has put a cloth over the lamp.
 Somebody dark is in charge today, and whoever has any light in them hides it.
 - somebody has fled from it with nothing, and those who take them in will be talked about
 - {name} is hurt by it, and could still get somebody else out
@@ -362,7 +326,6 @@ Somebody dark is in charge today, and whoever has any light in them hides it.
 - it has never stood so high as now, and somebody is afraid for it
 
 ## 37 家人 The Household
-Wind comes out of the fire, and the whole house smells of what is cooking.
 It is about who belongs to the house today, and who does which work in it.
 - the door is shut for the night, and somebody is on the wrong side of it
 - somebody has never asked for anything, and all the others live on that
@@ -372,7 +335,6 @@ It is about who belongs to the house today, and who does which work in it.
 - somebody asks of the others what they do not do themselves, and is told so
 
 ## 38 睽 Eyes Apart
-Fire burns upward, the lake sinks down, and they share a wall.
 Two who ought to agree look at the same thing today and see two things.
 - something has run off that would come back by itself, and somebody bad wants to be heard meanwhile
 - {name} meets the one they have looked for, where neither of them ought to be seen
@@ -382,7 +344,6 @@ Two who ought to agree look at the same thing today and see two things.
 - {name} has taken somebody for much worse than they are, and has nearly acted on it
 
 ## 39 蹇 Lame
-There is water on the mountain, and the path has one good leg.
 It does not go forward today, and whoever sees that in time is wise.
 - whoever goes on will be admired and will not arrive
 - somebody goes from one trouble into the next, and none of it is for themselves
@@ -392,7 +353,6 @@ It does not go forward today, and whoever sees that in time is wise.
 - somebody who has got out of it long ago has come back in, for the others
 
 ## 40 解 Untying
-Thunder, and at last the rain, and in every orchard the shells crack.
 The knot is loose today, and the rest had better be done early and without a grudge.
 - it is all right again, and somebody cannot let it be all right
 - there are three who flatter, and one of them will have to be told
@@ -402,7 +362,6 @@ The knot is loose today, and the rest had better be done early and without a gru
 - the one who began it all is within reach, for a moment, and has not seen {name}
 
 ## 41 損 Less
-The lake digs itself deeper, and the mountain above it grows.
 Something has to be given up today, and little is enough if it is meant.
 - somebody drops their own work to help {name}, and cannot afford it
 - somebody wants to give themselves up for {name}, and it would make both of them smaller
@@ -412,7 +371,6 @@ Something has to be given up today, and little is enough if it is meant.
 - {name} could have more, and nobody would have less for it, and somebody finds that hard to believe
 
 ## 42 益 More
-Wind and thunder drive each other on, and the river carries timber.
 There is something for everybody today, as long as it comes down from above.
 - something far too big for {name} could be done now, once, with what they have just been given
 - somebody gives what cannot be refused, and it is meant for something higher than {name}
@@ -422,7 +380,6 @@ There is something for everybody today, as long as it comes down from above.
 - {name} has taken and taken, and somebody has kept count
 
 ## 43 夬 The Cut
-The lake has climbed up to heaven and is about to come down.
 One bad thing is left at the top today, and it has to be named in public.
 - somebody goes at it at once, and is no match for it
 - everybody is warned and awake now, and one of them is frightened enough to do harm
@@ -432,7 +389,6 @@ One bad thing is left at the top today, and it has to be named in public.
 - everybody thinks that it is over, and nobody has looked behind the door
 
 ## 44 姤 Met on the Road
-Under heaven goes a wind, and somebody has come in with it.
 Somebody turns up today who was not looked for, bold and pleasing and stronger than they look.
 - it is weak still, and could be stopped now, and it would look cruel
 - {name} has it in hand, and the guests must not hear of it
@@ -442,7 +398,6 @@ Somebody turns up today who was not looked for, bold and pleasing and stronger t
 - somebody comes with their horns first, and it is only shyness
 
 ## 45 萃 Gathering
-The lake stands higher than the land, and somebody mends the dam.
 Many come together in one place today, and where many are there is strife.
 - they have all promised, and now they mill about, and one of them would have to begin
 - somebody is drawn in who does not know what for, and trusts {name}
@@ -452,7 +407,6 @@ Many come together in one place today, and where many are there is strife.
 - somebody wanted to belong here, and weeps, and has stopped hiding it
 
 ## 46 升 Climbing
-Inside the earth, wood is growing, and nobody hears it.
 It goes upward today by small steps, and somebody great has to be asked.
 - somebody low down is let up, and it is because of what {name} says of them
 - somebody with rough manners brings a small present to a great house, and means it
@@ -462,7 +416,6 @@ It goes upward today by small steps, and somebody great has to be asked.
 - somebody goes on climbing in the dark, from habit, and takes others along
 
 ## 47 困 Hemmed In
-There is no water in the lake; it has all gone underneath.
 Somebody is at the end of their means today, and what they say about it is not believed.
 - somebody has sat down in their misery and has furnished it
 - {name} has all that they need, and is stuck, and then somebody with an office comes to the door
@@ -472,7 +425,6 @@ Somebody is at the end of their means today, and what they say about it is not b
 - only small things are holding {name} here, and each of them says that it would hurt to move
 
 ## 48 井 The Well
-The town has been moved, and the well has stayed.
 What everybody lives on is still there today, and it hangs on a rope.
 - nobody comes to somebody any more, and they have stopped keeping themselves decent
 - somebody with a great gift uses it for small change
@@ -482,7 +434,6 @@ What everybody lives on is still there today, and it hangs on a rope.
 - somebody lets everybody draw from them, and it has not run dry yet
 
 ## 49 革 Shedding the Skin
-There is fire in the lake, and one of them has to change.
 Something has had its day, and only when that day has come will anybody believe it.
 - somebody wants to change everything, and it is too early, and they are right
 - the day for it has come, and it has come for {name}
@@ -492,7 +443,6 @@ Something has had its day, and only when that day has come will anybody believe 
 - some have really changed and others have only changed their faces, and nobody wants to look too closely
 
 ## 50 鼎 The Cauldron
-Wood under fire, and in the pot is something for the gods.
 Something is being made today out of what each has brought, and it will feed more than those who made it.
 - it has been tipped over, and at least the old dregs are out
 - {name} has something real in hand, and the one who is closest to them envies it
@@ -502,7 +452,6 @@ Something is being made today out of what each has brought, and it will feed mor
 - it is finished and it is good, and somebody asks {name} whom it is for
 
 ## 51 震 Thunder
-A clap out of a clear sky, and one person at the table goes on pouring.
 There is a shock today and then another, and it shows who can keep hold of the ladle.
 - first the fright and then the laughter, and somebody has used the time between them
 - a great deal is lost at one blow, and somebody wants to run after it
@@ -512,7 +461,6 @@ There is a shock today and then another, and it shows who can keep hold of the l
 - it has hit the neighbour, and it can be reckoned out when it will be {name}'s turn
 
 ## 52 艮 Mountain
-One mountain, and behind it another, and nobody has ever talked either of them into moving.
 Things stop today, and somebody has to know when, and be still in the middle of a full yard.
 - it can be stopped before the first step, and nobody would ever know what was spared them
 - {name} can stop themselves, and cannot stop the one they follow
@@ -522,7 +470,6 @@ Things stop today, and somebody has to know when, and be still in the middle of 
 - somebody has come to rest in earnest, and everybody else in the room can feel it
 
 ## 53 漸 Step by Step
-There is a tree on the mountain, and it has taken its time.
 What comes today comes slowly and in its order, and whoever jumps a step falls.
 - a beginner is in danger, and those who know better are talking about them
 - there is enough here for now, and somebody wants to share it with {name} and stay
@@ -532,7 +479,6 @@ What comes today comes slowly and in its order, and whoever jumps a step falls.
 - it is finished, and somebody can use what {name} has left lying on the way
 
 ## 54 歸妹 The Younger Bride
-Thunder over the lake, and somebody goes with it, second in the train.
 Somebody has come into a house by the side door today, and has no rights there but tact.
 - {name} could do it well, from the second place, and somebody else would have the name for it
 - somebody has been let down by the one they chose, and stays
@@ -542,7 +488,6 @@ Somebody has come into a house by the side door today, and has no rights there b
 - all of it is done as it should be, and there is nothing in it
 
 ## 55 豐 Full Noon
-Thunder and lightning at once, and the sun straight overhead.
 It is as full as it can be today, and from here the day begins to go down.
 - {name} meets somebody of their own strength, and for a short time they may be side by side
 - somebody's favour is hidden from {name} by those who stand around them, and pushing would only bring mistrust
@@ -552,7 +497,6 @@ It is as full as it can be today, and from here the day begins to go down.
 - somebody has everything, and has shut themselves in with it, and nobody is left who would knock
 
 ## 56 旅 The Stranger
-There is fire on the mountain, and it does not stay.
 Somebody is far from home today, and lives by being careful, small and correct.
 - somebody without any friends here makes themselves cheap
 - {name} has a bed, enough to live on, and somebody who is true to them, and all of it is borrowed
@@ -562,7 +506,6 @@ Somebody is far from home today, and lives by being careful, small and correct.
 - somebody has laughed too loudly in a strange house, and has lost what they could not do without
 
 ## 57 巽 Wind
-Wind, and after it wind, and by evening the door is open.
 Something gets in everywhere today, softly, and is said again until it is done.
 - somebody goes forward and goes back, and waits for {name} to give them an order
 - what is wrong here sits where nobody looks, and those who could find it are not respectable
@@ -572,7 +515,6 @@ Something gets in everywhere today, softly, and is said again until it is done.
 - somebody has gone after it into the last corner, and has lost what they would need to fight it
 
 ## 58 兌 The Lake
-Two lakes lie side by side and fill each other.
 People are glad today and talk, and gladness gets things done that nothing else can.
 - somebody is content and wants nothing from {name}, and that is hard to deal with
 - {name} is offered a pleasure that is beneath them, by people whom they like
@@ -582,7 +524,6 @@ People are glad today and talk, and gladness gets things done that nothing else 
 - somebody makes it very pleasant to follow them, and does not say where to
 
 ## 59 渙 Ice Breaking
-Wind drives over the water, and what was hard goes with it.
 What had frozen between people comes loose today, and nobody knows yet where it will drift.
 - it is only just coming apart, and somebody strong and quick could still hold it
 - somebody runs back to what has always held them, and it is {name}
@@ -592,7 +533,6 @@ What had frozen between people comes loose today, and nobody knows yet where it 
 - blood will come of it, and {name} could get their own people out in time
 
 ## 60 節 Bamboo Joints
-Water stands above the lake, and the banks say how much.
 There is a measure to things today, and it is sweet or bitter according to who has set it.
 - {name} knows something, and the door is not quite shut
 - it is time to go out and do it, and {name} is still being careful
@@ -602,7 +542,6 @@ There is a measure to things today, and it is sweet or bitter according to who h
 - the rule is right, and somebody is breaking under it
 
 ## 61 中孚 True at Heart
-Wind stirs the water by getting into it, and even the fishes know.
 What somebody really thinks can be felt today through the wall.
 - somebody has an agreement on the side, and is uneasy when {name} looks at them
 - somebody far off has heard what {name} is, and has answered it
@@ -612,7 +551,6 @@ What somebody really thinks can be felt today through the wall.
 - great words are made for {name} by somebody who has nothing to back them with
 
 ## 62 小過 Small Overstep
-There is thunder on the mountain, and a small bird keeps close to the ground.
 Small things can be done today and great ones cannot, and a little too much is exactly enough.
 - somebody wants to do as the great ones do, and has no feathers for it
 - {name} cannot get through to the one they want, and gets the one who stands in for them
@@ -622,7 +560,6 @@ Small things can be done today and great ones cannot, and a little too much is e
 - they have shot past it, and were warned, and it lies behind them now
 
 ## 63 既濟 Across
-The kettle sings over the fire, and somebody ought to watch it.
 It has all been done and everything is in its place, and from here only small things can go right.
 - everybody is running on because it goes so well, and somebody has to brake
 - {name} has lost something by which others know who they are, and somebody offers to go after it
@@ -632,7 +569,6 @@ It has all been done and everything is in its place, and from here only small th
 - somebody has got safely over and turns round to admire it, and the water is still rising
 
 ## 64 未濟 Not Yet Across
-The fire is over the water, and the fox has two more leaps to the other bank.
 Nothing is in its place yet and everything still could be, and it is the last few steps that are wet.
 - somebody wants to be done with it, and rushes the end
 - {name} could go now, and the strength is there, and it is for {name} to hold it back

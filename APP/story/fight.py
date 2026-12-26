@@ -409,7 +409,7 @@ def wills(scene, foe: dict) -> int:
     score = scene.world.bond(foe["id"], one["id"])
     if score <= SWORN:
         return 0
-    return mind.does(foe, mind.before(foe, one), score) if "being" in foe["data"] else mortal.chance.randrange(len(mind.HOW))
+    return mind.toward(scene, foe)
 
 
 def _fate(scene, one: dict, winner: dict) -> str:

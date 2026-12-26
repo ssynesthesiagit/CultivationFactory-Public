@@ -31,7 +31,6 @@
     <details id="advancedProductMenu" class="advanced-product-menu">
       <summary>Advanced</summary>
       <div class="advanced-product-actions" role="group" aria-label="Advanced and developer areas">
-        <button data-screen="packs" type="button">Manage Content</button>
         <button data-screen="status" type="button">Advanced Details</button>
         <button id="refreshAll" type="button">Refresh all data</button>
       </div>
@@ -151,35 +150,6 @@
         </details>
       </aside>
     </div>
-  </section>
-
-  <section id="screen-packs" class="screen">
-    <div class="page-heading"><div><h2>Manage Content</h2><p>Add rules packs. Put the ZIP in the app's <code>inbox</code> folder, check it, then install it.</p></div></div>
-    <div id="packsScreenState" class="screen-state" role="status">Loading installed content…</div>
-    <form id="packAction" class="sheet-section">
-      <h3>Install a pack</h3>
-      <div class="sheet-field-grid"><label>File name<input id="packFilename" placeholder="pack.zip"></label>
-      <label>Trusted by<input id="packApprover" value="local-user"></label></div>
-      <div class="button-row"><button type="button" id="validatePack" class="primary-action">Check pack</button>
-      <button type="button" id="installPack" disabled>Install signed pack</button>
-      <button type="button" id="installTrustedPack" disabled>Trust and install unsigned pack</button></div>
-      <pre id="packResult">Nothing checked yet.</pre>
-    </form>
-    <section class="sheet-section">
-    <h3>Installed packs</h3>
-    <p class="section-help">Every character uses the rules of the packs that can be used now.</p>
-    <table class="pack-table"><thead><tr><th>Pack</th><th>Version</th><th>State</th><th>Kind</th><th>Source</th><th>Can be used</th><th>Rules</th></tr></thead><tbody id="packRows"></tbody></table>
-    </section>
-    <details class="disclosure">
-      <summary>Convert the Foundation handoff</summary>
-      <form id="foundationHandoffAction" class="stack disclosure-body">
-        <p>Turns the Foundation handoff ZIP into a pack you can install. It replaces the 30 older Foundations for characters that use it.</p>
-        <label>Handoff file<input id="foundationHandoffFilename" value="Tianxia_Foundation_FactoryApp_Handoff_v1_0.zip"></label>
-        <label>Pack to write<input id="foundationPackOutput" value="Tianxia_Foundation46_RC2_ContentPack_v1_0_0.zip"></label>
-        <label><input type="checkbox" id="authorizeFoundationRepairs"> <span>Apply the nine checked repairs to the level at which each feature arrives</span></label>
-        <div class="button-row"><button type="submit">Prepare Foundation pack</button></div>
-      </form>
-    </details>
   </section>
 
   <section id="screen-projects" class="screen active" aria-labelledby="charactersHeading">

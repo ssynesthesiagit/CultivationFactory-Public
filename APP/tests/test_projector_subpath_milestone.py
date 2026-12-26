@@ -16,7 +16,6 @@ def _event(sequence: int, record_id: str = "tianxia.subpath.qi.stillness") -> di
 def test_generic_cl1_projection_accepts_empty_subpath_without_placeholder() -> None:
     assert _validated_subpath_events(
         [],
-        generic_project=True,
         milestone_target_cl=1,
     ) == []
 
@@ -25,7 +24,6 @@ def test_generic_projection_requires_subpath_at_milestone() -> None:
     with pytest.raises(FoundryError) as exc:
         _validated_subpath_events(
             [],
-            generic_project=True,
             milestone_target_cl=3,
         )
     assert exc.value.code == "PROJECTION_REQUIRED_EVENT_COUNT_INVALID"
@@ -36,7 +34,6 @@ def test_presented_subpath_events_remain_source_ordered() -> None:
     events = [_event(3, "tianxia.subpath.qi.second"), _event(2)]
     assert _validated_subpath_events(
         events,
-        generic_project=True,
         milestone_target_cl=3,
     ) == [_event(2), _event(3, "tianxia.subpath.qi.second")]
 
@@ -45,7 +42,6 @@ def test_generic_cl1_projection_accepts_no_cl4_selection_event() -> None:
     _validated_cl4_selection_authority(
         [],
         [],
-        generic_project=True,
         target_cl=1,
     )
 
@@ -55,7 +51,6 @@ def test_generic_cl4_projection_still_requires_selection_authority() -> None:
         _validated_cl4_selection_authority(
             [],
             [],
-            generic_project=True,
             target_cl=4,
         )
     assert exc.value.code == "PROJECTION_REQUIRED_EVENT_COUNT_INVALID"

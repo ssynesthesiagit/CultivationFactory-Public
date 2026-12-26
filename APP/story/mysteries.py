@@ -181,7 +181,7 @@ def accuses(scene, marks: list[dict], name: str) -> str:
         who["data"]["level"] = level = this["data"]["pays"] // PAYS - 1
         world.change(who["id"], data=who["data"])
         treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["id"], scene.land["key"])
-    did = 0 if who["state"] else mind.does(who, mind.before(who, one), world.bond(who["id"], one["id"])) if "being" in who["data"] else mortal.chance.randrange(len(mind.HOW))
+    did = 0 if who["state"] else mind.toward(scene, who)
     strikes = did == 0 and not who["state"]
     _keeps(scene, this, -1)
     scene.on_time(marks, "1 hour")

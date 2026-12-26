@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, dao, days, mind, mortal, realm, roads, treasures, trial
+from . import arts, atlas, book, caves, dao, days, mind, mortal, realm, roads, signs, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -45,7 +45,7 @@ BENEATH = ", and {name} is far beneath that: nothing there holds back, and {mate
 KEEPS = ("The place is kept by {keeper}.", "{keeper}, who kept the place, is dead, and it has not been kept since.")
 PARTS = (
     "This passage lets it come out, close and concrete, and it wants something of {name} that costs them whichever way they go.",
-    "This passage brings it to a head. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
+    "This passage brings it to a head: {turn}. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
     "This passage settles it: whatever {name} does now, tell it through to its end, with what each of them has won or lost by it. Stop there; you will be asked for the rest.")
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
@@ -358,7 +358,7 @@ def now(scene) -> str:
     if not (on := one["data"].get("errand")):
         return _hunted(scene)
     mate = world.thing(on["mate"])
-    how = mind.HOW[mind.does(mate, mortal.chance.choice(mind.PRESSED), world.bond(mate["id"], one["id"]))]
+    how = mind.HOW[mind.toward(scene, mate, mortal.chance.choice(mind.PRESSED))]
     errand = on["is"]
     find = FIND if on["part"] == 2 and on.get("find") and "teaches" not in errand and treasures.unknown(scene, [there := world.thing(on["find"])]) else ""
     if find:  # it is where they are by now
@@ -366,10 +366,10 @@ def now(scene) -> str:
             world.change(there["id"], holder=scene.place["id"])
             if "rival" in on:
                 rival = world.thing(on["rival"][0])
-                find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.does(rival, "weaker", world.bond(rival["id"], one["id"]))])
+                find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.toward(scene, rival, "weaker")])
                 world.change(rival["id"], place=scene.place["id"])
     frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
-    return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": errand["about"], "how": how, "what": find and treasures.told([there])}) + ")"
+    return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": errand["about"], "how": how, "turn": signs.turn(scene), "what": find and treasures.told([there])}) + ")"
 
 
 def then(scene, rolls: list[dict]) -> tuple[str, str]:

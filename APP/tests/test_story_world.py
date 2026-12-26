@@ -93,7 +93,7 @@ class Sheets:
         return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
 
 
-LEFT, DAWNS = pace.left, signs.dawns
+LEFT = pace.left
 
 
 def begun():
@@ -144,7 +144,6 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1)))  # the first afternoon, nothing before it
     monkeypatch.setattr(hidden, "falls", lambda chance: False)  # nor does anybody stumble on anything
     monkeypatch.setattr(mysteries, "BEGINS", 0)  # and nothing happens that nobody can explain
-    monkeypatch.setattr(signs, "dawns", lambda scene: None)  # the day's sign stands on the page only where a test looks at it
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
     class Play:
@@ -580,6 +579,8 @@ def test_each_land_tries_people_in_its_own_way(play):
 def test_what_somebody_does_when_it_counts_makes_them_and_only_they_can_say_what_that_is(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(signs, "hour", lambda scene: (dao.WAYS["SHOW"][0], False))
+    monkeypatch.setattr(dao, "tried", lambda scene: day[0])
+    day = [""]  # what the day puts to the test
     who, world = disciple(play, attained=100)
     data, set_ = lambda: world.thing(who["player"])["data"], lambda **new: world.change(who["player"], data=data() | new)
 
@@ -592,7 +593,7 @@ def test_what_somebody_does_when_it_counts_makes_them_and_only_they_can_say_what
     assert "deeds" not in data()  # it settled nothing
     deed("HOLD", "I bar the gate.")
     seen = deed("HOLD", "I stay on the step.")
-    assert seen["nature"]["deeds"][0]["text"] == "I stay on the step." and len(seen["nature"]["lines"] or [0] * 6) == 6 and "calm" not in data()
+    assert seen["nature"]["deeds"] == ["I stay on the step.", "I bar the gate."] and "calm" not in data()
     asked, _ = dao.four(gm.Scene(world, who["party"], who["player"]), 1, True, True)
     assert all(f"{way} | I ..." in asked for way in ("HOLD", "GIVE", "SHOW", "AWAY"))  # what they have been, the very opposite, and what goes with the hour
     seen = deed("HOLD", "I keep the key.")
@@ -610,12 +611,22 @@ def test_what_somebody_does_when_it_counts_makes_them_and_only_they_can_say_what
         seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
     assert "could not stop: I let them all in." in play.asked[-2] and (data()["attained"], data()["unrest"]) == (75, 2) and "went the wrong way" in str(seen["lines"]) and seen["you"]["hp"] < seen["you"]["max_hp"]
     assert seen["nature"]["ripe"]
+    unthreatened(world, who)
     seen = play.act(who, "Nothing.", "TIME | 1 minute", kind="know", text="I give everything away.")
     assert "This stands against it: I let them all in." in play.asked[-2] and not seen["nature"]["ripe"] and (data()["calm"], data()["unrest"]) == (2, 3)
     set_(calm=4)
     seen = play.act(who, "CARRIED", "The step.", "TIME | 1 minute", kind="know", text="I am the one who stays.")
     assert "- I let them all in.\n" in play.asked[-3] and "bears it out, this above all: I bar the gate.; I stay on the step.; I keep the key." in play.asked[-2]
     assert seen["nature"]["words"] == "I am the one who stays." and seen["you"]["light"] == ["1d4"] and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["you"]["attained"] > 75 and not seen["nature"]["odds"]
+
+    day[0] = "GIVE"  # a day with the very opposite of them in it asks them for just that
+    scene = gm.Scene(world, who["party"], who["player"])
+    scene.party["data"].pop("behind", None)
+    assert "nobody there knows of: I am the one who stays. What is easy here, and pays, is the very opposite: somebody who opens up to the others" in pace._turn(scene, "")
+    deed("HOLD", "I do not open.")
+    assert data()["calm"] == 2  # twice as much as on another day
+    monkeypatch.setattr(mind, "LEAN", 99)
+    assert mind.HOW[mind.toward(scene, None)].startswith("refuse")  # people lean with the hour
 
 
 def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
@@ -681,7 +692,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
     world = play.game.world
     monkeypatch.setattr(mind, "like", lambda being, score=0: [[0.0] * 4] * 3)
     for way, told in ((3, True), (1, False)):  # what is refused is talked about, what is given way to is not
-        monkeypatch.setattr(mind, "pick", lambda own, everybody: way)
+        monkeypatch.setattr(mind, "pick", lambda *_: way)
         before = world.one("SELECT coalesce(max(id), 0) AS id FROM event")["id"]
         with world.saving():
             world.set("clock", world.now + 9 * 1440)
@@ -690,7 +701,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
         assert len(since) == 9 * days.MEETINGS and {row["reach"] for row in since} == {"town" if told else "here"}
         assert bool(world.news(world.thing(who["player"]), 60)) and any(row["text"] in {one["text"] for one in world.news(world.thing(who["player"]), 60)} for row in since) is told
     assert not [one for one in play.game.view(who["party"], who["player"])["known"] if one["events"]]
-    monkeypatch.setattr(mind, "pick", lambda own, everybody: 0)  # everybody does the worst to everybody they hate
+    monkeypatch.setattr(mind, "pick", lambda *_: 0)  # everybody does the worst to everybody they hate
     monkeypatch.setattr(type(world), "bond", lambda *_: days.GRUDGE)
     with world.saving():
         world.set("clock", world.now + 9 * 1440)
@@ -699,7 +710,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
     assert dead and not dead & {land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())}  # nobody dies on the side whom the game needs
     shown = {sign for signs in book.signs("empire").values() for sign in signs} & {row["text"] for row in world.rows("SELECT text FROM event")}
     assert shown  # something that is secretly true has shown itself in 18 days
-    monkeypatch.setattr(mind, "pick", lambda own, everybody: 1)
+    monkeypatch.setattr(mind, "pick", lambda *_: 1)
     monkeypatch.setattr(days, "COMES", 1)
     left, road = {one["id"] for one in days.people(world, land)}, world.named("The Tow Road", "place")["id"]
     with world.saving():
@@ -744,7 +755,6 @@ def unthreatened(world, who):
 def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_later(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(pace, "left", LEFT)
-    monkeypatch.setattr(signs, "dawns", DAWNS)
     who, last = play.born(), "TIME | 3 days\nGO | The Moon | far"
     behind = play.game.world.thing(who["party"])["data"]["behind"]  # the first evening is a written matter, and so is what is behind it
     play.act(who, "She names a price.", "TIME | 5 minutes")
@@ -762,8 +772,9 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     scene_is(play, who, 1)
     seen = play.act(who, "He pays.", "The bell.", last)
     assert seen["gate"] and seen["clock"] == "Day 2, early morning" and "Then the bell is struck" in play.asked[-2]
-    assert [line["data"]["hanzi"] for line in seen["lines"] if line["kind"] == "sign"] == [day["cast"]["hanzi"], seen["sign"]["hanzi"]]  # each day shows its sign once
+    shape = signs.of(play.game.world, one)["cast"]["shape"]
     seen = play.act(who, "She lets go of your sleeve.", "Now, or tomorrow?", "AWAY | I go home.", last)
+    assert shape in play.asked[-4] and shape not in str(seen)  # what the day is like is for the game master alone
     assert seen["gate"] and "now, or tomorrow with the next ones?" in play.asked[-3]
     play.act(who, "The road.", "TIME | 5 minutes", text="I go home.")
     assert "begins something of their own" in play.asked[-2]
@@ -983,7 +994,6 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     corner = every[seen["place"]["name"]]
     assert corner["about"] in play.asked[-2] and seen["place"]["in"] == mortal.region("empire")["sect"] and seen["standing"]["home"]  # around the corner from home is still at home
     assert (shown(seen)[corner["title"]]["level"], shown(seen)[corner["title"]]["days"]) == ("?", 0)
-    monkeypatch.setattr(signs, "dawns", lambda scene: None)  # the day's sign stands on the page only where a test looks at it
     monkeypatch.setattr(pace, "left", lambda *_: 99)
     start, town = world.now // 1440, next(one for one in seen["cities"] if one["title"] == "Xiazhou")
     seen = play.act(who, "The road, and a hole in it.", "TIME | 1 minute", kind="travel", text="Xiazhou, on foot")
@@ -1286,7 +1296,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
 
 
 def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(play, monkeypatch):
-    for of, name, value in ((gm, "ENOUGH", 99), (pace, "left", LEFT), (danger, "HUNTS", 0), (danger, "AVENGES", 1), (pace, "days", SimpleNamespace(**vars(days) | {"people": lambda *_: []})), (mind, "does", lambda *_: 0),  # strangers come, and all of them take what they want
+    for of, name, value in ((gm, "ENOUGH", 99), (pace, "left", LEFT), (danger, "HUNTS", 0), (danger, "AVENGES", 1), (pace, "days", SimpleNamespace(**vars(days) | {"people": lambda *_: []})), (mind, "does", lambda *_: 0), (mind, "toward", lambda *_: 0),  # strangers come, and all of them take what they want
                             (table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))):
         monkeypatch.setattr(of, name, value)
     strong, luck = lambda level: monkeypatch.setattr(danger, "FORCED", ((level,), (1,))), lambda good: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high if good else low)
