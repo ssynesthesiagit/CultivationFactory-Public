@@ -1,7 +1,7 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 
 import asyncio
-from concurrent.futures import Future
+from concurrent.futures import Future, ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import itertools
@@ -402,6 +402,44 @@ def test_whoever_turns_to_another_passage_hears_it_at_once_and_what_was_read_is_
     assert [minute.ahead(spoken) for spoken in (7, 10, 13)] == [False, True, True]  # slower than one listens, as fast, faster
 
 
+CODEX = """#!/usr/bin/env python3
+import json, sys
+say, asked = lambda **what: print(json.dumps(what), flush=True), {}
+for line in sys.stdin:
+    call = json.loads(line)
+    given, thread = call.get("params", {}), call.get("params", {}).get("threadId")
+    if call["method"] == "thread/start":
+        asked[thread := f"thread {len(asked)}"] = [given["model"]]
+    elif call["method"] == "thread/inject_items":
+        asked[thread] += [item["role"] + ": " + item["content"][0]["text"] for item in given["items"]]
+    if "id" in call:
+        say(id=call["id"], result={"thread": {"id": thread}, "turn": {"id": "turn"}})
+    if call["method"] == "turn/start":
+        asked[thread].append(given["input"][0]["text"])
+        waiting = [one for one in asked if asked[one][-1] in ("first", "second")]
+        for one in waiting * (len(waiting) > 1) + [thread] * (given["input"][0]["text"] == "more"):
+            say(method="item/agentMessage/delta", params={"threadId": one, "delta": " / ".join(asked[one])})
+        for one in reversed(waiting * (len(waiting) > 1)):
+            say(method="item/agentMessage/delta", params={"threadId": one, "delta": "."})
+            say(method="turn/completed", params={"threadId": one, "turn": {"error": None}})
+        if given["input"][0]["text"] == "last":
+            say(method="turn/completed", params={"threadId": thread, "turn": {"error": {"message": "The plan is used up."}}})
+"""
+
+
+def test_luna_answers_several_questions_at_once(tmp_path, monkeypatch):
+    (tmp_path / "codex").write_text(CODEX)
+    (tmp_path / "codex").chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path), prepend=":")
+    row = next(row for row in models.listed(tmp_path) if row["id"] == "luna") | {"key": tmp_path / "auth.json"}
+    with ThreadPoolExecutor(2) as both:
+        first, second = both.submit(models.ask, row, "Tell.", ["first"]), both.submit(models.ask, row, "Tell.", ["a", "b", "second"])
+    assert (first.result(), second.result()) == ("gpt-6-luna / first.", "gpt-6-luna / user: a / assistant: b / second.")
+    assert models.ask(row, "Tell.", ["more"], lambda text: True) == "gpt-6-luna / more"  # it has said enough
+    with pytest.raises(OSError, match="used up"):
+        models.ask(row, "Tell.", ["last"])
+
+
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
     who = play.born()
     with play.game.world.saving():
@@ -474,9 +512,9 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     book_read = [text for text in read if text.startswith("title: none | text: ") and text.removeprefix("title: none | text: ") in book.pages().values()]
     born = lambda number: call.post("/api/story/lives", json={"world": number, "life": call.get(f"/api/story/draw?region=empire&world={number}").json()}).json()["player"]
     one = born(0)
-    call.put("/api/story/masters", json={"id": "codex"})
+    call.put("/api/story/masters", json={"id": "luna"})
     new, old = call.get("/api/story").json()["worlds"]
-    assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "codex"
+    assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "luna"
     other = born(1)
     lives = call.get("/api/story").json()["lives"]
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
