@@ -92,7 +92,7 @@ The big clan of the north-east: horses, rice, snow, and a lady who is said to be
 
 ## Kurogane
 8 | 75.3 63.8 | by mountain path, following the red stream
-Bellows-Master Tetsu | A bald man of 50 with one leg thicker than the other from the bellows. | A sword has been made here that has not been collected, for eleven years. It has begun to sharpen itself.
+Bellows-Master Tetsu | A bald man of 50 with one leg thicker than the other from the bellows. | A sword has been made here that has not been collected, for eleven years. It sharpens itself.
 Black Iron, a smelters' valley. The stream runs red, the hills have been dug away from three sides, and the fires have not been out since the Shogun before the last.
 - Women may not come near the furnace, says the custom, because she is one herself, and jealous. The best smelter dresses as a man and everybody knows it.
 - Sword smiths from all the clans live here next door to each other, and each has a high fence and a hole in the neighbour's.
@@ -124,7 +124,7 @@ Seaside, the first harbour on the northern island. Half the town are the old peo
 
 ## Yukinaka
 10 | 89.0 41.9 | by ship, and then over the snow
-Lord Without a Fief | A frostbitten man of 40 in splendid summer silks, who bows to snowdrifts. | He was given this land by the Shogun as a reward, on a map. He has three retainers left, and one of them has begun to leave no footprints.
+Lord Without a Fief | A frostbitten man of 40 in splendid summer silks, who bows to snowdrifts. | He was given this land by the Shogun as a reward, on a map. He has three retainers left, and one of them leaves no footprints.
 In the Snow, a settlement of banished lords around a white mountain on the northern island. They have been given titles, seeds and good wishes.
 - Everybody here is noble and nobody can cook.
 - They hold court every morning, with precedence, in a barn, and afterwards go out together to chop wood.
@@ -148,7 +148,7 @@ Low Water, on the island that pilgrims walk around, eighty-eight temples, in whi
 
 ## Funazu
 6 | 15.7 82.4 | by ship through the narrows
-Pirate-Accountant Osei | A small neat woman of 47 with a brush behind the ear and a scar round the throat. | She keeps the books of three pirate fleets, which believe that they are at war with one another. There is one owner. She has never met him, and has begun to sign for him.
+Pirate-Accountant Osei | A small neat woman of 47 with a brush behind the ear and a scar round the throat. | She keeps the books of three pirate fleets, which believe that they are at war with one another. There is one owner. She has never met him, and signs for him.
 Ship Haven, on the strait between two islands. Every ship on the inner sea buys a flag here that says it has paid already, and with that flag nothing happens to it.
 - Fugu, a fish that kills one if the cook is sad, is eaten standing up, and friends hold hands.
 - The current in the strait turns four times a day. Whoever misses it has time to be robbed.

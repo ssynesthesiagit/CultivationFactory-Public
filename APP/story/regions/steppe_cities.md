@@ -28,7 +28,7 @@ The camp of the Black Kettles, forty fires round the hole of the South Mine. Who
 
 ## Sky Eagle
 8 | 30.9 74.0 | on horseback, up to where the wind lives
-Eagle-Khan Berkut-Aai | A woman of 43 with a scarred forearm and a glance that makes one check one's buttons. | Her eagle is forty years old, and no eagle gets as old as that. It has begun to bring her things that do not come from this sky.
+Eagle-Khan Berkut-Aai | A woman of 43 with a scarred forearm and a glance that makes one check one's buttons. | Her eagle is forty years old, and no eagle gets as old as that. It brings her things that do not come from this sky.
 A camp on the bare ridges in the south-west. Every tent has a perch before the door, and on each sits a golden eagle under a hood and listens.
 - Girls are given an egg at eleven years. Whoever hatches it is called by both their names from then on.
 - They hunt wolves with them, and foxes, and at times couriers.
@@ -157,7 +157,7 @@ The yard of the Slow Camels, four days from the wall: nine thousand camels, bale
 ## Antler Camp
 9 | 40.9 38.7 | on horseback north, and then by reindeer
 Reindeer-Woman Saivi | A woman of 45 in a red-and-blue cap with a face like a walnut and very quick hands. | Her people move along behind the ice as it draws back. This year it has not drawn back. She has laid her ear on it, and it is walking.
-Where the grass goes over into moss. The reindeer people put up their pointed tents here for a month in the summer, trade teeth as long as a boat, and laugh at horses.
+Where the grass goes over into moss. The reindeer people put up their pointed tents here for a month in the summer, sell teeth that reach from one end of a tent to the other, and laugh at horses.
 - They count everything except people. If one asks how many they are, all of them look at their feet.
 - Milk is as thick as cream, and one gets a thimbleful.
 - The sun does not go down while they are here, and they say it is on account of the company.

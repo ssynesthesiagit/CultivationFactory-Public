@@ -92,7 +92,7 @@ A city on the road, where every pilgrim passes once in his life in one direction
 
 ## Ratradwipa
 6 | 54.2 61.5 | by river boat, upstream, by night
-Lamp-Mistress Nisha | A pale woman of 38 with coloured glasses, who laughs into her sleeve. | By day somebody else lives in the city. She has found their hairs in her comb, and has begun to leave notes, and they have been answered.
+Lamp-Mistress Nisha | A pale woman of 38 with coloured glasses, who laughs into her sleeve. | By day somebody else lives in the city. She found their hairs in her comb. She leaves notes now and gets replies.
 The Island of Night, on an island in the river. People here sleep when the sun shines and get up at dusk, trade, marry and go to school by lamplight, and find it cooler.
 - Everybody is pale, polite and well rested. The jasmine makes one drunk.
 - By day the gates stand open and nobody is to be seen. The dogs lie down in the street and take off their collars, says a joke here.
@@ -116,7 +116,7 @@ Iron Harbour, a city of smelters on red hills. The steel that comes from here ha
 
 ## Dantapura
 8 | 33.1 43.1 | westward along the old wall road
-Relic-Warden Sudanta | A bald man of 59 who smiles with his mouth closed. | The Tooth has begun to grow. Around it, in the golden box, there is by now a jaw.
+Relic-Warden Sudanta | A bald man of 59 who smiles with his mouth closed. | The Tooth has grown. Around it, in the golden box, there is by now a jaw.
 City of the Tooth. In the temple a tooth lies in nine boxes, one in another, and nobody is in agreement about whose it was. Eleven wars have been fought for it, and it has been stolen, given away, swallowed and come back.
 - Once a year it rides through the city on an elephant, in the smallest box, and people smile at it with all they have.
 - The best tooth pullers in the country live here, and may keep nothing.
@@ -212,7 +212,7 @@ The Sun-Wheel Forge. Stone wheels as high as temples stand on the walls and turn
 
 ## Nandigrama
 5 | 79.6 35.7 | with a cattle drive, eastward
-Drover Basava | A man of 55 with a stick across the shoulders, who talks to people as if they might bolt. | The great stone bull outside the gate has turned its head. It is only a hand's breadth. He has worked out that it is not looking at the city any more but at the road.
+Drover Basava | A man of 55 with a stick across the shoulders, who talks to people as if they might bolt. | The great stone bull outside the gate has turned its head. It is only a hand's breadth. The bull now watches the road.
 Village of the Bull. It has forty thousand people, and insists on being a village, because of an old treaty about taxes. The cattle of half the country are bought and sold at its gates.
 - In the evening the herds come home through the main street, and everybody stands in the doorways and holds on to something.
 - The drovers' guild once made a king walk for a year, by refusing him carts.

@@ -4,11 +4,11 @@ drawn, and comes out when the matter turns.
 
 # The first evening
 
-## A barge has come down the canal with nobody aboard and its cargo still warm: forty sacks of steamed rice. The hungry candidates want to eat it. Auntie Gao, who keeps the house, wants somebody to taste it first, and she asks {name}, who came in last and has no friends here. For it she offers a free bunk until the trial. If nobody tastes it, the rice goes into the canal.
+## A barge has come down the canal with nobody aboard and its cargo still warm: forty sacks of steamed rice. The hungry candidates want to eat it. Auntie Gao sets out one bowl at the inn door. She offers the first taste to {name}, who came in last and has no friends here. For it she offers a free bunk until the trial. If nobody tastes it, the rice goes into the canal.
 - The rice is good. The crew lie under the sacks, and they were alive when it was loaded.
 - It is an offering, cooked for whoever lives under the lock, and something is on its way up the canal to see where it has got to.
 
-## Bunk nineteen has been sold twice, to {name} and to a broad bargeman who lies in it already with his boots on. Auntie Gao, who keeps the house, has counted her money and will not count it again: one of the two sleeps in the yard, in the rain, and gets a copper back. The bargeman says that he will play for it, fight for it or share it, and that {name} may choose.
+## Bunk nineteen has been sold twice, to {name} and to a broad bargeman who lies in it already with his boots on. Behind the lodging counter Auntie Gao knots the purse shut. She has counted the money once. One of the two sleeps in the yard, in the rain, and gets a copper back. The bargeman says that he will play for it, fight for it or share it, and that {name} may choose.
 - Somebody died in bunk nineteen this morning. The bargeman knows it and has kept it to himself, and since noon he has been hoping that he would lose.
 - He has climbed four times and come down four times. He cannot sleep alone in a room any more, and would pay for company if he knew how one asks for it.
 
@@ -24,7 +24,7 @@ drawn, and comes out when the matter turns.
 - The man in the basket wears her father's coat and is somebody else. In the pocket is a note: sold it at step nine hundred.
 - The girl has known since noon. She goes on asking because she needs somebody who will take her along, and she has chosen {name}.
 
-## Three men who drank from the house well have coughed all night, and Auntie Gao, who keeps the house, has laid a second stone on the lid. Something knocks under it, evenly, like a guest at a door. She needs one more pair of hands for a third stone, and offers {name} a night's bunk. A hauler beside her wants the lid off: his brother went down there at dawn after a bucket, he says.
+## Three men who drank from the house well have coughed all night, and Auntie Gao has fetched a second stone from the inn yard and laid it on the lid. Something knocks under it, evenly, like a guest at a door. She needs one more pair of hands for a third stone, and offers {name} a night's bunk. A hauler beside her wants the lid off: his brother went down there at dawn after a bucket, he says.
 - The three who cough threw the brother in over a debt. They have been coughing all night so that nobody hears him.
 - The hauler has no brother. He has been standing in the rain since morning, and his clothes are dry.
 
@@ -40,7 +40,7 @@ drawn, and comes out when the matter turns.
 - The sleeper bought the name from the dead man, who had second thoughts about it last night, loudly, on the edge of the lock.
 - It is the same man twice. One of them drowned last night, and nobody has told the other.
 
-## The cook has not come back, and ninety people want their supper. Auntie Gao, who keeps the house, offers a free bunk and a second bowl to whoever feeds them, and has decided on {name}, whose hands are clean. In the larder are rice, one cabbage and a sealed jar on which the cook has written: only if I am late. If there is no supper within the hour, she says, they will start on the furniture.
+## The cook has not come back, and ninety people want their supper. Auntie Gao walks down the row of bunks inspecting hands. At {name} she finds a clean pair. "A free bunk and a second bowl if you feed them." In the larder are rice, one cabbage and a sealed jar on which the cook has written: only if I am late. If there is no supper within the hour, she says, they will start on the furniture.
 - The jar holds the cook's savings and a farewell. He climbed this morning, at fifty-eight, and told nobody.
 - Something small lives in the jar and cooks very well. It wants to know first who will be eating, by name.
 
@@ -56,7 +56,7 @@ drawn, and comes out when the matter turns.
 - They took their doors along so that what lived behind them could not follow. It has been walking behind the cart, and has brought its own.
 - There have been twelve since they left. Her husband went through it to see, and she wants one other person to say that it is there.
 
-## Two young nobles have both paid for the one good room, and their servants are about to settle it with cudgels on the stairs, which are the only way up to the bunks. Each of the two wants {name}, who belongs to neither, to swear to Auntie Gao, who keeps the house, that the room was promised to him and not to the other. The left one shows {name} a silver. The right one shows {name} his servants.
+## Two young nobles have both paid for the one good room, and their servants are about to settle it with cudgels on the stairs, which are the only way up to the bunks. Each of the two wants {name}, who belongs to neither, to swear to Auntie Gao at the foot of the stairs that he was promised the room. The left one shows {name} a silver. The right one shows {name} his servants.
 - One father sent them both and told neither. He sits at the next table in a plain coat and watches which of them gives way.
 - Neither has come to be taken by the sect. Each was sent to see to it that the other one falls.
 
@@ -68,6 +68,10 @@ drawn, and comes out when the matter turns.
 - The cook's girl hung it for herself. She is ill, nobody has noticed, and she wanted to see whether somebody would ask.
 - It takes whoever chose another to lie there. The man who first said {name}'s name has just read what is written on the paper.
 
+## At supper a candidate takes his coat off to eat a plum. His little sister holds it well away from him. The merchant who says he paid for it has explained what their mother will owe for stains if he dies tomorrow. Auntie Gao slides the kitchen shears across to {name}. She wants the silk badge off the coat before the boy signs away a tenth of his wages. There is a place at her own table for a witness. The merchant is collecting his bowls from anybody who helps her.
+- The boy's mother sent the merchant. She needs the advance by morning to get her younger daughter out of the rope works.
+- The mother paid for the coat herself. The merchant stitched on his badge while the boy was washing and means to collect a tenth of his earnings for life.
+
 # Anywhere
 
 ## {who} owes a salt boat eleven silver by midnight, and the boatmen take a finger for each one that is missing. {who} knows where a smuggler buried a jar, and needs {name} to keep watch while they dig. Half of it is {name}'s. If {name} will not come, {who} has to give the boatmen another name, and only one comes to mind.
@@ -78,7 +82,7 @@ drawn, and comes out when the matter turns.
 - Something is already in that hole, and it has been sending the dream so that somebody lets it out.
 - One of the three had no dream at all. The field is theirs, and they need a pit and a reason for it.
 
-## {who} has tried a way of breathing out of a bought book, and since then one of their arms does what it likes. It is a great deal stronger than they are, and has just broken the bookseller's table. They want {name} to hold it down while somebody binds it. {name} can have the book for that. It works, says {who}; that is the trouble with it.
+## {who} has tried a way of breathing out of a bought book, and since then one of their arms does what it likes. It is a great deal stronger than they are, and has just broken the bookseller's table. They thrust the arm towards {name}. "Hold it down till somebody gets a cord round it." {name} can have the book for that. It works, says {who}; that is the trouble with it.
 - The arm wants something. It keeps writing the same address, in the dust, on walls, on whoever is near.
 - The bookseller sells the book for the sake of the arms, and has a customer waiting for this one.
 
@@ -92,17 +96,17 @@ drawn, and comes out when the matter turns.
 
 ## A path through the reeds is open tonight, as it is on one night in the year, and at its end lies what {who} once lost there. Nobody may walk it alone, for whoever goes alone is two when they come back. {who} wants {name} to walk behind them and never stop talking. In return {name} may take whatever else lies there.
 - {who} went alone last year. The one who asks {name} now is the other one, and wants to go home.
-- Halfway along somebody walks behind {name} as well, and has begun to answer.
+- Halfway along somebody walks behind {name} as well, and answers.
 
 ## A flower opens tonight, for an hour, on a magistrate's grave with four guards around it. A pharmacist pays two gold for it if it is cut while it is open. {who} knows the wall and the guards, and {name} has to do the cutting, because the flower shuts when {who} comes near. They want to share evenly. After that hour it is a weed for nine more years.
 - It shuts before anybody who has lied that day. {who} has told {name} one lie in all this, and says now which.
-- What it grows out of is still breathing, and has begun to sit up.
+- What it grows out of is still breathing, and has sat up.
 
 ## {who}'s oldest friend has been somebody else since last week. He has the same face and the same scar, and he is kind now, which he never was. {who} wants {name}, whom he does not know, to sit down with him and ask about the day at the quarry. If he answers wrong, {who} has brought a hammer. If he answers right, nobody will speak of it again, and {name} gets the supper.
 - It is him. He learned last week that he has until winter, and he is trying it the other way for once.
 - He answers everything right, even what {who} had forgotten, and the day after the quarry as well, on which nobody was with him.
 
-## The rain has opened a tomb, and tomorrow people with seals will shut it again. {who} stands before it with two lamps and one pair of eyes, and somebody is inside already: there is light down there, and singing. They want {name} to go in with them. What they find is shared. What they wake, says {who}, is for whoever is nearer.
+## The rain has opened a tomb, and tomorrow people with seals will shut it again. {who} stands before it with two lamps and one pair of eyes, and somebody is inside already: there is light down there, and singing. "Come down with me, {name}." What they find is shared. What they wake, says {who}, is for whoever is nearer.
 - The people inside are taking nothing. They are bringing things back, and they are frightened.
 - The one who sings is the one who was buried, and she has been waiting for enough people for the second voice.
 
@@ -118,7 +122,7 @@ drawn, and comes out when the matter turns.
 - The one who bends over {name} is helping. All the others in the picture are the ones to worry about.
 - Somebody else has looked before {name} did, has seen their chance in it, and is on the way here to make it come true.
 
-## A sword has been standing in a butcher's block for a week, and nobody gets it out. {who} sells turns at one copper each. Business was good until today, when it began to hum whenever {name} came by. They want {name} to pull at it before a full house tonight, and to fail convincingly. A third of the takings is {name}'s. The butcher wants his block back, and has been sharpening something.
+## A sword has been standing in a butcher's block for a week, and nobody gets it out. {who} sells turns at one copper each. Business was good until today, when it began to hum whenever {name} came by. They draw {name} aside. "Wait till the place is full tonight. Give the sword a good tug. Leave it in the block and make them believe you tried." A third of the takings is {name}'s. The butcher wants his block back, and has been sharpening something.
 - It hums for whoever is going to die by it.
 - It holds on by itself, because there is something under the block.
 
@@ -126,11 +130,11 @@ drawn, and comes out when the matter turns.
 - The borrower is a child of twelve in a dead father's coat, and all of it has gone for medicine.
 - The borrower believes that they are {name}. They can prove it, and are frightened to death when the two of them meet.
 
-## {who} has something for sale for which one loses both hands: a small bottle that holds one breath of somebody who had reached the seventh realm. {name} can have it for two silver. That is far too cheap, and {who} says so themselves. They want to be rid of it before nightfall, since the bottle has begun to breathe in as well.
+## {who} has something for sale for which one loses both hands: a small bottle that holds one breath of somebody who had reached the seventh realm. {name} can have it for two silver. That is far too cheap, and {who} says so themselves. They want to be rid of it before nightfall, since the bottle breathes in as well.
 - It is looking for a body. It has tried {who}'s already, and found it too small.
 - The bottle is empty. What comes with it is a follower, who goes over to whoever takes the bottle out of the seller's hand.
 
-## {who} has lost their heart to the most unsuitable person of all, who is to be beheaded in the morning. They want {name} to carry a cake past the guards, because {who} is known there. It is a heavy cake. {name} gets the best thing that {who} owns. If nobody brings it, {who} will go themselves, and there will be two heads.
+## {who} has lost their heart to the most unsuitable person of all, who is to be beheaded in the morning. {who} offers {name} a cake. "Will you get this past the guards? They know my face." It is a heavy cake. {name} gets the best thing that {who} owns. If nobody brings it, {who} will go themselves, and there will be two heads.
 - The condemned one did all of it, says so quite openly, and would do it again. They would like the cake.
 - The guards have been paid to let the cake through. Somebody wants an escape, and the spears in the back that go with it.
 
@@ -142,21 +146,25 @@ drawn, and comes out when the matter turns.
 - He wants to say where the dead of his last battle lie. Nobody with a notebook has cared to write it down.
 - The chest exists. He will tell whoever gives him his sword and helps him to use it.
 
-## {who} has two flies in a cage, and one of them is the person they are married to. A monk did it for them, after a quarrel. He will undo it for five silver, for one fly. {who} cannot tell the two apart any more. They want {name} to look at both for as long as it takes and then to choose, and {name} gets the wedding silver for it. In an hour the monk travels on.
+## {who} has two flies in a cage, and one of them is the person they are married to. A monk did it for them, after a quarrel. He will undo it for five silver, for one fly. {who} cannot tell the two apart any more. "Take all the time you need, {name}. Look at both and choose." The wedding silver goes to {name} for the trouble. In an hour the monk travels on.
 - Both of them are people. The second one has been missed for years, by somebody whom {who} would rather not meet.
 - The monk cannot undo it. He is hoping that somebody chooses, so that it will have been the wrong one.
 
+## A summons sticks out between the teeth of a very patient dog. The man it is for has both hands up his sleeves and a fly walking round his eye. Beside him {who} breaks a piece off a hot bun. They have the dog halfway to {name} already. They want the paper tucked into the man's hand when he reaches for his dinner. Whoever serves it gets the court's travelling allowance. The man eats with a knife between his toes.
+- The man has spent six days waiting for his wife to give up her claim to their children. Today is the last day she can serve him.
+- His wife won her case this morning. Her brothers wrote the summons to draw him out of the magistrate's protection on the way to a second hearing.
+
 # A town
 
-## {who} has a bear on a chain that was sold to them as tame, and since noon it has been speaking, politely, in the voice of the man who sold it. They want {name} to hold the chain while they look for him, and pay a silver for the hour. If nobody will hold it, they are going to let go.
+## {who} has a bear on a chain that was sold to them as tame, and since noon it has been speaking, politely, in the voice of the man who sold it. They hold out the end of the chain to {name}. "A silver for the hour while I go and find him." If nobody will hold it, they are going to let go.
 - The bear is the seller. He wanted to be sold to somebody far away, because he owes money to something worse than bears.
 - The bear has eaten the seller, and has found that it likes being spoken to.
 
-## The floor above has begun to give way with eleven people asleep on it, and {who} is holding up the post with one shoulder. They want {name} to go up and wake them one by one, quietly, for if they all run at once it comes down. There is a strongbox up there as well, says {who}, and nobody would ask. Their knees have begun to shake.
+## The floor above sags with eleven people asleep on it, and {who} is holding up the post with one shoulder. "Upstairs, {name}. Wake them one at a time. If they all run at once the floor comes down." There is a strongbox up there as well, says {who}, and nobody would ask. Their knees have begun to shake.
 - One of the eleven has sawn through the beam, and lies there awake.
 - Twelve of them come down, and nobody knows the twelfth.
 
-## There is one dose left of the only powder that helps against the black cough, and {who} holds it. Two people want it: a mother of three, and the doctor who knows how to make more and is coughing himself. {who} cannot choose. They want {name} to say it, aloud, before everybody, and will pay for it if they have to. Whoever is refused will know who spoke.
+## There is one dose left of the only powder that helps against the black cough, and {who} holds it. Two people want it: a mother of three, and the doctor who knows how to make more and is coughing himself. {who} cannot choose. They turn to {name}. "Say it where they can all hear. I can pay if I must." Whoever is refused will know who spoke.
 - The doctor has lied. He never knew how it is made.
 - The powder is flour. {who} has sold it for a week, and wants somebody else to have spoken when one of them dies.
 
@@ -164,7 +172,7 @@ drawn, and comes out when the matter turns.
 - By the custom of the bride's house, whoever stands there is married. Her grandmother has seen to it that it holds.
 - The groom lies under the floor of the next room. The bride put him there, and she is looking for one who does as he is told.
 
-## Since last night {who} has had a door in the cellar that was not there before, and behind it somebody is moving furniture. They have pushed a bill for the rent under it, and it has come back signed. They want {name} to come along, knock, and ask what it will be paid in. A third of it is {name}'s.
+## Since last night {who} has had a door in the cellar that was not there before, and behind it somebody is moving furniture. They have pushed a bill for the rent under it, and it has come back signed. "Come along, {name}. You knock and ask what they mean to pay in." A third of it is {name}'s.
 - Whoever lives there pays well and on time, in years. The first ones are already gone from {who}'s face.
 - Behind the door is {who}'s cellar, and in it stands {who} with a friend beside them, about to knock.
 
@@ -192,7 +200,7 @@ drawn, and comes out when the matter turns.
 - Both of them have come to make peace, and neither can say it first. It was {who} who paid for the uncle.
 - One dish is poisoned, for one of the two. {who} does not know for which.
 
-## A man is hiding under {who}'s floor. He has cut the hand off a tax collector, who had earned it, and there are ten silver on his head. {who} cannot feed him any longer and cannot sell him either, for old reasons. They want {name} to take him away tonight, in one direction or the other. They would rather not hear which.
+## A man is hiding under {who}'s floor. He has cut the hand off a tax collector, who had earned it, and there are ten silver on his head. {who} cannot feed him any longer and cannot sell him either, for old reasons. "Take him away tonight, {name}. Either way will do." They would rather not hear which.
 - He has listened to all of it through the boards, and he has a knife.
 - He has paid {who} for every night so far, and ran out of money today. That is the only thing that has changed.
 
@@ -236,7 +244,7 @@ drawn, and comes out when the matter turns.
 - The uncle who left it sits at the table himself. He only wanted to know who in his family would come.
 - {who} wrote the will. Whoever is inside at sunrise takes the place of what lives there, and it has asked {who} to find somebody.
 
-## {who} sells a salve, and the proof of it was a man who held his hand in the fire every evening. He has just run off. They want {name} to do it, once, before sixty people. The salve works, they swear, and it pays six silver. The sixty have begun to throw things. The brazier is hot.
+## {who} sells a salve, and the proof of it was a man who held his hand in the fire every evening. He has just run off. They hold the open pot out to {name}. "Once will do. There are only sixty of them." The salve works, they swear, and it pays six silver. The sixty have begun to throw things. The brazier is hot.
 - The salve does work. It gives the pain to whoever stands nearest, and the last man had found out who that was.
 - It works on the left hand only. The man who ran off was the one who knew that.
 
@@ -244,11 +252,11 @@ drawn, and comes out when the matter turns.
 - The one who fell is playing dead. The other twenty-nine know it, and are waiting for the sign.
 - The one whom {who} wants cut loose is the only one of the thirty who belongs there.
 
-## {who} has promised a widow a husband by tonight, and has been paid in advance. The husband took one look at her and left the town. She is sixty, rich and sharp as a nail, and keeps geese. They want {name} to drink tea with her, only tea, so that she sees that the matter is moving. Two silver for every cup that {name} can stand. If nobody comes, she sends the geese.
+## {who} has promised a widow a husband by tonight, and has been paid in advance. The husband took one look at her and left the town. She is sixty, rich and sharp as a nail, and keeps geese. They set a cup before {name}. "Just drink tea with her. Let her see things are moving." Two silver for every cup that {name} can stand. If nobody comes, she sends the geese.
 - She has buried four husbands and does not want a fifth. She is looking for an heir who can stand up to the geese.
 - The geese are the husbands.
 
-## {who} is being sued by a river. The papers came this morning, wet, and they are in order: {who}'s grandfather took a stone out of it for his doorstep. They want {name} to speak for them on the bank within the hour, since they cannot swim. They pay two silver. If it goes badly, the river has named what it will take instead: the house, beginning with the children.
+## {who} is being sued by a river. The papers came this morning, wet, and they are in order: {who}'s grandfather took a stone out of it for his doorstep. "Will you speak for me on the bank, {name}? We have an hour. I cannot swim." They pay two silver. If it goes badly, the river has named what it will take instead: the house, beginning with the children.
 - The river wants the stone because there is a name on the underside of it. It is {who}'s.
 - The river would be content with an apology. {who} would sooner drown.
 
@@ -268,17 +276,25 @@ drawn, and comes out when the matter turns.
 - The cats are holding it down by looking at it. When the first one is carried off, it comes up a step.
 - It is the king of the rats, old, blind and courteous. He would like to surrender, and has found nobody whom he could do it to.
 
-## {who} has put the rent for a whole house into a blind stone at the Stone Yard, and it lies under the saw, cut halfway and grey so far. They cannot bring themselves to say cut, and have no money left to say stop. They want {name} to come and say it for them. If there is something in it, a quarter of that is {name}'s. If there is nothing in it, eleven people sleep in the street tonight, and one of them is ninety.
+## {who} has put the rent for a whole house into a blind stone at the Stone Yard, and it lies under the saw, cut halfway and grey so far. They cannot bring themselves to say cut, and have no money left to say stop. They beckon {name} over to the saw. "Say it for me." If there is something in it, a quarter of that is {name}'s. If there is nothing in it, eleven people sleep in the street tonight, and one of them is ninety.
 - The sawyer knows what is in it by the sound, and has sent a boy running to somebody who will offer for it as it lies.
 - It is the other people's rent. They have known it for an hour, and are on their way to the yard.
 
-## A blind stone has lain behind a cookshop for twelve years, and people sat on it. Since yesterday it is warm. The cook wants to sell it to the Stone Yard, which offers two gold. {who} sits on it and will not get up: it moves, says {who}, and it is afraid. They want {name} to help carry it off tonight, before the cart comes, and offer their winter coat for that. The cook has gone to fetch his brothers.
+## A blind stone has lain behind a cookshop for twelve years, and people sat on it. Since yesterday it is warm. The cook wants to sell it to the Stone Yard, which offers two gold. {who} sits on it and will not get up: it moves, says {who}, and it is afraid. They offer {name} their winter coat. "Help me carry it off tonight before the cart comes." The cook has gone to fetch his brothers.
 - It is about to hatch, and it has taken {who} for its mother.
 - {who} has had a pan of coals under it since yesterday. The cook's savings are in the hollow, and {who} is the only one who knows it.
 
 ## Forty households of Ladle Lane have put their money together for one big blind stone, and {who} has to keep the purse until the Stone Yard opens: six gold, nearly all of it in copper. Two of the forty want theirs back and have brought knives. The others would kill them for it. {who} wants {name}, whom neither side knows, to sit on the purse until then, and pays a silver for it.
 - There have been washers in the purse since noon. {who} needs somebody else to have been the last who had it.
 - The yard has sold that stone already, to somebody who knows what is in it, and has told nobody in the lane.
+
+## Six landlords have paid to have their bedsteads connected to the dragon vein. The sheets are crisp. Across the lane the bronze needle in the poor hall has gone round twice since breakfast. With a brick out of the wall, {who} can reach the copper pipe. They want {name} to turn the elbow towards the bathhouse, where everybody could have a hot wash. The tax falls due tonight. They show {name} a finger cooked to the first joint.
+- The bath keeper laid the pipe to bring heat to his sick customers. The six landlords bribed his apprentice to turn it aside and leave the poor hall paying.
+- The bath keeper plugged his end after the first bather boiled. He diverted the heat through six stone bedframes to let it cool before it reached the water.
+
+## They have printed tomorrow's hanging on the back of today's list of prizes in the civil examinations. A mother at the printer's stall is trying to peel the paper apart with steam. Her son is on both sides. Behind her {who} has an armful of wet sheets. They want {name} to paste them up with the prizes showing. The school pays by the wall. The condemned get until the paste dries for somebody to come forward with a pardon.
+- The gaoler put a rival's son on the hanging list to get his own boy a place. Only the prize list shows the hours the accused spent locked in his examination cell during the murder.
+- The son hired a gang to kill his rival. He paid {who} to hide the notice because it pardons any hired hand who names his employer.
 
 # The sect
 
@@ -310,11 +326,11 @@ drawn, and comes out when the matter turns.
 - The elder knows. This was the fifth carp, he put the last three in himself, and he wants to be told the truth by somebody at last.
 - The carp was the real one. Since the morning the terraces have been hanging a hand lower.
 
-## A parcel from home has come for a disciple who has been missing since the harvest. {who} hands out the post and cannot send it back, for then somebody would have to write down why. They want {name} to be that disciple for an hour: the mother has come along with the parcel, and sits at the lower gate. She does not see well, they say. They would owe {name} whatever {name} likes.
+## A parcel from home has come for a disciple who has been missing since the harvest. {who} hands out the post and cannot send it back, for then somebody would have to write down why. "Can you be that disciple for an hour, {name}?" The mother has come with the parcel and sits at the lower gate. She does not see well, they say. They would owe {name} whatever {name} likes.
 - She sees very well. She has come to find out whether anybody here would tell her the truth.
 - She takes {name} for her child without a moment's doubt, and what she has brought along from the child's room fits {name} exactly.
 
-## {who} has been challenged for the third time this month by the same person, who loses each time and comes back. This time the stake is that the loser leaves the sect. {who} would win, and that is the trouble. They want {name} to talk the other one out of it, or to see to it that it ends in a draw. For that they teach {name} the trick by which they have always won.
+## {who} has been challenged for the third time this month by the same person, who loses each time and comes back. This time the stake is that the loser leaves the sect. {who} would win, and that is the trouble. "Talk the other one out of it, {name}. Failing that, see that we draw." For that they teach {name} the trick by which they have always won.
 - The other one wants to be sent away, and has found no other way out that does not look like running.
 - The other one has been learning the trick from the losing side, and has it now.
 
@@ -338,6 +354,10 @@ drawn, and comes out when the matter turns.
 - One of the two has told the stewards, out of fear, and is weeping now and cannot say why.
 - The bride has been promised to an elder's nephew, and he is among the guests, and has brought a present.
 
+## All morning the juniors have been pulling yesterday's rice out of the field by the blade. The roots have grown through the palms of the crew weeding the terrace below. A girl down there is trying to clap a mosquito between two other people's hands. Up here {who} has picked out the row for {name}. They have a sickle for cutting the roots and a merit tally for bringing them up whole. The overseer is coming down to count.
+- The overseer sowed a strain that takes qi from disciples to fatten the grain. Every root brought up whole takes a channel out of a hand with it.
+- The healer planted the rice to draw splinters of poisoned bamboo out through the crew's palms. A cut root leaves its splinter under the skin.
+
 # Their own past
 
 ## {who} has come through the place that {name} is from, and brings a message from there by word of mouth, from the family or, if there is none, from the neighbours. It costs five copper on delivery. They know what it says, of course, and that it is bad, so they would like the money first. Somebody else has already asked them for it, and offered more.
@@ -360,7 +380,7 @@ drawn, and comes out when the matter turns.
 - {who} took it from somebody who lies in the reeds an hour from here, and was still breathing.
 - It was sold to {who} on purpose, by the one it belongs to, so that {name} would see it and know that they are near.
 
-## Somebody at {name}'s home has begun to write. Three letters have come to {who}, in a hand that {name} knows and that ought not to be able to write any more, and all of them ask {who} to tell {name} to leave this place before the month is out. {who} carries letters for a living, and has never had any without a sender. They want a copper for each. A fourth one has come while they were speaking.
+## Somebody at {name}'s home is writing. Three letters have come to {who}, in a hand that {name} knows and that ought not to be able to write any more, and all of them ask {who} to tell {name} to leave this place before the month is out. {who} carries letters for a living, and has never had any without a sender. They want a copper for each. A fourth one has come while they were speaking.
 - Somebody living writes them, who has learned the hand and wants {name} gone from here.
 - They are real, and they are late. The month that they speak of ends tonight.
 
@@ -371,6 +391,10 @@ drawn, and comes out when the matter turns.
 ## Somebody with {name}'s name died here a year ago, and {who} has looked after the grave. A little money for it comes every month from {name}'s home. {who} would like to know now for whom they have been burning incense. They could go on with it, they say, if {name} had a reason to be dead, and they would share.
 - Somebody has told {name}'s home that {name} is dead, and has been keeping the larger part of the money.
 - There is somebody in the grave. They came here before {name} did, for the same reason, and the name was given to them for the journey.
+
+## The family news is being read to a coffin. At the first mention of {name} the bearers lift the bottom out and the widow climbs in with her husband. From inside she asks for the bit about the night {name} was born, again. The reader looks helplessly at {who}. They bring a stool for {name} and put a bowl of funeral rice on it. They need one true thing about the baby grown up to get her out. The next funeral is here for the coffin, with clubs.
+- The widow paid the reader to put in a stranger's birth. She can keep her own child on the rolls of the living by giving the Audit a stranger's past. The stranger then goes in the grave book.
+- The reader put in the birth to please the widow. Her husband delivered babies for forty years and she wants to hear what became of just one of them.
 
 # Ashore
 
@@ -406,6 +430,10 @@ drawn, and comes out when the matter turns.
 - The child is a hundred and forty years old and has a stamp from the last dynasty but one. It attaches itself to those who will be of consequence, or who will not live long.
 - {who} is its mother, and the quarrel is their business. The room is fine, and the two split the coppers.
 
+## On the quay a clerk is teaching the new arrivals to bow towards the capital. Every time he bends, a woman behind him moves his stool a little nearer the water. From the front row {who} beckons {name} into the last gap in the line. They need one more bad bow to make him show it again. His stamp lets the whole row through for the night. He keeps it tucked in the back of his belt.
+- The clerk asked the woman to steal his stamp in public so she can admit the families sleeping on the mud below the quay. His chief makes him charge them for a fresh lesson at every tide.
+- The woman has sewn lead into the clerk's coat to drown him. He saw her put a load of bonded girls aboard a salt boat and goes before the magistrate tonight.
+
 # In a stone
 
 ## A man in a robe that nobody has worn since before the Empire steps out of the stone, thin, polite and covered in dust, and asks {name}, whose stone it was, what year it is. He takes {name} for the one who was to wake him, and holds out a ring for the trouble. {who} has already sent for the Audit, which pays two gold for whatever comes out of a stone alive. Until they come he has to be somewhere else, and he knows nobody else here.
@@ -416,7 +444,7 @@ drawn, and comes out when the matter turns.
 - It holds on because somebody is pulling at it from the other side.
 - There is no child. This is how the thing in there fishes.
 
-## A grey dog climbs out of the stone, shakes itself and sits down on {name}'s foot. By the fence an old man has begun to cry: he had that dog as a boy, seventy years ago. He wants it back, and offers the house he lives in for it. The dog growls at him. {who} says that by the rule of the yard it belongs to whoever paid, and that {name} has to say it now, for the old man has taken hold of its neck.
+## A grey dog climbs out of the stone, shakes itself and sits down on {name}'s foot. By the fence an old man is crying: he had that dog as a boy, seventy years ago. He wants it back, and offers the house he lives in for it. The dog growls at him. {who} says that by the rule of the yard it belongs to whoever paid, and that {name} has to say it now, for the old man has taken hold of its neck.
 - The old man drowned it, and it has the better memory of the two.
 - Since he lost it the old man has not been able to die, and that is what he wants it for.
 
@@ -424,7 +452,7 @@ drawn, and comes out when the matter turns.
 - It stops for whoever eats the fruit, and goes on growing in them, very slowly.
 - An old sawyer is in the trunk. He has been holding it back all these years, and his arms are tired.
 
-## A ball of black water rolls out of the stone, as big as a head, and stays round. There is a town in it with lamps in the windows, and when {name} holds it to one eye, somebody in there waves, and points up at {name}. A woman in gloves offers four gold for it, now, unseen. The ball has a crack and has begun to drip, and with each drop a lamp goes out in it. {who} knows how to close such a crack, and wants half for it.
+## A ball of black water rolls out of the stone, as big as a head, and stays round. There is a town in it with lamps in the windows, and when {name} holds it to one eye, somebody in there waves, and points up at {name}. A woman in gloves offers four gold for it, now, unseen. The ball has a crack and drips, and with each drop a lamp goes out in it. {who} knows how to close such a crack, and wants half for it.
 - The town is Baizha, after the lock has broken. The one who waves is {name}.
 - The woman comes from in there. She has saved for eleven years to go home, and there will be nothing left to go home to.
 
@@ -432,7 +460,7 @@ drawn, and comes out when the matter turns.
 - Whoever is in it wants to know whether it is safe yet. The last one who said yes was the priest's teacher.
 - The knocking is a name, and it is the priest's, from before he took his vows.
 
-## There is a voice in the stone, and it has begun to read out the names of everybody in the yard, one after the other, each with a number. A porter has eleven thousand. The man beside him has three. It goes in the order in which they stand, and {name} stands at the end. {who} can wall it up again with wet lime, if {name}, whose stone it is, says so. Half of the yard wants that. The other half wants to hear its number and has begun to push.
+## There is a voice in the stone, and it is reading out the names of everybody in the yard, one after the other, each with a number. A porter has eleven thousand. The man beside him has three. It goes in the order in which they stand, and {name} stands at the end. {who} can wall it up again with wet lime, if {name}, whose stone it is, says so. Half of the yard wants that. The other half wants to hear its number and is pushing.
 - It is the number of days they have left. The man with the three has understood it, and he has a knife and somebody he hates.
 - It is what each of them owes. The voice belonged to a clerk of an older empire, and he is coming to collect.
 
@@ -440,11 +468,11 @@ drawn, and comes out when the matter turns.
 - They walled themselves in, long ago, to get away from something, and it has just noticed that the door is open.
 - They have emptied three palaces that way. Nobody in the crowd has their purse any more.
 
-## The stone falls into two halves, and the cut faces are black mirrors. Everybody in the yard can be seen in them except for one porter, who stands in the middle and has begun to sweat. Whoever is not in there is not alive, say the old people, and somebody has fetched a rope. The porter begs {name}, whose stone it is, to break both halves. {who} has a buyer who pays four gold for them unbroken.
+## The stone falls into two halves, and the cut faces are black mirrors. Everybody in the yard can be seen in them except for one porter, who stands in the middle and sweats. Whoever is not in there is not alive, say the old people, and somebody has fetched a rope. The porter begs {name}, whose stone it is, to break both halves. {who} has a buyer who pays four gold for them unbroken.
 - He died this morning under a barrel on the lock. He has come to work because his wage is due tomorrow, and there are children.
 - The mirrors show who is still going to be here in a year. He has a berth on tonight's boat, and is the only one.
 
-## In the stone sits a grey heart as big as a bucket, and it has begun to beat. With each beat everybody in the yard sits down, whether they want to or not, and it is getting quicker. {who} hangs on to the saw frame and shouts for {name}, whose stone it was, to get it out of here, there is a cart. But a sick man has crawled in from the street and laid his hand on it, and his cough has stopped, and others are coming in at the gate behind him.
+## In the stone sits a grey heart as big as a bucket, and it beats. With each beat everybody in the yard sits down, whether they want to or not, and it is getting quicker. {who} hangs on to the saw frame and shouts for {name}, whose stone it was, to get it out of here, there is a cart. But a sick man has crawled in from the street and laid his hand on it, and his cough has stopped, and others are coming in at the gate behind him.
 - It takes the beats that it gives to the sick from the others in the yard, and has begun with the smallest.
 - The rest of what it belongs to lies under the yard, and has heard it.
 
@@ -454,8 +482,12 @@ drawn, and comes out when the matter turns.
 
 ## Grey bees come out of the cut, slowly, like people who have slept too long, and settle on {name}: on the arms, on the neck, on one eyelid. They do not sting. A beekeeper in the crowd has gone white and says that they have chosen, and that one must not run. The honey in the stone smells so good that two porters have put their arms in up to the shoulder, and cannot get them out again. {who} wants {name}, whom the bees obey, to call them off, and offers a third of the honey for it.
 - They are looking for somewhere to live, and {name} is warm and has room.
-- The honey is what is left of the last one they chose. It has begun to answer the two porters.
+- The honey is what is left of the last one they chose. It answers the two porters.
 
-## A woman lies asleep in the stone, in a coat of white feathers, and on her brow is written in red: do not wake her before the water is back. A collector of rarities wants her for his hall, just as she is, and has laid ten gold on the block. {who} has read the writing out twice and looks over at the canal. She has begun to dream, and everybody in the yard smells the same sea. {name}, whose stone it was, has to say what becomes of her, and the collector's men have brought a crate.
+## A woman lies asleep in the stone, in a coat of white feathers, and on her brow is written in red: do not wake her before the water is back. A collector of rarities wants her for his hall, just as she is, and has laid ten gold on the block. {who} has read the writing out twice and looks over at the canal. She is dreaming, and everybody in the yard smells the same sea. {name}, whose stone it was, has to say what becomes of her, and the collector's men have brought a crate.
 - As long as she sleeps, the sea stays where it is.
 - She wrote that herself, in order to be left in peace. She has been awake since the first cut, and listens to what {name} says.
+
+## When the saw comes out of {name}'s stone it has a row of pink gums. The first tooth drops into the sawyer's apron. His own front tooth, missing since childhood, comes through at once. The yard erupts. With a hammer in each hand {who} elbows a passage to the block. They want {name} to let them knock the rest out while the gums are soft. A dentist is buying by the handful. The sawyer has begun to teethe at the back as well.
+- A healer buried the jaw to grow replacements for people hurt in the quarries. Each tooth left in the gum will keep growing in the first mouth it found.
+- A quarry spirit put its brood in the stone to find them hosts. Each loose tooth grows a mouth of its own inside whoever catches it.

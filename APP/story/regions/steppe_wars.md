@@ -28,7 +28,7 @@ The Stone House | 7 | 75 | 90 | Spearman of the ninth fort, in an oiled paper co
 Before: The camel drivers have seen carts with stakes and pegs. The envoy has not left his upper floor for three days, and somebody has heard him laugh.
 The Empire has come with ninety spears, two hundred ploughs and a line of string, dead straight, that begins at the wall. They are digging the Steppe up along it as they march. Commander Gao has had it read out that the first of nine mountains is to be raised here, in accordance with the envoy's figures. The Twelve Tents have sent whoever was near. For the first time in years the Red Threshold is standing beside the Dun Horses.
 - The envoy invented the figures. He knows it, he is the only one, and he is standing at the window and is trying to open it.
-- Under the string, a hand's breadth down, something has begun to run along, and it will be at the wall before evening.
+- Under the string, a hand's breadth down, something is running along, and it will be at the wall before evening.
 - It is not the Throne that wants the mountain. Gao has been promised a dragon vein of his own, if he finds one here to nail down.
 Held: They have gone home, along the string, winding it up. The spades were very good, and everybody has one now.
 Lost: There is a field before the town, with a fence round it. It does not grow anything. On the fence hangs a sign in three languages, and the horses cannot be brought past it.

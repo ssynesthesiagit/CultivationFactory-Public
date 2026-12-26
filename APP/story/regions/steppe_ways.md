@@ -20,7 +20,7 @@ Mare's milk that has been beaten for nine years without a pause, by nine familie
 The Drum House | 30 | 3 | Drummer Udval
 One lies on the floor with the drum on the chest, and she rides one out. On the way back one should count how many are sitting on the horse.
 - One comes back with the qi of somebody who had been waiting out there for a body with a door in it.
-- She has to give something for it out there, and takes a day from herself each time. She has begun to forget her sister's name.
+- She has to give something for it out there, and takes a day from herself each time. She forgets her sister's name.
 - There were three on the horse. Udval says two, and looks away.
 
 ## Breathe with a mare until she foals

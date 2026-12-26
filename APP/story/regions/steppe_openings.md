@@ -17,7 +17,7 @@ The big vat has been moved for the first time, and behind it there is a shaft wi
 
 ## Onto the ice of the lake that came
 Sixty Wheels | 8 | 2
-This morning there is a lake to the west, where there was none, a mile across, and frozen, in whatever season it may be. Things stand on it. People are walking out with sledges. Those who come back say that the ice has begun to hum.
+This morning there is a lake to the west, where there was none, a mile across, and frozen, in whatever season it may be. Things stand on it. People are walking out with sledges. Those who come back say that the ice hums.
 - It is the river that went away a hundred years ago. It has come by to see how they are, and does not understand why they walk about on its face.
 - What is standing on it is a market of the dead of the Reed Lake tent, with very fair prices, and they weigh in breath.
 - Under the ice somebody goes along beneath each person, foot to foot, and they are starting to be a little out of step.

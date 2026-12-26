@@ -4,7 +4,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 # stronger
 
 ## {b} has raised what {a} pays to be left alone.
-- {a} broke two of {b}'s fingers in the door and pays nothing now.
+- {a} shut the door on {b}'s hand. Two fingers broke and the payments stopped.
 - {a} sold a winter coat and paid.
 - {a} pays on time, in coins that are one part lead.
 - {a} sat down on {b}'s doorstep with the old sum in an open hand and has been sitting there since.
@@ -106,7 +106,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} has been hunting the ground with {b}'s own dogs, and {b} pays for the meat.
 
 ## {b} has put about that {a} is a thief.
-- {a} broke two of {b}'s fingers on the market steps and said nothing more.
+- {a} put {b}'s hand flat on a market step and stamped once. Two fingers broke. That ended the talk.
 - {a} paid {b} a jar of wine to say it again in front of the same people, retracted.
 - {a} let the rumour run, and sold {b}'s own goods out of a cart marked as recovered.
 - {a} arrived at {b}'s door with a stolen bolt of cloth and asked where to leave it.
@@ -202,7 +202,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} sat down in front of {b}'s students and breathed the old way, slowly, for nothing.
 
 ## {b} sold {a} a talisman that let the fever through.
-- {a} broke {b}'s fingers on the counter and took the price back out of the money box.
+- {a} slammed the lid of the money box on {b}'s fingers, broke them and lifted the lid again to take back the price.
 - {a} paid for the burial and said nothing at the funeral.
 - {a} sold the same talisman to {b}'s cook, who passed it on to {b}'s mother.
 - {a} kept the talisman and hung it over the door, where it has done no harm since.
@@ -244,7 +244,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} had the name carved over the door, and now it is the name of the house.
 
 ## {b} has taken a third of what {a} brought back and calls it a share.
-- {a} came back at night, took {b}'s share off the cart and broke two of {b}'s fingers doing it.
+- {a} came back at night for {b}'s share of the load. Two of {b}'s fingers broke between the load and the side of the cart as it came off.
 - {a} paid the third and went out again with less to carry and no argument.
 - {a} told the buyers what {b} had taken, and {b} now sells to nobody.
 - {a} handed {b} the third in front of the company, thanked {b} for keeping it safe, and watched the faces.
@@ -372,7 +372,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} sat with {b} for a month and learned the missing page by heart from {b}'s own mouth.
 
 ## {b} has a mask that {a} wants for a face {a} must show at a gate.
-- {a} broke {b}'s fingers until the mask was handed over.
+- {a} bent {b}'s fingers back one by one. The mask changed hands between cracks.
 - {a} gave {b} a good cloak and a place to sleep for the mask.
 - {a} had a copy made by a carver and wore that to the gate instead.
 - {a} wore the mask, returned it with a crack, and told {b} it had always been cracked.
@@ -450,7 +450,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} stood guard over {b}'s door all night, unpaid, and told everyone who passed why.
 
 ## {b} has taken {a}'s lucky charm and will not give it back.
-- {a} broke {b}'s fingers on the doorpost, one for each day it was kept.
+- {a} used the doorpost to settle the reckoning. For each day of the delay one of {b}'s fingers snapped against the wood.
 - {a} bought a better one, and paid for it by selling what {b} had left at the door.
 - {a} told the market that the charm had been stolen, and {b} sold it for nothing to be rid of it.
 - {a} gave it to {b} outright, and has not lost a purse since.
@@ -528,7 +528,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} set the rice out to dry in the sun, and {b} turned up each morning to help turn it.
 
 ## {b} has pawned an heirloom that {a} meant to keep in the family.
-- {a} paid off the pledge and broke {b}'s fingers on the counter for the trouble.
+- {a} counted out the pledge money into {b}'s palm and closed the fist round it until the fingers cracked.
 - {a} bought it back at the full price and said nothing about it for a year.
 - {a} had the pawnbroker's ledger altered, so that {b} now owes for the heirloom twice.
 - {a} left it in the pawnbroker's window all winter, where {b} passes it daily.
@@ -809,7 +809,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} repeated it at the market, with the price of drink added.
 - {a} kept quiet, and has been avoided by {b}'s friends ever since.
 - {a} told a worse story, so that nobody believes the first one.
-- {a} said nothing, and has begun to sit at {b}'s table.
+- {a} said nothing, and now sits at {b}'s table.
 
 ## {b} asked {a} to stop using a nickname that had stuck.
 - {a} said the name once more, outside {b}'s door, in front of everyone.
@@ -944,7 +944,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} nailed the number to {b}'s own door and moved the household to the back lane.
 
 ## {b} brought {a} a spy's report and asked to be paid for it.
-- {a} burned the report and broke {b}'s fingers for the asking.
+- {a} fed the report to the fire and broke {b}'s fingers for asking about it.
 - {a} paid the sum and has been watched ever since.
 - {a} paid in clipped coins and let the report be found in {b}'s own sleeve.
 - {a} read the report aloud in the market square and asked the crowd to judge its worth.
@@ -1191,7 +1191,7 @@ taking by force, giving way, going around it, and staying put or doing what nobo
 - {a} wrung the parrot's neck and left it where {b} would find it, which was soon.
 - {a} bought the parrot at a high price and kept it in a cage with a cloth over it.
 - {a} taught the parrot a worse thing about {b}, and it says that now to anyone who comes in.
-- {a} agreed with the parrot every morning at first light, and {b} has begun to doubt the story.
+- {a} agreed with the parrot every morning at first light, and {b} doubts the story.
 
 ## {b} caught a ringed fish and means to keep the ring.
 - {a} took back the ring and the finger that wore it, and left the fish on the bank.

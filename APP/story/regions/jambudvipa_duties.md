@@ -81,7 +81,7 @@ All round, on the top, with a hand on the bricks. Report where they are warm. Do
 ## Escort a bride to the third gate
 The Causeway | 7 | 2
 She comes from Kosal with four carts. Nobody has said whom she is marrying. Do not ask.
-- She does not know it either, and has begun to make a list of whom it might be, and there is a name on it that is on the hill.
+- She does not know it either, and has made a list of whom it might be, and there is a name on it that is on the hill.
 - In the fourth cart sits a second bride with the same face, tied up, and she says that she is the first.
 - She is going to the Court to be married to the man who murdered her last time. It is thought to be fair. She has got a knife.
 

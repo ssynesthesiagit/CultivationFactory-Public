@@ -13,7 +13,7 @@ The Ant Library | 8 | 3
 The towers are empty. The ants have gone overnight, all of them, in a line, through a hole in the back wall that has the shape of a door. Behind it stand shelves. By evening they will be back.
 - It is the library as it would be if nobody had ever burned anything, and there is a reader in it who does not wish to be disturbed.
 - The books in there have not been written yet. Some names on the boards are familiar ones.
-- They have fled from something that has begun to read them.
+- They have fled from something that reads them.
 
 ## Down the flight that was not there
 The Dry Stepwell | 8 | 3

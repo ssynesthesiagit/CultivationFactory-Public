@@ -13,7 +13,7 @@ A bamboo forest a day wide, in which one hears nothing but creaking. It flowers 
 
 ## The Island of Nine Houses
 2 | 45.0 67.6 | by crab boat, when the wind lets one
-Old Oharu | A woman of 90 who sits before the first house and sorts beans, and knows whoever comes by name. | In each of the nine houses she lives at another age. The one of 30 has begun to lock her door.
+Old Oharu | A woman of 90 who sits before the first house and sorts beans, and knows whoever comes by name. | In each of the nine houses she lives at another age. The one of 30 locks her door.
 Nine houses, nine wells, nine boats, and never more than one person to be seen at a time. They sell the best dried squid on the coast and will not have anybody stay for the night.
 - One of the nine houses is empty since yesterday, and all those that come after it have begun to forget their guests in the middle of a sentence.
 - The boats are all the same boat. Whoever borrows it brings it back before they have taken it.
@@ -25,7 +25,7 @@ Headman Gosaku | A man of 60, singed on the left side, with two maps under his a
 The village lay between two lords' maps, and one of them had it burned. It has been burning since then every evening at supper time, with everybody in it, and is standing there again in the morning.
 - They remember nothing of it, and every evening somebody asks the guests to stay for supper.
 - Two riders with a paper come every evening to give the order, and tonight there are only two horses, and the paper is addressed to the visitors.
-- One child does remember. She has begun to dig a way out, and has got as far as the well, and what she has met there has been digging toward her.
+- One child does remember. She is digging a way out and has reached the well, and what she has met there has been digging toward her.
 
 ## The Inn of the Hundred Candles
 4 | 61.0 70.3 | over the pass, by evening if possible
@@ -56,7 +56,7 @@ Every map gives a lake in that valley, deep and without fish. There are two hund
 General Kagemori | A headless man in splendid armour, sitting on a camp stool, with his helmet on his knee. The helmet speaks. | He won that battle, and has never understood what for. He would give the whole beach to somebody who could explain it to him.
 Two armies met there in the surf and nobody went home. The swords are still standing in the sand, points down, nine thousand of them, and at spring tide they all turn to face the same way.
 - The battle has a second day. It has been put off by mutual consent until enough people should be there to watch it.
-- Somebody has begun to pull them out, by night, the good ones only, and each has left a hole with a voice in it.
+- Somebody pulls them out, by night, the good ones only, and each has left a hole with a voice in it.
 - They turn toward whoever has the most to be ashamed of, and today they are pointing at one of the visitors.
 
 ## The House of Folded Skins
@@ -64,14 +64,14 @@ Two armies met there in the surf and nobody went home. The swords are still stan
 First Reader Mumyo | A person of 80, wrapped to the eyes in white, who touches the walls while walking and smiles now and then. | Has been reading the same wall for fifty years. It is the Shogun's own arm, and there is a debt on it that would end the Shogunate if anybody said it aloud.
 Under the Shogun's city hangs whatever has been written on people in four hundred years, by province and by family, in the dark, so that nothing fades. Every debt that anybody ever forgot is there.
 - Somebody has been changing it. Whole families have woken up owing each other their lives, and the needle is still wet.
-- The skins are growing together at the edges. There is a back to it by now, and the back has begun to breathe.
+- The skins are growing together at the edges. There is a back to it by now, and the back breathes.
 - The visitors' own are hanging there already, complete, up to the last day.
 
 ## The Whale That Is a Temple
 10 | 24.3 67.3 | by ship, to where the birds stand still in the air
 Abbot Jonen | A big quiet man of 55, bleached white, who has a rope around his waist that goes down into the floor. | He is what it sings with. If he stops for longer than a breath it will remember that it was going somewhere.
 A whale has lain in the western sea for two hundred years without going under or going away. There is a temple on its back, with a bell, a kitchen garden and forty monks, and the pilgrims say that one sleeps wonderfully there.
-- It is asleep, and what the pilgrims sleep so well with are its dreams. It has begun to have a bad one.
+- It is asleep, and what the pilgrims sleep so well with are its dreams. It is having a bad one.
 - Forty monks chant against the hour when it wakes. It has woken, and is lying quite still, out of politeness.
 - It is a mother. The calf has come up from below to see what is keeping her, and it is much larger.
 
@@ -89,7 +89,7 @@ The Lord Who Went | A man in court dress, burnt through to the bones on one side
 The mountain is called that because she mutters. Every lord of the House has to go up once in his life, alone, and say his name into the fire. What the fire answers has never been told by one of them.
 - She has woken with an empty stomach, and is asking, crater by crater, who has been knocking all this time on the lower door.
 - There is a stair down on the inside, and handrails, and every hundred steps one of the former lords holds a lamp.
-- She has begun to believe him. He has put on his sandals to go home, and in the town below his great-grandson is the lord.
+- She believes him. He has put on his sandals to go home, and in the town below his great-grandson is the lord.
 
 ## The Beach Where They Landed
 18 | 89.3 23.5 | by ship to the last island, and then over the ice

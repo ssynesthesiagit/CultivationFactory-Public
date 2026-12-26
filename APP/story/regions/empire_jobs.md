@@ -53,7 +53,7 @@ A small coffin, no mourners, before light. See to it that it goes into the groun
 
 ## Collect for a dead lender
 Ladle Lane | 5 | 2
-Old Pawnbroker Hu died on Sunday, and his book of debts did not. Seven names. A third of what comes in is yours, on top of the fee.
+Old Pawnbroker Hu went into the ground yesterday. Seven names in his red book still owe him money. Collect the debts and keep a third of what comes in besides your fee.
 - All seven paid him on the day he died, together, and will do so again.
 - The seventh name is the one who goes along to collect.
 - Every debtor has lost something they cannot name since the book was closed: a smell, a daughter's face, how to whistle.
@@ -63,14 +63,14 @@ The Drowned Streets | 6 | 3
 A buyer from the capital wants the lock eel's eye. He brings the boat and the hooks. He needs somebody whose blood has qi in it to sit in the bow.
 - He has bought the bait already, and has only now told it so.
 - The eel comes up, looks at them, and asks what they were promised.
-- There are two eels. The smaller one has taken the hook, and the water behind the boat has begun to rise.
+- There are two eels. The smaller one has taken the hook, and the water behind the boat is rising.
 
 ## Get a man out of the yard
 Registry Hall | 8 | 3
 A debtor sits in a collar along the Registry wall. By morning he is to be somewhere else, and the collar still closed.
 - He does not want to go. As long as he sits there, nobody asks where his children are.
 - He is an auditor who put himself there to see who would come.
-- The collar holds up whoever wears it. He died in it on Tuesday.
+- The collar holds up whoever wears it. He died in it three nights ago.
 
 ## Buy back a finger
 The Green Lamp | 4 | 2

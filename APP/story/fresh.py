@@ -25,16 +25,16 @@ WRITER = """You write events for a game that is told as a story. It plays in {na
 
 {primer}
 
-How you write: plain, concrete and dry, in British English and in whole sentences, with a dark sense of humour that never explains itself. Every sentence says something that one could see, count, buy or be hurt by. Say what is there, never what is not there and never what it is like in general. Nobody whispers, nothing glows or pulses or hums, and nothing is ancient or forgotten. No proverbs, no morals, no questions to the reader. The tools are those of an ancient world: no guns, no machines, no weekdays. No gods and no real people of history."""
+How you write: plain, concrete and dry, in British English and in whole sentences, with a dark sense of humour that never explains itself. Every sentence says something that one could see, count, buy or be hurt by. Say what is there, never what is not there and never what it is like in general. Nobody whispers, nothing glows or pulses or hums, and nothing is ancient or forgotten. No proverbs, no morals, no questions to the reader. The tools are those of an ancient world: no guns, no machines, no weekdays, no names of months, no birthdays. No gods and no real people of history."""
 ASK = """{what}
 
 These have happened already. Learn from them the form, the length, and how much is at stake in so few words. Everything else about them has been used up.
 
 {shown}
 
-Write {many} new ones, in exactly the same form, each beginning with ##, with nothing between them and nothing else before or after. Each one grows out of what stands behind its number here. Take from that whatever fits together, make one single thing of it that could really happen in this land, and say it in words of your own.{marks}
+Write {many} new ones, in exactly the same form, each beginning with ##, with nothing between them and nothing else before or after. Each one grows out of what stands behind its own number here, and out of nothing behind the others. Take from that whatever fits together, make one single thing of it that could really happen in this land, and say it in words of your own.
 
-{rolled}"""
+{rolled}{marks}"""
 MATTER = """A matter is something that comes to a character in the story, and they have to decide about it: {where}.
 First comes the matter in one paragraph of 60 to 95 words: who wants what of {{name}}, what {{name}} would get for it, and what happens soon if {{name}} will not. It must be a real decision with a price on either side, and it ends before {{name}} has done or said anything. Write {{name}} for the character, in curly brackets, and nothing about them that could be wrong: the game knows who they are.{who}
 Below it stand two lines. Each is a secret that may be behind the matter and turns it over, and the two exclude each other. Only the game master reads them, so they say plainly who did what and why."""
@@ -111,7 +111,7 @@ def _page(land: str) -> str:
     if mortal.chance.random() < 1 / 2:
         return ""
     text = mortal.chance.choice([text for ref, text in book.pages().items() if ref.split(":")[1] in mortal.lands(land)])
-    return f"; {' '.join(text.partition('Secret:')[0].split()[:45])}"
+    return f"; {' '.join(re.split(r'(?<=[.!?]) ', text.partition('Secret:')[0].strip())[:3]).rstrip('.')}"
 
 
 def _holds(words: str, needs: set[str], may: set[str] = frozenset()) -> bool:
@@ -319,8 +319,9 @@ class Shelf:
 def made(key: str, kind: str, ask) -> Iterator:
     this, land = kinds(key)[kind], mortal.region(key)
     rolled = [this.rolls() for _ in range(MANY)]
-    shown = "\n\n".join(this.shows(one) for one in mortal.chance.sample(this.form or this.books, min(3, len(this.form or this.books))))
-    answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f" In each of them stand, exactly so: {', '.join('{' + mark + '}' for mark in sorted(this.marks))}." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
+    whole = [text for one in this.form or this.books if this.marks <= set(re.findall(r"\{(.*?)\}", text := this.shows(one)))]  # what the examples leave out, the writer leaves out
+    shown = "\n\n".join(mortal.chance.sample(whole, min(3, len(whole))))
+    answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f"\n\nIn each of the {MANY} stands, letter for letter and with its brackets: {' and '.join('{' + mark + '}' for mark in sorted(this.marks))}. The game puts the names there." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
     for one, block in zip(rolled, _blocks(answer)):
         if new := this.reads(one, *block):
             yield new

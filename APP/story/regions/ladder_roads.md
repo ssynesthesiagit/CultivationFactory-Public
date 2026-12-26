@@ -23,7 +23,7 @@ Some three hundred heaps of stones on a bare back of land above the grass, built
 3 | 50.0 55.0 | down the eastern side, to a hut with a cupboard in it
 Housewife Mai | A brisk woman of 50 with flour on her arms, who sells tickets. | It was her pantry. Her husband has been in there since the wedding and is happy, and it is he who sends out the cheese.
 In a hut on the eastern slope stands a kitchen cupboard, and behind the plates lies a valley: an hour long, green, with a brook and its own small sun. One gets in through the lower shelf. Folded ground, the learned say. Mai says that it is damp.
-- The sun in there has begun to go down, for the first time, and the people in the valley stand outside their houses and look at it with interest.
+- The sun in there is going down, for the first time, and the people in the valley stand outside their houses and look at it with interest.
 - Somebody has slammed the cupboard while a party was inside, and it has another door, which opens in someone else's kitchen.
 - The valley is growing. It has reached the back wall, and the shelf with the plates now has a coastline.
 
@@ -47,7 +47,7 @@ A shaft of the old miners, given up when it had cost more rope than it brought i
 6 | 49.0 33.0 | northward to the last peak, and up a stair in it
 Fisher Sang | A thin woman of 47 who sits under the hole with an umbrella and a line that goes upward. | She has hooked something. That was in the spring. It has not pulled yet, and has only let her know that it has noticed.
 Inside the last peak a stair leads up into a hall, and the roof of the hall is a lake. It lies up there, quite smooth, with its fish and its moon. If one throws a stone up it goes in with a splash and does not come back.
-- It has begun to drip in the middle, and the drops hang there in the air and are getting bigger, and in each there is a carp looking out.
+- It drips in the middle, and the drops hang there in the air and are getting bigger, and in each there is a carp looking out.
 - A boat is going along up there with its keel toward one, and somebody leans over the side and lets down a line with bread on it.
 - The moon in it is another one than outside. It is full, and it is nearer.
 
@@ -77,7 +77,7 @@ A grey shallow bay in the south-east. Whatever has been lost in any water in the
 
 ## The Quarry of the Faces
 11 | 28.5 77.5 | southward, days past the last house
-The Unfinished One | A stone figure as tall as three men, out of the rock as far as the waist, with a very fine face and no hands yet. | It was to be the emperor. The masons ran away when it opened its eyes. It has been waiting for hands, and has begun to ask visitors for theirs.
+The Unfinished One | A stone figure as tall as three men, out of the rock as far as the waist, with a very fine face and no hands yet. | It was to be the emperor. The masons ran away when it opened its eyes. It has been waiting for hands, and asks visitors for theirs.
 The quarry out of which the dead emperors' guards were cut. Some four thousand faces look out of the walls, begun and left. On cold nights they breathe, and a cloud stands over the quarry that can be seen from the pass.
 - Someone has gone on working. There is fresh dust, and the newest faces are people from Guaya.
 - One of the walls is empty. Nine hundred have stepped out, and the footprints lead to the south, in step, toward the capital.
@@ -112,5 +112,5 @@ Four days beyond Guaya the silver comes out of the rock again and goes up into t
 Whoever Holds the Top | One sees a hand, on the last rung, as big as a gate, white, patient, with old rope burns. | It is not letting anything down. It has been holding on for ten thousand years, to the ladder and to the mountain and all that hangs on them, and it has been looking for some time for a good moment to say that it is getting tired.
 Where the ladder ends there hangs a star, as white as a forge, over a hill in the forest. It does not rise and does not set. Around it is a night of its own, in which one can see for a thousand miles, and each of the great sects has sent somebody there once, and no more.
 - It has moved. It has come down by a finger's breadth, and the whole mountain has sunk by just as much, and in Guaya they are looking for the fault in the nails.
-- The star is a hole. It is bright on the other side, and somebody has begun to talk through it, very slowly, one word a year.
+- The star is a hole. It is bright on the other side, and somebody talks through it, very slowly, one word a year.
 - On the hill lies whoever tried the last time, with open eyes, in good health, and says that one ought by no means to offer it one's hand.

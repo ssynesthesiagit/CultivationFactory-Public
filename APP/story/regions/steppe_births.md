@@ -29,18 +29,18 @@ reason | An older sister went up two years ago and has a blue sash and has never
 reason | Was beaten at wrestling by somebody who has gone up there since, and it was at a wedding, with everybody watching.
 reason | A stranger died in the family's tent, on the second day of three. What he had with him belongs up there, and he said so with his last breath.
 kin | Father, {man}, alive, can find any sheep by its voice and any child by the silence. Mother, {woman}, alive, owns the tent and says so. A younger brother, {boy}, wants the horse.
-kin | Mother, {woman}, alive, rides, shoots and swears better than her three brothers. Father, {man}, dead of a gelding whom he had forgiven too early. No brothers, no sisters.
+kin | Mother, {woman}, alive, rides, shoots and swears better than her three brothers. Father, {man}, dead of a gelding whom he had forgiven too early.
 kin | Father, {man}, alive, has sworn to say only what is necessary, and has not yet found anything that was. Mother, {woman}, alive, answers for him. A little sister, {girl}, can do his silences.
 kin | Mother, {woman}, dead in the bad winter, gave her share to the lambs without telling anybody. Father, {man}, alive, has eaten no lamb since then, and does not say why.
 kin | A grandmother, {woman}, alive, did the raising, and chews the meat for both of them. Father and mother were out looking for a camel when it began to snow. The camel came back.
 kin | Father, {man}, alive, was a famous wrestler and is thrown each morning by a goat. Mother, {woman}, alive, has trained the goat. An older brother, {boy}, went to the wall and sends salt.
-kin | Mother, {woman}, alive, was abducted at sixteen, by arrangement, by the wrong one, and says that he was the better horseman. Father, {man}, alive, is the wrong one. No brothers, no sisters.
+kin | Mother, {woman}, alive, was abducted at sixteen, by arrangement, by the wrong one, and says that he was the better horseman. Father, {man}, alive, is the wrong one.
 kin | Father, {man}, alive, has moved the tent forty times to get away from his brother, and the brother always has the same idea. Mother, {woman}, dead, is said to have liked both of them.
 kin | Two fathers, {man} the one and {boy} the other, both alive, swore brotherhood and brought up the child between them. The mother rode on in the spring. She sends each of them a hat.
 kin | Mother, {woman}, alive, counts everything twice, children too. Father, {man}, alive, was a guest and stayed on the fourth morning. There used to be one more child, and nobody corrects her.
 kin | Father, {man}, dead: he bet that he could ride across the river on the last day of the ice. Mother, {woman}, alive, collected the winnings. A sister, {girl}, has learned to swim.
 kin | An uncle, {man}, alive, brought up his dead brother's child and never let a day pass without mentioning it. An aunt, {woman}, alive, put the bigger piece under the smaller one.
-kin | Mother, {woman}, alive, milks sixty mares and sings to each in a different voice. She names no father, and one of the mares always looks away. No brothers, no sisters.
+kin | Mother, {woman}, alive, milks sixty mares and sings to each in a different voice. She names no father, and one of the mares always looks away.
 kin | Father, {man}, alive, went Downwind with cut hair, and comes at night to look at the tent from outside. Mother, {woman}, alive, puts a bowl out for the dog. They have no dog.
 kin | Father, {man}, alive, and mother, {woman}, alive, have not spoken since the matter with the saddle. They pass everything on through the child, and the child has improved it a little for years.
 kin | Three aunts, the eldest is {woman}, alive, all of them widows, brought up one child between them, and one was for beating, one for feeding and one for the truth.
@@ -61,7 +61,7 @@ reason | Somebody called out a name from the third wagon ring once, and it was t
 reason | Swore it to the girl with whom the blanket was shared. She had the inner side.
 kin | Father and mother unknown. A mare, {woman}, alive, counts as the one who did the raising, and kicks anybody who laughs. A boy from the next manger, {boy}, counts as a brother.
 kin | Mother, {woman}, laid the child down in the grass during an attack and rode on so that they should follow her. They did. Nobody ever told of a father.
-kin | An old dung gatherer, {man}, alive, picked the child up, looked at it from all sides and said that it would burn well. It was his only joke, and he has made it each birthday since.
+kin | An old dung gatherer, {man}, alive, picked the child up, looked at it from all sides and said that it would burn well. It was his only joke, and he tells it every winter when the family lights the first dung fire.
 
 ## Cursed Bloodline
 home | a tent that is always put up at a bowshot from the others, by agreement
@@ -71,8 +71,8 @@ reason | No horse has ever carried anybody of this blood for longer than a year,
 reason | Each of them dies on a threshold. They have done without one for three generations, and then it was the edge of a boat.
 reason | The first child of each brood is counted by the dead as one of theirs, and is asked at night why it is so late.
 reason | The great-grandfather's oath has never been kept or broken. The braid is still black, and it is getting longer by itself.
-kin | Father, {man}, alive, wears a glove on one hand and points with his chin. Mother, {woman}, alive, sewed the glove, and puts a blessing into it that is really a scolding. A sister, {girl}, is seventeen and has begun to look at her finger.
-kin | Mother, {woman}, dead on a threshold that was only a stick lying in the grass. Father, {man}, alive, has burned every stick for a mile round. No brothers, no sisters.
+kin | Father, {man}, alive, wears a glove on one hand and points with his chin. Mother, {woman}, alive, sewed the glove, and puts a blessing into it that is really a scolding. A sister, {girl}, is seventeen and looks at her finger.
+kin | Mother, {woman}, dead on a threshold that was only a stick lying in the grass. Father, {man}, alive, has burned every stick for a mile round.
 kin | A great-uncle, {man}, alive, is ninety, and has escaped it by not doing anything since he was twenty. He recommends it. The parents did not listen, and are both dead.
 
 ## Dream-Touched
@@ -97,7 +97,7 @@ reason | The old one said before he died that there is one more like him up ther
 reason | The larches have begun to grow towards the one who sleeps under them.
 kin | An old man, {man}, did the raising. He taught trees to walk, which was a mistake, he said. He is dead, and stands third from the left.
 kin | Mother, {woman}, alive, a drummer, sent the child to the wood for one winter so that it should become quiet, and has forgotten in which one. Nobody named a father.
-kin | Father, {man}, alive, deserted from the third fort and has been afraid of voices ever since. Mother, {woman}, dead, was a voice that he was not afraid of. No brothers, no sisters.
+kin | Father, {man}, alive, deserted from the third fort and has been afraid of voices ever since. Mother, {woman}, dead, was a voice that he was not afraid of.
 
 ## Imperial Scholar
 home | the upper floor of the Stone House in Sixty Wheels, among boxes of forms
@@ -119,7 +119,7 @@ reason | A birth-reader found that the last life was a horse's, a grey one, and 
 reason | Followed a teacher who said that he would be back in a moment, eight years ago, and walked northwards.
 reason | Wishes to debate with the Eye. In Jambudvipa it was thought that this was the best place to find it at home.
 reason | Drew a doorstep before the tent, the first night, out of habit, and in the morning forty people were standing in front of it and asked what it kept in.
-kin | Mother, {woman}, alive, draws her doorstep by the southern sea, and does it every day in the child's place as well. Father, {man}, dead in a debate about snow. No brothers, no sisters.
+kin | Mother, {woman}, alive, draws her doorstep by the southern sea, and does it every day in the child's place as well. Father, {man}, dead in a debate about snow.
 kin | A teacher, {man}, alive, somewhere, did the raising. Father and mother gave the child to him in payment for an argument that they had lost, and it was a good one.
 kin | Father, {man}, alive, a Salt Rider, bought a wife's debt in the south, and she came along to see who he was. Mother, {woman}, alive, still has not decided.
 
@@ -130,7 +130,7 @@ reason | The clan buys grey horses of the City at a very good price, and has ask
 reason | Put the family's best caravan on one throw of the bones, and the caravan is walking past the window with another bell on it.
 reason | An alliance with the City costs forty camels, or one child with a blue sash.
 reason | A cousin has gone over to the Empire with the account books, and somebody has got to become more frightening than he is.
-reason | Sold somebody a horse as sound, on oath, and the braid has begun to itch.
+reason | Sold somebody a horse as sound, on oath, and the braid itches.
 kin | Father, {man}, alive, has a price for everything, and has told his children theirs so that they should feel secure. Mother, {woman}, alive, has raised hers. A brother, {boy}, is at a discount.
 kin | Mother, {woman}, alive, leads eight hundred camels and has lost one child at an oasis, by an oversight, and found it again a year later, much improved. Father, {man}, alive, does the cooking.
 kin | A grandfather, {man}, alive, lies on the safe himself since the dog has died. Father and mother are travelling, and have been for nine years, and the bills arrive regularly.
@@ -140,7 +140,7 @@ home | the third fort on the wall, on the north side, where the wind comes in wi
 home | a tent of the forty riders who watch the town, where one learned to walk holding on to a quiver
 reason | The fort was given up, and nobody told the families. One morning there was no roll call.
 reason | Can shoot, ride, dig a latrine and lie to a superior, and there are few openings.
-reason | The father's bow does not let itself be drawn by anybody else, and it has begun to sing, in the evening, when somebody from the City rides past.
+reason | The father's bow does not let itself be drawn by anybody else, and it sings, in the evening, when somebody from the City rides past.
 reason | Watched as a child how one single rider of the City held up ninety spears, by asking them something. Would like to know what it was.
 reason | An order to hold the hill was never withdrawn. The hill has since gone elsewhere.
 kin | Father, {man}, alive, a sergeant at the third fort, has been paid in promises since his wedding, and has kept them all in a jar. Mother, {woman}, alive, is of the Wolf's Side and fights better.
@@ -168,14 +168,14 @@ reason | Has pulled strings for so long that one can see others', and there is o
 reason | The best puppet has gone off by itself, at night, in a northern direction, and had blue thread with it.
 reason | In every play the City comes to its goal at the end. Somebody always gets up and leaves at that point, and it is always somebody else.
 kin | Father, {man}, alive, speaks at home only in the voice of the Wicked Uncle, as the others are too tiring. Mother, {woman}, alive, sews the faces, and one of them always looks like whoever is ill next.
-kin | Mother, {woman}, alive, went on with the play on the evening when Father, {man}, died behind the curtain, and lent him her voice up to the end. No brothers, no sisters.
+kin | Mother, {woman}, alive, went on with the play on the evening when Father, {man}, died behind the curtain, and lent him her voice up to the end.
 kin | An old puppeteer, {man}, alive, carved himself a family when his own had frozen, and later found a real child in the prop box and took it for a success.
 
 ## Shinobi Apprentice
 home | the third camel from the end, under the load, for years at a time
 home | a rented bed in the Milk Tents, under three names
 reason | Was brought over the ice from Yamato as a present for a khan and has found out what for.
-reason | Had been set to watch the envoy, and after two winters has begun to feel sorry for him, and that ends the contract.
+reason | Had been set to watch the envoy, and after two winters feels sorry for him, and that ends the contract.
 reason | The Dun Horses' night riders teach their children to get into a tent without the dog noticing. This time the dog was a drummer.
 reason | Was told to cut the blue thread at the White Tent, and stood in front of the empty saddle, and it had turned round.
 reason | Knows how to be nobody. In the long run it is cold.
@@ -209,14 +209,14 @@ kin | Father, {man}, went out after a white deer in the year of the red snow. He
 
 ## Clan Heir
 home | the white tent of a great clan, on the left behind the fire, where everybody can see one
-home | the Hostage Tents in Sixty Wheels, in silk, up to the sixteenth birthday
+home | the Hostage Tents in Sixty Wheels, in silk, until the end of the sixteenth winter
 reason | Was a hostage for twelve years, and the clan broke the peace all the same, and in the tent three men wept and let somebody slip out under the felt.
 reason | The father has found out from a drummer who is going to kill him, and since then he has been so friendly.
 reason | A clan of twelve thousand people follows whoever holds the black banner. It has been lying under the bed, wrapped up in a coat, since the funeral.
 reason | Three brothers, one herd. The youngest has already gone hunting with the eldest, and one of them came back with two horses.
 reason | Is supposed to marry the peace with the Red Threshold, and it has asked for the exact measurements of their neck.
-kin | Father, {man}, alive, khan of a clan that is smaller than he says. Mother, {woman}, alive, decides. A brother, {boy}, has begun to have himself called by the title.
-kin | Mother, {woman}, alive, is khan, since she shot the other candidates' hats off. Father, {man}, alive, was one of the hats. No brothers, no sisters.
+kin | Father, {man}, alive, khan of a clan that is smaller than he says. Mother, {woman}, alive, decides. A brother, {boy}, insists on the title.
+kin | Mother, {woman}, alive, is khan, since she shot the other candidates' hats off. Father, {man}, alive, was one of the hats.
 kin | Father, {man}, poisoned with something that can only have come from the family's kitchen. Mother, {woman}, alive, eats nothing any more that she has not milked herself. An uncle is wearing the coat.
 
 ## Exiled Noble
@@ -264,7 +264,7 @@ reason | Was to copy the Law of the Grass, and noticed that somebody had been le
 reason | The abbot has said: go and stand somewhere where it moves. One had been counting the stones of the courtyard again, aloud.
 reason | Lost faith on the pass one evening, and found it the next morning, in the middle of the grey herd.
 kin | An abbess, {woman}, alive, did the raising by means of proverbs and a stick, and the proverbs hurt more. Father and mother gave the child away in a famine, for its own good, and theirs.
-kin | Father, {man}, alive, has come to the gate each year with a cheese and has asked whether it was finished yet. Mother, {woman}, dead, would have liked a rider. No brothers, no sisters.
+kin | Father, {man}, alive, has come to the gate each year with a cheese and has asked whether it was finished yet. Mother, {woman}, dead, would have liked a rider.
 kin | An older brother, {boy}, is a novice in the same house and has reported everything for years, out of love. Mother, {woman}, alive, gets the reports as well.
 
 ## River Child
@@ -348,7 +348,7 @@ reason | Has found a drawing behind the vat, and the master slapped them, and th
 reason | Can tell by ear what is about to break. It is the whole town.
 reason | There is one wheel in the yard that nobody has ordered. It is finished each spring, and it is always a little larger.
 kin | Father, {man}, alive, wheelwright, has never been farther than the third row, and has built axles for the end of the world. Mother, {woman}, alive, dreams of departing, and he greases for it.
-kin | Mother, {woman}, alive, glues bows, and is in a bad temper in damp weather, like them. Father, {man}, alive, stays out in the rain. No brothers, no sisters.
+kin | Mother, {woman}, alive, glues bows, and is in a bad temper in damp weather, like them. Father, {man}, alive, stays out in the rain.
 kin | A master, {man}, alive, has beaten the trade into them and has carved them a small horse for each blow. There are a great many small horses.
 
 ## Village Child
@@ -367,7 +367,7 @@ kin | A grandfather, {man}, alive, planted the first field, as a bet. Father and
 home | Downwind, in a hole with a lid, with a view of the fire
 home | the loft above the second Milk Tent, where the winnings are counted
 reason | Carried letters between two people who were going to kill each other, read them, and put in a kind word now and then, and now both of them want to know who that was.
-reason | Has stolen something from the Rut that somebody up there is missing very much, and it has begun to be warm.
+reason | Has stolen something from the Rut that somebody up there is missing very much, and it is warm.
 reason | Nergui gave them a day. She has said: there is one place where they will not look for you, and pointed at the dust.
 reason | The man with the sack knows their weight.
 reason | Owes money to three khans, and has told each one that the other two would pay.
@@ -408,8 +408,8 @@ reason | Has to report to the City that there is one Khan too many.
 reason | Was talking to the grave as usual, and a voice asked: which of us do you mean?
 reason | The key to the mound is a word, and it is handed on from mouth to mouth, and Grandfather has forgotten it, and is embarrassed.
 kin | Grandfather, {man}, alive, has kept watch for sixty years and has not once looked behind him. Mother, {woman}, alive, has, and moved away. Father keeps silent on the matter.
-kin | Father, {man}, alive, is on better terms with the dead than with his neighbours, and gets better advice. Mother, {woman}, dead, now counts as one of the good neighbours. No brothers, no sisters.
-kin | A great-aunt, {woman}, alive, tells off the ancestors every morning, by name, and the mound has begun to lean away from her.
+kin | Father, {man}, alive, is on better terms with the dead than with his neighbours, and gets better advice. Mother, {woman}, dead, now counts as one of the good neighbours.
+kin | A great-aunt, {woman}, alive, tells off the ancestors every morning, by name, and the mound leans away from her.
 
 ## Traveling Performer
 home | the roof of a cart, on which one sleeps, practises and is rained on
@@ -419,7 +419,7 @@ reason | Sang the song of the Khan's last ride in front of somebody who had been
 reason | Can bend backwards till the head comes out between the feet, and that way round one has seen something behind the City.
 reason | The troupe has been engaged for the feast at the White Tent. They are to play the Khan, and he is to be there.
 reason | Has never missed the falling plate, for nine years. Then it did not come down.
-kin | Mother, {woman}, alive, stands on Father. Father, {man}, alive, stands on the horse. A little brother, {boy}, stands on Mother and has begun to grow.
+kin | Mother, {woman}, alive, stands on Father. Father, {man}, alive, stands on the horse. A little brother, {boy}, stands on Mother and is growing.
 kin | Father, {man}, alive, sings with two voices at once and quarrels with himself in the evening. Mother, {woman}, alive, has always preferred the lower one.
 kin | A troupe of nine did the raising, and the chief, {woman}, alive, has kept a list of who may give which orders. Nobody is a relation, and all of them are offended if one says so.
 
@@ -431,7 +431,7 @@ reason | Has drawn barges past the same drowned village for years, and up here s
 reason | A rope has two ends. Theirs has been under tension ever since they came past the wall, and nobody is standing there.
 reason | Heard that up here there is a city that is drawn, and wanted to see who is doing it, and whether they get breaks.
 reason | Was sold as an ox. It was a clerical error, and the ox has got a pension.
-kin | Father, {man}, alive, still leans forward when he stands. Mother, {woman}, alive, leans against him from the other side. No brothers, no sisters.
+kin | Father, {man}, alive, still leans forward when he stands. Mother, {woman}, alive, leans against him from the other side.
 kin | A gang of ten, all on one rope, the first is {man}, alive, did the raising. If one of them laughed they all felt it.
 kin | Mother, {woman}, alive, cooks for the gangs on the towpath and does not know in what country the child is. Father, {man}, drowned, holding on to the rope, as he had been told to.
 
@@ -467,7 +467,7 @@ reason | The birds have stopped coming. They sit round about in a circle and wai
 reason | Found a blue sash on one of them who should have been in the City on that day, and was there, too, in good health.
 reason | The horse of a dead man has been following the cart since the spring, and it looks at the carrier as if there had been a mistake.
 reason | Has carried so many home from the Last Hitching Post that one would like to see where they were going.
-kin | Father, {man}, alive, tells the dead the news on the way, since they are the only ones who let him finish. Mother, {woman}, alive, has one ear left. No brothers, no sisters.
+kin | Father, {man}, alive, tells the dead the news on the way, since they are the only ones who let him finish. Mother, {woman}, alive, has one ear left.
 kin | Mother, {woman}, alive, sings behind the cart, and has sung for people who then sat up and asked her to stop. Father, {man}, alive, was one of them.
 kin | An old carrier, {man}, dead, rode along on his last journey in the usual place, and the child had the reins. He fell off exactly where he had always said that it was nice.
 
@@ -503,7 +503,7 @@ reason | Has held their breath for as long as nine prayers, and somewhere about 
 reason | The seals have stopped greeting. Something is going along under the ice towards the south, in the direction of the grass.
 reason | Brought up a bridle, from forty fathoms. The Salt Riders do not wish to know about it, and the City has offered nine horses.
 reason | The lake has said that it is leaving. One had better have got to know somebody on dry land.
-kin | Mother, {woman}, alive, dives in winter as well, and has lost three toes and no argument. Father, {man}, alive, holds the rope. No brothers, no sisters.
+kin | Mother, {woman}, alive, dives in winter as well, and has lost three toes and no argument. Father, {man}, alive, holds the rope.
 kin | Father, {man}, stayed down there. He is alive, for he pulls at the line on feast days. Mother, {woman}, alive, sends him down a new shirt.
 kin | A sealer, {man}, alive, cut the child out of a net in which there was otherwise nothing, and has thrown the net away, and it was a good one.
 
@@ -547,7 +547,7 @@ kin | A grandmother, {woman}, alive, feeds the fire first and then the family, a
 home | the fourth of the Hostage Tents, with a goat, a carpet and three friendly men outside
 home | a guest place on the left of an enemy's fire, for nine years, with good food
 reason | Was grown out of. At sixteen a hostage is sent home, and there somebody else was sitting in their place, and the clan had got used to him.
-reason | Knows which knot it was that kept them alive, and it has begun to come loose.
+reason | Knows which knot it was that kept them alive, and it has come loose.
 reason | Was exchanged for a brother, who then died of a cold, and since then nobody can say what one is there for.
 reason | The three men with the duty have grown old. They have asked, very kindly, that it be got over with, one way or the other.
 reason | They have grown fond of the enemy's family, and at home it has been noticed.

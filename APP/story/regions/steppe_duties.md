@@ -74,7 +74,7 @@ There was a question in the year of the red snow, about a well. Find the bone. D
 ## Mend the rope of the White Line
 The White Line | 4 | 1
 It has frayed at the ninth pole. Splice it. Not one braid may touch the ground, and it is windy.
-- One of the braids has begun to go dark again, from the root.
+- One of the braids is going dark again, from the root.
 - The rope has not frayed. It was gnawed at, by somebody with small teeth who wanted one particular braid back.
 - They hang quite still in the wind, all but one, and that one is pointing.
 

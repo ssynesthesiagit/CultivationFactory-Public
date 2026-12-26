@@ -9,7 +9,7 @@ Aunt Two-Parasols | A woman of 50 with one parasol for the sun and one for the m
 A plain with ten thousand open umbrellas standing in it, all sizes, as far as one can see. Nobody has put them up. Whoever walks there without one feels watched, and by evening is.
 - Under each umbrella sits a small god who did not dare to go to the city, and they have begun to be hungry.
 - It has rained upwards there since the last moon, and everything that somebody buried is getting wet.
-- One of the umbrellas has begun to walk. The others go after it at night, a pace or two, and they are pointing at the city.
+- One of the umbrellas walks. The others go after it at night, a pace or two, and they are pointing at the city.
 
 ## Kingdom of the Monkeys
 2 | 46.8 69.1 | by ox cart, and the last hour with empty pockets
@@ -24,7 +24,7 @@ A dead city in the jungle's edge with a full court: ministers, judges, a queue. 
 Innkeeper Maybe | A pleasant man of 40 whose face one cannot describe afterwards. | He is the dreamer's idea of an innkeeper. He would like to know what he was doing before one came in.
 A clean friendly town on the river where one's room is always free. It lies beside a hut, in which an old man has been asleep for sixty years. His daughter turns him over once a day, and then it rains there.
 - The daughter is tired. She has a pillow in her hand and is thinking.
-- He has begun to have a nightmare, and it is moving down the main street from house to house, in his late wife's shoes.
+- He is having a nightmare, and it is moving down the main street from house to house, in his late wife's shoes.
 - Somebody in the town has understood it. She has gathered a few people. They want to get out, and they need as many bodies as they are.
 
 ## The Bridge of Living Roots
@@ -57,7 +57,7 @@ Potter Mannan | A deaf man of 63 with clay to the elbows, who lays his hand on a
 An old round kiln as large as a temple, from the days of the Builders, in which there has never been a fire. One can stand in the middle and hear everybody who has ever stood there, very quietly, one after another.
 - It is loud. Two armies have met in it, long ago, and they have noticed that somebody is listening.
 - A jar has been broken. What was in it is walking about the clay banks and says the same sentence to everybody.
-- It answers in one's own voice, a little before one has asked, and it has begun to advise against things.
+- It answers in one's own voice, a little before one has asked, and it advises against things.
 
 ## The Elephants' Graveyard
 8 | 52.8 84.9 | behind an old one, and only if she does not send one back
@@ -73,7 +73,7 @@ Lamp-Lighter Jal | A drowned man of 30 with a long pole, green, dutiful, who lig
 Its wall kept everything out for a thousand years, and on one day the river as well. Then it kept the river in. One can look down on it on clear days, and there is a market.
 - They still draw their doorsteps, with white sand, and the last line that holds is around the palace, and it is holding something in.
 - They have declared war on the air, very formally, and their first soldiers are already standing in the shallows of the next village and are practising breathing.
-- The water has begun to fall. They have seen the sun, and the oldest of them are going to pieces with joy.
+- The water has fallen. They have seen the sun, and the oldest of them are going to pieces with joy.
 
 ## The Library That Is Burning
 10 | 48.1 57.6 | through a desert of ash, following the paper

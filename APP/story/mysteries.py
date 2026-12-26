@@ -23,7 +23,7 @@ LOOKS = re.compile(r"\b(investigat\w*|clues?|traces?|myster(?:y|ies)|look into|f
 SAYS = re.compile(r"\b(accus\w+|it was|did (?:it|this|that)|guilty|murderer|killer|thief|culprit|behind (?:it|this|that|all)|confess\w*)\b", re.I)
 
 PAGE = """WHAT NOBODY HERE CAN EXPLAIN, and people talk of it every day: {title}, for {since} now. {about} The town pays {pays} to whoever finds out.
-Secret: {truth} Three are suspected. {who} {knows} Whoever is asked about it says what they believe or fear, each something else. What is true comes out only where the game says so: nobody confesses, nobody else has seen anything, and nothing you write gives away who it was."""
+Three are suspected. {who} {knows} Whoever is asked about it speaks out of fear or for their own good, each something else. You do not know who it was either, and only the game says what else comes to light: nobody confesses, and nobody else has seen anything."""
 ASKS = "{who} is one of the three whom people suspect of this: {title}. {about} {who} says to have had nothing to do with it, and wants {name} to find out who it was before somebody comes with a rope. The town pays {pays} for that. {who} knows where one would have to begin: {where}."
 FINDS = """({name} looks into what nobody here can explain, {title}: {about} After {hours} it is {when}. Write how {name} gets to the bottom of one thing in it, at this place: {place}. What it is like there, whom they have to talk to or get past, and then what they find out. This is it, and the reader has to learn all of it, plainly enough to draw a conclusion of their own: {clue}
 Whoever left this behind is "somebody" and "they" to everybody who speaks of it, for nobody can say whether it was a man or a woman. Nobody says what it means or who did it, and neither do you.{more} Stop before {name}, who is "you", says or does anything about it.)"""
@@ -31,7 +31,7 @@ NOTICED = " But somebody has heard of all the questions. Outside waits {who}, {i
 WANTS = "{who} wants {name} to swear that they will ask no more questions about this: {title}."
 RIGHT = """({name} says before everybody who was behind {title}: {who}. {looks}. And {name} is right. {truth} This is what they know, and they lay it out: {known}
 Write how {name} says it, how it goes quiet, and how the last piece falls into place, so that the reader understands who did what, how and why. Then what {who} does, who is {is_}: they {how}. The town pays {pays}. Stop before {name}, who is "you", says what is to become of {who}.{force})"""
-WRONG = """({name} says before everybody who was behind {title}: {who}. {looks}. And {name} is wrong. {known}, but none of it was this one's doing, and {who} can prove that here and now, with one thing that everybody can check. You know who it was; give no sign of it but this, that somebody in the crowd breathes out.
+WRONG = """({name} says before everybody who was behind {title}: {who}. {looks}. And {name} is wrong. {known}, but none of it was this one's doing, and {who} can prove that here and now, with one thing that everybody can check. Somebody in the crowd breathes out, and nobody could say who.
 Write how {name} says it, how it falls apart, and how people look at {name} afterwards. Nobody will listen to them about this again. Then what {who} does, who is {is_}: they {how}. Stop before {name}, who is "you", answers.{force})"""
 STRIKES = " Nobody strikes yet. Two things have to be plain to the reader: that {who} is about to, and how strong {who} is."
 
@@ -71,7 +71,7 @@ def begins(world, land: dict, place: int, at: int) -> int:
     mystery = world.add("mystery", one["title"], one["about"], hidden=said(one["truth"]), place=place, region=land["key"])
     for key, each in who.items():
         each["id"] = world.add("person", each["name"], said(each["about"]), place=place, region=land["key"], data={"riddle": mystery} | ({"level": level} if key == "did" and level else {}),
-                               hidden=said(one["truth"]) if key == "did" else f"Is suspected of this and has nothing to do with it: {one['title']}.")
+                               hidden=f"Is suspected of this: {one['title']}. Whether they did it, nobody knows.")  # not even the game master, who would let it slip
     treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["did"]["id"], land["key"])
     everybody = [each["id"] for each in who.values()]
     mortal.chance.shuffle(everybody)
@@ -118,7 +118,7 @@ def _pays(one: dict) -> str:
 def page(scene) -> str:
     """What the game master has to know of them."""
     world, name = scene.world, scene.actor["name"]
-    return "\n".join(PAGE.format(title=one["name"], about=one["about"], since=atlas.label(max(1, (world.now - one["data"]["since"]) // DAY)), truth=one["hidden"], pays=_pays(one),
+    return "\n".join(PAGE.format(title=one["name"], about=one["about"], since=atlas.label(max(1, (world.now - one["data"]["since"]) // DAY)), pays=_pays(one),
                                  who=" ".join(f"{each['name']}: {each['about']}." for each in map(world.thing, one["data"]["who"])),
                                  knows=f"{name} has found out this so far. {known}" if (known := _known(scene, one)) else f"{name} has found out nothing yet.") for one in near(scene))
 
@@ -183,6 +183,7 @@ def accuses(scene, marks: list[dict], name: str) -> str:
     scene.on_time(marks, "1 hour")
     if right:
         _closes(world, this, "solved")
+        world.change(who["id"], hidden=this["hidden"])
         who = world.thing(who["id"])
         scene.on_coin(marks, one["name"], f"+{_pays(this)}", title)
         if "pay" in standing.of(scene):

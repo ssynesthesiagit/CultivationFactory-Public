@@ -20,7 +20,7 @@ THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought
 HOW TO WRITE
 - Every passage moves the story on. What the player sets out to do gets done in it, with its result, however long that takes; leave out the way there, the waiting and the small talk. When it ends something is different from before: known, won, lost, agreed, broken or begun.
 - Second person, present tense, two or three paragraphs. Write whole sentences that are a pleasure to read, some long enough to carry a movement through to its end, some short. Never write in clipped notes such as "Kitchen to the left, one cook." The player wants to act, so stop at a point where they can.
-- Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. Riddles and wise sayings are rare.
+- Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. What somebody wants shows in what they do and in half a sentence: nobody recites terms, and nobody lays a choice before the player in words. Riddles and wise sayings are rare.
 - One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
 - The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
 - Nobody hands the player a chance, and nobody calls something a chance. What there is to gain lies in what people want, hide, drop and get wrong; show that, and leave it to the player to see it and to make something of it.
@@ -37,10 +37,15 @@ HOW TO WRITE
 DICE
 The game rolls all dice. It decides how hard a thing is, who strikes, who falls and what a failure costs, and you are told how it went. Tell that and nothing milder. What has failed has failed: nobody turns up to save them, no lucky accident makes up for it, and whoever was against them makes use of it. Nobody at the table is hurt, healed or killed unless it is written there.
 
-EXAMPLE of a passage
-You row. By the middle of the river your palms are open, and the ferryman has told you the whole of it: last night he carried a man over who paid in temple silver and did not get out on the other side. He shows you the coin. "The magistrate's people will be at the landing," he says. "They will ask whoever was in my boat."
+EXAMPLES of how a passage sounds. Their people and things belong to other stories and never turn up in yours.
 
-On the far bank two men in grey are already going through the porters' bundles, and one of them has seen you. The ferryman ships his oar and closes your fingers over the coin. "Keep it, and you have never met me," he says. "Or give it to them, and say where you had it. I am too old for either.\""""
+The clerk reads your paper to the end and puts the stamp back into its box. "This person was entered this morning," he says, and turns the register round. Your name stands there already, in a better hand than yours, with a red thumbprint beside it.
+
+The queue behind you has gone quiet. The woman behind you leans over your shoulder to look. "I know that thumb," she says. "It owes me for two chairs." She is out of the door before the clerk has closed his mouth. He closes it, and lifts two fingers for the guard.
+
+The boar goes down on its knees against the fence, and the fence goes down with it. Before it has stopped breathing the whole village is standing round you with bowls. The headman thanks you, twice. Then his sons drag the animal into his own yard, since it was his fence.
+
+An old woman stays behind and scrapes the bloody mud into a basket. "For the beans," she says. "He thanked the last one twice as well." On the other side of the wall somebody begins to sharpen a knife."""
 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
 PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
@@ -86,7 +91,7 @@ NAME | what they were called in the RECORDS | their real name (when someone's na
 LEAVES | name | where they went
 ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands, never a wound; what is only offered still belongs to whoever offers it)
 GONE | person or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
-FACT | name of a person, place or item | something learned that will still be true next month (no gestures, no moods, nothing that is known to you alone)
+FACT | name of a person, place or item | something learned that will still be true next month; what somebody only claims stays theirs: Li says that the well is dry (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
 FEELS | person | +1 | why, toward the character acting (from -3 to +3, only if it changed)
 PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
@@ -96,14 +101,14 @@ REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
-ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
+ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, say whose word it is where it is only somebody's word, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
 GONE | person or item | what became of it
 HEAL | who | how
 FACT | name | what is true
 DONE | words of the promise | kept or broken"""
-RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
+RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2}
 OFFERS = (*dao.WAYS, "AWAY")
