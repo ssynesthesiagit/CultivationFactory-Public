@@ -69,12 +69,11 @@ def born(world: World, everybody: list[dict], embed) -> None:
             treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
 
 
-def go_on(world: World, land: dict, embed) -> dict[int, list[str]]:
-    """Let every day happen that has gone by since the last time. Returns who has lived through what, for ripens."""
+def go_on(world: World, land: dict, embed) -> None:
+    """Let every day happen that has gone by since the last time."""
     today, lives = world.now // DAY, f"lived {land['key']}"
     if (lived := world.setting(lives, today - PAST)) == today:
-        return {}
-    told: dict[int, list[str]] = {}
+        return
     since = range(max(lived, today - PAST) + 1, today + 1)
     town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
     with world.saving():
@@ -96,7 +95,7 @@ def go_on(world: World, land: dict, embed) -> dict[int, list[str]]:
             if signs:
                 _signs(world, land, day)
             for _ in range(MEETINGS):
-                _meeting(world, land, day * DAY, told)
+                _meeting(world, land, day * DAY)
             _grows(world, land, day * DAY)
             _walks(world, land, day * DAY)
             if signs:
@@ -104,16 +103,6 @@ def go_on(world: World, land: dict, embed) -> dict[int, list[str]]:
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
         world.set(lives, today)
-    return told
-
-
-def ripens(world: World, told: dict[int, list[str]], embed) -> None:
-    """What they have lived through makes everybody a little different. It takes a while after a month, and nobody has to wait for it."""
-    changed = {person: one for person in told if (one := world.thing(person))}  # a trial may have taken somebody out of the world since
-    mind.lives([(one, line) for person, one in changed.items() for line in told[person]], embed)
-    with world.saving():
-        for person, one in changed.items():
-            world.change(person, data=one["data"])
 
 
 def people(world: World, land: dict) -> list[dict]:
@@ -148,7 +137,7 @@ def _signs(world: World, land: dict, day: int) -> None:
         world.set("signs", shown | {answer: [shown.get(answer, [0])[0] + 1]})
 
 
-def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> None:
+def _meeting(world: World, land: dict, at: int) -> None:
     """Two people have to do with each other."""
     towns: dict[int, list[dict]] = {}
     for one in people(world, land):
@@ -165,12 +154,9 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
         world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
         world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
         world.bodies.end(other)
-        world.happened(text := f"{other['name']} was found dead at first light, and nobody has seen anything.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
+        world.happened(f"{other['name']} was found dead at first light, and nobody has seen anything.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
     else:
-        happens(world, dealt := deal(world, one, other), at)
-        text = dealt["text"]
-    for who in (one, other):
-        told.setdefault(who["id"], []).append(text)
+        happens(world, deal(world, one, other), at)
 
 
 def _grows(world: World, land: dict, at: int) -> None:

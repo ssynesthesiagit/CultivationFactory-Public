@@ -430,7 +430,7 @@ class Scene:
         if older := one["data"].get("older"):
             text += " Their life so far, which only you know: " + " ".join(older[-3:])
             text += f" What drives them, which shows in what they do and is never said: {dao.aspects()[one['data']['dao']]['shadow' if one['data']['wrong'] else 'principle']}"
-        if past := world.calls_up(one["id"], meaning, self.lines[0]["at"]) if self.lines else []:  # what came later stands in the story
+        if past := mind.recalls(self, one, meaning, self.lines[0]["at"]) if self.lines else []:  # what came later stands in the story
             text += " Remembers: " + " ".join(f"{row['text']} ({ago(world.now - row['at'])})" for row in past)
         return text
 

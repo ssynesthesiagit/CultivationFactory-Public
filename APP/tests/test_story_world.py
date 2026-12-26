@@ -5,7 +5,6 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import itertools
-from math import dist
 import random
 import threading
 import time
@@ -536,12 +535,6 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     with game.world.turn:
         game.world.set("lived empire", game.world.now // 1440 - 1)
         game._go_on(land)
-        one = next(iter(game.told[0]))
-        before = game.world.thing(one)["data"]["being"]
-        game._read()
-        read.clear()
-        game._ripen()
-        assert game.world.thing(one)["data"]["being"] != before and not game.told and not read  # nobody waits until everybody is changed by the month, and it has all been read by then
     dealt = [row["at"] // 1440 for row in game.world.rows("SELECT at FROM event ORDER BY at")]
     assert game.world.now // 1440 - dealt[0] == days.PAST - 1 and len(dealt) > 2 * days.PAST and not game.world.setting("signs")
     with game.world.saving():
@@ -629,18 +622,17 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     lately = [one["data"]["older"][-1].partition(",")[0] for one in play.game.world.things("kind='person' AND json_extract(data,'$.older') IS NOT NULL")]
     assert len(set(lately)) == len(lately) > 20  # and to each of them something else
     assert [mind.aged(about) for about in ("a girl of twelve, quick", "a smith for ten years, twenty-eight", "a thief with nine fingers, around 9")] == [12, 28, 9]
-    monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
+    monkeypatch.setattr(mind, "like", lambda being, score=0: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
     play.act(who, "Old Shen sits down in the boat.", "TIME | 1 minute", text="I wave to Shen.")
     assert "Old Shen has a will of their own. Without being asked they refuse" in play.asked[-2] and before["older"][-1] in play.asked[-2]
     assert dao.aspects()[before["dao"]]["shadow" if before["wrong"] else "principle"] in play.asked[-2]  # and what lies under it
-    assert play.game.world.named("Old Shen", "person")["data"]["being"] != before["being"]  # it has become part of who they are
-    two = [play.game.world.named(name, "person") for name in ("Old Shen", "White-Glove Sui")]
-    del two[0]["data"]["root"]  # he comes from a world that was saved before anybody had one
-    apart = lambda: dist(*(one["data"]["being"] for one in two))
-    different = apart()
-    for _ in range(40):
-        mind.lives([(one, "It rains.") for one in two], play.game._embed)
-    assert apart() > different / 2  # after forty scenes together they are still two people
+    shen = play.game.world.named("Old Shen", "person")
+    assert shen["data"]["being"] == before["being"]  # what happens to him he remembers, and stays who he is
+    with play.game.world.saving():
+        play.game.world.change(shen["id"], data=shen["data"] | {"being": [0.5] * 32, "root": [0.5] * 32, "late": []})
+        play.game.world.set("mind", None)
+    play.game._known_again()
+    assert play.game.world.thing(shen["id"])["data"] == before  # from a world that kept him in another way he comes as the same man
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
     first = counter()
@@ -648,9 +640,11 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     told = " ".join(gm.Scene(world, who["party"], who["player"])._older("White-Glove Sui", None, set()))  # to somebody who has only heard the name
     assert len(first) >= 4 and all(f"{one['name']} (" in told.split("For sale at their counter")[1] for one in first)
     with world.saving():
-        long_ago = [world.happened(text, place=two[0]["place"], region="empire", about=[two[0]["id"]], at=day * gm.DAY) for day, text in enumerate(("His boat burned.", "He bought a net.", "The boat was mended.", "He sold the net.", "It rained."), -99)]
-        world.keep_vectors([f"e{one}" for one in long_ago], [[near] + [0.0] * 767 for near in (1.0, 0.0, 1.0, 0.0, 0.0)])
-    assert [row["text"] for row in world.calls_up(two[0]["id"], [1.0] + [0.0] * 767, -90 * gm.DAY)] == ["His boat burned.", "The boat was mended.", "It rained."]  # what fits now, and the last thing
+        long_ago = [world.happened(text, place=shen["place"], region="empire", about=[shen["id"], *[who["player"]] * (day == -98)], at=day * gm.DAY) for day, text in enumerate(("His boat burned.", "He was lied to.", "The boat was mended.", "He sold the net.", "It rained."), -99)]
+        world.keep_vectors([f"e{one}" for one in long_ago], [[1.0] + [0.0] * 767] * len(long_ago))
+    said = lambda meaning: [row["text"] for row in mind.recalls(gm.Scene(world, who["party"], who["player"]), shen, meaning, -90 * gm.DAY)]
+    assert said(None) == ["The boat was mended.", "He sold the net.", "It rained."]  # as long as nothing has been read
+    assert len(called := said([1.0] + [0.0] * 767)) == 3 and "He was lied to." in called and called[-1] == "It rained."  # what they had with whoever stands there comes back first, and always the last thing
     with world.saving():
         world.add("person", "Shen Po", "A cook.", region="empire", place=world.named("White-Glove Sui", "person")["place"])
     away = lambda text: [one["name"] for one in gm.Scene(world, who["party"], who["player"]).elsewhere(text)]
@@ -668,7 +662,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
     world = play.game.world
-    monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4] * 3)
+    monkeypatch.setattr(mind, "like", lambda being, score=0: [[0.0] * 4] * 3)
     for way, told in ((3, True), (1, False)):  # what is refused is talked about, what is given way to is not
         monkeypatch.setattr(mind, "pick", lambda own, everybody: way)
         before = world.one("SELECT coalesce(max(id), 0) AS id FROM event")["id"]
@@ -1629,14 +1623,14 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     friend, _ = disciple(play, land="ladder", party=who["party"])  # of those who are together only one at a time has a bout before them
     waits, theirs, said = lambda: play.game.view(who["party"], who["player"])["fight"], lambda: play.game.view(friend["party"], friend["player"]), lambda seen: str(seen["lines"][-9:])
     world.bodies.goes["won"] = 1
-    play.act(who, "A spade.", "TIME | 1 hour", kind="cave", text="The Low Cough")
+    keeper = cave(play.act(who, "A spade.", "TIME | 1 hour", kind="cave", text="The Low Cough"), "The Low Cough")["holder"]  # two seasons later it may be another one
     assert {cave(theirs(), title)["shut"] for title in ("The Cold Cupboard", "The Window")} == {great.FIRST}
     play.act(friend, "They look on.", "TIME | 1 minute", text="I stick my spade before The Cold Cupboard.")
-    assert waits()["names"][1] == "Bao Two-Blankets" and theirs()["place"]["name"] == "The Low Cough"
+    assert waits()["names"][1] == keeper and theirs()["place"]["name"] == "The Low Cough"
     with world.saving():
         world.set("caves", world.setting("caves") | {"The Window": {"who": friend["player"], "since": 0}})
     seen = play.act(friend, "Morning.", "TIME | 1 minute", kind="sleep", text="")
-    assert seen["place"]["name"] == "The Window" and "a knock on stone" not in play.asked[-2] and not seen["fight"] and "Bao Two-Blankets keeps The Low Cough" in said(seen)
+    assert seen["place"]["name"] == "The Window" and "a knock on stone" not in play.asked[-2] and not seen["fight"] and f"{keeper} keeps The Low Cough" in said(seen)
     seen = play.act(friend, "Morning again.", "TIME | 1 minute", kind="sleep", text="")
     assert seen["fight"]["bout"] and "a knock on stone" in play.asked[-2] and cave(play.act(who, "Mist.", "TIME | 1 minute"), "The Cold Cupboard")["shut"] == great.FIRST
     play.act(friend, "The kitchen.", "TIME | 1 minute", kind="part")  # whoever goes their own way walks off from it

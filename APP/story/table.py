@@ -55,7 +55,6 @@ class Table:
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed, self.reading = threading.Condition(), threading.Lock()
         self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
-        self.told: list[dict[int, list[str]]] = []  # what people have lived through and are not yet changed by
         self.meant: dict[str, list[float]] = {}
         self.pen = ThreadPoolExecutor(1)  # events that are written while the story is read
         self.arena, self.booked = ThreadPoolExecutor(8), {}  # fights that go on while the story is read: party -> who against whom -> how it goes
@@ -330,8 +329,7 @@ class Table:
                 if kind != "ask":
                     self._picture(party_id, player_id, line, kind, passage)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
-                self._ripen()
-                self._grow(party_id, player_id, passage)
+                days.born(world, gm.Scene(world, party_id, player_id).people(), self._embed)
                 self._prepare(gm.Scene(world, party_id, player_id))
                 self._ahead(party_id, player_id, model)
             except OSError:
@@ -416,35 +414,29 @@ class Table:
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
         self._read()
+        try:
+            self._known_again()
+        except OSError:
+            pass  # the next start tries again
         for land in mortal.LANDS:
             with self.world.turn:
                 self._go_on(mortal.region(land))
         self._read()
-        with self.world.turn:
-            self._ripen()
+
+    def _known_again(self) -> None:
+        """Who people are was kept in another way until the end of 2026."""
+        with self.world.turn, self.world.saving():
+            if self.world.setting("mind") != 2:
+                for one in self.world.things("kind='person' AND json_extract(data,'$.being') IS NOT NULL"):
+                    mind.again(one, self._embed)
+                    self.world.change(one["id"], data=one["data"])
+                self.world.set("mind", 2)
 
     def _go_on(self, land: dict) -> None:
         try:
-            self.told.append(days.go_on(self.world, land, self._embed))
+            days.go_on(self.world, land, self._embed)
         except OSError:
             pass  # nobody lives without the reader of meanings; the next turn tries again
-
-    def _ripen(self) -> None:
-        try:
-            while self.told:
-                days.ripens(self.world, self.told[0], self._embed)
-                del self.told[0]
-        except OSError:
-            pass
-
-    def _grow(self, party_id: int, player_id: int, passage: str) -> None:
-        """The people who were there have lived through this too."""
-        scene = gm.Scene(self.world, party_id, player_id)
-        days.born(self.world, scene.people(), self._embed)
-        changed = mind.grow(scene, passage, self._embed)
-        with self.world.saving():
-            for one in changed:
-                self.world.change(one["id"], data=one["data"])
 
     def _picture(self, party_id: int, player_id: int, line: int, kind: str, passage: str) -> None:
         """A picture of this passage, if it is worth one. It comes when it is ready, whatever is being told by then."""
@@ -852,7 +844,7 @@ class Table:
                 self.world.learns(scene.ids, row["id"])
 
     def _embed(self, texts: list[str], patience: float = 10) -> list[list[float]]:
-        """What each text means. What happens in the world is read twice, as a record and as what somebody has lived through, and it takes the time only once."""
+        """What each text means. Whatever is asked again takes the time only once."""
         old = self.meant
         known, new = {text: old[text] for text in texts if text in old}, [text for text in dict.fromkeys(texts) if text not in old]
         for at in range(0, len(new), READS):
