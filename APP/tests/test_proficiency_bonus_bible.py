@@ -1,4 +1,4 @@
-"""Proficiency Bonus is read from the pinned Bible, once, for every caller.
+"""Proficiency Bonus and ability score cap are read from the pinned Bible, once, for every caller.
 
 The expected numbers are parsed from the printed Bible tables inside this
 test, never typed in, so a Bible change that the game does not follow (or a
@@ -10,7 +10,7 @@ import re
 
 from combat.factory_compiler import compile_character
 from non_aspect_authority.subpath_excerpts import bible_section
-from proficiency_bonus import proficiency_bonus
+from proficiency_bonus import ability_cap, proficiency_bonus
 
 _BIBLE_REL = "01_cultivators_handbook/01_welcome_and_core_rules.md"
 _BIBLE_HEADING = "Realms, Proficiency Bonus, and Ability Caps"
@@ -18,8 +18,8 @@ _ROW_RE = re.compile(r"\*{0,2}(\d+)(?:\s*[–-]\s*(\d+))?\*{0,2}")
 _PB_RE = re.compile(r"\+(\d+)\s*(?:\(CL\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*\))?")
 
 
-def _printed_table() -> dict[int, int]:
-    printed: dict[int, int] = {}
+def _printed_table() -> dict[int, tuple[int, int]]:
+    printed: dict[int, tuple[int, int]] = {}
     for line in bible_section(_BIBLE_REL, _BIBLE_HEADING).text.splitlines():
         if not line.startswith("|"):
             continue
@@ -39,18 +39,18 @@ def _printed_table() -> dict[int, int]:
         if annotated:
             for pb, sub_lo, sub_hi in annotated:
                 for cl in range(sub_lo, sub_hi + 1):
-                    printed[cl] = pb
+                    printed[cl] = pb, int(cells[3])
         else:
-            for cl in range(lo, hi + 1):
-                printed[cl] = tokens[0][0]
+            for cl in range(lo, hi + 1):  # "+10 (+2 Mythic)" is both together
+                printed[cl] = sum(token[0] for token in tokens), int(cells[3])
     return printed
 
 
-def test_proficiency_bonus_matches_the_printed_bible_table_for_cl_0_to_40() -> None:
+def test_proficiency_bonus_and_cap_match_the_printed_bible_tables_for_cl_0_to_40() -> None:
     printed = _printed_table()
     assert set(printed) == set(range(41))
     for cl in range(41):
-        assert proficiency_bonus(cl) == printed[cl], f"CL {cl}"
+        assert (proficiency_bonus(cl), ability_cap(cl)) == printed[cl], f"CL {cl}"
 
 
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")

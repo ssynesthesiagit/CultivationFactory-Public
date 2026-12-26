@@ -303,6 +303,51 @@
           "display_name": "Second Core Tempering Expression"
         }
       ]
+    },
+    {
+      "cl": 22,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 26,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 30,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 34,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 38,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
     }
   ],
   "features": [
@@ -443,7 +488,12 @@
         8,
         12,
         16,
-        19
+        19,
+        22,
+        26,
+        30,
+        34,
+        38
       ],
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
@@ -770,7 +820,7 @@
     }
   ],
   "counts": {
-    "progression_levels": 20,
+    "progression_levels": 25,
     "unique_feature_records": 21
   },
   "authority_notes": [

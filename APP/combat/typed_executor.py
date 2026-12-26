@@ -4999,28 +4999,28 @@ def cp_locked(actor: ActorState, resource_id: str) -> bool:
                                            for locked in (row.get("no_cp_spend") or () for row in condition_rules(actor)))
 
 
-def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movement_context: str = "WILLING", unwilling: bool = False, forced: bool | None = None,
-                     settlement_source_id: str | None = None, settlement_feature_id: str | None = None, past: tuple[str, ...] = ()) -> None:
+def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, unwilling: bool = False, forced: bool | None = None) -> None:
     """Shared self/subject landing; ctx.actor owns payment, actor owns footprint and gates.
 
     Destination providers validate reach and the controller's sight. This commits
     the moved subject through the same teleport gates, movement ledger and zones.
-    Derived hops may supply their own public settlement source/feature identity
-    for distance receipts while retaining the triggering intent and its context.
-    Omitted identities retain the executing context's source and action feature.
-    ``past``: creatures whose space it may land in (they change places with it).
     """
+    if not teleport_refused(ctx, actor, destination, unwilling=unwilling):
+        land(ctx, actor, destination, forced=forced)
+
+
+def teleport_refused(ctx: Context, actor: ActorState, destination: Any, *, unwilling: bool = False, past: tuple[str, ...] = ()) -> bool:
+    """Whether something keeps this creature from landing there. ``past``: creatures whose space it may land in (they change places with it)."""
     engine = ctx.engine
     # Every teleport adapter, including direct extension calls, observes the
     # same subject-level seal. Keep the action's existing payment semantics.
     if teleport_blocked(actor, unwilling=unwilling) or actor is not ctx.actor and condition_immune(engine, actor, "teleport", source=ctx.actor):
         ctx.rider(f'{actor.display_name} cannot teleport right now.')
-        return
+        return True
     start = actor.position
-    distance = engine.grid.distance_ft(start, destination)
     if destination == start or not engine.grid.volume_legal(destination, footprint=engine._footprint(actor),
                                                              occupied_cells=engine._occupied_volumes_except(actor.entity_id, ignore_actor_ids=past)):
-        return  # the chosen destination is now occupied or illegal: the user stays put
+        return True  # the chosen destination is now occupied or illegal: the user stays put
     if actor is ctx.actor:
         gate_ctx = ctx
     else:
@@ -5030,17 +5030,23 @@ def teleport_subject(ctx: Context, actor: ActorState, destination: Any, *, movem
     from .granted_movement import gate as teleport_denied
 
     if teleport_denied(gate_ctx, start, destination) is False:
-        return  # a deny_teleport condition holds the creature in place
+        return True  # a deny_teleport condition holds the creature in place
     if approach_restriction(engine, actor, start, destination) is False:
-        return  # a no_approach source keeps it at distance: the CP and action are spent
+        return True  # a no_approach source keeps it at distance: the CP and action are spent
     from .typed_reactions import anchor_holds
 
     if unwilling and actor is not ctx.actor and anchor_holds(engine, actor, ctx.actor, "teleported"):
         ctx.rider(f"{actor.display_name} is anchored and stays.")
-        return
-    if teleport_warded(ctx, actor, destination) or not unwilling and teleport_save_held(engine, actor, ctx.source, destination):
-        return
+        return True
+    return bool(teleport_warded(ctx, actor, destination) or not unwilling and teleport_save_held(engine, actor, ctx.source, destination))
+
+
+def land(ctx: Context, actor: ActorState, destination: Any, *, forced: bool | None = None) -> None:
+    """The creature stands there now: its teleport as an event, with what it lands in and who answers it."""
     from .movement_sequences import sequence, receipt
+
+    engine, start = ctx.engine, actor.position
+    distance = engine.grid.distance_ft(start, destination)
     with sequence(engine, actor):
         actor.position = destination
         consent_forced = False if actor.entity_id == ctx.actor.entity_id else forced

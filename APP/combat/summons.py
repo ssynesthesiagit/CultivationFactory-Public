@@ -98,7 +98,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    "save_dc": _value((save or {}).get("dc") or attack.get("save_dc") or 8 + pb, names)}
         strikes = max((n for level, n in (attack.get("count_by_cl") or {}).items() if cl >= int(level)), default=1)
         typed = {"effects": [{"type": "attack", "attack_kind": "natural", "count": strikes, "on_hit": on_hit, "on_miss": []}],
-                 "numbers": numbers, "weapon": {"damage": {"count": count, "sides": sides, "modifier": bonus},
+                 "numbers": numbers, "weapon": {"ability_modifier": bonus, "damage": {"count": count, "sides": sides, "modifier": bonus},
                                                  "damage_type": kinds[0], "damage_types": kinds},
                  "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": source_id}
         expected = (count * (sides + 1) // 2 + bonus) * strikes

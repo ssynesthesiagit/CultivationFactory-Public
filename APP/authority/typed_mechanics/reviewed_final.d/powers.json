@@ -47647,9 +47647,7 @@
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "damage_types": [
-        "inherit"
-       ]
+       "inherit_damage_type": true
       }
      ]
     }

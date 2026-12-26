@@ -101,7 +101,7 @@ function abilityPreview() {
     // Only the server's authority may price a score; missing costs fail closed.
     const costs = panel.point_buy_cost || {};
     const spent = ABILITY_ORDER.reduce((s, a) => s + (costs[values[a]] ?? 0), 0);
-    const cap = (panel.level_increase || {}).cap || 20;
+    const cap = (panel.level_increase || {}).cap;
     const rows = ABILITY_ORDER.map((a) => ({ a, from: current[a], base: values[a],
       bonus: (panel.respec_bonuses || {})[a] || 0,
       to: values[a] + ((panel.respec_bonuses || {})[a] || 0) }));
@@ -119,10 +119,10 @@ function abilityPreview() {
     spent === budget && ABILITY_ORDER.every((a) => {
       const increase = Number(values[a]) || 0;
       return (increase === 0 || (rule.deltas || []).includes(increase)) &&
-        (current[a] ?? 0) + increase <= (rule.cap || 20);
+        (current[a] ?? 0) + increase <= rule.cap;
     });
   return { legal, spent, rows: ABILITY_ORDER.map((a) => ({ a, from: current[a], to: (current[a] ?? 0) + (Number(values[a]) || 0) })),
-    note: legal ? "Level increase legal: 2 points, +1 or +2 each." : `A level increase needs an unused opportunity at cultivation level ${(rule.cl || []).join(", ")}, exactly ${budget} points, and scores no higher than ${rule.cap || 20} (now ${spent} points).` };
+    note: legal ? "Level increase legal: 2 points, +1 or +2 each." : `A level increase needs an unused opportunity at cultivation level ${(rule.cl || []).join(", ")}, exactly ${budget} points, and scores no higher than ${rule.cap} (now ${spent} points).` };
 }
 
 // Plain text for the level-increase state: what is open now, or where the next one is.
@@ -303,7 +303,7 @@ function levelBlock() {
     r.foundation ? h("p",null,"Foundation: "+r.foundation.name+" — "+r.foundation.stage) : null));
   return h("section",{id:"grow-level-panel",class:"def-block"},h("h3",null,"Level up"),
     h("div",{class:"powering-row"},
-      data.cl < 20 ? h("a",{class:"btn btn-accent",href:"/static/level/level.html?project="+encodeURIComponent(deps.projectId())},"Level up") : h("p",null,"Cultivation level 20 is the highest."),
+      data.cl < 40 ? h("a",{class:"btn btn-accent",href:"/static/level/level.html?project="+encodeURIComponent(deps.projectId())},"Level up") : h("p",null,"Cultivation level 40 is the highest."),
       info.history?.length ? h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
         title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level") : null),
     ...review);

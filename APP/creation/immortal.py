@@ -467,7 +467,8 @@ class Workshop:
     def compose(self, count: int, random: chance.Random, have: Iterable[Design] = ()) -> list[Design]:
         """``count`` Arts in all, each with a job, a source and, where it can, a Divinity of its own."""
         made = list(have)
-        for jobs in self.tasks(made):  # a job twice only when there is no other
+        first, every = self.tasks(made)
+        for jobs in (first, *(list(every) for _ in range(count // len(every) + 1))):  # a job again only when every job is done
             while jobs and len(made) < count:
                 job = random.choices(jobs, [self.leaning[job] for job in jobs])[0]
                 jobs.remove(job)

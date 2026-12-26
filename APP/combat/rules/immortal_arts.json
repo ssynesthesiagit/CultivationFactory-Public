@@ -1,7 +1,12 @@
 {
  "threshold": {
   "15": 3,
-  "20": 6
+  "20": 6,
+  "21": 9,
+  "26": 12,
+  "31": 15,
+  "36": 18,
+  "40": 21
  },
  "escalation": [
   0,
@@ -7374,7 +7379,9 @@
         "applies_to": "target",
         "duration": "one_minute",
         "rule": {
-         "save_bonus": "-pb"
+         "save_bonus": {
+          "bonus": "-pb"
+         }
         }
        }
       ]

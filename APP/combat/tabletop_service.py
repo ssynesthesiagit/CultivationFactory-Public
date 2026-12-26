@@ -21,6 +21,7 @@ from typing import Any
 
 from app.core import FoundryError
 import path_keys
+from proficiency_bonus import ability_cap
 
 from . import ground_text
 from . import busy, fight_stream, immortal, journal_feed
@@ -2744,8 +2745,6 @@ class TabletopService:
 
     def advancement(self, project_id: str, *, primary_method_id: str = "") -> dict[str, Any]:
         """What this character may learn now, what the table has added, and what it forged itself."""
-        from character_creation.constructed_arts.forging_authority import realm_for_cl
-
         from . import table_advance, table_levelup, table_method
         from character_creation import feature_choices
 
@@ -2794,7 +2793,7 @@ class TabletopService:
             if reason:
                 row.update(legal=False, gm=False, reasons=[*row["reasons"], reason])
         learnable.sort(key=lambda row: (not row["legal"], row["aspect"], int(row.get("minimum_cl") or 0), row["name"] or ""))
-        realm = realm_for_cl(have["cl"])
+        realm = table_advance.realm_of(have["cl"])
         forge = self._forge(project_id, sheet)
         forged = [forge.design_of(row["technique"]) for row in saved["forged"]]
         key_choices = [{"aspect_id": aspect_id, "aspect": names.get(aspect_id, aspect_id), **choice}
@@ -2815,7 +2814,7 @@ class TabletopService:
                               "respec_bonuses": history["bonuses"],
                               "point_buy_budget": table_advance.POINT_BUY_BUDGET, "point_buy_cost": table_advance.POINT_BUY_COST,
                               "level_increase": {"cl": increase_rule.get("allowed_cls", []), "budget": increase_rule.get("budget", 2),
-                                                 "deltas": increase_rule.get("allowed_deltas", []), "cap": increase_rule.get("cap", 20),
+                                                 "deltas": increase_rule.get("allowed_deltas", []), "cap": ability_cap(have["cl"]),
                                                  "recorded_cls": history["recorded_cls"],
                                                  "current_cl": have["cl"], "available_now": have["cl"] in allowed and have["cl"] not in history["recorded_cls"],
                                                  "next_cl": next((c for c in allowed if c > have["cl"]), None)},

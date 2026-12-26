@@ -60,7 +60,7 @@ def careless(rng):
 def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_keeps(catalog_environment, monkeypatch):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     qwen, deepseek = (next(row for row in mind.models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
-    for seed, (level, power, model, hand) in enumerate([(1, "heroic", qwen, writer), (8, "rival/boss", qwen, writer), (20, "supporting", qwen, writer), (20, "heroic", deepseek, careless)]):
+    for seed, (level, power, model, hand) in enumerate([(1, "heroic", qwen, writer), (8, "rival/boss", qwen, writer), (20, "supporting", qwen, writer), (20, "heroic", deepseek, careless), (40, "heroic", qwen, writer)]):
         random.seed(seed)
         monkeypatch.setattr(mind.models, "ask", hand(random.Random(seed)))
         draft = {"id": "x", "level": level, "power": power, "idea": "a ferryman who fights with his oar", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
@@ -72,7 +72,8 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         told = {slot: picks for event in heard for slot, picks in event["choices"].items()}
         assert told == made["choices"]  # the page has heard of every choice
         own = sheet.made(made, "forged")  # its techniques are made of the arts it chose
-        assert len(own) == Dice.forged(level) and not any(core.smith(rules, made).why_not(design) for design in own)
+        smith = core.smith(rules, made)
+        assert len(own) == min(Dice.forged(level), len(smith.leaning)) and not any(map(smith.why_not, own))  # one for each job at most
 
         made["kept"] = ["aspect", "background", "name", "concept"]
         other = mind.imagine(rules, made, heard.append, model, wish="older, and sly")

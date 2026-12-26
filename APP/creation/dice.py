@@ -4,6 +4,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
+from combat.realm_bands import REALMS
 from combat.table_advance import default_spread
 from factory_authoring import names, path_access
 
@@ -48,13 +49,13 @@ class Dice:
 
     @staticmethod
     def forged(level: int) -> int:
-        """One Forged Technique per Realm from Foundation on."""
-        return sum(level >= cl for cl in (5, 10, 15, 20))
+        """One Forged Technique per Realm from Foundation on, as long as there are jobs for them."""
+        return sum(level >= cl for name, cl in REALMS if name != "Mortal")
 
     # How well an option fits, by slot. Every option a walk hands over is legal.
 
     def _path(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        aspects = [key for slot in ("aspect", *(f"training:{cl}" for cl in range(1, 21))) for key in walk.wanted.get(slot, []) if key in path_access.access()]
+        aspects = [key for slot in ("aspect", *(f"training:{cl}" for cl in range(1, walk.level + 1))) for key in walk.wanted.get(slot, []) if key in path_access.access()]
         return 0.001 + all(path_access.can_learn(key, [option["id"]]) for key in aspects)
 
     def _key(self, walk: Any, name: str, option: dict[str, Any]) -> float:
@@ -143,6 +144,8 @@ class Dice:
         return 1.3 ** walk.scores[SKILL_ABILITY[option["id"]]]
 
     def _rise(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        if option["id"] in walk.menus.talents:
+            return 20.0 if self.main(walk, walk.menus.talents[option["id"]]["option"]) else 4.0
         if ":" not in option["id"]:
             keys = {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]}
             return 5.0 if keys & set((walk.menus.insight_rise(option["id"]) or {}).get("allowed_abilities", ())) else 1.0

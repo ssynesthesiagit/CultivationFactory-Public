@@ -261,7 +261,7 @@ def _filled(node: Any, who: dict[str, Any], die: int, types: list[str]) -> Any:
             value = {"count": who["pb"], "sides": die}
         elif key == "damage_types" and value == "source":
             value = list(types)
-        elif key in ("flat", "amount", "distance_ft", "save_bonus") and value in amounts:
+        elif key in ("flat", "amount", "distance_ft", "bonus") and value in amounts:
             value = amounts[value]
         out[key] = _filled(value, who, die, types)
     return out
@@ -312,7 +312,7 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
     of_burdens = {word: value for row in burdens for word, value in (row.get("does") or {}).items()}
 
     # what the victim gets: damage with the blow, the rest behind a save where the source is an attack
-    foe = sorted(take("foe"), key=lambda row: row["type"] != "damage")
+    foe = sorted(take("foe"), key=lambda row: (row["type"] != "damage", row["type"] == "deny_teleport"))  # what holds it in place comes after what moves it
     pierce = _merged(factors, dao, "pierce")
     through = [{"type": "ignore_resistance", "applies_to": "target", "damage_types": types, **({"immunity_as_resistance": True} if "immunity" in pierce else {})}] if pierce else []
     if more := [kind for kinds in _merged(factors, dao, "types") for kind in kinds]:

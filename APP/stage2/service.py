@@ -37,7 +37,7 @@ from creation_training_authority import (
     creation_route_legality_errors,
     validate_trained_choice_shape,
 )
-from proficiency_bonus import proficiency_bonus
+from proficiency_bonus import ability_cap, proficiency_bonus
 from stage2.legacy_service import _ability_modifier, _block, _none
 
 EVENT_V3 = "TianxiaFoundry.AdvancementEvent.v3"
@@ -2304,8 +2304,8 @@ class RulesCausalStage2Service:
                 if not blockers:
                     new_scores = deepcopy(state["ability_scores"])
                     new_scores[ability] += amount
-                    if new_scores[ability] > int(rule.get("cap", 20)):
-                        blockers.append(_block("ABILITY_SCORE_CAP_EXCEEDED", pointer, "The Cultivation Insight would exceed the published ability cap.", cap=rule.get("cap", 20), ability=ability, score=new_scores[ability]))
+                    if new_scores[ability] > ability_cap(cl):
+                        blockers.append(_block("ABILITY_SCORE_CAP_EXCEEDED", pointer, "The Cultivation Insight would exceed the published ability cap.", cap=ability_cap(cl), ability=ability, score=new_scores[ability]))
                     else:
                         next_state["ability_scores"] = new_scores
                         next_state["ability_modifiers"] = {a: _ability_modifier(v) for a, v in new_scores.items()}

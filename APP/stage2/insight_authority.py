@@ -96,7 +96,7 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
         **raw,
     }
     minimum_cl = typed.get("minimum_cl")
-    if not isinstance(minimum_cl, int) or not 1 <= minimum_cl <= 20:
+    if not isinstance(minimum_cl, int) or minimum_cl < 1:
         minimum_cl = 1
     abilities = _ability_ids(typed)
     repeatability = _repeatability(typed)
@@ -106,8 +106,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
             "selection_mode": "level_selection",
             "allowed_abilities": abilities,
             "amount": 1,
-            "cap": 20,
-            "allowed_cls": list(range(minimum_cl, 21)),
             "source_field": "ability_options",
             "source_value": deepcopy(typed.get("ability_options")),
         }
@@ -133,7 +131,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
         "allowed_kinds": ["cultivation_insight_acquisition"],
         "allowed_channels": ["cultivation-insight-selection"],
         "minimum_cl": minimum_cl,
-        "allowed_cls": list(range(minimum_cl, 21)),
         "insight_authority_type": typed.get("insight_authority_type"),
         "insight_group": deepcopy(typed.get("insight_group") or {}),
         "owning_canonical_aspect_ids": deepcopy(typed.get("owning_canonical_aspect_ids") or []),

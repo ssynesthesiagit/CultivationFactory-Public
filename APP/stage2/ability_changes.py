@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from proficiency_bonus import ability_cap
 from stage2.legacy_service import _block
 
 
@@ -43,7 +44,7 @@ def ability_change_rule(path_ids: list[str]) -> dict[str, Any]:
             rules.append(rule)
     if not rules:
         return {}
-    # The normal allocation budget/increments/cap are shared; collect every
+    # The normal allocation budget and increments are shared; collect every
     # printed opportunity if separate feature rows describe different CLs.
     result = dict(rules[0])
     result["allowed_cls"] = sorted({cl for rule in rules for cl in rule["allowed_cls"]})
@@ -78,7 +79,7 @@ def validate_ability_change(scores: dict[str, int], deltas: Any, cl: int,
         positive = sum(max(0, v) for v in deltas.values())
         if positive != int(rule.get("budget", 2)) or any(v not in rule.get("allowed_deltas", [1, 2]) for v in deltas.values()):
             blockers.append(_block("ARBITRARY_ABILITY_SCORE_DELTA", pointer, "The supplied deltas do not match the published ASI allocation budget or allowed increments.", deltas=deltas, rule=rule))
-        cap = int(rule.get("cap", 20))
+        cap = ability_cap(cl)
         if any(v > cap for v in new_scores.values()):
             blockers.append(_block("ABILITY_SCORE_CAP_EXCEEDED", pointer, "A resulting ability score exceeds the published cap.", cap=cap, scores=new_scores))
     return blockers

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from combat.realm_bands import realm_of
+from combat.realm_bands import TOP, realm_of
 
 from . import sheet
 from .dice import Dice
@@ -16,7 +16,7 @@ from .walk import Walk
 
 def start(rules: Rules) -> dict[str, Any]:
     menus = rules.menus
-    return {"levels": [{"level": cl, "realm": f"{realm_of(cl)} Realm"} for cl in range(1, 21)], "powers": POWERS, "lists": menus.lists}
+    return {"levels": [{"level": cl, "realm": f"{realm_of(cl)} Realm"} for cl in range(1, TOP + 1)], "powers": POWERS, "lists": menus.lists}
 
 
 def look(rules: Rules, draft: dict[str, Any]) -> dict[str, Any]:

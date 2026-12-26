@@ -106,7 +106,7 @@ def test_level_increase_follows_the_stage2_rule():
     assert ta.ability_status({**ok, "changes": {"CON": 2, "WIS": 1}}, s)["legal"] is False   # budget 2
     assert ta.ability_status({**ok, "changes": {"CON": 3, "WIS": -1}}, s)["legal"] is False  # deltas +1/+2
     assert ta.ability_status({**ok, "changes": {"CON": 2}}, sheet(OLD, cl=2))["legal"] is False  # below CL 4
-    capped = sheet({**OLD, "CON": 20})
+    capped = sheet({**OLD, "CON": 21})  # the cap at CL 4 is 22
     assert ta.ability_status({"type": "ability", "reason": "level_increase", "changes": {"CON": 2}, "cl": 4}, capped)["legal"] is False
 
 
@@ -319,7 +319,7 @@ def test_service_rejects_second_level_increase_at_cap(tmp_path):
             self._cl = 4
 
         def _factory_owner_sheet(self, _project, *, apply_table=True):
-            return sheet({**OLD, "CON": 19}, cl=self._cl)
+            return sheet({**OLD, "CON": 21}, cl=self._cl)
 
     service = TabletopService.__new__(TabletopService)
     buttons = ButtonStore(tmp_path)
@@ -328,13 +328,13 @@ def test_service_rejects_second_level_increase_at_cap(tmp_path):
     service._talents_cache = []
     service._aspects_cache = {}
 
-    # First increase at CL 4: CON 19 -> 20, at the cap, legal (budget +1/+1).
+    # First increase at CL 4: CON 21 -> 22, at the cap, legal (budget +1/+1).
     service.add_ability(PID, {"reason": "level_increase", "cl": 4, "changes": {"CON": 1, "WIS": 1}})
 
-    # Character is now at CL 8; the sealed sheet still shows base CON 19.
+    # Character is now at CL 8, with the same cap; the sealed sheet still shows base CON 21.
     combat._cl = 8
 
-    # Second increase at CL 8: projected CON is 20, 20 + 1 = 21 > cap 20 -> rejected.
+    # Second increase at CL 8: projected CON is 22, 22 + 1 = 23 > cap 22 -> rejected.
     with pytest.raises(TabletopError) as error:
         service.add_ability(PID, {"reason": "level_increase", "cl": 8, "changes": {"CON": 1, "WIS": 1}})
     assert error.value.status_code == 409
@@ -345,7 +345,7 @@ def test_advancement_reports_first_increase_at_cap_as_legal():
     """The Grow tab checks each recorded increase against scores at recording
     time, so a level increase to the cap reads legal, not illegal."""
 
-    base = {**OLD, "CON": 19}
+    base = {**OLD, "CON": 21}
     saved_doc = ta.normalized({"abilities": [
         {"reason": "level_increase", "cl": 4, "changes": {"CON": 1, "WIS": 1},
          "note": "CL4 training", "gm": False, "at": "2026-01-01T00:00:00Z"}
@@ -376,7 +376,7 @@ def test_advancement_reports_first_increase_at_cap_as_legal():
     assert len(abilities) == 1
     assert abilities[0]["status"]["legal"] is True
     assert abilities[0]["with_level"] is False  # recorded by hand, so the page offers "Remove"
-    assert options["ability_panel"]["scores"]["CON"] == 20
+    assert options["ability_panel"]["scores"]["CON"] == 22
 
 
 def test_ac_reselects_best_calculation_after_scores_change(monkeypatch):
