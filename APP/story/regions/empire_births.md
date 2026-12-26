@@ -43,12 +43,12 @@ kin | Father, {man}, alive, a quiet man who was somebody's guard once and will n
 kin | An older sister, {girl}, climbed the same trial two years ago, failed, and came home without a word. Father, {man}, alive. Mother, {woman}, alive, who packed the bundle herself.
 kin | A match was made last spring, and the red paper came back with it. Father, {man}, and mother, {woman}, both alive, have not forgiven that. One brother, {boy}, older, who laughed.
 kin | Grandfather, {man}, eighty, who did the raising and forgets who is who. Parents long dead of the same bad winter.
-against | Was three coppers short of the registration fee, and the registrar does not lend.
-against | Saw last year's failures being carried down, and counted them.
-against | The form asks for the family name, and that name is on another list up there.
+against | Was three coppers short of the registration fee once, and the registrar did not lend.
+against | Once saw a year's failures being carried down from a trial, and counted them.
+against | Every sect's form asks for the family name, and that name is on another list in the same drawer.
 against | Read what those who pass sign away, all four pages of it, and handed the pen back.
-against | Was told by a blind woman on the road which step it would be, and she took no money for it.
-against | Stood in the line for a day and a half, and sold the place in it to somebody who wept.
+against | Was told by a blind woman on which step of which stair it would end, and she took no money for it.
+against | Once stood in the line for a trial for a day and a half, and sold the place in it to somebody who wept.
 
 ## Abandoned Orphan
 home | a monastery orphanage at Qingtai || No parents that anybody knew of. An old monk, {man}, alive, did the raising and the beating. A foundling girl, {girl}, two years younger, shared the blanket and is still there. || Left at the monastery gate in a rice basket. The basket is all there is of father and mother. A cook, {woman}, alive, saved the crusts.

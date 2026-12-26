@@ -21,8 +21,9 @@
   "sect": "White Lotus Cloud Granary",
   "order": "sect",
   "paths": {},
+  "power": "qi, the breath in all things, which a body can be woken to; whoever has it is stronger than ten who have not, and everything in the empire turns on it",
   "start": "Three Lanterns House",
-  "starts": {"trial": "Climb the Cloud Stair at dawn with the others, four thousand steps, and then a clerk's desk and a night in the rice. Whoever passes gets a grey robe, a mat on the terrace and duties at the White Lotus Cloud Granary.", "road": "You have a little qi that no office has written down. You begin alone on the road, and there are people who hunt for roots like yours.", "town": "You have no qi and will not climb for it. You begin at Three Lanterns House in Baizha, where people know of other ways, all of them against the law."},
+  "starts": {"trial": "Climb the Cloud Stair at dawn with the others, four thousand steps, and then a clerk's desk and a night in the rice. Whoever passes gets a grey robe, a mat on the terrace and duties at the White Lotus Cloud Granary.", "road": "You have a little qi that no office has written down. You begin alone on the road, and there are people who hunt for roots like yours.", "town": "You have no qi, and want no sect. You begin in some town of the Empire, wherever the road has left you, and ask in a low voice how a body is woken without one. It is against the law, and every town has somebody who knows."},
   "gate": "Foot of the Cloud Stair",
   "host": "Elder Fan, a round, jolly and exact man",
   "trial": {

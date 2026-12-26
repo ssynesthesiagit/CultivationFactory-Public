@@ -37,7 +37,7 @@ It is built upside down, or, as people there say, all the others are. One goes i
 ## Velipalai
 7 | 62.8 73.7 | by ferry, and along the spit
 Bath-Judge Marudhan | A big wet man of 57 with a towel and a gavel of soap. | In hot water nobody can lie, says the city. He can, he has been doing so for nineteen years, and it is only a matter of holding one's breath.
-Here a judge sits in every bath. All disputes are heard naked, in hot water, because then nobody looks more important than he is.
+Here a judge sits in every bath. All disputes are heard in a bath shirt, in hot water, because then nobody looks more important than he is.
 - The big cases are held in the large tank, with four hundred spectators up to the neck.
 - Verdicts are called into the steam, and whoever has lost is given a cold bucket.
 - The advocates are the cleanest people in the country, and it is said that it does not help.

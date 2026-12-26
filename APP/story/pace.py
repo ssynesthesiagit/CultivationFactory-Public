@@ -109,8 +109,8 @@ AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.from
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
-    """Whether the player's own words begin the trial. Whoever has companions leaves them by the button at the gate."""
-    if (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], does=words), 'root ::= "YES" | "NO"') == "YES":
+    """Whether the player's own words begin the trial. Whoever has companions leaves them by the button at the gate, and from another town it is out of reach."""
+    if not atlas.where(scene) and (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], does=words), 'root ::= "YES" | "NO"') == "YES":
         return "climb", ""
 
 
@@ -200,7 +200,7 @@ def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "") -> d
 
 
 def whispered(scene) -> dict:
-    """The first evening of somebody who will not take the trial: somebody there knows of another way to qi, and wants something."""
+    """The first evening of somebody who wants no sect: somebody there knows how one wakes without, and wants something."""
     way, new, name = standing.board(scene)[0], mortal.chance.choice(scene.strangers()).rpartition(", ")[0], scene.actor["name"]
     first = drawn(scene.world, scene.land["key"], name, new.partition(",")[0], "Another way", way=f"{way['title']}, at {way['place']}{', with ' * bool(way['who'])}{way['who']}. {way['about']}")
     return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}

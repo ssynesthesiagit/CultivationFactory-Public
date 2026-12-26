@@ -1012,15 +1012,16 @@ def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play
     assert (seen["region"]["key"], seen["you"]["trial"]) == ("empire", "disciple") and {one["title"] for one in seen["standing"]["board"]} <= book.errands("empire", "duties").keys() and seen["standing"]["heat"] == 4
 
 
-def test_whoever_will_not_climb_wakes_another_way_and_lives_off_work(play, monkeypatch):
+def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     world, life = play.game.world, {**slip.drawn(play.game.world, "empire"), "start": "town"}
     who = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin(life))
     first, second, _ = play.game.view(who["party"], who["player"])["standing"]["board"]
     scene = gm.Scene(world, who["party"], who["player"])
-    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}" in play.asked[1] and "has never taken it" in play.asked[1]  # the first evening brings word of a way that they can take
-    assert pace.climbs(scene, "I climb after all.", lambda *_: "YES") and scene.place["name"] == mortal.region("empire")["start"]
+    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[1] and "wants none over them" in play.asked[1]  # the first evening brings word of a way that they can take
+    town = scene.city["title"]  # any but the sect's, which is too far away to take its trial after all
+    assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.climbs(scene, "I climb after all.", lambda *_: "YES")
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])
@@ -1047,12 +1048,12 @@ def test_whoever_will_not_climb_wakes_another_way_and_lives_off_work(play, monke
     assert second["who"] in play.asked[-2] and (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1)
     coin = seen["you"]["coin"]
     assert coin == purse + mortal.COINS[kit.split()[1]] * int(kit.split()[0])
-    job = play.act(who, "Rain.", "TIME | 1 hour\nGO | Baizha")["standing"]["board"][0]
+    job = play.act(who, "Rain.", "TIME | 1 hour")["standing"]["board"][0]
     play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=job["title"])
     play.act(who, "It comes out.", "TIME | 1 hour")
     play.act(who, "It comes to a head.", "TIME | 1 hour")
     seen = play.act(who, "It is over.", "Paid, and nine merit.", "TIME | 1 hour")
-    assert seen["place"]["name"] == "The Green Lamp" and seen["you"]["coin"] == coin + int(job["pay"].split()[0]) * 100
+    assert seen["place"]["name"] == town and seen["you"]["coin"] == coin + int(job["pay"].split()[0]) * 100
     assert seen["standing"]["heat"] == job["danger"]
     monkeypatch.setattr(standing, "HUNTED", 0.001)
     play.act(who, "A green cap.", "TIME | 5 minutes")

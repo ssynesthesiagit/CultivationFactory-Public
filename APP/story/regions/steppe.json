@@ -22,8 +22,9 @@
   "sect": "City That Walks",
   "order": "host",
   "paths": {},
+  "power": "qi, the breath in all things, which a body can be woken to; whoever has it is stronger than ten who have not, and everything on the Steppe turns on it",
   "start": "The Stranger's Tent",
-  "starts": {"trial": "Ride for the City That Walks: a day and a night on a horse that has to agree to it, and at dawn onto the City while it rolls. Whoever gets on has a blue sash, a wagon to sleep in and a quarter share in a horse.", "road": "You are a loose one: you have qi, and no braid in your hair to say who would come if you were killed. You begin alone, out on the grass.", "town": "You sleep in the Stranger's Tent in Sixty Wheels and have no qi. People there know of a drum, a riverbed and a very large man who can wake it, and none of them needs a horse."},
+  "starts": {"trial": "Ride for the City That Walks: a day and a night on a horse that has to agree to it, and at dawn onto the City while it rolls. Whoever gets on has a blue sash, a wagon to sleep in and a quarter share in a horse.", "road": "You are a loose one: you have qi, and no braid in your hair to say who would come if you were killed. You begin alone, out on the grass.", "town": "You have no qi, no tent and no horse. You begin in some camp out on the grass, and somebody in it knows how a body is woken, and what became of the last one who asked."},
   "gate": "The Last Hitching Post",
   "host": "Horse-Speaker Bayarma, a broad woman with a nose that was broken twice, who asks the horse first and the rider afterwards",
   "trial": {

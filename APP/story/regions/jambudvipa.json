@@ -22,8 +22,9 @@
   "sect": "Unfinished Temple",
   "order": "temple",
   "paths": {},
+  "power": "qi, the heat under the ribs, which can be lit in a body like a lamp; whoever carries it is stronger than ten who do not, and everything in Jambudvipa turns on it",
   "start": "The Pilgrims' Shed",
-  "starts": {"trial": "Answer for the Unfinished Temple: turtles in the river, a stranger in the debating pit and a court in a dream do the asking, and one question follows you through all of it. Whoever passes gets a rust-red cloth, a clay lamp that may not go out and a mat on the Pupils' Roof.", "road": "You are lampless: you carry the heat, and no temple answers for you. You begin alone on the road, and people want you out of their houses by dusk.", "town": "You sleep at the Pilgrims' Shed in Navadvara and have no qi. A wrestler, an ant library and a dry well are said to light the lamp as well as any temple."},
+  "starts": {"trial": "Answer for the Unfinished Temple: turtles in the river, a stranger in the debating pit and a court in a dream do the asking, and one question follows you through all of it. Whoever passes gets a rust-red cloth, a clay lamp that may not go out and a mat on the Pupils' Roof.", "road": "You are lampless: you carry the heat, and no temple answers for you. You begin alone on the road, and people want you out of their houses by dusk.", "town": "You have no qi and no temple. You begin in one of the walled cities, wherever the road has left you, and look for somebody who can light the lamp without asking a god first."},
   "gate": "Foot of the River Stair",
   "host": "Teacher Sarayu, a tall woman with chalk up to the elbows who answers every question with a better one",
   "trial": {

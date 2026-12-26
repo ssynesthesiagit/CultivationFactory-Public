@@ -45,9 +45,9 @@ kin | There was a betrothal, with sake and both families, and the other one left
 kin | Grandmother, {woman}, alive, ninety, who did the raising with a bamboo spoon, both kinds. Parents dead in the same bad summer.
 against | Will not have anybody's line in the wrist.
 against | Has an old cut on the forearm that the House would ask about in the Skin Room.
-against | Stood among the others at the rope before dawn, and when the bell was struck went the other way.
-against | The House of Ash took a friend last year, and sent back the sword.
-against | Owes somebody who passed, and that somebody is waiting up there to be paid.
+against | Once stood among the others at the rope before dawn, and when the bell was struck went the other way.
+against | Had a friend whom the House of Ash took, and who came home as a sword.
+against | Owes money to somebody who passed, and who has people to send for it now.
 against | Has heard the people who passed cough, in the bath, through two walls.
 
 ## Abandoned Orphan

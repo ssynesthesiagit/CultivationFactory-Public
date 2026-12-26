@@ -25,7 +25,7 @@ WRITER = """You write events for a game that is told as a story. It plays in {na
 
 {primer}
 
-How you write: plain, concrete and dry, in British English and in whole sentences, with a dark sense of humour that never explains itself. Every sentence says something that one could see, count, buy or be hurt by. Say what is there, never what is not there and never what it is like in general. Nobody whispers, nothing glows or pulses or hums, and nothing is ancient or forgotten. No proverbs, no morals, no questions to the reader. The tools are those of an ancient world: no guns, no machines, no weekdays, no names of months, no birthdays. No gods and no real people of history."""
+How you write: plain, concrete and dry, in British English and in whole sentences, with a dark sense of humour that never explains itself. Every sentence says something that one could see, count, buy or be hurt by. Say what is there, never what is not there and never what it is like in general. Nobody whispers, nothing glows or pulses or hums, and nothing is ancient or forgotten. No proverbs, no morals, no questions to the reader. The tools are those of an ancient world: no guns, no machines, no weekdays, no names of months, no birthdays. Nothing sexual. No gods and no real people of history."""
 ASK = """{what}
 
 These have happened already. Learn from them the form, the length, and how much is at stake in so few words. Everything else about them has been used up.
@@ -49,7 +49,7 @@ MATTERS = {
     "The road": ("it happens on a road of this land, days away from any town", WHO),
     "Ashore": ("it is the first hour of {{name}} in this land. They come from another land, and do not know how anything is done here", WHO),
     "In a stone": ("{{name}} has bought a rough stone and had it sawn open in front of people, and this is what has come out of it, alive or as good as alive", WHO),
-    "Another way": ("{{who}} knows of a way to qi that needs no trial of a sect, and {{name}} is looking for one", WHO + WAY)}
+    "Another way": ("{{who}} knows of a way to wake a body to power that needs no sect, and {{name}} is looking for one", WHO + WAY)}
 ERRAND = """An errand is a piece of work that somebody can take on for an evening or a day: {where}.
 The first line is what is to be done, as an order of three to seven words. Below it stands what people say of it: one or two sentences, 45 words at most, what is to be done there and what is odd about it, so that one would like to know more. It names no pay.
 Then come three lines. Each is one thing that may be wrong with it, which nobody has been told, 15 to 35 words, and each would make it another story: something that is there, and what it wants of whoever has taken the work."""

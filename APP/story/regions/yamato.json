@@ -25,8 +25,9 @@
     "Qi Cultivation": "As good as nobody in Yamato has ever seen it done. People stare, ask to see it again and call it a trick with lamp oil, and there is no teacher for it.",
     "Spirit Awakening": "In Yamato that is thought filthy. Whoever finds it out moves away, spits, or reaches for a stick, and families deny having had one."
   },
+  "power": "a woken body, whose flesh and bone have been hardened until they do what no ordinary body can; everything in Yamato turns on it, and hardly anybody there has heard of qi",
   "start": "The Borrowed Mat",
-  "starts": {"trial": "Stand for the House of Ash: forty on a square of black sand, no blades, and a place for the seven still standing there at the next dawn. They get a line of ash in the wrist, a mat on the Long Floor and a master.", "road": "You are a blank: your body has woken, and there is no clan's line on your wrist. You begin alone on the road, and whoever catches you may keep you.", "town": "You are an ordinary body with a mat at the inn in Sabiura. The old soldiers and the divers know how a body is woken without a clan, and what it did to the last one."},
+  "starts": {"trial": "Stand for the House of Ash: forty on a square of black sand, no blades, and a place for the seven still standing there at the next dawn. They get a line of ash in the wrist, a mat on the Long Floor and a master.", "road": "You are a blank: your body has woken, and there is no clan's line on your wrist. You begin alone on the road, and whoever catches you may keep you.", "town": "You are an ordinary body and belong to nobody. You begin in some town, wherever the road has left you, and somebody there knows how a body is woken without a clan, and what it did to the last one."},
   "gate": "Foot of the Slag Stair",
   "host": "Mistress Shiori, a lean woman with ash in her hair and a voice like a whetstone",
   "trial": {
@@ -48,7 +49,7 @@
   },
   "standing": {
     "refused": {"is": "who stood on the sand for the House of Ash and was not among the seven", "page": "Off the sand", "errands": "ways", "at": "The Borrowed Mat"},
-    "sectless": {"is": "a blank, as people call somebody who has qi and no line of ash on the wrist to say whose they are", "page": "Living as a blank", "errands": "jobs", "at": "The Puppet House", "clerk": "Mother Ito", "books": "The Tanner's Loft", "chamber": "The Cold Kiln", "mates": ["Nui the Stitch", "Big Genta", "Umon Paper-Sword"],
+    "sectless": {"is": "a blank, as people call somebody whose body has woken and who has no line of ash on the wrist to say whose they are", "page": "Living as a blank", "errands": "jobs", "at": "The Puppet House", "clerk": "Mother Ito", "books": "The Tanner's Loft", "chamber": "The Cold Kiln", "mates": ["Nui the Stitch", "Big Genta", "Umon Paper-Sword"],
       "bouts": {"name": "The Short Rope", "at": "The Net Sheds", "hour": 22, "host": "the Salt Crows", "comer": "Loose cultivator without a mark on the wrist, come over from the next bay in a crab boat",
         "about": "Behind the net sheds a ring of old rope is laid on the sand, and the Salt Crows hang lamps on oars around it. The two who fight have one foot each tied to the same eight paces of rope. Whoever cuts the rope has lost, and the crowd laughs about it for a year.",
         "between": "They have an hour on a heap of nets, with a bowl of something hot that somebody pushes into their hands"},
@@ -80,7 +81,7 @@
     "a debt cutter with his knives in a roll, who has bought up an old debt of their family's and means to write it where it belongs",
     "a retainer of the House of Ash in good black silk, who has heard that somebody who was carried off the sand has woken after all, and has an offer",
     "somebody from the Salt Crows with a feather tattooed behind the ear, who says that whoever works in this harbour works for Grandfather Crow",
-    "another blank, with a burnt wrist and a fever, who can feel the qi in them and has not eaten for days",
+    "another blank, with a burnt wrist and a fever, who can tell by the smell who is awake and has not eaten for days",
     "a pilgrim with a very quiet step and an old bell on a stick that makes no sound, who asks whose blood they have, and seems to know"
   ],
   "primer": [
@@ -105,7 +106,7 @@
     {"name": "The Ashfall Quarter", "in": "Sabiura", "about": "The old half of the town, buried in one night sixty years ago. One walks over its roofs. Chimneys and ridge poles stand out of the ash like fence posts, and there are ways down."},
     {"name": "The Breaking Yard", "in": "Sabiura", "about": "A walled yard where the cold blooms from the furnaces are broken open with hammers. Until the last blow nobody knows whether there is steel inside, and people bet on it."},
     {"name": "The Stone Pier", "in": "Sabiura", "about": "The long pier of the rice ships, black stone, wet ropes, stacks of empty sacks, and people who stand looking at the water with a bundle beside them."},
-    {"name": "The Puppet House", "in": "Sabiura", "about": "A puppet theatre behind the net sheds, with room for sixty on the floor. After the last play the lamps stay lit. Whoever has qi and no mark on the wrist comes here for work."},
+    {"name": "The Puppet House", "in": "Sabiura", "about": "A puppet theatre behind the net sheds, with room for sixty on the floor. After the last play the lamps stay lit. Whoever is awake and has no mark on the wrist comes here for work."},
     {"name": "The Tanner's Loft", "in": "Sabiura", "about": "The drying floor above the tannery. The tattooed skins of the dead hang here in rows like washing: ledgers, sea charts, sword forms, love letters. The tanner lets people read by the hour and asks them not to touch."},
     {"name": "The Cold Kiln", "in": "Sabiura", "about": "A dead kiln under the Ashfall Quarter, as long as a boat and black inside. No sound comes in, and a thread of the mountain's fire comes through a crack in the back wall."},
     {"name": "The Net Sheds", "in": "Sabiura", "about": "Tarred sheds on the beach and the hard sand behind them, out of sight of the castle. The Salt Crows sit here on upturned boats, mending nets that never get wet."},
