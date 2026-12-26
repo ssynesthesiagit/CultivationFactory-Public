@@ -53,16 +53,18 @@ def pieces(design: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]
 def source_ways(mechanic: dict[str, Any]) -> list[str]:
     """The ids an Art can be built on: the ability itself, or each choice of a "Choose one" ability."""
     key = mechanic["mechanic_id"]
-    return [f"{key}@{index}" for index in range(len(mechanic["options"]))] if mechanic.get("options") else [key]
+    return [f"{key}@{option['label']}" for option in mechanic["options"]] if mechanic.get("options") else [key]
 
 
 def source_of(key: str, mechanics: dict[str, Any]) -> dict[str, Any] | None:
     """The source as one plain ability, a chosen option folded in; None for what the owner does not have."""
-    key, _, index = key.partition("@")
+    key, _, label = key.partition("@")
     mechanic = mechanics.get(key)
-    if not mechanic or not index:
+    if not mechanic or not (options := mechanic.get("options")):
         return mechanic
-    option = mechanic["options"][int(index)]
+    option = next((each for each in options if each["label"] == label), None) if label else options[0]  # it has learned a second choice since
+    if not option:
+        return None
     own = {name: option[name] for name in ("range", "duration", "target", "cost", "use_limit", "effects") if option.get(name)}
     if "area" in option:
         own["area"] = option["area"]
