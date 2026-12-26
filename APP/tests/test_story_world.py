@@ -1689,6 +1689,9 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     assert "Word has come from the" in play.asked[-2] and "Bo dips into their merit" not in play.asked[-2]
     seen = does("hearing", "own")
     assert not seen["called"] and not seen["faults"] and look()["standing"]["merit"] == 0 and "Bo dips into their merit" in play.asked[-2]
+    puts(month=[today() - 45, 0])
+    assert does("rest")["faults"] == ["did none of the three services owed in a month, two months in a row"]
+    puts(faults=[], called=0)
 
     # The next rank
     puts(services=8)

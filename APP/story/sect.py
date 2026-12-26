@@ -13,7 +13,7 @@ import random
 import re
 
 from . import book, dao, mortal, scars
-from .world import DAY, clock_label
+from .world import DAY, clock_label, counted
 
 MONTH, OWED = 30, 3  # days, and how many services a disciple owes in them
 STIPEND, CHAMBER, DIE = (10, 50, 150), (25, 15, 5), (6, 8, 10)  # by rank: what a month brings, what a night in the chamber costs, and how much weight a petition has
@@ -172,7 +172,7 @@ def goes_on(scene) -> list[dict]:
     for one in scene.living:
         if not (has := of(one)) or scene.leads or {"storm", "dying"} & one["data"].keys():
             continue
-        marks: list[dict] = []
+        marks, short = [], []
         while today >= has["month"][0]:
             until, done = has["month"]
             has["month"] = [until + MONTH, 0]
@@ -180,7 +180,10 @@ def goes_on(scene) -> list[dict]:
                 has["judged"] = max(0, has["judged"] - 1)
                 scene.on_merit(marks, one["name"], f"+{STIPEND[has['court']]} merit", "for a month of service")
             else:
-                fault(one, marks, f"did {('none', 'one', 'two')[done]} of the three services owed in a month")
+                short.append(done)
+        for done in dict.fromkeys(short):  # whoever was away for long hears it once
+            months = short.count(done)
+            fault(one, marks, f"did {('none', 'one', 'two')[done]} of the three services owed in a month" + (f", {counted(months)} months in a row" if months > 1 else ""), months)
         if has["master"]:
             _waits(scene, marks, one, today)
         late = has["called"] and today >= has["called"]

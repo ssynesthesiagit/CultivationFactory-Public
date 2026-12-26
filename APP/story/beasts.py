@@ -477,6 +477,11 @@ def swims(key: str) -> bool:
     return int(speed.split()[0]) <= 10 and "Swim" in speed and "Fly" not in speed
 
 
+def vast(key: str) -> bool:
+    """Whether it could not turn round in a river."""
+    return (beast.ANIMALS | beast.SPIRITS | beast.DRAGONS)[key]["size"] in ("Huge", "Gargantuan")
+
+
 def dead(world, one: dict) -> bool:
     return bool(world.thing(one["beast"])["state"])
 
