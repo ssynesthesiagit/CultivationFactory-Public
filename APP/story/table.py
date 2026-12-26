@@ -180,6 +180,8 @@ class Table:
                 self.changed.wait_for(lambda: not telling())
             elif telling():
                 raise ValueError("The game master is still answering.")
+            elif kind != "ask" and (name := fight.others(gm.Scene(self.world, party_id, player_id))):
+                raise ValueError(f"{name} is still fighting.")
             self.live[party_id] = {"busy": True, "who": player_id, "you": text if kind in ("you", "ask") else "", "kind": kind, "text": "", "rolls": [], "turn": self._tick(party_id)}
             self.changed.notify_all()
         if kind in ("open", "you", "ask", "join", "part"):
@@ -244,10 +246,6 @@ class Table:
                 self._keep_sheets()
                 self._record(party_id, model)  # only if the last passage could not be recorded
                 scene = gm.Scene(world, party_id, player_id)
-                now = scene.party["data"].get("fight") or {}
-                fights = "match" in now and next((one["name"] for one in scene.living if one["id"] == now["who"] != player_id), "")
-                if fights and kind not in ("open", "join", "ask"):
-                    raise ValueError(f"{fights} is still fighting.")
                 said, meant = text, kind == "you" and fight.looks(scene, text, self._judge)
                 if meant:
                     kind, text = meant
@@ -258,7 +256,7 @@ class Table:
                     return self._show(party_id, busy=False)
                 if kind == "fight" and not (text := self._board(scene, text)):
                     return self._show(party_id, busy=False)
-                dropped = None if fights or kind in ("fight", "ask") or great.waits(scene) else scene.party["data"].pop("fight", None)
+                dropped = None if kind in ("fight", "ask") or fight.others(scene) or great.waits(scene) else scene.party["data"].pop("fight", None)
                 threat = danger.presses(scene, dropped)
                 if away := bool(threat) and kind not in danger.STAYS:
                     kind, text = "you", danger.AWAY.format(foe=world.thing(threat["who"])["name"])
@@ -394,7 +392,8 @@ class Table:
         told, settled = self._told(owed), owed.get("settled", ())
         if "moved" not in owed:  # else the records are in, and only the questions about them got no answer
             self._written(party_id, scene, model, told, owed, settled)
-        scene.moved = {int(item): world.thing(holder) for item, holder in scene.party["data"]["unrecorded"]["moved"].items()}
+        asked = scene.party["data"]["unrecorded"]
+        scene.moved, scene.sought = {int(item): world.thing(holder) for item, holder in asked["moved"].items()}, asked.get("sought")
         scene.lines = scene._lines()  # what an errand has paid stands there now
         scene.present(told[1], self._judge)
         scene.ranks(told[1], self._judge)
@@ -420,7 +419,7 @@ class Table:
                 self._marks(party_id, standing.after(scene, called, owed["stumbles"], owed.get("fell")))
             if owed.get("mercy"):
                 self._marks(party_id, fight.spared(scene, owed["mercy"]))
-            scene.party["data"]["unrecorded"]["moved"] = {item: holder["id"] for item, holder in scene.moved.items()}
+            scene.party["data"]["unrecorded"] |= {"moved": {item: holder["id"] for item, holder in scene.moved.items()}, "sought": scene.sought}
             scene.keep()
 
     def _judge(self, judge: str, question: str, shape: str) -> str:
@@ -432,23 +431,10 @@ class Table:
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
         self._read()
-        try:
-            self._known_again()
-        except OSError:
-            pass  # the next start tries again
         for land in mortal.LANDS:
             with self.world.turn:
                 self._go_on(mortal.region(land))
         self._read()
-
-    def _known_again(self) -> None:
-        """Who people are was kept in another way until the end of 2026."""
-        with self.world.turn, self.world.saving():
-            if self.world.setting("mind") != 2:
-                for one in self.world.things("kind='person' AND json_extract(data,'$.being') IS NOT NULL"):
-                    mind.again(one, self._embed)
-                    self.world.change(one["id"], data=one["data"])
-                self.world.set("mind", 2)
 
     def _go_on(self, land: dict) -> None:
         try:
