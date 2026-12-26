@@ -2622,6 +2622,13 @@ def serialized_write(method):
     return wrapper
 
 
+def fighter_file(root: Path, project_id: str, suffix: str) -> Path:
+    """The file kept under ``root`` for a character or a creature; its id comes from the address of a page."""
+    if not re.fullmatch(r"[0-9a-z_.-]{8,64}", project_id or ""):
+        raise TabletopError("CHARACTER_UNKNOWN", "Unknown character.", 404)
+    return root / f"{project_id}{suffix}"
+
+
 class ButtonStore:
     """Per-character custom buttons, Powering Path choices and the held reaction under
     ``<data>/tabletop_buttons/<project_id>.json``; each save preserves the parts it did not touch."""
@@ -2633,9 +2640,7 @@ class ButtonStore:
         return path_write_transaction(self._path(project_id).with_suffix(".transaction.lock"))
 
     def _path(self, project_id: str) -> Path:
-        if not re.match(r"^[0-9a-f-]{8,64}$", project_id or ""):
-            raise TabletopError("CHARACTER_UNKNOWN", "Unknown character.", 404)
-        return self.root / f"{project_id}.json"
+        return fighter_file(self.root, project_id, ".json")
 
     def get(self, project_id: str) -> dict[str, Any]:
         path = self._path(project_id)

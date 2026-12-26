@@ -56,6 +56,19 @@ def _volume(anchor, footprint=None):
     return tuple((cx, cy, cz) for cx, cy in cells for cz in range(z, z + height))
 
 
+def gap(anchor, footprint, other, other_footprint=None):
+    """Squares from one body to another, counted along the axis on which they are farthest apart. Every body the game makes
+    fills the box around it; a footprint with a hole in it has to be measured cell by cell (None)."""
+    (ax, ay, az), (bx, by, bz) = point(anchor), point(other)
+    aw, ah = footprint.width_cells, footprint.height_cells
+    bw, bh = (other_footprint.width_cells, other_footprint.height_cells) if other_footprint is not None else (1, 1)
+    if len(footprint.occupied_relative_cells) != aw * ah or (
+            other_footprint is not None and len(other_footprint.occupied_relative_cells) != bw * bh):
+        return None
+    return max(ax - bx - bw + 1, bx - ax - aw + 1, ay - by - bh + 1, by - ay - ah + 1,
+               az - bz - max(bw, bh) + 1, bz - az - max(aw, ah) + 1, 0)
+
+
 def ray(start, end):
     """A deterministic integer 3D center ray, including both endpoints."""
     left, right = point(start), point(end)

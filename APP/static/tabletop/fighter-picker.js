@@ -6,7 +6,8 @@
 //
 // The list comes from GET /api/combat/factory-characters (subpath, aspects, edited_at and token_url are read-only card
 // fields, combat/fighter_picker.py); "played" comes from the saved fights the lobby already lists (created_at,
-// updated_at and participant_control_modes per fight). The top half of this file is plain functions (node tests in
+// updated_at and participant_control_modes per fight). The other list, Creatures, holds the bodies of the bestiary
+// (GET /api/combat/creatures, combat/creatures.py kinds): a pick has the server make one. The top half of this file is plain functions (node tests in
 // tests/fighter_picker.test.mjs); open() builds the panel.
 
 const FACTORY = "actor:factory.";
@@ -93,8 +94,9 @@ export function initialsOf(name) {
   return ((words[0]?.[0] || "?") + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
 }
 
-/** One line under the name: "CL 5 · Qi Cultivation · Cinder Heart Cultivator". */
+/** One line under the name: "CL 5 · Qi Cultivation · Cinder Heart Cultivator"; a creature brings its own. */
 export function describe(row) {
+  if (row.line) return row.line;
   const cl = clOf(row);
   return [cl !== null ? `CL ${cl}` : "", row.path_summary || row.path || "", row.path_summary ? "" : row.subpath || ""].filter(Boolean).join(" · ");
 }
@@ -106,6 +108,13 @@ export function cardLabel(row, teamName, taken = false) {
   return taken ? `${bits}${aspects}. Already in this fight.` : `Add ${bits}${aspects} to ${teamName}`;
 }
 
+/** The name of one more plain creature: "Wolf", then "Wolf 2" while names of the line-up are taken. */
+export function creatureName(name, taken) {
+  let number = 1;
+  while (taken.has(number === 1 ? name : `${name} ${number}`)) number++;
+  return number === 1 ? name : `${name} ${number}`;
+}
+
 /** Fill a team slot from a pick: the same dropdown value and change event the old "— choose —" list produced. */
 export function applyPick(entry, {pid, mode}) {
   entry.who.value = pid;
@@ -115,7 +124,7 @@ export function applyPick(entry, {pid, mode}) {
 
 // ------------------------------------------------------------------------------------------------ the panel (DOM)
 let fights = [];  // the saved fights the lobby listed last (their participants and dates give "played")
-const remembered = {query: "", path: "", clMin: "", clMax: "", sort: "recent", keepOpen: false};
+const remembered = {list: "characters", query: "", path: "", clMin: "", clMax: "", sort: "recent", keepOpen: false, core: "base", practice: ""};
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -160,7 +169,7 @@ function fillSlotFace(button, row, teamName) {
 function card(row, teamName, taken) {
   const button = el("button", "tt-tile tt-pick-card");
   button.type = "button";
-  button.dataset.pid = row.project_id;
+  button.dataset.pid = row.project_id || row.kind;
   button.tabIndex = -1;
   if (taken) { button.disabled = true; button.classList.add("is-taken"); }
   button.setAttribute("aria-label", cardLabel(row, teamName, taken));
@@ -194,10 +203,11 @@ function neighbour(cards, from, key) {
 }
 
 /**
- * Open the picker.  options: {characters, teamName, mode ("MANUAL"|"LOCAL_AUTO"), taken: Set of project ids already
- * on a side, onPick({pid, mode}) -> true when more can be added, onCancel()}.  Nothing is added until a card is picked.
+ * Open the picker.  options: {characters, creatures, credit (whose work the list of creatures builds on), teamName, mode ("MANUAL"|"LOCAL_AUTO"), taken: Set of project ids
+ * already on a side, makeCreature(kind, {core, cl}) -> the project id of a new creature, onPick({pid, mode}) -> true when
+ * more can be added, onCancel()}.  Nothing is added until a card is picked.
  */
-function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick, onCancel}) {
+function open({characters, creatures = [], credit = "", teamName, mode = "MANUAL", taken = new Set(), makeCreature, onPick, onCancel}) {
   const recency = recencyIndex(characters, fights);
   const used = new Set(taken);
   let picked = false;
@@ -211,22 +221,31 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
   const title = el("h2", "", `Choose a fighter for ${teamName}`);
   title.id = "ttPickerTitle";
 
+  const lists = el("div", "tt-picker-bar tt-picker-lists");
+  lists.setAttribute("role", "group");
+  const listButtons = Object.fromEntries([["characters", "Characters"], ["creatures", "Creatures"]].map(([value, words]) => {
+    const button = el("button", "tt-tool", words);
+    button.type = "button";
+    button.addEventListener("click", () => { remembered.list = value; pathSelect.value = ""; showList(); render(); });
+    lists.appendChild(button);
+    return [value, button];
+  }));
+  const bestiary = () => remembered.list === "creatures";
+  const rows = () => (bestiary() ? creatures : characters);
+
   const bar = el("div", "tt-picker-bar");
   const search = el("input", "tt-picker-search");
   search.title = "Enter adds the first fighter shown; the arrow keys move between the cards.";
   search.type = "search";
-  search.placeholder = "Search by name, Path, Subpath or Aspect";
-  search.setAttribute("aria-label", "Search characters by name, Path, Subpath or Aspect");
   search.value = remembered.query;
   const pathSelect = el("select");
-  pathSelect.replaceChildren(new Option("Any Path", ""), ...pathOptions(characters).map(path => new Option(path, path)));
-  pathSelect.value = pathOptions(characters).includes(remembered.path) ? remembered.path : "";
-  const pathLabel = el("label", "tt-picker-field", "Path ");
-  pathLabel.appendChild(pathSelect);
+  const pathWords = el("span");
+  const pathLabel = el("label", "tt-picker-field");
+  pathLabel.append(pathWords, pathSelect);
   const clLabel = el("span", "tt-picker-field tt-picker-cl", "CL ");
   const clMin = el("input"), clMax = el("input");
   for (const [input, words, value] of [[clMin, "Lowest Cultivation Level (CL) to show", remembered.clMin], [clMax, "Highest Cultivation Level (CL) to show", remembered.clMax]]) {
-    input.type = "number"; input.min = "1"; input.max = "20"; input.inputMode = "numeric"; input.value = value;
+    input.type = "number"; input.min = "1"; input.max = "40"; input.inputMode = "numeric"; input.value = value;
     input.setAttribute("aria-label", words);
     input.title = words;
   }
@@ -237,6 +256,18 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
   sortSelect.value = remembered.sort;
   const sortLabel = el("label", "tt-picker-field", "Sort ");
   sortLabel.appendChild(sortSelect);
+  // How the next creature is made: what grew in it, and how far it cultivates.
+  const core = el("select");
+  core.replaceChildren(new Option("Ordinary", "base"), new Option("Demonic Core", "demonic"), new Option("Tennin Core", "tennin"));
+  core.value = remembered.core;
+  const coreLabel = el("label", "tt-picker-field", "Core ");
+  coreLabel.title = "A creature with a Core has one more power, its Imprint, drawn at random.";
+  coreLabel.appendChild(core);
+  const practice = el("input");
+  practice.type = "number"; practice.min = "1"; practice.max = "20"; practice.inputMode = "numeric"; practice.placeholder = "none"; practice.value = remembered.practice;
+  const practiceLabel = el("label", "tt-picker-field tt-picker-cl", "Cultivates at CL ");
+  practiceLabel.title = "A creature that cultivates has a Path, arts of its Way and a pool of its own. Empty: a wild one.";
+  practiceLabel.appendChild(practice);
   const modes = el("div", "tt-picker-field", "Who plays them");
   modes.setAttribute("role", "radiogroup");
   modes.setAttribute("aria-label", "Who plays them");
@@ -257,24 +288,36 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
   keepLabel.title = "Leave this panel open after a pick, to add several fighters to this side in a row.";
   const clear = el("button", "tt-tool", "Clear filters");
   clear.type = "button";
-  bar.append(search, pathLabel, clLabel, sortLabel, modes, keepLabel, clear);
+  bar.append(search, pathLabel, clLabel, sortLabel, coreLabel, practiceLabel, modes, keepLabel, clear);
+  function showList() {
+    for (const [value, button] of Object.entries(listButtons)) button.setAttribute("aria-pressed", String(value === remembered.list));
+    const kinds = pathOptions(rows());
+    pathWords.textContent = bestiary() ? "Kind " : "Path ";
+    pathSelect.replaceChildren(new Option(bestiary() ? "Any kind" : "Any Path", ""), ...kinds.map(path => new Option(path, path)));
+    pathSelect.value = kinds.includes(remembered.path) ? remembered.path : "";
+    search.placeholder = bestiary() ? "Search by name or kind" : "Search by name, Path, Subpath or Aspect";
+    search.setAttribute("aria-label", search.placeholder);
+    coreLabel.hidden = practiceLabel.hidden = !bestiary();
+    sortLabel.hidden = bestiary();
+  }
 
   const count = el("p", "tt-muted tt-picker-count");
   count.setAttribute("aria-live", "polite");
   const scroller = el("div", "tt-picker-scroll");
-  dialog.append(close, title, bar, count, scroller);
+  dialog.append(close, title, ...(creatures.length ? [lists] : []), bar, count, scroller);
 
   const currentMode = () => (modeInputs.LOCAL_AUTO.checked ? "LOCAL_AUTO" : "MANUAL");
   const filters = () => ({query: search.value, path: pathSelect.value, clMin: clMin.value, clMax: clMax.value});
   const cards = () => [...scroller.querySelectorAll(".tt-pick-card:not(:disabled)")];
 
   function render() {
-    Object.assign(remembered, filters(), {sort: sortSelect.value});
-    const shown = sortCharacters(filterCharacters(characters, filters()), sortSelect.value, recency);
+    Object.assign(remembered, filters(), {sort: sortSelect.value, core: core.value, practice: practice.value});
+    const words = bestiary() ? "creature" : "character";
+    const shown = sortCharacters(filterCharacters(rows(), filters()), bestiary() ? "name" : sortSelect.value, recency);
     const sections = [];
     const plain = !search.value.trim() && !pathSelect.value && !clMin.value && !clMax.value;
     clear.hidden = plain;
-    const recent = plain ? recentlyUsed(characters, recency) : [];
+    const recent = plain && !bestiary() ? recentlyUsed(characters, recency) : [];
     if (recent.length) {
       const section = el("section", "tt-picker-section");
       section.setAttribute("aria-label", "Recently used");
@@ -284,20 +327,27 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
       sections.push(section);
     }
     const section = el("section", "tt-picker-section");
-    section.setAttribute("aria-label", "All characters");
+    section.setAttribute("aria-label", `All ${words}s`);
     const grid = el("div", "tt-picker-grid");
     grid.append(...shown.map(item => card(item, teamName, used.has(item.project_id))));
-    section.append(el("h3", "", plain ? "All characters" : "Matching characters"), grid);
-    if (!shown.length) section.appendChild(el("p", "tt-muted", "No character matches. Try fewer words or clear the filters."));
+    section.append(el("h3", "", `${plain ? "All" : "Matching"} ${words}s`), grid);
+    if (!shown.length) section.appendChild(el("p", "tt-muted", `No ${words} matches. Try fewer words or clear the filters.`));
     sections.push(section);
+    if (bestiary()) sections.push(el("small", "tt-muted", credit));
     scroller.replaceChildren(...sections);
-    count.textContent = `${shown.length} of ${characters.length} character${characters.length === 1 ? "" : "s"}`;
+    count.textContent = `${shown.length} of ${rows().length} ${words}${rows().length === 1 ? "" : "s"}`;
     const first = cards()[0];
     if (first) first.tabIndex = 0;
   }
 
-  function choose(pid) {
+  async function choose(pid) {
     if (!pid || used.has(pid)) return;
+    if (bestiary()) {
+      scroller.inert = true;  // one press makes one creature
+      try { pid = await makeCreature(creatures.find(row => row.kind === pid), {core: core.value, cl: Number(practice.value) || 0}); }
+      finally { scroller.inert = false; }
+      if (!pid) return;
+    }
     picked = true;
     const more = onPick({pid, mode: currentMode()});
     used.add(pid);
@@ -308,8 +358,9 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
     } else dialog.close();
   }
 
-  for (const input of [search, clMin, clMax]) input.addEventListener("input", render);
-  for (const input of [pathSelect, sortSelect]) input.addEventListener("change", render);
+  practice.addEventListener("input", () => { if (Number(practice.value) > Number(practice.max)) practice.value = practice.max; });
+  for (const input of [search, clMin, clMax, practice]) input.addEventListener("input", render);
+  for (const input of [pathSelect, sortSelect, core]) input.addEventListener("change", render);
   keep.addEventListener("change", () => { remembered.keepOpen = keep.checked; });
   clear.addEventListener("click", () => { search.value = ""; pathSelect.value = ""; clMin.value = ""; clMax.value = ""; render(); search.focus(); });
   scroller.addEventListener("click", event => { const target = event.target.closest(".tt-pick-card"); if (target && !target.disabled) choose(target.dataset.pid); });
@@ -335,7 +386,9 @@ function open({characters, teamName, mode = "MANUAL", taken = new Set(), onPick,
     if (!picked) onCancel?.();
   });
 
+  if (!creatures.length) remembered.list = "characters";
   document.body.appendChild(dialog);
+  showList();
   render();
   dialog.showModal();
   search.focus();

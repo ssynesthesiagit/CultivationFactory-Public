@@ -9,7 +9,6 @@ from pydantic import Field, model_validator
 
 from . import condition_tone
 from .gate2_runtime_content import ACTIONS
-from .footprint_registry import resolve_actor_footprint
 from .footprints import ActorFootprintProjection, project_actor_footprint
 from .gate2_runtime_models import ActionDefinition, LegalCandidate, Position
 from .models import StrictModel
@@ -461,6 +460,7 @@ class CombatPresentationProjector:
         metadata: dict[str, Any],
         state: dict[str, Any],
         catalog: dict[str, Any],
+        footprints: dict[str, Any],
         candidates: tuple[LegalCandidate, ...] = (),
         typed_actions: dict[str, Any] | None = None,
         include_actions: bool = True,
@@ -505,15 +505,15 @@ class CombatPresentationProjector:
         actor_rows = list(state.get("actors") or [])
         actor_name_by_id = {str(row["entity_id"]): str(row["display_name"]) for row in actor_rows}
         actor_active_by_id = {str(row["entity_id"]): bool(row.get("active")) for row in actor_rows}
-        footprint_authority: dict[str, tuple[Any, str, tuple[tuple[int, int], ...]]] = {}
+        footprint_authority: dict[str, tuple[Any, tuple[tuple[int, int], ...]]] = {}
         for row in actor_rows:
             row_id = str(row["entity_id"])
-            definition, compatibility_mode = resolve_actor_footprint(row_id, summon_record=row.get("summon"))
+            definition = footprints[row_id]
             if row.get("transformed_size_category"):
                 from .dynamic_size import shape
                 definition = shape(definition, row["transformed_size_category"])
             anchor_position = Position(x=int(row["position"]["x"]), y=int(row["position"]["y"]))
-            footprint_authority[row_id] = (definition, compatibility_mode, definition.occupied_cells(anchor_position))
+            footprint_authority[row_id] = (definition, definition.occupied_cells(anchor_position))
         # A rider shares its mount's squares (combat/mounts.py): the pair is not a collision.
         saddled = {frozenset((str(row["entity_id"]), str(condition.get("source_actor_id"))))
                    for row in actor_rows for condition in (row.get("conditions") or {}).values()
@@ -642,12 +642,11 @@ class CombatPresentationProjector:
                 for definition in action_defs
             )
             owner_id = actor.get("owner_id")
-            footprint_definition, footprint_mode, footprint_cells = footprint_authority[actor_id]
-            mechanics_authoritative = True
+            footprint_definition, _ = footprint_authority[actor_id]
             occupied_by_other = (
                 {
                     cell
-                    for other_id, (_, _, cells) in footprint_authority.items()
+                    for other_id, (_, cells) in footprint_authority.items()
                     if other_id != actor_id and actor_active_by_id.get(other_id, False)
                     and frozenset((actor_id, other_id)) not in saddled
                     for cell in cells
@@ -662,8 +661,6 @@ class CombatPresentationProjector:
                 grid_height=geometry.height_squares,
                 blocked_cells={(int(cell["x"]), int(cell["y"])) for cell in geometry.blocked_cells},
                 occupied_by_other=occupied_by_other,
-                mechanics_authoritative=mechanics_authoritative,
-                compatibility_mode=footprint_mode,
             )
             if not footprint_projection.in_bounds:
                 actor_findings.append(PresentationFinding(

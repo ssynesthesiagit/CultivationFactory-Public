@@ -1,0 +1,6796 @@
+{
+  "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "adaptation": "Transcribed, restructured and normalized from SRD 5.2.1 pp. 344–364 and Giant Fly p. 222. Attack and DC key assignments are Tianxia interpretations. Bodies with model instead of page are original estimates; cr is a base-body estimate only.",
+  "bodies": {
+    "allosaurus": {
+      "name": "Allosaurus",
+      "page": 344,
+      "size": "Large",
+      "kind": "Beast (Dinosaur)",
+      "cr": "2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 1,
+      "hp": 51,
+      "hit_dice": "6d10+18",
+      "speed": "60 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 13,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 1,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 5
+      },
+      "senses": "",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Piercing damage. Claws. Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Slashing damage. If the target is a Large or smaller creature and the allosaurus moved 30+ feet straight toward it immediately before the hit, the target has the Prone condition, and the allosaurus can make one Bite attack against it.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "ankylosaurus": {
+      "name": "Ankylosaurus",
+      "page": 344,
+      "size": "Huge",
+      "kind": "Beast (Dinosaur)",
+      "cr": "3",
+      "pb": 2,
+      "ac": 15,
+      "initiative": 0,
+      "hp": 68,
+      "hit_dice": "8d12+16",
+      "speed": "30 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 11,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": 0,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Multiattack. The ankylosaurus makes two Tail attacks. Tail. Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "ape": {
+      "name": "Ape",
+      "page": 344,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 19,
+      "hit_dice": "3d8+6",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 14,
+        "CON": 14,
+        "INT": 6,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -2,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Athletics": 5,
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Multiattack. The ape makes two Fist attacks. Fist. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. Rock (Recharge 6). Ranged Attack Roll: +5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "archelon": {
+      "name": "Archelon",
+      "page": 344,
+      "size": "Huge",
+      "kind": "Beast (Dinosaur)",
+      "cr": "4",
+      "pb": 2,
+      "ac": 17,
+      "initiative": 3,
+      "hp": 90,
+      "hit_dice": "12d12+12",
+      "speed": "20 ft., Swim 80 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 16,
+        "CON": 13,
+        "INT": 4,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -3,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Amphibious. The archelon can breathe air and water.",
+      "actions": "Multiattack. The archelon makes two Bite attacks. Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "arctic_fox": {
+      "name": "Arctic Fox",
+      "model": "Fox",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 4,
+      "hit_dice": "1d6+1",
+      "speed": "35 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Winter Coat. Advantage on Stealth checks in snow and saves against natural cold.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "baboon": {
+      "name": "Baboon",
+      "page": 345,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 14,
+        "CON": 11,
+        "INT": 4,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Pack Tactics. The baboon has Advantage on an attack roll against a creature if at least one of the baboon’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 - 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "badger": {
+      "name": "Badger",
+      "page": 345,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 0,
+      "hp": 5,
+      "hit_dice": "1d4+3",
+      "speed": "20 ft., Burrow 5 ft.",
+      "scores": {
+        "STR": 10,
+        "DEX": 11,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Poison",
+      "actions": "Bite. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "bat": {
+      "name": "Bat",
+      "page": 345,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 30 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 15,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "Blindsight 60 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "black_bear": {
+      "name": "Black Bear",
+      "page": 345,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d8+6",
+      "speed": "30 ft., Climb 30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 12,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Multiattack. The bear makes two Rend attacks. Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "blood_hawk": {
+      "name": "Blood Hawk",
+      "page": 345,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 6
+      },
+      "senses": "",
+      "passive": 16,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Pack Tactics. The hawk has Advantage on an attack roll against a creature if at least one of the hawk’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Beak. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, or 6 (1d8 + 2) Piercing damage if the target is Bloodied.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "boar": {
+      "name": "Boar",
+      "page": 346,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 0,
+      "hp": 13,
+      "hit_dice": "2d8+4",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 11,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 9,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 0,
+        "CON": 2,
+        "INT": -4,
+        "WIS": -1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Bloodied Fury. While Bloodied, the boar has Advantage on attack rolls.",
+      "actions": "Gore. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "brown_bear": {
+      "name": "Brown Bear",
+      "page": 346,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 22,
+      "hit_dice": "3d10+6",
+      "speed": "40 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 12,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Multiattack. The bear makes one Bite attack and one Claw attack. Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage. Claw. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "camel": {
+      "name": "Camel",
+      "page": 346,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 10,
+      "initiative": -1,
+      "hp": 17,
+      "hit_dice": "2d10+6",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 8,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": -1,
+        "CON": 5,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "carp": {
+      "name": "Carp",
+      "model": "Piranha",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 4,
+      "hit_dice": "1d6+1",
+      "speed": "0 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 5,
+        "DEX": 12,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 11,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Water Breathing. Breathes only underwater. Can leap 5 feet clear of the water.",
+      "supports": [
+        "swim",
+        "gills",
+        "single"
+      ]
+    },
+    "cat": {
+      "name": "Cat",
+      "page": 346,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "40 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 3,
+        "DEX": 15,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Jumper. The cat’s jump distance is determined using its Dexterity rather than its Strength.",
+      "actions": "Scratch. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "centipede": {
+      "name": "Centipede",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "15 ft., Climb 15 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 16,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "Blindsight 10 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Venom. Its bite deals 1 additional Poison damage.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "cicada": {
+      "name": "Cicada",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Climb 10 ft., Fly 30 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 14,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 2,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Chorus. In a singing colony, creatures relying on hearing alone have Disadvantage to pick out a single insect.",
+      "supports": [
+        "air",
+        "ground",
+        "single"
+      ]
+    },
+    "clouded_leopard": {
+      "name": "Clouded Leopard",
+      "model": "Panther",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 16,
+      "hit_dice": "3d8+3",
+      "speed": "35 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 18,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 4,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 6
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Hanging Hunter. May hang beneath a branch by its hind feet, leaving both forepaws free.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "cobra": {
+      "name": "Cobra",
+      "model": "Venomous Snake",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "30 ft., Swim 20 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Blindsight 10 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Venom. A Fang hit also deals 5 (2d4) Poison damage.",
+      "actions": "Fangs. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "constrictor_snake": {
+      "name": "Constrictor Snake",
+      "page": 346,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 13,
+      "hit_dice": "2d10+2",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 2,
+        "Stealth": 4
+      },
+      "senses": "Blindsight 10 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. Constrict. Strength Saving Throw: DC 12, one Medium or smaller creature the snake can see within 5 feet. Failure: 7 (3d4) Bludgeoning damage, and the target has the Grappled condition (escape DC 12).",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "cormorant": {
+      "name": "Cormorant",
+      "model": "Raven",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "15 ft., Swim 35 ft., Fly 45 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Diving Bird. Holds its breath for 2 minutes and sees normally through clear water.",
+      "actions": "Bill. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "crab": {
+      "name": "Crab",
+      "page": 347,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 0,
+      "hp": 3,
+      "hit_dice": "1d4+1",
+      "speed": "20 ft., Swim 20 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 11,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 8,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 0,
+        "CON": 1,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 2
+      },
+      "senses": "Blindsight 30 ft.",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Amphibious. The crab can breathe air and water.",
+      "actions": "Claw. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "crane": {
+      "name": "Crane",
+      "model": "Eagle",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "30 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 15,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Marsh Step. Wading through shallow water costs no extra movement. Advantage on Perception checks through the surface of water.",
+      "actions": "Bill. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "crocodile": {
+      "name": "Crocodile",
+      "page": 347,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 0,
+      "hp": 13,
+      "hit_dice": "2d10+2",
+      "speed": "20 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 10,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Stealth": 2
+      },
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Hold Breath. The crocodile can hold its breath for 1 hour.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). While Grappled, the target has the Restrained condition.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "deer": {
+      "name": "Deer",
+      "page": 347,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 4,
+      "hit_dice": "1d8",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 11,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Agile. The deer doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
+      "actions": "Ram. Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "dire_wolf": {
+      "name": "Dire Wolf",
+      "page": 347,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 2,
+      "hp": 22,
+      "hit_dice": "3d10+6",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 15,
+        "CON": 15,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Pack Tactics. The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "donkey": {
+      "name": "Donkey",
+      "model": "Mule",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "35 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Sure Feet. Advantage on saves to avoid falling Prone.",
+      "actions": "Kick. Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "draft_horse": {
+      "name": "Draft Horse",
+      "page": 347,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 15,
+      "hit_dice": "2d10+4",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 10,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 0,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Hooves. Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "duck": {
+      "name": "Duck",
+      "model": "Raven",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "10 ft., Swim 25 ft., Fly 40 ft.",
+      "scores": {
+        "STR": 3,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Dabbling. Can search the bottom of shallow water without losing sight of either bank.",
+      "actions": "Bill. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "eagle": {
+      "name": "Eagle",
+      "page": 348,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 4,
+      "hit_dice": "1d6+1",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 15,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 6
+      },
+      "senses": "",
+      "passive": 16,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Talons. Melee Attack Roll: +4, reach 5 feet. Hit: 4 (1d4 + 2) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "elephant": {
+      "name": "Elephant",
+      "page": 348,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": -1,
+      "hp": 76,
+      "hit_dice": "8d12+24",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 22,
+        "DEX": 9,
+        "CON": 17,
+        "INT": 3,
+        "WIS": 11,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": -1,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The elephant makes two Gore attacks. Gore. Melee Attack Roll: +8, reach 5 ft. Hit: 15 (2d8 + 6) Piercing damage. If the target is a Huge or smaller creature and the elephant moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+      "bonus_actions": "Trample. Dexterity Saving Throw: DC 16, one creature within 5 feet that has the Prone condition. Failure: 17 (2d10 + 6) Bludgeoning damage. Success: Half damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "elk": {
+      "name": "Elk",
+      "page": 348,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 11,
+      "hit_dice": "2d10",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 10,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 0,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Ram. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Bludgeoning damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "firefly": {
+      "name": "Firefly",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 20 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 14,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 2,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Signal. Can reveal its position in darkness out to 60 feet by flashing its abdomen.",
+      "supports": [
+        "air",
+        "ground",
+        "single"
+      ]
+    },
+    "flying_snake": {
+      "name": "Flying Snake",
+      "page": 348,
+      "size": "Tiny",
+      "kind": "Monstrosity",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 2,
+      "hp": 5,
+      "hit_dice": "2d4",
+      "speed": "30 ft., Fly 60 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 4,
+        "DEX": 15,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "Blindsight 10 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Flyby. The snake doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage plus 5 (2d4) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "fox": {
+      "name": "Fox",
+      "model": "Jackal",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Mouse under Snow. Advantage on Perception checks to hear a creature moving under snow or leaves.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "frog": {
+      "name": "Frog",
+      "page": 348,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "20 ft., Swim 20 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 13,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 8,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 1,
+        "CON": -1,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 1,
+        "Stealth": 3
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Amphibious. The frog can breathe air and water. Standing Leap. The frog’s Long Jump is up to 10 feet and its High Jump is up to 5 feet with or without a running start.",
+      "actions": "Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_ape": {
+      "name": "Giant Ape",
+      "page": 349,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "7",
+      "pb": 3,
+      "ac": 12,
+      "initiative": 5,
+      "hp": 168,
+      "hit_dice": "16d12+64",
+      "speed": "40 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 23,
+        "DEX": 14,
+        "CON": 18,
+        "INT": 5,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": 2,
+        "CON": 4,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Athletics": 9,
+        "Perception": 4,
+        "Survival": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The ape makes two Fist attacks. Fist. Melee Attack Roll: +9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage. Boulder Toss (Recharge 6). The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only.",
+      "bonus_actions": "Leap. The ape jumps up to 30 feet by spending 10 feet of movement.",
+      "supports": [
+        "air",
+        "ground",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_badger": {
+      "name": "Giant Badger",
+      "page": 349,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 0,
+      "hp": 15,
+      "hit_dice": "2d8+6",
+      "speed": "30 ft., Burrow 10 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 10,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Poison",
+      "actions": "Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 6 (2d4 + 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_bat": {
+      "name": "Giant Bat",
+      "page": 349,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 22,
+      "hit_dice": "4d10",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "Blindsight 120 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_boar": {
+      "name": "Giant Boar",
+      "page": 349,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 0,
+      "hp": 42,
+      "hit_dice": "5d10+15",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 10,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 7,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": -2,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Bloodied Fury. The boar has Advantage on melee attack rolls while it is Bloodied.",
+      "actions": "Gore. Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Large or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_centipede": {
+      "name": "Giant Centipede",
+      "page": 349,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 2,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 5,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 7,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -5,
+        "WIS": -2,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 30 ft.",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, and the target has the Poisoned condition until the start of the centipede’s next turn.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_constrictor_snake": {
+      "name": "Giant Constrictor Snake",
+      "page": 350,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 60,
+      "hit_dice": "8d12+8",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Blindsight 10 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The snake makes one Bite attack and uses Constrict. Bite. Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage. Constrict. Strength Saving Throw: DC 14, one Large or smaller creature the snake can see within 10 feet. Failure: 13 (2d8 + 4) Bludgeoning damage, and the target has the Grappled condition (escape DC 14).",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_crab": {
+      "name": "Giant Crab",
+      "page": 350,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 15,
+      "initiative": 1,
+      "hp": 13,
+      "hit_dice": "3d8",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 13,
+        "CON": 11,
+        "INT": 1,
+        "WIS": 9,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 0,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 3
+      },
+      "senses": "Blindsight 30 ft.",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Amphibious. The crab can breathe air and water.",
+      "actions": "Claw. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_crocodile": {
+      "name": "Giant Crocodile",
+      "page": 350,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "5",
+      "pb": 3,
+      "ac": 14,
+      "initiative": -1,
+      "hp": 85,
+      "hit_dice": "9d12+27",
+      "speed": "30 ft., Swim 50 ft.",
+      "scores": {
+        "STR": 21,
+        "DEX": 9,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": -1,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Hold Breath. The crocodile can hold its breath for 1 hour.",
+      "actions": "Multiattack. The crocodile makes one Bite attack and one Tail attack. Bite. Melee Attack Roll: +8, reach 5 ft. Hit: 21 (3d10 + 5) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 15). While Grappled, the target has the Restrained condition and can’t be targeted by the crocodile’s Tail. Tail. Melee Attack Roll: +8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_eagle": {
+      "name": "Giant Eagle",
+      "page": 350,
+      "size": "Large",
+      "kind": "Celestial",
+      "cr": "1",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 26,
+      "hit_dice": "4d10+4",
+      "speed": "10 ft., Fly 80 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 17,
+        "CON": 13,
+        "INT": 8,
+        "WIS": 14,
+        "CHA": 10
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -1,
+        "WIS": 2,
+        "CHA": 0
+      },
+      "skills": {
+        "Perception": 6
+      },
+      "senses": "",
+      "passive": 16,
+      "languages": "Celestial; understands Common and Primordial (Auran) but can’t speak them",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Necrotic, Radiant",
+      "actions": "Multiattack. The eagle makes two Rend attacks. Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage plus 3 (1d6) Radiant damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_elk": {
+      "name": "Giant Elk",
+      "page": 351,
+      "size": "Huge",
+      "kind": "Celestial",
+      "cr": "2",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 6,
+      "hp": 42,
+      "hit_dice": "5d12+10",
+      "speed": "60 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 18,
+        "CON": 14,
+        "INT": 7,
+        "WIS": 14,
+        "CHA": 10
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": 6,
+        "CON": 2,
+        "INT": -2,
+        "WIS": 2,
+        "CHA": 0
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "Darkvision 90 ft.",
+      "passive": 14,
+      "languages": "Celestial; understands Common, Elvish, and Sylvan but can’t speak them",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Necrotic, Radiant",
+      "actions": "Ram. Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Bludgeoning damage plus 5 (2d4) Radiant damage. If the target is a Huge or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_fire_beetle": {
+      "name": "Giant Fire Beetle",
+      "page": 351,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 0,
+      "hp": 4,
+      "hit_dice": "1d6+1",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 10,
+        "CON": 12,
+        "INT": 1,
+        "WIS": 7,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 0,
+        "CON": 1,
+        "INT": -5,
+        "WIS": -2,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 30 ft.",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Fire",
+      "traits": "Illumination. The beetle sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.",
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 Fire damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_fly": {
+      "name": "Giant Fly",
+      "page": 222,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d10+3",
+      "speed": "30 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 13,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "supports": [
+        "air",
+        "ground",
+        "single"
+      ]
+    },
+    "giant_frog": {
+      "name": "Giant Frog",
+      "page": 351,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 18,
+      "hit_dice": "4d8",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 13,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 2,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Amphibious. The frog can breathe air and water. Standing Leap. The frog’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start.",
+      "actions": "Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11). Swallow. The frog swallows a Small or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the frog. While swallowing the target, the frog can’t use Bite, and if the frog dies, the swallowed target is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition. At the end of the frog’s next turn, the swallowed target takes 5 (2d4) Acid damage. If that damage doesn’t kill it, the frog disgorges it, causing it to exit Prone.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_goat": {
+      "name": "Giant Goat",
+      "page": 351,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d10+3",
+      "speed": "40 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 13,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Ram. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the goat moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_hyena": {
+      "name": "Giant Hyena",
+      "page": 352,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 45,
+      "hit_dice": "6d10+12",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 14,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage.",
+      "bonus_actions": "Rampage (1/Day). Immediately after dealing damage to a creature that was already Bloodied, the hyena can move up to half its Speed, and it makes one Bite attack.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_lizard": {
+      "name": "Giant Lizard",
+      "page": 352,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d10+3",
+      "speed": "40 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Spider Climb. The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_octopus": {
+      "name": "Giant Octopus",
+      "page": 352,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 45,
+      "hit_dice": "7d10+7",
+      "speed": "10 ft., Swim 60 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 13,
+        "CON": 13,
+        "INT": 5,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -3,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Water Breathing. The octopus can breathe only underwater. It can hold its breath for 1 hour outside water.",
+      "actions": "Tentacles. Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition.",
+      "reactions": "Ink Cloud (1/Day). Trigger: The octopus takes damage while underwater. Response: The octopus releases ink that fills a 10-foot Cube centered on itself, and the octopus moves up to its Swim Speed. The Cube is Heavily Obscured for 1 minute or until a strong current or similar effect disperses the ink.",
+      "supports": [
+        "swim",
+        "gills",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_owl": {
+      "name": "Giant Owl",
+      "page": 352,
+      "size": "Large",
+      "kind": "Celestial",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 19,
+      "hit_dice": "3d10+3",
+      "speed": "5 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 15,
+        "CON": 12,
+        "INT": 10,
+        "WIS": 14,
+        "CHA": 10
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 2,
+        "CON": 1,
+        "INT": 0,
+        "WIS": 4,
+        "CHA": 0
+      },
+      "skills": {
+        "Perception": 6,
+        "Stealth": 6
+      },
+      "senses": "Darkvision 120 ft.",
+      "passive": 16,
+      "languages": "Celestial; understands Common, Elvish, and Sylvan but can’t speak them",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Necrotic, Radiant",
+      "traits": "Flyby. The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+      "actions": "Talons. Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage. Spellcasting. The owl casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability: At Will: Detect Evil and Good, Detect Magic 1/Day: Clairvoyance",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_panda": {
+      "name": "Giant Panda",
+      "model": "Black Bear",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 1,
+      "hp": 30,
+      "hit_dice": "4d8+12",
+      "speed": "30 ft., Climb 25 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 12,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Athletics": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Bamboo Breaker. Bite deals double damage to wood and bamboo objects.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_rat": {
+      "name": "Giant Rat",
+      "page": 353,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 7,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 5,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Pack Tactics. The rat has Advantage on an attack roll against a creature if at least one of the rat’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 feet. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_scorpion": {
+      "name": "Giant Scorpion",
+      "page": 353,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "3",
+      "pb": 2,
+      "ac": 15,
+      "initiative": 1,
+      "hp": 52,
+      "hit_dice": "7d10+14",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 13,
+        "CON": 15,
+        "INT": 1,
+        "WIS": 9,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 60 ft.",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The scorpion makes two Claw attacks and one Sting attack. Claw. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 13) from one of two claws. Sting. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 11 (2d10) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_seahorse": {
+      "name": "Giant Seahorse",
+      "page": 353,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 1,
+      "hp": 16,
+      "hit_dice": "3d10",
+      "speed": "5 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 12,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 1,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Water Breathing. The seahorse can breathe only underwater.",
+      "actions": "Ram. Melee Attack Roll: +4, reach 5 ft. Hit: 9 (2d6 + 2) Bludgeoning damage, or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit.",
+      "bonus_actions": "Bubble Dash. While underwater, the seahorse moves up to half its Swim Speed without provoking Opportunity Attacks.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_shark": {
+      "name": "Giant Shark",
+      "page": 353,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "5",
+      "pb": 3,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 92,
+      "hit_dice": "8d12+40",
+      "speed": "5 ft., Swim 60 ft.",
+      "scores": {
+        "STR": 23,
+        "DEX": 11,
+        "CON": 21,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": 0,
+        "CON": 5,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Blindsight 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Water Breathing. The shark can breathe only underwater.",
+      "actions": "Multiattack. The shark makes two Bite attacks. Bite. Melee Attack Roll: +9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_spider": {
+      "name": "Giant Spider",
+      "page": 353,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 3,
+      "hp": 26,
+      "hit_dice": "4d10+4",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 7
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": "DEX",
+      "traits": "Spider Climb. The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check. Web Walker. The spider ignores movement restrictions caused by webs, and it knows the location of any other creature in contact with the same web.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 7 (2d6) Poison damage. Web (Recharge 5–6). Dexterity Saving Throw: DC 13, one creature the spider can see within 60 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Poison and Psychic damage).",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_toad": {
+      "name": "Giant Toad",
+      "page": 354,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 39,
+      "hit_dice": "6d10+6",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 13,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "traits": "Amphibious. The toad can breathe air and water. Standing Leap. The toad’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). Swallow. The toad swallows a Medium or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the toad. In addition, the target takes 10 (3d6) Acid damage at the end of each of the toad’s turns. The toad can have only one target swallowed at a time, and it can’t use Bite while it has a swallowed target. If the toad dies, a swallowed creature is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_venomous_snake": {
+      "name": "Giant Venomous Snake",
+      "page": 354,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "40 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 10,
+        "DEX": 18,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 4,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Blindsight 10 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +6, reach 10 ft. Hit: 6 (1d4 + 4) Piercing damage plus 4 (1d8) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_vulture": {
+      "name": "Giant Vulture",
+      "page": 354,
+      "size": "Large",
+      "kind": "Monstrosity",
+      "cr": "1",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 25,
+      "hit_dice": "3d10+9",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 10,
+        "CON": 16,
+        "INT": 6,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -2,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "Understands Common but can’t speak",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Necrotic",
+      "traits": "Pack Tactics. The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Gouge. Melee Attack Roll: +4, reach 5 ft. Hit: 9 (2d6 + 2) Piercing damage, and the target has the Poisoned condition until the end of its next turn.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_wasp": {
+      "name": "Giant Wasp",
+      "page": 354,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 22,
+      "hit_dice": "5d8",
+      "speed": "10 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 10,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Flyby. The wasp doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+      "actions": "Sting. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_weasel": {
+      "name": "Giant Weasel",
+      "page": 355,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 9,
+      "hit_dice": "2d8",
+      "speed": "40 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 11,
+        "DEX": 17,
+        "CON": 10,
+        "INT": 4,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Acrobatics": 5,
+        "Perception": 3,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "giant_wolf_spider": {
+      "name": "Giant Wolf Spider",
+      "page": 355,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "40 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 16,
+        "CON": 13,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 7
+      },
+      "senses": "Blindsight 10 ft., Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Spider Climb. The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 5 (2d4) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "gibbon": {
+      "name": "Gibbon",
+      "model": "Ape",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 10,
+      "hit_dice": "3d6",
+      "speed": "25 ft., Climb 45 ft.",
+      "scores": {
+        "STR": 11,
+        "DEX": 18,
+        "CON": 11,
+        "INT": 4,
+        "WIS": 14,
+        "CHA": 9
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 2,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4,
+        "Athletics": 2
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Swing. Can cross a gap 15 feet wide as part of movement while hanging from a branch.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "goat": {
+      "name": "Goat",
+      "page": 355,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 4,
+      "hit_dice": "1d8",
+      "speed": "40 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 11,
+        "DEX": 10,
+        "CON": 11,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 0,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Ram. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage, or 2 (1d4) Bludgeoning damage if the goat moved 20+ feet straight toward the target immediately before the hit.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "goose": {
+      "name": "Goose",
+      "model": "Raven",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "25 ft., Swim 30 ft., Fly 40 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Sentry. Advantage on checks to hear someone approaching its nest.",
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 - 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "hare": {
+      "name": "Hare",
+      "model": "Rat",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "45 ft.",
+      "scores": {
+        "STR": 3,
+        "DEX": 18,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 6
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Startle. As a Bonus Action it can Disengage from an adjacent creature in grass or scrub.",
+      "actions": "Kick. Melee Attack Roll: +6, reach 5 ft. Hit: 1 Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "hawk": {
+      "name": "Hawk",
+      "page": 355,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 5,
+        "DEX": 16,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 6
+      },
+      "senses": "",
+      "passive": 16,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Talons. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "heron": {
+      "name": "Heron",
+      "model": "Crane",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "20 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 16,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 3,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Still Fisher. Advantage on attacks against Tiny swimming prey if it has not moved this turn.",
+      "actions": "Bill. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "hippopotamus": {
+      "name": "Hippopotamus",
+      "page": 355,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "4",
+      "pb": 2,
+      "ac": 14,
+      "initiative": -2,
+      "hp": 82,
+      "hit_dice": "11d10+22",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 21,
+        "DEX": 7,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 7,
+        "DEX": -2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Hold Breath. The hippopotamus can hold its breath for 10 minutes.",
+      "actions": "Multiattack. The hippopotamus makes two Bite attacks. Bite. Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "honeybee": {
+      "name": "Honeybee",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 30 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 18,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 12,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 4,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 1,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "One Sting. After stinging a creature with flesh, it cannot sting again and dies after 1 minute.",
+      "actions": "Sting. Melee Attack Roll: +6, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "hunter_shark": {
+      "name": "Hunter Shark",
+      "page": 356,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 45,
+      "hit_dice": "6d10+12",
+      "speed": "5 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 14,
+        "CON": 15,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Blindsight 60 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Water Breathing. The shark can breathe only underwater.",
+      "actions": "Bite. Melee Attack Roll: +6 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "hyena": {
+      "name": "Hyena",
+      "page": 356,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 5,
+      "hit_dice": "1d8+1",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 11,
+        "DEX": 13,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 0,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Pack Tactics. The hyena has Advantage on an attack roll against a creature if at least one of the hyena’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Bite. Melee Attack Roll: +2, reach 5 ft. Hit: 3 (1d6) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "jackal": {
+      "name": "Jackal",
+      "page": 356,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 15,
+        "CON": 11,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 90 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 – 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "killer_whale": {
+      "name": "Killer Whale",
+      "page": 356,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "3",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 90,
+      "hit_dice": "12d12+12",
+      "speed": "5 ft., Swim 60 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 14,
+        "CON": 13,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 4
+      },
+      "senses": "Blindsight 120 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Hold Breath. The whale can hold its breath for 30 minutes.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 21 (5d6 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "kingfisher": {
+      "name": "Kingfisher",
+      "model": "Hawk",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 60 ft., Swim 10 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 18,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 16,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 4,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 3,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5
+      },
+      "senses": "",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Plunge. No extra movement cost for the first 10 feet of a dive into water.",
+      "actions": "Bill. Melee Attack Roll: +6, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "leopard": {
+      "name": "Leopard",
+      "model": "Panther",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 22,
+      "hit_dice": "4d8+4",
+      "speed": "45 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 18,
+        "CON": 13,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 6,
+        "Athletics": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Store the Kill. Can climb at full speed while carrying a willing or unconscious Small creature.",
+      "actions": "Rend. Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "lion": {
+      "name": "Lion",
+      "page": 356,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 22,
+      "hit_dice": "4d10",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 15,
+        "CON": 11,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "CHA",
+      "traits": "Pack Tactics. The lion has Advantage on an attack roll against a creature if at least one of the lion’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Running Leap. With a 10-foot running start, the lion can Long Jump up to 25 feet.",
+      "actions": "Multiattack. The lion makes two Rend attacks. It can replace one attack with a use of Roar. Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage. Roar. Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "lizard": {
+      "name": "Lizard",
+      "page": 357,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "20 ft., Climb 20 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 11,
+        "CON": 10,
+        "INT": 1,
+        "WIS": 8,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 0,
+        "CON": 0,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 30 ft.",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Spider Climb. The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+      "actions": "Bite. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "lynx": {
+      "name": "Lynx",
+      "model": "Cat",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "40 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 15,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Snow Feet. Ignores difficult terrain due to deep snow.",
+      "actions": "Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "macaque": {
+      "name": "Macaque",
+      "model": "Baboon",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "30 ft., Climb 35 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 4,
+        "WIS": 13,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Quick Fingers. As a Bonus Action can take an unattended Tiny object within reach.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "magpie": {
+      "name": "Magpie",
+      "model": "Raven",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "10 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 4,
+        "WIS": 13,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Cache. Can retrace its own route to any object it hid in the past month.",
+      "actions": "Beak. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "mammoth": {
+      "name": "Mammoth",
+      "page": 357,
+      "size": "Huge",
+      "kind": "Beast",
+      "cr": "6",
+      "pb": 3,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 126,
+      "hit_dice": "11d12+55",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 24,
+        "DEX": 9,
+        "CON": 21,
+        "INT": 3,
+        "WIS": 11,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 10,
+        "DEX": -1,
+        "CON": 8,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The mammoth makes two Gore attacks. Gore. Melee Attack Roll: +10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+      "bonus_actions": "Trample. Dexterity Saving Throw: DC 18, one creature within 5 feet that has the Prone condition. Failure: 29 (4d10 + 7) Bludgeoning damage. Success: Half damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "mastiff": {
+      "name": "Mastiff",
+      "page": 357,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 5,
+      "hit_dice": "1d8+1",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 3,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "mongoose": {
+      "name": "Mongoose",
+      "model": "Weasel",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 7,
+      "hit_dice": "2d4+2",
+      "speed": "35 ft.",
+      "scores": {
+        "STR": 4,
+        "DEX": 18,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 4,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Serpent Killer. Advantage on saves against venom and against being Grappled by snakes.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "mule": {
+      "name": "Mule",
+      "page": 357,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 10,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 0,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Beast of Burden. The mule counts as one size larger for the purpose of determining its carrying capacity.",
+      "actions": "Hooves. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "musk_deer": {
+      "name": "Musk Deer",
+      "model": "Deer",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "45 ft.",
+      "scores": {
+        "STR": 7,
+        "DEX": 18,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 15,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 6
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Stillness. Advantage on Stealth checks while standing still in undergrowth.",
+      "actions": "Fangs. Melee Attack Roll: +6, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "octopus": {
+      "name": "Octopus",
+      "page": 357,
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "5 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 4,
+        "DEX": 15,
+        "CON": 11,
+        "INT": 3,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2,
+        "Stealth": 6
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Compression. The octopus can move through a space as narrow as 1 inch without expending extra movement to do so. Water Breathing. The octopus can breathe only underwater.",
+      "actions": "Tentacles. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Bludgeoning damage.",
+      "reactions": "Ink Cloud (1/Day). Trigger: A creature ends its turn within 5 feet of the octopus while underwater. Response: The octopus releases ink that fills a 5-foot Cube centered on itself, and the octopus moves up to its Swim Speed. The Cube is Heavily Obscured for 1 minute or until a strong current or similar effect disperses the ink.",
+      "supports": [
+        "swim",
+        "gills",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "otter": {
+      "name": "Otter",
+      "model": "Weasel",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "25 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Diver. Holds its breath for 6 minutes. Advantage on checks to open shells with a stone.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "owl": {
+      "name": "Owl",
+      "page": 358,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 3,
+        "DEX": 13,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 1,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 120 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Flyby. The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+      "actions": "Talons. Melee Attack Roll: +3, reach 5 ft. Hit: 1 Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "ox": {
+      "name": "Ox",
+      "model": "Draft Horse",
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 0,
+      "hp": 34,
+      "hit_dice": "4d10+12",
+      "speed": "35 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 10,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Athletics": 6
+      },
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Trained Pair. When yoked to another ox, advantage on checks to pull a vehicle or uproot a stump.",
+      "actions": "Horns. Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "pangolin": {
+      "name": "Pangolin",
+      "model": "Badger",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 15,
+      "initiative": 1,
+      "hp": 11,
+      "hit_dice": "2d6+4",
+      "speed": "20 ft., Burrow 10 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 12,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Curl. As an Action roll into a ball: AC +3, Speed 0, no attacks until it uncurls as a Bonus Action.",
+      "actions": "Claws. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 - 1) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "panther": {
+      "name": "Panther",
+      "page": 358,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 13,
+      "hit_dice": "3d8",
+      "speed": "50 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 7
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage.",
+      "bonus_actions": "Nimble Escape. The panther takes the Disengage or Hide action.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "peafowl": {
+      "name": "Peafowl",
+      "model": "Raven",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "25 ft., Fly 30 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 11
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": 0
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Alarm Cry. Its call can be heard up to 600 feet away in open country.",
+      "actions": "Spurs. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "pig": {
+      "name": "Pig",
+      "model": "Boar",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 13,
+      "hit_dice": "2d8+4",
+      "speed": "30 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 10,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 0,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Rooter. Advantage on checks to locate food by scent under loose soil.",
+      "actions": "Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "piranha": {
+      "name": "Piranha",
+      "page": 358,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 16,
+        "CON": 9,
+        "INT": 1,
+        "WIS": 7,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -5,
+        "WIS": -2,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Water Breathing. The piranha can breathe only underwater.",
+      "actions": "Bite. Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "plesiosaurus": {
+      "name": "Plesiosaurus",
+      "page": 358,
+      "size": "Large",
+      "kind": "Beast (Dinosaur)",
+      "cr": "2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 68,
+      "hit_dice": "8d10+24",
+      "speed": "20 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 15,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 2,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 4
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Hold Breath. The plesiosaurus can hold its breath for 1 hour.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "polar_bear": {
+      "name": "Polar Bear",
+      "page": 359,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 42,
+      "hit_dice": "5d10+15",
+      "speed": "40 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 20,
+        "DEX": 14,
+        "CON": 16,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": 2,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "resistances": "Cold",
+      "actions": "Multiattack. The bear makes two Rend attacks. Rend. Melee Attack Roll: +7, reach 5 ft. Hit: 9 (1d8 + 5) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "pony": {
+      "name": "Pony",
+      "page": 359,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 10,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 0,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Hooves. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "praying_mantis": {
+      "name": "Praying Mantis",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "10 ft., Climb 10 ft., Fly 15 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 16,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 12,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 1,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Still Hunter. Advantage on Stealth checks among leaves while motionless.",
+      "actions": "Hooks. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "pteranodon": {
+      "name": "Pteranodon",
+      "page": 359,
+      "size": "Medium",
+      "kind": "Beast (Dinosaur)",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 13,
+      "hit_dice": "3d8",
+      "speed": "10 ft., Fly 60 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 15,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 9,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": -1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 1
+      },
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Flyby. The pteranodon doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "raccoon_dog": {
+      "name": "Raccoon Dog",
+      "model": "Badger",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "30 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 13,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Stealth": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Playing Dead. While still, use Stealth against a watcher's Insight to pass for a carcass at a distance.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "rat": {
+      "name": "Rat",
+      "page": 359,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "20 ft., Climb 20 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 11,
+        "CON": 9,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 0,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Agile. The rat doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
+      "actions": "Bite. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "raven": {
+      "name": "Raven",
+      "page": 359,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "10 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 5,
+        "WIS": 13,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": "CHA",
+      "traits": "Mimicry. The raven can mimic simple sounds it has heard, such as a whisper or chitter. A hearer can discern the sounds are imitations with a successful DC 10 Wisdom (Insight) check.",
+      "actions": "Beak. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "red_panda": {
+      "name": "Red Panda",
+      "model": "Badger",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 3,
+      "hit_dice": "1d6",
+      "speed": "25 ft., Climb 35 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Branch Walker. Advantage on Acrobatics checks to cross swaying branches.",
+      "actions": "Claws. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "reef_shark": {
+      "name": "Reef Shark",
+      "page": 360,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 22,
+      "hit_dice": "4d8+4",
+      "speed": "5 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 15,
+        "CON": 13,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 2
+      },
+      "senses": "Blindsight 30 ft.",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Pack Tactics. The shark has Advantage on an attack roll against a creature if at least one of the shark’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Water Breathing. The shark can breathe only underwater.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Piercing damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "rhinoceros": {
+      "name": "Rhinoceros",
+      "page": 360,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": -1,
+      "hp": 45,
+      "hit_dice": "6d10+12",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 21,
+        "DEX": 8,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": -1,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Gore. Melee Attack Roll: +7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage. If target is a Large or smaller creature and the rhinoceros moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "riding_horse": {
+      "name": "Riding Horse",
+      "page": 360,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 13,
+      "hit_dice": "2d10+2",
+      "speed": "60 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 13,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Hooves. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "river_dolphin": {
+      "name": "River Dolphin",
+      "model": "Reef Shark",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 26,
+      "hit_dice": "4d8+8",
+      "speed": "0 ft., Swim 60 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 16,
+        "CON": 14,
+        "INT": 4,
+        "WIS": 15,
+        "CHA": 9
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 3,
+        "CON": 2,
+        "INT": -3,
+        "WIS": 2,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "Blindsight 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Echolocation. Its Blindsight fails while Deafened. Breathes air; holds its breath for 10 minutes.",
+      "actions": "Ram. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "river_eel": {
+      "name": "River Eel",
+      "model": "Venomous Snake",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 7,
+      "hit_dice": "2d6",
+      "speed": "5 ft., Swim 35 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 1,
+        "WIS": 12,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 3,
+        "CON": 0,
+        "INT": -5,
+        "WIS": 1,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 5
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Slippery. Breathes underwater. Advantage on checks to escape a grapple.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "rooster": {
+      "name": "Rooster",
+      "model": "Raven",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "25 ft., Fly 15 ft.",
+      "scores": {
+        "STR": 4,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Short Flight. Must land at the end of its turn or fall.",
+      "actions": "Spur. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "saber-toothed_tiger": {
+      "name": "Saber-Toothed Tiger",
+      "page": 360,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 52,
+      "hit_dice": "7d10+14",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 17,
+        "CON": 15,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": 5,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 7
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Running Leap. With a 10-foot running start, the tiger can Long Jump up to 25 feet.",
+      "actions": "Multiattack. The tiger makes two Rend attacks. Rend. Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+      "bonus_actions": "Nimble Escape. The tiger takes the Disengage or Hide action.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "saiga": {
+      "name": "Saiga",
+      "model": "Goat",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "60 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Dust Nose. Advantage on saves to breathe through sand or dust.",
+      "actions": "Horns. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "salamander": {
+      "name": "Salamander",
+      "model": "Lizard",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "15 ft., Swim 20 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 14,
+        "CON": 10,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Amphibious. Breathes air and water. Advantage on checks to hide among wet leaves.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "gills",
+        "stance",
+        "limbs",
+        "single"
+      ]
+    },
+    "scorpion": {
+      "name": "Scorpion",
+      "page": 360,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 0,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "10 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 11,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 8,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 0,
+        "CON": -1,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 10 ft.",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Sting. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage plus 3 (1d6) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "seahorse": {
+      "name": "Seahorse",
+      "page": 361,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 1,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Swim 20 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 12,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 1,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Perception": 2,
+        "Stealth": 5
+      },
+      "senses": "",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Water Breathing. The seahorse can breathe only underwater.",
+      "actions": "Bubble Dash. While underwater, the seahorse moves up to its Swim Speed without provoking Opportunity Attacks.",
+      "supports": [
+        "swim",
+        "gills",
+        "single"
+      ]
+    },
+    "sika_deer": {
+      "name": "Sika Deer",
+      "model": "Deer",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 12,
+        "DEX": 16,
+        "CON": 12,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 3,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Bound. Can clear a 5-foot obstacle as part of its movement after a 10-foot run.",
+      "actions": "Antlers. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "silk_moth": {
+      "name": "Silk Moth",
+      "model": "Bat",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 15 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 12,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 1,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 30 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Scent. Can follow the scent of a mate on a steady wind even in darkness.",
+      "supports": [
+        "air",
+        "ground",
+        "single"
+      ]
+    },
+    "silkworm": {
+      "name": "Silkworm",
+      "model": "Spider",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 8,
+      "initiative": -2,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 6,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 8,
+        "CHA": 1
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": -2,
+        "CON": -1,
+        "INT": -5,
+        "WIS": -1,
+        "CHA": -5
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 9,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Silk. During a Long Rest with food it can spin a visible silk trail up to 5 feet long, too weak to support a person.",
+      "supports": [
+        "air",
+        "ground",
+        "single"
+      ]
+    },
+    "snow_leopard": {
+      "name": "Snow Leopard",
+      "model": "Leopard",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 26,
+      "hit_dice": "4d8+8",
+      "speed": "40 ft., Climb 40 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 18,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4,
+        "Stealth": 6,
+        "Athletics": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Cliff Hunter. Ignores difficult terrain caused by scree or snow. A 10-foot run lets it jump 25 feet horizontally.",
+      "actions": "Rend. Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "softshell_turtle": {
+      "name": "Softshell Turtle",
+      "model": "Crab",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 1,
+      "hp": 9,
+      "hit_dice": "2d6+2",
+      "speed": "15 ft., Swim 35 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Stealth": 3
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Buried Snout. Can breathe air through mud or water up to 6 inches deep while hidden beneath the surface.",
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 2 (1d6 - 1) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "spider": {
+      "name": "Spider",
+      "page": 361,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "20 ft., Climb 20 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 14,
+        "CON": 8,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": -1,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {
+        "Stealth": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Spider Climb. The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check. Web Walker. The spider ignores movement restrictions caused by webs, and the spider knows the location of any other creature in contact with the same web.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage plus 2 (1d4) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "squirrel": {
+      "name": "Squirrel",
+      "model": "Rat",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 2,
+      "hit_dice": "1d4",
+      "speed": "25 ft., Climb 35 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 18,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Athletics": -2,
+        "Stealth": 6
+      },
+      "senses": "",
+      "passive": 12,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Leap. Can make a running long jump of 10 feet between branches.",
+      "actions": "Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "grip",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "sturgeon": {
+      "name": "Sturgeon",
+      "model": "Reef Shark",
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 1,
+      "hp": 30,
+      "hit_dice": "4d10+8",
+      "speed": "0 ft., Swim 50 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 12,
+        "CON": 15,
+        "INT": 1,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -5,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Water Breathing. Breathes only underwater. Advantage on checks against strong currents.",
+      "actions": "Ram. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage.",
+      "supports": [
+        "swim",
+        "gills",
+        "single",
+        "hit"
+      ]
+    },
+    "sun_bear": {
+      "name": "Sun Bear",
+      "model": "Black Bear",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 26,
+      "hit_dice": "4d8+8",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 15,
+        "DEX": 14,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Athletics": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Hive Finder. Advantage on Perception checks by smell and on checks to find honey, fruit or grubs.",
+      "actions": "Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "swallow": {
+      "name": "Swallow",
+      "model": "Bat",
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 15,
+      "initiative": 5,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "5 ft., Fly 70 ft.",
+      "scores": {
+        "STR": 1,
+        "DEX": 20,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 14,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": -5,
+        "DEX": 5,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Skim. Flying out of reach does not provoke Opportunity Attacks.",
+      "actions": "Bill. Melee Attack Roll: +7, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "swarm_of_bats": {
+      "name": "Swarm of Bats",
+      "page": 361,
+      "size": "Large",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 11,
+      "hit_dice": "2d10",
+      "speed": "5 ft., Fly 30 ft.",
+      "scores": {
+        "STR": 5,
+        "DEX": 15,
+        "CON": 10,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -3,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "Blindsight 60 ft.",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny bat. The swarm can’t regain Hit Points or gain Temporary Hit Points.",
+      "actions": "Bites. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (2d4) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied.",
+      "supports": [
+        "air",
+        "ground",
+        "hit"
+      ]
+    },
+    "swarm_of_insects": {
+      "name": "Swarm of Insects",
+      "page": 361,
+      "size": "Medium",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d8+6",
+      "speed": "20 ft., Climb or Fly 20 ft. (GM’s choice)",
+      "scores": {
+        "STR": 3,
+        "DEX": 13,
+        "CON": 14,
+        "INT": 1,
+        "WIS": 7,
+        "CHA": 1
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 1,
+        "CON": 2,
+        "INT": -5,
+        "WIS": -2,
+        "CHA": -5
+      },
+      "skills": {},
+      "senses": "Blindsight 30 ft.",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Spider Climb. If the swarm has a Climb Speed, the swarm can climb difficult surfaces, including along ceilings, without needing to make an ability check. Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can’t regain Hit Points or gain Temporary Hit Points.",
+      "actions": "Bites. Melee Attack Roll: +3, reach 5 ft. Hit: 6 (2d4 + 1) Poison damage, or 3 (1d4 + 1) Poison damage if the swarm is Bloodied.",
+      "supports": [
+        "air",
+        "ground",
+        "hit"
+      ]
+    },
+    "swarm_of_piranhas": {
+      "name": "Swarm of Piranhas",
+      "page": 362,
+      "size": "Medium",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "1",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 28,
+      "hit_dice": "8d8-8",
+      "speed": "5 ft., Swim 40 ft.",
+      "scores": {
+        "STR": 13,
+        "DEX": 16,
+        "CON": 9,
+        "INT": 1,
+        "WIS": 7,
+        "CHA": 2
+      },
+      "saves": {
+        "STR": 1,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -5,
+        "WIS": -2,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 60 ft.",
+      "passive": 8,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny piranha. The swarm can’t regain Hit Points or gain Temporary Hit Points. Water Breathing. The swarm can breathe only underwater.",
+      "actions": "Bites. Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 8 (2d4 + 3) Piercing damage, or 5 (1d4 + 3) Piercing damage if the swarm is Bloodied.",
+      "supports": [
+        "swim",
+        "gills",
+        "hit"
+      ]
+    },
+    "swarm_of_rats": {
+      "name": "Swarm of Rats",
+      "page": 362,
+      "size": "Medium",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 14,
+      "hit_dice": "4d8-4",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 9,
+        "DEX": 11,
+        "CON": 9,
+        "INT": 2,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 2,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Darkvision 30 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny rat. The swarm can’t regain Hit Points or gain Temporary Hit Points.",
+      "actions": "Bites. Melee Attack Roll: +2, reach 5 ft. Hit: 5 (2d4) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied.",
+      "supports": [
+        "air",
+        "ground",
+        "hit"
+      ]
+    },
+    "swarm_of_ravens": {
+      "name": "Swarm of Ravens",
+      "page": 362,
+      "size": "Medium",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "10 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 6,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 5,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -3,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5
+      },
+      "senses": "",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny raven. The swarm can’t regain Hit Points or gain Temporary Hit Points.",
+      "actions": "Beaks. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied. Cacophony (Recharge 6). Wisdom Saving Throw: DC 10, one creature in the swarm’s space. Failure: The target has the Deafened condition until the start of the swarm’s next turn. While Deafened, the target also has Disadvantage on ability checks and attack rolls.",
+      "supports": [
+        "air",
+        "ground",
+        "hit"
+      ]
+    },
+    "swarm_of_venomous_snakes": {
+      "name": "Swarm of Venomous Snakes",
+      "page": 362,
+      "size": "Medium",
+      "kind": "Swarm of Tiny Beasts",
+      "cr": "2",
+      "pb": 2,
+      "ac": 14,
+      "initiative": 4,
+      "hp": 36,
+      "hit_dice": "8d8",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 8,
+        "DEX": 18,
+        "CON": 11,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -1,
+        "DEX": 4,
+        "CON": 0,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 10 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "resistances": "Bludgeoning, Piercing, Slashing",
+      "immunities": "Charmed, Frightened, Grappled, Paralyzed, Petrified, Prone, Restrained, Stunned",
+      "traits": "Swarm. The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny snake. The swarm can’t regain Hit Points or gain Temporary Hit Points.",
+      "actions": "Bites. Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Piercing damage—or 6 (1d4 + 4) Piercing damage if the swarm is Bloodied—plus 10 (3d6) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "hit"
+      ]
+    },
+    "tiger": {
+      "name": "Tiger",
+      "page": 363,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 30,
+      "hit_dice": "4d10+8",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 17,
+        "DEX": 16,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 3,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 3,
+        "Stealth": 7
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+      "bonus_actions": "Nimble Escape. The tiger takes the Disengage or Hide action.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "tortoise": {
+      "name": "Tortoise",
+      "model": "Crab",
+      "size": "Small",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 16,
+      "initiative": -2,
+      "hp": 11,
+      "hit_dice": "2d6+4",
+      "speed": "10 ft.",
+      "scores": {
+        "STR": 7,
+        "DEX": 6,
+        "CON": 15,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": -2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": null,
+      "dc_key": null,
+      "traits": "Withdraw. As an Action retract into its shell for Half Cover and Speed 0 until it emerges as a Bonus Action.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single"
+      ]
+    },
+    "triceratops": {
+      "name": "Triceratops",
+      "page": 363,
+      "size": "Huge",
+      "kind": "Beast (Dinosaur)",
+      "cr": "5",
+      "pb": 3,
+      "ac": 14,
+      "initiative": -1,
+      "hp": 114,
+      "hit_dice": "12d12+36",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 22,
+        "DEX": 9,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 11,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 6,
+        "DEX": -1,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 0,
+        "CHA": -3
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Multiattack. The triceratops makes two Gore attacks. Gore. Melee Attack Roll: +9, reach 5 ft. Hit: 19 (2d12 + 6) Piercing damage. If the target is Huge or smaller and the triceratops moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "tyrannosaurus_rex": {
+      "name": "Tyrannosaurus Rex",
+      "page": 363,
+      "size": "Huge",
+      "kind": "Beast (Dinosaur)",
+      "cr": "8",
+      "pb": 3,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 136,
+      "hit_dice": "13d12+52",
+      "speed": "50 ft.",
+      "scores": {
+        "STR": 25,
+        "DEX": 10,
+        "CON": 19,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 9
+      },
+      "saves": {
+        "STR": 10,
+        "DEX": 0,
+        "CON": 4,
+        "INT": -4,
+        "WIS": 4,
+        "CHA": -1
+      },
+      "skills": {
+        "Perception": 4
+      },
+      "senses": "",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": "STR",
+      "actions": "Multiattack. The tyrannosaurus makes one Bite attack and one Tail attack. Bite. Melee Attack Roll: +10, reach 10 ft. Hit: 33 (4d12 + 7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail. Tail. Melee Attack Roll: +10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "venomous_snake": {
+      "name": "Venomous Snake",
+      "page": 363,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "1/8",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 5,
+      "hit_dice": "2d4",
+      "speed": "30 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 2,
+        "DEX": 15,
+        "CON": 11,
+        "INT": 1,
+        "WIS": 10,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 2,
+        "CON": 0,
+        "INT": -5,
+        "WIS": 0,
+        "CHA": -4
+      },
+      "skills": {},
+      "senses": "Blindsight 10 ft.",
+      "passive": 10,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage plus 3 (1d6) Poison damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "single",
+        "hit"
+      ]
+    },
+    "vulture": {
+      "name": "Vulture",
+      "page": 363,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 10,
+      "initiative": 0,
+      "hp": 5,
+      "hit_dice": "1d8+1",
+      "speed": "10 ft., Fly 50 ft.",
+      "scores": {
+        "STR": 7,
+        "DEX": 10,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 4
+      },
+      "saves": {
+        "STR": -2,
+        "DEX": 0,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Perception": 3
+      },
+      "senses": "",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "traits": "Pack Tactics. The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Beak. Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "single",
+        "hit"
+      ]
+    },
+    "warhorse": {
+      "name": "Warhorse",
+      "page": 364,
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 11,
+      "initiative": 1,
+      "hp": 19,
+      "hit_dice": "3d10+3",
+      "speed": "60 ft.",
+      "scores": {
+        "STR": 18,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 3,
+        "CHA": -2
+      },
+      "skills": {},
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "actions": "Hooves. Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Bludgeoning damage. If the target is a Large or smaller creature and the horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "water_buffalo": {
+      "name": "Water Buffalo",
+      "model": "Elk",
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 0,
+      "hp": 47,
+      "hit_dice": "5d10+20",
+      "speed": "40 ft., Swim 30 ft.",
+      "scores": {
+        "STR": 20,
+        "DEX": 10,
+        "CON": 18,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 5,
+        "DEX": 0,
+        "CON": 4,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Athletics": 7
+      },
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Mire Feet. Ignores difficult terrain caused by mud. Advantage on saves against forced movement while standing in it.",
+      "actions": "Gore. Melee Attack Roll: +7, reach 5 ft. Hit: 12 (2d6 + 5) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "swim",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "weasel": {
+      "name": "Weasel",
+      "page": 364,
+      "size": "Tiny",
+      "kind": "Beast",
+      "cr": "0",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 3,
+      "hp": 1,
+      "hit_dice": "1d4-1",
+      "speed": "30 ft., Climb 30 ft.",
+      "scores": {
+        "STR": 3,
+        "DEX": 16,
+        "CON": 8,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 3
+      },
+      "saves": {
+        "STR": -4,
+        "DEX": 3,
+        "CON": -1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -4
+      },
+      "skills": {
+        "Acrobatics": 5,
+        "Perception": 3,
+        "Stealth": 5
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 13,
+      "languages": "None",
+      "attack_key": "DEX",
+      "dc_key": null,
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "wild_sheep": {
+      "name": "Wild Sheep",
+      "model": "Goat",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 13,
+      "hit_dice": "2d8+4",
+      "speed": "40 ft., Climb 20 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 14,
+        "CON": 14,
+        "INT": 2,
+        "WIS": 12,
+        "CHA": 5
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -3
+      },
+      "skills": {
+        "Athletics": 4
+      },
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Ledge Fighter. A Small or smaller creature hit after a straight 20-foot charge is pushed 5 feet.",
+      "actions": "Ram. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "wolf": {
+      "name": "Wolf",
+      "page": 364,
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/4",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 2,
+      "hp": 11,
+      "hit_dice": "2d8+2",
+      "speed": "40 ft.",
+      "scores": {
+        "STR": 14,
+        "DEX": 15,
+        "CON": 12,
+        "INT": 3,
+        "WIS": 12,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 2,
+        "DEX": 2,
+        "CON": 1,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 5,
+        "Stealth": 4
+      },
+      "senses": "Darkvision 60 ft.",
+      "passive": 15,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Pack Tactics. The wolf has Advantage on attack rolls against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+      "actions": "Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "wolfhound": {
+      "name": "Wolfhound",
+      "model": "Mastiff",
+      "size": "Medium",
+      "kind": "Beast",
+      "cr": "1/2",
+      "pb": 2,
+      "ac": 13,
+      "initiative": 2,
+      "hp": 19,
+      "hit_dice": "3d8+6",
+      "speed": "45 ft.",
+      "scores": {
+        "STR": 16,
+        "DEX": 15,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 7
+      },
+      "saves": {
+        "STR": 3,
+        "DEX": 2,
+        "CON": 2,
+        "INT": -4,
+        "WIS": 2,
+        "CHA": -2
+      },
+      "skills": {
+        "Perception": 4,
+        "Survival": 4
+      },
+      "senses": "Darkvision 30 ft.",
+      "passive": 14,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Hold Fast. On a hit against a Small or smaller target, its Speed is 0 until the dog moves, releases it or bites again.",
+      "actions": "Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    },
+    "yak": {
+      "name": "Yak",
+      "model": "Ox",
+      "size": "Large",
+      "kind": "Beast",
+      "cr": "1",
+      "pb": 2,
+      "ac": 12,
+      "initiative": 0,
+      "hp": 42,
+      "hit_dice": "5d10+15",
+      "speed": "35 ft.",
+      "scores": {
+        "STR": 19,
+        "DEX": 11,
+        "CON": 17,
+        "INT": 2,
+        "WIS": 13,
+        "CHA": 6
+      },
+      "saves": {
+        "STR": 4,
+        "DEX": 0,
+        "CON": 3,
+        "INT": -4,
+        "WIS": 1,
+        "CHA": -2
+      },
+      "skills": {
+        "Survival": 3
+      },
+      "senses": "",
+      "passive": 11,
+      "languages": "None",
+      "attack_key": "STR",
+      "dc_key": null,
+      "traits": "Thin Air. Advantage on saves against extreme cold and high altitude.",
+      "actions": "Gore. Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Piercing damage.",
+      "supports": [
+        "air",
+        "ground",
+        "stance",
+        "limbs",
+        "single",
+        "hit"
+      ]
+    }
+  }
+}

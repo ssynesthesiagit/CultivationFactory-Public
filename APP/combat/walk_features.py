@@ -45,5 +45,4 @@ def movement_features(frame, candidate):
     from .gate4_controller import native_flight_position_value
     return {'escape': max(0, escape), 'stay': stay, 'approach': approach,
         'cover': 8 * (int(bool(square and square.cover)) - int(bool(current and current.cover))),
-        'flight': native_flight_position_value(candidate),
-        'objective': 12 * int(bool(square and square.objective))}
+        'flight': native_flight_position_value(candidate)}

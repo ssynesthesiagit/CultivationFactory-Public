@@ -34,7 +34,7 @@ def attack_value(action):
 def attack_values(engine, actor, candidates, known_actors, frame=None, policy=None):
     """At most eight distinct ordinary walk endpoints; cache within this call.
 
-    Cheap approach/escape/cover/objective features rank useful destinations.
+    Cheap approach/escape/cover features rank useful destinations.
     A native reach bound excludes endpoints that cannot improve the current
     attack. An upper damage bound avoids all projections when already able to
     use the strongest owned strike. No unqueried destination earns credit.

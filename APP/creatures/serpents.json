@@ -1,0 +1,142 @@
+{
+  "frame": {
+    "kind": "Spirit Beast",
+    "cr": "—",
+    "languages": "Serpent speech; understands one local language",
+    "dc_key": "STR",
+    "supports": ["air", "ground", "swim", "single", "hit"],
+    "saves": ["CON", "WIS"],
+    "skills": {"Perception": "WIS"}
+  },
+  "templates": {
+    "great_serpent": {
+      "sign": "The empty skin in the fish trap still measures forty feet. The catch fits in a teacup.",
+      "approach": "Stay back from the bank. Once the serpent has spent its Reaction escaping a net, a second net can hold it.",
+      "name": "Great Serpent",
+      "template": "The River in a Sleeve",
+      "daos": ["grip", "undertow", "molt", "still"],
+      "size": "Huge",
+      "hd": 16,
+      "pb": 4,
+      "ac": 17,
+      "speed": "40 ft., Climb 30 ft., Swim 60 ft.",
+      "scores": {"STR": 22, "DEX": 16, "CON": 20, "INT": 10, "WIS": 16, "CHA": 14},
+      "attack_key": "STR",
+      "skills": {"Athletics": "STR", "Stealth": "DEX"},
+      "senses": "Blindsight 30 ft., Darkvision 90 ft.",
+      "resistances": "Acid, Poison",
+      "traits": "Read the Wake. While submerged, it knows the location and size of anything moving in the same open water within 90 ft. This is not sight. It can hold its breath for an hour.\n\nLiving Noose. It can tow one creature held in its Coil at full Swim Speed. Pulling the two beyond the Coil’s reach breaks the hold. Use normal breath rules.",
+      "multiattack": "One Coil and one Bite, in either order.",
+      "attacks": [
+        ["Bite", 15, "3d10", "Piercing", "The target takes an extra 2d6 Poison damage."],
+        ["Coil", 20, "4d8", "Bludgeoning", "One Large or smaller creature is Grappled (escape DC {dc}) and Restrained until the grapple ends. The serpent cannot Coil a second target while holding the first."]
+      ],
+      "follow": "Melt the Moorings. Spit a line of caustic venom 60 ft long and 5 ft wide. Creatures in it make a DC {dc} DEX save, taking 8d8 Acid on a failure or half on a success. Unattended ordinary ropes, nets and wooden bindings in the line dissolve. It can spit on one such binding within reach instead, sparing the bound creature.",
+      "bonus_actions": "Fold the Length. If carrying nothing and holding no one, shrink to a Tiny snake light enough to ride in a sleeve, or unfold to full size in clear space. HP and conditions do not change. While folded it can move and use its senses but cannot attack, spit, use arts or drag anyone. It cannot expand inside another creature or object.",
+      "reactions": "Leave the Skin. When a physical grapple, net or snare catches it, spend a Hit Die to leave the empty skin caught instead and slip up to 15 ft without provoking. Needs an open route; cannot escape a sealed enclosure this way. The skin remains.\n\nClose the Loop. When a creature willingly moves from land into water within 20 ft of the full-sized serpent, it may make one Coil against that creature if its coils are free."
+    },
+    "winged_serpent": {
+      "sign": "A straight row of raindrops hangs between two roofs. A sparrow lands on it.",
+      "approach": "Watch the rain to see the stitch. Draw out its evasive turn with a shot before crossing.",
+      "name": "Winged Serpent",
+      "template": "The Wind Stitcher",
+      "daos": ["stoop", "wingbeat", "slip", "flash"],
+      "size": "Large",
+      "hd": 12,
+      "pb": 3,
+      "ac": 16,
+      "speed": "30 ft., Fly 100 ft., Swim 30 ft.",
+      "scores": {"STR": 16, "DEX": 20, "CON": 18, "INT": 8, "WIS": 16, "CHA": 14},
+      "attack_key": "DEX",
+      "dc_key": "DEX",
+      "skills": {"Acrobatics": "DEX", "Stealth": "DEX"},
+      "senses": "Blindsight 20 ft., Darkvision 60 ft.",
+      "traits": "Pass Between Blades. After flying at least 20 ft straight on its turn, it does not provoke Opportunity Attacks from creatures it hits during that pass for the rest of the turn. It needs both wings free.\n\nSee the Stitch. Dust, rain and loose hair hang like beads along its wind stitch. It can feel where anything touches the stitch, even if invisible.",
+      "multiattack": "One Bite and one Wing Edge. It may fly between them.",
+      "attacks": [
+        ["Bite", 10, "2d10", "Piercing", "The bite also deals 2d6 Poison damage."],
+        ["Wing Edge", 10, "3d8", "Slashing", "After a straight flight of at least 20 ft immediately before the hit, slide a Large or smaller target up to 15 ft sideways into clear space."]
+      ],
+      "follow": "Scissor Dive. Fly up to 60 ft in a straight descent of at least 20 ft, provoking normally. Each other creature passed within 5 ft must make a DC {dc} DEX save. Failure: 6d8 Slashing and knocked Prone. Success: half damage only. Each creature is struck at most once.",
+      "bonus_actions": "Stitch the Air. Leave the last 20–60 ft of straight flight this turn behind as a narrow, taut path of air until the start of its next turn. Medium or smaller creatures can walk along it at normal Speed. It bears one at a time. Anyone still aloft without support when it ends falls.",
+      "reactions": "Pluck the Thread. When a creature touches the stitch, discharge it. Move a willing creature to either end safely. An unwilling creature instead makes a DC {dc} STR save or is flung up to 20 ft perpendicular to the line. The path vanishes either way.\n\nShow an Edge. When targeted by a ranged attack while flying, before the roll, turn edge-on to impose Disadvantage. After the shot, descend 15 ft or to the ground, whichever comes first, without provoking. It needs room to descend."
+    },
+    "horned_serpent": {
+      "sign": "The far end of a stone bridge rings when the near end is tapped.",
+      "approach": "Get onto a different material. A suspended plank breaks the path of the knock; the far side of the same wall does not.",
+      "name": "Horned Serpent",
+      "template": "The Knock Inside Stone",
+      "daos": ["charge", "dig", "wait", "shell"],
+      "size": "Huge",
+      "hd": 14,
+      "pb": 4,
+      "ac": 18,
+      "speed": "40 ft., Burrow 25 ft., Swim 40 ft.",
+      "scores": {"STR": 22, "DEX": 12, "CON": 20, "INT": 9, "WIS": 16, "CHA": 12},
+      "attack_key": "STR",
+      "skills": {"Athletics": "STR"},
+      "senses": "Tremorsense 60 ft., Darkvision 90 ft.",
+      "resistances": "Thunder",
+      "traits": "Sound the Hollow. Touching a horn to wood or stone reveals the distance and direction to the nearest void at least 5 ft across within 90 ft through that material. It learns nothing of the contents. It burrows through loose earth, not solid stone.",
+      "multiattack": "One Gore and one Tail Hammer.",
+      "attacks": [
+        ["Gore", 15, "4d10", "Piercing", "After moving at least 20 ft straight toward a Large or smaller target, it can carry the target up to 15 ft straight ahead on a failed DC {dc} STR save. Both stop at an obstacle; the target falls Prone at the end of the push."],
+        ["Tail Hammer", 20, "4d8", "Bludgeoning", "Deals double damage to unattended objects and structures."]
+      ],
+      "follow": "Knock from Within. Strike a touched stone or wooden surface. Pick a point up to 60 ft along that continuous material, even on the far face of a wall. Each other creature touching it within 15 ft of that point makes a DC {dc} CON save. Failure: 8d8 Thunder and Prone. Success: half damage only. A gap, soft joint or intact magical seal breaks the path. The point rings audibly before the blow lands.",
+      "bonus_actions": "Set the Fork. Before taking an Action, plant its horns against a solid surface until its next turn starts. While planted its Speed is 0 and it cannot be knocked Prone or moved against its will. It cannot use Gore or Catch the Blade until the stance ends. Losing contact ends the stance.",
+      "reactions": "Catch the Blade. When hit by a melee weapon attack, roll a Hit Die and spend it to add the result to AC against that attack. If the blow now misses, a wielder holding a weapon must succeed on a DC {dc} STR save or drop it at their feet.\n\nAnswer the Footfall. While planted, when another creature lands or moves at least 10 ft along the surface within 30 ft, send a knock up through its feet. On a failed DC {dc} DEX save it falls Prone and its movement ends for this turn. A break in the material stops the knock."
+    },
+    "many_headed_serpent": {
+      "sign": "Five trails of breath steam above the hedge. Below it, a single broad track crosses the frost.",
+      "approach": "Give it one opponent at a time. Force it to squeeze through a gate to silence the Chorus and keep the other heads out of the fight.",
+      "name": "Many-Headed Serpent",
+      "template": "The Five Doorways",
+      "daos": ["wait", "call", "trail", "molt"],
+      "size": "Huge",
+      "hd": 15,
+      "pb": 4,
+      "ac": 17,
+      "speed": "35 ft., Climb 30 ft., Swim 45 ft.",
+      "scores": {"STR": 20, "DEX": 16, "CON": 20, "INT": 9, "WIS": 18, "CHA": 14},
+      "attack_key": "STR",
+      "skills": {"Survival": "WIS"},
+      "senses": "Blindsight 15 ft., Darkvision 90 ft.",
+      "resistances": "Poison",
+      "traits": "Five Noses, One Hunger. It has Advantage on Perception checks and saves against being Blinded or Deafened. It can follow five distinct scents at once. The heads share HP, conditions, one turn and one Reaction.\n\nThe Narrow Neck. If squeezing through a space or Restrained, it cannot fan out: at most two Bites in its Multiattack and no Chorus or Crossed Fangs until free.",
+      "multiattack": "Make up to five Bites, no more than two against the same target. These are attacks by one creature, not five turns.",
+      "attacks": [
+        ["Bite", 15, "2d8", "Piercing", "Plus 1d6 Poison. If two Bites hit the same creature during the Multiattack, it cannot take Reactions until the start of its next turn."]
+      ],
+      "follow": "Chorus. The five throats sound a single note. Each other creature within 30 ft that can hear it makes a DC {dc} WIS save. On a failure it takes 6d8 Psychic damage and cannot willingly move closer until the end of its next turn. On a success it takes half damage only. Deafness and magical silence protect against the note.",
+      "bonus_actions": "Taste the Gap. Choose a visible creature within 30 ft. Until the start of the serpent’s next turn it knows the target’s location while within 60 ft in shared air, even if it hides. This does not grant sight. Submersion or a sealed door breaks the scent.",
+      "reactions": "Crossed Fangs. When two different creatures are within Bite reach and one hits the serpent, it may Bite the other.\n\nA Head Stays Behind. When a creature the serpent can smell leaves Bite reach using its movement, make one Bite immediately before it leaves, even if it Disengaged. On a hit its Speed becomes 0 for the rest of the turn. This replaces an Opportunity Attack."
+    },
+    "xuanwu": {
+      "sign": "The shallows are a square of dry gravel in midstream. Two voices under the ferry are arguing over the toll.",
+      "approach": "Watch the feet. While anchored it cannot follow a retreat. Draw its Reaction before attacking a rider, or take the dry crossing while it lasts.",
+      "name": "Xuanwu",
+      "template": "The Serpent-Tortoise",
+      "daos": ["shell", "upstream", "dig", "undertow"],
+      "size": "Huge",
+      "hd": 17,
+      "pb": 5,
+      "ac": 20,
+      "speed": "30 ft., Swim 60 ft.",
+      "scores": {"STR": 22, "DEX": 10, "CON": 22, "INT": 12, "WIS": 18, "CHA": 16},
+      "attack_key": "STR",
+      "supports": ["stance", "limbs"],
+      "skills": {"Athletics": "STR", "Insight": "WIS"},
+      "senses": "Blindsight 30 ft., Darkvision 90 ft.",
+      "traits": "Two Voices, One Mind. A tortoise at the front and a serpent at the tail can watch different directions, speak over one another and disagree. One creature, one HP total, one turn, one Reaction. It breathes air and water.\n\nA Place to Stand. Up to four willing Medium or smaller passengers can stand on its shell. It can carry them at full Speed. Climbing aboard from within 5 ft costs 10 ft of movement with its consent. Its back does not supply air underwater.",
+      "multiattack": "One Beak and two Serpent Fangs attacks. While rooted, omit the Beak; the serpent still strikes twice.",
+      "attacks": [
+        ["Beak", 10, "4d10", "Piercing", "A Large or smaller target must succeed on a DC {dc} STR save or be pulled 10 ft toward the shell and knocked Prone."],
+        ["Serpent Fangs", 25, "2d10", "Piercing", "Also deals 2d6 Poison damage."]
+      ],
+      "follow": "Move the Ford. With feet on earth or riverbed, raise or lower a 20-ft square of connected natural ground within 60 ft by up to 10 ft for one minute. Water runs freely into the new space. Occupants ride the change; unwilling creatures can make a DC {dc} DEX save to step to the nearest clear edge instead on a success. Cannot crush, undermine a structure or move worked stone. A second use settles the first square gently before the new one moves.",
+      "bonus_actions": "Root the Shell. Before taking an Action, with all four feet planted, withdraw the tortoise head and anchor until the start of its next turn. Its Speed becomes 0, it cannot use Beak, be pushed or be knocked Prone, and riders have Three-Quarters Cover against attacks from off the shell. Losing contact ends the stance. It may spend one Hit Die when rooting to regain the roll + its CON modifier in HP.",
+      "reactions": "Under One Roof. When a rider or a creature within 5 ft is targeted by an attack, interpose the shell before the roll. Resolve the attack against the Xuanwu instead. No effect on areas.\n\nThe Other End Is Awake. After a melee attack misses it, the serpent may make one Serpent Fangs attack against the attacker if in reach, even while the tortoise is rooted."
+    }
+  }
+}

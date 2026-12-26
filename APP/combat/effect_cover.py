@@ -141,9 +141,9 @@ def covered_levels(attacker, target, current, cover):
 
 
 def rays(engine, origins, targets, *, purpose='attack'):
-    grid = engine.grid
+    grid, targets = engine.grid, sorted({point(cell) for cell in targets})
     for a in sorted({point(cell) for cell in origins}):
-        for b in sorted({point(cell) for cell in targets}):
+        for b in targets:
             start, end = position(a), position(b)
             if isinstance(start, SurfacePoint) or isinstance(end, SurfacePoint):
                 from .terrain_occlusion import segment_clear
@@ -171,9 +171,14 @@ def ray_bonus(engine, ray, *, deep=False):
 
 
 def terrain_bonus(engine, origins, targets, *, deep=False):
-    raised = faces(engine)
-    return min((max(ray_bonus(engine, ray, deep=deep), behind_face(raised, a, b) if raised else 0) for a, b, ray in
-                rays(engine, origins, targets)), default=0)
+    """The least Cover any clear ray between the two bodies meets; one ray that meets none settles it."""
+    raised, least = faces(engine), None
+    for a, b, ray in rays(engine, origins, targets):
+        bonus = max(ray_bonus(engine, ray, deep=deep), behind_face(raised, a, b) if raised else 0)
+        if not bonus:
+            return 0
+        least = bonus if least is None else min(least, bonus)
+    return least or 0
 
 
 def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', target_cells=None):

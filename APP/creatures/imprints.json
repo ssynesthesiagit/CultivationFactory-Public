@@ -1,0 +1,1135 @@
+{
+  "selection": "Match an observed incident to a row cue, then the witnessed result to one of that row’s cells. No other joins. Save the resolved rule once. Score is only for the wild demonic animal overlay; needs only guides random animal generation. Aspect labels are not grants.",
+  "features": {
+    "demonic": {
+      "Taste the trail": "Sense the direction of the nearest meal within 60 ft if a trace reaches you. Advantage tracking it; know if a power can feed you before reacting.",
+      "Feed the flesh": "Bonus Action if you fed since the end of your previous turn: spend 1 Hit Die to regain {heal} HP, once per meal. During a Short Rest with food, spend a die instead to reattach one severed original part held in place. Healing bans still apply.",
+      "Swallow the art": "Reaction, even on your turn, once per scene. Against a hostile CP-powered technique or backlash of your own Deviation or Hidden Injury, reduce damage after the save by {bite} before Resistance. No dice spent. Add the amount prevented to your next hit on one target by the end of your next turn, as that hit’s type, or restore that much to one existing CP pool (max {pb}). A creature without CP can only bite back. A hit still counts. Uses your one Reaction. A spent cost or injury remains."
+    },
+    "tennin": {
+      "Count the living": "Know the number, location, peril and 0 HP state of everyone in your actual shelter. Feel where any link breaks.",
+      "Great Gift": "After the first miracle, spend one Reaction, even on your turn, to bear one named calamity once for everyone linked. Use only your defenses and one save, even if exposed yourself. The rescue holds if you fall. Independent occurrences remain separate. A sustained gift requires the stated work.",
+      "Give Life": "Bonus Action. Give your current HP one for one to another living creature by touch, or divide among others in the shelter up to their missing HP. You can drop to 0. Direct expenditure, never reduced.",
+      "Lend Cultivation": "Reaction, even on your turn. Pay the whole final technique cost of a willing person you touch or shelter from your own matching pool. They act; you pay and suffer any Exhaustion. Requires an actual pool.",
+      "Hold the other end": "For damage borne through the Great Gift, each willing helper outside danger touching you or holding the shelter together may spend a Reaction and 1 Hit Die to prevent its maximum roll before Resistance.",
+      "Offering the return breath": "During a shared Short Rest you may give ordinary Hit Die healing by touch or receive it from a willing donor."
+    }
+  },
+  "columns": {
+    "keep": {
+      "verb": "force.presses"
+    },
+    "echo": {
+      "verb": "sound.echoes"
+    },
+    "store": {
+      "verb": "space.stores"
+    },
+    "write": {
+      "verb": "ink.records"
+    },
+    "remember": {
+      "verb": "ash.remembers"
+    },
+    "seal": {
+      "verb": "wax.seals"
+    },
+    "mend": {
+      "verb": "life.restores"
+    },
+    "brace": {
+      "verb": "shield.deflects"
+    },
+    "spring": {
+      "verb": "athletics.leaps"
+    },
+    "slip": {
+      "verb": "scoundrel.slips"
+    },
+    "root": {
+      "verb": "earth.roots"
+    },
+    "throw": {
+      "verb": "flowing_river.returns"
+    },
+    "bite": {
+      "verb": "iron_fist.strikes"
+    },
+    "snare": {
+      "verb": "trap.snares"
+    },
+    "hide": {
+      "verb": "dark.hides"
+    },
+    "follow": {
+      "verb": "the_hidden_eye.tracks"
+    },
+    "forge": {
+      "verb": "blacksmith.forges"
+    },
+    "mimic": {
+      "verb": "illusion.deceives"
+    },
+    "grow": {
+      "verb": "verdant_growth.grows"
+    },
+    "turn": {
+      "verb": "drunken_style.rebounds"
+    },
+    "mark": {
+      "verb": "sniper.marks"
+    },
+    "voice": {
+      "verb": "music.rallies"
+    },
+    "sift": {
+      "verb": "alchemy.distills"
+    },
+    "harden": {
+      "verb": "metal.hardens"
+    },
+    "twist": {
+      "verb": "monkey_style.reverses"
+    },
+    "steal": {
+      "verb": "jester.mimics"
+    },
+    "cut": {
+      "verb": "sword.severs"
+    },
+    "hush": {
+      "verb": "void.silences"
+    },
+    "line": {
+      "verb": "thread.connects"
+    },
+    "hands": {
+      "verb": "guardian.bears"
+    },
+    "ring": {
+      "verb": "formations.anchors"
+    },
+    "wall": {
+      "verb": "earth.bears"
+    },
+    "cord": {
+      "verb": "chains.links"
+    },
+    "breath": {
+      "verb": "air.breathes"
+    },
+    "roof": {
+      "verb": "protection.shelters"
+    },
+    "path": {
+      "verb": "stars.navigates"
+    },
+    "shadow": {
+      "verb": "shadow.follows"
+    }
+  },
+  "rows": {
+    "flame": {
+      "core": "demonic",
+      "cue": "Fire damage from actual flame",
+      "verb": "fire.consumes",
+      "cells": {
+        "mend": {
+          "name": "Kiln Lung",
+          "action": "Reaction, even on your turn",
+          "rule": "When flame reaches you, swallow its Fire damage after the save, before Resistance. Heal by the amount prevented instead. An area still burns everyone else.",
+          "link": "A flame that would hurt you.",
+          "limit": "Hot metal without a flame still burns.",
+          "score": "CON",
+          "needs": "single",
+          "deed": "Trapped in a kiln, it took a breath of fire rather than give up its last breath of air.",
+          "operation": "take_change"
+        },
+        "echo": {
+          "name": "The Kiln Bell",
+          "action": "Reaction, even on your turn",
+          "rule": "While biting metal swallow the Fire damage a flame would deal you after the save, before Resistance. Hold one charge in that metal. Action: touch it to a nonliving object to deal that much Fire damage once.",
+          "link": "A damaging flame.",
+          "limit": "Let go and the heat escapes harmlessly. Cannot refill until empty.",
+          "score": "STR",
+          "deed": "Trapped in a kiln, it took a breath of fire rather than give up its last breath of air.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "bell": {
+      "core": "demonic",
+      "cue": "Thunder damage from a sounding object",
+      "verb": "force.strikes",
+      "cells": {
+        "echo": {
+          "name": "The Loose Tooth",
+          "action": "Reaction",
+          "rule": "When a sounding object would deal you Thunder damage, swallow your share after the save, before Resistance. Store it in one tooth. Action: bite a nonliving object in reach to discharge the stored amount as Thunder damage once. The next hard thing you chew gets it.",
+          "link": "A damaging vibration.",
+          "limit": "You hear every word. An occupied tooth cannot take another blow.",
+          "score": "STR",
+          "needs": "hit",
+          "deed": "A bell broke the stone behind it. The blow never reached the bone.",
+          "operation": "take_keep"
+        },
+        "mend": {
+          "name": "The Convalescent Drummer",
+          "action": "Reaction",
+          "rule": "When a sounding object would deal you Thunder damage, swallow your share after the save, before Resistance, and heal that much instead.",
+          "link": "Harmful vibration from an instrument or other sounding object.",
+          "limit": "A command is still heard. Silent impacts pass through.",
+          "score": "CON",
+          "needs": "single",
+          "deed": "A bell broke the stone behind it. The blow never reached the bone.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "word": {
+      "core": "demonic",
+      "cue": "One spoken utterance",
+      "verb": "sound.silences",
+      "cells": {
+        "keep": {
+          "name": "The Last Word",
+          "action": "Reaction",
+          "rule": "When your mouth holds no other sound, take one utterance from a speaker within 30 ft you can hear. Only you hear it, including any command directed at you. Carry it in silence; speak it once in the original voice, without its power.",
+          "link": "Words someone needed to hear.",
+          "limit": "The speaker still spoke. Pressure damage remains. A flag works. No second utterance while full.",
+          "score": "CHA",
+          "deed": "A single cry was all it had left of its family. It could not let the sound go.",
+          "operation": "take_keep"
+        },
+        "write": {
+          "name": "Testimony in Soot",
+          "action": "Reaction",
+          "rule": "Catch an utterance you hear within 30 ft before other ears hear it. Lay its sound into a surface you touch as legible words in the speaker’s language. One sentence survives until replaced.",
+          "link": "A warning or promise taken from the air.",
+          "limit": "You must touch dust, ash or wet clay. Wipe out the words.",
+          "score": "INT",
+          "deed": "A single cry was all it had left of its family. It could not let the sound go.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "breath": {
+      "core": "demonic",
+      "cue": "Confined air or a gust",
+      "verb": "air.breathes",
+      "cells": {
+        "store": {
+          "name": "Winter Under Ice",
+          "action": "Action or passive",
+          "rule": "Close your mouth to hold breath indefinitely. Action: draw the air from one enclosed room up to a ship’s hold. Carry it with mouth shut. Open to release once. Use ordinary suffocation. One load.",
+          "link": "A whole room of fresh air, not your last exhalation.",
+          "limit": "An open hatch admits air. No bite or voiced art with the jaw sealed.",
+          "score": "CON",
+          "needs": "air",
+          "deed": "The river froze above it. The breath behind its teeth lasted all winter.",
+          "operation": "take_keep"
+        },
+        "throw": {
+          "name": "The Other Shore",
+          "action": "Reaction",
+          "rule": "When a gust would push you, swallow the push, then immediately propel one loose object of your size or smaller within reach that far downwind. It drops harmlessly at the end.",
+          "link": "A gust strong enough to move you.",
+          "limit": "A tackle is not wind. A tied load stays tied.",
+          "score": "STR",
+          "needs": "air",
+          "deed": "The mountain wind tore the nest from the cliff. It caught the gust and blew the nest back onto the ledge.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "point": {
+      "core": "demonic",
+      "cue": "A metal point hitting the bearer",
+      "verb": "spear.thrusts",
+      "cells": {
+        "brace": {
+          "name": "Iron in the Lung",
+          "action": "Reaction",
+          "rule": "When a metal point hits you for Piercing damage with all four feet planted, swallow that damage and stop the push. Only if a planted forelimb can already grip, trap the shaft. The wielder can let go or use an Action to win opposed Athletics and pull it free.",
+          "link": "The thrust of a metal point.",
+          "limit": "Slashing and poison still work. Lift a foot or change the angle of the cut.",
+          "score": "STR",
+          "needs": "stance",
+          "deed": "A hunting spear drove it to its knees. It pushed back against the iron and the shaft began to sing.",
+          "operation": "take_change"
+        },
+        "harden": {
+          "name": "Winter Quills",
+          "action": "Reaction",
+          "rule": "Swallow one metal projectile that hits you, preventing its Piercing damage. Until the start of your next turn your hide gains +2 AC against ranged attacks.",
+          "link": "A metal projectile that pierced your hide.",
+          "limit": "Wooden shafts with stone tips and melee blows bypass this defense.",
+          "score": "CON",
+          "deed": "The second arrow broke across the feathers of the first. Neither came out.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "fall": {
+      "core": "demonic",
+      "cue": "A fall onto ground",
+      "verb": "gravity.drops",
+      "cells": {
+        "spring": {
+          "name": "Twice the Cliff",
+          "action": "Reaction, even on your turn",
+          "rule": "Swallow your fall on landing; take no falling damage or Prone from it. Immediately jump up to the distance fallen in any direction, landing safely. One landing, no chain.",
+          "link": "A fall of at least 10 ft.",
+          "limit": "A low ceiling stops the leap. A weight dropped on you is not your fall.",
+          "score": "DEX",
+          "needs": "ground",
+          "deed": "It came off a cliff carrying something it refused to drop.",
+          "operation": "take_change"
+        },
+        "root": {
+          "name": "The Heavy Footprint",
+          "action": "Reaction, even on your turn",
+          "rule": "On landing, consume your fall damage. Until you lift a foot, you and one object underfoot cannot be pushed or pulled along the ground.",
+          "link": "A damaging fall.",
+          "limit": "Remove the supporting ground or lift the bearer clear.",
+          "score": "STR",
+          "needs": "stance",
+          "deed": "It came off a cliff carrying something it refused to drop.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "ice": {
+      "core": "demonic",
+      "cue": "Ice, frost or snow",
+      "verb": "ice.freezes",
+      "cells": {
+        "mend": {
+          "name": "White Throat",
+          "action": "Reaction, even on your turn",
+          "rule": "Eat the Cold damage you would take from ice or snow, after any save, and heal that much instead.",
+          "link": "Ice cold enough to inflict damage.",
+          "limit": "A freezing wind without ice or snow still hurts.",
+          "score": "CON",
+          "needs": "single",
+          "deed": "Its nest froze solid. A pocket of summer remained inside its throat.",
+          "operation": "take_change"
+        },
+        "seal": {
+          "name": "The Last Snow",
+          "action": "Action",
+          "rule": "Take all frost and ice from one touched object no larger than you. Action: touch it again to put the same ice back once. Hold one coating.",
+          "link": "Frost thick enough to seal a joint or lock.",
+          "limit": "It cannot freeze water that was never ice. Heat melts the returned coating.",
+          "score": "WIS",
+          "deed": "Its nest froze solid. A pocket of summer remained inside its throat.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "storm": {
+      "core": "demonic",
+      "cue": "Lightning through a conductor",
+      "verb": "lightning.connects",
+      "cells": {
+        "echo": {
+          "name": "Bellwire",
+          "action": "Reaction",
+          "rule": "Take the Lightning damage reaching you through metal, after the save. While touching that metal hold one bolt. Action: discharge that amount once as Lightning into a touched object on the same metal.",
+          "link": "A bolt conducted through metal.",
+          "limit": "Break contact to ground the charge. Open-air lightning bypasses it.",
+          "score": "STR",
+          "deed": "A bolt ran down the chain round its neck and did not come out the other end.",
+          "operation": "take_keep"
+        },
+        "spring": {
+          "name": "The Mile in a Spark",
+          "action": "Reaction",
+          "rule": "Eat your share of conducted Lightning damage, then move up to your Speed along the conducting surface without provoking Opportunity Attacks.",
+          "link": "A damaging discharge through a conductor.",
+          "limit": "Cannot cross a gap or leave the conductor during this move.",
+          "score": "DEX",
+          "deed": "A bolt ran down the chain round its neck and did not come out the other end.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "scent": {
+      "core": "demonic",
+      "cue": "Scent of a living creature",
+      "verb": "flowers.perfumes",
+      "cells": {
+        "follow": {
+          "name": "Last Musk",
+          "action": "Action",
+          "rule": "Inhale one fresh scent trail you touch. Nobody else can follow it by smell for the next mile. You know its route to that point, even across water.",
+          "link": "A trail made within the last day.",
+          "limit": "Prints and broken twigs remain. Wind can still reveal the living quarry.",
+          "score": "WIS",
+          "deed": "The hunters followed the scent of its wounded litter. It licked every stone they crossed.",
+          "operation": "take_change"
+        },
+        "mimic": {
+          "name": "Another Mother's Coat",
+          "action": "Action",
+          "rule": "Eat the scent of a touched shed skin, bed or nest. Until soaked, you give off its owner’s smell instead of your own. One scent at a time.",
+          "link": "The smell of a recently occupied bed or cast skin.",
+          "limit": "Sight and deliberate challenges work normally.",
+          "score": "CHA",
+          "deed": "Driven away from the litter, it rolled in the mother’s bedding until even she mistook it for her own.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "trail": {
+      "core": "demonic",
+      "cue": "A visible footprint",
+      "verb": "the_hidden_eye.tracks",
+      "cells": {
+        "hide": {
+          "name": "Snow Behind Me",
+          "action": "Passive",
+          "rule": "While moving over loose ground eat your own prints as they form. Leave no visible tracks in earth, sand or snow.",
+          "link": "A continuous 30 ft of fresh prints lost this way in one journey.",
+          "limit": "Scent, bent reeds and blood remain.",
+          "score": "DEX",
+          "needs": "ground",
+          "deed": "It watched a hunter put a finger in its footprint and point straight at the den.",
+          "operation": "take_change"
+        },
+        "remember": {
+          "name": "The Returning Foot",
+          "action": "Action",
+          "rule": "Swallow one distinct footprint from soft ground. Know where that foot next touched down. Action: press the print onto soft ground once. Hold one print.",
+          "link": "A fresh track from another creature.",
+          "limit": "A print made by a stamp leads back only to the next stamp.",
+          "score": "INT",
+          "needs": "ground",
+          "deed": "It watched a hunter put a finger in its footprint and point straight at the den.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "shadow": {
+      "core": "demonic",
+      "cue": "A cast shadow",
+      "verb": "shadow.follows",
+      "cells": {
+        "hide": {
+          "name": "Noon Without Feet",
+          "action": "Bonus Action",
+          "rule": "Pull your cast shadow under your body. While entirely in another creature’s shadow you can Hide even in plain sight. Move with your own Speed.",
+          "link": "One turn entirely in another creature’s shadow.",
+          "limit": "Lose the overlap or enter diffuse light and ordinary sight returns.",
+          "score": "DEX",
+          "deed": "A hawk saw the shadow before it saw the animal. The next pass found no shadow at all.",
+          "operation": "take_change"
+        },
+        "snare": {
+          "name": "The Sundial’s Jaw",
+          "action": "Action",
+          "rule": "Bite one creature’s shadow in reach. Its owner cannot voluntarily move farther from you while you stay there gripping it. It can break free with an Action by winning opposed Athletics.",
+          "link": "Stopping a fleeing creature for a turn.",
+          "limit": "Move the lamp, obscure its light or force the bearer to let go.",
+          "score": "STR",
+          "needs": "ground",
+          "deed": "It bit the only part of the fleeing hunter it could still reach. He stopped at the length of his shadow.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "fear": {
+      "core": "demonic",
+      "cue": "Fear caused by a creature",
+      "verb": "dark.frightens",
+      "cells": {
+        "voice": {
+          "name": "Cry of the Hunted",
+          "action": "Reaction",
+          "rule": "When you would become Frightened of a creature, swallow that condition. One ally within 30 ft who can hear your call may immediately repeat a save against that same fear.",
+          "link": "Fear that would have held you.",
+          "limit": "A deaf companion gains no benefit. Damage from the cause remains.",
+          "score": "CHA",
+          "needs": "single",
+          "deed": "A torch pinned it in a corner. The hunter began to shiver instead.",
+          "operation": "take_change"
+        },
+        "slip": {
+          "name": "Through the Hounds",
+          "action": "Reaction",
+          "rule": "When a visible pursuer would Frighten you, eat the fear instead and move half Speed away without provoking Opportunity Attacks.",
+          "link": "A prevented Frightened condition.",
+          "limit": "There must be an open route away. You cannot pass through a wall of bodies.",
+          "score": "DEX",
+          "needs": "single",
+          "deed": "A torch pinned it in a corner. The hunter began to shiver instead.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "blood": {
+      "core": "demonic",
+      "cue": "Fresh blood or an open wound",
+      "verb": "blood.bleeds",
+      "cells": {
+        "mend": {
+          "name": "The Returning Red",
+          "action": "Reaction, even on your turn",
+          "rule": "When your Bleeding would tick, drink that occurrence instead and regain HP equal to it. The wound continues until actually stanched.",
+          "link": "A damaging tick of your own Bleeding.",
+          "limit": "The initial cut and later attacks land normally.",
+          "score": "CON",
+          "needs": "single",
+          "deed": "It followed its own blood across the salt flats and swallowed every drop it found.",
+          "operation": "take_change"
+        },
+        "mark": {
+          "name": "Red Compass",
+          "action": "Action",
+          "rule": "Consume fresh shed blood. For an hour know the direction of its living owner within a mile. One quarry at a time.",
+          "link": "A drop spilled this scene.",
+          "limit": "No distance or path is revealed. Mixing two donors spoils the sample.",
+          "score": "WIS",
+          "deed": "It licked blood from a hunter’s trap and turned straight toward the missing creature.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "venom": {
+      "core": "demonic",
+      "cue": "Ingested poison or injected venom",
+      "verb": "poison.doses",
+      "cells": {
+        "sift": {
+          "name": "Pearl of Gall",
+          "action": "Reaction, even on your turn",
+          "rule": "Swallow the Poison damage from one ingested dose after your save. Cough up the spent poison as a pearl whose colour matches the next sample of the same poison it touches.",
+          "link": "An ingested damaging dose.",
+          "limit": "The Poisoned condition still applies. Injected venom bypasses it.",
+          "score": "CON",
+          "deed": "Its first mouthful killed every other animal at the water hole.",
+          "operation": "take_change"
+        },
+        "bite": {
+          "name": "Second Fang",
+          "action": "Reaction",
+          "rule": "When a bite injects venom into you, swallow only its Poison damage. Add the amount prevented as Poison damage to your next natural melee hit by the end of your next turn.",
+          "link": "A damaging venomous bite.",
+          "limit": "The teeth still hurt. A missed opportunity wastes the venom.",
+          "score": "STR",
+          "needs": "hit",
+          "deed": "Its first mouthful killed every other animal at the water hole.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "sleep": {
+      "core": "demonic",
+      "cue": "Sleep or nightmare",
+      "verb": "dreams.sleeps",
+      "cells": {
+        "remember": {
+          "name": "The Pillow Thief",
+          "action": "Action",
+          "rule": "Consume one nightmare from a sleeper you touch. The sleeper wakes. Hold one image; as an Action touch still water to display its final image once.",
+          "link": "A genuine nightmare.",
+          "limit": "Dream images prove no facts. Enchanted sleep keeps its own wake conditions.",
+          "score": "INT",
+          "deed": "Three nights of screaming drove it to the bed where the nightmare began.",
+          "operation": "take_keep"
+        },
+        "voice": {
+          "name": "Stolen Snore",
+          "action": "Action",
+          "rule": "Drink the sound of one sleeping creature’s breathing within reach. Its sleep is silent. You may breathe with exactly that sound until it wakes.",
+          "link": "A full minute of another’s sleep.",
+          "limit": "Wake the original and both breaths return to normal.",
+          "score": "CHA",
+          "deed": "When the last warm body in the den went quiet, it kept that sound alive in its chest.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "mirror": {
+      "core": "demonic",
+      "cue": "Reflection in a surface",
+      "verb": "glass.reflects",
+      "cells": {
+        "mimic": {
+          "name": "Borrowed Face",
+          "action": "Action",
+          "rule": "Consume one reflection beside yours. Until the surface breaks or you leave it, show that reflection instead of yours in every mirror within 30 ft. The owner's own reflection vanishes.",
+          "link": "A clear reflection of another living creature.",
+          "limit": "Direct sight remains honest. Ripple or cover the original.",
+          "score": "CHA",
+          "deed": "Its reflection stayed beneath the skiff when the rest of the lake turned over.",
+          "operation": "take_change"
+        },
+        "keep": {
+          "name": "Lake Eye",
+          "action": "Reaction",
+          "rule": "Eat an image reflected in a surface you touch as it breaks. Your eye retains the final view. Action: show it once on polished metal.",
+          "link": "A reflection about to be lost.",
+          "limit": "Only the original angle is preserved. The occupied eye sees nothing else and cannot hold a second image.",
+          "score": "WIS",
+          "deed": "The ice broke under a running child. Her face still looks up out of one eye.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "sun": {
+      "core": "demonic",
+      "cue": "Light through an opening or reflected flash",
+      "verb": "radiance.blinds",
+      "cells": {
+        "hush": {
+          "name": "A Bite Out of Noon",
+          "action": "Action",
+          "rule": "Eat light entering through one bounded opening no wider than your body. That opening admits no light while you keep touching its frame. Air and bodies pass freely.",
+          "link": "A beam that lit a room.",
+          "limit": "Another lamp or opening lights the room normally.",
+          "score": "DEX",
+          "deed": "Light came through the lattice. It swallowed the one stripe that would have given it away.",
+          "operation": "take_change"
+        },
+        "throw": {
+          "name": "The Blind Man’s Guide",
+          "action": "Reaction",
+          "rule": "When a reflected flash would Blind you, take the flash instead. Immediately illuminate a 30-foot line from you until your next turn. It reveals ordinary hidden tripwires in that line.",
+          "link": "A flash that would Blind you.",
+          "limit": "Smoke blocks the line; darkness caused by injury is unaffected.",
+          "score": "WIS",
+          "deed": "Light came through the lattice. It swallowed the one stripe that would have given it away.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "ash": {
+      "core": "demonic",
+      "cue": "Remains of something burnt",
+      "verb": "ash.remembers",
+      "cells": {
+        "forge": {
+          "name": "Yesterday’s Hinge",
+          "action": "Action",
+          "rule": "Eat a handful of cold ash from one burnt wooden object. For a minute your forelimb can take the shape and mundane function of one missing wooden part no longer than your body.",
+          "link": "Remains of something destroyed by fire.",
+          "limit": "No magical properties return. The limb is occupied while shaped.",
+          "score": "STR",
+          "needs": "limbs",
+          "deed": "It came home to a heap of ash. The empty gate still swung on its shoulder.",
+          "operation": "take_change"
+        },
+        "write": {
+          "name": "What the Fire Read",
+          "action": "Action",
+          "rule": "Eat the cool ash of one burned sheet. The last legible side appears in soot on your skin until washed. One sheet at a time.",
+          "link": "Ash of a written page.",
+          "limit": "Mixed ashes overlap illegibly. A seal reproduced this way holds no power.",
+          "score": "INT",
+          "deed": "Its home had burned down. It began to eat what was left of the doors.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "steel": {
+      "core": "demonic",
+      "cue": "A metal wire or fitting",
+      "verb": "metal.conducts",
+      "cells": {
+        "follow": {
+          "name": "The Long Whisker",
+          "action": "Passive",
+          "rule": "While touching taut metal swallow its vibrations. Know where a creature is moving against that same uninterrupted wire, even around a bend. The wire carries no vibration past you.",
+          "link": "An actual footstep or tug taken out of the wire.",
+          "limit": "Slack or a break ends the sense.",
+          "score": "WIS",
+          "deed": "It felt a trapper tapping a wire half a field away and closed its teeth on the tremor.",
+          "operation": "take_change"
+        },
+        "cut": {
+          "name": "The Hungry Hinge",
+          "action": "Action",
+          "rule": "Consume the rust of one touched fitting. Separate two pieces held together solely by corrosion, silently and without breaking either.",
+          "link": "A seized joint or rusted catch.",
+          "limit": "A sound bolt or lock remains fastened.",
+          "score": "STR",
+          "deed": "It licked the corroded hinge of its cage until the door came off in one piece.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "net": {
+      "core": "demonic",
+      "cue": "Tension in a cord or net",
+      "verb": "chains.restrains",
+      "cells": {
+        "slip": {
+          "name": "The Empty Loop",
+          "action": "Reaction",
+          "rule": "When a tightened cord or net would Grapple or Restrain you, swallow the tension. It falls slack and that grip fails against you.",
+          "link": "A snare pulled tight on you.",
+          "limit": "Rigid cages and a wrestler’s hands work normally.",
+          "score": "DEX",
+          "needs": "single",
+          "deed": "A snare closed on its leg. It learned how much tension a knot could hold.",
+          "operation": "take_change"
+        },
+        "snare": {
+          "name": "Knot in the Jaw",
+          "action": "Action",
+          "rule": "Bite a taut rope to take its tension. While you hold, anything hanging on that length stays at its present height even if the normal anchor gives way. You bear its full weight.",
+          "link": "A hanging load at least your weight.",
+          "limit": "Cut below the bite. Loads over your carrying capacity pull you down with them. Releasing the line ends the hold.",
+          "score": "STR",
+          "needs": "ground",
+          "deed": "The basket was falling. It caught the line and the weight stayed in its jaw.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "river": {
+      "core": "demonic",
+      "cue": "Pull of a current",
+      "verb": "flowing_river.borrows",
+      "cells": {
+        "turn": {
+          "name": "Backwater",
+          "action": "Reaction, even on your turn",
+          "rule": "When flowing water would move you, swallow the displacement and instead swim up to that distance upstream without provoking Opportunity Attacks.",
+          "link": "A pull of at least 10 ft.",
+          "limit": "Still water gives nothing. Collision damage already suffered remains.",
+          "score": "DEX",
+          "needs": "swim",
+          "deed": "It fought the current to reach its young and felt the river turn around inside its ribs.",
+          "operation": "take_change"
+        },
+        "root": {
+          "name": "Stone at the Ford",
+          "action": "Passive",
+          "rule": "While all your weight rests on a riverbed, swallow the pull of the current. You and anything tied directly to you ignore its forced movement.",
+          "link": "Standing through a current strong enough to move you for one turn.",
+          "limit": "Lose contact with the bed or untie the load. Flood water can still rise over your head.",
+          "score": "STR",
+          "needs": "stance",
+          "deed": "It fought the current to reach its young and felt the river turn around inside its ribs.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "rain": {
+      "core": "demonic",
+      "cue": "Rain before it lands",
+      "verb": "weather.rains",
+      "cells": {
+        "store": {
+          "name": "A Well Behind the Tongue",
+          "action": "Action",
+          "rule": "Take all rain falling into an open 10-foot square you occupy for one minute. Carry it as one load and pour it out as an Action. Up to ten drinking rations.",
+          "link": "A minute of actual rain.",
+          "limit": "You cannot drink from dry clouds. Speaking or biting releases the load.",
+          "score": "CON",
+          "needs": "air",
+          "deed": "One dry season it caught the last drops of a retreating storm.",
+          "operation": "take_keep"
+        },
+        "grow": {
+          "name": "Borrowed Monsoon",
+          "action": "Action",
+          "rule": "Drink the rain before it touches one living plant in reach. While your body touches its roots, that plant can open all its existing flowers and release ripe seeds at once.",
+          "link": "Rain that would have soaked a flowering plant.",
+          "limit": "Nothing grows from a dead root or an unripe seed.",
+          "score": "WIS",
+          "needs": "ground",
+          "deed": "It drank the first drops to reach the orchard. The trees flowered that same afternoon.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "quill": {
+      "core": "demonic",
+      "cue": "Writing on paper",
+      "verb": "ink.records",
+      "cells": {
+        "keep": {
+          "name": "The Missing Line",
+          "action": "Action",
+          "rule": "Lick one still-wet line of ordinary writing away. Carry one line in silence. Action: press it once onto another surface in the same hand.",
+          "link": "One complete line of fresh writing.",
+          "limit": "Dry writing, engravings and active technique scripts stay put.",
+          "score": "INT",
+          "needs": "ground",
+          "deed": "It chewed the warrant nailed above the slaughterhouse door and walked home unnoticed.",
+          "operation": "take_keep"
+        },
+        "steal": {
+          "name": "The Clerk’s Tongue",
+          "action": "Action",
+          "rule": "Eat a written signature. Until your next rest you can reproduce that exact signature in saliva on paper. Only one signature fits.",
+          "link": "The original ink of a living signatory.",
+          "limit": "It carries no authority or magic. Water removes it.",
+          "score": "CHA",
+          "needs": "ground",
+          "deed": "It chewed the warrant nailed above the slaughterhouse door and walked home unnoticed.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "wind": {
+      "core": "demonic",
+      "cue": "Ordinary smoke",
+      "verb": "smoke.screens",
+      "cells": {
+        "hide": {
+          "name": "Tail of the Grass Fire",
+          "action": "Action",
+          "rule": "Inhale one 5-foot cube of ordinary smoke within reach. Until the end of your next turn the cube moves with you, Heavily Obscured at your position instead.",
+          "link": "Smoke dense enough to hide you.",
+          "limit": "Strong wind disperses it. You must also see through it.",
+          "score": "DEX",
+          "needs": "air",
+          "deed": "It fled through a burning field and would not leave the smoke behind.",
+          "operation": "take_change"
+        },
+        "sift": {
+          "name": "The Chimney Patient",
+          "action": "Action",
+          "rule": "Eat ordinary smoke from one connected room up to 30 feet across. Cough out the soot in a single lump. A continuing fire makes fresh smoke normally.",
+          "link": "A roomful of choking smoke.",
+          "limit": "Poison gas, heat and missing oxygen remain.",
+          "score": "CON",
+          "needs": "air",
+          "deed": "It fled through a burning field and would not leave the smoke behind.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "corpse": {
+      "core": "demonic",
+      "cue": "Traces on a corpse",
+      "verb": "death.remembers",
+      "cells": {
+        "voice": {
+          "name": "Wake Caller",
+          "action": "Action",
+          "rule": "Take the last lingering scent from a corpse. Until dawn you can call once in its former natural voice. Animals of its kind recognize that voice.",
+          "link": "The remaining scent of one corpse not previously stripped.",
+          "limit": "No words, memories or soul come with the call. The body loses its ordinary scent.",
+          "score": "CHA",
+          "deed": "For seven nights it guarded a dead companion. On the eighth it began to groom the empty bedding.",
+          "operation": "take_change"
+        },
+        "follow": {
+          "name": "Back to the Den",
+          "action": "Action",
+          "rule": "Eat the warmth left in a freshly dead body. You know the route of its last uninterrupted journey to this place, up to a mile, as a trail you can follow.",
+          "link": "Warmth from a body still above ambient temperature.",
+          "limit": "A cold corpse or a journey made by carriage gives no trail of steps.",
+          "score": "WIS",
+          "deed": "It found a body still warm in the road. By dusk it had walked every step of that creature’s last journey backwards.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "hoof": {
+      "core": "demonic",
+      "cue": "Momentum of a charge",
+      "verb": "brute.charges",
+      "cells": {
+        "brace": {
+          "name": "The Unmoved Calf",
+          "action": "Reaction",
+          "rule": "On being hit after an attacker moved at least 20 ft straight at you, swallow the charge. Negate its extra charge dice, push and knockdown against you.",
+          "link": "A charge carrying at least one such extra effect.",
+          "limit": "The ordinary hit lands. An attack from rest has nothing to swallow.",
+          "score": "STR",
+          "needs": "ground",
+          "deed": "It survived the stampede under the first animal’s chest.",
+          "operation": "take_change"
+        },
+        "twist": {
+          "name": "Hornpast",
+          "action": "Reaction",
+          "rule": "When a creature charges at least 20 ft straight at you and misses, take its momentum. Exchange squares with it without provoking Opportunity Attacks if each can fit.",
+          "link": "The momentum of a missed charge.",
+          "limit": "A blocked destination or an anchored creature prevents the exchange.",
+          "score": "DEX",
+          "needs": "ground",
+          "deed": "It survived the stampede under the first animal’s chest.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "hook": {
+      "core": "demonic",
+      "cue": "Baited or taut fishing tackle",
+      "verb": "axes.hooks",
+      "cells": {
+        "slip": {
+          "name": "Empty Creel",
+          "action": "Reaction",
+          "rule": "When a hook or barb would pull you through water, consume the pull. Leave the hook at the far end of the pull instead of moving there. The line travels with it.",
+          "link": "A hooked line hauled taut through water.",
+          "limit": "Bite and puncture damage have already landed. A net still holds.",
+          "score": "DEX",
+          "needs": "swim",
+          "deed": "The line came tight in its throat. The fisher found the hook in the knot at his own wrist.",
+          "operation": "take_change"
+        },
+        "mark": {
+          "name": "Supper on the Bank",
+          "action": "Action",
+          "rule": "Swallow a baited hook. Until the line is broken or released, you know the location of every creature touching it. As an Action spit the intact hook back out to end the sense.",
+          "link": "A hook with fresh bait.",
+          "limit": "You can still be hauled in. A pole held by an unattended stand gives no quarry.",
+          "score": "WIS",
+          "needs": "swim",
+          "deed": "The line came tight in its throat. The fisher found the hook in the knot at his own wrist.",
+          "operation": "take_change"
+        }
+      }
+    },
+    "wake": {
+      "core": "demonic",
+      "cue": "Surface disturbance on water",
+      "verb": "water.flows",
+      "cells": {
+        "hide": {
+          "name": "Still Pond",
+          "action": "Passive",
+          "rule": "Take your own wake as you swim. The surface above you gives no sign of your passage. A searcher relying only on ripples cannot find you.",
+          "link": "Swim unseen for 30 ft in open water.",
+          "limit": "The water is not opaque. Shadows, smell and stirred mud remain.",
+          "score": "DEX",
+          "needs": "swim",
+          "deed": "It went through the reeds without moving them. The ripples came ashore an hour later.",
+          "operation": "take_change"
+        },
+        "echo": {
+          "name": "The Boat That Never Came",
+          "action": "Reaction",
+          "rule": "As a vessel’s wake reaches you, swallow one crest. While in this water you can hold one crest. Action: release the same visible and audible wake from your position in its former direction for one round.",
+          "link": "The wake of a moving vessel.",
+          "limit": "No hull, collision or damaging wave returns. Leaving the water empties you.",
+          "score": "INT",
+          "needs": "swim",
+          "deed": "It went through the reeds without moving them. The ripples came ashore an hour later.",
+          "operation": "take_keep"
+        }
+      }
+    },
+    "sea": {
+      "core": "tennin",
+      "cue": "Giving up a place above water",
+      "verb": "guardian.bears",
+      "cells": {
+        "line": {
+          "name": "The Tenth House",
+          "action": "Great Gift · Reaction",
+          "rule": "While you breathe, nobody on the line drowns. Take one wave’s battering and drag for them all. If the pull wins, you go overboard instead.",
+          "link": "Hold one continuous rescue line with both hands or two gripping limbs. It reaches every living creature holding it or aboard a vessel secured to it.",
+          "limit": "Cut the line to sever that branch. Weapons aboard are not waves.",
+          "needs": "grip",
+          "deed": "It let a drowning stranger take its only place above the water and went under in their stead.",
+          "operation": "bear"
+        },
+        "roof": {
+          "name": "The Last Place in the Boat",
+          "action": "Great Gift · Reaction",
+          "rule": "Keep those aboard afloat while you can stay afloat. Bear one wave’s impact and displacement for them. Your buoyancy does not repair the boat.",
+          "link": "Maintain direct contact with one hull and keep your own head above water.",
+          "limit": "Lose the hull and the gift ends. Fire still spreads.",
+          "deed": "It yielded the last place aboard and stayed outside in the waves, pressed to the hull.",
+          "operation": "bear"
+        }
+      }
+    },
+    "bronze": {
+      "core": "tennin",
+      "cue": "Bearing a peal for others",
+      "verb": "sound.shatters",
+      "cells": {
+        "hands": {
+          "name": "The Keeper Under the Bell",
+          "action": "Great Gift · Reaction",
+          "rule": "Take the harmful vibration of the bronze once for every living creature it would hurt. You hear every sound the metal makes, however far it carries.",
+          "link": "Hold the sounding bronze with both hands or two gripping limbs. The vibration itself reaches those sheltered.",
+          "limit": "The spoken order still carries. Glass still breaks. A second horn is a second event.",
+          "needs": "grip",
+          "deed": "It gave its only ear covering to a child under a bronze bell and pressed itself against the metal.",
+          "operation": "bear"
+        },
+        "ring": {
+          "name": "The Quiet Side of the Bell",
+          "action": "Great Gift · Reaction",
+          "rule": "When the bronze strikes, bear the Deafened condition from that peal for every listener in the ring. Use its normal duration on you alone.",
+          "link": "Keep contact with a closed bronze rim. Shelter only creatures inside the circle directly below it.",
+          "limit": "Thunder damage and orders still reach them. Break the circle or move beyond it.",
+          "deed": "It gave up the last safe perch to a child and held fast under the open rim of the bell.",
+          "operation": "bear"
+        }
+      }
+    },
+    "ward": {
+      "core": "tennin",
+      "cue": "Giving up safety for someone under care",
+      "verb": "guardian.bears",
+      "cells": {
+        "line": {
+          "name": "The Running Hem",
+          "action": "Action to stitch; Great Gift · Reaction to bear",
+          "rule": "Action: put one stitch into a willing patient’s dressing by touch with a real needle. Bear one occurrence of Bleeding damage reaching a sewn patient, leaving the wound in place.",
+          "link": "Hold the continuous running thread. Everyone sewn to it is sheltered for Count the living and Give Life.",
+          "limit": "Cut a patient loose to move them. Twenty separate wounds still tick separately. One Reaction takes one tick.",
+          "needs": "grip",
+          "deed": "It tore away the binding that kept its own artery shut to stop a stranger bleeding out.",
+          "operation": "bear"
+        },
+        "wall": {
+          "name": "Under the Same Weight",
+          "action": "Great Gift · Reaction",
+          "rule": "When one falling mass would crush the patients, take the crushing damage and pinning once in their stead.",
+          "link": "Keep your body under the frame of one shared litter or hospital cot. Its occupants are sheltered.",
+          "limit": "Their wounds keep bleeding. A separate falling stone is another event.",
+          "deed": "It abandoned the only safe space under an arch, taking the weight of a collapsing ward for the patients on a litter.",
+          "operation": "bear"
+        }
+      }
+    },
+    "air": {
+      "core": "tennin",
+      "cue": "Yielding the last supply of air",
+      "verb": "air.breathes",
+      "cells": {
+        "breath": {
+          "name": "A Hole in the Ice",
+          "action": "Sustained shelter",
+          "rule": "As long as you are breathing, everyone beneath the same unbroken ice sheet can breathe with you. The water does not become air.",
+          "link": "Keep your breathing organs in open air at a hole through that sheet. You must keep taking breaths.",
+          "limit": "Seal the hole or stop breathing and everyone relies on their own remaining air. Cold still kills.",
+          "needs": "air",
+          "deed": "It gave another creature the last pocket of air under the ice and sank back into the dark.",
+          "operation": "share"
+        },
+        "roof": {
+          "name": "The Last Lung of the Mine",
+          "action": "Sustained shelter",
+          "rule": "Breathe at the entrance to supply everyone in the connected underground airspace with each breath. They need no other source of breath while you continue.",
+          "link": "Breathe clean air at the mouth of an open passage into the workings.",
+          "limit": "A sealed door cuts off the far side. Poison and roof falls still harm them.",
+          "needs": "air",
+          "deed": "It gave a stranger the last breathing tube and went back for the others in the mine.",
+          "operation": "share"
+        }
+      }
+    },
+    "winter": {
+      "core": "tennin",
+      "cue": "Yielding shelter from the cold",
+      "verb": "yang.warms",
+      "cells": {
+        "roof": {
+          "name": "A Nest Warm on the Inside",
+          "action": "Great Gift · Reaction",
+          "rule": "Bear a single occurrence of Cold damage from weather for everyone inside the nest. Repeat for later exposures only with another Reaction.",
+          "link": "Keep your body pressed against the outside of the same occupied nest, den or tent, exposed to the weather.",
+          "limit": "Leave the wall and the warmth goes with you. An ice technique from a hunter is not weather.",
+          "needs": "ground",
+          "deed": "It gave a freezing stranger the last dry place in its nest and lay in the snow outside.",
+          "operation": "bear"
+        },
+        "shadow": {
+          "name": "The Small Noon",
+          "action": "Sustained shelter",
+          "rule": "Anyone resting in your shadow is sheltered from natural cold as if they occupied the warm resting place you left. You endure the weather yourself, using your own defenses.",
+          "link": "Remain exposed and still between a light and those in your shadow, outside the warm nest or den you gave up.",
+          "limit": "If the den goes cold, the light fails or you move, the shelter ends. No protection from a hostile art.",
+          "needs": "ground",
+          "deed": "It gave a freezing stranger the last dry place in its nest and lay in the snow outside.",
+          "operation": "share"
+        }
+      }
+    },
+    "fire": {
+      "core": "tennin",
+      "cue": "Taking someone’s place in a fire",
+      "verb": "protection.sacrifices",
+      "cells": {
+        "roof": {
+          "name": "The Burning Threshold",
+          "action": "Great Gift · Reaction",
+          "rule": "Bear one burst of Fire damage from the burning structure for all under the roof. Each further burst requires another Reaction.",
+          "link": "Stay inside the burning structure, touching one of its supporting timbers. Everyone under that continuous roof is sheltered.",
+          "limit": "Smoke, falling timbers and a different fire are separate dangers.",
+          "needs": "ground",
+          "deed": "It pushed a stranger into the only open escape and took their place beneath burning rafters.",
+          "operation": "bear"
+        },
+        "cord": {
+          "name": "Follow the Wet Line",
+          "action": "Great Gift · Reaction",
+          "rule": "When the advancing front of one fire reaches the escape line, take that front’s Fire damage for everyone on it at once.",
+          "link": "Keep physical contact with one end of a wet cord running through the flames. Those gripping it are sheltered.",
+          "limit": "The cord can burn dry or part. It does not filter smoke.",
+          "needs": "ground",
+          "deed": "It turned back from the only open exit to hold the wet guide cord for the last of the trapped family.",
+          "operation": "bear"
+        }
+      }
+    },
+    "road": {
+      "core": "tennin",
+      "cue": "Abandoning a journey to get another traveller through",
+      "verb": "stars.navigates",
+      "cells": {
+        "path": {
+          "name": "Where the First Foot Fell",
+          "action": "Sustained shelter",
+          "rule": "At the head of a moving column, give every follower your knowledge of the route you just took. They can follow it through natural fog or darkness without a navigation check.",
+          "link": "Keep moving. Each follower must remain in contact with the preceding traveller or the same continuous guide rope.",
+          "limit": "A gap cuts off those behind it. A mistaken route leads everyone astray.",
+          "needs": "ground",
+          "deed": "It turned away from the one light that led home to guide a lost traveller out of the fog.",
+          "operation": "share"
+        },
+        "wall": {
+          "name": "The Weight Behind You",
+          "action": "Sustained shelter",
+          "rule": "Take the entire weight of the loads suspended from the pole onto yourself. Apply carrying limits and movement penalties to you, not the others. You cannot set the load down until they do.",
+          "link": "Keep your body under one end of a shared carrying pole. Every other bearer is connected through that pole.",
+          "limit": "You cannot carry beyond your normal limit. A broken pole drops its load.",
+          "needs": "ground",
+          "deed": "It gave up its last chance to cross the pass before snow, turning back to shoulder the burden of a stranger who had fallen.",
+          "operation": "share"
+        }
+      }
+    },
+    "pool": {
+      "core": "tennin",
+      "cue": "Yielding the last deep water",
+      "verb": "water.drowns",
+      "cells": {
+        "breath": {
+          "name": "Gills of the Last Pool",
+          "action": "Sustained shelter",
+          "rule": "While you breathe water, let every water-breather in the connected pool draw oxygen with you even in stagnant water.",
+          "link": "Keep your gills or other water-breathing organs in the same continuous water as those sheltered.",
+          "limit": "Dry ground or losing your own oxygen ends the gift. Poison in the pool remains.",
+          "needs": "gills",
+          "deed": "When the pond dwindled to a pool it gave up the last place deep enough to breathe and stranded itself in the mud.",
+          "operation": "share"
+        },
+        "line": {
+          "name": "Root of the Weir",
+          "action": "Great Gift · Reaction",
+          "rule": "When a sluice opens, take the pull and collision damage of that surge once for everyone in the weeds. If you fail, the current takes you instead.",
+          "link": "Maintain contact with the common root of one living bed of water plants. Anyone touching its continuous growth is sheltered.",
+          "limit": "Uproot the bed and the connection fails. Nets still catch.",
+          "needs": "swim",
+          "deed": "When the pond dwindled to a pool it gave up the last place deep enough to breathe and stranded itself in the mud.",
+          "operation": "bear"
+        }
+      }
+    }
+  }
+}

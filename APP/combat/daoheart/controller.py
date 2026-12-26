@@ -88,7 +88,7 @@ class DaoheartController(LocalDeterministicController):
             stream = streams.get(raw["me"], np.zeros(self.soul.H, np.float32))
         asked[raw["me"]] = raw["sv"], memory.snapshot(raw["me"]), stream
         raw = memory.fill(raw); i, reason = best, None
-        if me[2] or not me[3] or len(raw["cands"]) < 2 and raw["settled"]:
+        if skill is None or me[2] or not me[3] or len(raw["cands"]) < 2 and raw["settled"]:
             memory.see(raw)
         else:
             o = view(raw, memory, self.dial); friends = [streams[a] for a in o["seat"][1:] if raw["rel"][a] == "A" and a in streams][:2] if skill["team"] else []

@@ -6,12 +6,14 @@ import numpy as np
 from .nature import C
 
 MASTER = 4
+ANIMAL = 5  # no Dao and no plan: it does what its body makes worth doing
 # notice: how many of the decent moves come to mind, the obvious ones sooner. slip: how badly it misjudges those. team: how much it minds whom its friends are after, and at
 # 0 it does not even hear them. whole: it has the whole fight in mind, or lives from turn to turn.
 SKILLS = {1: {"notice": 2, "slip": 25.0, "team": 0.0, "whole": False},   # common
           2: {"notice": 3, "slip": 15.0, "team": 0.5, "whole": True},    # trained
           3: {"notice": 4, "slip": 6.0, "team": 0.75, "whole": True},    # seasoned
-          MASTER: {"notice": None, "slip": 0.0, "team": 1.0, "whole": True}}
+          MASTER: {"notice": None, "slip": 0.0, "team": 1.0, "whole": True},
+          ANIMAL: None}
 
 
 def slips(y, obvious, cand, no, skill, question):

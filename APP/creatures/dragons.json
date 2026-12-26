@@ -1,0 +1,366 @@
+{
+  "frame": {
+    "kind": "Dragon",
+    "cr": "—",
+    "languages": "Dragon speech and one local language",
+    "dc_key": "CON",
+    "supports": [
+      "air",
+      "ground",
+      "stance",
+      "limbs",
+      "grip",
+      "single",
+      "hit"
+    ],
+    "saves": [
+      "DEX",
+      "CON",
+      "WIS",
+      "CHA"
+    ],
+    "skills": {
+      "Perception": "WIS",
+      "Insight": "WIS"
+    },
+    "adult": {
+      "size": "Gargantuan",
+      "pb": 6
+    },
+    "scale": "Shed a Scale. Once per round after failing a save other than a death save, spend one Hit Die and add its roll to the result. No action. Keep the new total. Its natural attacks count as supernatural against mundane defenses.",
+    "cross": "Breath Against Breath. When a visible damaging line, cone or ranged projectile would reach the dragon, spend its ready Breath as a Reaction before saves. Roll {dice}. Subtract this much from that one damage roll for the dragon and creatures directly behind it within 60 ft, before their saves and defenses. If reduced to zero they also avoid that hit’s riders. No return damage. A separate attack roll is a new threat. This cannot counter a Mythic gift.",
+    "immortal": "Dragon Immortal. True Breath and Answer Heaven use the same recharge as ordinary Breath and Breath Against Breath and each costs {cost} {pool}. Using any of them expends it. True Breath is one Action, not an extra attack. Both use Source CL {cl}.",
+    "counter": "Answer Heaven. Reaction when a visible enemy launches a damaging ray, projectile, line or cone through a point the dragon can see within {range} ft. Commit before rolls. If the effect would hit, roll {dice} once. A missed attack expends the Breath without a return shot. Cancel that much damage downstream for everyone; if none gets through, cancel that shot’s riders too. Excess runs back along the open path to the source as {damage} damage (DC {dc} DEX save for half). It strikes the first intervening barrier instead. Never reflect a reflection, cost, passive field or Mythic consequence. No stacking with Breath Against Breath.",
+    "breach": "At the first barrier with HP, apply the full roll once to it. If it breaks, carry only the excess through; otherwise it shelters those behind it. No free breach of a closed seam, seal or Realm gift."
+  },
+  "templates": {
+    "sky_dragon": {
+      "template": "The High Current",
+      "daos": [
+        "stoop",
+        "call",
+        "flash"
+      ],
+      "size": "Huge",
+      "hd": 20,
+      "pb": 5,
+      "ac": 20,
+      "speed": "30 ft., Fly 120 ft. (hover)",
+      "scores": {
+        "STR": 22,
+        "DEX": 24,
+        "CON": 22,
+        "INT": 16,
+        "WIS": 20,
+        "CHA": 19
+      },
+      "attack_key": "DEX",
+      "skills": {
+        "Acrobatics": "DEX"
+      },
+      "senses": "Darkvision 120 ft.",
+      "immunities": "Lightning",
+      "resistances": "Thunder",
+      "traits": "Whiskers in the Wind. Its long wing fins steer rather than carry it. Within 120 ft it knows the location of anything moving through the same open air, even if invisible. This does not grant sight. It ignores difficult terrain caused by wind.",
+      "multiattack": "One Bite and two Talons. Any hit may be a harmless tap instead, dealing no damage and applying no rider.",
+      "attacks": [
+        [
+          "Bite",
+          15,
+          "4d10",
+          "Piercing",
+          ""
+        ],
+        [
+          "Talons",
+          10,
+          "3d8",
+          "Slashing",
+          "Once on its turn, the dragon can slide an airborne target 30 ft horizontally on a failed DC {dc} STR save."
+        ]
+      ],
+      "breath": "Part the Sky. Lightning crosses a 180-ft line 15 ft wide. DC {dc} DEX save: 14d10 Lightning and pushed 60 ft down the line on failure; half damage and no push on success. Until the start of the dragon’s next turn, flying along the line in that direction costs half movement; flying against it costs double.",
+      "bonus_actions": "Catch My Whisker. Fly up to 60 ft without provoking. One willing airborne creature within 60 ft of the starting point may immediately ride the wake up to 60 ft along the dragon’s route without spending movement or provoking. If it catches up, it can touch the dragon without a roll. The wake supports it until the end of its next turn.",
+      "reactions": "Not So Fast. When a willing or unconscious creature of Large size or smaller within 120 ft starts to fall, the dragon cups it in air before it drops. Move it up to 60 ft to a clear space and hold it there until the end of the dragon’s next turn, or land it safely if there is footing. No impact damage.\n\nEmpty Talons. When hit by an attack while airborne, spend one Hit Die. Add its roll to AC against that hit. If it misses, drift up to 30 ft without provoking, carrying one willing rider.",
+      "adult": {
+        "hd": 31,
+        "ac": 24,
+        "speed": "60 ft., Fly 240 ft. (hover)",
+        "scores": {
+          "STR": 26,
+          "DEX": 30,
+          "CON": 28,
+          "INT": 19,
+          "WIS": 24,
+          "CHA": 24
+        },
+        "strikes": [
+          [
+            25,
+            "8d12"
+          ],
+          [
+            20,
+            "7d10"
+          ]
+        ],
+        "multiattack": "One Bite and three Talons, moving between attacks. Any hit may be a harmless tap instead, dealing no damage and applying no rider.",
+        "breath_dice": "22d10",
+        "breath": "Divide the Weather. Fork a bolt into two 300-ft lines 20 ft wide. DC {dc} DEX save: {dice} Lightning and carried 90 ft along the bolt on failure, half damage only on success. Overlaps hit once. A willing flyer can ride one bolt to its end unharmed instead.",
+        "trick": "A Gap Between Gusts. Choose two points in open air within 120 ft of the dragon. Until its next turn starts, the first willing flyer to cross one point can ride to the other without provoking or spending movement. It must fit and have a clear path. The dragon may ride its own current."
+      },
+      "immortal": {
+        "damage": "Lightning",
+        "breath": "The Sky Opens Twice. Draw a line {range} ft long and 30 ft wide, turning it once in open air. DC {dc} DEX save: {dice} Lightning and lose flight until the end of the target’s next turn on failure; half damage only on success. At the start of the dragon’s next turn the line collapses into a 100-ft-wide updraft. It lifts willing creatures up to 300 ft and safely catches anyone still falling there. No second hit."
+      }
+    },
+    "river_dragon": {
+      "template": "The Returning Flood",
+      "daos": [
+        "upstream",
+        "undertow",
+        "wait"
+      ],
+      "size": "Huge",
+      "hd": 19,
+      "pb": 5,
+      "ac": 19,
+      "speed": "40 ft., Swim 100 ft.",
+      "supports": [
+        "swim",
+        "gills"
+      ],
+      "scores": {
+        "STR": 24,
+        "DEX": 18,
+        "CON": 22,
+        "INT": 17,
+        "WIS": 18,
+        "CHA": 22
+      },
+      "attack_key": "STR",
+      "skills": {
+        "Stealth": "DEX"
+      },
+      "senses": "Darkvision 120 ft., Blindsight 60 ft. in water.",
+      "resistances": "Cold, Acid",
+      "traits": "The Other Bank. Breathes air and water. It can swim up falling water and through water as shallow as a handspan. Where it leaves water it trails a 10-ft-wide stream over the last 60 ft of its path until its next turn starts. The stream counts as connected water for swimming, the dragon’s abilities and actual water techniques.",
+      "multiattack": "One Bite and one Tail. Then it may use Second Current once.",
+      "attacks": [
+        [
+          "Bite",
+          15,
+          "4d12",
+          "Piercing",
+          ""
+        ],
+        [
+          "Tail",
+          25,
+          "4d8",
+          "Bludgeoning",
+          "A Huge or smaller target must make a DC {dc} STR save or be pushed up to 20 ft in a direction the dragon chooses."
+        ]
+      ],
+      "follow": "Second Current. A blade of water follows the tail even on a miss. Draw a 30-ft line, 5 ft wide, from the end of the Tail attack through water or the trailing stream. Each creature along it makes a DC {dc} DEX save, taking 6d8 Slashing on failure, half on success. The blade ends at dry ground.",
+      "breath": "The Bank Gives Way. A surge fills a 120-ft line 30 ft wide. DC {dc} STR save: 12d10 Bludgeoning, swept 60 ft along the line and knocked Prone on failure; half damage only on success. Water remains 5 ft deep in the area for one round, then drains downhill.",
+      "reactions": "Change the Crossing. When a creature within 60 ft touching the dragon’s continuous water moves willingly, divert it up to 30 ft through that water to a clear space before it continues. A DC {dc} STR save negates the diversion. A willing passenger can waive the save.\n\nBelow the Surface. When the dragon or a creature within 30 ft in its connected water takes damage from a hit, spend a Hit Die to reduce the damage by twice its roll after defenses. If this prevents all damage, the protected creature may swim 20 ft without provoking.",
+      "adult": {
+        "hd": 30,
+        "ac": 24,
+        "speed": "60 ft., Swim 180 ft.",
+        "scores": {
+          "STR": 30,
+          "DEX": 24,
+          "CON": 28,
+          "INT": 21,
+          "WIS": 22,
+          "CHA": 26
+        },
+        "strikes": [
+          [
+            25,
+            "8d12"
+          ],
+          [
+            40,
+            "8d8"
+          ]
+        ],
+        "multiattack": "One Bite and two Tail attacks. After either Tail, use Second Current once per Multiattack.",
+        "breath_dice": "21d10",
+        "breath": "Water Takes the Road. Flood a winding path 360 ft long and 40 ft wide over open ground. DC {dc} STR save: {dice} Bludgeoning, carried 90 ft along the path and Prone on failure; half damage only on success. Hit once. The path stays 10 ft deep for one minute or until the next Breath.",
+        "trick": "The Ferryman. Swim up to 90 ft through connected water without provoking, carrying up to six willing creatures of Large size or smaller within 10 ft of the starting point to free spaces within 10 ft of the destination.",
+        "follow": "Second Current. From the end of the Tail attack, even on a miss, send a blade 90 ft along connected water, 10 ft wide. DC {dc} DEX save: 10d8 Slashing, half on success. Dry ground stops it."
+      },
+      "immortal": {
+        "damage": "Bludgeoning",
+        "breath": "Every Tributary Returns. Choose up to three points on connected water within {range} ft. Send a 240-ft-long, 40-ft-wide flood from each point toward one visible confluence. Each enemy swept up makes a DC {dc} STR save: {dice} Bludgeoning, pulled to the last free space reached and Restrained in the current until the end of its next turn on failure; half damage only on success. Each target resolves once. Passengers chosen by the dragon ride safely to the confluence."
+      },
+      "bonus_actions": "Run the Weir. Move up to 40 ft along the dragon’s own stream, including vertically along a wet wall. Stop at the first dry gap. This movement provokes normally."
+    },
+    "underworld_dragon": {
+      "template": "The Mountain Root",
+      "daos": [
+        "dig",
+        "charge",
+        "shell"
+      ],
+      "size": "Gargantuan",
+      "hd": 16,
+      "pb": 6,
+      "ac": 22,
+      "speed": "40 ft., Burrow 60 ft.",
+      "scores": {
+        "STR": 28,
+        "DEX": 12,
+        "CON": 26,
+        "INT": 15,
+        "WIS": 21,
+        "CHA": 16
+      },
+      "attack_key": "STR",
+      "skills": {
+        "Athletics": "STR"
+      },
+      "senses": "Darkvision 120 ft., Tremorsense 180 ft.",
+      "resistances": "Fire, Bludgeoning",
+      "traits": "Plough Beneath the Hills. Burrow through ordinary soil and unworked stone. Choose to leave a 20-ft-wide passage or close it harmlessly behind the tail. Worked stone and wards stop the passage. The dragon cannot be pushed or knocked Prone while at least half its body is underground.",
+      "multiattack": "One Bite and one Foreclaw. If it emerged from below this turn it can make a second Foreclaw against a different target.",
+      "attacks": [
+        [
+          "Bite",
+          15,
+          "4d12",
+          "Piercing",
+          "Against an ordinary structure this attack deals double damage."
+        ],
+        [
+          "Foreclaw",
+          15,
+          "4d10",
+          "Bludgeoning",
+          "On a failed DC {dc} STR save a grounded target falls Prone."
+        ]
+      ],
+      "breath": "Raise the Spine. Breathe into connected soil or stone. Mark a 150-ft line 20 ft wide along it. DC {dc} DEX save: 13d10 Bludgeoning on failure and carried to the top of a new 40-ft ridge; half damage and step clear to either side on success. The ridge is ordinary rough stone and stays. It stops at worked foundations and sealed ground.",
+      "bonus_actions": "Listen Through Stone. Name one source of vibration detected by Tremorsense. Until the dragon’s next turn starts, it knows that source’s exact position while both touch the same stone, even if the source stops moving. Stone still blocks attacks.",
+      "reactions": "Fold a Scale. When a grounded creature within 60 ft, including the dragon, is targeted by a ranged attack, raise a slab of rock beside it before the roll. It has Three-Quarters Cover (+5 AC) against that attack. The slab then crumbles. Requires exposed stone or earth.\n\nThe Anvil Answers. When a creature on the same ground within reach hits the dragon in melee, make one Foreclaw attack against it after the hit. This cannot trigger another counterattack.",
+      "adult": {
+        "hd": 34,
+        "ac": 26,
+        "speed": "60 ft., Burrow 100 ft.",
+        "scores": {
+          "STR": 30,
+          "DEX": 16,
+          "CON": 30,
+          "INT": 20,
+          "WIS": 24,
+          "CHA": 22
+        },
+        "strikes": [
+          [
+            25,
+            "9d12"
+          ],
+          [
+            25,
+            "9d10"
+          ]
+        ],
+        "multiattack": "One Bite and two Foreclaws. If it emerged from below this turn, make one more Foreclaw against a different target.",
+        "breath_dice": "23d10",
+        "breath": "Lift the Fault. Choose a 300-ft line 60 ft wide across connected ground. DC {dc} DEX save: {dice} Bludgeoning and carried atop an 80-ft stone ridge on failure; half damage and step clear on success. The ridge stays. Structures in its path take the roll once; an intact foundation stops the rise.",
+        "trick": "Close the Fist. Shape adjacent natural ground into a 40-ft-long, 20-ft-high wall (AC 20, 80 HP per 10-ft section). Raise it only through empty space. The previous wall settles when another rises."
+      },
+      "immortal": {
+        "damage": "Force",
+        "breath": "Turn the Mountain Over. Strike a connected fault up to {range} ft long and 60 ft wide. Expose the buried side of the stone, bringing tunnels and buried works within 120 ft of the surface into the open. DC {dc} STR save: {dice} Force and Prone on failure; half damage only on success. Unsecured structures and exposed formation anchors take the same roll once. The new terrain stays; occupied spaces move intact, never crush occupants again."
+      }
+    },
+    "sea_dragon": {
+      "template": "The Weight Below",
+      "daos": [
+        "undertow",
+        "grip",
+        "still"
+      ],
+      "size": "Gargantuan",
+      "hd": 17,
+      "pb": 6,
+      "ac": 21,
+      "speed": "20 ft., Swim 120 ft.",
+      "supports": [
+        "swim",
+        "gills"
+      ],
+      "scores": {
+        "STR": 28,
+        "DEX": 16,
+        "CON": 26,
+        "INT": 19,
+        "WIS": 20,
+        "CHA": 23
+      },
+      "attack_key": "STR",
+      "skills": {
+        "Athletics": "STR"
+      },
+      "senses": "Darkvision 120 ft., Blindsight 120 ft. in water.",
+      "immunities": "Cold",
+      "resistances": "Thunder",
+      "traits": "Master of the Sounding. Breathes water and air, ignores pressure and natural currents, and tows a Grappled target through water at full Speed. While a target is in its coils the dragon can keep a pocket of breathable air around that target, even at the bottom of the sea.",
+      "multiattack": "One Coil and one Bite, in either order.",
+      "attacks": [
+        [
+          "Bite",
+          20,
+          "5d10",
+          "Piercing",
+          ""
+        ],
+        [
+          "Coil",
+          30,
+          "4d8",
+          "Bludgeoning",
+          "One Huge or smaller target is Grappled (escape DC {dc}) and Restrained. The dragon can hold only one creature or vessel and must release it to Coil another."
+        ]
+      ],
+      "breath": "A Mile of Water. A 90-ft cone is crushed under deep-sea pressure, even in air. DC {dc} CON save: 16d10 Thunder and no Reactions until the start of the dragon’s next turn on failure; half damage only on success. Ordinary hulls and unattended objects take the full roll. The dragon can spare the one creature or vessel in its coils.",
+      "reactions": "Sink the Blow. When a ranged attack hits the dragon or its passenger in water, spend one Hit Die and roll it. Reduce the damage by twice the roll after Resistance. The dragon may then dive up to 30 ft, carrying its passenger. This movement provokes normally.\n\nTake the Hook. When a creature in reach attempts to leave the dragon’s reach by its own movement, make one Coil attack before it leaves. No trigger on a Disengage. A held passenger must first be released.",
+      "adult": {
+        "hd": 32,
+        "ac": 25,
+        "speed": "40 ft., Swim 200 ft.",
+        "scores": {
+          "STR": 30,
+          "DEX": 20,
+          "CON": 30,
+          "INT": 23,
+          "WIS": 24,
+          "CHA": 28
+        },
+        "strikes": [
+          [
+            35,
+            "9d12"
+          ],
+          [
+            50,
+            "8d10"
+          ]
+        ],
+        "multiattack": "One Coil and two Bites, in any order. It may replace Coil with a third Bite while holding a target.",
+        "breath_dice": "24d10",
+        "breath": "The Weight of an Inland Sea. A 180-ft cone of pressure. DC {dc} CON save: {dice} Thunder, no Reactions and Speed 0 until the start of the dragon’s next turn on failure; half damage only on success. Ships and unattended objects take the roll once. A passenger in its coils can be spared.",
+        "trick": "Sound the Abyss. Shift the depth of one creature or vessel within 120 ft in the same water by up to 90 ft. An unwilling creature or the vessel’s pilot may negate with a DC {dc} STR save. Stop at solid surfaces. This grants no extra impact damage."
+      },
+      "immortal": {
+        "damage": "Thunder",
+        "breath": "The Sea Above Heaven. Hang an ocean in a 180-ft-radius sphere centred within {range} ft, even in open sky. DC {dc} CON save: {dice} Thunder and dragged to its centre on failure; half damage only on success. One hit. The water stays until the end of the dragon’s next turn. Swim and breath rules apply. The dragon and its chosen passengers can swim there and disembark in clear spaces at the edge before it falls as ordinary rain."
+      },
+      "bonus_actions": "Bell of Air. Give one willing creature in reach a breathing bubble until the start of the dragon’s next turn. It may instead safely release a held passenger into a clear space within 30 ft."
+    }
+  }
+}

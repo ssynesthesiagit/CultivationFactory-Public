@@ -219,8 +219,9 @@ def test_movement_and_size(ability, monkeypatch):
         for ids, grabbed in (([], False), ([ident], True)):
             f = Fight(ids + ["WRESTLING_BASE_WRESTLING_TRAINING"], cl=15)
             f.e.actor_footprints[FOE] = f.e._footprint(FOE).model_copy(update={"width_cells": 4})
-            press(f, "Grapple", (1, 1, 4, 4))
-            assert has(f.foe, "grappled") is grabbed
+            assert ("Grapple" in buttons(f)) is grabbed
+        press(f, "Grapple", (1, 1, 4, 4))
+        assert has(f.foe, "grappled")
     elif ability == "body_lock":
         ident = WR + "suplexes_joint_locks_soul_clinching#body_lock"
         for ids, size, cost in (([], "Small", 2), ([ident], "Small", 1), ([ident], "Medium", 2)):

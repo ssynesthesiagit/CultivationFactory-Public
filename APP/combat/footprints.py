@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import deque
+from functools import cached_property
 from typing import Iterable, Literal
 
 from pydantic import Field, model_validator
@@ -80,7 +81,11 @@ class ActorFootprintDefinition(StrictModel):
 
     def occupied_cells(self, anchor: Position | tuple[int, int]) -> tuple[tuple[int, int], ...]:
         ax, ay = (anchor.x, anchor.y) if isinstance(anchor, Position) else anchor
-        return tuple(sorted((ax + cell.x, ay + cell.y) for cell in self.occupied_relative_cells))
+        return tuple([(ax + x, ay + y) for x, y in self._sorted_cells])
+
+    @cached_property
+    def _sorted_cells(self) -> tuple[tuple[int, int], ...]:
+        return tuple(sorted((cell.x, cell.y) for cell in self.occupied_relative_cells))
 
 
 class ActorFootprintProjection(StrictModel):
@@ -98,8 +103,6 @@ class ActorFootprintProjection(StrictModel):
     occupied_cells: tuple[Position, ...]
     in_bounds: bool
     collision_free: bool
-    mechanics_authoritative: bool
-    compatibility_mode: Literal["TYPED", "LEGACY_SINGLE_CELL"]
 
 
 STANDARD_ACTOR_FOOTPRINT = ActorFootprintDefinition.rectangle(
@@ -117,12 +120,7 @@ def standard_actor_footprint() -> ActorFootprintDefinition:
 
 
 def native_actor_footprint(actor_id: str, size: str) -> ActorFootprintDefinition:
-    """Default native body footprint from an admitted stat block's actual size.
-
-    Shared by typed fight admission and the portable runtime. Explicit authored
-    footprints still take precedence. Tiny/Small/Medium keep the historical
-    single-square definition; larger bodies occupy their full printed volume.
-    """
+    """The body of a creature of that size: one square up to Medium, then two, three and four squares wide."""
     from .dynamic_size import CATEGORIES, WIDTHS, category_name
     width = WIDTHS[CATEGORIES.index(category_name(size))]
     return ActorFootprintDefinition.rectangle(width, width,
@@ -138,8 +136,6 @@ def project_actor_footprint(
     grid_height: int,
     blocked_cells: Iterable[tuple[int, int]] = (),
     occupied_by_other: Iterable[tuple[int, int]] = (),
-    mechanics_authoritative: bool,
-    compatibility_mode: Literal["TYPED", "LEGACY_SINGLE_CELL"],
 ) -> ActorFootprintProjection:
     occupied = definition.occupied_cells(anchor)
     blocked = set(blocked_cells)
@@ -156,6 +152,4 @@ def project_actor_footprint(
         occupied_cells=tuple(Position(x=x, y=y) for x, y in occupied),
         in_bounds=in_bounds,
         collision_free=collision_free,
-        mechanics_authoritative=mechanics_authoritative,
-        compatibility_mode=compatibility_mode,
     )

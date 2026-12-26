@@ -232,6 +232,9 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return all(idle(engine, actor, subject, row) for row in rows)
     if effect.get("summon") and kind in {"on_summon", "swap_places"}:
         return nearest(engine, actor, effect["summon"], actor, effect.get("within_ft")) is None
+    if kind == "swap_places" and (effect.get("area") or effect.get("area_source")):
+        from .effect_kinds import own_areas
+        return not own_areas(engine, actor, effect)
     if kind == "swap_places" or kind == "temp_hp" and effect.get("hit_dice"):
         return subject is actor
     return kind == "condition" and effect.get("condition") == "disarmed" and resolve_disarm_weapon(engine, actor, subject)[1] is None

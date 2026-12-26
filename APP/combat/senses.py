@@ -33,6 +33,7 @@ from .concentration import concentrating_on
 from .creature_types import matches
 from .read_queries import pure, shared_query
 from .gate2_runtime_models import Position
+from .space import point
 from .shot_geometry import sight, sight_action
 from .sight_lines import answers
 from .terrain_occlusion import segment_clear
@@ -107,11 +108,11 @@ def _range(row: dict[str, Any], cl: int) -> int:
     return int(row.get("range_ft") or 0)
 
 
-def compile_grants(owned_ids: list[str], cl: int) -> dict[str, Any] | None:
-    """The bundle's senses: every always-on (or Martial Focus) sense its records give. None when it has none."""
+def compile_grants(owned_ids: list[str], cl: int, own: list[dict[str, Any]] | None = None) -> dict[str, Any] | None:
+    """The bundle's senses: every always-on (or Martial Focus) sense its records give, and its body's ``own``. None when it has none."""
     table = rules()
     owned = list(dict.fromkeys(owned_ids))
-    rows = []
+    rows = list(own or ())
     for record in owned:
         grant = (table.get("grants") or {}).get(record)
         if not grant or grant.get("when") == "active":
@@ -330,20 +331,8 @@ def _footprint_query_key(engine: Any, actor: Any) -> tuple[Any, ...]:
 
 
 def _cells_key(cells: Any) -> tuple:
-    """Hashable form of a footprint or volume cell set, for read-query keys.
-
-    A footprint cell (x, y) and the same square as a Position (x, y, 0) are the
-    same ray endpoint (combat/space.point), so both normalize to (x, y, 0);
-    volume cells keep their real z.
-    """
-    rows = []
-    for cell in cells or ():
-        if hasattr(cell, "x"):
-            rows.append((int(cell.x), int(cell.y), int(cell.z)))
-        else:
-            values = tuple(int(v) for v in cell)
-            rows.append(values if len(values) == 3 else (values[0], values[1], 0))
-    return tuple(sorted(set(rows)))
+    """The squares of a body as a key: a footprint cell (x, y) is the same ray endpoint as (x, y, 0). A body always lists its squares in one order."""
+    return tuple(map(point, cells))
 
 
 @pure

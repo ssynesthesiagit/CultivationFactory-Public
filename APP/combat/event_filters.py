@@ -106,6 +106,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
                   far from, or farther from where whatever bears the owner's mark or area of that name stood at the start; "me": the owner),
+                  in_water, "came into water" (its latest movement began outside),
                   "at a threshold" (a step from it leads over the edge of an area or through a door, gate or window), "crossed a threshold"
                   (its latest movement did),
                   "by 60 <mark>" (another creature that bears the owner's mark of this name is that near to it),
@@ -117,7 +118,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   that many feet of it), unmounted, under_mount (smaller than the owner's mount),
                   unsighted (it cannot see the owner), "feet 5" (it has that much of its movement left this turn),
                   unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
-                  "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
+                  "charged 20" (its latest walk this turn had a straight stretch that long), "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
                   "descended 10" (that many feet down since then, falling or not),
                   commanding (a war standard's aura is up around it, or a creature it called fights for it),
                   "low 15" (no more than that many feet above the ground),
@@ -823,10 +824,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .falling import plan_distance
 
         return plan_distance(engine, who) <= int(state[4:])
-    if state == "in_water":
+    if state in ("in_water", "came into water"):
+        from .movement_history import latest_start
         from .swimming import in_water
 
-        return in_water(engine, who, who.position)
+        return in_water(engine, who, who.position) and (state == "in_water" or not in_water(engine, who, latest_start(engine, who)))
     if state.startswith(("cl below ", "cl above ")):  # "cl below 6": its Cultivation Level is at least 6 lower than the owner's
         from .source_authority import effective_level
 
@@ -874,6 +876,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not (speed(engine, who, "fly") or speed(engine, who, "swim"))
     if state == "unmoved":
         return not walked_ft(engine, who)
+    if state.startswith("charged "):
+        return straight_ft(engine, who) >= int(state[8:])
     if state == "last_standing":  # nobody else of its side is still up
         return not any(other.active and other.current_hp > 0 and other.team_id == who.team_id and other.entity_id != who.entity_id
                        for other in engine.state.actors.values())

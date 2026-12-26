@@ -157,8 +157,6 @@ def presets_for_roster(service, actor_ids):
         if not actor_id.startswith("actor:factory."):
             continue
         project = actor_id.removeprefix("actor:factory.")
-        if not re.fullmatch(r"[0-9a-f-]{8,64}", project):
-            continue
         path = service.userdata_root / "tabletop_presets" / f"{project}.json"
         if path.is_file():
             out[actor_id] = list(json.loads(path.read_text()).values())

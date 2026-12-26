@@ -17,7 +17,7 @@ from itertools import product
 
 from .map_heights import roof_height_ft, walking_height_ft
 from .roof_coverage import roof_regions
-from .space import point, volume
+from .space import point
 
 
 def _xy(cell):
@@ -116,13 +116,11 @@ class RoofGeometry:
     def volume_blocked(self, anchor, footprint=None):
         if not self.surfaces:
             return False
-        occupied = volume(anchor, footprint)
-        if not occupied:
-            return False
-        bottom, top = min(c[2] for c in occupied) * 5, (max(c[2] for c in occupied) + 1) * 5
-        return any(bottom < surface.walk_ft < top and surface.solid_at(x, y)
-                   for x, y in {(x, y) for x, y, _ in occupied}
-                   for surface in self.by_cell.get((x, y), ()))
+        x, y, z = point(anchor)
+        cells, height = ((footprint.occupied_cells((x, y)), max(footprint.width_cells, footprint.height_cells))
+                         if footprint is not None else (((x, y),), 1))
+        return any(z * 5 < surface.walk_ft < (z + height) * 5 and surface.solid_at(cx, cy)
+                   for cx, cy in cells for surface in self.by_cell.get((cx, cy), ()))
 
     def step_blocked(self, start, end, footprint=None):
         """No crossing the slab, including side volumes of a diagonal step.

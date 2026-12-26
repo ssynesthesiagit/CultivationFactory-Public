@@ -738,7 +738,7 @@ def reposition(ctx, row):
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
-    from .typed_executor import _declared_subjects, bears_mark, condition_immune, teleport_blocked, teleport_subject
+    from .typed_executor import _declared_subjects, bears_mark, condition_immune, movement_distance_ft, teleport_blocked, teleport_subject
     from .movement_paths import resolve
     from .movement_steps import measured_from
     from .choice_checkpoints import InvalidChoiceOptions
@@ -750,7 +750,7 @@ def reposition(ctx, row):
     token = row.get("distance_ft")
     by_cl = next((int(value) for low, high, value in row.get("distance_ft_by_cl") or [] if low <= int(ctx.numbers.get("cl") or 1) <= high), None)
     for subject in _declared_subjects(ctx, row, harmful=False):
-        feet = by_cl if by_cl is not None else engine._effective_speed(subject) // (1 if token == "speed" else 2) if token in ("speed", "half_speed") else int(token or 0)
+        feet = by_cl if by_cl is not None else movement_distance_ft(engine, subject, token, ctx.numbers)
         if not subject.active or feet <= 0:
             continue
         hop = f"subject:{subject.entity_id}:{ctx.source}:{feet}:{'teleport' if teleport else 'move'}"

@@ -897,7 +897,14 @@ def standing_share(engine, actor, running):
     """What a jump keeps of its distance: half from a standing start, or all of it for one who doubles that (trait "jump")."""
     from .source_compilation import _traits
 
-    return 1 if running else max([1, *(row["standing_times"] for row in _traits(engine, actor, "jump"))]) / 2
+    return 1 if running else max([1, *(row.get("standing_times", 1) for row in _traits(engine, actor, "jump"))]) / 2
+
+
+def leap_ft(engine, actor):
+    """How high it rises whatever its score and its start (trait "jump", "high_ft"); 0 without one."""
+    from .source_compilation import _traits
+
+    return max([0, *(row.get("high_ft", 0) for row in _traits(engine, actor, "jump"))])
 
 
 def jump_base_height(engine, actor, score):
@@ -916,7 +923,7 @@ def jump_steps(engine, actor, ground_path):
     if not ground_path or not supported(engine, actor, ground_path[-1]) or not profile(engine, actor).can_ascend:
         return 0
     score, next_bonus = jump_score(engine, actor)
-    height = jump_distance(engine, actor, jump_base_height(engine, actor, score), _running_start(engine, actor, ground_path))
+    height = max(leap_ft(engine, actor), jump_distance(engine, actor, jump_base_height(engine, actor, score), _running_start(engine, actor, ground_path)))
     # A condition's rule may let it rise half its Speed.
     from .typed_executor import condition_rules
     if any(rule.get("jump_half_speed") for rule in condition_rules(actor, engine=engine)):
@@ -970,7 +977,7 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
     """
     score, bonus = jump_score(engine, actor)
     result = {}
-    if (score < 14 and not bonus and jump_times(actor) == 1) or not profile(engine, actor).can_ascend:
+    if (score < 14 and not bonus and jump_times(actor) == 1 and not leap_ft(engine, actor)) or not profile(engine, actor).can_ascend:
         return result
     from .falling import supported
     from .creature_passage import endpoint_volumes

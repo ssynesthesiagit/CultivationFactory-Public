@@ -1,0 +1,90 @@
+{
+  "dire": {
+    "name": "Dire",
+    "hd": 2,
+    "ac": 0,
+    "impact": 1,
+    "cue": "It won a feeding ground by driving off everything that tried to eat there.",
+    "sign": "All the tracks around the carcass lead away except one set.",
+    "trait": "Mine to Eat",
+    "rule": "Reaction when a creature within 5 ft of you takes food you are guarding. Spend one Hit Die and make one natural melee attack against it. On a hit it drops the food. No Multiattack.",
+    "answer": "Draw it away from the food first."
+  },
+  "elder": {
+    "name": "Elder",
+    "hd": 4,
+    "ac": 1,
+    "impact": 1,
+    "cue": "It has led successive generations safely along the same route.",
+    "sign": "The youngest cross first. The oldest waits at the dangerous bend.",
+    "trait": "The Old Crossing",
+    "rule": "Reaction when you or a creature you can perceive within 10 ft would trigger a trap or natural hazard. Spend one Hit Die. Before it resolves, lead that creature up to 10 ft by a legal route without provoking Opportunity Attacks. An unwilling creature stays put. Resolve the danger at the new position. You can lead yourself.",
+    "answer": "Cover the exits. It needs a safe place to move."
+  },
+  "ancient": {
+    "name": "Ancient",
+    "hd": 10,
+    "ac": 2,
+    "impact": 2,
+    "cue": "It has survived generations of hunters using the same method.",
+    "sign": "An arrowhead in the old scar bears the seal of a dynasty nobody remembers.",
+    "trait": "I Know That Blow",
+    "rule": "Reaction when hit by a named attack that already damaged you this scene. Spend one Hit Die, roll it and add the result to your AC against this hit alone. The same attack from a different attacker still counts. On a miss, you can move up to half your Speed without provoking Opportunity Attacks.",
+    "answer": "Change attacks, force a save or draw its one Reaction first."
+  },
+  "desolate": {
+    "name": "Desolate",
+    "hd": 8,
+    "ac": 1,
+    "impact": 2,
+    "cue": "It survived a famine that emptied the rest of its range.",
+    "sign": "The grain stores are untouched. The stone troughs have bite marks.",
+    "trait": "Eat the Shelter",
+    "rule": "Action. Spend one Hit Die to tear through an unattended, nonmagical object or section of structure in reach. Deal {crush} Bludgeoning damage to it automatically. If destroyed, consume enough to sustain yourself for a day. This is ordinary nourishment, not a Core meal.",
+    "answer": "Living barriers, cultivated wards and things held by a creature are outside its diet."
+  },
+  "ancient-desolate": {
+    "name": "Ancient Desolate",
+    "hd": 20,
+    "ac": 3,
+    "impact": 4,
+    "cue": "It has worn a migration road through successive settlements that tried to wall it out.",
+    "sign": "Every ruined gate in the valley has a breach at exactly the same height.",
+    "trait": "The Road Was Here First",
+    "rule": "Action. Spend two Hit Dice. Move up to your Speed in one straight line without provoking Opportunity Attacks. You may pass through occupied spaces. Each creature in your path, once, makes a DC {dc} DEX save. Failure: {crush} Bludgeoning and Prone. Success: half damage only. An ordinary wall in the path takes the full roll; stop if it stands. Stop at a cultivated barrier. End in the last unoccupied space reached.",
+    "answer": "Step off the line. It cannot turn, distinguish allies or follow a winding road during this action."
+  },
+  "sacred": {
+    "name": "Sacred",
+    "hd": 12,
+    "ac": 1,
+    "impact": 2,
+    "cue": "A particular living place has survived because this creature returns to tend it.",
+    "sign": "The sick wait at the spring. Nobody brings a hunting bow past the willow.",
+    "trait": "The Spring Remembers",
+    "rule": "At its one tended site, the beast can spend one Hit Die after a creature rests beside it for a minute. Roll the die. The guest regains that many HP and can immediately repeat one save against poison or disease with Advantage. Each guest can benefit once per Long Rest. The beast chooses whom to tend.",
+    "answer": "The gift belongs to that site. Carrying the beast away cannot move the spring. This grants no Tennin shelter."
+  },
+  "imperial": {
+    "name": "Imperial",
+    "hd": 16,
+    "ac": 2,
+    "impact": 3,
+    "cue": "Independent bands of its kind yield the first crossing or the first kill to it.",
+    "sign": "Rival bands gather on the same bank. Nothing crosses until one head turns.",
+    "trait": "First Across",
+    "rule": "Bonus Action. Spend one Hit Die and signal one willing creature of your kind within 60 ft that can perceive you. It can spend its Reaction to move up to its Speed and make one natural attack. This grants neither Multiattack nor a technique. It cannot call another creature in turn.",
+    "answer": "Separate it from those that recognize it or block the signal. It cannot compel obedience."
+  },
+  "primordial": {
+    "name": "Primordial",
+    "hd": 24,
+    "ac": 3,
+    "impact": 5,
+    "cue": "It knew the country before the river changed course or the sea receded.",
+    "sign": "The oldest map is wrong everywhere except along the line of its tracks.",
+    "trait": "The Earlier Country",
+    "rule": "Name one real former route through its home ground. Once per scene, as an Action, spend two Hit Dice to follow up to 120 ft of that route as it once was. The beast alone may cross its vanished shallows, tunnel or ledge using a movement mode it possesses. It must emerge in a free space that can support it. A cultivated barrier still stops it. This deals no damage.",
+    "answer": "Find the old map. It can leave the route only where the present terrain lets it emerge. This is not the Primordial Realm."
+  }
+}
