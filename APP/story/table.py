@@ -44,6 +44,7 @@ ROOM = {**dict.fromkeys(("cross", "gate"), "230 words at most, in four"), **dict
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
+GOES = ("climb", "part", "join")  # with these somebody leaves the others or comes to them
 WAKING = threading.Lock()  # a new page is read once: the first world reads it, and the others take it over
 READS, REMEMBERS = 8, 600  # as many texts at a time get their meaning, and as many meanings are kept at hand
 
@@ -176,27 +177,46 @@ class Table:
 
     def play(self, party_id: int, player_id: int, text: str, kind: str = "you") -> None:
         """Start a turn. It finishes on its own even if the browser is closed."""
-        if kind in ("climb", "part", "join"):
-            with self.world.turn:  # what the others did last is written down first
-                try:
-                    self._record(party_id, self.model())
-                except OSError as problem:
-                    raise ValueError(self._reason(problem)) from problem
-                party_id = self._beside(party_id, player_id, int(text)) if kind == "join" else self._apart(party_id, player_id)
         with self.changed:
-            telling = lambda: (self.live.get(party_id) or {}).get("busy")
-            if kind in ("open", "join"):  # whoever comes to others walks in when the passage being told has ended
-                self.changed.wait_for(lambda: not telling())
-            elif telling():
+            if kind == "open":  # whoever comes to others walks in when the passage being told has ended
+                self.changed.wait_for(lambda: not self._telling(party_id))
+            elif self._telling(party_id):
                 raise ValueError("The game master is still answering.")
-            elif kind not in ("ask", "fight") and (name := fight.others(gm.Scene(self.world, party_id, player_id))):
+            elif kind not in ("ask", "fight", *GOES) and (name := fight.others(gm.Scene(self.world, party_id, player_id))):
                 raise ValueError(f"{name} has a fight before them, and that comes first.")
-            self.live[party_id] = {"busy": True, "who": player_id, "you": text if kind in ("you", "ask") else "", "kind": kind, "text": "", "rolls": [], "turn": self._tick(party_id)}
-            self.changed.notify_all()
-        if kind in ("open", "you", "ask", "join", "part"):
-            with self.world.saving():
-                self._playing(party_id, [player_id, text, kind])
-        threading.Thread(target=self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+            self._takes(party_id, player_id, text, kind)
+        with self.world.saving():
+            self._playing(party_id, [player_id, text, kind])
+        threading.Thread(target=self._goes if kind in GOES else self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+
+    def _telling(self, party_id: int) -> bool:
+        return (self.live.get(party_id) or {}).get("busy", False)
+
+    def _takes(self, party_id: int, player_id: int, text: str, kind: str) -> None:
+        """Everybody there sees from here on that this turn is being played."""
+        self.live[party_id] = {"busy": True, "who": player_id, "you": text if kind in ("you", "ask") else "", "kind": kind, "text": "", "rolls": [], "turn": self._tick(party_id)}
+        self.changed.notify_all()
+
+    @busy()
+    def _goes(self, party_id: int, player_id: int, text: str, kind: str) -> None:
+        """Whoever leaves the others or comes to them goes as soon as what was done last is written down, and their turn is played where they are then."""
+        world = self.world
+        with world.turn:
+            try:
+                self._record(party_id, self.model())
+                with world.saving():
+                    there = self._beside(party_id, player_id, int(text)) if kind == "join" else self._apart(party_id, player_id)
+                    self._playing(party_id)
+            except Exception as problem:
+                return self._failed(party_id, problem)
+        if there != party_id:
+            with self.changed:
+                self._show(party_id, busy=False)
+                self.changed.wait_for(lambda: not self._telling(there))
+                self._takes(there, player_id, text, kind)
+        with world.saving():
+            self._playing(there, [player_id, text, kind])
+        self._turn(there, player_id, text, kind)
 
     def _apart(self, party_id: int, player_id: int) -> int:
         """The trial is taken alone. Whoever leaves companions behind goes on as a party of one, with the story so far."""
@@ -230,7 +250,14 @@ class Table:
     def _playing(self, party_id: int, turn: list | None = None) -> None:
         """Keep the turn being played, so that a restart of the game goes on with it."""
         others = {party: one for party, one in (self.world.setting("playing") or {}).items() if party != str(party_id)}
-        self.world.set("playing", others | ({str(party_id): turn} if turn else {}))
+        self.world.set("playing", others | ({str(party_id): turn} if turn and turn[2] in ("open", "you", "ask", "join", "part") else {}))
+
+    def _failed(self, party_id: int, problem: Exception, lost: str = "") -> None:
+        """The browser gets its text back and the reason, and the log says where it happened."""
+        traceback.print_exception(problem)
+        with self.world.saving():
+            self._playing(party_id)
+        self._show(party_id, busy=False, error=self._reason(problem), lost=lost)
 
     def _tick(self, party_id: int) -> int:
         return (self.live.get(party_id) or {}).get("turn", 0) + 1
@@ -255,6 +282,8 @@ class Table:
                 self._keep_sheets()
                 self._record(party_id, model)  # only if the last passage could not be recorded
                 scene = gm.Scene(world, party_id, player_id)
+                if (held := {"fight": "fight", "bid": "sale"}.get(kind)) and held not in scene.party["data"]:
+                    return self._show(party_id, busy=False)  # it was over by the time that the last passage, a friend's perhaps, had been written down
                 said, meant = text, kind == "you" and fight.looks(scene, text, self._judge)
                 if meant:
                     kind, text = meant
@@ -341,11 +370,8 @@ class Table:
                                                               "settled": settled + ["TIME", "REST"] * bool(scene.leads) + ["FIGHT"] * bool(errand and standing.last(scene)) + (["COIN"] if scene.marks or great.busy(scene) or errand and standing.pays(errand) else []) + ["TIME"] * any("hours" in roll for roll in rolls) + (["HEAL"] if used else []), "used": used and used["name"]}
                     scene.keep()
                     self._playing(party_id)
-            except Exception as problem:  # the browser gets its text back and the reason, and the log says where it happened
-                traceback.print_exc()
-                with world.saving():
-                    self._playing(party_id)
-                return self._show(party_id, busy=False, error=self._reason(problem), lost=text if kind in ("you", "ask") else "")
+            except Exception as problem:
+                return self._failed(party_id, problem, text if kind in ("you", "ask") else "")
             self._show(party_id, busy=False, text="")
             self.write(scene.land["key"])
             try:

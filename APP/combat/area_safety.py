@@ -936,8 +936,9 @@ def standing_dispels(engine: Any) -> None:
         row = zone.trigger_profile.get("dispels")
         if not row or not zone.active:
             continue
-        action = engine.action_catalog[zone.source_definition_id]
-        ctx = Context(engine, engine.state.actors[zone.owner_id], action, None, action.parameters["typed"], [])
+        owner = engine.state.actors[zone.owner_id]
+        action = engine.action_catalog.get(zone.source_definition_id) or zones._area_action(zone, owner)
+        ctx = Context(engine, owner, action, None, action.parameters.get("typed") or {"numbers": zone.trigger_profile["numbers"]}, [])
         held = _end_kinds(ctx, row, zone.affected_cells, row.get("withstood") or ())
         if held:
             zone.trigger_profile = {**zone.trigger_profile, "dispels": {**row, "withstood": [*(row.get("withstood") or ()), *held]}}

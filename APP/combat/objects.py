@@ -798,13 +798,12 @@ def _aspect(engine: Any, source: str) -> str:
 
 def _doubled(engine: Any, actor: Any, obj: Any, source: str, packets: list[tuple[int, str]]) -> bool:
     """Whether this damage is doubled against the object: a mark on the object names the ability's Aspect, a damage type or "any",
-    or a state of the user names the Aspect ("your Water attacks deal double damage to objects")."""
-    marked = {word for mark in ((obj.component or {}).get(MARK_KEY) or {}).values() for word in mark.get("doubles") or ()}
-    if "any" in marked or marked & {str(kind).upper() for amount, kind in packets if amount > 0}:
-        return True
-    aspect = _aspect(engine, source)
-    return bool(aspect) and aspect in {
-        *marked, *(((held.data or {}).get("rule") or {}).get("doubles_objects") for held in (actor.conditions.values() if actor else ()))}
+    or a state of the user, or an area it stands in, does the same with ``doubles_objects`` ("your Water attacks deal double damage to objects")."""
+    from .typed_executor import condition_rules
+
+    doubled = {word for mark in ((obj.component or {}).get(MARK_KEY) or {}).values() for word in mark.get("doubles") or ()}
+    doubled |= {rule["doubles_objects"] for rule in (condition_rules(actor) if actor else ()) if "doubles_objects" in rule}
+    return bool(doubled & {"any", _aspect(engine, source) or None, *(str(kind).upper() for amount, kind in packets if amount > 0)})
 
 
 def creations_vulnerable(ctx: Any, eff: dict[str, Any]) -> None:

@@ -122,7 +122,7 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
         pass  # there a failed word costs a step towards being turned away, and nothing else
     elif cost == "money" and (coin := one["data"]["coin"]):
         lost = -(-coin * mortal.chance.randint(20, 60) // 100)
-        scene.on_coin(scene.marks, name, f"-{lost} CC", f"lost over {stake}")
+        scene.on_coin(scene.marks, name, f"-{lost} CC", "for nothing")
         roll["text"] += f". It costs {name} {mortal.coins(lost)}"
     elif cost == "time":
         roll["hours"] = mortal.chance.randint(2, 6)

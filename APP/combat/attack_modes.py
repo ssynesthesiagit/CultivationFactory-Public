@@ -94,11 +94,16 @@ def provenance_for(engine, actor, target, source):
     return {**frame[3], '_obscuration': frame[4]} if len(frame) > 4 and frame[4] is not None else frame[3]
 
 
-def crossing_cover(engine, actor, target):
+def _weapon_shot(engine, source_id):
+    shot = engine.action_catalog.get(source_id)
+    return bool(shot and ((shot.parameters or {}).get('typed') or {}).get('weapon'))
+
+
+def crossing_cover(engine, actor, target, source_id=None):
     """(cover, AC) that areas give the target of a ranged attack whose path runs through them.
 
     A zone says it in its data: ``shot_cover`` rows {"cover": 2 or 5, "ac": n, "who": whom it shelters ("ally" of the
-    zone's owner; anyone when left out), "within_ft": how near the area the target must stand, "into": the shooter stands
+    zone's owner; anyone when left out), "weapon": only from a weapon's shots, "within_ft": how near the area the target must stand, "into": the shooter stands
     outside and the target inside, "with_posts": [n, less]: with fewer than n of its anchor posts left it gives only that much}.
     """
     from . import zones
@@ -109,6 +114,8 @@ def crossing_cover(engine, actor, target):
     for zone in zones.typed_zones(engine):
         for row in (zone.trigger_profile or {}).get('shot_cover') or ():
             if not zones.continuous_rule_applies(engine, zone, target, {'who': row.get('who') or 'any'}):
+                continue
+            if row.get('weapon') and not _weapon_shot(engine, source_id):
                 continue
             if row.get('into') and (zones.actor_inside_zone(engine, actor, zone) or not zones.actor_inside_zone(engine, target, zone)):
                 continue

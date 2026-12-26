@@ -1459,13 +1459,18 @@ def _listed(states: str | list[str] | None) -> list[str]:
     return [states] if isinstance(states, str) else list(states or [])
 
 
+def _weight(dice: dict[str, Any] | None) -> int:
+    """Twice what these dice roll on average, to compare damage."""
+    return dice["count"] * (dice["sides"] + 1) if dice else 0
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
     thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do, "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
-    no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
+    no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
 
@@ -1516,6 +1521,13 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     _rolled(row, **{word: upgrade["damage"].get(word, 0) for word in ("step", "dice", "each")})
                     if row.get("damage_types") and upgrade["damage"].get("types"):
                         row["damage_types"] = upgrade["damage"]["types"]
+        if least := (upgrade.get("damage") or {}).get("at_least"):
+            for part in [option for option in record.get("options") or [] if option.get("effects")] or [record]:
+                rolled = [row for row in _every_row([part["effects"]]) if row.get("type") == "damage"]
+                most = max(rolled, key=lambda row: _weight(row.get("dice")), default=None)
+                if most and _weight(most.get("dice")) < _weight(least):
+                    most.pop("dice_by_cl", None)
+                    most["dice"] = dict(least)
         for number, more in (upgrade.get("numbers") or {}).items():
             record["more_numbers"] = {**record.get("more_numbers", {}), number: record.get("more_numbers", {}).get(number, 0) + more}
         if upgrade.get("rewrite"):
@@ -1570,7 +1582,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     row["more"] = [*row.get("more", []), upgrade["prepare"]]
         if upgrade.get("answers"):
             record["answers"] = [*(record.get("answers") or []), *upgrade["answers"]]
-        for answer in record.get("answers") or []:
+        for answer in record.get("answers") or [] if upgrade.get("to_answers") else ():
             answer["effects"] = [*answer["effects"], *(upgrade.get("to_answers") or {}).get(answer.get("name"), [])]
         for row in record["effects"] if upgrade.get("to_events") else ():  # "when <that ability> grants ...": it rides its trigger
             if row["type"] == "on_event":
@@ -2682,6 +2694,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
     ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], int(numbers["cl"])) for key in ids if key in mechanics}}
+    from .mythic import Dao
+
+    dao = Dao(owner_sheet, ids, mechanics, int(numbers["cl"]), authority.get("aspect_names") or {})
+    realm_gifts = {row["mechanic_id"]: row for row in dao.gifts()}
+    mechanics, ids = {**mechanics, **realm_gifts}, [*ids, *realm_gifts]
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])), int(numbers["cl"]))
     ids, mechanics = with_imprints(ids, mechanics)
     mechanics = with_repeats(ids, mechanics)
@@ -2703,6 +2720,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who, "numbers": numbers, "aspect_names": authority["aspect_names"]}
     arts = immortal.arts(owner_sheet, mechanics, who, ids)
     mechanics, ids = {**mechanics, **arts}, [*ids, *arts]
+    territories = {row["mechanic_id"]: row for row in dao.territories(mechanics)}  # last: an art is made of the Domain itself
+    mechanics, ids = {**mechanics, **territories}, list(dict.fromkeys([*ids, *territories]))
     owner_sheet, skill_features = compiled_skill_sheet(owner_sheet, ids, mechanics, mods, pb, diagnostics)
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
@@ -3164,7 +3183,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 if compiled is not None:
                     rows, extra, choice_entry = compiled
                     for index, row in enumerate(rows):
-                        row["ability_mods"] = dict(mods)  # "+ your Constitution modifier" (typed_reactions _generic_amount formulas)
+                        row.update(ability_mods=dict(mods), no_reaction=True)  # "+ your Constitution modifier" (typed_reactions _generic_amount formulas)
                         # "free" describes Reaction economy only; a paid one, and one of several uses of the same thing, still needs consent.
                         if _has_a_price(row) or mechanic.get("optional"):
                             row["optional"] = True
@@ -4065,6 +4084,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from . import concentration
 
     bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
+    bundle["realm_gifts"] = dao.shown(realm_gifts.values())
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),
                                      "limits_by_cl": copy.deepcopy(concentration.rules().get("limits_by_cl") or [[1, 1]])}
     # Each of these keeps the bundle when it answers None.
@@ -4924,7 +4944,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                          "who": trigger.get("who") or "hostile",
                          **({"roster": str(trigger["who"]).strip().lower()} if trigger.get("who") else {}),
                          "effects": copy.deepcopy(trigger.get("effects") or []),
-                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner") if key in trigger}})
+                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner", "voluntary") if key in trigger}})
     blocks = _area_blocks_for_cl(area, (typed.get("numbers") or {}).get("cl"))
     # The parts a choose-N menu's options give the area (combat/effect_eligibility.py zone_parts): the picked options' own rules for
     # who is inside, difficult ground, obscurement and enter/start effects.

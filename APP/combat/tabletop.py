@@ -2841,7 +2841,7 @@ INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],
                    insight_boundaries: dict[str, dict[str, Any]] | None = None, numbers: dict[str, Any] | None = None,
-                   texts: dict[str, str] = {}) -> dict[str, Any]:
+                   texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = []) -> dict[str, Any]:
     """Everything the character has, with its full rules text, grouped for reading and searching.
 
     Each entry says how the table handles it: ``action`` (a button runs it through the engine;
@@ -2855,7 +2855,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     reaches it for every id the character owns, so an automated benefit, a partly
     implemented one and one the fight skips no longer share one status. The
     sentence is added as ``automation`` only for those entries. ``texts``: what the
-    abilities the character made itself say of themselves, by id.
+    abilities the character made itself say of themselves, by id. ``realm_gifts``: what
+    its Dao gives it from Cultivation Level 21 on (mythic.Dao.shown).
     """
     # General display boundary for every library record; the sheet and authority
     # retain verbatim evidence, while the table reads the builder's projection.
@@ -2904,7 +2905,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             status = "info"
         elif button:
             status = _button_status(button)
-        elif record_id in automated or kind == "Version":
+        elif record_id in automated or kind in ("Version", "Realm gift"):
             status = "auto"
         else:
             status = "gm"
@@ -3012,6 +3013,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         for technique in techniques or []]
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},
+        {"key": "dao", "title": "Your Dao", "entries": [entry(row, "Realm gift") for row in realm_gifts]},
         {"key": "path", "title": "Path & Subpath", "entries": path},
         {"key": "techniques", "title": "Forged Techniques", "entries": forged_rows},
         {"key": "arts", "title": "Immortal Arts", "entries": [entry(row, "Immortal Art") for row in of("Immortal Art")]},
@@ -3029,7 +3031,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         groups.append({"key": "equipment_reference", "title": "Equipment rules", "entries": references})
     # Forged Technique buttons use their own ids; match them to the library by name.
     forged = {button["label"]: button for button in buttons if ".forged." in str((button.get("combat") or {}).get("source_definition_id") or "")}
-    for item in groups[2]["entries"]:
+    for item in forged_rows:
         button = forged.get(item["name"])
         if button:
             item["button_id"] = button["id"]

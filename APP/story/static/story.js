@@ -688,14 +688,20 @@ function lower() { if (history.state === "sheet") history.back(); else document.
 
 function open(id) { card = id; side(); lift(); }
 
+/** The side is drawn anew whenever somebody has moved. What stood open there stays open, and it stays where it was read. */
 function side() {
   const box = document.querySelector("#side");
-  if (tab === "standing" && !view.standing) tab = "you";
+  if (["standing", "sect"].includes(tab) && !view[tab]) tab = "you";
+  const what = `${view.you.id} ${card || tab}`, before = box.dataset.what === what && box.querySelector(".side-page"), down = before ? before.scrollTop : 0;
+  const opened = before ? [...before.querySelectorAll("details[open] > summary")].map(each => each.textContent) : [];
+  box.dataset.what = what;
   const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, sect: SECT[view.sect?.order], you: "You", here: "Here", map: "Map", journal: "Journal" }[key]);
   const one = card && view.known.find(each => each.id === card);
   box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], ...view.sect ? ["sect"] : [], "you", "here", "map", "journal"].map(choose),
     el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
     el("div", { className: "side-page" }, (one ? about(one) : { standing, sect, you, here, map, journal }[tab]()).filter(Boolean)));
+  for (const each of box.querySelectorAll("details > summary")) if (opened.includes(each.textContent)) each.parentElement.open = true;
+  box.querySelector(".side-page").scrollTop = down;
 }
 
 /** What the character lives by: the errands on offer, what they pay, what that buys, and the next level. */
@@ -823,7 +829,7 @@ function arts(idle) {
     idle && practice > 0 && open.length ? el("section", { className: "group" }, el("h3", {}, "What you could learn"),
       el("p", { className: "muted" }, `Practice takes days, and a roll decides whether it was enough. You can still learn ${practice} this way before your next level.`),
       lesson && el("p", {}, `You were shown ${lesson}. With that the next one takes a day, and you roll twice and keep the better one.`),
-      el("ul", {}, open.map(one => { const of = pick("Of these, yours", asked(one)); return art(one, of, button("Practise it", () => send("practise", `${one.name}=${of.chosen}`))); }))) : null,
+      el("ul", {}, open.map(one => { const of = same(`yours ${view.you.id} ${one.name} ${JSON.stringify(one.asks)}`, () => pick("Of these, yours", asked(one))); return art(one, of, button("Practise it", () => send("practise", `${one.name}=${of.chosen}`))); }))) : null,
     idle && view.own && same(`own ${view.you.id} ${view.you.purse} ${view.you.merit} ${JSON.stringify(view.own)}`, () => making(view.own))];
 }
 
@@ -850,7 +856,7 @@ const long = takes => !takes ? "some days" : takes === 1 ? "a day" : `${takes} d
 
 /** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
 function book(one, idle) {
-  const { look, mend, shut, kind, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = pick("The art it begins with", firsts.map(each => priced(each, view.arts.pool.name)));
+  const { look, mend, shut, kind, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each, view.arts.pool.name))));
   const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
   return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
     mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),

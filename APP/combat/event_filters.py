@@ -124,7 +124,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "low 15" (no more than that many feet above the ground),
                   tethered (the owner's tether holds it, or their chain, whip, rope or hook reaches it),
                   "larger 2" (at least two sizes larger than the owner), "size Large" (Large or smaller), "borne <item key> <part>" (it has that
-                  item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), mount_ready (it rides a mount that has not acted this turn),
+                  item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), lower_realm (a lower Mythic Realm), mount_ready (it rides a mount that has not acted this turn),
                   "wielding <words of ``with``, comma between>", "<state>|<state>" (either),
                   "3 of <state>|<state>|<state>" (at least that many of them),
                   "holding 3 <pool>" (at least that many points of it),
@@ -582,15 +582,16 @@ def last_turn(engine: Any, actor: Any) -> set[str]:
 
 
 def _repeats(engine: Any, actor: Any, name: str | bool, event: dict[str, Any]) -> bool:
+    """A technique is known by its own id, a plain attack by its button."""
     from .typed_reactions import _typed
 
     if name is True:
-        return any((used.get("option_of") or used.get("source")) == event.get("source_id")
-                   for used in (_typed(engine, one) for one in last_turn(engine, actor)))
-    held = next((one for one in actor.conditions.values() if one.condition_id.endswith("." + name)), None)
-    used = held and next((_typed(engine, one.source_definition_id) for one in reversed(engine.events) if one.event_type == "INTENT_ACCEPTED"
-                          and one.actor_id == actor.entity_id and one.sequence < held.applied_sequence), None)
-    return bool(used) and (used.get("option_of") or used.get("source")) == event.get("source_id")
+        before = last_turn(engine, actor)
+    else:
+        held = next((one for one in actor.conditions.values() if one.condition_id.endswith("." + name)), None)
+        before = held and [next((one.source_definition_id for one in reversed(engine.events) if one.event_type == "INTENT_ACCEPTED"
+                                 and one.actor_id == actor.entity_id and one.sequence < held.applied_sequence), "")]
+    return any(event.get("source_id") in (one, used.get("option_of") or used.get("source")) for one in before or () for used in (_typed(engine, one),))
 
 
 def weapon_words(typed: dict[str, Any]) -> set[str]:
@@ -1216,6 +1217,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .dynamic_size import CATEGORIES, current_category
 
         return CATEGORIES.index(current_category(engine, who)) >= CATEGORIES.index(current_category(engine, owner)) + int(state[7:])
+    if state == "lower_realm":
+        from .mythic import realm
+        from .unmaking import cultivation_level
+
+        return realm(cultivation_level(engine, who)) < realm(cultivation_level(engine, owner))
     if state == "lower_cl":
         from .unmaking import cultivation_level
 

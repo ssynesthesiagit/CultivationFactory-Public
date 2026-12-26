@@ -710,6 +710,10 @@ def burn_data(ctx: Any, eff: dict[str, Any]) -> dict[str, Any]:
 
 
 def burn_worth(data: dict[str, Any]) -> float:
+    if data.get("ongoing_effects"):  # Burning with dice of its own, such as Magma's
+        from .typed_amounts import average_amount
+
+        return sum(average_amount(row, data["numbers"]) for row in data["ongoing_effects"])
     count, sides = (int(part) for part in (data.get("burn_dice") or "0d0").split("d"))
     return data["burn_flat"] + count * (sides + 1) / 2 if count else data["burn"]
 
@@ -3334,12 +3338,12 @@ class Gate2Engine:
                 before_damage(self, actor, target, spec, attack_context)
             # The branch's transient packet preparation: after hit/critical
             # choices and snapshots, immediately before this strike's actual
-            # damage draw. Fixed/no-damage packets bypass roll-only providers;
+            # damage draw. Packets without damage bypass it;
             # absent callbacks preserve the native resolver's predecessor
             # behaviour. Both seams run before the same damage draw and neither
             # consumes the other's state.
             prepare_damage = spec.get("prepare_damage_roll")
-            if prepare_damage is not None and spec.get("damage") is not None and spec.get("fixed_damage") is None:
+            if prepare_damage is not None and spec.get("damage") is not None:
                 prepare_damage(self, actor, target, spec)
             damage_spec = spec.get("damage")
             if damage_spec is None:
@@ -4064,7 +4068,7 @@ class Gate2Engine:
             cover = 0
         else:
             from .attack_modes import crossing_cover
-            crossed, sheltered = crossing_cover(self, actor, target)
+            crossed, sheltered = crossing_cover(self, actor, target, source_id)
             cover = max(cover, self._raw_cover_bonus_actor_to_actor(actor, target), crossed)
         cover = max(cover, spec.get("declaration_cover", 0))
         if cover == 2 and any(rule.get("half_cover_is") for rule in condition_rules(target)):
@@ -4594,15 +4598,19 @@ class Gate2Engine:
         leaving = [hostile for key, hostile in before.items() if key not in after and key not in ignore_oa_from]
         if not leaving:
             return ()
-        projected = mover.model_copy(deep=True, update={'position': previous})
-        if bool(projected.turn_flags.get('disengaged')):
+        if bool(mover.turn_flags.get('disengaged')):
             return ()
-        return tuple(sorted(
-            hostile.entity_id for hostile in leaving
-            if projected.turn_flags.get('spark_step_ignore_oa_from') != hostile.entity_id
-            and not self._opportunity_refused(hostile, projected)
-            and (hostile.entity_id not in getattr(self, 'typed_actor_ids', set())
-                 or typed_reactions.wants_opportunity_attack(self, hostile, projected, ask=False))))
+        def strikes(hostile):
+            """Whether it would strike a mover that leaves its reach from here, wherever the step goes."""
+            key = ('oa_strikes', hostile.entity_id, previous.x, previous.y, previous.z)
+            if key not in cache:
+                projected = mover.model_copy(deep=True, update={'position': previous})
+                cache[key] = (projected.turn_flags.get('spark_step_ignore_oa_from') != hostile.entity_id
+                              and not self._opportunity_refused(hostile, projected)
+                              and (hostile.entity_id not in getattr(self, 'typed_actor_ids', set())
+                                   or typed_reactions.wants_opportunity_attack(self, hostile, projected, ask=False)))
+            return cache[key]
+        return tuple(sorted(hostile.entity_id for hostile in leaving if strikes(hostile)))
 
     def _opportunity_refused(self, reactor: ActorState, mover: ActorState) -> bool:
         """Whether an engine rule refuses this Opportunity Attack: charm, a creature-passage protection, granted

@@ -57,12 +57,15 @@ def modifier_key(effect):
 
 
 def once_gate(engine, actor, key, period, *, spend=False):
-    """Check or spend a turn/round gate using the engine's current round; ``use``: once for each technique, however many it hits."""
+    """Check or spend a turn/round gate using the engine's current round; ``use``: once for each act, whether a technique, however
+    many it hits, or all of a creature's walking in its turn."""
     if key is None:
         return False
     if period == 'use':
         intent = getattr(engine, '_active_intent', None)
         now = f"{engine.state.round_number}:{getattr(intent, 'intent_id', '')}:{getattr(intent, 'state_version', '')}"
+        if getattr(getattr(engine, '_active_candidate', None), 'kind', None) == 'MOVE':
+            key, now = f"{key}:walk:{intent.actor_id}", engine.state.round_number
         if spend:
             actor.turn_flags[key] = now
         return spend or actor.turn_flags.get(key) == now

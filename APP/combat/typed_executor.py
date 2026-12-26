@@ -1613,6 +1613,10 @@ def swapped_types(ctx: Context, kinds: list[str]) -> list[str]:
     """``kinds`` and those the user's states let its techniques of an Aspect, or all that are Qi-powered, deal instead: a state's "swap_types"
     {"aspect" or "qi_powered": true, "type"}."""
     more = [held.data["swap_types"] for held in ctx.actor.conditions.values() if (held.data or {}).get("swap_types")]
+    if ctx.typed.get("aspect"):
+        from .mythic import dao_types
+
+        kinds = dao_types(ctx, kinds)
     return [*kinds, *(row["type"].upper() for row in more if row["type"].upper() not in kinds and (
         ctx.typed.get("aspect") == row["aspect"] if row.get("aspect") else ctx.typed.get("qi_powered") or ctx.numbers.get("_cp_cost")))]
 
@@ -1670,6 +1674,10 @@ def _damage_dice(ctx: Context, dice: "DiceSpec | FlatAmount | None", effect: dic
     """
     if not isinstance(dice, DiceSpec) or dice.count <= 0 or dice.sides <= 0:
         return dice
+    if effect is None or ctx.typed.get("aspect") and "_delayed_zone" not in ctx.damage_cache and effect.get("applies_to") != "self":
+        from .mythic import at_least
+
+        dice = at_least(ctx, dice, strike=effect is None)
     from .creature_types import kind_damage_bonus
     from .roll_modifiers import fold_into_damage
 
@@ -2862,6 +2870,10 @@ def resolve_attack_damage(ctx: Context, effect: dict[str, Any]) -> tuple[Any, li
 
         kinds = [*kinds, *(kind.upper() for held in ctx.actor.conditions.values()
                            for word, more in ((held.data or {}).get("weapon_types") or {}).items() if suits(ctx.typed, {word}) for kind in more)]
+    if ctx.weapon_damage_dice:
+        from .mythic import dao_types
+
+        kinds = dao_types(ctx, kinds)
     return dice, kinds, damage_type, row, weapon
 
 
@@ -3193,6 +3205,14 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     # The resolver invokes this only for real damage rolls.
                     damage_ctx = replace(ctx, targets=[defender], target=defender,
                                          damage_packet_kind=primary_kind)
+                    if (fixed := resolved_spec.get("fixed_damage")) is not None:  # no roll, so nothing changes one: only the Dao Body can stand behind it
+                        from .mythic import at_least
+                        dice = at_least(damage_ctx, resolved_spec["damage"], strike=True)
+                        if dice.sides > 2:  # rolled now
+                            dice = dice.model_copy(update={"modifier": dice.modifier + fixed - 1})
+                            resolved_spec["fixed_damage"] = None
+                        resolved_spec["damage"] = dice
+                        return
                     from .path_numbers import before_damage
                     resolved_spec["damage"] = before_damage(damage_ctx, defender, _damage_dice(damage_ctx, resolved_spec["damage"]))
                 spec["prepare_damage_roll"] = prepare_damage_roll

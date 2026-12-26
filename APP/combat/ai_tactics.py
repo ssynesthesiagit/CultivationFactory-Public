@@ -199,6 +199,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             elif foes and action.parameters.get("gated_damage"):
                 damage = max(damage_against(action, actor.entity_id, engine.state.actors[foe.entity_id]) for foe in foes)
             utility = int(action.parameters.get("rider_utility") or 0)
+            if any(e.get("type") == "creature_bar" and e.get("applies_to") == "self" and e["bar"].get("attack") == "any" for e in effects):
+                utility = 0  # it could no longer attack: a way to scout, never one to win the fight
             kinds = {e.get("type") for e in effects}
             non_damage_zone = "zone" in kinds and _plain_zone_effects(typed)
             if non_damage_zone:
