@@ -296,6 +296,26 @@ drawn, and comes out when the matter turns.
 - The gaoler put a rival's son on the hanging list to get his own boy a place. Only the prize list shows the hours the accused spent locked in his examination cell during the murder.
 - The son hired a gang to kill his rival. He paid {who} to hide the notice because it pardons any hired hand who names his employer.
 
+## The plate at the gate of a small school says Earth, and an inspector stands barefoot in the yard and says that he feels something else. When he has finished his tea he is going to send for the wardens. Then the school is shut, and thirty pupils go home to families who have sold a field for it. {who} has sold one too, and wants {name}, who belongs to nobody here, to find out what is under the wash house before the inspector does. The tea will last an hour, they say. It is a large pot.
+- A pupil of nine has been breathing in a way of her own, at night, because it is nicer. It has gone into the ground, and the ground likes it.
+- The teacher sold the plate years ago and had a copy made. The true one said what is down there.
+
+## A fever is going through one quarter, and the doctors of the dispensary call it Wood in the wrong place and prescribe iron water. It helps everybody except nine households. {who} has drawn up a list of the nine, and says that they have nothing in common, neither the well, nor the trade, nor the street. Tomorrow the quarter will be walled up. {who} offers {name} two silver to go to the nine houses as a stranger and ask what no neighbour may ask.
+- The great-grandparents of the nine shared something out among themselves in a flood year, and swore that there had been no tenth family.
+- It is being carried from door to door with the free medicine, to those whose houses somebody would like to buy.
+
+## A teacher has been brought before a board of three, because she lit a lamp with an art that stands in no column. She is to show it again at noon in the open yard. If it fails she pays a fine, and if it works nobody has ever heard of such a person again. {who} pays {name} three silver to see to it that it fails. She will not do it herself, they say. She is proud, and has told the whole market to come.
+- One of the three on the board can do it too, has hidden it for thirty years, and is more afraid of noon than she is.
+- She knows what happens to those with whom it works. She wants to be taken there, for her teacher went the same way.
+
+## An officer of the Phase Bureau has set up his painted board on the square, in front of eighty frightened levies who are to march against raiders in the morning. The enemy is Fire, he explains, and so they get buckets. {who} has come from one of the villages and says that nobody there carried a torch: the houses burned from inside, with the people asleep. The officer has no board for that. He will have {who} flogged for spreading unrest, unless {name} can show him before dark what the enemy is.
+- The raiders buy the houses' own hearths beforehand, from the servants, for one copper each.
+- The officer has known since the last village. He also has orders about how many of the eighty are to come back.
+
+## In the examination hall a candidate has answered the question about the phase of an echo, correctly, and there was no correct answer. The papers have been locked away. {who} saw the sheet by accident, and has not slept since. They want to be rid of what they read before the green caps ask them, and will tell {name}, who is only passing through, for nothing, tonight. If nobody takes it from them they will have to write it down, and it wants to be written down.
+- The candidate has been dead for eleven years, and sits the examination every time.
+- It is the first half of something. Whoever has heard it dreams the second half, and says it aloud in their sleep.
+
 # The sect
 
 ## The count of the outer dormitory has come out one too many again, and lots have been drawn for who stays awake and finds out which of the sleepers is not one of them. It has fallen on {name}. {who} was holding the bag. Whoever finds out is let off the paddies until the new moon. The last one who tried says that there is nobody, and has asked to sleep in the stable.
