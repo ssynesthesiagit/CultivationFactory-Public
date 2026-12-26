@@ -23,7 +23,7 @@ import re
 
 import numpy as np
 
-from . import dao, mortal, spirits
+from . import dao, mortal, signs, spirits
 from .world import DAY, named, plain
 
 PRESSED = ("stronger", "weaker", "asking")
@@ -42,6 +42,8 @@ TURNS = 1 / 4  # how often something so big that it could change somebody does
 COMMON = .5  # how much of what everybody tends to do is left in a choice; the rest is the person's own
 
 HOW = ("take what they want by force or by threat", "give way or give something up", "go around it, with a lie, a trade or a better moment", "refuse, or do what nobody expects")
+LEANS = {"LEAD": 0, "RUSH": 0, "GIVE": 1, "BEAR": 1, "BEND": 2, "DARE": 2, "HOLD": 3, "SHOW": 3}  # and which of them the hour of a day leans to
+LEAN = .7  # how hard it leans: about twice as many take that way
 ACTS = "({name} has a will of their own. Without being asked they {how}: one thing they do or say in this passage, out of what they want, that changes the scene. Leave it out if {player} now makes it impossible.)"
 
 
@@ -179,14 +181,22 @@ def meanings(texts: list[str], embed) -> list[list[float]]:
     return embed([f"title: none | text: {text}" for text in texts])
 
 
-def pick(own: list[float], everybody: list[float]) -> int:
-    return mortal.chance.choices(range(len(HOW)), [exp(mine + COMMON * common) for mine, common in zip(own, everybody)])[0]
+def pick(own: list[float], everybody: list[float], hour: int = -1) -> int:
+    return mortal.chance.choices(range(len(HOW)), [exp(mine + COMMON * common + LEAN * (way == hour)) for way, (mine, common) in enumerate(zip(own, everybody))])[0]
 
 
-def does(one: dict, pressed: str, score: int = 0) -> int:
+def does(one: dict, pressed: str, score: int = 0, hour: int = -1) -> int:
     """Which of the four ways this person takes. A friend is spared, an enemy is not."""
     at = PRESSED.index(pressed)
-    return pick(like(one["data"]["being"], score)[at], network()["everybody"][at])
+    return pick(like(one["data"]["being"], score)[at], network()["everybody"][at], hour)
+
+
+def toward(scene, one: dict | None, pressed: str = "") -> int:
+    """Which of the four ways somebody takes with the character. The hour of the character's day leans on it, and more on somebody without a mind of their own."""
+    hour, player = LEANS[dao.OF[signs.hour(scene)[0]]], scene.actor
+    if not one or "being" not in one["data"]:
+        return pick([0] * len(HOW), [0] * len(HOW), hour)
+    return does(one, pressed or before(one, player), scene.world.bond(one["id"], player["id"]), hour)
 
 
 def around(scene, words: str) -> list[dict]:
@@ -202,9 +212,7 @@ def before(one: dict, player: dict) -> str:
 
 def will(scene, one: dict, words: str) -> str:
     """How somebody here acts of their own accord, now that the player has said or done this."""
-    player = scene.actor
-    pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else before(one, player)
-    return HOW[does(one, pressed, scene.world.bond(one["id"], player["id"]))]
+    return HOW[toward(scene, one, "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else "")]
 
 
 def acts(scene, words: str) -> str:

@@ -27,7 +27,7 @@ sys.path.insert(0, str(APP))
 from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
 from factory_authoring.insight_sources import MANUAL_KINDS, TREASURE_KIND
 from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
-from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
+from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections
 from tools.typed_mechanics_helpers import (
     _FINAL_FIELDS,
     _coverage,
@@ -361,27 +361,6 @@ def compile_catalog_sections(sections: dict) -> None:
             "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step": ("Severing, Flying Formations & Sword-Step", "Sword-Qi Step"),
         },
     }
-    # Register every C1A typed-authority source: the pack names its pinned
-    # Bible section, so the compiled store is the single place the source
-    # hash and anchor are checked.
-    from catalog.service import C1A_TYPED_AUTHORITY_PATH
-
-    c1a_pack = json.loads(C1A_TYPED_AUTHORITY_PATH.read_bytes())
-    for record_id, entry in c1a_pack.get("records", {}).items():
-        source = entry.get("source") or {}
-        path = str(source.get("path", ""))
-        if not path.startswith("authority/bible/"):
-            raise ValueError(f"C1A record {record_id} does not cite a Bible section: {path}")
-        locator = register_bible_section(
-            sections,
-            path.removeprefix("authority/bible/"),
-            int(str(source["anchor"]).split(":")[1]),
-            record_id,
-        )
-        if locator["source_hash"] != source.get("source_hash"):
-            raise ValueError(f"C1A record {record_id} source hash does not match the Bible section")
-        sections[locator["path"]][str(locator["line_start"])].setdefault("c1a_record_ids", []).append(record_id)
-
     for chapter, entries in packet_headings.items():
         for record_id, title in entries.items():
             heading, inline_name = title if isinstance(title, tuple) else (title, None)

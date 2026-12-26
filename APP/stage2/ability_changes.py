@@ -7,7 +7,6 @@ returning the unchanged prior state.
 """
 from __future__ import annotations
 
-import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -16,16 +15,9 @@ from stage2.legacy_service import _block
 
 
 @lru_cache(maxsize=1)
-def published_records() -> dict[str, Any]:
-    path = Path(__file__).resolve().parents[1] / "catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json"
-    return json.loads(path.read_text(encoding="utf-8"))["records"]
-
-
-@lru_cache(maxsize=1)
 def published_path_records() -> dict[str, Any]:
     """The native source-bound Path/feature records also consumed by Stage 2.
 
-    Unlike old proof packs, current installs retain native ns1r formula IDs.
     Root-only authority loading is read-only and never opens a project store.
     """
     from non_aspect_authority.service import NonAspectAuthorityService

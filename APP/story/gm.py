@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, souls, standing, stones, treasures
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, signs, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -364,7 +364,7 @@ class Scene:
         """Everything said so far: summaries of the old, the recent word for word."""
         old = self.world.rows(f"SELECT text FROM ({recaps(self.party)} ORDER BY id DESC LIMIT 8) ORDER BY id")
         parts = ["EARLIER", *(row["text"] for row in old)] if old else []
-        recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside", "sign")]
+        recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
     def sheet(self, one: dict) -> str:
@@ -489,7 +489,7 @@ class Scene:
         inside = world.thing(place["place"]) if place["place"] else None
         today = days.season(self.land, world.now)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
-                f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}"]
+                f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         away = world.now - self.party["data"].get("last", world.now)
         if away > DAY:

@@ -38,30 +38,6 @@ class OwnerItemChoicesRequest(StrictModel):
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
-class HumanTrustApproval(StrictModel):
-    archive_sha256: str = Field(pattern="^[a-f0-9]{64}$")
-    approved_by: str = Field(min_length=1, max_length=200)
-    confirmation: str = Field(min_length=1, max_length=200)
-
-
-class PackageRequest(StrictModel):
-    package_name: str
-    human_trust: HumanTrustApproval | None = None
-    challenge_id: str | None = None
-    nonce: str | None = None
-
-
-class PackageChallengeRequest(StrictModel):
-    package_name: str
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class FoundationHandoffPrepareRequest(StrictModel):
-    package_name: str
-    output_name: str = "Tianxia_Foundation46_RC2_ContentPack_v1_0_0.zip"
-    authorize_stage_repairs: bool = False
-
-
 class CombatFactoryMatchRequest(StrictModel):
     """A test fight with finished Factory characters."""
 

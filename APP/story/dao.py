@@ -144,6 +144,12 @@ def nature(one: dict) -> str:
     return first if most >= PLAIN and most - next_ >= AHEAD else ""
 
 
+def tried(scene) -> str:
+    """The very opposite of their nature, if their day has it in it: that is a day that puts them to the test."""
+    way, lines = ACROSS.get(nature(scene.actor)), signs.of(scene.world, scene.actor)["now"]["lines"]
+    return way if way in (OF[lines[:3]], OF[lines[3:]]) else ""
+
+
 def against(one: dict) -> str:
     """The last thing they did that goes against all the rest of it, in their own words."""
     other = ACROSS.get(nature(one))
@@ -177,9 +183,9 @@ def answers(scene, text: str, ask) -> dict:
     mine, (hour, moves), marks, order = nature(one), signs.hour(scene), [], ""
     lived = {each: weight * FADES for each, weight in data.get("lived", {}).items()}
     data["lived"] = lived | {way: lived.get(way, 0) + 1}
-    data["deeds"] = [*data.get("deeds", []), {"text": text, "way": way, "sign": signs.of(scene.world, one)["cast"]["hanzi"]}][-KEPT:]
+    data["deeds"] = [*data.get("deeds", []), {"text": text, "way": way}][-KEPT:]
     if "path" in data and way == mine:
-        data.update(calm=data.get("calm", 0) + 1 + moves, unrest=max(0, data.get("unrest", 0) - 1))
+        data.update(calm=data.get("calm", 0) + 1 + (moves or bool(tried(scene))), unrest=max(0, data.get("unrest", 0) - 1))
         order = TRUE
         marks.append({"type": "rest", "text": "Something in you has come to rest, and wants to be put into words: you find it under You" if ripe(one) else "Something in you comes to rest"})
     elif "path" in data and way == ACROSS.get(mine):
@@ -218,11 +224,10 @@ def claim(one: dict, said: str) -> str:
 
 
 def view(one: dict) -> dict:
-    """What the player sees of all this: what they did, a figure that nobody explains, how it sits with them, and what they have said."""
+    """What the player sees of all this: what they did, how it sits with them, and what they have said."""
     data = one["data"]
-    ways = sorted(data.get("lived", {}), key=lambda way: -data["lived"][way])[:2]
     odds = ODDS[min(data.get("unrest", 0), len(ODDS) - 1)]
-    return {"words": data.get("dao", ""), "deeds": [{key: deed[key] for key in ("text", "sign")} for deed in reversed(data.get("deeds", []))], "lines": [line for way in ways for line in WAYS[way][0]] if len(ways) == 2 else None,
+    return {"words": data.get("dao", ""), "deeds": [deed["text"] for deed in reversed(data.get("deeds", []))],
             "odds": odds and f"{one['name']} {odds}.", "ripe": ripe(one)}
 
 

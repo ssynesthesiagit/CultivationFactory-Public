@@ -247,7 +247,7 @@ def envies(scene, rival: dict, what: str) -> None:
     """Somebody else wanted what the character has now, and may not leave it at that."""
     world, one = scene.world, scene.actor
     world.feels(rival["id"], one["id"], -2, f"wanted the {what}, which they have now")
-    if mind.does(rival, "weaker", world.bond(rival["id"], one["id"])) == 0:
+    if mind.toward(scene, rival, "weaker") == 0:
         one["data"]["followed"] = {"who": rival["id"], "what": what}
 
 

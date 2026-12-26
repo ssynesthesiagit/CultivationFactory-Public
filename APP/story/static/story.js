@@ -385,8 +385,8 @@ const begun = new Map(), same = (asks, make) => begun.get(asks) || begun.set(ask
 function reading() {
   const { ways, kits, rests, odd } = view.offer, alone = Boolean(view.you.way);
   const taken = name => form.querySelector(`[name=${name}]:checked`).value, way = () => ways.find(one => one.name === taken("way")), open = () => way().opens[path.chosen], homes = () => view.offer.homes.filter(one => open().homes.includes(one.id));
-  const card = (name, value, checked, title, ...text) => el("label", { className: name === "way" ? "way" : "way plain" }, el("input", { type: "radio", name, value, checked }),
-    name === "way" && hexagram(ways.find(one => one.name === value).lines), el("span", {}, el("strong", {}, title), text));
+  const card = (name, value, checked, title, ...text) => el("label", { className: "way" }, el("input", { type: "radio", name, value, checked }),
+    el("span", {}, el("strong", {}, title), text));
   const books = el("fieldset"), kit = el("fieldset"), known = el("textarea", { id: "known", rows: 2, maxLength: 240 });
   const path = pick("Your path", [], () => paths());
   const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", []);
@@ -422,20 +422,19 @@ function forming() {
   const reach = reaching(view.standing.ripe);
   const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", `${reach.text()} | ${form.querySelector("[name=form]:checked").value}`); } },
     el("p", { className: "dao" }, "The storm is over, and something in you is open and waits for a form."),
-    el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way plain" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
+    el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
       el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()), does(one))))),
     reach.all, el("button", { className: "primary" }, "Let it take this form"));
   return form;
 }
 const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}. `), each.text)));
 const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." } };
-const hexagram = (lines, moves = [], hour) => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map((whole, at) => el("i", { className: `${whole ? "" : "broken"} ${moves[at] ? "moves" : ""} ${at === hour ? "hour" : ""}`.trim() })).reverse());
 
 const plainly = text => text.replace(/\s+/g, " ").trim();
 
-/** What somebody did when it counted, in their own words, each under the sign of its day. What it says about them is theirs to find out: the figure is drawn and never explained. */
+/** What somebody did when it counted, in their own words. What it says about them is theirs to find out. */
 function self(idle) {
-  const { words, deeds, lines, odds, ripe } = view.nature;
+  const { words, deeds, odds, ripe } = view.nature;
   if (!words && !deeds.length) return null;
   const say = () => {
     const said = el("textarea", { id: "known", rows: 3, maxLength: 240, required: true });
@@ -445,14 +444,7 @@ function self(idle) {
   return el("section", { className: "group self" }, el("h3", {}, "Yourself"), words && el("p", { className: "dao" }, words),
     idle && ripe ? same(`self ${view.you.id} ${words}`, say) : null,
     odds && el("p", { className: "at-odds" }, odds),
-    deeds.length ? el("div", { className: "counted" }, lines && hexagram(lines), el("div", {}, el("p", { className: "muted" }, "When it counted"),
-      el("ul", {}, deeds.map(({ text, sign }) => el("li", {}, el("span", { lang: "zh-Hant", ariaHidden: "true" }, sign), text))))) : null);
-}
-
-/** What the day stands under, and what it turns into. The page says no more about it than the old book would. */
-function omen({ lines, moves, line, hanzi, name, seen, becomes }, how = "") {
-  const sign = (figure, title, text) => el("div", { className: "sign" }, figure, el("div", {}, el("strong", {}, title), el("p", {}, text)));
-  return el("section", { className: `omen ${how}` }, sign(hexagram(lines, moves, line), `${hanzi} ${name}`, seen), becomes && sign(hexagram(becomes.lines), `It turns into ${becomes.hanzi} ${becomes.name}`, becomes.seen));
+    deeds.length ? el("div", {}, el("p", { className: "muted" }, "When it counted"), el("ul", {}, deeds.map(text => el("li", {}, text)))) : null);
 }
 
 async function before() {
@@ -467,13 +459,12 @@ async function before() {
 function drawn(lines) {
   const out = [];
   for (const line of lines) {
-    if (["sign", "note"].includes(line.kind) && line.who && line.who !== view.you.id) continue;  // it is for the player whose character it is about
+    if (line.kind === "note" && line.who && line.who !== view.you.id) continue;  // it is for the player whose character it is about
     if (line.kind === "gm") out.push(passage(line.text, line.id), ...line.data?.picture ? [picture(line.id)] : []);
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
     else if (line.kind === "roll") out.push(rolled(line.data));
-    else if (line.kind === "sign") out.push(omen({ ...line.data, line: undefined }, "dawns"));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to wake, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
     else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
@@ -768,9 +759,8 @@ function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
-  view.way ? el("section", { className: "group my-way" }, hexagram(view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", { className: "muted" }, view.way.principle))) : null,
+  view.way ? el("section", { className: "group" }, el("h3", {}, one.aspect), el("p", { className: "muted" }, view.way.principle)) : null,
   self(idle),
-  one.state !== "dead" && group("This day", [el("li", {}, omen(view.sign))]),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
     view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),
@@ -786,7 +776,7 @@ function you() {
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
   el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason} ${one.kin || ""}`)),
-  view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null];
+  view.soul.past ? el("section", { className: "group" }, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end)) : null];
 }
 
 function here() {

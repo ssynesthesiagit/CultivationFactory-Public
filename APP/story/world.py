@@ -54,6 +54,7 @@ CREATE INDEX IF NOT EXISTS thing_holder ON thing(holder);
 CREATE INDEX IF NOT EXISTS note_thing ON note(thing);
 CREATE INDEX IF NOT EXISTS part_thing ON part(thing);
 CREATE INDEX IF NOT EXISTS line_party ON line(party, id);
+DELETE FROM line WHERE kind='sign';
 """
 
 

@@ -10,8 +10,8 @@ from pathlib import Path
 FOUNDATION_SHA = "df80217c64c0808190c85531095e5e78aa96ff6808be369915f36fbb4189771c"
 CATALOG_AUTHORITY_SOURCE = Path("catalog_authority/cat3/generated/catalog_authority.v1.json")
 CATALOG_AUTHORITY_RUNTIME = Path("Runtime/catalog_authority/cat3/generated/catalog_authority.v1.json")
-TYPED_AUTHORITY_SOURCE = Path("catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json")
-TYPED_AUTHORITY_RUNTIME = Path("Runtime/catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json")
+CREATION_RECORDS_SOURCE = Path("catalog/creation_records.json")
+CREATION_RECORDS_RUNTIME = Path("Runtime/catalog/creation_records.json")
 CATALOG_SPEC_MAPPING = '(str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated")'
 
 
@@ -49,14 +49,13 @@ def main() -> None:
         "packaging/windows_portable/Verify-WindowsPortable.ps1",
         "app/runtime.py",
         str(CATALOG_AUTHORITY_SOURCE),
-        str(TYPED_AUTHORITY_SOURCE),
+        str(CREATION_RECORDS_SOURCE),
         "static/index.html",
         "static/app.js",
         "combat/history_feed.py",
         "combat_gate1/generated/Battlefield.json",
         "combat_gate4/policies/generic_fallback_policy.json",
         "non_aspect_authority/authority/NS1R_AUTHORITY_IDENTITIES.json",
-        "projector/contracts/C2AR1_Stage2_v3_Projection_Contract.json",
         "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
     )
     for rel in required_source:
@@ -116,11 +115,10 @@ def main() -> None:
             portable / "VERSION.json",
             portable / "UserData",
             portable / CATALOG_AUTHORITY_RUNTIME,
-            portable / TYPED_AUTHORITY_RUNTIME,
+            portable / CREATION_RECORDS_RUNTIME,
             portable / "Runtime" / "catalog_authority" / "cat1" / "data" / "canonical_aspects.v1.json",
             portable / "Runtime" / "non_aspect_authority" / "authority" / "NS1R_AUTHORITY_IDENTITIES.json",
             portable / "Runtime" / "non_aspect_authority" / "authority" / "open_ended_compatibility_resolver.py",
-            portable / "Runtime" / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json",
             portable / "Runtime" / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
             portable / "Runtime" / "app" / "core.py",
             portable / "Runtime" / "combat_gate1" / "generated" / "Battlefield.json",
@@ -135,7 +133,7 @@ def main() -> None:
         if digest(packaged_catalog) != digest(source_catalog):
             fail("packaged catalog authority identity differs from the sealed source")
 
-        if digest(portable / TYPED_AUTHORITY_RUNTIME) != digest(root / TYPED_AUTHORITY_SOURCE):
+        if digest(portable / CREATION_RECORDS_RUNTIME) != digest(root / CREATION_RECORDS_SOURCE):
             fail("packaged typed authority identity differs from the sealed source")
 
         names = {path.name.casefold() for path in portable.rglob("*") if path.is_file()}

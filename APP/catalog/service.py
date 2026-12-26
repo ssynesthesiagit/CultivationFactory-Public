@@ -13,8 +13,6 @@ from canonical_catalog import CanonicalCatalogAuthorityService
 from bible_sections import STORE_PATH as BIBLE_SECTION_STORE, section_store
 from contracts.canonical import core_catalog_record
 from contracts.registry import SchemaRegistry
-from content_packs.identity import PACK_HASH_SENTINEL
-from content_packs.membership import record_shipped_pack
 from aspect_component_authority import build_aspect_automatic_component_authority
 from stage2.insight_authority import compile_insight_stage2_authority
 from creation_training_authority import OPEN_ACCESS_CATEGORIES, CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, CREATION_TRAINING_ASPECT_CHANNEL, CREATION_TRAINING_TALENT_CHANNEL
@@ -25,7 +23,6 @@ from app.core import (
     Database,
     FoundryError,
     canonical_json,
-    sha256_bytes,
     sha256_file,
     sha256_json,
     sha256_text,
@@ -41,7 +38,8 @@ CAT3_AUTHORITY_PATH = Path(__file__).resolve().parents[1] / "catalog_authority" 
 CAT3_SOURCE_DIR = CAT3_AUTHORITY_PATH.parent.parent / "source"
 CAT3_INSIGHT_TYPE_MAPPING_PATH = CAT3_SOURCE_DIR / "INSIGHT_TYPE_MAPPING.json"
 CAT3_INSIGHT_GROUPING_INVENTORY_PATH = CAT3_SOURCE_DIR / "INSIGHT_GROUPING_INVENTORY.json"
-C1A_TYPED_AUTHORITY_PATH = Path(__file__).with_name("typed_authority") / "C1A_Canonical_Typed_Authority_Pack_v1.json"
+# The start of a character's history and its "none yet" answers, which no book reader makes.
+CREATION_RECORDS_PATH = Path(__file__).with_name("creation_records.json")
 APP_ROOT = Path(__file__).resolve().parents[1]
 # Book 6 of the pinned Bible is the printed source of every core-catalog item and Treasure Set.
 ITEM_BIBLE_BOOKS = (
@@ -421,31 +419,15 @@ class CoreCatalogImporter:
         self.factory_root = factory_root.resolve()
         self.owner_root = owner_root or Path(__file__).resolve().parents[1]
 
-    def _apply_typed_authority(self, records: Iterable[dict[str, Any]], pack: dict[str, Any], *, supplemental_pack_id: str = CORE_PACK_ID, supplemental_pack_version: str = CORE_PACK_VERSION, emit_supplemental: bool = True) -> Iterable[dict[str, Any]]:
-        entries = pack.get("records", {})
-        seen: set[str] = set()
+    def _with_stage2_authority(self, records: Iterable[dict[str, Any]]) -> Iterable[dict[str, Any]]:
+        """Path features, Aspects, talents and Insights with what a character's history may do with them."""
         for record in records:
             rid = record["record_id"]
-            entry = entries.get(rid)
             projected_raw = (
                 (record.get("compatibility") or {}).get("factory", {}).get("raw_projection", {}).get("raw_record")
             ) or {}
             is_cat3 = str(((record.get("raw_record") or projected_raw)).get("compiler_version", "")).startswith("CAT3-")
-            if entry:
-                _bind_stage2_authority(record, deepcopy(entry["stage2_authority"]))
-                # C1A is a sealed official design-time normalization for only
-                # these exact source-bound records. Promote this bounded slice
-                # to selectable published authority without changing any other
-                # catalog record or parsing prose at runtime.
-                record["authority"] = "canonical"
-                record["publication_state"] = "published"
-                record["selected_authority"] = True
-                record["unresolved_normalization_notes"] = []
-                allowed_channels = entry["stage2_authority"].get("allowed_channels") or []
-                if allowed_channels:
-                    record["acquisition_channels"] = list(allowed_channels)
-                seen.add(rid)
-            elif record.get("content_type") == "path_feature" and isinstance(record.get("minimum_cl"), int):
+            if record.get("content_type") == "path_feature" and isinstance(record.get("minimum_cl"), int):
                 _bind_stage2_authority(record, {
                     "authority_complete": True,
                     "allowed_kinds": ["level_advance"],
@@ -455,7 +437,6 @@ class CoreCatalogImporter:
                     "trained_choice_capacity": 3,
                     "rule_id": f"catalog.{rid}.path-progression.v1",
                 })
-                seen.add(rid)
             elif is_cat3:
                 raw = record.get("raw_record") or (
                     (record.get("compatibility") or {}).get("factory", {}).get("raw_projection", {}).get("raw_record")
@@ -559,73 +540,32 @@ class CoreCatalogImporter:
                             if not p.get("clause_id")
                             or len(clause_alternatives[p.get("clause_id")]) == 1
                         ]
-                seen.add(rid)
             yield record
-        if not emit_supplemental:
-            return
-        for rid, entry in sorted(entries.items()):
-            supplemental = entry.get("supplemental_record")
-            if not supplemental or rid in seen:
-                continue
-            raw = {"compatibility": {"factory": {"stage2_authority": deepcopy(entry["stage2_authority"])}}}
-            yield _normalize_record(
-                record_id=rid,
-                content_type=supplemental["content_type"],
-                display_name=supplemental["display_name"],
-                source_path=entry["source"]["path"],
-                source_hash=entry["source"]["source_hash"],
-                source_anchor=entry["source"]["anchor"],
-                raw=raw,
-                pack_id=supplemental_pack_id,
-                pack_version=supplemental_pack_version,
-                summary=supplemental.get("summary", ""),
-                dependencies=supplemental.get("dependencies", []),
-                acquisition_channels=entry["stage2_authority"].get("allowed_channels", []) or entry["stage2_authority"].get("allowed_kinds", []) or ["grant-only"],
-            )
-
     def records_for_rebuild(self) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         """The core pack's and the Background pack's projections."""
-        pack = _json(C1A_TYPED_AUTHORITY_PATH)
-        return list(self._core_records(pack)), list(self._background_records(pack))
+        core = [record for reader in (self._paths, self._subpaths, self._cat3_talents_and_aspects, self._foundations, self._items, self._methods)
+                for record in reader()]
+        backgrounds = [record for reader in (self._origins, self._backgrounds, self._tool_proficiencies) for record in reader()]
+        return [*self._with_stage2_authority(core), *self._creation_records()], list(self._with_stage2_authority(backgrounds))
 
-    def _core_records(self, pack: dict[str, Any]) -> Iterable[dict[str, Any]]:
-        base = list(self._paths()) + list(self._subpaths()) + list(self._cat3_talents_and_aspects()) + list(self._foundations()) + list(self._items()) + list(self._methods()) + list(self._source_document_records(pack))
-        yield from self._apply_typed_authority(base, pack)
-
-    def _source_document_records(self, pack: dict[str, Any]) -> Iterable[dict[str, Any]]:
-        """Source documents C1A binds to an event, but no base reader projects.
-
-        starting_state is bound to the RULES_SOURCE_MANIFEST source-document
-        record (tianxia.source.canon.authority.manifest.p2a.json) and C1A
-        carries that record's Stage 2 authority. The manifest is not a catalog of
-        its own, so emit the record from the C1A source binding instead of
-        re-reading the retired reference-source inventory.
-        """
-        for rid, entry in sorted((pack.get("records") or {}).items()):
-            stage2 = entry.get("stage2_authority") or {}
-            if entry.get("supplemental_record") or "starting_state" not in (stage2.get("allowed_kinds") or []):
-                continue
-            source = entry.get("source") or {}
-            source_path = str(source.get("path") or "")
+    def _creation_records(self) -> Iterable[dict[str, Any]]:
+        for rid, row in _json(CREATION_RECORDS_PATH).items():
+            source, authority = row["source"], row["stage2_authority"]
             yield _normalize_record(
                 record_id=rid,
                 content_type="source_document",
-                display_name=Path(source_path).name or rid,
-                source_path=source_path,
-                source_hash=str(source.get("source_hash") or ""),
-                source_anchor=source.get("anchor"),
-                raw={"path": source_path},
-                summary="Reference-only source document bound by the C1A typed authority.",
-                acquisition_channels=["not-selectable"],
-                authority="reference-only",
-                publication_state="validated",
-                selected_authority=False,
+                display_name=row["display_name"],
+                source_path=source["path"],
+                source_hash=source["source_hash"],
+                source_anchor=source["anchor"],
+                raw={"compatibility": {"factory": {"stage2_authority": authority}}},
+                acquisition_channels=authority["allowed_channels"],
             )
 
     def source_inventory_hash(self) -> str:
         paths = [
             CAT3_AUTHORITY_PATH,
-            C1A_TYPED_AUTHORITY_PATH,
+            CREATION_RECORDS_PATH,
             *(APP_ROOT / "authority/bible" / book for book in ITEM_BIBLE_BOOKS),
             FOUNDATIONS_AUTHORITY,
             BIBLE_SECTION_STORE,
@@ -647,7 +587,7 @@ class CoreCatalogImporter:
         `catalog_inventory_hash` hashes exactly these files. The guard test in
         tests/test_empyreal_administrator_lock_inventory.py fails if any importer read falls outside
         this list, so a new importer input cannot be left out of the sync check.
-        Dynamic inputs (typed-pack sources, tool-proficiency evidence, the Aspect
+        Dynamic inputs (the creation records' sources, tool-proficiency evidence, the Aspect
         manifest's compendium, owner Subpath documents) are declared here too.
         """
         from non_aspect_authority.owner_subpaths import load_owner_subpaths
@@ -667,16 +607,10 @@ class CoreCatalogImporter:
             CAT3_AUTHORITY_PATH,
             CAT3_INSIGHT_TYPE_MAPPING_PATH,
             CAT3_INSIGHT_GROUPING_INVENTORY_PATH,
-            C1A_TYPED_AUTHORITY_PATH,
+            CREATION_RECORDS_PATH,
             TOOL_REGISTRY_PATH,
         ]
-        # Dynamic sources are Bible-prefixed only; every typed-pack and tool
-        # registry source on the pinned Bible is declared under APP_ROOT.
-        typed_pack = _json(C1A_TYPED_AUTHORITY_PATH)
-        for entry in (typed_pack.get("records") or {}).values():
-            source_rel = str((entry.get("source") or {}).get("path", ""))
-            if source_rel.startswith("authority/bible/"):
-                paths.append(APP_ROOT / source_rel)
+        paths.extend(APP_ROOT / row["source"]["path"] for row in _json(CREATION_RECORDS_PATH).values())
         registry = _json(TOOL_REGISTRY_PATH)
         for tool in registry.get("tools", []):
             for evidence in tool.get("printed_in", []):
@@ -700,13 +634,6 @@ class CoreCatalogImporter:
             key = _inventory_key(path, self.factory_root, self.owner_root)
             inventory[key] = sha256_file(path) if path.is_file() else "MISSING"
         return sha256_json(inventory)
-
-    def _background_records(self, pack: dict[str, Any]) -> Iterable[dict[str, Any]]:
-        yield from self._apply_typed_authority(
-            list(self._origins()) + list(self._backgrounds()) + list(self._tool_proficiencies()), pack,
-            supplemental_pack_id=BACKGROUND_PACK_ID, supplemental_pack_version=BACKGROUND_PACK_VERSION,
-            emit_supplemental=False,
-        )
 
     def owner_subpath_supplements(self) -> list[dict[str, Any]]:
         """Each owner-authored Subpath pack as projections with its declared version (no writes)."""
@@ -1209,13 +1136,11 @@ class CatalogService:
         with self.db.transaction() as conn:
             background_result = self._install_shipped_pack(
                 conn, backgrounds, factory_root, pack_id=BACKGROUND_PACK_ID, declared_version=BACKGROUND_PACK_VERSION,
-                manifest={"schema_version": "TianxiaFoundry.BuiltinBackgroundPack.v1", "dependencies": []},
-                record_directory="background-records")
+                manifest={"schema_version": "TianxiaFoundry.BuiltinBackgroundPack.v1", "dependencies": []})
             owner_result = [
                 self._install_shipped_pack(
                     conn, item["projections"], factory_root, pack_id=item["pack_id"], declared_version=item["pack_version"],
-                    manifest={"schema_version": "TianxiaFoundry.OwnerSubpathsPack.v1", "dependencies": []},
-                    record_directory="owner-subpaths")
+                    manifest={"schema_version": "TianxiaFoundry.OwnerSubpathsPack.v1", "dependencies": []})
                 for item in supplements
             ]
             self._drop_unshipped_owner_subpath_packs(conn, {item["pack_id"] for item in supplements})
@@ -1225,8 +1150,7 @@ class CatalogService:
                     "schema_version": "TianxiaFoundry.CorePackProjection.v1",
                     "source_inventory_hash": source_hash,
                     "canonical_record_schema": CATALOG_SCHEMA_VERSION,
-                },
-                record_directory="core-records")
+                })
             rows = conn.execute(
                 "SELECT record_id,record_hash,authority,content_type,unresolved_notes_json FROM catalog_records"
                 " WHERE pack_id=? AND pack_version=? ORDER BY record_id,record_hash",
@@ -1290,8 +1214,7 @@ class CatalogService:
                 _drop_pack_versions(conn, row["pack_id"])
 
     def _install_shipped_pack(self, conn, projections: list[dict[str, Any]], factory_root: Path, *,
-                              pack_id: str, declared_version: str, manifest: dict[str, Any],
-                              record_directory: str) -> dict[str, Any]:
+                              pack_id: str, declared_version: str, manifest: dict[str, Any]) -> dict[str, Any]:
         """Install one pack this code ships and make it the pack's published version.
 
         The pack installs under its content identity (_identify_pack): changed
@@ -1312,7 +1235,6 @@ class CatalogService:
                     "pack_hash": pack_hash, "factory_root": installed_path, "record_count": len(projections),
                 }), now),
             )
-            members = []
             for projection in projections:
                 record = core_catalog_record(projection, pack_hash=pack_hash)
                 promote_typed_retained_prerequisites(record)
@@ -1320,7 +1242,6 @@ class CatalogService:
                 del record["record_hash"]
                 encoded = _encoded(record)
                 record_hash = sha256_text(_joined(encoded))
-                semantic = _joined({**encoded, "content_binding": canonical_json({**record["content_binding"], "pack_hash": PACK_HASH_SENTINEL})}).encode("utf-8")
                 record_json = _joined({**encoded, "record_hash": f'"{record_hash}"'})
                 factory = record["compatibility"]["factory"]
                 row_id = conn.execute(
@@ -1344,16 +1265,6 @@ class CatalogService:
                     [(row_id, dependency, "depends_on") for dependency in record["dependencies"]],
                 )
                 self._index_record(conn, row_id, record)
-                members.append({
-                    "record_id": record["record_id"],
-                    "record_hash": record_hash,
-                    "record_path": f"{record_directory}/{record['record_id']}.json",
-                    "semantic_hash": sha256_bytes(semantic),
-                    "semantic_bytes": len(semantic),
-                    "record_bytes": len(record_json.encode("utf-8")),
-                })
-            record_shipped_pack(conn, pack_id=pack_id, version=pack_version, pack_hash=pack_hash,
-                                members=members, installed_at=now)
         _publish_pack_version(conn, pack_id, pack_version)
         return {
             "pack_id": pack_id,

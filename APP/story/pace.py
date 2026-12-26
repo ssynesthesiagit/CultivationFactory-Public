@@ -77,7 +77,7 @@ SEES = ("Investigation", "Perception", "Insight")
 FOUND = " By that {name} finds out what is behind it all, with their own eyes and wits and before anybody tells them: {behind} Show what gives it away, and then say in plain words what {name} knows by it. Nobody there suspects that they know."
 KNOWS = "what is behind it decides it now: {behind}. {name} has found that out by themselves and nobody there suspects it, so for once they know more than everybody they have before them"
 HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
-TESTED = "it puts to the test what {name} has understood about themselves, which nobody there has ever heard: {said} If they stay true to it now, it costs them something dear"
+TESTED = "it puts to the test what {name} is, which nobody there knows of: {said}. What is easy here, and pays, is the very opposite: somebody who {other}. If they stay true to themselves now, it costs them something dear"
 BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
 NEXT = """That matter is over and stays behind. The story goes on {when}: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
@@ -134,7 +134,7 @@ def beat(scene, words: str, ask, away: bool = False) -> dict:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them
         scene.party["data"]["behind"] = ""
-    return {"order": ANSWERED.format(name=name) if left else START.format(name=name) + signs.shape(scene), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
+    return {"order": ANSWERED.format(name=name) if left else START.format(name=name), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "ends": not left, "acts": mind.acts(scene, words)}
 
 
 def secret(scene, beat: dict, rolls: list[dict]) -> str:
@@ -175,13 +175,14 @@ def _turned(scene, words: str, ask) -> dict | None:
 
 
 def _turn(scene, words: str) -> str:
-    """What the matter turns on: what is behind it, what somebody there is like, or nothing but the hour of the day. That gives each of them its shape."""
+    """What the matter turns on: what is behind it, the character's own nature on a day that has its opposite in it, what somebody there is like, or nothing but the hour of the day. That gives each of them its shape."""
     way = signs.turn(scene)
     if behind := scene.party["data"].pop("behind", ""):
         found = scene.party["data"].get("known")
         return f"{(KNOWS if found else BEHIND).format(name=scene.world.thing(found or scene.actor['id'])['name'], behind=behind.rstrip('.'))}, and {way}"  # the sentence it stands in has its own full stop
-    if (said := scene.actor["data"].get("dao")) and mortal.chance.random() < 1 / 3:
-        return f"{TESTED.format(name=scene.actor['name'], said=said)}, and {way}"
+    if other := dao.tried(scene):
+        said = scene.actor["data"].get("dao", "").rstrip(".") or f"somebody who, whenever it counted, {dao.WAYS[dao.nature(scene.actor)][1]}"
+        return f"{TESTED.format(name=scene.actor['name'], said=said, other=dao.WAYS[other][1])}, and {way}"
     if (around := mind.around(scene, words)) and mortal.chance.random() < 2 / 3:
         one = mortal.chance.choice(around)
         if (how := mind.will(scene, one, words)) == mind.HOW[0]:
@@ -227,7 +228,7 @@ def onward(scene, told: str) -> dict:
     text, place, more = hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
-    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + signs.shape(scene, at)
+    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + " " + signs.shape(scene, at)
     return {"left": mortal.chance.choice((2, 3, 3)) * len(scene.living), "leap": {"at": at, "night": (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY, "place": place, "head": f"◇ {when}, {place['name']}", "ask": ask, **more}}
 
 
@@ -310,7 +311,7 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
         return SEEN.format(name=name, matter=more["text"], who=called, other=whom, behind=more["behind"], record="\n".join(people)), who and world.thing(who["place"]) or spot, {**more, "unasked": True, **({"who": who["id"]} if who else {})}
     more = first[1] if first else drawn(world, scene.land["key"], name, called, "Anywhere", PAST, here)
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
-    did = mind.does(who, mind.before(who, one), world.bond(who["id"], one["id"])) if who else dice.randrange(len(mind.HOW))
+    did = mind.toward(scene, who)
     how, level = mind.HOW[did], fight.level(who) if who else dice.choices(*danger.FORCED)[0]
     force = FORCE.format(who=called, is_=danger.stands(level), name=name) * (did == 0)
     if not who:
