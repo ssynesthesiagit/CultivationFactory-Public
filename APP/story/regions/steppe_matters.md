@@ -302,6 +302,54 @@
 - The rider shot at a sack on a dare. He is spending the last of his qi to steer the arrow into the ox instead of the children. Blinding him sends it straight.
 - The rider aimed at a child who caught him selling fodder. His teacher taught him to drop an arrow by shutting his eyes.
 
+## A senior wants a strip off every new felt coat for a winter cover for his horse. {who} has measured the horse and reckons there will be a whole coat left over. They offer {name} the sleeves for getting the scraps before the senior's tailor comes. Otherwise the tailor makes a second cover for a horse he keeps well out of sight.
+- The horse is carrying twins according to the old women who feel the belly. The tailor has been cutting very small blankets.
+- A rider fined a good coat for losing a guest has paid the senior to have one ready by the next river.
+
+## A colt has let a milking stool slip through the boards and gone after it against orders. {who} wants {name} to sit on a bucket in his coat until he catches up. The cream off four pails goes with the coat. If Ganzorig sees the empty place the boy gets a season walking downwind of the mares.
+- The stool has the boy's family tree cut underneath. A child with a hook has offered to sell him another branch.
+- The boy is keeping up easily but has found an old rider sitting on the stool. He needs another hand to get both aboard.
+
+## Three arrows to carry a parcel of salt along the ring. {who} has licked a corner and wants {name} to taste it before they call back to Dagun. A load of bone dust earns nine and a seat by the funeral fire. Say nothing and the drover who wrapped it keeps the price of a proper escort for his father.
+- The white stuff comes from a mound that follows the City. A little hill is already rising in the bed of the cart.
+- The drover has packed good salt round a single finger bone. Under the law of his tent that much of a man can inherit.
+
+## The line for the Marrow Tents stretches along three wagons and a lame woman has to keep up on foot. {who} will give {name} a fine pair of felt boots for carrying her to the front. A rider who can walk waits his turn. A rider carried in gets the next hide and the family of the ox gets the boots otherwise.
+- She has been walking on a broken leg since the last ford. The boots belong to the man who rode over her.
+- Her sons have entered her in a wager on the last old woman walking. They are following with the stakes in a cart.
+
+## {who} borrowed a painted scroll from a travelling judge to show the colts what a boundary looks like on paper. One end is now nailed to a moving wagon and the other to a stake in the grass. They offer {name} the judge's good ink for getting it loose. Soon the whole length of a disputed pasture will tear in two.
+- The judge drove the nail himself to see how far the City takes its law with it. His clerk is measuring the strain.
+- A family has pitched camp on the strip already unwound. Their youngest holds the stake upright and calls it the corner of home.
+
+## One cushion faces the singer of the stars and his voice hardly carries past his knees. {who} has paid four arrows to sit there at the same hour as {name}. They will yield for a drawing afterwards of the way south. If neither moves the singer gives the hour to his grandson and the arrows stay spent.
+- The grandson means to leave tonight and knows only the northern sky. His mother has been buying up all the hours she can.
+- The way south has changed since the singer went blind. He wants two sets of eyes on a star that used to be fixed.
+
+## Getting a broken wheel heard about through the proper drivers takes a whole turn of the rings. {who} has cut the thong on a warning drum and wants {name} to sound the alarm for a raid. They offer a saddle pad stuffed with swan down. At the next dip the wheel comes off under a load of sleeping children.
+- The drum calls every armed rider outwards across the path of the failing wheel. A child has already begun to climb down.
+- A wheelwright stole the iron hoop to pay for a funeral. He can lash the rim with rawhide if given a little clear road.
+
+## A horse trader lent {name} a saddle on the day they needed to look well mounted. Now {who} has brought his terms. Ride one circuit on a vicious grey with a smile and keep the saddle. Otherwise the trader takes it back in front of the buyers and tells them exactly what else went into the fine appearance.
+- The grey has learnt to bite at a smile because the trader shows his teeth before using the whip. He likes singing.
+- A girl in the buyers' party broke the grey herself. She has been told it died and knows the white socks by heart.
+
+## A boy makes a copper at a time telling people when their wagon will next come level with a privy. {who} has bought the whole morning and offers {name} the back half of the ring to work for half the takings. A driver has changed oxen overnight. If the figures are wrong the boy gives the disappointed customers their money back himself.
+- The new oxen came out of a funeral team and slow down at every patch of yellow flowers. The grass ahead is bright with them.
+- A rival boy has hired the privy driver to draw in a little whenever a customer waves from the wrong wagon.
+
+## A dog has brought the same boot to the singers three evenings running. Tonight {who} wants {name} to put a foot in it and see where the dog leads. They will give them the other boot, good hide both, should they get back before dark. At dark the owner of the foot already in it comes to claim the pair.
+- The foot is a wooden one with a hollow heel. The dog has heard a mouse moving its young in there.
+- The owner lost both legs in a winter ride. He pays the dog in fat to bring him somebody with news of the road.
+
+## The children walking behind have made a little City out of sheep bones on wheels. One tiny wagon tips over each time it passes {name}'s bed. {who} will give them a silver buckle to find out which driver the children mean. Otherwise a nervous aunt intends to buy every bone and boil the lot before the next turn.
+- The children set the little wheels by watching a loose hub through a chink in the boards. They have been shouting all morning.
+- The aunt made the first wagon as a girl and lost it in a stream. A fresh strand of weed hangs from its axle.
+
+## A guest has praised the hospitality of the host so warmly that three tents claim the honour of having fed him first. {who} wants {name} to smell the inside of his bowl and choose for a good piece of brisket. Until somebody does he has to eat a full meal at each tent every time they draw level.
+- The first meal was a handful of curds from a barefoot girl. She walks behind the wagons waiting for her bowl back.
+- The guest has been passing the food through a slit in his coat to a thin young wolf. Its nose has begun to show.
+
 # Their own past
 
 ## A rider has come through the camp with a string of horses for sale, and one of them has stopped and called out, as horses do to those whom they know. It is an ugly brown one. It has pushed its head under {name}'s arm. {who} has bought the string this morning, all of it, honestly, from a man in the south. They would sell the brown one, for a horse that is so fond of somebody is of no use to them. But they have found something in its mane, plaited in, quite small, such as is done where {name} comes from, and they ask whether one ought to know what that means.

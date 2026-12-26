@@ -338,6 +338,54 @@ drawn, and comes out when the matter turns.
 - The smith bound a shrine guardian into the steel to spare living throats. He wants the thief killed with an older blade to hide what he did from the lord.
 - The smith taught the steel to curl round cold things so it would slip past armour. He sent for the thief to show the lord what it does on reaching warm flesh.
 
+## An older cousin claims the right shoulder of every jacket worn in his company. That is where the armourer pays to put his mark. {who} offers {name} a share of the left shoulders if they can get the younger ones to turn sideways at inspection. Otherwise the cousin gets the whole fee and the jackets go through another winter thin.
+- The armourer pays for each mark found intact after a bout. The cousin has been teaching a cut that comes in from the left.
+- The marks are the old badge of a company disbanded for running away. An inspector wants to know who has raised it again.
+
+## A junior sent to shave the napes has taken a little crescent out of a retainer's topknot. {who} will do {name}'s cold watch if they claim the stroke as a correction delivered in practice. Otherwise the boy goes back to cutting charcoal with a bill for the value his victim puts on the hair.
+- The retainer ducked under the blade on purpose. Hair taken in a lesson is the last thing he needs for a claim to instruction.
+- The crescent shows a small round patch of scalp bearing another family's mark. His dresser is on the way with a pot of soot.
+
+## The tag says three notches for carrying an empty suit of armour up seven walls. {who} has felt it shift its weight to the better leg. They want {name} to insist on an escort's nine and split the difference. At dusk the porters must take it for three or carry it back down again for nothing.
+- An old campaigner has come home inside it to die on family ground. His daughters paid for the journey at the full rate.
+- The iron has learnt a marching step that ends in a charge. The steward wants to see which gate it goes for when set down.
+
+## The queue for the bone setter is marked down the bath wall in muddy handprints. {who} has both arms in slings. They offer {name} a place ahead of the wrestlers for making two prints side by side. If Okun spots the same broken nail on both she will have the wrestlers decide whose turn it was.
+- The slings hold a pair of dislocated thumbs in the proper position for drawing a bow. A match has been arranged before supper.
+- One wrestler knows how to set the bones himself. He wants a promise about the outcome of the next bout before he offers.
+
+## {who} borrowed a scroll on enduring cold and found a pressed flower between the turns. The lord's aunt has offered a silver for it. They want {name} to witness the sale for half, before Soan comes to wind the silk tight. If it goes back inside, the aunt means to claim the whole scroll as a family letter.
+- The flower opens against a warm palm and shows a little plan of the winter defences scratched in pollen on a petal.
+- The aunt laid it there as a girl to mark where her brother stopped reading. The next exercise killed his teacher.
+
+## Two pupils have come for the one place behind Shiori where a left handed cut can be seen all the way through. {who} offers {name} the place today for the right to practise on them tomorrow. If both kneel there the older families will see two backs in front of them and have both removed.
+- The cut ends behind the teacher at the exact height of a kneeling pupil's ear. Shiori usually leaves a straw head there.
+- A family has offered a winter coat for a drawing of the grip. Only the pupil receiving the cut will see the thumb.
+
+## A petition for a cold bath goes up seven walls in a box. The swelling goes down in half that time, says {who}, generally with the loss of the nail. They have pulled the plug on a rain barrel and want {name} to divert the runnel for a share of the water. Otherwise it pours through the armoury roof.
+- The barrel belongs to a maker of writing brushes who soaks the hair in it. His best white tips are coming through first.
+- The petition box is stuck in the gutter under the spout. A dozen damp requests have begun to open at the folds.
+
+## A retainer paid the smith to fit {name}'s practice grip when their palms first split. Now {who} brings his account and a sword bag. They are to wear his colours in a bout and let a younger son last ten strokes. In return the account burns. At eleven strokes the retainer takes the cost out of the smith.
+- The younger son has promised his mother to lose before the tenth. She has seen what the clan does with a promising boy.
+- A second grip lies inside the bag with a strip of sharkskin turned teeth out. The retainer has paid for fresh blood on it.
+
+## Somebody has laid a strip of clean white cotton under each sleeper's heels. {who} knows the steward pays for the one with the blackest print and offers {name} two notches to exchange theirs for a washerman's sample. Otherwise the steward gets a fair reading by dawn and somebody gets a private summons to the mountain.
+- The black comes from iron working its way back out through the feet. The steward is looking for a teacher who pushes too hard.
+- A washerman has promised to take the place of his daughter on the hot watch. His sample has been rubbed with stove dirt.
+
+## A widow has brought her husband's last bow to the House in the shape of a bent willow rod. {who} wants {name} to straighten it across their knee for the price of a meal. It will settle a slight between families. Left bent till the evening audience it obliges the eldest son to come up and finish the bow himself.
+- The rod was cut to the length of the son's spine. His mother has spent all morning asking which pupils have gentle knees.
+- The husband is still serving on a distant island. A straight rod will release his pay to the woman who has buried him.
+
+## All seven survivors of the sand owe a cup to the first one who fell. {who} has tracked him down selling limpets on the shore. He wants his drink served inside the walls. {who} will pay {name} in fresh shellfish for bringing him in as a supplier. Turn him away and he names the seven before the evening crowd.
+- He carries the tooth of a man who stood on his hand until dawn. He would like the reader to put them together.
+- The limpets cling to any stone they touch. A rival clan has offered him good money for one from each of the walls.
+
+## A little boy of the blood wants a bruise the shape of the family crest before his father gets home. {who} has cut the stamp out of a radish and offers {name} the boy's fine ink cake to mix the colour. If the stain washes off in the bath he means to ask a guardsman for the real thing.
+- His father promised him a pony for the first mark earned in practice. The stable has already been told to saddle the quiet one.
+- The father has the same bruise under his sleeve. The boy heard him crying last night while his dresser tied the cuff.
+
 # Their own past
 
 ## {who} has read {name}'s arm in passing, as people do here, and has read something in it that {name} has never told anybody. They ask no money. They want only to hear how it was, from the beginning, because they have the other half of that story on their own arm. They turn it over. It is the same day.

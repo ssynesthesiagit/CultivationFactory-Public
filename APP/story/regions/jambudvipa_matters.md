@@ -306,6 +306,54 @@ drawn, and comes out when the matter turns.
 - The wife drew the circle to give her husband a way to lose in public. She promised to move back into the hall the day somebody beat him.
 - The teacher drew it round a fever spirit to keep it between his feet. He has been waiting thirty years for his wife to come close enough to push her in.
 
+## A senior wants the first bite of every sweet sent up from the city in payment for teaching the wicks how to refuse gifts. {who} has a box of twelve from a judge and wants {name} to argue that the box counts as one. They can have four of the untouched ones. Otherwise each has a mouthful out of it before the judge arrives for tea.
+- The judge pressed a seal into one sweet before sending it up. He will hear a case today about the senior's teeth.
+- The sweet maker promised a cure for greed in twelve equal doses. His boy is waiting to see who takes the medicine.
+
+## A new wick has promised a whole afternoon of silence and drawn a leaf for calling out the dishes. {who} offers {name} the boy's excellent place under the stair to stand behind him and supply the voice. If he takes the leaf back unused his family will know he missed his first day's earnings.
+- The family have come to eat and know the boy's voice well. His little sister can copy it for a plate of cakes.
+- The promise was made to the cook who has to hear him all day. A written list would suit her very well.
+
+## Three spoons for sweeping petals off the steps sounds fair until {who} lifts one and shows {name} the scorpion underneath. The gardener cut away the bottom of the duty leaf. They want a witness before Chitra for half a basket of flowers. By noon the sweepers go barefoot and the gardener takes home the money for catching the brood.
+- The scorpions are pupils of a teacher who has sworn to take anybody small enough to live under a single petal.
+- A maker of antidotes pays by the live tail. He has already paid the gardener enough to buy sandals for the sweepers.
+
+## A patient can move up the queue at the House of Oils by giving a better account of the pain. {who} wants {name} to speak for a mason who knows only the word hot in the city tongue. He offers a day's work on their roof. Otherwise he sits in the sun saying it to everybody who passes.
+- The mason means the stone he laid this morning. His hand has cooled but the stone is getting hotter under a wooden stair.
+- A clerk translates for a copper and keeps the best words for paying clients. He knows the mason from the other bank.
+
+## {who} has borrowed a painted scroll of the city's births for a lesson on old lives. A fresh baby has appeared on it between the gate captain and his wife. They offer {name} the use of the scroll tonight for finding out whether to take it back with congratulations. A wrong word here can cost the temple a gate.
+- The captain's wife painted the child herself years ago in milk. The warmth of a reader's lap has brought it out.
+- The child belongs to a family living in the rooms over the gate. The painter charges extra for putting in a floor.
+
+## One place remains in the turtle's lesson on waiting. {who} got there first in this life and {name} apparently got there first in another. The turtle will hear both claims in full. {who} offers a place in tomorrow's boat to the river schools for a withdrawal today. The hearing could easily outlast the useful part of the rains.
+- The turtle has already begun teaching. A pupil who leaves the queue gets a little wet mark behind the ear.
+- The boat belongs to a ferryman who accepts promises from past lives. He has a long account to settle with the first passenger.
+
+## The Nine have been considering a drain under the sickroom since the last flood. {who} has drawn it in flour on the practice board and wants {name} to pour a cup through tonight. A dry bed by the wall goes with the work. Left another night the water will reach the shelves of clean linen.
+- An old drain is still there under the floor. The new one will meet it at the room where the masons keep their wages.
+- A family of frogs has taken the damp room on a spoken lease. Their advocate can be heard tuning up under the steps.
+
+## The door opened for {name} at the Birth Office because somebody on the hill spoke well of them. Now {who} brings a request for the same good word on behalf of a man who remembers dying in prison. Give it and the favour is paid. Refuse and the clerk will want to hear both cases again at the public window.
+- The prisoner was the gaoler in the life before that. His former charges have kept their places in the queue since dawn.
+- The clerk wants somebody to recognise his father. He has learnt the particulars of the death so well that the man remembers them too.
+
+## A woman has brought nine empty jars to collect the blessings of the Nine for her new house. Eight are full and the ninth teacher has gone swimming. {who} offers {name} a silver to get a word out of the river on his behalf. The woman moves in at sunset and will leave the ninth room to whoever answers first.
+- A dismissed god has been following the jars uphill with a small bundle of bedding. He can do a very good river voice.
+- The teacher put a blessing in before he left. It sits very low in the clay and asks for a room without windows.
+
+## A lamp has begun to cast the shadow of a gate across the roof. People come up to walk through it for luck and tread on the sleepers. {who} wants {name} to collect a copper a head towards a strip of matting. They can keep the odd copper. Otherwise Mouna means to turn the lamp towards open air.
+- A toll keeper below has noticed a fall in receipts exactly equal to the number of people going home with clean feet.
+- An old woman comes through each evening a little younger. Her son is waiting at the far side with her school clothes.
+
+## The masons want a day free of disputes about who built the hill. They offer a cart of ripe mangoes for an argument so good that everybody stays to hear the end. {who} will give {name} the sunny half of the cart for defending the proposition that the hill built itself. Without an opponent the masons go hungry through another lecture.
+- A stone has applied to speak in support and brought a list of what the hill is owed for the work.
+- A mango seller has promised the same cart to the winning side. His children sit among the listeners with baskets under their feet.
+
+## A boy takes a spoonful of oil to the public lamps every night and comes back with it still balanced on the spoon. {who} has bet a night of reading that he goes all the way round inside the city wall. They offer {name} the first hour for following him. Lose sight of him and both hours go to the boy.
+- At each lamp a different boy takes up an identical spoon. Their grandmother sits halfway round making sure each one gets home.
+- The oil has learnt the way and pulls the boy after it. He would like somebody strong to be near the river gate.
+
 # Their own past
 
 ## A birth-reader's boy has run after {who} with a paper and has given it to the wrong one: it is about {name}. It says who {name} was last time. It is a name, a trade and a sentence of nine words. {who} has read it, for it was open. They hold it out by one corner. They would rather not say anything about it, and they have taken a step back. Once {name} has read it aloud, or had it read, it holds. It could also be burned now. {who} has fire.

@@ -122,9 +122,9 @@ class Bodies:
         homes = [{"id": one["background_talent_choice_id"], "name": one["background_talent_display_name"], "way": self.table._aspect_names()[one["canonical_aspect_id"]], "aspect": one["canonical_aspect_id"], "art": one["canonical_talent_id"],
                   "arts": {path: self._open(new([one["canonical_aspect_id"]], path=path)) for path in dao.PATHS}} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
-        grown = lambda way, path: [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"], path=path)) >= 2]
-        aspects = {dao.aspects()[way]["record"] for way in ways} | {home["aspect"] for home in homes}
-        return {"homes": homes, "versions": _versions([row for aspect in aspects for row in menus.versions.get(aspect, ())]), "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
+        grown = lambda way, path: [home["id"] for home in homes if self._spare(new([dao.every()[way]["record"], home["aspect"]], home["art"], path=path)) >= 2]
+        aspects = {dao.every()[way]["record"] for way in ways} | {home["aspect"] for home in homes}
+        return {"homes": homes, "versions": _versions([row for aspect in aspects for row in menus.versions.get(aspect, ())]), "ways": {way: {path: {"arts": self._open(new([dao.every()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
 
     def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict, versions: list[str]) -> str:
         """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""
@@ -220,7 +220,7 @@ class Bodies:
 
     def _foundations(self, one: dict, options: list[dict]) -> list[dict]:
         """The Foundations that would hold somebody with this path and scripture, those first that suit their Aspects. The forbidden ones never show themselves."""
-        mine, order = dao.aspects()[one["data"]["aspect"]]["record"], [row["id"] for row in options]
+        mine, order = dao.every()[one["data"]["aspect"]]["record"], [row["id"] for row in options]
         suits = lambda key: mine in foundation_mechanics.verified_foundation_records()[key]["compatibility_traits"]["affinity_aspect_ids"]
         random.Random(one["id"]).shuffle(order)  # the same ones every time they look
         return [each for key in sorted(order, key=suits, reverse=True) if (each := _foundation(key))["grade"] != "Forbidden"]
@@ -279,7 +279,7 @@ class Bodies:
         while not (paths := opens(born := past or pick(mortal.backgrounds())["name"])):
             name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect, or no path that people here walk: another past, then another Aspect
         path = pick(list(paths))
-        project = self._make(person["name"], name, level, {"versions": [], "path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
+        project = self._make(person["name"], name, level, {"versions": [], "path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.every()[name]["record"]],
                                                            "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})
         return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
 

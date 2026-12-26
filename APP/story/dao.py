@@ -129,17 +129,23 @@ def scriptures() -> list[dict]:
     return [one for one in methods().values() if re.match("Open Sect|Common|Sect|Major Orthodox Sect", one["access"]) and "decrease" not in one["holds"]]
 
 
+@lru_cache(maxsize=None)
+def _page(aspect: str) -> str:
+    """The words of an Aspect's page."""
+    return f" {' '.join(re.findall(r'[a-z-]+', (ASPECTS / every()[aspect]['file']).read_text(encoding='utf-8').lower()))} "
+
+
 @lru_cache(maxsize=1)
-def _pages() -> dict[str, str]:
-    """The words of every Aspect's page."""
-    return {name: f" {' '.join(re.findall(r'[a-z-]+', (ASPECTS / way['file']).read_text(encoding='utf-8').lower()))} " for name, way in aspects().items()}
+def _pages() -> list[str]:
+    """What a page is compared with: those of the Aspects that a new disciple can wake to."""
+    return [_page(name) for name in aspects()]
 
 
 @lru_cache(maxsize=None)
 def suited(aspect: str, path: str, alone: bool = False) -> list[dict]:
     """The three scriptures of a path closest to an Aspect: those whose themes stand on its page oftener than on the others'. Whoever wakes ``alone`` gets one that wandering people have, and no sect's."""
     often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
-    close = lambda one: sum(often(pages[aspect], theme) / (sum(often(page, theme) for page in pages.values()) or 1) for theme in one["themes"])
+    close = lambda one: sum(often(_page(aspect), theme) / (sum(often(page, theme) for page in pages) or 1) for theme in one["themes"])
     return sorted((one for one in scriptures() if one["path"] == path and not (alone and one["grade"])), key=close, reverse=True)[:3]
 
 
@@ -158,7 +164,7 @@ def _shapes() -> dict[tuple[str, str], tuple[str, list[str], list[str]]]:
 def _near(aspect: str, themes: tuple[str, ...]) -> bool:
     """Whether one of the themes stands on the page of an Aspect much oftener than on the others'."""
     often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
-    return any(often(pages[aspect], theme) >= NEAR * (sum(often(page, theme) for page in pages.values()) or 1) / len(pages) for theme in themes)
+    return any(often(_page(aspect), theme) >= NEAR * (sum(often(page, theme) for page in pages) or 1) / len(pages) for theme in themes)
 
 
 def carries(one: dict, mends: bool = False) -> int:

@@ -44,7 +44,9 @@ def leave(one: dict, source: str, weight: int = 1, **more) -> list[dict]:
 
 
 def _worse(one: dict, mark: dict, weight: int = 1) -> list[dict]:
-    now = min(3, max(mark["weight"] + 1, weight))
+    if mark["weight"] == 3:
+        return []
+    now = max(mark["weight"] + 1, weight)
     mark.update(weight=now, most=max(now, mark["most"]))
     return [{"type": "odds", "text": f"{mark['name']} is worse, and {GRADES[now][0]} by now. {mark['worse']}"}]
 
@@ -89,17 +91,8 @@ def treat(scene, marks: list[dict], name: str) -> tuple[dict, str]:
     mends = dao.carries(one, mends=True)
     roll = mortal.check(one, max(("Medicine", "Cultivation"), key=lambda skill: mortal.able(one, skill)[2]), dc - mends, "advantage" if helper else "")
     if roll["passed"]:
-        mark["weight"] -= 1
-        came = f"It is better, and {GRADES[mark['weight']][0]} now." if mark["weight"] else "It is gone."
-        if not mark["weight"]:
-            data["marks"].remove(mark)
-            if mark["most"] == 3:
-                data["light"] = [*data.get("light", []), "1d4"]
-                marks.append({"type": "got", "text": "What it took to heal has taught them something: 1d4 more on every later breakthrough"})
-            if "holds" in mark:  # the realm that was open and would not settle
-                data["open"], data["boons"] = 2, [*data.get("boons", []), mark["holds"]]
-                marks.append({"type": "got", "text": "What the storm has opened is quiet at last, and waits for a form"})
-        marks.append({"type": "rest", "text": f"{mark['name']}: {came}"})
+        marks += eases(one, mark)
+        came = marks[-1]["text"].partition(": ")[2]
     else:
         mark["after"], came = scene.world.now + DAY, "It has not taken, and the body needs a day before anybody tries again."
         if roll["dc"] - roll["total"] >= 5:
@@ -107,6 +100,21 @@ def treat(scene, marks: list[dict], name: str) -> tuple[dict, str]:
             came = f"It went wrong. {mark['worse']}"
     mortal.staked(roll, f"to be rid of {mark['name']}, after {counted} of treatment")
     return roll, TREATED.format(name=one["name"], days=counted, mark=mark["name"], helped=f"with {helper['name']} at their side" if helper else "alone", feels=mark["feels"], treats=mark["treats"], came=came, when=clock_label(scene.world.now))
+
+
+def eases(one: dict, mark: dict) -> list[dict]:
+    """It is one grade lighter now. Returns what the player should be told, how it stands last."""
+    data, marks = one["data"], []
+    mark["weight"] -= 1
+    if not mark["weight"]:
+        data["marks"].remove(mark)
+        if mark["most"] == 3:
+            data["light"] = [*data.get("light", []), "1d4"]
+            marks.append({"type": "got", "text": "What it took to heal has taught them something: 1d4 more on every later breakthrough"})
+        if "holds" in mark:  # the realm that was open and would not settle
+            data["open"], data["boons"] = 2, [*data.get("boons", []), mark["holds"]]
+            marks.append({"type": "got", "text": "What the storm has opened is quiet at last, and waits for a form"})
+    return [*marks, {"type": "rest", "text": f"{mark['name']}: " + (f"It is better, and {GRADES[mark['weight']][0]} now." if mark["weight"] else "It is gone.")}]
 
 
 def sheet(one: dict) -> list[str]:

@@ -184,6 +184,54 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The bride asked the landlord for another wedding each time her father failed to reach the cave. His porters have just put him down for a rest at the last bend.
 - The landlord stole the wedding from the couple to entertain his blind mother with the music. A wedding ends here as soon as somebody kisses through a veil.
 
+## A senior takes the bright half of every mushroom raised under his lamp. {who} has grown one with the light in a little bead that runs about inside. They offer {name} the dark half for making the cut while the senior holds the cap. Left whole it goes to him at dusk and will light his cave for a year.
+- The bead always runs towards the warmer hand. Tu has a bowl of snow ready for a quite different operation nearby.
+- The senior wants the light for a brother who can see only by it. He has learnt to divide caps very thin.
+
+## A junior has let the end of the measuring cord slip down a crack. He still has hold of something that pulls politely back. {who} wants {name} to take his wrist and swear the boy was helping them. They can have his place at supper by the warm crack. Otherwise he must go wherever the cord goes to recover it.
+- The pull comes regularly whenever somebody upstairs draws a bucket. The water there has begun to taste of hemp and little boy.
+- A buried surveyor wants a reading taken at this end. He can tell the boy where the next good cave will open.
+
+## The slate allows two merit for washing soot off a low ceiling. {who} has crawled in far enough to see the foreman's boots sticking out of it. They offer {name} half the extra pay if they can get Duan down to look before somebody pulls him through. Once the boots go it counts as ordinary washing again.
+- The foreman walks upright on the other side. He charges the people there for a floor nobody underneath is allowed to see.
+- A hot fall sealed him in up to the ankles. The rescue allowance has already gone to the crew who plastered it smooth.
+
+## The infirmary queue goes by the length of time a person can hold a note. The shortest comes first. {who} can manage a good long one and has a stone working out through the cheek. They want {name} to pinch their nose at the right instant for a spare jar of salve. Another hour and the stone will show.
+- The stone has a little face on the outward side. It is singing the long note with its own excellent breath.
+- The nurse knows the trick and lets it pass for a kindness. Today her own boy is standing next in line.
+
+## A trader lent {who} a silk scroll on the understanding that it stayed above the damp. It now measures twice its old length. {who} offers {name} a reading of the new half if they will help wind it up before the trader comes. Otherwise the trader gets an account of the deep passages for the cost of lending a scarf.
+- The silk puts down a line for every sleeping body it passes. One of the longer lines ends inside the trader's pack.
+- A landlord claims the new writing as a survey of his property. He has a very small pair of shears for taking his share.
+
+## There is room for one head under the bell that teaches falling asleep in a din. {who} has put a chin on one lip and left the other for {name}. They propose to share the lesson lying ear to ear. If the keeper sees two faces he will fetch the next sleeper and keep both fees.
+- The bell teaches by exchanging the noise inside the head for the noise outside. One pupil has brought along a persistent scream.
+- The keeper used to learn this way with a friend. He still hears from her on nights when somebody strikes the bell.
+
+## A petition to open a new air hole takes a season to go round the bench. {who} has taken out the first stone already. They offer {name} the cool end of the passage for a bed if they help finish by dawn. Left halfway the draught whistles through the mortar and the whole bench will know exactly where to come.
+- The hole opens into a wine cellar in Guaya. A boy there has his lips to the crack and is blowing for dear life.
+- A small tenant has been keeping winter in there against a rise in rents. Frost is forming on the back of the stone.
+
+## When {name} wanted a good lamp for the inside climb somebody lent the price without interest. {who} has bought the debt. They will snap the tally for a night of borrowing {name}'s eyes while they sleep. Otherwise the tally goes on the rack with the other debts and anybody with enough chalk can buy it.
+- The buyer wants to see who visits a certain sleeper. Both eyes must stay open and the visitor knows how to count.
+- The original lender kept a right to the first thing seen underground. He is waiting with a sack and a little hammer.
+
+## A cough from a crack has been keeping forty sleepers awake. {who} has got it to agree to a change of hours in exchange for a lesson in human speech. They want {name} to teach it a polite greeting and offer a pair of ear pads. If it learns from the hauliers tomorrow it will be a different greeting.
+- The cough belongs to a little vent running straight to the elders. Every word taught here will be used to open a hearing.
+- The hauliers know its old name and have been trying to teach it to call out before a load of stone comes down.
+
+## {who} has found a warm patch on the wall exactly the size of a back. They want {name} to lean there while they trace round them and offer half the takings from hiring it out to the old men. Unless a claim is cut by evening the kitchen will put a row of wet dishcloths up.
+- The patch moves after each use to follow the warmest body. A cook has marked its course all the way from the crack.
+- An old man recognises his wife's stoop in the outline. He would like a little time alone here with a chair.
+
+## A visiting flute player will give a breath crystal for the lowest note anybody can bring him in a bottle. {who} knows a drain where a fine one comes up after supper. They want {name} down by the outlet holding a stopper for half the crystal. Miss it tonight and the drain gets scoured out in the morning.
+- The note holds a boulder clear of the outfall. The scouring crew have orders to stand well back when the sound stops.
+- The flute player has broken an agreement with a cave singer. She will match his price for the stopper on its own.
+
+## The new privy has begun to give excellent advice about bouts. {who} has taken down its last six winners and wants {name} to ask about a seventh, for a share of the wager. It knows {who}'s tread by now and has begun to enquire what became of its own small winnings.
+- The pipe carries talk from the room where Sima pairs the fighters. This morning a mason has been up there reversing the bend.
+- The adviser is saving up for a better address. It has picked a little hollow under the mat where {name} sleeps.
+
 # Ashore
 
 ## The rail ends here, and {name} has stepped out on a plank for the first time, and everybody on the gallery has stopped to watch, because people from the flat country always do the same thing: they look down. {who} has the bets. It is four to one for being sick and nine to one for going back. {who} has a kind face and whispers to {name} what they would pay them for which of the two. A child is standing at the far end of the plank and eats a pear, and does not hold on to anything.

@@ -1,0 +1,254 @@
+# Ranks
+
+## Outer Disciple
+an undyed grey robe and straw sandals, with a wooden rice-measure hanging from the belt
+Twenty share a room. There is an hour of teaching after the paddies and the first floor of the Pavilion for five merit. For a year only duty gets them down to Baizha.
+Kuang wakes {name} by laying a cold bowl against their cheek. "Under the eaves for the count." She shows them how low to bow to breakfast and puts their name against the month's first four turns.
+
+## Inner Disciple
+the same grey cloth, cut longer in the sleeve, and a brass measure with a lip for pouring
+Four to a stove now. They can teach a junior out among the paddies and read upstairs alone. A brass measure gets a sick person seen before the wood.
+Bo reads out the work done since admission, including the days bought off. Elder Fan asks who saw the examination. A witness tips the rice from wood into brass. "Make good the difference," says Fan. Some grains always stick.
+
+## Disciple of the White Measure
+fine grey ramie over a quilted vest and a rice-measure of white jade in a padded sling
+A dry room with its own drain goes with the jade. An elder hears their questions over supper. Even they need a written invitation to go beyond the fence.
+After the last proof Fan puts a city on the scale, a little clay one with its population scratched underneath. {name} must hold out the measure while he pours in seed. "You will answer for the yield."
+
+# Masters
+
+## Senior Sister Kuang
+Disciples' Terrace | Way of the Shield | 5
+She teaches in the passage with a bucket of slops. At first a pupil can keep quite dry. Then she opens the doors and counts the wet beds.
+Takes: A junior who steps between the bucket and a sleeper before looking for a lid.
+Says: "Bring your bedding out here. We'll see how much room you need."
+Forbids: Waking a roomful of people to practise raising an alarm.
+Leaves: She gives the passage back to the boys who dry their small clothes there.
+
+## Ledger Uncle Bo
+Merit Hall | Way of Ink | 6
+Bo draws a gate in the margin of a waste sheet. A pupil has until the ink dries to get a live ant through. He keeps a pot of honey for encouragement.
+Takes: Somebody who can find the stroke where a copied promise begins to bind the copyist.
+Says: "Sit on my left. You'll have to supply your own ants."
+Forbids: Trying a fresh character on paper bearing a living person's thumbprint.
+Leaves: He gives the pupil a receipt for every hour spent at his elbow, down to the last fraction.
+
+## Deacon Hua
+Medicine Fields | Way of Verdant Growth | 7
+She issues each pupil a pruned stick and asks for a pear by the evening. She cuts the first good pear open to see how many years went into it.
+Takes: Anybody who thinks to look at the rings in the wood before eating the fruit.
+Says: "Keep that pip under your tongue until it hurts."
+Forbids: Giving a plant leave to choose its own manure.
+Leaves: She cuts the pupil's name stick down to a wedge for a rattling shutter.
+
+## Elder Dou
+The Kitchens | Way of Alchemy | 9
+Dou starts with a pot of thin gruel. He has the pupil take the heat out of it a spoonful at a time and put it back under the stove.
+Takes: A cook who smells the first trace of brass in a pot of boiling milk.
+Says: "There's a stool by the flue. The last one liked to sit."
+Forbids: Letting a kitchen boy taste anything intended for an elder.
+Leaves: He sends a covered dish to their room with the little stool chopped up for kindling underneath.
+
+## Elder Fan
+Merit Hall | Way of the Harvest | 8
+He can tell by shaking a dry ear how much the reaper left behind in the field. He teaches his pupils to draw that much back through the cut stalk.
+Takes: Someone who leaves enough in a gleaned plot for the ducks to find a supper.
+Says: "Hold out your hands. I'd like to see what runs out between the fingers."
+Forbids: Taking the last heat out of a patch of stubble.
+Leaves: He weighs the pupil's sickle and pays them the going price for old iron.
+
+# Tests
+
+## A level field
+The Lower Terraces | 6 | 2
+Give six holdings an equal depth of water from a single sluice. Kuang goes barefoot along the banks with a red thread tied round each ankle to show the depth.
+- The last bank is slipping. The families below have got their bedding out already and beg for the field to be left dry.
+- A tenant has planted a second crop under the water. Letting his surplus out will wash a fortune in little white bulbs over the edge.
+- The water carries the sleeping sickness of carp. A breeder offers his whole winter store of lime if given time to net his fish.
+- One holding rises to meet Kuang's foot. Its owner says a grandmother lies under it and will settle for a proper burial.
+
+## The narrow circle
+The Threshing Floor | 4 | 2
+Keep a porter on his feet inside a chalk ring through three changes of opponent. Elder Fan sits on the scale beam and calls a halt whenever either of the porter's heels lifts.
+- The porter has been promised an inner berth himself if he can put his escort down. He used to wrestle for a living.
+- Somebody has drawn the circle in bone ash. Each time a foot scuffs the line a little more of the ring closes round the porter's throat.
+- The second opponent is coughing blood into a sleeve. The dispensary boy will stop the bout on a word from anybody inside the chalk.
+- A city buyer wants to see a certain forbidden throw and has offered to cancel a whole village's arrears for a good view.
+
+## The borrowed summer
+Medicine Fields | 8 | 2
+Bring a tray of winter seedlings into flower in time for the afternoon physic. Hua gives out the warmth in stoppered gourds and sits down to watch the bees.
+- There is enough warmth for half the tray. The keeper of the fever beds will lend the rest against a promise of fresh ice tonight.
+- Bees from the adjoining roof carry a yellow dust that makes the flowers barren. The beekeeper's little boy is up there gathering honey.
+- A patient has come to buy the unopened buds. She shows where her jaw locked the last time she drank the full blossom.
+- The gourds have been filled from a sick ox. Every time a cork comes out the beast gets up and tries to plough.
+
+## The city's portion
+The Kitchens | 10 | 3
+Feed the carters of a whole city from one cauldron while their beasts are changed. Dou names the allowance of grain. Two city fathers eat the first bowl and the last.
+- The carters have brought their families out of a flooded ward. The fathers will recognise every extra mouth by the colour of the lips.
+- The cauldron has begun to draw on the bellies nearest the fire. The stokers are fastening their belts on the innermost hole.
+- A salt merchant offers a sack of his best for a pinch of the scrapings. He has a copy of the imperial ban on selling them.
+- A carter drops dead after his bowl. His mates know the signs of marsh fever but the fathers have ordered the kitchen doors barred.
+
+## The long beat
+The Count Tower | 12 | 3
+Take the weight of a drifting terrace on the beat of the drum while a crew changes its ropes. Fan stands a cup of hot tea on the lowest plank and watches it.
+- A funeral below has taken up the same beat. With each stroke the coffin rises a little higher and the bearers hang on.
+- The rope crew have cut loose a field with a man in it. They can still reach him if the whole terrace dips.
+- A crack in the hide will take a patch cut from a grey robe. The only spare belongs to a junior under sentence of expulsion.
+- The terrace is drifting towards its old moorings. An abandoned nursery there is answering the drum with a beat much stronger than the tower's.
+
+# Turns
+
+## Pick the grit out
+The Kitchens | 3 | Perception
+Spread the breakfast rice on black trays and pick out the bits of quartz by lamplight.
+- Dou's little scullion holds up a stone with a perfect white lotus inside it. He has been saving the pretty ones for {name}.
+- An old grinder spits a chip of tooth into his palm. He asks {name} to put it with the other stones.
+
+## Air the mats
+Disciples' Terrace | 2 | Athletics
+Carry twenty rush mats out in the short dry interval when the fields overhead are filling up.
+- Somebody has caught the sun on a strip of copper and brought it round the corner. Even the wall ends smell sweet tonight.
+- Kuang finds a crop of grey buttons growing through the bottom mat. At supper she asks {name} how to cook them.
+
+## Patch the paper lights
+Medicine Fields | 4 | Sleight of Hand
+Paste thin patches over holes in the oiled roofs without letting paste drip on the leaves.
+- A bed of little purses opens in the steady light. Hua gives {name} one to keep needles in, still warm.
+- A leaf sticks to the roof and follows it up in the breeze. The gardener puts the bare stalk behind {name}'s ear.
+
+## Wash the chamber stones
+The Spirit Chambers | 5 | Cultivation
+Draw the heat left by the last occupant into a basin before scrubbing the flags with sand.
+- The bath boy comes by with a covered pail. There is enough heat left for a private bath after the general one.
+- A new occupant sits down and springs straight up again. The bath boy chalks {name}'s measure number on the door.
+
+## Read the faded chits
+Merit Hall | 4 | Investigation
+Match the faint marks on last season's duty slips to the cuts on the returned tallies.
+- Bo finds a day due to a laundress. She comes round with a grey robe so well beaten it feels like silk.
+- A laundress has walked up for nothing. She rubs a wet thumb across {name}'s collar and shows the room what came off.
+
+## Walk the bunds
+The Lower Terraces | 6 | Nature
+Look for the first little fans of silt where crabs have bored through the dividing banks.
+- The mud holds till planting time. A tenant sends up six crabs tied with their own grass, each full of roe.
+- A man comes up to his knees in another man's field. Both ask for {name} by the time they get him out.
+
+## Set the rope
+The Threshing Floor | 2 | Athletics
+Haul the ring rope taut and pad the posts with straw before the juniors come to practise falls.
+- The smallest boy bounces off a post into his first clean throw. He wants {name} to see him do it again.
+- A loose end prints a handsome knot on a pupil's cheek. Her sister brings her round to match it against {name}'s handiwork.
+
+## Hear the petitions
+Merit Hall | 5 | Insight
+Sit amongst the petitioners and find out which of them need a writer before their number comes up.
+- A dyer gets his claim in with time to spare. He teaches {name} the sign for a clerk who expects a present.
+- A deaf petitioner loses her place twice. Her grandson follows {name} about for an hour shouting each word very distinctly.
+
+## Lead the bending song
+The Lower Terraces | 4 | Performance
+Give the first line at each turn of the planting crew and keep pace with the drum above.
+- For once the far bank answers on the beat. From up here the song comes back with the voices of children in Baizha.
+- The last row goes in crooked. Its planter sings the offending line outside {name}'s room long after the lamps go out.
+
+## Rub down the bridge chains
+Scripture Pavilion | 3 | Acrobatics
+Work along the outside of the chain bridge with a pad of wool soaked in bean oil.
+- The keeper opens a window to listen to the first silent crossing in years. A pear comes sailing out of it.
+- A scholar arrives with a black stripe across his good sleeve. He takes down {name}'s particulars with the clean hand.
+
+## Dress the blisters
+Disciples' Terrace | 3 | Medicine
+Go down the line after transplanting and bind the raw places where wet sandal cords have bitten.
+- Pang Dali can get his feet into his sandals again. He shows {name} how to splice the cord round a sore.
+- A girl limps up to Kuang with a dressing full of husks. She kept the knot entire to show who tied it.
+
+## Change the offerings
+The Count Tower | 2 | Religion
+Take down the old cakes from the drum shrine and lay out fresh ones with the cracks underneath.
+- The drummer gives {name} the old cakes in a twist of paper. Broken in half they still sound faintly of thunder.
+- A cake splits during the morning beat. The drummer makes {name} stand beside him and hold the halves together till breakfast.
+
+## Get the ducks in
+The Lower Terraces | 5 | Animal Handling
+Bring the brown ducks off the seed beds in tens through a gap in a wicker fence.
+- The old drake walks beside {name} all the way home. His keeper says that entitles them to the first double egg.
+- Three ducks take the overflow down to the next holding. The keeper sends {name} a bill for their passage back by basket.
+
+## Collect the lamp ends
+Scripture Pavilion | 3 | Persuasion
+Get the readers to surrender their stubs of wax while there is still daylight to find the bridge.
+- One reader finishes early and spends the spare light showing {name} the little pictures hidden in the grain of the desk.
+- A reader goes home by touch with wax in his beard. At breakfast he asks to feel {name}'s face for future reference.
+
+# Called to account
+
+## The Short Measure | Elder Fan | he
+A square of clean paper lies under the measure. Fan has the complainant fill it and the disciple strike it level with a ruler. They speak in that order. Fan listens with his chin on his hands. At the end he folds the paper and gives the sweepings to whichever of the two he believes.
+- fine: Bo dips into their merit for twenty-five and calls out, "Five and twenty returned to the common pot."
+- pain: The broad face of the rice paddle comes down six times across the backs of the thighs.
+- work: For five mornings they stand waist deep in the settling pond pulling hair out of the grating.
+- shame: At every stove they offer an empty measure and say how much it fell short.
+- out: Fan splits the measure along the grain. One half goes down to the stair guard with their likeness. They carry the other to Baizha in their own clothes and can never climb again.
+
+# Asks
+
+## Get the first impression
+Merit Hall | 3 | 1
+{master} needs a rubbing of the duty board before Bo hangs the slips. {name} can get close enough to lay paper on it when they put up the turns for their room.
+- An old promise of marriage comes up through the paper. The girl named in it is waiting by the door with a brazier.
+- Bo wants the rubbing witnessed and filed. The last impression proved that the board was once the lid of a pauper's coffin.
+- A rival has greased the board to take a print of every hand laid on it. A glove will spoil the finer cuts.
+
+## Bring a bowl uphill
+The Kitchens | 4 | 2
+A convalescent wants the thin skin off the first pot of milk. {master} has promised it warm and whole. The kitchen hands know {name} by the sound of their sandals on the boards.
+- The skin has a face on it which opens its mouth for milk. Each spoonful makes it look more like the patient.
+- Another pupil has a prior claim in writing for a burn dressing. There is time to boil again if somebody pays for charcoal.
+- Dou will let the skin go in exchange for the patient's bowl unwashed. The sickroom burns everything that has touched a mouth.
+
+## Find the dry hour
+Disciples' Terrace | 6 | 1
+{master} wants an hour under the eaves to speak privately with a visitor from town. {name} sleeps close enough to the drain to know when the patter stops.
+- A dormitory boy rents the dry boards to a paper maker. He will clear them early if somebody buys the wet sheets.
+- The visitor has given the same hour to a man with a warrant. He is asking which end of the terrace has stairs.
+- A junior listens through the drain with a reed. She offers to show where the other end comes out in the elders' quarters.
+
+## Borrow a length of shade
+Medicine Fields | 5 | 2
+{master} needs the shade of a medicinal plum spread over a sickbed. {name} has the right length of sleeping mat to catch it all in one piece at noon.
+- A nestling has fallen into the shadow and goes flat when lifted. The mother bird is already striking at the gardener's eyes.
+- The shade covers a patch of roots that walk in sunlight. Hua can keep them down if told whose bed needs it.
+- A second shadow lies exactly under the first. The last mat to carry both is still hanging heavy from a funeral pole.
+
+## Count the breaths between strokes
+The Count Tower | 4 | 2
+A lesson of {master}'s keeps going wrong at the change of watch. {name} learnt the morning count quite recently and can still give the length of a beginner's breath.
+- The drummer draws an extra breath for his brother with a crushed chest. Correcting the interval will leave the brother gasping.
+- A little drum under the boards answers a stroke early. Pulling it out will break the wax of the Audit on its cord.
+- The beats agree perfectly up here. Below, a whole planting crew loses a breath whenever the shadow of the tower crosses them.
+
+## Fetch the reader's weight
+Scripture Pavilion | 3 | 1
+{master} left a bronze carp holding a book open at a difficult passage. They want it back. The reader in possession sits opposite {name} at the noon meal and will recognise them.
+- The carp has bitten through to a locked commentary several floors above. The keeper will have to account for the missing words.
+- The reader will lose the use of his eyes again when the weight comes off. He asks for the passage learnt aloud.
+- Three identical fish lie on the desk. A pawnbroker has come up with a ticket for one and a hammer to find the hollow belly.
+
+## Stand in for the wind
+The Seventh Fence | 7 | 3
+{master} wants to know which seals will hold in a gale. {name} can stand on the public side with a winnowing fan and give an honest account of what comes loose.
+- A guard has written his daughter's name on the backs for luck. She begins to blow about on the path below.
+- The first loose seal exposes a hole through which a harvest hand holds out a pay chit several years overdue.
+- Something blows back in the intervals. The guard can shut the gap with his body if somebody promises to pull him clear.
+
+## Return the hired night
+The Spirit Chambers | 8 | 3
+{master} owes a night of quiet breathing to an old acquaintance. The debt can pass through a pupil. {name} will fit the narrow recess where the lender used to sit.
+- The lender has died and two sons have come to collect. Each wants the whole night breathed into his father's share of the estate.
+- The recess gives on to a second occupied cell. With every long breath the other door moves a little further towards its jamb.
+- The lender asks for the night of the trial in particular. In return he offers to take away everything that happened in the dark.

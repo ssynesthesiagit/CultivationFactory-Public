@@ -43,7 +43,11 @@ def matters(key: str) -> list[tuple[str, str, list[str]]]:
 @lru_cache(maxsize=None)
 def errands(region: str, kind: str) -> dict[str, dict]:
     """The work that is given out in a land: its "duties", its "jobs", the "ways" to qi and the "openings". Those of a "town" are "jobs" too."""
-    text = (REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
+    return work((REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8"))
+
+
+def work(text: str) -> dict[str, dict]:
+    """Every errand in a text, by its title."""
     return {title: {"title": title, "place": place, "hours": int(hours), "danger": int(danger), "who": who, "about": about, "wrongs": re.findall(r"^- (.+)$", wrongs, re.M)}
             for title, place, hours, danger, who, about, wrongs in re.findall(r"^## (.+)\n(.+?) \| (\d+) \| (\d)(?: \| (.+))?\n(.+)\n((?:- .+\n?)+)", text, re.M)}
 

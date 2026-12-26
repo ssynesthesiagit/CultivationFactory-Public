@@ -218,8 +218,8 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 #instead[hidden] + form { margin-top: 0; }
 
 .side { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; border-left: 1px solid var(--cf-line); background: var(--cf-panel); }
-.tabs { display: flex; padding: 0 var(--space-5); border-bottom: 1px solid var(--cf-line); }
-.tabs button { min-height: 48px; padding: 0; margin-right: var(--space-5); border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--cf-muted); }
+.tabs { display: flex; justify-content: space-between; padding: 0 var(--space-5); border-bottom: 1px solid var(--cf-line); }
+.tabs button { min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--cf-muted); }
 @media (hover: hover) { .tabs button:hover:not(:disabled) { background: none; color: var(--cf-text); } }
 .tabs [aria-selected="true"] { border-bottom-color: var(--cf-accent); color: var(--cf-text); }
 .side-close { display: none; }
