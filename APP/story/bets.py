@@ -58,6 +58,6 @@ def settle(scene, marks: list[dict], bet: list[int], sides: list[list[dict]], le
     words = {"name": scene.actor["name"], "stake": standing.says(scene, stake), "whom": listed(sides[side])}
     if won is None:
         return BACK.format(**words)
-    gets = max(1, round(stake * (pays(levels)[side] - 1)))
+    gets = round(stake * (pays(levels)[side] - 1), None if standing.of(scene)["unit"] == "merit" else 2)
     standing.pay(scene, marks, gets if won == side else -stake, f"the bet on {words['whom']}")
     return (WON if won == side else LOST).format(gets=standing.says(scene, gets), **words)

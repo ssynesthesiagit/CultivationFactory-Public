@@ -14,10 +14,10 @@ from queue import Empty, SimpleQueue
 import subprocess
 from threading import Lock, Thread
 
-TOOLS = ("apps", "browser_use", "browser_use_external", "computer_use", "goals", "hooks", "image_generation", "memories", "plugins", "shell_tool", "sleep_tool", "tool_suggest", "unified_exec", "view_image",
-         "workspace_dependencies")
+OFF = ("apps", "browser_use", "browser_use_external", "computer_use", "goals", "hooks", "image_generation", "memories", "plugins", "shell_tool", "sleep_tool", "tool_suggest", "unbounded_connection_retries",
+       "unified_exec", "view_image", "workspace_dependencies")
 WORDS = {"web_search": "disabled", "agents.enabled": False, "include_environment_context": False, "include_permissions_instructions": False, "include_apps_instructions": False,
-         "include_collaboration_mode_instructions": False} | {f"features.{tool}": False for tool in TOOLS}  # it only writes
+         "include_collaboration_mode_instructions": False, "skills.include_instructions": False, "tools.experimental_request_user_input.enabled": False} | {f"features.{tool}": False for tool in OFF}  # it only writes
 PATIENCE = 60  # seconds without a word
 PLAIN = str.maketrans("“”‘’", "\"\"''", "*")  # it typesets what it writes, and the story is plain text
 

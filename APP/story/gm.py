@@ -609,11 +609,11 @@ class Scene:
                 getattr(self, "on_" + key.lower())(marks, *(parts + ["", "", ""])[:4])
         return marks
 
-    def save(self, records: list[list[str]]) -> list[dict]:
-        """Write a passage's records, and let its time pass."""
+    def save(self, records: list[list[str]], settled: list[str]) -> list[dict]:
+        """Write a passage's records, but for what the game has settled already, and let its time pass."""
         self.moved = {}
-        marks = self.write(records)
-        if not any(row[0] in ("TIME", "REST") for row in records):
+        marks = self.write([row for row in records if row[0] not in settled])
+        if "TIME" not in settled and not any(row[0] in ("TIME", "REST") for row in records):
             self.on_time(marks, "10 minutes")
         self.party["data"]["last"] = self.world.now
         return marks

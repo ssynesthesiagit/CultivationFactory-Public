@@ -335,9 +335,10 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
 def go(scene, leap: dict) -> list[dict]:
     """Let the time go by and be there. Returns what the player should be told."""
     world, marks = scene.world, []
+    at = max(leap["at"], world.now)  # what went wrong may have cost more hours than were to go by
     if leap["night"]:
         scene.on_rest(marks, "long")
-    world.set("clock", leap["at"])
+    world.set("clock", at)
     if "hidden" in leap:
         hidden.lies(scene, leap["hidden"], atlas.spot(scene), near=True)
     town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city

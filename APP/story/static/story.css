@@ -59,8 +59,8 @@ dt { color: var(--cf-muted); }
 .masters > div { display: grid; gap: var(--space-1); padding: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); }
 .masters p { padding: var(--space-1) var(--space-3); }
 .master { display: grid; justify-content: start; justify-items: start; gap: 0; padding: var(--space-2) var(--space-3); border-color: color-mix(in srgb, var(--cf-rail-text) 45%, transparent); color: inherit; font-weight: 400; text-align: left; }
-.master:hover:not(:disabled) { border-color: var(--cf-rail-text); background: color-mix(in srgb, var(--cf-shadow) 28%, var(--cf-rail)); }
-.master[aria-pressed="true"] { border-color: transparent; background: var(--cf-rail-active); color: var(--cf-on-rail-active); }
+.master[aria-pressed="false"]:hover { border-color: var(--cf-rail-text); background: color-mix(in srgb, var(--cf-shadow) 28%, var(--cf-rail)); }
+button.master[aria-pressed="true"] { border-color: transparent; background: var(--cf-rail-active); color: var(--cf-on-rail-active); }
 
 #away { position: fixed; inset: 0 0 auto; z-index: 3; padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-3); background: var(--cf-chip); color: var(--cf-chip-text); text-align: center; }
 
