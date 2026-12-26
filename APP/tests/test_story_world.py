@@ -629,6 +629,24 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     assert dao.aspects()[before["dao"]]["shadow" if before["wrong"] else "principle"] in play.asked[-2]  # and what lies under it
     shen = play.game.world.named("Old Shen", "person")
     assert shen["data"]["being"] == before["being"]  # what happens to him he remembers, and stays who he is
+    world, embed, of = play.game.world, play.game._embed, lambda: play.game.world.thing(shen["id"])["data"]
+    for often, wrong, feels, moved in ((0, False, -3, False), (1, False, -2, False), (1, False, -3, True), (1, False, 3, False), (1, True, -3, False), (1, True, 3, True)):
+        monkeypatch.setattr(mind, "TURNS", often)
+        with world.saving():
+            world.change(shen["id"], data=before | {"wrong": wrong})
+            world.db.execute("INSERT OR REPLACE INTO bond VALUES(?,?,8,'raised his son')", (shen["id"], who["player"]))
+            world.feels(shen["id"], who["player"], feels, "what was done about the boat")
+        days.born(world, [world.thing(shen["id"])], embed)  # what somebody he loves does to him may break him, or bring him back, and mostly does not
+        assert "shaken" not in of() and (of()["wrong"] is not wrong, len(of()["older"]) == 7, of()["being"] != before["being"] or wrong) == (moved, moved, moved or wrong)
+    with world.saving():
+        mei = world.add("person", "Mei", "a cook", region="empire", place=shen["place"])
+        world.change(shen["id"], data=before | {"wrong": False})
+        world.feels(shen["id"], mei, 6, "feeds him")
+        world.change(mei, "Drowned", state="dead")
+    days.born(world, [world.thing(shen["id"])], embed)
+    assert of()["wrong"] and of()["older"][-1] == "What broke them was the death of Mei."
+    with world.saving():
+        world.change(shen["id"], data=before)
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
     first = counter()

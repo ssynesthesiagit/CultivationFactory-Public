@@ -7,6 +7,7 @@ ways, and this person's own mind takes one, so the past fits whoever they are.
 
 A small network (mind.npz, made by tools/story_mind.py) reads such a life once, in order, and keeps who somebody is as 32 numbers
 (``being``). They stay: whatever happens later is remembered, not written over them, so nobody wears down into everybody else.
+Only the death of somebody they trust, or a great deed of whoever they trust or hate, may change them for good, and it seldom does (``turns``).
 From them and whoever stands there comes how much this person takes, yields, goes around or refuses. The dice have the last word, so
 nobody is ever sure of anyone. In a scene the same network says which of their memories come back to them (``recalls``).
 The game master only writes what it looks like.
@@ -37,6 +38,7 @@ RANKS = (  # what is said of somebody who cultivates, and their level; 0 is by t
     (re.compile(r"\bsenior (?:brother|sister|disciple)\b", re.I), 4),
     (re.compile(r"\bnew disciple\b", re.I), 1),
     (re.compile(r"\b(?:disciple|cultivator)\b(?!')", re.I), 0))
+TURNS = 1 / 4  # how often something so big that it could change somebody does
 COMMON = .5  # how much of what everybody tends to do is left in a choice; the rest is the person's own
 
 HOW = ("take what they want by force or by threat", "give way or give something up", "go around it, with a lie, a trade or a better moment", "refuse, or do what nobody expects")
@@ -114,6 +116,15 @@ def _made(own: dict) -> list[float]:
     net = network()
     made = [heard for name, heard in zip(net["raised"], net["raised.heard"]) if name == own["background"]]
     return reduce(live, [*made, net["daos.heard"][net["daos"] == dao.aspects()[own["dao"]]["key"]][0][int(own["wrong"])]], [0.0] * len(net["hear.bias"]))
+
+
+def turns(one: dict, embed) -> None:
+    """Something has shaken somebody. Most stay who they are. In a few their Dao goes wrong over it, or finds its way back, and it is one of the years that made them."""
+    own = one["data"]
+    what = own.pop("shaken")
+    if mortal.chance.random() < TURNS:
+        own.update(wrong=not own["wrong"], older=[*own["older"], what])
+        own["being"] = reduce(live, hear(meanings(own["older"], embed)), _made(own))
 
 
 def _alone(being: list[float]) -> int:
