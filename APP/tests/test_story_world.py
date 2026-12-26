@@ -15,7 +15,8 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, hidden, manuals, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from combat import aspect_versions
+from story import arts, atlas, body, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, hidden, manuals, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -23,18 +24,23 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 class Sheets:
     """Stands in for the game's own character sheets, which need the whole game around them."""
     ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
-    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
+
+    VERSIONS = [{"id": "version.air.breath_bound_scripture", "group": "Way of Air", "name": "Breath-Bound Scripture", "line": "Hold your breath."},
+                {"id": "version.water.salt_bitter_scripture", "group": "Way of Water", "name": "Salt-Bitter Scripture", "line": "Water burns wounds."},
+                {"id": "version.water.mercy_rain_scripture", "group": "Way of Water", "name": "Mercy-Rain Scripture", "line": "Water heals."}]
 
     def __init__(self):
         self.kept, self.rose, self.fights, self.borne, self.goes = {}, [], [], {}, {"won": 0}
 
     def offer(self, background, ways):
-        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
+        return {"homes": [self.HOME], "versions": {self.HOME["aspect"]: self.VERSIONS[:1]}, "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
 
-    def build(self, one, learned=(), **_):
+    def build(self, one, learned=(), versions=(), **_):
         data = one["data"]
         self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pool": "Qi", "most": 2, "key": "WIS", "scores": data["abilities"], "method": "A Method", "learned": {"tianxia.aspect.ash": 3}, "walks": (),
                                   "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "spare": 1, "foundation": None,
+                                  "versions": [row for row in self.VERSIONS if row["id"] in versions],
                                   "arts": ["tianxia.path.qi_cultivation.feature.qi_sensing", "ASH_BASE_CINDER_BRAND", *learned], "open": [key for key in self.ARTS if key not in learned], "asks": {self.ARTS[0]: [{"id": "gate", "name": "Locking Gate"}]}}
         return one["name"]
 
@@ -67,14 +73,19 @@ class Sheets:
              (("Heaven Tyrant Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
 
     def ahead(self, one):
-        return {"arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": [], "foundations": self.FORMS * (one["body"]["level"] == 4)}
+        known = [*one["body"]["arts"], *(row["id"] for row in one["body"]["versions"])]
+        versions = body._versions([row for row in self.VERSIONS if not aspect_versions.refused(row["id"], known)])
+        return {"versions": versions, "arts": [arts.art(key) for key in one["body"]["open"]], "schools": [], "scores": [], "insights": [], "foundations": self.FORMS * (one["body"]["level"] == 4)}
 
     def forms(self, one):
         return self.FORMS
 
     def rise(self, one, art, *chosen):
-        self.rose.append(chosen)
-        self.kept[one["data"]["project"]].update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation=next((form for form in self.FORMS if form["id"] == chosen[-1]), None))
+        *growth, form, versions = chosen
+        self.rose.append(tuple(growth))
+        mine = self.kept[one["data"]["project"]]
+        mine["versions"] = [*mine["versions"], *(row for row in self.VERSIONS if row["id"] in versions.split())]
+        mine.update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation=next((each for each in self.FORMS if each["id"] == form), None))
         self.learn(one, art)
 
     def end(self, one):
@@ -479,10 +490,10 @@ def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_p
     assert not again.world.setting("playing")
 
 
-def vow(seen, way, path, option, said=""):
+def vow(seen, way, path, option, said="", versions=()):
     """What the page sends when somebody has chosen how they wake, and perhaps said what they know about themselves."""
     this = next(one for one in seen["offer"]["ways"] if one["name"] == way)
-    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], *this["opens"][path]["arts"][:2], said))
+    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], *this["opens"][path]["arts"][:2], " ".join(versions), said))
 
 
 def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(play, monkeypatch):
@@ -516,10 +527,12 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     before = skill()
     path, purse = seen["offer"]["ways"][1]["paths"][0], seen["you"]["coin"]
     *gear, coin = seen["offer"]["kits"][path]["option_a"].split("; ")
-    seen = play.act(who, "You wake.", "TIME | 1 hour", "The climb, summed up.", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always."))  # by now the old lines are folded
+    version, = seen["offer"]["versions"]["tianxia.aspect.air"]
+    seen = play.act(who, "You wake.", "TIME | 1 hour", "The climb, summed up.", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always.", [version["id"]]))  # by now the old lines are folded
     you = seen["you"]
     assert all("another weapon" in thing or {item["name"] for item in you["items"]} & {thing, *thing.split(" or ")} for thing in gear) and you["coin"] == purse + 10 * int(coin.split()[0])  # of some there is a choice
     assert (you["trial"], you["level"], you["aspect"], seen["nature"]["words"]) == ("disciple", 1, names[1], "I answer for it | always.") and seen["place"]["name"] == "Disciples' Terrace"
+    assert seen["arts"]["versions"] == [version] and any(f"now follow {version['name']}" in asked for asked in play.asked)
     assert you["hp"] == you["max_hp"] >= 7 and skill() == before + 2
     assert any("no candidate any more" in asked for asked in play.asked)  # or the game master goes on as if the trial were still to come
 
@@ -1168,7 +1181,9 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
 
 
 def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
-    who, world = disciple(play, merit=30, attained=280)
+    who, world = disciple(play, "Way of Water", learned=["tianxia.talent.water.cleansing_water_action_30_ft_0_cp"], merit=30, attained=280)
+    mine = world.bodies.kept[world.thing(who["player"])["name"]]
+    mine["versions"] = Sheets.VERSIONS[:1]
     seen = play.act(who, "In the margin: nine merit.", "TIME | 5 hours", kind="study", text="In Changping they ask whether the Emperor on the Dragon Throne is still alive. Is he?")  # the town has a secret of its own
     assert world.setting("truths")["p:empire:The Emperor and the Dragon Throne"] in play.asked[-2] and seen["place"]["name"] == "Scripture Pavilion"
     ware = next(one["name"] for one in standing.shelf(gm.Scene(world, who["party"], who["player"])) if one["cost"] <= 26)
@@ -1176,15 +1191,23 @@ def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     seen = play.act(who, "Bitter.", "TIME | 5 hours", kind="pill")
     assert (seen["standing"]["merit"], seen["standing"]["attained"]) == (30 - 4 - 12, 300)
     before, art = seen["you"]["max_hp"], seen["standing"]["ripe"]["arts"][0]
+    versions = seen["standing"]["ripe"]["versions"]
+    assert list(versions) == ["tianxia.aspect.water"]  # Air has its version already
+    rain, = versions["tianxia.aspect.water"]
+    assert rain["name"] == "Mercy-Rain Scripture"  # Cleansing Water closes Salt-Bitter
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
-    seen = play.act(who, "Close.", "TIME | 1 minute", kind="rise", text=f"mat | {art['key']} |  |  | ")
-    assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["merit"]) == (1, 150, 14)
+    with world.saving():  # far from the dormitory, whoever is ready sits where they are
+        world.change(who["party"], place=(inn := world.add("place", "The Halfway Inn", "", region="empire")))
+        world.change(who["player"], place=inn)
+    seen = play.act(who, "Close.", "TIME | 1 minute", kind="rise", text=f"mat | {art['key']}= |  |  |  |  | {rain['id']}")
+    assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["merit"], seen["place"]["name"]) == (1, 150, 14, "The Halfway Inn")
     with world.saving():
         world.change(who["player"], data={**world.thing(who["player"])["data"], "attained": 300})
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
-    seen = play.act(who, "It opens.", "TIME | 1 minute\nREST | long", kind="rise", text=f"chamber | {art['key']} | a school |  | WIS")
+    seen = play.act(who, "It opens.", "TIME | 1 minute\nREST | long", kind="rise", text=f"chamber | {art['key']}= | a school |  | WIS |  | {rain['id']}")
     assert (seen["you"]["level"], seen["standing"]["attained"], seen["standing"]["needed"], seen["standing"]["merit"]) == (2, 0, 600, 6)
     assert seen["you"]["max_hp"] > before and seen["place"]["name"] == "The Spirit Chambers" and seen["lines"][-1]["kind"] == "gm"
+    assert seen["arts"]["versions"] == [Sheets.VERSIONS[0], Sheets.VERSIONS[2]] and f"now follow {rain['name']}" in play.asked[-2]
     assert world.bodies.rose == [("a school", "", "WIS")] and art["name"] in [one["name"] for one in seen["arts"]["known"]] and f"{art['name']}: {art['about']}" in play.asked[-2]
 
 
@@ -1224,7 +1247,7 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     for _ in range(3):
         seen = play.act(who, *told, kind="treat", text=held["name"])
     assert world.now >= began + (7 + 3 + 1) * 1440 and (seen["you"]["open"], len(seen["scars"]["gifts"]), seen["you"]["light"]) == (2, 1, ["1d8", "1d4"])
-    seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art} |  |  |  | Sword Bones")
+    seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art}= |  |  |  | Sword Bones | ")
     assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Sword Bones" and "the Sword Bones. It is calm." in play.asked[-2] and "open" not in seen["you"]
 
     mine["level"] = 4
@@ -1291,6 +1314,7 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
         there.setattr(atlas, "here", lambda scene: {"title": "Heiquan"})
         assert forming.proofs(gm.Scene(world, who["party"], who["player"]))[other["title"]]["place"] == f"{other['place']} of Heiquan"  # another town has another one
     seen = tries(other["title"], 20)
+    assert seen["place"]["name"] == f"{other['place']} of Baizha"
     assert seen["forming"]["all"][0]["proved"] and seen["standing"]["attained"] == 150 and "Iron Oath Skin" in play.asked[-3]
     assert [form["named"] for form in does("sleep")["forming"]["all"]] == [True, False]  # with one thing settled the next may come
     mine["level"] = 4
@@ -1301,14 +1325,14 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
     seen, art = play.game.view(who["party"], who["player"]), mine["open"][0]
     assert [(form["name"], bool(form["crack"])) for form in seen["standing"]["ripe"]["foundations"]] == [("Iron Oath Skin", False), ("Weak Reed Tendons", True)]
     kept = world.thing(who["player"])["data"]
-    seen = does("settle", f"{art} |  |  |  | Weak Reed Tendons")
+    seen = does("settle", f"{art}= |  |  |  | Weak Reed Tendons | ")
     crack = forming.texts()[1]["Weak Reed Tendons"]["crack"][0]
     assert [(mark["name"], mark["grade"]) for mark in seen["scars"]["marks"]] == [(crack, "notable")] and crack in play.asked[-2] and not seen["forming"]["all"]
     mine.update(level=4, open=[art])
     with world.saving():
         world.change(who["player"], data=kept | {"open": 0})
     assert [form["name"] for form in play.game.view(who["party"], who["player"])["standing"]["ripe"]["foundations"]] == ["Heaven Tyrant Body", "Iron Oath Skin", "Weak Reed Tendons"]  # a great one, for whoever Heaven could not shake
-    seen = does("settle", f"{art} |  |  |  | Iron Oath Skin")
+    seen = does("settle", f"{art}= |  |  |  | Iron Oath Skin | ")
     assert seen["arts"]["foundation"]["name"] == "Iron Oath Skin" and not seen["scars"]["marks"]
 
 

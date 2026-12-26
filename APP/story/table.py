@@ -717,7 +717,7 @@ class Table:
         """The way, the path, its scripture, the starting kit and the first arts the character chose, and the waking that opens them: by the sect's pill, or without a sect."""
         one, land, marks = scene.actor, scene.land, []
         data, name = one["data"], one["name"]
-        aspect, path, scripture, option, taught, *learned, said = (part.strip() for part in chosen.split("|", 7))
+        aspect, path, scripture, option, taught, *learned, versions, said = (part.strip() for part in chosen.split("|", 8))
         way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught)
         gear, coin, picks = mortal.kit(data["background"], path, option, [item["name"] for item in scene.items(one["id"])], [home["art"], *learned], [way["record"], home["aspect"]])
         method = dao.methods()[scripture]
@@ -729,7 +729,7 @@ class Table:
         for over in ("offer", "dying"):
             data.pop(over, None)
         alone = data.pop("book", None)
-        data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
+        data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks, versions=versions.split())
         one["body"] = self.world.bodies.of(one)
         belongs = standing.of(scene)
         if data.get("road"):
@@ -757,7 +757,7 @@ class Table:
         scene.on_coin(marks, name, coin, "for what a new cultivator starts with")
         self._marks(party_id, marks)
         return (f"({came}. They wake to the {aspect}, on the path of {path}. What it rests on: {way['principle']} Write the waking: what it does to the body, and how it moves for the first time when told, "
-                f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}. {then} The scripture: {method['text']})")
+                f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}.{arts.taken(one)} {then} The scripture: {method['text']})")
 
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._told_and_marked(party_id, scene, standing.take, title)
@@ -1015,7 +1015,7 @@ class Table:
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
                 "ways": [{**way, "paths": sorted((path for path in first["ways"][way["name"]] if not book or path == book["path"]), key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: [book] if book else dao.suited(way["name"], path, "way" in data) for path in first["ways"][way["name"]]}} for way in ways],
-                "homes": [{"id": home["id"], "way": home["way"], "art": home["art"], "name": home["name"], "arts": home["arts"]} for home in first["homes"]],
+                "homes": first["homes"], "versions": first["versions"],
                 "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
                 "kits": {path: mortal.kits(path) for path in dao.PATHS}}
 
