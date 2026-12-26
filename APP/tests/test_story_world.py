@@ -629,11 +629,6 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     assert dao.aspects()[before["dao"]]["shadow" if before["wrong"] else "principle"] in play.asked[-2]  # and what lies under it
     shen = play.game.world.named("Old Shen", "person")
     assert shen["data"]["being"] == before["being"]  # what happens to him he remembers, and stays who he is
-    with play.game.world.saving():
-        play.game.world.change(shen["id"], data=shen["data"] | {"being": [0.5] * 32, "root": [0.5] * 32, "late": []})
-        play.game.world.set("mind", None)
-    play.game._known_again()
-    assert play.game.world.thing(shen["id"])["data"] == before  # from a world that kept him in another way he comes as the same man
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
     first = counter()
@@ -946,9 +941,10 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     assert wake("You come to.")["place"]["name"] == beyond["title"]
     assert move("It does again.")["place"]["name"] == beyond["title"]  # nobody is home while they lie there
     find = seen["you"]["errand"]["find"]
-    seen = play.act(who, "You come to with it in your hand.", "Home.", "TIME | 1 hour", "now in your hand | YOU", kind="cling")  # by whatever name: nobody has said its own
+    play.act(who, "You come to with it in your hand.", "Home.", "TIME | 1 hour", OSError("now"), kind="cling")
+    seen = play.act(who, "now in your hand | YOU", "A mat.", "TIME | 1 minute")  # by whatever name: nobody has said its own, and it is asked again
     assert world.thing(find)["holder"] == who["player"] and "errand" not in seen["you"]
-    assert (world.now, seen["place"]["name"]) == (start + 2 * beyond["walk"] * 1440 + 720, mortal.region("empire")["standing"]["disciple"]["at"]) and seen["you"]["hp"] == seen["you"]["max_hp"]
+    assert (world.now, seen["place"]["name"]) == (start + 2 * beyond["walk"] * 1440 + 721, mortal.region("empire")["standing"]["disciple"]["at"]) and seen["you"]["hp"] == seen["you"]["max_hp"]
     assert play.act(who, "A door.", "TIME | 1 minute\nGO | The Halls | lamps")["place"]["name"] == "The Halls"  # a part of a far name is another place
 
 
@@ -1639,8 +1635,9 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     play.act(friend, "They look on.", "TIME | 1 minute", text="I stick my spade before The Cold Cupboard.")
     assert waits()["names"][1] == keeper and theirs()["place"]["name"] == "The Low Cough"
     play.act(who, kind="fight", text="board")
-    play.act(friend, text="I call out.")
-    assert waits()["match"] and "is still fighting" in play.game.live[who["party"]]["error"]
+    with pytest.raises(ValueError, match="is still fighting"):  # their page alone is told, and keeps their words
+        play.act(friend, text="I call out.")
+    assert waits()["match"] and not play.game.live[who["party"]].get("error")
     data = world.thing(who["party"])["data"]
     del data["fight"]["match"]
     with world.saving():

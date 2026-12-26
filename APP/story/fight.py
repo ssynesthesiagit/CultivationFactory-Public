@@ -137,6 +137,12 @@ def watched(scene) -> dict | None:
     return now if now and now["who"] == scene.actor["id"] and not any(set(side) & set(scene.ids) for side in now["sides"]) else None
 
 
+def others(scene) -> str:
+    """Whoever of the companions has the board before them now, and nothing if nobody does."""
+    now = scene.party["data"].get("fight") or {}
+    return next((one["name"] for one in scene.living if one["id"] == now["who"] != scene.actor["id"]), "") if "match" in now else ""
+
+
 def looks(scene, words: str, ask) -> tuple[str, str] | None:
     """Do the player's own words let two others fight it out, with or without a bet on one of them?"""
     if not (now := watched(scene)):

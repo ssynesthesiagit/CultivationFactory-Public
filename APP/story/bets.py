@@ -24,7 +24,7 @@ BETS = """Two sides in a story are about to fight, and somebody looks on. You re
 STAKE = 'root ::= "NOTHING" | ({}) (" wins | " | " loses | ") [1-9] [0-9]? [0-9]? [0-9]? [0-9]?'
 WON = " {name} had {stake} on {whom}, and is paid {gets} more than that. A line of the passage goes to that."
 LOST = " {name} had {stake} on {whom}, and it is gone. A line of the passage goes to that."
-BACK = " {name} had {stake} on {whom}, and gets it back, for nobody has won."
+BACK = " {name} had {stake} on {whom}, and gets that back, and nothing more."
 
 
 def pays(sides: list[list[int]]) -> list[float]:
@@ -56,8 +56,8 @@ def settle(scene, marks: list[dict], bet: list[int], sides: list[list[dict]], le
     side, stake = bet
     stake = min(stake, purse(scene))
     words = {"name": scene.actor["name"], "stake": standing.says(scene, stake), "whom": listed(sides[side])}
-    if won is None:
-        return BACK.format(**words)
     gets = round(stake * (pays(levels)[side] - 1), None if standing.of(scene)["unit"] == "merit" else 2)
+    if won is None or won == side and not gets:  # what a tally or two on the better one wins is less than a tally
+        return BACK.format(**words)
     standing.pay(scene, marks, gets if won == side else -stake, f"the bet on {words['whom']}")
     return (WON if won == side else LOST).format(gets=standing.says(scene, gets), **words)

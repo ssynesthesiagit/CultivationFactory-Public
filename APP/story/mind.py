@@ -116,14 +116,6 @@ def _made(own: dict) -> list[float]:
     return reduce(live, [*made, net["daos.heard"][net["daos"] == dao.aspects()[own["dao"]]["key"]][0][int(own["wrong"])]], [0.0] * len(net["hear.bias"]))
 
 
-def again(one: dict, embed) -> None:
-    """Whoever comes from a world that knew people by another network is read again, from what is written of them."""
-    own, read = one["data"], {f"{year['when']} {met}": heard for year in years() for met, heard in zip(year["met"], year["heard"])}
-    own["being"] = reduce(live, [read[line] if line in read else hear(meanings([line], embed)[0]) for line in own["older"]], _made(own))
-    for gone in ("root", "late"):
-        own.pop(gone, None)
-
-
 def _alone(being: list[float]) -> int:
     """Which way someone takes when it is not known who stands before them."""
     return pick(*(np.mean(rows, 0) for rows in (like(being), network()["everybody"][:len(PRESSED)])))
