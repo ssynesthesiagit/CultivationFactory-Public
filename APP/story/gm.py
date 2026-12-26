@@ -518,7 +518,7 @@ class Scene:
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
-        out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.world.recall(action, meaning, self.books) if ref not in pages], MORE).values())
+        out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
@@ -553,6 +553,11 @@ class Scene:
     @property
     def books(self) -> tuple[str, ...]:
         return book.books(self.party["region"])
+
+    def asked(self, text: str, meaning) -> list[str]:
+        """The pages of the world book for a player's words: first whatever they call by its name, then what is closest."""
+        said = f" {plain(text)} "
+        return [ref for ref in book.pages() if ref.split(":")[1] in self.books and f" {plain(ref.split(':', 2)[2])} " in said] + self.world.recall(text, meaning, self.books)
 
     def pages(self, refs: list[str], most: int) -> dict[str, str]:
         """These pages of the world book, with what is true about them in this world."""

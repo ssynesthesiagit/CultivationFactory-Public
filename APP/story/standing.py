@@ -577,14 +577,14 @@ def sell(scene, marks: list[dict], name: str) -> str:
 
 
 def study(scene, marks: list[dict], question: str, meaning) -> str:
-    """Two hours with old paper: this once, what is hidden comes out. The game finds the page that has the answer."""
-    kind, pages = of(scene), list(scene.pages(scene.world.recall(question, meaning, scene.books), 3).values())
-    held = next((page for page in pages if "Secret:" in page), None)
+    """Two hours with old paper: this once, what is hidden comes out. The game finds the few pages that may have the answer."""
+    kind, pages = of(scene), list(scene.pages(scene.asked(question, meaning), 3).values())
+    held = "\n".join(page for page in pages if "Secret:" in page)
     pay(scene, marks, -kind["costs"]["reading"], f"two hours in {kind['books']}: {question}")
     scene.on_go(marks, kind["books"])
     scene.on_time(marks, "2 hours")
-    found = (f"This is what there is to find. This once what follows Secret: comes out as well, as a fact:\n{held}\nWrite where it stands, in an old ledger, a margin, a letter filed in the wrong year, and quote it, "
-             "plain enough to act on. If it has nothing to do with the question, write instead what has been cut out or burned, and who had it last." if held else
+    found = (f"This is what there is to find:\n{held}\nTake the one page that answers the question, and pass over the others as if they were not here. This once what follows Secret: on that page comes out as well, "
+             "as a fact. Write where it stands, in an old ledger, a margin, a letter filed in the wrong year, and quote it, plain enough to act on. If none of them has anything to do with the question, write instead what has been cut out or burned, and who had it last." if held else
              f"This is all that anybody has written down:\n{pages[0]}\nIt gives no answer beyond that. Write what is there, and the gap beside it where something has been cut out or burned, and who had it last.")
     return f"({scene.actor['name']} has paid {kind['costs']['reading']} {kind['unit']} for two hours in {kind['books']}, to find out: {question} {found})"
 
