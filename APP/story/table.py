@@ -37,6 +37,7 @@ ROOM = {"cross": "230 words at most, in four", **dict.fromkeys(("travel", "hall"
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
+WAKING = threading.Lock()  # a new page is read once: the first world reads it, and the others take it over
 READS, REMEMBERS = 8, 600  # as many texts at a time get their meaning, and as many meanings are kept at hand
 
 
@@ -62,8 +63,6 @@ class Table:
         self._begun()
         for land in mortal.LANDS:
             self.settle(land)
-        if number:
-            self.world.shares(folder / "world.db")
         threading.Thread(target=self._wake, daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
@@ -434,7 +433,10 @@ class Table:
 
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
-        self._read()
+        with WAKING:
+            if self.number:
+                self.world.shares(self.folder / "world.db")
+            self._read()
         for land in mortal.LANDS:
             with self.world.turn:
                 self._go_on(mortal.region(land))

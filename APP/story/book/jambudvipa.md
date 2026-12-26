@@ -504,10 +504,10 @@ The eastern wall of Vardhana opens as soon as the carter has told the truth abou
 ## The midwives of Nalikera Shell
 In Nalikera the rain runs down the inside of the walls. A midwife washes her hands in it before she takes a case, and the patient feels what a good night's sleep might be like. The healers follow the same practice for a broken limb. A drain mender earns twice the pay of a mason there. He puts an ear to each run of pipe and chalks the number of people he can hear crying along it. Secret: all the pain goes into the little shell beneath the midwives' hall. It has room for a few more bad cases. The midwives have started sending their own families upriver.
 
-## Ketu-Market of Red Dust
+## How a lot is sold at Ketu-Market
 In the desert the right to sell a thing is tried in the morning and the auction begins when the judges have eaten. They wear masks against the dust. A gravedigger can outbid a prince by producing a witness from the tomb. A map buys a lot sometimes, or a promise to fight somebody next year. Buyers bring a dog to smell a curse and a child to watch which bidder flinches when a piece is handled. That will be the owner. Secret: the judges descend from the clerks of a road office that lost a war. They kept the seals. For a fee a new sword can have a history reaching back to the first kings, with the road tax paid throughout.
 
-## Suryapatha Spire
+## The stairs of Suryapatha
 People who live on the ground at Suryapatha have a stiff neck from looking up at the government. A supplicant climbs past the wells of hot breath to the halls of the ancestors and swears the petition on a spear. Those who can hold the shaft at noon may stay to learn. There are cells in the thickness of the stairs where petitioners caught out in a lie wait for sunset. Each tower has a shadow of its own age. The new prison casts a ruin across the market. A mason who has worked up there all his life goes down at noon to look for the crack that will kill him.
 
 ## The ferries of Matsya Lower Wall

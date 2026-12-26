@@ -156,7 +156,7 @@ Ship Haven, on the strait between two islands. Every ship on the inner sea buys 
 
 ## Hakata
 12 | 10.0 83.8 | by ship, westward through all the narrows
-Harbour-Judge So Yoshika | A woman of 53 with an Empire hat, an island sword and a permanent cold. | She writes letters from the Shogun to the Throne and letters from the Throne to the Shogun, both invented, and has kept the peace with it for twenty years.
+Harbour-Judge So Tamae | A woman of 53 with an Empire hat, an island sword and a permanent cold. | She writes letters from the Shogun to the Throne and letters from the Throne to the Shogun, both invented, and has kept the peace with it for twenty years.
 The western gate of the islands: a great harbour where the Empire's ships may land, and nowhere else. The foreigners live on a mole with a fence round it, and in the evening half the town climbs over.
 - Noodles, porcelain, doctors, new gods and new fevers all come ashore here first.
 - A wall of stones runs along the beach for three days' walk, from the time when the fleet lay outside. Children are shown the marks.

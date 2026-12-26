@@ -288,6 +288,7 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
 
 def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
     who, page = play.born(), "p:empire:The Emperor and the Dragon Throne"
+    assert len(book.pages()) == len(book._written())  # two pages with one title, and one of them is never read
     truth = play.game.world.setting("truths")[page]
     assert all(sum(answer in truth for answer in block) == 1 for block in book.mysteries()[page])
     again = table.Table(tmp_path, play.game.world.bodies)
@@ -296,6 +297,8 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     prompt = scene.page(None) + scene.brought("Is the Emperor on the Dragon Throne still alive?", None)
     assert f"Secret: {truth}" in prompt and not [one for block in book.mysteries()[page] for one in block if one in prompt.replace(truth, "")]
     assert truth not in str(again.view(who["party"], who["player"]))
+    asked = scene.brought("I ask the innkeeper how far it is to changping, what it is like there and what people live from.", None)
+    assert "\n- Changping. " in asked  # a place comes by its name, however little else the words share with its page
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, monkeypatch):
@@ -1081,7 +1084,7 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
 
 def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     who, world = disciple(play, merit=30, attained=280)
-    seen = play.act(who, "In the margin: nine merit.", "TIME | 5 hours", kind="study", text="Is the Emperor on the Dragon Throne still alive?")
+    seen = play.act(who, "In the margin: nine merit.", "TIME | 5 hours", kind="study", text="In Changping they ask whether the Emperor on the Dragon Throne is still alive. Is he?")  # the town has a secret of its own
     assert world.setting("truths")["p:empire:The Emperor and the Dragon Throne"] in play.asked[-2] and seen["place"]["name"] == "Scripture Pavilion"
     ware = next(one["name"] for one in standing.shelf(gm.Scene(world, who["party"], who["player"])) if one["cost"] <= 26)
     assert standing.meant(gm.Scene(world, who["party"], who["player"]), "I go to the old lock for the treasure", lambda *_: ware, {}) is None  # nobody buys what they have not named
