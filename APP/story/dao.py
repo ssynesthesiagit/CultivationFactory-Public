@@ -86,13 +86,13 @@ def whole(hexagram: dict) -> list[int]:
 
 
 @lru_cache(maxsize=1)
-def aspects() -> dict[str, dict]:
-    """The Aspects open to a new disciple, by name. Restricted, Secret and Forbidden ones have to be found in the story."""
+def every() -> dict[str, dict]:
+    """The Aspects that can be cultivated, by name. ``grade`` says how far out of reach one is: 1 for those open to a new disciple, and 2 to 4 for Restricted, Secret and Forbidden ones, which have to be found in the story."""
     out = {}
     for file in sorted(ASPECTS.glob("*_*.md")):
         text = file.read_text(encoding="utf-8")
         kind = re.search(r"\*\*Type\*\* \| (.+?) \|", text)
-        if not kind or re.search("Restricted|Secret|Forbidden|Non-Combat", kind[1]):
+        if not kind or "Non-Combat" in kind[1]:
             continue
         name = re.sub(r"\s*\*.*", "", re.search(r"^# (.+)", text, re.M)[1])
         key = file.stem.split("_", 1)[1]
@@ -100,21 +100,33 @@ def aspects() -> dict[str, dict]:
         dao = aspect_dao.character_dao({record: 0})
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
-            "name": name, "key": key, "file": file.name, "record": record, "principle": layer["reality_principle"], "shadow": layer["shadow"],
+            "name": name, "key": key, "file": file.name, "record": record, "grade": next((at for at, word in ((4, "Forbidden"), (3, "Secret"), (2, "Restricted")) if word in kind[1]), 1), "principle": layer["reality_principle"], "shadow": layer["shadow"],
             "lines": whole(dao["hexagram"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}
     return out
 
 
 @lru_cache(maxsize=1)
-def scriptures() -> list[dict]:
-    """The Methods that a teacher has to give to somebody new. One that makes a body hold less qi leaves a beginner with none.
-    ``more`` is what it makes them hold beyond the rest, in proficiency bonuses."""
-    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- .+\n- \*\*Foundation Shape:\*\* .+? — (.+)\n\n(.+)")
+def aspects() -> dict[str, dict]:
+    """Those that a new disciple can wake to."""
+    return {name: way for name, way in every().items() if way["grade"] == 1}
+
+
+@lru_cache(maxsize=1)
+def methods() -> dict[str, dict]:
+    """The Methods of a single path, by id. ``grade`` is how hard one is to come by, ``holds`` what it does to the qi in a body, ``rises`` how it is on the way up, and ``more`` what it makes a body hold beyond the rest, in proficiency bonuses."""
+    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- \*\*Breakthrough Shape:\*\* (.+)\n- \*\*Foundation Shape:\*\* .+? — (.+)\n\n(.+)")
     text = (BIBLE / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md").read_text(encoding="utf-8")
-    return [{"id": key, "name": name, "path": path, "more": 0 if holds.startswith("Neutral") else int((re.search(r"(\d) × PB", holds) or "11")[1]), "themes": re.split(r", | and ", themes.lower().strip(". ")), "text": said}
-            for key, name, path, access, holds, themes, said in entry.findall(text)
-            if path in PATHS and re.match("Open Sect|Common|Sect|Major Orthodox Sect", access) and "decrease" not in holds]
+    grades = ((0, "^Open|^Common"), (4, "Forbidden|Sovereign"), (3, "Restricted"), (2, "Specialist|Rare"), (1, ""))
+    return {key: {"id": key, "name": name, "path": path, "access": access, "grade": next(at for at, words in grades if re.search(words, access)), "holds": holds, "rises": rises,
+                  "more": 0 if holds.startswith("Neutral") else int((re.search(r"(\d) × PB", holds) or "11")[1]), "themes": re.split(r", | and ", themes.lower().strip(". ")), "text": said}
+            for key, name, path, access, holds, rises, themes, said in entry.findall(text) if path in PATHS}
+
+
+@lru_cache(maxsize=1)
+def scriptures() -> list[dict]:
+    """Those that a teacher has to give to somebody new. One that makes a body hold less qi leaves a beginner with none."""
+    return [one for one in methods().values() if re.match("Open Sect|Common|Sect|Major Orthodox Sect", one["access"]) and "decrease" not in one["holds"]]
 
 
 @lru_cache(maxsize=1)
@@ -124,11 +136,11 @@ def _pages() -> dict[str, str]:
 
 
 @lru_cache(maxsize=None)
-def suited(aspect: str, path: str) -> list[dict]:
-    """The three scriptures of a path closest to an Aspect: those whose themes stand on its page oftener than on the others'."""
+def suited(aspect: str, path: str, alone: bool = False) -> list[dict]:
+    """The three scriptures of a path closest to an Aspect: those whose themes stand on its page oftener than on the others'. Whoever wakes ``alone`` gets one that wandering people have, and no sect's."""
     often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
     close = lambda one: sum(often(pages[aspect], theme) / (sum(often(page, theme) for page in pages.values()) or 1) for theme in one["themes"])
-    return sorted((one for one in scriptures() if one["path"] == path), key=close, reverse=True)[:3]
+    return sorted((one for one in scriptures() if one["path"] == path and not (alone and one["grade"])), key=close, reverse=True)[:3]
 
 
 @lru_cache(maxsize=1)
@@ -150,7 +162,9 @@ def _near(aspect: str, themes: tuple[str, ...]) -> bool:
 
 
 def carries(one: dict, mends: bool = False) -> int:
-    """What somebody's Method adds to a breakthrough, or takes from it, as their Aspect lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way."""
+    """What somebody's Method adds to a breakthrough, or takes from it, as their Aspect lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way. A mortal follows none."""
+    if not one["body"]["level"]:
+        return 0
     data, method = one["data"], one["body"]["method"]
     kind, helps, hinders = _shapes().get((method, data["path"])) or _shapes().get((method, ""), ("", [], []))
     much = {"Stable": (1, 0), "Profoundly Stable": (2, 0), "Harsh": (1, 1), "Severe": (2, 2)}.get(kind, (0, 0))
@@ -261,8 +275,8 @@ def view(one: dict) -> dict:
 def opens(scene) -> list[dict]:
     """The Aspects that answer somebody who wakes, by what they did when it counted: the one closest to it, one that is close in another way, and the one that nothing they did leads to."""
     one, data = scene.actor, scene.actor["data"]
-    odd = {} if "way" in data else scene.land["paths"]  # a school takes only those who can walk a path it knows
-    names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() - odd.keys()]
+    walks = {methods()[data["book"]]["path"]} if "book" in data else {*PATHS} - (set() if "way" in data else scene.land["paths"].keys())  # a school takes only those who can walk a path it knows
+    names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() & walks]
     mortal.chance.shuffle(names)
     first, *rest = sorted(names, key=lambda name: -sum(data.get("lived", {}).get(way, 0) for way in halves(name)))
     second = next((name for name in rest[:-1] if halves(name) != halves(first)), rest[0])

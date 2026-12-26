@@ -25,9 +25,16 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "mind_spike": "A needle of the soul driven into a mind within sixty feet. It hurts, and leaves a mark they can feel.",
     "soul_gaze": "They look at somebody and see how strong they are and how badly hurt, what they feel, and any curse, haunting or altered memory on them."}
 PRACTISED = 3  # arts that practice can add at each level
+CAME = {True: "and now it comes when they call it. Write the days in passing, what the practice did to the body and who complained of it, and then the first time it comes right",
+        False: "and it will not come yet. Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was"}
 NO_ART = re.compile(r"Training|Initiation|Affinity|Stat Block|Limits?$|DC$|Package|illing Creature|[:(]")  # headings among the arts of an Aspect that are none
 TABLE = re.compile(r".*\||(Requires|Concentration|Use limit):|(Action|Bonus Action|Reaction|Range|Area|Cost|Duration|Target|Use Limit|Limit|Prerequisite|Mortal|Foundation|Core Formation|Nascent Soul|Immortal|CL \d+)\b(.* / |[^.]*$)")  # what is printed above and below what an art does
 SAID = 45  # words the game master gets for an art
+
+
+def titled(name: str) -> str:
+    """The name of an art without what is printed behind it."""
+    return re.sub(r" \*?\(.*?\)\*?", "", name)
 
 
 @lru_cache(maxsize=None)
@@ -35,7 +42,7 @@ def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
     """One art: its name, its price, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
     one, text, inward = rule_json(RECORD)["mechanics"][key], record_display(key)["text"], inward_line(key, paths, insights) or ""
     paid = [part["amount"] or 2 for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
-    return {"key": key, "name": one["name"], "cost": sum(paid), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
+    return {"key": key, "name": titled(one["name"]), "cost": sum(paid), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}
 
 
@@ -73,7 +80,7 @@ def gist(about: str) -> str:
 def known(one: dict) -> list[dict]:
     """What the path and the Aspects brought by themselves, and what was learned since."""
     path = lambda key: key.startswith("tianxia.path.")
-    own = [art(key, *one["body"]["walks"]) for key in one["body"]["arts"] if (key.rpartition(".feature.")[2] in TOLD if path(key) else key.startswith("tianxia.") or not NO_ART.search(art(key)["name"]))]
+    own = [art(key, *one["body"]["walks"]) for key in one["body"]["arts"] if (key.rpartition(".feature.")[2] in TOLD if path(key) else key.startswith("tianxia.") or not NO_ART.search(rule_json(RECORD)["mechanics"][key]["name"]))]
     return list({each["name"]: each for each in own}.values())
 
 
@@ -128,32 +135,47 @@ def sheet(one: dict) -> list[str]:
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 
 
-def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
-    """Days of practice, and a roll whether it was enough. Whoever failed needs half as long the next time."""
-    one, data, (name, _, which) = scene.actor, scene.actor["data"], chosen.partition("=")
-    new, halves, has = next(each for each in open_to(one) if each["name"] == name), data.get("halves", {}), one["body"]
-    shown = data.get("lesson")  # by the master of a school who has their signboard back
-    days = 1 if shown else halves.get(new["key"]) or max(2, mortal.roll("1d6")[0] + has["pb"] - max(mortal.mod(has["scores"][key]) for key in ("INT", "WIS")))
-    counted = "a day" if days == 1 else f"{days} days"
+def trains(scene, marks: list[dict], what: str, dc: int, edge: str = "", days: int = 0) -> tuple[dict, str]:
+    """Days with one thing, and a roll whether it was enough. Whoever failed needs half as long the next time. ``days``: as many as it takes, where that is known."""
+    one, data, has = scene.actor, scene.actor["data"], scene.actor["body"]
+    halves = data.get("halves", {})
+    days = days or halves.get(what) or max(2, mortal.roll("1d6")[0] + has["pb"] - max(mortal.mod(has["scores"][key]) for key in ("INT", "WIS")))
     scene.on_time(marks, f"{days} days")
     mortal.rest(one, True)
-    roll = mortal.check(one, "Cultivation", 10 + has["learned"], "advantage" if shown else "")
+    roll = mortal.check(one, "Cultivation", dc, edge)
+    data["halves"] = {key: left for key, left in halves.items() if key != what} | ({} if roll["passed"] else {what: (days + 1) // 2})
+    return roll, "a day" if days == 1 else f"{days} days"
+
+
+def counts(one: dict) -> None:
+    """One of the arts that practice can add at each level."""
+    level, done = str(one["body"]["level"]), one["data"].get("practised", {})
+    one["data"]["practised"] = {**done, level: done.get(level, 0) + 1}
+
+
+def spare(one: dict) -> int:
+    """How many arts practice can still add at this level."""
+    return PRACTISED - one["data"].get("practised", {}).get(str(one["body"]["level"]), 0)
+
+
+def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
+    """An art of a Way of their own, by themselves. A book on that Way helps, if they know that it is whole (manuals.py)."""
+    one, data, (name, _, which) = scene.actor, scene.actor["data"], chosen.partition("=")
+    new, shown = next(each for each in open_to(one) if each["name"] == name), data.get("lesson")  # by the master of a school who has their signboard back
+    aid = next((item["name"] for item in scene.items(one["id"]) if (book := item["data"].get("treasure", {})).get("aspect") == new["aspect"] and book["state"] == "whole" and item["data"].get("known")), "")
+    roll, counted = trains(scene, marks, new["key"], 10 + one["body"]["learned"][new["aspect"]], "advantage" if shown or aid else "", int(bool(shown)))
     if roll["passed"]:
         data.pop("lesson", None)
         scene.world.bodies.learn(one, f"{new['key']}={which}")
-        level = str(has["level"])
-        data["practised"] = {**data.get("practised", {}), level: data.get("practised", {}).get(level, 0) + 1}
+        counts(one)
         marks.append({"type": "got", "text": f"{one['name']} knows how: {name}"})
-        came = "and now it comes when they call it. Write the days in passing, what the practice did to the body and who complained of it, and then the first time it comes right"
-    else:
-        data["halves"] = {**halves, new["key"]: (days + 1) // 2}
-        came = "and it will not come yet. Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was"
     mortal.staked(roll, f"{name}, after {counted} of practice")
-    return roll, f"({one['name']} practised {name} for {counted}, in the hours nobody else wanted, {came}. What it does: {does(new)}{f' What helped them most is what they were shown in a school whose signboard they had handed back: {shown}.' if shown else ''} It is {clock_label(scene.world.now)}.)"
+    helped = f" What helped them most is what they were shown in a school whose signboard they had handed back: {shown}." if shown else f" What helped them most is a book that lay open beside them all that time: {aid}." if aid else ""
+    return roll, f"({one['name']} practised {name} for {counted}, in the hours nobody else wanted, {CAME[roll['passed']]}. What it does: {does(new)}{helped} It is {clock_label(scene.world.now)}.)"
 
 
 def view(one: dict) -> dict | None:
     has = one["body"]
     return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "open": open_to(one), "foundation": has["foundation"],
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
-            "lesson": one["data"].get("lesson"), "practice": min(has["spare"], PRACTISED - one["data"].get("practised", {}).get(str(has["level"]), 0))} if has["pool"] else None
+            "lesson": one["data"].get("lesson"), "practice": min(has["spare"], spare(one))} if has["pool"] else None

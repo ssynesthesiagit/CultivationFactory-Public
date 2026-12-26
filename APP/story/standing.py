@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, dao, days, forming, mind, mortal, realm, roads, scars, signs, treasures, trial
+from . import arts, atlas, book, caves, dao, days, forming, manuals, mind, mortal, realm, roads, scars, signs, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -555,16 +555,17 @@ def says(scene, amount: int | float) -> str:
 
 
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder, a weapon, an old curio or a strange thing, and one that hardly anybody can pay for, each until it is sold.
-    And the map of the land, for whoever has none."""
+    """What else is for sale this week: something to use up, a wonder, a weapon, an old curio or a strange thing, one that hardly anybody can pay for, and a book
+    that nobody has looked through, each until it is sold. And the map of the land, for whoever has none, and from a sect the books it has copied for its disciples."""
     kind, world = of(scene), scene.world
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
     some, wonder, weapon = (treasures.draw(week, 1, each) for each in ("consumable", "wondrous", "weapon"))
     far = treasures.draw(week, 2, week.choice(("wondrous", "weapon")), (wonder["name"],))
-    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far]  # what is used up is sold one by one
+    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far, *([] if kind["unit"] == "merit" else [treasures.draw(week, 1, "manual", luck=0)])]  # what is used up is sold one by one
     there, land = treasures.there(world), scene.land["key"]
     sheet = [treasures.made({"kind": "map", "land": land})] if land not in atlas.maps(scene) else []
-    return [{**each, "cost": cost(scene, each["worth"])} for each in sheet + [each for each in every if "uses" in each["data"] or each["name"] not in there]]
+    copies = [treasures.made(spec, known=True) for spec in manuals.fair(scene, random.Random(f"{world.reign} {scene.actor['id']} {world.now // DAY // 7}"))] if kind["unit"] == "merit" else []
+    return [{**each, "cost": cost(scene, each["worth"])} for each in sheet + [each for each in every if "uses" in each["data"] or each["name"] not in there] + copies]
 
 
 def shelved(scene, name: str) -> dict | None:

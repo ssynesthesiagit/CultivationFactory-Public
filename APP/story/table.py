@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, scars, souls, standing, stones, treasures, trial, voice, walls, war
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, manuals, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, scars, souls, standing, stones, treasures, trial, voice, walls, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -23,7 +23,8 @@ SETTLED = {
     "part": ["COIN"],
     "fight": ["TIME", "FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["COIN", "GO", "ITEM"],
-    "practise": ["TIME", "REST", "HEAL"],
+    **dict.fromkeys(("practise", "train", "taught"), ["TIME", "REST", "HEAL"]),
+    **dict.fromkeys(("examine", "mend"), ["TIME", "REST", "COIN"]),
     "pill": ["TIME", "REST", "COIN"],
     **dict.fromkeys(("ready", "name"), ["TIME", "REST", "COIN"]),
     "treat": ["TIME", "REST", "HEAL"],
@@ -262,7 +263,7 @@ class Table:
                 if away := bool(threat) and kind not in danger.STAYS:
                     kind, text = "you", danger.AWAY.format(foe=world.thing(threat["who"])["name"])
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | mysteries.meant(scene, text) | forming.meant(scene, text))))
+                meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | mysteries.meant(scene, text) | forming.meant(scene, text) | manuals.meant(scene))))
                 if meant and kind == "you":
                     kind, text = meant
                 if kind in ("rest", "sleep") and walls.barred(scene):
@@ -719,14 +720,15 @@ class Table:
         aspect, path, scripture, option, taught, *learned, said = (part.strip() for part in chosen.split("|", 7))
         way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught)
         gear, coin, picks = mortal.kit(data["background"], path, option, [item["name"] for item in scene.items(one["id"])], [home["art"], *learned], [way["record"], home["aspect"]])
-        method = next(each for each in dao.scriptures() if each["id"] == scripture)
-        given = ", ".join([f"the first pages of a scripture, the {method['name']}, to be learned by heart and given back", *gear, coin])
+        method = dao.methods()[scripture]
+        given = ", ".join([*([] if "book" in data else [f"the first pages of a scripture, the {method['name']}, to be learned by heart and given back"]), *gear, coin])
         if "way" not in data:
             self._line(party_id, "note", None, f"{name} has passed the trial and belongs to the {land['sect']} now", {"type": "trial"})
         self._line(party_id, "note", None, f"{name} {'woke' if data.get('road') else 'wakes'} to the {aspect}", {"type": "trial"})
         data.update(trial="sectless" if "way" in data else "disciple", sect=land["key"], path=path, aspect=aspect, hurt=0, **({"dao": said} if said else {}))
         for over in ("offer", "dying"):
             data.pop(over, None)
+        alone = data.pop("book", None)
         data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
         one["body"] = self.world.bodies.of(one)
         belongs = standing.of(scene)
@@ -734,6 +736,10 @@ class Table:
             came = f"{name} has been awake for some months, without any sect, and it came by this way: {data['way']}"
             then = (f"Since then {name} has carried {given.replace(', to be learned by heart and given back', ', long since learned by heart')}. "
                     f"On the road they have heard who gives work to people like them, if they ever want it: {standing.hires(scene)}.")
+        elif alone:
+            came = f"{name} has done it alone, by {data['way']}, and there was nobody to ask"
+            then = (f"In the weeks before, {name} had got together what somebody with qi starts with, a piece here and a piece there: {given}. In the same places they have heard who gives work to people like them: {standing.hires(scene)}. "
+                    f"Nobody else may hear of this. From tonight {name} is {belongs['is']}.")
         elif "way" in data:
             came = f"{name} has done it without any sect, by this way: {data['way']}"
             then = (f"Then {data['teacher']} hands over what was kept for whoever came through: {given}, and tells them who gives work to people like them: {standing.hires(scene)}. "
@@ -818,6 +824,18 @@ class Table:
 
     def _practise(self, party_id: int, scene: gm.Scene, name: str) -> str:
         return self._rolled(party_id, scene, arts.practise, name)
+
+    def _examine(self, party_id: int, scene: gm.Scene, book: str) -> str:
+        return self._rolled(party_id, scene, manuals.examine, book)
+
+    def _mend(self, party_id: int, scene: gm.Scene, book: str) -> str:
+        return self._rolled(party_id, scene, manuals.mend, book)
+
+    def _train(self, party_id: int, scene: gm.Scene, book: str) -> str:
+        return self._rolled(party_id, scene, manuals.train, book)
+
+    def _taught(self, party_id: int, scene: gm.Scene, what: str) -> str:
+        return self._rolled(party_id, scene, manuals.taught, what)
 
     def _rise(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """The attempt at the next level, where they sleep or where it is quiet."""
@@ -967,7 +985,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None, "nature": dao.view(one),
-            "standing": standing.view(scene), "scars": scars.view(scene), "forming": forming.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "wall": walls.view(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "scars": scars.view(scene), "forming": forming.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "wall": walls.view(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "manuals": manuals.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
@@ -989,13 +1007,14 @@ class Table:
         return data["trial"] in ("climbing", "weighing", "offered") or bool({"storm", "open", "ring", "sale", "war", "hall", "cave"} & data.keys()) or "fight" in self.world.thing(data["party"])["data"]
 
     def _offered(self, data: dict, odd: dict) -> dict:
-        """Everything that somebody chooses when they wake, and what people in this land make of the ``odd`` paths."""
+        """Everything that somebody chooses when they wake, and what people in this land make of the ``odd`` paths. Whoever has woken by a book has chosen their path and scripture with it."""
+        book = dao.methods().get(data.get("book"))
         ways = [{**dao.aspects()[way["name"]], **way} for way in data["offer"]["ways"]]
         first = self.world.bodies.offer(data["background"], [way["name"] for way in ways])
         opens = [[home["art"] for home in first["homes"]], *(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
-                "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in first["ways"][way["name"]]}} for way in ways],
+                "ways": [{**way, "paths": sorted((path for path in first["ways"][way["name"]] if not book or path == book["path"]), key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: [book] if book else dao.suited(way["name"], path, "way" in data) for path in first["ways"][way["name"]]}} for way in ways],
                 "homes": [{"id": home["id"], "way": home["way"], "art": home["art"], "name": home["name"], "arts": home["arts"]} for home in first["homes"]],
                 "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
                 "kits": {path: mortal.kits(path) for path in dao.PATHS}}

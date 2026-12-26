@@ -266,8 +266,8 @@ def _when(scene) -> tuple[int, str]:
 
 
 def _due(scene, at: int) -> dict | None:
-    """The first promise whose time is up by then."""
-    return min((one for one in scene.promises() if scene.world.now < one["data"].get("due", 0) <= at), key=lambda one: one["data"]["due"], default=None)
+    """The first promise whose time is up by then, and somebody waits for it."""
+    return min((one for one in scene.promises() if "else" not in one["data"] and scene.world.now < one["data"].get("due", 0) <= at), key=lambda one: one["data"]["due"], default=None)
 
 
 def _echo(scene, who: str, other: str) -> dict | None:

@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, fresh, gm, great, ground, halls, hidden, manuals, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -33,7 +33,7 @@ class Sheets:
 
     def build(self, one, learned=(), **_):
         data = one["data"]
-        self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pool": "Qi", "most": 2, "key": "WIS", "scores": data["abilities"], "method": "A Method", "learned": 3, "walks": (),
+        self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pool": "Qi", "most": 2, "key": "WIS", "scores": data["abilities"], "method": "A Method", "learned": {"tianxia.aspect.ash": 3}, "walks": (),
                                   "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "spare": 1, "foundation": None,
                                   "arts": ["tianxia.path.qi_cultivation.feature.qi_sensing", "ASH_BASE_CINDER_BRAND", *learned], "open": [key for key in self.ARTS if key not in learned], "asks": {self.ARTS[0]: [{"id": "gate", "name": "Locking Gate"}]}}
         return one["name"]
@@ -44,6 +44,23 @@ class Sheets:
     def learn(self, one, art):
         mine, (art, _, self.which) = self.kept[one["data"]["project"]], art.partition("=")
         mine["arts"], mine["open"] = [*mine["arts"], art], [key for key in mine["open"] if key != art]
+        one["body"] = self.of(one)
+
+    def records(self, one, art, book):
+        self.learn(one, art)
+
+    def first(self, one, aspect):
+        return ["tianxia.talent.air.cutting_wind_cutting", "tianxia.talent.air.clear_the_air_flowing_step"]
+
+    def opens(self, one, aspect, art):
+        self.kept[one["data"]["project"]]["learned"][aspect] = 1
+        self.learn(one, art)
+
+    def refuses(self, one, method):
+        return ""
+
+    def turns(self, one, method, book):
+        self.kept[one["data"]["project"]]["method"] = dao.methods()[method]["name"]
         one["body"] = self.of(one)
 
     FORMS = [{"id": name, "name": name, "grade": grade, "about": "It is calm.", "saying": "", "does": []} for name, grade in
@@ -1028,6 +1045,7 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
 def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_through(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(manuals, "LEFT", {"way": 1})
     who, world = disciple(play)
     charts(world, who, "empire")
     every, shown = atlas.read("empire", "hidden"), lambda seen: {one["title"]: one for one in seen["roads"] if one["title"] in atlas.read("empire", "hidden")}
@@ -1068,6 +1086,18 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     assert deep["teaches"] in play.asked[-2] and (seen["arts"]["lesson"], seen["place"]["name"], world.now) == (deep["teaches"], deep["title"], start + 720)
     assert deep["title"] not in shown(seen) and corner["title"] in shown(seen) and "STANDS BEFORE" not in roads.page(gm.Scene(world, who["party"], who["player"]))
     assert play.act(who, "On, by barge.", "TIME | 1 hour", kind="travel", text="Xiazhou")["map"]["in"] == "Xiazhou"
+    dead = world.thing(left["data"]["by"])  # somebody has left it there to be learned from, and asks something for it
+    assert left["name"] == f"Legacy of {dead['name']}: The {dao.every()[dead['data']['aspect']]['name']}" and dead["state"] == "dead"
+    for luck in (min, max):  # and asks for it once
+        monkeypatch.setattr(mortal.chance, "randint", lambda *two: luck(two))
+        seen = play.act(who, "Slow days.", "TIME | 1 hour", kind="train", text=left["name"])
+    assert left["data"]["treasure"]["id"] in world.bodies.of(world.thing(who["player"]))["learned"] and [promise["name"] for promise in seen["promises"]] == [dead["name"]]
+    promise = world.one("SELECT id FROM thing WHERE kind='promise' AND name=?", dead["name"])["id"]
+    with world.saving():
+        world.change(promise, data={**world.thing(promise)["data"], "due": world.now - days.GRACE - 1})
+    play.act(who, "Rain.", "TIME | 1 day")
+    seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
+    assert [(mark["name"], mark["grade"]) for mark in seen["scars"]["marks"]] == [(f"Debt to {dead['name']}", "notable")] and world.thing(promise)["data"]["else"] in play.asked[-2]
 
 
 def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play, monkeypatch):
@@ -1257,6 +1287,9 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
 
     seen = tries(proof["title"], 1)
     assert [left["title"] for left in seen["forming"]["all"][0]["proofs"]] == [other["title"]] and seen["standing"]["errand"] is None
+    with monkeypatch.context() as there:
+        there.setattr(atlas, "here", lambda scene: {"title": "Heiquan"})
+        assert forming.proofs(gm.Scene(world, who["party"], who["player"]))[other["title"]]["place"] == f"{other['place']} of Heiquan"  # another town has another one
     seen = tries(other["title"], 20)
     assert seen["forming"]["all"][0]["proved"] and seen["standing"]["attained"] == 150 and "Iron Oath Skin" in play.asked[-3]
     assert [form["named"] for form in does("sleep")["forming"]["all"]] == [True, False]  # with one thing settled the next may come
@@ -1342,6 +1375,84 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     seen = play.act(who, "It comes.", "TIME | 3 weeks", kind="practise", text=f"{third['name']}={third['asks'][0]['id']}")  # it leaves something to whoever learns it
     assert third["name"] in {one["name"] for one in seen["arts"]["known"]} and (world.now - start) // 1440 == 3 and world.bodies.which == "gate"
+
+
+def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play, coin=100000)
+    air, (fire, *_) = ([key for key, art in manuals._arts().items() if (art["of"], art["level"]) == (way, 1)] for way in ("Way of Air", "Way of Fire"))
+    view = lambda: play.game.view(who["party"], who["player"])
+    knows = lambda key: arts.art(key)["name"] in {one["name"] for one in view()["arts"]["known"]}
+
+    def gets(*what, by=who, copy="Audit Copy", **more):
+        with world.saving():
+            world.learns([by["player"]], book := treasures.lay(world, treasures.made(manuals.written(*what, copy=copy), **more), by["player"], "empire"))
+        return world.thing(book)["name"], lambda: play.game.view(by["party"], by["player"])["manuals"]["books"][book], lambda: world.thing(book)
+
+    def does(kind, what, good, by=who):
+        monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high if good else low)
+        return play.act(by, "Leaves.", "TIME | 1 minute", kind=kind, text=what)
+
+    # A torn one: whoever looks through it closely finds out, and the rest of it is in some city
+    torn, now, thing = gets("art", air[0], "torn")
+    does("examine", torn, False)
+    assert "cannot tell" in play.asked[-2] and not now()["look"]["ready"] and manuals.UNKNOWN in thing()["about"] and not now()["mend"]
+    play.act(who, "Rain.", "TIME | 1 day")
+    worth = treasures.price(thing())
+    with monkeypatch.context() as there:  # the only city that they know is the one around them
+        there.setattr(atlas, "here", lambda scene: atlas.read("empire", "cities")["Heiquan"])
+        there.setattr(atlas, "known", lambda scene, every, ways=1: [every[title] | atlas.told(scene, every[title], ways) for title in ("Heiquan",) if title in every])
+        does("examine", torn, True)
+    city = now()["mend"]["city"]
+    assert city in thing()["about"] and city in play.asked[-2] and not now()["mend"]["can"] and treasures.price(thing()) < worth
+    with monkeypatch.context() as there:
+        there.setattr(atlas, "here", lambda scene: atlas.read("empire", "cities")[city])
+        coin, dc = view()["you"]["coin"], int(now()["dc"])
+        assert does("mend", torn, True)["you"]["coin"] == coin - 25 * 60 and int(now()["dc"]) == dc - manuals.TORN
+    assert does("train", torn, True)["arts"]["practice"] == 1 and knows(air[0]) and now()["shut"] == "You know it already." and arts.does(arts.art(air[0])) in play.asked[-2]
+
+    # A false one leaves something in whoever believes it to the end
+    false, now, _ = gets("art", air[1], "false")
+    seen = does("train", false, False)
+    assert [mark["name"] for mark in seen["scars"]["marks"]] == ["What the Audit Copy Taught"] and not knows(air[1]) and now()["shut"].startswith("Nothing in it")
+    other, now, _ = gets("art", air[2], "false")
+    assert len(does("train", other, True)["scars"]["marks"]) == 1 and "seen it in time" in play.asked[-2] and not knows(air[2])
+
+    # A whole Way, and somebody who shares another one with them
+    way, now, _ = gets("way", "tianxia.aspect.air", "whole", known=True)
+    assert now()["twice"] and [first["key"] for first in now()["firsts"]] == world.bodies.first(None, "")
+    does("train", f"{way}={now()['firsts'][1]['key']}", True)
+    assert knows("tianxia.talent.air.clear_the_air_flowing_step") and "tianxia.aspect.air" in world.bodies.of(world.thing(who["player"]))["learned"]
+    with world.saving():
+        hu = world.add("person", "Old Hu", "A cook.", place=world.thing(who["player"])["place"], region="empire", data={"dao": "Way of Ash", "level": 3})
+        world.feels(hu, who["player"], 4, "They carried him home.")
+    lesson = view()["manuals"]["teachers"][0]["said"]
+    assert lesson.endswith("from Old Hu") and "WHO HERE WOULD TEACH" in manuals.page(gm.Scene(world, who["party"], who["player"]))
+    assert not does("taught", lesson, True)["manuals"]["teachers"] and knows("ASH_TAL_CINDER_BURST") and "Old Hu has spent" in play.asked[-2]
+    assert gets("art", fire, "whole")[1]()["shut"].startswith("Not before your next level")
+
+    # A scripture takes the place of the last one, and a sect has copied some for its own
+    going, now, _ = gets("method", "METHOD-003", "whole")
+    old = view()["arts"]["method"]
+    assert does("train", going, False)["arts"]["method"] == old and now()["shut"].startswith("Not before") and world.thing(who["player"])["data"]["worn"] == 1
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "turns": world.now})
+    assert does("train", going, True)["arts"]["method"] == dao.methods()["METHOD-003"]["name"] != old and now()["shut"] == "It is the one that carries you now."
+    assert len([ware for ware in view()["standing"]["shelf"] if ware["name"].startswith("Fair Copy of ")]) == 3
+
+    # Somebody whom the sect has sent away wakes by a book, alone
+    alone = play.born()
+    with world.saving():
+        world.change(alone["player"], data={**world.thing(alone["player"])["data"], "trial": "refused"})
+    false, now, _ = gets("method", "METHOD-003", "false", by=alone)
+    [mark] = does("train", false, False, by=alone)["scars"]["marks"]
+    assert [len(does("treat", mark["name"], True, by=alone)["scars"]["marks"]) for _ in range(2)] == [1, 0]  # and it leaves a mortal as it leaves anybody
+    waking, now, _ = gets("method", "METHOD-003", "whole", by=alone, copy="Lock Keeper's Book")
+    assert now()["wakes"] and "body opens" not in str(play.asked) and does("train", waking, True, by=alone)["you"]["trial"] == "weighing" and "body opens" in play.asked[-2]
+    seen = play.act(alone, kind="weigh")
+    assert all((row["paths"], [one["id"] for one in row["scriptures"]["Qi Cultivation"]]) == (["Qi Cultivation"], ["METHOD-003"]) for row in seen["offer"]["ways"])
+    seen = play.act(alone, "Heat.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], "Qi Cultivation", "option_a"))
+    assert (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1) and f"has done it alone, by a book, the {waking}" in play.asked[-2] and "book" not in world.thing(alone["player"])["data"]
 
 
 def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monkeypatch):
@@ -1520,7 +1631,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert len(has(play.act(who, f"{pill['name']} | {friend['name']}", "She swallows.", "TIME | 1 minute", text="I put the last pill on her tongue."))) == 1
     assert not has(play.act(who, "Minor Qi-Returning Pill | Old Hu", "He swallows.", "TIME | 1 minute", text="I give Old Hu the other pill."))  # he has no Qi that the game counts
     assert "dying" not in world.thing(friend["id"])["data"]  # it works on whoever gets it
-    wonder, blade, curio, far = seen["standing"]["shelf"][2:]
+    wonder, blade, curio, far = seen["standing"]["shelf"][2:6]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
     assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and far["cost"] == {"text": "500 merit", "can": False} and seen["standing"]["merit"] == 10
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
@@ -1916,6 +2027,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
         new = world.thing(mysteries.begins(world, mortal.region("empire"), this["place"], world.now))
     assert new["name"] != this["name"]
     monkeypatch.setattr(mysteries, "BRINGS", 1)
+    monkeypatch.setattr(danger, "hunts", lambda scene: None)  # whoever was accused may come back for that
     play.act(who, "Rain.", "TIME | 1 day")  # by now the three have a will of their own
     scene_is(play, who, 1)
     play.act(who, "It is done.", "Somebody waits.", "TIME | 1 minute")

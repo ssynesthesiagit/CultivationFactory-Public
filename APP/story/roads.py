@@ -13,7 +13,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, mortal, treasures
+from . import atlas, manuals, mortal, treasures
 from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
@@ -89,10 +89,11 @@ def grade(road: dict) -> int:
 
 def prize(scene, road: dict, place: dict) -> int:
     """What can be found there: what somebody has left who never came back, a map that they have none of yet, or something of the place's own grade.
-    In a place on no map it is a grade better, and nobody gets at it before the end of the way."""
+    In a place on no map it is a grade better, and mostly what a master has left there, and nobody gets at it before the end of the way."""
     new = lambda: treasures.draw(mortal.chance, grade(road), taken=treasures.there(scene.world))
     if "teaches" in road:
-        return road.get("left") or treasures.lay(scene.world, new(), None, scene.land["key"])
+        dead = None if "left" in road else manuals.legacy(scene, grade(road))
+        return road.get("left") or treasures.lay(scene.world, treasures.made(dead[0], **dead[1]) if dead else new(), None, scene.land["key"])
     if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):
         return left[0]["id"]
     land = atlas.lost(scene, road["title"])

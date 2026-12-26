@@ -7,7 +7,7 @@ they know on a jade tablet, once in a life, which teaches whoever reads it.
 """
 from __future__ import annotations
 
-from . import dao, mortal, standing
+from . import dao, manuals, mortal, standing
 from .world import clock_label, recaps
 
 RETURNS = 5  # the first level of the Foundation Realm
@@ -168,7 +168,7 @@ def tablets(scene) -> list[dict]:
 def learn(scene, marks: list[dict], which: str) -> str:
     """Read half of a jade tablet."""
     world, one = scene.world, scene.actor
-    tablet, item = next(each for each in tablets(scene) if each["id"] == int(which)), world.thing(int(which))
+    tablet, item = next(each for each in tablets(scene) if each["id"] == int(which)), manuals.owes(scene, marks, world.thing(int(which)))
     read, by = item["data"]["read"], world.thing(item["data"]["by"])
     world.change(item["id"], data={**item["data"], "read": {**read, str(one["id"]): read.get(str(one["id"]), 0) + 1}})
     marks += standing.gain(one, mortal.roll(tablet["dice"])[0])

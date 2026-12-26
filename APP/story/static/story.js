@@ -750,6 +750,21 @@ function arts(idle) {
       el("ul", {}, open.map(one => { const of = pick("Of these, yours", asked(one)); return art(one, of, button("Practise it", () => send("practise", `${one.name}=${of.chosen}`))); }))) : null];
 }
 
+/** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
+function book(one, idle) {
+  const { look, mend, shut, kind, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = pick("The art it begins with", firsts.map(each => priced(each, view.arts.pool.name)));
+  const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
+  return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
+    mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),
+    look && small(`Two hours and ${look.skill} against ${look.dc} show whether it is whole and true.`),
+    small(shut || `Learning from it takes ${takes ? takes === 1 ? "a day" : `${takes} days` : "some days"}, and Cultivation against ${dc}.${twice ? " You roll twice and keep the better one." : ""}${kind === "method" ? " Failing exhausts you." : ""}${look ? " If something is wrong with it, that comes out then, and it may hurt you." : ""}`),
+    idle && !shut && first,
+    el("div", { className: "act-row" }, idle && look && can(look.ready, look.ready ? "Look through it" : "Look again tomorrow", () => send("examine", one.name)),
+      idle && mend?.here && can(mend.can, mend.ready ? `Find the leaves, ${mend.cost}` : "Ask again tomorrow", () => send("mend", one.name)),
+      idle && !shut && button(wakes ? "Try to wake by it" : { art: "Learn it", way: "Open this Way", method: "Go over to it" }[kind], () => send("train", `${one.name}=${first.chosen}`)),
+      idle && view.standing?.buys?.[one.name] && button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)), button("More", () => open(one.id)))));
+}
+
 /** What somebody in the Foundation Realm can do for the life after this one. */
 function leaving() {
   const things = view.you.items.map(item => el("label", { className: "tick" }, el("input", { type: "checkbox", name: "thing", value: item.id }), item.name));
@@ -801,7 +816,9 @@ function you() {
     grows(idle),
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
-  group("Treasures", one.items.filter(item => item.treasure).map(item => treasure(item, idle))),
+  idle && group("Who would teach you", view.manuals.teachers.map(each => el("li", { className: "entry" }, el("strong", {}, each.said), el("p", {}, each.about), el("p", { className: "muted" }, `It takes some days, and Cultivation against ${each.dc}.${each.twice ? " You roll twice and keep the better one." : ""}`), button("Learn it", () => send("taught", each.said))))),
+  group("Books", one.items.filter(item => view.manuals.books[item.id]).map(item => book(item, idle))),
+  group("Treasures", one.items.filter(item => item.treasure && !view.manuals.books[item.id]).map(item => treasure(item, idle))),
   group("Carrying", one.items.filter(item => !item.treasure).map(item => row(item)), "Nothing."),
   ...idle && view.standing?.needed > view.standing?.attained ? view.soul.tablets.map(tablet => el("section", { className: "group" }, el("h3", {}, tablet.name),
     el("p", {}, `Reading ${tablet.part} takes ten hours and brings ${tablet.dice} attainment. What goes beyond your next level is lost.`), button("Read it", () => send("tablet", String(tablet.id))))) : [],

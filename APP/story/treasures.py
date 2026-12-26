@@ -1,4 +1,4 @@
-"""Treasures: the Bible's own weapons, wonders and pills, and the Story's own strange things, lying about in the world.
+"""Treasures: the Bible's own weapons, wonders and pills, the Story's own strange things, and books that teach (manuals.py), lying about in the world.
 
 A treasure is a thing like any other, so it can be found, bought, given away, stolen, or buried for the next life. Its ``treasure``
 says which one it is, and what it does stands there alone. Whoever holds one of the Bible's has it on their sheet, and with it in a fight.
@@ -14,11 +14,11 @@ import random
 import re
 
 from factory_authoring import owner_items
-from . import arts, book, mind, mortal
+from . import arts, book, manuals, mind, mortal
 
 GRADES = ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial")
 LUCK, FURTHER = 1 / 25, 1 / 5  # that something is a grade better than its like, wherever it is, and then still a grade better
-KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2}
+KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2, "manual": 2}
 WORLD = {"name": "Painted Map of Tianxia", "value_gt": 300, "text": "All the lands on one silk sheet, with the seas between them and the days that a ship needs. Along the edges the painter has written what is said to live there, and has crossed half of it out."}
 OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
 RARE = " It is of the {grade} grade: people here know such things from stories, and there are some who would kill for one."
@@ -98,6 +98,8 @@ def record(item: dict) -> dict:
 
 def text(item: dict) -> str:
     """Everything that it does, in the Bible's words."""
+    if item["data"]["treasure"]["kind"] == "manual":
+        return item["about"]
     has = record(item)
     if "grade" not in has:
         return has["text"]
@@ -139,10 +141,11 @@ def there(world) -> set[str]:
     return {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='item'")}
 
 
-def made(spec: dict, uses: int = 0) -> dict:
-    """This one of the Bible's: what it is called, what it does, what it is worth, and how much of it there is."""
-    data = {"treasure": spec, **({"uses": uses} if uses else {})}
-    return {"name": _record(json.dumps(spec))["name"], "about": _about(spec), "worth": price({"data": data}), "data": data}
+def made(spec: dict, uses: int = 0, **more) -> dict:
+    """This one: what it is called, what it does, what it is worth, how much of it there is, and what else is so of it."""
+    data = {"treasure": spec, **({"uses": uses} if uses else {}), **more}
+    name, about = (manuals.name(spec), manuals.about(data)) if spec["kind"] == "manual" else (_record(json.dumps(spec))["name"], _about(spec))
+    return {"name": name, "about": about, "worth": price({"data": data}), "data": data}
 
 
 def carried(level: int) -> int:
@@ -156,6 +159,8 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
     while grade < 4 and dice.random() < luck:
         grade, luck = grade + 1, FURTHER
     kind = kind or dice.choices(list(KINDS), (KINDS if grade else {**KINDS, "weapon": 0}).values())[0]
+    if kind == "manual":
+        return made(manuals.draw(dice, grade))
     grade = GRADES[max(grade, kind == "weapon")]
     if kind == "weapon":
         weapon = dice.choice(owner_items.catalog()["weapon"]["chassis"])["item_id"]
@@ -172,6 +177,8 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
 
 def price(item: dict) -> int:
     """In copper cash, for as much of it as there is."""
+    if item["data"]["treasure"]["kind"] == "manual":
+        return manuals.price(item)
     has = record(item)
     return round(100 * has["value_gt"]) if "value_gt" in has else max(1, round(100 * has["batch_price_gt"] / has["batch_quantity"] * item["data"]["uses"]))
 

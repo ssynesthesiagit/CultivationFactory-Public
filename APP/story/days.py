@@ -272,7 +272,9 @@ def happens(world: World, dealt: dict, at: int, seen=()) -> None:
 # Promises
 
 def between(world: World, promise: dict) -> dict | None:
-    """The person a character has this promise with."""
+    """The person a character has this promise with. Of the dead (manuals.py) nobody is left."""
+    if "else" in promise["data"]:
+        return None
     words = plain(f"{promise['name']} {promise['about']}").split()
     near = lambda one: len(set(plain(one["name"]).split()) & set(words))
     best = max(world.things("kind='person' AND state='' AND region=?", promise["region"]), key=near)

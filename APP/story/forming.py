@@ -98,9 +98,9 @@ def asked(scene, marks: list[dict], _) -> tuple[dict, str]:
 
 
 def proofs(scene) -> dict[str, dict]:
-    """The errands in which the character can prove what is forming in them, where there is a town around them."""
-    one = scene.actor
-    return {proof["title"]: proof | {"who": "", "wrongs": texts()[0], "danger": 2, "proves": form["name"]} for form in _mine(one) if form["named"] and not form["proved"] for proof in _left(one, form)} if _mine(one) and _town(scene) else {}
+    """The errands in which the character can prove what is forming in them, where there is a town around them. Every town has such places of its own."""
+    one, town = scene.actor, atlas.here(scene).get("title")
+    return {proof["title"]: proof | {"place": f"{proof['place']} of {town}" if town else proof["place"], "who": "", "wrongs": texts()[0], "danger": 2, "proves": form["name"]} for form in _mine(one) if form["named"] and not form["proved"] for proof in _left(one, form)} if _mine(one) and _town(scene) else {}
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:

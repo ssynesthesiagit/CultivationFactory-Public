@@ -12,7 +12,7 @@ import random
 import re
 
 from character_creation import feature_choices
-from combat import aspect_versions, portraits, table_advance, table_foundation
+from combat import aspect_versions, portraits, table_advance, table_foundation, table_method
 from combat.tabletop import TabletopError
 from creation.climb import Climb
 from creation.dice import Dice
@@ -66,9 +66,10 @@ class Bodies:
         sheet = self._sheet(one["data"]["project"])
         have, stats, held = table_advance.known(sheet), sheet["ability_scores_and_statistics"], sheet["aspects_and_talents"]
         learned = [held["background_talent_record_id"], *held["learned_talent_record_ids"]]
+        own = [arts.art(key)["aspect"] for key in {*learned} - {*aspect_versions.held(learned), *sheet.get("memorized_from_manuals", ())}]  # what they know out of a book alone has not made them better at its Way
         return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": 12 if one["data"]["path"] == "Body Refining" else 8,
                 "pool": stats["primary_resource"]["name"], "most": stats["primary_resource"]["maximum"], "key": sheet_key(sheet), "scores": table_advance.current_scores(sheet),
-                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": len(learned) - len(aspect_versions.held(learned)), "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
+                "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": {aspect: own.count(aspect) for aspect in sorted(have["aspects"])}, "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
                 "arts": [*sheet["path_and_subpath"]["path_feature_record_ids"], *held["automatic_aspect_component_record_ids"], *learned],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
                 "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
@@ -138,7 +139,7 @@ class Bodies:
     def bears(self, one: dict, treasures: list[dict]) -> None:
         """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
-        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map")}
+        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map", "manual")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
         for item in has.keys() - on.keys():
@@ -151,6 +152,39 @@ class Bodies:
         project, (art, _, which) = one["data"]["project"], art.partition("=")
         self.table.add_advancement(project, "talent", art, feature_choices={row["feature_id"]: which for row in feature_choices.acquisition_menu(self._sheet(project), art)})
         one["body"] = self.of(one)
+
+    # Out of books, and from people who teach (manuals.py)
+
+    def records(self, one: dict, art: str, book: str) -> None:
+        """An art of a Way that is not theirs. They have it exactly as the book gives it."""
+        project = one["data"]["project"]
+        saved = table_advance.normalized(self.table.buttons.get(project).get("advancement"))
+        saved["manuals"].append({"id": f"story.{art}", "name": book, "talents": [art], "cl": one["body"]["level"]})
+        self.table.buttons.save_advancement(project, saved)
+        one["body"] = self.of(one)
+
+    def first(self, one: dict, aspect: str) -> list[str]:
+        """The arts that a new Way begins with."""
+        have = table_advance.known(self._sheet(one["data"]["project"]))
+        return [key for key in self._open({**have, "aspects": {aspect}}) if not feature_choices.acquisition_menu({}, key)]
+
+    def opens(self, one: dict, aspect: str, art: str) -> None:
+        """One more Way, with what it brings by itself and a first art. What it leaves open is as chance has it."""
+        project = one["data"]["project"]
+        asks = feature_choices.acquisition_menu(self._sheet(project), aspect)
+        self.table.add_advancement(project, "aspect", aspect, source="manual", feature_choices={row["feature_id"]: mortal.chance.choice(row["options"])["id"] for row in asks})
+        self.learn(one, art)
+
+    def refuses(self, one: dict, method: str) -> str:
+        """Why a body cannot go over to this Method, if it cannot."""
+        return " ".join(table_method.status(self._sheet(one["data"]["project"]), table_method._source().methods[method])["reasons"])
+
+    def turns(self, one: dict, method: str, book: str) -> None:
+        """Another Method carries them from now on. What is left in the body stays, as far as it holds that much."""
+        left = arts.left(one)
+        self.table.change_method(one["data"]["project"], {"method_id": method, "source": "scripture", "note": book, "opportunity": "scripture study", "completed": True, "save": True})
+        one["body"] = self.of(one)
+        one["data"]["spent"] = max(0, one["body"]["most"] - left)
 
     def _climb(self, project: str, level: int, choices: dict[str, list[str]], dice: Dice | None = None) -> Climb:
         """The way up to this level, with every choice on it."""

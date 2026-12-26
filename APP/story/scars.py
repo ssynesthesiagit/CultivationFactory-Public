@@ -50,11 +50,13 @@ def _worse(one: dict, mark: dict, weight: int = 1) -> list[dict]:
 
 
 def owes(world, one: dict) -> list[dict]:
-    """A promise that somebody with qi has broken lies down beside them in the first night after it."""
-    new = world.things("kind='promise' AND state='broken' AND holder=? AND json_extract(data,'$.weighed') IS NULL", one["id"]) if one["body"]["level"] else []
-    for promise in new:
+    """A promise that somebody with qi has broken lies down beside them in the first night after it. The dead (manuals.py) have said what comes of theirs."""
+    marks = []
+    for promise in world.things("kind='promise' AND state='broken' AND holder=? AND json_extract(data,'$.weighed') IS NULL", one["id"]) if one["body"]["level"] else []:
         world.change(promise["id"], data={**promise["data"], "weighed": True})
-    return leave(one, "burden") if new else []
+        marks += leave(one, f"promise {promise['id']}", 2, name=f"Debt to {promise['name']}", kind="burden", path="any", touches=["Cultivation", "Breakthrough"], flares="-", feels=promise["data"]["else"],
+                       treats="Sit up with what was promised, and say aloud each evening what has kept you from it.", worse="It comes by day as well.") if "else" in promise["data"] else leave(one, "burden")
+    return marks
 
 
 def shuts(one: dict) -> str:
