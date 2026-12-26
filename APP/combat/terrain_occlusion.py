@@ -6,7 +6,7 @@ is visible, as before; dynamic obscurement remains the caller's separate rule.
 Crosses include their tips: adjacent crosses join without diagonal pinholes.
 All geometry uses integer cross products, including altitude at intersection.
 """
-from .sight_lines import clear, meets_anything
+from .sight_lines import clear, meets_anything, remaining_spans
 from .space import ray as spatial_ray
 CELL_POLICY = 'cell-v1'
 CROSS_POLICY = 'cross-v1'
@@ -168,7 +168,6 @@ def cell_spans(grid, cell):
     for kind, cells in (("BLOCKED", grid.blocked), ("SIGHT_BLOCKED", grid.opaque)):
         if cell not in cells:
             continue
-        from .sight_lines import remaining_spans
         spans.extend(remaining_spans(grid, kind, cell))
     for mode, bottom, top in grid.occluder_spans.get(cell, ()):
         if mode == 'centerline' and (bottom, top) in spans:
@@ -230,7 +229,6 @@ def segment_clear(grid, start, end, *, physical=False, obscured_cells=(), screen
 
 def _segment_clear(grid, start, end, *, physical, obscured_cells, screens=False):
     """The ray itself, for segment_clear; all exact slab policies stay here."""
-    from .sight_lines import remaining_spans
     if grid.roof_ray_blocked(start,end,sight=not physical):
         return False
     if not physical and not roofs_visible(grid, start, end):

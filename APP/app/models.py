@@ -43,7 +43,9 @@ class CombatCreatureRequest(StrictModel):
 
     animal: str
     adult: bool = False
+    template: str | None = None
     core: str = "base"
+    divine: str | None = None
     cl: int = 0
     name: str | None = None
 

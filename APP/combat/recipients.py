@@ -7,6 +7,9 @@ from types import SimpleNamespace
 
 from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
+from .target_knowledge import knowledge
+from .action_legality import deny, plugin_denial
+from .targeting import reason as targeting_reason
 
 
 def _bears(engine, actor, target, wanted):
@@ -33,12 +36,9 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     A rider's ordinary creature query never treats a remembered square as proof
     that the creature is there. Only a validated location candidate opts in.
     """
-    from .target_knowledge import knowledge
-    from .action_legality import deny, plugin_denial
     def reject(code, reason):
         deny(action.source_definition_id, code, reason, stage=1)
         return False
-    from .targeting import reason as targeting_reason
     denial = targeting_reason(engine, actor, target, action)
     if denial:
         return reject('TARGET_SIGHT_OR_EFFECT', denial)

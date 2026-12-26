@@ -8,6 +8,14 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 from typing import Any
+from . import traps
+from .chosen_system import _choices
+from .effect_endings import _FILTER_KEYS, eligibility, found
+from .paid_relocation import paid
+from .summons import nearest
+from .theft import reachable
+from .typed_executor import bears_mark, pool_of, resolve_disarm_weapon, state_holds
+from .zones import owned
 
 
 def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
@@ -54,7 +62,6 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     from .needle import CHOICE, ask, checkpoint_id
     from .effect_eligibility import picks
     from .event_filters import _holds_state, _in_state
-    from .typed_executor import pool_of
 
     # A generic reaction's context (typed_reactions.generic_reaction_context) has no typed source: its own feature id stands in
     # (Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
@@ -153,15 +160,6 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     """Whether this effect of ``actor`` on ``subject`` can change nothing now: it ends something the subject does not bear, takes
     a weapon from an empty hand, moves a summoned creature that is not there, changes places with oneself, gives one's own Hit
     Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, is for another kind of creature, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
-    from . import traps
-    from .chosen_system import _choices
-    from .effect_endings import _FILTER_KEYS, eligibility, found
-    from .paid_relocation import paid
-    from .summons import nearest
-    from .theft import reachable
-    from .typed_executor import bears_mark, pool_of, resolve_disarm_weapon, state_holds
-    from .zones import owned
-
     kind = effect.get("type")
     if kind == "save":
         then = [*(effect.get("on_fail") or []), *(effect.get("on_success") or [])]
@@ -257,8 +255,6 @@ def offered_when_it_does_something(engine: Any, actor: Any, candidate: Any, acti
 
 
 def _affords(chooser: Any, option: dict[str, Any]) -> bool:
-    from .typed_executor import pool_of
-
     return all(chooser.resources.get(pool_of(chooser, resource), 0) >= _price(chooser, amount) for resource, amount in option.get("costs") or ())
 
 

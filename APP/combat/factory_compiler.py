@@ -32,9 +32,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from . import armour
-from . import light_sources
-from . import senses as _senses
+from . import armour, light_sources, senses as _senses
 from rule_files import rule_json, rule_sha256
 from .ability_scores import ABILITIES, ability_modifiers, base_scores
 from .sheet_fields import (
@@ -54,6 +52,7 @@ from .chosen_system import system_of
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
 from .action_variants import choice, cost_delta, variant, variant_name
+from factory_authoring.typed_mechanics import dice_for_cl
 
 APP = Path(__file__).resolve().parents[1]
 TYPED_AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
@@ -2111,7 +2110,6 @@ def _add_ways(built: dict[str, dict[str, Any]], key: str, ways: list[tuple[int, 
     -- so the talents that change it (apply_modifiers) change every way alike, and the way is the printed alternative's number
     in its id.  The first way keeps the ability's own name and id."""
     row, made = built[key], []
-    from .action_variants import choice, cost_delta, variant
 
     base_key = row["action_id"]
     base_label = row["name"]
@@ -4568,18 +4566,13 @@ def _area_blocks_for_cl(area: dict[str, Any], cl: Any) -> int | None:
 
 
 def _area_size(area: dict[str, Any], row: ActionDefinition) -> int:
-    """The area's size in feet; special areas may name it in words.
-
-    Reviewed area data can opt into ``preserve_size: true`` to keep its full size
-    for a persistent zone of any shape. Actual cells are clipped to the map by
-    area_cells, not to an assumed map width here. Omitted retains the legacy cap.
-    """
+    """The area's size in feet; special areas may name it in words. Its cells are clipped to the map by area_cells."""
     cl = ((row.parameters.get("typed") or {}).get("numbers") or {}).get("cl")
     size = int(_area_size_for_cl(area, cl) or row.radius_ft or 0)
     if not size:
         found = re.search(r"(\d+)-foot", str(area.get("text") or area.get("evidence") or ""))
         size = int(found.group(1)) if found else 0
-    return size if area.get("preserve_size") else min(size, 60)
+    return size
 
 
 def _texts(mechanic: dict[str, Any], *, shared_zone: bool = False, own_choice: str | None = None,
@@ -6260,8 +6253,6 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
     is rider utility, not damage, and travels beside this number as ``rider_utility`` on the same
     compiled row (see ``RELIABLE_RIDER_VALUE`` and ``_replacement_summary``).
     """
-    from factory_authoring.typed_mechanics import dice_for_cl
-
     total = 0
     for effect in effects:
         if not isinstance(effect, dict):
@@ -8278,8 +8269,6 @@ def mechanic_key(resource_id: str) -> str:
 
 def per_target_counters(resources: list[Any], mechanics: dict[str, Any]) -> list[Any]:
     """The compiled resources with each per-target limit's use counter widened (the compiler calls this last)."""
-    from .gate2_runtime_models import ResourceDefinition
-
     out = []
     for row in resources:
         if row.resource_id.startswith(USES) and per_target_limit(mechanics.get(mechanic_key(row.resource_id)) or {}):

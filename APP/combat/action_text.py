@@ -625,6 +625,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         possessive = "your" if who == "you" else "its" if who == "it" else f"{who}'s"
         if effect.get("halved"):
             return f"{possessive} Speed is halved{_tail(when)}"
+        if effect.get("doubled"):
+            return f"{possessive} Speed doubles{_tail(when)}"
         if effect.get("becomes") is not None:
             return f"{possessive} Speed becomes {int(effect['becomes'])} feet{_tail(when)}"
         amount = effect.get("amount") if effect.get("amount") is not None else effect.get("flat")

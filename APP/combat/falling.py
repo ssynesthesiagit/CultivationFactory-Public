@@ -13,6 +13,7 @@ from .gate2_runtime_models import DiceSpec, Position
 from .movement_passage import incapacitated
 from .read_queries import shared_query
 from .space import point
+from .roof_movement import on_walkway
 
 SOURCE = "system:combat.falling"
 
@@ -42,7 +43,6 @@ def supported(engine, actor, position=None):
 def _supported(engine, actor, position):
     if position.z == 0 and not engine.grid.drop_at(position, engine._footprint(actor)):
         return True
-    from .roof_movement import on_walkway
     if on_walkway(engine, position):
         return True
     if not engine.grid.volume_legal(position, footprint=engine._footprint(actor)):

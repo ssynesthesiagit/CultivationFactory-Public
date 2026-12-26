@@ -9,6 +9,7 @@ Exported coordinates are integers with an explicit scale for authored stems
 from fractions import Fraction
 from functools import lru_cache
 from math import ceil, floor
+from types import SimpleNamespace
 
 
 def cell_runs(cells):
@@ -164,7 +165,6 @@ def answers(grid):
 @lru_cache(maxsize=None)
 def _crossed_squares(dx, dy):
     """The squares a ray crosses between two squares this far apart, in order, counted from the first."""
-    from types import SimpleNamespace
     from .terrain_occlusion import crossed_cells
     return tuple(crossed_cells(SimpleNamespace(x=0, y=0), SimpleNamespace(x=dx, y=dy)))
 

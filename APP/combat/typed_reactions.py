@@ -35,19 +35,21 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from . import resource_costs
+from . import resource_costs, chosen_system, motion, unmaking
 from .resource_costs import as_dict as cost_dict
 from .effect_harm import classify_effect, children as effect_children
 from .typed_amounts import kept_hp, static_bonus
 from .critical_attacks import hits as critical_hits
-from . import chosen_system, motion, unmaking
 from .attack_delivery import reaches_out
 from .creature_passage import protection as passage_protection
 from .granted_movement import exempt as granted_movement_exempt
 from .item_uses import destroyed_opportunity
 from .read_queries import pure, shared_query
 from .relations import opportunity as charm_opportunity
-from .typed_executor import condition_rules, opportunity as absence_opportunity, passage_no_opportunity
+from .typed_executor import (
+    condition_rules, opportunity as absence_opportunity, passage_no_opportunity, _mark_slug, bears_mark, opened_before)
+from .control_flow import CheckpointError, response_failure_pending
+from .action_availability import is_sealed
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "feature_blocks.json"
 
@@ -460,8 +462,6 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
 
 
 def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
-    from .action_availability import is_sealed
-
     rows = [*(getattr(engine, "typed_reaction_rows", {}) or {}).get(actor_id, []), *(getattr(engine, "typed_passive_rows", {}) or {}).get(actor_id, [])]
     # The character's reaction plan (combat/factory_compiler.py _reaction_plan): a
     # reaction set to off never fires, and ranked ones are tried most important first (a stable sort, so
@@ -903,7 +903,6 @@ def _made_magical(engine: Any, typed: dict[str, Any], source_actor_id: str | Non
     from .event_filters import _holds_state, _in_state, suits
 
     attacker = engine.state.actors.get(source_actor_id)
-    from .typed_executor import condition_rules
 
     return attacker is not None and (any(rule.get("magical_attacks") or rule.get("attacks_powered") for rule in condition_rules(attacker)) or any(
         row.get("block") == "magical_attacks" and (not row.get("with") or suits(typed, set(row["with"])))
@@ -969,8 +968,6 @@ def _resistance_ignored(engine: Any, kind: str, typed: dict[str, Any], source_ac
     or the attacker always does (Folded Edge, Hidden Spine: "melee attacks ignore ordinary Resistance").
     An ``ignore_resistance`` effect with ``if_marked`` does so only against a target that bears that mark of the attacker
     (One-Inch Heavenquake: "ignoring Resistance to Bludgeoning and Force damage against an Opened target")."""
-    from .typed_executor import _mark_slug, bears_mark, condition_rules, opened_before
-
     for effect in _walk_effects(typed.get("effects") or []):
         if effect.get("type") != "ignore_resistance" or kind not in [str(t).upper() for t in effect.get("damage_types") or []]:
             continue
@@ -1045,8 +1042,6 @@ def immunity_as_resistance(engine, typed, target, kind, source_actor_id, source_
     ``ignore_resistance`` row, a condition on the target does (rule ``immunity_as_resistance``: true, or
     the damage types it is about), or all damage of this type
     that its owner deals does ("defense" row ``ignore_resistance`` with ``immunity_as_resistance``)."""
-    from .typed_executor import condition_rules
-
     source = engine.state.actors.get(source_actor_id)
     if source is not None and any(row.get("immunity_as_resistance") and kind in row["damage_types"]
                                   for row in attack_defenses(engine, source, target, "ignore_resistance", typed, typed.get("source") or source_id)):
@@ -1671,7 +1666,6 @@ def spend_reaction(engine: Any, actor: Any, row: dict[str, Any], *, notify: bool
     else:
         if _row_refused(engine, actor, row):
             raise ValueError("This reaction is not available")
-        from .typed_executor import condition_rules
         if not actor.active or reaction_denied(actor) or any(rule.get("no_reactions") for rule in condition_rules(actor)):
             raise ValueError("This creature cannot take Reactions")
         if not reaction_waived(engine, actor, row, commit=True):
@@ -1811,8 +1805,6 @@ def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 
 def _can_react(engine: Any, actor: Any, row: dict[str, Any] | None = None, *, free: bool = False) -> bool:
-    from .typed_executor import condition_rules
-
     if row is not None and _row_refused(engine, actor, row):
         return False
     if not actor.active or reaction_denied(actor):
@@ -2099,7 +2091,6 @@ def _once_left(engine: Any, actor: Any, row: dict[str, Any]) -> str | None:
     [[from CL, uses], ...]. A held rule "used_twice" names the groups (or abilities) that work a second time in the same turn or round;
     ``one_a_turn``: the uses of one round never fall in the same creature's turn."""
     from .effect_eligibility import once_gate
-    from .typed_executor import condition_rules
 
     key, group = _once_key(row), row.get("once_group") or row["feature_id"]
     uses, numbers = row.get("uses", 1), row.get("numbers") or {}
@@ -2299,8 +2290,6 @@ def _row_guard(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any]
     """A broken reaction row never ends a fight: the fault goes to the error log and the feed, and the fight goes on.
 
     A question that waits for the player and a paid step that failed are no broken row: they pass through."""
-    from .control_flow import CheckpointError, response_failure_pending
-
     try:
         yield
     except Exception as exc:
@@ -2535,8 +2524,6 @@ def _generic_mark_ok(reactor: Any, other: Any | None, row: dict[str, Any]) -> bo
     """A "bearing your <Mark>"/"a marked creature" subject (combat/reaction_triggers.py's
     requires_mark): the triggering creature (the attacker for attacked/hit/missed, the technique's user
     for technique_used) must carry a mark this reactor placed (combat/typed_executor.py's block_mark)."""
-    from .typed_executor import bears_mark
-
     from .mark_limits import count
 
     mark = row.get("requires_mark")
@@ -2619,8 +2606,6 @@ def _held_for_mark(engine: Any, reactor: Any, other: Any | None, row: dict[str, 
     paid for, the reactor's other Reaction-spending responses -- opportunity attacks and soaks included -- let a
     trigger from anyone else pass. Free triggers and mark-bound reactions themselves are never held; in My order
     only a mark-bound reaction ranked above this one holds it."""
-    from .typed_executor import bears_mark
-
     if row.get("free") or row.get("requires_mark") or other is None or _asking(engine, reactor, row):
         return False  # an unknown source (a hazard) is not "someone else"; a player asked decides for themself
     other_id = other.entity_id
@@ -2728,8 +2713,6 @@ def _can_trigger(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
     Free rows still respect reaction denial, but do not require an unspent Reaction.
     """
-    from .typed_executor import condition_rules
-
     # One predicate for every reaction path (can_react): a condition's reaction_denied (condition or datum)
     # and no_reactions block a free row too; only the Reaction spend is waived for a free row.
     if not can_react(engine, actor, row, free=bool(row.get("free"))):
@@ -3383,6 +3366,7 @@ def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pend
         if budget is not None:
             budget.extend(portions)
         reduced = max(0, pending - amount)
+        engine._typed_excess = max(0, amount - pending)  # "excess" in the answer's other effects
     elif "defer_damage" in kinds:  # what is taken off waits instead (_commit_damage_reduction_values)
         waits = reduction_effects[0]
         reduced = max(0, pending - _generic_amount(engine, actor, row, waits)) if waits.get("dice") else 0
@@ -3544,8 +3528,6 @@ def _death_prevention_denied(target: Any) -> bool:
     pending damage, and the generic ``drop_to_zero``/``ally_drop_to_zero`` rows that would hold the
     creature at 1 Hit Point.  Forced movement and teleports carry no death-prevention provider.
     """
-    from .typed_executor import condition_rules
-
     return any(rule.get("death_prevention_denied") for rule in condition_rules(target))
 
 
@@ -4689,8 +4671,6 @@ def _on_event_name(value: Any) -> str:
 
 def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[str, Any]) -> bool:
     """One on_event row against one event: kind, cause, watcher, mark, condition, damage type, surface and range."""
-    from .typed_executor import _mark_slug, bears_mark, opened_before
-
     def bears(subject: Any, name: str) -> bool:
         # The same pre-strike Opened read ``if_marked`` uses (_bore_mark): a strike that Opens its
         # target itself must not satisfy an "already Opened" gate by the mark it is placing.
@@ -5105,7 +5085,6 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
         return
     from .event_filters import fits
     from .prepared_actions import READY
-    from .typed_executor import bears_mark
 
     # A recovery notification that follows an answer already given before commitment
     # (on_healing_pending) is the same gain, not a second trigger. Checked before any
@@ -5281,7 +5260,6 @@ def on_d20_pending(engine: Any, roller: Any, roll_kind: str, *, ability: str | N
                             from .gate2_runtime_models import DiceSpec
 
                             from .roll_modifiers import eased
-                            from .typed_executor import condition_rules
 
                             rolled: list[int] = []
                             cl = int((row.get("numbers") or {}).get("cl") or 1)
@@ -5540,8 +5518,6 @@ def _movement_reduction(effect: dict[str, Any]) -> int:
 
 def unmoored(actor: Any) -> bool:
     """A condition's rule ``unmoored``: nothing its holder has lessens or stops a push or pull (Anchor-Breaking Palm)."""
-    from .typed_executor import condition_rules
-
     return any(rule.get("unmoored") for rule in condition_rules(actor))
 def _reduces_movement(effect: Any) -> bool:
     """A row that shortens the push it answers; one that names a direction is a pull of its own."""

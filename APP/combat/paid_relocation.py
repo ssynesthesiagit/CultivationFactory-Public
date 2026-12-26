@@ -10,9 +10,11 @@ from __future__ import annotations
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, NamedTuple
 
 from .control_flow import CheckpointError, ControllerPause
+from .typed_executor import sightless
+from . import falling, senses, zones, motion
 
 
 @dataclass(frozen=True)
@@ -408,8 +410,6 @@ def refund(engine, actor, resource_id, amount, cost_source_id):
             owner.refunded_sources[key] = owner.refunded_sources.get(key, 0) + actual
             owner.refunds[resource_id] = owner.refunds.get(resource_id, 0) + actual
 
-from typing import Any, NamedTuple
-
 from .destination_labels import destination_label, same_square_heights
 from .read_queries import pure
 
@@ -456,7 +456,6 @@ def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: A
     """
     from .read_queries import shared_query
     from .space import point
-    from .typed_executor import sightless
     viewer = actor if viewer is None else viewer
     anchors = landing_cells(engine, actor, action, where)
     walk = lambda: _landings(engine, actor, feet, where, action, viewer, requires_sight, include_altitude, anchors)
@@ -499,8 +498,6 @@ def _landings(engine: Any, actor: Any, feet: int, where: Any, action: Any, viewe
 
 def _areas_named(engine: Any, actor: Any, name: str) -> list[Any]:
     """The areas of that name that ``actor`` or an ally of its owns."""
-    from . import zones
-
     return [zone for owner in engine.state.actors.values() if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, name)]
 
 
@@ -526,7 +523,6 @@ def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None) -> fr
 
 
 def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozenset | None:
-    from . import zones
     from .gate2_runtime_models import Position
     levels = standing_levels(engine)
 
@@ -567,7 +563,7 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
                          for z in levels if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
     if not where.startswith(("beside:", "within_5:")):
         return None
-    from . import summons, zones
+    from . import summons
     if where.startswith("within_5:"):  # beside any of these: whoever's ground of that name, a creature in that state or bearing that mark
         from .event_filters import _in_state
         from .typed_executor import bears_mark
@@ -633,7 +629,6 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     blindness and hiding checks; geometry, occupancy and footprint checks still apply. volume_checked means the
     caller already ran the full-volume placement check and falling.can_stand; anchors_checked means it walked only landing_cells().
     """
-    from . import falling, senses, zones, motion
     if cell is None or cell == actor.position or engine.grid.distance_ft(actor.position, cell) > feet:
         return False
     if not anchors_checked and (anchors := landing_cells(engine, actor, action, where)) is not None \
@@ -655,7 +650,6 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     # a cell the shared sight rule would reject, False refuses one it would
     # accept; None keeps the shared sight rule unchanged.
     admitted = False
-    from .typed_executor import sightless
     if requires_sight and not admitted and not sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):
         if not engine._line_of_sight_actor_to_cell(viewer, cell):
             return False
@@ -735,7 +729,6 @@ def player_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
 
     Gate4 owns AI/canonical enumeration; this hook rechecks explicit players.
     """
-    from .typed_executor import sightless
     for row in sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):  # "if no legal space exists, it is not consumed"
         return bool(landings(engine, actor, row["distance_ft"], action=action))
     if (not player_controls(engine, actor) or not (candidate.metadata or {}).get("teleport")

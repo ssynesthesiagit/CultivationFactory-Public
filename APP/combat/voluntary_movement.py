@@ -15,6 +15,7 @@ require sight.
 from typing import Any
 
 from .history_feed import note
+from . import zones
 
 
 def _blocking_conditions():
@@ -272,8 +273,6 @@ def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
                     key=lambda other: (engine._distance_actor_to_actor(subject, other), other.entity_id))
     places = {}
     if row.get("area"):
-        from . import zones
-
         for zone in zones.typed_zones(engine):
             if zone.owner_id == ctx.actor.entity_id and zone.trigger_profile.get("counts_as") == row["area"] and zones._inside(engine, subject, zone):
                 at = zone.center.model_dump(mode="json")
@@ -331,7 +330,6 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
                          and any(c.data.get("tied_together_ft") and (c.source_definition_id, c.source_actor_id) == (held.source_definition_id, held.source_actor_id)
                                  for c in other.conditions.values()) for other in engine.state.actors.values()):
             return False  # too far from another creature on the same chain
-    from . import zones
 
     for held in actor.conditions.values():
         if edge := ((held.data or {}).get("rule") or {}).get("no_crossing"):  # the edge of an area named like this

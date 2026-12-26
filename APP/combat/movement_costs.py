@@ -7,6 +7,7 @@ same query without changing Speed or storing a second movement allowance.
 from contextvars import ContextVar
 from dataclasses import replace
 from .swimming import surcharge as swimming_surcharge
+from .typed_executor import condition_rule_instances
 
 
 def surcharge(engine, actor, mode="walk"):
@@ -24,7 +25,6 @@ def approach_surcharge(engine, actor, previous, destination):
     whichever creature is nearest), or that takes it farther from the creature behind a condition with ``away_extra_ft``."""
     if not actor.conditions:
         return 0
-    from .typed_executor import condition_rule_instances
 
     extra = 0
     for held, rule in condition_rule_instances(actor):

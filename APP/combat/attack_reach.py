@@ -2,6 +2,7 @@
 
 No catalog rewriting, query cache or new saved schema is needed.
 """
+from .event_filters import suits
 
 
 def melee(action):
@@ -29,7 +30,6 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
         # A held condition or a passive trait may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach";
         # with ``reactions`` every attack made as a Reaction),
         # or stretch ranged weapon attacks out to a printed distance ("ranged_range_ft").
-        from .event_filters import suits
         from .source_compilation import _traits
         from .typed_executor import condition_rules
 
@@ -217,7 +217,6 @@ def _matches(action: Any, attacks: Any) -> bool:
     if attacks == "melee":
         return True
     if isinstance(attacks, dict) and attacks.get("groups"):  # weapon groups or weapon properties
-        from .event_filters import suits
 
         return suits(typed, set(attacks["groups"]))
     if isinstance(attacks, dict) and attacks.get("group"):

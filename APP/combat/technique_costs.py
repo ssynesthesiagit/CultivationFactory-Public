@@ -10,11 +10,10 @@ effect" -- has exactly one consumer and suppressing it raises the cost back to i
 listed value. A caller that supplies its own discounted proposal owns that arithmetic
 and its use limits, and the ordinary reduction composes with it.
 """
+from .cost_reductions import quote
 
 
 def effective(engine, actor, source_id, listed_costs, reduced_costs=None):
-    from .cost_reductions import quote
-
     listed = tuple(listed_costs)
     proposed = listed if reduced_costs is None else tuple(reduced_costs)
     for resource, amount in (*listed, *proposed):

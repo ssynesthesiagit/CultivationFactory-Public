@@ -5,11 +5,12 @@ from collections import Counter
 from typing import Any
 
 
-def harm_done(engine: Any, actor: Any) -> Counter:
-    """The damage it has dealt to other creatures in this fight, by damage type."""
+def harm_done(engine: Any, actor: Any, whom: Any = None) -> Counter:
+    """The damage it has dealt to other creatures (to ``whom``) in this fight, by damage type."""
     dealt: Counter = Counter()
     for event in engine.events:
-        if event.event_type == "DAMAGE_COMMITTED" and event.actor_id == actor.entity_id and actor.entity_id not in event.target_ids:
+        if event.event_type == "DAMAGE_COMMITTED" and event.actor_id == actor.entity_id and actor.entity_id not in event.target_ids \
+                and (whom is None or whom.entity_id in event.target_ids):
             dealt[str(event.payload.get("damage_type"))] += int(event.payload.get("hp_damage") or 0)
     return dealt
 
@@ -38,13 +39,16 @@ def began_turn_at(engine: Any, actor: Any) -> Any:
 
 
 def answer_harm(ctx: Any, row: dict[str, Any]) -> None:
-    """"It takes damage equal to all the damage it dealt to others": ``most`` limits it, the user picks one of the types it dealt."""
+    """"It takes damage equal to all the damage it dealt to others": ``most`` limits it, the user picks one of the types it dealt
+    unless the row names it. ``to_me``: only what it dealt the user; ``regained``: the user gets as many Hit Points back."""
     from .typed_executor import effect_subjects, run_effects
 
     for subject in effect_subjects(ctx, row, harmful=True):
-        dealt = harm_done(ctx.engine, subject)
-        if dealt:
-            run_effects(ctx, [{**row, "type": "damage", "flat": sum(dealt.values()), "damage_types": [kind for kind, _ in dealt.most_common()], "owner_chooses_type": True}])
+        dealt = harm_done(ctx.engine, subject, ctx.actor if row.get("to_me") else None)
+        if total := sum(dealt.values()):
+            run_effects(ctx, [{"damage_types": [kind for kind, _ in dealt.most_common()], "owner_chooses_type": True, **row, "type": "damage", "flat": total}])
+            if row.get("regained"):
+                run_effects(ctx, [{"type": "healing", "applies_to": "self", "flat": total, "most": row["most"]}])
 
 
 def return_stolen(ctx: Any, row: dict[str, Any]) -> None:

@@ -1,11 +1,11 @@
 """Pure additional eligibility for zone rules, triggers and terrain."""
+from .creature_types import zone_kinds
+from .summons import of_group
+from .physiology import physiology_zone_recipient_allowed
 
 
 def allowed(engine, zone, actor, spec):
-    from .creature_types import zone_kinds
-    from .summons import of_group
     from .zones import terrain_triggers
-    from .physiology import physiology_zone_recipient_allowed
 
     if spec.get("exclude_owner") and actor.entity_id == zone.owner_id:  # "a chosen ally", never the user
         return False

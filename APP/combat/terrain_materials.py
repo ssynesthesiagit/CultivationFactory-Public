@@ -9,6 +9,7 @@ from typing import Any
 
 from .gate2_runtime_models import Position
 from .space import point
+from .read_queries import memo
 
 # One mapping for existing editor ground kinds. Decorative artwork is not a
 # material claim. Painted floors are surfaces, not solid walls above the floor.
@@ -44,7 +45,6 @@ def query(engine, cell):
     Sight/obscurement visuals alone are not a solid traversal permission.
     """
     from .zones import typed_zones, terrain_rules
-    from .read_queries import memo
     x, y, z = point(cell)
     def collect():
         records = list(at(engine.grid, cell))
@@ -76,8 +76,6 @@ def query(engine, cell):
 def source_in_range(engine, actor, _candidate, action):
     """Candidate rule for "0 CP from a Source, 1 CP conjured": each way of paying says which materials are the source (``of``)
     and whether it needs one in range (``there``) or is the way without; a carried one (``carried``) is always there."""
-    from .read_queries import memo
-
     drawn = action and (action.parameters.get('typed') or {}).get('drawn_from')
     if not drawn:
         return None
@@ -109,7 +107,6 @@ AURA_ACTIVE = "condition:typed.aura_active"   # data: feature_id, until_round --
 # ------------------------------------------------------------------------------------------------ ground from a blow
 def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
     from . import zones
-    from .gate2_runtime_models import Position
     from .terrain_patches import create_patch
 
     engine, target = ctx.engine, ctx.actor if eff.get("applies_to") == "self" else ctx.target

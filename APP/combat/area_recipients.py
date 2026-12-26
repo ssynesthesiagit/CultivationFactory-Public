@@ -10,6 +10,7 @@ import json
 import re
 
 from .effect_harm import rows, children, classify_effect
+from .area_recipient_rules import is_martial, recipient_override
 
 
 def _harmful(row, *, source_id=None):
@@ -367,7 +368,6 @@ def scoped_area(area, effects, text="", *, typed=None):
         return area
     # Owner rulings are read lazily (the file is parsed only on change) and are
     # used by both the reviewed-roster branch and the martial/payload branch.
-    from .area_recipient_rules import is_martial, recipient_override
     # A zone trigger's reviewed roster ("any" / "ally" / "hostile") is an
     # explicit scope for the delayed packet it resolves, not an unscoped
     # default: it outranks action-wide printed wording and recomputation must

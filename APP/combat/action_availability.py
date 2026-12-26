@@ -10,6 +10,10 @@ from __future__ import annotations
 from .alternative_payments import shortfall
 from .resource_labels import exhausted_uses_reason, resource_name
 from . import chosen_system, loadout
+from .area_safety import builtin_harmful_effect
+from .speech import needs_voice
+from .typed_executor import condition_rules, walk_effects
+from .source_expressions import mechanic_of
 
 
 UNKNOWN_REASON = "Unavailable now: this action has no legal option under the current combat rules."
@@ -181,8 +185,6 @@ ACTIVATION = "condition:typed.ability_lockout_activation"
 # ------------------------------------------------------------------------------------------------ which ability
 def key_of(action: Any) -> str:
     """The printed ability a compiled action resolves, or "" for the table's own buttons and attacks."""
-    from .source_expressions import mechanic_of
-
     typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
     if not (typed.get("coverage") or typed.get("typing_status")):
         return ""
@@ -487,10 +489,6 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     with one of these words in their name or tags ("rage"); ``bars_damage_types`` stops a technique whose only damage type is one of these.
     ``no_concentration`` stops whatever needs Concentration. ``bars_features`` stops any feature that is one of these: "any" (of a cultivation system),
     "harmful", "field" (it lays an area), or has an effect of this kind."""
-    from .area_safety import builtin_harmful_effect
-    from .speech import needs_voice
-    from .typed_executor import condition_rules, walk_effects
-
     if ((action.parameters or {}).get("blessing") or {}).get("giver", actor.entity_id) != actor.entity_id:
         return False  # a button somebody else's ability hands it ("Break the Seal") is no cultivation of its own
     typed = (action.parameters or {}).get("typed") or {}

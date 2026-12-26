@@ -21,6 +21,11 @@ combat/gate2_engine.py (the plain-language name of the benefit).
 from __future__ import annotations
 
 from typing import Any
+from .typed_executor import CP_POOLS, condition_rules, condition_rule_instances
+from .typed_reactions import _aspect
+from .effect_eligibility import once_gate
+from .event_filters import _names
+from .source_compilation import _traits
 
 PREFIX = "cost_reduction:"
 PAID_THIS_TURN = "paid_cp_this_turn"  # a turn flag: the Cultivation Points its techniques cost it this turn
@@ -35,8 +40,6 @@ def seal_cap(rule: dict[str, Any] | None, numbers: dict[str, Any]) -> None:
 
 def capped(actor: Any, amount: int) -> bool:
     """A rule "cp_cap" {"most", "per": "activation" | "turn"} forbids paying ``amount`` Cultivation Points now."""
-    from .typed_executor import condition_rules
-
     return amount > 0 and any(
         amount + (actor.turn_flags.get(PAID_THIS_TURN, 0) if cap.get("per") == "turn" else 0) > cap["most"]
         for cap in (rule.get("cp_cap") for rule in condition_rules(actor)) if cap)
@@ -67,8 +70,6 @@ def regain_barred(engine: Any, actor: Any, source_id: str) -> bool:
 
 def regained(actor: Any, amount: int) -> int:
     """What is left of Cultivation Points about to be regained under the rule "cp_regain": {"half": true}, {"less": 1} or {"less": "pb"} (of whoever laid it on)."""
-    from .typed_executor import condition_rule_instances
-
     for held, rule in condition_rule_instances(actor):
         if cut := rule.get("cp_regain"):
             amount = amount // 2 if cut.get("half") else max(0, amount - (held.data["numbers"]["pb"] if cut["less"] == "pb" else cut["less"]))
@@ -77,8 +78,6 @@ def regained(actor: Any, amount: int) -> int:
 
 def paid(engine: Any, actor: Any, amount: int, source_id: str) -> None:
     """A technique's Cultivation Points were paid: a "next cost" increase is used up."""
-    from .typed_executor import condition_rule_instances
-
     actor.turn_flags[PAID_THIS_TURN] = actor.turn_flags.get(PAID_THIS_TURN, 0) + amount
     action = engine.action_catalog.get(source_id)
     aspect = ((action.parameters or {}).get("typed") or {}).get("aspect") if action is not None else None
@@ -123,9 +122,6 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
     one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
     "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "forged": only for a Forged Technique). Paying ends it (``cut_used``). With "hp_each" the points
     are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used."""
-    from .typed_executor import condition_rule_instances
-    from .typed_reactions import _aspect
-
     held = [(condition.instance_id, row["cost_cut"]) for condition, row in condition_rule_instances(actor) if row.get("cost_cut")]
     if not held:
         return None
@@ -142,11 +138,6 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
 def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """What the owner's Path takes off one of its techniques each turn (trait ``technique_cheaper``: {"of" (an Aspect, abilities, improvements or tags),
     "amount", "minimum"}), while this turn's use is left ("once": "fight": the fight's). Only a technique it makes cheaper spends the use."""
-    from .effect_eligibility import once_gate
-    from .event_filters import _names
-    from .source_compilation import _traits
-    from .typed_reactions import _aspect
-
     traits = list(_traits(engine, actor, "technique_cheaper"))
     if not traits:
         return None
@@ -159,8 +150,6 @@ def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any
 
 def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:
     """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
-    from .typed_executor import CP_POOLS
-
     if not any(amount for _rid, amount in rows):
         return tuple(rows), []
     rows, used = apply(engine, actor, rows, source_id), []
@@ -197,8 +186,6 @@ def apply(engine: Any, actor: Any, rows, source_id: str) -> tuple[tuple[str, int
     "no_cost_reduction" (Hollowed, a Void domain) pays them in full. A rule "cost_plus" {"amount", "only"} raises what
     a technique costs in Cultivation Points, or lowers it (below 0); "only": "next" (it ends once paid) or "first_each_turn" (with "aspect": the first of that Aspect);
     "least": what a lower cost never goes below; "up_to": only a technique that costs this much or less; "pools": only what is paid from these; "voiced", "of" and "aspects" narrow it (_concerns)."""
-    from .typed_executor import CP_POOLS, condition_rules
-
     full = any(rule.get("no_cost_reduction") for rule in condition_rules(actor))
     first = next((at for at, (pool, amount) in enumerate(rows) if amount and pool in CP_POOLS), None)
     pool, listed = rows[first] if first is not None else ("", 0)

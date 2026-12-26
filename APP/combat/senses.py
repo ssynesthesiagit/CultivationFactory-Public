@@ -31,12 +31,15 @@ from dataclasses import dataclass
 
 from .concentration import concentrating_on
 from .creature_types import matches
-from .read_queries import pure, shared_query
+from .read_queries import pure, shared_query, memo, enumeration_cache, invariant_query
 from .gate2_runtime_models import Position
 from .space import point
 from .shot_geometry import sight, sight_action
 from .sight_lines import answers
 from .terrain_occlusion import segment_clear
+from types import SimpleNamespace
+from .stealth import masked
+from .summons import owned_by
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
 SENSE = "condition:typed.sense"      # a sense for a while (data: sense, range_ft, until_round, source, concentration)
@@ -355,8 +358,6 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     one unchanged pair of projected creatures, keyed by their identities,
     squares, condition ids and the ability whose shot sees its own way (shot_geometry.sight_action). Outside a pass every call computes afresh.
     """
-    from .read_queries import enumeration_cache, invariant_query
-
     if enumeration_cache(engine) is None:
         # No candidate pass to share into: the key below would be built and thrown away
         # (invariant_query computes afresh without a cache), and building it json-dumps
@@ -391,7 +392,6 @@ def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bo
     """A state's rule "sees_from": the viewer also perceives, with its own senses, from the place of each of its creatures of that group
     ("eyes_away": and does not see through its own eyes meanwhile), or what is inside each of its areas of that name."""
     from . import zones
-    from .summons import owned_by
 
     return any(_perceives(engine, viewer.model_copy(update={"position": place}), seen,
                           locate_concealed=locate_concealed, sight_only=sight_only, through=True)
@@ -562,7 +562,6 @@ def cell_probe(position: Any) -> Any:
     per probe must ask ``is_creature`` first (a square never owns a printed rule) rather than reading creature
     attributes off it.
     """
-    from types import SimpleNamespace
     return SimpleNamespace(entity_id="perception:cell", position=position,
                             active=True, conditions={}, summon=None,
                             perception_cell=True)
@@ -589,7 +588,6 @@ def perceives_cell(engine: Any, viewer: Any, position: Any) -> bool:
     as creatures; only obscuring walls block intervening ray cells. No separate
     far-side rule is inferred from painted area opacity.
     """
-    from .read_queries import memo
     key = ('perceives_cell', id(viewer), (position.x, position.y, position.z))
     return memo(engine, key, lambda: (viewer, perceives(engine, viewer, cell_probe(position))))[1]
 
@@ -798,7 +796,6 @@ def plugin_condition_masks(engine: Any, attacker: Any, target: Any, *, sight_onl
     skips those masks; combat queries retain them. Empty answers are inert and
     never change stored conditions.
     """
-    from .stealth import masked
     from .zones import visible_residue
 
     out: dict[str, set[str]] = {}

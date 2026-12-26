@@ -66,6 +66,8 @@ from .gate2_runtime_models import Position, ZoneState
 from .read_queries import invariant_memo
 from .object_geometry import target_cells
 from .footprints import ActorFootprintDefinition
+from .space import point
+from .event_filters import _in_state
 
 
 BLOCK = "object_damage"
@@ -212,7 +214,6 @@ def blocker_at(engine: Any, position: Any) -> Any | None:
     """The standing object that fills ``position`` (its "blocks"), or None when nothing placed there blocks it (a wall
     or a trunk did). Several objects may share a square (SOL201): only a blocking one stops a creature, so a collision
     there hits that one, never a cushion lying beside it. Ties go to the lowest object id, so it is the same every time."""
-    from .object_geometry import target_cells
     found = [obj for obj in engine.state.objects.values()
              if not obj.destroyed and obj.current_hp is not None and (obj.component or {}).get("blocks")
              and position in target_cells(engine, obj)]
@@ -229,8 +230,6 @@ def blocking_zones(engine: Any) -> list[Any]:
 
 
 def _blocking_zones(engine: Any) -> list[Any]:
-    from .space import point
-
     kept = engine.__dict__.setdefault("_object_zones", {})  # object id -> what it stood like, and the area made of it then
     out = []
     for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
@@ -281,7 +280,6 @@ def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], number
 
 
 def _rows(engine: Any, actor_id: str, on: str) -> list[dict[str, Any]]:
-    from .event_filters import _in_state
     from .typed_reactions import _rows as rows
 
     actor = engine.state.actors.get(actor_id)
@@ -548,7 +546,6 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     Resistance for this one instance (e.g. Scouring Erosion's bludgeoning,
     piercing and slashing bypass)."""
     from . import effect_cover, object_interaction, object_rules, zones
-    from .event_filters import _in_state
     from .needle import numbers_of
     from .gate2_runtime_models import RuntimeObjectState
 
@@ -892,7 +889,6 @@ def object_attack(ctx: Any, eff: dict[str, Any]) -> None:
 def split_cover(ctx: Any, eff: dict[str, Any]) -> None:
     """The weapon's damage falls also on what stands between the user and its target: an object, or a wall raised by a power."""
     from .effect_cover import WallSection, section_at
-    from .gate2_runtime_models import Position
     from .typed_executor import damage_roll
     from .zones import note
 
@@ -1089,7 +1085,6 @@ def _burst(ctx: Any, obj: Any, burst: dict[str, Any]) -> None:
     every creature within its radius of any occupied object cell (friend or foe: the text says "creatures"), with ``who: "self"``
     for the ability's user wherever they stand, or ``who: "enemy"`` for the nearest enemy within the radius."""
     from . import typed_executor
-    from .object_geometry import target_cells
 
     reach = int(burst.get("radius_ft") or 5)
     cells = target_cells(ctx.engine, obj)
@@ -1428,8 +1423,6 @@ def area_reaches(engine: Any, vertex: Any, aim: Any, obj: Any, area: dict[str, A
     """Shared by effect_kinds.piercing_area and this module: whether an area reaches an object: inside its shape, with no other blocking square in the way. The general rule
     ("the wall's own squares are not in it", typed_executor._clear_line) keeps an area out of a wall's square; an object that
     fills its square is the very thing the area strikes, so only the squares before it count."""
-    from .object_geometry import target_cells
-
     return bool(cells_reached(engine, vertex, aim, target_cells(engine, obj), area))
 
 

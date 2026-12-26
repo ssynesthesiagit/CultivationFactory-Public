@@ -6,6 +6,7 @@ queries separate physical blockage from obscurement and may originate at a
 single point instead of impersonating a creature with its whole footprint.
 """
 from .space import SurfacePoint, point, position, projection, ray as spatial_ray, surface_ray
+from .hold_position import grappled_by
 
 CONDITION = 'condition:typed.target_cover_ignored'
 
@@ -87,7 +88,6 @@ def granted(engine, attacker_id, target, ranged=False):
     """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters, 99
     for Total: no attack hits and no harmful effect from outside takes hold), or against ranged attacks only
     ("cover_vs_ranged"). "body_shield": as much, from a creature it is grappling, against anyone else."""
-    from .hold_position import grappled_by
     from .typed_executor import condition_rules
     shielded = any(held.entity_id != attacker_id for held in grappled_by(engine, target))
     return max((max(row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0, shielded and row.get('body_shield') or 0)

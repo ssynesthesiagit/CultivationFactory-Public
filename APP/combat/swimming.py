@@ -5,6 +5,7 @@ A Swim Speed waives the normal extra foot per foot, not difficult terrain.
 Flight and jumps above the water do not swim. No WATER regions means no change.
 """
 from .movement_speeds import has_swim_speed
+from .motion import firm_ground
 
 
 def in_water(engine, actor, destination):
@@ -20,7 +21,6 @@ def in_water(engine, actor, destination):
 
 
 def surcharge(engine, actor, previous, destination, mode):
-    from .motion import firm_ground
     return (engine.grid.square_size_ft
             if mode == 'walk' and in_water(engine, actor, destination) and not has_swim_speed(engine, actor)
             and not firm_ground(engine, actor, 'water')

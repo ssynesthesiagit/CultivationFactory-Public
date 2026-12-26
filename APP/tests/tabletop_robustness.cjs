@@ -82,7 +82,7 @@ async function page(name, state = snapshot()) {
       else if (url.pathname === '/api/tabletop/conditions') result = {conditions: {}};
       else if (url.pathname === '/api/tabletop/providers') result = {providers: []};
       else if (url.pathname === '/api/combat/matches' || url.pathname === '/api/combat/factory-characters') result = [];
-      else if (url.pathname === '/api/combat/creatures') result = {kinds: [], made: []};
+      else if (url.pathname === '/api/combat/creatures') result = {kinds: [], bodies: {}, divinities: {}, made: []};
       else if (url.pathname === '/api/tabletop/saved-teams') result = {teams: []};
       else if (url.pathname === '/api/tabletop/team-presets') result = {presets: []};
       else if (url.pathname === '/api/tabletop/maps') result = {maps: [], builtin: []};

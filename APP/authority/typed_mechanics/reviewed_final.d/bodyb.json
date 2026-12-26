@@ -2587,8 +2587,7 @@
    "area": {
     "shape": "emanation",
     "size_ft": 90,
-    "centered_on_self": true,
-    "preserve_size": true
+    "centered_on_self": true
    },
    "cost": [
     [

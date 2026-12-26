@@ -9,9 +9,14 @@ from dataclasses import replace
 from functools import lru_cache
 import json
 from pathlib import Path
-from .read_queries import pure
+from .read_queries import pure, shared_query
 from .rule_help import printed_rule_text
 from .source_expressions import mechanic_of
+from .effect_cover import point, rays
+import re
+from .motion import activation_geometry as move_attack_geometry
+from .attack_reach import maximum
+from .shot_geometry import route
 
 
 @lru_cache(maxsize=1)
@@ -59,18 +64,18 @@ def remembered_square_label(engine, actor, target):
 
 def line_of_effect(engine, actor, *, target=None, destination=None):
     """Any clear footprint ray, including finite-height solid obstacles."""
-    from .effect_cover import rays
     starts = engine._effect_volume(actor)
     ends = engine._actor_volume(target) if target is not None else (destination,)
     if target is not None:
-        from .shot_geometry import route
         routed = route(engine, actor, target)
         if routed:
             from .gate2_runtime_models import Position
             path = [Position(**p) for p in routed['path']]
             return all(next(rays(engine, (a,), (b,), purpose='effect'), None) is not None
                        for a, b in zip(path, path[1:]))
-    return next(rays(engine, starts, ends, purpose='effect'), None) is not None
+    # Whatever the ability is: the same two places are asked for by every one of them.
+    return shared_query(engine, ('line_of_effect', id(engine.grid), frozenset(map(point, starts)), frozenset(map(point, ends))),
+                        lambda: next(rays(engine, starts, ends, purpose='effect'), None) is not None, refs=(engine.grid,))
 
 
 def through_solid(action):
@@ -109,7 +114,6 @@ def activation_geometry(engine, actor, target, action, *, destination=None):
     current position. None preserves ordinary geometry.
     This query is not consulted by actual attack resolution.
     """
-    from .motion import activation_geometry as move_attack_geometry
     reply = move_attack_geometry(engine, actor, target, action, destination=destination)
     if reply is not None and type(reply) is not bool:
         raise ValueError("activation_target_geometry must return bool or None")
@@ -144,7 +148,6 @@ def reason(engine, actor, target, action):
 def in_range(engine, actor, target, action, known=None):
     """Recipient and portable range queries measure a remembered aim, never hidden movement."""
     from .target_knowledge import knowledge
-    from .attack_reach import maximum
     known = known or knowledge(engine, actor, target, action)
     if known is None:
         return False
@@ -159,8 +162,6 @@ def in_range(engine, actor, target, action, known=None):
 
 
 def required_mark(action):
-    import re
-
     parameters = getattr(action, 'parameters', None) or {}
     typed = parameters.get('typed') or {}
     if typed.get('target_requires_mark'):

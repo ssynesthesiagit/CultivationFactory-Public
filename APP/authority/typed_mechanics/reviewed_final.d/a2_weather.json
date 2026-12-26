@@ -27,8 +27,7 @@
      "set": {
       "area": {
        "shape": "sphere",
-       "size_ft": 30,
-       "preserve_size": true
+       "size_ft": 30
       }
      },
      "options": [
@@ -429,8 +428,7 @@
      "set": {
       "area": {
        "shape": "sphere",
-       "size_ft": 60,
-       "preserve_size": true
+       "size_ft": 60
       }
      },
      "options": [

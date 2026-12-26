@@ -2549,7 +2549,6 @@
     "shape": "line",
     "size_ft": 120,
     "width_ft": 10,
-    "preserve_size": true,
     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:166",
     "source": "text"
    },
@@ -2584,8 +2583,7 @@
    "area": {
     "shape": "emanation",
     "size_ft": 60,
-    "centered_on_self": true,
-    "preserve_size": true
+    "centered_on_self": true
    },
    "effects": [
     {

@@ -15,6 +15,7 @@ from .gate2_runtime_models import LegalCandidate
 from .gate4_models import ComponentScore
 from .relations import ALLY, ENEMY, ordinary_turn, relation
 from .typed_executor import empties_pool
+from .target_knowledge import movement_features
 
 LIFE = 1000
 SUMMON = 0.4         # a summoned creature, next to the one who called it
@@ -193,7 +194,6 @@ class Worth:
             parts["danger"] = parts.get("danger", 0) + (OUT_OF_REACH + self.deadly / 2) * away * self.dao["safety"]
         frame = self.context.own_knowledge
         if frame is not None and frame.harms:
-            from .target_knowledge import movement_features
             parts["escape"] = 3 * max(0, movement_features(frame, candidate).get("escape") or 0)
         return parts
 
@@ -209,11 +209,15 @@ class Worth:
             return parts
         caught = facts.get("hostile_damage_by_id") or {}
         targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
+        around = not targets and [foe for foe in self.foes if _feet(self.actor.position, foe.position) <= info.get("reaches", 0)]
+        if around:
+            near = min(around, key=lambda foe: _feet(self.actor.position, foe.position))
+            targets = {near.entity_id: near}
         damage = 0 if info.get("non_damage_zone") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
         parts["harm"] = sum(self.harm(caught.get(key, damage), foe) * self.chance(info, foe) for key, foe in targets.items())
         wronged = [self.friends[key] for key in candidate.target_ids if key in self.friends and key != self.actor.entity_id
                    ] if info.get("harms_friend") else []
-        points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught else 0)
+        points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught or around else 0)
         if info.get("heals"):
             parts["harm"] -= sum(self.harm(self.life[key][1], foe) for key, foe in targets.items())  # it would mend an enemy
         elif targets and (info.get("this_turn") or info.get("too_late")):

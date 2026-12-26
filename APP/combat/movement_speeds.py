@@ -13,9 +13,10 @@ The walking contribution is Afflictions plus the mounted base replacement
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-from . import carry
+from . import carry, motion
 from .read_queries import shared_query
-from .speed_contributions import composing
+from .speed_contributions import composing, SpeedReading
+from .typed_executor import condition_rules
 
 MODES = ('walk', 'fly', 'climb', 'swim', 'burrow')
 _GRANT_BASIS = ContextVar('movement_grant_basis', default=frozenset())
@@ -90,7 +91,6 @@ def speed(engine, actor, mode, *, native=None, rows=None,
     if mode not in MODES:
         raise ValueError('Unknown movement Speed')
     if mode != 'walk':
-        from .typed_executor import condition_rules
         if any(lost is True or mode in lost for rule in condition_rules(actor) if (lost := rule.get('special_speeds_lost'))):
             return 0
     if mode != 'walk' and rows is None:
@@ -138,9 +138,6 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
     and every grant derived from walking, exactly as today. Keyed rows affect
     only their named mode.
     """
-    from . import motion
-    from .speed_contributions import SpeedReading
-
     key = (id(engine), actor.entity_id)
     entered = mode == 'walk' and key not in composing()
     if entered:
@@ -224,8 +221,6 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
 
 def halved_by_state(engine, actor):
     """Whether a state it bears halves every Speed (the rule word ``speed_halved``)."""
-    from .typed_executor import condition_rules
-
     return any(row.get('speed_halved') for row in condition_rules(actor, engine=engine))
 
 

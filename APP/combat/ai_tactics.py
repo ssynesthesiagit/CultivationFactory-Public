@@ -13,12 +13,16 @@ from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import CandidateKind
 from .knowledge_policy import enabled, roster
-from .rider_value import LASTING_KINDS, damage_against
+from .rider_value import LASTING_KINDS, damage_against, estimate_rider_utility
+from .settings_service import is_setting_action
+from .lighting import darkness_maker
+from .condition_requirements import condition_present
+from .carry import weapon_allowed
+from . import concentration
 
 
 def _creates_darkness(engine, actor, action):
     """Whether an owned ability makes Darkness, answered by the light model's darkness_maker (spec §9)."""
-    from .lighting import darkness_maker
     return bool((darkness_maker(engine, actor, action) or {}).get("creates_darkness"))
 
 
@@ -55,6 +59,12 @@ def _plain_zone_effects(value):
     return True
 
 
+def _picks_enemies(row):
+    """An effect that finds the creatures it strikes by itself, whomever its ability is aimed at."""
+    return isinstance(row, dict) and row.get("type") == "extra_targets" and row.get("who") != "ally" and (
+        row.get("who") == "hostile" or any(e.get("type") in _AGAINST for e in _effects(row["effects"])))
+
+
 def _one_hostile(value):
     """Scoring-only recipient projection for one perceived hostile in an area.
 
@@ -62,7 +72,7 @@ def _one_hostile(value):
     allies as hostile, or claims an unobserved area contains a creature.
     """
     if isinstance(value, list):
-        return [_one_hostile(row) for row in value]
+        return [found for row in value for found in (_one_hostile(row["effects"]) if _picks_enemies(row) else [_one_hostile(row)])]
     if isinstance(value, dict):
         return {key: ("target" if key == "applies_to" and item in
                       ("creatures_in_area", "enemies_in_area") else _one_hostile(item))
@@ -84,8 +94,6 @@ def _own_prerequisites(engine, actor, action):
     matches the carried condition:typed.prone or condition:core.prone exactly as
     the table does; the two must never disagree about whether an action is ready.
     """
-    from .condition_requirements import condition_present
-    from .carry import weapon_allowed
     params = action.parameters
     required = params.get("requires_condition")
     absent = params.get("requires_absent_condition")
@@ -199,8 +207,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             # Only source-backed effect categories, never ability-name heuristics.
             control = utility
             area_control = 0
-            if damage and (typed.get("area") or action.radius_ft):
-                from .rider_value import estimate_rider_utility
+            # Aimed at nobody: it picks the enemies around by itself, at most this far away.
+            around = [e["range_ft"] if type(e.get("range_ft")) is int else int(action.range_ft or 0) for e in effects
+                      if _picks_enemies(e)] if action.target_kind != "HOSTILE_ENTITY" else []
+            if around or damage and (typed.get("area") or action.radius_ft):
                 area_control = estimate_rider_utility(_one_hostile(typed), target_kind="HOSTILE_ENTITY",
                                                      economy=action.economy.value, source_id=typed.get("source") or action.source_definition_id)
             hit_percent = (75 if any(e.get("type") == "half_damage" for e in effects) else 50) if "save" in kinds else (65 if "attack" in kinds or action.attack_bonus is not None else 100)
@@ -232,6 +242,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
                 "non_damage_zone": non_damage_zone,
+                **({"reaches": max(around)} if around else {}),
                 **({"harms_friend": True} if aid in friendly and not typed.get("area") and (
                     any(e.get("type") in _AGAINST and e.get("applies_to") in {None, "target"} for e in typed["effects"])
                     if effects else strike) else {}),
@@ -318,7 +329,6 @@ def spare_friendly_reaction_subject(engine: Any, reactor: Any, other: Any, row: 
         return None
     if row.get('ask') and reactor.entity_id in (getattr(engine, 'typed_ask_reactors', ()) or ()):
         return None
-    from .relations import relation, ENEMY
     if relation(engine, reactor, other) == ENEMY:
         return None
     from .area_safety import harmful_recipients
@@ -499,7 +509,6 @@ def note_free_setting(engine: Any, actor: Any, action: Any, candidate: Any, inte
 
 def _is_free_setting(action: Any) -> bool:
     """Classify real free selections, not inert rules references, for AI history."""
-    from .settings_service import is_setting_action
     return is_setting_action(action) and not action.parameters.get("inert")
 
 
@@ -540,7 +549,6 @@ def repeated_setting_value(context: Any, candidate: Any, option_ids: tuple[str, 
     """An already-made free selection has no new preparation value."""
     if not candidate.metadata.get("ai_repeated_setting"):
         return None
-    from .gate4_models import ComponentScore
     return (ComponentScore(component="repeated_setting", value=-REPEATED_SETTING_PENALTY,
         explanation="This declaration was already made; act or end the turn before repeating setup."),)
 
@@ -585,7 +593,6 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
         return None  # a repeated free declaration is a scoring preference (repeated_setting), never a veto
     if source.endswith(".improvised.grab"):
         return not _has_own_attack(engine, actor)
-    from . import concentration
 
     typed = (action.parameters or {}).get("typed") or {}
     # A persistent hazard under a teammate can hurt it every turn. Instant

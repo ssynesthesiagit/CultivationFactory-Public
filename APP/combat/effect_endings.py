@@ -20,6 +20,7 @@ from typing import Any
 from .history_feed import note
 from .needle import ask, checkpoint_id, CHOICE
 from .observer_information import catalog_action, is_secret_inheritance
+from .control_flow import CheckpointError
 
 ENDING_EVENTS = frozenset({
     "CONDITION_REMOVED", "MODIFIER_REMOVED", "ZONE_REMOVED",
@@ -47,8 +48,6 @@ def is_ending_event(engine: Any, event: Any) -> bool:
 
 def _checkpoint(function: Any, *args: Any) -> Any:
     """A failed cleanup must unwind even through an observational turn hook."""
-    from .control_flow import CheckpointError
-
     try:
         return function(*args)
     except CheckpointError:
@@ -148,7 +147,6 @@ def dispatch(engine: Any, event: Any, ended_effect: dict[str, Any] | None = None
     """
     if not is_ending_event(engine, event):
         return
-    from .control_flow import CheckpointError
     from .state_events import remember_recorded_event
 
     depth = getattr(engine, "_effect_ending_depth", 0)
@@ -320,9 +318,6 @@ waiting for. ``due``'s ``ending_id`` remains the ``turn_end`` hook's argument: t
 still the current one, so a name waiting for that very turn end is not due until it is named. Both are strict and both are
 inert: a name neither family knows is never due, and nothing here stores, orders or removes anything.
 """
-
-
-from typing import Any
 
 
 START_AT = "START_OF_TURN_AT"
@@ -807,10 +802,7 @@ Determinism: only the engine's evented roller and events; state changes are one 
 """
 
 
-from typing import Any
-
 from .effect_removal import remove_instance as _remove
-from .history_feed import note
 
 SUPPRESSED_FLAG = "typed_round_suppressed"  # "_round_" keys survive turn resets
 SUPPRESSED = "suppressed:"
@@ -1506,8 +1498,6 @@ def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], 
 
 
 def _new_bearer(ctx: Any, feet: int, label: str) -> Any:
-    from .needle import CHOICE, ask, checkpoint_id
-
     near = {who.entity_id: who for who in ctx.engine.state.actors.values() if who.active and who.team_id == ctx.actor.team_id
             and who is not ctx.actor and ctx.engine._distance_actor_to_actor(ctx.actor, who) <= feet}
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "new_bearer", ctx.source, label), ctx.actor, CHOICE + "new_bearer", list(near),
@@ -1602,8 +1592,6 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                       else "There is no such effect on the target.")
             continue
         if not all_instances and eff.get("choose_instance"):
-            from .needle import CHOICE, ask, checkpoint_id
-
             labels = {}
             outcome = _choice_outcome(ctx, holder, eff)
             descriptions = {}

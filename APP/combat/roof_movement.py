@@ -13,6 +13,8 @@ import heapq
 
 from .gate2_runtime_models import Position
 from .space import point
+from .read_queries import shared_query
+from .zones import placed_zones
 
 
 @dataclass(frozen=True)
@@ -39,9 +41,6 @@ class ClimbSurface:
 def walkways(engine):
     """How high the ramps, stairs, bridges and platforms raised in this fight carry a creature, square by square (a wall
     area's ``walk_ft``)."""
-    from .read_queries import shared_query
-    from .zones import placed_zones
-
     def heights():
         found = {}
         for zone in placed_zones(engine):
@@ -87,8 +86,6 @@ def profile(engine, actor):
     are costly; a candidate pass or pure frame shares the answer for one unchanged creature, as flight capability
     does. The held actor keeps its identity alive. Outside a pass or frame every call computes afresh.
     """
-    from .read_queries import shared_query
-    from .space import point
     from .movement_speeds import grant_basis
 
     def held():

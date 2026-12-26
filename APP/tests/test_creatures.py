@@ -44,8 +44,9 @@ def test_a_huge_beast_fills_its_squares_and_bites(tmp_path):
     assert beast_id == combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "name": "Grey"}), "the same build is the same fighter"
     with pytest.raises(ValueError):  # what the rules cannot make is no fighter, and the list of the others still opens
         combat.add_creature({"animal": "wolf", "core": "base", "cl": 25})
-    [made] = combat.creatures_made()
-    assert (made["project_id"], made["display_name"]) == (beast_id, "Grey")
+    assert combat.add_creature({"animal": "sky_dragon", "adult": True, "template": "ancient", "core": "base", "cl": 25}), "a dragon's cultivation goes on past 20, whatever its body"
+    [made] = [row for row in combat.creatures_made() if row["project_id"] == beast_id]
+    assert made["display_name"] == "Grey"
     assert TabletopService(combat, tmp_path).sheet(beast_id)["summary"]["name"] == "Grey"
     me = FACTORY_ACTOR_PREFIX + beast_id
     match = combat.create_factory_match(project_ids=["5f1c2d3e"], opponent_actor_ids=[me], match_seed="BEAST",
@@ -59,6 +60,22 @@ def test_a_huge_beast_fills_its_squares_and_bites(tmp_path):
             break
     else:
         pytest.fail("the beast never bit")
+
+
+def test_a_divine_beast_works_its_miracle_once_a_scene(monkeypatch):
+    rows = creatures.rows()["divine"]
+    assert not [(aspect, part) for aspect in creatures.divinities() for part in ("law", "miracle")
+                if not {"story", "effects", "blocks", "when", "options"} & set(rows[f"{aspect}.{part}"])]
+    monkeypatch.setattr(h1, "sheet", lambda aspect, **_: creatures.sheet({"animal": "wolf", "core": "base", "divine": aspect}))
+    engine = h1.duel("fire")
+    miracles = [row.display_name for row in engine.legal_candidates() if row.display_name.startswith("The Miracle")]
+    h1.use(engine, miracles[0])
+    burnt = engine.state.actors[h1.FOE].current_hp
+    h1.use(engine, "End turn")
+    h1.script(engine, [1])
+    h1.use(engine, "End turn", actor_id=h1.FOE)
+    assert engine.state.actors[h1.FOE].current_hp < burnt, "the second sun bursts as the wolf's next turn starts"
+    assert not [row.display_name for row in engine.legal_candidates() if row.display_name.startswith("The Miracle")]
 
 
 def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):

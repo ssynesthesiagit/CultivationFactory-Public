@@ -7,6 +7,8 @@ queries on different engines and restores the previous view on exceptions.
 """
 from contextlib import contextmanager
 from contextvars import ContextVar
+from .targeting import directional_area_aim
+from .senses import perceives_cell
 
 _VIEW = ContextVar('combat_candidate_knowledge', default=None)
 _BINDING = ContextVar('combat_candidate_binding', default=None)
@@ -108,7 +110,6 @@ def aim_allowed(engine, actor, cell, action=None):
     perceived destination cell. Placed areas and other actions retain this gate.
     """
     if action is not None:
-        from .targeting import directional_area_aim
         if directional_area_aim(action):
             return True
     if not active(engine):
@@ -118,7 +119,6 @@ def aim_allowed(engine, actor, cell, action=None):
     square = (cell.x, cell.y, cell.z)
     if square in data['squares']:
         return True
-    from .senses import perceives_cell
     key = (actor.entity_id, square)
     if key not in data['aims']:
         data['aims'][key] = perceives_cell(engine, actor, cell)

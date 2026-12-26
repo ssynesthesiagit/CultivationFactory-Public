@@ -21,6 +21,7 @@ from .posture import walking_extra
 from .roof_movement import Climber, profile as climbing_profile, step_allowed as climb_step
 from .spatial_areas import difficult_at
 from .swimming import in_water, surcharge as swimming_surcharge
+from .zones import current_inside_grants
 
 
 @dataclass(frozen=True)
@@ -42,10 +43,10 @@ def profile(engine, actor, *, excluding_conditions=()):
     their existing pure scope.
 
     Within one read-only query frame the capability of one unchanged projected
-    creature is shared, per square only where a standing area limits flight:
-    flight promotion asks it for every route endpoint and waypoint. Held objects keep their identity alive; outside a
-    frame, or after a recorded change, every call computes afresh. This query
-    does not mutate the actor. Native flight, provider answers and
+    creature is shared by all its squares (flight promotion asks for every route
+    endpoint and waypoint); only what the areas there forbid is asked per square.
+    Held objects keep their identity alive; outside a frame, or after a recorded
+    change, every call computes afresh. This query does not mutate the actor. Native flight, provider answers and
     effective-speed restrictions remain authoritative.
     """
 
@@ -55,8 +56,7 @@ def profile(engine, actor, *, excluding_conditions=()):
         with grant_basis(engine, actor):
             return _capability(engine, actor, excluded)
     speed, hover, suspended, disabled, cannot_ascend, wing_grant = shared_query(
-        engine, ('flight_capability', id(actor), point(actor.position) if _areas_limit_flight(engine) else None, excluded),
-        capability, refs=(actor,))
+        engine, ('flight_capability', id(actor), excluded), capability, refs=(actor,))
     if disabled:
         return Profile(0, False, False, not cannot_ascend)
     with grant_basis(engine, actor):
@@ -67,17 +67,17 @@ def profile(engine, actor, *, excluding_conditions=()):
     # actor.hover above and keeps the engine's general rule that Hover survives
     # a zeroed Fly Speed (tests/test_auto67_gravity.py).
     hover |= bool(wing_grant and speed > 0 and effective > 0)
+    if actor.active and _grounded_here(engine, actor, hover):
+        return Profile(0, False, False, not cannot_ascend)
     return Profile(speed, hover, suspended, not cannot_ascend)
 
 
-def _areas_limit_flight(engine):
-    """Whether any standing area has an inside rule about flying, so the square matters."""
-    from .terrain_materials import _aura_rows
-    from .zones import placed_zones
-    return shared_query(engine, ('areas_limit_flight',), lambda: any(
-        (row.get('rule') or {}).get('no_fly_unless_hover') or (row.get('rule') or {}).get('flight_disabled')
-        for area in (*(zone.trigger_profile for zone in placed_zones(engine)), *(aura for _, aura in _aura_rows(engine)))
-        for row in area.get('inside') or []))
+def _grounded_here(engine, actor, hovers):
+    """Whether an area it is in forbids it to fly (rule ``flight_disabled``; with ``flight_disabled_unless_hover`` only a creature
+    that cannot Hover). Asked for the square it occupies, so a projected creature answers for where it would land, not for where
+    the saved condition was synced."""
+    return any(not (hovers and row["rule"].get("flight_disabled_unless_hover"))
+               for _zone, row in current_inside_grants(engine, actor, "flight_disabled").values())
 
 
 def _capability(engine, actor, excluded):
@@ -89,19 +89,6 @@ def _capability(engine, actor, excluded):
 
     rows = [condition.data for iid, condition in actor.conditions.items() if iid not in excluded]
     rows += speed_grants(engine, actor, ("fly",))
-    # A standing area can state in its inside rule that a creature cannot fly
-    # there unless it can Hover ("no_fly_unless_hover"). Read that rule pure at
-    # the creature's own square (typed zones, membership, hostility), so a
-    # projected position is judged by the area it would land in, not by
-    # conditions synced at the square it stands on.
-    from .zones import actor_inside_zone, hostile_to, typed_zones
-    area_rules = []
-    if actor.active:
-        for zone in typed_zones(engine):
-            rules = [row.get("rule") or {} for row in zone.trigger_profile.get("inside") or []
-                     if (row.get("rule") or {}).get("no_fly_unless_hover")]
-            if rules and hostile_to(engine, zone, actor) and actor_inside_zone(engine, actor, zone):
-                area_rules.extend(rules)
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError("flight providers must return a capability dictionary")
@@ -109,7 +96,7 @@ def _capability(engine, actor, excluded):
         if type(amount) is not int or amount < 0:
             raise ValueError("Fly Speed must be nonnegative integer feet")
         hover |= bool(row.get("flight_hover", 0))
-        rule = row.get("rule") or {}  # "It cannot fly": the word on a condition's rule; "unless it can Hover" is a zone's, read below
+        rule = row.get("rule") or {}  # "It cannot fly": the word on a condition's rule; "unless it can Hover" is an area's (_grounded_here)
         suspended |= bool(row.get("flight_suspended", 0) or rule.get("flight_suspended"))  # held aloft
         disabled |= bool(row.get("flight_disabled", 0) or rule.get("flight_disabled") and not rule.get("flight_disabled_unless_hover"))
         cannot_ascend |= bool(row.get("cannot_gain_altitude", 0))
@@ -119,31 +106,6 @@ def _capability(engine, actor, excluded):
         from .physiology import trait
         wing_grant = (actor.fly_speed_ft > 0 and trait(actor, 'physical_wings') is True) or any(
             row.get('physical_wings') == 1 and row.get('fly_speed_ft', 0) > 0 for row in rows)
-    # A continuous zone rule may also state the same grounding as
-    # "flight_disabled" (with "flight_disabled_unless_hover"): read the pure
-    # inside grants for the square it occupies, so a projected creature
-    # answers for where it would land, not only where the saved condition was
-    # synced. Hover keeps flight, as printed — the same Hover profile()
-    # promotes below (native or granted Hover, or wing Hover while a Fly
-    # Speed actually stands). The typed-zone pre-check (the grants query's
-    # own source: stored, map and hooked zones alike) keeps fights without
-    # such a rule free of the grants query; the query decides eligibility
-    # (roster, immunity, geometry, newest copy).
-    hovers = hover or (wing_grant and speed > 0 and engine._effective_speed(actor) > 0)
-    if actor.active:
-        from .zones import typed_zones
-        if any((row.get("rule") or {}).get("flight_disabled")
-               for zone in typed_zones(engine)
-               for row in (zone.trigger_profile.get("inside") or [])):
-            from .zones import current_inside_grants
-            for _zone, row in current_inside_grants(engine, actor).values():
-                rule = row.get("rule") or {}
-                if rule.get("flight_disabled") and not (
-                        rule.get("flight_disabled_unless_hover") and hovers):
-                    disabled = True
-                    break
-    if any(row.get("no_fly_unless_hover") for row in area_rules) and not hover and not wing_grant:
-        speed = 0
     return speed, hover, suspended, disabled, cannot_ascend, wing_grant
 
 

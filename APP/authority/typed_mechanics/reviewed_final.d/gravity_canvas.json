@@ -74,7 +74,6 @@
        "name": "Gravity Domain",
        "who": "hostile",
        "rule": {
-        "no_fly_unless_hover": 1,
         "flight_disabled": true,
         "flight_disabled_unless_hover": true
        },

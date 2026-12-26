@@ -1392,6 +1392,7 @@ class CombatService:
         if team_starts:  # tabletop maps say where each side starts
             positions = {}
             taken: set[tuple[int, int]] = set()
+            fish = {bundle["actor_id"] for bundle in bundles if bundle["actor_template"]["speed_ft"] <= 10 < bundle["actor_template"].get("swim_speed_ft", 0)}
             team1_spots = [(int(spot["x"]), int(spot["y"])) for spot in team_starts.get("team1") or []]
             team2_spots = [(int(spot["x"]), int(spot["y"])) for spot in team_starts.get("team2") or []]
             # Compare positions, not totals: owner maps may have unequal start counts.
@@ -1409,7 +1410,7 @@ class CombatService:
                     footprint = self._actor_footprint_size(aid, sheet=sheets.get(aid))
                     wanted = spots[index] if index < len(spots) else None
                     spot = self._free_spot(grid, wanted, taken, footprint=footprint, team_spots=spots,
-                                           side=direction, front_x=front_x if wanted is None else None)
+                                           side=direction, front_x=None if wanted or aid in fish else front_x, swims=aid in fish)
                     if spot is None:
                         self._refuse_crowded_setup(arena, len(ids), 1 if side == "team1" else 2)
                     taken.update((spot[0] + dx, spot[1] + dy) for dx in range(footprint) for dy in range(footprint))
@@ -1481,8 +1482,8 @@ class CombatService:
     @staticmethod
     def _free_spot(grid, wanted: tuple[int, int] | None, taken: set[tuple[int, int]], footprint: int = 1,
                    team_spots: list[tuple[int, int]] | None = None, side: str = "team1",
-                   front_x: int | None = None) -> tuple[int, int] | None:
-        """Pick a deterministic legal square beside a side's start spots."""
+                   front_x: int | None = None, swims: bool = False) -> tuple[int, int] | None:
+        """Pick a deterministic legal square beside a side's start spots, for a swimmer in water if there is any."""
         def free(x: int, y: int) -> bool:
             occupied = {(x + dx, y + dy) for dx in range(footprint) for dy in range(footprint)}
             behind_front = front_x is None or (x + footprint - 1 <= front_x if side == "west" else x >= front_x)
@@ -1490,6 +1491,9 @@ class CombatService:
                                         and (cx, cy) not in grid.blocked and (cx, cy) not in grid.qi_hazard
                                         and (cx, cy) not in taken for cx, cy in occupied)
         cells = [(x, y) for y in range(grid.height) for x in range(grid.width) if free(x, y)]
+        if swims:
+            water = grid.terrain_spans.get("WATER") or {}
+            cells = [(x, y) for x, y in cells if all((x + dx, y + dy) in water for dx in range(footprint) for dy in range(footprint))] or cells
         if not cells:
             return None
         if wanted is None:

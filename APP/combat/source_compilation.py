@@ -14,6 +14,7 @@ from collections.abc import Mapping
 from copy import deepcopy
 from typing import Any, Iterator
 from .typed_executor import is_active_typed_condition
+from .event_filters import _in_state
 
 
 def compile_passives(rows, info, numbers_by_source):
@@ -264,8 +265,6 @@ def _trait_rows(engine: Any, actor: Any) -> Iterator[tuple[str, Any]]:
 
 def _traits(engine: Any, actor: Any, kind: str) -> Iterator[dict[str, Any]]:
     """Read retained passive rows and held-condition traits, never the current source map."""
-    from .event_filters import _in_state
-
     for feature_id, value in _trait_rows(engine, actor):
         if not isinstance(value, dict) or value.get("kind") != kind:
             continue

@@ -45,13 +45,13 @@ from . import typed_executor
 from .read_queries import memo
 from .source_compilation import has_trait
 from .space import point
+from .movement_sequences import enabled
 
 FOCUS = "resource:core.martial_focus"
 ACTIONS = {"system:combat.dash": "dash", "system:combat.disengage": "disengage", "system:combat.dodge": "dodge"}
 
 
 def _rows(engine: Any, actor: Any, kind: str) -> list[dict[str, Any]]:
-    from .movement_sequences import enabled
     return [row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, [])
             if row.get("block") == "motion" and row.get("kind") == kind
             and enabled(engine, actor, row.get('feature_id'))]
