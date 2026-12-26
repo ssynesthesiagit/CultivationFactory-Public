@@ -117,7 +117,8 @@ const again = id => { location.hash = `again-${id}`; };
 /** One life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it.
  * ``start``: one of STARTS, or the party to walk over to. ``drawn``: the life on the slip, if it is not a new one. ``who``: what the player has written about them. ``before``: the page as it was before the game master wrote on it. */
 async function birth({ world, land, background = "", spent = null, past = null, start = "trial", drawn = null, who = "", before = null }) {
-  const slipped = drawn || await call(`/draw?region=${land}&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+  const [slipped, latest] = drawn ? [drawn, home] : await Promise.all([call(`/draw?region=${land}&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`), call("")]);
+  home = latest; world = home.worlds.find(one => one.number === world.number);  // a friend may have begun a life since the page was loaded
   let { bought, rise, rises, ...life } = structuredClone(slipped);
   document.body.dataset.view = "birth";
   const paper = STARTS[start] || STARTS.trial, anew = more => birth({ world, land, background: kinds.value, past, start: beside.value, who: own(), ...more });
@@ -243,6 +244,7 @@ async function play(player) {
     if (live.turn === seen) continue;
     const settled = seen >= 0 && !live.busy;
     seen = live.turn;
+    if (settled) wrong("");
     if (live.error) { wrong(live.error); if (live.lost && !box.value) { box.value = live.lost; grow(); } }
     if (settled) {
       const before = view.fight?.match, last = view.lines.at(-1)?.id || 0;
