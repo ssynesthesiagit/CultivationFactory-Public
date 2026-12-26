@@ -1,5 +1,9 @@
 """What a fighter of the computer makes of people it cannot see."""
+import numpy as np
+
 from combat.daoheart.lens import Memory, bound, took, wasteful
+from combat.daoheart.nature import C
+from combat.daoheart.skill import minded
 
 ME, PAL, FOE = "me", "pal", "foe"
 
@@ -42,3 +46,10 @@ def test_an_enemy_out_of_sight_is_not_forgotten():
 def test_a_blow_costs_no_more_than_was_left_and_a_stance_holds_nobody():
     assert took((1, FOE, ME, 34, None, 10, 30)) == 14  # ten were left to lose, and a shield took four
     assert bound(body(ME, "us", conditions=("condition:typed.prone",))) and not bound(body(ME, "us", conditions=("condition:typed.state.rooted_spear_stance",)))
+
+
+def test_a_common_fighter_always_thinks_of_the_best_scored_move():
+    cand = np.zeros((12, len(C))); cand[11, C["end"]] = 1; no = np.zeros(12, bool); no[4] = True
+    for question in map(str, range(50)):
+        y = minded(np.arange(12.0), np.zeros(12), cand, no, 3, 2, question); left = set(np.flatnonzero(y > -99))
+        assert {3, 11} <= left and len(left) == 4 and 4 not in left

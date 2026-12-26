@@ -21,7 +21,7 @@ from .eyes import jot
 from .lens import Memory, view, wasteful
 from .nature import C, drawn
 from .past import about, chapter, feeling, person
-from .skill import MASTER, SKILLS, slips
+from .skill import MASTER, SKILLS, minded
 from .soul import Soul
 from .why import why
 
@@ -100,7 +100,7 @@ class DaoheartController(LocalDeterministicController):
             if o["past"].any():  # what it would have done, had it forgotten: only what the past decided is given as the reason
                 plain = settled(self.soul.think({**o, "past": 0 * o["past"]}, stream, friends)[0]); y = drawn(y, o["cand"], o["pull"] * ~no)
                 lift = y - plain; lift -= lift[plain.argmax()] if plain.argmax() != y.argmax() else lift[~no].mean()
-            if skill["slip"]: y = slips(y, o["prior"] + 4 * o["pull"], o["cand"], no, skill, f"{ctx.decision_id}|{raw['me']}")
+            if skill["notice"]: y = minded(y, o["prior"] + 4 * o["pull"], o["cand"], no, best, skill["notice"], f"{ctx.decision_id}|{raw['me']}")
             i = int(y.argmax()); before = memory.said[raw["me"]].get(o["seat"][o["target"][i]]) if lift is not None and lift[i] > .5 else None
             if len(raw["cands"]) > 1: reason = why(raw, o, i, best, memory, {a.entity_id: a.display_name for a in ctx.actors}, before)  # one move left: nothing to explain, but its stream went on
         memory.did(raw, raw["cands"][i])
