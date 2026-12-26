@@ -63,7 +63,7 @@ async function manualTurn({manual = true, chosen = true} = {}) {
   // A "write" is the submitted act or automatic-run start, the thing the covered guards must stop.
   const writes = () => calls.filter(call => call.body && /\/act$|\/automatic-run$/.test(call.path));
   const key = (name, code) => dom.dispatch('keydown', {target: dom.body, key: name, code: code || name});
-  return {dom, app, writes, space: () => key(' ', 'Space'), step: () => key('s', 'KeyS'), endTurn: 'end-turn-1'};
+  return {dom, app, writes, space: () => key(' ', 'Space'), step: () => key('t', 'KeyT'), endTurn: 'end-turn-1'};
 }
 
 test('Space ends a visible turn once; before anybody is chosen it and a sheet button send nothing', async () => {
@@ -83,7 +83,7 @@ test('Space ends a visible turn once; before anybody is chosen it and a sheet bu
   await until(() => !h.app.busy, 'the turn is settled before the next page opens');
 });
 
-test('S steps a visible fight and nothing before anybody is chosen', async () => {
+test('T steps a visible fight and nothing before anybody is chosen', async () => {
   const covered = await manualTurn({manual: false, chosen: false});
   covered.dom.querySelector('#ttViewerPicker').close();
   await covered.step();
@@ -92,7 +92,7 @@ test('S steps a visible fight and nothing before anybody is chosen', async () =>
 
   const h = await manualTurn({manual: false});
   await h.step();
-  await until(() => h.writes().length === 1, 'a visible S lets the fight move on');
+  await until(() => h.writes().length === 1, 'a visible T lets the fight move on');
   assert.match(h.writes()[0].path, /automatic-run$/);
   await until(() => !h.app.busy && !h.app.automaticRun, 'the visible step settles');
 });

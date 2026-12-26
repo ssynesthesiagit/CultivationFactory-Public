@@ -1173,6 +1173,13 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     applyView();
   }
 
+  function panBy(dx, dy) {
+    fitted = false;
+    cancelTip();
+    view.x += dx; view.y += dy;
+    applyView();
+  }
+
   function cellAt(clientX, clientY, {continuous = false} = {}) {
     const rect = viewport.getBoundingClientRect();
     const bx = (clientX - rect.left - view.x) / (CELL * view.zoom);
@@ -1309,7 +1316,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   applyView();
   return {
     element: board, viewport, setMap, setTokens, setRoofView, closeHoverCard, setZones, setRulesOverlay, setMovementExplanation, animateMove, recall, setHighlights, setFog, setLight, setRemembered, showTip, hideTip, zonesAt, blockersAt, thingAt, strikes, glide, floatText, setDraft,
-    wipe: scene.wipe, firstMap: scene.first, zoomBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
+    wipe: scene.wipe, firstMap: scene.first, zoomBy, panBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
     tokenNode: id => tokens.get(id)?.node,
   };
 }

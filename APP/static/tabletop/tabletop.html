@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="/static/tabletop/hovercard.css?v=sol192">
   <title>Tianxia Table</title>
   <link rel="stylesheet" href="/static/tabletop/character-sheet.css?v=tablelook1">
-  <link rel="stylesheet" href="/static/tabletop/tabletop.css?v=beasts1">
+  <link rel="stylesheet" href="/static/tabletop/tabletop.css?v=storysize1">
   <link rel="stylesheet" href="/static/tabletop/ruler.css?v=ruler1">
   <link rel="stylesheet" href="/static/tabletop/new-map.css">
-  <link rel="stylesheet" id="ttPhoneCss" href="/static/tabletop/phone.css?v=phone1" media="(max-width: 699px), (max-height: 500px)">
+  <link rel="stylesheet" id="ttPhoneCss" href="/static/tabletop/phone.css?v=storysize1" media="(max-width: 699px), (max-height: 500px)">
 </head>
 <body class="tt-app tt-table is-viewer-pending">
   <header class="tt-top">
@@ -83,7 +83,7 @@
       <div id="ttMoving" role="group" aria-label="Moving and items"></div>
       <div class="tt-zoom" role="group" aria-label="Map size">
         <button id="ttZoomOut" type="button" class="tt-tool" aria-label="Zoom out" title="Zoom out (-)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2H4z"/></svg></button>
-        <button id="ttFit" type="button" class="tt-tool" title="Show the whole map">Fit</button>
+        <button id="ttFit" type="button" class="tt-tool" title="Show the whole map (W, A, S and D move it)">Fit</button>
         <button id="ttZoomIn" type="button" class="tt-tool" aria-label="Zoom in" title="Zoom in (+)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg></button>
         <button id="ttPanels" type="button" class="tt-tool" aria-pressed="false" aria-label="Map only" title="Map only: hide or show the panel (P)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3V4zm2 2v12h8V6H5zm10 0v12h4V6h-4z"/></svg></button>
       </div>
@@ -104,7 +104,7 @@
             <button class="filter" id="ttThinkingTab" type="button" data-page="thinking" aria-pressed="false">Thinking</button>
           </div>
           <label class="tt-check"><input id="ttFeedDetail" type="checkbox"> All details</label>
-          <button id="ttStoryOpen" type="button" class="tt-tool" data-opens="log" aria-expanded="false"><span>More</span><span>Less</span></button>
+          <button id="ttStorySize" type="button" class="tt-tool" title="Shrink or enlarge the story" aria-label="Shrink or enlarge the story"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.6 4.6 8.2 6 6.8l6 6 6-6 1.4 1.4z"/></svg></button>
         </div>
         <ol id="ttFeed" class="tt-feed"></ol>
         <ol id="ttThinking" class="tt-thinking" aria-label="What the computer's fighters thought, newest first"></ol>
@@ -173,6 +173,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="/static/tabletop/tabletop.js?v=beasts1"></script>
+  <script type="module" src="/static/tabletop/tabletop.js?v=storysize1"></script>
 </body>
 </html>

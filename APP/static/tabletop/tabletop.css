@@ -130,24 +130,25 @@ body.tt-table { background: var(--cf-lacquer) top / 100% 17rem no-repeat, var(--
 .tt-ab-who strong { font-size: var(--text-md); }
 .tt-ab-auto { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 
-/* On your turn the story is closed to its newest entry, in two lines; on another creature's turn it takes all the room. */
+/* The story is big, or shrunk to its newest entry in two lines; your turns (data-yours) and the others' (data-others) each keep
+   their own size. On another creature's turn a big one takes at least half the panel. */
 .tt-story { position: relative; display: flex; flex: none; flex-direction: column; height: 60%; min-height: 0; padding: var(--space-2) var(--space-3) 0; border-top: 1px solid var(--cf-line-strong); background: var(--cf-panel); }
-body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt-story {
-  flex-direction: row-reverse; gap: var(--space-3); align-items: center; height: 3.5rem; padding-block: 0;
-  & :is(.tt-story-head > :not(#ttStoryOpen), li:not(.is-newest), .tt-feed-lines, .tt-feed-jump, .tt-thinking) { display: none; }
+body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) + .tt-story[data-yours="small"], .tt-side-body:not(:has(> #ttActionBar > .tt-dock)) + .tt-story[data-others="small"]) {
+  flex-direction: row-reverse; gap: var(--space-3); align-items: center; height: 3.5rem; padding-block: 0; cursor: pointer;
+  & :is(.tt-story-head > :not(#ttStorySize), li:not(.is-newest), .tt-feed-lines, .tt-feed-jump, .tt-thinking) { display: none; }
   & .tt-feed { display: grid; padding: 0 !important; overflow: hidden; }
   & li { display: -webkit-box; overflow: hidden; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  & #ttStorySize { transform: rotate(180deg); }
 }
-#ttStoryOpen[aria-expanded="true"] > :first-child, #ttStoryOpen[aria-expanded="false"] > :last-child { display: none; }
-.tt-side:not(:has(.tt-dock)) .tt-side-body { flex-grow: 0; }
-.tt-side:not(:has(.tt-dock)) .tt-story { flex: 1 1 0; }
-.tt-side:not(:has(.tt-dock)) #ttStoryOpen { display: none; }
-/* Its thinking page keeps one height while the turns run, and the buttons above it stay in reach. */
-.tt-side:not(:has(.tt-dock)) .tt-story[data-page="thinking"] { flex: 0 0 52%; }
-.tt-side:not(:has(.tt-dock)):has(> .tt-story[data-page="thinking"]) .tt-side-body { flex-grow: 1; }
-.tt-side:not(:has(.tt-dock)):has(> .tt-story[data-page="thinking"]) #ttActionBar { position: sticky; bottom: calc(-1 * var(--space-3)); padding-bottom: var(--space-2); background: var(--cf-bg); }
+.tt-side:not(:has(.tt-dock)) #ttActionBar { position: sticky; bottom: calc(-1 * var(--space-3)); padding-bottom: var(--space-2); background: var(--cf-bg); }  /* in reach, however long the text above it */
+.tt-side:not(:has(.tt-dock, [data-others="small"])) {
+  & .tt-side-body { flex-grow: 0; }
+  & .tt-story { flex: 1 0 52%; }
+  &:has(> [data-page="thinking"]) .tt-side-body { flex-grow: 1; }  /* the thinking page keeps one height while the turns run */
+  & [data-page="thinking"] { flex-grow: 0; }
+}
 .tt-story-head { display: flex; gap: var(--space-3); align-items: center; padding-bottom: var(--space-1); }
-.tt-story-head .tt-tool { min-height: 28px; font-size: var(--text-xs); }
+.tt-story-head .tt-tool { width: 44px; min-height: 36px; padding: 0; }
 .tt-story-head > .filters { flex: 1; }
 .tt-story-head .filter { min-height: 30px; }
 .tt-story[data-page="story"] > .tt-thinking, .tt-story[data-page="thinking"] :is(.tt-feed, .tt-feed-jump, .tt-check) { display: none; }
