@@ -137,6 +137,22 @@ Tap the single invisible crack inside the enemy's masterpiece:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Cut Along the Crack *(Void Realm, CL 21+)*
+**When you spend a foe's Faultline Mark on a Refraction Response** | **Cost:** 4 CP
+Trace the spent mark across a Glass Surface within reach. Immediately fire *Glass Shard* from that surface at the same foe up to 90 feet away. On a hit, restore the mark and turn the foe's space into Shattered Glass Terrain for 1 minute.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Thousand Pieces Still Fit *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 9 CP | **Duration:** 1 minute
+Lift up to eight squares of Shattered Glass Terrain into transparent wall panels, each 5 feet wide and 15 feet tall (AC 15 + PB, HP 5 × CL). Each stands on one edge of its square and counts as a Glass Surface. When a panel breaks, you may spend a Faultline Mark within range to reassemble it immediately at full HP.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Glass-Bone Scripture:** No *Projected* Glass talents (even with external Insight, projected costs `+1 CP`). **Benefit:** Gain **Glass-Bone Guard** free (`+2` extra damage reduction).

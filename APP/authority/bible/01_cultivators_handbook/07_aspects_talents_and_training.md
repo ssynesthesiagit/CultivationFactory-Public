@@ -12,7 +12,7 @@ For the full rules of all 85 Aspects—rebalanced to the high-power xianxia stan
 |---|---|---|
 | **Background (CL 1)** | 1 Background Aspect + 1 Background Talent *(active at CL 1 once supported)* | No |
 | **Sect Trial (CL 1)** | 1 Sect-Trial Dao Aspect (Base Abilities + 1 Talent) | No |
-| **Level Talent** | **1 free talent at every new Overall CL** (including CL 1) from any Aspect you know | No |
+| **Level Talent** | **1 free talent at every new Overall CL** (including CL 1) from any Aspect you know *(banked for later if none remain)* | No |
 | **Downtime Training** | Up to **3 trained choices per new Overall CL** (new Aspect, extra talent, or Recorded Art) | Yes |
 | **New-Aspect Bonus** | **+1 free first talent** every time you learn a genuinely new Aspect | No |
 
@@ -29,10 +29,22 @@ With an active Background Aspect, a character at Overall CL **`n`** receives **`
 
 ---
 
+## The Cultivation Journal
+
+New Aspects you do not yet walk and **Optional Cultivation Variants** (alternate versions of an Aspect) are not free choices when you gain a level. You must encounter them in the world first, and your **Cultivation Journal** tracks everything you have come across. *(Any cultivator who already holds an Optional Cultivation Variant keeps it.)*
+
+- **Open:** Read in a manual or jade slip, shown by a teacher, taken from an inscription, a beast core, or a place of power, or worked out after a fight. Anything **Open** in your journal can be taken when advancing a level (where eligible) or learned on your own through downtime training.
+- **Closed:** Only heard of, or only witnessed in a fight. You know the Aspect or Variant exists, but you cannot learn it yet.
+- **Working It Out After a Fight:** After a combat ends, you may spend **1 hour** reflecting on one Aspect or Optional Cultivation Variant that another creature used during that fight (**one attempt per fight**). Make a **Cultivation Check** against **`DC = 20 + half the user's CL (rounded down) + 2` for each grade above the lowest**. On a success, that entry becomes **Open**.
+- **Seeking a Manual:** You may check your sect's library or ask around a city for a manual (`DC = 10 + 2` for each grade above the lowest). Securing and reading the manual marks the entry **Open**.
+- **Banked Level Talents:** If you gain a **Level Talent** when none of your known Aspects have eligible talents left to grant, keep that Level Talent banked for later until you open and learn a new Aspect or unlock higher-Realm prerequisites.
+
+---
+
 ## Training New Aspects & Talents
 
 Ambitious cultivators pull ahead of their peers through disciplined downtime training. At each new Overall CL, you may complete up to **3 trained choices**. Each trained choice can be:
-- Learning **1 new Aspect** (grants its Base Abilities + 1 free bonus talent from that Aspect). Requires a legal teaching source: a teacher, sect manual, jade slip, mural, monster core, spirit site, or battlefield enlightenment.
+- Learning **1 new Aspect** (grants its Base Abilities + 1 free bonus talent from that Aspect) or adopting an **Optional Cultivation Variant**. Requires the entry to be **Open** in your **Cultivation Journal** (via a teacher, manual, jade slip, inscription, beast core, place of power, or post-fight reflection).
 - Learning **1 new Talent** from any Aspect you already know (no outside teacher required unless the talent is Secret, Restricted, or Forbidden).
 - Learning **1 Recorded Art** from a manual or inheritance (see Chapter 9).
 

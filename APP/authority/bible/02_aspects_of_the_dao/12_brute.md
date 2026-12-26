@@ -147,6 +147,22 @@ Lay one palm on a creature (any size), Barrier, siege engine, or colossal terrai
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Catch the Falling Mountain *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a falling or forcibly moved ally comes within your reach | **Cost:** 4 CP
+Catch the ally before impact, preventing all falling and collision damage. Throw them to an open space within 60 feet. They land standing and may immediately make one melee attack. If it hits, you may apply one Manhandle you know to that hit as a successful *Brutal Shove*.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Wall Hits Back *(Heavenly Emperor Realm, CL 31+)*
+**On an Impact Collision** | **Cost:** 9 CP | **Use Limit:** Once per turn
+When you shove an enemy into a wall or Barrier, the surface throws it up to 60 feet in a direction you choose. It can cause a second Impact Collision. If it does, both it and whatever it strikes take `34d10` Bludgeoning damage. Each creature takes half on a successful **Dexterity save**.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Gentle Giant:** May make *Brutal Shove* deal 0 damage to safely reposition willing allies without a contest, preventing Opportunity Attacks from one foe and pulling them out of Grapple/Prone.

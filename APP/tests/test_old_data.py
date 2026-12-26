@@ -76,7 +76,7 @@ def test_every_sentence_is_printed_or_listed_with_a_reason():
     assert not [(row["files"], key) for number, row in enumerate(allowed) for key in row["keys"] if (number, key) not in used]
 
 
-WORD_NUMBERS = {"touch": 5, "touched": 5, "melee": 5, "reach": 5, "mile": 5280, "twice": 2, "double": 2, "triple": 3, "thrice": 3}
+WORD_NUMBERS = {"touch": 5, "touched": 5, "melee": 5, "reach": 5, "beside": 5, "adjacent": 5, "mile": 5280, "twice": 2, "double": 2, "triple": 3, "thrice": 3}
 WORD_NUMBERS |= {word: number for number, word in enumerate(
     "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
     "eighteen nineteen twenty".split(), 2)}
@@ -88,7 +88,7 @@ def typed_numbers(value, key=""):
     """(number, is it a level) for every number under value. 0 and 1 say nothing, a band's last level neither."""
     if isinstance(value, dict):
         for name, item in value.items():
-            if name != "max_cl" and (name, item) != ("width_ft", 5):  # one square wide
+            if name != "max_cl" and (name, item) not in (("width_ft", 5), ("size_ft", 5), ("within_ft", 5), ("within_ft_of_target", 5), ("max_hp_divisor", 2)):  # one square, half
                 yield from typed_numbers(item, name)
     elif isinstance(value, list):
         if key.endswith("by_cl") and isinstance(value[0], int):  # [first level, last level, number, ...]
@@ -103,9 +103,10 @@ def typed_numbers(value, key=""):
 
 
 def unprinted_numbers():
-    """record id -> the typed numbers its Bible section (heading to heading) does not print."""
+    """record id -> the typed numbers neither its Bible section (heading to heading) prints nor one whose name or heading it names."""
     authority = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))
-    pages, result = {}, {}
+    pages, result, texts = {}, {}, {}
+    named = {"iron fist dice": {12}, "tug the joint": {60}}  # 40_iron_fist.md:21, from Nascent Soul on; 53_puppetry.md:26, the Control Threads
     for record_id, record in authority["mechanics"].items():
         source = record.get("source") or {}
         if not source.get("path", "").startswith("authority/bible"):
@@ -120,13 +121,22 @@ def unprinted_numbers():
         text = "\n".join(lines[first:last])
         printed = {int(number) for number in re.findall(r"\d+", text)}
         printed |= {WORD_NUMBERS[word] for word in re.findall("[a-z]+", text) if word in WORD_NUMBERS}
+        printed |= {fewer for most in re.findall("up to ([a-z]+)", text) for fewer in range(1, WORD_NUMBERS.get(most, 0))}
+        texts[record_id] = text
+        for name in [record["name"].lower(), *re.findall("^####+ (.+)$", text, re.M)]:
+            if " " in name:
+                named.setdefault(name, set()).update(printed)
         levels = printed.union(*(found for name, found in REALM_LEVELS.items() if re.search(rf"\b{name}\b", text)))
         typed = typed_numbers([record.get(part) for part in (
             "effects", "options", "modifier", "riders", "area", "range", "cost", "duration", "use_limit", "activation", "target")])
         missing = {number for number, is_level in typed if number not in (levels if is_level else printed)}
         if missing:
-            result[record_id] = sorted(missing)
-    return result
+            result[record_id] = missing
+    for record_id in result:
+        for name, printed in named.items():
+            if name in texts[record_id]:
+                result[record_id] -= printed
+    return {record_id: sorted(missing) for record_id, missing in result.items() if missing}
 
 
 def test_every_typed_number_is_printed_or_listed_with_a_reason():

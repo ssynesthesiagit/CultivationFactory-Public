@@ -128,6 +128,22 @@ Choose one willing Major Spirit Bond—your bond transcends mastery, hosting, or
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### An Offering of Breath *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 60 ft | **Cost:** 6 CP
+Offer your own breath to a willing bonded spirit in range or hosted within you. Reduce its **Bond Strain** by 1. The spirit regains `6d10` HP. If it is hosted, you regain those HP instead. You may immediately use one of its Simple Expressions for free.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Spirit Chooses a Champion *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP
+A willing Major Spirit lends a willing ally one single-target attack Expression. The ally may use it as a Bonus Action with your Cultivation Attack bonus, paying its usual CP cost. Once per turn on a hit, the spirit may add `6d10` Nature damage or repeat the attack against a second target in range for free.
+
+---
+
 ## Variant Scriptures
 
 - **Covenant-Only Scripture:** Cannot place *Binding Seals* on unwilling spirits; gain *Covenant Spirit* or *Gentle Offering Method* free.

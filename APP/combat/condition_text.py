@@ -134,7 +134,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("cost_plus"):
         plus = rule["cost_plus"]
         lines.append({"next": f"Its next {'spoken ' if plus.get('voiced') else ''}technique costs", "first_each_turn": "The first technique it pays for each turn costs"}.get(
-            plus.get("only"), "Its techniques cost") + f" {abs(plus['amount'])} {'more' if plus['amount'] > 0 else 'fewer'} Cultivation Points" + _one_system(plus))
+            plus.get("only"), "Its techniques cost") + f" {_dearer(plus)} Cultivation Points" + _one_system(plus))
     if rule.get("cp_cap"):
         cap = rule["cp_cap"]
         lines.append(f"It can't spend more than {cap['most']} Cultivation Points " + ("in one turn" if cap.get("per") == "turn" else "on one technique")
@@ -299,6 +299,16 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     companions = {"no_temp_hp": "It can't gain Temporary Hit Points", "no_invisible": "It can't turn Invisible"}
     lines.extend(companions[name] for name in rule.get("companions") or [] if name in companions)
     return lines
+
+
+def _dearer(plus: dict[str, Any]) -> str:
+    """How much more or less a "cost_plus" rule makes something cost: "2 more", "half as many"."""
+    amount = plus.get("amount")
+    if plus.get("half"):
+        return "half as many"
+    if isinstance(amount, str):  # before it is on a creature: "-pb", "-double_pb"
+        return f"{'twice ' if 'double' in amount else ''}your Proficiency Bonus fewer"
+    return f"{abs(amount)} {'more' if amount > 0 else 'fewer'}"
 
 
 def _one_system(rule: Any) -> str:

@@ -51,3 +51,17 @@ def test_a_natural_five_makes_a_foe_of_the_jester_stumble():
         typed_reactions.after_d20(fight.e, fight.foe, "check", success=True, natural=natural, other=None)
         prone.append(any(row.condition_id == "condition:typed.prone" for row in fight.foe.conditions.values()))
     assert prone == [False, True]
+
+
+def test_a_beast_steps_in_front_of_its_keeper_only_where_the_blow_can_reach_it():
+    fight = Fight(_talents("beastmastery", 8), cl=40)
+    beast = next(actor for actor in fight.e.state.actors.values() if actor.summon)
+    Position = type(beast.position)
+    fight.me.conditions, beast.conditions = {}, {}  # nobody rides it
+    far = beast.position = Position(x=9, y=9)
+    fight.me.position = Position(x=17, y=1)
+    fight.foe_hits(1)
+    assert beast.position == far  # nowhere beside its keeper does the foe's arm reach
+    fight.me.position = Position(x=5, y=6)
+    fight.foe_hits(1)
+    assert fight.e._distance_actor_to_actor(beast, fight.foe) == 5

@@ -93,8 +93,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return max(0, min(most, (int(trigger_damage or 0) - over) // 10)), None
     if name == 'trigger_damage_to_double_pb':
         return min(int(trigger_damage or 0), 2 * int(numbers.get('pb', 0))), None
-    if name in {'trigger_damage', 'trigger_damage_to_cl_x3', 'trigger_damage_to_cl_x10'}:
-        # damage that rebounds: all of it, or no more than three or ten times the Cultivation Level
+    if name == 'trigger_damage' or name.startswith('trigger_damage_to_cl_x'):
+        # damage that rebounds: all of it, or no more than so many times the Cultivation Level
         cap = int(name.rpartition('x')[2]) * int(numbers.get('cl', 1) or 1) if '_x' in name else int(trigger_damage or 0)
         return min(int(trigger_damage or 0), cap), None
     if name.startswith('text:'):
@@ -114,8 +114,10 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
     return (None if unknown is None else int(unknown)), f'Formula not typed: {name}'
 
 
-def kept_hp(effect, numbers):
-    """The Hit Points a "drops to N HP instead of 0" effect leaves: a number, or a formula such as "4*cl"."""
+def kept_hp(effect, numbers, who):
+    """The Hit Points a "drops to N HP instead of 0" effect leaves ``who``: a number, a formula such as "4*cl", or a part of its maximum."""
+    if effect.get("max_hp_divisor"):
+        return who.maximum_hp // effect["max_hp_divisor"]
     keep = effect.get("keep", 1)
     return formula_value(keep, numbers or {})[0] if isinstance(keep, str) else int(keep)
 
@@ -309,6 +311,8 @@ def formula_bounds(name, numbers=None, *, ability_mods=None, weapon=None):
     name = str(name or 'none')
     if name in ('', 'none'):
         return 0, 0
+    if name.startswith('held_in_'):  # what a state stores
+        return 0, None
     values = _name_values(numbers, ability_mods, weapon)
     if name in values or name in _LEVEL_INPUTS:
         return _input_bounds(name, values)

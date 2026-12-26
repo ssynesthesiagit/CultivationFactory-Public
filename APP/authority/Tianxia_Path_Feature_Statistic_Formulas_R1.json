@@ -33,7 +33,7 @@
         "heading": "CL1 - Unarmored Defense",
         "line": 53,
         "path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
-        "source_sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994"
+        "source_sha256": "3919a0a690318b93da7adf3feb56c9437fcead09b02014080fc81b57f3fef834"
       }
     },
     {
@@ -46,9 +46,9 @@
       "rule_id": "tianxia.subpath.body.iron_shirt.feature.tempered_flesh.ac_bonus.r8",
       "source": {
         "heading": "CL6 - Tempered Flesh",
-        "line": 120,
+        "line": 126,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -61,9 +61,9 @@
       "rule_id": "tianxia.subpath.body.ryujin.feature.dragon_scales.ac_bonus.r8",
       "source": {
         "heading": "CL3 - Dragon Scales",
-        "line": 1286,
+        "line": 1373,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -76,9 +76,9 @@
       "rule_id": "tianxia.subpath.body.goruden.feature.golden_sheen.ac_bonus.r8",
       "source": {
         "heading": "CL3 - Golden Sheen",
-        "line": 1190,
+        "line": 1270,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -91,9 +91,9 @@
       "rule_id": "tianxia.subpath.body.yamabushi.feature.stone_skin.ac_bonus.r8",
       "source": {
         "heading": "CL3 - Stone Skin",
-        "line": 777,
+        "line": 833,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -105,9 +105,9 @@
       "rule_id": "tianxia.subpath.body.bojutsu.feature.staff_of_one.ac_conditional.r8",
       "source": {
         "heading": "CL14 - Staff of One",
-        "line": 631,
+        "line": 674,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -119,9 +119,9 @@
       "rule_id": "tianxia.subpath.body.kensei.feature.flowing_blade_stance.ac_conditional.r8",
       "source": {
         "heading": "CL10 - Flowing Blade Stance",
-        "line": 1011,
+        "line": 1079,
         "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-        "source_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae"
+        "source_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c"
       }
     },
     {
@@ -138,6 +138,6 @@
   ],
   "schema_version": "TianxiaFoundry.PathFeatureStatisticFormulas.v1",
   "scope": "Passive statistics granted by acquired Path and Subpath features: base Armor Class calculations and always-on AC bonuses. Conditional, stance, wielded-item and triggered bonuses are listed only so the ledger can name them as pending execution.",
-  "seal_sha256": "5e632a3368af304b71d829ece55b0136db5cd68b81fc2961b79f771eab9ca39d",
+  "seal_sha256": "f28cd2a804a30fecd649adcf0b4e2929f35293b16cfc2563af76e98776e15a82",
   "version": "1.0.0"
 }

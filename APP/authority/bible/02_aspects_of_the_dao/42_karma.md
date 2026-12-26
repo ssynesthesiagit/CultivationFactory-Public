@@ -130,6 +130,22 @@ Cut one bond, curse, oath, possession, summoning tether, resurrection anchor, or
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Kindness Passed Along *(Void Realm, CL 21+)*
+**When you Record the Deed for healing** | **Range:** 90 ft | **Cost:** 5 CP
+Spend the healer's new Grace Imprint. Choose a wounded ally in range other than the healer or the original recipient. That ally regains as many HP as the recipient recovered, up to `4 × CL`. If linked to the healer by your Red Thread, the ally also regains 3 CP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Both Sides of the Ledger *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 10 CP
+Spend one Debt Imprint on an enemy and one Grace Imprint on an ally in range. The enemy makes a **Charisma save**. On a failure it takes `30d10` Radiant damage and loses up to 8 CP. On a success it takes half damage and loses up to 4 CP. The ally regains the CP lost.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Retribution Ledger:** Cannot place Grace Imprints on others. **Benefit:** Gain **1 bonus Debt talent** and `+PB` damage on *Settle Minor Account (Debt)*.

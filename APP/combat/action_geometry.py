@@ -43,6 +43,10 @@ def cells(engine, actor):
 
 def distance(engine, actor, target):
     row = record_for(engine, actor)
+    if row and row.get('stands_for'):  # what strikes the area strikes the creature it stands for, wherever that is
+        from .event_filters import _in_state
+
+        return engine.grid.distance_ft(actor.position, actor.position.model_copy(update=row['position'])) if _in_state(engine, actor, target, row['stands_for']) else 10 ** 6
     if row and (row.get('moves_ft') or row.get('anywhere')):  # it goes to its target first: the distance is what is left after that
         return engine.grid.distance_between_cell_sets_ft({_xy(approach(engine, actor, row, target))}, engine._actor_cells(target))
     if not row:
@@ -56,12 +60,12 @@ def _xy(cell):
     return cell.x, cell.y
 
 
-def _area_origin(zone, moves_ft, anywhere=False):
+def _area_origin(zone, moves_ft, anywhere=False, stands_for=None):
     from .gate2_engine import _area_label
 
     return {'id': zone.zone_id, 'label': _area_label(zone),
             'position': {'x': zone.center.x, 'y': zone.center.y, 'z': zone.center.z}, **({'moves_ft': int(moves_ft)} if moves_ft else {}),
-            **({'anywhere': 1} if anywhere else {})}
+            **({'anywhere': 1} if anywhere or stands_for else {}), **({'stands_for': stands_for} if stands_for else {})}
 
 
 def approach(engine, actor, row, target):
@@ -159,7 +163,8 @@ def origins(engine, actor, action):
     mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
     user's own that "area_source" made or that is called "area" (its centre; with "linked_ft" only one with another of them that near), which may first move "moves_ft" toward its target; "anywhere": any point of
     the area, so the one nearest the target; "another": only one that has made no attack this turn. "ground_ft": a point of the ground within that reach; with "natural",
-    only of such ground of the map itself ("water")."""
+    only of such ground of the map itself ("water"). "stands_for": a state; an attack on that area, measured from the user's own body, lands on the
+    creature in that state and on nobody else."""
     from .typed_executor import condition_rules
 
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
@@ -180,7 +185,7 @@ def origins(engine, actor, action):
             maker = engine.state.actors.get(row.get('by'), actor)
             areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
-            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
+            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere'), row.get('stands_for')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
                        if in_leash(engine, zone, zone.center) and not suppressed(zone) and not (row.get('another') and zone.zone_id in struck)
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue

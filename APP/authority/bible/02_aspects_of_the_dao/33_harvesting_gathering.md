@@ -131,6 +131,22 @@ Harvest a **Secret-grade** material *without* destroying its living source (even
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Cut at Full Ripeness *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy you analyzed with Read the Sign becomes Bloodied within 60 feet | **Cost:** 5 CP
+Strike the exposed seam with a ranged Cultivation Attack. On a hit deal `22d10` Slashing damage. You may end your *Read the Sign* bonus against it to make this attack a critical hit on a roll of 15–20. Choose before rolling.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Keep the Root Alive *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP | **Duration:** 1 minute
+Open one sealed Pure or Perfect Lot. Place three sprigs from it on different willing allies in range. Each sprig dissolves when its bearer becomes Bloodied or starts a turn Bloodied, restoring `14d10` HP and ending Bleeding. A Perfect Lot also ends Poisoned and grants `6d10` Temporary HP. The Lot is consumed when opened.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Mortal Agrarian Scripture:** Disadvantage in wild/cursed lairs; no monster cores. **Benefit:** Gain **Farmer's Eye** free (and **Sect Medicine-Field Steward** at CL 5).

@@ -120,6 +120,21 @@ You draw one impossible line—cutting not just flesh, but the enemy's expected 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Sword Stays Behind *(Void Realm, CL 21+)*
+Once per round, when you move out of a foe’s reach while it bears your **Sword Intent**, you may leave a Flying Sword of condensed Qi beside it until the start of your next turn. The blade immediately attacks that foe. On a hit, it also cuts the foe’s Speed to 0 until the blade vanishes or breaks.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Sheathe the Whole Formation *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** a creature bearing your Sword Intent hits you or an ally within 120 feet | **Cost:** 9 CP
+Recall up to four of your Flying Swords in range. Each blade cuts `5d10` damage from the hit and returns to orbit you. If the damage falls to 0, each recalled blade may fly up to its Speed and attack a different enemy bearing your Sword Intent.
+
+---
+
 ## Variant Scriptures
 
 - **Single Sword Scripture:** Max **1 Flying Sword** (cannot learn *Thousand Sword Formation* or *Myriad Sword Procession*); gain *Heart of the Sword* free at CL 5, Advantage vs Disarm with your bonded Sword, and **`+1d8`** (`+2d8` CL 11) 1/turn vs Sword-Intent foes.

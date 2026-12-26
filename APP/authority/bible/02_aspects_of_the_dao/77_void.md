@@ -123,6 +123,22 @@ You name the technique as it takes shape and refuse it entry into reality. Make 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Empty Place in a Ward *(Void Realm, CL 21+)*
+**Trigger:** your *Void Needle* breaks a temporary Barrier | **Cost:** 4 CP
+Open an **Empty Step** through the breach. Up to three willing allies within 30 feet of it may immediately teleport to visible open spaces within 30 feet on the far side. Each gains `4 × PB` Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Price of Zero *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 10 CP
+Choose one **Hollowed** enemy. Until the end of your next turn, its first technique with a printed cost of 0 CP draws power from the hollow. It makes a **Charisma save**, taking `30d10` Psychic damage on a failure or half on a success. On a failure the technique also fails. If the enemy never uses such a technique, regain 5 CP.
+
+---
+
 ## Variant Scriptures
 
 - **Hollow-Meridian Body *(Body Refining)*:** Use **your Body Refining key ability & Stamina** for core Void talents (*Void Needle, Hollow Touch, Empty Step, Void Ward, Nullifying Strike, Unmake Barrier, Void Shell, Empty Palm, Void Prison, Void-Sovereign Incarnation, Return the Technique to Nothing*); gain *Hollow Touch* free and `+PB` Stamina Guard vs Force/Necrotic/Psychic in *Void Shell*; cannot learn Foundation+ Quiet talents and failed Void Concentration deals `PB` Necrotic to you.

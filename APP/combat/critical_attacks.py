@@ -412,6 +412,10 @@ def settings(actions: list[Any]) -> list[Any]:
             embedded.update(modifier.get("id", "").split("+"))
         typed["attack_modifier_family"] = _item_family(parent.source_definition_id)
         typed["attack_modifier_loadout"] = copy.deepcopy([g for g in groups if g["id"] not in embedded or g["id"] in selected])
+        for group in typed["attack_modifier_loadout"]:
+            if group["id"] in selected and not selected[group["id"]]["payment"]:  # in the price already, or free
+                for option in group["options"]:
+                    option["payments"] = [[]]
     copy_families = {item for source in parents if (item := _item_family(source)) != source}
     for action in actions:
         typed = action.parameters.get("typed") or {}

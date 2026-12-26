@@ -219,7 +219,7 @@ def test_cold_table_dex_body_uses_dex_for_numbers_ac_and_integrated_weapons(tmp_
                              baseline_rule={"rule_id": "baseline", "formula": {"formula_id": "baseline"}},
                              baseline_value=13, baseline_trace={}, context=context)
     assert ac["ac_base"] == 10 + 3 + 2
-    # "Use your Body Refining key ability for attack and damage rolls" (01_body_refining_subpaths.md:597).
+    # "Use your Body Refining key ability for attack and damage rolls" (01_body_refining_subpaths.md:640).
     info = {"owner_sheet": sheet, "mods": {"DEX": 3, "CON": 1, "STR": -1}, "numbers": {"attack_bonus": 5}}
     typed = {"numbers": {"attack_bonus": 1}, "weapon": {"damage": {"modifier": -1}}, "magic_bonus": 1}
     variant = constitution_typed(info, typed)
@@ -238,7 +238,7 @@ def test_cold_table_cha_qi_pool_and_attack_use_cha(tmp_path):
 
 # ---------------------------------------------------------------- Spirit Awakening tradition costs and dice (PATHSPIRIT1)
 # The printed cost/dice are read back from the pinned Bible at runtime (only
-# mechanic ids and Bible line locators are copied here); the built typed
+# mechanic ids and places in their sections are copied here); the built typed
 # authority record must carry the same cost parts or dice in the fields the
 # executor reads (``cost`` alternatives and effect ``dice``/``dice_by_cl``). A
 # summon effect's dice live on its creature spec in ``combat/rules/summons.json``
@@ -251,45 +251,45 @@ def test_cold_table_cha_qi_pool_and_attack_use_cha(tmp_path):
 SPIRIT_BIBLE = ROOT / "authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md"
 P = "tianxia.tradition.spirit."
 
-# mechanic id -> Bible lines whose printed cost the typed record must carry
+# mechanic id -> lines of its own section of the Bible (0 = the heading) whose printed cost the typed record must carry
 COST_LINES = {
-    P + "sovereign_will.feature.break_their_will": [228],
-    P + "ancestral_channeler.feature.council_of_the_remembered": [622],
-    P + "ancestral_channeler.feature.possession_by_the_past": [640],
-    P + "mudang.feature.gut_of_revealed_guests": [1104],
-    P + "inner_soul_gate_ascetic.feature.root_soul_gate": [1267],
-    P + "inner_soul_gate_ascetic.feature.sacral_soul_gate": [1300],
-    P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [1332],
-    P + "inner_soul_gate_ascetic.feature.heart_soul_gate": [1358],
-    P + "inner_soul_gate_ascetic.feature.crown_soul_gate": [1399],
-    P + "dream_eater.feature.stolen_dreams": [1760],
-    P + "soul_warden_necromancer.feature.speak_with_the_dead": [1945],
-    P + "seraphic_molter.feature.molt_the_mortal_name": [2902],
-    P + "fate_reader.feature.borrowed_ending": [3089],
-    P + "grief_eater.feature.shared_burden": [3929],
-    P + "mushroom_dreamwalker.feature.under_root_memory": [4392],
-    P + "equal_measure_scripture.feature.the_scales_do_not_tremble": [6650],
-    P + "last_inch_palm.feature.inside_every_guard": [7201],
-    P + "sovereign_will.feature.commanding_voice": [196],
+    P + "sovereign_will.feature.break_their_will": [8],
+    P + "ancestral_channeler.feature.council_of_the_remembered": [11],
+    P + "ancestral_channeler.feature.possession_by_the_past": [6],
+    P + "mudang.feature.gut_of_revealed_guests": [5],
+    P + "inner_soul_gate_ascetic.feature.root_soul_gate": [19],
+    P + "inner_soul_gate_ascetic.feature.sacral_soul_gate": [14],
+    P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [13],
+    P + "inner_soul_gate_ascetic.feature.heart_soul_gate": [14],
+    P + "inner_soul_gate_ascetic.feature.crown_soul_gate": [7],
+    P + "dream_eater.feature.stolen_dreams": [5],
+    P + "soul_warden_necromancer.feature.speak_with_the_dead": [6],
+    P + "seraphic_molter.feature.molt_the_mortal_name": [5],
+    P + "fate_reader.feature.borrowed_ending": [6],
+    P + "grief_eater.feature.shared_burden": [4],
+    P + "mushroom_dreamwalker.feature.under_root_memory": [5],
+    P + "equal_measure_scripture.feature.the_scales_do_not_tremble": [5],
+    P + "last_inch_palm.feature.inside_every_guard": [28],
+    P + "sovereign_will.feature.commanding_voice": [4],
 }
 
-# mechanic id -> Bible lines whose printed dice the typed record must carry
+# mechanic id -> lines of its own section whose printed dice the typed record must carry
 DICE_LINES = {
-    P + "mudang.feature.greater_spirit_possession": [1173],
-    P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [1338],
-    P + "soul_warden_necromancer.feature.raise_specter": [2038],
-    P + "halo_eater.feature.stolen_benediction": [2242],
+    P + "mudang.feature.greater_spirit_possession": [32],
+    P + "inner_soul_gate_ascetic.feature.solar_soul_gate": [19],
+    P + "soul_warden_necromancer.feature.raise_specter": [31],
+    P + "halo_eater.feature.stolen_benediction": [12],
     # fate_reader.feature.nudge_consequence deliberately absent: its 1d4 is what is left when an unwilling creature
-    # saves, and the ability only helps the owner's side so far. Add line 3057 when it can worsen an enemy's roll.
-    P + "thrum_of_the_grave.feature.burial_drum": [4998],
-    P + "thrum_of_the_grave.feature.the_earth_beats_once": [5067],
+    # saves, and the ability only helps the owner's side so far. Add its line when it can worsen an enemy's roll.
+    P + "thrum_of_the_grave.feature.burial_drum": [26],
+    P + "thrum_of_the_grave.feature.the_earth_beats_once": [11],
     # unwritten_footprint.feature.step_no_record_keeps deliberately absent: Ambush
-    # Without Hatred (Bible lines 5702, 5704) is NEEDS-SYSTEM (qualified_roll_modifier)
+    # Without Hatred is NEEDS-SYSTEM (qualified_roll_modifier)
     # per RIDERRET14F1 -- it deals no damage today, and test_typed_executor.py guards
     # that no roll_modifier arms from it. Re-add its lines when a qualified, CL-scaled
     # seam exists and carries the dice.
-    P + "unwritten_footprint.feature.concept_of_the_missing_footstep": [5835],
-    P + "echo_step_disciple.feature.echo_counter": [5908],
+    P + "unwritten_footprint.feature.concept_of_the_missing_footstep": [39],
+    P + "echo_step_disciple.feature.echo_counter": [14],
 }
 
 
@@ -308,6 +308,10 @@ def _normalise_resource(name: str) -> str:
     if slug.endswith("s") and not slug.endswith("ss"):
         slug = slug[:-1]
     return slug
+
+
+def _printed_at(record: dict, places: list[int]) -> list[int]:
+    return [record["source"]["line"] + place for place in places]
 
 
 def _spirit_printed_costs(lines: list[str], line_numbers: list[int]) -> list[tuple[str, int]]:
@@ -396,10 +400,10 @@ def _record_dice(record: dict) -> set[tuple[int, int]]:
 
 def test_spirit_tradition_costs_match_bible(bible_lines: list[str]) -> None:
     mechanics = authority_mechanics()
-    for mechanic_id, line_numbers in COST_LINES.items():
+    for mechanic_id, places in COST_LINES.items():
         record = mechanics[mechanic_id]
         carried = _record_costs(record) + _record_gains(record)
-        for resource, amount in _spirit_printed_costs(bible_lines, line_numbers):
+        for resource, amount in _spirit_printed_costs(bible_lines, _printed_at(record, places)):
             assert (resource, amount) in carried, (
                 f"{mechanic_id}: printed cost {amount} {resource} not carried "
                 f"(record costs {record.get('cost')}, gains {_record_gains(record)})")
@@ -407,10 +411,10 @@ def test_spirit_tradition_costs_match_bible(bible_lines: list[str]) -> None:
 
 def test_spirit_tradition_dice_match_bible(bible_lines: list[str]) -> None:
     mechanics = authority_mechanics()
-    for mechanic_id, line_numbers in DICE_LINES.items():
+    for mechanic_id, places in DICE_LINES.items():
         record = mechanics[mechanic_id]
         carried = _record_dice(record)
-        for number in line_numbers:
+        for number in _printed_at(record, places):
             for count, sides in re.findall(r"(\d+)d(\d+)", bible_lines[number - 1]):
                 assert (int(count), int(sides)) in carried, (
                     f"{mechanic_id}: printed dice {count}d{sides} on Bible line {number} "

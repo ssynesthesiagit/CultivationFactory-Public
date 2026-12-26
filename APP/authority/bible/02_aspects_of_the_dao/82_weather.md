@@ -112,6 +112,21 @@ Summon an instantaneous **Severity 4 Sovereign Tempest** uniting Wind, Thunder, 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Wear the Passing Storm *(Void Realm, CL 21+)*
+Once per round, when an enemy fails a *Cloud Shroud* save, you may end the Shroud and wrap an ally within 60 feet of that enemy in a *Sky Mantle* of the same Sign for 1 minute without Concentration. The ally immediately ends **Burning** or **Frightened** and gains `4 × PB` Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Spend the Season *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 180 ft | **Cost:** 12 CP
+Choose a *Gather Weather* field of Severity 2 or higher in range. Lower its Severity by one to strike enemies inside for `34d10` damage of one active Sign’s type. Each makes a **Constitution save** for half damage. On a failure also apply that Sign’s *Cloud Shroud* for 1 round without Concentration or further initial damage.
+
+---
+
 ## Variant Scriptures
 
 - **Single-Season Scripture:** Lock to **1 chosen Sign** (plus reducing its opposite); gain **`+1` Save DC** and **`-1 CP` cost (min 1)** on that Sign's talents.

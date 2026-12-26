@@ -19034,7 +19034,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:361",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:373",
        "origin": "reviewed",
        "dice_by_cl": [
         [
@@ -19068,7 +19068,7 @@
        "distance_ft": 10,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:361",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:373",
        "origin": "model_v2",
        "direction": "away"
       },
@@ -19083,7 +19083,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:361",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:373",
        "origin": "model_v2"
       }
      ],
@@ -19099,7 +19099,7 @@
        "distance_ft": 5,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:361",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:373",
        "origin": "model_v2",
        "direction": "away"
       },
@@ -19181,7 +19181,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "reviewed"
       },
       {
@@ -19195,7 +19195,7 @@
        "distance_ft": 20,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "model_v2",
        "direction": "away"
       },
@@ -19210,7 +19210,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "one_minute",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "model_v2",
        "repeat_save": {
         "ability": "CON",
@@ -19228,7 +19228,7 @@
        "distance_ft": 0,
        "on": "Concentration saving throws",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "model_v2",
        "roll_target": {
         "kind": "concentration",
@@ -19252,7 +19252,7 @@
        "distance_ft": 5,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "model_v2",
        "direction": "away"
       },
@@ -19267,7 +19267,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:400",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:412",
        "origin": "model_v2",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       },
@@ -22580,7 +22580,7 @@
     "trigger": null
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5537",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5711",
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {
@@ -22738,7 +22738,7 @@
     "kind": "feet"
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5677",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:5851",
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {

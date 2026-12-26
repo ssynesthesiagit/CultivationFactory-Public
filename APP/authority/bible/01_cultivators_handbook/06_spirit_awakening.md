@@ -148,4 +148,16 @@ Upon entering the **Mythic Realms (CL 21–40)**, a Spirit Awakener **shares the
 - **Shared Dao Movement:** Chosen allies and bonded spirits inside your **Dao Territory** (or within 60 feet in Void Realm) gain your **Leading Dao Body's** movement gift.
 - **Resonant Witness:** Your **Soul Fragment** and any bonded spirit within 1 mile act as simultaneous origin points for your **Dao Territory** and **Decree** at no cost (overlapping areas form one unified field—a target suffers each Territory tick or Decree at most once per triggering event).
 
+### CL 26 — One Will Under One Sky
+**Soulward Response** also protects any ally inside your **Dao Territory**, and once per round it costs no Reaction. When it turns an ally's failure into a success, that ally takes no damage from the effect and the source becomes **Resonance Marked**.
+
+### CL 31 — The Herald of the Decree
+At the start of your turn choose one willing ally or bonded spirit inside your **Dao Territory** as your herald until your next turn. When your **Decree** punishes an enemy within 60 feet of the herald, the herald may move up to its Speed without provoking Opportunity Attacks and make one attack against that enemy for free.
+
+### CL 36 — The Fragment Stands In
+When an ally inside your **Dao Territory** would drop to 0 Hit Points, your **Soul Fragment** may stand in the wound: the Fragment vanishes and the ally keeps `3 × CL` Hit Points instead. You take no damage from losing it this way and may use **Soul Splitting** again at once for half its cost. Each ally can be saved this way once per fight.
+
+### CL 40 — Every Name in the World
+Once per fight as a **Bonus Action**, call every ally inside your **Dao World** by name. Each regains `30d10` Hit Points, ends every condition an enemy put on it, stands up, and may use its Reaction to move up to its Speed and make one attack. Until your next turn those allies share your Origin's immunities.
+
 > **Independent Spirits Note:** Spirits are autonomous beings with their own Natures, needs, and consent. Spirit Awakening lets you sense, commune with, and exorcise spirits—it does not automatically grant the *Way of Spirit Companions* or turn spirits into property.

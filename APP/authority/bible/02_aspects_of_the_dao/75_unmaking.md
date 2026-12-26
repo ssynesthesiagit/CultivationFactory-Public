@@ -126,6 +126,22 @@ Point at one creature, Barrier, Construct, Formation node, or vessel—for one t
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Pay with the Hilt *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a melee attack hits you while you hold an External Channel with at least 1 Crack | **Cost:** 5 CP
+Take the blow on the fault. Your Channel gains 1 Crack and you reduce the damage by `6d10`. If the Channel breaks from that Crack, negate the hit entirely and immediately charge one fist with *Ruin Channel* for free.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Let the Black Vein Burst *(Heavenly Emperor Realm, CL 31+)*
+**Trigger:** you suffer Ruin Backlash | **Cost:** 10 CP | **Use Limit:** once per round
+After paying the full Backlash, vent it through your palm in a 60-foot cone. Enemies make a **Constitution save**. On a failure they take `34d10` Ruin damage and suffer your chosen Backlash mark until the start of your next turn. On a success they take half damage only.
+
+---
+
 ## Variant Scriptures
 
 - **External Weapon Scripture:** Must channel through external weapons/tools (unarmed costs +2 Strain); gain *Weapon Pays First* free.

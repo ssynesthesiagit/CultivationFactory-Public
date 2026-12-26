@@ -9,9 +9,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 1286,
-    "end_line": 1290,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 1373,
+    "end_line": 1377,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "608378398d08a38faf9ffee233d2d04c7ad697f575e70b3de0730df459944d9e"
    },
    "activation": {

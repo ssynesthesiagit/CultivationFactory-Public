@@ -188,6 +188,22 @@ Condense an entire Realm crossing into a single glowing elixir:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Catch the Bitter Fraction *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** you or an ally within 60 feet takes Acid or Poison damage | **Cost:** 5 CP
+Reduce the damage by `10d10` and collect 1 dose of Bitter Dregs, up to your PB. You may immediately spend that dose to throw *Corrosive Dregs* at the source within 120 feet. The target has Disadvantage on its save.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Three Mouths of the Furnace *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP | **Duration:** 1 minute
+Give up to three willing allies a Pill Spirit each (AC 15 + PB, HP 4 × CL). Each rides its ally's shoulder. At the start of that ally's turn its spirit delivers *Medicinal Smoke* for free. The ally may swallow the spirit instead, ending the effect on itself to regain `12d10` HP and 8 CP.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Field Alchemist:** Trade high-tier Rare+ pill crafting (until unlocked by story) for **Furnace Vent**, **Choking Smoke Pellet**, and **`+2 × PB`** max Reagent Stock.

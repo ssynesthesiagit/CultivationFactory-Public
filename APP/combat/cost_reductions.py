@@ -45,26 +45,29 @@ def capped(actor: Any, amount: int) -> bool:
         for cap in (rule.get("cp_cap") for rule in condition_rules(actor)) if cap)
 
 
-def _concerns(engine: Any, rule: dict[str, Any], source_id: str) -> bool:
+def _concerns(engine: Any, actor: Any, rule: dict[str, Any], source_id: str) -> bool:
     """Whether a ``cost_plus`` or ``no_cp_regain`` rule speaks of this ability: "voiced" only of what is spoken aloud, "of" only of
     one system of its cultivation (combat/chosen_system.py), "aspects" only of techniques of an Aspect, "aspect" of this one,
-    "named" only of abilities with one of these words in their name or tags."""
+    "named" only of abilities with one of these words in their name or tags, "from" only of what starts from an area of this name of its user."""
     from .action_availability import named_with
+    from .action_geometry import record_for
     from .chosen_system import closes
     from .speech import needs_voice
+    from .zones import owned
 
     action = engine.action_catalog.get(source_id)
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
     ability = str(typed.get("source") or source_id)
     return (not rule.get("aspects") or bool(typed.get("aspect"))) and (not rule.get("aspect") or typed.get("aspect") == rule["aspect"]) and (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability)) \
-        and (not rule.get("named") or action is not None and named_with(action, rule["named"]))
+        and (not rule.get("named") or action is not None and named_with(action, rule["named"])) \
+        and (not rule.get("from") or any(zone.zone_id == (record_for(engine, actor) or {}).get("id") for zone in owned(engine, actor, rule["from"])))
 
 
 def regain_barred(engine: Any, actor: Any, source_id: str) -> bool:
     from .effect_endings import known_source_cl
     from .typed_executor import condition_immune, condition_rule_instances
 
-    return any((rule is True or _concerns(engine, rule, source_id)) and not condition_immune(engine, actor, "no_cp_regain", known_source_cl(engine, held))
+    return any((rule is True or _concerns(engine, actor, rule, source_id)) and not condition_immune(engine, actor, "no_cp_regain", known_source_cl(engine, held))
                for held, row in condition_rule_instances(actor) if (rule := row.get("no_cp_regain")))
 
 
@@ -84,7 +87,7 @@ def paid(engine: Any, actor: Any, amount: int, source_id: str) -> None:
     actor.turn_flags[f"{PAID_THIS_TURN}:{aspect}"] = True
     for held, rule in condition_rule_instances(actor):
         plus = rule.get("cost_plus") or {}
-        if plus.get("only") == "next" and _concerns(engine, plus, source_id):
+        if plus.get("only") == "next" and _concerns(engine, actor, plus, source_id):
             engine._remove_condition_instance(actor, held.instance_id, held.source_definition_id)
 
 
@@ -121,7 +124,7 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
     """The state that makes the owner's next technique of an Aspect ("any": of whatever Aspect), or next ability whose id begins with
     one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
     "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "forged": only for a Forged Technique). Paying ends it (``cut_used``). With "hp_each" the points
-    are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used."""
+    are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used ("once": for one technique)."""
     held = [(condition.instance_id, row["cost_cut"]) for condition, row in condition_rule_instances(actor) if row.get("cost_cut")]
     if not held:
         return None
@@ -166,6 +169,7 @@ def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[st
 def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> None:
     from .gate2_engine import lose_hp
     from .roll_modifiers import remove_instance
+    from .typed_reactions import on_amount
 
     if iid not in actor.conditions:  # a trait's use of this turn
         if points:
@@ -174,8 +178,9 @@ def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> 
     held = actor.conditions[iid]
     cut = held.data["rule"]["cost_cut"]
     if cut.get("hp_each"):
-        lose_hp(engine, actor, points * cut["hp_each"], f"{source_id}.hp_cost", floor=1)
-        if points < cut["amount"]:
+        lost = lose_hp(engine, actor, points * cut["hp_each"], f"{source_id}.hp_cost", floor=1)
+        on_amount(engine, {"kind": "hp_paid", "actor": actor, "subject": actor, "amount": lost, "source_id": held.source_definition_id})
+        if points < cut["amount"] and not cut.get("once"):
             actor.conditions[iid] = held.model_copy(update={"data": {**held.data, "rule": {**held.data["rule"], "cost_cut": {**cut, "amount": cut["amount"] - points}}}})
             return
     remove_instance(engine, actor, iid, source_id)
@@ -184,17 +189,19 @@ def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> 
 def apply(engine: Any, actor: Any, rows, source_id: str) -> tuple[tuple[str, int], ...]:
     """``rows`` with every live temporary reduction taken off, in their original order. A creature under a rule
     "no_cost_reduction" (Hollowed, a Void domain) pays them in full. A rule "cost_plus" {"amount", "only"} raises what
-    a technique costs in Cultivation Points, or lowers it (below 0); "only": "next" (it ends once paid) or "first_each_turn" (with "aspect": the first of that Aspect);
-    "least": what a lower cost never goes below; "up_to": only a technique that costs this much or less; "pools": only what is paid from these; "voiced", "of" and "aspects" narrow it (_concerns)."""
+    a technique costs in Cultivation Points, or lowers it (below 0; "half": to half, rounded up); "only": "next" (it ends once paid) or "first_each_turn" (with "aspect": the first of that Aspect);
+    "least": what a lower cost never goes below; "up_to": only a technique that costs this much or less; "pools": only what is paid from these; "voiced", "of", "aspects" and "from" narrow it (_concerns)."""
     full = any(rule.get("no_cost_reduction") for rule in condition_rules(actor))
-    first = next((at for at, (pool, amount) in enumerate(rows) if amount and pool in CP_POOLS), None)
+    told = [row for rule in condition_rules(actor) if (row := rule.get("cost_plus"))]
+    first = next((at for at, (pool, amount) in enumerate(rows) if amount and any(pool in row.get("pools", CP_POOLS) for row in told)), None)
     pool, listed = rows[first] if first is not None else ("", 0)
-    plus = [row for rule in condition_rules(actor) if (row := rule.get("cost_plus")) and _concerns(engine, row, source_id) and listed <= row.get("up_to", listed) and pool in row.get("pools", CP_POOLS)
-            and not (full and row["amount"] < 0) and not (row.get("only") == "first_each_turn"
+    more = lambda row: -(listed // 2) if row.get("half") else row["amount"]
+    plus = [row for row in told if _concerns(engine, actor, row, source_id) and listed <= row.get("up_to", listed) and pool in row.get("pools", CP_POOLS)
+            and not (full and more(row) < 0) and not (row.get("only") == "first_each_turn"
                                                                     and actor.turn_flags.get(f"{PAID_THIS_TURN}:{row['aspect']}" if row.get("aspect") else PAID_THIS_TURN))]
     if plus:
         least = min(listed, max(row.get("least", 0) for row in plus))
-        rows = [(pool, max(least, amount + sum(row["amount"] for row in plus)) if at == first else amount) for at, (pool, amount) in enumerate(rows)]
+        rows = [(pool, max(least, amount + sum(map(more, plus))) if at == first else amount) for at, (pool, amount) in enumerate(rows)]
     if full:
         return tuple(rows)
     totals: dict[str, int] = {}

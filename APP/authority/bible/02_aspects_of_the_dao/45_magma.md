@@ -124,6 +124,22 @@ Split the crust of the earth and flood the valley with primordial mantle fire:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Blackglass Lifeboat *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** you or an ally on your Molten Terrain within 60 feet takes damage | **Cost:** 5 CP
+Use *Shape the Crust* to cool the patch under the target. Reduce the damage by `6d10`. If you have **Heat Pressure**, a slab of obsidian carries the target up to 40 feet to an open space you choose without provoking Opportunity Attacks. The slab leaves Obsidian Terrain there for 1 minute.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Break the Caldera Lid *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 150 ft | **Cost:** 12 CP
+Shatter a 40-foot radius of ground centered on your Obsidian Terrain. Enemies there make a **Dexterity save**, taking `34d10` Slashing damage on a failure or half on a success. The ground becomes a **Lava Lake** for 1 minute. If you have **Heat Pressure**, enemies that failed sink immediately and are **Restrained** as if they had failed the lake’s Strength save.
+
+---
+
 ## Variant Scriptures
 
 - **Volcanic Body:** Body Refiners gain access using your Body Refining key ability and Stamina; lose Magma ranges past 30 feet, gain *Obsidian Skin* and *Eruption Strike* (when eligible) free.

@@ -165,6 +165,22 @@ Step out of the threat before it lands:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Shoulder to Shoulder *(Void Realm, CL 21+)*
+**When you Dash** | **Cost:** 4 CP
+During the Dash you may pick up a willing ally as you pass within 5 feet and set them down in an open space beside you at any point before you stop. They break free of Grappled and Restrained and share the benefits of every Motion talent you apply to that Dash.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Heel Above the Crown *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Cost:** 10 CP
+Leap up to your Speed onto one enemy and spring off it to land up to 60 feet away. The enemy makes a **Dexterity save**. On a failure it takes `34d10` Bludgeoning damage and falls up to 90 feet, landing Prone. On a success it takes half damage only. If you were already riding it with *Climb Bigger Foe*, it saves with Disadvantage and you regain Martial Focus.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Pure Physical Discipline:** Cannot learn *Flash Step* or spatial teleportation Athletics talents. **Benefit:** Gain **1 bonus Mortal Technique talent**, regain **`2 × PB` Temporary HP** whenever *Coordinated Movement* restores Martial Focus, and add **`+10 feet`** permanent Speed.

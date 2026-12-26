@@ -144,7 +144,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2250",
        "origin": "model"
       },
       {
@@ -161,7 +161,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2250",
        "origin": "reviewed",
        "dice": {
         "count": 1,
@@ -186,7 +186,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2115",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2250",
        "origin": "model_v2"
       }
      ],

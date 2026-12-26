@@ -1464,11 +1464,19 @@ def _weight(dice: dict[str, Any] | None) -> int:
     return dice["count"] * (dice["sides"] + 1) if dice else 0
 
 
+def at_least(effects: list[dict[str, Any]], least: dict[str, Any]) -> None:
+    """The greatest damage these rows roll becomes at least these dice."""
+    most = max((row for row in _every_row([effects]) if row.get("type") == "damage"), key=lambda row: _weight(row.get("dice")), default=None)
+    if most and _weight(most.get("dice")) < _weight(least):
+        most.pop("dice_by_cl", None)
+        most["dice"] = dict(least)
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
-    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do, "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
+    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do ("before_events" before that), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
@@ -1523,11 +1531,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                         row["damage_types"] = upgrade["damage"]["types"]
         if least := (upgrade.get("damage") or {}).get("at_least"):
             for part in [option for option in record.get("options") or [] if option.get("effects")] or [record]:
-                rolled = [row for row in _every_row([part["effects"]]) if row.get("type") == "damage"]
-                most = max(rolled, key=lambda row: _weight(row.get("dice")), default=None)
-                if most and _weight(most.get("dice")) < _weight(least):
-                    most.pop("dice_by_cl", None)
-                    most["dice"] = dict(least)
+                at_least(part["effects"], least)
         for number, more in (upgrade.get("numbers") or {}).items():
             record["more_numbers"] = {**record.get("more_numbers", {}), number: record.get("more_numbers", {}).get(number, 0) + more}
         if upgrade.get("rewrite"):
@@ -1584,9 +1588,9 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
             record["answers"] = [*(record.get("answers") or []), *upgrade["answers"]]
         for answer in record.get("answers") or [] if upgrade.get("to_answers") else ():
             answer["effects"] = [*answer["effects"], *(upgrade.get("to_answers") or {}).get(answer.get("name"), [])]
-        for row in record["effects"] if upgrade.get("to_events") else ():  # "when <that ability> grants ...": it rides its trigger
+        for row in record["effects"]:  # "when <that ability> grants ...": it rides its trigger, before or after what that does
             if row["type"] == "on_event":
-                row["effects"] = [*row["effects"], *upgrade["to_events"]]
+                row["effects"] = [*upgrade.get("before_events", ()), *row["effects"], *upgrade.get("to_events", ())]
         if upgrade.get("wall"):
             walls.append((target, upgrade["wall"]))
         if upgrade.get("checks"):
@@ -1603,16 +1607,22 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         again = [option for option in options if option["label"] == "Usual"][1:]  # nor is the plain act, whoever keeps it beside its own ways
         record["options"] = [*(record.get("options") or []), *({**option, "effects": _joined(act, option["effects"])} for option in options if option["label"] not in has and option not in again)]
         record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
+    for target, two in ((target, upgrade["two_at_once"]) for upgrade in owned if upgrade.get("two_at_once") for target in upgrade["of"] if target in ids):
+        ways = [option for option in changed[target]["options"] if not option.get("cost") and not any(row.get("type") == "save" for row in _walk(option["effects"]))]
+        if len(ways) > 1:
+            changed[target]["options"].append({**two, "effects": [{"type": "choose_effects", "name": two["label"], "count": 2, "options": [
+                {"label": option["label"], "effects": copy.deepcopy(option["effects"])} for option in ways]}]})
     for target, upgrade in ((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids):
         for part, words in {**{part: upgrade.get(part) or {} for part in ("zone", "attack", "shield_face")}, **(upgrade.get("rows") or {})}.items():
             # last: every button the others added makes the changed area, attack or Face too, as does each choice of a menu and what a zone
-            # does. A list gets longer; a table by level is replaced.
+            # does. A list gets longer; a table by level is replaced; of two numbers "at_once" the greater counts.
             for effect in list(_every_row([changed[target]["effects"], changed[target].get("options"), changed[target].get("while_active")])) if words else ():
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
-                                   for key, more in words.items()})
+                                   for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
         for word, more in (upgrade.get("by_label") or {}).items():
-            for option in changed[target].get("options") or []:
+            for option in [*(changed[target].get("options") or []), *(option for row in changed[target]["effects"]
+                                                                    if row["type"] == "path_passive" for option in row.get("options") or [])]:
                 if word in option["label"]:
                     turns = [tick for row in _walk(option["effects"]) for tick in row.get("turn_start_effects") or []]
                     for save in [row for row in _walk([*option["effects"], *turns]) if row.get("type") == "save" and word in row.get("label", word)]:
@@ -1760,7 +1770,9 @@ def _every_row(value: Any):
 
 def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     """The owned records with each {"type": "same_effects", "of": <id>} row filled in: all that the other ability does.
-    ``fewer_dice``: with that many damage dice less, at least one ("reducing its damage by one die")."""
+    ``option``: only what that choice or button of it does. ``fewer_dice``: with that many damage dice less, at least one ("reducing its damage by one die"),
+    ``at_least`` {"count": 34, "sides": 10}: its greatest damage has at least these.
+    A value {"part_of": <id>, "part": ["area", "size_ft"], "plus": 30} is that part of the other ability's record, and so much more."""
     def lessened(node: Any, by: int) -> Any:
         if isinstance(node, list):
             return [lessened(value, by) for value in node]
@@ -1775,13 +1787,24 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
 
     def fill(node: Any) -> Any:
         if isinstance(node, dict):
-            return {name: fill(value) for name, value in node.items()}
+            if "part_of" not in node:
+                return {name: fill(value) for name, value in node.items()}
+            value = mechanics[node["part_of"]]
+            for name in node["part"]:
+                value = value[name]
+            return value + node["plus"] if "plus" in node else fill(value)
         if not isinstance(node, list):
             return node
         filled = []
         for row in node:
             if isinstance(row, dict) and row.get("type") == "same_effects" and "of" in row:  # without: a modifier's base ability
-                filled += lessened(copy.deepcopy(mechanics[row["of"]]["effects"]), row.get("fewer_dice", 0))
+                other = copy.deepcopy(mechanics[row["of"]])
+                rows = next(one["effects"] for one in _every_row([other.get("options"), other["effects"], other.get("while_active")])
+                            if row["option"] in (one.get("label"), one.get("name")) and one.get("effects")) if "option" in row else other["effects"] or [{"type": "choose_effects", "name": other["name"], "count": 1, "options": [
+                    {"label": option["label"], "effects": option["effects"]} for option in other["options"]]}]
+                filled += lessened(rows, row.get("fewer_dice", 0))
+                if row.get("at_least"):
+                    at_least(filled, row["at_least"])
             elif isinstance(row, dict) and row.get("type") == "area_talents":
                 if options := area_talents(row["of"]):
                     filled.append({"type": "choose_effects", "name": row["name"], "count": 1, "allow_decline": True, "applies_to": "target", "options": options})
@@ -1813,8 +1836,8 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     changed = {}
     for key in ids:
         record = mechanics.get(key) or {}
-        parts = {part: record[part] for part in _ACTING_PARTS if record.get(part)}
-        if any(row.get("type") in ("same_effects", "area_talents") for row in _every_row(parts)):
+        parts = {part: record[part] for part in (*_ACTING_PARTS, "area") if record.get(part)}
+        if any(row.get("type") in ("same_effects", "area_talents") or "part_of" in row for row in _every_row(parts)):
             changed[key] = {**record, **fill(parts)}
     return {**mechanics, **changed}
 
@@ -2698,7 +2721,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
 
     dao = Dao(owner_sheet, ids, mechanics, int(numbers["cl"]), authority.get("aspect_names") or {})
     realm_gifts = {row["mechanic_id"]: row for row in dao.gifts()}
-    mechanics, ids = {**mechanics, **realm_gifts}, [*ids, *realm_gifts]
+    mechanics, ids = {**mechanics, **dao.path_gifts(), **realm_gifts}, [*ids, *realm_gifts]
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])), int(numbers["cl"]))
     ids, mechanics = with_imprints(ids, mechanics)
     mechanics = with_repeats(ids, mechanics)
@@ -5019,7 +5042,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
 def _event_zones(rows: list[dict[str, Any]], mechanics: dict[str, Any], aspect_names: dict[str, str], numbers: dict[str, Any]) -> None:
     """An area a Reaction, an event row or a choice leaves behind carries its compiled profile on its own zone effect."""
     for row in rows:
-        for effect in list(_every_row(row.get("effects") or [])):
+        for effect in list(_every_row([row.get("effects"), row.get("options")])):
             if effect.get("type") != "zone" or effect.get("zone_spec"):
                 continue
             feature = str(row.get("feature_id") or "")

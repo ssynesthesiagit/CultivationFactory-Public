@@ -176,6 +176,22 @@ Use the following statistics for common mounts, hunting beasts, and Tame Creatur
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Smallest Fang *(Void Realm, CL 21+)*
+**Bonus Action** | **Range:** 60 ft | **Cost:** 5 CP | **Duration:** 1 minute
+Choose one Beast Ally. It gains `5 × CL` Temporary HP and may use your Cultivation Attack bonus and Cultivation Save DC for its natural attacks. Whenever it takes the Help action to aid your attack, it may move up to its Speed without provoking Opportunity Attacks before it Helps.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Run the Quarry Between You *(Heavenly Emperor Realm, CL 31+)*
+**Joint Action** | **Range:** 120 ft | **Cost:** 10 CP
+You and a Beast Ally in range each move up to your own Speed without provoking Opportunity Attacks. An enemy within the beast's reach makes a **Strength save**, with Disadvantage if also within yours. On a failure it takes `30d10` Piercing damage and the beast may move up to 60 feet dragging it along. On a success it takes half damage and stays put.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Beast Companion *(Tamer)*:** Maintain only **one** Tame Creature (Medium or smaller, CR 1/4 or lower), which becomes a scaling **Bonded Companion** with Beast Nature and automatic Realm Evolutions (see Book 3: *Bonded Companions*).

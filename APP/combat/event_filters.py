@@ -61,7 +61,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   straight_ft     one straight run of this length since its latest turn began
   spent_this_round {"resource_id": ..., "least": 4}: the owner has spent that much of it since its last turn began (on its own turn: the one before)
   own_turn        true: only on the owner's turn
-  foe_within_ft   an enemy the owner can see is this close
+  foe_within_ft   an enemy the owner can see is this close ("foe_is": and in this state, "bloodied")
   foes_over       (with foe_within_ft) more such enemies than the owner's modifier in this ability, at least one: "WIS"
   behind          true: the owner stands nearer than the subject to whoever did it
   around_face     the owner has a Shield Face up, and this comes from a side it does not cover (false: through that Face)
@@ -175,7 +175,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   to_bloodied     true: "damaged" that has just made the subject Bloodied
   pool_below      {"resource_id": ..., "than": 1 or "pb" or "double_pb" or "half" (of its maximum)}: the owner holds less than this of that resource
   kept            a pool of the owner whose units remember a damage type (kept_kinds.py) holds the type being dealt
-  cost_most       "pb": the act cost no more CP than the owner's Proficiency Bonus
+  cost_most       "pb": the act cost no more CP than the owner's Proficiency Bonus; cost_least: at least so many CP are printed for it
   pool_from       the same, turned round: the owner holds this much of it or more
 """
 from __future__ import annotations
@@ -897,6 +897,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return sum(row.get("kind", "resistance") == "resistance" and kind in [str(name).upper() for name in row.get("damage_types") or []]
                    for block in ("resistance", "defense") for row in _rows(engine, who.entity_id, block)) + sum(
                        m.target_field == "damage_resistance" and str(m.value) == kind for m in who.modifiers.values()) > 1
+    if state == "harmed too":  # the technique that is answered ("technique_harmed") damaged it
+        return who.entity_id in engine._event_told["reached"]
     if state == "still":
         return not any(len(route) > 1 for route in walked_routes(engine, who, "TURN_ENDED"))
     if state.startswith("at most "):  # "at most 50 hp"
@@ -1327,7 +1329,8 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
         from .target_knowledge import can_see
 
         near = sum(1 for foe in engine.state.actors.values() if foe.active and foe.team_id != owner.team_id
-                   and engine._distance_actor_to_actor(owner, foe) <= line["foe_within_ft"] and can_see(engine, owner, foe))
+                   and engine._distance_actor_to_actor(owner, foe) <= line["foe_within_ft"] and can_see(engine, owner, foe)
+                   and (not line.get("foe_is") or _in_state(engine, owner, foe, line["foe_is"])))
         if near <= (max(1, ability_modifier(owner, line["foes_over"], engine=engine)) if line.get("foes_over") else 0):
             return False
     if line.get("inside"):
@@ -1608,7 +1611,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         rows = _walk_rows((event.get("typed") or _typed(engine, event.get("source_id"))).get("effects"))
         if line["slows"] != any(row.get("type") == "speed" and int(row.get("flat") or 0) < 0 for row in rows):
             return False
-    if line.get("cost_most") and _cp_cost(engine, event.get("source_id")) > owner.proficiency_bonus:
+    if line.get("cost_most") and _cp_cost(engine, event.get("source_id")) > owner.proficiency_bonus or _cp_cost(engine, event.get("source_id")) < line.get("cost_least", 0):
         return False
     if line.get("kept"):
         from .kept_kinds import kept

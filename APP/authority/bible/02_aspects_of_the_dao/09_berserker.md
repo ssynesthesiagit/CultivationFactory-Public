@@ -149,6 +149,22 @@ Make one *Batter* attack with **Advantage** (ignoring Disadvantage and non-artif
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Fight on the Wrong Foot *(Void Realm, CL 21+)*
+**When you miss with Batter** | **Cost:** 4 CP | **Use Limit:** Once per turn
+The target becomes Battered and has Advantage on attacks against you until your next turn. If it attacks you before then, apply *Bone-Breaker* and *Bell-Ringer* to it just before its first attack roll, even if you know neither Exertion.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Blood Runs Hotter in Company *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Area:** 60-foot radius | **Cost:** 10 CP | **Duration:** 1 minute
+While Bloodied and in Adrenaline, you may grant each willing ally in the area one Adrenaline talent you have active, including its normal AC penalty. Whenever an affected ally takes damage from a Battered enemy, that ally regains `4d10` HP after the hit and may stand from Prone for free.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Calmness:** Forgo *Adrenaline* and its free talent. **Benefit:** Gain **Extended Exertion** free (ignoring Realm prerequisite).

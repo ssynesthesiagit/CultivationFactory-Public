@@ -467,13 +467,6 @@ def talent_aspect_ids() -> dict[str, str]:
     """Talent id -> owning Aspect id, for every canonical Talent (both id styles)."""
     global _TALENT_ASPECT_IDS
     if _TALENT_ASPECT_IDS is None:
-        path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
-        owners: dict[str, str] = {}
-        for row in json.loads(path.read_text(encoding="utf-8")):
-            talent_id = row.get("canonical_talent_id")
-            for predicate in row.get("typed_prerequisites") or []:
-                if predicate.get("kind") == "owning_aspect" and isinstance(predicate.get("target_id"), str) and isinstance(talent_id, str):
-                    owners[talent_id] = predicate["target_id"]
-                    break
-        _TALENT_ASPECT_IDS = owners
+        document = rule_json(Path(__file__).resolve().parents[1] / AUTHORITY_RELATIVE_PATH)
+        _TALENT_ASPECT_IDS = {row["canonical_talent_id"]: row["owning_canonical_aspect_id"] for row in document["talents"]}
     return _TALENT_ASPECT_IDS

@@ -49,13 +49,24 @@
   },
   "FORMATIONS_BASE_PULSE_ARRAY": {
    "text_sha256": "0e48d34ae7fdb0a8d31909bded4daafc7fab0e2a122ab65794c9ddbd2903941d",
-   "effects": [],
+   "effects": [
+    {
+     "type": "cast_technique",
+     "name": "Pulse Array",
+     "of": [
+      "FORMATIONS_BASE_LOCKING_GATE",
+      "FORMATIONS_BASE_SENSING_EYE",
+      "FORMATIONS_BASE_VEILED_ROAD",
+      "FORMATIONS_BASE_NOURISHING_CYCLE",
+      "FORMATIONS_BASE_SUPPRESSING_VEIN",
+      "FORMATIONS_BASE_KILLING_LINE"
+     ],
+     "paid": true
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type",
-    "modifies": null
+    "economy": "bonus_action",
+    "requires_state": "array_stands"
    },
    "range": null,
    "area": null,

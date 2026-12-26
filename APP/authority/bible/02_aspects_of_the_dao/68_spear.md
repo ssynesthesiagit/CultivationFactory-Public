@@ -112,6 +112,21 @@ Drive one absolute point that pins a foe—or a fortress—cleanly to the earth:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Butt of the Spear *(Void Realm, CL 21+)*
+Whenever you step toward an enemy with *Spear Thrust*, you may draw one willing ally in your **Spear Line** into the space you left. The ally moves without provoking Opportunity Attacks and gains your *Spear Thrust* AC bonus against every enemy bearing your **Spear Intent** until the start of your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Line Between Two Hearts *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 150 ft | **Cost:** 11 CP
+Join two enemies bearing your **Spear Intent** with a 10-foot-wide line of Spear Light. Both and all enemies between them make a **Dexterity save** for `34d10` Force damage, half on a success. If either chosen enemy failed, you may pull it within 5 feet of the other. All struck gain Spear Intent until the end of your next turn.
+
+---
+
 ## Variant Scriptures
 
 - **Heavy Profound Spear:** Cannot learn *Coiling Soft Spear*; count as 1 size larger vs Shoves, add **`+PB`** after 10-ft advance (1/turn), Advantage breaking objects, and *Dragon-Spear Charge* adds **`+1d8`**.

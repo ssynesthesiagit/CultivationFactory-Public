@@ -151,6 +151,22 @@ Sway half a heartbeat outside the world's predictability (impossible footwork an
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Leave the Door Wide Open *(Void Realm, CL 21+)*
+**When you use Reeling Step** | **Cost:** 4 CP
+Offer a False Opening to each enemy you pass within 5 feet of. Until your next turn, you may use *Swaying Guard* against their attacks on allies within 30 feet as though they targeted you. An enemy whose attack you guard this way becomes Off-Rhythm before it rolls.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Blow That Missed by a Mile *(Heavenly Emperor Realm, CL 31+)*
+**When you miss with Broken-Rhythm Strike** | **Cost:** 10 CP | **Use Limit:** Once per turn
+Follow the swing all the way around. Move up to your Speed, then strike a different Off-Rhythm enemy within reach. It takes `34d10` Bludgeoning damage and falls Prone on a failed **Dexterity save**, or takes half damage alone on a success. If the first miss granted a False Opening, the second enemy saves with Disadvantage.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Empty-Cup Discipline:** No improvised weapons/props. **Benefit:** Gain **1 bonus Rhythm or Sway talent**.

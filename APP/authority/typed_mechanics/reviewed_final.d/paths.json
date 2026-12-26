@@ -343,9 +343,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 657,
-    "end_line": 677,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 700,
+    "end_line": 720,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "3ad91eedec392371259d542950da55a6f942bce2ce1930f6cf155843b77edb15"
    },
    "activation": {
@@ -525,9 +525,9 @@
    "aspect_id": null,
    "source": {
     "path": "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md",
-    "line": 615,
-    "end_line": 629,
-    "file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
+    "line": 658,
+    "end_line": 672,
+    "file_sha256": "7c387da13171db682bc5125bd425ad3dafafef423fa5e1a99760489dee8c468c",
     "text_sha256": "61cdefd64d6e62e0df2ad86d33dfd436ef996f0124bb1f52c737815303471ab7"
    },
    "activation": {
@@ -669,7 +669,7 @@
        "type": "save",
        "ability": "dex",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399",
        "on_fail": [
         {
          "type": "choose_effects",
@@ -684,7 +684,7 @@
              "type": "condition",
              "applies_to": "target",
              "condition": "prone",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
             }
            ]
           },
@@ -696,7 +696,7 @@
              "applies_to": "target",
              "distance_ft": 10,
              "direction": "away",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
             }
            ]
           },
@@ -708,7 +708,7 @@
              "applies_to": "self",
              "distance_ft": 10,
              "no_opportunity_attacks": true,
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
             }
            ]
           },
@@ -720,7 +720,7 @@
              "applies_to": "target",
              "flat": -10,
              "expires_on": "START_OF_SOURCE_NEXT_TURN",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
             }
            ]
           }
@@ -733,7 +733,7 @@
          "applies_to": "self",
          "distance_ft": 5,
          "no_opportunity_attacks": true,
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
         }
        ]
       }
@@ -744,7 +744,7 @@
        "effects": []
       }
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:374"
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:399"
     }
    ],
    "duration": {
@@ -4734,11 +4734,11 @@
          "duration": {
           "kind": "until_removed"
          },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4078"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4198"
         }
        ],
        "on_success": [],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4078"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4198"
       }
      ]
     },
@@ -4752,7 +4752,7 @@
        "duration": {
         "kind": "until_removed"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4078"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4198"
       }
      ]
     }
@@ -4863,6 +4863,7 @@
       }
      ],
      "by": "self",
+     "on": "self",
      "cause": "stamina_guard",
      "to_zero": false,
      "limit": "once_per_round",
@@ -4905,14 +4906,14 @@
       "bludgeoning",
       "radiant"
      ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
      "kind": "unarmed_types",
      "type": "path_passive"
     },
     {
      "costs": [],
      "effects": [],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
      "kind": "paid_hit",
      "options": [
       {
@@ -4924,7 +4925,7 @@
            "damage_types": [
             "radiant"
            ],
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
            "formula": "double_pb",
            "on_hit_bonus": null,
            "type": "extra_damage"
@@ -4936,7 +4937,7 @@
            "damage_types": [
             "radiant"
            ],
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+           "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
            "formula": "pb",
            "on_hit_bonus": null,
            "type": "extra_damage"
@@ -4958,7 +4959,7 @@
         {
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
          "light": "tianxia.subpath.body.goruden.feature.radiant_fist",
          "type": "light"
         }
@@ -4969,7 +4970,7 @@
        "effects": [
         {
          "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "type": "deny_invisible"
         }
@@ -4980,7 +4981,7 @@
        "effects": [
         {
          "applies_to": "self",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1214",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1294",
          "formula": "pb",
          "type": "temp_hp"
         }

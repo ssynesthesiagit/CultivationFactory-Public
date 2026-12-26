@@ -125,3 +125,15 @@ Upon entering the **Mythic Realms (CL 21–40)**, a Qi Cultivator **projects the
 - **Expanded Dao Territory:** Double your **Dao Territory** radius (**240-ft** base at Dao Lord Realm, or quadruple base Domain radius if larger; does not multiply Dao World's 1-mile pocket world) and double the range of your Aspect attacks, Domains, and Mythic Realm surges.
 - **Armament Territory Anchors:** Your floating **Domain Armaments** serve as simultaneous secondary centers for your **Dao Body** aura, **Dao Territory**, and **Decree** (overlapping areas form one unified field—a target suffers each Territory tick or Decree at most once per triggering event).
 - **Unbroken Projection:** Your ranged Aspect techniques and projected **Decree** punishments ignore Half and Three-Quarters Cover and bypass lower-Realm spatial interference.
+
+### CL 26 — The Sword Arrives First
+Once per turn, without an action, a **Domain Armament** may fly to any open space inside your **Dao Territory** and make its **Assault Mode** attack there. A hit deals an extra `5d10` damage of your Leading Dao, and the enemy has Disadvantage on its next save against your Dao Territory.
+
+### CL 31 — The Decree Rides the Blade
+The first technique you originate from a **Domain Armament** each turn costs half its Qi, rounded up. When your **Decree** punishes an enemy within 30 feet of an Armament, you may use **Assault Mode** against it for free with that Armament once the punishment has landed.
+
+### CL 36 — The Core Never Empties
+**Golden Core Efficiency** applies to every technique you use and reduces its cost by 3 Qi. Once per turn, when a technique with a printed cost of 8 Qi or more deals damage, each of your **Domain Armaments** repeats half of that damage against one enemy within 30 feet of it that the technique did not reach.
+
+### CL 40 — Four Swords, Four Horizons
+You may keep four **Domain Armaments** at once, and **Assault Mode** attacks with all of them. Once per fight, use two different Qi techniques with one Action, each from a different Armament, and pay for both. An enemy caught by both saves against each with Disadvantage.

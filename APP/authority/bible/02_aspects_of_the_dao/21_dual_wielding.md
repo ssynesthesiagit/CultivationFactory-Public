@@ -127,6 +127,22 @@ Step in two simultaneous cutting arcs through a target (or up to **three enemies
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Keep One Hand in Reserve *(Void Realm, CL 21+)*
+**Instead of a Paired Strike** | **Cost:** 4 CP
+Hold your Answering Weapon across an ally's guard within reach. Until your next turn the ally shares your Balanced Defense. The first time an enemy hits them, reduce the damage by `10d10` and make the reserved Paired Strike against the attacker if in reach, without spending a Reaction.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Answer Comes First *(Heavenly Emperor Realm, CL 31+)*
+**At the start of your Attack action** | **Cost:** 9 CP
+Make your Paired Strike as part of this Action before your first Lead attack. Against any foe it hits, your Lead Weapon scores a critical hit on 15–20 this turn. If it misses entirely, your first Lead hit this turn counts as both weapons hitting for *Paired Rhythm* and triggers *Defensive Whirl* for free.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Matched Blades Scripture:** Both weapons must be identical weapon types. **Benefit:** Gain **Greater Blades** or **Critical Follow-Up** free, and **`+1`** to hit when attacking the same target with both weapons.

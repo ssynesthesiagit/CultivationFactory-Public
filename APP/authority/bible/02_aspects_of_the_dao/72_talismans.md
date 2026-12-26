@@ -122,6 +122,22 @@ Slap a blinding golden-ink edict straight onto a sovereign's forehead or chest:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Other Side of the Paper *(Void Realm, CL 21+)*
+**Trigger:** an ally within 90 feet activates one of your prepared paper talismans | **Cost:** 4 CP
+Use *Emergency Stroke* to write a known Common formula that takes an Action or Bonus Action on the reverse. The ally immediately activates it for free, choosing its targets and measuring range from its own space. The paper then burns away.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Last Stroke Is a Door *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Unfold one prepared Action talisman into a 40-foot-long, 20-foot-high *Talisman Wall* with `10 × CL` HP. It lasts 1 minute. The first time each ally touches it, that ally may pass through and regain `6d10` HP. When the wall breaks or expires, activate the original talisman from any point along the wall for free, then expend it normally.
+
+---
+
 ## Variant Scriptures
 
 - **Paper-Only Scripture:** Paper & silk only (no jade/bone/permanent tags); gain *Rapid Talisman* free.

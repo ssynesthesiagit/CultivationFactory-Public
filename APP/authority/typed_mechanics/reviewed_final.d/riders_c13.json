@@ -973,7 +973,17 @@
   },
   "TAL_ILLUSION_APPLY_GLAMER": {
    "text_sha256": "8bf4db00f92092d5f7738cc940f9fc501d038103cfceddda2ee11f0eb1d69ce1",
-   "effects": [],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Glamer",
+     "stance": "helpful",
+     "applies_to": "ally",
+     "duration": {
+      "kind": "concentration"
+     }
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1000,7 +1010,7 @@
     "concentration": true
    },
    "target": {
-    "text": "One creature or object"
+    "kind": "ally_or_self"
    },
    "automation_coverage": "FULL"
   }

@@ -278,8 +278,12 @@ def own_strike(engine, actor, strike):
 
 def with_own_strike(ctx, strike, reach_ft=None):
     """The context of an attack inside a power, holding the weapon it is made with (``strike``: see own_strike).
-    ``reach_ft``: the power carries the blow that far, whatever the weapon reaches."""
+    ``reach_ft``: the power carries the blow that far ("any": anywhere), whatever the weapon reaches."""
     from dataclasses import replace
+
+    from .typed_executor import movement_distance_ft
+
+    reach_ft = movement_distance_ft(ctx.engine, ctx.actor, reach_ft)
     pick = own_strike(ctx.engine, ctx.actor, strike)
     if pick is None:
         return ctx

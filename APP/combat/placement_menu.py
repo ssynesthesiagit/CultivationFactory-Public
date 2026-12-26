@@ -74,6 +74,16 @@ def squares(grid, intent, levels):
 
 
 @contextmanager
+def only_at(positions):
+    """The native square loop looks at these squares alone."""
+    token = _SQUARES.set(positions)
+    try:
+        yield
+    finally:
+        _SQUARES.reset(token)
+
+
+@contextmanager
 def query():
     token = _QUERY.set(True)
     try:

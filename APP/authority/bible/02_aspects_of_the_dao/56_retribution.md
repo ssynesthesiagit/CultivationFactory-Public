@@ -111,6 +111,21 @@ For one impossible heartbeat, cause and answer swap places. When any enemy you c
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Collect the Unspent Blow *(Void Realm, CL 21+)*
+When your prepared **Counterstrike** expires unused, you may immediately make the prepared attack against one enemy in reach. Apply its chosen Counter talent on a hit. This attack needs no Reaction and leaves your Counterstrikes for the new round available.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Stand in My Guard *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP
+Give up one prepared Counterstrike. Choose up to three allies in range. Until the start of your next turn each may use *Intercepting Strike* once as a Reaction without preparation or Martial Focus. Each rolls with your Counterstrike attack bonus and may intercept attacks within 30 feet of itself. A successful interception grants the protected creature `5 × PB` Temporary HP.
+
+---
+
 ## Path Synergies & Cultivation Insights
 
 ### Path Synergies

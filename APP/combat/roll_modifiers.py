@@ -638,6 +638,8 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
               + int(row.get("flat") or 0) + int(ctx.formula(row.get("formula"))))
     if row.get("dice"):
         amount += _roll(ctx, ctx.dice(_effect_dice(ctx, row)), "DAMAGE_REDUCTION")
+    if not amount:
+        return  # nothing to take off
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")

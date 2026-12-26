@@ -157,6 +157,22 @@ Vanish into the primordial night older than sunrise—choose one:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Night Worn in Layers *(Void Realm, CL 21+)*
+**When you use Meld** | **Cost:** 5 CP
+Give a willing recipient two different Melds you know with the same Action. Both use the shorter duration and share one Concentration. Whenever the recipient enters one of your Darkness zones, they may exchange either Meld for another you know without changing the duration.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Fold the Night Shut *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Collapse a zone you created with *Darkness* into a single point inside it. Enemies inside and within range make a **Constitution save**. On a failure they take `30d10` Cold damage and are pulled up to 90 feet toward the point. On a success they take half damage only. You may immediately cast *Darkness* there for free with up to three different Darkness talents you know.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Meld Into Dark:** Cannot create *Darkness* zones. **Benefit:** Use Melds on yourself inside **any** natural Dim Light or Darkness, gain **1 bonus Meld talent**, and reduce Meld CP costs by 1 (min 0).

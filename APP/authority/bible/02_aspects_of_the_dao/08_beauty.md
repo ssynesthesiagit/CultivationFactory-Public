@@ -190,6 +190,22 @@ Transcend mortal vanity into a living principle of awe, peace, or terrible perfe
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Unnoticed Guest *(Void Realm, CL 21+)*
+**When you use Adorn the Moment** | **Cost:** 4 CP
+Choose an ally you adorn. While at least one enemy within 60 feet is Captivated by you, that ally is Invisible until the start of your next turn. Making an attack ends the invisibility after the attack resolves, unless the target bears your Beauty Mark.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Cost of a Second Glance *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy within 120 feet passes a save against one of your Beauty talents | **Cost:** 9 CP
+Erase your Beauty Marks from up to three other creatures in range. The enemy takes `30d10` Psychic damage on a failed **Charisma save**, half on a success. For each mark erased, one different ally within range may immediately make a weapon attack against that enemy.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Veiled Face Scripture:** Keep your true face or aura veiled (forcible unveiling adds `+1 CP` to Beauty talents until restored on a Short Rest). **Benefit:** Gain **1 bonus Mortal Beauty talent** and **`+1` to Beauty Save DCs** while veiled.

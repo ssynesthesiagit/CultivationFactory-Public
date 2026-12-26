@@ -964,7 +964,7 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
     # Ambush Without Hatred stays NEEDS-SYSTEM (RIDERRET14F1): no damage roll record may arm from Step No
     # Record Keeps until a qualified, CL-scaled seam exists. The Bible grants it only "when you deal damage
     # to a creature that had not noticed you immediately before the attack or technique"
-    # (03_spirit_awakening_traditions.md:5702), at 1d6 (2d6 at CL10, 3d6 at CL18); the unqualified held 1d6
+    # (03_spirit_awakening_traditions.md:5864), at 1d6 (2d6 at CL10, 3d6 at CL18); the unqualified held 1d6
     # dealt damage the printed clause does not grant, so the row is a rider again and the Slip save above
     # (mark row) is the part that still executes.
     slip_rows = _move_rows("tianxia.tradition.spirit.unwritten_footprint.feature.step_no_record_keeps")
@@ -1097,7 +1097,7 @@ def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
 # RETYPED_MOVES above. One row per retyped kind checked here, each naming the mechanic that carries it for real:
 # Hollow Step's Invisible / creature passage
 # ("Become Invisible"; "Move through creatures and nonartifact objects as difficult terrain",
-# 01_body_refining_subpaths.md:1403-1409), Sumo Strike's size-gated push ("Push the target 10 feet",
+# 01_body_refining_subpaths.md:1496-1502), Sumo Strike's size-gated push ("Push the target 10 feet",
 # :296), Staggering Blow's Speed choice ("Reduce its Speed by 10 feet until the start of your next turn",
 # :386) and Radiant Fist's "Prevent the target from benefiting from Invisible until the start of your
 # next turn" (:1222). The rows are read from the built authority, so a dropped or mistyped retype fails here.
@@ -2254,7 +2254,7 @@ def _probe_r15_dust_erode_ac_bonus():
     erode = next(o for o in mech["options"] if o["label"] == "Erode Defense")
     save = erode["effects"][0]
     fail_row, ok_row = save["on_fail"][0], save["on_success"][0]
-    assert (fail_row["type"], fail_row["flat"]) == ("ac_bonus", -2)  # Bible 02_qi_cultivation_subpaths.md:1282
+    assert (fail_row["type"], fail_row["flat"]) == ("ac_bonus", -2)  # Bible 02_qi_cultivation_subpaths.md:1336
     assert (ok_row["type"], ok_row["flat"]) == ("ac_bonus", -1)      # Bible :1283
     engine = duel([])
     ctx, _me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
@@ -3166,7 +3166,7 @@ def test_short_saber_infighting_shove_only_lands_within_five_feet():
 
 
 def test_retype155_stolen_rhythm_save_spends_string_and_applies_chosen_effects():
-    # RETYPE155 + RETYPE155F1: Bible 03_spirit_awakening_traditions.md:3750-3772 Stolen
+    # RETYPE155 + RETYPE155F1: Bible 03_spirit_awakening_traditions.md:3858-3880 Stolen
     # Rhythm was the bespoke string_rhythm type, which has no engine handler and fell
     # back to a GM rider line, so none of its printed effects ran. The first retype
     # gated the save with if_marked, but that is not the printed Requirement
@@ -5823,7 +5823,7 @@ def test_retyped_rider13_rows_do_what_the_bible_prints():
     assert target.reaction_available is False
     assert any(m.target_field == "incoming_attack_mode" for m in target.modifiers.values())
 
-    # Bell Strike (Bible 01_body_refining_subpaths.md:136-141): on a hit, choose one;
+    # Bell Strike (Bible 01_body_refining_subpaths.md:142-147): on a hit, choose one;
     # Push 5 feet moves the target, Temporary Hit Points grants PB Temporary HP.
     strike = {"source": "action:typed.test", "effects": [{"type": "attack", "attack_kind": "weapon", "count": 1, "on_hit": [
         {"type": "damage", "weapon_damage": True},
@@ -5865,7 +5865,7 @@ def test_retyped_rider13_rows_do_what_the_bible_prints():
     assert target.current_hp < target.maximum_hp
     assert any(m.target_field == "attack_mode" for m in target.modifiers.values())
 
-    # Draw Into the Palm (Bible 03_spirit_awakening_traditions.md:7162): a creature
+    # Draw Into the Palm (Bible 03_spirit_awakening_traditions.md:7360): a creature
     # not at least two sizes larger is moved to a legal space adjacent to you.
     draw = {"effects": [{"type": "if_size_at_most", "larger": 1, "effects": [
         {"type": "forced_movement", "applies_to": "target", "distance_ft": 30, "direction": "toward"}]}],

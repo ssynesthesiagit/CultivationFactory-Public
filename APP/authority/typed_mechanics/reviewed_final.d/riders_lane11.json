@@ -1149,7 +1149,7 @@
     "shape": "cylinder",
     "size_ft": 25,
     "height_ft": 30,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18502",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18880",
     "source": "text"
    },
    "cost": [
@@ -1490,7 +1490,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 50,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18608",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:18986",
     "source": "text"
    },
    "cost": [
@@ -2619,7 +2619,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 40,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:19374",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:19764",
     "source": "text"
    },
    "cost": [
@@ -2877,7 +2877,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:19314",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:19704",
     "source": "text"
    },
    "cost": [
@@ -4651,7 +4651,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 60,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13199",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13505",
     "source": "text"
    },
    "cost": [
@@ -8614,7 +8614,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:15863",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16205",
     "source": "text"
    },
    "cost": [
@@ -8875,7 +8875,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 60,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16032",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16374",
     "source": "text"
    },
    "cost": [
@@ -9198,7 +9198,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 50,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:13721",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:14033",
     "source": "text"
    },
    "cost": [
@@ -10173,7 +10173,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2444",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2540",
     "source": "text"
    },
    "cost": [
@@ -10655,7 +10655,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 40,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2490",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2586",
     "source": "text"
    },
    "cost": [
@@ -10951,7 +10951,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 40,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2887",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3001",
     "source": "text"
    },
    "cost": [
@@ -19917,125 +19917,17 @@
      "name": "Imperial Fortress Urn",
      "economy": "no_action",
      "state": "imperial_kiln",
-     "use_limit": "text:once per scene",
-     "range": {
-      "kind": "feet",
-      "feet": 30
-     },
-     "options": [
+     "use_limit": "once_per_scene",
+     "effects": [
       {
-       "label": "Wall Urn",
-       "effects": [
-        {
-         "type": "on_summon",
-         "applies_to": "self",
-         "summon": "urn_guardian",
-         "all": true,
-         "ends": true
-        },
-        {
-         "type": "zone",
-         "applies_to": "creatures_in_area",
-         "name": "Fortress Urn",
-         "at_once": 1,
-         "wall": {
-          "blocks_movement": true,
-          "see_through": false,
-          "height_ft": 10,
-          "length_ft": 15,
-          "thick_ft": 1,
-          "material": "ceramic",
-          "object": {
-           "ac": 16,
-           "hp": "5*cl",
-           "scope": "wall",
-           "threshold": "pb",
-           "immune": [
-            "POISON",
-            "PSYCHIC"
-           ],
-           "resist": [
-            "BLUDGEONING",
-            "PIERCING",
-            "SLASHING"
-           ]
-          }
-         },
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Guardian Urn",
-       "effects": [
-        {
-         "type": "end_areas",
-         "applies_to": "self",
-         "own": "fortress urn"
-        },
-        {
-         "type": "summon",
-         "group": "urn_guardian"
-        }
-       ]
-      },
-      {
-       "label": "Sanctuary Urn",
-       "area": {
-        "shape": "sphere",
-        "size_ft": 10,
-        "placed": true
-       },
-       "effects": [
-        {
-         "type": "on_summon",
-         "applies_to": "self",
-         "summon": "urn_guardian",
-         "all": true,
-         "ends": true
-        },
-        {
-         "type": "zone",
-         "applies_to": "creatures_in_area",
-         "name": "Fortress Urn",
-         "at_once": 1,
-         "centre_object": {
-          "ac": 16,
-          "hp": "4*cl",
-          "immune": [
-           "POISON",
-           "PSYCHIC"
-          ],
-          "resist": [
-           "BLUDGEONING",
-           "PIERCING",
-           "SLASHING"
-          ]
-         },
-         "inside": [
-          {
-           "id": "sanctuary_urn",
-           "who": "ally",
-           "name": "Sanctuary Urn",
-           "rule": {
-            "cover": 2,
-            "save_against": {
-             "mode": "ADVANTAGE",
-             "against": [
-              "charmed",
-              "frightened"
-             ],
-             "next": false
-            }
-           }
-          }
-         ],
-         "duration": "one_minute"
-        }
-       ]
+       "type": "cast_technique",
+       "name": "Imperial Fortress Urn",
+       "of": [
+        "tianxia.subpath.qi.kiln_cultivator.feature.fortress_urn"
+       ],
+       "paid": true
       }
-     ],
-     "effects": []
+     ]
     }
    ]
   },
@@ -43515,7 +43407,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 30,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:11685",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:11967",
     "source": "text"
    },
    "cost": [
@@ -48372,7 +48264,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3644",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3788",
     "source": "text"
    },
    "cost": [
@@ -48459,7 +48351,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 50,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3708",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:3852",
     "source": "text"
    },
    "cost": [
@@ -48985,7 +48877,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 40,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2747",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2855",
     "source": "text"
    },
    "cost": [
@@ -50206,7 +50098,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 30,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6564",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:6756",
     "source": "text"
    },
    "cost": [
@@ -52034,7 +51926,7 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:260",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:266",
     "source": "text"
    },
    "cost": [
@@ -52073,7 +51965,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
        "on_success": [
         {
          "type": "half_damage",
@@ -52095,7 +51987,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52134,7 +52026,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52168,7 +52060,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
        "on_fail": [
         {
          "type": "damage",
@@ -52190,7 +52082,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52217,7 +52109,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
@@ -52242,7 +52134,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52269,7 +52161,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
@@ -52314,7 +52206,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
        "on_fail": [
         {
          "type": "damage",
@@ -52336,7 +52228,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52363,7 +52255,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
@@ -52388,7 +52280,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52423,7 +52315,7 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
        "on_fail": [
         {
          "type": "damage",
@@ -52445,7 +52337,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52472,7 +52364,7 @@
          "distance_ft": 15,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "optional_distance_ft": true
         },
         {
@@ -52486,7 +52378,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317"
         }
        ],
        "on_success": [
@@ -52510,7 +52402,7 @@
          "distance_ft": 0,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083",
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317",
          "dice_by_cl": [
           [
            1,
@@ -52537,7 +52429,7 @@
          "distance_ft": 5,
          "on": "",
          "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8083"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317"
         }
        ],
        "origin": "model_options"

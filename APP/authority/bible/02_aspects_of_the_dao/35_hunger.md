@@ -121,6 +121,22 @@ Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` T
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### An Empty Bowl Has Room *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy deals elemental damage to you while you have no Satiety | **Cost:** 5 CP
+If the damage matches an *Elemental Gut* type, gain Resistance to it for this hit and bank 1 matching Satiety. You may immediately spend it to activate *Digestive Mantle* with *Elemental Gut* for free.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Last Course Bites *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** Melee reach | **Cost:** 10 CP
+End your *Digestive Mantle* early to make a melee Cultivation Attack. On a hit deal `30d10` Acid or Force damage. For each different basic Mantle benefit you gave up, choose a different effect until your next turn. Halve the target's Speed, strip its Reactions or give it Disadvantage on attacks. On a miss recover one Satiety of your choice spent on that Mantle.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Stomach Furnace Scripture *(Body Refining)*:** All Hunger effects are self/contact/melee only (10-ft smell range; Satiety/Mantle for self only). **Benefit:** Use your Body Refining key ability; **`+1` max Satiety** (`+2` at CL 10), `PB` Temp HP on CP Hunger talents, and halved digestion-fail damage. *(Removable via **Open the Outer Maw** Insight.)*

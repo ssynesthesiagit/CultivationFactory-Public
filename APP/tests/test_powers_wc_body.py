@@ -171,7 +171,7 @@ def test_a_summoning_ability_keeps_what_it_does_to_its_user():
 def test_reactions_that_answer_damage(pick):
     """Each pays, lowers the damage as printed and leaves its state."""
     f = owns("kukishin", "phase_flesh", cl=5)
-    assert lost(f, 20) == 10 and f.me.resources[STAMINA] == 10 and "phase_flesh" in _conditions(f.me)
+    assert lost(f, 20, source=fist(f)) == 10 and f.me.resources[STAMINA] == 10 and "phase_flesh" in _conditions(f.me)
     f = owns("ten_thousand_parasite_vessel", "brood_substitution", "internal_brood")
     f.me.resources["resource:named.brood"] = 4
     pick("Brood Sub", "Use")

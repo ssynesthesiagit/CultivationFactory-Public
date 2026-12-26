@@ -131,6 +131,22 @@ Flash-freeze every surface, liquid, and wall within 120 feet into one continuous
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Where the Ice Gives Way *(Void Realm, CL 21+)*
+**When one of your Lattice Spaces shatters** | **Cost:** 4 CP | **Use Limit:** Once per round
+Willing allies within 10 feet of that space may immediately slide up to 40 feet along your Frost Lattice without provoking Opportunity Attacks. Each who ends beside a foe bearing your Fracture Mark may spend that mark to gain `8d10` Temporary HP.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Prison Is the Blade *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy within 120 feet escapes your Ice Coffin or Thousand-Facet Prison | **Cost:** 9 CP
+Send the broken shell racing along your Frost Lattice. Choose up to five enemies standing on it within 90 feet of the prison, including the freed enemy if eligible. Each makes a **Dexterity save** against `30d10` Piercing damage, taking half on a success. You may spend a target's Fracture Mark before it rolls to give it Disadvantage.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Still Glacier Scripture:** Lattice movement no longer auto-marks foes. **Benefit:** Gain **Glacier Wall** free (at CL 5) with **`+PB + key mod` HP** per panel.

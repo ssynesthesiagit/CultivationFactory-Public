@@ -793,8 +793,6 @@ def _earned_feature_occurrence(
     owning_path_id: str,
     parent_kind: str,
     source_data: dict[str, Any],
-    minimum_realm_band: Any = None,
-    source_cl_basis: Any = None,
     selection: dict[str, Any] | None = None,
     derived_feature_snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -829,8 +827,6 @@ def _earned_feature_occurrence(
             "feature_id": feature_id,
             "feature_record_hash": feature_record_hash,
         }),
-        "minimum_realm_band": minimum_realm_band,
-        "source_cl_basis": source_cl_basis,
         "source_backed": True,
         "mechanical_identity": feature_id,
         "mechanically_stacks": False,
@@ -1246,8 +1242,6 @@ def _build_earned_feature_occurrences(
                 owning_path_id=owner_path_id,
                 parent_kind="subpath",
                 source_data=source_data,
-                minimum_realm_band=feature.get("minimum_realm_band"),
-                source_cl_basis=feature.get("source_cl_basis"),
                 derived_feature_snapshot=feature,
             ))
 

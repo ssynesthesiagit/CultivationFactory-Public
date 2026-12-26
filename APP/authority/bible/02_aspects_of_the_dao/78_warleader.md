@@ -119,6 +119,21 @@ Before Heaven even finishes tallying the threat, your entire line has already ar
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Close Ranks on the Wounded *(Void Realm, CL 21+)*
+When you spend Momentum on *Brace the Line*, each Commanded ally within 15 feet of the protected ally may step adjacent to it without provoking Opportunity Attacks. For each that does, reduce the triggering damage by another `2 × PB`, up to `6 × PB`. Count these allies for your Standards before resolving the hit.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Drive the Wedge *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** Command Range | **Cost:** 10 CP
+Choose an enemy threatened by two allies under *Press the Opening*. Spend up to four Momentum Marks. The enemy makes a **Wisdom save**, taking `30d10` Thunder damage on a failure or half on a success. For each Mark, choose a different Commanded ally. Its first hit against that enemy before the start of your next turn deals `5d10` extra Force damage.
+
+---
+
 ## Variant Scriptures
 
 - **Roaring Vanguard Scripture:** Trade *Set the Standard* for *Frightful Roar* free (earn 1 Momentum when a foe fails vs it); commands must be bold and audible.

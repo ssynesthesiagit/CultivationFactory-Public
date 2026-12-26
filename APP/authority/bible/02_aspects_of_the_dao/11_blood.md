@@ -157,6 +157,22 @@ Summon a violent storm of boiling blood and iron pressure. Enemies entering or s
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Price in Red *(Void Realm, CL 21+)*
+**When you pay HP through Crimson Sacrifice** | **Cost:** 4 CP | **Use Limit:** Once per turn
+Choose a Threaded enemy within 60 feet. Until the end of your next turn, it counts as Bloodied for your Blood talents. The next time you damage it before then, add `4d10` Piercing damage and extend its Blood Thread until the end of your next turn.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### One Heart Beats for All *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 12 CP | **Concentration**, up to 1 minute
+Link up to your PB willing allies in range with Blood Threads. Whenever you would regain HP, you may divide the healing among yourself and linked allies in range before applying anyone's maximum HP. For each Bloodied ally who receives at least 20 HP this way, immediately use *Coagulate* for free to end Bleeding or grant Temporary HP.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Closed Circulation:** Cannot apply *Blood Thread* at range (melee/touch/self aura only); *Bloodsense* 30 ft; no *Blood Hound*. **Benefit:** Body Refiners gain Way of Blood access immediately; `+2 HP` per Hit Die on *Coagulate* / *Blood Mending* on yourself; `+1 AC` during *Blood Armor*.

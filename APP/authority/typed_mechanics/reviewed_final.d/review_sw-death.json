@@ -384,7 +384,7 @@
         "damage_resistances": [
          "NECROTIC"
         ],
-        "death_save_mode": "ADVANTAGE"
+        "death_save_mode": {"mode": "ADVANTAGE"}
        }
       },
       {

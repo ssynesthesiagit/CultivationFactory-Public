@@ -164,6 +164,22 @@ Loose a single shot that splits into an inescapable converging storm:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### A Quiver of Near Misses *(Void Realm, CL 21+)*
+**After a Barrage** | **Cost:** 4 CP
+For each shot that missed, up to three, leave a projectile circling an ally within 60 feet. You may divide them among allies. Before your next turn, each hit against a guarded ally spends one of their projectiles to reduce the damage by `8d10`.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Two Ranks, One Bow *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Cost:** 10 CP | **Duration:** 1 minute
+When you take the Attack action with a ranged or thrown weapon, fire your Barrage follow-up shots as part of that Action. Once per turn you may trade one follow-up shot for *Cone of Death*, *Needle-Rain Burst* or *Hundred-Arrow Passage* if you know it. Fire that Volley from the space of any enemy you hit with the Barrage, without spending Martial Focus.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Hidden-Weapon Scripture:** Use Way of the Barrage only with thrown weapons, darts, needles, knives, or slings (no bows/crossbows). **Benefit:** Gain **Quick-Draw Arsenal** free, draw hidden weapons effortlessly, and add **`+PB` damage** to the first hidden-weapon hit each turn.

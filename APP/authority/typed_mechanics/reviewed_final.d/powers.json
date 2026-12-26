@@ -1362,6 +1362,35 @@
        "economy": "bonus_action"
       }
      }
+    },
+    {
+     "of": [
+      "THE_HIDDEN_EYE_BASE_ANALYZE"
+     ],
+     "rows": {
+      "contest_against": {
+       "on_success": [
+        {
+         "type": "paid_option",
+         "name": "Learn primary attack",
+         "ways": [
+          []
+         ],
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Primary Attack Mode",
+           "applies_to": "target",
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -2967,9 +2996,9 @@
     "trigger_reading": {
      "kind": "own_hit",
      "where": {
-      "melee": true
-     },
-     "if_not_marked": "qi_bond"
+      "melee": true,
+      "subject": "not marked qi_bond"
+     }
     }
    },
    "range": {
@@ -20763,9 +20792,7 @@
     "trigger_reading": [
      {
       "kind": "damaged",
-      "of": [
-       "attack"
-      ]
+      "attack": true
      }
     ],
     "trigger_kind": null,
@@ -26126,10 +26153,12 @@
      "label": "Alone",
      "effects": [
       {
-       "type": "teleport",
+       "type": "movement",
        "applies_to": "self",
+       "mode": "fly",
        "distance_ft": 120,
-       "no_opportunity_attacks": true
+       "no_opportunity_attacks": true,
+       "visible_destination": true
       }
      ]
     },
@@ -26138,7 +26167,7 @@
      "cost": [
       [
        {
-        "resource": "cp",
+        "resource": "qi",
         "amount": 5
        }
       ]
@@ -26148,21 +26177,25 @@
       "feet": 5
      },
      "target": {
+      "kind": "ally",
       "text": "One willing creature within reach"
      },
      "effects": [
       {
-       "type": "teleport",
+       "type": "movement",
        "applies_to": "self",
+       "mode": "fly",
        "distance_ft": 120,
-       "no_opportunity_attacks": true
+       "no_opportunity_attacks": true,
+       "visible_destination": true
       },
       {
-       "type": "teleport",
+       "type": "movement",
        "applies_to": "target",
        "distance_ft": 125,
+       "beside_user": true,
        "no_opportunity_attacks": true,
-       "beside_user": true
+       "destination_requires_sight": false
       }
      ]
     }
@@ -27428,20 +27461,38 @@
      "label": "Wall Urn",
      "effects": [
       {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "urn_guardian",
-       "all": true,
-       "ends": true
+       "type": "if_state",
+       "names": [
+        "imperial_kiln"
+       ],
+       "effects": [
+        {
+         "type": "end_areas",
+         "own": "Wall Urn"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "on_summon",
+         "summon": "urn_guardian",
+         "all": true,
+         "ends": true
+        },
+        {
+         "type": "end_areas",
+         "own": "Fortress Urn"
+        }
+       ]
       },
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "name": "Fortress Urn",
-       "at_once": 1,
+       "name": "Wall Urn",
+       "profile": {
+        "counts_as": "fortress urn"
+       },
        "wall": {
         "blocks_movement": true,
-        "see_through": false,
         "height_ft": 10,
         "length_ft": 15,
         "thick_ft": 1,
@@ -27469,9 +27520,16 @@
      "label": "Guardian Urn",
      "effects": [
       {
-       "type": "end_areas",
-       "applies_to": "self",
-       "own": "fortress urn"
+       "type": "if_state",
+       "states": [
+        "not imperial_kiln"
+       ],
+       "effects": [
+        {
+         "type": "end_areas",
+         "own": "Fortress Urn"
+        }
+       ]
       },
       {
        "type": "summon",
@@ -27488,17 +27546,36 @@
      },
      "effects": [
       {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "urn_guardian",
-       "all": true,
-       "ends": true
+       "type": "if_state",
+       "names": [
+        "imperial_kiln"
+       ],
+       "effects": [
+        {
+         "type": "end_areas",
+         "own": "Sanctuary Urn"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "on_summon",
+         "summon": "urn_guardian",
+         "all": true,
+         "ends": true
+        },
+        {
+         "type": "end_areas",
+         "own": "Fortress Urn"
+        }
+       ]
       },
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "name": "Fortress Urn",
-       "at_once": 1,
+       "name": "Sanctuary Urn",
+       "profile": {
+        "counts_as": "fortress urn"
+       },
        "centre_object": {
         "ac": 16,
         "hp": "4*cl",
@@ -27524,8 +27601,7 @@
            "against": [
             "charmed",
             "frightened"
-           ],
-           "next": false
+           ]
           }
          }
         }
@@ -30069,7 +30145,8 @@
      "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
      "distance_ft": 20,
      "choice": "domain_armament",
-     "label": "Move your Domain Armament"
+     "label": "Move your Domain Armament",
+     "each": true
     }
    ],
    "activation": {
@@ -30249,7 +30326,10 @@
    },
    "automation_coverage": "FULL",
    "target": {
-    "text": "One creature within 5 feet of your Domain Armament"
+    "text": "One creature within 5 feet of your Domain Armament",
+    "requires_state": [
+     "not armament_ward"
+    ]
    },
    "state": "armament_guard",
    "while_active": [
@@ -86975,7 +87055,7 @@
      "free_use": [
       {
        "of": [
-        "Domain Armament"
+        "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
        ],
        "costless": true,
        "keep_economy": false,
@@ -87188,22 +87268,6 @@
      "zone": {
       "at_once": 2
      }
-    },
-    {
-     "of": [
-      "tianxia.path.qi_cultivation.feature.domain_armament#move"
-     ],
-     "effects": [
-      {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-       "distance_ft": 30,
-       "choice": "domain_armament",
-       "label": "Move your Domain Armament",
-       "another": true
-      }
-     ]
     }
    ]
   },
@@ -97727,6 +97791,7 @@
       ]
      ],
      "use_limit": "text:once per scene",
+     "same_use": false,
      "unless_state": "immortal_cauldron",
      "duration": {
       "kind": "minutes",
@@ -97743,194 +97808,15 @@
       "feet": 5
      },
      "use_limit": "text:once per scene",
+     "same_use": false,
      "target": {
       "kind": "ally_or_self",
       "text": "One willing ally, including yourself"
      },
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Immortal Elixir",
-       "count": 1,
-       "options": [
-        {
-         "label": "Jade Body Elixir",
-         "effects": [
-          {
-           "type": "resistance",
-           "applies_to": "target",
-           "damage_types": [
-            "acid",
-            "bludgeoning",
-            "cold",
-            "fire",
-            "lightning",
-            "necrotic",
-            "piercing",
-            "poison",
-            "radiant",
-            "slashing",
-            "thunder"
-           ],
-           "duration": {
-            "kind": "minutes",
-            "amount": 1,
-            "concentration": false
-           }
-          },
-          {
-           "type": "condition",
-           "condition": "jade_body",
-           "applies_to": "target",
-           "duration": {
-            "kind": "minutes",
-            "amount": 1,
-            "concentration": false
-           },
-           "condition_data": {
-            "label": "Jade Body Elixir: Advantage against poison, disease and forced transformation",
-            "rule": {
-             "save_against": {
-              "mode": "ADVANTAGE",
-              "against": [
-               "poisoned",
-               "diseased",
-               "poison",
-               "disease",
-               "transformation"
-              ]
-             }
-            }
-           }
-          },
-          {
-           "type": "damage_reduction",
-           "applies_to": "target",
-           "formula": "pb",
-           "duration": "one_minute",
-           "once_per_round": true
-          }
-         ]
-        },
-        {
-         "label": "Returning Spring Elixir",
-         "effects": [
-          {
-           "type": "ongoing",
-           "applies_to": "target",
-           "condition": "returning_spring",
-           "label": "Returning Spring: 10 Hit Points at the start of each turn",
-           "duration": "one_minute",
-           "turn_start_effects": [
-            {
-             "type": "if_target_state",
-             "states": [
-              "not down"
-             ],
-             "effects": [
-              {
-               "type": "healing",
-               "applies_to": "target",
-               "flat": 10,
-               "regeneration": true
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Cloud Ascension Elixir",
-         "effects": [
-          {
-           "type": "general_flight",
-           "applies_to": "target",
-           "speed_ft": 60,
-           "hover": true,
-           "duration": {
-            "kind": "hours",
-            "amount": 1,
-            "concentration": false
-           }
-          },
-          {
-           "type": "condition",
-           "condition": "cloud_ascension",
-           "applies_to": "target",
-           "duration": {
-            "kind": "hours",
-            "amount": 1,
-            "concentration": false
-           },
-           "condition_data": {
-            "label": "Cloud Ascension Elixir: Advantage against falling and forced movement",
-            "rule": {
-             "save_against": {
-              "mode": "ADVANTAGE",
-              "against": [
-               "forced_movement",
-               "falling"
-              ]
-             }
-            }
-           }
-          }
-         ]
-        },
-        {
-         "label": "Meridian Renewal Elixir",
-         "effects": [
-          {
-           "type": "gain_resource",
-           "applies_to": "target",
-           "resource_id": "cp",
-           "formula": "pb+key_ability_modifier"
-          }
-         ]
-        },
-        {
-         "label": "Clear Spirit Elixir",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "clear_spirit",
-           "applies_to": "target",
-           "duration": {
-            "kind": "hours",
-            "amount": 1,
-            "concentration": false
-           },
-           "condition_data": {
-            "label": "Clear Spirit Elixir: Advantage against charm, fear, possession, illusions and dreams",
-            "rule": {
-             "save_against": {
-              "mode": "ADVANTAGE",
-              "against": [
-               "charmed",
-               "frightened",
-               "possession",
-               "illusion",
-               "dream",
-               "emotion"
-              ]
-             }
-            }
-           }
-          },
-          {
-           "type": "mark",
-           "mark": "Clear Spirit",
-           "applies_to": "target",
-           "duration": {
-            "kind": "hours",
-            "amount": 1,
-            "concentration": false
-           }
-          }
-         ]
-        }
-       ]
+       "type": "same_effects",
+       "of": "tianxia.subpath.qi.alchemical_cultivator.feature.immortal_elixir"
       }
      ]
     }
@@ -112627,7 +112513,61 @@
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.promethean_gift": {
    "text_sha256": "f35eb0f949f97832e49095f40d8c3afeedd8f9f62300294d70ae32244cb75a89",
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "range_ft": 0,
+     "sight": false,
+     "count": "any",
+     "choose": false,
+     "requires_state": [
+      "gift_ember",
+      "gift_furnace",
+      "gift_truth"
+     ],
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "of": [
+        "tianxia.subpath.qi.cinder_heart_cultivator.feature.promethean_gift"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "type": "end_areas",
+     "own": "spark of truth",
+     "applies_to": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "weapon": true,
+     "while": "gift_ember",
+     "lent_to": "gift_ember",
+     "limit": "once_per_turn",
+     "once_group": "b5.3",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "ritual",
     "trigger": null,
@@ -112664,45 +112604,26 @@
      "label": "Ember Weapon",
      "effects": [
       {
-       "type": "state",
-       "name": "gift_ember",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Promethean Gift: Ember Weapon",
-       "rule": {
-        "attacks_powered": true
-       },
-       "ends": [
-        "gift_ember",
-        "gift_furnace",
-        "gift_truth"
-       ]
-      },
-      {
-       "type": "on_event",
-       "event": "hit",
-       "by": "self",
-       "on": "enemy",
-       "weapon": true,
-       "limit": "once_per_turn",
-       "once_group": "b5.3",
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 5,
+       "choice_name": "Gift bearer",
        "effects": [
         {
-         "type": "damage",
+         "type": "state",
+         "name": "gift_ember",
          "applies_to": "target",
-         "damage_types": [
-          "fire"
-         ],
-         "dice": {
-          "count": 2,
-          "sides": 6
+         "duration": {
+          "kind": "hours",
+          "amount": 8
+         },
+         "label": "Ember Weapon",
+         "rule": {
+          "attacks_powered": true
          }
         }
-       ],
-       "while": "gift_ember"
+       ]
       }
      ]
     },
@@ -112710,30 +112631,34 @@
      "label": "Furnace Armor",
      "effects": [
       {
-       "type": "state",
-       "name": "gift_furnace",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Promethean Gift: Furnace Armor",
-       "rule": {
-        "damage_resistances": [
-         "COLD"
-        ],
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "extreme heat",
-          "extreme cold"
-         ]
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 5,
+       "choice_name": "Gift bearer",
+       "effects": [
+        {
+         "type": "state",
+         "name": "gift_furnace",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 8
+         },
+         "label": "Furnace Armor",
+         "rule": {
+          "damage_resistances": [
+           "COLD"
+          ],
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "extreme heat",
+            "extreme cold"
+           ]
+          }
+         }
         }
-       },
-       "ends": [
-        "gift_ember",
-        "gift_furnace",
-        "gift_truth"
        ]
       }
      ]
@@ -112742,54 +112667,57 @@
      "label": "Spark of Truth",
      "effects": [
       {
-       "type": "state",
-       "name": "gift_truth",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Promethean Gift: Spark of Truth",
-       "ends": [
-        "gift_ember",
-        "gift_furnace",
-        "gift_truth"
-       ]
-      },
-      {
-       "type": "light",
-       "applies_to": "self",
-       "light": {
-        "bright_ft": 20,
-        "dim_ft": 40,
-        "magical": true
-       },
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       }
-      },
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "name": "Spark of Truth",
-       "area": {
-        "shape": "sphere",
-        "size_ft": 20
-       },
-       "follows_owner": true,
-       "inside": [
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 5,
+       "choice_name": "Gift bearer",
+       "effects": [
         {
-         "id": "revealed",
-         "who": "any",
-         "is": "lower 1",
-         "name": "Spark of Truth",
-         "rule": {
-          "no_benefit_from": [
-           "invisible"
-          ]
+         "type": "state",
+         "name": "gift_truth",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 8
          },
-         "while": "gift_truth"
+         "label": "Spark of Truth"
+        },
+        {
+         "type": "light",
+         "applies_to": "target",
+         "light": {
+          "bright_ft": 20,
+          "dim_ft": 40,
+          "magical": true
+         },
+         "duration": {
+          "kind": "hours",
+          "amount": 8
+         }
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Spark of Truth",
+         "area": {
+          "shape": "sphere",
+          "size_ft": 20
+         },
+         "anchor_id": "target",
+         "inside": [
+          {
+           "id": "revealed",
+           "who": "any",
+           "is": "lower 1",
+           "name": "Spark of Truth",
+           "rule": {
+            "no_benefit_from": [
+             "invisible"
+            ]
+           }
+          }
+         ]
         }
        ]
       }
@@ -112802,9 +112730,9 @@
     {
      "name": "Furnace Armor",
      "state": "gift_furnace",
+     "lent_to": "gift_furnace",
      "activation": {
       "economy": "no_action",
-      "trigger": "You take Fire or Cold damage",
       "trigger_reading": [
        {
         "kind": "damaged",
@@ -142774,7 +142702,169 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Crimson Sacrifice",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "until_end_of_turn"
+     },
+     "options": [
+      {
+       "label": "1 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 1 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 1,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "2 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 2 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 2,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "3 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 3 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 3,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "4 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 4 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 4,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "6 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 6 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 6,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "8 CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: 8 CP of the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 8,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Any number of CP",
+       "effects": [
+        {
+         "type": "state",
+         "name": "crimson_sacrifice",
+         "label": "Crimson Sacrifice: the next Blood talent",
+         "applies_to": "self",
+         "duration": "until_end_of_turn",
+         "rule": {
+          "cost_cut": {
+           "aspect": "tianxia.aspect.blood",
+           "amount": 99,
+           "minimum": 0,
+           "hp_each": 4,
+           "once": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark": {
    "text_sha256": "d1f120c1bcd06bb9d57fbd9132e92eaadbb554b74b7d10d55d6933bf69e78854",
@@ -151286,13 +151376,13 @@
     "trigger_reading": {
      "kind": "moved",
      "any_subject": true,
-     "allies_only": true,
      "includes_self": true,
      "min_move_ft": 20,
      "range_ft": 120,
      "where": {
       "subject": "sky_mantle"
-     }
+     },
+     "allies": true
     }
    },
    "range": {

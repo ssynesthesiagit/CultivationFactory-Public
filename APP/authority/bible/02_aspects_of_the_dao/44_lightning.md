@@ -145,6 +145,22 @@ The sky and earth snap into one instantaneous circuit. Choose up to **`PB` point
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Catch the Loose End *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an enemy passes its save against one of your Lightning arcs | **Cost:** 4 CP
+Catch the arc in your palm. Gain 2 Charge and fire *Lightning Lash* at that enemy, using the previous target of the arc as your point of origin. On a hit, apply both Circuit Secondary Effects and add `4d10` Lightning damage.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Storm in the Nerves *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Spend up to 5 Charge. For each Charge, choose a different **Conductive** enemy in range. The first time each uses a technique before your next turn, it makes a **Constitution save**. On a failure its nerves discharge first, wasting the technique and its cost. On a success the technique works but the enemy loses its next Bonus Action.
+
+---
+
 ## Variant Scriptures
 
 - **Inner Lightning-God:** You cannot cast Lightning attacks beyond 30 feet (melee/close arcs only); gain *Electric Fist Method* and *Lightning-God Body* (when eligible) as bonus talents, and add `+PB` Lightning to 1 melee hit per turn.

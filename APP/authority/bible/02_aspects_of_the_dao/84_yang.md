@@ -124,6 +124,21 @@ A blinding solar wheel blazes behind your head as unfinished motion snaps to glo
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Heat Passes from Hand to Hand *(Void Realm, CL 21+)*
+Once per round, when you spend a **Kindled Mark** on *Complete Force*, place an **Overkindled Mark** on one enemy damaged by the blow. The first time that enemy deals damage before the mark expires, you may spend it on *Overheat Force* without counting against your limit. Add `4d10` Fire damage to that response.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Noon Without End *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Turn up to four **Overkindled Marks** on enemies into **Kindled Marks** on different willing allies in range. Each ally immediately ends **Dazed** or **Stunned**. When you spend one of these marks, the ally regains 5 CP and you may apply two different Kindled Responses to the same roll or action.
+
+---
+
 ## Variant Scriptures, Destruction Crossover, Synergies & Insights
 
 - **Variant Scriptures:** *Gentle Sun* (*Kindle the Wounded Breath* free + longer marks on Bloodied allies; *Rising Thread* deals half damage to non-hostiles), *Scarlet Furnace* (take irreducible `PB + mod` Fire/Radiant to keep a spent self-Kindled Mark 1/round), *Revealing Noon* (*Overbright Trail* free + longer *Overexpose*; emit Bright Light whenever marking), *Relentless Summer* (*Unfinished Bloom* free at CL 5 + 7-day *Summer Orders the Seed*; strongest near living nature), *Unforgiving Noon* (marking an attacker deals `PB` immediate Fire/Radiant; cannot boost retreating movement).

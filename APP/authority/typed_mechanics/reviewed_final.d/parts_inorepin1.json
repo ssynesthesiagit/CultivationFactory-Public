@@ -835,7 +835,6 @@
       "trigger_reading": [
        {
         "kind": "technique_used",
-        "min_cp_cost": 1,
         "range_ft": 1000,
         "where": {
          "by": "enemy",
@@ -843,7 +842,8 @@
           "inside law of the suppressed current",
           "not marked Suppressed Current"
          ]
-        }
+        },
+        "cost_least": 1
        }
       ]
      },

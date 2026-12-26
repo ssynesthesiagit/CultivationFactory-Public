@@ -179,7 +179,7 @@ def _kept(actor: Any, row: dict[str, Any], friend: bool) -> tuple[str, int] | No
 
 def store_roll(ctx: Any, row: dict[str, Any]) -> None:
     """"Roll a d20 and record the result": kept as a condition until a rule with this "stored" name uses it. ``most_by_cl`` at a
-    time; the least telling one makes room for a new one."""
+    time; the least telling one makes room for a new one. ``formula``: this number in place of a new roll ("fallen_d20")."""
     from .typed_amounts import by_cl
 
     engine, actor = ctx.engine, ctx.actor
@@ -187,11 +187,13 @@ def store_roll(ctx: Any, row: dict[str, Any]) -> None:
     names = [f"{_STORED}{row['name']}.{number}" for number in range(most)]
     held = {c.condition_id: c.data["stored_die"] for c in actor.conditions.values() if c.condition_id in names}
     spot = next((name for name in names if name not in held), None) or min(held, key=lambda name: abs(held[name] - 10.5))
-    die = engine.roller.raw_d20(modifier=0, actor_id=actor.entity_id, reason="STORED_ROLL", mode="NORMAL")
-    engine.state.roll_counter = engine.roller.counter
+    if row.get("formula"):
+        die = ctx.formula(row["formula"])
+    else:
+        die = engine.roller.raw_d20(modifier=0, actor_id=actor.entity_id, reason="STORED_ROLL", mode="NORMAL").natural_result
+        engine.state.roll_counter = engine.roller.counter
     engine._remove_condition(actor, spot, ctx.source)
-    engine._apply_condition(actor, spot, ctx.source, actor.entity_id, expires_on=None,
-                            data={"label": f"{row['label']}: {die.natural_result}", "stored_die": die.natural_result})
+    engine._apply_condition(actor, spot, ctx.source, actor.entity_id, expires_on=None, data={"label": f"{row['label']}: {die}", "stored_die": die})
 
 
 def _shifted(roll: Any, amount: int) -> Any:
@@ -455,7 +457,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
          price: list[tuple[str, int]]) -> Any:
     """Pay for the accepted option and return the roll it leaves."""
     from .history_feed import note
-    from .typed_reactions import _open, _run_generic_effects, _spend_once
+    from .typed_reactions import _open, _run_generic_effects, _spend_once, roll_adjusted
 
     source, user = row["feature_id"], _user(engine, row, actor, roller)
     with engine._response_consequence(actor, source, "d20 response"), activation(engine, actor, source):
@@ -510,6 +512,8 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             "operation": row["op"] if row["op"] in ("bonus", "penalty", "succeed", "set", "plain", "none") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],
             "success": succeeded(engine, context, result)})
+        if row["op"] in ("bonus", "penalty"):
+            roll_adjusted(engine, actor, roller, result.total - roll.total, source)
     return result
 
 

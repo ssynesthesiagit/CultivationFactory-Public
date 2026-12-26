@@ -132,6 +132,22 @@ Transform the battlefield into an invincible sanctuary of living breath (grounde
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Pulse Under the Scar *(Void Realm, CL 21+)*
+**When you use Mend the Pulse** | **Cost:** 4 CP
+Store excess healing on the recipient's Pulse Seal, up to `3 × CL` HP. Whenever the bearer takes damage, spend stored healing to reduce it point for point, down to 0. Any remainder stays on the Seal until spent or the Seal expires.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Physician Strikes Through the Wound *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy damages a Sealed Ally within 120 feet | **Cost:** 9 CP
+Deliver *Vitality Rebuke* through the ally's Pulse Seal against the attacker within 60 feet of the ally. On a hit deal `30d10` damage of the Rebuke's normal type. Hit or miss, the ally may immediately use *Purify the Pulse* on themselves for free without spending an Action.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Limited Restoration Scripture:** Forgo *Purify the Pulse* (*Closed Wound*) **or** forgo *Mend/Borrowed Breath* (*Cold Physician*). **Benefit:** Gain **1 bonus Life talent** and `+1` die/bonus on your retained branch.

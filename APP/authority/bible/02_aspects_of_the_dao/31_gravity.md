@@ -132,6 +132,22 @@ Bring the sky's full weight down onto one creature or colossal object (Strength 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Counterweight *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an ally within 60 feet is pushed or pulled while you use Body Heavying | **Cost:** 4 CP
+Switch to Body Lightening. Stop the ally's movement and move yourself the remaining distance in the same direction without provoking Opportunity Attacks. If you end within reach of an enemy, make a melee attack against it with a free *Heavying Blow* on a hit.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Two Bodies, One Orbit *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 11 CP
+Choose two enemies affected by your Weight Arts or Field Arts. Each makes a **Strength save**. On a failure it takes `34d10` Force damage and falls toward the other until they meet or it strikes an obstacle. On a success it holds its position and takes half damage. If they meet, both fall Prone.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Mountain-Bearing Body Scripture:** Field Art range halved unless target is adjacent/grounded with you; large Field Arts cost `+1 CP` first use per fight. **Benefit:** Gain **Mountain Body** or **Heavy Weapon Body** free and `+1 AC` during *Body Heavying*.

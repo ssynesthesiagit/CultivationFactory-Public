@@ -39,7 +39,7 @@ def _take_the_edge(ability, action, tmp_path=None):
 
 
 def _take_the_edge_temp_hp(ability, action, tmp_path=None):
-    # Bible (03_spirit_awakening_traditions.md:2586): Temporary Hit Points equal to Proficiency Bonus + Wisdom modifier.
+    # Bible (03_spirit_awakening_traditions.md:2658): Temporary Hit Points equal to Proficiency Bonus + Wisdom modifier.
     _, ally, _ = _take_the_edge(ability, action, tmp_path)
     return ally.temporary_hp
 
@@ -100,7 +100,7 @@ def _earth_beats_halving(ability, action, tmp_path=None):
 
 
 def _edict_perfect_witness(ability, action, tmp_path=None):
-    # Bible (03_spirit_awakening_traditions.md:2509, CL18 Edict of Perfect Witness): "For up to 1 minute,
+    # Bible (03_spirit_awakening_traditions.md:2575, CL18 Edict of Perfect Witness): "For up to 1 minute,
     # subject to repeated saves, the target is under Perfect Witness." The printed requirement (Witness Note
     # and Resonance Mark) is met directly, as _earth_beats meets its Resonance Mark requirement.
     engine = thrum_fight([ability], dc=40, foe_at=(5, 6))  # a save DC no d20 can meet
@@ -161,7 +161,7 @@ def _raise_the_standard(t, m):
 
 
 def _fourfold_brace_save_advantage(ability, action, tmp_path):
-    # Bible (02_qi_cultivation_subpaths.md:2327): Brace gives Advantage on the ally's next saving throw.
+    # Bible (02_qi_cultivation_subpaths.md:2417): Brace gives Advantage on the ally's next saving throw.
     c, t, m = aw1.fight(tmp_path, [STANDARD, ability], ally={}, reaction_ask=False,
                         reaction_options={ability: _ORDER_INDEX[action]})
     _raise_the_standard(t, m)
@@ -173,7 +173,7 @@ def _fourfold_brace_save_advantage(ability, action, tmp_path):
 
 
 def _fourfold_rise_prone(ability, action, tmp_path):
-    # Bible (02_qi_cultivation_subpaths.md:2328): Rise stands a Prone ally up.
+    # Bible (02_qi_cultivation_subpaths.md:2418): Rise stands a Prone ally up.
     prone = {"type": "condition", "condition": "prone", "applies_to": "target"}
     c, t, m = aw1.fight(tmp_path, [STANDARD, ability], ally={}, prepare=[prone], prepare_target="ANY_CREATURE",
                         reaction_ask=False, reaction_options={ability: _ORDER_INDEX[action]})

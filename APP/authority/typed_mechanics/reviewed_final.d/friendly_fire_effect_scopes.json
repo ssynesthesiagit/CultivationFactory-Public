@@ -572,7 +572,7 @@
     "kind": "feet"
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24401",
+    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:24863",
     "printed_recipient_seal": {
      "chosen": false,
      "cues": {
@@ -643,7 +643,6 @@
       "trigger_reading": [
        {
         "kind": "technique_used",
-        "min_cp_cost": 1,
         "where": {
          "by": "enemy",
          "while": "heaven_devouring_cauldron",
@@ -652,7 +651,8 @@
           "cl below 6"
          ],
          "cost_most": "pb"
-        }
+        },
+        "cost_least": 1
        }
       ]
      },

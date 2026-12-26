@@ -396,7 +396,8 @@ def put_area(engine: Any, zone: Any, cell: Any, source: str) -> None:
 
 def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     """"As a Bonus Action, move one of your <areas> up to N feet." Either question may be declined, and
-    declining either one leaves the area where it is. "area": "here" is the one the effects start from (action_geometry.here)."""
+    declining either one leaves the area where it is. "area": "here" is the one the effects start from (action_geometry.here).
+    ``each``: every one of them once ("your Armaments"); ``beside``: "target": it goes to the nearest square next to the creature the row is about."""
     from . import zones
     from . import needle
     from .action_geometry import here
@@ -415,6 +416,10 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         return
     if str(eff.get("area_source") or "").startswith(ARMAMENT):
         feet = shortened(owner, feet, moves=True)
+    if eff.get("each") and len(mine) > 1:
+        for _ in mine:
+            move_typed_area(ctx, {**eff, "each": False, "another": True})
+        return
     zone = mine[0]
     key = MOVE_QUESTION + str(eff.get("choice") or "area")
     if len(mine) > 1:  # more than one area of that kind: which one moves is the owner's first choice
@@ -436,6 +441,9 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("free"):  # only to an unoccupied square; nobody is better off for it, so by itself it stays
         taken = {cell for body in engine.state.actors.values() if body.active for cell in engine._actor_cells(body)}
         cells = [cell for cell in cells if (cell.x, cell.y) not in taken]
+    if eff.get("beside"):
+        body = engine._actor_cells(ctx.target)
+        cells = [cell for cell in cells if engine.grid.distance_between_cell_sets_ft({(cell.x, cell.y)}, body) == 5][:1]
     if not cells:
         ctx.rider(f"{ctx.action.display_name}: there is nowhere within {feet} feet to move that area to.")
         return
@@ -444,7 +452,8 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     label = _area_label(zone, owner)
     labels = {needle.cell_id(cell): f"Move {name} to {whereabouts(owner, cell)} ({distances[cell]} feet)" for cell in cells}
     best = _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
-    chosen = pick(engine, owner, key, str(eff.get("label") or ctx.action.display_name),
+    chosen = options if eff.get("beside") else pick(
+                  engine, owner, key, str(eff.get("label") or ctx.action.display_name),
                   options, subject=owner, labels=labels,
                   preferred=[needle.cell_id(best)] if best is not None else None, optional=True, automatic=not eff.get("free"),
                   prompt=f"{ctx.action.display_name}: move {label} up to {feet} feet.",
@@ -3663,7 +3672,8 @@ class Gate2Engine:
         before = target.current_hp
         target.current_hp = min(target.maximum_hp, before + amount)
         from .deferred_damage import reduce
-        reduce(self, target, before + amount - target.current_hp, source_id)
+        self._typed_excess = before + amount - target.current_hp  # "excess" for what answers the healing
+        reduce(self, target, self._typed_excess, source_id)
         if notify_healed and target.current_hp > before:
             from .typed_reactions import on_creature_event
             on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id, amount=target.current_hp - before, rose=not before)

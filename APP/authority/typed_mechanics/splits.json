@@ -546,7 +546,7 @@
           {
             "type": "path_passive",
             "kind": "critical_immunity",
-            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:918"
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:980"
           },
           {
             "type": "path_passive",
@@ -555,7 +555,7 @@
               "prone",
               "forced_movement"
             ],
-            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:918"
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:980"
           }
         ],
         "riders": [],
@@ -570,7 +570,7 @@
             "type": "hold_at_1hp",
             "applies_to": "self",
             "keep": 1,
-            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:918"
+            "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:980"
           }
         ]
       }

@@ -43,7 +43,7 @@ Higher-Realm DCs are intentionally steep—you are meant to prepare:
 - **Pills, Spirit Sites, Formations & Teachers:** Grant flat bonuses (`+1` to `+PB`), rerolls (max 1 reroll per attempt), penalty removal, or tribulation aid as printed.
 
 ### Breakthrough Outcomes
-- **Success:** Advance the Path by 1 level. If this raises your **Overall CL**, update PB, Hit Points, Level Talent, ASI/Insight (if CL 4/8/12/16/19), Foundation (CL 5), or Immortal Art (CL 15+).
+- **Success:** Advance the Path by 1 level. If this raises your **Overall CL**, update PB, Hit Points, Level Talent *(banked for later if your known Aspects have no eligible talents left)*, ASI/Insight (if CL 4/8/12/16/19), Foundation (CL 5), or Immortal Art (CL 15+). New Aspects and Optional Cultivation Variants are not free choices at a level—they must be **Open** in your **Cultivation Journal** first (see Chapter 7).
 - **Failure:** You do not advance. Your routed AP toward that Path level drops to **half the required threshold** (you keep half your climb and must re-earn the rest to retry). Severe failure (by 5+ or on a Realm entry) can inflict meridian strain, a Hidden Injury, Qi Deviation, or Foundation Strain—and can also spark **Failure Enlightenment** (a permanent Enlightenment Die or corrective insight).
 
 ---

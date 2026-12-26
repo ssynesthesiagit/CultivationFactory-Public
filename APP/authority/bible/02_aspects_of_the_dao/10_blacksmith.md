@@ -182,6 +182,22 @@ Read and strike the hidden seam of a creature's gear, Construct, Formation, Barr
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Strike While the Plate Rings *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** an attack hits an ally wearing armor or carrying a shield within 60 feet | **Cost:** 5 CP
+Use *Set the Workpiece* on that armor or shield. The blow stamps two additional Forge Marks into it. Spend up to three of its Forge Marks now to reduce the hit by `5d10` per mark, or keep them for your next Temper.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Sword Draws Its Master *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
+Choose up to four willing allies wielding weapons bearing your Forge Marks. Spend one mark from each weapon to pull its wielder up to 60 feet toward an enemy of their choice without provoking Opportunity Attacks. Each wielder may immediately attack with that weapon. A hit transfers the spent mark to the enemy and deals an extra `5d10` Fire damage.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Wandering Anvil Scripture:** Permanent workshops require 1 hour adaptation before use. **Benefit:** Gain **Portable Forge Kit** free and prep `+2` extra items per Short Rest.

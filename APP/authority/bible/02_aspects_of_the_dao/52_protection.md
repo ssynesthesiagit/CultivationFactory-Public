@@ -120,6 +120,21 @@ For one transcendent heartbeat, your promise outlasts catastrophe itself:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Spend the Wall *(Void Realm, CL 21+)*
+When you use **Succor** on an ally inside your *Barrier Ward*, you may pay `2 × CL` of the Barrier’s HP in place of sacrificing the ally’s Persistent Aegis. If this spends the Barrier’s last HP, every ally inside gains `3 × PB` Temporary HP before the triggering effect resolves.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Turn the Ward Inside Out *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 120 ft | **Cost:** 12 CP
+Choose an enemy inside your *Barrier Ward*. Enemies inside make a **Strength save**. On a failure they take `30d10` Force damage and are pulled up to 40 feet toward it. On a success they take half damage only. Shrink the Ward to a 10-foot radius around that enemy, retaining its HP and duration. Willing allies inside may teleport to spaces just outside the wall.
+
+---
+
 ## Variant Scriptures
 
 - **Limited Protection — Aegis:** Give up **Ward** (and Barrier talents); permanently **reduce all CP costs on Aegis and Succor talents by 1 (min 0)**.

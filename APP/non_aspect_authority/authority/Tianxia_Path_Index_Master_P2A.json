@@ -2,7 +2,7 @@
   "schema_version": "HF05ZVK-R1F.PathIndexMaster.P2A.v1",
   "release": "Phase 2A — Machine-Readable Path Indexes",
   "canonical_path_count": 3,
-  "canonical_feature_count": 56,
+  "canonical_feature_count": 68,
   "paths": [
     {
       "canonical_id": "tianxia.path.body_refining",
@@ -23,7 +23,7 @@
       "source": {
         "factory_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
         "corpus_path": "authority/bible/01_cultivators_handbook/04_body_refining.md",
-        "sha256": "d49508065d859c8c4a81fe16114f3b530588adf2235b1cdff886402ade911994",
+        "sha256": "3919a0a690318b93da7adf3feb56c9437fcead09b02014080fc81b57f3fef834",
         "bytes": 11216,
         "line_count": 143
       }
@@ -46,7 +46,7 @@
       "source": {
         "factory_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
         "corpus_path": "authority/bible/01_cultivators_handbook/05_qi_cultivation.md",
-        "sha256": "130d793ce3df9620bfd77eeb1b074de8e8f7ffa1f107951072e75e81e9a1e466",
+        "sha256": "9ab4eb35c9ed4b424564a6a5d96e65577021f1b5668c585c16fceec9880668f0",
         "bytes": 11724,
         "line_count": 127
       }
@@ -69,7 +69,7 @@
       "source": {
         "factory_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
         "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
-        "sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
+        "sha256": "a73fec5d8799bfbce15d84c4a71c4c6dc28d1ef49e58712a51da840655e0eb21",
         "bytes": 14244,
         "line_count": 151
       }
@@ -219,7 +219,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "feature_kind": "subpath_feature_slot",
       "index_file": "body_refining.path_index.p2a.json",
@@ -461,7 +463,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "feature_kind": "subpath_feature_slot",
       "index_file": "qi_cultivation.path_index.p2a.json",
@@ -728,7 +732,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "feature_kind": "subpath_feature_slot",
       "index_file": "spirit_awakening.path_index.p2a.json",
@@ -825,6 +831,162 @@
       "index_file": "spirit_awakening.path_index.p2a.json",
       "source_line_start": 791,
       "source_line_end": 881
+    },
+    "tianxia.path.body_refining.feature.the_ground_walks_with_you": {
+      "path_id": "tianxia.path.body_refining",
+      "path_name": "Body Refining",
+      "display_name": "The Ground Walks With You",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "body_refining.path_index.p2a.json",
+      "source_line_start": 129,
+      "source_line_end": 130
+    },
+    "tianxia.path.body_refining.feature.judgment_by_hand": {
+      "path_id": "tianxia.path.body_refining",
+      "path_name": "Body Refining",
+      "display_name": "Judgment by Hand",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "body_refining.path_index.p2a.json",
+      "source_line_start": 132,
+      "source_line_end": 133
+    },
+    "tianxia.path.body_refining.feature.what_struck_you_breaks": {
+      "path_id": "tianxia.path.body_refining",
+      "path_name": "Body Refining",
+      "display_name": "What Struck You Breaks",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "body_refining.path_index.p2a.json",
+      "source_line_start": 135,
+      "source_line_end": 136
+    },
+    "tianxia.path.body_refining.feature.a_world_worn_as_skin": {
+      "path_id": "tianxia.path.body_refining",
+      "path_name": "Body Refining",
+      "display_name": "A World Worn as Skin",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "body_refining.path_index.p2a.json",
+      "source_line_start": 138,
+      "source_line_end": 139
+    },
+    "tianxia.path.qi_cultivation.feature.the_sword_arrives_first": {
+      "path_id": "tianxia.path.qi_cultivation",
+      "path_name": "Qi Cultivation",
+      "display_name": "The Sword Arrives First",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "qi_cultivation.path_index.p2a.json",
+      "source_line_start": 129,
+      "source_line_end": 130
+    },
+    "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade": {
+      "path_id": "tianxia.path.qi_cultivation",
+      "path_name": "Qi Cultivation",
+      "display_name": "The Decree Rides the Blade",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "qi_cultivation.path_index.p2a.json",
+      "source_line_start": 132,
+      "source_line_end": 133
+    },
+    "tianxia.path.qi_cultivation.feature.the_core_never_empties": {
+      "path_id": "tianxia.path.qi_cultivation",
+      "path_name": "Qi Cultivation",
+      "display_name": "The Core Never Empties",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "qi_cultivation.path_index.p2a.json",
+      "source_line_start": 135,
+      "source_line_end": 136
+    },
+    "tianxia.path.qi_cultivation.feature.four_swords_four_horizons": {
+      "path_id": "tianxia.path.qi_cultivation",
+      "path_name": "Qi Cultivation",
+      "display_name": "Four Swords, Four Horizons",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "qi_cultivation.path_index.p2a.json",
+      "source_line_start": 138,
+      "source_line_end": 139
+    },
+    "tianxia.path.spirit_awakening.feature.one_will_under_one_sky": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "One Will Under One Sky",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 151,
+      "source_line_end": 152
+    },
+    "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "The Herald of the Decree",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 154,
+      "source_line_end": 155
+    },
+    "tianxia.path.spirit_awakening.feature.the_fragment_stands_in": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "The Fragment Stands In",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 157,
+      "source_line_end": 158
+    },
+    "tianxia.path.spirit_awakening.feature.every_name_in_the_world": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "Every Name in the World",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "feature_kind": "path_gift",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 160,
+      "source_line_end": 163
     }
   },
   "canonical_ids": {
@@ -834,6 +996,7 @@
       "tianxia.path.spirit_awakening"
     ],
     "features": [
+      "tianxia.path.body_refining.feature.a_world_worn_as_skin",
       "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
       "tianxia.path.body_refining.feature.blood_pump",
       "tianxia.path.body_refining.feature.body_refining_subpath",
@@ -846,6 +1009,7 @@
       "tianxia.path.body_refining.feature.indomitable_body",
       "tianxia.path.body_refining.feature.iron_fist",
       "tianxia.path.body_refining.feature.iron_voice",
+      "tianxia.path.body_refining.feature.judgment_by_hand",
       "tianxia.path.body_refining.feature.meridian_reinforcement",
       "tianxia.path.body_refining.feature.perfected_core_tempering",
       "tianxia.path.body_refining.feature.refined_iron_fist",
@@ -854,13 +1018,16 @@
       "tianxia.path.body_refining.feature.stomping_step",
       "tianxia.path.body_refining.feature.subpath_feature",
       "tianxia.path.body_refining.feature.tempered_response",
+      "tianxia.path.body_refining.feature.the_ground_walks_with_you",
       "tianxia.path.body_refining.feature.unarmored_defense",
+      "tianxia.path.body_refining.feature.what_struck_you_breaks",
       "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight",
       "tianxia.path.qi_cultivation.feature.cultivated_response",
       "tianxia.path.qi_cultivation.feature.domain_armament",
       "tianxia.path.qi_cultivation.feature.domain_armament_damage_increase",
       "tianxia.path.qi_cultivation.feature.domain_armament_link",
       "tianxia.path.qi_cultivation.feature.featherfall",
+      "tianxia.path.qi_cultivation.feature.four_swords_four_horizons",
       "tianxia.path.qi_cultivation.feature.golden_core_efficiency",
       "tianxia.path.qi_cultivation.feature.golden_core_form",
       "tianxia.path.qi_cultivation.feature.immortal_of_qi",
@@ -874,12 +1041,17 @@
       "tianxia.path.qi_cultivation.feature.qi_technique_potency",
       "tianxia.path.qi_cultivation.feature.second_golden_core_form",
       "tianxia.path.qi_cultivation.feature.subpath_feature",
+      "tianxia.path.qi_cultivation.feature.the_core_never_empties",
+      "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade",
+      "tianxia.path.qi_cultivation.feature.the_sword_arrives_first",
       "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
       "tianxia.path.spirit_awakening.feature.astral_projection",
       "tianxia.path.spirit_awakening.feature.domain_manifestation",
       "tianxia.path.spirit_awakening.feature.domain_pressure",
+      "tianxia.path.spirit_awakening.feature.every_name_in_the_world",
       "tianxia.path.spirit_awakening.feature.immortal_spirit",
       "tianxia.path.spirit_awakening.feature.mind_spike",
+      "tianxia.path.spirit_awakening.feature.one_will_under_one_sky",
       "tianxia.path.spirit_awakening.feature.soul_anchor",
       "tianxia.path.spirit_awakening.feature.soul_armor",
       "tianxia.path.spirit_awakening.feature.soul_gaze",
@@ -889,7 +1061,9 @@
       "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath",
       "tianxia.path.spirit_awakening.feature.spiritual_exorcism",
       "tianxia.path.spirit_awakening.feature.spiritual_sense",
-      "tianxia.path.spirit_awakening.feature.subpath_feature"
+      "tianxia.path.spirit_awakening.feature.subpath_feature",
+      "tianxia.path.spirit_awakening.feature.the_fragment_stands_in",
+      "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree"
     ]
   },
   "authority": "Individual Path index records are machine-readable projections of the active canonical player Path chapters. The source chapters and authority manifest remain controlling."

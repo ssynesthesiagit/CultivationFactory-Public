@@ -135,6 +135,22 @@ Speak **one single-sentence false premise** (*"The bridge is gone." "Your sword 
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Vanishing Exit *(Void Realm, CL 21+)*
+**Misdirection Response** | **Trigger:** a foe bearing your False Premise moves inside your Figment | **Cost:** 4 CP
+Spend the False Premise. The foe makes an **Intelligence save**. On a failure it teleports to an open space of your choice inside the Figment and loses its remaining movement this turn. On a success it moves normally and you may move the Figment up to 30 feet.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Blade in Every Empty Hand *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 120 ft | **Cost:** 11 CP | **Duration:** 1 minute
+Give each willing ally bearing one of your Glamers in range a phantom weapon. Once per turn when one of those allies misses an enemy bearing your False Premise, the ally may spend the Premise to cast *Phantom Sting* at that enemy for free using your attack bonus and save DC. The Sting leaves the Glamer intact.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Pure Stage Scripture:** Cannot deal Psychic damage with Illusion talents. **Benefit:** Gain **Borrowed Voice** or **Illusory Disguise** free + Advantage on Performance/Deception/Persuasion during open theatrical illusions.

@@ -1625,6 +1625,26 @@
        "formula": "none"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_acted",
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "effects": [
+      {
+       "type": "cast_technique",
+       "name": "Assault Mode",
+       "of": [
+        "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+       ],
+       "paid": true,
+       "again": true,
+       "another": true
+      }
+     ]
     }
    ],
    "cost": [],
@@ -1647,192 +1667,54 @@
      "of": [
       "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
      ],
-     "effects": [
-      {
-       "type": "state",
-       "name": "twin_ready",
-       "applies_to": "self",
-       "duration": "turn"
-      }
-     ]
-    },
-    {
-     "of": [
-      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
-     ],
-     "effects": [
-      {
-       "type": "state",
-       "name": "twin_assault",
-       "applies_to": "self",
-       "duration": "turn"
-      }
-     ]
-    }
-   ],
-   "while_active": [
-    {
-     "name": "Twin Armament",
-     "state": "twin_ready",
-     "economy": "no_action",
-     "range": {
-      "kind": "feet",
-      "feet": 30
-     },
-     "area": {
-      "shape": "cube",
-      "size_ft": 5
-     },
-     "duration": {
-      "kind": "hours",
-      "amount": 1,
-      "concentration": false
+     "zone": {
+      "at_once": 2
      },
      "effects": [
       {
-       "type": "zone",
-       "applies_to": "area",
-       "leash_ft": 60,
-       "at_once": 1,
-       "visual": {
-        "material": "metal"
-       }
-      },
-      {
-       "type": "state",
-       "name": "twin_armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true,
-       "ends": [
-        "twin_ready"
+       "type": "if_target_state",
+       "of": "self",
+       "states": [
+        "not twin_ready"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "twin_ready",
+         "applies_to": "self",
+         "duration": "turn",
+         "free_use": [
+          {
+           "of": [
+            "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+           ],
+           "costless": true
+          }
+         ]
+        }
        ]
       }
      ]
     },
     {
-     "name": "Move Twin Armament",
-     "state": "twin_armament",
-     "economy": "no_action",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     },
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#guard"
+     ],
      "effects": [
       {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
-       "distance_ft": 30,
-       "choice": "twin_armament",
-       "label": "Move your Twin Armament"
-      }
-     ]
-    },
-    {
-     "name": "Twin Assault",
-     "state": "twin_assault",
-     "economy": "no_action",
-     "range": {
-      "kind": "feet",
-      "feet": 5
-     },
-     "target": {
-      "text": "One creature within 5 feet of your Twin Armament"
-     },
-     "effects": [
-      {
-       "type": "origin_choice",
-       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
-       "only": true,
-       "moves_ft": 30
-      },
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           12,
-           1,
-           8
-          ],
-          [
-           13,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           40,
-           3,
-           8
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "bludgeoning",
-          "piercing",
-          "slashing",
-          "force"
-         ]
-        }
+       "type": "cast_technique",
+       "name": "Guard Mode",
+       "of": [
+        "tianxia.path.qi_cultivation.feature.domain_armament#guard"
        ],
-       "on_miss": []
-      },
-      {
-       "type": "state",
-       "name": "twin_assault_done",
-       "ends": [
-        "twin_assault"
-       ],
-       "applies_to": "self",
-       "duration": "turn"
-      }
-     ]
-    },
-    {
-     "name": "Twin Guard",
-     "state": "armament_guard",
-     "economy": "no_action",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "feet",
-      "feet": 5
-     },
-     "target": {
-      "text": "One creature within 5 feet of your Twin Armament"
-     },
-     "effects": [
-      {
-       "type": "origin_choice",
-       "area_source": "tianxia.path.qi_cultivation.feature.immortal_of_qi+twin_armament",
-       "only": true
-      },
-      {
-       "type": "ac_bonus",
-       "applies_to": "ally",
-       "flat": 2,
-       "on": "ranged attack rolls",
-       "duration": "until_start_of_your_next_turn"
+       "paid": true,
+       "again": true,
+       "another": true
       }
      ]
     }
-   ]
+   ],
+   "while_active": []
   },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
    "text_sha256": "f8b29aaf91d3f41d08446fbc717b8afb0ce554a2d9a58c14245863fe1c3d4816",

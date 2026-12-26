@@ -50,7 +50,7 @@
          "amount": "-1d4",
          "consume": "next",
          "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:602"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:626"
         }
        ],
        "on_success": [
@@ -108,7 +108,7 @@
          "amount": "-1d4",
          "consume": "next",
          "duration": "until_start_of_your_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:602"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:626"
         }
        ],
        "on_success": [
@@ -311,7 +311,7 @@
        },
        "on": "Concentration saving throws caused by this damage",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:643"
+       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:667"
       },
       {
        "type": "damage",
@@ -425,7 +425,7 @@
          },
          "on": "Concentration saving throws until then",
          "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:674"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:698"
         },
         {
          "type": "damage",
@@ -489,7 +489,7 @@
          },
          "on": "Concentration saving throws until then",
          "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:674"
+         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:698"
         },
         {
          "type": "damage",

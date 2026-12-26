@@ -17,7 +17,7 @@ from pathlib import Path
 from app.core import FoundryError
 
 PATHS = {"tianxia.path.qi_cultivation", "tianxia.path.body_refining", "tianxia.path.spirit_awakening"}
-TIERS = (3, 6, 10, 14, 18)
+TIERS = (3, 6, 10, 14, 18, 23, 33)
 
 
 def load_owner_subpaths(app: Path, existing_ids=()) -> tuple[list[dict], dict[str, str]]:

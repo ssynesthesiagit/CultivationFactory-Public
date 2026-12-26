@@ -328,24 +328,20 @@ def _fits(engine: Any, mount: Any, anchor: Any) -> bool:
     return engine.grid.placement_legal(anchor, footprint=engine._footprint(mount), occupied_cells=engine._occupied_cells_except(mount.entity_id))
 
 
-def _tup(anchor: Any, dx: int, dy: int) -> tuple[int, int]:
-    return (anchor[0] + dx, anchor[1] + dy) if isinstance(anchor, tuple) else (anchor.x + dx, anchor.y + dy)
-
-
-def _shifted(anchor: Any, dx: int, dy: int) -> Any | None:
-    """The square ``dx, dy`` from ``anchor`` as a Position (None when it falls off the map's corner: Position is never negative)."""
+def _shifted(anchor: Any, dx: int, dy: int, dz: int = 0) -> Any | None:
+    """The place ``dx, dy, dz`` from ``anchor`` as a Position (None when it falls off the map's corner: Position is never negative)."""
     from .gate2_runtime_models import Position
 
-    x, y = _tup(anchor, dx, dy)
-    return Position(x=x, y=y) if x >= 0 and y >= 0 else None
+    x, y, z = anchor.x + dx, anchor.y + dy, anchor.z + dz
+    return Position(x=x, y=y, z=z) if min(x, y, z) >= 0 else None
 
 
-def _delta(payload: dict[str, Any], mover: Any) -> tuple[int, int]:
+def _delta(payload: dict[str, Any], mover: Any) -> tuple[int, int, int]:
     from .gate2_runtime_models import Position
 
     path = [Position(**row) for row in payload.get("path") or [] if isinstance(row, dict)]
     start = path[0] if path else mover.position
-    return mover.position.x - start.x, mover.position.y - start.y
+    return mover.position.x - start.x, mover.position.y - start.y, mover.position.z - start.z
 
 
 def _carried_route(payload: dict[str, Any], carried_start: Any) -> list[Any] | None:
@@ -360,9 +356,9 @@ def _carried_route(payload: dict[str, Any], carried_start: Any) -> list[Any] | N
               and "x" in row and "y" in row]
     if len(points) < 2:
         return None
-    dx = carried_start.x - points[0].x
-    dy = carried_start.y - points[0].y
-    route = [Position(x=point.x + dx, y=point.y + dy) for point in points if point.x + dx >= 0 and point.y + dy >= 0]
+    start = points[0]
+    offset = (carried_start.x - start.x, carried_start.y - start.y, carried_start.z - start.z)
+    route = [place for point in points if (place := _shifted(point, *offset)) is not None]
     return route if len(route) >= 2 else None
 
 
@@ -442,10 +438,10 @@ def _on_moved(engine: Any, kwargs: dict[str, Any]) -> None:
     mount = mount_of(engine, mover)
     if mount is not None and controlled(mount) and not (payload.get("forced") or payload.get("teleport")):
         _spend_mount_movement(mover, mount, int(payload.get("cost_ft") or 0))
-    dx, dy = _delta(payload, mover)
+    delta = _delta(payload, mover)
     forced = bool(payload.get("forced")) or bool(payload.get("teleport"))
     if mount is not None:  # the mover is a rider
-        if not (dx or dy):
+        if not any(delta):
             return
         if forced or not controlled(mount):
             # It was moved, or walked off an independent mount it does not steer: it is no longer in the saddle.
@@ -453,7 +449,7 @@ def _on_moved(engine: Any, kwargs: dict[str, Any]) -> None:
                 unbind(engine, mover, mount)
                 _say(engine, mover, f"{mover.display_name} leaves {mount.display_name}'s back.")
             return
-        anchor = _shifted(mount.position, dx, dy)  # the mount goes where its rider directs
+        anchor = _shifted(mount.position, *delta)  # the mount goes where its rider directs
         if anchor is None or not _fits(engine, mount, anchor):
             unbind(engine, mover, mount)
             _say(engine, mover, f"{mount.display_name} cannot follow there: {mover.display_name} is no longer mounted.")
@@ -462,13 +458,13 @@ def _on_moved(engine: Any, kwargs: dict[str, Any]) -> None:
               path=_carried_route(payload, mount.position))
         return
     rider = rider_of(engine, mover)
-    if rider is None or not (dx or dy):
+    if rider is None or not any(delta):
         return
     if payload.get("forced") and not payload.get("teleport"):
         if _fall_save(engine, rider, f"{mover.display_name} was moved against its will"):
             _move_rider_off(engine, rider, mover)
             return
-    place = _shifted(rider.position, dx, dy)
+    place = _shifted(rider.position, *delta)
     if place is None:
         unbind(engine, rider, mover)
         return
@@ -528,7 +524,7 @@ def _route_ok(engine: Any, rider: Any, mount: Any, path: Any) -> bool:
     footprint = engine._footprint(mount)
     dx, dy = mount.position.x - rider.position.x, mount.position.y - rider.position.y
     for a, b in zip(steps, steps[1:]):
-        if not engine.grid.step_legal(_tup(a, dx, dy), _tup(b, dx, dy), occupied_cells=occupied, footprint=footprint):
+        if (a.x, a.y) != (b.x, b.y) and not engine.grid.step_legal((a.x + dx, a.y + dy), (b.x + dx, b.y + dy), occupied_cells=occupied, footprint=footprint):
             return False
     return True
 
@@ -544,6 +540,10 @@ def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
             return None
         if not controlled(mount):
             return False  # an independent mount goes where it likes; the rider only comes along
+        from .movement_speeds import speed
+        mode = candidate.metadata.get("movement_mode")
+        if mode in ("fly", "climb") and not speed(engine, mount, mode):
+            return False  # the rider's own wings and hands do not lift its mount
         return _route_ok(engine, actor, mount, candidate.canonical_path)
     if candidate.source_definition_id in (DASH_ID, DISENGAGE_ID):
         return False if mount is not None and controlled(mount) else None  # the mount's own Dash / Disengage stand in (below)

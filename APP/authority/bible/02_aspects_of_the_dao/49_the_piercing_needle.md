@@ -157,6 +157,22 @@ You see the single structural flaw uniting an enemy's stance, armor, Qi, and des
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Offer the Wrist *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a creature you Feinted since the start of your last turn makes a melee attack against an ally within your reach | **Cost:** 5 CP
+Catch its weapon on your point. The attacker makes a **Dexterity save**. On a failure the attack misses and you **Grapple** the attacker as with *Bind Weapon* until the start of your next turn. On a success your ally gains `+PB` AC against the attack.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A Second Heartbeat *(Heavenly Emperor Realm, CL 31+)*
+**Trigger:** an enemy passes a save against one of your Exploits | **Cost:** 9 CP | **Use Limit:** once per turn
+Make a Needle weapon attack against that enemy with Advantage. On a hit, deal `34d10` Piercing damage in place of the weapon’s normal damage and apply a different Exploit you know for free. On a miss, immediately *Feint* that enemy for free.
+
+---
+
 ## Path Synergies & Cultivation Insights
 
 ### Path Synergies

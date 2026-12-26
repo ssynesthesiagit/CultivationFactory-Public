@@ -120,6 +120,16 @@ def test_a_vulnerable_wall_takes_double_damage():
         assert before - wall.current_hp == lost
 
 
+def test_a_broken_piece_of_a_wall_bursts():
+    """Catches: the fight stopping with an error when a blast breaks a raised wall and its fragments should fly."""
+    f = fight("TAL_DESTRUCTION_DESTRUCTIVE_BLAST", "#calamity_chain_reaction", foes=["humble_wall_action_30_ft_1_min_1_cp"])
+    f.ally.position = f.ally.position.model_copy(update={"x": 4, "y": 2})
+    press(f, "Humble Wall", who=ALLY)
+    for hurt in (0, 16):  # the first blast leaves the piece one hit point
+        press(f, "Destructive Blast (at a wall)", dice=(18, 8, 8, 8, 8, 8, 8, 8, 8))
+        assert f.ally.maximum_hp - f.ally.current_hp == hurt
+
+
 @pytest.mark.parametrize("walked", [True, False])
 def test_a_method_granted_by_a_hit_takes_effect(walked):
     """Catches: Thousand-Change Weapon Step asking for a method that then does nothing, or granting it without the 10 feet walked."""

@@ -298,7 +298,7 @@ class WallSection:
 
     def __init__(self, zone: Any, section: Any) -> None:
         numbers = stats(zone)
-        self.zone, self.section, self.object_id = zone, section, zone.zone_id
+        self.zone, self.position, self.object_id = zone, section, zone.zone_id
         self.ac, self.damage_threshold, self.damage_immunities = numbers["ac"], numbers["threshold"], numbers["immune"]
         self.component = {"name": zone.trigger_profile.get("name") or "Wall", **WALL_TAGS,
                           "resist": numbers.get("resist"), "vulnerable": numbers["vulnerable"], "resist_mundane": numbers["resist_mundane"],
@@ -307,16 +307,16 @@ class WallSection:
 
     @property
     def current_hp(self) -> int:
-        return hit_points_left(self.zone, self.section)
+        return hit_points_left(self.zone, self.position)
 
     @property
     def destroyed(self) -> bool:
-        return not self.zone.active or self.section not in sections_of(self.zone)
+        return not self.zone.active or self.position not in sections_of(self.zone)
 
     def damaged(self, engine: Any, result: dict[str, Any], source: str) -> dict[str, Any]:
         """Take one worked-out instance of damage (object_rules.work_out) off this section."""
         kinds = sorted({kind for _amount, kind in result["packets"]}) or ["UNTYPED"]
-        _damage(engine, self.zone, self.section, int(result["total"]), source, " and ".join(kinds))
+        _damage(engine, self.zone, self.position, int(result["total"]), source, " and ".join(kinds))
         return {**result, "destroyed": self.destroyed}
 
 

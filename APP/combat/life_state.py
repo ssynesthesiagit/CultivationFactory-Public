@@ -60,6 +60,7 @@ from typing import Any, Callable
 from .history_feed import note
 from . import typed_executor
 from .relations import relation, ENEMY
+from .typed_amounts import by_cl
 
 DEATH_SAVES_FOR_ALL = False  # True: every creature reduced to 0 Hit Points is Dying (the 2024 rule); False: only those with the abilities below
 DC = 10
@@ -86,7 +87,8 @@ ROUND_SLOTS_MINUTE = 10  # a minute is ten rounds
 def _block(block: str, spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any]) -> list[dict[str, Any]] | None:
     if block != BLOCK:
         return None
-    return [{**row, "block": BLOCK, "kind": spec.get("kind"), **{k: v for k, v in spec.items() if k not in ("block", "kind", "why")}}]
+    more = {"regain": by_cl(spec["regain_by_cl"], numbers, 0)} if spec.get("regain_by_cl") else {}
+    return [{**row, "block": BLOCK, "kind": spec.get("kind"), **{k: v for k, v in spec.items() if k not in ("block", "kind", "why", "regain_by_cl")}, **more}]
 
 
 def rows(engine: Any, actor: Any) -> dict[str, dict[str, Any]]:

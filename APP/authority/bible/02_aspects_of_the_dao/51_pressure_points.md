@@ -134,6 +134,21 @@ You touch the impossible silent instant before an enemy's next breath even begin
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Read with the Other Hand *(Void Realm, CL 21+)*
+Once per turn, when you use *Reading Touch*, you may also **Apply a Point** with the same contact. If the creature already bears one of your Points, you may instead spend it to **Close a Seal**, adding the reading’s `1d4` to that Seal’s Save DC.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Open the Returning Gate *(Heavenly Emperor Realm, CL 31+)*
+**Reaction** | **Trigger:** an enemy bearing your Point damages an ally within 90 feet of you | **Cost:** 10 CP
+Consume one Point on the attacker to open the matching gate in your ally. The ally regains HP equal to the damage taken, up to `10 × CL`, and ends **Stunned** or **Dazed**. If you consumed *Numbing Point*, the ally may immediately move up to its Speed without provoking Opportunity Attacks.
+
+---
+
 ## Variant Scriptures
 
 - **Physician's Hand:** Learn *Pulse Diagnosis & Gentle Release* instead of *Numbing Point* at CL 1; gain `+key mod` on all healing/diagnostic checks, but closing a Seal on an unwilling enemy requires expending Martial Focus.

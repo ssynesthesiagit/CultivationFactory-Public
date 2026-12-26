@@ -121,6 +121,21 @@ The enemy struck your flesh, only to find your shadow refused to accept the verd
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Leave the Shadow Standing *(Void Realm, CL 21+)*
+When you use *Shadow Step*, you may leave your silhouette on the departure square as a **Shadow Anchor** until the end of your next turn. Once before it fades, you may fire *Shadow Fang* from that square as a Bonus Action. On a hit, pull the target up to 20 feet toward the silhouette.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Hiding Under One Skin *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 90 ft | **Cost:** 10 CP
+Fold up to four willing allies bearing your **Shadow Mark** into your silhouette. They teleport to open Shadowed Spaces within 10 feet of you and become **Invisible** until the end of your next turn. When one attacks, its Invisibility ends and a *Shadow Lurk* appears in its space for 1 minute without Concentration. The Lurk immediately Helps that attack.
+
+---
+
 ## Variant Scriptures
 
 - **Cast by Light:** Every visible Cast Shadow in **Bright Light** counts as a Shadowed Space and your Cast-Shadow Anchors last **8 hours** (Advantage detecting silhouettes); pure Lightless Darkness without a Cast Shadow doesn't count unless you placed an Anchor or Mark there.

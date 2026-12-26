@@ -129,6 +129,21 @@ You step forward, angle one rim, and declare that the entire sky has only one fr
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Behind the Returning Rim *(Void Realm, CL 21+)*
+Once per turn, when your *Returning Shield Disc* flies back to you, it may collect a willing ally within 10 feet of a creature you targeted. The ally travels with the disc to an open space beside you without provoking Opportunity Attacks, leaving **Grappled** and **Restrained** behind.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Shield Face Closes *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Range:** 60 ft | **Cost:** 12 CP
+Project a second **Shield Face** parallel to yours at a point in range. Clap the faces together. Each enemy between them makes a **Strength save**. On a failure it takes `30d10` Bludgeoning damage and is pushed against your Shield Face. On a success it takes half damage and stays put. Make one free shield bash against a pushed enemy in reach.
+
+---
+
 ## Variant Scriptures
 
 - **Fearless:** *Active Defense* grants **+0 AC**, but you gain **1 bonus Deflect talent** immediately and may trigger Deflects whenever an attack misses naturally or is reduced.

@@ -638,7 +638,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
                                        int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), save_dc(engine, zone))
         if effect_endings.beats_pattern(ctx, {**check, "area": sorted(ground_names(zone))}, dc):
             typed_executor.run_effects(ctx, [apply])
-            effect_endings.unwoven(ctx, None, engine.state.actors.get(zone.owner_id))
+            effect_endings.unwoven(ctx, None, engine.state.actors.get(zone.owner_id), dc - 10)
         else:
             ctx.rider(f"{ctx.action.display_name}: {_label(engine, zone)} holds.")
     elif row.get("maker_check"):  # whoever holds it up rolls against the user's DC
@@ -738,7 +738,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
             note(engine, ctx.source, actor, f"{actor.display_name} suppresses {found['label']} {wording}.")
         if beaten:
             undone[found["maker"]] = undone.get(found["maker"], 0) + 1
-            effect_endings.unwoven(ctx, found.get("holder"), maker)
+            effect_endings.unwoven(ctx, found.get("holder"), maker, found["dc"] - 10)
     back = row.get("feedback")
     for maker_id, count in undone.items() if back else ():
         maker = engine.state.actors.get(str(maker_id))

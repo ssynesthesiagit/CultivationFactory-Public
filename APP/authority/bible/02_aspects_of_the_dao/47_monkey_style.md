@@ -121,6 +121,21 @@ Master the legendary art of seventy-two miraculous shifts. For **10 minutes** (N
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Miss by a Tail *(Void Realm, CL 21+)*
+Once per turn, a missed staff, unarmed or improvised attack can serve as your **Opener**. Spend a **Monkey Link** to vault over the target without provoking Opportunity Attacks. Land within 5 feet of it and roll the attack again from the other side. On a hit, apply both *Tap* and *Slip* as one Finish.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Which One Stole the Peach? *(Heavenly Emperor Realm, CL 31+)*
+**Bonus Action** | **Range:** 60 ft | **Cost:** 10 CP
+Place a Monkey Clone beside each of up to four willing allies. Each clone has AC 16, `4 × CL` HP and Speed 0. For 1 minute, when its ally is hit, the clone swaps places with the ally, takes the hit and vanishes. Each swap lets you use *Capering Footwork* immediately for free, even outside your turn.
+
+---
+
 ## Variant Scriptures
 
 - **Golden Hoop Staff:** You only use staffs/poles (no unarmed/improvised weapon bonuses); gain *Staff of the Laughing Sage* (at CL 5) free and `+1` to hit + `+PB` damage with staffs.

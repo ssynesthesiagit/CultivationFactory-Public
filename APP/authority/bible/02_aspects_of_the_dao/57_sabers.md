@@ -109,6 +109,22 @@ Overwhelming saber-pressure crushes hesitation across the battlefield:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Wrap the Whole Line *(Void Realm, CL 21+)*
+**Reaction** | **Trigger:** a melee attack hits an ally within 30 feet | **Cost:** 4 CP
+Spend 1 Edge Momentum to step beside the ally without provoking Opportunity Attacks. Use *Guard-Cutting Parry* against the hit, increasing its damage reduction by `5d10`. If the attacker is **Guard Pressured**, swap places with the ally after the parry and regain the spent Momentum.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### The Crescent Comes Home *(Heavenly Emperor Realm, CL 31+)*
+**Action** | **Area:** 60-foot cone | **Cost:** 12 CP
+Enemies in the cone make a **Dexterity save** for `34d10` Slashing damage, half on a success. On the return stroke, remove one **Saber Wound** from each wounded enemy in the cone. Gain 1 Edge Momentum per wound removed, ignoring your usual gain per turn. You may immediately spend 3 Momentum to make one ranged saber attack against an enemy in the cone.
+
+---
+
 ## Variant Scriptures
 
 - **Single-Cut Execution Scripture:** Lose multi-target cleaves (*Circle-Cleaving*, *Army-Line*, *Thousand-Saber Infantry Road*); 1/Short Rest add **`+2d8` Slashing** (`+4d8` Core, `+6d8` Nascent) to a single-target hit on a Guard Pressured or Bloodied foe.

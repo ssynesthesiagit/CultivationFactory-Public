@@ -27,7 +27,12 @@ def contained(engine, actor, other):
 
 
 def cling(ctx, row):
+    from .mounts import mount_of, unbind
     engine, climber, host = ctx.engine, ctx.actor, ctx.target
+    if mount := mount_of(engine, climber):
+        unbind(engine, climber, mount)  # it leaps from the saddle; the mount stays where it stands
+    if held := receipt(climber):
+        engine._remove_condition(climber, CONDITION, held.source_definition_id)  # it lets go of the last one
     before = climber.position
     bind(engine, climber, host, ctx.source, bool(row.get('guarded')))
     x, y, z = min(engine._actor_volume(host), key=lambda cell: max(abs(cell[0] - before.x), abs(cell[1] - before.y), abs(cell[2] - before.z)))

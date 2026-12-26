@@ -155,6 +155,22 @@ Step into the heavenly ledger as its living arbiter (grounded in uncanny certain
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### The Other Face of the Coin *(Void Realm, CL 21+)*
+**When you use Twist of Fate** | **Cost:** 4 CP
+Keep the Fate Die result until the start of your next turn. If you added it, you may subtract it from one enemy's attack roll within 60 feet. If you subtracted it, you may add it to one ally's save within 60 feet. Spend the result before the outcome is announced.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### Heaven Takes Notice *(Heavenly Emperor Realm, CL 31+)*
+**When you gain Heaven's Notice** | **Range:** 120 ft | **Cost:** 10 CP | **Use Limit:** Once per round
+Choose an enemy inside one of your Edicts or bearing one of your Curse Words. It makes a **Charisma save**. On a failure it takes `30d10` Radiant damage and you may immediately place an Auspice you know on a willing ally in range for free. It lasts until Released or until the fight ends without Concentration. On a success the enemy takes half damage only.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Fortune-Tempered Body *(Body Refining, requires Insight)*:** Use your Body Refining key ability and Stamina; express Fate strictly as impossible body reflexes, lucky glancing wounds, and survival twists.

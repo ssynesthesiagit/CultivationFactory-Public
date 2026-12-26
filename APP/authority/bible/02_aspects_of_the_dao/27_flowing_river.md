@@ -128,6 +128,22 @@ Turn the blow aside before its intent even arrives:
 
 ---
 
+## Void Realm Talents (CL 21+)
+
+### Yield Before Contact *(Void Realm, CL 21+)*
+**When Gather the Current restores Martial Focus** | **Cost:** 4 CP
+Step into the reach of an enemy within 20 feet without provoking Opportunity Attacks. Apply one Response talent you know to it as though you had just resisted its Shove with *Flowing Response*. Keep your normal use of *Flowing Response* for the round.
+
+---
+
+## Heavenly Emperor Realm Talents (CL 31+)
+
+### A River Has Two Banks *(Heavenly Emperor Realm, CL 31+)*
+**When a melee attack hits you despite Flowing Response** | **Cost:** 9 CP
+Reduce the damage by `16d10`. After the hit you may swap places with a willing ally within 60 feet. If you do, both of you gain the benefits of Dodge until your next turn. Each time a melee attack misses either of you before then, the other may shift up to 20 feet without provoking Opportunity Attacks.
+
+---
+
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Open Palm Current:** Must have at least 1 free hand and no Shield for *Flowing Response*. **Benefit:** Gain **1 bonus Mortal Response talent**, and deal **`+key mod` Bludgeoning** on every successful *Flowing Response* while unarmed or wielding Light weapons.

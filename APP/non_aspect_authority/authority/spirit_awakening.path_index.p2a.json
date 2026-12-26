@@ -8,7 +8,7 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
-    "sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
+    "sha256": "a73fec5d8799bfbce15d84c4a71c4c6dc28d1ef49e58712a51da840655e0eb21",
     "bytes": 14244,
     "line_count": 151
   },
@@ -304,11 +304,24 @@
       ]
     },
     {
+      "cl": 23,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 26,
       "features": [
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.one_will_under_one_sky",
+          "display_name": "One Will Under One Sky"
         }
       ]
     },
@@ -322,6 +335,24 @@
       ]
     },
     {
+      "cl": 31,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree",
+          "display_name": "The Herald of the Decree"
+        }
+      ]
+    },
+    {
+      "cl": 33,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
       "cl": 34,
       "features": [
         {
@@ -331,11 +362,29 @@
       ]
     },
     {
+      "cl": 36,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.the_fragment_stands_in",
+          "display_name": "The Fragment Stands In"
+        }
+      ]
+    },
+    {
       "cl": 38,
       "features": [
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight",
           "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 40,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.every_name_in_the_world",
+          "display_name": "Every Name in the World"
         }
       ]
     }
@@ -536,7 +585,9 @@
         6,
         10,
         14,
-        18
+        18,
+        23,
+        33
       ],
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
@@ -696,11 +747,95 @@
       "shared_rule_id": null,
       "authority_resolution": null,
       "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.one_will_under_one_sky",
+      "display_name": "One Will Under One Sky",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 26 — One Will Under One Sky",
+          "source_line_start": 151,
+          "source_line_end": 152
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree",
+      "display_name": "The Herald of the Decree",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 31 — The Herald of the Decree",
+          "source_line_start": 154,
+          "source_line_end": 155
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.the_fragment_stands_in",
+      "display_name": "The Fragment Stands In",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 36 — The Fragment Stands In",
+          "source_line_start": 157,
+          "source_line_end": 158
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.every_name_in_the_world",
+      "display_name": "Every Name in the World",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 40 — Every Name in the World",
+          "source_line_start": 160,
+          "source_line_end": 163
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
     }
   ],
   "counts": {
-    "progression_levels": 25,
-    "unique_feature_records": 16
+    "progression_levels": 30,
+    "unique_feature_records": 20
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",
