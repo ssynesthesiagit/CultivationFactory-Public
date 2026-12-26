@@ -94,7 +94,7 @@
      {
       "type": "damage",
       "applies_to": "target",
-      "dice_by_cl": [[5, 9, 2, 6], [10, 14, 3, 6], [15, 20, 4, 6]],
+      "dice_by_cl": [[5, 9, 2, 6], [10, 14, 3, 6], [15, 40, 4, 6]],
       "damage_types": ["fire"],
       "min_cl": 5
      }

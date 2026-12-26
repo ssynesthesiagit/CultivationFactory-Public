@@ -740,7 +740,7 @@ def test_each_retyped_move_does_what_the_bible_prints_in_play():
                 threshold, scaled_ft = scaled
                 section = _move_section(bible, heading)
                 assert f"`{scaled_ft} ft` at CL {threshold}+" in section, mechanic_id
-                assert row.get("distance_by_cl") == [[1, threshold - 1, printed], [threshold, 20, scaled_ft]], mechanic_id
+                assert row.get("distance_by_cl") == [[1, threshold - 1, printed], [threshold, 40, scaled_ft]], mechanic_id
         else:
             pusher, target = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE2]
             pusher.position = Position(x=5, y=5)
@@ -1501,7 +1501,7 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
 
     fang = next(r for r in _move_rows("tianxia.talent.shadow.shadow_fang") if r.get("type") == "attack")
     fang_dmg = next(r for r in fang["on_hit"] if r.get("type") == "damage")
-    assert fang_dmg["dice_by_cl"] == [[1, 4, 1, 8], [5, 9, 2, 8], [10, 14, 3, 8], [15, 20, 4, 8]]
+    assert fang_dmg["dice_by_cl"] == [[1, 4, 1, 8], [5, 9, 2, 8], [10, 14, 3, 8], [15, 40, 4, 8]]
     assert not any(r.get("type") == "mark" for r in fang.get("on_miss") or [])
 
     def run_save(engine, row, save_dc, rolls):
@@ -2802,7 +2802,7 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     assert [row["condition"] for row in modifier["effects"]] == ["grappled"]
     extra = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "damage")
                  if row.get("damage_types") == ["bludgeoning"])
-    assert extra["dice_by_cl"] == [[1, 10, 1, 8], [11, 20, 2, 8]]
+    assert extra["dice_by_cl"] == [[1, 10, 1, 8], [11, 40, 2, 8]]
     prone = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "condition")
                  if row.get("condition") == "prone" and row.get("applies_to") == "target")
     save = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "save")
@@ -2889,7 +2889,7 @@ def test_sweeping_kick_deals_the_iron_fist_die_and_stops_opportunity_attacks():
     mechanics = _named_c_mechanics()
     damage_row = next(row for row in _move_rows(_SWEEPING) if row.get("type") == "damage")
     assert damage_row["formula"] == "key_ability_modifier" and damage_row["damage_types"] == ["bludgeoning"]
-    assert damage_row["dice_by_cl"] == [[1, 4, 1, 6], [5, 9, 1, 8], [10, 14, 1, 10], [15, 20, 1, 12]]
+    assert damage_row["dice_by_cl"] == [[1, 4, 1, 6], [5, 9, 1, 8], [10, 14, 1, 10], [15, 40, 1, 12]]
     engine, actor, others = _duetrt_arena("DUETRT-SWEEP-EVENT")
     foe = others[0]
     foe.position = Position(x=1, y=0, z=0)
@@ -2921,7 +2921,7 @@ def test_retype16_crackling_arrow_spends_charge_and_arcs_pb_lightning_to_second_
     assert extra["count"] == 1 and extra["within_ft_of_first"] == 5 and extra["range_from_user"] is False
     # RETYPE16F1: the printed CL 11 widening is typed data (within_ft_of_first_by_cl), not a rider,
     # and the choice prompt names the triggering attack and the creature it hit.
-    assert extra["within_ft_of_first_by_cl"] == [[11, 20, 15]]
+    assert extra["within_ft_of_first_by_cl"] == [[11, 40, 15]]
     assert "{action}" in extra["choice_prompt"] and "{first}" in extra["choice_prompt"]
     assert extra["effects"][0]["formula"] == "pb" and extra["effects"][0]["damage_types"] == ["lightning"]
 
@@ -5062,7 +5062,7 @@ def _probe_retype_eruption_strike():
     modifier, = _retype_mechanic("tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike")["answers"]
     damage = next(row for row in modifier["effects"] if row["type"] == "damage")
     assert damage["dice"] == {"count": 3, "sides": 8}
-    assert damage["dice_by_cl"] == [[1, 9, 3, 8], [10, 20, 4, 8]]
+    assert damage["dice_by_cl"] == [[1, 9, 3, 8], [10, 40, 4, 8]]
     push = next(row for row in modifier["effects"] if row["type"] == "forced_movement")
     assert (push["distance_ft"], push["direction"]) == (10, "away")
     patch = next(row for row in modifier["effects"] if row["type"] == "terrain_patch")
@@ -5093,7 +5093,7 @@ def _probe_retype_sight_beyond_sight():
     # Bible 34_the_hidden_eye.md: "Tremorsense (15 ft Mortal, 30 ft Foundation, 45 ft Core,
     # 60 ft Nascent)" -- the realms are the builder's CL bands.
     mechanic = _retype_mechanic("tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn")
-    printed = [[1, 4, 15], [5, 9, 30], [10, 14, 45], [15, 20, 60]]
+    printed = [[1, 4, 15], [5, 9, 30], [10, 14, 45], [15, 40, 60]]
     senses_rows = [row for option in mechanic["options"] for row in option["effects"] if row["type"] == "gain_sense"]
     assert len(senses_rows) == 2
     assert all(row["range_by_cl"] == printed for row in senses_rows)
@@ -5436,7 +5436,7 @@ def test_burning_brand_ongoing_tick_is_the_printed_dice_not_generic_burn():
     assert len(tick) == 1 and tick[0]["type"] == "damage"
     assert tick[0]["dice"]["count"] == 1 and tick[0]["dice"]["sides"] == 8
     assert tick[0]["damage_types"] == ["fire"]
-    assert tick[0]["dice_by_cl"] == [[1, 16, 1, 8], [17, 20, 2, 8]]
+    assert tick[0]["dice_by_cl"] == [[1, 16, 1, 8], [17, 40, 2, 8]]
     hp_before = target.current_hp
     ongoing_turn_start(engine, target)
     assert hp_before - target.current_hp >= 1
@@ -5518,7 +5518,7 @@ def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
         ["damage", "forced_movement"], ["damage", "condition"], ["damage", "movement"]]
     for option in options:
         damage = option["effects"][0]
-        assert damage["dice_by_cl"] == [[1, 9, 2, 8], [10, 14, 3, 8], [15, 20, 4, 8]]
+        assert damage["dice_by_cl"] == [[1, 9, 2, 8], [10, 14, 3, 8], [15, 40, 4, 8]]
         assert damage["damage_types"] == ["bludgeoning"]
     assert options[0]["effects"][1]["distance_ft"] == 10
     assert options[0]["effects"][1]["direction"] == "away"

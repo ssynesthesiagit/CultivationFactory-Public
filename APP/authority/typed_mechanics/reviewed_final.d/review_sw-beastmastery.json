@@ -289,7 +289,7 @@
         "applies_to": "self",
         "flat": 20,
         "min_cl": 15,
-        "max_cl": 20,
+        "max_cl": 40,
         "duration": "until_start_of_next_turn"
        }
       ]
@@ -586,7 +586,7 @@
         "applies_to": "self",
         "flat": 20,
         "min_cl": 15,
-        "max_cl": 20,
+        "max_cl": 40,
         "duration": "until_start_of_next_turn"
        }
       ]
@@ -1926,7 +1926,7 @@
         ],
         [
          15,
-         20,
+         40,
          7,
          8
         ]

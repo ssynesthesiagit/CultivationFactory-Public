@@ -113,7 +113,7 @@ def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_pat
     # CL 1-4 tier); Increased Damage adds one die to each.  The sheet is CL 10: 6d8 printed, so 7d8 rolled.  Falling Star's element joins.
     from factory_authoring.typed_mechanics import dice_for_cl
     cl = action["parameters"]["typed"]["numbers"]["cl"]
-    assert damage["dice_by_cl"] == [[1, 4, 3, 8], [5, 9, 5, 8], [10, 14, 7, 8], [15, 20, 8, 8]] and damage["dice"] == {"count": 3, "sides": 8}
+    assert damage["dice_by_cl"] == [[1, 4, 3, 8], [5, 9, 5, 8], [10, 14, 7, 8], [15, 40, 8, 8]] and damage["dice"] == {"count": 3, "sides": 8}
     assert dice_for_cl(damage["dice_by_cl"], cl) == {"count": 7, "sides": 8}
     assert set(damage["damage_types"]) >= {"fire", "radiant"}
     # Owner 2026-10-15 (f4bf1c9f): one initial resolution buys the payoff, so the Augment's blinded save joins the area save
