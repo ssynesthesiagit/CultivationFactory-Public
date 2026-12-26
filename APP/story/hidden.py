@@ -3,11 +3,11 @@
 Nobody speaks of them, and nobody can set out for one. Somebody stumbles on one, on the long way from one town to another (crossing.py) or, once
 in a great while, around the corner from where they are (pace.py). Which of them it is has nothing to do with who finds it, so most are far beyond
 whoever does. What one sees at the mouth says as much, and nothing else does. From then on it lies in this world, for whoever knows of it, and is
-gone into like a far place (roads.py), until somebody comes through it. The places are in ``regions/*_hidden.md``.
+gone into like a far place (roads.py), until somebody comes through it. The places are in ``regions/*_hidden.md``, and one in three is a fold (folds.py).
 """
 from __future__ import annotations
 
-from . import atlas, mortal, roads, standing
+from . import atlas, folds, mortal, roads, standing
 from .world import DAY, HOUR, clock_label, listed
 
 ROAD, CORNER = 1 / 300, 1 / 80  # how often there is one on a day of travelling, and how often a new matter is one
@@ -23,11 +23,12 @@ def falls(chance: float) -> bool:
 
 def _new(scene) -> dict:
     """One of this land that nobody has ever found, and who sits before it."""
-    return {**scene.world.fresh.take(scene.land["key"], "hidden"), "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
+    one = falls(folds.OFTEN) and folds.new(scene) or scene.world.fresh.take(scene.land["key"], "hidden")
+    return {**one, "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
 
 
 def _mouth(scene, one: dict) -> str:
-    return MOUTH.format(**one, name=scene.actor["name"])
+    return (folds.MOUTH if "entry" in one else MOUTH).format(**one, name=scene.actor["name"])
 
 
 def lies(scene, one: dict, at: list, near: bool = False) -> None:

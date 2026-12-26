@@ -59,7 +59,7 @@ export function playerError({code = "", status = 0, validationErrors = null, req
   if (/BACKGROUND|UPLOAD/.test(code) || status === 413) return "The image could not be uploaded. Choose a PNG, JPEG or WebP image under 12 MB, then upload again.";
   if (/MAP_WALL|MAP_TOO_COMPLEX/.test(code)) return "The map's walls could not be saved. Undo the last wall edit or simplify the walls, then save again.";
   if (/POWERING/.test(code)) return "This ability cannot be paid for by the pool you chose. On your sheet, under “Which pool pays”, pick one of the pools offered — Stamina, Qi or Resonance, the energy your character spends — then save again.";
-  // The Notes tab's own refusals (notes.js -> POST /api/tabletop/characters/<id>/notes…). Their own codes have to be
+  // The refusals of the notes in the journal (notes.js -> POST /api/tabletop/characters/<id>/notes…). Their own codes have to be
   // answered here: the status fallbacks below word a 400 as a fight setup and a 404 as a lost fight or map.
   if (code === "NOTE_EMPTY") return "Write something in the note first, then add it.";
   if (code === "NOTE_TOO_LONG") return "That note is longer than 20 KB, the most one note can hold. Shorten it, or split it into two notes, then save again.";

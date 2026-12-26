@@ -11,6 +11,7 @@ from functools import lru_cache
 import json
 from math import sumprod
 from pathlib import Path
+import random
 import re
 import sqlite3
 import threading
@@ -288,18 +289,17 @@ class World:
         self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
 
     def news(self, who: dict, limit: int = 2) -> list[dict]:
-        """Events that others caused and that have travelled this far, not yet heard by this character."""
+        """Events that others caused and that have travelled this far, not yet heard by this character: the newest, and others as it falls out, but the same ones as long as the clock stands still."""
         town, found = self.town(who["place"]), []
         for row in self.rows(
-                "SELECT * FROM event e WHERE reach!='here' AND at>? AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) "
+                "SELECT * FROM event e WHERE (reach='world' OR reach!='here' AND region=?) AND at>? AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) "
                 "AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id DESC LIMIT 60",
-                self.now - 60 * DAY, who["id"], who["id"]):
+                who["region"], self.now - 60 * DAY, who["id"], who["id"]):
             near = self.town(row["place"]) == town
             delay = HOUR if near else NEWS_DELAY[row["reach"]]
-            carries = near or row["reach"] == "world" or (row["reach"] == "region" and row["region"] == who["region"])
-            if carries and row["at"] + delay <= self.now:
+            if (near or row["reach"] != "town") and row["at"] + delay <= self.now:
                 found.append(row)
-        return found[:limit]
+        return found[:1] + random.Random(f"{who['id']} {self.now}").sample(found[1:], max(0, min(limit, len(found)) - 1))
 
     # Finding old records again
 

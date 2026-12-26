@@ -14,7 +14,7 @@ from pathlib import Path
 import random
 import re
 
-from . import book, mind, mortal, mysteries, roads, spirits, treasures, war
+from . import beasts, book, mind, mortal, mysteries, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -105,6 +105,7 @@ def go_on(world: World, land: dict, embed) -> None:
                 _meeting(world, land, day * DAY)
             _grows(world, land, day * DAY)
             _walks(world, land, day * DAY)
+            beasts.goes_on(world, land, day, lambda: _daring(world, land))
             if signs:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
@@ -113,8 +114,8 @@ def go_on(world: World, land: dict, embed) -> None:
 
 
 def people(world: World, land: dict) -> list[dict]:
-    """Everybody alive in this land who has a name of their own and somewhere to be."""
-    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
+    """Everybody alive in this land who has a name of their own and somewhere to be. A beast is nobody."""
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
 def _comes(world: World, land: dict, at: int, town) -> None:
@@ -176,10 +177,15 @@ def _grows(world: World, land: dict, at: int) -> None:
         world.happened(f"{one['name']} has come through to {mortal.rung(level)}.", place=one["place"], region=land["key"], reach="town", about=(one["id"],), at=at)
 
 
+def _daring(world: World, land: dict) -> list[dict]:
+    """Whoever of the home town might go where it is dangerous, and is needed by nobody there."""
+    return [one for one in able(world, land, world.named(land["start"], "place")["id"]) if not needed(world, land, one)]
+
+
 def _walks(world: World, land: dict, at: int) -> None:
     """Now and then somebody sets out for a far place. Whoever it is too hard for stays there, with all they had, until somebody comes and finds it."""
     town = world.named(land["start"], "place")["id"]
-    if mortal.chance.random() >= WALKS or not (there := [one for one in able(world, land, town) if not needed(world, land, one)]):
+    if mortal.chance.random() >= WALKS or not (there := _daring(world, land)):
         return
     one = mortal.chance.choice(there)
     beyond = {title: max(0, road["level"] - mind.level(one)) for title, road in roads.every(land["key"]).items() if road["level"] - mind.level(one) < 5}

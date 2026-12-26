@@ -1,4 +1,4 @@
-// The sheet's Notes tab: a free-text notebook the player or GM keeps on a character.
+// The player's own notes in the sheet's journal: a free-text notebook the player or GM keeps on a character.
 // Notes live in the character's table record (combat/table_advance.py "notes"); the server keeps them and
 // the sealed install never changes. Add, edit in place, delete (with Undo), and newest-first or oldest-first.
 
@@ -149,8 +149,7 @@ function render() {
   const rows = sorted(notes).map((note) => noteRow(note));
   // Same rule as renderUndoBar: replaceChildren() must never receive null (it would show the word "null").
   $("notes-root").replaceChildren(...[
-    h("p", { class: "muted" }, "Jot down anything you want to remember about this character: plans, reminders, what a GM said. " +
-      "These notes are saved with this character's table record and do not change the character's rules or powers."),
+    h("p", { class: "muted" }, "Anything you want to remember: plans, reminders, what a GM said. They change no rules."),
     h("label", { class: "field" }, h("span", null, `New note (up to ${limit} KB)`),
       h("textarea", { id: "notes-new", rows: "3", maxlength: String(maxBytes()), "aria-describedby": "notes-new-size" }),
       h("span", { id: "notes-new-size", class: "muted" }, sizeText(newDraft || ""))),

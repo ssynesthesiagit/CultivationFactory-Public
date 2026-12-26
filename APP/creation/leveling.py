@@ -12,6 +12,7 @@ from story import models
 from . import advice, climb
 from .drafts import Drafts
 from .sheet import summed
+from .ways import Ways
 
 Made = dict[str, list[dict[str, Any]]] | None  # the arts it makes itself, by kind
 
@@ -20,16 +21,17 @@ class Leveling:
     def __init__(self, creation: Any) -> None:
         self.creation = creation
         self.drafts = Drafts(creation.state.settings.data_dir / "level_drafts")
+        self.ways = Ways(creation.state.settings.data_dir / "ways")
 
     @property
     def table(self) -> Any:
         return self.creation.state.agent_seats.table
 
     def stand(self, project_id: str) -> dict[str, Any]:
-        """The character as it is: its base, its growth record, and the sheet they make."""
+        """The character as it is: its base, its growth record, the sheet they make, and what it has come across of the Dao."""
         combat = self.table.combat
         return {"base": combat._factory_owner_sheet(project_id, apply_table=False), "saved": table_advance.normalized(self.table.buttons.get(project_id).get("advancement")),
-                "sheet": combat._factory_owner_sheet(project_id)}
+                "sheet": combat._factory_owner_sheet(project_id), "ways": self.ways.open(project_id)}
 
     def draft(self, project_id: str, sheet: dict[str, Any], level: int, choices: dict[str, list[str]], designs: Made = None) -> dict[str, Any]:
         """A draft as the walk reads it, with what is remembered of how the character was made."""

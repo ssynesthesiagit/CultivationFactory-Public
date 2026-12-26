@@ -292,7 +292,7 @@ class Walk:
                 verdicts[record_id] = self.why_insight(record_id, sheet) if record_id in self.menus.insights else self.why_inheritance(record_id)
             return verdicts[record_id]
 
-        others = [*(row["option"] for row in self.menus.insights.values()), *(self.menus.inheritances if cl > 20 else ())]
+        others = [*self.insights_at(cl, why), *(self.menus.inheritances if cl > 20 else ())]
         self.note(cl, (row["id"] for row in others), why)
         picked = self.rise("arts", f"rise:{cl}", f"Rise of level {cl}", list(ABILITIES), self.scores, others, why, level=cl, shared="insights")
         if not picked:
@@ -312,13 +312,17 @@ class Walk:
         for key, plus in gains.items():
             self.scores[key] += plus
 
+    def insights_at(self, cl: int, why: Why) -> list[Option]:
+        """Those that may be taken at this level."""
+        return [row["option"] for row in self.menus.insights.values()]
+
     def train(self, cl: int) -> None:
-        """Up to three extra arts: a new Aspect with one of its talents, or another talent."""
+        """Up to three extra arts: a new Aspect with one of its talents, another talent, or an art out of a manual without its Aspect."""
         name, label = f"training:{cl}", f"Extra arts of level {cl}"
         wanted = sorted(self.wanted.get(name, []), key=lambda key: key in self.menus.talents)
         picked: list[str] = []
         for record_id in wanted[:3]:
-            reason = self.why_talent(record_id) if record_id in self.menus.talents else self.why_aspect(record_id)
+            reason = None if self.recorded(record_id) else self.why_talent(record_id) if record_id in self.menus.talents else self.why_aspect(record_id)
             if reason:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": self.menus.names.get(record_id, ""), "why": reason})
             else:
@@ -332,16 +336,22 @@ class Walk:
             self.train_one(cl, record_id)
         self.show("arts", name, label, picked, [], 3, lambda _: None, True, "talents", more="aspects", level=cl)
 
+    def recorded(self, record_id: str) -> bool:
+        """Whether it can be learned as a Recorded Art now: exactly as it is written, without its Aspect."""
+        return False
+
     def train_one(self, cl: int, record_id: str) -> None:
+        if self.recorded(record_id):
+            self.choices.setdefault("recorded", []).append(record_id)
         if record_id in self.menus.talents:
             self.learn_talent(record_id, cl)
         else:
             self.learn_aspect(record_id)
             self.talent_slot("arts", f"bonus:{record_id}", f"First talent of {self.menus.names[record_id]}", cl, record_id)
 
-    def talent_slot(self, chapter: str, name: str, label: str, cl: int, aspect_id: str | None = None) -> None:
+    def talent_slot(self, chapter: str, name: str, label: str, cl: int, aspect_id: str | None = None, **more: Any) -> None:
         options = [self.menus.talents[key]["option"] for key in self.near(aspect_id)] if self.quiet else self.menus.talent_options
-        extra = {"group": self.menus.names[aspect_id]} if aspect_id else {}
+        extra = {"group": self.menus.names[aspect_id]} if aspect_id else more
 
         def why(key: str) -> str | None:
             if aspect_id and self.menus.talents[key]["aspect"] != aspect_id:
@@ -369,19 +379,23 @@ class Walk:
         """A version for each Aspect that has none yet, once its other arts are known, and the talents that versions bring.
         ``began``: the level up to which those held before have brought theirs."""
         name, label, known, picked = "versions", "Versions of your Aspects", self.have["talents"], []
-        before, options = aspect_versions.held(known), [row for key in sorted(self.have["aspects"]) for row in self.menus.versions.get(key, ())]
+        before = aspect_versions.held(known)
+        options = [row for key in sorted(self.have["aspects"] - {row["aspect_id"] for row in before.values()}) for row in self.versions_of(key)]
         aspect_of = {row["id"]: row["group"] for row in options}
         if wanted := self.wanted.get(name):
             last = {aspect_of.get(key, key): key for key in wanted}.values()  # of two for one Aspect
             self.dropped += [{"slot": name, "label": label, "id": key, "name": self.menus.names[key], "why": "Each Aspect has one version at most."} for key in wanted if key not in last]
             self.wanted = {**self.wanted, name: [*last]}
-        if needs := len({*aspect_of.values()}) - len(before):
+        if needs := len({*aspect_of.values()}):
             picked = self.slot("arts", name, label, options, needs=needs, optional=True, level=self.level, line=VERSIONS, why=lambda key: aspect_versions.refused(key, known))
         known.update(picked)
         for key, row in sorted({**before, **aspect_versions.held(picked)}.items()):
             for number, gift in enumerate(row["version"].get("gives", ())):
                 if (began if key in before else 0) < gift["from_cl"] <= self.level:
                     self.gift(f"gift:{key}:{number}", row, gift["of"])
+
+    def versions_of(self, aspect_id: str) -> list[Option]:
+        return self.menus.versions.get(aspect_id, [])
 
     def gift(self, name: str, version: dict[str, Any], of: list[str]) -> None:
         """A talent for nothing: the printed one, one of several, or, when none of those is left, any other of the Aspect."""

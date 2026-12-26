@@ -1,11 +1,12 @@
-"""Books that teach, and people who do: an art, a whole Way or a scripture, out of somebody's hands or from what they have left behind.
+"""Books that teach, and people who do: an art, a whole Way, a version of one or a scripture, out of somebody's hands or from what they have left behind.
 
 A book is a treasure (treasures.py), and its ``treasure`` says what it teaches and in what state it is: whole, torn or false. Nobody sees that
 from outside. Whoever looks through it may find out, and whoever learns from it does. The missing leaves of a torn one lie in some city, and a
 false one leaves something in the body. What the dead have left (``dead.md``) lies in the places on no map. It is whole, and it brings a debt.
 
 What an art or a scripture does is the Bible's, and so is how one is learned: an art of a Way that is one's own is practised like any other, one
-of another Way is had exactly as the book gives it, a Way is opened with its first art, and a scripture takes the place of the last one.
+of another Way is had exactly as the book gives it, and that Way stands open from then on (journal.py), a Way is opened with its first art, and a scripture takes
+the place of the last one. What describes a version of a Way only has to be read: it can be taken up with the next level.
 """
 from __future__ import annotations
 
@@ -16,14 +17,15 @@ import re
 
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from character_creation import feature_choices
+from combat import aspect_versions
 from . import arts, atlas, dao, mind, mortal, scars, sect
 from .world import DAY, DEEP, clock_label
 
 HERE = Path(__file__).parent
 STATES = {"whole": 5, "torn": 3, "false": 2}
-KINDS = {"method": 2, "way": 1, "art": 3}
-LEFT = {"method": 1, "way": 2, "art": 2}  # what the dead leave
-VALUE = {"method": (40, 200, 800, 4000, 40000), "way": (0, 160, 640, 2500, 12000), "art": (0, 60, 240, 1200, 6000)}  # gold taels for a whole one that is known to be whole, by its grade
+KINDS = {"method": 2, "way": 1, "art": 3, "version": 1}
+LEFT = {"method": 1, "way": 2, "art": 2, "version": 1}  # what the dead leave
+VALUE = {"method": (40, 200, 800, 4000, 40000), "way": (0, 160, 640, 2500, 12000), "art": (0, 60, 240, 1200, 6000), "version": (0, 100, 400, 1800, 9000)}  # gold taels for a whole one that is known to be whole, by its grade
 UNREAD, WORTH = 1 / 2, {"whole": 1, "torn": 1 / 3, "false": 1 / 10}
 LEVELS = {1: (1, 11), 5: (2, 22), 10: (3, 24), 15: (4, 26)}  # the least level of an art: its grade, and what it is rolled against by whoever has not opened its Way
 TORN = 4  # so much harder with leaves missing
@@ -31,6 +33,8 @@ LOOKS, SEEKS = ("Cultivation", "History", "Investigation"), ("Investigation", "P
 FINDS = 12  # against this, where the missing leaves are
 OWES = 60 * DAY  # so long the dead wait
 TEACHES = 3  # arts that somebody offers to teach
+PORES = 2  # days with a version of a Way, until it is understood
+SHARED = 1 / 3  # how often a sect has copied a version of one of their Ways for its disciples
 FAIR = "A fair copy, made for whoever has paid. {What} stands in it in the same hand from the first leaf to the last, and inside the cover are the names of all who had it before and gave it back."
 UNKNOWN = "Nobody here knows whether it is whole and true."
 
@@ -42,6 +46,9 @@ CAME = {True: "It comes when they call it now: {does}", False: "It will not come
 ENDS = {True: "and then the first time it comes right", False: "and then the best attempt, and how near it was"}
 PASSES = {True: "Write the days in passing, what the practice did to the body and who complained of it, and then the first time it comes right.",
           False: "Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was."}
+OPENED = "What they understand now is another way to walk the {of}, {name}, and where it leaves the road that everybody takes: {does} They do not walk it yet. It can be taken up when the body next gives way, with a new level."
+READS = "Write the days in passing, what they say under their breath by now, and then the moment in which they see how it goes."
+BREAKS = "Write the days in passing, how sure of it they were by the second evening, and then the last leaf."
 TURNED = {True: "The body has let go of the {old} and is carried by the {new} now. How that one goes: {says} It does this: {holds}.", False: "The body has gone back to the {old} every night, and is worn out by it. The {new} has to wait for a week."}
 WOKE = {True: "On the last morning the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it.", False: "The body stays shut, and is worn out."}
 SEEN = "On the last day but one the body balks at a line and will not do it. The line is wrong, and so is everything that follows from it: the book is false, and {name} has seen it in time. Nothing in it can be learned."
@@ -51,7 +58,7 @@ FALSE = "They have it by heart now, and it is false. {harm} That stays in the bo
 # What there is to learn
 
 @lru_cache(maxsize=1)
-def _arts() -> dict[str, dict]:
+def teachable() -> dict[str, dict]:
     """Every art that can stand in a book: whoever has come far enough can do it, and it asks nothing of them."""
     ways, asks = {way["record"]: way for way in dao.every().values()}, {row["acquisition"].get("talent_id") for row in feature_choices.contracts().values() if row.get("acquisition")}
     rows = [row for row in CanonicalCatalogAuthorityService(mortal.APP).list_talents()["records"] if not row.get("automatic_grant") and not row.get("background_only") and row["selection_disposition"] == "ORDINARY"
@@ -64,22 +71,29 @@ def _step(level: int) -> tuple[int, int]:
     return LEVELS[max(least for least in LEVELS if least <= max(1, level))]
 
 
+def kind_of(key: str) -> str:
+    return "version" if key.startswith("version.") else "way" if key.startswith("tianxia.aspect.") else "art"
+
+
 @lru_cache(maxsize=None)
 def subject(kind: str, key: str) -> dict:
     """What a book teaches: its name, how rare it is, the Aspect or the path it belongs to, and a sentence that says so."""
     if kind == "art":
-        this = _arts()[key]
+        this = teachable()[key]
         return {**this, "says": f"It teaches {this['name']}, an art of the {this['of']}{f', to whoever has come as far as level {this["level"]}' if this['level'] > 1 else ''}."}
     if kind == "way":
         way = next(way for way in dao.every().values() if way["record"] == key)
         return {"name": f"the {way['name']}", "grade": way["grade"], "aspect": key, "of": way["name"], "says": f"It opens the {way['name']} to whoever has qi, with a first art of it."}
+    if kind == "version":
+        this = dao.versions()[key]
+        return {**this, "name": f"{this['name']} of the {this['of']}", "says": f"It describes how some walk the {this['of']}, and nobody else does: {arts.art(key)['text']}"}
     method = dao.methods()[key]
     return {"name": f"the {method['name']}", "grade": method["grade"], "path": method["path"], "says": f"It is a scripture for {method['path']}: a mortal can wake by it, and whoever walks that path already can go over to it."}
 
 
 @lru_cache(maxsize=None)
 def _every(kind: str, grade: int) -> list[str]:
-    keys = _arts() if kind == "art" else [way["record"] for way in dao.every().values()] if kind == "way" else dao.methods()
+    keys = teachable() if kind == "art" else [way["record"] for way in dao.every().values()] if kind == "way" else dao.versions() if kind == "version" else dao.methods()
     return [key for key in keys if subject(kind, key)["grade"] == grade]
 
 
@@ -139,26 +153,36 @@ def _worth(spec: dict) -> int:
 def draw(dice: random.Random, grade: int) -> dict:
     """Any book of this grade that goes from hand to hand. Arts and Ways begin above the lowest."""
     kind = dice.choices(list(KINDS), KINDS.values())[0] if grade else "method"
-    return written(kind, dice.choice(_every(kind, grade)), dice.choices(list(STATES), STATES.values())[0], copy=dice.choice(list(_copies())))
+    return passed_on(dice, kind, dice.choice(_every(kind, grade)))
+
+
+def passed_on(dice: random.Random, kind: str, key: str) -> dict:
+    """The copy of a book that somebody happens to have."""
+    return written(kind, key, dice.choices(list(STATES), STATES.values())[0], copy=dice.choice(list(_copies())))
 
 
 def fair(scene, dice: random.Random) -> list[dict]:
-    """The books that a sect has copied for its disciples: a scripture of their path, a Way, and an art, every second time one of their own."""
+    """The books that a sect has copied for its disciples: a scripture of their path, a Way, an art, every second time one of their own, now and then a version of a Way of theirs, and what its library has had copied for this one (journal.py)."""
     has = scene.actor["body"]
     grade = 1 + (has["level"] >= 5 and dice.random() < 1 / 2)
-    own = [key for key in _every("art", grade) if _arts()[key]["aspect"] in has["learned"]]
+    own = [key for key in _every("art", grade) if teachable()[key]["aspect"] in has["learned"]]
     rows = {"method": [key for key in _every("method", 1) if dao.methods()[key]["path"] == scene.actor["data"]["path"]], "way": _every("way", 1), "art": own if own and dice.random() < 1 / 2 else _every("art", grade)}
-    books = [written(kind, dice.choice(keys), "whole", copy="Fair Copy") for kind, keys in rows.items()]
+    if (other := [key for key in _every("version", 1) if dao.versions()[key]["aspect"] in has["learned"]]) and dice.random() < SHARED:
+        rows["version"] = other
+    books = [written(kind, dice.choice(keys), "whole", copy="Fair Copy") for kind, keys in rows.items()] + [written(kind_of(key), key, "whole", copy="Fair Copy") for key in scene.actor["data"].get("copied", ())]
     return [this for this in books if not _has(scene.actor, this) and name(this) not in {item["name"] for item in scene.items(scene.actor["id"])}]
 
 
-def legacy(scene, grade: int) -> tuple[dict, dict] | None:
-    """What a master of this land has left where nobody has been since, and who that was. They speak in it, as in any jade tablet (souls.py). Of each there is one in a world."""
+def legacy(scene, grade: int, of: str = "") -> tuple[dict, dict] | None:
+    """What a master of this land has left where nobody has been since, and who that was. They speak in it, as in any jade tablet (souls.py). Of each there is one in a world.
+    In a fold it is ``of`` the Way that the fold itself is made of."""
     world, one, dice = scene.world, scene.actor, mortal.chance
     if not (free := [who for who, dead in _dead().items() if dead["land"] == scene.land["key"] and not world.one("SELECT id FROM thing WHERE kind='person' AND name=?", who)]):
         return None
     kind, who, path = dice.choices(list(LEFT), LEFT.values())[0], dice.choice(free), one["data"].get("path")
     keys = [key for key in _every(kind, grade) if not _has(one, {"teaches": kind, "id": key}) and (kind != "method" or path in (None, dao.methods()[key]["path"]))]
+    if of:
+        kind, keys = dice.choice([(kind, own) for kind in ("way", "art", "version") if (own := [key for key in (_every(kind, grade) if kind != "way" else [dao.every()[of]["record"]]) if subject(kind, key)["of"] == of and not _has(one, {"teaches": kind, "id": key})])] or [(kind, keys)])
     left, dead = written(kind, dice.choice(keys or _every(kind, grade)), "whole", of=who), _dead()[who]
     by = world.add("person", who, dead["about"], state="dead", region=scene.land["key"], data={"aspect": subject(kind, left["id"]).get("of") or dice.choice(list(dao.aspects())), "dao": dead["voice"], "level": 5 * grade, "lean": dead["lean"]})
     return left, {"known": True, "by": by, "read": {}, "owed": True}
@@ -180,19 +204,21 @@ def owes(scene, marks: list[dict], item: dict) -> dict:
 
 def _has(one: dict, spec: dict) -> bool:
     has = one["body"]
-    return spec["id"] in has["arts"] if spec["teaches"] == "art" else spec["id"] in has.get("learned", ()) if spec["teaches"] == "way" else dao.methods()[spec["id"]]["name"] == has.get("method")
+    if spec["teaches"] == "version":
+        return spec["id"] in arts.held(one) | arts.met(one)
+    return spec["id"] in has["arts"] if spec["teaches"] == "art" else spec["id"] in has["learned"] if spec["teaches"] == "way" else dao.methods()[spec["id"]]["name"] == has.get("method")
 
 
-def _books(scene) -> list[dict]:
+def books(scene) -> list[dict]:
     return [item for item in scene.items(scene.actor["id"]) if item["data"].get("treasure", {}).get("kind") == "manual"]
 
 
 def _named(scene, words: str) -> dict:
     """The book that is meant, by its name."""
-    return max((item for item in _books(scene) if item["name"] in words), key=lambda item: len(item["name"]))
+    return max((item for item in books(scene) if item["name"] in words), key=lambda item: len(item["name"]))
 
 
-def _best(one: dict, skills: tuple) -> str:
+def best(one: dict, skills: tuple) -> str:
     return max(skills, key=lambda skill: mortal.able(one, skill)[2])
 
 
@@ -213,7 +239,7 @@ def _reveals(scene, item: dict, **now) -> str:
 def examine(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """Two hours with a book, and a roll whether they find out what is wrong with it, or that nothing is."""
     one, item = scene.actor, _named(scene, chosen)
-    roll = mortal.check(one, _best(one, LOOKS), 10 + 3 * of(item)["grade"])
+    roll = mortal.check(one, best(one, LOOKS), 10 + 3 * of(item)["grade"])
     scene.on_time(marks, "2 hours")
     if roll["passed"]:
         seen = _reveals(scene, item)
@@ -228,7 +254,7 @@ def examine(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
 def mend(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """In the city that the rest of a torn book has gone to: a roll whether they find who has it, and a price."""
     one, item, world = scene.actor, _named(scene, chosen), scene.world
-    roll, asks = mortal.check(one, _best(one, SEEKS), FINDS), _asked(item)
+    roll, asks = mortal.check(one, best(one, SEEKS), FINDS), _asked(item)
     scene.on_time(marks, "3 hours")
     if roll["passed"]:
         scene.on_coin(marks, one["name"], f"-{asks} CC", f"for the missing leaves of the {item['name']}")
@@ -246,13 +272,15 @@ def _asked(item: dict) -> int:
     return 25 * _worth(item["data"]["treasure"])
 
 
-def _against(one: dict, kind: str, this: dict) -> tuple[int, int, str]:
+def against(one: dict, kind: str, this: dict) -> tuple[int, int, str]:
     """What it is rolled against, how many sides of a die come on top of that, and whether a whole book or a teacher gives a second roll."""
     has = one["body"]
     if kind == "method":
         return (10 + has["level"] if has["level"] else 13 + 2 * this["grade"]), 0, ""
     if kind == "way":
         return 10 + len(has["learned"]), 4, "advantage"
+    if kind == "version":
+        return 10, 0, ""  # to see what is wrong with a book on it
     return (10 + has["learned"][this["aspect"]], 0, "advantage") if this["aspect"] in has["learned"] else (this["dc"], 0, "")
 
 
@@ -263,21 +291,22 @@ def _shut(scene, item: dict) -> str:
     if item["data"].get("known") and spec["state"] == "false":
         return "Nothing in it can be learned."
     if _has(one, spec):
-        return {"art": "You know it already.", "way": "You have opened this Way already.", "method": "It is the one that carries you now."}[kind]
+        return {"art": "You know it already.", "way": "You have opened this Way already.", "version": "You know what stands in it.", "method": "It is the one that carries you now."}[kind]
     if not has["level"]:
         return "Only somebody with qi can learn from it." if kind != "method" else "First there is the trial." if data["trial"] != "refused" else "Nobody wakes by it: it makes a body hold less than it has." if "decrease" in dao.methods()[spec["id"]]["holds"] else ""
     if kind == "method":
         return f"It is for {this['path']}." if this["path"] != data["path"] else f"Not before {clock_label(data['turns'])}." if data.get("turns", 0) > scene.world.now else scene.world.bodies.refuses(one, spec["id"])
+    if kind == "version":
+        return aspect_versions.refused(spec["id"], arts.held(one)) or ("The leaves that say how it goes are the missing ones." if item["data"].get("known") and spec["state"] == "torn" else "")
     if has["level"] < this.get("level", 1):
         return f"It asks for level {this['level']}."
     if kind == "art" and this["aspect"] in has["learned"] and spec["id"] not in has["open"]:
         return "It does not go with your path."
-    left = min(arts.spare(one), has["spare"]) if this["aspect"] in has["learned"] else arts.spare(one)
-    return "" if left > 0 else "Not before your next level: you have learned as much as one level holds."
+    return "" if arts.spare(one) > 0 else "Not before your next level: you have learned as much as one level holds."
 
 
-def _gains(scene, kind: str, this: dict, key: str, first: str, book: str) -> dict:
-    """What has been learned is theirs. Returns the art that came of it."""
+def gains(scene, kind: str, this: dict, key: str, first: str, how: str, book: str) -> dict:
+    """What has been learned is theirs, and with an art of another Way that Way stands open to them. Returns the art that came of it."""
     one, bodies = scene.actor, scene.world.bodies
     if kind == "way":
         key = first or mortal.chance.choice(bodies.first(one, key))
@@ -286,21 +315,45 @@ def _gains(scene, kind: str, this: dict, key: str, first: str, book: str) -> dic
         bodies.learn(one, key)
     else:
         bodies.records(one, key, book)
+        bodies.meets(one, this["aspect"], how, book)
     arts.counts(one)
     return arts.art(key, *one["body"]["walks"])
 
 
-def _shown(kind: str, this: dict, art: dict | None) -> str:
+def knows(one: dict, kind: str, this: dict, art: dict) -> dict:
+    return {"type": "got", "text": f"{one['name']} {'has opened ' + this['name'] + ' and ' if kind == 'way' else ''}knows how: {art['name']}"}
+
+
+def shown(kind: str, this: dict, art: dict | None) -> str:
     return f"{this['name'][0].upper() + this['name'][1:]}: {dao.every()[this['of']]['principle']}{f' Its first art, {art["name"]}: {arts.does(art)}' if art else ''}" if kind == "way" else arts.does(art)
 
 
-def train(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
+def opens(scene, marks: list[dict], key: str, how: str, source: str) -> str:
+    """Two days with somebody or something that says how a version of a Way goes. Nothing is rolled: whoever has qi can follow it. Returns what the game master is told of it."""
+    this = dao.versions()[key]
+    scene.on_time(marks, f"{PORES} days")
+    mortal.rest(scene.actor, True)
+    scene.world.bodies.meets(scene.actor, key, how, source)
+    marks.append({"type": "got", "text": f"In {scene.actor['name']}'s journal: {this['name']}, a version of the {this['of']}"})
+    return OPENED.format(**this, does=arts.art(key)["text"])
+
+
+def train(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     """Days with a book. ``chosen`` names it, and after "=" the first art of a new Way."""
     asked, _, first = chosen.partition("=")
     one, world, item = scene.actor, scene.world, owes(scene, marks, _named(scene, asked))
     spec, this, data = item["data"]["treasure"], of(item), one["data"]
-    kind, state, woken = spec["teaches"], spec["state"], one["body"]["level"]
-    dc, die, edge = _against(one, kind, this)
+    kind, state, woken, how = spec["teaches"], spec["state"], one["body"]["level"], "slip" if "of" in spec else "read"
+    if kind == "version" and state != "false":
+        if state == "whole":
+            came, ends = opens(scene, marks, spec["id"], how, item["name"]), READS
+            _reveals(scene, item)
+        else:
+            scene.on_time(marks, f"{PORES} days")
+            mortal.rest(one, True)
+            came, ends = f"It leads them up to the place where another way of walking the {this['of']} begins, and there it stops. {_reveals(scene, item)}", BREAKS
+        return None, READ.format(name=one["name"], days=f"{PORES} days", book=f"the {item['name']}", came=came, state="", when=clock_label(world.now), ends=ends)
+    dc, die, edge = against(one, kind, this)
     dc += (mortal.roll(f"1d{die}")[0] if die else 0) + TORN * (state == "torn")
     roll, days = arts.trains(scene, marks, spec["id"], dc, edge if state == "whole" else "", 7 * (kind == "method"))
     known, short, ends = item["data"].get("known"), dc - roll["total"], ""
@@ -326,10 +379,12 @@ def train(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
             data["worn"] = data.get("worn", 0) + 1
         came, ends = WOKE[roll["passed"]].format(name=one["name"]), "Write the days in passing, what they did alone with a book that nobody meant for them, and then that."
     else:
-        art = _gains(scene, kind, this, spec["id"], first, item["name"]) if roll["passed"] else arts.art(spec["id"], *one["body"]["walks"]) if kind == "art" else None
-        came, ends = CAME[roll["passed"]].format(does=_shown(kind, this, art)), PASSES[roll["passed"]]
+        if state == "whole":
+            world.bodies.meets(one, spec["id"], how, item["name"])  # whether it comes yet or not
+        art = gains(scene, kind, this, spec["id"], first, how, item["name"]) if roll["passed"] else arts.art(spec["id"], *one["body"]["walks"]) if kind == "art" else None
+        came, ends = CAME[roll["passed"]].format(does=shown(kind, this, art)), PASSES[roll["passed"]]
         if roll["passed"]:
-            marks.append({"type": "got", "text": f"{one['name']} {'has opened ' + this['name'] + ' and ' if kind == 'way' else ''}knows how: {art['name']}"})
+            marks.append(knows(one, kind, this, art))
     if state == "torn" and not roll["passed"] and short >= 5:
         came += f" And where the leaves are missing they have made something up. {_harms(one, marks, item, 1)} That stays in the body."
     return roll, READ.format(name=one["name"], days=days, book=f"the {item['name']}", came=came, state=f" What they know of the book now: {seen}" if seen and not known and state != "false" else "", when=clock_label(world.now), ends=ends)
@@ -347,39 +402,47 @@ def _harms(one: dict, marks: list[dict], item: dict, weight: int) -> str:
 # Whoever would teach them
 
 def lessons(scene) -> dict[str, dict]:
-    """What somebody there who trusts them, and has come further, would teach: an art of a Way they share, or else that Way. Each does it once at every level, and a master does it for a pupil in any case."""
+    """What somebody there who trusts them, and has come further, would teach: an art of a Way they share, and the version of it that they follow themselves, or else that Way. Each does it once at every level, and a master does it for a pupil in any case."""
     one, out, master = scene.actor, {}, sect.teaches(scene.world, scene.actor)
     has, given = one["body"], one["data"].get("taught", {})
-    if not has["level"] or arts.spare(one) < 1:
+    if not has["level"]:
         return {}
+    room = arts.spare(one) > 0
     for who in scene.people():
         if "dao" not in who["data"] or mind.level(who) <= has["level"] or who["id"] != master and scene.world.bond(who["id"], one["id"]) < DEEP or given.get(str(who["id"])) == has["level"]:
             continue
         way, dice = dao.every()[who["data"]["dao"]], random.Random(f"{who['id']} {has['level']}")
         if way["record"] in has["learned"]:
-            new = [key for key in has["open"] if key in _arts() and _arts()[key]["aspect"] == way["record"]] if has["spare"] > 0 else []
-            out |= {f"Learn {_arts()[key]['name']} from {who['name']}": {"who": who, "kind": "art", "id": key} for key in dice.sample(new, min(TEACHES, len(new)))}
-        elif firsts := scene.world.bodies.first(one, way["record"]):
+            new = [key for key in has["open"] if key in teachable() and teachable()[key]["aspect"] == way["record"]] if room else []
+            out |= {f"Learn {teachable()[key]['name']} from {who['name']}": {"who": who, "kind": "art", "id": key} for key in dice.sample(new, min(TEACHES, len(new)))}
+            if (own := dao.follows(who)) and own not in arts.met(one) and not aspect_versions.refused(own, arts.held(one)):
+                out[f"Learn {subject('version', own)['name']} from {who['name']}"] = {"who": who, "kind": "version", "id": own}
+        elif room and (firsts := scene.world.bodies.first(one, way["record"])):
             out[f"Learn the {way['name']} from {who['name']}"] = {"who": who, "kind": "way", "id": way["record"], "first": dice.choice(firsts)}
     return out
 
 
-def taught(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
+def taught(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     """Days with somebody who knows it."""
     one, this = scene.actor, lessons(scene)[chosen]
     who, kind, what = this["who"], this["kind"], subject(this["kind"], this["id"])
-    dc, die, edge = _against(one, kind, what)
+    if kind == "version":
+        came = opens(scene, marks, this["id"], "taught", who["name"])
+        one["data"]["taught"] = {**one["data"].get("taught", {}), str(who["id"]): one["body"]["level"]}
+        return None, TAUGHT.format(teacher=who["name"], days=f"{PORES} days", name=one["name"], what=what["name"], came=came, when=clock_label(scene.world.now), ends="and then the moment in which they see how it goes")
+    dc, die, edge = against(one, kind, what)
     if who["id"] == sect.teaches(scene.world, one):
         edge = "" if edge == "disadvantage" else "advantage"
     roll, days = arts.trains(scene, marks, this["id"], dc + (mortal.roll(f"1d{die}")[0] if die else 0), edge)
     mortal.staked(roll, f"{what['name']}, after {days} with {who['name']}")
+    scene.world.bodies.meets(one, this["id"], "taught", who["name"])
     if roll["passed"]:
-        art = _gains(scene, kind, what, this["id"], this.get("first", ""), who["name"])
+        art = gains(scene, kind, what, this["id"], this.get("first", ""), "taught", who["name"])
         one["data"]["taught"] = {**one["data"].get("taught", {}), str(who["id"]): one["body"]["level"]}
-        marks.append({"type": "got", "text": f"{one['name']} {'has opened ' + what['name'] + ' and ' if kind == 'way' else ''}knows how: {art['name']}"})
+        marks.append(knows(one, kind, what, art))
     else:
         art = arts.art(this["id"], *one["body"]["walks"]) if kind == "art" else None
-    return roll, TAUGHT.format(teacher=who["name"], days=days, name=one["name"], what=what["name"], came=CAME[roll["passed"]].format(does=_shown(kind, what, art)), when=clock_label(scene.world.now), ends=ENDS[roll["passed"]])
+    return roll, TAUGHT.format(teacher=who["name"], days=days, name=one["name"], what=what["name"], came=CAME[roll["passed"]].format(does=shown(kind, what, art)), when=clock_label(scene.world.now), ends=ENDS[roll["passed"]])
 
 
 # What is told and shown
@@ -387,24 +450,26 @@ def taught(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
 def page(scene) -> str:
     """For the game master: who there would teach them, and what a look into a book does not show."""
     name, offered = scene.actor["name"], "; ".join(said[0].lower() + said[1:] for said in lessons(scene))
-    return "\n".join(([f"BOOKS THAT {name} CARRIES. Leafing through one shows how it is written and whose hands it has been in. Whether it is whole and true, and what it teaches, comes out in hours and days that the player presses a button for, and you are told of it then."] if _books(scene) else [])
+    return "\n".join(([f"BOOKS THAT {name} CARRIES. Leafing through one shows how it is written and whose hands it has been in. Whether it is whole and true, and what it teaches, comes out in hours and days that the player presses a button for, and you are told of it then."] if books(scene) else [])
                      + ([f"WHO HERE WOULD TEACH {name}, and nobody else would today: {offered}. It takes days, and the player decides it."] if offered else []))
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:
     """What the player's own words can take up here: the kind of turn, the words that name it, and what it asks for."""
-    out = {said: ("taught", said.removeprefix("Learn "), "days, and a roll") for said in lessons(scene)}
-    for item in _books(scene):
+    out = {said: ("taught", said.removeprefix("Learn "), "days, and a roll" if one["kind"] != "version" else f"{PORES} days") for said, one in lessons(scene).items()}
+    for item in books(scene):
         now = _view(scene, item)
         words = f"{item['name']} book manual scripture"
         out |= {f"Look through the {item['name']}": ("examine", words, "2 hours, and a roll")} if now["look"] and now["look"]["ready"] else {}
         out |= {f"Find the missing leaves of the {item['name']}": ("mend", f"{words} leaves", f"costs {now['mend']['cost']}")} if now["mend"] and now["mend"]["can"] else {}
-        out |= {f"Learn from the {item['name']}": ("train", words, "days, and a roll")} if not now["shut"] else {}
+        out |= {f"Learn from the {item['name']}": ("train", words, "days, and a roll" if now["dc"] else f"{PORES} days")} if not now["shut"] else {}
     return out
 
 
-def _shown_dc(one: dict, kind: str, this: dict, more: int = 0) -> tuple[str, bool]:
-    dc, die, edge = _against(one, kind, this)
+def shown_dc(one: dict, kind: str, this: dict, more: int = 0) -> tuple[str, bool]:
+    if kind == "version":
+        return "", False
+    dc, die, edge = against(one, kind, this)
     return f"{dc + more + 1} to {dc + more + die}" if die else str(dc + more), bool(edge)
 
 
@@ -412,14 +477,14 @@ def _view(scene, item: dict) -> dict:
     one, world, data, spec, this = scene.actor, scene.world, item["data"], item["data"]["treasure"], of(item)
     ready, shut, here = world.now - data.get("tried", -DAY) >= DAY, _shut(scene, item), atlas.here(scene).get("title")
     torn = bool(data.get("known")) and spec["state"] == "torn"
-    dc, twice = ("", False) if shut else _shown_dc(one, spec["teaches"], this, TORN * torn)
-    return {"look": None if data.get("known") or "of" in spec else {"dc": 10 + 3 * this["grade"], "skill": _best(one, LOOKS), "ready": ready},
-            "mend": {"city": data["leaves"], "here": here == data["leaves"], "dc": FINDS, "skill": _best(one, SEEKS), "cost": mortal.coins(_asked(item)), "ready": ready, "can": here == data["leaves"] and ready and one["data"]["coin"] >= _asked(item)} if torn else None,
-            "shut": shut, "kind": spec["teaches"], "dc": dc, "twice": twice and bool(data.get("known")) and not torn, "days": 7 if spec["teaches"] == "method" else one["data"].get("halves", {}).get(spec["id"], 0),
+    dc, twice = ("", False) if shut else shown_dc(one, spec["teaches"], this, TORN * torn)
+    return {"look": None if data.get("known") or "of" in spec else {"dc": 10 + 3 * this["grade"], "skill": best(one, LOOKS), "ready": ready},
+            "mend": {"city": data["leaves"], "here": here == data["leaves"], "dc": FINDS, "skill": best(one, SEEKS), "cost": mortal.coins(_asked(item)), "ready": ready, "can": here == data["leaves"] and ready and one["data"]["coin"] >= _asked(item)} if torn else None,
+            "shut": shut, "kind": spec["teaches"], "dc": dc, "twice": twice and bool(data.get("known")) and not torn, "days": 7 if spec["teaches"] == "method" else PORES if spec["teaches"] == "version" else one["data"].get("halves", {}).get(spec["id"], 0),
             "wakes": not one["body"]["level"], "firsts": [{key: each[key] for key in ("key", "name", "cost", "inward", "about")} for each in (arts.art(key, *one["body"]["walks"]) for key in world.bodies.first(one, spec["id"]))] if spec["teaches"] == "way" and not shut else []}
 
 
 def view(scene) -> dict:
     """What can be done with each book in hand, and who there would teach what."""
-    shown = lambda each: arts.short(arts.art(each["id"])["text"], arts.art(each["id"])["name"]) if each["kind"] == "art" else subject("way", each["id"])["says"]
-    return {"books": {item["id"]: _view(scene, item) for item in _books(scene)}, "teachers": [{"said": said, "about": shown(each), "dc": (dc := _shown_dc(scene.actor, each["kind"], subject(each["kind"], each["id"])))[0], "twice": dc[1]} for said, each in lessons(scene).items()]}
+    shown = lambda each: arts.short(arts.art(each["id"])["text"], arts.art(each["id"])["name"]) if each["kind"] == "art" else subject(each["kind"], each["id"])["says"]
+    return {"books": {item["id"]: _view(scene, item) for item in books(scene)}, "teachers": [{"said": said, "about": shown(each), "dc": (dc := shown_dc(scene.actor, each["kind"], subject(each["kind"], each["id"])))[0], "twice": dc[1], "days": PORES} for said, each in lessons(scene).items()]}

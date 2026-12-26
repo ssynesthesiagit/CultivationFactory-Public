@@ -70,7 +70,7 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
     def left(one: dict) -> dict:
         row = rows[actor(one)]
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
-        return {"hp": row["final_hp"]["current"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
+        return {"hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
     return {"won": next((number for number, side in enumerate(sides) if rows[actor(side[0])]["team_id"] == winner), None), "rounds": end["rounds"],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}

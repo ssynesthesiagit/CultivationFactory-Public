@@ -126,6 +126,16 @@ a.btn { text-decoration: none; }
 .rule-table { width: 100%; margin: var(--space-2) 0; }
 .rule-table :is(th, td) { padding: var(--space-1) var(--space-2); border: 1px solid var(--cf-line); }
 
+/* ---------- Journal ---------- */
+#panel-journal, #journal-root { display: grid; gap: var(--space-6); max-width: 90ch; }
+#panel-journal :is(section, form) { display: grid; gap: var(--space-2); }
+.journal-row { padding: var(--space-2) var(--space-1); }
+.journal-row > div { display: flow-root; }
+.journal-row .journal-from { font-size: var(--text-xs); }
+.journal-row .btn { float: right; margin: 0 0 var(--space-1) var(--space-2); }
+.journal-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.journal-form .btn { justify-self: start; align-self: end; }
+
 /* ---------- Set up ---------- */
 #panel-setup, #equipment { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-6); align-items: start; }
 #equipment { margin-top: var(--space-5); }
@@ -160,7 +170,7 @@ a.btn { text-decoration: none; }
 .picks button { display: flex; justify-content: space-between; width: 100%; padding: var(--space-2); border: 0; background: transparent; text-align: left; }
 .picks button:hover { background: var(--cf-tile); }
 
-/* ---------- Items, Grow and Notes (items.js, grow.js, notes.js) ---------- */
+/* ---------- Items, Grow and the notes in the journal (items.js, grow.js, notes.js) ---------- */
 #held:empty { display: none; }
 #held { margin-bottom: var(--space-3); }
 #open-choices { margin: var(--space-2) 0; }

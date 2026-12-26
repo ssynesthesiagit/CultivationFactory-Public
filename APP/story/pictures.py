@@ -60,7 +60,7 @@ def moment(scene, kind: str, passage: str, ask) -> dict | None:
     """What of this passage is to be painted, if it is worth a picture."""
     if scene.world.setting(f"pictures {scene.actor['id']}") is False or kind not in ALWAYS and scene.party["data"].get("unpainted", APART) < APART:
         return None
-    people = {one["name"]: one for one in [*scene.living, *scene.people()]}
+    people = {one["name"]: one for one in [*scene.living, *scene.people()] if "beast" not in one["data"]}  # a beast is painted as the passage shows it
     shape = SEEN.format(" | ".join(json.dumps(name, ensure_ascii=False) for name in people))
     listed = ", ".join(f"{name} (you, {SEX[one['data']['lean']].lower()})" if one is scene.actor else name for name, one in people.items())
     answer = ask(JUDGE, ASKED.format(listed, passage), "root ::= " + '"NO" | ' * (kind not in ALWAYS) + shape)

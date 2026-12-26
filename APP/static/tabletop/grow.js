@@ -5,6 +5,7 @@ import { createDesigns } from "./designs.js";
 
 let deps = null;          // {h, $, fetchJson, toast, reloadSheet, projectId}
 let data = null;          // GET /advancement
+let met = new Set();      // the Aspects that stand open in the journal (journal.js)
 let query = { aspect: "", talent: "", legalOnly: true };
 let forge = null;         // the builder of Forged Techniques
 let raise = null;         // the builder of Immortal Arts
@@ -47,6 +48,8 @@ export async function loadGrow() {
   const { $, fetchJson, h } = deps;
   try {
     data = await fetchJson(`/api/tabletop/characters/${encodeURIComponent(deps.projectId())}/advancement`);
+    const journal = await post("advancement/ways/look", {});
+    met = new Set(journal.met.filter((one) => !journal.closed.includes(one.how)).map((one) => one.id));
     methodPreview=null;methodDraft={method_id:"",source:"",note:"",opportunity:"",completed:false};
     render();
   } catch (error) {
@@ -210,7 +213,7 @@ function render(inPlace = false) {
       h("label", { class: "grow-gm", title: "Add what the rules don't allow; it is marked as a GM grant" },
         h("input", { type: "checkbox", id: "grow-gm", checked: gmOn || null }), " GM override")),
     h("p", { class: "def-note" }, "What you add here counts at the table and in every new fight. The character you built in the " +
-      "Factory stays as it was. An Aspect is open when one of your Paths can learn it; a talent is legal when you know its " +
+      "Factory stays as it was. An Aspect is open once you have come across it (the tab Dao) and one of your Paths can learn it; a talent is legal when you know its " +
       "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
     h("summary", null, h("span", { class: "def-label" }, `Added at the table (${addedRows.length})`)),
@@ -221,9 +224,11 @@ function render(inPlace = false) {
       : h("p", { class: "def-note" }, "Nothing yet."));
 
   const sq = query.aspect.trim().toLowerCase();
-  const aspects = (data.aspects || []).filter((row) => !sq || `${row.name} ${row.body_refining_variant?.label || ""}`.toLowerCase().includes(sq));
+  const open = (data.aspects || []).filter((row) => gmOn || met.has(row.id));
+  const aspects = open.filter((row) => !sq || `${row.name} ${row.body_refining_variant?.label || ""}`.toLowerCase().includes(sq));
   const aspectBlock = h("details", { class: "def-block def-details", id: "grow-aspects", open: $("grow-aspects")?.open || null },
-    h("summary", null, h("span", { class: "def-label" }, `Learn an Aspect (${(data.aspects || []).filter((r) => r.legal).length} open)`)),
+    h("summary", null, h("span", { class: "def-label" }, `Learn an Aspect (${open.filter((r) => r.legal).length} open)`)),
+    open.length ? null : h("p", { class: "def-note" }, "None yet. What this character comes across stands in its journal."),
     h("input", { type: "search", class: "input", id: "grow-aspect-q", placeholder: "Find an Aspect…", value: query.aspect }),
     h("div", { class: "grow-list" }, ...aspects.map((row) => h("div", { class: "grow-row" },
       h("span", null, row.body_refining_variant?.label || row.name,

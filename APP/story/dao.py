@@ -10,6 +10,7 @@ from functools import lru_cache
 import random
 import re
 
+from combat import aspect_versions
 from factory_authoring import aspect_dao
 from . import mortal, signs
 
@@ -32,6 +33,7 @@ FADES, PLAIN, AHEAD = .9, 1.8, .5  # an old deed counts for less with each new o
 KEPT = 12  # deeds that are remembered in the player's own words
 RIPE = 4  # how much coming to rest it takes to understand something, and 2 more each time
 NEAR = 2.5  # so many times as often as elsewhere, and a theme belongs to an Aspect
+FOLLOWS = 1 / 3  # so many of the people with qi walk a version of their Way
 ASTRAY = 3  # so much at odds with themselves, and their qi may go the wrong way in the night
 
 CHOICES = """
@@ -113,6 +115,21 @@ def aspects() -> dict[str, dict]:
 
 
 @lru_cache(maxsize=1)
+def versions() -> dict[str, dict]:
+    """The versions of the Ways that somebody can follow, by key."""
+    ways = {way["record"]: way for way in every().values()}
+    return {key: {"name": row["name"], "aspect": row["aspect_id"], "of": way["name"], "grade": way["grade"]} for key, row in aspect_versions.every().items() if (way := ways.get(row["aspect_id"]))}
+
+
+def follows(person: dict) -> str:
+    """The version of their Way that somebody in the world follows, if any. Whoever has a character of their own follows what that one does."""
+    own, dice = person["data"], random.Random(f"version {person['id']}")
+    if "project" in own:
+        return own.get("version", "")
+    return dice.choice([key for key, row in versions().items() if row["of"] == own["dao"]] or [""]) if dice.random() < FOLLOWS else ""
+
+
+@lru_cache(maxsize=1)
 def methods() -> dict[str, dict]:
     """The Methods of a single path, by id. ``grade`` is how hard one is to come by, ``holds`` what it does to the qi in a body, ``rises`` how it is on the way up, and ``more`` what it makes a body hold beyond the rest, in proficiency bonuses."""
     entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- \*\*Breakthrough Shape:\*\* (.+)\n- \*\*Foundation Shape:\*\* .+? — (.+)\n\n(.+)")
@@ -168,13 +185,13 @@ def _near(aspect: str, themes: tuple[str, ...]) -> bool:
 
 
 def carries(one: dict, mends: bool = False) -> int:
-    """What somebody's Method adds to a breakthrough, or takes from it, as their Aspect lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way. A mortal follows none."""
+    """What somebody's Method adds to a breakthrough, or takes from it, as the Way that leads them lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way. A mortal follows none."""
     if not one["body"]["level"]:
         return 0
     data, method = one["data"], one["body"]["method"]
     kind, helps, hinders = _shapes().get((method, data["path"])) or _shapes().get((method, ""), ("", [], []))
     much = {"Stable": (1, 0), "Profoundly Stable": (2, 0), "Harsh": (1, 1), "Severe": (2, 2)}.get(kind, (0, 0))
-    return one["body"]["pb"] * ((kind == "Corrective") if mends else much[0] * _near(data["aspect"], tuple(helps)) - much[1] * _near(data["aspect"], tuple(hinders)))
+    return one["body"]["pb"] * ((kind == "Corrective") if mends else much[0] * _near(leads(one), tuple(helps)) - much[1] * _near(leads(one), tuple(hinders)))
 
 
 def halves(name: str) -> tuple[str, str]:
@@ -191,6 +208,18 @@ def nature(one: dict) -> str:
     return first if most >= PLAIN and most - next_ >= AHEAD else ""
 
 
+def first(one: dict) -> list[str]:
+    """The Ways of which somebody has learned the most arts, by the Dao Weight of the Handbook (chapter 7)."""
+    learned = {name: one["body"]["learned"].get(way["record"], 0) for name, way in every().items()}  # what a past taught them of a craft leads nobody
+    return [name for name, many in learned.items() if many == max(learned.values())]
+
+
+def leads(one: dict) -> str:
+    """The Way that leads them: of several with as many arts it is the one they have chosen, and until they choose, the one they woke to."""
+    ways, chosen = first(one), one["data"].get("leads", one["data"]["aspect"])
+    return chosen if chosen in ways else ways[0]
+
+
 def tried(scene) -> str:
     """The very opposite of their nature, if their day has it in it: that is a day that puts them to the test."""
     way, lines = ACROSS.get(nature(scene.actor)), signs.of(scene.world, scene.actor)["now"]["lines"]
@@ -198,9 +227,8 @@ def tried(scene) -> str:
 
 
 def against(one: dict) -> str:
-    """The last thing they did that goes against all the rest of it, in their own words."""
-    other = ACROSS.get(nature(one))
-    return next((deed["text"] for deed in reversed(one["data"].get("deeds", [])) if deed["way"] == other), "")
+    """What they last did against all the rest of them and have not made up for, in their own words. ``unrest`` holds every deed of the kind until a deed of their own nature takes the last one back."""
+    return next(reversed(one["data"].get("unrest", [])), "")
 
 
 def words(one: dict) -> str:
@@ -232,11 +260,11 @@ def answers(scene, text: str, ask) -> dict:
     data["lived"] = lived | {way: lived.get(way, 0) + 1}
     data["deeds"] = [*data.get("deeds", []), {"text": text, "way": way}][-KEPT:]
     if "path" in data and way == mine:
-        data.update(calm=data.get("calm", 0) + 1 + (moves or bool(tried(scene))), unrest=max(0, data.get("unrest", 0) - 1))
+        data.update(calm=data.get("calm", 0) + 1 + (moves or bool(tried(scene))), unrest=data.get("unrest", [])[:-1])
         order = TRUE
         marks.append({"type": "rest", "text": "Something in you has come to rest, and wants to be put into words: you find it under You" if ripe(one) else "Something in you comes to rest"})
     elif "path" in data and way == ACROSS.get(mine):
-        data["unrest"] = data.get("unrest", 0) + 1
+        data["unrest"] = [*data.get("unrest", []), text]
         order = AGAINST
         marks.append({"type": "odds", "text": "Something in you pulls the other way"})
     return {"with": OF[hour] == way, "order": order.format(name=one["name"]), "marks": marks}
@@ -244,17 +272,17 @@ def answers(scene, text: str, ask) -> dict:
 
 def night(one: dict) -> list[dict]:
     """What sleep does to somebody who is at odds with themselves: now and then their qi goes the wrong way."""
-    data, unrest = one["data"], one["data"].get("unrest", 0)
-    if unrest < ASTRAY or mortal.chance.random() >= unrest / 10:
+    data, unrest = one["data"], one["data"].get("unrest", [])
+    if len(unrest) < ASTRAY or mortal.chance.random() >= len(unrest) / 10:
         return []
     lost = min(mortal.hp(one) - 1, mortal.roll("2d6")[0])
-    data.update(hurt=data.get("hurt", 0) + lost, attained=data.get("attained", 0) * 3 // 4, unrest=unrest - 2)
+    data.update(hurt=data.get("hurt", 0) + lost, attained=data.get("attained", 0) * 3 // 4, unrest=unrest[:-2])
     return [{"type": "odds", "text": f"In the night {one['name']}'s qi went the wrong way: {lost} hit points and a quarter of what was gathered are lost"}]
 
 
 def dream(one: dict) -> str:
     """What comes back at night to somebody who has gone against themselves."""
-    deed = one["data"].get("unrest") and against(one)
+    deed = against(one)
     return f" In the night they did this once more, and could not stop: {deed} Begin with that dream, in two sentences, from inside and a little wrong." if deed else ""
 
 
@@ -273,7 +301,7 @@ def claim(one: dict, said: str) -> str:
 def view(one: dict) -> dict:
     """What the player sees of all this: what they did, how it sits with them, and what they have said."""
     data = one["data"]
-    odds = ODDS[min(data.get("unrest", 0), len(ODDS) - 1)]
+    odds = ODDS[min(len(data.get("unrest", [])), len(ODDS) - 1)]
     return {"words": data.get("dao", ""), "deeds": [deed["text"] for deed in reversed(data.get("deeds", []))],
             "odds": odds and f"{one['name']} {odds}.", "ripe": ripe(one)}
 

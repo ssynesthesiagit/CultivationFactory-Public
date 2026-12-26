@@ -114,7 +114,7 @@ def _leader(scene, war: dict) -> dict:
 def off(world, one: dict) -> None:
     """Somebody who came with the others is gone with them, and nobody fights them again."""
     world.bodies.end(one)
-    world.change(one["id"], place=None, data={key: value for key, value in one["data"].items() if key not in ("project", "path", "bears")})
+    world.change(one["id"], place=None, data={key: value for key, value in one["data"].items() if key not in ("project", "path", "version", "bears")})
 
 
 def _names(world, ids: list[int]) -> str:
@@ -133,10 +133,10 @@ def begins(scene, ours: list[str], theirs: list[str]) -> str:
     few = lambda side: [part for part in side if fight.count(part) <= fight.SIDE]
     crowd = lambda side: next((fight.CROWD.match(part)[2] for part in side if part not in few(side)), "")
     rank = lambda what: mind.level({"name": "", "about": f"{fight.one_of(what)}, aged 20", "data": {}}) if what else 0
-    if not (they := crowd(theirs)) or not rank(they) or rank(they) // 5 != one["body"]["level"] // 5:
+    if not (they := crowd(theirs)) or not rank(they) or mortal.realm(rank(they)) != mortal.realm(one["body"]["level"]):
         return ""
     friends, known = ([each for each in fight.ready(scene, fight.side(scene, few(side))) if each is not one] for side in (ours, theirs))
-    known = [each for each in known if fight.level(each) // 5 == one["body"]["level"] // 5]  # whoever stands a realm above has their like to look for in all this
+    known = [each for each in known if mortal.realm(fight.level(each)) == mortal.realm(one["body"]["level"])]  # whoever stands a realm above has their like to look for in all this
     for each in (*friends, *known):
         world.change(each["id"], data={**each["data"], "level": mind.level(each)})
     strong = [sum(map(fight.count, side)) for side in (ours, theirs)]

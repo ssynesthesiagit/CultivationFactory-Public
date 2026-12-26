@@ -105,7 +105,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), **dict.fromkeys(("accuse", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), **dict.fromkeys(("accuse", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -116,16 +116,20 @@ def climbs(scene, words: str, ask) -> tuple[str, str] | None:
 
 def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
-    if not scene.actor["data"].get("errand") and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    if not scene.leads and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "sleep", ""
+
+
+def talk(scene, words: str, ask) -> dict:
+    """What this passage is if they turn to another player's character. What the players have to say to each other is theirs, and as long as they like."""
+    other = _turned(scene, words, ask)
+    return other and {"order": BESIDE.format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]} or {}
 
 
 def beat(scene, words: str, ask, away: bool = False) -> dict:
     """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``.
     ``away`` if they have turned away from it for certain."""
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
-    if other := _turned(scene, words, ask):  # what the players have to say to each other is theirs, and as long as they like
-        return {"order": BESIDE.format(name=name, other=other["name"]), "left": left, "next": other["id"]}
     if away or left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
@@ -368,7 +372,7 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
     """The moves that are left after a passage. ``comes`` is what the world has brought in the middle of it. At the gate, once the bell has been struck, everybody has one, and an end that a fight or a wound has cut short is still to come."""
     if comes:
         scene.party["data"].pop("behind", None)
-        return 0 if great.busy(scene) or scene.actor["data"].get("errand") else 2
+        return 0 if great.busy(scene) or scene.leads else 2
     if "onward" in told and not leapt or "left" not in told and rung(scene):
         return 1
     return AFTER[kind] * len(scene.living) or int("threat" in scene.party["data"]) if kind in AFTER and not leapt else told.get("left", scene.party["data"].get("scene", 0))

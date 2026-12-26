@@ -1,7 +1,7 @@
 """Money on a bout that others have in front of the player, in what they pay with at home.
 
 How good a side is goes by its levels, as the game's own fights turn out: one level more wins about seven times in ten, two nearly
-nine. Whoever holds the stakes keeps a tenth. A bet is laid as the bout begins, with a press or in the player's own words.
+nine. Whoever holds the stakes keeps a tenth. A bet is laid as the bout begins, with a press or in the player's own words. If it is a friend's bout, it waits for the friend all the same.
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import json
 import re
 
 from . import standing
+from .great import NUMBER
 from .world import listed
 
 KEEPS, BETTER = .9, 2.5  # the part of a stake that is played for, and how much likelier each level makes it to win
@@ -45,7 +46,7 @@ def view(scene, now: dict, levels: list[list[int]]) -> dict | None:
 
 def said(scene, sides: list[str], words: str, ask) -> str:
     """The bet in the player's own words, as the page sends it: the side, and how much."""
-    if not LAYS.search(words) or not purse(scene):
+    if not (LAYS.search(words) or NUMBER.search(words)) or not purse(scene):
         return ""
     what, _, much = ask(BETS, ASKED.format(*sides, words), STAKE.format(" | ".join(map(json.dumps, sides)))).partition(" | ")
     return f"bet {int(what in (f'{sides[1]} wins', f'{sides[0]} loses'))} {much}" if much else ""

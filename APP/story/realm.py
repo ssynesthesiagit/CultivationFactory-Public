@@ -17,6 +17,7 @@ from .trial import STAY
 
 RACE = 3  # so many answers that hold, or that do not, and it is over
 BEARS = ((5, 13, 2), (10, 14, 3), (15, 15, 3), (99, 16, 4))  # by how much somebody carries into it: what an answer is rolled against, and the d6 of a wound
+HARDER = 2  # and so much more for every realm above the Foundation
 UNREADY, READY = 2, -2  # with nothing prepared, and with two things or more
 
 FRAME = """HEAVENLY TRIBULATION. {name} sits in {place}, the wall inside them has given way, and Heaven tries whoever goes past it. It comes as {forms}. Until it is over these rules outrank the ones above. {name} is "you" and does not leave the spot. What steps out of the storm is as real to {name} as a blade; whoever else is there sees only the weather and {name}. The game rolls for every answer.
@@ -99,7 +100,7 @@ def weighs(scene) -> int:
     one, world, data = scene.actor, scene.world, scene.actor["data"]
     broken = world.one("SELECT count(*) n FROM thing WHERE kind='promise' AND state='broken' AND holder=?", one["id"])["n"]
     killed = world.one("SELECT count(DISTINCT t.id) n FROM thing t JOIN note n ON n.thing=t.id AND n.kind='change' WHERE t.kind='person' AND t.state='dead' AND instr(n.text,?)", one["name"])["n"]
-    return 3 + 2 * min(3, broken) + min(4, killed) + 3 * ("past" in data) + data.get("unrest", 0) + data.get("pills", 0) + sum(mark["weight"] for mark in data.get("marks", []))
+    return 3 + 2 * min(3, broken) + min(4, killed) + 3 * ("past" in data) + len(data.get("unrest", [])) + data.get("pills", 0) + sum(mark["weight"] for mark in data.get("marks", []))
 
 
 def foreseen(scene) -> dict:
@@ -133,16 +134,22 @@ def storm(scene) -> dict:
     stage = lambda form, text, held="", **more: {"form": form, "text": text.format(**given), "held": held, **more}
     drawn = lambda form: own(forms()[form]["Stage"])
     blows = mortal.chance.sample(forms()[force]["Stage"], 4)
-    face = f"{name} once did this, against everything else they have done: {deed}" if (deed := dao.against(one)) else f"{name} may yet come to this. {dao.aspects()[data['aspect']]['shadow']}"
+    face = f"{name} once did this, against everything else they have done: {deed}" if (deed := dao.against(one)) else f"{name} may yet come to this. {dao.every()[dao.leads(one)]['shadow']}"
     sore = max(data.get("marks", []), key=lambda mark: mark["weight"], default=None)
     stages = [stage(force, blows[0]), stage(personal, drawn(personal), seen["held"]), stage("Heart Demon", drawn("Heart Demon"), face),
               stage(*("Foundation Trial", form) if (form := forming.storms(one)) else (force, blows[1]), **({"sore": f" It goes for what is hurt in them already, {sore['name']}: {sore['feels']}", "more": sore["weight"]} if sore else {})),
               stage(others[0][0], drawn(others[0][0]), others[0][2]) if others else stage(force, blows[2]), stage(force, blows[3])]
-    dc, dice = next((dc, dice) for most, dc, dice in BEARS if weighs(scene) <= most)
+    dc, dice = next((dc + HARDER * (mortal.realm(one["body"]["level"] + 1) - 1), dice) for most, dc, dice in BEARS if weighs(scene) <= most)
     left = lambda key: (row := dict(zip(("name", "touches", "text"), own([row for form in seen["forms"] for row in forms()[form][key]]).format(**given).split(" | ")))) | {"touches": row["touches"].split(", ")}
     return {"forms": seen["forms"], "omen": own(forms()[force]["Omen"]).format(**given), "strike": own(forms()[force]["Strike"]).format(**given), "stages": stages, "part": 0, "won": 0, "lost": 0,
             "dc": dc + (READY if len(ready) > 1 else 0 if ready else UNREADY), "dice": dice, "guard": ready.get("guard"), "ward": "ward" in ready, "seen": "read" in ready,
             "boon": left("Boon"), "scar": left("Scar"), "wound": own(scars.fits(one, "storm"))}
+
+
+def _blow(one: dict, more: int = 0) -> int:
+    """How many d6 the storm takes with one blow. In every realm it strikes as much harder as people there can bear more."""
+    trying = one["data"]["storm"]
+    return (trying["dice"] + trying.get("over", 0) + more) * mortal.realm(one["body"]["level"] + 1)
 
 
 def _presses(trying: dict) -> bool:
@@ -160,7 +167,7 @@ def words(scene) -> dict:
     one, trying = scene.actor, scene.actor["data"]["storm"]
     name, at = one["name"], trying["part"]
     left = trying["wound"]["feels"] if trying["won"] < RACE else trying["boon"]["text"] + (f" And this: {trying['scar']['text']}" if trying["lost"] == RACE - 1 else "")
-    return {"name": name, "place": scene.place["name"], "nature": dao.aspects()[one["data"]["aspect"]]["nature"], "forms": said(trying["forms"]), "omen": trying["omen"], "left": left,
+    return {"name": name, "place": scene.place["name"], "nature": dao.every()[dao.leads(one)]["nature"], "forms": said(trying["forms"]), "omen": trying["omen"], "left": left,
             "before": _stage(trying, at - 1, name), "coming": _stage(trying, min(at, len(trying["stages"]) - 1), name) + (STRIKE.format(strike=trying["strike"]) if _presses(trying) else ""),
             "guard": GUARD.format(name=name, guard=trying["guard"]["name"]) if trying.get("stepped") else ""}
 
@@ -175,7 +182,7 @@ def judged(scene, answer: str, ask) -> str:
 def meets(scene, answer: str, verdict: str, helped: bool) -> dict:
     """What comes of an answer: the roll, the wound, and how the race stands after it. ``helped`` if the hour is with them."""
     one, trying, (kind, _, skill) = scene.actor, scene.actor["data"]["storm"], verdict.partition(" ")
-    this, dice = trying["stages"][trying["part"] - 1], trying["dice"] + _presses(trying) + trying.get("over", 0)
+    this, dice = trying["stages"][trying["part"] - 1], _blow(one, _presses(trying))
     if kind == "PAID":
         trying["won"] += 1
         gift = next((item for item in treasures.among(scene.items(one["id"])) if item["name"].lower() in answer.lower()), None)
@@ -224,7 +231,7 @@ def after(scene, stumbles: int) -> list[dict]:
         world.happened(f"{guard['name']} stood guard over {one['name']} in {scene.place['name']} and took a blow of Heaven's storm that was meant for {one['name']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=[guard["id"], *scene.ids])
         for friend in scene.living:
             if friend["id"] == guard["id"]:
-                friend["data"]["hurt"] = friend["data"].get("hurt", 0) + min(mortal.hp(friend) - 1, mortal.roll(f"{trying['dice'] + 1}d6")[0])
+                friend["data"]["hurt"] = friend["data"].get("hurt", 0) + min(mortal.hp(friend) - 1, mortal.roll(f"{_blow(one)}d6")[0])
     over = lost(one)
     if not over and not last(one):
         trying["part"] += 1
@@ -243,6 +250,6 @@ def after(scene, stumbles: int) -> list[dict]:
            *scars.leave(one, "storm", 3 if broken else 2, holds=trying["boon"], **trying["wound"])]
     if broken:
         data["marks"].append(scar)
-    world.happened(f"{one['name']} reached for the {mortal.REALMS[(one['body']['level'] + 1) // 5]} in {scene.place['name']}, and Heaven's storm broke over them. The realm stands open in them and does not settle.",
+    world.happened(f"{one['name']} reached for the {mortal.REALMS[mortal.realm(one['body']['level'] + 1)]} in {scene.place['name']}, and Heaven's storm broke over them. The realm stands open in them and does not settle.",
                    place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
     return out + scarred * broken

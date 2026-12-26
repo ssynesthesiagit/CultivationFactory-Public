@@ -19,9 +19,14 @@ from .world import DAY
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
 WORTH = 200  # attainment points for coming through, times the level of the place
 LONE = "ON NO MAP, but {name} knows where they are, with the days as well: {names}."
-MOUTH = "{name} STANDS BEFORE {title}. How deep it goes nobody here can say, and what one sees is the only warning. Nobody gets in within a passage: whoever wants to go in says so, and then the game takes them in. One of the four choices is to go in."
+MOUTH = "{name} STANDS BEFORE {title}. How deep it goes nobody here can say, and what one sees is the only warning. Nobody gets in within a passage: whoever wants to go in says so, and then the game takes them in."
+LOCKED = "{name} STANDS BEFORE {title}, and it does not let anybody in who has not found out what opens it. Known to you alone: {entry} Whatever else they do leads past it and out behind it, and shows at most one more small true piece."
+WITHIN = "This land has a law of its own, and it holds for everybody in it, also for whoever lives there: {law} Let it be seen at work before anybody explains it. How it came to be, and how people live with it: {origin} {custom} Time: {clock} All of it takes them {inside} by the light in there, and the hour in your notes is the one outside. The way out, known to you alone until they find it: {exit} "
+SKILLS, RIDDLE, EASIER, WATCH = ("Arcana", "Investigation", "Insight", "Nature"), 16, 3, 6  # what one finds the way into a fold by, against what, how much every try helps the next, and the hours of one
 SHUT = "{name} has come through it, and it has closed for good. Nobody finds the mouth any more"
 FAR = "FAR PLACES that people here speak of, and nobody goes there without need, with the days on horses and boats and the days on foot: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
+FIRST = "\nThe first line, whatever it is called, is that they {does}, and it names the place: {title}."
+USES = "\nOne of the four turns to their own use what holds for everybody in this place: {law}"
 MANY = 8  # as many of them do people speak of
 
 
@@ -31,7 +36,7 @@ def every(region: str) -> dict[str, dict]:
 
 
 def _errand(road: dict) -> dict:
-    return {**road, "place": road["title"], "hours": 12, "danger": 3, "who": "", "wrongs": road["lines"]}
+    return {**road, "place": road["title"], "hours": road.get("hours", 12), "danger": 3, "who": "", "wrongs": road["lines"]}
 
 
 def found(scene) -> dict[str, dict]:
@@ -39,15 +44,34 @@ def found(scene) -> dict[str, dict]:
     return {title: _errand(road) for title, road in atlas.found(scene).items()}
 
 
+def taken(world) -> set[str]:
+    """Where somebody is just now."""
+    return {row["title"] for row in world.rows("SELECT json_extract(data,'$.errand.title') title FROM thing WHERE kind='player' AND state='' AND json_extract(data,'$.errand') IS NOT NULL")}
+
+
 def alone(scene) -> dict[str, dict]:
     """Those of them that the character knows of, nobody has come through, and nobody is in."""
-    taken = {row["title"] for row in scene.world.rows("SELECT json_extract(data,'$.errand.title') title FROM thing WHERE kind='player' AND state='' AND json_extract(data,'$.errand') IS NOT NULL")}
     knows = {row["name"] for row in scene.world.rows("SELECT name FROM thing WHERE kind='place' AND id IN (SELECT thing FROM knows WHERE who=?)", scene.actor["id"])}
-    return {title: road for title, road in found(scene).items() if title in knows - taken and "shut" not in road}
+    return {title: road for title, road in found(scene).items() if title in knows - taken(scene.world) and "shut" not in road}
+
+
+def shut(road: dict, one: dict) -> bool:
+    """Whether it is a fold (folds.py) and this character does not know what opens it."""
+    return "entry" in road and one["id"] not in road.get("knows", [])
+
+
+def ways(scene) -> dict[str, dict]:
+    """Every place that they can set out for and go into."""
+    return every(scene.land["key"]) | {title: road for title, road in alone(scene).items() if not shut(road, scene.actor)}
+
+
+def riddle(road: dict, one: dict) -> dict:
+    """What it takes to find out how one gets into a fold."""
+    return {"skill": max(SKILLS, key=lambda each: mortal.able(one, each)[2]), "dc": RIDDLE - EASIER * road.get("tried", 0), "hours": WATCH}
 
 
 def marked(scene, road: dict, **more) -> None:
-    """What this world has to know of a place on no map: what is "left" there, once somebody has gone in, and who has "shut" it."""
+    """What this world has to know of a place on no map: what is "left" there, once somebody has gone in, and who has "shut" it, and who "knows" what opens it."""
     now = scene.world.setting("found")
     scene.world.set("found", now | {road["title"]: now[road["title"]] | more})
 
@@ -63,13 +87,13 @@ def kept(world, region: str, name: str, about: str, keeper: str, own: dict) -> d
 
 
 def there(world, region: str, road: dict) -> dict:
-    return kept(world, region, road["title"], road["about"], road["keeper"], {"level": road["level"]})
+    return kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
 
 
 def hard(level: int, one: dict) -> int:
     """What every move is rolled against in a place of this level."""
-    own = one["body"]["level"]
-    return max(5, EVEN + LEVEL * (level - own) + REALM * (treasures.carried(level) - treasures.carried(own)))
+    own, stands = one["body"]["level"], lambda level: mortal.realm(level) + (level > 0)
+    return max(5, EVEN + LEVEL * (level - own) + REALM * (stands(level) - stands(own)))
 
 
 def harm(level: int, one: dict) -> str:
@@ -92,19 +116,29 @@ def prize(scene, road: dict, place: dict) -> int:
     In a place on no map it is a grade better, and mostly what a master has left there, and nobody gets at it before the end of the way."""
     new = lambda: treasures.draw(mortal.chance, grade(road), taken=treasures.there(scene.world))
     if "teaches" in road:
-        dead = None if "left" in road else manuals.legacy(scene, grade(road))
+        dead = None if "left" in road else manuals.legacy(scene, grade(road), road.get("way", ""))
         return road.get("left") or treasures.lay(scene.world, treasures.made(dead[0], **dead[1]) if dead else new(), None, scene.land["key"])
     if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):
         return left[0]["id"]
+    if "beast" in road:  # what somebody has left there who came for it
+        return treasures.perhaps(scene.world, treasures.FOUND[3][0], grade(road), place["id"], scene.land["key"])
     land = atlas.lost(scene, road["title"])
     return treasures.lay(scene.world, treasures.made({"kind": "map", "land": land}) if land else new(), place["id"], scene.land["key"])
 
 
 def page(scene) -> str:
-    if scene.actor["data"].get("errand") or scene.stays:
+    if scene.leads or scene.stays:
         return ""
     lone, here = alone(scene), {"name": scene.actor["name"], "title": scene.place["name"]}
-    return "\n".join([FAR.format(names=atlas.nearest(scene, every(scene.land["key"]), MANY)), *([LONE.format(**here, names=atlas.nearest(scene, lone, MANY))] if lone else []), *([MOUTH.format(**here)] if here["title"] in lone else [])])
+    return "\n".join([FAR.format(names=atlas.nearest(scene, every(scene.land["key"]), MANY)), *([LONE.format(**here, names=atlas.nearest(scene, lone, MANY))] if lone else []), *([(LOCKED if shut(road, scene.actor) else MOUTH).format(**road | here)] if (road := lone.get(here["title"])) else [])])
+
+
+def offers(scene) -> str:
+    """What one of the four choices is before a place on no map, and in a fold as soon as its law has shown itself."""
+    on, lies = scene.leads and scene.leads["data"]["errand"], alone(scene).get(scene.place["name"])
+    if on or scene.stays or not lies:
+        return USES.format(law=on["is"]["law"]) if on and on["part"] > 1 and "law" in on["is"] else ""
+    return FIRST.format(does="sit down before it and find out what opens it" if shut(lies, scene.actor) else "go in", title=lies["title"])
 
 
 def called(title: str, words: str) -> bool:
@@ -120,6 +154,6 @@ def _said(words: str) -> set[str]:
 def view(scene) -> list[dict]:
     """For the map. How deep a place on no map goes is seen by going in."""
     one = scene.actor
-    return [{key: road[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")} | ({"at": [road["at"][0] + 2, road["at"][1] - 3]} if "teaches" in road else {}) | ({"level": "?"} if "teaches" in road and "left" not in road else {
+    return [{key: road[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")} | ({"at": [road["at"][0] + 2, road["at"][1] - 3]} if "teaches" in road else {}) | ({"riddle": riddle(road, one)} if shut(road, one) else {"entry": road["entry"]} if "entry" in road else {}) | ({"level": "?"} if "teaches" in road and "left" not in road else {
         "level": road["level"], "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
         "grade": treasures.GRADES[grade(road)], "walked": road["title"] in one["data"].get("walked", [])}) for road in atlas.known(scene, every(scene.land["key"]) | alone(scene), 2)]

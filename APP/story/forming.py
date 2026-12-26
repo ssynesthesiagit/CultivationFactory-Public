@@ -138,8 +138,8 @@ def taken(one: dict) -> list[dict]:
 
 
 def storms(one: dict) -> str:
-    """What Heaven's storm makes of the Foundation that has come the furthest in them."""
-    form = max(_mine(one), key=lambda form: (form["proved"], form["named"]), default=None)
+    """What Heaven's storm makes of the Foundation that they stand on, or of the one that has come the furthest in them."""
+    form = one["body"]["foundation"] or max(_mine(one), key=lambda form: (form["proved"], form["named"]), default=None)
     return texts()[1][form["name"]]["storm"] if form else ""
 
 

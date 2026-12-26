@@ -187,6 +187,27 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     table.undo_level(made)
     table.undo_level(made)
 
+    # A level offers only what the journal has open: an art of an Aspect that is not theirs is learned without the Aspect.
+    menus, known = rules.menus, table_advance.known(leveling.stand(made)["sheet"])["aspects"]
+    aspect, art = next((row["id"], key) for row in menus.aspects if row["id"] not in known for key in menus.talents_of[row["id"]] if menus.talents[key]["open"] and menus.talents[key]["minimum"] == 1)
+    offered = lambda: {aspect, art} & {option["id"] for step in leveling.look(made, 5, {})["steps"] for option in step["options"]}
+    assert not offered()
+    leveling.ways.write(made, aspect, "heard")
+    leveling.ways.write(made, art, "seen", "Shen")
+    assert offered() == {art}
+    leveling.rise(made, 5, leveling.look(made, 5, {"training:5": [art]}, fill=True)["choices"])
+    learned = leveling.stand(made)["sheet"]["aspects_and_talents"]
+    assert art in learned["learned_talent_record_ids"] and aspect not in learned["aspect_record_ids"]
+    table.undo_level(made)
+
+    # When the Aspects they know have no art left, the level's own art waits; it is owed as soon as another Aspect has one for them.
+    few = state.creation.make(core.fill(rules, {"id": "few", "level": 7, "power": "heroic", "choices": {"path": ["tianxia.path.spirit_awakening"], "aspect": ["tianxia.aspect.water"]}}, seed=3))
+    leveling.rise(few, 8, leveling.look(few, 8, {}, fill=True)["choices"])
+    assert leveling.stand(few)["saved"]["levels"][-1]["waiting"] == 1
+    leveling.ways.write(few, "tianxia.aspect.sword", "taught", "Shen")
+    owing, = (step for step in leveling.look(few, 9, {"training:9": ["tianxia.aspect.sword"]})["steps"] if step["slot"] == "talent:9")
+    assert owing["needs"] == 2
+
     high = leveling.look(made, 16, {}, fill=True)  # each level from 15 on brings an Immortal Art, which may be raised from a technique of the same levels
     first, second = high["designs"]["immortal"]
     assert not high["missing"] and not high["dropped"] and first["source"] != second["source"]

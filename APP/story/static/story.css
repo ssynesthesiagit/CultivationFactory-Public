@@ -96,6 +96,7 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 .life:hover strong { color: var(--cf-link-hover); }
 .life-last { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .the-dead .hanzi { color: var(--cf-faint); }
+.credits { margin-top: var(--space-6); color: var(--cf-muted); overflow-wrap: anywhere; }
 
 /* The birth */
 .birth { display: grid; grid-template: "head head" "how how" "slip facts" "who facts" 1fr "act act" / minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
@@ -248,6 +249,7 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 :is(.group, .blind) summary { color: var(--cf-muted); cursor: pointer; }
 :is(.group, .blind) summary strong { color: var(--cf-text); font-weight: 600; }
 .group details p { margin: var(--space-2) 0; white-space: pre-line; }
+.plain .note { white-space: pre-line; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; padding: var(--space-2) 0; border: 0; border-top: 1px solid var(--cf-line); border-radius: 0; color: var(--cf-muted); font-weight: 400; line-height: 1.45; text-align: left; }
 .row strong { color: var(--cf-text); font-weight: 600; }
 button.row:hover:not(:disabled) { background: none; }

@@ -84,6 +84,8 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
+    if asked["kind"] == "lot":  # what somebody has taken from a beast (beasts.py)
+        return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
 
@@ -128,7 +130,7 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if spec["kind"] in ("strange", "map"):
+    if spec["kind"] in ("strange", "map", "lot"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:
@@ -310,7 +312,7 @@ def passed(scene, passage: str, ask, counted) -> list[dict]:
     near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not counted(item)]
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
-        if item["id"] in scene.moved or item["id"] == scene.sought or item["id"] not in hidden and spoken(item, passage):
+        if item["id"] in scene.moved or item["id"] == scene.sought or item["id"] not in hidden | scene.given and spoken(item, passage):
             has = scene.world.thing(item["holder"])
             hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
             who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",
