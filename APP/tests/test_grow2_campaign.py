@@ -118,6 +118,9 @@ def test_one_art_for_each_level_from_fifteen(tmp_path):
     s.keep_immortal_arts(PID, [ART])
     with pytest.raises(TabletopError, match="next level"):
         s.keep_immortal_arts(PID, [ART, {**ART, "name": "A second one"}])
+    reworded = {**ART, "idea": "Said anew, with the same pieces."}
+    s.keep_immortal_arts(PID, [reworded])
+    assert service(tmp_path).combat._factory_owner_sheet(PID)["immortal_arts"] == [reworded]
 
 
 def test_insight_minimum_prerequisites_uniqueness_and_repeat_limits(tmp_path):

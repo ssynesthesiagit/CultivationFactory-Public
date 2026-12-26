@@ -3042,7 +3042,7 @@ class TabletopService:
         why = [reason for design in new for reason in workshop.why_not(design)] or ["Another Immortal Art comes with the next level."] * (len(designs) > max(workshop.places, len(old)))
         if why:
             raise TabletopError("TABLETOP_ART_NOT_LEGAL", " ".join(why), 409)
-        saved["immortal_arts"] = [old.get(immortal.key_of(design)) or {"design": design, "note": "", "cl": workshop.who["cl"], "at": table_advance.now()} for design in designs]
+        saved["immortal_arts"] = [{**(old.get(immortal.key_of(design)) or {"note": "", "cl": workshop.who["cl"], "at": table_advance.now()}), "design": design} for design in designs]
         self._save_campaign_growth(project_id, saved)
         return self.advancement(project_id)
 
