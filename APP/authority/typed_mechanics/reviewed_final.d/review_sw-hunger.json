@@ -369,6 +369,7 @@
        "effects": [
         {
          "type": "general_flight",
+         "wings": true,
          "applies_to": "self",
          "speed_ft": 60,
          "duration": "one_minute"

@@ -130,7 +130,6 @@
   "smothered": {"no_reactions": true, "concentration_mode": "DISADVANTAGE", "healing_minus_source_pb": 2, "companions": ["no_temp_hp"]},
   "kindled": {},
   "ignore_difficult": {"ignore_difficult": true},
-  "embodied_domain_ground": {"ignore_difficult": true, "pill_tone": "beneficial"},
   "starpath_step": {"ignore_difficult": true, "magical": true, "pill_tone": "beneficial"},
   "court_of_steps": {"ignore_difficult": true, "pill_tone": "beneficial"},
   "rest_hold": {"speed_zero": true},

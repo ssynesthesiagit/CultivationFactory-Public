@@ -174268,28 +174268,141 @@
    "typing_status": "reviewed_final"
   },
   "insight.embodied-domain": {
-   "effects": [
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "d3a4aa3f61496f5b790f6ef6e0c4c6e1133ba2f87b6a4adebacabfc9db3dfb28",
+   "automation_coverage": "FULL",
+   "typing_status": "reviewed_final",
+   "upgrades": [
     {
-     "type": "on_event",
-     "event": "area_made",
-     "by": "self",
-     "tagged": [
-      "Domain"
+     "of": [
+      "tianxia.talent.air.court_of_the_four_winds_air_domain",
+      "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
+      "tianxia.talent.ash.court_of_the_last_ember_ash_domain",
+      "tianxia.talent.athletics.court_of_ten_thousand_steps_martial_domain",
+      "tianxia.talent.barrage.court_of_falling_stars_martial_domain",
+      "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain",
+      "tianxia.talent.beauty.domain_of_the_perfect_moment",
+      "tianxia.talent.beauty.lotus_court_aura_beauty_domain",
+      "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain",
+      "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain",
+      "tianxia.talent.blood.crimson_court_blood_domain",
+      "tianxia.talent.brute.court_of_the_moving_mountain_martial_domain",
+      "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain",
+      "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant",
+      "tianxia.talent.dark.court_of_endless_night_darkness_domain",
+      "tianxia.talent.dark.court_of_endless_night_darkness_domain#domain",
+      "tianxia.talent.death.court_of_the_ninth_grave_death_domain",
+      "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact",
+      "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain",
+      "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain",
+      "tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain",
+      "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain",
+      "tianxia.talent.dual_wielding.court_of_twin_moons_martial_domain",
+      "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain",
+      "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain",
+      "tianxia.talent.fire.court_of_the_living_flame_fire_domain",
+      "tianxia.talent.flowers.garden_of_the_hundred_blossoms_flower_domain",
+      "tianxia.talent.flowing_river.court_of_returning_water_martial_domain",
+      "tianxia.talent.force.court_of_the_answering_world_force_domain",
+      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+      "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain",
+      "tianxia.talent.gravity.gravity_domain",
+      "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain",
+      "tianxia.talent.ice.ice_domain_palace_of_written_winter_domain",
+      "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
+      "tianxia.talent.imbuement.court_of_ten_thousand_mandates_domain",
+      "tianxia.talent.ink.ink_domain",
+      "tianxia.talent.ink.ink_domain#ink_domain",
+      "tianxia.talent.iron_fist.court_of_one_hundred_forms_martial_domain",
+      "tianxia.talent.jester.court_of_words_without_offense_martial_domain",
+      "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+      "tianxia.talent.life.life_domain_hall_of_returning_breath_immortal_sanctuary_apex",
+      "tianxia.talent.life.vital_court_field_life_domain",
+      "tianxia.talent.lightning.court_of_charged_paths_domain",
+      "tianxia.talent.magma.court_of_the_living_volcano_domain",
+      "tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades",
+      "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain",
+      "tianxia.talent.music.court_of_resonant_measure_domain",
+      "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+      "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+      "tianxia.talent.pressure_points.chamber_of_nine_gates_domain",
+      "tianxia.talent.pressure_points.sovereign_meridian_techniques#meridian_stillness_field",
+      "tianxia.talent.puppetry.puppet_theater_domain",
+      "tianxia.talent.qiweaving.court_of_ten_thousand_currents_domain",
+      "tianxia.talent.radiance.court_of_unshadowed_dawn_domain",
+      "tianxia.talent.retribution.court_of_the_awaiting_blade_domain",
+      "tianxia.talent.sabers.domain_of_the_unanswered_cut_domain_sovereign_stance",
+      "tianxia.talent.sand.court_of_ten_thousand_dunes_domain",
+      "tianxia.talent.scoundrel.court_of_ten_thousand_empty_sleeves_domain",
+      "tianxia.talent.shadow.court_of_the_second_silhouette_domain",
+      "tianxia.talent.shield.court_of_ten_thousand_turning_faces_domain",
+      "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain",
+      "tianxia.talent.sniper.court_of_the_unerring_line_domain",
+      "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
+      "tianxia.talent.space.spatial_domain",
+      "tianxia.talent.space.spatial_domain.nascent_soul",
+      "tianxia.talent.spear.spear_pressure_domain",
+      "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#court_between_breaths",
+      "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain",
+      "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass",
+      "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation",
+      "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_intent_manifestation",
+      "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_pressure",
+      "tianxia.talent.the_hidden_eye.court_of_the_hidden_eye_martial_domain",
+      "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain",
+      "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom",
+      "tianxia.talent.trap.court_of_the_hidden_nail_domain",
+      "tianxia.talent.unmaking.fifth_sixth_ruin_forms#fifth_ruin_form_domain_of_collapse",
+      "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain",
+      "tianxia.talent.void.court_of_the_empty_horizon_domain",
+      "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain",
+      "tianxia.talent.water.court_of_the_endless_tide_domain",
+      "tianxia.talent.wax.court_of_ten_thousand_candles_wax_domain",
+      "tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain",
+      "tianxia.talent.weapons.core_formation_cl_10#court_of_ten_thousand_weapons",
+      "tianxia.talent.weather.court_of_changing_skies_domain",
+      "tianxia.talent.wrestling.court_of_the_closed_distance_domain",
+      "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain",
+      "tianxia.talent.yin.yin_domain_court_of_waning_return_domain"
      ],
      "effects": [
       {
        "type": "choose_effects",
        "name": "Embodied Domain",
+       "applies_to": "self",
        "count": 1,
        "options": [
         {
          "label": "+1 AC",
          "effects": [
           {
-           "type": "ac_bonus",
+           "type": "state",
+           "name": "embodied_domain",
+           "label": "Embodied Domain: +1 AC",
            "applies_to": "self",
-           "flat": 1,
-           "duration": "concentration"
+           "rule": {
+            "ac": 1
+           }
           }
          ]
         },
@@ -174297,10 +174410,11 @@
          "label": "Speed +10 feet",
          "effects": [
           {
-           "type": "speed",
+           "type": "state",
+           "name": "embodied_domain",
+           "label": "Embodied Domain: Speed +10 feet",
            "applies_to": "self",
-           "flat": 10,
-           "duration": "concentration"
+           "speed_delta": 10
           }
          ]
         },
@@ -174308,15 +174422,15 @@
          "label": "Advantage on Strength saves",
          "effects": [
           {
-           "type": "advantage",
+           "type": "state",
+           "name": "embodied_domain",
+           "label": "Embodied Domain: Advantage on Strength saves",
            "applies_to": "self",
-           "roll_target": {
-            "kind": "save",
-            "abilities": [
-             "STR"
-            ]
-           },
-           "duration": "concentration"
+           "rule": {
+            "save_mode": {
+             "STR": "ADVANTAGE"
+            }
+           }
           }
          ]
         },
@@ -174324,15 +174438,15 @@
          "label": "Advantage on Constitution saves",
          "effects": [
           {
-           "type": "advantage",
+           "type": "state",
+           "name": "embodied_domain",
+           "label": "Embodied Domain: Advantage on Constitution saves",
            "applies_to": "self",
-           "roll_target": {
-            "kind": "save",
-            "abilities": [
-             "CON"
-            ]
-           },
-           "duration": "concentration"
+           "rule": {
+            "save_mode": {
+             "CON": "ADVANTAGE"
+            }
+           }
           }
          ]
         },
@@ -174357,19 +174471,7 @@
             "slashing",
             "thunder"
            ],
-           "pick": 1,
-           "duration": "concentration"
-          }
-         ]
-        },
-        {
-         "label": "Ignore Difficult Terrain",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "embodied_domain_ground",
-           "applies_to": "self",
-           "duration": "concentration"
+           "pick": 1
           }
          ]
         },
@@ -174387,30 +174489,7 @@
       }
      ]
     }
-   ],
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "after": null,
-   "options": null,
-   "min_cp_cost": null,
-   "text_sha256": "d3a4aa3f61496f5b790f6ef6e0c4c6e1133ba2f87b6a4adebacabfc9db3dfb28",
-   "automation_coverage": "FULL",
-   "typing_status": "reviewed_final"
+   ]
   },
   "insight.erased-name": {
    "effects": [

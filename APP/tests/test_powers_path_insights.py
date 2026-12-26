@@ -107,6 +107,24 @@ def test_heavenly_footwork_costs_stamina_and_no_action():
     assert "ignore_difficult" in status(f.me)
 
 
+@pytest.mark.parametrize("domain,button,pick,more", [
+    ("illusion.illusion_domain_court_of_false_premises_domain", "Illusion Domain: Court of False Premises", "+1 AC", 1),  # its area gives AC too
+    ("air.court_of_the_four_winds_air_domain", "Court of the Four Winds", "Speed +10", 10),  # its area gives Speed too
+    ("barrage.court_of_falling_stars_martial_domain", "Court of Falling Stars", "+1 AC", 1),  # it makes no area
+])
+def test_embodied_domain_is_asked_once_adds_to_the_domain_and_ends_with_it(domain, button, pick, more):
+    totals = []
+    for insight in ((), ("embodied-domain",)):
+        f = fight(*insight, "tianxia.talent." + domain, qi=30, cl=20)
+        with picking(pick):
+            f.me_uses(button)
+        totals.append(f.me.armor_class + f.e._ac_modifier(f.me) + f.e._effective_speed(f.me))
+    given = [e.payload["condition_id"] for e in f.e.events if e.event_type == "CONDITION_APPLIED"].count("condition:typed.state.embodied_domain")
+    assert (given, totals[1] - totals[0]) == (1, more)
+    lasts = {c.condition_id.rsplit(".", 1)[-1]: c.expires_on for c in f.me.conditions.values() if ".state." in c.condition_id}
+    assert lasts["embodied_domain"] == ("CONCENTRATION_END" if f.me.concentration else lasts["court_of_falling_stars"])
+
+
 def test_karmic_debt_turns_one_failed_save_into_a_success():
     f = fight("legacy-karmic-debt")
     results = []

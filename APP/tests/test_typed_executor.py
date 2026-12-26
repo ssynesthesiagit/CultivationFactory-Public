@@ -1640,6 +1640,15 @@ def test_engpush337_ten_thousand_lantern_road_allies_ignore_difficult_terrain():
     assert motion.ignores_difficult(fight.e, fight.foe) is False
 
 
+def test_the_immortal_hosts_march_carries_its_musician_too():
+    from combat import motion
+    from tests.foundation_fight import Fight
+
+    fight = Fight(["tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host"], cl=18, qi=10)
+    fight.me_uses("March of the Immortal Host")
+    assert [motion.ignores_difficult(fight.e, who) for who in (fight.me, fight.ally, fight.foe)] == [True, True, False]
+
+
 # NAMEDSTATE1D: per-ability named states now run as the general state / if_state pair (combat/ext/states.py), one
 # table row per retyped state. The printed form comes from the pinned Bible; the sibling benefit is what its own row
 # grants. The reader is a synthetic setup action, so the checked behaviour is the state, not an ability's add-on.
