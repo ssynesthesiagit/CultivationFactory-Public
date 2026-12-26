@@ -1559,7 +1559,8 @@
      "duration": "concentration"
     },
     {
-     "type": "ignore_difficult",
+     "type": "condition",
+     "condition": "ignore_difficult",
      "applies_to": "allies_in_area",
      "duration": "concentration"
     },

@@ -170,7 +170,7 @@ def cushion(engine, actor, distance, less_by="fall_damage_less"):
         value = lambda key: formula_value(rule[key], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0] if rule.get(key) else 0  # noqa: E731
         feet, less = max(feet, value("fall_ignored_ft")), less + value(less_by)
     for row in _traits(engine, actor, "safe_fall"):
-        feet = max(feet, row["distance_ft"] if row.get("first") else distance if distance <= row["distance_ft"] else 0)
+        feet = max(feet, row["distance_ft"] if row.get("first") else distance if distance <= row.get("distance_ft", distance) else 0)
     for row in _traits(engine, actor, less_by):
         less += row.get("per_cl", 0) * cultivation_level(engine, actor) + formula_value(row.get("amount", 0), numbers_of(engine, actor))[0]
     return feet, less

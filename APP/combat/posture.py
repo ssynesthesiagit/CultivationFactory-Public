@@ -137,12 +137,12 @@ def escape_stage(grips: list[tuple[str, Any]]) -> list[tuple[str, Any]]:
     return pins or grips
 
 
-HOLDS = ("grappled", "restrained", "pinned", "bound", "chains_spatial_lock")
+HOLDS = ("grappled", "restrained", "pinned", "bound")
 PHYSICAL, SPIRITUAL = {"STR", "DEX", "CON"}, {"INT", "WIS", "CHA"}
 
 
 def is_hold(condition_id: str) -> bool:
-    """A grip, restraint, pin, Chains Bound or spatial hold, for escape reporting only."""
+    """A grip, restraint, pin or Chains Bound, for escape reporting only."""
     name = str(condition_id or "").rsplit(".", 1)[-1]
     return name in HOLDS
 

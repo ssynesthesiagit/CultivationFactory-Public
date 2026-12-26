@@ -241,7 +241,7 @@ Copy-Item -Recurse -Force (Join-Path $Dist "Tianxia Factory") $Portable
 Copy-Item -Recurse -Force $PrivatePython (Join-Path $Portable "Runtime\PrivatePython")
 New-Item -ItemType Directory -Force (Join-Path $Portable "BundledContent") | Out-Null
 $UserData = Join-Path $Portable "UserData"
-$UserDataDirectories = @("Database", "Inbox", "Exports", "InstalledContent", "Vendor", "Logs", "Backups", "security", "secrets", "WebView2")
+$UserDataDirectories = @("Database", "Inbox", "Exports", "Vendor", "Logs", "Backups", "security", "secrets", "WebView2")
 foreach ($relative in $UserDataDirectories) { New-Item -ItemType Directory -Force (Join-Path $UserData $relative) | Out-Null }
 Copy-Item -LiteralPath $Foundation -Destination (Join-Path $Portable "BundledContent")
 Copy-Item -LiteralPath (Join-Path $ScriptDir "README_FIRST_RUN.txt") -Destination (Join-Path $Portable "README_FIRST_RUN.txt")

@@ -9591,9 +9591,42 @@
      "numerator": 2,
      "denominator": 1,
      "hover_from_cl": 1
+    },
+    {
+     "kind": "safe_fall"
     }
    ],
-   "keeps_compiling": true
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "motion",
+     "rules": [
+      {
+       "kind": "ignore_difficult",
+       "magical": true
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.talent.athletics.powerful_wings_technique": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "hover_with_wings"
+    }
+   ]
+  },
+  "insight.embodied-domain": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "ignore_difficult",
+     "magical": true,
+     "while": "condition:typed.embodied_domain_ground"
+    }
+   ]
   },
   "tianxia.talent.athletics.flowing_pursuit_motion": {
    "block": "d20_rewrite",

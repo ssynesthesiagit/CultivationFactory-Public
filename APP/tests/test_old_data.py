@@ -132,9 +132,25 @@ def test_every_typed_number_is_printed_or_listed_with_a_reason():
     assert unprinted_numbers() == {row["id"]: row["numbers"] for row in listed}
 
 
+def effect_kinds(value):
+    """The kind of every effect row under value."""
+    if isinstance(value, dict):
+        yield from [value["type"]] if "type" in value else []
+        for name, item in value.items():
+            yield from effect_kinds(item) if name != "swap_types" else []  # damage types
+    elif isinstance(value, list):
+        for item in value:
+            yield from effect_kinds(item)
+
+
 def test_every_typed_effect_has_code_that_reads_it():
-    """An effect no code reads does nothing in a fight, and the ability must not claim it does."""
-    code = "\n".join(path.read_text(encoding="utf-8") for path in (APP / "combat").rglob("*.py"))
+    """An effect in neither table of handlers only prints its rule in a fight, and the ability must not claim more."""
+    from combat.effect_kinds import EFFECTS
+    from combat.typed_executor import BLOCKS
+
+    # filled in when the character is built, or read by the row they stand in
+    elsewhere = {"same_effects", "area_talents", "general_skill_expertise", "move_through", "summon_takes", "$gain",
+                 "rider"}  # the printed rule and nothing else
     records = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
-    kinds = {text for record in records.values() for key, text in strings(record.get("effects") or []) if key == "type"}
-    assert not {kind for kind in kinds if f'"{kind}"' not in code and f"'{kind}'" not in code}
+    kinds = set(effect_kinds([record.get("effects") or [] for record in records.values()]))
+    assert kinds - BLOCKS.keys() - EFFECTS.keys() == elsewhere

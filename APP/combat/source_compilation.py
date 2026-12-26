@@ -83,7 +83,8 @@ _FIELDS = {
     "forced_movement_reduction": frozenset({"kind", "distance_ft"}),
     "standing_cost": frozenset({"kind", "cost_ft"}),
     "free_crawl": frozenset({"kind"}),  # crawling costs no extra movement
-    "safe_fall": frozenset({"kind", "distance_ft", "first"}),  # a fall of at most this deals no damage; "first": nor do the first so many feet of a longer one
+    "safe_fall": frozenset({"kind"}),  # no fall hurts it; "distance_ft": only one of at most this; "first": nor do the first so many feet of a longer one
+    "hover_with_wings": frozenset({"kind"}),  # it Hovers while its own wings give it a Fly Speed
     "sees_own_areas": frozenset({"kind", "of"}),  # it sees through the areas it makes with abilities whose ids hold one of these words
     "crosses_creatures": frozenset({"kind"}),  # it moves through any creature's space, as Difficult Terrain; "hostile": "free": at no extra cost through an enemy's
     "walk_on_liquids": frozenset({"kind"}),  # water is ground it walks on, not something it swims
@@ -115,7 +116,7 @@ _FIELDS = {
 }
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
 # "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
-_OPTIONAL = {"technique_cheaper": frozenset({"once"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
+_OPTIONAL = {"safe_fall": frozenset({"distance_ft", "first"}), "technique_cheaper": frozenset({"once"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
              "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"}),
              "fall_damage_less": frozenset({"per_cl", "amount"}), "slam_damage_less": frozenset({"per_cl", "amount"})}
 _ROLES = frozenset({"act", "resist"})

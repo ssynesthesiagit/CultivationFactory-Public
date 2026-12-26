@@ -82,10 +82,10 @@ def _areas_limit_flight(engine):
 
 def _capability(engine, actor, excluded):
     hover = actor.hover
-    suspended = disabled = cannot_ascend = wing_hover = wing_grant = False
+    suspended = disabled = cannot_ascend = wing_grant = False
     # Independent support: a named condition the caller is about to remove must not
     # count as support for itself.
-    from .source_compilation import speed_grants
+    from .source_compilation import _traits, speed_grants
 
     rows = [condition.data for iid, condition in actor.conditions.items() if iid not in excluded]
     rows += speed_grants(engine, actor, ("fly",))
@@ -109,14 +109,13 @@ def _capability(engine, actor, excluded):
         if type(amount) is not int or amount < 0:
             raise ValueError("Fly Speed must be nonnegative integer feet")
         hover |= bool(row.get("flight_hover", 0))
-        wing_hover |= bool(row.get('flight_hover_requires_physical_wings', 0))
         rule = row.get("rule") or {}  # "It cannot fly": the word on a condition's rule; "unless it can Hover" is a zone's, read below
         suspended |= bool(row.get("flight_suspended", 0) or rule.get("flight_suspended"))  # held aloft
         disabled |= bool(row.get("flight_disabled", 0) or rule.get("flight_disabled") and not rule.get("flight_disabled_unless_hover"))
         cannot_ascend |= bool(row.get("cannot_gain_altitude", 0))
     from .movement_speeds import speed as mode_speed
     speed = mode_speed(engine, actor, 'fly', native=actor.fly_speed_ft, rows=rows)
-    if wing_hover:
+    if any(_traits(engine, actor, "hover_with_wings")):
         from .physiology import trait
         wing_grant = (actor.fly_speed_ft > 0 and trait(actor, 'physical_wings') is True) or any(
             row.get('physical_wings') == 1 and row.get('fly_speed_ft', 0) > 0 for row in rows)

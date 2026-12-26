@@ -402,7 +402,7 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
             weapons.append((int(row.parameters.get("expected_damage") or 0), row.source_definition_id, row, typed, attack))
     if weapons:
         value, source, row, typed, attack = max(weapons, key=lambda item: (item[0], item[1]))
-        group = attack_group(row, typed, attack)
+        group = attack_group(typed, attack)
         name, reach = row.display_name.removesuffix(" attack"), int(row.range_ft or 5)
     else:
         from .factory_compiler import unarmed_strike_weapon

@@ -5665,19 +5665,6 @@
    "cost": null,
    "effects": [
     {
-     "type": "passive_traits",
-     "applies_to": "self",
-     "traits": [
-      {
-       "kind": "movement_speed_grant",
-       "mode": "swim",
-       "basis": "walk",
-       "numerator": 1,
-       "denominator": 1
-      }
-     ]
-    },
-    {
      "type": "on_event",
      "event": "damaged",
      "by": "self",

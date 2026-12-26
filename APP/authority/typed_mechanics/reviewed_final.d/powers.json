@@ -54352,9 +54352,8 @@
            }
           },
           {
-           "type": "regain_focus",
-           "applies_to": "self",
-           "resource": "martial_focus"
+           "type": "martial_focus_regain",
+           "applies_to": "self"
           }
          ],
          "on_success": [],
@@ -59144,12 +59143,6 @@
     },
     {
      "type": "creature_passage",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
-    },
-    {
-     "type": "ignore_difficult",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
      "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -174373,10 +174366,10 @@
          "label": "Ignore Difficult Terrain",
          "effects": [
           {
-           "type": "ignore_difficult",
+           "type": "condition",
+           "condition": "embodied_domain_ground",
            "applies_to": "self",
-           "duration": "concentration",
-           "magical": true
+           "duration": "concentration"
           }
          ]
         },

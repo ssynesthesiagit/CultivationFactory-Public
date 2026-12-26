@@ -36,7 +36,6 @@ def test_portable_settings_keep_persistent_state_outside_runtime(tmp_path):
     )
     settings = ensure_owner_layout(paths)
     assert settings.db_path == package / "UserData/Database/foundry.sqlite3"
-    assert settings.packs_dir == package / "UserData/InstalledContent"
     assert settings.logs_dir == package / "UserData/Logs"
     assert settings.backups_dir == package / "UserData/Backups"
     assert settings.root_dir == package / "Runtime"

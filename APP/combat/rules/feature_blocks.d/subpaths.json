@@ -12,6 +12,18 @@
    ],
    "also": [
     {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "swim",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ]
+    },
+    {
      "block": "generate",
      "resource": "inner-sea_depth",
      "max": "pb",
