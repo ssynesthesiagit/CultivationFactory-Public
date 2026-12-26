@@ -1600,8 +1600,8 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
-    card = "Clear the Air\nRequires: CL 5+ (Cultivation Level)\nCurrent.\nYou push the air aside, and nothing that was thrown arrives. It lasts a breath."
-    assert arts.gist(arts.short(card, "Clear the Air")) == "Current. You push the air aside, and nothing that was thrown arrives."
+    card = "Clear the Air\nRequires: CL 5+ (Cultivation Level)\n1/Long Rest\nWhen you breathe in\nYou push the air aside, and nothing that was thrown arrives. It lasts a breath."
+    assert arts.gist(arts.short(card, "Clear the Air")) == "When you breathe in. You push the air aside, and nothing that was thrown arrives."
     who, world = disciple(play, aspect="Way of Ash", learned=["ASH_TAL_CINDER_BURST"], abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
     costly, third = next(one for one in seen["known"] if one["cost"]), seen["open"][0]

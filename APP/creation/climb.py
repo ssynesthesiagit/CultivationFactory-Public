@@ -27,7 +27,7 @@ PURPOSE = {
     "second_path": "A second Path brings its own power, its first features at once, and a pool of its own.",
     "method": "The Method feeds your Paths, so it has to teach both of them.",
     "key": "Attacks, saves and power of this Path use this ability.",
-    "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14 and 18.",
+    "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14, 18, 23 and 33.",
     "scar": "The mark the void leaves on you.",
     "foundation": "What your power stands on from now on.",
     "foundation_stage": "How well the Foundation was laid.",

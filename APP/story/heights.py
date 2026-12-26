@@ -25,7 +25,7 @@ def _given(way: str) -> dict[int, dict]:
     """What a Way is in whoever it leads, by the level at which that begins, as the Bible prints it: the name of the gift, what the player reads and what the game master is told."""
     text = (dao.ASPECTS / dao.every()[way]["file"]).read_text(encoding="utf-8").partition("## Mythic Realms")[2]
     rows = [(int(level), name, arts.plain(does).split(" | ")) for level, name, does in re.findall(r"^- \*\*[^*(]+\(CL (\d+)[^)]*\) — ([^:*]+):\*\* (.+)$", text, re.M)]
-    return {level: {"name": name, "text": "\n".join(does), "about": arts.short("\n".join(line for line in does if not line.startswith(NUMBERS)), name)} for level, name, does in rows}
+    return {level: {"name": name, "text": "\n".join(does), "about": arts.short("\n".join(line.rstrip(".") + "." for line in does if not line.startswith(NUMBERS)), name)} for level, name, does in rows}
 
 
 def gifts(one: dict) -> list[dict]:
