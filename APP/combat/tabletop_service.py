@@ -288,9 +288,7 @@ class TabletopService:
         self._last_commands: dict[str, float] = {}
         self.buttons = ButtonStore(Path(data_root) / "tabletop_buttons")
         self._names: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
-        # Geometry only: no engine, candidate ids or mutable menu rows retained.
-        self._area_previews: OrderedDict[tuple, tuple[tuple[int, int], ...]] = OrderedDict()
-        self._area_previews_lock = threading.Lock()
+        self._derived_lock = threading.Lock()  # the four caches below
         # Creature ids each viewer has been shown. Bounded to 256 viewers; in-process only, so a
         # restart forgets them and the browser then purges its unconfirmed marks (no state is written to disk).
         self._shown_ids_lock = threading.Lock()
@@ -671,7 +669,7 @@ class TabletopService:
         if engine is None:
             return {}
         key = (engine.state.state_version, len(engine.events))
-        with self._area_previews_lock:
+        with self._derived_lock:
             cached = self._initiative_cache.get(match_id)
             if cached is None or cached[0] != key:
                 totals = {event.actor_id: event.payload["total"] for event in engine.events
@@ -693,7 +691,7 @@ class TabletopService:
         from .fight_summary import build_summary
 
         key = (engine.state.state_version, len(engine.events))
-        with self._area_previews_lock:
+        with self._derived_lock:
             cached = self._summary_cache.get(match_id)
             if cached is None or cached[0] != key:
                 self._summary_cache[match_id] = (key, json.dumps(build_summary(engine, match_id), separators=(",", ":")))
@@ -942,8 +940,7 @@ class TabletopService:
         else:
             self._menu_descriptions(menu, engine)
             shapes = self._shapes(menu, engine)
-            with self._area_previews_lock:
-                self._round_areas(menu, engine, self._area_previews)
+            self._round_areas(menu, engine)
             if layer_key is not None:
                 # Exact saved-state/control key, JSON copies for mutable callers.
                 # Contains no viewer/fog data and no issued AI candidate cache.
@@ -1142,8 +1139,7 @@ class TabletopService:
             'decision_id': decision_id, 'state_version': state_version, 'active_actor_id': actor.entity_id,
             'legal_candidates': [c.model_dump(mode='json') for c in candidates]}}, actors, definitions, engine)
         self._menu_descriptions(menu, engine)
-        with self._area_previews_lock:
-            self._round_areas(menu, engine, self._area_previews)
+        self._round_areas(menu, engine)
         refusal = None if candidates else self._source_refusal(engine, actor, engine.action_catalog.get(source))
         result = {'decision_id': decision_id, 'state_version': state_version,
                   'source_definition_id': source, 'actions': menu['actions'],
@@ -1220,54 +1216,33 @@ class TabletopService:
         return rows
 
     @staticmethod
-    def _round_areas(menu: dict[str, Any] | None, engine: Any, cache: OrderedDict | None = None) -> None:
+    def _round_areas(menu: dict[str, Any] | None, engine: Any) -> None:
         """Where an aimed area lands, in its own shape: the engine's preview
         is a square block around the aim point; an Aspect is round, a line or cone runs from the user
         (combat/typed_executor.py in_area)."""
         if engine is None or not menu or not menu.get("actions"):
             return
+        from .area_projection import cells
         from .gate2_runtime_models import Position
-        from .typed_executor import area_cells
+        from .zones import wall_cells_for
 
-        if cache is None:
-            cache = OrderedDict()
         actor = engine.state.actors.get(menu.get("actor_id"))
         if actor is None:
             return
-        grid = engine.grid
-        geometry = (type(grid), grid.width, grid.height, grid.square_size_ft,
-                    frozenset(getattr(grid, "blocked", ()) or ()), actor.position.x, actor.position.y, actor.position.z,
-                    repr(grid.terrain_spans))
         for group in menu["actions"]:
             action = engine.action_catalog.get(group.get("source_definition_id"))
             area = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
             if not area.get("size_ft"):
                 continue
-            wall = area.get("shape") == "wall"
-            from .zones import wall_plan
-
-            shape = json.dumps(area, sort_keys=True, separators=(",", ":"))
-            plan = tuple(wall_plan(actor)) if wall else ()
             for option in group.get("options") or []:
                 preview, aim = option.get("area"), option.get("destination")
                 if not preview or not aim:
                     continue
-                key = (geometry, shape, plan, int(aim["x"]), int(aim["y"]), int(aim.get("z", 0)))
-                points = cache.get(key)
-                if points is None:
-                    if wall:  # the wall it would raise there, through the points its user laid out
-                        from .zones import wall_cells_for
-
-                        cells = wall_cells_for(engine, actor, Position.model_validate(aim), int(area["size_ft"]), int(area.get("thick_ft") or 5))
-                    else:
-                        cells = area_cells(engine, actor.position, Position.model_validate(aim), area)
-                    points = tuple((cell.x, cell.y, cell.z) for cell in cells)
-                    cache[key] = points
-                    while len(cache) > 4096:
-                        cache.popitem(last=False)
-                cache.move_to_end(key)
-                # Each option owns its JSON, even when its geometry is shared.
-                preview["affected_cells"] = [{"x": x, "y": y, **({"z": z} if z else {})} for x, y, z in points]
+                aim = Position.model_validate(aim)
+                # A wall it would raise there runs through the points its user laid out.
+                reached = (wall_cells_for(engine, actor, aim, int(area["size_ft"]), int(area.get("thick_ft") or 5)) if area.get("shape") == "wall"
+                           else cells(engine, actor.position, aim, area))
+                preview["affected_cells"] = [{"x": cell.x, "y": cell.y, **({"z": cell.z} if cell.z else {})} for cell in reached]
 
     @staticmethod
     def _shapes(menu: dict[str, Any] | None, engine: Any) -> dict[str, Any]:
@@ -1633,7 +1608,7 @@ class TabletopService:
 
         if engine is None:
             return {}
-        with self._area_previews_lock:
+        with self._derived_lock:
             version = engine.state.state_version
             cached = self._fog_cache.get(match_id)
             if cached is None or cached[0] != version:
@@ -1670,7 +1645,7 @@ class TabletopService:
 
         if engine is None or not declared(engine):
             return {}
-        with self._area_previews_lock:
+        with self._derived_lock:
             version = engine.state.state_version
             cached = self._light_cache.get(match_id)
             if cached is None or cached[0] != version:

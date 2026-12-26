@@ -223,3 +223,20 @@ def test_each_way_of_pinning_strike_spends_that_way_only():
     assert _lost(_engine(bundle), name + " (Martial Focus)")[0] == {"martial_focus": 1}
     for empty in (dict(qi=0, stamina=0), dict(martial_focus=0)):
         assert {n for n in _legal(_engine(bundle, **empty)) if n.startswith(name)} == {name, name + " (Martial Focus)"}
+
+
+def test_who_is_felled_by_the_answer_to_an_act_has_nothing_left_to_pay(monkeypatch):
+    """The answer to a Bonus Action drops the one who acts: the act is over, and only the end of the turn is left."""
+    from combat import life_state, prepared_attack
+    from tests.foundation_fight import Fight
+
+    fight = Fight(["tianxia.talent.monkey_style.core_monkey_mastery"], cl=10)
+
+    def felled(engine, actor, *_args):
+        actor.current_hp = 0
+        engine._defeat(actor, "test:answer")
+        return False
+    monkeypatch.setattr(life_state, "zero_hp", lambda *_args, **_kwargs: "DYING")
+    monkeypatch.setattr(prepared_attack, "act_begins", felled)
+    fight.me_uses("Capering Footwork")
+    assert [c.display_name for c in fight.e.legal_candidates()] == ["End inactive turn"]

@@ -5182,8 +5182,8 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                         # printed option must not run as a stored effect, and nothing is reduced to 0.
                         effects = [e for e in effects if not pending_healing_effect(e)
                                    and not (e.get("only_if_zero") and kind in ("healed", "temp_hp_gained"))]
-                    if kind in ("creature_hit", "healed", "damage_landed"):
-                        engine._typed_trigger_damage = event["amount"]
+                    if kind in ("creature_hit", "healed", "damage_landed", "moved"):
+                        engine._typed_trigger_damage = event["amount"] if event else moved_ft
                     _run_generic_effects(engine, watcher, answers, row, effects,
                                          **({"protects": event["actor"], "critical": event["critical"]} if kind == "creature_hit" else {}))
                     engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=watcher.entity_id, target_ids=(subject.entity_id,),

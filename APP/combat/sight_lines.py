@@ -162,6 +162,36 @@ def answers(grid):
     return grid.answers
 
 
+@lru_cache(maxsize=2)
+def _behind(width, height):
+    """Square -> the squares whose straight effect ray (space.effect_ray) crosses it, itself among them, both counted from where
+    the rays start: one bit for each square around it, row by row."""
+    from .space import effect_ray
+    out, row, middle = {}, 2*width-1, (2*width-1)*(height-1) + width-1
+    for dx in range(width):
+        for dy in range(height):
+            for x, y, _ in effect_ray((0, 0), (dx, dy))[1:]:
+                for across in (1, -1):
+                    for down in (1, -1):
+                        out[across*x, down*y] = out.get((across*x, down*y), 0) | 1 << middle + across*dx + down*dy*row
+    return out
+
+
+def walled_off(grid, origin):
+    """The test whether a square of the origin's own height is a wall, or lies behind one, for an effect that spreads from it."""
+    known, key = answers(grid), ('walled off', origin.x, origin.y, origin.z)
+    if key not in known:
+        walls = known.get(('walls', origin.z))
+        if walls is None:
+            walls = known['walls', origin.z] = [(x, y) for x, y in grid.blocked if grid.terrain_at((x, y, origin.z), 'BLOCKED')]
+        behind, hidden, row = _behind(grid.width, grid.height), 0, 2*grid.width-1
+        for x, y in walls:
+            hidden |= behind.get((x-origin.x, y-origin.y), 0)
+        bits, first = f'{hidden:b}'.zfill(row*(2*grid.height-1))[::-1], row*(grid.height-1-origin.y) + grid.width-1-origin.x
+        known[key] = lambda cell: bits[first+cell.x+cell.y*row] == '1'
+    return known[key]
+
+
 @lru_cache(maxsize=None)
 def _crossed_squares(dx, dy):
     """The squares a ray crosses between two squares this far apart, in order, counted from the first."""

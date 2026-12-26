@@ -2471,8 +2471,9 @@ class Gate2Engine:
                         with activation(self, actor, action, candidate, intent):
                             from .prepared_attack import act_begins
                             from .speech import _record
+                            from .victory import can_act
                             completed = act_begins(self, actor, candidate.kind.value, _record(action)[0], candidate)
-                            if completed is False and actor.active:  # what it would have cost is lost
+                            if completed is False and can_act(actor):  # what it would have cost is lost
                                 self._consume_economy(actor, action)
                                 self._spend_costs(actor, action.costs, action.source_definition_id)
                             if completed:

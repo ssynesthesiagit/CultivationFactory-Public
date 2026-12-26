@@ -21,11 +21,22 @@ Take the sketch for each technique that does what this person does in every figh
 Answer with these lines:
 IMAGE | the one thing out of this person's life that all their techniques are made of, in at most ten words: a tool, a gesture, a sound, a place, an animal, a saying
 {lines}"""
-LINES = """SKETCH {n} | the sketch for technique {n}
-CHANGE {n} | what is different about it
-WHY {n} | in one sentence of at most 16 words, what they made it for and which trick of their trade or their past is in it. Claim no effect that the sketch does not name
-SEEN {n} | in one sentence of at most 18 words, the gesture itself: what hand, weapon, foot or voice does, and what it looks or sounds like; for each technique another gesture. Stop before it lands: what it does to anybody is told elsewhere
-NAME {n} | two to five words as this person would call it: from what is seen, or a dry joke, or a line people know. No name of an art, no number, no two names built alike"""
+SAID = """WHY {n} | in one sentence of at most 16 words, what they made it for and which trick of their trade or their past is in it. Claim no effect that the sketch does not name
+SEEN {n} | in one sentence of at most 18 words, the gesture itself: what hand, weapon, foot or voice does, and what it looks or sounds like; for each technique another gesture. Stop before it lands: what it does to anybody is told elsewhere"""
+LINES = f"""SKETCH {{n}} | the sketch for technique {{n}}
+CHANGE {{n}} | what is different about it
+{SAID}
+NAME {{n}} | two to five words as this person would call it: from what is seen, or a dry joke, or a line people know. No name of an art, no number, no two names built alike"""
+ANEW = f"""A technique of this character has just been changed. It is still called {{name}}, and this was said of it before:
+- What it is for: {{idea}}
+- What is seen: {{picture}}
+
+THE SKETCH, as it is now, made of {{made_of}}:
+{{lines}}
+
+Say both once more about the same person, in the same voice and out of the same image, so that they fit the sketch as it is now. What was true only before the change goes. Use plain words, without words from the game and without numbers.
+Answer with these lines:
+{SAID}"""
 
 
 SYSTEM = """You make the techniques of a character in Tianxia, a tabletop game of cultivators in an ancient, half-imaginary China. Each technique is one idea out of this one life; two of the same person do different jobs."""

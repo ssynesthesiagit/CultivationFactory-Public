@@ -86,6 +86,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return (int(trigger_damage or 0) + 1) // 2, None
     if name == 'half_trigger':  # half of whatever the event brought: damage, healing, feet
         return int(trigger_damage or 0) // 2, None
+    if name == 'trigger_to_speed':  # "the same distance, up to its Speed"
+        return min(int(trigger_damage or 0), int(numbers["speed"])), None
     if name.startswith('trigger_tens'):  # the tens of feet the event brought: "trigger_tens", or "trigger_tens_20_4": only those over 20, at most 4
         over, most = [int(part) for part in name.split('_')[2:]] or (0, 20)
         return max(0, min(most, (int(trigger_damage or 0) - over) // 10)), None

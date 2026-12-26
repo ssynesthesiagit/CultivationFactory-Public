@@ -76,6 +76,12 @@ def test_a_divine_beast_works_its_miracle_once_a_scene(monkeypatch):
     h1.use(engine, "End turn", actor_id=h1.FOE)
     assert engine.state.actors[h1.FOE].current_hp < burnt, "the second sun bursts as the wolf's next turn starts"
     assert not [row.display_name for row in engine.legal_candidates() if row.display_name.startswith("The Miracle")]
+    h1.use(engine, "End turn")
+    openings = lambda: [row.display_name for row in engine.legal_candidates() if row.source_definition_id.startswith("system:blessing.")]
+    h1.use(engine, openings()[0], actor_id=h1.FOE)
+    h1.use(engine, "End turn", actor_id=h1.FOE)
+    h1.use(engine, "End turn")
+    assert engine.state.current_actor_id == h1.FOE and not openings(), "its opening is fulfilled once"
 
 
 def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):

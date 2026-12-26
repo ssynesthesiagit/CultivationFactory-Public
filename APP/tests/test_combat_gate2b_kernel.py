@@ -59,8 +59,8 @@ def test_roll_authority_is_platform_stable_and_critical_doubles_dice_only():
 def test_square_grid_blocking_cost_corner_los_cover_and_compression():
     grid = SquareGrid.load(ROOT / "combat_gate1/generated/Battlefield.json")
     assert not grid.in_bounds((-1, 0))
-    assert grid.shortest_path(Position(x=8, y=0), Position(x=9, y=0)) is None
-    path, cost = grid.shortest_path(Position(x=8, y=6), Position(x=9, y=6))
+    assert Position(x=9, y=0) not in grid.reachable(Position(x=8, y=0), movement_ft=5)
+    path, cost = grid.reachable(Position(x=8, y=6), movement_ft=10)[Position(x=9, y=6)]
     assert cost == 10  # Qi-hazard terrain cost 2.
     assert grid.distance_ft(Position(x=0, y=0), Position(x=2, y=2)) == 10
     assert grid.cover_bonus(Position(x=2, y=4), Position(x=8, y=4)) == 2

@@ -54,7 +54,7 @@ def elevation_surcharge(actor):
 
 
 def walk_edge_surcharge(engine, actor):
-    """Per-edge price callable for a ground walking search (SquareGrid.reachable's and shortest_path's edge_surcharge).
+    """Per-edge price callable for a ground walking search (SquareGrid.reachable's edge_surcharge).
 
     Every walking search whose cost is spent as movement passes this (flight.reachable, granted movement and the
     portable Combustive Step), so the offered price of an edge equals what the committed step charges. The gate2 step

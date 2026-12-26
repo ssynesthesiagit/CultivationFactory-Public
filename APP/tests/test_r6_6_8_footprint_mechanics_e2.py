@@ -85,17 +85,8 @@ def test_multicell_pathfinding_uses_all_occupied_cells_and_entered_terrain() -> 
     grid = SquareGrid(_grid_document(blocked={(2, 1)}, difficult={(1, 2)}))
     large = _large()
 
-    assert grid.shortest_path(
-        Position(x=0, y=0),
-        Position(x=1, y=0),
-        footprint=large,
-    ) is None
-    assert grid.shortest_path(
-        Position(x=0, y=0),
-        Position(x=2, y=0),
-        footprint=large,
-        occupied_cells={(3, 1)},
-    ) is None
+    assert Position(x=1, y=0) not in grid.reachable(Position(x=0, y=0), movement_ft=100, footprint=large)
+    assert Position(x=2, y=0) not in grid.reachable(Position(x=0, y=0), movement_ft=100, footprint=large, occupied_cells={(3, 1)})
 
     multiplier = grid.movement_step_multiplier(
         Position(x=0, y=1),

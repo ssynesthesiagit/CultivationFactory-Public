@@ -467,67 +467,6 @@ class SquareGrid:
                 multiplier = max(multiplier, 2)
         return multiplier + extra_step_multiplier
 
-    def shortest_path(
-        self,
-        start: Position,
-        goal: Position,
-        *,
-        occupied_cells: Iterable[Position | tuple[int, int]] | None = None,
-        max_cost_ft: int | None = None,
-        footprint: Any | None = None,
-        edge_allowed: Callable[[Position, Position], bool] | None = None,
-    ) -> tuple[tuple[Position, ...], int] | None:
-        """Shortest legal route; edge_limit may further cap cumulative cost at each step."""
-        start_t, goal_t = (start.x, start.y), (goal.x, goal.y)
-        occupied_t = self._cell_set(occupied_cells or ())
-        if not self.placement_legal(
-            start_t,
-            footprint=footprint,
-            occupied_cells=(),
-        ):
-            return None
-        if not self.placement_legal(
-            goal_t,
-            footprint=footprint,
-            occupied_cells=occupied_t,
-        ):
-            return None
-        queue: list[tuple[int, int, int, tuple[int, int]]] = [
-            (0, start_t[1], start_t[0], start_t)
-        ]
-        best = {start_t: 0}
-        previous: dict[tuple[int, int], set[tuple[int, int]]] = {}
-        while queue:
-            cost, _, _, cell = heapq.heappop(queue)
-            if cost != best[cell]:
-                continue
-            if cell == goal_t:
-                path = self._straight_path(start_t, goal_t, previous)
-                return tuple(Position(x=x, y=y) for x, y in path), cost
-            for dx, dy in NEIGHBORS:
-                nxt = (cell[0] + dx, cell[1] + dy)
-                if not self._step_legal(cell, nxt, occupied_t, footprint):
-                    continue
-                if edge_allowed is not None and not edge_allowed(Position(x=cell[0], y=cell[1]), Position(x=nxt[0], y=nxt[1])):
-                    continue
-                multiplier = self.movement_step_multiplier(
-                    cell,
-                    nxt,
-                    footprint=footprint,
-                )
-                if multiplier <= 0:
-                    continue
-                new_cost = cost + self.square_size_ft * multiplier
-                if max_cost_ft is not None and new_cost > max_cost_ft:
-                    continue
-                if new_cost < best.get(nxt, 10**9):
-                    best[nxt] = new_cost
-                    previous[nxt] = {cell}
-                    heapq.heappush(queue, (new_cost, nxt[1], nxt[0], nxt))
-                elif new_cost == best.get(nxt):
-                    previous[nxt].add(cell)
-        return None
-
     @staticmethod
     def _straight_path(start, goal, previous):
         """Choose among cost-optimal predecessors nearest the start→goal line.

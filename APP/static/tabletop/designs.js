@@ -1,12 +1,13 @@
 // The arts a character makes itself (Forged Techniques, Immortal Arts): what it has, good ones to begin with, and a bench to change one.
 // The same on the creation page and in the Grow tab. The server says what fits, what it costs and what it does; see creation/forging.py.
+import {api} from "./api.js";
 import {h, icon, put} from "./dom.js";
 
 const WORDS = {name: ["Name", 1], idea: ["What it is for", 2], picture: ["What is seen", 2]};
 /** The design without what the server says about it. */
 const bare = ({own, why_not, lines, use, cost, made_of, ...design}) => design;
-/** The words the server said by itself are said anew when the pieces change; the player's own stay. */
-const changed = (shown, part) => ({...bare(shown), ...Object.fromEntries(Object.keys(WORDS).filter(key => shown[key] === shown.own[key]).map(key => [key, ""])), ...part});
+/** What it is for and what is seen follow every change of a piece; a name somebody gave and what the player has `typed` on this bench stay. */
+const changed = (shown, typed, part) => ({...bare(shown), ...Object.fromEntries(Object.keys(WORDS).filter(key => !typed.has(key) && (key !== "name" || shown.name === shown.own.name)).map(key => [key, ""])), ...part});
 
 /** An Immortal Art raised from a Forged Technique follows its new name: `designs` with `now` as its techniques. */
 export function reforged(designs, now) {
@@ -49,15 +50,30 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
   async function shape(design, at) {
     const answer = await question(design, "");
     if (!answer) return;
-    const first = !bench;
-    bench = {at, design: answer.design, groups: answer.groups};
+    const opened = bench?.at !== at;
+    bench = {...(opened ? {before: answer.design, typed: new Set()} : bench), at, design: answer.design, groups: answer.groups};
     offers = null;
     draw();
-    if (first) work.scrollIntoView({block: "nearest"});
+    if (opened) work.scrollIntoView({block: "nearest"});
   }
 
   function keep(designs, note, name) { made = designs; offers = bench = null; asked++; put(said, ""); node.classList.remove("is-asking"); draw(); save(made.map(bare), note, name); node.focus({preventScroll: true}); }
   const take = (shown, at) => keep(at < 0 ? [...made, shown] : made.map((old, i) => i === at ? shown : old), at < 0 ? "made" : "changed", shown.name);
+
+  /** The bench is done. Where somebody had written better words than the server's, the AI writes them anew for what it does now; while it cannot, the server's stay. */
+  async function finish() {
+    const {at, before, typed} = bench, design = {...bench.design, ...Object.fromEntries(Object.keys(WORDS).map(key => [key, bench.design[key].trim() || bench.design.own[key]]))};
+    const lost = ["idea", "picture"].filter(key => !typed.has(key) && design[key] === design.own[key] && before[key] !== before.own[key]);
+    if (lost.length) {
+      const mine = ++asked;
+      node.classList.add("is-asking");
+      put(said, "Saying it anew …");
+      const words = await api("/api/creation/reword", {body: {design, before: {idea: before.idea, picture: before.picture}}}).catch(() => ({}));
+      if (mine !== asked) return;
+      for (const key of lost) design[key] = words[key] || design[key];
+    }
+    take(design, at);
+  }
 
   const face = (shown, acts, lead) => h("article", {class: "made"}, lead && h("p", {class: "made-job"}, lead),
     h("h3", null, shown.name), h("p", {class: "made-cost"}, [shown.use, shown.cost].filter(Boolean).join(", ")), shown.picture && h("p", {class: "made-picture"}, shown.picture),
@@ -78,10 +94,10 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
   function piece(group, row) {
     const {design} = bench, value = group.one ? row.id : row.chosen ? design[group.key].filter(id => id !== row.id) : [...design[group.key] || [], row.id];
     const [key, inside] = group.key.split("."), next = inside ? {[key]: {...design[key], [inside]: value}} : {[key]: value};
-    const closed = Boolean(row.why_not), pick = h("button", {type: "button", class: "piece-pick", dataset: {piece: `${group.key} ${row.id}`}, "aria-pressed": String(row.chosen), disabled: closed, onclick: () => (group.one && row.chosen) || shape(changed(design, next), bench.at)},
+    const closed = Boolean(row.why_not), pick = h("button", {type: "button", class: "piece-pick", dataset: {piece: `${group.key} ${row.id}`}, "aria-pressed": String(row.chosen), disabled: closed, onclick: () => (group.one && row.chosen) || shape(changed(design, bench.typed, next), bench.at)},
       h("b", null, row.name), row.price && h("small", null, row.price), h("span", null, closed ? row.why_not : row.line));
     return h("div", {class: `piece${row.chosen ? " is-taken" : ""}${closed ? " is-closed" : ""}`}, pick,
-      row.chosen && row.choices && h("select", {class: "input", "aria-label": row.name, onchange: event => shape(changed(design, {choices: {...design.choices, [row.id]: event.target.value}}), bench.at)},
+      row.chosen && row.choices && h("select", {class: "input", "aria-label": row.name, onchange: event => shape(changed(design, bench.typed, {choices: {...design.choices, [row.id]: event.target.value}}), bench.at)},
         row.choices.map(choice => h("option", {value: choice.id, selected: choice.id === row.choice}, choice.name))));
   }
 
@@ -99,12 +115,12 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
   function drawBench() {
     const {design, groups, at} = bench;
     const words = Object.entries(WORDS).map(([key, [label, rows]]) => {
-      const field = h(rows > 1 ? "textarea" : "input", {class: "input", rows: rows > 1 ? rows : null, "data-piece": key, oninput: () => { design[key] = field.value; }});
+      const field = h(rows > 1 ? "textarea" : "input", {class: "input", rows: rows > 1 ? rows : null, "data-piece": key, oninput: () => { design[key] = field.value; bench.typed.add(key); }});
       field.value = design[key];
       return h("label", {class: "design-word"}, h("span", null, label), field);
     });
     return [h("div", {class: "bench-now"}, h("div", {class: "design-words"}, words), h("p", {class: "made-cost"}, `${design.use}, ${design.cost}`), h("ul", {class: "made-lines"}, design.lines.map(line => h("li", null, line))), design.why_not.map(why => h("p", {class: "note"}, why)),
-      h("div", {class: "made-acts"}, h("button", {type: "button", class: "btn btn-accent", disabled: design.why_not.length > 0, onclick: () => take({...design, ...Object.fromEntries(Object.keys(WORDS).map(key => [key, design[key].trim() || design.own[key]]))}, at)}, at < 0 ? "Take it" : "Keep the changes"), act("Leave it", () => { bench = null; draw(); node.focus({preventScroll: true}); }))),
+      h("div", {class: "made-acts"}, h("button", {type: "button", class: "btn btn-accent", disabled: design.why_not.length > 0, onclick: finish}, at < 0 ? "Take it" : "Keep the changes"), act("Leave it", () => { bench = null; asked++; put(said, ""); node.classList.remove("is-asking"); draw(); node.focus({preventScroll: true}); }))),
       h("div", {class: "piece-groups"}, groups.map(drawGroup))];
   }
 
