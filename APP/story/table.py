@@ -646,7 +646,7 @@ class Table:
         caught, sides = self._caught(scene), [[{**one, "data": {**one["data"]}} for one in fight.fighters(scene, side)] for side in sides]
         others, place = [one for side in sides for one in side if one["kind"] == "person"], self.world.thing(scene.place["id"])
         if "ground" not in place["data"] and place["id"] not in self.made:
-            self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(map(len, sides)), self.model())
+            self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(sides, []), self.model())
         days.born(self.world, [one for one in others if "beast" not in one["data"]], self._embed)  # a sheet is made from a life
         for one in others:
             if one["id"] not in self.made:

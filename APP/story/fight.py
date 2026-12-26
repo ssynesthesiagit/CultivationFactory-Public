@@ -263,8 +263,8 @@ def one_of(what: str) -> str:
 
 
 def ready(scene, side: list[dict]) -> list[dict]:
-    """Those who can fight, and whom it can be fought with. What cannot leave the water is left to the dice: on the board everybody begins on dry land."""
-    return [each for each in side if level(each) and not each["state"] and not each["data"].get("dying") and not ("beast" in each["data"] and beasts.swims(each["data"]["beast"]["animal"]))]
+    """Those who can fight, and whom it can be fought with."""
+    return [each for each in side if level(each) and not each["state"] and not each["data"].get("dying")]
 
 
 def level(one: dict) -> int:

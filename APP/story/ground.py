@@ -11,7 +11,7 @@ from combat.busy import busy
 from combat.land import build
 from combat.land.plan import CHOICES, PLACES, grammar, question
 
-from . import days, models
+from . import beasts, days, models
 from .world import DAY, HOUR
 
 FORM = question() + """
@@ -22,11 +22,12 @@ An answer, all in one line, looks like this:
 {"name": "The Salt Stair", "description": "Wet stone steps go down to a pier, with nets on poles and a shut warehouse.", "place": "market_street", "size": "medium", "space": "mixed", "time": "day", "weather": "clear", "water": "none", "crossing": "ford", "road": "path", "growth": "bare", "cliffs": "some", "centre": "none", "hazard": "none", "lights": "few", "buildings": [{"kind": "store", "count": 1, "ruined": false}], "clutter": ["wares", "harbour"]}"""
 
 
-def laid(place: dict, many: int, model: dict) -> dict:
-    """What the form says of this place, for a fight of so many. Where the model has a word of its own, the dice decide when the map is made.
+def laid(place: dict, people: list[dict], model: dict) -> dict:
+    """What the form says of this place, for a fight between these. Where the model has a word of its own, the dice decide when the map is made.
     The place keeps its form for good, so a map is made of it here: one that no map comes out of ends in an error, and is asked for again."""
+    swim = [beasts.kinds()[one["data"]["beast"]["animal"]]["kind"] for one in people if "beast" in one["data"] and beasts.swims(one["data"]["beast"]["animal"])]
     with busy():
-        text = models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {many}."], heat=.6, shape=grammar())
+        text = models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {len(people)}.{''.join(f' One of them is {one}, which never leaves the water, so there has to be a river.' for one in swim)}"], heat=.6, shape=grammar())
     said = json.loads(text[text.index("{"):text.rindex("}") + 1])  # some models put words or a code block around it
     form = {"place": said["place"], **{key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]}, "name": place["name"]}
     build(form, place["id"])
