@@ -12,6 +12,7 @@ Generation is local; nothing leaves the machine.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import random
@@ -36,7 +37,7 @@ ANIMA_URL = os.environ.get("TIANXIA_ANIMA_URL", "http://127.0.0.1:8189")
 STUDIO = Path.home() / ".local/opt/anima-character-trial"
 REFERENCE = Path.home() / ".local/opt/anima-reference"  # what paints a person again as in their own picture (README there)
 BRIEF_URL, BRIEF_UNIT = "http://127.0.0.1:8190", "tianxia-anima-once"
-_BRIEF = threading.Lock()  # it takes about 14 GB while it paints: one at a time
+PAINTER_TURN = STUDIO / "painting.lock"  # it takes about 14 GB while it paints: one at a time on this computer, whichever copy of the game asks
 CARD_ROOM = 6 * 1024 ** 3  # what Anima fills on a card: the 4 GB model and the picture it works on
 MAX_TOKEN_BYTES = 4 * 1024 * 1024
 _PNG = b"\x89PNG\r\n\x1a\n"
@@ -153,7 +154,8 @@ def _card_has_room() -> bool:
 @contextmanager
 def _brief_studio(processor: bool = True) -> Iterator[bool]:
     """Anima for as long as one picture takes, and whether it paints on the card. Without ``processor`` it only starts on the card."""
-    with _BRIEF:
+    with PAINTER_TURN.open("w") as turn:
+        fcntl.flock(turn, fcntl.LOCK_EX)
         subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False, stderr=subprocess.DEVNULL)  # one left by a restart of the game
         on_card = _card_has_room()
         if not (on_card or processor):
