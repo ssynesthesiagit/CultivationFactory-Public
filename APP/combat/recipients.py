@@ -3,6 +3,8 @@
 Activation (economy, resources, readiness, available weapons) is deliberately a
 separate question. Pair and other ability-specific restrictions live in plug-ins.
 """
+from types import SimpleNamespace
+
 from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
 
@@ -85,6 +87,12 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     larger = action.parameters.get('target_larger_by')
     if larger and engine._footprint(target).width_cells < engine._footprint(actor).width_cells + larger:
         return reject('TARGET_CONDITION', f'The target must be at least {larger} sizes larger than you.')
+    typed = action.parameters.get('typed') or {}
+    if typed.get('unarmed_option') and (most := typed['effects'][0].get('max_size_larger')) is not None:
+        from .typed_executor import size_rank
+        pair = SimpleNamespace(engine=engine, actor=actor)
+        if size_rank(pair, target, 'subject', typed['effects'][0]) > size_rank(pair, actor, 'actor', typed['effects'][0]) + most:
+            return reject('TARGET_CONDITION', 'You can grapple or shove a creature at most one size larger than you.')
     if action.parameters.get('target_mark_count'):
         from .mark_limits import count
         mark, number = action.parameters['typed']['target_requires_mark'], action.parameters['target_mark_count']

@@ -14,8 +14,7 @@ from .canonical import canonical_sha256
 from .choice_authority import choice_authority_status, choice_domains_for, validate_option_selection
 from .diagnostics import ActionRefused, RecoveryDisposition, error
 from .control_flow import CheckpointError, RESPONSE_FRAME, ResponseFailure
-from .footprint_registry import ACTOR_FOOTPRINTS, resolve_actor_footprint
-from .footprints import ActorFootprintDefinition
+from .footprints import ActorFootprintDefinition, native_actor_footprint, standard_actor_footprint
 from .gate2_grid import SquareGrid
 from .gate2_rolls import DeterministicRollAuthority
 from .gate2_runtime_content import ACTIONS
@@ -63,7 +62,7 @@ from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
 from .shot_geometry import receipt as shot_receipt
-from .space import point, saved_cell, volume
+from .space import gap, point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
 from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
 from .typed_executor import _area_targets, away, presence
@@ -788,17 +787,14 @@ class Gate2Engine:
             if bundle.get("summons"):
                 from . import summons
                 summons.register(self, bundle)
-        supplied_footprints = actor_footprints or ACTOR_FOOTPRINTS
+        supplied_footprints = actor_footprints or {}
         self.actor_footprints: dict[str, ActorFootprintDefinition] = {}
         for actor_id in self.actor_templates:
             definition = supplied_footprints.get(actor_id)
             if actor_id in self.summon_records and not (actor_footprints and actor_id in actor_footprints):
                 definition = self.__dict__.get('_summon_footprints', {}).get(actor_id)
-            if definition is None and actor_id in self.typed_actor_ids:
-                from .footprints import native_actor_footprint
-                definition = native_actor_footprint(actor_id, self.actor_templates[actor_id].size_category)
             if definition is None:
-                definition, _ = resolve_actor_footprint(actor_id)
+                definition = native_actor_footprint(actor_id, self.actor_templates[actor_id].size_category)
             self.actor_footprints[actor_id] = definition.model_copy(deep=True)
         self.events: list[CombatEvent] = []
         self.rolls: list[RollRecord] = []
@@ -915,7 +911,7 @@ class Gate2Engine:
         actor_id = actor if isinstance(actor, str) else actor.entity_id
         definition = self.actor_footprints.get(actor_id)
         if definition is None:
-            definition, _ = resolve_actor_footprint(actor_id)
+            definition = standard_actor_footprint()
             self.actor_footprints[actor_id] = definition.model_copy(deep=True)
         state = getattr(self, "state", None)
         current = state.actors.get(actor_id) if state is not None else None
@@ -1033,11 +1029,12 @@ class Gate2Engine:
         actor_position: Position | None = None,
         target_position: Position | None = None,
     ) -> int:
-        cells = self._actor_volume if (actor_position or actor.position).z or (target_position or target.position).z else self._actor_cells
-        return self.grid.distance_between_cell_sets_ft(
-            cells(actor, actor_position),
-            cells(target, target_position),
-        )
+        body, at = self._space(actor, actor_position)
+        other, there = self._space(target, target_position)
+        squares = gap(at, body, there, other)
+        if squares is None:
+            squares = self.grid.distance_between_cell_sets(volume(at, body), volume(there, other))
+        return squares * self.grid.square_size_ft
 
     def _distance_actor_to_cell(
         self,
@@ -1046,41 +1043,11 @@ class Gate2Engine:
         *,
         actor_position: Position | None = None,
     ) -> int:
-        # Same Chebyshev minimum over occupied cells as the cell-set distance,
-        # without building the sets. A footprint whose cells fill its bounds
-        # (every production footprint) clamps the target into the rectangle;
-        # other validated shapes keep the exact per-cell minimum over the
-        # stored relative cells. The 3D volume stacks height=max(span_x,
-        # span_y) layers on the anchor z (see space._volume).
-        footprint, anchor = self._space(actor, actor_position)
-        rel = footprint.occupied_relative_cells
-        if not rel:
-            raise ValueError("distance requires two non-empty cell sets")
-        ax, ay, az = anchor.x, anchor.y, anchor.z
-        tx, ty, tz = cell.x, cell.y, cell.z
-        width, height = footprint.width_cells, footprint.height_cells
-        if len(rel) == width * height:
-            dx = max(ax - tx, tx - (ax + width - 1), 0)
-            dy = max(ay - ty, ty - (ay + height - 1), 0)
-            if az or tz:
-                top = az + max(width, height) - 1
-                dz = max(az - tz, tz - top, 0)
-                cells = max(dx, dy, dz)
-            else:
-                cells = max(dx, dy)
-        elif az or tz:
-            xs = [c.x for c in rel]
-            ys = [c.y for c in rel]
-            top = az + max(max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) - 1
-            dz = max(az - tz, tz - top, 0)
-            cells = min(
-                max(abs(ax + c.x - tx), abs(ay + c.y - ty), dz) for c in rel
-            )
-        else:
-            cells = min(
-                max(abs(ax + c.x - tx), abs(ay + c.y - ty)) for c in rel
-            )
-        return cells * self.grid.square_size_ft
+        body, at = self._space(actor, actor_position)
+        squares = gap(at, body, cell)
+        if squares is None:
+            squares = self.grid.distance_between_cell_sets(volume(at, body), (cell,))
+        return squares * self.grid.square_size_ft
 
     def _effect_cells(self, actor):
         from .action_geometry import cells
@@ -1802,6 +1769,10 @@ class Gate2Engine:
         return memo(self, ('drag_multiplier', id(actor)), lambda: (actor, self._drag_price(actor)))[1]
 
     def _drag_price(self, actor: ActorState) -> int:
+        from .event_filters import _in_state
+        from .source_compilation import _traits
+        if any(not row.get("in") or _in_state(self, actor, actor, row["in"]) for row in _traits(self, actor, "drags_freely")):
+            return 1
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying", "dragging"})
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
                         for other, _ in self._dragged_by(actor)) else 1

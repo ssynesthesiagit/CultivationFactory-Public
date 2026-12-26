@@ -61,7 +61,7 @@ from app.models import (
     TabletopTokenRequest,
     TabletopStepRequest,
     CombatFactoryLineupRequest,
-    CombatFactoryMatchRequest,
+    CombatCreatureRequest, CombatFactoryMatchRequest,
     OwnerItemSpecRequest,
     OwnerItemChoicesRequest,
     CustomItemsImportRequest,
@@ -545,6 +545,17 @@ def create_app(
         rows = [row for row in combat.factory_characters() if row["project_id"] not in archived_project_ids]
         tokens = tabletop.token_urls([row["project_id"] for row in rows])  # the fighter picker's cards (read-only)
         return [{**row, "token_url": tokens[row["project_id"]]} if row["project_id"] in tokens else row for row in rows]
+
+    @app.get("/api/combat/creatures")
+    def combat_creatures() -> dict[str, Any]:
+        from combat.creatures import beast, kinds
+
+        return {"kinds": kinds(), "made": combat.creatures_made(), "credit": beast.FAUNA["attribution"]}
+
+    @app.post("/api/combat/creatures")
+    def combat_creature_add(body: CombatCreatureRequest) -> dict[str, Any]:
+        project_id = combat.add_creature(body.model_dump())
+        return next(row for row in combat.creatures_made() if row["project_id"] == project_id)
 
     @app.get("/api/combat/factory-arenas")
     def combat_factory_arenas() -> list[dict[str, Any]]:

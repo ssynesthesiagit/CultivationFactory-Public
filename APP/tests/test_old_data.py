@@ -1,6 +1,6 @@
-"""The game's data says what the Bible prints.
+"""The game's data says what its rule books print: the pinned Bible, and the bestiary for the creatures.
 
-Every sentence in the shipped JSON is printed in the pinned Bible, or its file and key are listed
+Every sentence in the shipped JSON is printed there, or its file and key are listed
 with a reason in printed_prose_allowlist.json.
 
 Every number typed in an ability is printed in that ability's own section, or its record is listed
@@ -13,6 +13,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 BIBLE = APP / "authority/bible"
+BESTIARY = APP / "creatures"
 OUT_OF_SCOPE = {"tests", "fixtures", "packaging", "bible", "vendor", "story"}  # story: the campaign's own places and people
 RUN = 5  # a passage counts as printed when every run of five words is
 PROSE = re.compile(r"[a-z]{3} [a-z]{3}", re.I)
@@ -40,9 +41,10 @@ def strings(value, key="*"):
 
 
 def unprinted():
-    """(file, key) -> the sentences there that the Bible does not print."""
-    bible = words("\n".join(page.read_text(encoding="utf-8") for page in BIBLE.rglob("*.md")))
-    printed = {size: set(runs(bible, size)) for size in range(1, RUN + 1)}
+    """(file, key) -> the sentences there that no rule book prints."""
+    book = words("\n".join([*(page.read_text(encoding="utf-8") for page in BIBLE.rglob("*.md")),
+                            *(text for page in BESTIARY.glob("*.json") for _, text in strings(json.loads(page.read_text(encoding="utf-8"))))]))
+    printed = {size: set(runs(book, size)) for size in range(1, RUN + 1)}
 
     def is_printed(text):
         found = words(text)

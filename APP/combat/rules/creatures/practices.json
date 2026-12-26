@@ -1,0 +1,16 @@
+{
+ "practice": {
+  "pursuit": {"target": {"kind": "enemy", "requires_state": "departed me"}, "effects": [{"type": "move_then_attack", "distance_ft": "$reach", "no_oa": true}, "$strike"],
+   "then": [{"type": "state", "name": "run_down", "label": "The Last Hundred Steps: Speed 0", "applies_to": "target", "duration": "until_end_of_next_turn", "rule": {"speed_zero": true}}]},
+  "charge": {"target": {"kind": "enemy"}, "effects": [{"type": "move_then_attack", "distance_ft": "$reach", "straight_ft": 20}, "$strike"],
+   "then": [{"type": "forced_movement", "applies_to": "target", "distance_ft": "$push", "direction": "away"}, {"type": "condition", "condition": "prone", "applies_to": "target"}]},
+  "stoop": {"target": {"kind": "enemy"}, "needs": "flying", "effects": [{"type": "move_then_attack", "distance_ft": "$reach", "descent_ft": 15, "no_oa": true}, "$strike", {"type": "movement", "applies_to": "self", "distance_ft": "half_fly_speed", "mode": "fly", "no_opportunity_attacks": true}],
+   "then": [{"type": "condition", "condition": "prone", "applies_to": "target"}]},
+  "shell": {"when": {"kind": "damaged", "damage_types": ["bludgeoning", "piercing", "slashing"]}, "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": "$flat", "only_damage_types": ["bludgeoning", "piercing", "slashing"]},
+   {"type": "forced_movement", "applies_to": "target", "distance_ft": "$push", "direction": "away", "only_if_zero": true}, {"type": "state", "name": "door_closed", "label": "The Door Closes Inward: Speed 0", "applies_to": "self", "duration": "until_start_of_your_next_turn", "rule": {"speed_zero": true}}]},
+  "slip": {"when": {"kind": "damaged", "of": ["weapon", "unarmed", "ranged"]}, "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": "$flat"}, {"type": "movement", "applies_to": "self", "distance_ft": "speed", "no_opportunity_attacks": true}]},
+  "flash": {"area": {"shape": "cone", "size_ft": "$cone", "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "enemies_in_area", "on_fail": ["$hurt", {"type": "condition", "condition": "blinded", "applies_to": "target", "duration": "until_end_of_next_turn"}], "on_success": [{"type": "half_damage"}]}]},
+  "dig": {"area": {"shape": "line", "size_ft": "$reach", "width_ft": 10, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "enemies_in_area", "on_fail": ["$hurt", {"type": "condition", "condition": "prone", "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}, {"type": "zone", "applies_to": "creatures_in_area", "name": "Torn Earth", "difficult": true, "duration": "until_end_of_scene"}]},
+  "call": {"range": {"kind": "feet", "feet": "$reach"}, "target": {"kind": "enemy"}, "effects": [{"type": "save", "ability": "wis", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt", {"type": "compelled_walk", "direction": "toward", "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}]}
+ }
+}

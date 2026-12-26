@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 
-from combat.footprint_registry import ACTOR_FOOTPRINTS
 from combat.footprints import ActorFootprintDefinition
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_grid import SquareGrid
@@ -121,8 +120,7 @@ def test_multicell_distance_los_cover_and_radius_use_cell_sets() -> None:
 
 
 def test_engine_uses_typed_multicell_footprint_for_movement_range_hazard_zone_and_invariants() -> None:
-    footprints = dict(ACTOR_FOOTPRINTS)
-    footprints[FOE] = _large()
+    footprints = {FOE: _large()}
     engine = Gate2Engine(
         ROOT,
         match_seed="R668-E2-MULTICELL",

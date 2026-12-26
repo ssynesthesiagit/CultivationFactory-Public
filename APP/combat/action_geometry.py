@@ -45,6 +45,8 @@ def distance(engine, actor, target):
     row = record_for(engine, actor)
     if row and (row.get('moves_ft') or row.get('anywhere')):  # it goes to its target first: the distance is what is left after that
         return engine.grid.distance_between_cell_sets_ft({_xy(approach(engine, actor, row, target))}, engine._actor_cells(target))
+    if not row:
+        return engine._distance_actor_to_actor(actor, target)
     if point(engine, actor).z or target.position.z:
         return engine.grid.distance_between_cell_sets_ft(volume(engine, actor), engine._actor_volume(target))
     return engine.grid.distance_between_cell_sets_ft(cells(engine, actor), engine._actor_cells(target))

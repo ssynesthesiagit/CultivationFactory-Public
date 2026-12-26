@@ -1,0 +1,1622 @@
+{
+  "foxes": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Fox speech and one local language",
+      "dc_key": "CHA",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground",
+        "stance",
+        "limbs"
+      ],
+      "saves": [
+        "DEX",
+        "CHA"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      },
+      "traits": "Borrowed Shape. As an Action, take a Small or Medium humanoid shape or return to fox form. This changes the body, not the sheet: no copied abilities, memories or gear. Hands work, but using a natural attack or a tail trick ends the disguise first. A reflection in still water always shows the fox. Death ends the change."
+    },
+    "templates": {
+      "spirit_fox": {
+        "name": "Spirit Fox",
+        "template": "The Last Lantern",
+        "daos": [
+          "stalk",
+          "slip",
+          "call",
+          "molt"
+        ],
+        "size": "Small",
+        "hd": 12,
+        "pb": 3,
+        "ac": 15,
+        "speed": "45 ft., Climb 25 ft.",
+        "scores": {
+          "STR": 8,
+          "DEX": 20,
+          "CON": 16,
+          "INT": 13,
+          "WIS": 16,
+          "CHA": 18
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Deception": "CHA"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "One Tail. Its burning tail lights 20 ft without giving off heat. It can kindle or dim it at will. In darkness the flame casts a shadow even on an invisible creature within the light. This reveals its location, not its outline or identity.",
+        "multiattack": "One Bite and one Brush. It may move between them.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "2d6",
+            "Piercing",
+            ""
+          ],
+          [
+            "Brush",
+            10,
+            "2d8",
+            "Fire",
+            "The tail leaves a cold spark on the target until the end of the fox’s next turn. It sheds dim light for 10 ft and cannot Hide. Immersion snuffs it."
+          ]
+        ],
+        "follow": "Light on the Wrong Bank. Set a foxfire in a visible empty space within 60 ft. One creature that sees the light must make a DC {dc} WIS save. Failure: 5d8 Psychic and it immediately walks up to 20 ft toward the light by a safe route without provoking. Success: half damage only. The light fades at the end of the fox’s next turn.",
+        "bonus_actions": "Trade Places. Swap with its foxfire within 60 ft along a clear path. The light now marks the space the fox left. A spark on a creature is not a foxfire.",
+        "reactions": "Blow Out the Lamp. When targeted by an attack it can see, before the roll, snuff its foxfire within 60 ft. The attacker sees the fox there for an instant and rolls with Disadvantage unless it can locate the fox without sight.\n\nThrough the Hedge. After a melee attack misses it, slip up to 15 ft without provoking and through any opening a fox can fit.",
+        "sign": "One lantern bobs upstream. Its reflection has ears.",
+        "approach": "Wait until it spends the light on a feint. A screen between the fox and its fire also cuts off the swap."
+      },
+      "multiple_tailed_fox": {
+        "name": "Multiple-Tailed Fox",
+        "template": "The Crossing Paths",
+        "daos": [
+          "molt",
+          "flash",
+          "trail",
+          "slip"
+        ],
+        "size": "Medium",
+        "hd": 15,
+        "pb": 4,
+        "ac": 17,
+        "speed": "50 ft., Climb 30 ft.",
+        "scores": {
+          "STR": 12,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 16,
+          "WIS": 16,
+          "CHA": 20
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Deception": "CHA",
+          "Acrobatics": "DEX"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "Fan of Tails. Choose two to eight tails, normally three. Each can carry one image. These are not creatures, cannot scout, deal damage or take turns, and do not multiply a Core, Dao or template. The real fox alone leaves tracks.",
+        "multiattack": "One Bite and two Tail Cuts, with no more than two attacks against any one creature.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "2d8",
+            "Piercing",
+            ""
+          ],
+          [
+            "Tail Cut",
+            15,
+            "2d6",
+            "Slashing",
+            "It may move one of its images up to 15 ft after a hit, along an open path."
+          ]
+        ],
+        "follow": "A Fox at Every Turning. Make one moving image per tail in distinct visible spaces within 60 ft for one minute, replacing the previous set. Each copies the fox’s current appearance and gestures. A creature that sees at least two images appear within 10 ft of it makes a DC {dc} WIS save, taking 7d8 Psychic on a failure or half on a success, once per casting. An image vanishes on contact or beyond 60 ft from the fox.",
+        "bonus_actions": "Step Out of the Pack. Use a tail to trade places with one visible image within 30 ft along an unobstructed path. The image remains in the old space. This movement does not provoke.",
+        "reactions": "Bite the Shadow. When targeted by a single-target attack, before the roll, spend a Hit Die to trade places with a visible image within 15 ft along an open path. The attack destroys the image instead. A creature perceiving the real fox without sight cannot be fooled.\n\nCut Across. When an enemy touches an image, the fox can move up to half Speed without provoking from that enemy. It must end closer to the vanished image.",
+        "sign": "Seven foxes bound through the wheat. One row bends.",
+        "approach": "Scatter flour or stretch threads across the path. Touch disperses an image; an area attack can still catch the real fox."
+      },
+      "nine_tailed_fox": {
+        "name": "Nine-Tailed Fox",
+        "template": "The House with Nine Doors",
+        "daos": [
+          "molt",
+          "call",
+          "still",
+          "flash"
+        ],
+        "size": "Large",
+        "hd": 17,
+        "pb": 5,
+        "ac": 19,
+        "speed": "60 ft., Climb 40 ft.",
+        "scores": {
+          "STR": 16,
+          "DEX": 22,
+          "CON": 22,
+          "INT": 20,
+          "WIS": 20,
+          "CHA": 24
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Deception": "CHA",
+          "Insight": "WIS",
+          "Persuasion": "CHA"
+        },
+        "senses": "Blindsight 15 ft., Darkvision 120 ft.",
+        "traits": "Nine Tails. Each tail can hold one doorway. The doors bend sight and distance but cannot read minds, rewrite memories or bypass a seal. The fox feels each crossing and knows which doors the traveller used.",
+        "multiattack": "One Bite and two Silk Lashes. It may pass through a door between strikes.",
+        "attacks": [
+          [
+            "Bite",
+            10,
+            "3d10",
+            "Piercing",
+            "Plus 2d8 Psychic."
+          ],
+          [
+            "Silk Lash",
+            20,
+            "3d8",
+            "Slashing",
+            "Once on its turn it may slide one Large or smaller target 10 ft on a failed DC {dc} STR save. Forced movement never opens a door."
+          ]
+        ],
+        "follow": "Nine Doors. Spread its tails to set up to nine luminous arches, each 10 ft wide in a distinct clear space the fox sees within 90 ft. They last one minute or until replaced. Once per turn, a creature deliberately stepping into one can emerge at any other it sees with a clear route between them, for 5 ft of movement. A creature can instead spend an Action to close an adjacent arch by rubbing out the glowing line along its threshold. All fade if the fox is Incapacitated.",
+        "bonus_actions": "Turn the Key. Close one door to flash foxfire in a 10-ft radius around it. Creatures there make a DC {dc} DEX save, taking 4d8 Fire on a failure or half on a success.",
+        "reactions": "Wrong Guest. When a hostile creature chooses an exit, the fox can close that exit. The traveller chooses to stay at the entrance or emerge at a different legal exit. The movement is spent.\n\nAfter You. When an ally within 10 ft of a door is hit by an attack, after damage the fox may pull the willing ally through to a legal exit and close the entrance. This does not provoke.",
+        "sign": "Nine gateposts stand in an empty field. The lanterns are lit on the inside.",
+        "approach": "The arches work for visitors too. Use them to flank the fox or close the exits behind it. Blind corners block travel.",
+        "resistances": "Fire, Psychic"
+      }
+    }
+  },
+  "great_cats": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Great Cat speech; understands one local language",
+      "dc_key": "STR",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground",
+        "stance",
+        "limbs"
+      ],
+      "saves": [
+        "DEX",
+        "WIS"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "white_tiger": {
+        "name": "White Tiger",
+        "template": "West of the Blade",
+        "daos": [
+          "pursuit",
+          "stalk",
+          "wait",
+          "trail"
+        ],
+        "size": "Large",
+        "hd": 18,
+        "pb": 5,
+        "ac": 19,
+        "speed": "60 ft., Climb 40 ft., Swim 40 ft.",
+        "scores": {
+          "STR": 24,
+          "DEX": 18,
+          "CON": 20,
+          "INT": 13,
+          "WIS": 20,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Stealth": "DEX",
+          "Survival": "WIS"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "Whiskers of Iron. Within 60 ft it feels the position of moving metal larger than a coin unless behind Total Cover. This does not grant sight. Its claws cut mundane iron as easily as flesh.",
+        "multiattack": "One Bite and two Claws.",
+        "attacks": [
+          [
+            "Bite",
+            10,
+            "3d10",
+            "Piercing",
+            "If the target is Prone, its Speed becomes 0 until the start of the tiger’s next turn."
+          ],
+          [
+            "Claw",
+            10,
+            "3d8",
+            "Slashing",
+            "Once on its turn, after moving 20 ft straight toward a Large or smaller target, knock it Prone on a failed DC {dc} STR save."
+          ]
+        ],
+        "follow": "Autumn Shears. Three pale cuts travel side by side in a 60-ft line 15 ft wide. Creatures in the line make a DC {dc} DEX save. Failure: 10d8 Slashing and drop one held metal item of the tiger’s choice. Success: half damage only. The cuts sever unattended mundane chains and wires.",
+        "bonus_actions": "Step on Steel. Move up to 20 ft without provoking toward a moving metal object it senses. It must end nearer to the object.",
+        "reactions": "Catch the Sword. When hit by a metal melee weapon, spend one Hit Die and add its roll to AC against that hit. If it misses, the attacker must release the weapon or be Grappled by the tiger’s paw (escape DC {dc}). The tiger releases the weapon when it moves.\n\nBefore It Rings. When a creature within reach draws a weapon, make one Claw against it after the draw.",
+        "sign": "The bronze bells on the pass have all been wrapped in cloth. The clappers are missing.",
+        "approach": "Use wood or stone weapons. A spinning coin is too small to distract it; a rolling kettle lid works.",
+        "supports": [
+          "swim"
+        ]
+      },
+      "winged_tiger": {
+        "name": "Winged Tiger",
+        "template": "The Second Pounce",
+        "daos": [
+          "stoop",
+          "wingbeat",
+          "grip",
+          "pursuit"
+        ],
+        "size": "Large",
+        "hd": 15,
+        "pb": 4,
+        "ac": 17,
+        "speed": "50 ft., Fly 90 ft., Climb 25 ft.",
+        "scores": {
+          "STR": 22,
+          "DEX": 18,
+          "CON": 18,
+          "INT": 9,
+          "WIS": 16,
+          "CHA": 12
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Acrobatics": "DEX"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Lift by the Scruff. Carry one willing or Grappled creature up to Medium size at full Fly Speed. It needs both wings free. If it loses flight, an unwilling passenger can let go immediately.",
+        "multiattack": "One Bite and one Rake in either order.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "3d10",
+            "Piercing",
+            "Can hold one Medium or smaller creature Grappled in its jaws (escape DC {dc}). It can Bite only that target while holding it."
+          ],
+          [
+            "Rake",
+            10,
+            "3d8",
+            "Slashing",
+            "Against a target held in its jaws add 2d8 Slashing."
+          ]
+        ],
+        "follow": "Pounce Twice. Fly up to 60 ft, landing twice on separate clear footholds at least 15 ft apart. Make one Rake at each landing against a different target. A hit also knocks a Large or smaller target Prone. This flight provokes normally. No second landing, no second attack.",
+        "bonus_actions": "Ground Gust. Beat both wings. Loose smoke clears in a 15-ft cone. Large or smaller creatures there must succeed on a DC {dc} STR save or be pushed 10 ft.",
+        "reactions": "Snatch from the Air. When a Medium or smaller creature starts falling within 20 ft, fly to it without provoking if its jaws are empty. Catch a willing creature safely or make one Bite against an unwilling one. A successful catch or grapple stops the fall.\n\nWing Over. After a ranged attack misses, fly up to 25 ft without provoking and land. It must have a clear landing spot.",
+        "sign": "There are two patches of crushed grass on the ridge and no footprints between them.",
+        "approach": "Deny it the second landing. Narrow branches, ropes overhead and low ceilings make its wings a liability."
+      },
+      "shadow_panther": {
+        "name": "Shadow Panther",
+        "template": "The Gap Under the Door",
+        "daos": [
+          "stalk",
+          "slip",
+          "still",
+          "wait"
+        ],
+        "size": "Medium",
+        "hd": 13,
+        "pb": 4,
+        "ac": 17,
+        "speed": "55 ft., Climb 55 ft.",
+        "scores": {
+          "STR": 16,
+          "DEX": 22,
+          "CON": 16,
+          "INT": 10,
+          "WIS": 18,
+          "CHA": 14
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Acrobatics": "DEX"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "Flat as Night. In dim light or darkness it can flatten against a surface and move through a gap as thin as paper. It cannot attack, carry anything or end its turn inside a gap. Bright light forces it back to the last clear space.",
+        "multiattack": "One Bite and one Claw.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "3d8",
+            "Piercing",
+            "Once per turn add 3d6 Necrotic if its target cannot see it."
+          ],
+          [
+            "Claw",
+            5,
+            "2d8",
+            "Slashing",
+            "Snuffs one exposed mundane flame carried by the target, at the panther’s choice."
+          ]
+        ],
+        "follow": "Pin the Shadow. Place a paw on a creature’s cast shadow within 5 ft. Its owner within 60 ft makes a DC {dc} DEX save. Failure: 6d8 Necrotic and Restrained until the paw moves, the shadow disappears or the panther’s next turn ends. Success: half damage only. Total darkness casts no shadow.",
+        "bonus_actions": "Shadow Run. Travel up to 30 ft along an unbroken stretch of dim light or darkness on a surface, without provoking. A strip of bright light stops it.",
+        "reactions": "Only Fur. When hit in dim light or darkness, spend one Hit Die. After Resistance reduce the damage by twice the roll and move 10 ft along a dark surface without provoking if free to move.\n\nWhen the Wick Dies. When a visible light within 30 ft goes out, move up to half Speed toward it. It may Hide at the end if unseen.",
+        "sign": "The locked room has a streak of black hair along the bottom of the door.",
+        "approach": "Use two lamps to fill in each other’s shadows. Extinguishing the only lamp frees a pinned ally but gives the panther cover.",
+        "dc_key": "DEX"
+      },
+      "lion_guardian": {
+        "name": "Lion Guardian",
+        "template": "The Living Threshold",
+        "daos": [
+          "shell",
+          "call",
+          "charge",
+          "wait"
+        ],
+        "size": "Huge",
+        "hd": 16,
+        "pb": 4,
+        "ac": 19,
+        "speed": "40 ft., Climb 20 ft.",
+        "scores": {
+          "STR": 22,
+          "DEX": 14,
+          "CON": 22,
+          "INT": 14,
+          "WIS": 18,
+          "CHA": 18
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Insight": "WIS"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Still as Carved Stone. While motionless on stone it looks and feels like an ordinary statue, but breath still fogs in the cold. It can hear and see normally and has Advantage against forced movement.",
+        "multiattack": "One Bite and two Paw strikes.",
+        "attacks": [
+          [
+            "Bite",
+            10,
+            "3d10",
+            "Piercing",
+            ""
+          ],
+          [
+            "Paw",
+            15,
+            "2d10",
+            "Bludgeoning",
+            "Once on its turn it may push a Large or smaller target 10 ft away."
+          ]
+        ],
+        "follow": "No Further. Roar across a visible doorway, bridge or gap up to 30 ft wide within 60 ft. Creatures standing on the crossing make a DC {dc} STR save. Failure: 8d8 Thunder and pushed 20 ft toward the side they came from. Success: half damage only. The crossing becomes difficult terrain until the end of the lion’s next turn.",
+        "bonus_actions": "Draw the Sill. Scratch a straight line up to 20 ft on adjacent ground. It remains until erased, replaced or the lion moves over 30 ft away. It is visible and has no power to stop passage on its own. An adjacent creature can erase the line as an Action.",
+        "reactions": "Shut the Gate. When a creature crosses the sill within Paw reach, make one Paw against it. On a hit stop it on the starting side and end its movement instead of pushing it.\n\nBetween the Teeth. When an adjacent ally would be pushed or pulled, hold it gently in place to cancel that displacement. The lion releases it immediately after the forced movement is stopped.",
+        "sign": "The threshold has a fresh scratch across it. The mason insists he filled that cut yesterday.",
+        "approach": "Erase part of the mark with an Action or draw out the lion’s Reaction. The line does not block flight above it."
+      }
+    }
+  },
+  "birds": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Bird speech; understands one local language",
+      "dc_key": "DEX",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground"
+      ],
+      "saves": [
+        "DEX",
+        "WIS"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "phoenix": {
+        "name": "Phoenix",
+        "template": "The Coal That Sings",
+        "daos": [
+          "wingbeat",
+          "stoop",
+          "bloom",
+          "call"
+        ],
+        "size": "Large",
+        "hd": 18,
+        "pb": 5,
+        "ac": 19,
+        "speed": "30 ft., Fly 100 ft.",
+        "scores": {
+          "STR": 18,
+          "DEX": 22,
+          "CON": 24,
+          "INT": 16,
+          "WIS": 20,
+          "CHA": 22
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Insight": "WIS",
+          "Acrobatics": "DEX"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "The Last Coal. Once per Long Rest, when reduced to 0 HP without outright death, it may spend three Hit Dice and collapse into a singing coal in its space. The coal cannot act or move and the phoenix cannot be healed in this state. If still alight at the start of its next turn, it rises with HP equal to the three rolls plus its CON modifier. A creature in reach can use an Action to quench or crush the coal, killing it. No other resource or ability refreshes.",
+        "multiattack": "One Beak and two Talons.",
+        "attacks": [
+          [
+            "Beak",
+            10,
+            "3d8",
+            "Piercing",
+            "Plus 2d8 Fire."
+          ],
+          [
+            "Talons",
+            10,
+            "2d10",
+            "Slashing",
+            "Plus 1d8 Fire."
+          ]
+        ],
+        "follow": "Fire After Frost. Flame sweeps a 40-ft cone. Each creature inside makes a DC {dc} DEX save, taking 10d8 Fire on a failure or half on a success. In place of damaging one creature the phoenix can end either Poisoned or Frightened on it.",
+        "bonus_actions": "Bank the Embers. Lift one unattended mundane flame within 30 ft into its plumage, extinguishing it. Until the start of its next turn its feathers cast bright light for 30 ft.",
+        "reactions": "Ash on the Wound. When another living creature within 30 ft takes damage but remains above 0 HP, spend one Hit Die and restore the roll plus the phoenix’s CON modifier to it. Cannot reverse a cost.\n\nSpark Flight. When a visible creature misses it in melee, leave a burst of ash and fly up to half Fly Speed without provoking. Its vacated space is heavily obscured until the start of its next turn.",
+        "sign": "One coal sings a different note each morning. No one will sweep it out of the hearth.",
+        "approach": "Watch its Hit Dice. A phoenix that has given away its last embers cannot rise. A living ally can also guard the coal.",
+        "immunities": "Fire",
+        "dc_key": "CHA"
+      },
+      "vermilion_bird": {
+        "name": "Vermilion Bird",
+        "template": "The Burning Meridian",
+        "daos": [
+          "flash",
+          "wingbeat",
+          "stoop",
+          "call"
+        ],
+        "size": "Huge",
+        "hd": 16,
+        "pb": 5,
+        "ac": 19,
+        "speed": "30 ft., Fly 120 ft.",
+        "scores": {
+          "STR": 20,
+          "DEX": 22,
+          "CON": 20,
+          "INT": 14,
+          "WIS": 18,
+          "CHA": 22
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Acrobatics": "DEX",
+          "Insight": "WIS"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "Read the Draft. It senses the direction and distance of every open flame within 120 ft in shared air. Its own feathers never ignite a passenger or perch by accident.",
+        "multiattack": "One Beak and two Wing Blades.",
+        "attacks": [
+          [
+            "Beak",
+            15,
+            "4d8",
+            "Piercing",
+            "Plus 2d6 Fire."
+          ],
+          [
+            "Wing Blade",
+            20,
+            "3d8",
+            "Slashing",
+            "Can shift the target 10 ft to either side on a failed DC {dc} STR save."
+          ]
+        ],
+        "follow": "Sew the Red Horizon. Fly up to 90 ft. Draw a curtain of fire 20 ft high along the ground or water directly beneath the flight path, ending at the start of its next turn. A creature caught when it appears, crossing it or starting its turn in it makes a DC {dc} DEX save: 9d8 Fire on failure, half on success. Only once per creature per round, even at an overlap. Total Cover interrupts the curtain.",
+        "bonus_actions": "Open the South Gate. Part any one 15-ft stretch of its curtain until the curtain ends. This leaves a safe gap, not a second wall.",
+        "reactions": "Change the Wind. As a creature approaches within 5 ft of its curtain, shift the gap up to 20 ft along the curtain. The creature sees it move before choosing to cross. The shift alone deals no damage.\n\nGather the Blaze. When a creature within 60 ft takes Fire damage, spend a Hit Die and reduce that damage after Resistance by twice the roll. Shorten the curtain by 15 ft at either end if it is present.",
+        "sign": "The reeds are blackened in a perfect crescent except for a cart-wide gap.",
+        "approach": "Fly above the curtain or force it to spend its Reaction before committing to the gate. It cannot keep a wall without spending another Action.",
+        "immunities": "Fire",
+        "dc_key": "CHA"
+      },
+      "great_peng": {
+        "name": "Great Peng",
+        "template": "The Travelling Sky",
+        "daos": [
+          "stoop",
+          "wingbeat",
+          "grip",
+          "call"
+        ],
+        "size": "Gargantuan",
+        "hd": 14,
+        "pb": 5,
+        "ac": 18,
+        "speed": "40 ft., Fly 180 ft.",
+        "scores": {
+          "STR": 26,
+          "DEX": 16,
+          "CON": 22,
+          "INT": 13,
+          "WIS": 18,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Survival": "WIS"
+        },
+        "senses": "Keen sight to the natural horizon.",
+        "traits": "Moving Island. Its back carries up to eight willing Large or smaller passengers at full Speed. It can climb in still air but must fly at least 30 ft each turn to remain aloft unless supported by an updraft. It spots exposed creatures within a mile in clear daylight without distance penalties.",
+        "multiattack": "One Beak and one Talon in either order.",
+        "attacks": [
+          [
+            "Beak",
+            25,
+            "5d10",
+            "Piercing",
+            ""
+          ],
+          [
+            "Talon",
+            25,
+            "4d12",
+            "Slashing",
+            "May Grapple one Huge or smaller target (escape DC {dc}). It flies at half Speed while holding an unwilling Huge target."
+          ]
+        ],
+        "follow": "A Wind to Travel On. Choose a direction. Until its next turn starts a 150-ft line of open air 40 ft wide ahead carries flyers. Each airborne creature there when the current forms either rides it up to 60 ft along the line or makes a DC {dc} STR save to hold position. Failure moves it 60 ft. A collision ends movement and deals 6d10 Bludgeoning once. Flight against the current costs double movement.",
+        "bonus_actions": "Give the Sky a Shoulder. Let one willing flyer within 30 ft settle on its back or launch one rider up to 60 ft to a clear perch or into flight. This movement does not provoke.",
+        "reactions": "Feather Break. When a Large or smaller creature would fall past its wing within 40 ft, catch it safely on its back if willing and there is room.\n\nRoll with the Gale. When a gust or push would move it in flight, turn the forced movement up to 90 degrees horizontally and ride it the same distance along a clear path instead.",
+        "sign": "A travelling patch of shade crosses the valley against the wind. People on the ridge can hear a conversation overhead.",
+        "approach": "Stay under a roof or take shelter on the ground. In still air it cannot simply stop above you.",
+        "dc_key": "STR"
+      },
+      "golden_crow": {
+        "name": "Golden Crow",
+        "template": "The Third Foot of Noon",
+        "daos": [
+          "flash",
+          "stoop",
+          "still",
+          "call"
+        ],
+        "size": "Medium",
+        "hd": 15,
+        "pb": 4,
+        "ac": 18,
+        "speed": "30 ft., Fly 90 ft.",
+        "scores": {
+          "STR": 14,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 16,
+          "WIS": 16,
+          "CHA": 20
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Insight": "WIS",
+          "Stealth": "DEX"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Three Feet. Two feet can perch while the third holds a single patch of sunlight like a coin. In bright daylight it can see through mundane glare and smoke within 60 ft. It still needs a clear path to strike.",
+        "multiattack": "One Beak and two Talons.",
+        "attacks": [
+          [
+            "Beak",
+            5,
+            "2d8",
+            "Piercing",
+            "Plus 2d6 Radiant."
+          ],
+          [
+            "Talons",
+            5,
+            "2d6",
+            "Slashing",
+            "A hit makes one tiny, harmless golden footprint on the target until sunset. The crow can see its prints through darkness but not cover."
+          ]
+        ],
+        "follow": "Noon at Midnight. Release its held sunlight into a 20-ft-radius sphere centred on a visible point within 90 ft. Creatures in the sphere make a DC {dc} CON save. Failure: 8d8 Radiant and Blinded until the start of the crow’s next turn. Success: half damage only. The sphere sheds bright sunlight until then but cannot supply a new coin.",
+        "bonus_actions": "Pocket the Sun. In direct natural sunlight, catch one coin of light with the third foot. It can keep only one, until spent or the next sunrise. The coin sheds bright light for 10 ft, even under a wing.",
+        "reactions": "Pay for a Miss. When targeted by a visible attack, spend the coin before the roll to impose Disadvantage if the attacker relies on sight and can see the flash.\n\nThird Foot Finds the Branch. When forced off a perch or knocked Prone in flight, catch a solid support within 10 ft with the free third foot. Stop there without falling. Drop any coin, wasting it.",
+        "sign": "The tracks come in threes. At night one print in each set glows until the crow lifts its foot.",
+        "approach": "A crow with no glowing foot needs natural sunshine. Lure it indoors after it spends the light.",
+        "resistances": "Fire, Radiant",
+        "dc_key": "CHA"
+      },
+      "thunder_roc": {
+        "name": "Thunder Roc",
+        "template": "The Bell in the Cloud",
+        "daos": [
+          "stoop",
+          "wingbeat",
+          "call",
+          "grip"
+        ],
+        "size": "Huge",
+        "hd": 17,
+        "pb": 5,
+        "ac": 18,
+        "speed": "35 ft., Fly 120 ft.",
+        "scores": {
+          "STR": 24,
+          "DEX": 18,
+          "CON": 22,
+          "INT": 10,
+          "WIS": 16,
+          "CHA": 14
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Survival": "WIS"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Storm Nails. When it hits a creature with Talons, an arc clings to that creature until the end of the roc’s next turn. A creature can ground its own arc by spending 10 ft of movement while touching bare earth. This does not count as moving for Thunder Follows. An arc is a visible spark, not damage.",
+        "multiattack": "One Beak and two Talons.",
+        "attacks": [
+          [
+            "Beak",
+            15,
+            "4d8",
+            "Piercing",
+            "Plus 2d6 Thunder."
+          ],
+          [
+            "Talons",
+            15,
+            "3d8",
+            "Slashing",
+            "Leaves a Storm Nail even if the target already bears one; refresh the duration, do not stack."
+          ]
+        ],
+        "follow": "Between Two Strikes. Join two visible points bearing Storm Nails within 120 ft of the roc, up to 90 ft apart. The roc may be one endpoint. Each other creature in the 10-ft-wide line, including any marked creatures at the endpoints, makes a DC {dc} DEX save, taking 12d8 Lightning on a failure or half on a success. A solid barrier stops the bolt. Discharge both endpoints.",
+        "bonus_actions": "Plant a Nail. Touch a fixed, exposed object with a talon to leave a Storm Nail there until the end of its next turn. This does not attack or hurt the object.",
+        "reactions": "Thunder Follows. After a marked creature within 60 ft finishes moving, discharge its mark. It must succeed on a DC {dc} CON save or take 3d8 Thunder and be Deafened until the end of its next turn.\n\nRide the Flash. After taking Lightning damage from a visible source, fly up to 40 ft toward that source without provoking.",
+        "sign": "Blue sparks jump between fence posts. Each one hums at the pitch of the next.",
+        "approach": "Ground a mark before moving away. Put stone between marked targets, not just between yourself and the bird.",
+        "resistances": "Lightning, Thunder",
+        "dc_key": "CON"
+      }
+    }
+  },
+  "primates": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Ape speech and one local language",
+      "dc_key": "STR",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground",
+        "grip",
+        "limbs"
+      ],
+      "saves": [
+        "STR",
+        "WIS"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "stone_monkey": {
+        "name": "Stone Monkey",
+        "template": "The Weight of a Pebble",
+        "daos": [
+          "swing",
+          "shell",
+          "dig",
+          "grip"
+        ],
+        "size": "Medium",
+        "hd": 14,
+        "pb": 4,
+        "ac": 18,
+        "speed": "45 ft., Climb 45 ft.",
+        "scores": {
+          "STR": 20,
+          "DEX": 18,
+          "CON": 20,
+          "INT": 14,
+          "WIS": 16,
+          "CHA": 14
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Acrobatics": "DEX",
+          "Stealth": "DEX"
+        },
+        "senses": "Darkvision 60 ft.",
+        "traits": "Pocket Mountain. While in contact with stone it can imitate the colour and texture of that stone. It has Advantage on Stealth checks while still. It carries its true weight unless it uses Heavy Seat.",
+        "multiattack": "Two Stone Fists and one Heel.",
+        "attacks": [
+          [
+            "Stone Fist",
+            5,
+            "2d8",
+            "Bludgeoning",
+            "Double damage to unattended masonry."
+          ],
+          [
+            "Heel",
+            5,
+            "2d6",
+            "Bludgeoning",
+            "If it dropped at least 10 ft onto solid ground immediately before the hit, add 2d8 Bludgeoning and knock a Medium or smaller target Prone."
+          ]
+        ],
+        "follow": "Skip a Stone. Flick a loose pebble at up to three different visible creatures. The first must be within 60 ft; each later target must be within 20 ft of the previous one with a clear path between them. Each makes a DC {dc} DEX save for 6d8 Bludgeoning, half on a success. If a creature catches or completely stops the stone, the chain ends.",
+        "bonus_actions": "Heavy Seat. Sit down and take on the weight of a five-ton boulder until its next turn starts. Its Speed becomes 0 and it cannot be moved against its will while supported. A floor unable to bear it gives way normally. It cannot use this while carried or sitting on a creature.",
+        "reactions": "Light as Grit. When it would take falling damage, shed the weight, take none and bounce up to 15 ft along a clear path without provoking. This ends Heavy Seat.\n\nTake the Stone Back. When hit by a visible thrown object small enough for one hand, spend a Hit Die. Reduce damage by twice the roll after Resistance. If no damage remains, keep the object in a free hand.",
+        "sign": "A whole paving slab has sunk a foot. The only mark is the print of a little seated monkey.",
+        "approach": "A sitting monkey cannot chase. Change the ground beneath it or shut a door along the pebble’s route.",
+        "resistances": "Bludgeoning"
+      },
+      "great_spirit_ape": {
+        "name": "Great Spirit Ape",
+        "template": "The Span of Two Hands",
+        "daos": [
+          "grip",
+          "charge",
+          "call",
+          "dig"
+        ],
+        "size": "Huge",
+        "hd": 17,
+        "pb": 5,
+        "ac": 18,
+        "speed": "50 ft., Climb 50 ft.",
+        "scores": {
+          "STR": 26,
+          "DEX": 14,
+          "CON": 22,
+          "INT": 12,
+          "WIS": 16,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Insight": "WIS"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Living Bridge. With both hands gripping secure holds it can bridge an open span up to 30 ft with its body. Willing creatures up to Large can cross it as difficult terrain. It can climb with one hand occupied but needs a free hand for a Fist or Scoop.",
+        "multiattack": "Two Fists or one Fist and one Scoop, in either order.",
+        "attacks": [
+          [
+            "Fist",
+            15,
+            "5d10",
+            "Bludgeoning",
+            "May push a Large or smaller target 10 ft."
+          ],
+          [
+            "Scoop",
+            15,
+            "3d10",
+            "Bludgeoning",
+            "Grapple a Large or smaller target in one free hand (escape DC {dc}). One per hand. It can instead lift a willing target without a roll or damage."
+          ]
+        ],
+        "follow": "Over the Trees. Throw a held creature to a visible clear landing space within 60 ft with an open arc. A willing passenger lands safely. An unwilling passenger takes 6d10 Bludgeoning and falls Prone, or half damage and lands upright on a DC {dc} DEX save. No extra falling damage or collision attack.",
+        "bonus_actions": "Turn the Trunk. With a free hand, raise a loose log, beam or slab up to 20 ft long within reach. It gives Half Cover from one chosen direction while held in place. Moving or letting go ends the cover.",
+        "reactions": "Catch and Keep. When a Large or smaller creature is pushed or falls within 15 ft, catch it with a free hand to stop that movement and prevent impact. An unwilling creature can refuse with a DC {dc} DEX save; otherwise it is held as by Scoop without damage.\n\nTwo Palms of Thunder. When a creature enters its reach voluntarily, clap two free hands. The creature must pass a DC {dc} CON save or take 3d8 Thunder and lose its remaining movement this turn.",
+        "sign": "A rope bridge is bundled up on one side of the ravine, though the caravan has already crossed.",
+        "approach": "Count the occupied hands. A carried friend, shield or captive rules out the clap. Two occupied hands prevent a new grab."
+      },
+      "six_eared_macaque": {
+        "name": "Six-Eared Macaque",
+        "template": "The Reply Before the Question",
+        "daos": [
+          "swing",
+          "call",
+          "slip",
+          "still"
+        ],
+        "size": "Small",
+        "hd": 16,
+        "pb": 4,
+        "ac": 17,
+        "speed": "50 ft., Climb 50 ft.",
+        "scores": {
+          "STR": 12,
+          "DEX": 22,
+          "CON": 18,
+          "INT": 18,
+          "WIS": 20,
+          "CHA": 16
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Acrobatics": "DEX",
+          "Deception": "CHA",
+          "Insight": "WIS"
+        },
+        "senses": "Blindsight 60 ft. while able to hear.",
+        "traits": "Three Pairs Listening. It can separate three simultaneous conversations within 120 ft in shared air and imitate a sound it has heard. It learns neither an unknown language nor the power of a copied command. Deafness or magical silence shuts off this trait and its sound Reactions.",
+        "multiattack": "One Bite and two Ear Boxes.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "2d8",
+            "Piercing",
+            ""
+          ],
+          [
+            "Ear Box",
+            5,
+            "2d6",
+            "Bludgeoning",
+            "Two hits against the same target on its turn leave that target Deafened until the end of its next turn."
+          ]
+        ],
+        "follow": "The Reply Comes First. Project a sound it heard this scene from a visible point within 90 ft. Choose up to three creatures within 30 ft of the point that hear it. Each makes a DC {dc} WIS save. Failure: 6d8 Psychic and no Reactions until the start of the macaque’s next turn. Success: half damage only. It copies no other effect.",
+        "bonus_actions": "Listen Round the Corner. Press an ear to a solid door, wall or tree. Until it moves, pinpoint footsteps touching the same material within 40 ft, even on the other side. This grants no sight or passage through cover.",
+        "reactions": "First Intake of Breath. When a creature it hears within 30 ft declares an attack against it, move 10 ft without provoking before the roll. If this puts it out of reach, the attacker can choose another legal target or lose that attack.\n\nFalse Footfall. When a creature it hears within 60 ft makes a Perception check relying on sound, throw the same noise from elsewhere in range and impose Disadvantage on that check before the roll.",
+        "sign": "At the well the echo said good morning in the porter’s voice. The porter had yet to arrive.",
+        "approach": "Use hand signals or isolate it from sound. A perfect imitation cannot pay an art’s cost or activate a seal.",
+        "dc_key": "WIS"
+      }
+    }
+  },
+  "hoofed": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Hoof speech; understands one local language",
+      "dc_key": "STR",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground",
+        "stance",
+        "limbs"
+      ],
+      "saves": [
+        "CON",
+        "WIS"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "qilin": {
+        "name": "Qilin",
+        "template": "The Unbroken Blade of Grass",
+        "daos": [
+          "bloom",
+          "flash",
+          "call",
+          "charge"
+        ],
+        "size": "Large",
+        "hd": 18,
+        "pb": 5,
+        "ac": 20,
+        "speed": "70 ft., Swim 50 ft.",
+        "scores": {
+          "STR": 22,
+          "DEX": 20,
+          "CON": 22,
+          "INT": 18,
+          "WIS": 20,
+          "CHA": 20
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Insight": "WIS",
+          "Survival": "WIS"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "On the Tips of Grass. It can run over a fragile surface, even water, without disturbing it or triggering pressure plates. It needs normal support when it stops. It can choose to leave a golden hoofprint visible until sunrise.",
+        "multiattack": "One Horn and two Hooves. It may leave a living target at 1 HP and Unconscious for one minute rather than reduce it to 0 with any of these hits. Damage wakes it.",
+        "attacks": [
+          [
+            "Horn",
+            10,
+            "3d10",
+            "Piercing",
+            "Plus 2d8 Radiant."
+          ],
+          [
+            "Hooves",
+            5,
+            "3d8",
+            "Bludgeoning",
+            "Can move a willing creature in reach 5 ft without provoking instead of making this attack."
+          ]
+        ],
+        "follow": "Field of Unspilt Blood. Set a 20-ft-radius ring of light on a visible surface within 60 ft until the start of its next turn. The first time each creature inside would take damage before the ring ends, reduce that damage by 4d10 after Resistance. A creature loses the protection when it deals damage. This protects strangers and foes too and never pays a cost.",
+        "bonus_actions": "Make Room. Move up to 20 ft through occupied spaces without provoking. It must finish in clear space and cannot pass through walls or a sealed barrier.",
+        "reactions": "Break the Charge. When a creature moves at least 20 ft straight into Horn reach, lower the horn. It must pass a DC {dc} STR save or stop at the edge of reach, losing the rest of that movement.\n\nOne Breath Left. When an adjacent living creature other than the qilin would fall to 0 HP without dying outright, spend two Hit Dice to leave it at 1 HP instead. Cannot prevent voluntary expenditure.",
+        "sign": "The grass is upright, but each blade carries a bead of gold in the shape of a hoof.",
+        "approach": "The field helps both sides. Take shelter to tend a wound or wait until a protected opponent strikes first.",
+        "supports": [
+          "swim"
+        ],
+        "dc_key": "WIS",
+        "resistances": "Radiant"
+      },
+      "dragon_horse": {
+        "name": "Dragon Horse",
+        "template": "The Road Over Rain",
+        "daos": [
+          "charge",
+          "upstream",
+          "pursuit",
+          "flash"
+        ],
+        "size": "Large",
+        "hd": 14,
+        "pb": 4,
+        "ac": 17,
+        "speed": "80 ft., Swim 60 ft.",
+        "scores": {
+          "STR": 20,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 12,
+          "WIS": 16,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Survival": "WIS"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Scaled Saddle. It can bear one willing Large or two Medium or smaller riders at full Speed. Its whiskers point upstream in running water even in darkness. A rider can breathe underwater while holding a whisker. It breathes air and water itself.",
+        "multiattack": "One Bite and two Kicks, moving between attacks.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "2d10",
+            "Piercing",
+            ""
+          ],
+          [
+            "Kick",
+            10,
+            "3d8",
+            "Bludgeoning",
+            "After at least 30 ft straight movement, the first Kick that hits this turn pushes a Large or smaller target 15 ft."
+          ]
+        ],
+        "follow": "Gallop the Falls. Move up to twice its Speed along unbroken water, including a vertical fall of water. Riders travel with it. The wake becomes a firm, 5-ft-wide path for walking and climbing until the start of its next turn. The path ends at a dry gap. Anyone still on the wake when it collapses must swim or fall.",
+        "bonus_actions": "White Spray. Kick water into a 10-ft-radius cloud centred on it. The area is heavily obscured until the start of its next turn or until dispersed by strong wind. Requires a wet surface.",
+        "reactions": "Stirrup Turn. When a rider would be dismounted, shift under them and keep them seated instead, provided both are willing and the horse can move.\n\nAcross the Bow. When a swimming creature within 20 ft tries to pass it, swim up to 20 ft to intercept without provoking and make one Kick if in reach.",
+        "sign": "A hoofprint appears halfway up the wet cliff each time the wind blows the falls aside.",
+        "approach": "Leave the water or cut the flow. The horse makes a road for anyone fast enough to follow, including a pursuer.",
+        "supports": [
+          "swim",
+          "gills"
+        ]
+      },
+      "heavenly_stag": {
+        "name": "Heavenly Stag",
+        "template": "The Orchard in the Antlers",
+        "daos": [
+          "bloom",
+          "call",
+          "trail",
+          "flash"
+        ],
+        "size": "Large",
+        "hd": 16,
+        "pb": 4,
+        "ac": 18,
+        "speed": "65 ft., Climb 30 ft.",
+        "scores": {
+          "STR": 20,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 15,
+          "WIS": 20,
+          "CHA": 16
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Survival": "WIS",
+          "Insight": "WIS"
+        },
+        "senses": "Darkvision 120 ft.",
+        "traits": "Moon Orchard. In moonlight living flowers open in its antlers. Up to three are open each dusk. A closed flower cannot reopen before the next dusk. Those flowers count for the bloom practice and remain part of the stag. They glow for 10 ft and can be covered.",
+        "multiattack": "One Antler Hook and two Hooves.",
+        "attacks": [
+          [
+            "Antler Hook",
+            10,
+            "3d8",
+            "Piercing",
+            "It may carry a Large or smaller target 10 ft to an open adjacent space on a failed DC {dc} STR save."
+          ],
+          [
+            "Hooves",
+            5,
+            "2d10",
+            "Bludgeoning",
+            ""
+          ]
+        ],
+        "follow": "White Branches. Raise a thicket in a 20-ft square of visible soil within 90 ft until the end of its next turn. The area grants Half Cover and is difficult terrain. Creatures there when it rises must make a DC {dc} DEX save or take 5d8 Piercing and be Restrained until the thicket ends. An Action and a slashing edge free one creature.",
+        "bonus_actions": "Lunar Graft. Close one open antler blossom to move a willing creature touching the stag to a visible unoccupied moonlit space within 40 ft. It needs a clear path and does not provoke.",
+        "reactions": "Catch the Shaft. When a physical projectile would hit it or a creature within 10 ft, spend a Hit Die and reduce the damage after Resistance by twice the roll. If reduced to zero the missile hangs among the antlers.\n\nLeap the Snare. When an area on the ground would Restrain it, leap up to 20 ft to clear footing before the save without provoking. If still inside, resolve the effect normally. Needs room overhead.",
+        "sign": "A flowering branch moves through the canopy against the breeze. The other trees are bare.",
+        "approach": "Watch how many blossoms remain. Rock prevents the thicket; shade denies the stag a place to send its guests.",
+        "dc_key": "WIS"
+      },
+      "great_spirit_ox": {
+        "name": "Great Spirit Ox",
+        "template": "The Yoke of the Hill",
+        "daos": [
+          "charge",
+          "shell",
+          "dig",
+          "circle"
+        ],
+        "size": "Huge",
+        "hd": 18,
+        "pb": 5,
+        "ac": 19,
+        "speed": "45 ft., Swim 30 ft.",
+        "scores": {
+          "STR": 26,
+          "DEX": 10,
+          "CON": 22,
+          "INT": 10,
+          "WIS": 18,
+          "CHA": 14
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR",
+          "Survival": "WIS"
+        },
+        "senses": "Tremorsense 60 ft. on solid ground.",
+        "traits": "The Steady Pull. While walking at half Speed, drag up to twenty tons of free load across firm level ground with an intact harness. This does not lift the load, break a barrier or pull a resisting creature automatically.",
+        "multiattack": "One Gore and one Stamp.",
+        "attacks": [
+          [
+            "Gore",
+            15,
+            "5d10",
+            "Piercing",
+            "After moving at least 20 ft straight, push a Huge or smaller target up to 20 ft and knock it Prone on a failed DC {dc} STR save."
+          ],
+          [
+            "Stamp",
+            10,
+            "4d10",
+            "Bludgeoning",
+            "Double damage to an unattended object or structure."
+          ]
+        ],
+        "follow": "Plough the Line. Walk up to 40 ft straight on loose earth. Raise a bank 5 ft high along one edge of the track. Each creature in the path makes a DC {dc} DEX save. Failure: 8d8 Bludgeoning and Prone beside the track. Success: move to either side unharmed. The ox stops at an obstacle or a creature with nowhere to go. The bank remains until levelled.",
+        "bonus_actions": "Brace the Yoke. Before moving, plant all four feet. Until its next turn begins, its Speed is 0 and it and any taut load within its hauling limit cannot be moved by a non-teleporting push or pull while the harness and ground hold.",
+        "reactions": "Hook the Axle. When a cart, cart-sized object or willing creature moves past within 10 ft, catch it on a horn and stop its movement if within the hauling limit. Release at will.\n\nShake the Hitch. When a creature within reach Grapples it, make one Gore against that creature. On a hit end that grapple.",
+        "sign": "Two furrows pass on opposite sides of the shrine and meet again above the hill.",
+        "approach": "Cut the harness, not the hide. Get on paving before the ox lowers its head to plough.",
+        "supports": [
+          "swim"
+        ]
+      }
+    }
+  },
+  "arthropods": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Clicks and vibrations; understands one local language",
+      "dc_key": "CON",
+      "supports": [
+        "single",
+        "hit",
+        "air",
+        "ground"
+      ],
+      "saves": [
+        "CON",
+        "DEX"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "dreamweaver_spider": {
+        "name": "Dreamweaver Spider",
+        "template": "A Room Made of Sleep",
+        "daos": [
+          "thread",
+          "wait",
+          "molt",
+          "still"
+        ],
+        "size": "Large",
+        "hd": 14,
+        "pb": 4,
+        "ac": 17,
+        "speed": "35 ft., Climb 50 ft.",
+        "scores": {
+          "STR": 16,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 14,
+          "WIS": 18,
+          "CHA": 16
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX",
+          "Insight": "WIS"
+        },
+        "senses": "Darkvision 90 ft.",
+        "traits": "Web Listener. It walks ceilings and walls without checks. It knows the position of every creature touching an unbroken strand of its web within 120 ft. An Action with a cutting edge or any Fire damage to a strand severs it. Each severed line releases anything held by that line.",
+        "multiattack": "One Bite and two Forelegs.",
+        "attacks": [
+          [
+            "Bite",
+            5,
+            "2d10",
+            "Piercing",
+            "Plus 2d6 Poison."
+          ],
+          [
+            "Foreleg",
+            10,
+            "2d6",
+            "Slashing",
+            "On a hit it may slide the target 5 ft toward a strand it touches."
+          ]
+        ],
+        "follow": "Walk into a Dream. One creature touching a connected strand within 90 ft makes a DC {dc} WIS save. Failure: 8d8 Psychic and it sees a convincing but false room, losing sight of its actual surroundings until the end of its next turn. It can still hear its companions. Breaking contact ends the vision immediately. Success: half damage only. No forced movement.",
+        "bonus_actions": "Draw the Warp. Stretch a strand up to 30 ft between two visible solid anchors within 30 ft, one of which the spider touches. It lasts until cut. Loose threads catch on passing creatures but do not by themselves stop movement.",
+        "reactions": "Sew the Cuff. When a creature touches a connected strand within 60 ft, pull it tight. The creature must succeed on a DC {dc} DEX save or be Restrained until the strand breaks or the spider releases it. It can hold only one creature this way.\n\nEscape Upstream. When a strand it touches is cut, climb up to half Climb Speed without provoking along a remaining thread or surface.",
+        "sign": "Beyond the last tree, a door opens into your childhood kitchen. A silver thread lies across its threshold.",
+        "approach": "Cut the strand or have someone pull the dreamer clear. Give directions by voice instead of by gesture.",
+        "dc_key": "WIS"
+      },
+      "great_scorpion": {
+        "name": "Great Scorpion",
+        "template": "The Fortress on Legs",
+        "daos": [
+          "grip",
+          "shell",
+          "dig",
+          "wait"
+        ],
+        "size": "Gargantuan",
+        "hd": 13,
+        "pb": 5,
+        "ac": 21,
+        "speed": "50 ft., Burrow 20 ft.",
+        "scores": {
+          "STR": 26,
+          "DEX": 12,
+          "CON": 24,
+          "INT": 10,
+          "WIS": 16,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR"
+        },
+        "senses": "Tremorsense 90 ft., Darkvision 90 ft.",
+        "traits": "Battlements. Six Medium or smaller riders fit between its back plates. They have Half Cover against attacks from outside the shell. It burrows only in loose sand or earth, and riders must dismount before it submerges.",
+        "multiattack": "Two Pincers and one Sting.",
+        "attacks": [
+          [
+            "Pincer",
+            20,
+            "3d10",
+            "Bludgeoning",
+            "Grapple a Large or smaller target (escape DC {dc}). Each claw holds only one target and can strike only that creature while full."
+          ],
+          [
+            "Sting",
+            30,
+            "3d8",
+            "Piercing",
+            "The target makes a DC {dc} CON save. Failure: 5d8 Poison and Poisoned until the end of its next turn. Success: half Poison damage only."
+          ]
+        ],
+        "follow": "Sand Bastion. Scoop loose earth with both free claws. Raise two adjoining 15-ft-long banks, 5 ft high, within 20 ft. Creatures on the chosen ground may move 5 ft to either side without provoking or rise with the bank. Both banks remain until levelled.",
+        "bonus_actions": "Raise the Parapet. Before taking an Action, tuck the tail over its back until its next turn. Riders gain Three-Quarters Cover instead of Half Cover. It cannot Sting while guarding them.",
+        "reactions": "Over the Wall. When a creature moves or climbs onto its back without permission, make one Sting against it if the tail is free.\n\nCatch the Ram. When hit by a charging creature that moved at least 20 ft straight, use a free Pincer to strike it after the hit. A successful grapple ends its movement.",
+        "sign": "The rampart has advanced half a mile since breakfast. The ferryman feels it tapping a question through his pole.",
+        "approach": "Wait for the tail to fold over the riders. Occupy both pincers to prevent a new bastion.",
+        "supports": [
+          "grip",
+          "limbs"
+        ],
+        "resistances": "Poison"
+      },
+      "hundred_legged_centipede": {
+        "name": "Hundred-Legged Centipede",
+        "template": "The Procession Under Stone",
+        "daos": [
+          "molt",
+          "slip",
+          "wait",
+          "still"
+        ],
+        "size": "Huge",
+        "hd": 14,
+        "pb": 4,
+        "ac": 18,
+        "speed": "60 ft., Climb 60 ft., Burrow 15 ft.",
+        "scores": {
+          "STR": 20,
+          "DEX": 18,
+          "CON": 20,
+          "INT": 7,
+          "WIS": 16,
+          "CHA": 10
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Stealth": "DEX"
+        },
+        "senses": "Tremorsense 60 ft., Blindsight 20 ft.",
+        "traits": "Follow the First Foot. It can crawl on ceilings and through a 5-ft-wide passage without squeezing. Its legs feel movement around corners through the same solid floor. It burrows through loose soil only and cannot sense a flyer by vibration.",
+        "multiattack": "One Venom Claw and two Leg Rakes against different targets. The claw may hit either of them.",
+        "attacks": [
+          [
+            "Venom Claw",
+            10,
+            "3d10",
+            "Piercing",
+            "Plus 3d6 Poison. The target must succeed on a DC {dc} CON save or lose its Climb and Swim Speeds until the end of its next turn."
+          ],
+          [
+            "Leg Rake",
+            15,
+            "2d8",
+            "Slashing",
+            ""
+          ]
+        ],
+        "follow": "A Hundred Feet Pass. Travel up to its Speed along one continuous surface, entering spaces of Large or smaller creatures but ending clear. Each creature passed over makes a DC {dc} DEX save once. Failure: 7d8 Slashing and Prone. Success: half damage only. This movement provokes normally.",
+        "bonus_actions": "Hang by a Heel. Anchor its rear legs to an edge and let its head hang up to 20 ft below that point until it moves. Measure Venom Claw reach from the head. The rear still occupies the edge; an area touching both hits only once.",
+        "reactions": "Run Backwards. When an enemy comes within 5 ft of its head, retreat up to 20 ft along its own route without provoking. The path behind it must be clear.\n\nLegs Like Hooks. When a push or pull would dislodge it from a solid surface, spend a Hit Die to reduce the distance by 5 ft times the roll, minimum 0.",
+        "sign": "A tapping passes under all the floorboards in order. Then it runs backwards without turning.",
+        "approach": "Block the route behind its tail. A hanging bridge on separate ropes gives its legs no continuous path.",
+        "resistances": "Poison"
+      },
+      "spirit_silkworm": {
+        "name": "Spirit Silkworm",
+        "template": "The Little Seamstress",
+        "daos": [
+          "thread",
+          "bloom",
+          "shell",
+          "molt"
+        ],
+        "size": "Small",
+        "hd": 12,
+        "pb": 3,
+        "ac": 16,
+        "speed": "20 ft., Climb 30 ft.",
+        "scores": {
+          "STR": 10,
+          "DEX": 16,
+          "CON": 18,
+          "INT": 10,
+          "WIS": 16,
+          "CHA": 14
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Stealth": "DEX"
+        },
+        "senses": "Blindsight 20 ft.",
+        "traits": "Silk Rungs. It can climb its own silk and feel a tug anywhere on a continuous strand within 120 ft. Its silk holds one Medium or smaller creature per strand. A slashing edge used as an Action or any Fire damage on the silk severs it.",
+        "multiattack": "One Nip and one Silk Lash.",
+        "attacks": [
+          [
+            "Nip",
+            5,
+            "2d6",
+            "Piercing",
+            ""
+          ],
+          [
+            "Silk Lash",
+            15,
+            "2d8",
+            "Bludgeoning",
+            "Can attach a silk line from the silkworm to the target. It breaks past 30 ft and does not restrict movement."
+          ]
+        ],
+        "follow": "Winter Cocoon. Wrap one willing creature, or one Medium or smaller creature touching its thread, within 30 ft. An unwilling target can avoid it on a DC {dc} DEX save. Until the end of the silkworm’s next turn the occupant is Restrained and has Resistance to damage from outside. Cutting the silk or using an Action inside to break free with a DC {dc} STR check ends both effects. Fire burns the silk before dealing damage.",
+        "bonus_actions": "Throw a Line. Spin a thread between itself and a visible fixed point within 30 ft. It may tie off its own end on a solid object within reach, leaving a line others can use. These threads last until cut.",
+        "reactions": "Darn the Tear. When a creature touching its silk within 30 ft takes physical damage, spend one Hit Die and reduce the damage by twice the roll after Resistance. This severs the connecting strand.\n\nCatch the Bobbin. When a Medium or smaller creature within 30 ft falls, tether it to a visible overhead anchor within 30 ft to arrest the fall safely. It hangs there until it climbs up, is lowered or the line breaks.",
+        "sign": "Every broken rung of the orchard ladder has been stitched back with white thread.",
+        "approach": "An ally can cut a cocoon without cutting the occupant. Keep fire away if you want to save someone inside."
+      }
+    }
+  },
+  "aquatics": {
+    "frame": {
+      "kind": "Spirit Beast",
+      "cr": "—",
+      "languages": "Deep speech; understands one coastal language",
+      "dc_key": "STR",
+      "supports": [
+        "single",
+        "hit",
+        "swim"
+      ],
+      "saves": [
+        "CON",
+        "WIS"
+      ],
+      "skills": {
+        "Perception": "WIS"
+      }
+    },
+    "templates": {
+      "kun": {
+        "name": "Kun",
+        "template": "The Sea That Rises",
+        "daos": [
+          "upstream",
+          "undertow",
+          "flash",
+          "still"
+        ],
+        "size": "Gargantuan",
+        "hd": 15,
+        "pb": 5,
+        "ac": 18,
+        "speed": "0 ft., Swim 150 ft.",
+        "scores": {
+          "STR": 26,
+          "DEX": 16,
+          "CON": 22,
+          "INT": 14,
+          "WIS": 20,
+          "CHA": 18
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Survival": "WIS"
+        },
+        "senses": "Blindsight 120 ft. underwater.",
+        "traits": "An Island at Rest. A great fish with a flat, moss-grown back. It breathes water, tolerates ocean depths and can surface to carry twenty Medium or smaller creatures on its back. The last pool on its back drains one round before a voluntary dive. Passengers receive no air underwater.",
+        "multiattack": "One Mouth Sweep and one Tail.",
+        "attacks": [
+          [
+            "Mouth Sweep",
+            25,
+            "4d12",
+            "Bludgeoning",
+            "May pull a Huge or smaller target 20 ft closer."
+          ],
+          [
+            "Tail",
+            30,
+            "5d10",
+            "Bludgeoning",
+            "A Huge or smaller target must succeed on a DC {dc} STR save or be swept up to 30 ft sideways."
+          ]
+        ],
+        "follow": "Lift a Sea. Raise a column of connected water 40 ft across and up to 60 ft tall at a visible point within 90 ft. Swimmers and floating craft there ride the surface up. An unwilling creature may swim to the edge instead with a DC {dc} STR save. The column holds until the end of the Kun’s next turn, then sinks gently. The column cannot rise through solid roofs or lift a grounded vessel. Only one column at a time.",
+        "bonus_actions": "Pour a Road. Tilt the top of its column to spill a 10-ft-wide channel to a visible lower body of water within 60 ft. Until the column falls, a willing swimmer can spend 10 ft of movement to ride to the far end.",
+        "reactions": "Sound the Depth. When a falling creature or object would strike its water within 90 ft, raise the surface to catch it. Negate up to 60 ft of falling distance and carry it to the surface.\n\nTurn the Shoal. When it or a visible swimmer within 30 ft would be pushed through water, bend the displacement up to 90 degrees without changing distance. It cannot bend movement through a barrier.",
+        "sign": "The island has begun to drain. Minnows are pouring off the southern cliff.",
+        "approach": "When the pools empty, leave the back. A tether to shore or a move to the edge is worth more than fighting the water.",
+        "supports": [
+          "gills"
+        ]
+      },
+      "leviathan": {
+        "name": "Leviathan",
+        "template": "The Mouth Below the Keel",
+        "daos": [
+          "undertow",
+          "grip",
+          "call",
+          "upstream"
+        ],
+        "size": "Gargantuan",
+        "hd": 14,
+        "pb": 5,
+        "ac": 20,
+        "speed": "0 ft., Swim 100 ft.",
+        "scores": {
+          "STR": 28,
+          "DEX": 12,
+          "CON": 24,
+          "INT": 12,
+          "WIS": 18,
+          "CHA": 16
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR"
+        },
+        "senses": "Blindsight 120 ft. underwater, Darkvision 120 ft.",
+        "traits": "Deep Lungs. It breathes air and can stay under for a day. It feels the location of a moving vessel within 600 ft in the same open water. This reveals neither passengers nor cargo. Its jaws hold one hull or one creature at a time.",
+        "multiattack": "One Jaws and one Fluke. It cannot use Jaws against another target while holding something.",
+        "attacks": [
+          [
+            "Jaws",
+            25,
+            "5d12",
+            "Piercing",
+            "Grapple a Huge or smaller creature or vessel (escape DC {dc}); a held creature is Restrained. An adjacent crew member can spend an Action on a DC {dc} Athletics check to lever a hull free."
+          ],
+          [
+            "Fluke",
+            30,
+            "4d12",
+            "Bludgeoning",
+            "A floating target not in its jaws slides up to 30 ft along the surface."
+          ]
+        ],
+        "follow": "The Sea Runs In. With jaws empty, draw water through a 90-ft cone. Swimming creatures and unanchored vessels there make a DC {dc} STR save, using the pilot’s water vehicle check for a vessel. Failure: 9d10 Bludgeoning and pulled up to 40 ft toward the mouth. Success: half damage only. Passengers on deck are not hit separately. This does not automatically grapple or swallow anyone.",
+        "bonus_actions": "Take It Down. Dive up to 30 ft with a creature or vessel held in its jaws. Halt if the target cannot fit. A secured vessel brings it up short when the line goes taut. Use normal breath rules.",
+        "reactions": "Breach the Surface. When a vessel passes directly above it within 30 ft and its jaws are empty, swim straight up to the hull and make one Jaws attack against it.\n\nRoll off the Harpoon. When hit by a ranged attack through water, spend one Hit Die and reduce damage by twice the roll after Resistance. If reduced to zero, the missile and attached line come loose.",
+        "sign": "The ship’s log says six knots. The foam beside the hull is keeping pace.",
+        "approach": "Anchor before the water runs in. Give the crew a lever, and leave room to cut a taut line before the dive.",
+        "supports": [
+          "air"
+        ]
+      },
+      "dragon_carp": {
+        "name": "Dragon Carp",
+        "template": "The Gate in the Spray",
+        "daos": [
+          "upstream",
+          "undertow",
+          "flash",
+          "slip"
+        ],
+        "size": "Medium",
+        "hd": 14,
+        "pb": 3,
+        "ac": 17,
+        "speed": "5 ft., Swim 80 ft.",
+        "scores": {
+          "STR": 16,
+          "DEX": 20,
+          "CON": 18,
+          "INT": 10,
+          "WIS": 14,
+          "CHA": 18
+        },
+        "attack_key": "DEX",
+        "skills": {
+          "Acrobatics": "DEX"
+        },
+        "senses": "Darkvision 60 ft.",
+        "traits": "A Leap, Not Flight. From moving water it may spend 20 ft of movement to leap up to 40 ft horizontally and 30 ft vertically, once on its turn. It cannot hover. Its golden barbels can sense which way water flowed over a wet surface within the last minute. It breathes water and can hold its breath in air for 10 minutes.",
+        "multiattack": "One Brow and one Tail. It can use them during a leap.",
+        "attacks": [
+          [
+            "Brow",
+            5,
+            "2d10",
+            "Bludgeoning",
+            "On a hit during a leap add 2d8 Force."
+          ],
+          [
+            "Tail",
+            10,
+            "2d8",
+            "Slashing",
+            "May shift a Medium or smaller target 10 ft toward an adjacent stretch of water."
+          ]
+        ],
+        "follow": "Cut the Weir. Send a blade of spray along a 60-ft line of moving water 5 ft wide. It follows the current around bends or travels upstream. Creatures it touches make a DC {dc} DEX save for 7d8 Slashing, half on a success. It cuts unattended nets and reeds, not stone or sealed gates. Each target is hit once.",
+        "bonus_actions": "Gild the Spray. While wet, cast light in a 15-ft cone. Invisible creatures caught in the droplets leave a shining outline until they move out of the cone’s original space or the carp’s next turn starts. This reveals location but does not grant sight.",
+        "reactions": "The Hook Runs Back. When hooked, netted or tethered in water, pull against the line. Its holder must drop it or pass a DC {dc} STR save to avoid being pulled 15 ft toward the carp. A line tied to a fixed post holds.\n\nClear the Sluice. When a gate or barrier within 20 ft begins closing across its water, leap through the still-open gap to clear water within 30 ft without provoking. Needs a clear arc.",
+        "sign": "A gold scale is wedged into the upstream face of the mill wheel. None of the nets have a middle.",
+        "approach": "Still the water or use a fixed anchor. Watch where the fish must land instead of following its leap.",
+        "supports": [
+          "gills"
+        ],
+        "dc_key": "DEX"
+      },
+      "great_spirit_crab": {
+        "name": "Great Spirit Crab",
+        "template": "The Walking Breakwater",
+        "daos": [
+          "grip",
+          "shell",
+          "upstream",
+          "still"
+        ],
+        "size": "Huge",
+        "hd": 16,
+        "pb": 4,
+        "ac": 21,
+        "speed": "35 ft., Swim 45 ft.",
+        "scores": {
+          "STR": 24,
+          "DEX": 12,
+          "CON": 22,
+          "INT": 10,
+          "WIS": 18,
+          "CHA": 14
+        },
+        "attack_key": "STR",
+        "skills": {
+          "Athletics": "STR"
+        },
+        "senses": "Blindsight 30 ft., Darkvision 90 ft.",
+        "traits": "Between the Claws. It breathes air and water and can carry one Large or smaller creature or loose object in each claw. A claw holding something cannot attack another target. It can scuttle sideways through a gap as narrow as 5 ft with empty claws.",
+        "multiattack": "One attack with each Claw. A claw may pick up a willing passenger in reach without damage instead.",
+        "attacks": [
+          [
+            "Claw",
+            15,
+            "4d10",
+            "Bludgeoning",
+            "Can Grapple a Large or smaller target (escape DC {dc}). Another hit by the same claw against that captive also deals 2d8 Bludgeoning."
+          ]
+        ],
+        "follow": "Make a Harbour. Plant both empty claws on the bottom. Until the start of its next turn, on one side of its shell a 30-ft cone of water becomes calm. Ordinary waves and currents cannot move anything there. Swimmers there have Three-Quarters Cover against attacks across the shell. The crab cannot move or use either claw without ending the shelter.",
+        "bonus_actions": "Sideways Ferry. Move up to 20 ft sideways on a solid surface, carrying what it holds. It may set a passenger or object in a clear adjacent space at the end. This movement provokes normally.",
+        "reactions": "Close the Lock. When a creature within reach tries to move between its claws, make one Claw attack with a free claw before it passes. A grapple stops the movement.\n\nTake It on the Shell. When a creature in its harbour would be hit by an attack across the shell, interpose and compare that attack roll to the crab’s AC instead. Resolve once. No effect against areas.",
+        "sign": "The surf breaks on a reef of barnacles. Then the reef walks sideways and the waves come rushing back.",
+        "approach": "Watch the claws. Shelter requires both of them, and any movement ends it. Cross on the calm side while the crab is committed.",
+        "supports": [
+          "air",
+          "ground",
+          "gills",
+          "grip",
+          "limbs"
+        ]
+      }
+    }
+  }
+}

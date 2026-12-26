@@ -464,7 +464,6 @@ def location_missed(engine: Any, actor: Any, target: Any, source_id: str, index:
 import os
 from .ai_observation import (OwnKnowledgeFrame, KnownCreature, KnownSquare,
                               ObservedHarm)
-from .canonical import canonical_sha256
 from .gate4_models import ComponentScore
 from .walk_features import movement_features, occupied_harm
 
@@ -599,52 +598,25 @@ def observation_frame(engine, viewer, candidates, policy):
     harms = attributed_harms(engine, viewer, prior['harms'], since)
     # Recheck current visibility after reload; old DIRECT receipts are memories.
     creatures = tuple(KnownCreature(**row) for _, row in sorted(memory.items()))
-    positions = {point(viewer.position)} | {point(p) for c in candidates
-                                         if c.kind == 'MOVE' for p in c.canonical_path}
-    positions.update(point(c.destination) for c in candidates if c.kind == 'MOVE' and c.destination is not None)
-    # Perception includes every occupied cell along a multi-cell creature's
-    # route, not just its anchor. Hazard geometry must retain native footprints.
-    positions.update(cell for c in candidates if c.kind == 'MOVE'
-                     for p in c.canonical_path for cell in engine._actor_volume(viewer, p))
-    objectives = set()
-    positions.update(objectives)
-    from .lighting import declared, own_light, seen_level
-    # Light is knowledge only where this creature perceives the square; a map that declares no light keeps the old frame.
-    lit = declared(engine)
-    if lit:
-        # A known creature's square carries the light its attack reads (spec §9.2); only creatures this viewer already
-        # knows add squares, so no hidden creature's square enters the frame.
+    from .lighting import declared, seen_level
+    lit, hazards = declared(engine), engine.grid.qi_hazard
+    moves = [c for c in candidates if c.kind == 'MOVE']
+    positions = {point(viewer.position)} | {point(c.destination) for c in moves if c.destination is not None}
+    if lit:  # an attack reads the light on its target's square; only creatures it knows add squares
         positions.update(tuple(row.position) for row in creatures)
+    if hazards:  # dangerous ground counts under the whole body, all along the way
+        way = {point(p): p for c in moves for p in c.canonical_path}
+        positions.update(cell for p in way.values() for cell in engine._actor_volume(viewer, p) if not cell[2] and cell[:2] in hazards)
     squares = []
     for xyz in sorted(positions):
         position = Position(x=xyz[0], y=xyz[1], z=xyz[2])
-        known = perceives_cell(engine, viewer, position)
-        squares.append(KnownSquare(position=xyz, known=known,
-            light=seen_level(engine, viewer, position) if known and lit else None,
-            cover=known and engine.grid.terrain_at(position, 'SIMPLE_COVER'),
-            objective=known and xyz in objectives,
-            hazard=known and xyz[2] == 0 and xyz[:2] in engine.grid.qi_hazard,
-            difficult=known and engine.grid.base_movement_cost.get(xyz[:2], 1) > 1))
-    template = engine.actor_templates[viewer.entity_id]
-    data = dict(actor_id=viewer.entity_id, position=point(viewer.position), hp=viewer.current_hp,
-        maximum_hp=viewer.maximum_hp, movement_ft=viewer.movement_remaining_ft, own_turn=viewer.turns_started,
-        resources=tuple(sorted(viewer.resources.items())), abilities=tuple(sorted(set(template.action_ids) | set(viewer.action_ids))),
-        goal=policy.goal_description, creatures=creatures, squares=tuple(squares),
-        harms=tuple(ObservedHarm(**h) for _, h in sorted(harms.items())),
-        footprint_offsets=tuple(tuple(cell[i] - point(viewer.position)[i] for i in range(3))
-                                for cell in engine._actor_volume(viewer)),
-        # The body knows its own square's level and the lights it carries (spec §9.1).
-        ambient=seen_level(engine, viewer, viewer.position) if lit else None,
-        own_light=tuple((row['name'], row['bright_ft'], row['dim_ft']) for row in own_light(engine, viewer)) if lit else ())
-    # Observation timestamps of DIRECT actors use the latest journal sequence;
-    # global hidden activity must not invalidate the own-knowledge revision.
-    for row in creatures:
-        if row.mode == 'DIRECT':
-            data['creatures'] = tuple(c.model_copy(update={'observed_sequence': 0})
-                if c.mode == 'DIRECT' else c for c in creatures)
-            break
-    frame = OwnKnowledgeFrame(revision='', **data)
-    return frame.model_copy(update={'revision': canonical_sha256(frame.model_dump(exclude={'revision'}))})
+        cover, hazard = engine.grid.terrain_at(position, 'SIMPLE_COVER'), not xyz[2] and xyz[:2] in hazards
+        if (lit or cover or hazard) and perceives_cell(engine, viewer, position):
+            squares.append(KnownSquare(position=xyz, cover=cover, hazard=hazard, light=seen_level(engine, viewer, position) if lit else None))
+    here = point(viewer.position)
+    return OwnKnowledgeFrame(position=here, creatures=creatures, squares=tuple(squares),
+                             harms=tuple(ObservedHarm(**h) for _, h in sorted(harms.items())),
+                             footprint_offsets=tuple(tuple(cell[i] - here[i] for i in range(3)) for cell in engine._actor_volume(viewer)))
 
 
 def perceived_hazard_zones(engine, viewer):

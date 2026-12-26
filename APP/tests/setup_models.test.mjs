@@ -106,6 +106,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
         return {events: [], last_sequence: 0};
       }
       if (url.endsWith('factory-characters')) return characters;
+      if (url.endsWith('combat/creatures')) return {kinds: [], made: []};
       if (url.endsWith('/maps')) return {maps: [], builtin: []};
       const body = options?.body;
       if (url.endsWith('factory-matches')) { calls.push(['create', clone(body)]); creates++; return {match_id: 'new'}; }

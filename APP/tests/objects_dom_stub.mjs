@@ -217,6 +217,7 @@ export function installDOM(html) {
   // (fog memory, appearance preferences), so the stub must match.
   const window = {document, history, innerWidth: 800, innerHeight: 600, localStorage, addEventListener() {}};
   Object.assign(globalThis, {document, window, history, localStorage, location: {search: ''},
+    Option: function (text, value) { return Object.assign(new Element('option'), {textContent: text, value}); },
     ResizeObserver: class { observe() {} }, matchMedia: () => ({matches: false, addEventListener() {}}),
     confirm: () => true, requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     setInterval: () => 0, setTimeout: () => 0});

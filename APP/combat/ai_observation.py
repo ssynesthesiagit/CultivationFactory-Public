@@ -6,7 +6,7 @@ resources or features. Journal receipts preserve personal memory on reload.
 Unknown terrain and incomplete area boundaries remain explicitly unknown.
 """
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, model_serializer
+from pydantic import BaseModel, ConfigDict
 
 
 class FrozenFrame(BaseModel):
@@ -23,41 +23,12 @@ class KnownCreature(FrozenFrame):
 
 
 class KnownSquare(FrozenFrame):
+    """A square this creature sees that matters to where it goes: cover, dangerous ground, or the light on it."""
     position: tuple[int, int, int]
-    known: bool
     cover: bool = False
-    difficult: bool = False
-    objective: bool = False
     hazard: bool = False
-    # The light level this creature's own eyes resolve here (combat/lighting.py); None means it is not known.
+    # The light level this creature's own eyes resolve here (combat/lighting.py); None on a map that declares no light.
     light: int | None = None
-
-    @model_serializer(mode='wrap')
-    def _omit_unknown_light(self, handler):
-        data = handler(self)
-        if data.get('light') is None:
-            data.pop('light', None)
-        return data
-
-    def description(self):
-        x, y, z = self.position
-        facts = []
-        if not self.known:
-            facts.append('terrain unknown')
-        else:
-            if self.cover:
-                facts.append('cover terrain; protection depends on the attack direction')
-            if self.difficult:
-                facts.append('difficult terrain costs extra movement')
-            if self.objective:
-                facts.append('observed objective')
-            if self.hazard:
-                facts.append('observed hazardous terrain')
-            if self.light is not None:
-                facts.append({0: 'heavily obscured by darkness', 1: 'lightly obscured by dim light'}.get(self.light, 'bright light'))
-            if not facts:
-                facts.append('observed open terrain')
-        return f'Square ({x}, {y}), {z * 5} feet high: ' + '; '.join(facts) + '.'
 
 
 class ObservedHarm(FrozenFrame):
@@ -71,37 +42,13 @@ class ObservedHarm(FrozenFrame):
 
 
 class OwnKnowledgeFrame(FrozenFrame):
-    version: int = 1
-    actor_id: str
-    # Knowledge revision deliberately excludes global state_version/seed.
-    revision: str
     position: tuple[int, int, int]
-    hp: int
-    maximum_hp: int
-    movement_ft: int
-    own_turn: int = 0
-    resources: tuple[tuple[str, int], ...]
-    abilities: tuple[str, ...]
-    goal: str = ''
     creatures: tuple[KnownCreature, ...] = ()
     squares: tuple[KnownSquare, ...] = ()
     harms: tuple[ObservedHarm, ...] = ()
     # Own native occupied volume, relative to the anchor. Pure movement
     # evaluators/menu providers translate it without reading engine truth.
     footprint_offsets: tuple[tuple[int, int, int], ...] = ((0, 0, 0),)
-    # What this creature's body knows about its own light: the level of its own square (seen with no eyes in
-    # particular) and the sources it carries or wears. Both are omitted from the dump when unset.
-    ambient: int | None = None
-    own_light: tuple[tuple[str, int, int], ...] = ()
-
-    @model_serializer(mode='wrap')
-    def _omit_unset_light(self, handler):
-        data = handler(self)
-        if data.get('ambient') is None:
-            data.pop('ambient', None)
-        if not data.get('own_light'):
-            data.pop('own_light', None)
-        return data
 
     def occupied_at(self, anchor):
         """Translate this creature's known volume to a proposed anchor."""

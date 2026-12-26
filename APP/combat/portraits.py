@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterator, Sequence
 
 from .busy import busy
-from .tabletop import TabletopError, _atomic_write
+from .tabletop import TabletopError, _atomic_write, fighter_file
 
 ANIMA_URL = os.environ.get("TIANXIA_ANIMA_URL", "http://127.0.0.1:8189")
 STUDIO = Path.home() / ".local/opt/anima-character-trial"
@@ -62,9 +62,7 @@ class TokenStore:
         self.kind = kind
 
     def path(self, project_id: str) -> Path:
-        if not re.match(r"^[0-9a-f-]{8,64}$", project_id or ""):
-            raise TabletopError("CHARACTER_UNKNOWN", "Unknown character.", 404)
-        return self.root / f"{project_id}.png"
+        return fighter_file(self.root, project_id, ".png")
 
     def save(self, project_id: str, raw: bytes) -> str:
         limit = MAX_TOKEN_BYTES * (3 if self.kind == "picture" else 1)

@@ -196,7 +196,7 @@ def _links(engine, reader, creature, level, range_ft):
 
     side = [a for a in engine.state.actors.values() if a.active and a is not creature and a.team_id == creature.team_id]
     ids = {a.entity_id for a in side}
-    joined = [a for a in side if linked(engine, a) and engine.grid.distance_ft(reader.position, a.position) <= range_ft]
+    joined = [a for a in side if linked(engine, a) and engine._distance_actor_to_actor(reader, a) <= range_ft]
     shares = lambda names: ", ".join(sorted(names)) or "nothing"
     gets = {condition_label(c.condition_id) for c in creature.conditions.values() if c.source_actor_id in ids}
     gives = {condition_label(c.condition_id) for a in side for c in a.conditions.values() if c.source_actor_id == creature.entity_id}

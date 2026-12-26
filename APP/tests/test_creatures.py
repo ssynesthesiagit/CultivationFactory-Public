@@ -1,0 +1,78 @@
+"""The creatures of the bestiary as fighters (combat/creatures.py): their printed powers do something, and they fight on the board."""
+from pathlib import Path
+
+import pytest
+
+from combat import creatures
+from combat.factory_compiler import compile_character
+from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
+from combat.tabletop_service import TabletopService
+from creatures import beast
+
+from tests import h1_support as h1
+from tests.factory_character_support import SHEET
+from tests.test_fighter_picker import _install
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_no_printed_power_is_silent():
+    """A power with neither effects nor a row that calls it a matter of the Story would be a button that does nothing."""
+    silent = []
+    for kind in creatures.kinds():
+        body = creatures._Body(beast.build(animal=kind["animal"], adult=kind["adult"], core="base", seed=0))
+        silent += [(kind["kind"], row["name"]) for row in body.records.values()
+                   if not row["effects"] and not row.get("blocks") and row["name"] not in body.table]
+    assert not silent
+
+
+@pytest.mark.parametrize("build", [{"core": "demonic"}, {"core": "tennin", "cl": 7}, {"core": "demonic", "cl": 20}])
+def test_a_core_and_a_practice_come_with_their_pools_and_buttons(build):
+    sheet = creatures.sheet({"animal": "wolf", "seed": 3, **build})
+    bundle = compile_character(sheet, actor_id="actor:factory.wolf")
+    names = {row["display_name"] for row in bundle["action_catalog"]}
+    assert sheet["creature"]["imprint"]["name"] in {row["name"] for row in sheet["own_abilities"].values()}
+    if build.get("cl"):
+        assert sheet["creature"]["cultivation"]["dao"]["name"] in names
+        assert sheet["creature"]["cultivation"]["maximum"] in {row["maximum"] for row in bundle["actor_template"]["resources"] if row["resource_id"].startswith("resource:core.")}
+
+
+def test_a_huge_beast_fills_its_squares_and_bites(tmp_path):
+    _install(tmp_path, "5f1c2d3e", SHEET)
+    combat = CombatService(ROOT, tmp_path)
+    beast_id = combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "name": "Grey"})
+    assert beast_id == combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "name": "Grey"}), "the same build is the same fighter"
+    with pytest.raises(ValueError):  # what the rules cannot make is no fighter, and the list of the others still opens
+        combat.add_creature({"animal": "wolf", "core": "base", "cl": 25})
+    [made] = combat.creatures_made()
+    assert (made["project_id"], made["display_name"]) == (beast_id, "Grey")
+    assert TabletopService(combat, tmp_path).sheet(beast_id)["summary"]["name"] == "Grey"
+    me = FACTORY_ACTOR_PREFIX + beast_id
+    match = combat.create_factory_match(project_ids=["5f1c2d3e"], opponent_actor_ids=[me], match_seed="BEAST",
+                                        control_modes={me: "LOCAL_AUTO", FACTORY_ACTOR_PREFIX + "5f1c2d3e": "LOCAL_AUTO"})
+    [shown] = [row for row in combat.presentation(match["match_id"])["actors"] if row["entity_id"] == me]
+    assert (shown["footprint"]["width_cells"], len(shown["footprint"]["occupied_cells"])) == (3, 9)
+    session = combat._load_session(match["match_id"])
+    for _ in range(30):
+        combat.local_step(match["match_id"], session=session, include_match=False)
+        if any(event.actor_id == me and event.event_type == "DAMAGE_COMMITTED" for event in session.engine.events):
+            break
+    else:
+        pytest.fail("the beast never bit")
+
+
+def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):
+    monkeypatch.setattr(h1, "sheet", lambda animal, **_: creatures.sheet({"animal": animal, "core": "base"}))
+    engine = h1.duel("giant_toad")
+    foe = engine.state.actors[h1.FOE]
+    foe.position = foe.position.model_copy(update={"x": 5})  # the toad is two squares wide
+    h1.script(engine, [19])
+    h1.use(engine, "Bite")
+    h1.use(engine, "End turn")
+    h1.use(engine, "End turn", actor_id=h1.FOE)
+    h1.use(engine, "Swallow")
+    h1.use(engine, "End turn")
+    h1.script(engine, [20])
+    h1.use(engine, "Break free", actor_id=h1.FOE)
+    h1.use(engine, "End turn", actor_id=h1.FOE)
+    h1.use(engine, "Bite")

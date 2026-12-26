@@ -40,7 +40,7 @@ import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLa
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
-import {applyPick, fighterPicker} from "./fighter-picker.js?v=sol197";
+import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=beasts1";
 import {openNewMap} from "./new-map.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
 import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=loslines3f8';
@@ -4063,9 +4063,9 @@ async function loadPrefight(entry, host, saved = null) {
 async function buildFightBuilder() {
   if (builderBuilt) return;
   const host = $("#ttBuilder");
-  let characters = [], maps = {maps: [], builtin: []};
+  let characters = [], maps = {maps: [], builtin: []}, bestiary = {kinds: [], made: []};
   try {
-    [characters, maps] = await Promise.all([api("/api/combat/factory-characters"), api("/api/tabletop/maps")]);
+    [characters, maps, bestiary] = await Promise.all([api("/api/combat/factory-characters"), api("/api/tabletop/maps"), api("/api/combat/creatures")]);
   } catch (error) { host.textContent = error.message; return; }
   if (!app.providers?.length) await loadProviders();  // installed models join each fighter's "Who plays" list
   builderBuilt = true;
@@ -4075,7 +4075,7 @@ async function buildFightBuilder() {
   providersNote.textContent = "Model list unavailable, retrying…";
   providersNote.hidden = !providerList.state.unavailable;
   host.appendChild(providersNote);
-  if (!characters.length) { host.innerHTML = `<p class="tt-muted">No finished characters yet.</p>`; return; }
+  characters.push(...bestiary.made);  // creatures made before: saved teams name them, the picker's list of characters leaves them out
   const teams = document.createElement("div");
   teams.className = "tt-teams";
   const sides = [];
@@ -4089,6 +4089,18 @@ async function buildFightBuilder() {
       if (!host.isConnected || !picked.every(team => team.length)) return;
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
+  };
+  const makeCreature = async (kind, {core, cl}) => {
+    const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
+    try {
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, core, cl,
+        name: core === "base" && !cl ? creatureName(kind.display_name, lineup) : null}});
+      if (!characters.some(known => known.project_id === row.project_id)) {
+        characters.push(row);
+        for (const slot of sides.flatMap(side => side.slots)) slot.who.append(new Option(row.display_name, row.project_id));
+      }
+      return row.project_id;
+    } catch (error) { toast(error.message, true); return null; }
   };
   for (const [index, title] of ["Team 1", "Team 2"].entries()) {
     const box = document.createElement("div");
@@ -4112,7 +4124,7 @@ async function buildFightBuilder() {
       // The slot's fighter is still this dropdown's value (saves, presets and Create read it); the fighter picker
       // (fighter-picker.js) sets it, and the face button shows the token and opens the picker.
       const who = document.createElement("select");
-      who.innerHTML = `<option value="">— choose —</option>` + characters.map(row => `<option value="${escapeHtml(row.project_id)}">${escapeHtml(row.display_name)} · ${escapeHtml(row.path || "")} ${row.cultivation_level ? `CL ${row.cultivation_level}` : ""}</option>`).join("");
+      who.replaceChildren(new Option("— choose —", ""), ...characters.map(row => new Option(row.display_name, row.project_id)));
       who.hidden = true;
       const face = document.createElement("button");
       face.type = "button";
@@ -4148,7 +4160,7 @@ async function buildFightBuilder() {
     const choose = (entry, added) => {
       let target = entry;
       fighterPicker.open({
-        characters, teamName: title, mode: splitSetupControl(entry.control.value).mode,
+        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, credit: bestiary.credit, makeCreature, teamName: title, mode: splitSetupControl(entry.control.value).mode,
         taken: new Set(sides.flatMap(other => other.slots)
           .filter(other => other !== entry && other.who.value).map(other => other.who.value)),
         onPick: pick => {
@@ -4349,7 +4361,8 @@ function savedTeamMembers(side) {
     .map(entry => ({pid: entry.who.value, mode: entry.control.value, prefight: entry.prefight ? serializePrefight(entry) : null}));
 }
 
-async function fillSavedTeam(side, members, known) {
+async function fillSavedTeam(side, members, characters) {
+  const known = new Set(characters.map(row => row.project_id));
   for (const entry of side.slots) entry.slot.remove();
   side.slots.length = 0;
   const present = members.filter(member => known.has(member.pid));
@@ -4387,7 +4400,6 @@ function singleTeamBar(side, characters, refreshers, sideName) {
   bar.querySelector("[data-team-save]").title = "Save this side's fighters, who controls them, and their casts before the fight.";
   bar.querySelector("[data-team-load]").title = `Replace the fighters on ${sideName} with a saved team. The other side, map and fight name stay as they are.`;
   let savedTeams = [];
-  const known = new Set(characters.map(row => row.project_id));
   const refresh = async (pick = select.value) => {
     try {
       savedTeams = (await api("/api/tabletop/saved-teams")).teams || [];
@@ -4399,7 +4411,7 @@ function singleTeamBar(side, characters, refreshers, sideName) {
   bar.querySelector("[data-team-load]").addEventListener("click", async () => {
     const team = savedTeams.find(row => row.name === select.value);
     if (!team) return toast("Choose a saved team first.", true);
-    const {missing, failed} = await fillSavedTeam(side, team.members, known);
+    const {missing, failed} = await fillSavedTeam(side, team.members, characters);
     if (failed) return toast(`Loaded fighters from “${team.name}” into ${sideName}, but could not restore casts before the fight. Saved cast choices have been kept.`, true);
     toast(missing ? `Loaded “${team.name}”; ${missing} fighter${missing === 1 ? " is" : "s are"} no longer available.` : `Loaded “${team.name}” into ${sideName}.`);
   });
@@ -4452,7 +4464,6 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
   for (const side of sides) (side.saveButtons ||= []).push(saveButton);
   for (const side of sides) updatePresetSaveButtons(side);
   let presets = [];
-  const known = new Set(characters.map(row => row.project_id));
   const refresh = async (pick = "") => {
     try { presets = (await api("/api/tabletop/team-presets")).presets || []; } catch (error) { toast(error.message, true); return; }
     select.replaceChildren(new Option("— saved setups —", ""), ...presets.map(row => new Option(row.name, row.name)));
@@ -4461,7 +4472,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
   bar.querySelector("[data-preset-load]").addEventListener("click", async () => {
     const preset = presets.find(row => row.name === select.value);
     if (!preset) return toast("Choose a saved setup first.", true);
-    const restores = preset.teams.map((members, index) => fillSavedTeam(sides[index], members, known));
+    const restores = preset.teams.map((members, index) => fillSavedTeam(sides[index], members, characters));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
     skillSelect.value = preset.computer_skill || COMPUTER_SKILLS.length;
     describe();

@@ -8,7 +8,7 @@ import vm from "node:vm";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "../static/tabletop/limits.js";
 import {setupControlHtml, splitSetupControl, MODEL_PREFIX} from "../static/tabletop/seats.js";
 import {
-  applyPick, cardLabel, describe, filterCharacters, initialsOf, matchesQuery, pathOptions, recencyIndex, recentlyUsed,
+  applyPick, cardLabel, creatureName, describe, filterCharacters, initialsOf, matchesQuery, pathOptions, recencyIndex, recentlyUsed,
   sortCharacters,
 } from "../static/tabletop/fighter-picker.js";
 
@@ -114,18 +114,26 @@ class Element {
   }
 }
 
+class Option extends Element { constructor(text, value) { super("option"); this.textContent = text; this.value = value; } }
+const WOLF = {kind: "animal:Wolf", animal: "Wolf", adult: false, display_name: "Wolf", path: "Animal", paths: ["Animal"], cultivation_level: 1, line: "CR 1/4 · Animal · Medium · 11 HP"};
+
 async function builder() {
   const source = await readFile(new URL("../static/tabletop/tabletop.js", import.meta.url), "utf8");
   const host = new Element("div");
-  const sides = [], posts = [], loads = [], picker = {opened: [], faces: []};
+  const sides = [], posts = [], loads = [], made = [], picker = {opened: [], faces: []};
   const context = vm.createContext({
-    builderBuilt: false, canAddFighter, MAX_FIGHTERS_PER_SIDE, applyPick, FACTORY: "actor:factory.", Event, enc: encodeURIComponent,
+    builderBuilt: false, canAddFighter, MAX_FIGHTERS_PER_SIDE, applyPick, creatureName, FACTORY: "actor:factory.", Event, Option, enc: encodeURIComponent,
     app: {providers: []}, loadProviders: async () => {}, setupControlHtml, splitSetupControl, MODEL_PREFIX,
     // The builder reads the model list's retry state (provider-list.js, SEATLIST1) for its "retrying" note.
     providerList: {state: {unavailable: false}},
     document: {createElement: tag => new Element(tag)}, $: selector => (selector === "#ttBuilder" ? host : new Element("dialog")),
     api: async (path, options) => {
-      if (path.endsWith("factory-characters")) return ROWS;
+      if (path.endsWith("factory-characters")) return [...ROWS];
+      if (path === "/api/combat/creatures") {
+        if (!options) return {kinds: [WOLF], made: []};
+        made.push(JSON.parse(JSON.stringify(options.body)));
+        return {project_id: `beast-${made.length}`, display_name: options.body.name, creature: true};
+      }
       if (path.endsWith("/maps")) return {maps: [], builtin: [{arena_id: "arena", display_name: "Field"}]};
       posts.push(JSON.parse(JSON.stringify(options.body)));
       return {match_id: "new"};
@@ -141,7 +149,7 @@ async function builder() {
   vm.runInContext(code, context);
   await vm.runInContext("buildFightBuilder()", context);
   const create = host.children.at(-1).children.flatMap(element => element.children).find(element => element.textContent === "Create fight");
-  return {sides, posts, loads, picker, create};
+  return {sides, posts, loads, made, picker, create};
 }
 const faceOf = entry => entry.slot.children.find(element => element.className === "tt-slot-face");
 const removeOf = entry => entry.slot.children.find(element => element.attributes["aria-label"] === "Remove fighter");
@@ -219,4 +227,24 @@ test("+ Add fighter: closing the picker without a pick takes the new slot away; 
   // The remove button still takes a fighter off.
   removeOf(left.slots[1]).click();
   assert.equal(left.slots.length, MAX_FIGHTERS_PER_SIDE - 1);
+});
+
+test("a creature is made on the server when it is picked, and fights like any other fighter", async () => {
+  assert.equal(describe(WOLF), "CR 1/4 · Animal · Medium · 11 HP");
+  const {sides, posts, made, picker, create} = await builder();
+  const [left, right] = sides;
+  applyPick(left.slots[0], {pid: "a", mode: "MANUAL"});
+  faceOf(right.slots[0]).click();
+  const opened = picker.opened.at(-1);
+  assert.deepEqual([...opened.creatures], [WOLF]);
+  opened.onPick({pid: await opened.makeCreature(WOLF, {core: "base", cl: 0}), mode: "LOCAL_AUTO"});
+  right.host.parent.querySelector("button").click();
+  const second = picker.opened.at(-1);
+  second.onPick({pid: await second.makeCreature(WOLF, {core: "base", cl: 0}), mode: "LOCAL_AUTO"});
+  await second.makeCreature(WOLF, {core: "tennin", cl: 7});
+  assert.deepEqual(made.map(({name, core, cl}) => [name, core, cl]), [["Wolf", "base", 0], ["Wolf 2", "base", 0], [null, "tennin", 7]],
+    "a second one is told apart; one with a Core or a Path of its own gets its name from the server");
+  await create.click();
+  assert.deepEqual(posts[0].opponent_actor_ids, ["actor:factory.beast-1", "actor:factory.beast-2"]);
+  assert.ok(!picker.opened.at(-1).characters.some(row => row.creature), "creatures are not among the characters");
 });

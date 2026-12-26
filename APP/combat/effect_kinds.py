@@ -23,7 +23,7 @@ from typing import Any, Callable
 from . import (
     deferred_damage, borrowed_abilities, borrowed_traits, ability_checks, blessings, action_availability, action_text as escape_options,
     area_safety, armour, attack_completion, attack_declaration, carry, concentration, condition_text, creature_attachment, creature_passage,
-    creature_types, critical_attacks as attack_modifiers, chosen_system, d20_rewrite, deeds, defense_conversion, dynamic_size, effect_cover,
+    creature_types, creatures, critical_attacks as attack_modifiers, chosen_system, d20_rewrite, deeds, defense_conversion, dynamic_size, effect_cover,
     effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings, falling, fight_setup,
     former_states, equipment_properties as ammunition, extra_targets, flight, gate2_engine, gate4_engine, granted_movement, held_moments,
     information_results, joined_areas, kept_kinds, life_state, maximum_hp, light_sources, motion, mounts, movement_costs, movement_history,
@@ -866,29 +866,43 @@ def recall_creatures(ctx: Any, row: dict[str, Any]) -> None:
             teleport(ctx, one, square)
 
 
+def own_areas(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
+    """The user's own areas that ``area_source`` made or that are called ``area``, their centre no more than ``within_ft`` away."""
+    from .gate2_engine import _areas_of
+    from .zones import owned
+
+    found = _areas_of(engine, actor, eff["area_source"]) if eff.get("area_source") else owned(engine, actor, eff["area"])
+    return [zone for zone in found if engine.grid.distance_ft(actor.position, zone.center) <= eff.get("within_ft", 10 ** 6)]
+
+
 def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
     """The user changes places with its target, or with its own nearest creature of the "summon" group. ``with``: "ally":
     the target does, with a teammate within ``within_ft`` of it that the user picks; "own ally": with a creature of the user's side
-    inside the user's area it stands in, each one once. ``area_source``: with the user's own area
-    of that ability, which then stands where the user stood. ``from``: "$event": the user is walking
+    inside the user's area it stands in, each one once. ``area`` / ``area_source``: with one of the user's own areas (own_areas),
+    which then stands where the user stood, or is gone (``ends``). ``from``: "$event": the user is walking
     through its target, which goes to the space the user came from."""
-    from .gate2_engine import _areas_of, put_area
+    from .gate2_engine import AREA_QUESTION, _area_label, put_area
+    from .save_context import pick
     from .summons import nearest
     from .typed_executor import effect_subjects, land, teleport_refused, teleport_subject
 
     me = ctx.actor
-    if eff.get("area_source"):
-        area, here = _areas_of(ctx.engine, me, eff["area_source"])[0], me.position
-        teleport_subject(ctx, me, there := area.center)
-        if me.position == there:
-            put_area(ctx.engine, area, here, ctx.source)
+    if eff.get("area") or eff.get("area_source"):
+        mine, here = {zone.zone_id: zone for zone in own_areas(ctx.engine, me, eff)}, me.position
+        chosen = pick(ctx.engine, me, AREA_QUESTION + "swap", ctx.action.display_name, list(mine), subject=me, optional=False,
+                      labels={key: _area_label(zone, ctx.actor) for key, zone in mine.items()}) if len(mine) > 1 else list(mine)
+        teleport_subject(ctx, me, there := mine[chosen[0]].center)
+        if me.position != there:
+            return
+        if eff.get("ends"):
+            zones.remove(ctx.engine, mine[chosen[0]], "SPENT")
+        else:
+            put_area(ctx.engine, mine[chosen[0]], here, ctx.source)
         return
     if eff.get("with"):
         from .needle import ask, checkpoint_id
         me = effect_subjects(ctx, eff, harmful=False)[0]
         if eff["with"] == "own ally":
-            from . import zones
-
             areas = [zone for zone in zones.typed_zones(ctx.engine) if zone.owner_id == ctx.actor.entity_id and zones._inside(ctx.engine, me, zone)]
             gone = ctx.damage_cache.setdefault("swapped", [])
             beside = {who.entity_id: who for who in ctx.engine.state.actors.values() if who.active and who.team_id == ctx.actor.team_id
@@ -963,7 +977,7 @@ def serve_as(ctx: Any, eff: dict[str, Any]) -> None:
         return
     mine = {zone.zone_id: zone for zone in _areas_of(engine, actor, eff["area_source"])}
     chosen = pick(engine, actor, AREA_QUESTION + "serve_as", ctx.action.display_name, list(mine), subject=actor,
-                  labels={key: _area_label(zone, where=True) for key, zone in mine.items()}, preferred=list(mine)[:1],
+                  labels={key: _area_label(zone, ctx.actor) for key, zone in mine.items()}, preferred=list(mine)[:1],
                   trigger=f"{ctx.action.display_name}: which one serves as your {eff['name']}")
     zones.reshape(engine, mine[chosen[0]], profile=role)
 
@@ -1527,6 +1541,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_creature_kind": creature_types.if_creature_kind,
     "creature_passage": creature_passage.start,
     "cling": creature_attachment.cling,
+    "recharge": creatures.recharge,
     "d20_floor": roll_checkpoints.grant,
     "declare_damage_type": damage_declaration.declare,
     "next_damage_taken_bonus": penalty_instances.apply,

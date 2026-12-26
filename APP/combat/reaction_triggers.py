@@ -50,6 +50,7 @@ RUNNABLE_KINDS = frozenset({
     "own_hit", "own_kill", "own_save_failed",
     # A foe is struck by you or an ally ("where": who struck it); the striker is the reaction's "ally".
     "creature_hit",
+    "damage_landed",  # a creature has taken damage ("damaged" and "ally_damaged" answer before it lands)
     # R2 (pushes and throws): being pushed or pulled -- yourself or an ally -- and an ally gaining a condition.
     "forced_moved", "ally_forced_moved", "ally_condition_gained",
     "push_stopped",  # what always holds it firm left nothing of a push or pull

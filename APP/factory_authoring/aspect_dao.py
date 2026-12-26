@@ -169,9 +169,11 @@ def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
 
 
 def sheet_aspect_talents(owner_sheet: Any) -> dict[str, int]:
-    """{Aspect id: talents learned in it} from an owner character sheet's aspects_and_talents block."""
+    """{Aspect id: talents learned in it} from an owner character sheet's aspects_and_talents block, or a creature's own nature."""
     from canonical_catalog.service import talent_aspect_ids
 
+    if "nature" in (owner_sheet or {}):
+        return owner_sheet["nature"]
     block = owner_sheet.get("aspects_and_talents") if isinstance(owner_sheet, Mapping) else None
     if not isinstance(block, Mapping):
         return {}

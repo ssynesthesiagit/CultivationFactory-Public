@@ -105,7 +105,7 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
 def after_damage(engine: Any, event: Any) -> None:
     """Publish damage once the whole hit has landed."""
     from .hit_settlement import after_damage as defer_notification
-    from .typed_reactions import on_event
+    from .typed_reactions import dispatch_creature_reactions, on_event
 
     if defer_notification(engine, lambda: after_damage(engine, event)):
         return
@@ -115,8 +115,11 @@ def after_damage(engine: Any, event: Any) -> None:
         return
     for target_id in event.target_ids or ():
         if target_id in engine.state.actors:
-            on_event(engine, {"kind": "damaged", "actor": source, "subject": engine.state.actors[target_id], "amount": amount,
-                              "damage_type": payload.get("damage_type"), "source_id": event.source_definition_id})
+            hurt = engine.state.actors[target_id]
+            told = {"kind": "damaged", "actor": source, "subject": hurt, "amount": amount,
+                    "damage_type": payload.get("damage_type"), "source_id": event.source_definition_id}
+            dispatch_creature_reactions(engine, hurt, "damage_landed", source_id=event.source_definition_id, event=told)
+            on_event(engine, told)
 
 
 def save_advantage(engine: Any, actor: Any, ability: str, against: set[str]) -> bool:

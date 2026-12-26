@@ -2737,10 +2737,10 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         run_effects(inner, [row for row in success_effects if row.get("type") != "half_damage" or row.get("effects")])
 
 
-def _still_in_reach(ctx: Context, target: ActorState) -> bool:
-    """Whether the target is still within the action's reach or range (its long range for a ranged weapon): the menu
+def _still_in_reach(ctx: Context, target: ActorState, effect: dict[str, Any]) -> bool:
+    """Whether the target is still within the action's reach or range (its long range for a ranged weapon), or this strike's own ``reach_ft``: the menu
     checked it when the action was chosen, not at each attack. An area says itself who is reached."""
-    reach = ctx.action.range_ft if ctx.action.range_ft is not None else getattr(ctx.action, "reach_ft", None)
+    reach = effect["reach_ft"] if "reach_ft" in effect else ctx.action.range_ft if ctx.action.range_ft is not None else getattr(ctx.action, "reach_ft", None)
     if reach is None or ctx.typed.get("area") or target.entity_id in ctx.damage_cache.get("_struck_in_passing", ()):  # ... and so does a foe struck on the way (combat/motion.py)
         return True
     limit = max(int(reach), int(ctx.typed.get("range_ft") or 0), int(ctx.typed.get("long_range_ft") or 0))
@@ -2907,7 +2907,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
         effect = {**effect, "attack_kind": blow["attack_kind"], "on_hit": [*blow["on_hit"], *(effect.get("on_hit") or [])]}
     elif own_strike and not ctx.typed.get("weapon"):
         from .weapon_delivery import with_own_strike
-        ctx = with_own_strike(ctx, own_strike, effect.get("range_ft"))
+        ctx = with_own_strike(ctx, own_strike, effect.get("range_ft") or effect.get("reach_ft"))
     elif ctx.typed.get("unarmed_option"):
         from .carry import weapon_allowed
         from .weapon_delivery import with_own_strike
@@ -3000,7 +3000,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 break
             if _attack_refused(ctx, target, effect):
                 break
-            if not ctx.typed.get("reaction_attack") and not effect.get("continues_hit") and not _still_in_reach(ctx, target):
+            if not ctx.typed.get("reaction_attack") and not effect.get("continues_hit") and not _still_in_reach(ctx, target, effect):
                 # The target was chosen in reach, but a push, a pull or a reaction's step moved one of them since
                 # (a Cha's second attack after Pressing at 15 feet, reach 10).
                 # ``continues_hit`` marks an attack that is part of the hit that moved the target (Perpetual Motion's "immediately
@@ -3111,7 +3111,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                         return True  # attack_declaration.turn_targets chose who it can reach
                     return (typed_reactions.attack_reaches(ctx.engine, ctx.actor, subject, effect,
                             ctx.typed.get("reaction_range_ft"), action=ctx.action)
-                            if ctx.typed.get("reaction_attack") else _still_in_reach(ctx, subject))
+                            if ctx.typed.get("reaction_attack") else _still_in_reach(ctx, subject, effect))
                 spec.update({"source_definition_id": ctx.source, "action_name": ctx.action.display_name,
                         "attack_bonus": int(effect.get("to_hit") or ctx.numbers.get("attack_bonus") or 0), "range_ft": ctx.typed.get("range_ft"),
                         "declaration_done": True, "declaration_cover": declaration_cover,
@@ -3257,7 +3257,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) + 100  # Rewrite Fate: "the attack hits"
                 # A declared-attack reaction may move either of them before the sealed
                 # resolver begins. Recheck the target only when one actually moved.
-                if (ctx.actor.position, target.position) != position_before_reaction and (not _still_in_reach(ctx, target) or
+                if (ctx.actor.position, target.position) != position_before_reaction and (not _still_in_reach(ctx, target, effect) or
                         not ctx.engine._line_of_sight_actor_to_actor(ctx.actor, target)):
                     from .action_geometry import valid_for_source
                     from .shot_geometry import valid_for_attack
@@ -4657,7 +4657,7 @@ def _on_collision(ctx: Context, pushed: ActorState, blocked: Position, rows: lis
 def movement_distance_ft(engine: Any, actor: ActorState, token: Any, numbers: dict[str, Any] | None = None) -> int:
     """Resolve a movement effect's ``distance_ft`` for execution and destination menus.
 
-    The tokens "speed", "half_speed" and "dash_reach" and plain numbers keep their printed meaning.
+    The tokens "speed", "half_speed", "half_fly_speed" and "dash_reach" and plain numbers keep their printed meaning.
     Any other string is an amount formula read by the one amount evaluator damage uses
     (typed_amounts.formula_value over the row's numbers, plus "speed" for the actor's effective
     Speed), so a spend-scaled step can move "pool_spent*10" feet. This is a pure distance query; a
@@ -4670,6 +4670,9 @@ def movement_distance_ft(engine: Any, actor: ActorState, token: Any, numbers: di
         return engine._effective_speed(actor)
     if token == "half_speed":
         return engine._effective_speed(actor) // 2
+    if token == "half_fly_speed":
+        from .movement_speeds import speed
+        return speed(engine, actor, "fly") // 2
     if isinstance(token, (int, float)):
         return int(token)
     if not token:
@@ -8592,7 +8595,7 @@ def presence(engine, actor):
 def recipients(engine, actor, target, action):
     if actor.entity_id != target.entity_id and (cut_off(engine, actor) or shut_off(target)):
         return False
-    if absent(target) and action.owner_id != target.entity_id:
+    if absent(target) and action.owner_id != target.entity_id and not (actor is target and action.parameters.get("escape_option") == "self"):
         return False
     if actor.team_id != target.team_id and not (action.parameters.get("typed") or {}).get("area") \
             and any(rule.get("caged") for creature in (actor, target) for rule in condition_rules(creature)):

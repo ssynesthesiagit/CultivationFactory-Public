@@ -17,18 +17,20 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
 
+from . import creatures
 from .canonical import canonical_bytes, canonical_sha256
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
 from .control_flow import ControllerPause
 from .fight_host import state_revision
-from .footprint_registry import resolve_actor_footprint
+from .footprints import native_actor_footprint
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import ActionIntent, Position, ReactionDecision
 from .gate3_storage import Gate3MatchStore
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_decision_context, build_reaction_context
 from .daoheart import DaoheartController
+from .daoheart.skill import ANIMAL
 from .gate4_engine import Gate4ControllerEngine
 from .gate4_models import DecisionRecord, ReactionContext
 from .gate4_persistence import Gate4Persistence, Gate4PersistentSession
@@ -531,6 +533,7 @@ class CombatService:
                 metadata=metadata,
                 state=state,
                 catalog=catalog,
+                footprints=session.engine.actor_footprints,
                 candidates=candidates,
                 typed_actions=typed_actions,
                 include_actions=include_candidates,
@@ -1142,11 +1145,29 @@ class CombatService:
     def _factory_installed_sheet(self, project_id: str, *, table_settings: dict[str, Any] | None = None) -> dict[str, Any]:
         """Read the installed sheet with its table display name."""
         sheet = json.loads(self.require_factory_character(project_id).read_text(encoding="utf-8"))
+        if "beast" in sheet:  # a creature's file holds only how it is built (add_creature)
+            sheet = creatures.sheet(sheet["beast"])
         renamed = self._table_name(project_id) if table_settings is None else table_settings.get("display_name")
         if renamed:
             # The owner's name for it at the table; the sheet file is not rewritten.
             sheet["identity"] = {**(sheet.get("identity") or {}), "display_name": renamed, "name": renamed}
         return sheet
+
+    def add_creature(self, build: dict[str, Any]) -> str:
+        """A creature of the bestiary among the fighters: its project id. ``build`` is what ``beast.build`` takes; the same build is the same fighter."""
+        if build.get("seed") is None:  # its Imprint and practice are drawn once
+            build = {**build, "seed": secrets.randbelow(1 << 31) if build.get("cl") or build.get("core") != "base" else 0}
+        project_id = f"{creatures.PREFIX}{build['animal']}.{canonical_sha256(build)[:12]}"
+        file = self.characters_root / f"{project_id}.json"
+        if not file.exists():
+            creatures.beast.build(**build)  # only what the rules can make becomes a fighter
+            file.parent.mkdir(parents=True, exist_ok=True)
+            _atomic_json(file, {"beast": build})
+        return project_id
+
+    def creatures_made(self) -> list[dict[str, Any]]:
+        """The creatures that are fighters by now, for the fighter picker."""
+        return [creatures.made(file.stem, file.read_text(encoding="utf-8")) for file in sorted(self.characters_root.glob(f"{creatures.PREFIX}*.json"))]
 
     def _factory_owner_sheet(self, project_id: str, *, apply_table: bool = True,
                              table_settings: dict[str, Any] | None = None, refresh: bool = True) -> dict[str, Any]:
@@ -1159,7 +1180,7 @@ class CombatService:
         """
         from .table_advance import memorized
 
-        if refresh and self._refresh_character is not None:
+        if refresh and self._refresh_character is not None and not project_id.startswith(creatures.PREFIX):
             self._refresh_character(project_id)
         sheet = self._factory_installed_sheet(project_id, table_settings=table_settings)
         advancement = self._table_advancement(project_id) if table_settings is None else table_settings.get("advancement")
@@ -1206,6 +1227,8 @@ class CombatService:
         cache = self.__dict__.setdefault("_factory_character_rows", {})
         rows = []
         for pointer in sorted(self.characters_root.glob("*.json")):
+            if pointer.name.startswith(creatures.PREFIX):
+                continue
             stat = pointer.stat()
             key = (stat.st_mtime_ns, stat.st_size, self._table_name(pointer.stem), self._table_overlay_key(pointer.stem))
             cached = cache.get(pointer)
@@ -1351,6 +1374,7 @@ class CombatService:
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",
                               details={"unknown": unknown})
         sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals)
+        computer_skill = {**(computer_skill or {}), **{aid: ANIMAL for aid, sheet in sheets.items() if sheet.get("instinct")}}
         bundles = [self._with_prefight(self._with_start(bundle, (starts or {}).get(bundle["actor_id"])), prefight)
                    for bundle in bundles]
         from .relations import NEUTRAL_TEAM
@@ -1474,15 +1498,9 @@ class CombatService:
         return min(cells, key=lambda cell: (abs(cell[0] - wanted[0]) + abs(cell[1] - wanted[1]), cell[1], cell[0]))
 
     def _actor_footprint_size(self, actor_id: str, *, sheet: dict[str, Any] | None = None) -> int:
-        if actor_id.startswith(FACTORY_ACTOR_PREFIX):
-            if sheet is None:
-                sheet = self._factory_owner_sheet(actor_id[len(FACTORY_ACTOR_PREFIX):])
-            size = str((sheet.get("identity") or {}).get("size") or "").strip().lower()
-            owner_size = {"large": 2, "huge": 3, "gargantuan": 4}.get(size)
-            if owner_size:
-                return owner_size
-        definition, _ = resolve_actor_footprint(actor_id)
-        return max(definition.width_cells, definition.height_cells)
+        if sheet is None:
+            sheet = self._factory_owner_sheet(actor_id[len(FACTORY_ACTOR_PREFIX):])
+        return native_actor_footprint(actor_id, (sheet.get("identity") or {}).get("size")).width_cells
 
     @staticmethod
     def _with_start(bundle: dict[str, Any], start: dict[str, int] | None) -> dict[str, Any]:
@@ -1591,7 +1609,7 @@ class CombatService:
             "display_name": (display_name or f"{' & '.join(names)} — test fight").strip()[:240],
             "battlefield_id": arena["stable_id"],
             "participant_control_modes": modes,
-            "computer_skill": computer_skill or {},
+            "computer_skill": computer_skill,
             "ui_preferences": {},
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],

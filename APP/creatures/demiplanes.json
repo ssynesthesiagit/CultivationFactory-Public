@@ -1,0 +1,362 @@
+{
+  "hunger": {
+    "name": "The Orchard of Other Mouths",
+    "kind": "Demonic",
+    "verb": "hunger.devours",
+    "origin": "A starving orchard grew round the graves of a sect of physicians. Red roots thread the floor of every house.",
+    "sign": "A wounded boy drinks medicine. A peach swells between his toes. His older sister has a net ready.",
+    "entry": "Pour the last spoonful of broth beside the graveyard wall. A gap opens for one minute.",
+    "clock": "One hour inside passes in four hours outside.",
+    "exit": "The gate in the oldest trunk opens for one minute when someone feeds a stranger there. The keeper comes at every local dusk.",
+    "law": "When healing would restore missing HP to a creature touching a live root, those HP ripen in one fruit at its feet instead. A creature within reach can eat it as a Bonus Action to regain that amount, up to its own missing HP. Any excess is lost. Uneaten fruit spoils at the end of the intended patient’s next turn, or after six seconds. Eating the fruit cannot grow another. Costs stay paid.",
+    "custom": "The field hospital hangs its beds from the rafters. Outside, the orchards employ very fast pickers.",
+    "echo": {
+      "name": "First Mouth",
+      "rule": "Reaction when a healing fruit ripens within 5 ft: eat it immediately. Away from home, once per scene as a Reaction when a creature within 5 ft touching the same root as you would regain HP, divert up to your PB of the actual recovery to yourself instead, capped by your own missing HP.",
+      "counter": "Lift the patient off the roots. Only actual HP recovery can be taken."
+    },
+    "hook": "The only doctor who will treat the plague gives medicine to a prisoner each morning to keep the magistrate alive. The prisoner has asked for a hammock."
+  },
+  "blood": {
+    "name": "The Country That Follows You",
+    "kind": "Demonic",
+    "verb": "blood.tracks",
+    "origin": "An old hunting ground folded around the last trail of an animal that escaped every autumn hunt.",
+    "sign": "After a butcher crosses the bridge, little red mouths open in the road and point after him.",
+    "entry": "Wash fresh blood from a blade in the ford. Walk between the two red ripples before they meet one round later.",
+    "clock": "One night inside lasts one hour outside. Daylight runs evenly.",
+    "exit": "At each local dawn a white path crosses the ford for ten minutes. It takes anyone walking against the flow.",
+    "law": "For one minute after a living creature loses HP on bare soil, its route across that soil shows as red mouths. Anyone following the trail can see its exact course without a check. A creature with Speed above 0 can follow it for the first 10 ft on its turn without spending movement. A gap of even 5 ft off soil breaks the trail.",
+    "custom": "Market roads are tiled. A condemned person is given a sack of tiles and as much of a head start as the judge thinks just.",
+    "echo": {
+      "name": "The Hungry Mile",
+      "rule": "Bonus Action once per turn: touch blood shed by a living creature this scene and move up to half your Speed toward its owner by an open route if you can perceive it. This movement provokes normally.",
+      "counter": "Wash away the blood, lose the hunter’s senses or put a barrier in its way."
+    },
+    "hook": "The annual hunt is tomorrow. Someone has removed every fifth paving stone between the infirmary and the docks."
+  },
+  "fire": {
+    "name": "The Catchments of Red Rain",
+    "kind": "Elemental",
+    "verb": "fire.burns",
+    "origin": "A fire vein has found its way into a rain cloud. The valley below is terraced like a rice field and smells of hot iron.",
+    "sign": "An upturned roof tile fills slowly with flame. The underside stays cool until the tile overflows.",
+    "entry": "Invert a cold brazier under the first drops of rain. Its smoke outlines an arch for one minute.",
+    "clock": "One hour inside passes in one hour outside.",
+    "exit": "The lowest spillway opens outward for ten minutes each local sunset, after the last red sluice is shut. The three gate wheels are beside it.",
+    "law": "Loose ordinary flame runs downhill like water. A dropped torch fills the lowest adjacent 5-ft hollow with fire for one minute. Red rain fills all exposed hollows this way. New fire refreshes the duration; pools do not stack. Entering or starting a turn there deals 1d6 Fire, at most once per turn. A shovelful of sand as an Action smothers one square. Resolve a technique normally; only an actual lingering fire runs.",
+    "custom": "The potters rent upstream roofs. Firefighters dig ditches, and every bedroom has a raised sill.",
+    "echo": {
+      "name": "Coal Pouch",
+      "rule": "Reaction when ordinary flame within 5 ft would go out: keep one ember in your body, extinguishing that flame. As an Action empty the pouch into a 5-ft hollow in reach, making one fire pool as above. The ember dies after one hour or when you are submerged.",
+      "counter": "Fill the hollow, bury the ember or keep the creature away from open flame. The pouch confers no Fire Resistance."
+    },
+    "hook": "A kiln town has diverted this year’s red rain. The next village downstream breeds glass elementals, and its nursery is going cold."
+  },
+  "water": {
+    "name": "The Estuary Above the Boats",
+    "kind": "Elemental",
+    "verb": "water.flows",
+    "origin": "Two springs have met on opposite sides of the sky. Silver columns rise from the harbour to a second sea overhead.",
+    "sign": "The anchors hang above the masts. A drowning sailor is being hauled down to safety.",
+    "entry": "At high tide cast a weighted line through the reflection of the moon. Follow the wet length before the tide turns.",
+    "clock": "One hour inside passes in six hours outside.",
+    "exit": "At each local low tide the bottom of the harbour opens onto the outside beach for ten minutes. A bell on the bottom marks the last minute.",
+    "law": "Unconfined water climbs straight up at 20 ft each round until caught by a solid ceiling. A swimmer in a column rises with it at the end of their turn unless holding an anchor or spending 20 ft of movement to stay level. A creature can leave through the side normally. Nothing else falls upward. Breath and falling still matter.",
+    "custom": "Shipwrights build upside-down bowls under the docks. A bucket here needs a lid before it needs a handle.",
+    "echo": {
+      "name": "Swim the Wall",
+      "rule": "While touching a continuous film of water, move up a wet surface at your Swim Speed, or walking Speed if you lack one. You can stop there while it stays wet. The ability ends at dry ground.",
+      "counter": "Wipe a gap in the water. It grants neither air nor water breathing."
+    },
+    "hook": "An old flood carried the village’s ancestral tablets into the upper sea. Tonight the tide will carry them beyond the last bell."
+  },
+  "earth": {
+    "name": "The Quarry of Sleeping Feet",
+    "kind": "Elemental",
+    "verb": "earth.roots",
+    "origin": "A mountain folded around a line of exhausted porters. The footprints of the first column still bear the loads they put down.",
+    "sign": "On a sheer face, a mason sets her tea down on the soles of her own feet.",
+    "entry": "Stand still on the quarry weighstone for a minute. Walk through the face while the scales balance, for one round.",
+    "clock": "One hour inside passes in one day outside.",
+    "exit": "The back of the weighstone opens for one minute at every local noon. Leave all carried stone on the inside pan before crossing.",
+    "law": "At the end of a turn in which you have not moved, you may root to exposed stone you touch. While rooted you cannot be pushed, pulled or knocked Prone, and your Speed is 0. Release at the start of your turn. Breaking or removing that stone breaks the root; you go with a moving slab.",
+    "custom": "Quarry hands bolt their stepping stones down. Thieves steal the stones instead of the statues.",
+    "echo": {
+      "name": "Stone Sleep",
+      "rule": "Reaction when an effect would push or pull you while you touch solid rock: stay in place. Until the start of your next turn your Speed is 0. Resolve damage and all other effects normally.",
+      "counter": "Shift the slab, take the fight onto timber or make it want to move."
+    },
+    "hook": "The tunnel roof rests on a sleeping tortoise. Its children have come with a cart to take it home."
+  },
+  "metal": {
+    "name": "The Foundry of One Bell",
+    "kind": "Elemental",
+    "verb": "metal.conducts",
+    "origin": "One bronze casting cooled across a seam. The entire town was subsequently hammered out of the same pour.",
+    "sign": "The town crier whispers against a nail. Every other nail in town answers in his voice.",
+    "entry": "Strike the two broken halves of a casting together. The crack widens into a doorway for one minute.",
+    "clock": "One hour inside passes in one hour outside.",
+    "exit": "The pouring gate opens for one minute whenever both halves of a mould are pressed together at the old furnace. Spare moulds hang on the wall.",
+    "law": "Ordinary sound touching metal is audible within 5 ft of every other piece from the same pour anywhere in this fold. Anyone listening there hears the actual words. This carries no damaging vibration, technique, targeting range or line of sight. A second piece never relays the same sound again.",
+    "custom": "Marriage bracelets come from one ladle. The mint is forbidden to make bells.",
+    "echo": {
+      "name": "Foundry Ear",
+      "rule": "Press your body against continuous metal to hear ordinary sound touching it within 120 ft along the metal. As an Action pinpoint one source touching that metal for as long as you maintain contact, up to a minute.",
+      "counter": "Break the metal path or put leather between it and the speaker. Hearing does not let you target through Total Cover."
+    },
+    "hook": "A treason trial turns on a broken coin. The mint master insists the missing half was made into the judge’s false tooth."
+  },
+  "wood": {
+    "name": "The Forest of Unfinished Handles",
+    "kind": "Elemental",
+    "verb": "verdant_growth.entwines",
+    "origin": "A buried grove woke inside a carpenter’s chest. Every village is scaffolded in the tools of its first builders.",
+    "sign": "A carpenter keeps sawing the same broom out of the floor.",
+    "entry": "Plant a wooden tool handle in wet soil. When the first leaf unfurls, step through its shadow within a minute.",
+    "clock": "One day inside takes one hour outside. Bodies age and provisions spoil on local time.",
+    "exit": "The oldest tree has a carpenter’s door. Knock with an unworked branch to open it for one round from inside.",
+    "law": "Worked wood touching bare ground for one full round roots in place. It bears weight like a living stump and needs an Action and DC 13 Athletics to uproot, or an Action with a cutting tool to sever the new roots. Handheld wood must actually touch the soil. A severed object can root again.",
+    "custom": "The poor sleep on stone. Soldiers plant a row of spears before they camp; the spears become a fence by morning.",
+    "echo": {
+      "name": "Catch the Handle",
+      "rule": "Action: while touching a grounded wooden object, root it as above for one minute. A holder can let go freely. One rooted object at a time; rooting another releases the first.",
+      "counter": "Keep the wood off the earth, lift the soil with it or cut the roots."
+    },
+    "hook": "The beams of a dismantled orphanage have put down roots. The timber buyer wants them cut. The children have moved back in."
+  },
+  "lightning": {
+    "name": "The Dry Thunder Road",
+    "kind": "Elemental",
+    "verb": "lightning.connects",
+    "origin": "Two peaks have been exchanging the same thunderbolt since before the first pilgrims arrived.",
+    "sign": "Half a copper chain hangs from every milestone. Travellers take turns carrying the missing link.",
+    "entry": "Bridge the gap between the first two milestones with metal at the sound of thunder. A road appears for one round.",
+    "clock": "Three hours inside pass in one hour outside.",
+    "exit": "The last milestone faces out. Close its chain for a round to reopen the road behind it for one minute.",
+    "law": "When Lightning damage is rolled against a creature touching a continuous metal line, every other creature touching that same line within 30 ft along it makes a DC 13 DEX save or takes 1d8 Lightning. One discharge per line per turn. These sparks never trigger further sparks or discharges.",
+    "custom": "Prisoners travel in silk cuffs. The poor use knotted straw and hope it stays dry.",
+    "echo": {
+      "name": "The Missing Link",
+      "rule": "Reaction on taking Lightning damage other than a spark: pass a spark along a continuous conductor you touch. One other creature touching it within 30 ft takes 1d8 Lightning on a failed DC 13 DEX save. This spark cannot start another discharge or spark.",
+      "counter": "Drop the conductor or insulate the grip. The native still takes the original hit."
+    },
+    "hook": "The mountain hospice has ordered enough wire to join the two peaks. Every house on the road has a copper roof."
+  },
+  "ice": {
+    "name": "The Infirmary Under First Snow",
+    "kind": "Elemental",
+    "verb": "ice.preserves",
+    "origin": "A physician closed a winter afternoon inside an icehouse while the porters went to fetch an antidote.",
+    "sign": "The drops from a leaky roof stop halfway to a patient’s face. A nurse is plucking them out of the air.",
+    "entry": "Put an empty medicine bowl outside in the first frost. The door stands in the rim until the ice on it melts.",
+    "clock": "One hour inside costs one month outside. The nurses keep an outside calendar in charcoal.",
+    "exit": "Ring the handbell at the patients’ door from inside. It opens for one minute, then must be chilled in snow for ten minutes before reuse.",
+    "law": "A creature entirely enclosed in the clear blue ice is in stasis. It takes no turns, needs no air, gains no rest and advances no personal durations, saves, bleeding or poison. Ice gives Total Cover. It takes one minute to enclose a willing or unconscious creature in an empty bed. Open its latch as an Action to release it. Everything pending resumes.",
+    "custom": "Porters test the hinges first. A cracked bed is a medical emergency.",
+    "echo": {
+      "name": "Winter Pulse",
+      "rule": "Action: curl into snow or ice. Suspend your own Bleeding and poison timers and their harm for up to a minute. You can do nothing but end this state, without an action on your turn. Movement or damage ends it. It grants no cover, recovery or extra saves.",
+      "counter": "Move the body or melt the ice. The underlying affliction remains."
+    },
+    "hook": "The porters came back last week by the nurses’ reckoning. Outside, their grandchildren are still arguing over the bill."
+  },
+  "gravity": {
+    "name": "The Market of Six Floors",
+    "kind": "Crooked ground",
+    "verb": "gravity.pulls",
+    "origin": "Six streets meet around a hollow cube. A rope bridge crosses the empty middle and serves every street badly.",
+    "sign": "On the underside of the arch an old woman sweeps dust into the sky.",
+    "entry": "Walk up the six risers of the ruined stair without looking at your feet. Its underside opens for one minute.",
+    "clock": "One hour inside passes in two hours outside.",
+    "exit": "All six streets share a drain. At any time drop a stone through it and follow within one round to land at the ruined stair.",
+    "law": "At an edge, spend 5 ft of movement to choose a different stone face you touch as down. For you and what you carry, gravity points toward that face until you choose again or leave. Loose objects keep their last down. Resolve actual falls normally. No surface can be chosen at a distance.",
+    "custom": "Stalls sell cups with six handles. When a baby drops a spoon the whole market ducks.",
+    "echo": {
+      "name": "Choose the Ground",
+      "rule": "Bonus Action: while touching a wall or ceiling, treat it as your floor until the end of your next turn. You can move along that surface at walking speed. Repeat to hold on. Breaking contact ends the effect; fall normally.",
+      "counter": "Force it away from the surface or occupy the edge it needs to turn."
+    },
+    "hook": "The tax chest has been falling sideways for three days. Its carrier saw which floor it chose and will talk only to someone standing beside him."
+  },
+  "glass": {
+    "name": "The Lake of the Second Hunter",
+    "kind": "Dao ground",
+    "verb": "glass.reflects",
+    "origin": "A hunting lodge was finished on both sides of a mirror. One half has never seen a guest arrive by the door.",
+    "sign": "Fletchers mark the distance to the lake twice. Archers turn their backs on the deer.",
+    "entry": "Step onto the reflection of an empty boat at dawn. The opening lasts until its first wake reaches shore.",
+    "clock": "One hour inside passes in one hour outside.",
+    "exit": "Board the empty boat at the western pier. Draw a curtain across its mirror for a round and it returns to the near shore with everyone aboard.",
+    "law": "A physical ranged weapon attack can turn once at a clear reflection of its target in still water or glass. Measure range along both legs, require a clear path on each and determine cover on the final leg. Resolve one attack against the actual target. The image cannot itself be harmed.",
+    "custom": "Couriers scatter millet across ponds to keep the fish rising. The city forbids polished shields in court.",
+    "echo": {
+      "name": "Bite the Reflection",
+      "rule": "Action: make one natural melee attack or unarmed strike through a clear reflection you touch against the reflected creature within 10 ft of the surface. Both paths must be clear. Use the normal roll and damage, without grapple, swallowing, movement or other contact effects. No Multiattack.",
+      "counter": "Ripple the water, fog the glass or block either path. The native cannot reach an image in a painting."
+    },
+    "hook": "A witness swears the arrow came from inside the magistrate’s sealed carriage. His daughter has hidden the washbasin."
+  },
+  "sound": {
+    "name": "The Valley One Breath Late",
+    "kind": "Dao ground",
+    "verb": "sound.echoes",
+    "origin": "A choir held the last syllable of a funeral hymn until there was room to bury a whole village inside it.",
+    "sign": "The mourner closes her mouth. Six heartbeats later the hillside speaks.",
+    "entry": "Finish the first line of the hymn at the funeral stone. Enter the standing gap before your echo answers six seconds later.",
+    "clock": "One minute inside passes in ten minutes outside.",
+    "exit": "At the inner stone, sing the final note and cross during the six silent seconds that follow. The score is carved on both stones.",
+    "law": "Speech becomes audible from the spot where it was spoken at the start of the speaker’s next turn, or six seconds later outside combat. The sound still arrives if the speaker falls. A hearing requirement is checked then, at the original position, within the original effect’s duration. Speaking costs and durations begin normally. Pressure, Thunder damage and handsigns are immediate. No second echo.",
+    "custom": "Every street crossing has a flagman. Apprentices learn to point to the room they are about to warn.",
+    "echo": {
+      "name": "Keep the Place",
+      "rule": "Once per turn when you make a mundane call, choose whether it sounds at your current spot immediately or six seconds later. This replaces the local delay. One pending call only; no technique travels with it.",
+      "counter": "Watch the caller or use signs. A delayed voice does not conceal tracks or footsteps."
+    },
+    "hook": "The condemned girl shouted a name at the scaffold. The executioner had already taken her head when the crowd heard it. Who was standing where she had spoken?"
+  },
+  "ink": {
+    "name": "The County in the Margin",
+    "kind": "Dao ground",
+    "verb": "ink.corrects",
+    "origin": "A clerk thought a misplaced road was easier to mend on paper. The old county now fits between two columns of his register.",
+    "sign": "When the surveyor wipes his brush, a black squall crosses the pass.",
+    "entry": "Draw a walking figure in the blank margin of the county register. Its ink shadow admits one traveller before it dries.",
+    "clock": "One day inside passes in one week outside.",
+    "exit": "In the county archive, press a thumb beside your own walking figure to come out. The keeper has a lamp and a basin to reveal erased entries.",
+    "law": "At the original survey desk an Action with wet ink can extend a drawn footpath across a gap up to 30 ft wide in the county. Its real counterpart becomes a 5-ft-wide walkable strip for one minute. One extension can exist; wiping it away or drawing another ends it. The strip cannot enter sealed buildings or cross wards.",
+    "custom": "The ferrymen pay a boy to keep blotting paper on the clerk’s desk.",
+    "echo": {
+      "name": "Wet Footprint",
+      "rule": "Bonus Action: leave a wet ink print on a surface you touch. For one round the print extends into a 5-ft square of solid footing beside that edge. It supports one creature of your size or smaller. Carry actual ink; one print at a time.",
+      "counter": "Wash out the print or wait a round. It provides footing, never a wall or cover."
+    },
+    "hook": "A village listed as an ink stain has sent its taxes. The archivist plans to scrape the page clean at noon."
+  },
+  "sword": {
+    "name": "The Courtyard of Unspent Cuts",
+    "kind": "Inheritance",
+    "verb": "sword.cuts",
+    "origin": "A sword teacher left a school to the first pupil who could walk through her final lesson carrying a bowl full of water.",
+    "sign": "Red cords hang across the empty court. Each has been cut cleanly in half and is still taut.",
+    "entry": "Hang every drawn blade back on the rack outside the training hall. The student gate opens for one minute to anyone with both hands empty.",
+    "clock": "One hour inside passes in one minute outside.",
+    "exit": "Bow to the empty teaching mat for one round to reopen the student gate outward for one minute. The lesson can be abandoned.",
+    "law": "When a melee Slashing attack misses in the courtyard, leave a visible cut across one 5-ft space in its reach until the attacker’s next turn starts. The first creature to enter it makes a DC 14 DEX save or takes 2d8 Slashing; then it vanishes. A pole pushed through as an Action discharges a cut safely. One cut per space.",
+    "custom": "The best pupils carry bamboo poles. The teacher’s blade is still wrapped in paper.",
+    "echo": {
+      "name": "Leave a Cut",
+      "rule": "Once per scene after your natural melee attack or unarmed strike misses, leave a cut as in the courtyard, even away from home. It occupies one space in reach and never doubles a cut already there.",
+      "counter": "Spend an Action with a long tool, wait for it to fade or go around it."
+    },
+    "hook": "The last pupil to complete the crossing was a goat. A great sect offers three years’ tuition for the intact bowl. The goat still drinks from it."
+  },
+  "wax": {
+    "name": "The Archive of Unbroken Seals",
+    "kind": "Inheritance",
+    "verb": "wax.impresses",
+    "origin": "A dying master kept each demonstration by pressing a thumb into a candle. Several students have since been recognized by their fingerprints alone.",
+    "sign": "A statue kneads dough every time the sun softens its thumb.",
+    "entry": "Bring a plain candle to the dead master’s door. Make a thumbprint in its wax; enter before the mark cools, one round.",
+    "clock": "An hour inside passes in a day outside.",
+    "exit": "Heat your own entry mark at the archive stove. The same door opens outward for one minute. The candles are kept beside it.",
+    "law": "Once a nonliving tool has been used here, soft wax pressed to it records its last ordinary motion. Warm that impression against the same unattended tool as an Action and it repeats that motion once in place, with no more force than one hand. A seal stores one motion and melts after use. It carries no judgment, technique, attack or authority.",
+    "custom": "Apprentices always shake a brush before putting it down. The truly useful seals record a single stroke.",
+    "echo": {
+      "name": "Cast of a Habit",
+      "rule": "Action: take the last ordinary motion of a touched tool in a waxy mark on your skin. Within an hour, an Action touching that same unattended tool replays it once under the archive limits. One mark at a time.",
+      "counter": "Wipe away the mark, hold the tool or make its last motion harmless."
+    },
+    "hook": "A dying locksmith left a sequence of six impressions. A child melted one for light. The vault has started knocking back."
+  },
+  "dreams": {
+    "name": "The Inn That Sleeps in Shifts",
+    "kind": "Crooked ground",
+    "verb": "dreams.sleeps",
+    "origin": "The innkeeper divided the night between two exhausted caravans. One has been dreaming the road ever since.",
+    "sign": "A sleeping mule casts the shadow of a walking mule. The driver is following it with a lantern.",
+    "entry": "Lie down under the roadside awning. A wakeful companion lifts the blanket and holds the opening for one minute. That companion can enter last.",
+    "clock": "One night inside passes in one hour outside. Daylight runs evenly.",
+    "exit": "Turn the pillow at the front desk over while the porter is awake. Its underside opens to the road for one minute. The porter can be woken normally.",
+    "law": "Ordinary sleep leaves the body behind and lets its dream walk the inn at walking speed, unseen by the awake. Dreamers can speak to each other and read the dream copies of open pages. They cannot manipulate anything, attack, use techniques, scout beyond the inn or carry objects back. Waking ends the walk instantly. Walking dreams give no rest.",
+    "custom": "Scribes sleep in pairs beside an open ledger. The night clerk makes his rounds clapping two blocks of wood.",
+    "echo": {
+      "name": "Wakeful Nose",
+      "rule": "Passive: while awake perceive dreaming visitors within 30 ft. While touching a willing ordinary sleeper anywhere, you may exchange one sensory image with them as an Action. This neither reads memories nor grants language.",
+      "counter": "Wake the sleeper or break contact. A dream image is no proof of what happened."
+    },
+    "hook": "The caravan leader will not wake until the other half of his party reaches the inn. Their names were crossed out of the register sixty years ago."
+  },
+  "ash": {
+    "name": "Yesterday’s Burnt City",
+    "kind": "Crooked ground",
+    "verb": "ash.remembers",
+    "origin": "The fire lasted an afternoon. The city inside the ash has had the rest of history to regret it.",
+    "sign": "Grey rain falls upward into the outline of a roof. A boy climbs its missing ladder.",
+    "entry": "Light a stick of incense from the ruin’s last brazier and walk into the smoke before the tip burns out.",
+    "clock": "One hour inside passes in one day outside.",
+    "exit": "Sweep a doorway clear of ash and step through the exposed threshold. The ash blows back in one minute. The ruin contains many doors.",
+    "law": "Unbroken ash outlines of burned structures support weight and block passage as the structures once did. They give cover as ordinary structures. An Action sweeping a 5-ft length of outline removes that entire section, including any support it provided. The city rebuilds from falling ash at local dusk. Nothing living returns.",
+    "custom": "Every builder is paid twice: once to erect a house and again to agree where it may safely burn.",
+    "echo": {
+      "name": "After the Fire",
+      "rule": "Action: trace an intact ash outline within reach. One 5-ft section of a burned floor, wall or stair becomes solid again for one minute, even outside the city. Only one section at a time. It cannot form through a creature.",
+      "counter": "Scatter or wet the outline. A swept threshold can remove cover as easily as it opens a road."
+    },
+    "hook": "The courthouse is about to rebuild across a refugee camp. A surveyor offers a fortune for one family’s broom."
+  },
+  "space": {
+    "name": "The Short End of the Province",
+    "kind": "Crooked ground",
+    "verb": "space.folds",
+    "origin": "Two surveyors measured the same pass from opposite ends. The difference between their answers contains seven fishing villages.",
+    "sign": "An old woman walks backward across the bridge with a basket. Her son runs forward and cannot catch her.",
+    "entry": "Back through the western milepost while facing the eastern one. Its shadow opens for one round at sunrise and again at sunset.",
+    "clock": "One hour inside passes in twelve hours outside.",
+    "exit": "When the mileposts cast overlapping shadows at local noon, walk forward between them. The crossing lasts ten minutes.",
+    "law": "On a marked road, each 5 ft of movement spent walking backward carries you 15 ft along the road. You still cross every space, trigger hazards, provoke normally and stop at obstacles. Other movement works as usual. Ranges, reach and distances for attacks are unchanged.",
+    "custom": "The post riders carry mirrors. A running child faces home to go away and faces the city to return.",
+    "echo": {
+      "name": "Reverse Track",
+      "rule": "Once on your turn spend 5 ft of movement to retreat 10 ft directly along the path you have just travelled. You cross both spaces and provoke normally. This replaces rather than multiplies the marked-road rate.",
+      "counter": "Block the route it took. The shortcut cannot cross a gap, creature or sealed boundary it could not cross normally."
+    },
+    "hook": "The new governor has ordered the mileposts moved to save on courier fees. A village now appears only on the return journey."
+  },
+  "stars": {
+    "name": "The Sky That Faces In",
+    "kind": "Dao ground",
+    "verb": "stars.orients",
+    "origin": "A star reader sealed a copy of the night over a salt plain. Her pupils eventually discovered that the lights were looking back.",
+    "sign": "One bright star goes out when the youngest pilgrim steps under an awning.",
+    "entry": "Pour salt in a bowl of black water under the real night sky. Step between the bowl and the north star before the salt dissolves.",
+    "clock": "One hour inside passes in eight hours outside. The false sky has no dawn.",
+    "exit": "Empty the salt bowl beneath the one star that never moves. A stair opens for one minute. There is a spare bowl in the observatory.",
+    "law": "Each uncovered living creature under this false sky has a point of light directly above it, visible to anyone with a clear view of that patch of sky. It marks the creature’s horizontal position, even if invisible, but grants neither sight of the creature nor a path through cover. An opaque roof hides the light. The false sky alone is not a Stars Sky Reference.",
+    "custom": "Bandits travel under a single long awning. Astronomers hire runners to demonstrate eclipses.",
+    "echo": {
+      "name": "North Under the Skin",
+      "rule": "Passive: after seeing a real star or a prepared Star Map, remember its orientation for one day. Within that plane you always know north and the direction back to where you saw it. This does not give a Sky Reference, distance or a crossing.",
+      "counter": "An indoor detour still needs a map. A change of plane breaks the bearing."
+    },
+    "hook": "The observatory has recorded a new constellation under the glass roof of the locked salt vault. It scatters whenever a guard opens the door."
+  },
+  "karma": {
+    "name": "The Hall of the Second Witness",
+    "kind": "Inheritance",
+    "verb": "karma.repays",
+    "origin": "A judge left the last hearing unfinished. Her court has been taking testimony from the wrong end of every blow ever since.",
+    "sign": "The man who rang the bronze gong is holding his ears. The man beneath it heard nothing.",
+    "entry": "Two people stand in the vacant witness boxes and exchange places. The aisle opens for a minute. A lone traveller may ask the advocate who waits there.",
+    "clock": "One hour inside passes in one hour outside.",
+    "exit": "Place the court’s wooden mallet on the lower bench. The public doors open outward for one minute. The mallet hangs beside them.",
+    "law": "Once per turn when an attack directly costs another creature HP in view of the bench, the attacker loses the same amount, capped at 5 HP. This is a direct loss, never another attack and never a second repayment. A closed screen between the bench and either party prevents the reckoning.",
+    "custom": "The bailiffs carry folding screens. The judge’s family sells seats with an unobstructed view.",
+    "echo": {
+      "name": "Remember the Hand",
+      "rule": "Reaction when an attack costs you HP: for one minute you know the direction of that attacker while within 120 ft on the same plane. One attacker at a time. This does not give sight or exact position.",
+      "counter": "Use cover to break the bench’s view. Leave range to shake the native witness."
+    },
+    "hook": "A master left the deed to a mountain school under the lower bench. The challengers have brought screens. The widow has brought a saw."
+  }
+}

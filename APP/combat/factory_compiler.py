@@ -1230,6 +1230,7 @@ _INSIGHT_REACTION_TRIGGERS = {
     "target_damaged": "when your target is damaged",
     "ally_damaged": "when an ally is damaged",
     "creature_damaged": "when a creature is damaged",
+    "damage_landed": "after a creature has taken damage",
     "save_failed": "when a creature fails a saving throw",
     "attack_declared": "when a creature declares an attack",
     "death": "when a creature dies",
@@ -2560,7 +2561,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
     "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
     authority = typed_authority or rule_json(TYPED_AUTHORITY)
-    mechanics = authority["mechanics"]
+    creature = owner_sheet.get("own_abilities") or {}  # what only this creature has (combat/creatures.py)
+    mechanics = {**authority["mechanics"], **creature}
     typed_resources = authority.get("resources") or {}
     identity = owner_sheet.get("identity") or {}
     pb = published_total(identity.get("proficiency_bonus"), default=2)
@@ -2625,8 +2627,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     subpath_grants = {key: row['cl'] for key, row in subpath_levels.items() if row['cl'] >= row['min_cl']}
     # Each acquired Subpath's CL-tier numbers use its own attainment level;
     # general character values such as PB remain based on the character.
-    subpath_numbers = {key: {**numbers, 'cl': level} for key, level in subpath_grants.items()}
-    ids += list(subpath_grants)
+    subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in subpath_grants.items()}, **{key: {**numbers, **owner_sheet["own_numbers"][key]} for key in creature}}
+    ids += [*subpath_grants, *creature]
     ids += list(paths.get("source_granted_subpath_feature_record_ids") or [])
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
     ids = [key for key in ids if key not in subpath_levels or key in subpath_grants]
@@ -2708,7 +2710,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
     # and these are matched alike (``_named_list``).
     named_pools = _named_pools(ids, mechanics, typed_resources, numbers, foundation_resource, authority.get("aspect_names"))
-    named_pools += item_pools
+    named_pools += [*item_pools, *({"name": name, "resource_id": (pool := "resource:named." + _slug(name)), "definition": ResourceDefinition(resource_id=pool, initial=most, maximum=most)}
+                                   for name, most in (owner_sheet.get("own_pools") or {}).items())]
     resources += [row["definition"] for row in named_pools]
     foundation_resource = [*([foundation_resource] if foundation_resource else []), *named_pools] or None
     mechanics, offered = offer_riders(ids, mechanics, primary, pools, foundation_resource)  # a menu's option may cost any of these pools
@@ -3430,6 +3433,15 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for row in blocks["passives"]:
         if row["block"] != "natural_weapon":
             continue
+        if "reach_ft" in row:  # a creature's own, as its stat block prints it
+            actions.append(ActionDefinition(
+                source_definition_id=f"action:typed.{short}.natural.{row['feature_id'].split('.')[-1]}", display_name=row["name"], owner_id=actor_id,
+                economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=row["reach_ft"],
+                parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": 1, "on_hit": [{"type": "damage", "weapon_damage": True}, *row["on_hit"], *passive_on_hit("unarmed")]}],
+                                      "numbers": subpath_numbers[row["feature_id"]], "weapon": row["weapon"], "duration": {"kind": "instant"}, "range_ft": None, "riders": [],
+                                      "source": row["feature_id"], "attack_action": True},
+                            "expected_damage": row["average"] + on_hit_average(passive_on_hit("unarmed"))}))
+            continue
         grown = next((f"{count}d{sides}" for low, high, count, sides in row.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None)
         dice, _ = _dice(f"{grown or row.get('dice') or '1d4'} Bludgeoning")
         made = row.get("made")  # a weapon a technique makes: held while its state lasts, struck with the Cultivation Attack bonus
@@ -3610,8 +3622,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         actions.extend(declare_free(made))
         implemented_action_ids.update(action.source_definition_id for action in made)
     actions.extend(_unarmed_options(opportunity, short, actor_id, pb, mods, attacks, shield=_carries_shield(kit, owner_items),
-                                    pick_up=str(_weapon_rules().get("pick_up_economy") or "BONUS_ACTION")))
-    actions.extend(_improvised_weapon(short, actor_id, numbers, pb, mods, attacks, proficient=_improvised_proficient(owner_sheet, owned_ids), trainings=trainings))
+                                    pick_up=None if creature else str(_weapon_rules().get("pick_up_economy") or "BONUS_ACTION")))
+    if not creature:  # a beast has no hands for them
+        actions.extend(_improvised_weapon(short, actor_id, numbers, pb, mods, attacks, proficient=_improvised_proficient(owner_sheet, owned_ids), trainings=trainings))
     # What an Action ends on an adjacent creature: a Burn (also one's own), an ally's Dream Sleep.
     for name, label, ends, kind in (("extinguish", "Extinguish flames", "burning", "ALLY_OR_SELF"),
                                     ("shake_awake", "Shake awake", "dream_sleep", "ALLY")):
@@ -3928,6 +3941,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         **{mode + '_speed_ft': (_json(stats.get('speed')) or {}).get(key, 0)
            for mode, key in (('fly', 'flying_ft'), ('climb', 'climbing_ft'),
                              ('swim', 'swimming_ft'), ('burrow', 'burrowing_ft'))},
+        hover=bool((_json(stats.get('speed')) or {}).get('hover')),
         initiative_bonus=published_total(initiative.get("bonus"), default=mods.get(initiative_ability(initiative), 0)),
         dexterity_score=scores.get("DEX", 10), proficiency_bonus=pb,
         strength_score=scores.get("STR", 10),
@@ -4016,7 +4030,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         **({"skills": skills} if skills else {}),
         # Its senses (docket 2026-09-28, combat/senses.py): Darkvision, Blindsight, Tremorsense, Truesight and the Aspects'
         # own (Bloodsense, Qi Sensing, Spiritual Sense), from the records it owns (combat/rules/senses.json).
-        **({"senses": senses_} if (senses_ := _senses.compile_grants(owned_ids, int(numbers.get("cl") or 1))) else {}),
+        **({"senses": senses_} if (senses_ := _senses.compile_grants(owned_ids, int(numbers.get("cl") or 1), owner_sheet.get("senses"))) else {}),
         "modifiers": [{**row, "status": "applied", "applied": row.get("applied") or ["the weapon pairing"]}
                       if row.get("id") in HANDLED_IN_CODE and row.get("status") != "applied" else row for row in modifier_rows],
         "typed_reactions": reactions,
@@ -5845,7 +5859,7 @@ def _core_modifier_pass(actions: list[ActionDefinition], owned: list[str], mecha
 
 
 def _unarmed_options(opportunity: ActionDefinition, short: str, actor_id: str, pb: int, mods: dict[str, int], attacks: int, *,
-                    shield: bool, pick_up: str) -> list[ActionDefinition]:
+                    shield: bool, pick_up: str | None) -> list[ActionDefinition]:
     """Owner 2026-09-26 (2024 Unarmed Strike options): Grapple and Shove replace one attack of the Attack action; the
     target (no more than one size larger) makes a Strength or Dexterity save against 8 + Strength + PB. Grapple needs a
     free hand, queried at runtime through the shared occupancy plug-in. Also taking up someone else's
@@ -5877,6 +5891,8 @@ def _unarmed_options(opportunity: ActionDefinition, short: str, actor_id: str, p
     out = [option("shove_push", "Shove: Push 5 ft", [{"type": "forced_movement", "distance_ft": 5, "direction": "away", "applies_to": "target"}]),
            option("shove_prone", "Shove: Prone", [{"type": "condition", "condition": "prone", "applies_to": "target"}])]
     out.append(option("grapple", "Grapple", [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": True}]))
+    if pick_up is None:
+        return out
     out.append(ActionDefinition(
         source_definition_id=f"action:typed.{short}.take_weapon", display_name="Take a dropped weapon", owner_id=actor_id,
         economy=EconomyKind[pick_up], resolution_kind="TYPED", target_kind="SELF",

@@ -15,6 +15,7 @@ rows existed has none, so it replays unchanged.
                     that walked out of the area pays again on its next step
   terrain_immunity  named terrain exemptions and their owner and parts
   oa_disadvantage   opportunity attacks against it have Disadvantage
+  no_oa             no opportunity attack against it while it moves in this ``gait`` (["fly"]); in any, without one
   no_oa_unseen      no opportunity attack against it from a creature that can't see it (Silent Step)
   no_oa_marked      no opportunity attack against it from a creature bearing its "mark"
   regain_focus      taking one of these as its Action regains Martial Focus (Coordinated Movement: Dash, Disengage;
@@ -467,8 +468,12 @@ def hide_mode(engine: Any, actor: Any) -> str | None:
 
 def allows_opportunity_attack(engine: Any, reactor: Any, mover: Any) -> bool:
     from . import senses
+    from .movement_steps import context
     from .typed_executor import bears_mark
 
+    mode = context(engine, mover).get("mode")
+    if any(mode in row.get("gait", [mode]) for row in _rows(engine, mover, "no_oa")):
+        return False
     if any(bears_mark(reactor, mover.entity_id, row["mark"]) for row in _rows(engine, mover, "no_oa_marked")):
         return False
     if senses.false_images(engine, reactor, mover):
@@ -613,6 +618,13 @@ def attack_routes(engine, actor, target, action, row, weapon=None, destination=N
     return dict(striking_routes(engine, actor, target, action, row, weapon, destination))
 
 
+def _way_fits(row, path, square_ft):
+    """What the text asks of the way itself: one straight run ("straight_ft": at least this long), or a dive ("descent_ft": it ends that much lower)."""
+    steps = {(b.x - a.x, b.y - a.y, b.z - a.z) for a, b in zip(path, path[1:])}
+    return ((not row.get("straight_ft") or len(steps) == 1 and (len(path) - 1) * square_ft >= row["straight_ft"])
+            and (path[0].z - path[-1].z) * square_ft >= row.get("descent_ft", 0))
+
+
 def striking_routes(engine, actor, target, action, row, weapon=None, destination=None):
     """Each cell from which this action can strike, with its cheapest route, worked out one at a time:
     a caller who only asks whether there is one stops at the first.
@@ -629,6 +641,8 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
         if limit is not None and engine._effect_distance(actor, target) > limit + feet:
             return  # out of reach even after the whole movement
     for cell, route in routes(engine, actor, row, feet).items():
+        if not _way_fits(row, route[0], engine.grid.square_size_ft):
+            continue
         at = actor.model_copy(update={"position": cell})
         if destination is not None:
             from .action_geometry import valid as origin_valid

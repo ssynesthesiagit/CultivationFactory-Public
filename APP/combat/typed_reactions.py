@@ -2057,7 +2057,7 @@ def _generic_in_range(engine: Any, reactor: Any, other: Any | None, row: dict[st
     if range_ft is None or other is None:
         return True
     range_ft = reach(engine, reactor, str(row.get("feature_id") or ""), range_ft)
-    return engine.grid.distance_ft(reactor.position, other.position) <= range_ft
+    return engine._distance_actor_to_actor(reactor, other) <= range_ft
 
 
 def _generic_kind_ok(row: dict[str, Any], *, ranged: bool, melee: bool) -> bool:
@@ -2774,7 +2774,7 @@ def _can_trigger(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 def _generic_amount(engine: Any, actor: Any, row: dict[str, Any], effect: dict[str, Any], *, raw_terms: list | None = None) -> int:
     """Flat/dice/formula amount for a generic effect: the same small vocabulary as
     combat/typed_executor.py's Context.dice/formula (pb, cl, half_pb, key_ability_modifier), read from
-    the row's own numbers so this can run outside a Context (e.g. before the attack roll is made)."""
+    the row's own numbers so this can run outside a Context (e.g. before the attack roll is made). "times": 2 is twice what the dice show."""
     from .gate2_runtime_models import DiceSpec
 
     numbers = row.get("numbers") or {}
@@ -2802,9 +2802,7 @@ def _generic_amount(engine: Any, actor: Any, row: dict[str, Any], effect: dict[s
                                   actor_id=actor.entity_id,
                                   reason=f"GENERIC_AMOUNT:{row.get('feature_id') or row.get('source')}")
         engine._record_roll(roll)
-        if raw_terms is not None:
-            raw_terms.append(int(roll.total))
-        return roll.total
+        bonus = roll.total * int(effect.get("times") or 1)
     if raw_terms is not None:
         raw_terms.append(int(bonus))
     return max(0, bonus)
@@ -3842,11 +3840,12 @@ def _zero_damage_move(engine, target, attacker, row):
     if not target.active or not attacker.active:
         return
     feet = row["zero_damage_move"]["distance_ft"]
-    here = engine.grid.distance_ft(target.position, attacker.position)
-    paths = [p for p in choices(engine, target, feet) if engine.grid.distance_ft(p.destination, attacker.position) > here]
+    here = engine._distance_actor_to_actor(target, attacker)
+    away = {p.candidate_id: engine._distance_actor_to_actor(target, attacker, actor_position=p.destination) for p in choices(engine, target, feet)}
+    paths = [p for p in choices(engine, target, feet) if away[p.candidate_id] > here]
     if not paths:
         return
-    paths.sort(key=lambda p: (-engine.grid.distance_ft(p.destination, attacker.position), p.movement_cost_ft,
+    paths.sort(key=lambda p: (-away[p.candidate_id], p.movement_cost_ft,
                               p.destination.y, p.destination.x))
     by_id = {p.candidate_id: p for p in paths}
     intent = getattr(engine, "_active_intent", None)
@@ -4750,7 +4749,7 @@ def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[
     if row.get("damage_type") and event.get("damage_type") and str(row["damage_type"]).upper() != str(event["damage_type"]).upper():
         return False
     range_ft = int(row.get("range_ft") or 0)
-    if range_ft and subject is not None and subject is not owner and engine.grid.distance_ft(owner.position, subject.position) > range_ft:
+    if range_ft and subject is not None and subject is not owner and engine._distance_actor_to_actor(owner, subject) > range_ft:
         return False
     from .event_filters import fits
 
@@ -5200,7 +5199,7 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                         # printed option must not run as a stored effect, and nothing is reduced to 0.
                         effects = [e for e in effects if not pending_healing_effect(e)
                                    and not (e.get("only_if_zero") and kind in ("healed", "temp_hp_gained"))]
-                    if kind in ("creature_hit", "healed"):
+                    if kind in ("creature_hit", "healed", "damage_landed"):
                         engine._typed_trigger_damage = event["amount"]
                     _run_generic_effects(engine, watcher, answers, row, effects,
                                          **({"protects": event["actor"], "critical": event["critical"]} if kind == "creature_hit" else {}))

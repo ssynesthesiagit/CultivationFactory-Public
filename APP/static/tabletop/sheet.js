@@ -13,6 +13,7 @@ import {PresetQueue} from "./preset-queue.mjs?v=live-b3";
 const HELLO_WAIT_MS = 2000, REHELLO_MS = 5000;
 const params = new URLSearchParams(location.search);
 const projectId = params.get("project") || "";
+const isCreature = projectId.startsWith("beast."); // a creature of the bestiary: it is what its book says, nothing to level or learn
 const $ = id => document.getElementById(id);
 const url = path => `/api/tabletop/characters/${encodeURIComponent(projectId)}/${path}`;
 
@@ -72,7 +73,7 @@ function paintLive() {
   const s = sheet.summary, held = actor?.equipment_state;
   put($("char-sub"), [`CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
   $("level-up").href = `/static/level/level.html?project=${encodeURIComponent(projectId)}`;
-  $("level-up").hidden = Boolean(actor) || s.cultivation_level >= 40;
+  $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= 40;
   put($("held"), held ? `In this fight: ${held.left_hand} in the left hand, ${held.right_hand} in the right hand, wearing ${held.worn?.join(", ") || "nothing"}.` : "");
 }
 
@@ -236,6 +237,7 @@ const TABS = {
   grow: async () => { const grow = await import("./grow.js"); grow.initGrow(page); return grow.loadGrow; },
   notes: async () => { const notes = await import("./notes.js"); notes.initNotes(page); return notes.loadNotes; },
 };
+if (isCreature) $("tab-grow").remove();
 const tabs = [...document.querySelectorAll("#tablist [role=tab]")];
 
 async function openTab(name, focus = false) {

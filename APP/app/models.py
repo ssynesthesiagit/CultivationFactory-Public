@@ -38,6 +38,16 @@ class OwnerItemChoicesRequest(StrictModel):
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
+class CombatCreatureRequest(StrictModel):
+    """A creature of the bestiary for a fight (creatures/beast.py build)."""
+
+    animal: str
+    adult: bool = False
+    core: str = "base"
+    cl: int = 0
+    name: str | None = None
+
+
 class CombatFactoryMatchRequest(StrictModel):
     """A test fight with finished Factory characters."""
 

@@ -397,24 +397,21 @@ def register(engine: Any, bundle: dict[str, Any]) -> None:
         engine.typed_reaction_rows[actor_id] = list(creature.get("typed_reactions") or [])
         engine.typed_passive_rows[actor_id] = list(creature.get("typed_passives") or [])
         engine.summon_records[actor_id] = dict(creature["summon"])
-        # Scope footprint authority to this engine/bound bundle. A later load of
-        # an older bundle with the same actor ID must not inherit another save's size.
-        from .footprint_registry import resolve_actor_footprint
-        footprint, _ = resolve_actor_footprint(actor_id, summon_record=creature['summon'])
-        engine.__dict__.setdefault('_summon_footprints', {})[actor_id] = footprint
+        engine.__dict__.setdefault('_summon_footprints', {})[actor_id] = _body(actor_id, creature['summon'])
+
+
+def _body(actor_id: str, record: dict[str, Any]) -> Any:
+    from .footprints import native_actor_footprint
+
+    return native_actor_footprint(actor_id, record.get("size") or record.get("footprint"))
 
 
 def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], teams: dict[str, str]) -> list[str]:
     """Each summoner's creatures: after the summoner in initiative, on its side; one present from the start is placed
     on the nearest free squares to it, one called later waits off the map (inactive) at its summoner's square."""
     records = getattr(engine, "summon_records", {})
-    # The engine is reconstructed from this fight's saved bundles on reload.
-    # Resolve sizes here, before placement, into its own registry. Never consult
-    # current rules for an old bundle: an absent size retains its one-cell shape.
-    from .footprint_registry import resolve_actor_footprint
-
     for actor_id, record in records.items():
-        engine.actor_footprints[actor_id], _ = resolve_actor_footprint(actor_id, summon_record=record)
+        engine.actor_footprints[actor_id] = _body(actor_id, record)
     placed: list[str] = []
     for actor_id, record in records.items():
         owner = actors.get(record["owner"])

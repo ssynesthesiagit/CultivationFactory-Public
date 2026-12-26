@@ -93,8 +93,9 @@ _FIELDS = {
     "fall_damage_less": frozenset({"kind"}),  # "per_cl" or "amount" (a number or "pb") off the damage of a fall
     "slam_damage_less": frozenset({"kind"}),  # the same off the damage of being driven into something
     "readied_unpaid": frozenset({"kind"}),  # what it readies with a weapon is paid for only when it happens
+    "drags_freely": frozenset({"kind", "in"}),  # what it drags costs it no movement; "in": only while it is in this state ("in_water")
     "lands_upright": frozenset({"kind"}),  # it lands on its feet from a fall while not Incapacitated
-    "jump": frozenset({"kind", "standing_times"}),
+    "jump": frozenset({"kind"}),  # "standing_times": a standing jump keeps this many halves of its distance; "high_ft": it rises this high from any start
     "jump_by_dexterity": frozenset({"kind"}),  # its jumps are measured by Dexterity when that is higher
     "one_more": frozenset({"kind", "of", "costs"}),  # a second ability of an ``only_one`` family in one turn, at this cost
     "weapon_as_shield": frozenset({"kind"}),
@@ -116,7 +117,7 @@ _FIELDS = {
 }
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
 # "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
-_OPTIONAL = {"safe_fall": frozenset({"distance_ft", "first"}), "technique_cheaper": frozenset({"once"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
+_OPTIONAL = {"jump": frozenset({"standing_times", "high_ft"}), "safe_fall": frozenset({"distance_ft", "first"}), "technique_cheaper": frozenset({"once"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
              "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"}),
              "fall_damage_less": frozenset({"per_cl", "amount"}), "slam_damage_less": frozenset({"per_cl", "amount"})}
 _ROLES = frozenset({"act", "resist"})

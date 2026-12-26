@@ -1,0 +1,19 @@
+{
+ "core": {
+  "Taste the trail": {"story": true},
+  "Feed the flesh": {"economy": "bonus_action", "needs": "fed", "use_limit": null, "cost": [[{"resource": "hit_dice", "amount": 1}]], "range": {"kind": "self"}, "target": null, "effects": [{"type": "healing", "applies_to": "self", "flat": "$heal"}, {"type": "end_effect", "applies_to": "self", "conditions": ["state.fed"], "select": "any", "count": "all"}]},
+  "Swallow the art": {"economy": "reaction", "use_limit": "once_per_scene", "when": {"kind": "damaged", "where": {"by": "enemy", "powered": true}}, "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": 0}, {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]}
+ },
+ "template": {
+  "Weight of years": {"effects": [{"type": "on_event", "event": "own_hit", "by": "self", "of": ["unarmed"], "own_turn": true, "limit": "once_per_turn", "effects": [{"type": "extra_damage", "applies_to": "target", "dice": "$dice", "inherit_damage_type": true, "on_hit_bonus": null}]}]}
+ },
+ "divine": {
+  "manifest": {"range": {"kind": "feet", "feet": 240}, "effects": ["$stroke", "$another_stroke", "$another_stroke"]},
+  "refusal": {"needs": "not undone", "when": [{"kind": "own_d20_fail", "rolls": ["save"], "self_only": true}, {"kind": "damaged"}], "options": [{"label": "Turn the failed save into a success", "answers": ["own_d20_fail"], "effects": [{"type": "set_outcome", "outcome": "success", "applies_to": "self"}]}, {"label": "Prevent up to 50 damage", "answers": ["damaged"], "effects": [{"type": "damage_modifier", "applies_to": "self", "flat": 50}]}]},
+  "miracle": {"needs": "not undone"},
+  "break": {"effects": [{"type": "on_event", "event": "own_turn_start", "by": "self", "effects": [{"type": "bearer_action", "name": "$opening", "needs": "enemy", "economy": "action", "effects": [{"type": "state", "name": "undone", "label": "Opening fulfilled", "applies_to": "owner", "duration": "until_end_of_scene"}]}]}]}
+ },
+ "imprint": {
+  "flame.mend": {"economy": "reaction", "when": {"kind": "damaged", "damage_types": ["fire"]}, "effects": [{"type": "immunity", "damage_types": ["fire"]}, {"type": "healing", "applies_to": "self", "formula": "trigger_damage"}, {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]}
+ }
+}

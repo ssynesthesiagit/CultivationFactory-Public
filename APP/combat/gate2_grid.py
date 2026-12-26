@@ -262,8 +262,9 @@ class SquareGrid:
         if self.roof_geometry.volume_blocked(anchor, footprint):
             return False
         occupied = occupied_cells if isinstance(occupied_cells, set) and (not occupied_cells or len(next(iter(occupied_cells))) == 3) else {point(cell) for cell in occupied_cells}
-        return all(self.in_bounds((x, y)) and not self.terrain_at((x, y, z), "BLOCKED")
-                   and (x, y, z) not in occupied for x, y, z in volume(anchor, footprint))
+        body = volume(anchor, footprint)
+        return (occupied.isdisjoint(body) and all(map(self.in_bounds, self.footprint_cells(projection(anchor), footprint)))
+                and not any((x, y) in self.blocked and self.terrain_at((x, y, z), "BLOCKED") for x, y, z in body))
 
     def volume_step_legal(self, current, nxt, *, footprint=None, occupied_cells=()) -> bool:
         """All crossed side volumes must fit, including a vertical diagonal."""
