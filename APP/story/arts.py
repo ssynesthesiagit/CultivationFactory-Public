@@ -126,11 +126,17 @@ def spend(one: dict, this: dict) -> list[dict]:
     return [{"type": "coin", "text": f"−{this['cost']} {one['body']['pool']} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + (scars.emptied(one) if had and not left(one) else [])
 
 
+def taken(one: dict, before=()) -> str:
+    """What the game master should show when somebody takes a version of a Way."""
+    return "".join(f" They now follow {row['name']} of the {row['group']}. Show how it feels different in them. {row['line']}" for row in one["body"]["versions"] if row not in before)
+
+
 def sheet(one: dict) -> list[str]:
     """What the game master has to know."""
     has, now = one["body"], left(one)
     return [f"{has['pool']} {now} of {has['most']}." + ("" if now or not has["most"] else " It is spent: nothing that costs any will come before they have rested."),
             "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {gist(does(each))}" for each in known(one)),
+            *(f"They follow {row['name']} of the {row['group']}." for row in has["versions"]),
             *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + " ".join(f"{each['name']}: {each['about']}" for each in form(one))] if has["foundation"] else []),
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 
@@ -176,6 +182,6 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
 
 def view(one: dict) -> dict | None:
     has = one["body"]
-    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "open": open_to(one), "foundation": has["foundation"],
+    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"],
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
             "lesson": one["data"].get("lesson"), "practice": min(has["spare"], spare(one))} if has["pool"] else None

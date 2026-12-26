@@ -42,6 +42,16 @@ def _asks(rows: list[dict]) -> list[dict]:
     return [{"id": option["id"], "name": option["name"]} for row in rows for option in row["options"]]
 
 
+def _versions(options: list[dict]) -> dict[str, list[dict]]:
+    """The versions still open, by Way, with the arts that would close each one."""
+    held = aspect_versions.held(row["id"] for row in options)
+    ways = {}
+    for row in options:
+        version = held[row["id"]]
+        ways.setdefault(version["aspect_id"], []).append({**row, "never": version["version"].get("never", [])})
+    return ways
+
+
 NONE_MADE = {"forged": []}  # the Story has no question for a Forged Technique yet
 
 
@@ -66,10 +76,13 @@ class Bodies:
         sheet = self._sheet(one["data"]["project"])
         have, stats, held = table_advance.known(sheet), sheet["ability_scores_and_statistics"], sheet["aspects_and_talents"]
         learned = [held["background_talent_record_id"], *held["learned_talent_record_ids"]]
-        own = [arts.art(key)["aspect"] for key in {*learned} - {*aspect_versions.held(learned), *sheet.get("memorized_from_manuals", ())}]  # what they know out of a book alone has not made them better at its Way
+        versions = aspect_versions.held(learned)
+        learned = [key for key in learned if key not in versions]
+        own = [arts.art(key)["aspect"] for key in set(learned) - set(sheet.get("memorized_from_manuals", ()))]  # what they know out of a book alone has not made them better at its Way
         return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": 12 if one["data"]["path"] == "Body Refining" else 8,
                 "pool": stats["primary_resource"]["name"], "most": stats["primary_resource"]["maximum"], "key": sheet_key(sheet), "scores": table_advance.current_scores(sheet),
                 "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": {aspect: own.count(aspect) for aspect in sorted(have["aspects"])}, "walks": (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"])),
+                "versions": [row for key, version in versions.items() for row in self.state.creation.rules().menus.versions[version["aspect_id"]] if row["id"] == key],
                 "arts": [*sheet["path_and_subpath"]["path_feature_record_ids"], *held["automatic_aspect_component_record_ids"], *learned],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
                 "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "spare": self._spare(have), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
@@ -102,21 +115,23 @@ class Bodies:
     def offer(self, background: str, ways: list[str]) -> dict:
         """What there is to choose when somebody of this background wakes: an art of their home, with its Aspect, and on each path of a
         way the first arts of its Aspect, with those homes that leave enough arts to grow on: two at the waking, and one for every level."""
-        homes = self.state.creation.rules().menus.routes("tianxia.background." + mortal.slug(background))
+        menus = self.state.creation.rules().menus
+        homes = menus.routes("tianxia.background." + mortal.slug(background))
         new = lambda aspects, *arts, path=None: {"cl": 1, "pb": 2, "paths": ["tianxia.path." + mortal.slug(path)] if path else [], "path_id": None, "aspects": set(aspects), "talents": set(arts), "forged": []}
         rows = {row["canonical_talent_id"]: row for row in self.table._catalog_talents()}
         homes = [{"id": one["background_talent_choice_id"], "name": one["background_talent_display_name"], "way": self.table._aspect_names()[one["canonical_aspect_id"]], "aspect": one["canonical_aspect_id"], "art": one["canonical_talent_id"],
                   "arts": {path: self._open(new([one["canonical_aspect_id"]], path=path)) for path in dao.PATHS}} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
         grown = lambda way, path: [home["id"] for home in homes if self._spare(new([dao.aspects()[way]["record"], home["aspect"]], home["art"], path=path)) >= 2]
-        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
+        aspects = {dao.aspects()[way]["record"] for way in ways} | {home["aspect"] for home in homes}
+        return {"homes": homes, "versions": _versions([row for aspect in aspects for row in menus.versions.get(aspect, ())]), "ways": {way: {path: {"arts": self._open(new([dao.aspects()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
 
-    def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict) -> str:
+    def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict, versions: list[str]) -> str:
         """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""
         data, path, insight = one["data"], "tianxia.path." + mortal.slug(one["data"]["path"]), "tianxia.origin_insight." + mortal.slug(one["data"]["insight"]["name"])
         raised, first, second = mortal.raised_by(data), *learned
         return self._make(one["name"], data["aspect"], 1, {
-            "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second], "versions": [],
+            "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second], "versions": versions,
             "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{key}:{more}" for key, more in raised.items()], "origin": [insight], "origin_skill": self._born_with(insight, data),
             "scores": [f"{key}:{score - raised.get(key, 0)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
 
@@ -197,6 +212,7 @@ class Bodies:
         rows = {row["slot"].partition(":")[0]: row["options"] for row in walk.rows}
         grows, insight = [row["id"] for row in rows.get("rise", ())], walk.menus.insight_rise
         return {"arts": [arts.art(row["id"], *one["body"]["walks"]) | {"asks": _asks(feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows["talent"]],
+                "versions": _versions(rows.get("versions", [])),
                 "schools": self._schools(one, walk, rows["subpath"]) if "subpath" in rows else [],
                 "scores": [key[:3] for key in grows if key.endswith(":2")],
                 "insights": [{"id": key, "name": walk.menus.names[key], "text": arts.plain(walk.menus.text(key)["text"]), "scores": insight(key)["allowed_abilities"]} for key in grows if ":" not in key and insight(key)],
@@ -224,13 +240,17 @@ class Bodies:
                  "text": "\n\n".join(f"{each['display_name']}\n{arts.art(each['canonical_id'])['text']}" for each in level_features(walk.rules, [], [row["id"]], level))}
                 for row in sorted(options, key=suits, reverse=True) if kept[row["id"]]["access"]["tier"] == tier]
 
-    def rise(self, one: dict, art: str, school: str = "", insight: str = "", score: str = "", form: str = "") -> None:
+    def rise(self, one: dict, art: str, school: str = "", insight: str = "", score: str = "", form: str = "", versions: str = "") -> None:
         """The next level, with what was chosen for it. What the Story has no question for is taken as it suits them."""
         project, level, (art, _, which) = one["data"]["project"], one["body"]["level"] + 1, art.partition("=")
         plus = self.state.creation.rules().menus.insight_rise(insight)["amount"] if insight else 2
-        self._raise(one, level, {f"talent:{level}": [art], **{f"pick:{row['feature_id']}": [which] for row in feature_choices.acquisition_menu(self._sheet(project), art)},
-                                 **({f"subpath:tianxia.path.{mortal.slug(one['data']['path'])}": [school]} if school else {}), **({"foundation": [form]} if form else {}),
-                                 **({f"rise:{level}": [insight], f"rise_ability:{level}": [f"{score}:{plus}"]} if insight else {f"rise:{level}": [f"{score}:{plus}"]} if score else {})})
+        choices = {"versions": versions.split(), f"talent:{level}": [art], **{f"pick:{row['feature_id']}": [which] for row in feature_choices.acquisition_menu(self._sheet(project), art)},
+                   **({f"subpath:tianxia.path.{mortal.slug(one['data']['path'])}": [school]} if school else {}), **({"foundation": [form]} if form else {}),
+                   **({f"rise:{level}": [insight], f"rise_ability:{level}": [f"{score}:{plus}"]} if insight else {f"rise:{level}": [f"{score}:{plus}"]} if score else {})}
+        if versions or one["body"]["versions"]:
+            rolled = self._climb(project, level, choices, Dice()).new()
+            choices.update({slot: picks for slot, picks in rolled.items() if slot.startswith("gift:")})
+        self._raise(one, level, choices)
 
     def _raise(self, one: dict, level: int, choices: dict[str, list[str]]) -> None:
         project = one["data"]["project"]
@@ -259,7 +279,7 @@ class Bodies:
         while not (paths := opens(born := past or pick(mortal.backgrounds())["name"])):
             name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect, or no path that people here walk: another past, then another Aspect
         path = pick(list(paths))
-        project = self._make(person["name"], name, level, {"path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
+        project = self._make(person["name"], name, level, {"versions": [], "path": ["tianxia.path." + mortal.slug(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.aspects()[name]["record"]],
                                                            "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})
         return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
 

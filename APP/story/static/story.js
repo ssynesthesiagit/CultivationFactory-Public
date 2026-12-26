@@ -380,6 +380,28 @@ function pick(label, rows, change = () => {}) {
 const asked = art => art.asks.map(one => ({ key: one.id, name: one.name, means: "" }));  // an art that leaves something to whoever learns it
 const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.inward ? `${one.inward} ` : ""}${one.about}` });
 
+/** Each Way can take one lasting version. The arts chosen alongside it must still be open. */
+function versions(rows, change) {
+  const all = el("div"), picks = new Map();
+  const chosen = () => [...picks.values()].map(box => box.chosen).filter(Boolean);
+  function fill(aspects, learned) {
+    const keep = new Map(picks);
+    picks.clear();
+    for (const key of new Set(aspects)) {
+      const open = rows[key]?.filter(one => !one.never.some(art => learned.includes(art)));
+      if (!open?.length) continue;
+      const box = keep.get(key) || pick(open[0].group, [], change);
+      box.fill([{ key: "", name: "As everybody walks it", means: "You can choose a version at a later level. Once chosen, it stays." },
+        ...open.map(one => ({ key: one.id, name: one.name, means: one.line }))]);
+      picks.set(key, box);
+    }
+    all.replaceChildren(...picks.values());
+    all.hidden = !picks.size;
+  }
+  const closed = () => Object.values(rows).flat().filter(one => chosen().includes(one.id)).flatMap(one => one.never);
+  return { all, fill, closed, text: () => chosen().join(" ") };
+}
+
 /** What the player is about to fill in, under a name that says what it asks. It is the same node every time, so that nothing is lost when a friend's turn draws the page anew. */
 const begun = new Map(), same = (asks, make) => begun.get(asks) || begun.set(asks, make()).get(asks);
 
@@ -391,7 +413,8 @@ function reading() {
     el("span", {}, el("strong", {}, title), text));
   const books = el("fieldset"), kit = el("fieldset"), known = el("textarea", { id: "known", rows: 2, maxLength: 240 });
   const path = pick("Your path", [], () => paths());
-  const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", []);
+  const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", [], () => arts());
+  const walks = versions(view.offer.versions);
   /** What hangs on the path: the scriptures, and the gear. */
   function paths() {
     books.replaceChildren(el("legend", {}, alone ? "Three scriptures came down this road before you. You hear the first pages of one." : "The first pages of a scripture are read to you. Say which."),
@@ -408,13 +431,14 @@ function reading() {
     const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art, ...not].includes(key)).map(key => known[key]);
     first.fill(free(open().arts).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
     second.fill([...free(open().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts[path.chosen], first.chosen).map(one => priced(one, pool, of.way))]);
+    walks.fill([way().record, of.aspect], [of.art, first.chosen, second.chosen]);
   }
   const turn = () => { path.fill(way().paths.map(one => ({ key: one, name: one, means: `${PATHS[one].means} It rests on your ${rests[one]}. ${odd[one] || ""}` }))); paths(); };
   const form = el("form", { className: "reading", onchange: event => { if (event.target.name === "way") turn(); },
-    onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ")); } },
+    onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, walks.text(), plainly(known.value)].join(" | ")); } },
   el("fieldset", {}, el("legend", {}, "Three ways answer you. Take one."), ways.map((one, at) => card("way", one.name, !at, one.name,
     one.why && el("span", { className: "deed" }, `“${one.why}”`), el("span", { className: "muted" }, `${one.principle} It goes wrong as ${one.shadow[0].toLowerCase()}${one.shadow.slice(1)}`)))),
-  path, books, kit, home, first, second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone ? "Wake" : "Swallow it"));
+  path, books, kit, home, first, second, walks.all, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone ? "Wake" : "Swallow it"));
   turn();
   return form;
 }
@@ -422,7 +446,7 @@ function reading() {
 /** After Heaven's storm: the Foundation that the new realm stands on, and what else the level brings. */
 function forming() {
   const reach = reaching(view.standing.ripe);
-  const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", `${reach.text()} | ${form.querySelector("[name=form]:checked").value}`); } },
+  const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", reach.text(form.querySelector("[name=form]:checked").value)); } },
     el("p", { className: "dao" }, "The storm is over, and something in you is open and waits for a form."),
     el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once. A crack makes the next breakthroughs harder until days of treatment have closed it."), view.standing.ripe.foundations.map((one, at) => el("label", { className: "way" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
       el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()),
@@ -676,7 +700,7 @@ const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."]
 function standing() {
   const { kind, merit, heat, attained, needed, ripe, home, city, errand, board, costs, shelf, light, books, chamber } = view.standing, { dc, method, off } = view.standing.wall || {}, { level, purse } = view.you, words = STANDING[kind];
   const still = !errand && !view.you.storm && !document.querySelector("#composer").hidden, free = home && still, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
-  const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
+  const reach = ripe && still && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const caves = view.caves.toSorted((a, b) => b.mine - a.mine), mine = caves.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
   return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
@@ -686,11 +710,11 @@ function standing() {
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
   errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.proves ? `To prove ${errand.proves}` : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.proves ? `${errand.mate} went with you. Walk away from it or fail two rolls, and this way of proving it is gone.` : given.with(errand.mate))) : null,
-  ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
+  ripe && still ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
     el("p", {}, `It takes ten hours and one roll against ${dc}. Failing costs half of your attainment, and often blood or worse.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}${method ? ` Your Method ${method > 0 ? "adds" : "takes"} ${Math.abs(method)}.` : ""}${off ? ` What stays in your body takes ${off}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
-    el("div", { className: "act-row" }, button(mine ? "Try in your cave" : words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
+    el("div", { className: "act-row" }, button(!home ? "Try where you are" : mine ? "Try in your cave" : words.mat, () => goes("mat")), home ? bought(chamber, costs.chamber, () => goes("chamber")) : null)) : null,
   errand ? null : group(given.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
     el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
     still && button(given.take, () => send("errand", one.title)))), words.empty(view.standing)),
@@ -724,13 +748,21 @@ function greatDay(free) {
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, or an insight or a higher score. */
-function reaching({ arts, schools, scores, insights }) {
-  const which = pick("With", [], () => {}), art = pick("The art it opens", arts.map(one => priced(one, view.arts.pool.name)), () => asks()), of = pick("Of these, yours", []), school = pick("Your school", schools.map(one => ({ key: one.id, name: one.name, means: `${one.about}\n\n${one.text}` })));
+function reaching({ arts, schools, scores, insights, versions: rows }) {
+  const art = pick("The art it opens", [], () => asks()), of = pick("Of these, yours", []), walks = versions(rows, () => opens());
+  const which = pick("With", []), school = pick("Your school", schools.map(one => ({ key: one.id, name: one.name, means: `${one.about}\n\n${one.text}` })));
   const more = pick("What grows with it", [...scores.map(key => ({ key, name: `+2 ${key}`, means: "" })), ...insights.map(one => ({ key: one.id, name: one.name, means: one.text }))], () => ability());
   const ability = () => which.fill((insights.find(one => one.id === more.chosen)?.scores || []).map(key => ({ key, name: `+1 ${key}` })));
-  const asks = () => of.fill(asked(arts.find(one => one.key === art.chosen)));
-  ability(); asks();
-  return { all: [art, of, school, more, which], text: () => [`${art.chosen}=${of.chosen}`, school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen]].join(" | ") };
+  function opens() {
+    const closed = walks.closed();
+    art.fill(arts.filter(one => !closed.includes(one.key)).map(one => priced(one, view.arts.pool.name)));
+  }
+  function asks() {
+    of.fill(asked(arts.find(one => one.key === art.chosen)));
+    walks.fill(Object.keys(rows), [art.chosen]);
+  }
+  ability(); opens(); asks();
+  return { all: [art, of, walks.all, school, more, which], text: (form = "") => [`${art.chosen}=${of.chosen}`, school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen], form, walks.text()].join(" | ") };
 }
 
 const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, line));
@@ -739,9 +771,10 @@ const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("s
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
   el("div", { className: "act-row" }, idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
-  const { known, practice, lesson, open, insights, method, foundation } = view.arts;
+  const { known, versions, practice, lesson, open, insights, method, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
     el("p", { className: "muted" }, `Your scripture is the ${method}.`),
+    ...versions.map(one => el("section", { className: "group" }, el("h3", {}, `${one.group}: ${one.name}`), ...lines(one.line))),
     foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about), does(foundation)),
     ...insights.map(one => el("section", { className: "group" }, el("h3", {}, `Insight: ${one.name}`), el("p", {}, one.text))),
     idle && practice > 0 && open.length ? el("section", { className: "group" }, el("h3", {}, "What you could learn"),

@@ -673,15 +673,16 @@ def _thrown(one: dict, by: int) -> tuple[str, list[dict]]:
 
 
 def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
-    """Ten hours of sitting, and then the attempt. A disciple has a mat in the dormitory, or a cave where nobody disturbs them; anybody else sits where they are.
-    ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score. Before a new realm there is nothing to reach for yet."""
+    """Ten hours of sitting, and then the attempt. At home a disciple has a mat in the dormitory, or a cave where nobody disturbs them; anybody else sits where they are.
+    ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score, a version of a Way. Before a new realm there is nothing to reach for yet."""
     one, kind, way = scene.actor, of(scene), dao.aspects()[scene.actor["data"]["aspect"]]
     where, *reach = (part.strip() for part in chosen.split("|"))
-    cave = where == "mat" and caves.held(scene.world, one)
+    here = home(scene)
+    cave = where == "mat" and here and caves.held(scene.world, one)
     calm = where == "chamber" or bool(cave)
     if where == "chamber":
         pay(scene, marks, -kind["costs"]["chamber"], f"ten hours in {kind['chamber']}")
-    if spot := cave or kind["chamber" if calm else "mat"] if calm or "mat" in kind else "":
+    if spot := cave or kind["chamber" if calm else "mat"] if calm or here and "mat" in kind else "":
         scene.on_go(marks, spot)
     scene.on_time(marks, "10 hours")
     level, roll = one["body"]["level"], breakthrough(one, calm)
@@ -758,7 +759,7 @@ def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
     rung = mortal.rung(one["body"]["level"])
     scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
     new = " ".join(f"{each['name']}: {each['about']}" for each in arts.known(one) if each["key"] not in had)
-    return f"{rung}, with {one['body']['hp'] - has['hp']} more hit points", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}"
+    return f"{rung}, with {one['body']['hp'] - has['hp']} more hit points", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])}"
 
 
 # What the player sees
