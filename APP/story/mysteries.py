@@ -154,8 +154,7 @@ def looks(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
         return None, ""
     many, hours = _found(one, this), mortal.chance.randint(2, 5)
     where, clue = this["data"]["clues"][many]
-    roll = mortal.check(one, "Investigation", FIRST + NEXT * many)
-    roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: to ask without being noticed"
+    roll = mortal.staked(mortal.check(one, "Investigation", FIRST + NEXT * many), "to ask without being noticed")
     scene.on_time(marks, f"{hours} hours")
     scene.on_go(marks, where, "", world.thing(this["place"])["name"])
     _keeps(scene, this, many + 1)

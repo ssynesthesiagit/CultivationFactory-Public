@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, signs, souls, standing, stones, treasures
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, scars, signs, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -325,6 +325,10 @@ class Scene:
     def people(self, place: dict | None = None) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
 
+    def friend(self) -> dict | None:
+        """Whoever is there and stands by the character: somebody who trusts them, or whoever else is played here."""
+        return next((one for one in self.living if one["id"] != self.actor["id"]), None) or max((one for one in self.people() if self.world.bond(one["id"], self.actor["id"]) >= 2), key=lambda one: self.world.bond(one["id"], self.actor["id"]), default=None)
+
     @property
     def far(self) -> int:
         """The level of the far place that they have gone to, if they have. It is the same for everybody who came along."""
@@ -381,6 +385,7 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pool"]:
             lines += arts.sheet(one)
+        lines += scars.sheet(one)
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
@@ -639,9 +644,10 @@ class Scene:
 
     def passes(self, until: int) -> None:
         """Days go by for everybody here on their way somewhere."""
+        nights = max(1, (until - self.world.now) // DAY)
         self.world.set("clock", until)
         self.party["data"]["last"] = until
-        for one in self.living:
+        for one in self.living * nights:
             mortal.rest(one, True)
 
     def wound(self, one: dict, dice: str) -> str:
@@ -881,7 +887,8 @@ class Scene:
         self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:
             mortal.rest(one, long)
-            marks += dao.night(one) if long else []
+            astray = dao.night(one) if long else []
+            marks += astray + (scars.leave(one, "unrest") if astray else []) + (scars.owes(self.world, one) if long else [])
         marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and cultivated for two hours" * sits)})
 
     def on_event(self, marks, text, reach="", *_) -> None:

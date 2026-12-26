@@ -31,6 +31,7 @@ ACROSS = {way: OF[tuple(1 - line for line in lines)] for way, (lines, _) in WAYS
 FADES, PLAIN, AHEAD = .9, 1.8, .5  # an old deed counts for less with each new one; how much makes a nature plain, and how far it stands before the next
 KEPT = 12  # deeds that are remembered in the player's own words
 RIPE = 4  # how much coming to rest it takes to understand something, and 2 more each time
+NEAR = 2.5  # so many times as often as elsewhere, and a theme belongs to an Aspect
 ASTRAY = 3  # so much at odds with themselves, and their qi may go the wrong way in the night
 
 CHOICES = """
@@ -128,6 +129,32 @@ def suited(aspect: str, path: str) -> list[dict]:
     often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
     close = lambda one: sum(often(pages[aspect], theme) / (sum(often(page, theme) for page in pages.values()) or 1) for theme in one["themes"])
     return sorted((one for one in scriptures() if one["path"] == path), key=close, reverse=True)[:3]
+
+
+@lru_cache(maxsize=1)
+def _shapes() -> dict[tuple[str, str], tuple[str, list[str], list[str]]]:
+    """How every Method is on the way up, for a path of its own or for all: its kind, and the themes that it helps and hinders."""
+    text, out = (BIBLE / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md").read_text(encoding="utf-8"), {}
+    themes = lambda found: [one for one in re.split(r",\s*(?:or )?|\s+or ", found[1].lower())] if found else []
+    for entry in text.split("\n### METHOD-")[1:]:
+        for path, kind, said in re.findall(r"- \*\*(?:(.+?) )?Breakthrough Shape:\*\* (\w+(?: Stable)?)(.*)", entry):
+            out[entry.partition(" — ")[2].partition("\n")[0], path] = kind, themes(re.search(r"\bcompatible (.+?) breakthrough", said)), themes(re.search(r"\bincompatible (.+?) breakthrough", said))
+    return out
+
+
+@lru_cache(maxsize=None)
+def _near(aspect: str, themes: tuple[str, ...]) -> bool:
+    """Whether one of the themes stands on the page of an Aspect much oftener than on the others'."""
+    often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
+    return any(often(pages[aspect], theme) >= NEAR * (sum(often(page, theme) for page in pages.values()) or 1) / len(pages) for theme in themes)
+
+
+def carries(one: dict, mends: bool = False) -> int:
+    """What somebody's Method adds to a breakthrough, or takes from it, as their Aspect lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way."""
+    data, method = one["data"], one["body"]["method"]
+    kind, helps, hinders = _shapes().get((method, data["path"])) or _shapes().get((method, ""), ("", [], []))
+    much = {"Stable": (1, 0), "Profoundly Stable": (2, 0), "Harsh": (1, 1), "Severe": (2, 2)}.get(kind, (0, 0))
+    return one["body"]["pb"] * ((kind == "Corrective") if mends else much[0] * _near(data["aspect"], tuple(helps)) - much[1] * _near(data["aspect"], tuple(hinders)))
 
 
 def halves(name: str) -> tuple[str, str]:
