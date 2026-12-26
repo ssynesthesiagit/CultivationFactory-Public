@@ -86,7 +86,7 @@ export function createPicker(title, actions) {
   function rowOf(option) {
     let row = rows.get(option.id);
     if (!row) {
-      row = {option, line: h("span", {class: "option-line"}), level: h("small")};
+      row = {option, line: h("span", {class: `option-line${option.whole ? " is-whole" : ""}`}), level: h("small")};
       const face = [h("b", null, option.name), (option.does || options.length <= SHORT && option.group) && h("small", null, option.does || option.group), row.level, row.line];
       if (option.line) {
         row.ring = h("button", {type: "button", class: "ring", "aria-label": `Take ${option.name}`, onclick: () => take(row.option)});

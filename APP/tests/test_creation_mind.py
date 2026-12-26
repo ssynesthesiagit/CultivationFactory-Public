@@ -243,3 +243,10 @@ def test_a_version_of_an_aspect_closes_what_it_gives_up_and_brings_its_gift(cata
     closed, = (row for key, row in offered.items() if "flash_step" in key and row["aspect_id"] == home)
     others = [row for key, row in offered.items() if key.startswith("version.athletics.")]
     assert "closed by Pure Physical Discipline" in closed["reasons"] and not any(row["legal"] for row in others)
+
+
+def test_an_art_that_holds_several_names_them_all(catalog_environment):
+    """Otherwise nobody finds Greater Darkness: it is printed under "Darkness Augments & Utility"."""
+    said = {row["id"]: row["line"] for row in create_app(catalog_environment["settings"]).state.creation.rules().menus.talent_options}
+    assert "Greater Darkness; Obfuscation" in said["tianxia.talent.dark.darkness_augments_utility"]
+    assert said["tianxia.talent.dark.eternal_darkness_shadow_walker"].startswith("Eternal Darkness")

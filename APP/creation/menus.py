@@ -135,6 +135,14 @@ def does_line(text: str) -> str:
     return line("\n".join(says)) or line(text)
 
 
+def arts_in(record_id: str, name: str) -> list[str]:
+    """The book prints some arts together under one heading. Their names, where the heading does not say them all."""
+    mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
+    parts = [mechanics[key]["name"] for key in (mechanics.get(record_id) or {}).get("split_into") or []]
+    arts = [part for part in parts if not part.startswith(name) and not (" & " in part and set(part.split(" & ")) & set(parts))]
+    return [] if len(arts) < 2 or name == parts[0] or all(art in name for art in arts) else arts
+
+
 @lru_cache(maxsize=1)
 def allies() -> set[str]:
     """Every ability that brings a creature onto the board, with the printed entry it is part of."""
@@ -197,10 +205,12 @@ class Menus:
                 continue
             text = row.get("short_description") or row["full_description"]
             kind = KINDS.search(printed[row["canonical_talent_id"]])
+            name = re.sub(r"\s*\*\([^)]*\)\*", "", row["display_name"])
+            arts = arts_in(row["canonical_talent_id"], name)
             self.talents[row["canonical_talent_id"]] = {
                 "kind": kind[1] if kind else "",
                 "record": row, "aspect": row["owning_canonical_aspect_id"], "open": row["access_category"] == "Open", "minimum": row.get("minimum_cl") or 1,
-                "option": {"id": row["canonical_talent_id"], "name": re.sub(r"\s*\*\([^)]*\)\*", "", row["display_name"]), "line": does_line(row["full_description"]), "group": row["owning_canonical_aspect_name"],
+                "option": {"id": row["canonical_talent_id"], "name": name, "line": f"Several arts in one: {'; '.join(arts)}." if arts else does_line(row["full_description"]), "whole": bool(arts), "group": row["owning_canonical_aspect_name"],
                            "does": purpose(row["canonical_talent_id"], text)},
             }
         self.talent_options = [row["option"] for row in sorted(self.talents.values(), key=lambda row: (row["option"]["group"], row["minimum"], row["option"]["name"]))]

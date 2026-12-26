@@ -47,6 +47,7 @@ import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=losline
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
 import {createViewerStore, isPrimaryFighter, isValidViewId, mintViewId, resolveViewerIdentity} from "./viewer-identity.js?v=uirel-1";
 import {createMapRuler} from "./ruler.js?v=ruler2";
+import {wireMapKeys} from "./map-keys.js";
 import {createThinking} from "./thinking.js?v=watch1";
 import {createPhone} from "./phone.js?v=phone1";
 
@@ -157,6 +158,7 @@ function wireMapRuler(viewport) {
   });
 }
 const ruler = wireMapRuler($("#ttViewport"));
+wireMapKeys(board);
 
 function toast(message, error = false, stays = false) {
   const node = document.createElement("div");
@@ -1440,7 +1442,7 @@ function renderActionBar() {
     bar.innerHTML = `
       <div class="tt-ab-who"><strong></strong><span class="tt-muted">is acting, following their Dao</span></div>
       <div class="tt-ab-auto">
-        <button class="tt-tool" type="button" data-step title="Run automatic turns until a player must choose (S)">Run turn</button>
+        <button class="tt-tool" type="button" data-step title="Run automatic turns until a player must choose (T)">Run turn</button>
         <button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button>
         ${playsHere(current) ? `<button class="tt-tool" type="button" data-take title="Play this fighter yourself from now on">Take control</button>` : ""}
         <label class="tt-select-label">Speed <input type="range" min="0" max="1.5" step="0.1" data-speed title="Movement playback speed; AI decisions do not wait for animation"></label>
@@ -1456,7 +1458,7 @@ function renderActionBar() {
     bar.querySelector("[data-take]")?.addEventListener("click", () => setControl(p.current_actor_id, "MANUAL"));
     if (automaticSlot(current)) {
       bar.querySelector(".tt-muted").textContent = "is down; this turn passes automatically";
-      bar.querySelector("[data-step]").title = "Advance this turn (S)";
+      bar.querySelector("[data-step]").title = "Advance this turn (T)";
       bar.querySelector("[data-play]").textContent = aiPlaying ? "Pause" : "Advance turns";
       if (halted) bar.querySelector(".tt-muted").textContent = halted;
       const take = bar.querySelector("[data-take]");
@@ -3649,7 +3651,17 @@ for (const button of document.querySelectorAll(".filter[data-page]")) button.add
 // The buttons that open the panel say which page they mean; the panel is on screen once the click is over.
 $("#ttSaid").addEventListener("click", () => openPage("story"));
 $("#ttThinkingOpen").addEventListener("click", () => setTimeout(() => { openPage("thinking"); phone.frame(); }));
-$("#ttStoryOpen").addEventListener("click", () => setTimeout(updateThinking, 0));
+// The arrow shrinks the story to its newest entry and makes it big again, as does a click on that entry. Your own turns start with it
+// small, for the room your choices need, the others' with it big; each keeps the size you give it.
+const story = $(".tt-story");
+for (const [turn, size] of [["yours", "small"], ["others", "big"]]) story.dataset[turn] = readPreference(`tt-story-${turn}`) || size;
+story.addEventListener("click", event => {
+  const turn = $("#ttActionBar .tt-dock") ? "yours" : "others", small = story.dataset[turn] === "small";
+  if (phone.on || !small && !event.target.closest("#ttStorySize")) return;
+  event.stopPropagation();
+  writePreference(`tt-story-${turn}`, story.dataset[turn] = small ? "big" : "small");
+  void updateThinking();
+}, true);
 new ResizeObserver(() => { if (feedFollow.on) showNewest(); }).observe($("#ttFeed"));
 
 // All callers (actions, AI and refresh) share one playback queue. Overlapping event
@@ -4621,7 +4633,7 @@ document.addEventListener("keydown", event => {
   // A covered view swallows these shortcuts instead of acting on a hidden turn. Space is left
   // unprevented on purpose so it still presses the focused button.
   else if ((event.key === " " || event.code === "Space") && app.menu?.end_turn && currentViewer().ready) { event.preventDefault(); actOnce(app.menu.end_turn); }
-  else if ((event.key === "s" || event.key === "S") && app.state && !app.menu && !presentation()?.terminal && currentViewer().ready) autoStep();
+  else if ((event.key === "t" || event.key === "T") && app.state && !app.menu && !presentation()?.terminal && currentViewer().ready) autoStep();
   else if (event.key === "+" || event.key === "=") board.zoomBy(1.2);
   else if (event.key === "-") board.zoomBy(1 / 1.2);
 });
