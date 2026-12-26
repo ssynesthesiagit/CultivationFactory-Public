@@ -262,16 +262,16 @@ def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
 # does not slow either.
 def _charge_path(engine: Any, actor: Any, foe: Any, reach: int, row: dict[str, Any], numbers: dict[str, Any]) -> tuple[Any, ...] | None:
     from .granted_movement import path_cost
-    from .typed_executor import movement_distance_ft, reaction_walks
+    from .typed_executor import movement_distance_ft, reaction_walks, step_rule
 
     feet = movement_distance_ft(engine, actor, row["distance_ft"], numbers)
-    occupied, footprint, start = engine._occupied_cells_except(actor.entity_id), engine._footprint(actor), actor.position
+    (legal, _), start = step_rule(engine, actor), actor.position
 
     def straight(end: Any) -> tuple[Any, ...] | None:
-        steps = max(abs(end.x - start.x), abs(end.y - start.y))
-        cells = [start.model_copy(update={"x": start.x + round((end.x - start.x) * n / steps), "y": start.y + round((end.y - start.y) * n / steps)})
-                 for n in range(steps + 1)]
-        return tuple(cells) if all(engine.grid.step_legal(a, b, occupied_cells=occupied, footprint=footprint) for a, b in zip(cells, cells[1:])) else None
+        way = {axis: getattr(end, axis) - getattr(start, axis) for axis in "xyz"}
+        steps = max(map(abs, way.values()))
+        cells = [start.model_copy(update={axis: getattr(start, axis) + round(far * n / steps) for axis, far in way.items()}) for n in range(steps + 1)]
+        return tuple(cells) if all(legal(a, b) for a, b in zip(cells, cells[1:])) else None
 
     for end, walk in reaction_walks(engine, actor, feet).items():  # nearest first
         if end == start or engine._distance_actor_to_actor(actor, foe, actor_position=end) > reach:

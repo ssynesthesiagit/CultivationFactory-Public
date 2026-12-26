@@ -171,3 +171,15 @@ def test_a_step_taken_as_a_reaction_starts_at_the_height_of_the_one_who_steps(he
     above = f.foe.position.model_copy(update={"z": height})
     walks = reaction_walks(f.e, f.me, 5)
     assert f.foe.position not in walks and (above in walks) == bool(height)
+
+
+def test_what_strikes_every_tethered_enemy_needs_nobody_beside_its_user():
+    """Catches: "every creature that ..." offered only next to an enemy, or missing the one out of sight."""
+    f = Fight(parts("reel_in_the_prison"), cl=20, primary="Stamina")
+    f.me.resources.update(f.me.resource_maximums)
+    f.foe.position = f.foe.position.model_copy(update={"x": 11})
+    for owner, name in ((ME, "state.prison_tether"), (FOE, "invisible")):
+        f.e._apply_condition(f.foe, f"condition:typed.{name}", "test", owner, expires_on="CONCENTRATION_END")
+    before = f.foe.current_hp
+    press(f, "Reel in the Prison")
+    assert f.foe.current_hp < before
