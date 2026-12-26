@@ -6,12 +6,13 @@ nothing depends on the model's memory. Most of that prompt is known before the p
 """
 from __future__ import annotations
 
+import copy
 import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, forming, great, halls, manuals, mind, mortal, mysteries, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
-from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
+from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, fight, forming, great, halls, heights, manuals, mind, mortal, mysteries, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
+from .world import COUNT, DAY, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
@@ -91,7 +92,7 @@ PERSON | name, or what the passage calls them, such as the lame ferryman | who t
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
 LEAVES | name | where they went
 ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands, never a wound; what is only offered still belongs to whoever offers it)
-GONE | person or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
+GONE | person, beast or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
 FACT | name of a person, place or item | something learned that will still be true next month; what somebody only claims stays theirs: Li says that the well is dry (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
 FEELS | person | +1 | why (for everyone to whom the character acting has done good or harm in this passage; + or - 1: a kindness or a slight, 2: real help or real harm, 3: what they will not forget as long as they live, such as a life saved, a friend sold)
@@ -105,7 +106,7 @@ HEARD | the number of the news someone mentioned"""
 ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, say whose word it is where it is only somebody's word, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
-GONE | person or item | what became of it
+GONE | person, beast or item | what became of it
 HEAL | who | how
 FACT | name | what is true
 DONE | words of the promise | kept or broken"""
@@ -218,6 +219,8 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     if fight.BLOWS.search(told) and fight.near(scene):
         must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
     question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third"), must.values()))
+    if scene.away:
+        question += f"\nThe {scene.away} days that went by before this passage are counted already. TIME counts only from there on"
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
     kinds["FIGHT"] = fight.SHAPE
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
@@ -294,9 +297,11 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.land = mortal.region(self.party["region"])
         self.lines = self._lines()
+        self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
+        self.given: set[int] = set()  # what the game itself has handed over since the passage, which knows nothing of it, for treasures.passed()
         self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
 
@@ -326,14 +331,25 @@ class Scene:
     def people(self, place: dict | None = None) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
 
+    def beside(self, who: int) -> Scene:
+        """The same scene, with another of the players as the one who acts."""
+        seen = copy.copy(self)
+        seen.actor = next(one for one in self.players if one["id"] == who)
+        return seen
+
     def friend(self) -> dict | None:
         """Whoever is there and stands by the character: somebody who trusts them, or whoever else is played here."""
         return next((one for one in self.living if one["id"] != self.actor["id"]), None) or max((one for one in self.people() if self.world.bond(one["id"], self.actor["id"]) >= 2), key=lambda one: self.world.bond(one["id"], self.actor["id"]), default=None)
 
     @property
+    def leads(self) -> dict | None:
+        """Whoever has taken on the errand that the party is out on. It takes everybody along."""
+        return next((one for one in (self.actor, *self.players) if "errand" in one["data"]), None)
+
+    @property
     def far(self) -> int:
-        """The level of the far place that they have gone to, if they have. It is the same for everybody who came along."""
-        return max((one["data"].get("errand") or {}).get("level", 0) for one in self.players)
+        """The level of the far place that they have gone to, if they have."""
+        return self.leads["data"]["errand"].get("level", 0) if self.leads else 0
 
     def hands(self) -> list[dict]:
         """Whoever a thing in a passage can be with, and the places where it can lie."""
@@ -386,13 +402,13 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pool"]:
             lines += arts.sheet(one)
-        lines += scars.sheet(one) + forming.sheet(one)
+        lines += heights.sheet(one) + scars.sheet(one) + forming.sheet(one)
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
             lines.append("When it counted, they did this: " + "; ".join(deed["text"] for deed in deeds[-3:]))
         if odds := data.get("unrest"):
-            lines.append(f"{one['name']} is at odds with themselves, and that shows now and then, unexplained: {dao.ODDS[min(odds, len(dao.ODDS) - 1)]}")
+            lines.append(f"{one['name']} is at odds with themselves, and that shows now and then, unexplained: {dao.ODDS[min(len(odds), len(dao.ODDS) - 1)]}")
         if past := data.get("past"):
             lines.append(f"They have lived before, as {past['name']}, and nobody knows it. What that life came to: {past['dao']}")
         if known := self.world.notes(one["id"], "fact", 8):
@@ -430,12 +446,15 @@ class Scene:
         text = f"- {one['name']}: {one['about']}"
         if level := mind.level(one):
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
+            text += f" They follow a version of it, {dao.versions()[own]['name']}: {arts.gist(arts.art(own)['text'])}" if "dao" in one["data"] and (own := dao.follows(one)) in dao.versions() else ""
         if one["data"].get("lies", 0) > world.now:
             text += " Was beaten to the ground in a fight today, and can hardly stand."
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
         if not fully:
             return text
+        if high := heights.seen(level):
+            text += f" What people make of somebody who has come so far: {high}"
         if facts := world.notes(one["id"], "fact", 6):
             text += " Known: " + "; ".join(facts) + "."
         for bond in world.rows("SELECT b.*, t.name FROM bond b JOIN thing t ON t.id=b.toward WHERE person=? AND (t.kind='person' OR t.id IN (SELECT value FROM json_each(?))) ORDER BY t.kind='player' DESC, abs(score) DESC LIMIT 4", one["id"], str(self.ids)):
@@ -480,14 +499,14 @@ class Scene:
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
         if news := world.news(self.actor):
-            out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
+            out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
 
         out.append("RECORDS\n\nTHE CHARACTER ACTING\n" + self.sheet(self.actor))
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), caves.page(self), manuals.page(self), stones.page(self), roads.page(self), halls.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), caves.page(self), manuals.page(self), stones.page(self), roads.page(self), beasts.page(self), halls.page(self), walls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -499,9 +518,8 @@ class Scene:
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
-        away = world.now - self.party["data"].get("last", world.now)
-        if away > DAY:
-            here.append(f"{away // DAY} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
+        if self.away:
+            here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.rank == "waiting":
             here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not begun it yet, and does not before the player says so.")
@@ -531,7 +549,7 @@ class Scene:
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
         """Records brought back because they resemble what is going on now, each of them once and with what is known of it that does."""
-        world, found, known = self.world, {}, {}
+        world, found, known, talk = self.world, {}, {}, {row["id"] for row in self.world.news(self.actor, 60)}
         for ref in world.recall(action, meaning):
             kind, number = ref[0], int(ref[1:])
             if kind in "tn":
@@ -543,13 +561,13 @@ class Scene:
                 if (where or row)["region"] not in (None, self.party["region"]) and not named(row["name"], action):
                     continue  # in another land, unless they speak of it
                 state = f", {row['state']}" if row["state"] else f", with {where['name']}" if row["holder"] else f", at {where['name']}" if where else ""
-                found[row["id"]] = f"{row['name']} (played by someone else):" if row["kind"] == "player" else f"{row['name']} ({row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
+                found[row["id"]] = f"{row['name']} (played by someone else):" if row["kind"] == "player" else f"{row['name']} ({'beast' if 'beast' in row['data'] else row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
                 known.setdefault(row["id"], []).extend([fact["text"]] if kind == "n" else world.notes(number, "fact", 3))
             elif kind == "e":
                 row = world.one("SELECT * FROM event WHERE id=?", number)
-                if not world.one("SELECT 1 FROM part WHERE event=? AND thing=? UNION SELECT 1 FROM heard WHERE event=? AND who=?",
-                                 number, self.actor["id"], number, self.actor["id"]):
-                    continue  # word of it has not come this far; news() brings it when it does
+                if number not in talk and not world.one("SELECT 1 FROM part WHERE event=? AND thing=? UNION SELECT 1 FROM heard WHERE event=? AND who=?",
+                                                        number, self.actor["id"], number, self.actor["id"]):
+                    continue  # word of it has not come this far
                 found[ref] = f"{row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})"
             elif kind == "s":
                 mine = world.rows(recaps(self.party) + " ORDER BY id DESC")
@@ -581,7 +599,7 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
-        friend = next((one for one in self.living if one is not self.actor and {"errand", "ring", "war", "sale", "hall", "cave"} & one["data"].keys()), None)
+        friend = next((one for one in self.living if one is not self.actor and ("sale" in self.party["data"] or {"errand", "ring", "war", "hall", "cave"} & one["data"].keys())), None)
         return friend and f"{friend['name']} is in the middle of something here. The journey waits until that is over, or somebody goes on alone."
 
     @property
@@ -615,7 +633,8 @@ class Scene:
     def _who(self, name: str) -> dict | None:
         """A character in the party by their name or a part of it, or "you". Whoever shares only a family name with them is somebody else."""
         words = set(CALLED.sub("", plain(name)).split())
-        if words & {"you", "me"} or words and words <= {"player", "character"}:  # a puppet player is somebody else
+        called = {"you", "me", "player", "character"}
+        if words & called and words <= {*called, "both", "all", "of", *plain(self.actor["name"]).split()}:  # a puppet player is somebody else, and so is The Beast That Walks Behind You
             return self.actor
         return next((one for one in self.players if words and (words <= (own := set(plain(one["name"]).split())) or own <= words)), None)
 
@@ -661,6 +680,8 @@ class Scene:
             "": f"has {mortal.hp(one)} of {one['body']['hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
 
     def on_time(self, marks, much, *_) -> None:
+        if self.leads and "inside" in self.leads["data"]["errand"]["is"]:
+            return  # a fold has a clock of its own, and the errand moves the one outside (standing.after)
         self.world.set("clock", self.world.now + max(1, minutes(much, self.world.now)))
 
     def on_go(self, marks, name, about="", inside="", *_) -> None:
@@ -789,6 +810,7 @@ class Scene:
         """This is somebody else's now, or lies there."""
         self.world.change(item["id"], f"Passed from {self.world.thing(item['holder'])['name']} to {holder['name']}", holder=holder["id"])
         self.world.learns(self.ids, item["id"])
+        self.given.add(item["id"])
         if item["holder"] in self.ids:
             marks.append({"type": "gave", "text": f"{item['name']} went to {holder['name']}"})
         if holder["id"] in self.ids:
@@ -800,14 +822,18 @@ class Scene:
             return  # a player character dies only by the dice
         spared = self.party["data"].get("unrecorded", {}).get("mercy") or ()
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
-        if found and "uses" not in found["data"]:  # those the game counts by itself
+        if found and found["state"] not in GONE and "uses" not in found["data"]:  # those the game counts by itself
             dead = found["kind"] == "person" and re.search(r"dead|died|kill|slain|drown|execut", why.lower())
             world.change(found["id"], why or "gone", state="dead" if dead else "gone", data={**found["data"], **({"lies": world.now + DAY} if dead else {})})
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:
                 world.bodies.end(found)
-                if found["id"] in spared or named(self.actor["name"], why) or re.search(r"\byou\b", why):
+                if "beast" in found["data"]:
+                    beasts.falls(self, marks, found)
+                    if not self.leads:  # it came at them before they had gone in after it
+                        marks += standing.rid(self, beasts.on(self, found))
+                elif found["id"] in spared or named(self.actor["name"], why) or re.search(r"\byou\b", why):
                     danger.avenged(self, found)
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
                     world.change(item["id"], f"{found['name']} died with it", holder=(self.began if found["place"] == self.began["id"] else self.place)["id"])
@@ -861,6 +887,10 @@ class Scene:
             days.settled(self.world, best, state)
             marks.append({"type": "done", "text": f"Promise {state}: {best['about']}"})
 
+    def _whose(self, one: dict) -> str:
+        """Friends see each other's marks, so there they say whose purse it is."""
+        return f"{one['name']}: " if len(self.players) > 1 else ""
+
     def on_coin(self, marks, who, much="", why="", *_) -> None:
         one = self._who(who)
         amount = round(sum(float(number.replace(" ", "")) * mortal.COINS[unit.upper()] for number, unit in re.findall(r"([+-]?\s*[\d.]+)\s*(CC|ST|GT)", much, re.I)))
@@ -869,13 +899,13 @@ class Scene:
                 marks.append({"type": "coin", "text": f"{one['name']} cannot pay {mortal.coins(-amount)} {why}", "told": True})
             else:
                 one["data"]["coin"] += amount
-                marks.append({"type": "coin", "text": f"{mortal.coins(amount) if amount < 0 else '+' + mortal.coins(amount)}" + (f" {why}" if why else "")})
+                marks.append({"type": "coin", "text": self._whose(one) + (mortal.coins(amount) if amount < 0 else "+" + mortal.coins(amount)) + (f" {why}" if why else "")})
 
     def on_merit(self, marks, who, much="", why="", *_) -> None:
         one = self._who(who)
         if one and (change := max(sum(map(int, re.findall(r"([+-]\d+) merit", much))), -one["data"].get("merit", 0))):
             one["data"]["merit"] = one["data"].get("merit", 0) + change
-            marks.append({"type": "coin", "text": f"{change:+d} merit".replace("-", "−") + (f" {why}" if why else "")})
+            marks.append({"type": "coin", "text": self._whose(one) + f"{change:+d} merit".replace("-", "−") + (f" {why}" if why else "")})
 
     def dies(self, one: dict, what: str) -> None:
         one["state"] = "dead"

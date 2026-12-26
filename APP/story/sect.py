@@ -170,7 +170,7 @@ def goes_on(scene) -> list[dict]:
     Nothing of it comes in the middle of an errand, and nobody is called who is far from the house. Returns what each of them should be told."""
     today, out = scene.world.now // DAY, []
     for one in scene.living:
-        if not (has := of(one)) or {"errand", "storm", "dying"} & one["data"].keys():
+        if not (has := of(one)) or scene.leads or {"storm", "dying"} & one["data"].keys():
             continue
         marks: list[dict] = []
         while today >= has["month"][0]:

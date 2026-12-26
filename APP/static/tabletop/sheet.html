@@ -11,9 +11,9 @@
   <meta name="color-scheme" content="dark light">
   <title>Character Sheet · Tianxia</title>
   <link rel="stylesheet" href="/static/tabletop/character-sheet.css?v=tablelook1">
-  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=back1">
+  <link rel="stylesheet" href="/static/tabletop/sheet.css?v=journal1">
   <link rel="stylesheet" href="/static/tabletop/designs.css">
-  <script type="module" src="/static/tabletop/sheet.js?v=back1"></script>
+  <script type="module" src="/static/tabletop/sheet.js?v=journal1"></script>
 </head>
 <body>
   <a class="skip-link" href="#panels">Skip to actions</a>
@@ -48,14 +48,15 @@
           <button type="button" role="tab" id="tab-fight" aria-controls="panel-fight" aria-selected="true" data-tab="fight">Fight</button>
           <button type="button" role="tab" id="tab-checks" aria-controls="checks" aria-selected="false" tabindex="-1" data-tab="checks">Checks</button>
           <button type="button" role="tab" id="tab-abilities" aria-controls="panel-abilities" aria-selected="false" tabindex="-1" data-tab="abilities">Abilities</button>
+          <button type="button" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" tabindex="-1" data-tab="journal">Journal</button>
           <button type="button" role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1" data-tab="items">Items</button>
           <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-tab="setup">Set up</button>
           <button type="button" role="tab" id="tab-grow" aria-controls="panel-grow" aria-selected="false" tabindex="-1" data-tab="grow">Grow</button>
-          <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1" data-tab="notes">Notes</button>
         </div>
         <div class="panels" id="panels" tabindex="-1">
           <div role="tabpanel" id="panel-fight" aria-labelledby="tab-fight"></div>
           <div role="tabpanel" id="panel-abilities" aria-labelledby="tab-abilities" hidden></div>
+          <div role="tabpanel" id="panel-journal" aria-labelledby="tab-journal" hidden><div id="journal-root"></div><section><h2>Your own notes</h2><div id="notes-root"></div></section></div>
           <div role="tabpanel" id="panel-items" aria-labelledby="tab-items" hidden>
             <p id="held"></p>
             <div id="items-root"></div>
@@ -63,7 +64,6 @@
           </div>
           <div role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden></div>
           <div role="tabpanel" id="panel-grow" aria-labelledby="tab-grow" hidden><div id="grow-root"><p class="muted">Loading what this character can learn…</p></div></div>
-          <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden><div id="notes-root"><p class="muted">Loading notes…</p></div></div>
         </div>
       </main>
     </div>

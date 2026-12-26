@@ -48,7 +48,7 @@ def _shut(scene, hall: dict) -> str:
         return "You handed the signboard back. They owe you something there, and nobody asks twice."
     if asked and asked >= level:
         return "You lost there. You may ask again once you have come a level further."
-    if hall["level"] // 5 > level // 5:
+    if mortal.realm(hall["level"]) > mortal.realm(level):
         return "It is a whole realm above you. They would give you tea and send you home."
     return scene.stays or (great.FIRST if great.waits(scene) else "")
 
@@ -158,7 +158,7 @@ def now(scene, one: dict) -> str:
 def page(scene) -> str:
     """The schools that people speak of, for the game master."""
     names = atlas.nearest(scene, every(scene.land["key"]), 10)
-    return PAGE.format(names=names) if names and not {"errand", "hall"} & scene.actor["data"].keys() else ""
+    return PAGE.format(names=names) if names and not scene.leads and "hall" not in scene.actor["data"] else ""
 
 
 def known(world, one: dict) -> list[str]:

@@ -86,7 +86,7 @@ def _shut(scene, cave: dict) -> str:
         return "Nobody holds two caves."
     if (left := max(asked, _rest(world, cave["title"]))) > 0:
         return f"Nobody may set a spade there for another {left} day{'s' * (left > 1)}."
-    if cave["level"] // 5 > one["body"]["level"] // 5:
+    if mortal.realm(cave["level"]) > mortal.realm(one["body"]["level"]):
         return "Whoever holds it is a whole realm above you, and would step over your spade."
     return great.FIRST if great.waits(scene) else ""
 

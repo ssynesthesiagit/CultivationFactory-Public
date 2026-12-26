@@ -71,16 +71,21 @@ def before(scene) -> dict:
     return read(scene.land["key"], "cities").get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
 
 
+def deep(most: int = 40) -> int:
+    """How deep a place on no map goes. It has nothing to do with whoever finds it, and the deeper, the rarer."""
+    return mortal.chance.choices(range(1, most + 1), [*range(40, 0, -2), *[1] * 20][:most])[0]
+
+
 def found(scene) -> dict[str, dict]:
     """The places on no map that somebody in this world has stumbled on so far, with the spot where that was, and what else ``roads.marked`` has kept."""
     return {title: one for title, one in scene.world.setting("found", {}).items() if one["land"] == scene.land["key"]}
 
 
 def where(scene) -> dict:
-    """The city, the far place or the place on no map that they are at. Around the home town, and on the road there, they are as good as at home."""
+    """The city, the far place, the place on no map or the ground of a beast (beasts.py) that they are at. Around the home town, and on the road there, they are as good as at home."""
     if there := here(scene) or before(scene) or here(scene, "roads"):
         return there
-    there = found(scene).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
+    there = (found(scene) | scene.world.setting("beasts", {})).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
     return there | {"by": scene.land["map"]["by"]} if there else {}
 
 

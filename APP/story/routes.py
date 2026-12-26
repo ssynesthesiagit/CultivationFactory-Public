@@ -10,7 +10,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import models, mortal, slip, voice
+from . import gm, models, mortal, own, slip, voice
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -103,6 +103,12 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         if not one or one["kind"] != "player" or one["state"] == "gone":
             raise HTTPException(404, "That character is not in this world.")
         return game.view(one["data"]["party"], player, before)
+
+    @app.get("/api/story/lives/{player}/own")
+    def make(player: int) -> list[dict]:
+        """What their arts would make, for a technique of their own."""
+        world = table(player).world
+        return own.offers(gm.Scene(world, world.thing(player)["data"]["party"], player))
 
     @app.delete("/api/story/lives/{player}")
     def delete(player: int) -> dict:

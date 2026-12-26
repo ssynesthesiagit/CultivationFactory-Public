@@ -143,6 +143,7 @@ async function roll(label, expression, kind) {
     .catch(error => console.warn("Dice animation failed.", error));
   entry.pending = false;
   paintLog();
+  return r;
 }
 
 function paintLog() {
@@ -226,16 +227,20 @@ function hear(message) {
 // ------------------------------------------------------------------ tabs
 // What the tabs' modules are given. `sheet` and `view` are functions: a reload replaces both.
 // redraw() draws the sheet again after a change made here; reloadSheet() asks the server for it first.
-const page = {h, $, fetchJson, toast, press, url, send, projectId: () => projectId, sheet: () => sheet, view: () => view, onLive: paint => onLive.push(paint),
+const page = {h, $, fetchJson, toast, press, roll, url, send, projectId: () => projectId, sheet: () => sheet, view: () => view, onLive: paint => onLive.push(paint),
   redraw: async () => { draw(); for (const tab of ["abilities", "setup"]) (await opened[tab])?.(); },
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded
 const TABS = {
   abilities: async () => (await import("./sheet-abilities.js?v=tablelook1")).initAbilities(page),
   setup: async () => (await import("./sheet-setup.js?v=tablelook1")).initSetup(page),
+  journal: async () => {
+    const [journal, notes] = await Promise.all([import("./journal.js?v=journal1"), import("./notes.js?v=journal1")]), paint = journal.initJournal(page);
+    notes.initNotes(page);
+    return () => Promise.all([paint(), notes.loadNotes()]);
+  },
   items: async () => { const items = await import("./items.js"); items.initItems(page); return items.renderItems; },
-  grow: async () => { const grow = await import("./grow.js"); grow.initGrow(page); return grow.loadGrow; },
-  notes: async () => { const notes = await import("./notes.js"); notes.initNotes(page); return notes.loadNotes; },
+  grow: async () => { const grow = await import("./grow.js?v=journal1"); grow.initGrow(page); return grow.loadGrow; },
 };
 if (isCreature) $("tab-grow").remove();
 const tabs = [...document.querySelectorAll("#tablist [role=tab]")];

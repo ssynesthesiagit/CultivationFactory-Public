@@ -31,9 +31,9 @@ PURPOSE = {
     "scar": "The mark the void leaves on you.",
     "foundation": "What your power stands on from now on.",
     "foundation_stage": "How well the Foundation was laid.",
-    "rise": "Raise one score by 2, two scores by 1, or take an Insight. From level 22 on, a Secret Inheritance may come instead.",
+    "rise": "Raise one score by 2, two scores by 1, or take one of the Insights that have come to you on the way. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
-    "training": "Up to three more arts, if you trained for them: talents, or a new Aspect.",
+    "training": "Up to three more arts, if you trained for them: talents of your Aspects, and the Aspects and arts that stand open in your journal.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
     "gift": "Your version of the Aspect brings this talent.",
@@ -44,8 +44,10 @@ PURPOSE = {
 
 TIMETABLE = ("subpath_feature", "ability_score_improvement_or_cultivation_insight")  # rows of a Path that only say a choice is due
 FITTING = 16  # so many of the fitting options are told to the AI
+INSIGHTS = 8  # so many come to somebody at one rise
 
 
+WAITED = "One for this level, and those that have waited until your Aspects had more to teach."
 LABELS = {"rise": "Ability scores or an Insight", "training": "Extra arts", "talent": "A new talent"}  # the level stands beside them
 
 
@@ -60,7 +62,7 @@ class Best(Dice):
 
 
 class Climb(Walk):
-    """``now`` is the character as it stands: its ``base``, its growth record ``saved``, and the ``sheet`` they make."""
+    """``now`` is the character as it stands: its ``base``, its growth record ``saved``, the ``sheet`` they make, and the ``ways`` that stand open in its journal (ways.py)."""
 
     def __init__(self, rules: Any, now: dict[str, Any], draft: dict[str, Any], dice: Any = None, quiet: bool = False) -> None:
         self.now, self.sheet, self.rows, self.told = now, now["sheet"], [], []
@@ -96,9 +98,49 @@ class Climb(Walk):
         self.founded = table_foundation.possessed(sheet)
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
+        self.waiting = (self.now["saved"]["levels"] or [{}])[-1].get("waiting", 0)
         if self.founded:
             self.choices.update(foundation=[foundation["foundation_id"]], foundation_stage=[foundation["stage"]])
         self.given = dict(self.choices)
+
+    # ------------------------------------------------------------------ what lies open
+
+    def why_aspect(self, aspect_id: str, known_is_fine: bool = False) -> str | None:
+        return super().why_aspect(aspect_id, known_is_fine) or (None if aspect_id in self.now["ways"] else "You have not come across it yet.")
+
+    def why_talent(self, record_id: str, won: bool = False) -> str | None:
+        return super().why_talent(record_id, won or record_id in self.now["ways"])  # out of the hands of somebody who had it, a secret one too
+
+    def recorded(self, record_id: str) -> bool:
+        row = self.menus.talents.get(record_id)
+        return bool(row) and record_id in self.now["ways"] and row["aspect"] not in self.have["aspects"] and record_id not in self.have["talents"] and row["minimum"] <= self.have["cl"]
+
+    def versions_of(self, aspect_id: str) -> list[dict[str, Any]]:
+        return [row for row in super().versions_of(aspect_id) if row["id"] in self.now["ways"]]
+
+    def insights_at(self, cl: int, why: Any) -> list[dict[str, Any]]:
+        """The few that come to this character at this level, the same ones each time: rather those for its Aspects and its key ability. And the one it has taken."""
+        best, rows = Best(), [row for row in super().insights_at(cl, why) if why(row["id"]) is None]
+
+        def comes(row: dict[str, Any]) -> float:
+            suits = best._rise(self, "", row) * (4 if self.have["aspects"] & {*self.menus.insights[row["id"]]["record"]["owning_canonical_aspect_ids"]} else 1)
+            return Random(f"{self.draft['id']} {cl} {row['id']}").random() ** (1 / suits)
+
+        few = sorted(rows, key=comes, reverse=True)[:INSIGHTS]
+        return few + [row for row in rows if row["id"] in self.wanted.get(f"rise:{cl}", ()) and row not in few]
+
+    def talent_slot(self, chapter: str, name: str, label: str, cl: int, aspect_id: str | None = None, **more: Any) -> None:
+        """The talent that a level brings waits while the known Aspects have none left, and comes with the first level at which they do."""
+        if not aspect_id:
+            waited, needs = self.waiting, min(self.waiting + 1, sum(self.why_talent(key) is None for key in self.near()))
+            self.waiting += 1 - needs
+            if not needs:
+                self.told.append({"label": LABELS["talent"], "name": "waits until you know an Aspect that has one for you", "level": cl})
+                return
+            more = {"needs": needs, **({"line": WAITED} if waited else {})}
+        super().talent_slot(chapter, name, label, cl, aspect_id, **more)
+
+    # ------------------------------------------------------------------
 
     def unanswered(self) -> None:
         """Lasting choices that something the character has still waits for."""
@@ -188,7 +230,7 @@ class Climb(Walk):
         kind = name.split(":")[0]
         if kind == "rise":
             row["options"] = [{**option, "group": "Ability scores" if ":" in option["id"] else option.get("group", "Insights")} for option in row["options"]]
-        row["label"] = LABELS.get(kind, label)
+        row["label"] = f"{needs} new talents" if kind == "talent" and needs > 1 else LABELS.get(kind, label)
         row.setdefault("line", PURPOSE.get(kind, ""))
         row.update(self.advice(name, row["options"], needs, optional))
         self.rows.append(row)
@@ -215,6 +257,7 @@ class Climb(Walk):
         row = self.rows.pop()  # asked before the first talent of an Aspect it brings
         self.rows.insert(at, row)
         arts = [self.menus.talents[key]["option"] for key in self.near() if self.why_talent(key) is None]
+        arts += [{**self.option(key), "group": f"Out of your journal: {self.option(key)['group']}"} for key in sorted(self.now["ways"]) if self.recorded(key)]
         aspects = [{**one, "group": "New Aspects"} for one in self.menus.aspects if self.why_aspect(one["id"]) is None]
         row["options"] = [*(self.option(key) for key in row["picked"]), *sorted(arts, key=lambda one: one["group"]), *aspects]
         best = Best()

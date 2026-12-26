@@ -139,7 +139,7 @@ def screenshot_sections(page, output):
     """Opt-in only: screenshot actual rendered table sheet sections from a lead URL."""
     page.locator("#sheet[aria-busy=false]").wait_for()
     output.mkdir(parents=True, exist_ok=True)
-    for tab in ("fight", "setup", "items", "grow"):
+    for tab in ("fight", "setup", "journal", "items", "grow"):
         page.locator(f"#tablist [data-tab={tab}]").click()
         page.locator(f"#panel-{tab}").screenshot(path=str(output / f"{tab}.png"))
     page.locator("#tablist [data-tab=abilities]").click()

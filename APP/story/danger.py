@@ -6,7 +6,7 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import days, fight, mind, mortal, roads, treasures, walls
+from . import beasts, days, fight, mind, mortal, roads, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -27,7 +27,7 @@ skill | fair, hard or desperate | what a failure costs | who it is done against,
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
 Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
 What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words.
-Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
+Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
 
 """ + "\n\n".join(ASKED.format(who=who, there=there, before=before, does=does) + " " + answer for who, there, before, does, answer in (
     ("Shen Lan, a mortal", "the hat seller, a mortal", "\"Three copper,\" says the hat seller. \"For you, three.\"", "I pay her and ask who wore it before me", "NO"),
@@ -71,38 +71,42 @@ YES: anything else. The other one refuses, walks away, runs, bargains, lies, put
 # The roll
 
 def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
-    """What kind of roll this takes, if any: skill, how hard, what a failure costs, against whom, with what edge, and what is at stake. ``sure`` if the dice decide in any case."""
+    """What kind of roll this takes, if any: skill, how hard, what a failure costs, against whom, with what edge, what is at stake, the level of the place that it is rolled against, and whether they do what breaks the beast there. ``sure`` if the dice decide in any case."""
     one = scene.actor
     is_ = lambda each: f"a cultivator, level {fight.level(each)}" if fight.level(each) else "a mortal"
     gives = [item for item in treasures.among(scene.items(one["id"])) if "advantage" in item["about"].lower()]
     question = ASKED.format(who=f"{one['name']}, {is_(one)}" + f". Carries {treasures.told(gives)}" * bool(gives),
-                            there="; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody", before=" ".join(scene.last.split()[-80:]), does=does)
+                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := (on := scene.leads["data"]["errand"]["is"] if scene.leads else {}).get("law")) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(scene.last.split()[-80:]), does=does)
     said = ask(JUDGE, question.removesuffix("Answer:") + ANY[1:] + "\nAnswer:" if sure else question, "root ::= " + '"NO" | ' * (not sure) + LINE)
-    if said.startswith("NO"):
-        return ["Constitution", "fair", "scratch", "nobody", "plain", "to get through it unhurt"] if sure else None  # a game master who is not held to the shape may say so all the same
-    return ([part.strip() for part in said.split("|")] + [""] * 6)[:6]
+    if said.startswith("NO") and not sure:
+        return None
+    said = said if "|" in said else "Constitution | fair | scratch | nobody | plain | to get through it unhurt"  # a game master who is not held to the shape may say NO all the same
+    eased = beasts.eased(scene, does, ask) if scene.far else "NO"
+    return ([part.strip() for part in said.split("|")] + [""] * 6)[:6] + [scene.far if eased == "NO" else 0, eased == "BREAKS"]
 
 
-def hard(scene, skill: str, ease: str, foe: dict | None) -> int:
+def hard(scene, skill: str, ease: str, foe: dict | None, far: int) -> int:
     """What it is rolled against. A far place says so by itself. Against somebody it counts how far they stand above the character, or below them: in what is done with the body
     twice for each level and more for a realm, in what is said once."""
     one, base = scene.actor, EASE.get(ease, EASE["fair"])
-    if scene.far:
-        return roads.hard(scene.far, one)
+    if far:
+        return roads.hard(far, one)
     if not foe:
         return base
     return max(5, base - roads.EVEN + roads.hard(fight.level(foe), one) if skill in BODILY else base + fight.level(foe) - one["body"]["level"])
 
 
-def rolled(scene, kind: list[str], threat: dict | None = None) -> tuple[dict, str]:
+def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
     """The roll, with everything that comes of it, and if somebody strikes now, what the game master is told of that. With a ``threat`` it is about getting away from it.
     Nothing is written into the world before the passage is there; ``booked`` does that."""
     one, name, tried = scene.actor, scene.actor["name"], scene.actor["data"]["trial"] == "climbing"
-    skill, ease, cost, whom, edge, stake = kind
+    skill, ease, cost, whom, edge, stake, far, breaks = kind
     foe = scene.world.thing(threat["who"]) if threat else None if tried or scene.far else next((each for each in scene.people() if named(each["name"], whom)), None)
     stake = stake.rstrip(".") or "how it goes"
-    roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe), edge), stake)
+    roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe, far), edge), stake)
     if roll["passed"]:
+        if breaks:
+            roll |= (came := beasts.broken(scene)) | {"text": roll["text"] + came["text"]}
         if threat:
             del scene.party["data"]["threat"]
             roll.update(text=f"{roll['text']}. {foe['name']} does not get hold of {name}", minds=[foe["id"]], why="was left standing by them and got nothing")
@@ -110,9 +114,9 @@ def rolled(scene, kind: list[str], threat: dict | None = None) -> tuple[dict, st
     if threat or cost in HARM and foe and not foe["data"].get("lies", 0) > scene.world.now and fight.wills(scene, foe) == 0:
         roll["text"] += f". {foe['name']} goes for {name}"
         return roll, strikes(scene, roll, foe)
-    if cost in HARM or scene.far:
+    if cost in HARM or far:
         dice, sides = HARM.get(cost, HARM["scratch"])
-        _hurt(scene, roll, scene.far and roads.harm(scene.far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")
+        _hurt(scene, roll, far and roads.harm(far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")
         scene.cause = f"failed at this: {stake}"
     elif tried:
         pass  # there a failed word costs a step towards being turned away, and nothing else
@@ -134,6 +138,8 @@ def booked(scene, roll: dict) -> None:
     walls.holds(scene, roll)
     if "gives" in roll:
         scene.marks.append(treasures.gone(scene.world, scene.world.thing(roll["gives"])))
+    if "stills" in roll:
+        beasts.stills(scene.world, roll["stills"])
     if "hours" in roll:
         scene.world.set("clock", scene.world.now + roll["hours"] * HOUR)
     for one in roll.get("minds", ()):

@@ -92,7 +92,7 @@ def _here(scene) -> bool:
 def _near(scene) -> bool:
     """Is the yard in the same town, for somebody who has nothing else to do?"""
     world = scene.world
-    return "stones" in scene.land and "errand" not in scene.actor["data"] and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
+    return "stones" in scene.land and not scene.leads and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
 
 
 def _folk(scene) -> list[dict]:

@@ -5,14 +5,15 @@ import json
 from pathlib import Path
 from typing import Any
 
+from combat.gate3_storage import atomic_write_bytes
+
 
 class Drafts:
     def __init__(self, folder: Path) -> None:
         self.folder = folder
 
     def save(self, draft: dict[str, Any]) -> None:
-        self.folder.mkdir(parents=True, exist_ok=True)
-        (self.folder / f"{draft['id']}.json").write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+        atomic_write_bytes(self.folder / f"{draft['id']}.json", json.dumps(draft, ensure_ascii=False).encode())
 
     def get(self, draft_id: str) -> dict[str, Any] | None:
         path = self.folder / f"{draft_id}.json"

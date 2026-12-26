@@ -260,7 +260,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
 
     table["talents"] = [*saved["talents"], *(learned(key, span[0] if climbing else 1, gm=False) for key in versions)]
-    paths = list(choices["path"])
+    paths, waiting = list(choices["path"]), (saved["levels"] or [{}])[-1].get("waiting", 0)
     for cl in span:
         before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbing and cl == span[0] else table).items() if key not in ("levels", "notes")}
         row: dict[str, Any] = {"cl": cl, "feature_choices": {}, "at": at, "source": "level"}
@@ -290,8 +290,12 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         for kind, made in own.items():
             table[kind] = table[kind] + [each for each in made if each["cl"] == cl]
         aspects, talents = gained[cl]
+        if waiting := waiting + 1 - len(choices.get(f"talent:{cl}", ())):  # talents for which the known Aspects had nothing yet
+            row["waiting"] = waiting
         table["aspects"] = table["aspects"] + [learned(record_id, cl) for record_id in aspects]
-        table["talents"] = table["talents"] + [learned(record_id, cl, gm=False) for record_id in talents]
+        recorded = [record_id for record_id in talents if record_id in choices.get("recorded", ())]
+        table["talents"] = table["talents"] + [learned(record_id, cl, gm=False) for record_id in talents if record_id not in recorded]
+        table["manuals"] = table["manuals"] + [{"id": f"journal.{record_id}", "name": names[record_id], "talents": [record_id], "cl": cl} for record_id in recorded]
         caught_up = [each for earlier in range(1, cl) for each in level_features(rules, joined, [subpaths[key] for key in joined if key in subpaths], earlier)] if joined else []
         row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for each in [*caught_up, *level_features(rules, paths, list(subpaths.values()), cl)]]
         row["talents"] = [{"id": record_id, "name": names[record_id]} for record_id in [*aspects, *talents]]

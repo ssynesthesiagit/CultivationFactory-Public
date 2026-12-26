@@ -39,7 +39,7 @@ def _worth(scene, way: dict) -> str:
 
 def _towns(scene) -> dict[str, dict]:
     """The other cities, and home for whoever is away from it. Whoever has the trial still ahead stays."""
-    if not standing.of(scene) or great.busy(scene) or scene.actor["data"].get("errand") or scene.stays:
+    if not standing.of(scene) or great.busy(scene) or scene.leads or scene.stays:
         return {}
     land, now = scene.land, atlas.where(scene)
     home = {"title": land["map"]["town"], "at": land["map"]["home"], "by": now["by"], "about": ""} if now else {}
@@ -55,7 +55,7 @@ def page(scene) -> str:
 
 
 def _lands(scene) -> str:
-    return "" if scene.actor["data"].get("errand") or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(scene, way)}, {way['by']}" for way in ways.values()))
+    return "" if scene.leads or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(scene, way)}, {way['by']}" for way in ways.values()))
 
 
 def meant(scene, words: str) -> dict:

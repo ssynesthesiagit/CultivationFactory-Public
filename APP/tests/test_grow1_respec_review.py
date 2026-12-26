@@ -186,7 +186,7 @@ def test_grow_respec_renders_base_earned_and_final_scores_and_cap(tmp_path):
       (async () => {
         const grow = await import(process.argv[1]);
         grow.initGrow({h, $: id => id === 'grow-root' ? root : id === 'grow-abilities' ? abilityStandIn : null,
-          fetchJson: async () => data, projectId: () => 'synthetic'});
+          fetchJson: async path => path.endsWith('/ways/look') ? {met: [], closed: []} : data, projectId: () => 'synthetic'});
         await grow.loadGrow();
         handlers.click({target: {closest: selector => selector === '[data-grow-ability-mode]'
           ? {dataset: {growAbilityMode: 'gm_respec'}} : null}});

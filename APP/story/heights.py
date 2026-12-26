@@ -1,0 +1,63 @@
+"""The realms above the Foundation: what forms in somebody there after Heaven's storm, and what people make of them.
+
+Up to the Immortal Realm every path has a form of its own. Above it the form is the Way that leads them (dao.leads), whichever that is by now, and
+what it does in each of those realms stands in the Bible. The words for all of it are in heights.md.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+import re
+
+from . import arts, dao, mortal
+
+NUMBERS = ("Damage", "Radius", "Immunity")  # what is there for the fight board
+
+@lru_cache(maxsize=1)
+def realms() -> dict[str, dict[str, str]]:
+    """What stands there on each realm."""
+    _, *parts = Path(__file__).with_name("heights.md").read_text(encoding="utf-8").split("\n## ")
+    return {title: dict(row.split(": ", 1) for row in rows.strip().splitlines()) for title, _, rows in (part.partition("\n") for part in parts)}
+
+
+@lru_cache(maxsize=None)
+def _given(way: str) -> dict[int, dict]:
+    """What a Way is in whoever it leads, by the level at which that begins, as the Bible prints it: the name of the gift, what the player reads and what the game master is told."""
+    text = (dao.ASPECTS / dao.every()[way]["file"]).read_text(encoding="utf-8").partition("## Mythic Realms")[2]
+    rows = [(int(level), name, arts.plain(does).split(" | ")) for level, name, does in re.findall(r"^- \*\*[^*(]+\(CL (\d+)[^)]*\) — ([^:*]+):\*\* (.+)$", text, re.M)]
+    return {level: {"name": name, "text": "\n".join(does), "about": arts.short("\n".join(line for line in does if not line.startswith(NUMBERS)), name)} for level, name, does in rows}
+
+
+def gifts(one: dict) -> list[dict]:
+    """What the Way that leads them is in them by now. It is always there, and costs nothing."""
+    level = one["body"]["level"]
+    return [gift for least, gift in _given(dao.leads(one)).items() if least <= level] if level > mortal.BEGIN[4] else []
+
+
+def form(one: dict, level: int) -> dict:
+    """What takes form in them with this level, the first of a realm."""
+    realm = mortal.REALMS[mortal.realm(level)]
+    row = realms()[realm]
+    return {"realm": realm, "is": row.get("All") or row[one["data"]["path"]], "gift": level > mortal.BEGIN[4] and _given(dao.leads(one))[level]}
+
+
+def told(one: dict) -> str:
+    """The same for the game master, once they stand there."""
+    new = form(one, one["body"]["level"])
+    return f"{new['is']} {f'It is called {new["gift"]["name"]}, and it is always there: {new["gift"]["about"]}' if new['gift'] else ''} What people make of somebody in the {new['realm']}: {seen(one['body']['level'])}"
+
+
+def sheet(one: dict) -> list[str]:
+    """What the game master has to know."""
+    return [f"What the {dao.leads(one)} is in them, always and at no cost: " + " ".join(f"{gift['name']}: {gift['about']}" for gift in own)] if (own := gifts(one)) else []
+
+
+def met(one: dict) -> str:
+    """The end of the order to write. It stands there and not on the sheet, or what was said to them last week weighs more."""
+    level = one["body"]["level"]
+    return f" Whoever meets {one['name']} in this passage feels at once that they are in the {mortal.REALMS[mortal.realm(level)]}, whatever was said or done before, and it shows in how they stand and speak. {seen(level)}" if seen(level) else ""
+
+
+def seen(level: int) -> str:
+    """What people make of somebody at this level."""
+    return realms().get(mortal.REALMS[mortal.realm(level)], {}).get("Seen", "")

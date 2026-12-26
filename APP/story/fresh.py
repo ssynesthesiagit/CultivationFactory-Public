@@ -90,7 +90,9 @@ Then one line that begins with "Held:" and one that begins with "Lost:", 15 to 3
 
 SEX = re.compile(r"\b(s?he|his|hers?|him|\w*woman|\w*man|wife|widow|\w*daughter|son|\w*mother|brother|sister|lady|lord|bride|beauty|nun|monk|priest|boy|girl|child|twins|couple)\b")  # what the game rolls
 DEEP = ("What lives there could be got the better of by a beginner with courage", "What lives there kills most of those who go in", "What lives there has killed strong cultivators, and what they carried lies about at the mouth",
-        "What lives there could empty a province, and everything around the mouth has already given way to it")
+        "What lives there could empty a province, and everything around the mouth has already given way to it",
+        "What lives there has outlived the people who gave it its name, and nobody has sent an army against it since", "What lives there is lord of all that lies within a day's walk, down to the wind, and lets travellers pass when it is in the mood",
+        "What lives there has said one sentence in a thousand years, and three thrones have kept to it", "What lives there was there before the land was, and the land has grown round it like bark round a nail")
 
 
 class Kind(NamedTuple):
@@ -210,7 +212,7 @@ def kinds(key: str) -> dict[str, Kind]:
 
     def place() -> Kind:
         def rolls() -> dict:
-            level, lean = chance.choices(range(1, 21), [21 - each for each in range(1, 21)])[0], chance.choice("fm")
+            level, lean = atlas.deep(), chance.choice("fm")
             called = mortal.called(land, chance, lean)["name"]
             return {"level": level, "made": f"{DEEP[(level - 1) // 5]}. {roll('Strange', 'Things')}. It is kept by {called}, {'she' if lean == 'f' else 'he'}, {roll('Motives')}. One of the things that may be wrong: {roll('Turns')}"}
 

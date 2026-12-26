@@ -186,13 +186,17 @@ def pick(own: list[float], everybody: list[float], hour: int = -1) -> int:
 
 
 def does(one: dict, pressed: str, score: int = 0, hour: int = -1) -> int:
-    """Which of the four ways this person takes. A friend is spared, an enemy is not."""
+    """Which of the four ways this person takes. A friend is spared, an enemy is not. A beast wants to eat, or to be left alone."""
+    if "beast" in one["data"]:
+        return 0 if one["data"]["eats"] == "m" and score <= 0 else 3
     at = PRESSED.index(pressed)
     return pick(like(one["data"]["being"], score)[at], network()["everybody"][at], hour)
 
 
 def toward(scene, one: dict | None, pressed: str = "") -> int:
     """Which of the four ways somebody takes with the character. The hour of the character's day leans on it, and more on somebody without a mind of their own."""
+    if one and "beast" in one["data"]:
+        return does(one, pressed, scene.world.bond(one["id"], scene.actor["id"]))
     hour, player = LEANS[dao.OF[signs.hour(scene)[0]]], scene.actor
     if not one or "being" not in one["data"]:
         return pick([0] * len(HOW), [0] * len(HOW), hour)

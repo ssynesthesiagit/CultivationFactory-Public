@@ -717,13 +717,16 @@ def create_app(
         return {"project_id": project_id, "items": owner_item_store.equip(project_id, item_uid)}
 
     from creation.leveling import Leveling, routes as leveling_routes
+    from creation.journal import routes as journal_routes
     from creation.quick import QuickBuilds
     from creation.routes import Creation, routes as creation_routes
 
     app.state.creation = Creation(app.state)
     app.state.quick_builds = quick_builds = QuickBuilds(app.state.creation, settings.data_dir / "quick_builds")
     app.include_router(creation_routes(app.state.creation))
-    app.include_router(leveling_routes(Leveling(app.state.creation)))
+    leveling = Leveling(app.state.creation)
+    app.include_router(leveling_routes(leveling))
+    app.include_router(journal_routes(leveling))
 
     from story.routes import register_story_routes
 

@@ -1,6 +1,7 @@
 """Level 0: a random mortal drawn from the Bible's own backgrounds and Origin Insights, and the dice they live by."""
 from __future__ import annotations
 
+from bisect import bisect
 from functools import lru_cache
 import itertools
 import json
@@ -8,6 +9,7 @@ from pathlib import Path
 import random
 import re
 
+from combat import realm_bands
 from factory_authoring import names, starting_kits
 from weapon_requirements import owned_weapon_requirements
 
@@ -260,18 +262,31 @@ def roll(dice: str) -> tuple[int, str]:
 
 # The body
 
-REALMS = ("Mortal Realm", "Foundation Realm", "Core Formation Realm", "Nascent Soul Realm", "Immortal Realm")  # five levels each, only the first has four
+REALMS = tuple("Realm of Transcendence" if name == "Transcendence" else f"{name} Realm" for name, _ in realm_bands.REALMS)
+BEGIN = [least for _, least in realm_bands.REALMS]  # the first level of each
 RUNGS = ("first", "second", "third", "fourth", "fifth")
+
+
+def realm(level: int) -> int:
+    """How many realms somebody has gone past."""
+    return max(0, bisect(BEGIN, level) - 1)
+
+
+def within(level: int) -> range:
+    """The levels of the realm that this one belongs to."""
+    at = realm(level)
+    return range(BEGIN[at], (*BEGIN, realm_bands.TOP + 1)[at + 1])
 
 
 def gate(level: int) -> bool:
     """Does a new realm begin after this level?"""
-    return level % 5 == 4
+    return level + 1 in BEGIN[1:]
 
 
 def rung(level: int) -> str:
-    """How people say a level: the second level of the Mortal Realm."""
-    return f"the {RUNGS[level % 5 if level > 4 else level - 1]} level of the {REALMS[level // 5]}"
+    """How people say a level: the second level of the Mortal Realm. Two realms have only one."""
+    stands = within(level)
+    return f"the {RUNGS[level - stands[0]] if len(stands) > 1 else 'only'} level of the {REALMS[realm(level)]}"
 
 
 def key(data: dict) -> str:
@@ -281,7 +296,7 @@ def key(data: dict) -> str:
 
 def body(data: dict) -> dict:
     """What somebody without qi is."""
-    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "arts": [], "open": [], "asks": {}}
+    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "learned": {}, "versions": [], "arts": [], "own": [], "raised": [], "open": [], "asks": {}, "met": {}}
 
 
 def trained(one: dict) -> list[str]:
