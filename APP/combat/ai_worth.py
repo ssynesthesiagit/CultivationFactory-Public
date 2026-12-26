@@ -59,7 +59,7 @@ class Worth:
         self.down = {row[0] for row in self.profile.get("foes", ())} - set(self.life)
         self.foes = [a for a in context.actors if a.entity_id in self.life and relation(context, self.actor, a) == ENEMY]
         self.friends = {a.entity_id: a for a in context.actors if a.active and relation(context, self.actor, a) == ALLY}
-        self.fighting_friends = any(a.primary_combatant and i != self.actor.entity_id for i, a in self.friends.items())
+        self.fighting_friends = any(a.primary_combatant and a.current_hp > 0 and i != self.actor.entity_id for i, a in self.friends.items())
         self.missing = 1 - self.actor.current_hp / max(1, self.actor.maximum_hp)
         # What one enemy's turn against it would cost: next to nothing while it is healthy, everything once a single hit ends it.
         # Its fighting friends share the blows; alone it cannot win by staying away.
