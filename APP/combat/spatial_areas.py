@@ -1,5 +1,5 @@
 """Volume membership for areas; stored cells remain compact drawing projections."""
-from collections import deque
+from heapq import heapify, heappop, heappush
 from itertools import product
 from threading import RLock
 
@@ -38,10 +38,10 @@ _OFFSETS = tuple(d for d in product((-1, 0, 1), repeat=3) if any(d))
 
 
 class _Spread:
-    """An area walking outwards cube by cube; asking about a farther cube walks on from where it stopped."""
+    """An area walking outwards cube by cube, towards the cube asked about first; the next question walks on from there."""
 
     def __init__(self, start):
-        self.queue, self.seen = deque([start]), {start}
+        self.edge, self.seen = {start}, {start}
 
     def reaches(self, engine, grid, vertex, aim, area, target):
         from .typed_executor import in_area
@@ -51,10 +51,14 @@ class _Spread:
             if not (in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt)):
                 break
             cell = nxt
-        if cell == target:
+        if cell == target or target in self.seen:
             return True
-        while target not in self.seen and self.queue:
-            cell = self.queue.popleft()
+        gap = lambda cube: sum((a - b) ** 2 for a, b in zip(cube, target))
+        nearest = [(gap(cube), cube) for cube in self.edge]
+        heapify(nearest)
+        while target not in self.seen and nearest:
+            cell = heappop(nearest)[1]
+            self.edge.remove(cell)
             for delta in _OFFSETS:
                 nxt = tuple(a+b for a, b in zip(cell, delta))
                 if nxt in self.seen or min(nxt) < 0 or nxt[0] >= grid.width or nxt[1] >= grid.height:
@@ -62,7 +66,8 @@ class _Spread:
                 # A blocked approach does not forbid another route to nxt.
                 if in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt):
                     self.seen.add(nxt)
-                    self.queue.append(nxt)
+                    self.edge.add(nxt)
+                    heappush(nearest, (gap(nxt), nxt))
         return target in self.seen
 
 

@@ -689,15 +689,16 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 
     Every step validates the full footprint, volumes, roof geometry and observed
     occupancy the same way the forced resolver does, and every square must be one
-    the subject can occupy (falling.can_occupy unless a predicate is given). Terrain
+    the subject can stand on (falling.can_stand unless a predicate is given). Terrain
     multipliers and Speed are ignored, matching forced movement. Routes are keyed by (x, y, z)
     and end at the exact requested cell, including vertical/diagonal steps.
     """
     from collections import deque
-    from .falling import can_occupy
+    from .falling import can_stand, remains_aloft
     from .gate2_runtime_models import Position
     if occupiable is None:
-        occupiable = lambda cell: can_occupy(engine, subject, cell)
+        aloft = remains_aloft(engine, subject)
+        occupiable = lambda cell: can_stand(engine, subject, cell, aloft)
     grid = engine.grid
     budget = max(0, int(feet)) // grid.square_size_ft
     start = subject.position

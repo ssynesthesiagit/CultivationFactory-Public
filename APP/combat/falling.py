@@ -53,18 +53,19 @@ def _supported(engine, actor, position):
                for x, y in engine._actor_cells(actor, position))
 
 
-def can_stand(engine, actor, position):
+def can_stand(engine, actor, position, aloft=None):
     """Whether actor may end its move at ``position`` without falling from it.
 
-    The one rule for every landing (teleport, Flash Step, the Gate4 menu):
-    ground, support (a roof, a raised top), or a means to
+    The one rule for every landing (teleport, Flash Step, forced routes, the
+    Gate4 menu): ground, support (a roof, a raised top), or a means to
     stay aloft (flight with speed, Hover, suspension, or a held grip). A free
     volume is not yet a standing place. ``required`` is the separate question
-    of whether a creature is falling right now.
+    of whether a creature is falling right now. ``aloft`` is the actor's own
+    ``remains_aloft`` answer, which a loop over many squares asks once.
     """
     if supported(engine, actor, position):
         return True
-    if remains_aloft(engine, actor):
+    if remains_aloft(engine, actor) if aloft is None else aloft:
         return True
     from .roof_movement import can_hold
     return bool(can_hold(engine, actor, at=position))
@@ -102,27 +103,6 @@ def remains_aloft(engine, actor):
                             lambda: _blocks_flight(actor), refs=(actor,))
     return (bool(capability.speed_ft) and actor.active and actor.current_hp > 0
             and not blocking and not engine._has_condition(actor, "condition:core.prone"))
-
-
-def can_occupy(engine, actor, position):
-    """Whether actor may end a move on this square: ground, a supported surface, or a Hover,
-    suspension or recorded grip hold there.
-
-    Unlike required(), this is not "would fall now": an ordinary creature with no
-    blocking condition does not fall in empty air, yet it still has no legal place
-    to stop there. Subject displacement menus and forced routes use this predicate.
-    """
-    if supported(engine, actor, position):
-        return True
-    capability = profile(engine, actor)
-    if capability.hover or capability.suspended:
-        return True
-    if (capability.speed_ft > 0 and actor.active and actor.current_hp > 0
-            and not _blocks_flight(actor)
-            and not engine._has_condition(actor, "condition:core.prone")):
-        return True
-    from .roof_movement import can_hold
-    return bool(can_hold(engine, actor, at=position))
 
 
 def _blocks_flight(actor):
