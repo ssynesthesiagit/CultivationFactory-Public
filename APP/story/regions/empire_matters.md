@@ -378,6 +378,54 @@ drawn, and comes out when the matter turns.
 - The overseer sowed a strain that takes qi from disciples to fatten the grain. Every root brought up whole takes a channel out of a hand with it.
 - The healer planted the rice to draw splinters of poisoned bamboo out through the crew's palms. A cut root leaves its splinter under the skin.
 
+## A senior lends out his brass measure to bring in better prices for seed. {who} has found a buyer for the sweepings and wants {name} to do the pouring. The senior takes half of whatever goes over the lip. There should be a silver apiece in the rest. If nobody pours by noon the seed goes back in the rat bins.
+- The buyer knows how much brass weighs on a scale. He wants the impression of the rim in a cake of wax.
+- The senior owes the rat catcher for a winter of keeping quiet about the quality of the seed put by for Baizha.
+
+## A junior has boiled a grey robe to get rid of lice and brought it up the size of a baby's coat. Inspection comes after supper. {who} wants {name} to lend a spare and offers two mornings at the wash tub. Otherwise the boy must stand up in what he has and say where he got the hot water.
+- The boiler serves the infirmary. A physician has been puzzling all day over a crop of bites on a bedridden elder.
+- The robe fits the boy perfectly when he sleeps. His neighbours have taken to laying a bolster along the crack by the wall.
+
+## Three merit for scraping the underside of a terrace sounds poor to {who}. They have seen the foreman's other slip, folded small behind the first. They offer {name} first pick of the salvage for a hand getting it out of his sleeve. At the next beat the scrapers go over in baskets, on the cheap terms.
+- The second slip allows nine for recovering the last crew. A basket has been knocking against the stone since before dawn.
+- The foreman has sold the lime crust to a pill house. Its man is waiting below with a net big enough for the terrace.
+
+## At the infirmary a wooden measure hangs in line for each sick disciple. Somebody has put a brass one inside the wood belonging to {who}. They want {name} to take it out before the nurse comes, for a jar of good burn paste. Left there it gets them seen at once and a charge of false rank by evening.
+- A grateful patient slipped it in. He needs the brass back before his own name comes up for a chamber tonight.
+- The two rims together give the exact width of the worm in the wound. The nurse has spent all morning finding a pair.
+
+## {who} borrowed a scroll of cloud pruning and followed its directions on the little cloud over the wash line. Now the scroll rains wherever it lies. They offer {name} their next two hours of reading to get it dry enough to hand back. The fine for a wet book goes up by the shelf if it spreads.
+- A laundress has pinned a corner of the cloud to her line. She will let go when the rain tub is full.
+- The rain brings up a cheaper method in the margin. The author comes to the reading room every afternoon with a sponge.
+
+## Only the mat beside the stove has room above it to sit up straight. {who} and {name} have both paid the outgoing sleeper for it. {who} offers to toss a copper, the winner to take the mat and both receipts. Failing agreement Kuang will put a chest there for the winter and make them sleep either side of it.
+- The sleeper sold the space above the mat separately to a boy who hangs a silk cocoon there to mature.
+- The chest contains all the letters held over from the last harvest. The sleeper heard somebody inside trying to lick a brush.
+
+## By the time the water clerk passes an order a dry field can be white with salt. {who} has bored a hole through the back of his inkstone into the little model of the sluices. A drop there ought to open one. They will save {name} a row of medicinal rice for keeping watch. Otherwise the seedlings die before morning.
+- The model takes a drop of whatever is to come through. There is only ink in the clerk's room and blood in the watchman's thumb.
+- A hamlet below has been promised the first water for a fire. Its headman sits outside with his beard burnt short.
+
+## The recommendation got {name} through a door that had been shut all season. Now {who} has come to collect the favour for the writer. They want a poor report on a very good pupil, in return for the original note of debt. If it goes back unpaid the writer will read it out at the next distribution of pills.
+- The good pupil has asked to be kept back. His father has already sold the first three years of his better allowance.
+- The writer keeps every poor report in a bundle against the day a successful pupil forgets who gave the first recommendation.
+
+## Somebody has put a price on the steam from the rice vats. {who} bought the first morning and has a row of empty medicine bottles. They offer {name} one in four for holding the cold plate steady. If the bell goes before they have filled ten, the next buyer gets the plate as it stands, with all the drops on it.
+- The steam holds the appetite of everybody waiting outside. A dealer in slimming powders has ordered enough to feed a street.
+- The plate came off the bottom of a spirit chamber door. A very small voice in each bottle is asking for the bolt drawn.
+
+## A guest from the Audit wants to see a contented room at supper. {who} has been given a duck and the choice of room. They offer the legs to {name} for teaching the others how to answer questions about home. If the guest leaves dissatisfied the whole terrace gets another visit, this time with the household registers.
+- The guest's own son sleeps here under a kitchen name. His father would like to hear him say he has enough to eat.
+- The duck has swallowed a little brass tube. A clerk comes after every visit to ask politely for the contents of the slop pail.
+
+## A girl has won a pill at last and cannot get her jaw open wide enough to take it. The dispensary wants it swallowed under witness or returned by dusk. {who} will give {name} the valuable box for a way round this. The next person on the list sits beside the girl offering her dry biscuits.
+- The box is lined with a strip of instructions for taking the pill through the skin. The dispenser buys back every empty box.
+- The girl's jaw opens freely to sing. She took a vow of silence for a brother whose boat is due in tonight.
+
+## Each planting crew owes a song of thanks to the family that gave the seed. The family of this lot has been struck out in red. {who} wants {name} to lead off with a name everybody can safely sing and offers a day clear of the mud. In silence the crew must plant backwards and finish by touch after dark.
+- An old woman at the foot of the bank remembers the tune. She has brought enough little cakes for all her grandchildren.
+- A clerk offers his own family name for use in the song. Sung over a field it gives him a claim on the harvest.
+
 # Their own past
 
 ## {who} has come through the place that {name} is from, and brings a message from there by word of mouth, from the family or, if there is none, from the neighbours. It costs five copper on delivery. They know what it says, of course, and that it is bad, so they would like the money first. Somebody else has already asked them for it, and offered more.

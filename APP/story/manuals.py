@@ -16,7 +16,7 @@ import re
 
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from character_creation import feature_choices
-from . import arts, atlas, dao, mind, mortal, scars
+from . import arts, atlas, dao, mind, mortal, scars, sect
 from .world import DAY, DEEP, clock_label
 
 HERE = Path(__file__).parent
@@ -347,13 +347,13 @@ def _harms(one: dict, marks: list[dict], item: dict, weight: int) -> str:
 # Whoever would teach them
 
 def lessons(scene) -> dict[str, dict]:
-    """What somebody there who trusts them, and has come further, would teach: an art of a Way they share, or else that Way. Each does it once at every level."""
-    one, out = scene.actor, {}
+    """What somebody there who trusts them, and has come further, would teach: an art of a Way they share, or else that Way. Each does it once at every level, and a master does it for a pupil in any case."""
+    one, out, master = scene.actor, {}, sect.teaches(scene.world, scene.actor)
     has, given = one["body"], one["data"].get("taught", {})
     if not has["level"] or arts.spare(one) < 1:
         return {}
     for who in scene.people():
-        if "dao" not in who["data"] or mind.level(who) <= has["level"] or scene.world.bond(who["id"], one["id"]) < DEEP or given.get(str(who["id"])) == has["level"]:
+        if "dao" not in who["data"] or mind.level(who) <= has["level"] or who["id"] != master and scene.world.bond(who["id"], one["id"]) < DEEP or given.get(str(who["id"])) == has["level"]:
             continue
         way, dice = dao.every()[who["data"]["dao"]], random.Random(f"{who['id']} {has['level']}")
         if way["record"] in has["learned"]:
@@ -369,6 +369,8 @@ def taught(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     one, this = scene.actor, lessons(scene)[chosen]
     who, kind, what = this["who"], this["kind"], subject(this["kind"], this["id"])
     dc, die, edge = _against(one, kind, what)
+    if who["id"] == sect.teaches(scene.world, one):
+        edge = "" if edge == "disadvantage" else "advantage"
     roll, days = arts.trains(scene, marks, this["id"], dc + (mortal.roll(f"1d{die}")[0] if die else 0), edge)
     mortal.staked(roll, f"{what['name']}, after {days} with {who['name']}")
     if roll["passed"]:

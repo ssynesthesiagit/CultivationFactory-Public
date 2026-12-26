@@ -648,7 +648,7 @@ function composer() {
   instead.hidden = !inside?.length;
   const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
   tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
-  tried.replaceChildren(...errand ? [el("strong", {}, `${errand.proves ? `To prove ${errand.proves}` : STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
+  tried.replaceChildren(...errand ? [el("strong", {}, `${errand.own ? errand.own.head : STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${errand.mate}.`]
     : storm ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
     : [el("strong", {}, `The trial, ${event} of 6. `), you.tells ? `${you.tells} ` : "", "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent away.` : ""]);
   instead.replaceChildren(...(inside || []));
@@ -680,11 +680,11 @@ function open(id) { card = id; side(); lift(); }
 function side() {
   const box = document.querySelector("#side");
   if (tab === "standing" && !view.standing) tab = "you";
-  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, you: "You", here: "Here", map: "Map", journal: "Journal" }[key]);
+  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, sect: SECT[view.sect?.order], you: "You", here: "Here", map: "Map", journal: "Journal" }[key]);
   const one = card && view.known.find(each => each.id === card);
-  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], "you", "here", "map", "journal"].map(choose),
+  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], ...view.sect ? ["sect"] : [], "you", "here", "map", "journal"].map(choose),
     el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
-    el("div", { className: "side-page" }, (one ? about(one) : { standing, you, here, map, journal }[tab]()).filter(Boolean)));
+    el("div", { className: "side-page" }, (one ? about(one) : { standing, sect, you, here, map, journal }[tab]()).filter(Boolean)));
 }
 
 /** What the character lives by: the errands on offer, what they pay, what that buys, and the next level. */
@@ -709,7 +709,7 @@ function standing() {
     view.scars.shuts && attained >= needed ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
-  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.proves ? `To prove ${errand.proves}` : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.proves ? `${errand.mate} went with you. Walk away from it or fail two rolls, and this way of proving it is gone.` : given.with(errand.mate))) : null,
+  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.own ? errand.own.head : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.own ? `${errand.mate} went with you. Walk away from it or fail two rolls, and ${errand.own.else}.` : given.with(errand.mate))) : null,
   ripe && still ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
     el("p", {}, `It takes ten hours and one roll against ${dc}. Failing costs half of your attainment, and often blood or worse.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}${method ? ` Your Method ${method > 0 ? "adds" : "takes"} ${Math.abs(method)}.` : ""}${off ? ` What stays in your body takes ${off}.` : ""}`),
@@ -727,6 +727,34 @@ function standing() {
     el("p", { className: "muted" }, `${one.mine ? "Yours" : `${one.holder} holds it, ${one.rung}`}. A night in it gives ${one.gives} attainment.${one.shut && !one.mine ? ` ${one.shut}` : ""}`),
     free && !one.shut && button("Set your spade before it", () => send("cave", one.title))))) : null,
   free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
+}
+
+/** The house that has taken the character in: what it owes them and they owe it, who teaches them, and what they have to answer for. */
+const SECT = { sect: "Sect", clan: "Clan", temple: "Temple", host: "Host" };
+const ENDS = { fine: "a fine", work: "days of work that nobody wants to do", pain: "a beating", shame: "shame before everybody, and a rank lost", out: "the gate, for good" };
+function sect() {
+  const { name, order, home, rank, wears, rights, stipend, month, next, turns, faults, called, master, masters, petition, eased, reads } = view.sect, idle = !document.querySelector("#composer").hidden && !view.you.storm && !view.you.errand, free = home && idle;
+  const small = text => el("p", { className: "muted" }, text), days = many => many === 1 ? "a day" : `${many} days`, task = one => [el("strong", {}, one.title), el("p", {}, one.about), small(`${one.place}, ${one.hours} hours. ${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`)];
+  return [el("header", {}, el("h2", {}, rank), small(`${name}. You wear ${wears}.`)), el("p", {}, rights),
+    called ? el("section", { className: "group" }, el("h3", { className: "at-odds" }, `You are called before ${called.judge}`), el("p", {}, `Written down against you: ${faults.join("; ")}.`),
+      el("p", {}, `You have ${days(called.days)} to come to ${the(called.at)}. It ends with ${ENDS[called.ends[0]]} if you own up, and as it stands with ${called.ends[0] === called.ends[1] ? "the same" : ENDS[called.ends[1]]}. Whoever stays away is judged without being heard.`),
+      small(`Arguing takes ${called.rolls.argue.skill} against ${called.rolls.argue.dc}: it can take two steps off, or put one on. A lie takes ${called.rolls.lie.skill} against ${called.rolls.lie.dc}: you walk free, or it ends two steps worse.${master ? ` If ${master.name} thinks well of you, they come and speak for you, and you roll twice and keep the better one.` : ""}`),
+      free && el("div", { className: "act-row" }, button("Own up", () => send("hearing", "own")), button("Argue", () => send("hearing", "argue")), button("Lie", () => send("hearing", "lie")))) : null,
+    el("section", { className: "group" }, el("h3", {}, `${month.done} of ${month.owed} services done this month`), el("p", {}, `The month has ${days(month.days)} left. Turns of duty, work from the board and what your master asks all count. Whoever has done them gets ${stipend} merit, and whoever has not has it written down against them.`),
+      !called && faults.length ? el("p", { className: "at-odds" }, `Written down against you: ${faults.join("; ")}.`) : null),
+    free && turns.length ? group("Your turns this week", turns.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about), small(`${one.place}, ${one.hours} hours. ${one.skill} against 12, and ${one.pays} merit if it is done well.`), button("Do your turn", () => send("chore", one.title))))) : null,
+    next ? el("section", { className: "group" }, el("h3", {}, `The next rank: ${next.name}`),
+      next.lacks.length ? el("p", {}, `To be tried for it you need ${new Intl.ListFormat("en").format(next.lacks)}.`) : next.wait ? el("p", {}, `They will try you again in ${days(next.wait)}.`) : next.test ? el("div", { className: "entry" }, ...task(next.test), idle && button("Take the test", () => send("errand", next.test.title))) : el("p", {}, called ? "Nobody is tried who has been called to account." : `You can be tried for it. Go back to ${the(name)}.`)) : null,
+    master ? el("section", { className: "group" }, el("h3", {}, `Your master: ${master.name}`), el("p", {}, `${master.way}, level ${master.level}. Works at ${master.place}. At every level you reach they teach you something, and you roll twice and keep the better one.`), el("p", {}, `A pupil may never do this: ${master.forbids}`),
+      master.ask ? el("div", { className: "entry" }, ...task(master.ask), small(`They wait for it ${days(master.days)} more.`), idle && button("Do it for them", () => send("errand", master.ask.title))) : small("They have asked nothing of you at the moment."),
+      free && el("details", {}, el("summary", {}, "Leave this master"), el("p", {}, "They will not forget it."), button("Tell them", () => send("quit", "master")))) : null,
+    group("Who takes pupils", masters.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, `${one.way}, level ${one.level}. Works at ${one.place}.`), el("p", {}, one.takes),
+      small(one.wait ? `They have said no, and can be asked again in ${days(one.wait)}.` : one.free ? `${one.skill} against ${one.dc}${one.edge ? ", rolled twice for the better one, because you walk their Way" : ""}. It gets easier or harder by what you have done when it counted.` : "They would have to think something of you first. Turns of duty where they work are a way to that."),
+      free && one.free && button("Ask to be their pupil", () => send("pupil", one.name))))),
+    free ? el("section", { className: "group" }, el("h3", {}, "Ask something of the house"), small(petition.wait ? `You can hand in a petition again in ${days(petition.wait)}.` : `One petition in ten days. How much comes of it is thrown with a d${petition.die}, and a higher rank throws a better die.`),
+      eased || reads ? el("p", {}, [eased && `On your next duty ${eased === 1 ? "one failed roll is" : "two failed rolls are"} made good.`, reads && `You can read ${reads === 1 ? "once" : `${reads} times`} without paying.`].filter(Boolean).join(" ")) : null,
+      petition.wait ? null : el("div", { className: "act-row" }, ...[["medicine", "To see the physician"], ["leave", "Leave from service"], ["backup", "Help on a duty"], ["archive", "To read for nothing"]].map(([what, text]) => button(text, () => send("petition", what))))) : null,
+    free ? el("details", {}, el("summary", {}, `Leave the ${order} for good`), el("p", {}, `You give back what you wear. Your rank, your merit and your cave are gone, your master is no longer yours, and whoever cultivates without a house is hunted. You cannot come back.`), button("Walk out by the gate", () => send("quit", "house"))) : null];
 }
 
 /** Something that has happened in a town: what everybody has seen, what the character has found out, and whom people suspect. */

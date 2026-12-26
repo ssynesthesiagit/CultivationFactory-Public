@@ -100,17 +100,18 @@ def asked(scene, marks: list[dict], _) -> tuple[dict, str]:
 def proofs(scene) -> dict[str, dict]:
     """The errands in which the character can prove what is forming in them, where there is a town around them. Every town has such places of its own."""
     one, town = scene.actor, atlas.here(scene).get("title", scene.land["map"]["town"])
-    return {proof["title"]: proof | {"place": f"{proof['place']} of {town}", "who": "", "wrongs": texts()[0], "danger": 2, "proves": form["name"]} for form in _mine(one) if form["named"] and not form["proved"] for proof in _left(one, form)} if _mine(one) and _town(scene) else {}
+    return {proof["title"]: proof | {"place": f"{proof['place']} of {town}", "who": "", "wrongs": texts()[0], "danger": 2, "own": "proof", "what": form["name"]} for form in _mine(one) if form["named"] and not form["proved"] for proof in _left(one, form)} if _mine(one) and _town(scene) else {}
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may do about it (standing.meant)."""
     ask = {"Ask what is forming in them": ("name", "ask find out healer doctor physician teacher body sign strange happening", "an hour of asking around")} if any(not form["named"] and _ready(scene, form) for form in _mine(scene.actor)) and _town(scene) else {}
-    return ask | {title: ("errand", f"{title} {proof['place']} prove proof", f"to prove the {proof['proves']}") for title, proof in proofs(scene).items()}
+    return ask | {title: ("errand", f"{title} {proof['place']} prove proof", f"to prove the {proof['what']}") for title, proof in proofs(scene).items()}
 
 
-def proven(one: dict, name: str, done: bool) -> list[dict]:
+def proven(scene, name: str, done: bool) -> list[dict]:
     """An errand that was to prove it is over."""
+    one = scene.actor
     form = next(form for form in _mine(one) if form["name"] == name)
     form["proved"] = done
     if done:

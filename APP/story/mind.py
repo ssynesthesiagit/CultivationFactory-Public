@@ -90,7 +90,7 @@ def begin(one: dict, embed, others: list[str]) -> None:
     near = net["raised.means"] @ np.array(meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)[0])
     own.update(background=str(net["raised"][near.argmax()]), age=aged(one["about"]), dao=own.get("dao") or mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
     own.update(older=[], being=_made(own))
-    whose = ("", own["background"], dao.aspects()[own["dao"]]["key"])
+    whose = ("", own["background"], dao.every()[own["dao"]]["key"])
     for stage, count in (("child", 1 if own["age"] < 15 else 2), ("young", own["age"] >= 15), ("grown", (own["age"] >= 24) + (own["age"] >= 38)), ("lately", 1)):
         every = {year["when"]: year for year in years() if year["age"] == stage and year["of"] in whose}
         for when in _new(every, int(count), others):
@@ -117,7 +117,7 @@ def _made(own: dict) -> list[float]:
     """Who they are before anything has happened to them: where they come from, and their Dao."""
     net = network()
     made = [heard for name, heard in zip(net["raised"], net["raised.heard"]) if name == own["background"]]
-    return reduce(live, [*made, net["daos.heard"][net["daos"] == dao.aspects()[own["dao"]]["key"]][0][int(own["wrong"])]], [0.0] * len(net["hear.bias"]))
+    return reduce(live, [*made, net["daos.heard"][net["daos"] == dao.every()[own["dao"]]["key"]][0][int(own["wrong"])]], [0.0] * len(net["hear.bias"]))
 
 
 def turns(one: dict, embed) -> None:
