@@ -22,10 +22,9 @@ from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
 from non_aspect_authority import foundation_mechanics
 from path_keys import sheet_key
-from . import arena, arts, dao, mortal, standing
+from . import arena, arts, dao, forming, mortal, standing
 
 
-GREAT = ("Legendary", "Mythic")
 ODD = 1 / 30  # so many of the cultivators in a land walk a path that its people do not
 
 
@@ -117,8 +116,8 @@ class Bodies:
         raised, first, second = mortal.raised_by(data), *learned
         return self._make(one["name"], data["aspect"], 1, {
             "path": [path], f"key:{path}": [mortal.key(data)], "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second], "versions": [],
-            "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{raised}:2"], "origin": [insight], "origin_skill": self._born_with(insight, data),
-            "scores": [f"{key}:{score - 2 * (key == raised)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
+            "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{key}:{more}" for key, more in raised.items()], "origin": [insight], "origin_skill": self._born_with(insight, data),
+            "scores": [f"{key}:{score - raised.get(key, 0)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
         """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
@@ -170,14 +169,15 @@ class Bodies:
                 "foundations": self._foundations(one, rows["foundation"]) if "foundation" in rows else []}
 
     def _foundations(self, one: dict, options: list[dict]) -> list[dict]:
-        """Four Foundations that would hold somebody with this path and scripture, those first that suit their Aspects.
-        A great one shows itself only to whom Heaven's storm could not shake, and the forbidden ones never do."""
+        """The Foundations that would hold somebody with this path and scripture, those first that suit their Aspects. The forbidden ones never show themselves."""
         mine, order = dao.aspects()[one["data"]["aspect"]]["record"], [row["id"] for row in options]
         suits = lambda key: mine in foundation_mechanics.verified_foundation_records()[key]["compatibility_traits"]["affinity_aspect_ids"]
         random.Random(one["id"]).shuffle(order)  # the same ones every time they look
-        every = [_foundation(key) for key in sorted(order, key=suits, reverse=True)]
-        great = [each for each in every if each["grade"] in GREAT and one["data"].get("open") == 0][:1]
-        return [*great, *(each for each in every if each["grade"] not in (*GREAT, "Forbidden"))][:4]
+        return [each for key in sorted(order, key=suits, reverse=True) if (each := _foundation(key))["grade"] != "Forbidden"]
+
+    def forms(self, one: dict) -> list[dict]:
+        """The same for somebody who has not come as far as that yet."""
+        return self._foundations(one, next(row["options"] for row in self._climb(one["data"]["project"], forming.GATE, {}).rows if row["slot"] == "foundation"))
 
     def _schools(self, one: dict, walk: Climb, options: list[dict]) -> list[dict]:
         """The schools of a path that take in anybody, those first that suit the Aspect. The path of the spirit has none:
@@ -212,7 +212,7 @@ class Bodies:
         one["body"] = self.of(one)
         if one["body"]["level"] < level:
             forms = next((self._foundations(one, row["options"]) for row in self._climb(one["data"]["project"], level, {}).rows if row["slot"] == "foundation"), None)
-            self._raise(one, level, self._climb(one["data"]["project"], level, {"foundation": [pick(forms)["id"]]} if forms else {}, Dice()).new())
+            self._raise(one, level, self._climb(one["data"]["project"], level, {"foundation": [pick([form for form in forms if form["grade"] not in forming.GREAT][:4])["id"]]} if forms else {}, Dice()).new())
         self.state.character_library_archives.archive(one["data"]["project"])  # nobody plays them, so they are not on the list
         return {key: one["data"][key] for key in ("project", "path")}
 

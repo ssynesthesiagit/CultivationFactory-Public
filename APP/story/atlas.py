@@ -140,10 +140,10 @@ def lost(scene, title: str) -> str:
 
 def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     """Those of the places that the character knows of, with the days it takes to get there."""
-    charted, world = scene.land["key"] in maps(scene), scene.world
+    charted, been, world = scene.land["key"] in maps(scene), scene.actor["data"].get("been", []), scene.world
     heard = "" if charted else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     rows = [one | told(scene, one, ways) for one in every.values()]
-    return [one for one in rows if charted or one["days"] <= NEAR or "teaches" in one or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)]
+    return [one for one in rows if charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)]
 
 
 def pages(region: str) -> list[tuple[str, str]]:

@@ -33,12 +33,12 @@ def fits(one: dict, source: str, weight: int = 1) -> list[dict]:
 
 
 def leave(one: dict, source: str, weight: int = 1, **more) -> list[dict]:
-    """Something has gone wrong with a body, and stays in it. Returns what the player should be told."""
+    """Something has gone wrong with a body, and stays in it: one of those that come from that ``source``, or the one that is given. Returns what the player should be told."""
     data = one["data"]
     mine = data.setdefault("marks", [])
     if old := next((mark for mark in mine if mark["from"] == source), None):
         return _worse(one, old, weight)
-    mark = {**mortal.chance.choice(fits(one, source, weight)), "from": source, "weight": weight, "most": weight, **more}
+    mark = {**({} if "name" in more else mortal.chance.choice(fits(one, source, weight))), "from": source, "weight": weight, "most": weight, **more}
     mine.append(mark)
     return [{"type": "odds", "text": f"This stays in {one['name']}, {GRADES[weight][0]}: {mark['name']}. {mark['feels']}"}]
 

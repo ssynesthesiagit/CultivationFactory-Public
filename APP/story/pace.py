@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, dao, days, fight, great, hidden, mind, mortal, mysteries, signs, standing, walls
+from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, signs, standing, walls
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -207,8 +207,8 @@ def whispered(scene) -> dict:
     return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}
 
 
-def begins(scene, more: dict) -> None:
-    """A new matter lies before the character: keep that it has been told, what is behind it, whether anybody has asked for them, and what lies between two people."""
+def begins(scene, more: dict) -> list[dict]:
+    """A new matter lies before the character: keep that it has been told, what is behind it, whether anybody has asked for them, and what lies between two people. Returns what the player should be told."""
     world = scene.world
     scene.party["data"].update(behind=more.get("behind", ""), known=0, unasked="unasked" in more)
     scene.party["data"].pop("threat", None)
@@ -218,6 +218,7 @@ def begins(scene, more: dict) -> None:
         world.change(more["who"], place=scene.place["id"])
     if "deal" in more:
         days.happens(world, more["deal"], world.now, scene.ids)
+    return [forming.shows(scene.actor, more["form"])] if "form" in more else []
 
 
 def onward(scene, told: str) -> dict:
@@ -291,6 +292,8 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
         foe, new = hunter["who"], hunter["new"]
         text = HUNTED.format(who=foe["name"], is_=danger.stands(fight.level(foe)), name=name, why=foe["why"].rstrip("."), more="".join(BRINGS.format(new=line, is_=danger.stands(level)) for line, level in new))
         return HAND.format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
+    if not promise and (form := forming.stirs(one, world.bodies)):
+        return forming.told(one, form), spot, {"form": form}
     who = promise and days.between(world, promise)
     town, met = world.town(scene.place["id"]), {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?", one["id"])}
     there = [each for each in days.people(world, scene.land) if each["data"].get("age", 0) >= 15 and "being" in each["data"] and each["place"] != scene.place["id"] and world.town(each["place"]) == town
@@ -347,17 +350,17 @@ def go(scene, leap: dict) -> list[dict]:
     town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city
     scene.on_go(gone := [], leap["place"]["name"], leap["place"]["about"], town)
     marks += [mark for mark in gone if mark["type"] != "go"]  # where they are stands over the passage
-    begins(scene, leap)
+    marks += begins(scene, leap)
     if "promise" in leap:
         promise = world.thing(leap["promise"])
         world.change(promise["id"], data={**promise["data"], "called": world.now})
     return marks
 
 
-def wakes(scene) -> str:
+def wakes(scene, marks: list[dict]) -> str:
     """What the morning brings to whoever has slept."""
     text, _, more = _matter(scene, "", scene.world.now)
-    begins(scene, more)
+    marks += begins(scene, more)
     return text
 
 

@@ -165,7 +165,8 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
         spec["name"] = _english(_record(json.dumps(spec)))
     else:
         every = list(strange()) if kind == "strange" else [row["name"] for row in owner_items.catalog()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
-        spec = {"kind": kind, "item_name": dice.choice([name for name in every if name not in taken] or every)}
+        every = dice.sample(every, len(every))
+        spec = {"kind": kind, "item_name": next((name for name in every if name not in taken), every[0])}  # the same one for the same dice, whatever else has been found since
     return made(spec, min(_record(json.dumps(spec))["batch_quantity"], dice.randint(1, 3)) if kind == "consumable" else 0)
 
 
@@ -307,7 +308,7 @@ def passed(scene, passage: str, ask, counted) -> list[dict]:
             hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
             who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",
                       "root ::= (\"still \" | \"now \") [^|\\n.,:;?()—]+ \" | \" (" + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("NO", *hands)) + ")").rpartition(" | ")[2]
-            if who != "NO" and hands[who]["id"] != has["id"]:
+            if who in hands and hands[who]["id"] != has["id"]:  # a game master who is not held to the shape may name somebody else
                 with scene.world.saving():
                     scene.hand(marks, item, hands[who])
     return marks
