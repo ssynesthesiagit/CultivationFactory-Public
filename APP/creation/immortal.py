@@ -69,7 +69,8 @@ class Workshop:
     # ------------------------------------------------------------------ one design
 
     def source(self, design: Design) -> dict[str, Any] | None:
-        return immortal.source_of(design["source"], self.mechanics)
+        source = immortal.source_of(design["source"], self.mechanics)
+        return source if source and immortal.carries(source) else None
 
     def why_not(self, design: Design) -> list[str]:
         return immortal.why_not(design, self.source(design), self.who)
@@ -167,7 +168,7 @@ class Workshop:
 
     def gives(self, key: str) -> str:
         """What a source does, in a few words."""
-        source = self.sources[key]
+        source = immortal.source_of(key, self.mechanics)
         effects, area = source["effects"], source.get("area") or {}
         size = f"{area['size_ft']}-foot {action_text._SHAPES.get(area.get('shape'), area.get('shape'))}" if area.get("size_ft") else ""
         whom = {"allies_in_area": "each ally", "enemies_in_area": "each foe"}.get(effects[0].get("applies_to") if effects else None, "each creature")
@@ -255,8 +256,8 @@ class Workshop:
                 self._add(sums, row.get("on_success"), odds / 2, foes)
             elif kind in ("temp_hp", "healing"):
                 sums["help"] += odds * _expected_damage([{**row, "type": "damage"}], self.numbers)
-            elif row.get("effects"):
-                self._add(sums, row["effects"], odds / 2, foes)
+            elif row.get("effects"):  # few foes are of the one kind that it is good against
+                self._add(sums, row["effects"], odds * (0.15 if kind == "if_creature_kind" else 0.5), foes)
             elif mine:
                 sums["help"] += odds * point * (rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="SELF") or 3)
             else:
@@ -405,27 +406,30 @@ class Workshop:
         return whole(self.forged.get(whole(key), key))
 
     def best(self, job: str, random: chance.Random, *, apart: Iterable[Design] = (), count: int = 1, look: int = 6) -> list[Design]:
-        """The best finished Arts for one job, each on a source and a Divinity of its own; none like those ``apart``."""
+        """The best finished Arts for one job, each on a source of its own; none like those ``apart``."""
         apart = list(apart)
-        taken, used = {self._called(each["source"]) for each in apart}, Counter(each["dao"] for each in apart)
-        spent = {part for each in apart for part in each["factors"]}
-        ways = {}
+        taken, spent = {(self._called(each["source"]), each["dao"]) for each in apart}, {part for each in apart for part in each["factors"]}
+        used, raised = Counter(each["dao"] for each in apart), Counter(called for called, _ in taken)
+        fresh, again, far = {}, {}, {}
         for key, source in self.sources.items():
-            if self._called(key) in taken or job not in self.jobs(key):
+            if job not in self.jobs(key):
                 continue
-            strength = (1 + self._bare({**FIRST, "job": job, "source": key}) / self.swing) * self.near(source) ** 2
-            for dao, fit in self.daos(source).items():
-                ways[key, dao] = strength * fit / (1 + 3 * used[dao])
-        order = sorted(ways, key=lambda way: random.random() ** (1 / ways[way]), reverse=True)
+            strength, close = (1 + self._bare({**FIRST, "job": job, "source": key}) / self.swing) * self.near(source) ** 2, self.daos(source)
+            for dao in immortal.divinities():
+                if (self._called(key), dao) not in taken:
+                    ways = far if dao not in close else again if raised[self._called(key)] else fresh
+                    ways[key, dao] = strength * close.get(dao, 1.0) / (1 + 3 * used[dao]) / (1 + 3 * raised[self._called(key)])
         found: list[tuple[float, Design]] = []
-        for (key, dao), done in [*((way, spent) for way in order[:look * 3]), *((way, ()) for way in order[:look])]:  # a piece twice only where nothing else serves
-            if len(found) == look or found and not done and spent:
-                break
-            if any(self._called(each["source"]) == self._called(key) for _, each in found):
-                continue
-            made = self.grown({**FIRST, "job": job, "source": key, "dao": dao}, random, done)
-            if made:
-                found.append((self.serves(made) * ways[key, dao] ** 0.5, made))
+        for ways in (fresh, again, far):  # an ability twice, and then a Divinity further away, only where nothing else serves
+            order = [] if found else sorted(ways, key=lambda way: random.random() ** (1 / ways[way]), reverse=True)
+            for (key, dao), done in [*((way, spent) for way in order[:look * 3]), *((way, ()) for way in order[:look])]:  # and so with a piece
+                if len(found) == look or found and not done and spent:
+                    break
+                if any(self._called(each["source"]) == self._called(key) for _, each in found):
+                    continue
+                made = self.grown({**FIRST, "job": job, "source": key, "dao": dao}, random, done)
+                if made:
+                    found.append((self.serves(made) * ways[key, dao] ** 0.5, made))
         found.sort(key=lambda row: -row[0])
         daos: Counter[str] = Counter()
         for at, (_, design) in enumerate(found):  # each by another Divinity first

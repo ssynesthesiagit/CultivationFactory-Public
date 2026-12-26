@@ -5,7 +5,7 @@ from tests.foundation_fight import FOE, ME, Fight
 from tests.h1_support import mechanics, script
 
 WHO = {"cl": 15, "pb": 5, "mod": 5, "pool": 60}
-IGNITE = "FIRE_BASE_IGNITE@0"  # one choice of a "Choose one" ability
+IGNITE = "FIRE_BASE_IGNITE@Push Target"  # one choice of a "Choose one" ability
 
 
 def art(source, dao, factors, burdens=()):
@@ -17,7 +17,10 @@ def types(fight, start):
 
 
 def test_an_art_is_priced_as_printed():
-    source = immortal.source_of(IGNITE, mechanics())
+    have, plain = mechanics(), IGNITE.partition("@")[0]
+    source = immortal.source_of(IGNITE, have)
+    longer = {plain: {**have[plain], "options": have[plain]["options"][::-1]}}  # its owner has learned another choice since: the Art stays with its own
+    assert immortal.source_of(IGNITE, longer) == source == immortal.source_of(plain, have) != immortal.source_of(plain, longer)
     price = immortal.price(art(IGNITE, "DESTRUCTION", ["destructive_damage", "many_targets"]), source, WHO)
     # Destruction 2, Destructive Damage 2, Many Targets 3: complexity 7 against the threshold of 3 at level 15, two factors
     assert (price["complexity"], price["threshold"], price["pressure"], price["escalation"], price["dc"]) == (7, 3, 8, 3, 10 + 7 + 2 + 3 + 8)

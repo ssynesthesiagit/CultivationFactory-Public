@@ -10,6 +10,7 @@ from combat import table_advance
 from combat.factory_compiler import equipment_list
 from creation import advice, core, mind, sheet
 from creation.dice import Dice
+from creation.immortal import Workshop
 from creation.leveling import Leveling
 from story.body import Bodies
 from creation.walk import Walk
@@ -194,6 +195,8 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert told["why"] == raised["idea"] and raised["source"] != first["source"]
     leveling.rise(made, 16, high["choices"], {**high["designs"], "immortal": [first, raised]})
     assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"], raised["name"]]
+    many = Workshop(leveling.stand(made)["sheet"]).compose(26, random.Random(3))  # as many as level 40 has room for, each something new
+    assert len({(art["source"], art["dao"]) for art in many}) == 26
     table.undo_level(made)  # it goes with its level
     assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"]]
 
