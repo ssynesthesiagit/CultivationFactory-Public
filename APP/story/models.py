@@ -1,7 +1,8 @@
 """The game master models: local servers first, an account of one's own as an option for playing alone.
 
 The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server, which is a
-local one if it needs no ``key``, a file in that folder) or ``argv`` (an official command-line login, run unmodified on this computer).
+local one if it needs no ``key``, a file in that folder), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``) or ``argv``
+(an official command-line login, run unmodified on this computer).
 """
 from __future__ import annotations
 
@@ -9,6 +10,8 @@ import json
 from pathlib import Path
 import shutil
 from urllib.request import Request, urlopen
+
+from . import chatgpt
 
 # Qwen 4 sometimes copies old text out of a long prompt. This makes ten words in a row that were already there less and less likely.
 QWEN = {"chat_template_kwargs": {"enable_thinking": False}, "dry_multiplier": 0.8, "dry_allowed_length": 10, "dry_penalty_last_n": 16384,
@@ -22,7 +25,8 @@ DEFAULTS = [
     {"id": "deepseek", "name": "DeepSeek", "about": "Your own OpenCode plan, for playing alone", "url": "https://opencode.ai/inference/go/openai/v1", "model": "deepseek-v4.1-flash-fast",
      "key": "opencode.key", "options": {"thinking": {"type": "disabled"}}},
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
-    {"id": "codex", "name": "ChatGPT", "about": "Your own account, for playing alone", "account": "codex"},
+    *({"id": name.lower(), "name": name, "about": "Your own ChatGPT plan, for playing alone" + more, "chatgpt": model, "key": "codex/auth.json"} for name, model, more in (
+        ("Luna", "gpt-6-luna", ""), ("Terra", "gpt-6.1-terra", ". Uses up more of it than Luna"), ("Astra", "gpt-6.3-astra", ". The best writer and the slowest, and it uses up the most"))),
 ]
 
 
@@ -98,6 +102,8 @@ def embed(texts: list[str], patience: float) -> list[list[float]]:
 def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 500, heat: float = 0.6, shape: str = "") -> str:
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
     as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of."""
+    if "chatgpt" in row:
+        return chatgpt.ask(row["key"].parent, row["chatgpt"], system, talk, on_text)
     if "url" not in row:
         from provider_transport import cli_completion
         text = cli_completion(_argv(row), "\n\n".join([system, *talk]), timeout=240)
