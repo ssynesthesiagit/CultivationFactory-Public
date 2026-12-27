@@ -1,0 +1,42 @@
+{
+ "features": {
+  "foundation.dune_walker_veins.running_grain": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "foundation.dune_walker_veins.walk_the_crest": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "ignore_difficult",
+     "magical": true
+    }
+   ]
+  },
+  "foundation.dune_walker_veins.generate_loose_sand": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 15
+    },
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self"
+    }
+   ]
+  }
+ }
+}

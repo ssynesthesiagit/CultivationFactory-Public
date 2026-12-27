@@ -4118,7 +4118,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         ctx = replace(ctx, actor=ctx.engine.state.actors[ctx.actor.summon["owner"]])
     owner = ctx.actor.entity_id
     condition_id = mark_condition_id(name, owner)
-    duration_kind = (effect.get("duration") or {}).get("kind") or "until_removed"
+    duration = effect.get("duration")
+    duration_kind = (duration.get("kind") if isinstance(duration, dict) else duration) or "until_removed"
     if duration_kind == "until_removed":
         # A mark whose own rule gives it a deadline (rules/typed_conditions.json "mark_durations": the Tension Mark "lasts until the
         # end of your next turn", Puppetry core rules); its talents' typed rows only say "gains a Tension Mark".

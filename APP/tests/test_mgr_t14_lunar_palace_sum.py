@@ -10,7 +10,7 @@ from tests.h1_support import sheet
 from tests.worker2_support import OWNER, fixture, candidate, settle, turn, reload
 
 PALACE = "foundation.taiyin_lunar_body_v0_2B.perfected_true_moon_yin_palace"
-PALACE_NAME = "Perfected — True Moon Yin Palace"
+PALACE_NAME = "Perfected: True Moon Yin Palace"
 FOUNDATION = "taiyin_lunar_body_v0_2B"
 
 

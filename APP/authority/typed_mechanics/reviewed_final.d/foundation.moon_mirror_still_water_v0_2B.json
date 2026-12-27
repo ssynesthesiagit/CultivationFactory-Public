@@ -1,190 +1,7 @@
 {
  "mechanics": {
-  "foundation.moon_mirror_still_water_v0_2B.perfected_moon_mirror_lake": {
-   "text_sha256": "cb91897f756f5bd1650b96ed1b7d8c9df368b5b451bd7e97ef2bdd942900ead6",
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "cost": [],
-   "use_limit": "once_per_long_rest",
-   "area": {
-    "shape": "emanation",
-    "size_ft": 30,
-    "centered_on_self": true,
-    "follows_owner": true
-   },
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "formula": "cl+key"
-    },
-    {
-     "type": "zone",
-     "follows_owner": true,
-     "triggers": [],
-     "inside": [
-      {
-       "id": "moon_mirror_lake",
-       "who": "ally",
-       "name": "Moon-Mirror Lake",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "frightened",
-          "charmed",
-          "illusion",
-          "dream",
-          "curse",
-          "forced_movement"
-         ],
-         "abilities": [],
-         "next": false
-        }
-       },
-       "reading": "Advantage on saving throws against fear, charm, illusion, dream, curse, and forced spiritual movement"
-      }
-     ]
-    }
-   ],
-   "automation_coverage": "FULL"
-  },
-  "foundation.moon_mirror_still_water_v0_2B.still_lake_breath": {
-   "text_sha256": "b58245dc747b5dbe74505f5312428f0e3e5ff2a584338d377bf78f53d985ada4",
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": "On your turn while you have Mirror Stillness.",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "feet",
-    "feet": 30
-   },
-   "target": {
-    "text": "Self or one ally"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Mirror Stillness"
-     }
-    ]
-   ],
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "parts": [
-      {
-       "formula": "pb"
-      },
-      {
-       "formula": "key_ability_modifier"
-      }
-     ],
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:626"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": true,
-      "against": [
-       "frightened",
-       "charmed",
-       "illusion",
-       "dream",
-       "curse",
-       "forced_movement"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "the next saving throw against fear, charm, illusion, dream, curse, or forced spiritual movement"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "target",
-     "on": "the next saving throw against fear, charm, illusion, dream, curse, or forced spiritual movement",
-     "duration": "until_start_of_your_next_turn",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:626"
-    }
-   ],
-   "modifier": null,
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
-   "text_sha256": "e9590a494cc7faccfb805e64dd7ff0828642a41a314848a595bd1dc63132b894",
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After a hostile attack against you or an ally within 30 feet misses, after you or an ally within 30 feet succeeds on a saving throw against a hostile effect you can perceive, or after you correctly identify the true hostile source behind a decoy, illusion, dream, or curse under real pressure."
-   },
-   "range": {
-    "feet": 30,
-    "kind": "feet"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
-   "text_sha256": "cda440d1ca198222e67706472d9e9d60e9631e903fe8bb703f7ef57aecf46225",
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while the Foundation is available."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
   "foundation.moon_mirror_still_water_v0_2B.still_water_reflection": {
-   "text_sha256": "281d20d1ce611d6a3b3cef53a4ef030b2e49b79dcbf5727684385b4ed2cf6d99",
+   "text_sha256": "53c8bd4a8d4293001a0ef7c8e535ccea33142fb0d3a85c748c903228a394c06a",
    "effects": [
     {
      "type": "ac_bonus",
@@ -198,11 +15,11 @@
      "formula": "pb"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "you or an ally within 30 feet is hit by an attack or fails a save",
     "trigger_reading": [
      {
       "kind": "hit",
@@ -215,8 +32,8 @@
     ]
    },
    "range": {
-    "feet": 30,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "cost": [
@@ -229,20 +46,25 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.moon_mirror_still_water_v0_2B.reflected_opening": {
-   "text_sha256": "9e383f2977dded1f7b15b09f8b926bdecda4066bc3fd22fdaedcaf95cddddd03",
+   "text_sha256": "6dcc23b2e8c73fd1421d56ef538fd3cc2c0395aeef99e7badaeabca302709d45",
    "effects": [
     {
      "type": "extra_damage",
      "applies_to": "target",
-     "formula": "pb+key",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
      "damage_types": [
       "psychic",
       "cold",
@@ -254,7 +76,7 @@
      "type": "disadvantage",
      "applies_to": "target",
      "duration": "until_start_of_your_next_turn",
-     "on": "checks to hide or deceive",
+     "on": "Stealth or Deception",
      "roll_target": {
       "kind": "check",
       "checks": [
@@ -265,16 +87,20 @@
      }
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
     "trigger_reading": {
-     "kind": "own_hit"
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -286,33 +112,100 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.moon_mirror_still_water_v0_2B.refined_clear_moon_surface": {
-   "text_sha256": "dee556f48f5331a09e5097289b33eebfde3c909d8027f5693a64707a77f2f0ac",
-   "effects": [],
+  "foundation.moon_mirror_still_water_v0_2B.still_lake_breath": {
+   "text_sha256": "142e093d8577f3d12db9c340ebbe9000a28c95ebbf2e943fdc67c8f4109a2259",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "save",
+      "next": true
+     },
+     "on": "its next saving throw",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "if_state",
+     "target_states": [
+      "ally"
+     ],
+     "effects": [
+      {
+       "type": "swap_places",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "bonus_action"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Stillness"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self or one ally"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.moon_mirror_still_water_v0_2B.refined_clear_moon_surface": {
+   "text_sha256": "db1dfe952ee86d9e9773c9aa2215fc9ef5e39a46d2a18c36c99bcc4379fde955",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -337,47 +230,235 @@
        "feet": 60,
        "kind": "feet"
       }
+     },
+     "rewrite": {
+      "range_ft": 60
      }
     },
     {
      "of": [
-      "foundation.moon_mirror_still_water_v0_2B.still_water_reflection"
+      "foundation.moon_mirror_still_water_v0_2B.still_lake_breath"
      ],
-     "rewrite": {
-      "range_ft": 60
-     }
+     "effects": [
+      {
+       "type": "remove_condition",
+       "quiet": true,
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "frightened"
+       ],
+       "count": 1
+      }
+     ]
     }
    ]
   },
   "foundation.moon_mirror_still_water_v0_2B.refined_truth_beneath_reflection": {
-   "text_sha256": "2471c1c5d2ff1cc8b604a14f3e3d2c762041e1fcf21af6880f398410499783c0",
+   "text_sha256": "f24cf3dc3e511d7eaa893d18d51a993d588abf160b5dd5c92f99cd7124159f36",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
-      "foundation.moon_mirror_still_water_v0_2B.still_water_reflection",
       "foundation.moon_mirror_still_water_v0_2B.reflected_opening"
      ],
-     "plus": "pb"
+     "plus": "pb",
+     "effects": [
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
     }
    ]
+  },
+  "foundation.moon_mirror_still_water_v0_2B.perfected_moon_mirror_lake": {
+   "text_sha256": "05fcb593a79f17c24d8ffbca672959f54a94bb64e4d2b88cdc7fbdc3240a6c81",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Moon-Mirror Lake",
+     "label": "Moon-Mirror Lake",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "Moon-Mirror Lake",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:foundation.mirror_stillness",
+       "flat": 1,
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "inside": [
+      {
+       "id": "moon_mirror_lake",
+       "who": "ally",
+       "name": "Moon-Mirror Lake",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "charmed",
+          "illusion",
+          "dream",
+          "curse",
+          "forced_movement"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Advantage on saves against fear, charm, illusions, dreams, curses and forced movement"
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "dizzy",
+           "applies_to": "target",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "Once per long rest"
+     }
+    ]
+   ],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
+   "text_sha256": "f5aa250a01d4e9222b0b12553f020cd87f0ed7ca6fb2a7609f4d92f67168021b",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
+   "text_sha256": "130327453c634b721d3fd3c8bee5828e9da1ac5be4285103603075ef1a7fe0a3",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

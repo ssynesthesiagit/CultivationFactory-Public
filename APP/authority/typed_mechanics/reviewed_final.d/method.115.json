@@ -1,0 +1,163 @@
+{
+ "mechanics": {
+  "method.115.circulation_bite_the_rivet": {
+   "text_sha256": "849aaab2bcc71dcebf0b296b066eaa99876849dcd7b847571df33c6d221d8b3f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "bite_the_rivet",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "count": 1,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Blood Shackle",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "actor": "marked Blood Shackle",
+     "to": "actor",
+     "limit": "once_per_round",
+     "once_group": "shackle_bite",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "haul_the_chain",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "count": 1,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "toward",
+         "distance_ft": 10
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.115.great_circulation_the_chain_comes_home": {
+   "text_sha256": "41cbb9cff6bb978dbd01ceca5c76f5f3904a1b9556184789596c0ad82b5a23a3",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "enemy",
+     "actor": "marked Blood Shackle",
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 15
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       },
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

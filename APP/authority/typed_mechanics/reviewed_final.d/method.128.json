@@ -1,0 +1,229 @@
+{
+ "mechanics": {
+  "method.128.circulation_put_down_the_limbs": {
+   "text_sha256": "328d72f7011201d2e91e473f55d26d36e9ebb4ae3ef56f7ba85ecb6a34e3e147",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 5,
+     "limit": "once_per_turn",
+     "once_group": "quietist_walk",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.stamina",
+     "effects": [
+      {
+       "type": "state",
+       "name": "forgotten_limbs",
+       "label": "Forgotten Limbs",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "state",
+       "name": "forgotten_breath",
+       "label": "Forgotten Breath",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.resonance",
+     "effects": [
+      {
+       "type": "state",
+       "name": "forgotten_name",
+       "label": "Forgotten Name",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": "unmoved",
+     "limit": "once_per_round",
+     "once_group": "quietist_seat",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "forgotten_limbs"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "forgotten_breath"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 30,
+         "sight": false,
+         "requires_perception": true,
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           },
+           "on": "the next attack roll",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "forgotten_name"
+       ],
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         },
+         "on": "the next saving throw",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.128.great_circulation_nobody_on_the_mat": {
+   "text_sha256": "bc5ff8fedca06e9ee025d626aa2e48f7c0e09031b8a914794eade5a05aa22490",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.128.circulation_put_down_the_limbs"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "turn_end",
+       "by": "self",
+       "self": [
+        "unmoved",
+        "2 of forgotten_limbs|forgotten_breath|forgotten_name"
+       ],
+       "limit": "once_per_round",
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "invisible",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "3 of forgotten_limbs|forgotten_breath|forgotten_name"
+         ],
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "self",
+           "distance_ft": 30
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

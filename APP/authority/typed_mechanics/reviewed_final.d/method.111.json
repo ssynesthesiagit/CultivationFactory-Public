@@ -1,0 +1,160 @@
+{
+ "mechanics": {
+  "method.111.circulation_cut_the_wick": {
+   "text_sha256": "0faea0fe57c8afba5d47ed1052ba81dd9ec08e8aaf5f38f151e7b9cb4bcd1025",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "cut_the_wick",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "formula": "pb"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "light_the_wick",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "if_state",
+         "states": [
+          "bloodied"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "double_pb",
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.111.great_circulation_a_lamp_at_every_door": {
+   "text_sha256": "c06e442f6588a1586f63ff0117beffdc106728b4228a5d9fa2c9a0711d81b38f",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "other",
+     "within_ft": 30,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Corpse Lantern",
+        "shape": "sphere",
+        "size_ft": 5,
+        "center": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "triggers": [
+         {
+          "name": "Corpse Lantern",
+          "on": [
+           "enter"
+          ],
+          "who": "ally",
+          "first_entrant": true,
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 6
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

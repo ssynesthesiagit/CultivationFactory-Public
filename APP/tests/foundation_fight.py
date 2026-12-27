@@ -1,7 +1,6 @@
 """A small fight to try a Foundation's powers, or any abilities: me, an ally and a foe beside me.
 
   f = Fight("sword_bones_v0_2B", "Awakened", held=1)      # held = points in the pool; loud=True prints what happens
-  f = Fight("sword_bones_v0_2B", "Refined", refined="refined_bone_sheath_guard")   # where the Bible has the player pick one
   f = Fight(["<ability id>", ...], qi=5, focus=1)          # these abilities instead, with points in the pools they use
   f.rows()                                                 # what the character compiled to: passives, reactions, buttons
   f.pool() / f.pool("qi")                                 # points held now
@@ -21,7 +20,7 @@ from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
 from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mechanics, ready, script, use
 
-DUEL = {"surprised", "refined", "picks", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation", "forged", "arts"}
+DUEL = {"surprised", "method", "picks", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation", "forged", "arts"}
 
 
 class Fight:
@@ -42,12 +41,12 @@ class Fight:
         if held: self.me.resources[self._pool()] = held
         self.mark = len(self.e.events)
     def _foundation(self, fid, stage, held, cl, kw):
-        if "refined" in kw: kw["refined"] = kw["refined"] and f"foundation.{fid}.{kw['refined']}"
         ids = [r["id"] for r in features_for_stage(fid, stage)]
         auth = [r for r in ids if r in mechanics()]
         self.name = pool_name(fid)
-        self.e = duel(auth[:1], ally_mids=[], cl=cl, foundation={"foundation_id": fid, "stage": stage, "resource": {"name": self.name, "resource_id": "foundation.resource." + fid, "maximum": 1, "current": held, "initial_current": held}}, **kw)
+        self.e = duel(auth[:1], ally_mids=[], cl=cl, foundation={"foundation_id": fid, "stage": stage, "resource": {"name": self.name, "resource_id": "foundation.resource." + fid, "maximum": pool_size(fid), "current": held, "initial_current": held}}, **kw)
     def _pool(self): return "resource:foundation." + self.name.lower().replace("-", "_").replace(" ", "_").replace("'", "").replace("’", "")
+    def fill(self, points=None): self.me.resources[self._pool()] = self.me.resource_maximums[self._pool()] if points is None else points
     def pool(self, name=None): return amount(self.e, ME, name) if name else self.name and self.me.resources.get(self._pool())
     def rows(self):
         for r in self.e.typed_passive_rows[ME]: print("passive ", {k: v for k, v in r.items() if v not in (None, [], {}, 0, False, "")})
@@ -127,3 +126,7 @@ def foundation_fight_with(technique, *args, **kw):
 
 def pool_name(fid):
     return verified_foundation_records()[fid]["foundation_resource"].rsplit(" ", 1)[0]
+
+
+def pool_size(fid):
+    return int(verified_foundation_records()[fid]["foundation_resource"].rsplit("/", 1)[1])

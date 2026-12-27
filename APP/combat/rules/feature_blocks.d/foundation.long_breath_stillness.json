@@ -1,0 +1,33 @@
+{
+ "features": {
+  "foundation.long_breath_stillness.room_between_ribs": {
+   "block": "already_applied"
+  },
+  "foundation.long_breath_stillness.turn_edgewise": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PIERCING"
+     ]
+    }
+   ]
+  },
+  "foundation.long_breath_stillness.generate_held_breath": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_end",
+     "by": "self",
+     "self": "not moved 5"
+    }
+   ]
+  }
+ }
+}

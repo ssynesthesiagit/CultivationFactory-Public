@@ -1,43 +1,7 @@
 {
  "mechanics": {
-  "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
-   "text_sha256": "b9b596a350dbe43d1b41c6c8fd21c95ec2093a0d2088ea4c660f450f5d62c064",
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "resource_expires": "end_of_next_turn",
-     "evidence": "Gain 1 Moon-Sea Radiance.",
-     "origin": "reviewed"
-    }
-   ],
-   "activation": {
-    "economy": "no_action",
-    "trigger": "After one of these events resolves while you are conscious: you spend CP on an eligible visible manifestation, aura, barrier, pressure, Radiance, Water, Protection, Force, Stars, Qiweaving, or Spirit Companions effect; a hostile creature fails a saving throw or ability check against your eligible visible manifestation or pressure effect; or you reduce damage to yourself or an ally with an eligible visible protection, barrier, sea-moon, or court-presence effect.",
-    "requirement": null,
-    "source": "reviewed"
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
   "foundation.divine_king_body_v0_2B.divine_king_sea_moon_vessel": {
-   "text_sha256": "21e399453fcd23904ffe3231a6f1040b124c1eb879df01032af20d686b243b23",
-   "modifier": null,
+   "text_sha256": "b279c3271400104da8c3953718c345141f3d1ec968c97fbcadb0949cf71f5c1c",
    "effects": [
     {
      "type": "on_event",
@@ -66,6 +30,7 @@
      "effects": [
       {
        "type": "extra_damage",
+       "on_hit_bonus": null,
        "applies_to": "target",
        "formula": "pb",
        "inherit_damage_type": true
@@ -73,35 +38,38 @@
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while the Foundation is available."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.divine_king_body_v0_2B.sea_moon_interposition": {
-   "text_sha256": "cff44ca7db2b32221de8bf458c4edd32af0da67d1bbd9ce9096910f71ebcdc11",
+   "text_sha256": "e19a3a76b2066a3e03f73eaae843538d502d787c2a5962c351f7536b24ff945f",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "ally",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
     },
     {
      "type": "damage_modifier",
@@ -112,11 +80,11 @@
      }
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "You or an ally within 30 feet takes damage.",
     "trigger_reading": {
      "kind": "ally_damaged",
      "range_ft": 30,
@@ -124,8 +92,8 @@
     }
    },
    "range": {
-    "feet": 30,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "cost": [
@@ -138,20 +106,28 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
-   "target": null,
+   "target": {
+    "text": "Self or one ally"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.divine_king_body_v0_2B.moon_disc_descent": {
-   "text_sha256": "89d28358e49d66460bda8cf76f8adcbe3510afdec59984a85a9f432c3eb0667c",
+   "text_sha256": "1cb6ef3db3b63ee41360053e0c5c56b31840a9086f9e500d902334e689def382",
    "effects": [
     {
      "type": "extra_damage",
+     "on_hit_bonus": null,
      "applies_to": "target",
-     "formula": "pb+key",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
      "damage_types": [
       "radiant",
       "force",
@@ -165,24 +141,29 @@
      "duration": "until_start_of_your_next_turn"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
     "trigger_reading": [
      {
-      "kind": "own_hit"
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy"
+      }
      },
      {
       "kind": "creature_save_failed",
       "where": {
-       "by": "self"
+       "by": "self",
+       "on": "enemy"
       }
      }
     ]
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -194,67 +175,18 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.divine_king_body_v0_2B.refined_court_moon_witness": {
-   "text_sha256": "b7c53512d47b43c7196f7d051fdb6f4f3250a24874b1aebc38156901024ffa29",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
-     ],
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "ally",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
-      }
-     ]
-    },
-    {
-     "of": [
-      "foundation.divine_king_body_v0_2B.moon_disc_descent"
-     ],
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Moon-Disc Weight",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
-      }
-     ]
-    }
-   ]
-  },
   "foundation.divine_king_body_v0_2B.sea_risen_bearing": {
-   "text_sha256": "77ca673e9da1ca82c3e2a0dd604e099530fcae8be3e5ce777136fa1df1d60c92",
+   "text_sha256": "b1385fa0abb3d56e2630ff6cd30e8058c104ab90732910aee491291e90a5dbe2",
    "effects": [
     {
      "type": "temp_hp",
@@ -263,7 +195,6 @@
     },
     {
      "type": "zone",
-     "applies_to": "creatures_in_area",
      "follows_owner": true,
      "duration": "until_start_of_your_next_turn",
      "triggers": [
@@ -277,7 +208,7 @@
         {
          "type": "speed",
          "applies_to": "target",
-         "amount": -5,
+         "becomes": 0,
          "expires_on": "END_OF_CURRENT_TURN"
         }
        ]
@@ -285,33 +216,18 @@
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "bonus_action"
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": {
     "shape": "emanation",
     "size_ft": 10,
-    "evidence": "10-foot Emanation",
-    "source": "text",
-    "printed_recipient_seal": {
-     "inclusive": false,
-     "other_creatures": false,
-     "chosen": false,
-     "payload_scopes": {
-      "28e4460665e95fbfc0ff9745daeba386b88a93eed45fcd29e81aed6b5a172c80": "hostile"
-     },
-     "cues": {
-      "enemy": true,
-      "allies": false,
-      "choice": false,
-      "in_area": false,
-      "self": false
-     }
-    },
     "centered_on_self": true,
     "follows_owner": true
    },
@@ -325,15 +241,114 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
+  "foundation.divine_king_body_v0_2B.refined_moon_above_the_sea": {
+   "text_sha256": "a86d55cc21d900c78951c735b3e4a19a0f1ef9a46c5537c0bcaae92d9dfcc90b",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "trigger": "You or an ally within 60 feet takes damage.",
+       "trigger_reading": {
+        "kind": "ally_damaged",
+        "range_ft": 60,
+        "includes_self": true
+       }
+      },
+      "range": {
+       "feet": 60,
+       "kind": "feet"
+      }
+     }
+    }
+   ]
+  },
+  "foundation.divine_king_body_v0_2B.refined_court_moon_witness": {
+   "text_sha256": "3f69c709a51e437c7dac4f028177941db8bcf70d3f9a4cbf9fcf340c1c70f3d2",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.divine_king_body_v0_2B.moon_disc_descent"
+     ],
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  },
   "foundation.divine_king_body_v0_2B.perfected_sea_risen_moon_court": {
-   "text_sha256": "01e6156ac9cdd7bae27f073788d4cb43bc64c1ded9f617e800b2d0ad9ca5cb8a",
+   "text_sha256": "dd1e0693e75fb7d4c187b4a3ba2ef192d02d7373b15bd25f528cb316da9c6eca",
    "effects": [
     {
      "type": "temp_hp",
@@ -342,22 +357,15 @@
     },
     {
      "type": "state",
-     "name": "Sea-Risen Moon Court",
+     "name": "sea_risen_moon_court",
      "label": "Sea-Risen Moon Court",
      "applies_to": "self",
      "duration": "one_minute"
     },
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "follows_owner": true,
-     "duration": "one_minute",
-     "triggers": []
-    },
-    {
      "type": "on_event",
      "event": "own_hit",
-     "while": "Sea-Risen Moon Court",
+     "while": "sea_risen_moon_court",
      "by": "self",
      "on": "enemy",
      "scoped": true,
@@ -366,20 +374,63 @@
      "effects": [
       {
        "type": "extra_damage",
+       "on_hit_bonus": null,
        "applies_to": "target",
        "formula": "pb",
        "inherit_damage_type": true
       }
      ]
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "blinded",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "bonus_action"
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": {
     "shape": "emanation",
     "size_ft": 30,
@@ -394,6 +445,34 @@
     "concentration": false
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
+   "text_sha256": "f8d512942305629b9b5a2ca8e1edf72fee43c57241c7fb44767234f405bc26e8",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   }
  }

@@ -1,0 +1,34 @@
+{
+ "features": {
+  "foundation.winter_locked_channels.narrow_thaw": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ]
+    }
+   ]
+  },
+  "foundation.winter_locked_channels.generate_banked_frost": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "mark_applied",
+     "by": "self",
+     "on": "enemy"
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

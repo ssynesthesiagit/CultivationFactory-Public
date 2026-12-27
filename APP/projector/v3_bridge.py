@@ -3256,9 +3256,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         }
         from projector.method_mechanics import project_initial_method_mechanics
 
-        active_method = project_initial_method_mechanics(
-            root_dir, method_record, events, packet_by_event,
-        )
+        active_method = project_initial_method_mechanics(method_record, events, packet_by_event)
         if active_method is not None:
             method_projection.update(active_method)
     foundation_projection = deepcopy(typed_none.get("foundation"))

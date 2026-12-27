@@ -13,12 +13,7 @@
       "illusion",
       "charmed",
       "fear",
-      "frightened",
-      "deception",
-      "gaze",
-      "beauty_pressure",
-      "emotional_manipulation",
-      "falsehood"
+      "frightened"
      ]
     }
    ]
@@ -26,6 +21,9 @@
   "foundation.glass_heart_meridian_v0_2A.generate_glass_reflection": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "creature_save_succeeded",
@@ -34,18 +32,59 @@
       "illusion",
       "charmed",
       "fear",
-      "frightened",
-      "deception",
-      "gaze",
-      "beauty_pressure",
-      "emotional_manipulation",
-      "falsehood"
+      "frightened"
      ]
     },
     {
      "event": "technique_paid",
      "by": "self",
      "scoped": true
+    },
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self",
+     "types": [
+      "psychic",
+      "radiant"
+     ]
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Glass Heart Refraction"
+    }
+   ]
+  },
+  "foundation.glass_heart_meridian_v0_2A.transparent_witness": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Transparent Witness",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "other": "enemy",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "glass_reflection": 1
+      }
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "condition",
+        "applies_to": "attacker",
+        "condition": "blinded",
+        "expires_on": "END_OF_TARGET_NEXT_TURN"
+       }
+      ]
+     }
     }
    ]
   }

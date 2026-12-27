@@ -11,6 +11,7 @@ from typing import Any, Iterable
 
 from canonical_catalog import CanonicalCatalogAuthorityService
 from bible_sections import STORE_PATH as BIBLE_SECTION_STORE, section_store
+from non_aspect_authority.book import FOUNDATIONS_BOOK, METHODS_BOOK, foundations, methods
 from contracts.canonical import core_catalog_record
 from contracts.registry import SchemaRegistry
 from aspect_component_authority import build_aspect_automatic_component_authority
@@ -397,7 +398,6 @@ def _publish_pack_version(conn: sqlite3.Connection, pack_id: str, pack_version: 
     _drop_pack_versions(conn, pack_id, keep=pack_version)
 
 
-FOUNDATIONS_AUTHORITY = APP_ROOT / "non_aspect_authority/authority/Foundation_Runtime_Authority_v0_4C.json"
 BACKGROUND_AUTHORITY = APP_ROOT / "non_aspect_authority/authority/Background_Core_Authority_v1.json"
 BACKGROUND_ROUTES = APP_ROOT / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json"
 
@@ -567,7 +567,7 @@ class CoreCatalogImporter:
             CAT3_AUTHORITY_PATH,
             CREATION_RECORDS_PATH,
             *(APP_ROOT / "authority/bible" / book for book in ITEM_BIBLE_BOOKS),
-            FOUNDATIONS_AUTHORITY,
+            *(APP_ROOT / "authority/bible" / book for book in (METHODS_BOOK, FOUNDATIONS_BOOK)),
             BIBLE_SECTION_STORE,
             CAT3_INSIGHT_TYPE_MAPPING_PATH,
             CAT3_INSIGHT_GROUPING_INVENTORY_PATH,
@@ -594,7 +594,7 @@ class CoreCatalogImporter:
         from character_creation.starting_proficiency_authority import TOOL_REGISTRY_PATH
 
         paths: list[Path] = [
-            FOUNDATIONS_AUTHORITY,
+            *(APP_ROOT / "authority/bible" / book for book in (METHODS_BOOK, FOUNDATIONS_BOOK)),
             *(APP_ROOT / "authority/bible" / book for book in ITEM_BIBLE_BOOKS),
             APP_ROOT / "authority/bible" / ORIGIN_INSIGHTS_BOOK,
             BIBLE_SECTION_STORE,
@@ -980,31 +980,21 @@ class CoreCatalogImporter:
             yield _normalize_record(**choices[choice_id])
 
     def _foundations(self) -> Iterable[dict[str, Any]]:
-        # OD6 rebuilt this registry from Bible Book 4: each record carries its
-        # printed summary and compatibility traits (affinity aspect ids and
-        # any unresolved expression labels).
         from non_aspect_authority.foundation_mechanics import foundation_summary
 
-        rel = FOUNDATIONS_AUTHORITY.relative_to(APP_ROOT).as_posix()
-        data = _json(FOUNDATIONS_AUTHORITY)
-        h = sha256_file(FOUNDATIONS_AUTHORITY)
-        for raw in data.get("orthodox", []) + data.get("theoretical_chakra", []):
-            rid = raw["foundation_id"]
-            traits = raw.get("compatibility_traits") or {}
-            notes = _string_list(traits.get("unresolved_expression_labels"))
+        for raw in foundations().values():
+            source = raw["source"]
             yield _normalize_record(
-                record_id=rid,
+                record_id=raw["foundation_id"],
                 content_type="foundation",
-                display_name=raw.get("display_name", rid),
-                source_path=rel,
-                source_hash=h,
+                display_name=raw["display_name"],
+                source_path=source["path"],
+                source_hash=source["source_hash"],
+                source_anchor=source["anchor"],
                 raw=raw,
-                summary=foundation_summary(raw) or _summary(raw),
-                dependencies=_string_list(traits.get("affinity_aspect_ids")),
+                summary=foundation_summary(raw),
+                dependencies=raw["affinity_aspect_ids"],
                 acquisition_channels=["foundation-establishment", "foundation-evolution"],
-                unresolved_notes=notes,
-                authority="canonical" if not notes else "unresolved",
-                publication_state="published" if not notes else "validated",
             )
 
     def _items(self) -> Iterable[dict[str, Any]]:
@@ -1072,27 +1062,18 @@ class CoreCatalogImporter:
 
     @staticmethod
     def _methods() -> Iterable[dict[str, Any]]:
-        books = section_store(BIBLE_SECTION_STORE)
-        sections = (section for book in books.values() for section in book.values())
-        for section in sections:
-            raw = section.get("core_method")
-            if raw is None:
-                continue
+        for raw in methods().values():
             source = raw["source"]
-            execution_known = bool(raw["resource_shape"] and raw["breakthrough_shape"])
             yield _normalize_record(
-                record_id=raw["id"],
+                record_id=raw["method_id"],
                 content_type="cultivation_method",
                 display_name=raw["name"],
                 source_path=source["path"],
                 source_hash=source["source_hash"],
                 source_anchor=source["anchor"],
                 raw=raw,
-                summary=section["text"],
+                summary=raw["text"],
                 acquisition_channels=["method-acquisition", "method-replacement"],
-                unresolved_notes=[] if execution_known else ["Method execution template is incomplete in the current structured index."],
-                authority="canonical" if execution_known else "unresolved",
-                publication_state="published" if execution_known else "validated",
             )
 
 class CatalogService:

@@ -5,10 +5,10 @@ import {layoutText} from "./presentation.js?v=mmx104r2";
 
 const STATUS = {
   action: ["Button", "A button runs it through the rules engine."],
-  partial: ["Partly automated", "The button runs the roll, damage and movement; some extra lines are not automated yet."],
+  partial: ["Partly automated", "The fight runs its main part; some extra lines are not automated yet."],
   auto: ["Automatic", "Always on, or happens by itself; the engine applies it."],
   gm: ["Not automated yet", "The fight skips it for now."],
-  build: ["Chosen when built", "Already part of the character; nothing to run in a fight."],
+  build: ["Part of the character", "Already counted in the character and its other abilities; it has no button of its own."],
   outside: ["Outside fights", "Rituals and other uses away from the table’s fights."],
   definition: ["Rules definition", "A term other abilities use; nothing of its own to run."],
   table: ["Not on the table yet", "It needs climbing, elevation, falling or mounts the table does not have yet."],
@@ -42,26 +42,23 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
       : [{title: g.title, items: g.entries.map(item => ({...item}))}]);
     const byName = new Map(groups.flatMap(g => g.items).map(item => [words(item.name), item])), byId = new Map(groups.flatMap(g => g.items).map(item => [item.id, item]));
     const others = [];
-    const find = id => {
-      const known = byId.get(String(id).split("#")[0]) || byName.get(words(idName(id)));
-      if (known) return known;
-      const item = {id, name: idName(id), status: "info"};
+    const add = (id, status) => {
+      if (byId.has(String(id).split("#")[0]) || byName.has(words(idName(id)))) return;
+      const item = {id, name: idName(id), status};
       others.push(item); byName.set(words(item.name), item);
-      return item;
     };
     const drop = /\.(mark_caps|opportunity_attack)$/; // a counter of the engine, and a button of its own
     for (const [key, mark] of [["automated_passives", "auto"], ["automated_reactions", "auto"], ["gm_passives", "gm"], ["gm_reactions", "gm"],
       ["build_features", "build"], ["outside_fights", "outside"], ["definitions", "definition"], ["table_limits", "table"]]) {
-      for (const id of (features[key] || []).filter(id => !drop.test(id))) {
-        const item = find(id);
-        if (item.status === "gm" || item.status === "info") item.status = mark;
-      }
+      for (const id of (features[key] || []).filter(id => !drop.test(id))) add(id, mark);
     }
     for (const row of features.modifiers || []) {
-      const item = byId.get(row.id) || find(row.name);
-      item.status = row.status === "applied" ? "auto" : "gm";
-      item.changes = row.status !== "applied" ? row.not_automated_targets?.length ? `Changes ${row.not_automated_targets.join(", ")} (not automated yet).` : row.status === "no matching ability" ? "You do not have the ability it changes." : "Nothing it adds is automated yet."
-        : row.applied?.length ? `Always part of ${row.applied.join(", ")}.` : `A choice under ${(row.targets || []).join(", ")}.`;
+      const item = byId.get(row.id) || byName.get(words(row.name));
+      if (!item) continue;
+      const waiting = row.not_automated_targets || [];
+      item.status = row.status === "applied" ? "auto" : waiting.length ? "gm" : item.status;
+      item.changes = row.applied?.length ? `Always part of ${row.applied.join(", ")}.` : row.status === "applied" ? `A choice under ${(row.targets || []).join(", ")}.`
+        : waiting.length ? `Changes ${waiting.join(", ")} (not automated yet).` : row.targets?.length ? "You do not have the ability it changes." : "";
     }
     // A lasting choice reads in the ability's own name line.
     for (const row of choices.made) if (byId.has(row.id)) byId.get(row.id).picked = row.picked;

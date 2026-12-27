@@ -5,19 +5,11 @@
    "defenses": [
     {
      "kind": "save_advantage",
-     "abilities": [
-      "WIS"
-     ],
      "against": [
+      "fear",
+      "frightened",
       "remnant_possession",
-      "possession",
-      "ruin_terror",
-      "grief_control",
-      "despair",
-      "battlefield_horror",
-      "ash_contamination",
-      "death_pressure",
-      "fire_aftermath_backlash"
+      "possession"
      ]
     }
    ]
@@ -25,6 +17,9 @@
   "foundation.ash_born_remnant_core_v0_2B.generate_remnant_cinder": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "technique_paid",
@@ -40,16 +35,16 @@
      "event": "creature_save_succeeded",
      "on": "self",
      "against": [
+      "fear",
+      "frightened",
       "remnant_possession",
-      "possession",
-      "ruin_terror",
-      "grief_control",
-      "despair",
-      "battlefield_horror",
-      "ash_contamination",
-      "death_pressure",
-      "fire_aftermath_backlash"
+      "possession"
      ]
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "True Ash Remnant Sovereignty"
     }
    ]
   }

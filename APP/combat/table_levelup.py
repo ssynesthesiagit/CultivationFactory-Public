@@ -340,7 +340,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
             armor.update(base_value=resolved["ac_base"], value=resolved["ac_active"] + residual_ac,
                          formula_trace=resolved["ac_generation"]["trace"], generation=resolved["ac_generation"])
         if level.get("foundation"):
-            table_foundation.install(out, level["foundation"], cl, source())
+            table_foundation.install(out, level["foundation"], cl)
         table_foundation.project(out)
     return out
 
@@ -388,5 +388,5 @@ def undo(saved: dict[str, Any]) -> dict[str, Any]:
             reject("Remove the learning choices recorded after this level in Grow → Added at the table first: "
                    + names + ". Undo will not discard recorded choices.")
         reject("Remove the gains or score changes recorded after this level first. Undo will not discard campaign gains.")
-    # Notes are not part of the level; keep every note as it is now.
-    return {**copy.deepcopy(last["before"]), "notes": copy.deepcopy(saved["notes"]), "levels": copy.deepcopy(saved["levels"][:-1])}
+    # Notes and a strained Foundation are not part of the level; keep both as they are now.
+    return {**copy.deepcopy(last["before"]), "notes": copy.deepcopy(saved["notes"]), "foundation_status": saved["foundation_status"], "levels": copy.deepcopy(saved["levels"][:-1])}

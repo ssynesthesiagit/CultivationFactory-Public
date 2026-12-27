@@ -1,5 +1,99 @@
 {
  "features": {
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.empty_bowl_reserve": {
+   "block": "already_applied"
+  },
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.resist_the_shortcut": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "frightened",
+      "fear",
+      "hunger",
+      "deprivation",
+      "devouring"
+     ]
+    }
+   ]
+  },
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.gather_empty_bowl_mark": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "support",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "support",
+     "by": "self",
+     "support": "damage_reduction"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "against": [
+      "frightened",
+      "fear",
+      "hunger",
+      "deprivation",
+      "devouring"
+     ]
+    }
+   ]
+  },
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.anchor_answers_need_self": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Anchor Answers Need",
+     "who": "self",
+     "rolls": [
+      "save"
+     ],
+     "op": "bonus",
+     "costs": [
+      {
+       "empty_bowl_mark": 1
+      }
+     ],
+     "reaction": false,
+     "bonus": [
+      "pb"
+     ]
+    }
+   ]
+  },
+  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.anchor_answers_need_ally": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Anchor Answers Need — Ally",
+     "who": "ally",
+     "rolls": [
+      "save"
+     ],
+     "op": "bonus",
+     "costs": [
+      {
+       "empty_bowl_mark": 1
+      }
+     ],
+     "reaction": true,
+     "bonus": [
+      "pb"
+     ],
+     "range_ft": 30
+    }
+   ]
+  },
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.famine_saint_intercession": {
    "block": "d20_rewrite",
    "rules": [
@@ -7,16 +101,8 @@
      "name": "Famine Saint Intercession",
      "who": "team",
      "range_ft": 30,
-     "against": [
-      "frightened",
-      "exhaustion",
-      "hunger",
-      "deprivation",
-      "fear_of_scarcity",
-      "despair",
-      "famine_aura",
-      "devouring",
-      "spiritual_consumption"
+     "rolls": [
+      "save"
      ],
      "costs": [
       {
@@ -36,106 +122,6 @@
     }
    ]
   },
-  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.gather_empty_bowl_mark": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    {
-     "event": "healed",
-     "by": "self",
-     "scoped": true
-    },
-    {
-     "event": "temp_hp_gained",
-     "by": "self",
-     "scoped": true
-    },
-    {
-     "event": "damage_reduced",
-     "by": "self",
-     "scoped": true
-    },
-    {
-     "event": "creature_save_succeeded",
-     "on": "self",
-     "against": [
-      "hunger",
-      "deprivation",
-      "fear_of_scarcity",
-      "despair",
-      "famine_aura",
-      "devouring",
-      "spiritual_consumption"
-     ]
-    }
-   ],
-   "refresh": true
-  },
-  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.anchor_answers_need_self": {
-   "block": "d20_rewrite",
-   "rules": [
-    {
-     "name": "Anchor Answers Need",
-     "who": "self",
-     "rolls": [
-      "save",
-      "check"
-     ],
-     "op": "bonus",
-     "costs": [
-      {
-       "empty_bowl_mark": 1
-      }
-     ],
-     "reaction": false,
-     "against": [
-      "hunger",
-      "deprivation",
-      "fear_of_scarcity",
-      "despair",
-      "famine_aura",
-      "devouring",
-      "spiritual_consumption"
-     ],
-     "bonus": [
-      "pb"
-     ]
-    }
-   ]
-  },
-  "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.anchor_answers_need_ally": {
-   "block": "d20_rewrite",
-   "rules": [
-    {
-     "name": "Anchor Answers Need (ally)",
-     "who": "ally",
-     "rolls": [
-      "save",
-      "check"
-     ],
-     "op": "bonus",
-     "costs": [
-      {
-       "empty_bowl_mark": 1
-      }
-     ],
-     "reaction": true,
-     "against": [
-      "hunger",
-      "deprivation",
-      "fear_of_scarcity",
-      "despair",
-      "famine_aura",
-      "devouring",
-      "spiritual_consumption"
-     ],
-     "bonus": [
-      "pb"
-     ],
-     "range_ft": 30
-    }
-   ]
-  },
   "foundation.FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR.domain_shelter_intercession": {
    "block": "d20_rewrite",
    "rules": [
@@ -144,8 +130,7 @@
      "who": "team",
      "range_ft": 30,
      "rolls": [
-      "save",
-      "check"
+      "save"
      ],
      "op": "bonus",
      "bonus": [
@@ -158,15 +143,6 @@
       }
      ],
      "limit": "round",
-     "against": [
-      "hunger",
-      "deprivation",
-      "fear_of_scarcity",
-      "despair",
-      "famine_aura",
-      "devouring",
-      "spiritual_consumption"
-     ],
      "while": "Empty Bowl Domain"
     }
    ]

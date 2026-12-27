@@ -1,8 +1,6 @@
 """The owner sheet: the one file a finished character keeps, rebuilt from its events when the rules change."""
 from __future__ import annotations
 
-import functools
-import hashlib
 import json
 import logging
 import os
@@ -13,56 +11,22 @@ from pathlib import Path
 from typing import Any
 
 from app.core import Database, FoundryError
+from non_aspect_authority.book import methods
 from project_store.service import ProjectStore
 from projector.service import ProjectionService
 
 logger = logging.getLogger(__name__)
 
 
-@functools.lru_cache(maxsize=2)
-def _method_registry_rows(path_text: str, expected_sha256: str) -> dict[str, dict[str, Any]]:
-    data = Path(path_text).read_bytes()
-    if hashlib.sha256(data).hexdigest() != expected_sha256:
-        return {}
-    return {row["method_id"]: row for row in json.loads(data)["methods"] if isinstance(row, dict) and "method_id" in row}
-
-
 def method_printed_entry(method: Mapping[str, Any]) -> dict[str, Any] | None:
-    """Published owner-facing Method entry for creation and Grow. Display only.
-
-    Read from the typed Method registry pinned by the record's own
-    ``registry_sha256``.
-    """
-
-    mechanics = method.get("mechanics") or {}
-    method_id = mechanics.get("method_id") or method.get("record_id")
-    expected = mechanics.get("registry_sha256")
-    if not isinstance(method_id, str) or not isinstance(expected, str):
+    """The Method as the book prints it, for creation and Grow."""
+    row = methods().get((method.get("mechanics") or {}).get("method_id") or method.get("record_id"))
+    if row is None:
         return None
-    path = Path(__file__).resolve().parents[1] / "non_aspect_authority" / "authority" / "Tianxia_Methods_Typed_Registry_v0_6.json"
-    try:
-        row = _method_registry_rows(str(path), expected).get(method_id)
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
-    if not isinstance(row, dict):
-        return None
-    readable = row.get("owner_readable") or {}
-    acquisition = row.get("acquisition") or {}
-
-    def text(value: Any) -> str:
-        return value.strip().rstrip(".") + "." if isinstance(value, str) and value.strip() else ""
-
-    tier = acquisition.get("access_tier")
-    fields = [
-        ("Foundation relationship", readable.get("foundation_summary")),
-    ]
-    access = [
-        ("Access", tier.replace("_", " ").capitalize() if isinstance(tier, str) else None),
-    ]
     return {
-        "description": text(readable.get("full_description")),
-        "fields": [{"label": label, "text": text(value)} for label, value in fields if text(value)],
-        "access": [{"label": label, "text": text(value)} for label, value in access if text(value)],
+        "description": row["text"],
+        "fields": [{"label": "Foundation relationship", "text": row["foundation_shape"]}],
+        "access": [{"label": "Access", "text": row["acquisition"]["access_tier"].replace("_", " ").capitalize() + "."}],
         "risks": [],
         "switching": [],
     }

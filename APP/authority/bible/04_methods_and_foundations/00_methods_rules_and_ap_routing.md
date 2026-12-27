@@ -44,3 +44,14 @@ Every specialized Method modifies cultivation across three clear pillars:
 1. **Resource Shape:** Adjusts your Path resource ceiling, recovery tempo (Short Rest / Long Rest / Full Cultivation Session), or spend efficiency (for example, higher peak burst vs. deeper endurance).
 2. **Breakthrough Shape:** Shapes how you attempt Realm Breakthroughs—modifying Breakthrough check bonuses, tribulation pressure, failure consequences, or preparation windows.
 3. **Foundation Shape:** Defines how smoothly the Method harmonizes with (or strains against) rare, damaged, or mythic **Foundations** (see the **Foundations Catalog** in Chapter 3 of this book).
+
+---
+
+## 5. Circulation and Great Circulation
+
+Some Methods print a **Circulation** after their three shapes: the way their breath runs in a fight.
+
+- **Circulation:** Yours from the day the Method becomes your Primary Method.
+- **Great Circulation:** Added to it at Core Formation (CL 10).
+- **No Button:** A Circulation answers what you do anyway: spending from a Path pool, striking, walking or standing still. It takes no Action unless its text says so.
+- **One Breath:** Only your Primary Method circulates. When you change Methods, the old Circulation stops and the new one begins.

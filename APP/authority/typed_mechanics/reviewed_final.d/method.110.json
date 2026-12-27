@@ -1,0 +1,171 @@
+{
+ "mechanics": {
+  "method.110.circulation_one_pair_of_lungs": {
+   "text_sha256": "ef3d59f53bd1b070f930a2a26398fdbe6feb825298440ce43e9932b9125d05d4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "beast_outbreath",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 30,
+       "count": 1,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Outbreath",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "beast_inbreath",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "inbreath",
+       "label": "Inbreath",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Inbreath"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "on": "enemy",
+     "actor": "marked Outbreath",
+     "while": "inbreath",
+     "limit": "once_per_round",
+     "once_group": "beast_hunt",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.110.great_circulation_hunt_between_heartbeats": {
+   "text_sha256": "6c055eb9eb9254f08c265ac38fccdd95787908de2f30a4613f5c6fc6d7fd6626",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.110.circulation_one_pair_of_lungs"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "hit",
+       "by": "ally",
+       "on": "enemy",
+       "actor": "marked Outbreath",
+       "while": "inbreath",
+       "limit": "once_per_round",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "piercing"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

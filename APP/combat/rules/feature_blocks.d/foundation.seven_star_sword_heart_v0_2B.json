@@ -1,5 +1,11 @@
 {
  "features": {
+  "foundation.seven_star_sword_heart_v0_2B.seven_star_sword_heart_vessel": {
+   "block": "mark_caps",
+   "caps": {
+    "Marked Star": 1
+   }
+  },
   "foundation.seven_star_sword_heart_v0_2B.generate_star_intent": {
    "block": "generate",
    "resource": "foundation",
@@ -7,17 +13,22 @@
     {
      "event": "own_hit",
      "by": "self",
-     "subject": "marked"
+     "subject": "marked Marked Star"
     },
     {
      "event": "missed",
      "by": "self",
-     "subject": "marked"
+     "subject": "marked Marked Star"
     },
     {
      "event": "creature_save_succeeded",
      "by": "self",
-     "subject": "marked"
+     "subject": "marked Marked Star"
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Seven-Star Sword Court"
     }
    ]
   },
@@ -30,7 +41,7 @@
      "rolls": [
       "attack"
      ],
-     "other": "marked",
+     "other": "marked Marked Star",
      "op": "bonus",
      "bonus": [
       "pb",
@@ -61,7 +72,7 @@
    "rules": [
     {
      "name": "Star-Refusal Guard",
-     "other": "marked",
+     "other": "marked Marked Star",
      "op": "bonus",
      "bonus": [
       "pb",

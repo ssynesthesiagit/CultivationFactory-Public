@@ -366,95 +366,6 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "non_aspect_compatibility_adjudication"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "properties": {
-              "details": {
-                "maxProperties": 7,
-                "minProperties": 7,
-                "required": [
-                  "authority_type",
-                  "method_id",
-                  "foundation_id",
-                  "adjudication_outcome",
-                  "amount_awarded",
-                  "creation_authority",
-                  "operation_hash"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "non_aspect_repair_completion"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "properties": {
-              "details": {
-                "maxProperties": 8,
-                "minProperties": 8,
-                "required": [
-                  "authority_type",
-                  "method_id",
-                  "foundation_id",
-                  "repair_interface",
-                  "repair_practice_name",
-                  "amount_awarded",
-                  "creation_authority",
-                  "operation_hash"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "non_aspect_transformation_completion"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "properties": {
-              "details": {
-                "maxProperties": 8,
-                "minProperties": 8,
-                "required": [
-                  "authority_type",
-                  "method_id",
-                  "foundation_id",
-                  "transformation_route",
-                  "completion_type",
-                  "amount_awarded",
-                  "creation_authority",
-                  "operation_hash"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
                 "const": "non_aspect_background_choice"
               }
             },
@@ -644,9 +555,6 @@
                 "method_access",
                 "subpath_access",
                 "ap_award",
-                "compatibility_adjudication",
-                "repair_completion",
-                "transformation_completion",
                 "background_choice",
                 "talent_acquisition_provenance",
                 "equipment_authority"
@@ -868,9 +776,6 @@
             "non_aspect_method_access",
             "non_aspect_restricted_access",
             "non_aspect_ap_award",
-            "non_aspect_compatibility_adjudication",
-            "non_aspect_repair_completion",
-            "non_aspect_transformation_completion",
             "non_aspect_background_choice",
             "canonical_talent_acquisition_provenance",
             "canonical_talent_equipment_authority"

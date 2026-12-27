@@ -5,17 +5,55 @@
    "rules": [
     {
      "name": "Twist of Fate",
-     "rolls": ["attack", "check", "save"],
+     "rolls": [
+      "attack",
+      "check",
+      "save"
+     ],
      "who": "any",
      "range_ft": 30,
-     "wider": [["fate_sovereign_incarnation", 60]],
+     "wider": [
+      [
+       "fate_sovereign_incarnation",
+       60
+      ]
+     ],
      "see": true,
      "reaction": true,
-     "costs": [{"cp": 1}],
+     "costs": [
+      {
+       "cp": 1
+      }
+     ],
      "limit": "round",
      "shared": true,
      "op": "bonus",
-     "dice_by_cl": [[1, 4, 1, 4], [5, 9, 1, 6], [10, 14, 1, 8], [15, 40, 1, 10]]
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       4
+      ],
+      [
+       5,
+       9,
+       1,
+       6
+      ],
+      [
+       10,
+       14,
+       1,
+       8
+      ],
+      [
+       15,
+       40,
+       1,
+       10
+      ]
+     ]
     }
    ]
   },
@@ -24,13 +62,16 @@
    "rules": [
     {
      "name": "Name the Purpose",
-     "rolls": ["attack", "check"],
+     "rolls": [
+      "attack",
+      "check"
+     ],
      "op": "advantage",
      "when": "before",
      "limit": "fight"
-     }
-    ]
-   },
+    }
+   ]
+  },
   "tianxia.subpath.qi.painting_cultivator.feature.quick_sketch": {
    "block": "made_weapon",
    "while": "sketched_club",
@@ -258,38 +299,6 @@
    },
    "while_state": "court_of_turning_faces",
    "name": "Court of Ten Thousand Turning Faces"
-  },
-  "foundation.glass_heart_meridian_v0_2A.transparent_witness": {
-   "block": "d20_rewrite",
-   "rules": [
-    {
-     "name": "Transparent Witness",
-     "rolls": [
-      "save",
-      "check"
-     ],
-     "against": [
-      "illusion",
-      "charmed",
-      "fear",
-      "frightened",
-      "deception",
-      "gaze",
-      "beauty_pressure",
-      "emotional_manipulation",
-      "falsehood"
-     ],
-     "op": "bonus",
-     "bonus": [
-      "pb"
-     ],
-     "costs": [
-      {
-       "glass_reflection": 1
-      }
-     ]
-    }
-   ]
   },
   "BARRAGE_BASE_BARRAGE": {
    "block": "follow_up_attack",
@@ -1724,7 +1733,18 @@
      ]
     }
    ],
-   "regain_by_cl": [[1, 39, 20], [40, 40, 80]]
+   "regain_by_cl": [
+    [
+     1,
+     39,
+     20
+    ],
+    [
+     40,
+     40,
+     80
+    ]
+   ]
   },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
    "block": "condition_immunity",
@@ -3915,43 +3935,6 @@
     }
    ]
   },
-  "foundation.seven_star_sword_heart_v0_2B.perfected_seven_star_sword_court": {
-   "block": "foundations3_vessel",
-   "checks": true,
-   "abilities": [
-    "STR",
-    "DEX",
-    "CON",
-    "INT",
-    "WIS",
-    "CHA"
-   ],
-   "against": [
-    "frightened",
-    "charmed",
-    "illusion",
-    "dominated"
-   ],
-   "while": "Seven-Star Sword Court",
-   "subject": "marked"
-  },
-  "foundation.beast_echo_marrow_v0_2A.beast_echo_marrow_state": {
-   "block": "foundations3_vessel",
-   "against": [
-    "frightened",
-    "forced_movement",
-    "dominated",
-    "charmed"
-   ],
-   "while": "Beast-Echo Marrow State",
-   "kinds": [
-    "beast",
-    "monstrosity",
-    "spirit beast",
-    "demon beast"
-   ],
-   "keeps_compiling": true
-  },
   "tianxia.subpath.qi.kiln_cultivator.feature.emergency_vessel": {
    "block": "d20_rewrite",
    "keeps_compiling": true,
@@ -5932,7 +5915,9 @@
     {
      "event": "damage_reduced",
      "by": "self",
-     "of": ["tianxia.path.body_refining.feature.stamina_guard"],
+     "of": [
+      "tianxia.path.body_refining.feature.stamina_guard"
+     ],
      "least": "pb"
     },
     {
@@ -11085,7 +11070,9 @@
     {
      "event": "damage_reduced",
      "by": "self",
-     "of": ["tianxia.path.body_refining.feature.stamina_guard"],
+     "of": [
+      "tianxia.path.body_refining.feature.stamina_guard"
+     ],
      "least": "pb"
     },
     {
@@ -12938,125 +12925,6 @@
         }
        ]
       }
-     ]
-    }
-   ]
-  },
-  "foundation.beast_echo_marrow_v0_2A.companion_echo": {
-   "block": "d20_rewrite",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "name": "Companion Echo",
-     "rolls": [
-      "save"
-     ],
-     "who": "servant",
-     "op": "reroll",
-     "range_ft": 30,
-     "limit": "round",
-     "then": {
-      "always": [
-       {
-        "type": "damage",
-        "applies_to": "self",
-        "formula": "cl",
-        "damage_types": [
-         "psychic"
-        ]
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "foundation.divine_king_body_v0_2B.refined_court_moon_witness": {
-   "block": "d20_rewrite",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "name": "Court Moon Witness",
-     "rolls": [
-      "check"
-     ],
-     "abilities": [
-      "STR",
-      "DEX"
-     ],
-     "who": "enemy",
-     "op": "plain",
-     "spend_mark": "Moon-Disc Weight"
-    }
-   ]
-  },
-  "foundation.dream_mirror_soul_anchor_v0_2B.dream_reflection_counter": {
-   "block": "d20_rewrite",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "name": "Dream-Reflection Counter",
-     "rolls": [
-      "check"
-     ],
-     "skills": [
-      "insight",
-      "perception"
-     ],
-     "who": "enemy",
-     "on_me": true,
-     "op": "bonus",
-     "bonus": [
-      "pb"
-     ],
-     "spend_mark": "Dream Reflection"
-    }
-   ]
-  },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
-   "block": "d20_rewrite",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "name": "Body-Dao Root",
-     "rolls": [
-      "save"
-     ],
-     "who": "self",
-     "op": "advantage",
-     "concentration": true,
-     "against": [
-      "aspect:formations",
-      "aspect:gravity",
-      "aspect:fate",
-      "aspect:karma",
-      "aspect:space",
-      "aspect:brute",
-      "aspect:wrestling",
-      "aspect:force"
-     ]
-    }
-   ]
-  },
-  "foundation.mud_lotus_dantian_v0_2A.lotus_recovery_field": {
-   "block": "d20_rewrite",
-   "keeps_compiling": true,
-   "rules": [
-    {
-     "name": "Lotus Recovery Field",
-     "rolls": [
-      "attack"
-     ],
-     "who": "enemy",
-     "op": "disadvantage",
-     "limit": "turn",
-     "while": "Lotus Recovery Field",
-     "against": [
-      "poison",
-      "damage:poison",
-      "poisoned",
-      "disease",
-      "diseased",
-      "rot"
      ]
     }
    ]

@@ -1,25 +1,158 @@
 {
  "mechanics": {
+  "foundation.furnace_heart_record_v0_2B.furnace_heart_capacity": {
+   "text_sha256": "832373df038a91915e6825d719136b5c1307d12c2a24317d2fbe48122d5d50f5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.furnace_heart_record_v0_2B.generate_furnace_heat": {
+   "text_sha256": "03ff9b250381ad260d39002fd4429ae1292f382e809a8c5a3e2a0c63c96b4dfb",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
   "foundation.furnace_heart_record_v0_2B.banked_coals": {
-   "text_sha256": "91d6174a09ee60a2e2b5dc6670a9101f6d5a1e2c68689c85785a3b1e972e7b5b",
+   "text_sha256": "331246d8ae7e3d06aefd2aeec9da6320bbd5b08037176a29e6e207c8be9fb4ee",
    "effects": [
     {
      "type": "temp_hp",
-     "applies_to": "self",
+     "applies_to": "target",
      "formula": "pb+key"
+    },
+    {
+     "type": "mark",
+     "applies_to": "target",
+     "mark": "Banked Coal",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "on": "enemy",
+     "actor": "marked Banked Coal",
+     "effects": [
+      {
+       "type": "on_doer",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "applies_to": "target",
+         "mark": "Banked Coal"
+        }
+       ]
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       }
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null,
     "button": true
    },
    "range": {
-    "feet": 0,
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Furnace Heat"
+     }
+    ]
+   ],
+   "use_limit": "once_per_turn",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "kind": "ally_or_self"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.furnace_heart_record_v0_2B.furnace_guard": {
+   "text_sha256": "afa40ea4400e75b782600647884beaf731fe96a19bf72b75a4d0cd35313e9bdb",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
     "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
@@ -30,84 +163,50 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.furnace_heart_record_v0_2B.heart_cauldron_body": {
-   "text_sha256": "c87445d08b3c7512004220c78848f8c477562b8707b5e9ac641557d8b406dcf3",
-   "effects": [],
-   "modifier": null,
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Perfected passive rider"
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.furnace_heart_record_v0_2B.banked_coals",
-      "foundation.furnace_heart_record_v0_2B.furnace_guard",
-      "foundation.furnace_heart_record_v0_2B.venting_strike"
-     ],
-     "plus": "pb"
-    }
-   ]
-  },
   "foundation.furnace_heart_record_v0_2B.venting_strike": {
-   "text_sha256": "e52996259db773f00a0b6c7b2f73aa4a6101728eabe08b2796bfbb566c099952",
-   "modifier": null,
+   "text_sha256": "1f9e976a41e42bdb04526d7da86961dbc7f260350a56a1cbfb22f09f923acdd2",
    "effects": [
     {
-     "ability": "none",
+     "type": "extra_damage",
+     "on_hit_bonus": null,
      "applies_to": "target",
-     "condition": "none",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
      "damage_types": [
       "fire",
       "poison",
       "force"
      ],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2001",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model_v2",
-     "type": "extra_damage"
+     "owner_chooses_type": true
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "distance_ft": 5,
+     "direction": "away"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you hit with qualifying attack or technique",
+    "trigger": "You hit a hostile creature with a technique of this Foundation or it fails a save against one.",
     "trigger_reading": [
      {
       "kind": "own_hit",
       "where": {
+       "on": "enemy",
        "scoped": true
       }
      },
@@ -115,54 +214,15 @@
       "kind": "creature_save_failed",
       "where": {
        "by": "self",
+       "on": "enemy",
        "scoped": true
       }
      }
     ]
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Furnace Heat"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "One hit or damaging technique effect"
-   },
-   "automation_coverage": "FULL",
-   "free": true
-  },
-  "foundation.furnace_heart_record_v0_2B.furnace_guard": {
-   "text_sha256": "12ce5b8c702cd56ef665e8c74138d89580dcf30e9e55cc56bffd4d71d12c03ca",
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb+key"
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
-    "trigger_reading": {
-     "kind": "damaged"
-    }
-   },
-   "range": null,
    "area": null,
    "cost": [
     [
@@ -174,34 +234,85 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
   },
-  "foundation.furnace_heart_record_v0_2B.battle_furnace": {
-   "text_sha256": "5fad95f5b9882b02d33c9e6ce0b755f42dba326f0da854b3215ece8356f9a385",
+  "foundation.furnace_heart_record_v0_2B.medicine_furnace": {
+   "text_sha256": "b609fed78bd9cb1aacec7ba2bd5cee63db955872fe2a54da8c78d84be1aa453b",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
+    {
+     "of": [
+      "foundation.furnace_heart_record_v0_2B.banked_coals"
+     ],
+     "plus": "pb",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.furnace_heart_record_v0_2B.battle_furnace": {
+   "text_sha256": "1ade91e5139f3318373bf58c66f307360c294471285f60fb32ca7359ccaf3dd7",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.furnace_heart_record_v0_2B.furnace_guard"
+     ],
+     "plus": "pb"
+    },
     {
      "of": [
       "foundation.furnace_heart_record_v0_2B.venting_strike"
@@ -209,12 +320,11 @@
      "effects": [
       {
        "type": "extra_damage",
+       "on_hit_bonus": null,
        "applies_to": "target",
        "formula": "pb",
        "damage_types": [
-        "fire",
-        "poison",
-        "force"
+        "fire"
        ],
        "requires_self": "bloodied"
       }
@@ -222,44 +332,91 @@
     }
    ]
   },
-  "foundation.furnace_heart_record_v0_2B.alchemy_heart": {
-   "text_sha256": "590b0e20dd862fbb8e03d5d633e517109500588fe0ee2e023faf1372dd9c1ca1",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
+  "foundation.furnace_heart_record_v0_2B.heart_cauldron_body": {
+   "text_sha256": "5319e5afecaa7c22cda6c5fa6d64b52494f49ca771f4e33905acfe9c70121f1f",
+   "effects": [
     {
-     "of": [
-      "foundation.furnace_heart_record_v0_2B.furnace_guard"
-     ],
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Heart-Cauldron Body",
+     "label": "Heart-Cauldron Body",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "enemy",
+     "within_ft": 20,
+     "while": "Heart-Cauldron Body",
      "effects": [
       {
-       "type": "damage_modifier",
-       "applies_to": "self",
-       "formula": "pb",
-       "only_damage_types": [
-        "POISON",
-        "ACID"
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_its_next_turn"
+        }
        ]
       }
      ]
     }
-   ]
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "button": true
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

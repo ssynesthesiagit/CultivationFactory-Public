@@ -1,0 +1,33 @@
+{
+ "features": {
+  "foundation.cracked_jade_vessel.thick_walls": {
+   "block": "already_applied"
+  },
+  "foundation.cracked_jade_vessel.generate_jade_bead": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "The Green Spill"
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true,
+     "least": 2
+    },
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self",
+     "self": "bloodied"
+    }
+   ]
+  }
+ }
+}

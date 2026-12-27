@@ -1,0 +1,403 @@
+{
+ "mechanics": {
+  "foundation.rift_furnace_blood.pour_the_edge": {
+   "text_sha256": "4dc87c1085295b492b77b2e08650210fd42cbd7872c3f34de4a8bb330d2163b9",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "fire"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "amount": -10,
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy",
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Buried Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.rift_furnace_blood.slag_coat": {
+   "text_sha256": "1cf170d6c804525580b76555bdf68303111b7c7e5442e8a1230b18ceefcddbc0",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Buried Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.rift_furnace_blood.open_the_seam": {
+   "text_sha256": "145d7a3a1271431854534d4a7a8ce5c4a345d329d50c60b405d8fabebaf17129",
+   "effects": [
+    {
+     "type": "zone",
+     "follows_owner": false,
+     "difficult": "hostile",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 10,
+    "centered_on_self": true,
+    "follows_owner": false
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Buried Heat"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.rift_furnace_blood.refined_thick_crust": {
+   "text_sha256": "09753e50efde185eed72607c06d1af41ab4d7c32de06bd845f7a75dbab90c981",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.rift_furnace_blood.slag_coat"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "states": [
+        "unmoved"
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.rift_furnace_blood.refined_lift_the_paving": {
+   "text_sha256": "ae8b9f06c8166c6c76ba574426ef12131593af0147b406dd76709b2fa3f00466",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.rift_furnace_blood.open_the_seam"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.rift_furnace_blood.perfected_the_mountain_comes_up_red": {
+   "text_sha256": "f82ed842f6a1f3cfbcb88f707aea19cb50841634098f8494f3f2f11501113e48",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "the_mountain_comes_up_red",
+     "label": "The Mountain Comes Up Red",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "restrained",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.rift_furnace_blood.stone_crucible": {
+   "text_sha256": "6aba359eb4bedacd4881217522cc4dad1db7a603a65a07dc04660373e1302246",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.rift_furnace_blood.generate_buried_heat": {
+   "text_sha256": "6f9ee2f879d962ac238576bb9185235b1644343e23a27aad3a853d97b1070cea",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

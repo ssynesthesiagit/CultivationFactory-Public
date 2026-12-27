@@ -1,5 +1,19 @@
 {
  "features": {
+  "foundation.karma_knot_root_v0_2B.karmic_root_reserve": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "curse",
+      "cursed",
+      "possession"
+     ]
+    }
+   ]
+  },
   "foundation.karma_knot_root_v0_2B.generate_karmic_due": {
    "block": "generate",
    "resource": "foundation",
@@ -8,6 +22,7 @@
     {
      "event": "own_hit",
      "by": "self",
+     "on": "enemy",
      "subject": "hurt_team"
     },
     {
@@ -27,9 +42,14 @@
       "save",
       "check"
      ],
+     "who": "team",
+     "includes_self": true,
+     "range_ft": 30,
      "against": [
       "fate",
       "karma",
+      "aspect:fate",
+      "aspect:karma",
       "curse",
       "cursed",
       "charmed",
@@ -45,7 +65,19 @@
       {
        "karmic_due": 1
       }
-     ]
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "healing",
+        "applies_to": "ally",
+        "dice": {
+         "count_formula": "pb",
+         "sides": 6
+        }
+       }
+      ]
+     }
     }
    ]
   }

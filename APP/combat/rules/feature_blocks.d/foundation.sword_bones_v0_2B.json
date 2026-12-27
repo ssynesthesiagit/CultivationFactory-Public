@@ -1,5 +1,16 @@
 {
  "features": {
+  "foundation.sword_bones_v0_2B.sword_bone_frame": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "SLASHING"
+     ]
+    }
+   ]
+  },
   "foundation.sword_bones_v0_2B.generate_severance_edge": {
    "block": "generate",
    "resource": "foundation",
@@ -11,6 +22,7 @@
     {
      "event": "own_hit",
      "by": "self",
+     "on": "enemy",
      "scoped": true
     }
    ]
@@ -33,7 +45,20 @@
       {
        "severance_edge": 1
       }
-     ]
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "restrained"
+        ],
+        "select": "any",
+        "count": "all"
+       }
+      ]
+     }
     },
     {
      "name": "Severing Clarity",
@@ -51,7 +76,20 @@
       {
        "severance_edge": 1
       }
-     ]
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "restrained"
+        ],
+        "select": "any",
+        "count": "all"
+       }
+      ]
+     }
     }
    ]
   }

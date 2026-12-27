@@ -1,0 +1,140 @@
+{
+ "mechanics": {
+  "method.112.circulation_fold_the_pillow": {
+   "text_sha256": "d6d2c3dca1f05f976bb4bd9d0a7430f907d77e3dc20ac062824c90d3f9bcd73d",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "fold_the_pillow",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "mode": "move",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "iron_dream",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 5,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "on": "its next attack roll",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "if_state",
+         "target_states": [
+          "held"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "reaction_denied",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.112.great_circulation_the_fall_that_never_ends": {
+   "text_sha256": "8e9f935cc819c59302bfe217a2acc29317dba2ffea1f4cc48681c95a622a2734",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "subject": "held",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

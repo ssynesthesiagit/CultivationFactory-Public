@@ -847,7 +847,7 @@
      "type": "on_event",
      "event": "missed",
      "by": "self",
-     "ranged": true,
+     "melee": false,
      "own_turn": true,
      "costs": [
       {
@@ -967,7 +967,7 @@
      "event": "own_hit",
      "by": "self",
      "own_turn": true,
-     "ranged": true,
+     "melee": false,
      "weapon": true,
      "while": "two_ranks",
      "limit": "once_per_turn",
@@ -1048,7 +1048,7 @@
      "event": "missed",
      "by": "self",
      "own_turn": true,
-     "ranged": true,
+     "melee": false,
      "weapon": true,
      "while": "two_ranks",
      "limit": "once_per_turn",

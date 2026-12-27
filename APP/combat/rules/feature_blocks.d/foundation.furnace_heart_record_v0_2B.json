@@ -1,9 +1,18 @@
 {
  "features": {
+  "foundation.furnace_heart_record_v0_2B.furnace_heart_capacity": {
+   "block": "resistance",
+   "damage_types": [
+    "fire"
+   ]
+  },
   "foundation.furnace_heart_record_v0_2B.generate_furnace_heat": {
    "block": "generate",
    "resource": "foundation",
    "refresh": true,
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "technique_paid",
@@ -15,6 +24,19 @@
      "by": "self",
      "on": "self",
      "scoped": true
+    },
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self",
+     "types": [
+      "fire"
+     ]
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Heart-Cauldron Body"
     }
    ]
   }

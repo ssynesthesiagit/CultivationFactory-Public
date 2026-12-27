@@ -1,14 +1,12 @@
 """All published Method profiles use the same causal resource calculation."""
 
-import json
 from pathlib import Path
-import re
 
 import pytest
 
-from app.core import sha256_file, sha256_json
 from contracts.canonical import canonical_record_hash
 from contracts.registry import SchemaRegistry
+from non_aspect_authority import book
 from non_aspect_authority.method_mechanics import METHOD_MECHANICS_PACK_VERSION
 from non_aspect_authority.service import NonAspectAuthorityService
 from stage2.service import RulesCausalStage2Service, _state
@@ -21,18 +19,12 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def authority():
     context = object.__new__(NonAspectAuthorityService)
-    context.root = ROOT
-    context.authority_root = ROOT / "non_aspect_authority/authority"
-    context.identity = json.loads((context.authority_root / "NS1R_AUTHORITY_IDENTITIES.json").read_text())
-    path = context.authority_root / "Tianxia_Methods_Typed_Registry_v0_6.json"
-    context.method_registry = json.loads(path.read_text())
-    context.method_registry_commitment_sha256 = sha256_file(path)
-    context.methods = {row["method_id"]: row for row in context.method_registry["methods"]}
-    context.authority_snapshot_hash = sha256_json({name: meta["sha256"] for name, meta in sorted(context.identity["files"].items())})
+    context.methods = book.methods()
+    context.authority_snapshot_hash = "0" * 64
     return context
 
 
-@pytest.mark.parametrize("method_id", [f"METHOD-{i:03}" for i in range(1, 103)])
+@pytest.mark.parametrize("method_id", list(book.methods()))
 def test_every_method_uses_existing_causal_engine_with_exact_deltas_and_no_refill(authority, method_id):
     method = authority.project_locked_method_catalog_record(method_id, mechanical=True)
     assert method["content_binding"]["pack_version"] == METHOD_MECHANICS_PACK_VERSION
@@ -109,33 +101,10 @@ def _initial_events(record):
 
 def test_projection_requires_active_causal_method_and_preserves_historical_absence(authority):
     old = authority.project_locked_method_catalog_record("METHOD-083")
-    assert project_initial_method_mechanics(ROOT, old, [], {}) is None
+    assert project_initial_method_mechanics(old, [], {}) is None
     record = authority.project_locked_method_catalog_record("METHOD-083", mechanical=True)
-    projected = project_initial_method_mechanics(ROOT, record, _initial_events(record), {"acquire": "packet-acquire", "activate": "packet-activate"})
+    projected = project_initial_method_mechanics(record, _initial_events(record), {"acquire": "packet-acquire", "activate": "packet-activate"})
     assert projected["state"] == "active"
     assert projected["mechanical_projection"] is True
     assert projected["source_packet_ids"] == ["packet-acquire", "packet-activate"]
     assert projected["mechanics"]["per_path_resource_profiles"] == authority.methods["METHOD-083"]["per_path_resource_profiles"]
-
-
-def test_per_path_profiles_print_their_bible_lines(authority):
-    """Each per-Path profile's source_text and shape_key match the pinned Bible catalog's printed Shape line."""
-    catalog = ROOT / "authority/bible/04_methods_and_foundations/01_cultivation_methods_catalog.md"
-    path_ids = {"Body Refining": "BODY_REFINING", "Qi Cultivation": "QI_CULTIVATION", "Spirit Awakening": "SPIRIT_AWAKENING"}
-    printed = {}
-    method_id = None
-    for line in catalog.read_text(encoding="utf-8").splitlines():
-        heading = re.match(r"### (METHOD-\d{3}) ", line)
-        if heading:
-            method_id = heading.group(1)
-        shape = re.match(r"^\s*- \*\*(?:(Body Refining|Qi Cultivation|Spirit Awakening) )?(Resource|Breakthrough) Shape:\*\* (.+)$", line)
-        if method_id and shape and shape.group(3) != "Per-Path Typed":
-            printed[(method_id, shape.group(2), path_ids.get(shape.group(1)))] = shape.group(3)
-    mismatches = []
-    for method in authority.method_registry["methods"]:
-        for kind, key in (("Resource", "per_path_resource_profiles"), ("Breakthrough", "per_path_breakthrough_profiles")):
-            for profile in method.get(key, []):
-                line = printed.get((method["method_id"], kind, profile["path_id"]), printed.get((method["method_id"], kind, None)))
-                if profile["source_text"] != line or profile["shape_key"] != (line or "").split(" — ")[0]:
-                    mismatches.append((method["method_id"], profile["path_id"], kind, profile["source_text"], line))
-    assert not mismatches, mismatches

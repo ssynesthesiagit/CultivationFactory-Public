@@ -57,7 +57,7 @@ def proficient(rules: Any, choices: dict[str, list[str]]) -> dict[str, list[str]
 
 def _pools(rules: Any, authorities: dict[str, dict[str, Any]], method_id: str | None, context: dict[str, Any]) -> list[dict[str, Any]]:
     method = rules.authority.methods.get(method_id)
-    shapes = compile_method_mechanics(method, rules.authority.method_registry_commitment_sha256)["resource_modifiers"] if method else []
+    shapes = compile_method_mechanics(method)["resource_modifiers"] if method else []
     pools = []
     for path_id, authority in authorities.items():
         for resource in authority["resources"]:
@@ -275,9 +275,9 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
                     "opportunity": "breakthrough preparation", "completed": True, "free_replacement": False, "gm": False, "reasons": [], "at": at})
         row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id in paths if cl >= 3 and path_id not in subpaths and choices.get(f"subpath:{path_id}")}
         subpaths = {**subpaths, **row["subpaths"]}
-        if cl == max(5, span[0]) and choices.get("foundation") and choices.get("foundation_stage"):
+        if cl == max(5, span[0]) and choices.get("foundation"):
             foundation_id = choices["foundation"][0]
-            row["foundation"] = {"id": foundation_id, "stage": choices["foundation_stage"][0], "name": names.get(foundation_id), "method_id": (choices.get("method") or [""])[0]}
+            row["foundation"] = {"id": foundation_id, "name": names.get(foundation_id), "method_id": (choices.get("method") or [""])[0]}
         rise = choices.get(f"rise:{cl}") or []
         gains = numbers(rise) if rise and ":" in rise[0] else {}
         if sum(gains.values()) == 2:  # a lone +1 waits for its second

@@ -132,7 +132,7 @@ def follows(person: dict) -> str:
 @lru_cache(maxsize=1)
 def methods() -> dict[str, dict]:
     """The Methods of a single path, by id. ``grade`` is how hard one is to come by, ``holds`` what it does to the qi in a body, ``rises`` how it is on the way up, and ``more`` what it makes a body hold beyond the rest, in proficiency bonuses."""
-    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- \*\*Breakthrough Shape:\*\* (.+)\n- \*\*Foundation Shape:\*\* .+? — (.+)\n\n(.+)")
+    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- \*\*Breakthrough Shape:\*\* (.+)\n- \*\*Foundation Shape:\*\* .+? — (.+)\n(?:- \*\*(?:Great )?Circulation: .+\n)*\n(.+)")
     text = (BIBLE / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md").read_text(encoding="utf-8")
     grades = ((0, "^Open|^Common"), (4, "Forbidden|Sovereign"), (3, "Restricted"), (2, "Specialist|Rare"), (1, ""))
     return {key: {"id": key, "name": name, "path": path, "access": access, "grade": next(at for at, words in grades if re.search(words, access)), "holds": holds, "rises": rises,

@@ -14,7 +14,7 @@ const View = globalThis.TianxiaSheetViewModel;
 
 // Lines of rules text the engine cannot apply yet are skipped by the fight; no person has to rule on them.
 const notRun = (row, n = row.detail?.gm_riders) => byHand(row) ? "Not automated: the table spends its action and cost, and runs none of its effects."
-  : n > 0 ? `Partly automated: the table runs the roll, damage and movement; ${n} extra effect line${n === 1 ? " isn't" : "s aren't"} automated yet and the fight skips ${n === 1 ? "it" : "them"}.` : "";
+  : n > 0 ? `Partly automated: the table runs its main part; ${n} extra effect line${n === 1 ? " isn't" : "s aren't"} automated yet and the fight skips ${n === 1 ? "it" : "them"}.` : "";
 
 function rowOptions({row, sheet}) {
   const rules = rulesTextFor(sheet, row), change = row.modifier || {};

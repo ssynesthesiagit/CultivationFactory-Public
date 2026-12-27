@@ -1,0 +1,187 @@
+{
+ "mechanics": {
+  "method.103.circulation_turn_the_furnace": {
+   "text_sha256": "45ab5345a71a28c5856ece0a4109103ef9e363d15a46590ecc76d557017acb01",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "marrow_water",
+     "effects": [
+      {
+       "type": "state",
+       "name": "marrow_water",
+       "label": "Rising Water",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "marrow_fire"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb+key"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "marrow_fire",
+     "effects": [
+      {
+       "type": "state",
+       "name": "marrow_fire",
+       "label": "Sinking Fire",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 15,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "marrow_water"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           },
+           "damage_types": [
+            "fire"
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "fire"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.103.great_circulation_walk_on_steam": {
+   "text_sha256": "119db7424c901db8a2aa11924013277904ec68ab2444928016155cb66b2f88ad",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.103.circulation_turn_the_furnace"
+     ],
+     "to_events": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "states": [
+        "2 of marrow_fire|marrow_water"
+       ],
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "no_oa": true,
+         "label": "Walk on Steam"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 5,
+         "no_oa": true,
+         "label": "Walk on Steam"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

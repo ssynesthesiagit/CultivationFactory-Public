@@ -1,0 +1,41 @@
+{
+ "features": {
+  "foundation.candle_flesh_body.deep_wick": {
+   "block": "already_applied"
+  },
+  "foundation.candle_flesh_body.familiar_heat": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "FIRE"
+     ]
+    }
+   ]
+  },
+  "foundation.candle_flesh_body.generate_warm_drop": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "types": [
+      "fire"
+     ]
+    }
+   ]
+  }
+ }
+}

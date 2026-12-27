@@ -1,0 +1,40 @@
+{
+ "features": {
+  "foundation.wellspring_root.brimming_well": {
+   "block": "resistance",
+   "damage_types": [
+    "poison"
+   ]
+  },
+  "foundation.wellspring_root.generate_first_water": {
+   "block": "generate",
+   "resource": "foundation",
+   "overflow": true,
+   "exclude_own_spend": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "village_well"
+    },
+    {
+     "event": "paid",
+     "by": "self",
+     "spent": [
+      "resource:core.stamina",
+      "resource:core.qi",
+      "resource:core.resonance"
+     ]
+    },
+    {
+     "event": "healed",
+     "by": "self",
+     "on": "ally"
+    }
+   ]
+  }
+ }
+}

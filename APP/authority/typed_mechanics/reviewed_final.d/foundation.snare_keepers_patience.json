@@ -1,0 +1,433 @@
+{
+ "mechanics": {
+  "foundation.snare_keepers_patience.draw_the_peg": {
+   "text_sha256": "578a287ca39f5bddb2a4b565f49503e5bde96978d7e76e3a4048c70e19bf800f",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "piercing"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "direction": "toward",
+     "distance_ft": 10
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature with a technique of this Foundation.",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy",
+      "scoped": true
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Taut Line"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.snare_keepers_patience.catch_the_hem": {
+   "text_sha256": "6b3c24382360926a25c478ed86379721f0f6d4cc78ea83808a52d129a50d8b8d",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -10,
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Taut Line"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.snare_keepers_patience.leave_a_loop": {
+   "text_sha256": "b4a8a46f930b4247bab7241678c16980dbd9e57fe092f4e40c90181e0ec949bb",
+   "effects": [
+    {
+     "type": "zone",
+     "zone_spec": {
+      "name": "Leave a Loop",
+      "shape": "sphere",
+      "size_ft": 5,
+      "ask_place": 30,
+      "visible": true,
+      "unoccupied": true,
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "name": "Leave a Loop",
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "first_entrant": true,
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 6
+            },
+            "damage_types": [
+             "slashing"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Taut Line"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.snare_keepers_patience.refined_barbed_peg": {
+   "text_sha256": "5a81d41f7f9b7ed1ac41ba69929c2d91dfedd7de520143c1ac698d191ed3c91b",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.snare_keepers_patience.draw_the_peg"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.snare_keepers_patience.refined_pin_the_sleeve": {
+   "text_sha256": "f6c9ba109b6fa1b666315dc9ce32eb1182a2a6f839df067b125b525cc89797f2",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.snare_keepers_patience.catch_the_hem"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.snare_keepers_patience.perfected_the_long_rabbit_fence": {
+   "text_sha256": "ef91c438515c4e631a259efcb85a531e3e1b50fe5aee4f81097f5b049c75d96d",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "The Long Rabbit Fence",
+     "label": "The Long Rabbit Fence",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "zone_spec": {
+      "name": "The Long Rabbit Fence",
+      "shape": "sphere",
+      "size_ft": 20,
+      "ask_place": 30,
+      "visible": true,
+      "duration": {
+       "kind": "one_minute"
+      },
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "name": "The Long Rabbit Fence",
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 6
+            },
+            "damage_types": [
+             "slashing"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.snare_keepers_patience.patient_soles": {
+   "text_sha256": "d375d6abafbd36c61b2a8c6413e9354f0d752f42dc154c32db01c85779894513",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.snare_keepers_patience.know_the_gaps": {
+   "text_sha256": "2ffbdc030d6bef9933b85d8c5f98a327fe8a7336eb76e544aa2503d810a44227",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.snare_keepers_patience.generate_taut_line": {
+   "text_sha256": "204122994c676f1dcae0883aa3d711659a4e82e55d047a2197b3925292479147",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

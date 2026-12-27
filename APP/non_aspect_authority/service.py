@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import re
 import threading
@@ -14,6 +13,7 @@ from typing import Any
 from app.core import Database, FoundryError, canonical_json, sha256_json, utcnow
 from combat.realm_bands import REALMS, TOP
 from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
+from . import book
 from .semantic_validator import NonaspectsemanticStateValidator
 from .owner_subpaths import load_owner_subpaths
 from .subpath_excerpts import published_subpaths
@@ -95,10 +95,12 @@ def derive_background_ability_adjustment(background: Any) -> dict[str, Any] | No
     return {"allowed_abilities": allowed_abilities, "amount": 2, "cap": 20}
 
 
+# The record of a Method that is only learned, as saved characters name it.
+METHOD_PLAIN_VERSION = "0.6"
+
 _BUNDLE_FIELDS = (
-    "identity", "method_registry", "method_registry_commitment_sha256", "methods", "overrides",
-    "foundation_traits", "foundations", "theoretical_foundations", "paths_master", "path_profiles",
-    "subpaths", "owner_subpath_count", "owner_subpath_commitments", "backgrounds", "_resolver",
+    "identity", "methods", "foundations", "paths_master", "path_profiles",
+    "subpaths", "owner_subpath_count", "owner_subpath_commitments", "backgrounds",
     "authority_snapshot_hash", "cat2_background_routes", "cat2_aspects",
 )
 _BUNDLE_LOCK = threading.Lock()
@@ -181,22 +183,12 @@ class NonAspectAuthorityService:
         """Read and verify the immutable authority bundle; _immutable_authority caches it per process."""
         self.identity = _read_json(self.authority_root / "NS1R_AUTHORITY_IDENTITIES.json")
 
-        method_registry_path = self.authority_root / "Tianxia_Methods_Typed_Registry_v0_6.json"
-        registry = _read_json(method_registry_path)
-        self.method_registry = registry
-        self.method_registry_commitment_sha256 = _hash_file(method_registry_path)
-        override_doc = _read_json(self.authority_root / "Exact_Named_Method_Foundation_Overrides_v0_6.json")
-        foundation_traits = _read_json(self.authority_root / "Foundation_Trait_Reference_v0_6.json")
-        foundation_runtime = _read_json(self.authority_root / "Foundation_Runtime_Authority_v0_4C.json")
         paths_master = _read_json(self.authority_root / "Tianxia_Path_Index_Master_P2A.json")
         subpaths = published_subpaths(self.root)
         backgrounds = _read_json(self.authority_root / "Background_Core_Authority_v1.json")
 
-        self.methods = {row["method_id"]: row for row in registry["methods"]}
-        self.overrides = {f"{row['method_id']}::{row['foundation_id']}": row for row in override_doc["overrides"]}
-        self.foundation_traits = {row["foundation_id"]: row for row in foundation_traits["foundations"]}
-        self.foundations = {row["foundation_id"]: row for row in foundation_runtime["orthodox"]}
-        self.theoretical_foundations = list(foundation_runtime["theoretical_chakra"])
+        self.methods = book.methods()
+        self.foundations = book.foundations()
         self.paths_master = paths_master
         self.path_profiles = {}
         for row in paths_master["paths"]:
@@ -208,8 +200,10 @@ class NonAspectAuthorityService:
         self.owner_subpath_commitments = owner_commitments
         self.subpaths.update({row["canonical_id"]: row for row in owner_subpaths})
         self.backgrounds = {row["background_id"]: row for row in backgrounds["backgrounds"]}
-        self._resolver = self._load_resolver()
-        self.authority_snapshot_hash = sha256_json({name: meta["sha256"] for name, meta in sorted(self.identity["files"].items())})
+        self.authority_snapshot_hash = sha256_json({
+            **{name: meta["sha256"] for name, meta in self.identity["files"].items()},
+            **{row["source"]["path"]: row["source"]["source_hash"] for row in (*self.methods.values(), *self.foundations.values())},
+        })
         # Owner additions have their own source hashes and immutable content
         # pack locks. Preserve the sealed snapshot used by existing states,
         # Method mechanics and unchanged Path/Foundation projections.
@@ -217,26 +211,11 @@ class NonAspectAuthorityService:
         self.cat2_background_routes = _read_json(self.root / "catalog_authority/cat1/data/background_origin_talent_routes.v1.json")["records"]
         self.cat2_aspects = {row["canonical_aspect_id"]: row for row in _read_json(self.root / "catalog_authority/cat1/data/canonical_aspects.v1.json")["records"]}
 
-    def _load_resolver(self):
-        path = self.authority_root / "open_ended_compatibility_resolver.py"
-        spec = importlib.util.spec_from_file_location("tianxia_ns1r_compatibility_resolver", path)
-        if spec is None or spec.loader is None:
-            raise FoundryError("NS1R_RESOLVER_LOAD_FAILED", "The accepted compatibility resolver could not be loaded.", status_code=500)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        return module
-
     def _validate_loaded_authority(self) -> None:
-        if len(self.methods) != 102 or len(self.overrides) != 22 or len(self.foundations) != 30 or len(self.theoretical_foundations) != 0:
-            raise FoundryError("NS1R_AUTHORITY_COUNT_MISMATCH", "The accepted non-Aspect authority counts are incomplete.", details=self.identity.get("counts"), status_code=500)
         if set(self.path_profiles) != set(CANONICAL_TO_COMPACT):
             raise FoundryError("NS1R_PATH_AUTHORITY_MISMATCH", "Exactly the three orthodox Path profiles are required.", details={"paths": sorted(self.path_profiles)}, status_code=500)
         if len(self.subpaths) != 156 + self.owner_subpath_count:
             raise FoundryError("NS1R_CHARACTER_AUTHORITY_COUNT_MISMATCH", "Subpath/tradition authority is incomplete.", status_code=500)
-        for method in self.methods.values():
-            pointer = method.get("foundation_compatibility_authority", {}).get("exact_named_override_registry")
-            if pointer != "AUTHORITY/Exact_Named_Method_Foundation_Overrides_v0_6.json":
-                raise FoundryError("NS1R_METHOD_AUTHORITY_POINTER_STALE", "A Method declares a stale exact-override authority pointer.", details={"method_id": method["method_id"], "pointer": pointer}, status_code=500)
 
     def _build_background_route_authority(self) -> dict[str, dict[str, Any]]:
         routes = {row["background_route_record_id"]: row for row in self.cat2_background_routes}
@@ -274,155 +253,50 @@ class NonAspectAuthorityService:
             }
         return result
 
-    def method_owner_route_options(self) -> list[dict[str, Any]]:
+    @staticmethod
+    def method_owner_route_options() -> list[dict[str, Any]]:
         """The four owner-facing learning-route choices; every Method offers the same four."""
-        no_source_routes = sha256_json([])
         return [
-            {"choice_id": "route-personal-teacher", "label": "Personal teacher", "typed_route": "PERSONAL_TEACHER",
-             "source_route_sha256": no_source_routes, "requires_explanation": False},
-            {"choice_id": "route-inheritance", "label": "Inheritance", "typed_route": "INHERITANCE",
-             "source_route_sha256": no_source_routes, "requires_explanation": False},
-            {"choice_id": "route-oath-trial-or-service", "label": "Oath, trial, or service", "typed_route": "OATH_TRIAL_OR_SERVICE",
-             "source_route_sha256": no_source_routes, "requires_explanation": False},
-            {"choice_id": "route-custom", "label": "Custom", "typed_route": "CUSTOM_DOCUMENTED_ROUTE",
-             "source_route_sha256": no_source_routes, "requires_explanation": True},
+            {"choice_id": "route-personal-teacher", "label": "Personal teacher", "typed_route": "PERSONAL_TEACHER", "requires_explanation": False},
+            {"choice_id": "route-inheritance", "label": "Inheritance", "typed_route": "INHERITANCE", "requires_explanation": False},
+            {"choice_id": "route-oath-trial-or-service", "label": "Oath, trial, or service", "typed_route": "OATH_TRIAL_OR_SERVICE", "requires_explanation": False},
+            {"choice_id": "route-custom", "label": "Custom", "typed_route": "CUSTOM_DOCUMENTED_ROUTE", "requires_explanation": True},
         ]
 
     def resolve_initial_method_access(
         self, method_id: str, *, route_choice: str | None, owner_annotation: str | None
     ) -> dict[str, Any]:
-        """Generate the exact internal access plan from one server-projected choice."""
+        """How the character comes to its first Method: open training, or the learning route the player chose."""
         method = self.methods.get(method_id)
         if method is None:
             raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "The selected Method is not available.", details={"method_id": method_id})
-        acquisition = method.get("acquisition") or {}
-        access_tier = str(acquisition.get("access_tier") or "UNRESOLVED")
-        source_reference = {
-            "registry_schema": self.method_registry.get("schema"),
-            "registry_version": self.method_registry.get("version"),
-            "method_record_sha256": sha256_json(method),
-            "source_evidence": deepcopy(method.get("source_evidence") or []),
-        }
-        if self.method_initial_creation_satisfied(method):
-            route_type = "PUBLISHED_OPEN_INITIAL_AUTHORITY"
-            route_label = "Open sect training"
-        else:
-            options = self.method_owner_route_options()
-            selected = next((row for row in options if row["choice_id"] == route_choice), None)
-            if selected is None:
-                message = (
-                    "This Method has no legal learning route for initial character creation."
-                    if not options
-                    else "Choose how this character learned the selected Method."
-                )
-                raise FoundryError(
-                    "CHARACTER_METHOD_LEARNING_ROUTE_REQUIRED",
-                    message,
-                    details={"method_id": method_id, "available_choice_count": len(options)},
-                )
-            if selected.get("requires_explanation") and not str(owner_annotation or "").strip():
-                raise FoundryError(
-                    "CHARACTER_METHOD_CUSTOM_EXPLANATION_REQUIRED",
-                    "Describe the custom learning route for this Method.",
-                    details={"method_id": method_id, "route_choice": selected["choice_id"]},
-                )
-            route_type = selected["typed_route"]
-            route_label = selected["label"]
-        source_route_sha256 = selected.get("source_route_sha256") if not self.method_initial_creation_satisfied(method) else sha256_json(acquisition.get("routes") or [])
-        route_commitment = sha256_json({
-            "method_id": method_id,
-            "access_tier": access_tier,
-            "route_type": route_type,
-            "source_route_sha256": source_route_sha256,
-        })
+        note = str(owner_annotation or "").strip()
+        route = {"typed_route": "PUBLISHED_OPEN_INITIAL_AUTHORITY", "label": "Open sect training"}
+        if not self.method_initial_creation_satisfied(method):
+            route = next((row for row in self.method_owner_route_options() if row["choice_id"] == route_choice), None)
+            if route is None:
+                raise FoundryError("CHARACTER_METHOD_LEARNING_ROUTE_REQUIRED", "Choose how this character learned the selected Method.",
+                                   details={"method_id": method_id})
+            if route["requires_explanation"] and not note:
+                raise FoundryError("CHARACTER_METHOD_CUSTOM_EXPLANATION_REQUIRED", "Describe the custom learning route for this Method.",
+                                   details={"method_id": method_id, "route_choice": route["choice_id"]})
         return {
             "schema": "TianxiaFoundry.MethodAccessPlan.v2",
             "method_id": method_id,
-            "access_tier": access_tier,
-            "route_type": route_type,
-            "route_label": route_label,
-            "owner_annotation": str(owner_annotation or "").strip(),
-            "source_reference": source_reference,
-            "source_route_sha256": source_route_sha256,
-            "route_commitment_sha256": route_commitment,
-            "method_registry_commitment_sha256": self.method_registry_commitment_sha256,
-            "status": "COMPLETE_SERVER_AUTHORITY",
+            "access_tier": method["acquisition"]["access_tier"],
+            "route_type": route["typed_route"],
+            "route_label": route["label"],
+            "owner_annotation": note,
         }
 
-    def project_locked_method_catalog_record(
-        self,
-        method_id: str,
-        *,
-        snapshot_record: dict[str, Any] | None = None,
-        mechanical: bool = False,
-    ) -> dict[str, Any]:
-        """Project one exact registry Method into the locked catalog contract.
+    def project_locked_method_catalog_record(self, method_id: str, *, mechanical: bool = False) -> dict[str, Any]:
+        """One Method of the book as the locked catalog record of creation: to be learned, and with ``mechanical`` also
+        to be practised, with what it adds to each pool."""
+        from non_aspect_authority.method_mechanics import METHOD_MECHANICS_PACK_VERSION, compile_method_mechanics
 
-        The non-Aspect registry is an authenticated authority surface, but it is
-        not part of the ordinary HF2 catalog-pack membership.  Exact initial
-        Method access therefore needs a deterministic record projection for the
-        Stage 2 subject/binding contract.  This projection is intentionally
-        narrow: it authorizes only the initial ``method_acquisition`` event and
-        remains bound to the registry file and the complete authority snapshot.
-        Callers must still prove the project access plan before using it.  A core
-        snapshot for a direct initial choice must match its exact compiled
-        Bible section and the typed fields registered for that Method.
-        """
         method = self.methods.get(method_id)
         if method is None:
-            raise FoundryError(
-                "NS1R_METHOD_ID_UNKNOWN",
-                "The selected Method is not available in the authenticated registry.",
-                details={"method_id": method_id},
-            )
-        if snapshot_record is not None:
-            if not isinstance(snapshot_record, dict):
-                raise FoundryError(
-                    "NS1R_METHOD_SNAPSHOT_INVALID",
-                    "The immutable Method snapshot must be an object.",
-                    details={"method_id": method_id},
-                    status_code=409,
-                )
-            if (
-                snapshot_record.get("record_id") != method_id
-                or snapshot_record.get("content_type") != "cultivation_method"
-                or snapshot_record.get("record_hash") != canonical_record_hash(snapshot_record)
-            ):
-                raise FoundryError(
-                    "NS1R_METHOD_SNAPSHOT_MISMATCH",
-                    "The immutable Method snapshot identity or canonical hash is not valid.",
-                    details={"method_id": method_id, "snapshot_id": snapshot_record.get("record_id")},
-                    status_code=409,
-                )
-            from bible_sections import STORE_PATH, anchored_section
-            from character_creation.constructed_arts.sources import published_section
-
-            source = snapshot_record.get("source") if isinstance(snapshot_record.get("source"), dict) else {}
-            projection = ((snapshot_record.get("compatibility") or {}).get("factory") or {}).get("raw_projection") or {}
-            raw = projection.get("raw_record") if isinstance(projection, dict) else None
-            path = source.get("path")
-            section = anchored_section(path, source.get("anchor"), STORE_PATH) if isinstance(path, str) else None
-            expected = (section or {}).get("core_method")
-            if (
-                expected is None or expected["id"] != method_id or expected != raw
-                or source.get("source_hash") != expected["source"]["source_hash"]
-                or source.get("anchor") != expected["source"]["anchor"]
-                or not published_section(None, expected["source"])
-            ):
-                raise FoundryError(
-                    "NS1R_METHOD_SNAPSHOT_SOURCE_INVALID",
-                    "The selected Method does not match its published rules and registry fields.",
-                    details={"method_id": method_id, "source_path": source.get("path")},
-                    status_code=409,
-                )
-        registry_version = str(self.method_registry.get("version") or "0.6")
-        from non_aspect_authority.method_mechanics import (
-            METHOD_MECHANICS_PACK_VERSION,
-            compile_method_mechanics,
-        )
-        if type(mechanical) is not bool:
-            raise FoundryError("NS1R_METHOD_MECHANICS_VERSION_INVALID", "The Method projection version must be explicit.", status_code=409)
-        source_path = self.authority_root.joinpath("Tianxia_Methods_Typed_Registry_v0_6.json").relative_to(self.root).as_posix()
+            raise FoundryError("NS1R_METHOD_ID_UNKNOWN", "The selected Method is not in the book.", details={"method_id": method_id})
         stage2_authority = {
             "authority_complete": True,
             "allowed_kinds": ["method_acquisition"],
@@ -431,8 +305,7 @@ class NonAspectAuthorityService:
             "rule_id": f"ns1r.{method_id}.initial-method-acquisition.v1",
         }
         if mechanical:
-            mechanics = compile_method_mechanics(method, self.method_registry_commitment_sha256)
-            registry_version = METHOD_MECHANICS_PACK_VERSION
+            mechanics = compile_method_mechanics(method)
             stage2_authority = {
                 **stage2_authority,
                 "allowed_kinds": ["method_acquisition", "method_activation"],
@@ -446,17 +319,13 @@ class NonAspectAuthorityService:
         projection = {
             "record_id": method_id,
             "content_type": "cultivation_method",
-            "display_name": method.get("name") or method_id,
+            "display_name": method["name"],
             "pack_id": "tianxia.non_aspect.authority",
-            "pack_version": registry_version,
+            "pack_version": METHOD_MECHANICS_PACK_VERSION if mechanical else METHOD_PLAIN_VERSION,
             "authority": "canonical",
             "publication_state": "published",
-            "source": {
-                "path": source_path,
-                "anchor": f"method:{method_id}",
-                "source_hash": self.method_registry_commitment_sha256,
-            },
-            "summary": (method.get("owner_readable") or {}).get("full_description") or method_id,
+            "source": deepcopy(method["source"]),
+            "summary": method["text"],
             "minimum_cl": None,
             "prerequisites": [],
             "acquisition_channels": list(stage2_authority["allowed_channels"]),
@@ -468,16 +337,13 @@ class NonAspectAuthorityService:
             "unresolved_normalization_notes": [],
             "selected_authority": True,
         }
-        return normalize_core_catalog_record(
-            projection,
-            pack_hash=self.authority_snapshot_hash,
-        )
+        return normalize_core_catalog_record(projection, pack_hash=self.authority_snapshot_hash)
 
     def reconstruct_locked_method_catalog_record(self, record: dict[str, Any]) -> dict[str, Any]:
         """The installed record of a Method, with or without mechanics as the given one."""
         version = (record.get("content_binding") or {}).get("pack_version")
         return self.project_locked_method_catalog_record(
-            record.get("record_id"), mechanical=version != str(self.method_registry.get("version") or "0.6"),
+            record.get("record_id"), mechanical=version != METHOD_PLAIN_VERSION,
         )
 
     def project_locked_path_catalog_record(self, path_id: str) -> dict[str, Any]:
@@ -1128,8 +994,8 @@ class NonAspectAuthorityService:
 
             summary = foundation_summary(foundation) or foundation.get("display_name") or foundation_id
         if source_path is None:
-            source_path = foundation["source"]["authority"]
-            source_hash = foundation["source"]["authority_sha256"]
+            source_path = foundation["source"]["path"]
+            source_hash = foundation["source"]["source_hash"]
         stage2_authority = {
             "authority_complete": True,
             "allowed_kinds": ["foundation_acquisition"],
@@ -1169,18 +1035,14 @@ class NonAspectAuthorityService:
         if mechanical:
             from non_aspect_authority.foundation_mechanics import (
                 FOUNDATION_INITIAL_MECHANICS_SCHEMA, FOUNDATION_MECHANICS_PACK_VERSION,
-                foundation_passive_definitions, foundation_registry_sha256,
+                foundation_passive_definitions,
             )
-            REGISTRY_SHA256 = foundation_registry_sha256()
             projection["pack_version"] = FOUNDATION_MECHANICS_PACK_VERSION
             projection["minimum_cl"] = stage2_authority["minimum_cl"] = 5
             stage2_authority["rule_id"] = f"ns1r.{foundation_id}.initial-foundation-mechanics.v1"
             stage2_authority["initial_foundation_mechanics"] = {
                 "schema": FOUNDATION_INITIAL_MECHANICS_SCHEMA,
-                "registry_sha256": REGISTRY_SHA256,
-                "source_record_sha256": sha256_json(foundation),
                 "parent_snapshot_record_hash": snapshot_record.get("record_hash") if snapshot_record else None,
-                "initial_stage_options": foundation["stage"].split(" or "),
                 "passive_definitions": foundation_passive_definitions(foundation),
                 "refill_current": False,
                 "stage_advancement_inferred_from_cl": False,
@@ -1210,7 +1072,7 @@ class NonAspectAuthorityService:
             "initial_creation_method_ids": [], "initial_creation_method_active": False,
             "initial_creation_subpath_ids": [],
             "access_source_records": [], "foundation_id": None, "background": None,
-            "compatibility_result": None, "migration": {"status": "NATIVE_NS1R_R1"},
+            "migration": {"status": "NATIVE_NS1R_R1"},
             "ap_transaction_history": [], "revision": 0, "updated_at": utcnow(),
         }
         return self._derive_state(state, operation="blank_state")
@@ -1329,7 +1191,7 @@ class NonAspectAuthorityService:
                 allocation_blockers = self.validate_allocation_state(state, method)
                 if allocation_blockers:
                     raise FoundryError("NS1R_INITIAL_ALLOCATION_RULE_VIOLATION", "Initial Path attainments violate exact Method allocation authority.", details={"blockers": allocation_blockers})
-            multiplier = self.method_burden_multiplier(method) if method is not None else 1
+            multiplier = method["ap_cost_multiplier"] if method is not None else 1
             state["ap_transaction_history"].append({
                 "schema": "Tianxia.MethodAPAllocationTransaction.v1",
                 "kind": "INITIALIZATION",
@@ -1394,8 +1256,6 @@ class NonAspectAuthorityService:
             raise FoundryError("NS1R_PRIMARY_METHOD_INVALID", "The Primary Method must be one accepted Method the character knows.", details={"method_id": primary})
         foundation_id = state.get("foundation_id")
         if foundation_id is not None and foundation_id not in self.foundations:
-            if any(row["foundation_id"] == foundation_id for row in self.theoretical_foundations):
-                raise FoundryError("THEORETICAL_CHAKRA_FOUNDATION_NONPLAYABLE", "Theoretical Chakra concepts cannot be selected or exported.", details={"foundation_id": foundation_id})
             raise FoundryError("NS1R_FOUNDATION_ID_UNKNOWN", "The selected Foundation is not orthodox authority.", details={"foundation_id": foundation_id})
 
         # A non-empty initial-creation restricted-selection grant is not a
@@ -1597,10 +1457,7 @@ class NonAspectAuthorityService:
         state["active_path_ids"] = [COMPACT_TO_CANONICAL[x] for x in active_compact]
         state["method_granted_compact_path_ids"] = sorted(granted)
         state["foundation_projection"] = self._foundation_projection(state)
-        if method and state.get("foundation_id") and active_compact:
-            state["compatibility_result"] = self.resolve_compatibility(method["method_id"], state["foundation_id"], active_compact)
-        else:
-            state["compatibility_result"] = None
+        state.pop("compatibility_result", None)
         result = self.semantic_validator.validate(
             state,
             operation=operation,
@@ -1646,7 +1503,6 @@ class NonAspectAuthorityService:
         "MILESTONE_LOCKED_REALM_BOUNDARY_VIOLATION",
         "OWNER_DISTRIBUTED_REALM_MINIMUM_VIOLATION",
         "METHOD_ALLOCATION_RULE_UNSUPPORTED",
-        "PRIMARY_SECONDARY_MINIMUM_AUTHORITY_UNRESOLVED",
         "OWNER_DISTRIBUTED_MINIMUM_AUTHORITY_UNRESOLVED",
         "ALL_METHOD_AP_RULE_AUTHORITY_AMBIGUOUS",
         "BACKGROUND_ROUTE_FIELD_UNKNOWN",
@@ -1726,8 +1582,7 @@ class NonAspectAuthorityService:
         return self._persist_state(project_id, state)
 
     EVIDENCE_TYPES = {
-        "method_access", "subpath_access", "ap_award", "compatibility_adjudication", "repair_completion",
-        "transformation_completion", "background_choice", "talent_acquisition_provenance", "equipment_authority",
+        "method_access", "subpath_access", "ap_award", "background_choice", "talent_acquisition_provenance", "equipment_authority",
     }
 
     AUTHORITY_EVENT_SCHEMA = "TianxiaFoundry.AdvancementEvent.v3"
@@ -1735,9 +1590,6 @@ class NonAspectAuthorityService:
         "method_access": "non_aspect_method_access",
         "subpath_access": "non_aspect_restricted_access",
         "ap_award": "non_aspect_ap_award",
-        "compatibility_adjudication": "non_aspect_compatibility_adjudication",
-        "repair_completion": "non_aspect_repair_completion",
-        "transformation_completion": "non_aspect_transformation_completion",
         "background_choice": "non_aspect_background_choice",
         "talent_acquisition_provenance": "canonical_talent_acquisition_provenance",
         "equipment_authority": "canonical_talent_equipment_authority",
@@ -1751,22 +1603,9 @@ class NonAspectAuthorityService:
                 details={"authority_type": authority_type, "supplied_type": type(targets).__name__},
             )
         exact = {
-            "method_access": {
-                "method_id": str,
-                "access_tier": str,
-                "route_type": str,
-                "route_label": str,
-                "owner_annotation": str,
-                "source_reference": dict,
-                "source_route_sha256": str,
-                "route_commitment_sha256": str,
-                "method_registry_commitment_sha256": str,
-            },
+            "method_access": {"method_id": str},
             "subpath_access": {"path_id": str, "selection_id": str},
             "ap_award": {"method_id": str, "target_cl": int},
-            "compatibility_adjudication": {"method_id": str, "foundation_id": str, "adjudication_outcome": str},
-            "repair_completion": {"method_id": str, "foundation_id": str, "repair_interface": str, "repair_practice_name": str},
-            "transformation_completion": {"method_id": str, "foundation_id": str, "transformation_route": str, "completion_type": str},
             "background_choice": {"background_id": str, "route_ids": list},
             "talent_acquisition_provenance": {
                 "canonical_content_id": str, "binding_type": str, "binding_id": str,
@@ -1777,8 +1616,9 @@ class NonAspectAuthorityService:
                 "catalog_record_commitment_sha256": str, "character_id": str, "issuance_route": str,
             },
         }
-        spec = ({"method_id": str} if authority_type == "method_access" and set(targets) == {"method_id"} else exact.get(authority_type))
-        if spec is None or set(targets) != set(spec):
+        spec = exact.get(authority_type)
+        # How a Method was learned is a note beside its id, and may say more or less.
+        if spec is None or set(targets) != set(spec) and not (authority_type == "method_access" and "method_id" in targets):
             raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Authority evidence targets do not match the exact accepted schema.", details={"authority_type":authority_type,"required":sorted(spec or {}),"supplied":sorted(targets) if isinstance(targets,dict) else None})
         for key, typ in spec.items():
             value=targets.get(key)
@@ -1788,79 +1628,20 @@ class NonAspectAuthorityService:
             elif typ is list:
                 if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value) or len(value) != len(set(value)):
                     raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Authority evidence target list is invalid.", details={"field": key})
-            elif typ is dict:
-                if not isinstance(value, dict) or not value:
-                    raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Authority evidence target object is invalid.", details={"field": key})
-            elif authority_type == "method_access" and key == "owner_annotation":
-                if not isinstance(value, str):
-                    raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Method learning notes must be text.", details={"field": key})
             elif not isinstance(value,str) or not value.strip():
                 raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Authority evidence target value is invalid.", details={"field":key})
         method_id = targets.get("method_id")
-        foundation_id = targets.get("foundation_id")
         if method_id is not None and method_id not in self.methods:
             raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Method.", details={"method_id": method_id})
         path_id = targets.get("path_id")
         if path_id is not None and path_id not in CANONICAL_TO_COMPACT:
             raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Path.", details={"path_id": path_id})
-        if authority_type == "method_access" and "route_type" in targets:
-            method = self.methods[method_id]
-            acquisition = method.get("acquisition") or {}
-            open_route = self.method_initial_creation_satisfied(method) and targets["route_type"] == "PUBLISHED_OPEN_INITIAL_AUTHORITY"
-            owner_options = self.method_owner_route_options()
-            matched_option = next((row for row in owner_options if row.get("typed_route") == targets["route_type"]), None)
-            expected_source_reference = {
-                "registry_schema": self.method_registry.get("schema"),
-                "registry_version": self.method_registry.get("version"),
-                "method_record_sha256": sha256_json(method),
-                "source_evidence": deepcopy(method.get("source_evidence") or []),
-            }
-            expected_route_commitment = sha256_json({
-                "method_id": method_id,
-                "access_tier": acquisition.get("access_tier") or "UNRESOLVED",
-                "route_type": targets["route_type"],
-                "source_route_sha256": targets["source_route_sha256"],
-            })
-            invalid = (
-                targets["access_tier"] != (acquisition.get("access_tier") or "UNRESOLVED")
-                or (not open_route and matched_option is None)
-                or targets["route_label"] != ("Open sect training" if open_route else (matched_option or {}).get("label"))
-                or targets["source_route_sha256"] != (sha256_json(acquisition.get("routes") or []) if open_route else (matched_option or {}).get("source_route_sha256"))
-                or targets["source_reference"] != expected_source_reference
-                or targets["route_commitment_sha256"] != expected_route_commitment
-                or targets["method_registry_commitment_sha256"] != self.method_registry_commitment_sha256
-            )
-            if invalid:
-                raise FoundryError(
-                    "NS1R_METHOD_ACCESS_ROUTE_INVALID",
-                    "The selected Method learning route no longer matches the installed Method record.",
-                    details={"method_id": method_id},
-                )
-        if foundation_id is not None and foundation_id not in self.foundations:
-            raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Foundation.", details={"foundation_id": foundation_id})
         if authority_type == "subpath_access":
             choice = self.subpaths.get(targets["selection_id"])
             if choice is None:
                 raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Subpath or Tradition.", details={"selection_id": targets["selection_id"]})
             if choice.get("owning_path_id") != targets["path_id"]:
                 raise FoundryError("NS1R_AUTHORITY_TARGET_RELATIONSHIP_INVALID", "Restricted selection does not belong to the declared Path.")
-        if authority_type == "compatibility_adjudication" and targets["adjudication_outcome"] not in {"WORKABLE", "WORKABLE_WITH_FRICTION", "STRAINED", "NATURAL_AFFINITY"}:
-            raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Compatibility adjudication outcome is not accepted.")
-        if authority_type == "repair_completion":
-            foundation = self.foundations[targets["foundation_id"]]
-            interfaces = foundation.get("compatibility_traits", {}).get("repair_interfaces", [])
-            matched = next((row for row in interfaces if row.get("tag") == targets["repair_interface"]), None)
-            accepted = set((matched or {}).get("repair_practice_names") or foundation.get("repair_practice_names") or [])
-            if matched is None:
-                raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Foundation repair interface.", details={"foundation_id": targets["foundation_id"], "repair_interface": targets["repair_interface"]})
-            if targets["repair_practice_name"] not in accepted:
-                raise FoundryError("NS1R_AUTHORITY_TARGET_RELATIONSHIP_INVALID", "Repair completion does not match the exact Foundation repair interface and practice.")
-        if authority_type == "transformation_completion":
-            if targets["completion_type"] not in {"FOUNDATION_CHALLENGE", "GM_AUTHORED_TRANSFORMATION_EVENT"}:
-                raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Transformation completion type is not accepted.")
-            routes = foundation_id and self.foundations[foundation_id].get("compatibility_traits", {}).get("transformation_routes", [])
-            if not any(row.get("tag") == targets["transformation_route"] for row in routes or []):
-                raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown Foundation transformation route.", details={"foundation_id": foundation_id, "transformation_route": targets["transformation_route"]})
         if authority_type == "background_choice":
             if targets["background_id"] not in self.backgrounds:
                 raise FoundryError("NS1R_AUTHORITY_TARGET_UNKNOWN", "Authority event references an unknown background.")
@@ -1927,9 +1708,6 @@ class NonAspectAuthorityService:
             "foundation_id",
             "background_id",
             "canonical_content_id",
-            "repair_interface",
-            "repair_practice_name",
-            "transformation_route",
         ):
             if field in targets and (
                 not isinstance(targets[field], str) or not targets[field].strip()
@@ -2004,99 +1782,6 @@ class NonAspectAuthorityService:
             fid = targets["foundation_id"]
             foundation = authority_lookup(self.foundations, fid, kind="Foundation")
             add("foundation", fid, fid, {"foundation_id": fid, "authority": foundation})
-            if targets.get("repair_interface"):
-                if not isinstance(targets["repair_interface"], str) or not targets["repair_interface"].strip():
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_SCHEMA_INVALID",
-                        "Foundation repair interface must be a non-empty stable ID.",
-                        details={"foundation_id": fid, "repair_interface": targets["repair_interface"]},
-                    )
-                interface = next((
-                    row
-                    for row in foundation.get("compatibility_traits", {}).get("repair_interfaces", [])
-                    if row.get("tag") == targets["repair_interface"]
-                ), None)
-                if interface is None:
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_UNKNOWN",
-                        "Authority event references an unknown Foundation repair interface.",
-                        details={"foundation_id": fid, "repair_interface": targets["repair_interface"]},
-                    )
-                add(
-                    "repair_interface",
-                    targets["repair_interface"],
-                    fid,
-                    {"foundation_id": fid, "repair_interface": interface},
-                )
-            if targets.get("repair_practice_name"):
-                if not isinstance(targets["repair_practice_name"], str) or not targets["repair_practice_name"].strip():
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_SCHEMA_INVALID",
-                        "Foundation repair practice must be a non-empty stable name.",
-                        details={"foundation_id": fid, "repair_practice_name": targets["repair_practice_name"]},
-                    )
-                if not targets.get("repair_interface"):
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_SCHEMA_INVALID",
-                        "A Foundation repair practice target requires its exact repair interface target.",
-                        details={"foundation_id": fid, "repair_practice_name": targets["repair_practice_name"]},
-                    )
-                matched_interface = next(
-                    row
-                    for row in foundation.get("compatibility_traits", {}).get("repair_interfaces", [])
-                    if row.get("tag") == targets["repair_interface"]
-                )
-                accepted = set(
-                    matched_interface.get("repair_practice_names")
-                    or foundation.get("repair_practice_names")
-                    or []
-                )
-                if targets["repair_practice_name"] not in accepted:
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_RELATIONSHIP_INVALID",
-                        "Repair completion does not match the exact Foundation repair interface and practice.",
-                        details={"foundation_id": fid, "repair_interface": targets["repair_interface"], "repair_practice_name": targets["repair_practice_name"]},
-                    )
-                add(
-                    "repair_practice",
-                    targets["repair_practice_name"],
-                    fid,
-                    {
-                        "foundation_id": fid,
-                        "repair_interface": targets.get("repair_interface"),
-                        "repair_practice_name": targets["repair_practice_name"],
-                    },
-                )
-            elif targets.get("repair_interface"):
-                raise FoundryError(
-                    "NS1R_AUTHORITY_TARGET_SCHEMA_INVALID",
-                    "A Foundation repair interface target requires its exact repair practice target.",
-                    details={"foundation_id": fid, "repair_interface": targets["repair_interface"]},
-                )
-            if targets.get("transformation_route"):
-                if not isinstance(targets["transformation_route"], str) or not targets["transformation_route"].strip():
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_SCHEMA_INVALID",
-                        "Foundation transformation route must be a non-empty stable ID.",
-                        details={"foundation_id": fid, "transformation_route": targets["transformation_route"]},
-                    )
-                routes = foundation.get("compatibility_traits", {}).get("transformation_routes", [])
-                if not any(row.get("tag") == targets["transformation_route"] for row in routes or []):
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_UNKNOWN",
-                        "Authority event references an unknown Foundation transformation route.",
-                        details={"foundation_id": fid, "transformation_route": targets["transformation_route"]},
-                    )
-                add(
-                    "transformation_route",
-                    targets["transformation_route"],
-                    fid,
-                    {
-                        "foundation_id": fid,
-                        "transformation_route": targets["transformation_route"],
-                        "completion_type": targets.get("completion_type"),
-                    },
-                )
         if isinstance(targets.get("background_id"), str):
             bid = targets["background_id"]
             background = authority_lookup(self.backgrounds, bid, kind="Background")
@@ -2164,9 +1849,6 @@ class NonAspectAuthorityService:
             "path",
             "restricted_selection",
             "foundation",
-            "repair_interface",
-            "repair_practice",
-            "transformation_route",
             "background",
             "background_route",
         }
@@ -2656,16 +2338,6 @@ class NonAspectAuthorityService:
 
     _has_access_record = has_exact_access_record
 
-    def method_burden_multiplier(self, method: dict[str, Any]) -> int:
-        match = re.search(r"(\d+)×", str(method.get("ap_cost_multiplier_authority") or ""))
-        if not match:
-            raise FoundryError("NS1R_AP_BURDEN_UNRESOLVED", "The Method lacks exact machine-readable AP burden authority.", details={"method_id": method["method_id"]})
-        multiplier = int(match.group(1))
-        expected = {"SINGLE_PATH": 1, "DUAL_PATH": 3, "TRIPLE_ORTHODOX_PATH": 5}.get(method.get("attainment_scope"))
-        if multiplier != expected:
-            raise FoundryError("NS1R_AP_BURDEN_AUTHORITY_MISMATCH", "Method burden does not match accepted attainment scope.", details={"method_id": method["method_id"], "multiplier": multiplier, "expected": expected})
-        return multiplier
-
     def _method_allocation_values(self, state: dict[str, Any], method: dict[str, Any]) -> dict[str, int]:
         values = {row["path_id"]: 0 for row in method["explicit_ap_grants"] if row.get("grants_attainment_points")}
         found = False
@@ -2717,17 +2389,11 @@ class NonAspectAuthorityService:
             if values and len(set(values)) != 1:
                 blockers.append({"code": "EQUAL_SPLIT_CUMULATIVE_AP_VIOLATION", "method_id": method["method_id"], "method_earned_attainment": granted_values})
         elif rule == "PRIMARY_WITH_SECONDARY_MINIMUM":
-            text = " ".join(str(row.get("minimum_commitment") or "") for row in grants)
-            match = re.search(r"For every\s+(\d+)\s+AP to\s+([A-Za-z ]+),\s+at least\s+(\d+)\s+AP to\s+([A-Za-z ]+)", text)
-            name_map = {"Body Refining": "BODY_REFINING", "Qi Cultivation": "QI_CULTIVATION", "Spirit Awakening": "SPIRIT_AWAKENING"}
-            if not match or match.group(2).strip() not in name_map or match.group(4).strip() not in name_map:
-                blockers.append({"code": "PRIMARY_SECONDARY_MINIMUM_AUTHORITY_UNRESOLVED", "method_id": method["method_id"]})
-            else:
-                primary_ratio, primary_name, secondary_ratio, secondary_name = int(match.group(1)), match.group(2).strip(), int(match.group(3)), match.group(4).strip()
-                primary_value = granted_values[name_map[primary_name]]
-                secondary_value = granted_values[name_map[secondary_name]]
-                if secondary_value * primary_ratio < primary_value * secondary_ratio:
-                    blockers.append({"code": "PRIMARY_SECONDARY_MINIMUM_VIOLATION", "method_id": method["method_id"], "method_earned_attainment": granted_values, "authority": match.group(0)})
+            text = next(row["minimum_commitment"] for row in grants if row["minimum_commitment"])
+            shares = [(int(amount), granted_values[book.PATHS[name]]) for amount, name in re.findall(rf"(\d+) AP to ({'|'.join(book.PATHS)})", text)]
+            (every, primary_value), *others = shares
+            if any(value * every < primary_value * least for least, value in others):
+                blockers.append({"code": "PRIMARY_SECONDARY_MINIMUM_VIOLATION", "method_id": method["method_id"], "method_earned_attainment": granted_values, "authority": text})
         elif rule == "MILESTONE_LOCKED":
             if values and max(values) - min(values) > 1:
                 blockers.append({"code": "MILESTONE_LOCKED_STEP_VIOLATION", "method_id": method["method_id"], "method_earned_attainment": granted_values})
@@ -2746,8 +2412,6 @@ class NonAspectAuthorityService:
         return blockers
 
     def _foundation_projection(self, state: dict[str, Any]) -> dict[str, Any] | None:
-        from non_aspect_authority.foundation_mechanics import foundation_compatibility_text
-
         foundation_id = state.get("foundation_id")
         if not foundation_id:
             return None
@@ -2761,70 +2425,8 @@ class NonAspectAuthorityService:
             "active_expression_path_ids": [COMPACT_TO_CANONICAL[x] for x in activated],
             "dormant_expression_path_ids": [row["path_id"] for row in state["paths"] if row["attainment"] == 0 and CANONICAL_TO_COMPACT[row["path_id"]] in supported],
             "unsupported_active_path_ids": [COMPACT_TO_CANONICAL[x] for x in unsupported],
-            "expressions": [
-                {**row, "authority_text": foundation_compatibility_text(foundation)}
-                for row in foundation["path_expressions"] if row["path_id"] in activated
-            ],
             "compatibility_grants_ap": False, "grants_aspects_talents_methods_resources_or_combat_actions": False,
         }
-
-    def resolve_compatibility(self, method_id: str, foundation_id: str, active_path_ids: list[str]) -> dict[str, Any]:
-        if method_id not in self.methods or foundation_id not in self.foundations:
-            raise FoundryError("NS1R_COMPATIBILITY_INPUT_UNKNOWN", "Compatibility inputs must be accepted Method and orthodox Foundation IDs.")
-        active = _unique_strings(active_path_ids, code="NS1R_DUPLICATE_PATH_ID", field="active Path")
-        compact = []
-        for path_id in active:
-            if path_id in CANONICAL_TO_COMPACT:
-                compact.append(CANONICAL_TO_COMPACT[path_id])
-            elif path_id in COMPACT_TO_CANONICAL:
-                compact.append(path_id)
-            else:
-                raise FoundryError("NS1R_PATH_ID_UNKNOWN", "Compatibility contains a noncanonical Path ID.", details={"path_id": path_id})
-        result = self._resolver.resolve(self.methods[method_id]["compatibility_traits"], self.foundation_traits[foundation_id], compact, self.overrides)
-        result["authority_snapshot_hash"] = self.authority_snapshot_hash
-        result["method_authority_sha256"] = self.identity["files"]["Tianxia_Methods_Typed_Registry_v0_6.json"]["sha256"]
-        result["foundation_authority_sha256"] = self.identity["files"]["Foundation_Trait_Reference_v0_6.json"]["sha256"]
-        result["override_authority_sha256"] = self.identity["files"]["Exact_Named_Method_Foundation_Overrides_v0_6.json"]["sha256"]
-        result["runtime_pairwise_authority_rows"] = 0
-        return result
-
-    @staticmethod
-    def _matched_evidence_tag(result: dict[str, Any], prefix: str) -> str | None:
-        for item in result.get("evidence") or []:
-            if isinstance(item, str) and item.startswith(prefix + "="):
-                return item.split("=", 1)[1]
-        return None
-
-    def compatibility_readiness(self, result: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Any]:
-        state = result.get("state")
-        method_id = result.get("method_id")
-        foundation_id = result.get("foundation_id")
-        blockers: list[dict[str, Any]] = []
-        warnings: list[dict[str, Any]] = []
-        if state == "INCOMPATIBLE":
-            blockers.append({"code": "METHOD_FOUNDATION_INCOMPATIBLE", "method_id": method_id, "foundation_id": foundation_id, "evidence": deepcopy(result.get("evidence") or [])})
-        elif state == "GM_REVIEW_REQUIRED":
-            valid = any(row.get("authority_type") == "compatibility_adjudication" and row.get("method_id") == method_id and row.get("foundation_id") == foundation_id and row.get("adjudication_outcome") in {"WORKABLE", "WORKABLE_WITH_FRICTION", "STRAINED", "NATURAL_AFFINITY"} and row.get("source_record_id") for row in records)
-            if not valid:
-                blockers.append({"code": "COMPATIBILITY_GM_ADJUDICATION_REQUIRED", "method_id": method_id, "foundation_id": foundation_id})
-        elif state == "CORRECTIVE_OPPORTUNITY":
-            interface = self._matched_evidence_tag(result, "matched_repair_interface")
-            foundation = self.foundations[foundation_id]
-            interface_row = next((row for row in foundation["compatibility_traits"].get("repair_interfaces", []) if row.get("tag") == interface), None)
-            accepted_practices = {re.sub(r"^Repair(?: Practice)?(?: —|:) ", "", name) for name in (interface_row or {}).get("repair_practices", [])}
-            valid = any(row.get("authority_type") == "repair_completion" and row.get("method_id") == method_id and row.get("foundation_id") == foundation_id and row.get("repair_interface") == interface and row.get("repair_practice_name") in accepted_practices and row.get("source_record_id") for row in records)
-            if not valid:
-                blockers.append({"code": "SPECIFIC_REPAIR_COMPLETION_REQUIRED", "method_id": method_id, "foundation_id": foundation_id, "repair_interface": interface, "accepted_repair_practices": sorted(accepted_practices)})
-        elif state == "TRANSFORMATION_OPPORTUNITY":
-            route = self._matched_evidence_tag(result, "matched_transformation_route")
-            valid = any(row.get("authority_type") == "transformation_completion" and row.get("method_id") == method_id and row.get("foundation_id") == foundation_id and row.get("transformation_route") == route and row.get("completion_type") in {"FOUNDATION_CHALLENGE", "GM_AUTHORED_TRANSFORMATION_EVENT"} and row.get("source_record_id") for row in records)
-            if not valid:
-                blockers.append({"code": "SPECIFIC_TRANSFORMATION_COMPLETION_REQUIRED", "method_id": method_id, "foundation_id": foundation_id, "transformation_route": route})
-        elif state in {"STRAINED", "WORKABLE_WITH_FRICTION"}:
-            warnings.append({"code": "METHOD_FOUNDATION_COMPATIBILITY_WARNING", "state": state, "method_id": method_id, "foundation_id": foundation_id, "evidence": deepcopy(result.get("evidence") or [])})
-        elif state not in {"NATURAL_AFFINITY", "WORKABLE"}:
-            blockers.append({"code": "COMPATIBILITY_STATE_UNSUPPORTED", "state": state})
-        return {"blockers": blockers, "warnings": warnings}
 
     def validate_background(self, background_id: str, *, selected_route_ids: dict[str, Any] | None = None) -> dict[str, Any]:
         row = self.backgrounds.get(background_id)
@@ -3062,95 +2664,10 @@ class NonAspectAuthorityService:
             state["background"]["validation"] = deepcopy(derived["background"]["validation"])
             state["semantic_validation"] = deepcopy(derived["semantic_validation"])
             state["readiness"] = deepcopy(derived["readiness"])
-        authority_fields=("paths","primary_method_id","known_method_ids","foundation_id","compatibility_result","revision")
+        authority_fields=("paths","primary_method_id","known_method_ids","foundation_id","revision")
         readiness_fields=("status","ready","blockers","warnings","blocker_count","warning_count","authority_snapshot_hash")
         if any(derived.get(field)!=state.get(field) for field in authority_fields) or any((derived.get("readiness") or {}).get(field)!=(state.get("readiness") or {}).get(field) for field in readiness_fields):
             raise FoundryError("NS1R_IMPORTED_FINAL_STATE_SEMANTIC_MISMATCH","Imported final state differs from shared semantic derivation.")
         return state, sha256_json(state), deepcopy(ledger)
 
 
-def project_locked_method_catalog_records_from_authority(
-    authority_root: str | Path,
-    *,
-    project_root: str | Path | None = None,
-) -> list[dict[str, Any]]:
-    """Project the authenticated Method registry without constructing a DB.
-
-    DCC publication is a read-only authority operation and must not create the
-    writable ``Database`` directories used by the gameplay service.  This
-    narrow entrypoint therefore builds only the already-validated projection
-    context needed by :meth:`project_locked_method_catalog_record`, while
-    retaining that method's exact projection contract.  Identity and registry
-    bytes are checked both before and after projection so an authority change
-    during preflight fails closed.
-    """
-
-    root = Path(authority_root)
-    if root.is_symlink():
-        raise FoundryError("NS1R_AUTHORITY_POINTER_INVALID", "The non-Aspect authority root cannot be a symlink.", status_code=500)
-    root = root.resolve()
-    if not root.is_dir():
-        raise FoundryError("NS1R_AUTHORITY_POINTER_INVALID", "The non-Aspect authority root is unavailable.", status_code=500)
-    project = Path(project_root) if project_root is not None else root.parent.parent
-    if project.is_symlink():
-        raise FoundryError("NS1R_AUTHORITY_POINTER_INVALID", "The projection project root cannot be a symlink.", status_code=500)
-    project = project.resolve()
-
-    identity_path = root / "NS1R_AUTHORITY_IDENTITIES.json"
-    registry_path = root / "Tianxia_Methods_Typed_Registry_v0_6.json"
-    identity_bytes = _regular_authority_file_bytes(identity_path)
-    registry_bytes = _regular_authority_file_bytes(registry_path)
-    try:
-        identity = json.loads(identity_bytes.decode("utf-8"))
-        registry = json.loads(registry_bytes.decode("utf-8"))
-    except (UnicodeError, json.JSONDecodeError) as exc:
-        raise FoundryError(
-            "NS1R_AUTHORITY_UNAVAILABLE",
-            "The authenticated non-Aspect Method authority is unavailable or malformed.",
-            details={"error_type": type(exc).__name__},
-            status_code=500,
-        ) from exc
-    if not isinstance(identity, dict) or not isinstance(registry, dict):
-        raise FoundryError("NS1R_AUTHORITY_UNAVAILABLE", "The authenticated non-Aspect Method authority must be object JSON.", status_code=500)
-
-    # No database and no gameplay state is needed to project the catalog.
-    context = object.__new__(NonAspectAuthorityService)
-    context.authority_root = root
-    context.root = project
-    context.identity = identity
-    methods = registry.get("methods")
-    if (
-        registry.get("schema") != "Tianxia.MethodAuthorityRegistry.v0.6"
-        or registry.get("version") != "0.6"
-        or not isinstance(methods, list)
-        or len(methods) != 102
-        or any(not isinstance(method, dict) for method in methods)
-    ):
-        raise FoundryError("NS1R_AUTHORITY_COUNT_MISMATCH", "The authenticated Method registry is incomplete.", status_code=500)
-    method_ids = [method.get("method_id") for method in methods]
-    if any(not isinstance(method_id, str) or not method_id for method_id in method_ids) or len(set(method_ids)) != len(method_ids):
-        raise FoundryError("NS1R_AUTHORITY_DUPLICATE", "The authenticated Method registry contains duplicate or invalid IDs.", status_code=500)
-    if set(method_ids) != {f"METHOD-{index:03d}" for index in range(1, 103)}:
-        raise FoundryError("NS1R_AUTHORITY_ID_SET_INVALID", "The authenticated Method registry does not contain the exact Method ID set.", status_code=500)
-    declared_counts = identity.get("counts")
-    if not isinstance(declared_counts, dict) or declared_counts.get("methods") != 102:
-        raise FoundryError("NS1R_AUTHORITY_COUNT_MISMATCH", "The authenticated Method registry identity count is invalid.", status_code=500)
-
-    context.method_registry = registry
-    context.method_registry_commitment_sha256 = _hash_file(registry_path)
-    context.methods = {method["method_id"]: method for method in methods}
-    context.authority_snapshot_hash = sha256_json({name: meta["sha256"] for name, meta in sorted(identity["files"].items())})
-    records = [context.project_locked_method_catalog_record(method_id, mechanical=True) for method_id in sorted(context.methods)]
-
-    return records
-
-
-def _regular_authority_file_bytes(path: Path) -> bytes:
-    """Read one authority file without following a symlink."""
-
-    if path.is_symlink() or not path.is_file():
-        raise FoundryError("NS1R_AUTHORITY_POINTER_INVALID", "A required non-Aspect authority file is unavailable.", details={"file": path.name}, status_code=500)
-    try:
-        return path.read_bytes()
-    except OSError as exc:
-        raise FoundryError("NS1R_AUTHORITY_UNAVAILABLE", "A required non-Aspect authority file is unavailable.", details={"error_type": type(exc).__name__}, status_code=500) from exc

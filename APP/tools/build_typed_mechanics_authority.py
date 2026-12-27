@@ -298,24 +298,10 @@ def register_bible_span(sections: dict, book: str, line_start: int, line_end: in
 
 
 def compile_catalog_sections(sections: dict) -> None:
-    """Register core Methods, printed tool citations and Book 2 packet sources."""
+    """Register the Methods, printed tool citations and Book 2 packet sources."""
     book = "04_methods_and_foundations/01_cultivation_methods_catalog.md"
-    registry = json.loads((APP / "non_aspect_authority/authority/Tianxia_Methods_Typed_Registry_v0_6.json").read_bytes())
-    methods = {row["method_id"]: row for row in registry["methods"]}
     for heading in bible_sections(book, level=3):
-        method_id, name = heading.split(" — ", 1)
-        method = methods[method_id]
-        source = register_bible_section(sections, book, heading, method_id)
-        # The remaining Methods already belong to the non-Aspect registry pack.
-        if method["status"] == "LEGACY_METHOD_TYPED_CANDIDATE":
-            typed = method["source_text"]
-            sections[source["path"]][str(source["line_start"])]["core_method"] = {
-                "id": method_id, "name": name, "number": method["number"], "source": source,
-                **{field: typed[field] for field in (
-                    "resource_shape", "resource_shape_key",
-                    "breakthrough_shape", "breakthrough_shape_key", "foundation_shape", "foundation_shape_key",
-                )},
-            }
+        register_bible_section(sections, book, heading, heading.split(" — ", 1)[0])
 
     # Register the printed sections cited by the Tool Proficiency Registry.
     from character_creation.starting_proficiency_authority import tool_proficiency_registry
@@ -581,7 +567,6 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                     mechanics[key][field] = copy.deepcopy(final[field])
         if mechanics[key].get("kind") not in MANUAL_KINDS:
             _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way
-            _self_reaction_denials(mechanics[key])
         mechanics[key]["typing_status"] = "reviewed_final"
         # Reviews can explicitly withdraw automation without being labelled as
         # an implemented core merely because the entry was reviewed. Preserve

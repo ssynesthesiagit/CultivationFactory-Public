@@ -1,0 +1,41 @@
+{
+ "features": {
+  "foundation.falling_star_weight.star_ballast": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "FORCE"
+     ]
+    }
+   ]
+  },
+  "foundation.falling_star_weight.generate_loose_weight": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "forced_moved",
+     "by": "self",
+     "on": "enemy"
+    },
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self",
+     "by_within_ft": 5
+    }
+   ]
+  }
+ }
+}

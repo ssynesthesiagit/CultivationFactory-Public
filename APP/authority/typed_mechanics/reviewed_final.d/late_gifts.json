@@ -16221,7 +16221,7 @@
       "kind": "ally_attacked",
       "range_ft": 60,
       "where": {
-       "ranged": true
+       "melee": false
       }
      }
     ]

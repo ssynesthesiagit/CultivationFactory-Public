@@ -1,7 +1,6 @@
 """Primary Method lifecycle for Grow, not a second ability implementation.
 
-Uses the verified Method registry/compiler and compatibility resolver shared with
-creation. Changes are replayed between table levels; Known Methods never supply
+Uses the Methods of the book and the compiler shared with creation. Changes are replayed between table levels; Known Methods never supply
 math. The table overlay is the single commit/undo boundary (no authority DB write).
 """
 from __future__ import annotations
@@ -10,8 +9,8 @@ import copy
 from typing import Any
 
 from app.core import FoundryError
-from non_aspect_authority.method_mechanics import compile_method_mechanics
-from non_aspect_authority.service import COMPACT_TO_CANONICAL
+from non_aspect_authority.method_mechanics import compile_method_mechanics, primary_id
+from non_aspect_authority.service import CANONICAL_TO_COMPACT
 from stage2.formulas import evaluate_formula
 from . import table_advance as ta
 
@@ -24,53 +23,21 @@ def reject(message: str) -> None:
     raise FoundryError("TABLETOP_METHOD_NOT_LEGAL", message, status_code=409)
 
 
-def primary_id(sheet: dict[str, Any], fallback: str = "") -> str:
-    method = sheet.get("method") or {}
-    if fallback and not method.get("table_acquired"):
-        return fallback  # Existing creation-authority state, until Grow records its own transition.
-    if method.get("state") in ("active", "acquired") and method.get("record_id"):
-        return str(method["record_id"])
-    identity, cultivation = sheet.get("identity") or {}, sheet.get("cultivation") or {}
-    value = identity.get("primary_method_id") or cultivation.get("primary_method_id") or cultivation.get("primary_method")
-    return str((value.get("method_id") if isinstance(value, dict) else value) or fallback or "")
-
-
 def _source():
     from .table_levelup import source
     return source()
 
 
 def status(sheet: dict[str, Any], method: dict[str, Any]) -> dict[str, Any]:
-    """Only authored restrictions block; a lost future AP route is NOT incompatibility."""
-    authority = _source()
-    mid = method["method_id"]
-    foundation = sheet.get("foundation") or {}
-    fid = foundation.get("foundation_id") or foundation.get("record_id")
-    paths = ta.known(sheet)["paths"]
+    """The Foundation somebody stands on must support every Path of theirs that the Method feeds; what they reached on
+    another Path stays."""
+    foundation = _source().foundations.get((sheet.get("foundation") or {}).get("foundation_id"))
+    grants = {g["path_id"] for g in method["explicit_ap_grants"] if g["grants_attainment_points"]}
+    active = {CANONICAL_TO_COMPACT[p] for p in ta.known(sheet)["paths"]}
     reasons = []
-    constraints = (sheet.get("method_foundation_compatibility") or {}).get(mid) or {}
-    allowed = set(method.get("compatible_foundation_ids") or []) | set(constraints.get("compatible_foundation_ids") or [])
-    accepts = foundation.get("compatible_method_ids") or []
-    if fid and ((allowed and fid not in allowed) or (accepts and mid not in accepts)):
-        reasons.append("This Method does not support your Foundation, " + str(foundation.get("display_name") or "the current Foundation") + ".")
-    if fid in authority.foundations:
-        # The creation resolver treats a missing future AP route as incompatible.
-        # On a switch, historical attainment is explicitly retained, not a new AP
-        # request. Score only expressions the new Method actually routes to.
-        grants = {COMPACT_TO_CANONICAL[g["path_id"]] for g in method["explicit_ap_grants"] if g["grants_attainment_points"]}
-        result = authority.resolve_compatibility(mid, fid, [p for p in paths if p in grants])
-        if result["state"] == "INCOMPATIBLE":
-            reasons.append("This Method is incompatible with your Foundation, " +
-                           str(foundation.get("display_name") or authority.foundations[fid]["display_name"]) + ".")
-    forbidden_paths = method.get("incompatible_path_ids") or []
-    forbidden_foundations = method.get("incompatible_foundation_ids") or []
-    blocked = [p for p in paths if p in forbidden_paths or p in {COMPACT_TO_CANONICAL.get(x) for x in forbidden_paths}]
-    if blocked:
-        reasons.append("This Method conflicts with your active Paths: " +
-                       ", ".join(p.rsplit(".", 1)[-1].replace("_", " ").title() for p in blocked) + ".")
-    if fid and fid in forbidden_foundations:
-        reasons.append("This Method explicitly excludes your Foundation.")
-    return {"legal": not reasons, "reasons": list(dict.fromkeys(reasons))}
+    if foundation and grants & active - set(foundation["compatible_path_ids"]):
+        reasons.append(f"Your Foundation, {foundation['display_name']}, does not support a Path this Method feeds.")
+    return {"legal": not reasons, "reasons": reasons}
 
 
 def menu(sheet: dict[str, Any], saved: dict[str, Any], fallback: str = "") -> dict[str, Any]:
@@ -78,10 +45,9 @@ def menu(sheet: dict[str, Any], saved: dict[str, Any], fallback: str = "") -> di
     current = primary_id(sheet, fallback)
     rows = []
     for mid, method in authority.methods.items():
-        readable = method["owner_readable"]
         rows.append({"id": mid, "name": method["name"], "current": mid == current,
-                     "summary": readable["full_description"],
-                     "foundation": readable["foundation_summary"],
+                     "summary": method["text"],
+                     "foundation": method["foundation_shape"],
                      **status(sheet, method)})
     return {"primary": {"id": current, "name": (authority.methods.get(current) or {}).get("name", "No Primary Method")},
             "known": copy.deepcopy(sheet.get("known_methods") or []),
@@ -123,7 +89,7 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
 def recorded(saved: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
     """The growth record with this change of Method added."""
     out = copy.deepcopy(saved)
-    row["before"] = {k: copy.deepcopy(v) for k, v in saved.items() if k not in ("method_changes", "notes")}
+    row["before"] = {k: copy.deepcopy(v) for k, v in saved.items() if k not in ("method_changes", "notes", "foundation_status")}
     out["method_changes"].append(row)
     row["after_key"] = ta.overlay_key({k: v for k, v in out.items() if k != "method_changes"})
     return out
@@ -135,8 +101,8 @@ def undo(saved: dict[str, Any]) -> dict[str, Any]:
     row = saved["method_changes"][-1]
     if row["after_key"] != ta.overlay_key({k: v for k, v in saved.items() if k != "method_changes"}):
         reject("Undo later levels or remove later campaign gains first. Undo will not discard them.")
-    # Notes are not part of the Primary Method change; keep every note as it is now.
-    return {**copy.deepcopy(row["before"]), "notes": copy.deepcopy(saved["notes"]),
+    # Notes and the health of the Foundation are not part of the Primary Method change; both stay as they are now.
+    return {**copy.deepcopy(row["before"]), "notes": copy.deepcopy(saved["notes"]), "foundation_status": saved["foundation_status"],
             "method_changes": copy.deepcopy(saved["method_changes"][:-1])}
 
 
@@ -144,7 +110,7 @@ def install(sheet: dict[str, Any], row: dict[str, Any]) -> None:
     """Replace Method formula components in every existing Path pool; never refill."""
     authority = _source()
     method = authority.methods[row["method_id"]]
-    mechanics = compile_method_mechanics(method, authority.method_registry_commitment_sha256)
+    mechanics = compile_method_mechanics(method)
     old_method = sheet.get("method") or {}
     block = sheet["ability_scores_and_statistics"]
     primary = block.get("primary_resource") or {}
@@ -191,9 +157,9 @@ def install(sheet: dict[str, Any], row: dict[str, Any]) -> None:
     sheet["method"] = {"record_id": row["method_id"], "display_name": method["name"], "state": "active", "status": "active",
                        "mechanical_projection": True, "mechanics": mechanics, "table_acquired": True,
                        "gm": row["gm"], "source": row["source"], "note": row["note"],
-                       "resource_shape": method["source_text"]["resource_shape"],
-                       "breakthrough_shape": method["source_text"]["breakthrough_shape"],
-                       "foundation_shape": method["source_text"]["foundation_shape"],
+                       "resource_shape": method["resource_shape"],
+                       "breakthrough_shape": method["breakthrough_shape"],
+                       "foundation_shape": method["foundation_shape"],
                        "per_path_breakthrough_profiles": copy.deepcopy(method["per_path_breakthrough_profiles"])}
     from character_sheet.service import method_printed_entry
     sheet["method"]["printed_entry"] = method_printed_entry(sheet["method"])
