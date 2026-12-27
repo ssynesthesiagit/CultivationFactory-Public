@@ -147,7 +147,7 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
     ids, bundles = _install_factory(tmp_path, 'portable-wall', ['tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall'], 'Qi')
     arena = to_battlefield(normalize_map({'width_squares':12,'height_squares':12}))
     combat = CombatService(APP,tmp_path)
-    mid = combat._finish_factory_match(bundles, ids, {ids[0]:'team:a',ids[1]:'team:b'},
+    mid = combat._finish_factory_match(bundles, ids, {ids[0]:'team:factory',ids[1]:'team:opponents'},
         {ids[0]:{'x':2,'y':6},ids[1]:{'x':9,'y':6}}, arena, [ids[0]], [ids[1]],
         control_modes={aid:'MANUAL' for aid in ids}, match_seed='PORTABLE-WALL',
         display_name='Portable wall', maximum_rounds=10)['match_id']

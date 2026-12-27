@@ -23,6 +23,8 @@ import itertools
 import math
 from typing import Any
 
+from .relation_models import opposed
+
 QUESTION = "area_facets:"
 
 
@@ -160,7 +162,7 @@ def stepped_over_marks(engine: Any, mover: Any, start: Any, end: Any) -> None:
     from .typed_executor import mark_condition_id, rules
     from .typed_reactions import _rows, on_creature_event, on_event
 
-    for owner in [who for who in engine.state.actors.values() if who.active and who.team_id != mover.team_id]:
+    for owner in [who for who in engine.state.actors.values() if who.active and opposed(who, mover)]:
         for row in [row for row in _rows(engine, owner.entity_id, "on_event") if row.get("line") == "two allies"]:
             feet = widest(engine, owner, row, "within_ft")
             line = [who.position for who in engine.state.actors.values() if who.active and who.team_id == owner.team_id

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .relation_models import opposed
 from . import area_safety, effect_endings, gate2_engine, zones
 from .effect_endings import CONDITION_PREFIX
 from .history_feed import note
@@ -131,12 +132,12 @@ def _creature(judge: _Judge, creature: Any, mark: Any) -> None:
         return
     rule = dict(mark.data.get("rule") or {})
     summoner = engine.state.actors.get(str((creature.summon or {}).get("owner") or ""))
-    if summoner is not None and not rule.get("no_actions") and (row["select"] == "any" or summoner.team_id != judge.owner.team_id) and \
+    if summoner is not None and not rule.get("no_actions") and (row["select"] == "any" or opposed(summoner, judge.owner)) and \
             judge.stops(f"summon|{creature.entity_id}", area_safety._summoning_dc(engine, creature),
                         _superior(zone, None, int(_numbers(engine, summoner).get("cl") or 1)), summoner):
         rule.update(no_actions=True, no_reactions=True, speed_zero=True)
         note(engine, zone.source_definition_id, judge.owner, f"{creature.display_name} is suppressed.", (creature,))
-    if row["select"] == "any" or creature.team_id != judge.owner.team_id:
+    if row["select"] == "any" or opposed(creature, judge.owner):
         dc = effect_endings.cultivation_dc(engine, creature)
         quiet = [key for key in _magic_items(engine, creature) if judge.stops(f"item|{creature.entity_id}|{key}", dc, False, creature)]
         if quiet:

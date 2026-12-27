@@ -10,11 +10,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from .relation_models import Relations
+from .relation_models import NEUTRAL_TEAM, SIDES, Relations
 from .effect_eligibility import source_ability
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
-NEUTRAL_TEAM = 'team:neutral'
 SOURCE = 'system:combat.relations'
 
 
@@ -89,8 +88,8 @@ def validate_change(engine, change):
             raise ValueError('Choose teams present in this fight.')
     elif change.subject not in state.actors or (change.kind in {'ACTOR_RELATION', 'SCENE_OPPOSITION'} and change.other not in state.actors):
         raise ValueError('Choose creatures present in this fight.')
-    elif change.kind == 'ACTOR_SIDE' and not change.other.startswith('team:'):
-        raise ValueError('A side needs a team identifier.')
+    elif change.kind == 'ACTOR_SIDE' and change.other not in SIDES:
+        raise ValueError('Choose one of the sides of this fight.')
 
 
 def command_candidate(engine, change):
@@ -121,8 +120,8 @@ def apply_change(engine, change):
     """Apply one validated command inside the native recorded transaction.
 
     Existing effects and recipient lists remain intact. Actor pair overrides
-    survive a side change; change those pairs explicitly when desired. Owned
-    companions do not silently follow an owner: change each creature explicitly.
+    survive a side change; change those pairs explicitly when desired. The
+    creatures somebody commands change sides with them.
     """
     validate_change(engine, change)
     if change.kind == 'SCENE_OPPOSITION':
@@ -136,10 +135,12 @@ def apply_change(engine, change):
         actor = engine.state.actors[change.subject]
         previous = actor.team_id
         side = team_label(engine, change.other, exclude=actor.entity_id)
-        actor.team_id = change.other
-        engine._append_event('ACTOR_SIDE_CHANGED', SOURCE, actor_id=actor.entity_id,
-            payload={'team_id': actor.team_id, 'previous_team_id': previous,
-                     'log': f'{actor.display_name} joins {side} until their side changes again. This costs no action; effects already on creatures stay on them.'})
+        for one in (actor, *(a for a in actors if a.owner_id == actor.entity_id and a.team_id == previous)):
+            one.team_id = change.other
+            engine._append_event('ACTOR_SIDE_CHANGED', SOURCE, actor_id=one.entity_id,
+                payload={'team_id': one.team_id, 'previous_team_id': previous,
+                         'log': f'{one.display_name} is neutral now and keeps out of the fight.' if change.other == NEUTRAL_TEAM
+                         else f'{one.display_name} joins {side}.'})
     else:
         table = (engine.state.relations or Relations()).model_copy(deep=True)
         pairs = table.teams if change.kind == 'TEAM_RELATION' else table.actors

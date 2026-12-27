@@ -14,6 +14,7 @@ from contextlib import contextmanager
 from typing import Any
 from dataclasses import dataclass
 from collections.abc import Callable, Sequence
+from .relation_models import opposed
 from .gate2_runtime_models import LegalCandidate, Position
 
 
@@ -557,7 +558,7 @@ def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
     from .targeting import line_of_effect
     found = [other for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id)
              if other.active and other.entity_id != actor.entity_id
-             and (row.get('chosen_after_arrival') or other.team_id != actor.team_id)
+             and (row.get('chosen_after_arrival') or opposed(other, actor))
              and engine._distance_actor_to_actor(actor, other) <= int(radius)
              and (not row.get('chosen_after_arrival') or line_of_effect(engine, actor, target=other))]
     if row.get('chosen_after_arrival'):
@@ -853,7 +854,7 @@ def reposition(ctx, row):
         # subject retreats from enemies. Legal cells and deterministic ties only.
         from .target_knowledge import can_see
         peers = [other for other in engine.state.actors.values() if other.active
-                 and other.entity_id != subject.entity_id and other.team_id != controller.team_id]
+                 and other.entity_id != subject.entity_id and opposed(other, controller)]
         peers = [other for other in peers if can_see(engine, controller, other)]
         prey = [other for other in peers if row.get("to_strike") and (row["to_strike"] is True or _in_state(engine, controller, other, row["to_strike"]))]
         def score(cell):
@@ -1054,7 +1055,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
               else (f" {ctx.target.display_name} cannot make an Opportunity Attack against you because of this step."
                     if row.get('no_oa_from_target') and ctx.target else ''))
     # Nobody asked: it stays, unless the walk leads through foes (a technique that lets it pass creatures).
-    foes = {other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id}
+    foes = {other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)}
     best = max(options, key=lambda key: (len(foes.intersection(options[key].canonical_path)), -options[key].movement_cost_ft))
     preferred = best if foes.intersection(options[best].canonical_path) else stay
     chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,

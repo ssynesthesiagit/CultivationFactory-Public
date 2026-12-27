@@ -315,7 +315,7 @@ def owned_climber(talents):
     }))
     engine = Gate4ControllerEngine(ROOT, match_seed='roof-owned-abilities', typed_bundles=(bundle, foe_bundle()),
         battlefield=arena, roster_setup={'primary_actor_ids': [me, FOE],
-            'team_by_actor': {me: 'team:a', FOE: 'team:b'},
+            'team_by_actor': {me: 'team:factory', FOE: 'team:opponents'},
             'starting_positions': {me: {'x': 3, 'y': 5}, FOE: {'x': 0, 'y': 11}}})
     engine.state.current_actor_id = me
     engine.state.current_slot_index = engine.state.initiative_order.index(me)

@@ -51,7 +51,7 @@ def _sheet(talents, aspect):
 def _fight(talents, aspect, seed):
     engine = Gate2Engine(ROOT, match_seed=seed,
                          typed_bundles=(compile_character(_sheet(talents, aspect), actor_id=ME), foe_bundle()),
-                         roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                         roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                                        "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 9, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
@@ -82,13 +82,13 @@ def _table(mine, theirs, seed, *, aspect="tianxia.aspect.talismans", their_aspec
     own intent path (hunt 74 review: a fix that answers "you are being targeted" has to be exercised by an
     ability actually being cast, not by calling the reaction hook by hand). ``with_enemy`` adds the stock
     fighter on the far team, for the case that needs a real hostile creature to aim at."""
-    roster, teams, places = [ME, their_id], {ME: "team:a", their_id: "team:a" if same_team else "team:b"}, \
+    roster, teams, places = [ME, their_id], {ME: "team:factory", their_id: "team:factory" if same_team else "team:opponents"}, \
         {ME: {"x": 3, "y": 6}, their_id: {"x": 4, "y": 6}}
     bundles = [compile_character(_sheet(mine, aspect), actor_id=ME),
                compile_character(_sheet(theirs, their_aspect or aspect), actor_id=their_id)]
     if with_enemy:
         roster.append(FOE)
-        teams[FOE] = "team:b"
+        teams[FOE] = "team:opponents"
         places[FOE] = {"x": 6, "y": 6}
         bundles.append(foe_bundle())
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=tuple(bundles),

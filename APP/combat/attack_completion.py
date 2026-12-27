@@ -1,6 +1,7 @@
 """Transactional reactions after one attack and all of its typed hit/miss riders."""
 from contextlib import contextmanager
 from copy import deepcopy
+from .relation_models import opposed
 from . import victory
 from .attack_notifications import AttackNotice
 
@@ -151,7 +152,7 @@ def continue_chain(engine, notice, intent):
             if weapon_allowed(engine, actor, follow, effect=attack) is False:
                 continue
             pool = [a for a in engine.state.actors.values()
-                    if a.active and a.entity_id not in visited and a.team_id != actor.team_id
+                    if a.active and a.entity_id not in visited and opposed(a, actor)
                     and located(engine, actor, a)
                     and targeting.reason(engine, actor, a, follow) is None
                     and targeting.in_range(engine, actor, a, follow)]

@@ -39,7 +39,7 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
-        bundles, [ATTACKER, DEFENDER], {ATTACKER: "team:a", DEFENDER: "team:b"},
+        bundles, [ATTACKER, DEFENDER], {ATTACKER: "team:factory", DEFENDER: "team:opponents"},
         {ATTACKER: {"x": 2, "y": 6}, DEFENDER: {"x": 8, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ATTACKER], [DEFENDER],
         control_modes={ATTACKER: "MANUAL", DEFENDER: "MANUAL"},

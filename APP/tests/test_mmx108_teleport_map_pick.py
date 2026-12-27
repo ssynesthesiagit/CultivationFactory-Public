@@ -66,7 +66,7 @@ def _table(tmp_path, *, owner_talents=(EMPTY_STEP,), owner_mode="MANUAL"):
     table = TabletopService(combat, tmp_path)
     arena = combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True)
     mid = combat._finish_factory_match(
-        bundles, [OWNER, FOE], {OWNER: "team:a", FOE: "team:b"},
+        bundles, [OWNER, FOE], {OWNER: "team:factory", FOE: "team:opponents"},
         {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}, arena, [OWNER], [FOE],
         control_modes={OWNER: owner_mode, FOE: "MANUAL"}, match_seed="MMX108",
         display_name="MMX108 Map Pick", maximum_rounds=6)["match_id"]
@@ -183,7 +183,7 @@ def test_an_ai_creature_picks_its_own_square():
     bundle = compile_character(owner_sheet, actor_id=OWNER)
     _unbind(bundle, EMPTY_STEP)
     engine = Gate4ControllerEngine(ROOT, match_seed="MMX108AI", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
+                                   roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:factory", FOE: "team:opponents"},
                                                  "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 14, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(OWNER)
     engine.state.current_actor_id = OWNER

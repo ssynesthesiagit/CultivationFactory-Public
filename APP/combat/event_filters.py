@@ -189,6 +189,7 @@ from __future__ import annotations
 
 import itertools
 from typing import Any
+from .relation_models import opposed
 from .attack_delivery import is_ranged
 from .source_expressions import is_path_or_subpath_feature
 from .mark_limits import count
@@ -315,12 +316,12 @@ def _related(engine: Any, owner: Any, who: Any, relation: str) -> bool:
     if relation == "enemy or hazard":
         from .damage_context import frame
 
-        return bool(frame(engine)["hazard"]) or who is not None and who.team_id != owner.team_id
+        return bool(frame(engine)["hazard"]) or who is not None and opposed(who, owner)
     if who is None:
         return False
     own, friend = who is owner, who.team_id == owner.team_id
     servant = (who.summon or {}).get("owner") == owner.entity_id
-    stands = {"self": own, "ally": friend and not own, "team": friend, "enemy": not friend, "other": not own, "any": True,
+    stands = {"self": own, "ally": friend and not own, "team": friend, "enemy": opposed(who, owner), "other": not own, "any": True,
               "servant": servant, "retinue": own or servant, "master": (owner.summon or {}).get("owner") == who.entity_id}.get(relation)
     if stands is None:
         from .summons import of_group
@@ -584,7 +585,7 @@ def _changed_aspect(engine: Any, actor: Any, line: dict[str, Any]) -> bool:
 
 def _short(engine: Any, who: Any, less: int) -> bool:
     return all(engine._distance_actor_to_actor(who, foe) > who.movement_remaining_ft - less + 5 for foe in engine.state.actors.values()
-               if foe.active and foe.team_id != who.team_id)
+               if foe.active and opposed(foe, who))
 
 
 def last_turn(engine: Any, actor: Any) -> set[str]:
@@ -843,7 +844,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         where, _, kinds = state.partition(" ground ")
         return _on_ground(engine, who, set(kinds.split(",")), 1 if where == "beside" else 0)
     if state.startswith("beside "):  # "beside 2": at least that many of its enemies stand next to it
-        return sum(other.active and other.team_id != who.team_id and engine._distance_actor_to_actor(other, who) <= 5
+        return sum(other.active and opposed(other, who) and engine._distance_actor_to_actor(other, who) <= 5
                    for other in engine.state.actors.values()) >= int(state[7:])
     if state.startswith("low "):
         from .falling import plan_distance
@@ -907,7 +908,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not any(other.active and other.current_hp > 0 and other.team_id == who.team_id and other.entity_id != who.entity_id
                        for other in engine.state.actors.values())
     if state == "covered":  # behind cover from an enemy
-        return any(foe.active and foe.team_id != who.team_id and engine._cover_bonus_actor_to_actor(foe, who)
+        return any(foe.active and opposed(foe, who) and engine._cover_bonus_actor_to_actor(foe, who)
                    for foe in engine.state.actors.values())
     if state.startswith("kind "):  # "kind spirit": what sort of creature it is
         from .creature_types import matches
@@ -1326,7 +1327,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("within "):  # "within 5": that close to the owner
         return engine._distance_actor_to_actor(owner, who) <= int(state[7:])
     if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it
-        return any(other.active and other is not who and other.team_id != owner.team_id and engine._distance_actor_to_actor(other, who) <= int(state[8:])
+        return any(other.active and other is not who and opposed(other, owner) and engine._distance_actor_to_actor(other, who) <= int(state[8:])
                    for other in engine.state.actors.values())
     if state == "beside_wall":  # "within reach of a solid surface": a face it could hold (combat/roof_movement.faces)
         from .roof_movement import faces
@@ -1390,7 +1391,7 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
         from .ability_checks import ability_modifier
         from .target_knowledge import can_see
 
-        near = sum(1 for foe in engine.state.actors.values() if foe.active and foe.team_id != owner.team_id
+        near = sum(1 for foe in engine.state.actors.values() if foe.active and opposed(foe, owner)
                    and engine._distance_actor_to_actor(owner, foe) <= line["foe_within_ft"] and can_see(engine, owner, foe)
                    and (not line.get("foe_is") or _in_state(engine, owner, foe, line["foe_is"])))
         if near <= (max(1, ability_modifier(owner, line["foes_over"], engine=engine)) if line.get("foes_over") else 0):

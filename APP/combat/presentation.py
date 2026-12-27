@@ -12,6 +12,7 @@ from .gate2_runtime_content import ACTIONS
 from .footprints import ActorFootprintProjection, project_actor_footprint
 from .gate2_runtime_models import ActionDefinition, LegalCandidate, Position
 from .models import StrictModel
+from .relation_models import SIDES
 from .summons import never_entered_play
 
 
@@ -200,7 +201,6 @@ class CombatSheetProjection(StrictModel):
     entity_id: str
     display_name: str
     team_id: str
-    runtime_team_id: str
     team_display_name: str
     team_index: int
     primary_combatant: bool
@@ -233,7 +233,6 @@ class CombatSheetProjection(StrictModel):
 
 class TeamPresentation(StrictModel):
     team_id: str
-    runtime_team_ids: tuple[str, ...]
     display_name: str
     team_index: int
     actor_ids: tuple[str, ...]
@@ -519,17 +518,10 @@ class CombatPresentationProjector:
                    for row in actor_rows for condition in (row.get("conditions") or {}).values()
                    if condition.get("condition_id") == "condition:typed.mounted"}
         actors: list[CombatSheetProjection] = []
-        team_runtime_ids: dict[str, set[str]] = defaultdict(set)
         team_actor_ids: dict[str, list[str]] = defaultdict(list)
         # Each fighter's team number, worked out before the loop so a condition can be read against
         # whoever applied it even when that fighter is projected later (combat/condition_tone.py).
-        team_index_by_actor: dict[str, int] = {}
-        for row in actor_rows:
-            row_id = str(row["entity_id"])
-            row_catalog = projection_by_actor.get(row_id)
-            if row_catalog is None and row.get("owner_id"):
-                row_catalog = projection_by_actor.get(str(row["owner_id"]))
-            team_index_by_actor[row_id] = 99 if row_catalog is None else row_catalog["team_index"]
+        team_index_by_actor = {str(row["entity_id"]): SIDES[row["team_id"]][1] for row in actor_rows}
 
         for actor in actor_rows:
             actor_id = str(actor["entity_id"])
@@ -545,12 +537,8 @@ class CombatPresentationProjector:
                     actor_id=actor_id,
                     message="The actor is present in match state but has no exact accepted catalog projection.",
                 ))
-                team_id = str(actor.get("team_id") or "team:unassigned")
-                team_display = _humanize(team_id) or "Unassigned"
-                team_index = 99
-            else:
-                team_id, team_display, team_index = catalog_row["team_id"], catalog_row["team_display_name"], catalog_row["team_index"]
-            team_runtime_ids[team_id].add(str(actor.get("team_id") or team_id))
+            team_id = str(actor["team_id"])
+            team_display, team_index = SIDES[team_id]
             team_actor_ids[team_id].append(actor_id)
 
             resources = tuple(
@@ -680,7 +668,6 @@ class CombatPresentationProjector:
                 entity_id=actor_id,
                 display_name=str(actor["display_name"]),
                 team_id=team_id,
-                runtime_team_id=str(actor.get("team_id") or team_id),
                 team_display_name=team_display,
                 team_index=team_index,
                 primary_combatant=bool(actor.get("primary_combatant")),
@@ -719,13 +706,8 @@ class CombatPresentationProjector:
             presentation_findings.extend(actor_findings)
 
         teams = tuple(
-            TeamPresentation(
-                team_id=team_id,
-                runtime_team_ids=tuple(sorted(team_runtime_ids[team_id])),
-                display_name=next(actor.team_display_name for actor in actors if actor.team_id == team_id),
-                team_index=next(actor.team_index for actor in actors if actor.team_id == team_id),
-                actor_ids=tuple(team_actor_ids[team_id]),
-            )
+            TeamPresentation(team_id=team_id, display_name=SIDES[team_id][0], team_index=SIDES[team_id][1],
+                             actor_ids=tuple(team_actor_ids[team_id]))
             for team_id in sorted(team_actor_ids)
         )
         return CombatPresentationProjection(

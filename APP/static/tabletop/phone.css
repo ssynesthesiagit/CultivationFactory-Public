@@ -32,7 +32,7 @@ body.tt-table { --pad: var(--space-2); grid-template: auto auto minmax(0, 1fr) /
 
 /* ---------- panels */
 body:not([data-drawer="log"]) .tt-story, body:not([data-drawer="aim"]) #ttAim, body:not([data-drawer="list"]) .tt-dock-body, body:not([data-drawer="look"]) #ttInspector,
-body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate-tools, .tt-plate .number:not(.number-hp)), .tt-map-tools, #ttStorySize { display: none !important; }
+body:not([data-drawer="you"]) :is(#ttFighterState, .tt-plate .tt-plate-tools, .tt-plate .number:not(.number-hp)), .tt-map-tools, #ttStorySize { display: none !important; }
 .tt-table :is(.tt-story, .tt-corner, .tt-aim, .tt-dock-body) { position: absolute; z-index: 5; inset: auto 0 0; max-height: 72%; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--pad) var(--space-3);
   border: 0; border-top: 1px solid var(--cf-line-strong); border-radius: 14px 14px 0 0; background: var(--cf-panel); box-shadow: 0 -8px 24px color-mix(in srgb, var(--cf-shadow) 40%, transparent); animation: tt-rise-in 160ms ease-out; }
 .tt-table .tt-story { inset: 0 0 auto; z-index: 7; height: 72%; overflow: hidden; border-radius: 0 0 14px 14px; animation-name: tt-drop-in; }

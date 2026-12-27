@@ -5,6 +5,7 @@ Attack queries retain historical visibility and ability restrictions. Effect
 queries separate physical blockage from obscurement and may originate at a
 single point instead of impersonating a creature with its whole footprint.
 """
+from .relation_models import opposed
 from .space import SurfacePoint, point, position, projection, ray as spatial_ray, surface_ray
 from .hold_position import grappled_by
 
@@ -466,7 +467,7 @@ def breach(engine: Any, actor: Any) -> tuple[int, int] | None:
     from .targeting import line_of_effect
 
     observed = roster(engine)
-    hostiles = [other for other in (engine.state.actors.values() if observed is None else observed) if other.active and other.team_id != actor.team_id]
+    hostiles = [other for other in (engine.state.actors.values() if observed is None else observed) if other.active and opposed(other, actor)]
     if not hostiles or any(line_of_effect(engine, actor, target=other) for other in hostiles):
         return None
     nearest = min(hostiles, key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
@@ -790,7 +791,7 @@ def tactical(engine: Any, actor: Any, action: Any, out: list[Any]) -> list[Any]:
     from .candidate_knowledge import roster
     observed = roster(engine)
     hostiles = [other for other in (engine.state.actors.values() if observed is None else observed)
-                if other.active and other.team_id != actor.team_id]
+                if other.active and opposed(other, actor)]
     if not hostiles or any(engine._distance_actor_to_actor(actor, other) <= 5 for other in hostiles):
         return out
     hurt = actor.current_hp * 2 <= actor.maximum_hp

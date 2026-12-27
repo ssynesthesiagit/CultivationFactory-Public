@@ -7,6 +7,7 @@ exclusive save/attack outcomes use their larger risk. Explicit self harm is an
 activation cost, separate from collateral harm caused by the chosen placement.
 """
 from dataclasses import replace
+from .relation_models import opposed
 from .effect_harm import rows, classify_effect
 from .read_queries import pure, projected_pass
 from . import zones
@@ -460,7 +461,7 @@ def raised_near(engine: Any, actor: Any, feet: int, what: str) -> dict[str, Any]
     found = {}
     for zone in zones.typed_zones(engine):
         owner = engine.state.actors.get(zone.owner_id)
-        if (what == "any" or zone.trigger_profile.get(what)) and _stored(engine, zone) and owner is not None and owner.team_id != actor.team_id and zone.affected_cells:
+        if (what == "any" or zone.trigger_profile.get(what)) and _stored(engine, zone) and owner is not None and opposed(owner, actor) and zone.affected_cells:
             cell = min(zone.affected_cells, key=lambda cell: (engine._distance_actor_to_cell(actor, cell), cell.x, cell.y))
             if engine._distance_actor_to_cell(actor, cell) <= feet:
                 found[zone.zone_id] = (cell, _label(engine, zone))
@@ -613,7 +614,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         from .needle import CHOICE, ask, checkpoint_id
 
         hostile = [z.zone_id for z in found if (engine.state.actors.get(z.owner_id) is not None
-                                                 and engine.state.actors[z.owner_id].team_id != actor.team_id)]
+                                                 and opposed(engine.state.actors[z.owner_id], actor))]
         labels = {z.zone_id: _label(engine, z) for z in found}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "area_suppression", cell.x, cell.y), actor, CHOICE + "area_suppression",
                      list(labels), labels=labels, preferred=hostile, name=ctx.action.display_name,
@@ -702,7 +703,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
                     "label": f"{effect_endings.name(item, kind)} on {holder.display_name}"})
     makers = {key: engine.state.actors.get(str(found["maker"])) for key, found in patterns.items()}
     if row.get("hostile"):
-        patterns = {key: found for key, found in patterns.items() if makers[key] is not None and makers[key].team_id != actor.team_id}
+        patterns = {key: found for key, found in patterns.items() if makers[key] is not None and opposed(makers[key], actor)}
     if not patterns:
         ctx.rider(f"{ctx.action.display_name}: nothing there that it can end.")
         return
@@ -744,7 +745,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     back = row.get("feedback")
     for maker_id, count in undone.items() if back else ():
         maker = engine.state.actors.get(str(maker_id))
-        if maker is not None and maker.active and maker.team_id != actor.team_id:
+        if maker is not None and maker.active and opposed(maker, actor):
             dice = {**back["dice"], "count": int(back["dice"]["count"]) * min(count, int(back["most"]))}
             typed_executor.run_effects(replace(ctx, targets=[maker], target=maker), [{
                 "type": "save", "ability": back["ability"], "dc": "technique_save_dc", "on_success": [{"type": "half_damage"}, *copy.deepcopy(back.get("on_success") or [])],
@@ -978,8 +979,8 @@ def ai_only_against_foes(engine: Any, actor: Any, candidate: Any, action: Any) -
         return None
     construct = _construct(engine, cell) if row.get("construct") and not row.get("magical_only") else None
     if construct is not None:
-        return construct.team_id != actor.team_id
-    return any(engine.state.actors.get(z.owner_id) is not None and engine.state.actors[z.owner_id].team_id != actor.team_id
+        return opposed(construct, actor)
+    return any(engine.state.actors.get(z.owner_id) is not None and opposed(engine.state.actors[z.owner_id], actor)
                for z in areas_at(engine, cell, row.get("excludes") or (), magical_only=bool(row.get("magical_only"))))
 
 

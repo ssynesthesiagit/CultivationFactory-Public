@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .relation_models import opposed
 from .gate2_runtime_models import ActorState
 
 HIDDEN = "condition:typed.hidden"
@@ -32,7 +33,7 @@ def sees(engine: Any, viewer: ActorState, target: ActorState) -> bool:
 
 
 def foes(engine: Any, actor: ActorState) -> list[ActorState]:
-    return [other for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    return [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
 
 
 def concealment_permission(engine: Any, actor: ActorState, inside: str | None = None) -> bool:

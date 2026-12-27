@@ -33,7 +33,7 @@ def crowd(tmp_path):
     combat = CombatService(S.ROOT,tmp_path); table=TabletopService(combat,tmp_path)
     arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     mid=combat._finish_factory_match(bundles,ids,
-        {who:'team:a' if who in (S.THIEF,S.ALLY) else 'team:b' for who in ids},
+        {who:'team:factory' if who in (S.THIEF,S.ALLY) else 'team:opponents' for who in ids},
         {who:{'x':x,'y':y} for who,(x,y) in zip(ids,positions)}, arena,
         [S.THIEF],[who for who in ids if who != S.THIEF],
         control_modes={who:'MANUAL' for who in ids},match_seed='A2SCOUNDRE-crowd',display_name='Scoundrel PB limit',maximum_rounds=10)['match_id']

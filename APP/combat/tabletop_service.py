@@ -2192,6 +2192,22 @@ class TabletopService:
     @_notify_driver
     @_one_at_a_time
     @_pending_writer
+    def change_side(self, match_id: str, actor_id: str, team_id: str) -> dict[str, Any]:
+        """Put somebody on another side of the fight, or on none, while it runs."""
+        session = self.fights.session(match_id)
+        header = self.combat.decision_header(match_id, session)
+        if header and self._pending_action(match_id, header["context"]):
+            raise TabletopError("TABLETOP_PENDING", "Answer the open question first.", 409)
+        try:
+            self.combat.change_side(session, actor_id, team_id)
+        except ValueError as exc:
+            raise TabletopError("TABLETOP_SIDE_INVALID", str(exc), 409) from exc
+        self.fights.committed(match_id)
+        return {"status": "COMMITTED"}
+
+    @_notify_driver
+    @_one_at_a_time
+    @_pending_writer
     def auto_step(self, match_id: str, after: int, reactions: list[dict[str, Any]] | None = None,
                   decision_id: str | None = None, state_version: int | None = None, *, defer_menu=False,
                   _receipt=False) -> dict[str, Any]:

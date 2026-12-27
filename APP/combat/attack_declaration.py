@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
+from .relation_models import opposed
+
 
 def can_target(engine, actor, target, source_id, *, action=None, effect=None, typed_profile=None, range_ft=None):
     """Voluntary attack-recipient query for Challenge and reaction consumers.
@@ -130,7 +132,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             continue
         step = next(effect for effect in row["effects"] if effect.get("type") == "redirect_attack")
         if step.get("onto") == "another":  # "redirect it into another legal target in range": of the reactor's choice
-            others = sorted((foe for foe in engine.state.actors.values() if foe is not ally and foe.team_id != bystander.team_id
+            others = sorted((foe for foe in engine.state.actors.values() if foe is not ally and opposed(foe, bystander)
                              and legal_target(engine, attacker, foe, range_ft)), key=lambda foe: (foe.current_hp, foe.entity_id))
             taker = others[0] if others else None
         else:
@@ -189,7 +191,7 @@ def turn_targets(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any],
     near, reach = (reactor, effect["range_ft"]) if effect.get("range_ft") else (
         attacker, effect.get("from_attacker_ft") or spec.get("range_ft") or spec.get("reach_ft"))
     return sorted((foe for foe in engine.state.actors.values()
-                   if foe.team_id != reactor.team_id and foe is not attacker and legal_target(engine, near, foe, reach)),
+                   if opposed(foe, reactor) and foe is not attacker and legal_target(engine, near, foe, reach)),
                   key=lambda foe: (foe.current_hp, foe.entity_id))
 
 
@@ -222,7 +224,7 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
 
         feet = spec.get("range_ft") if feet == "attack" else feet
         foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
-                                                 if foe.team_id != ctx.actor.team_id and legal_target(engine, ctx.actor, foe, feet)}}
+                                                 if opposed(foe, ctx.actor) and legal_target(engine, ctx.actor, foe, feet)}}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),
                      labels={key: foe.display_name for key, foe in foes.items()}, name=ctx.action.display_name,
                      prompt=f"{ctx.action.display_name}: choose who the attack strikes instead.") if len(foes) > 1 else []

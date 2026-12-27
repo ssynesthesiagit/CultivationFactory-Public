@@ -52,10 +52,10 @@ test("fight setup caps each side and disables the add button", async () => {
   assert.ok(builder.startsWith("async function buildFightBuilder()"));
   vm.runInContext(builder, context);
   await vm.runInContext("buildFightBuilder()", context);
-  assert.equal(sides.length, 2);
+  assert.deepEqual(sides.map(side => side.slots.length), [1, 1, 0]);  // the neutral side may stay empty
   for (const side of sides) {
     const add = side.host.parent.querySelector("button");
-    for (let i = 1; i < MAX_FIGHTERS_PER_SIDE; i++) add.click();
+    while (side.slots.length < MAX_FIGHTERS_PER_SIDE) add.click();
     assert.equal(side.slots.length, MAX_FIGHTERS_PER_SIDE);
     assert.equal(add.disabled, true);
     assert.equal(add.title, `Up to ${MAX_FIGHTERS_PER_SIDE} fighters per side`);

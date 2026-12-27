@@ -101,7 +101,7 @@ def corridor_table(tmp_path, *, hazard=False):
     combat = CombatService(ROOT, tmp_path)
     session = combat.persistence.create_match(match_seed='LOCK21-DAMAGE-2', battlefield=arena,
         typed_bundles=(foe_bundle(), foe_bundle(FOE2)),
-        roster_setup={'primary_actor_ids': [FOE, FOE2], 'team_by_actor': {FOE: 'a', FOE2: 'b'},
+        roster_setup={'primary_actor_ids': [FOE, FOE2], 'team_by_actor': {FOE: 'team:factory', FOE2: 'team:opponents'},
             'starting_positions': {FOE: {'x': 1, 'y': 4}, FOE2: {'x': 10, 'y': 4}}})
     for actor_id in (FOE, FOE2):
         combat.set_controller_mode(session.match_id, actor_id=actor_id, controller_mode='MANUAL')

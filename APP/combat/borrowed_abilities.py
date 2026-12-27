@@ -43,6 +43,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .relation_models import opposed
+
 PREFIX = "system:borrowed."
 HELD = "condition:typed.borrowed_ability"
 QI = "resource:core.qi"
@@ -202,7 +204,7 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
         if first == ["second"]:
             casts.reverse()
     reached = [_caught(engine, actor, *cast) for cast in casts] if row.get("both") else [[]]
-    twice = [other for other in reached[0] if other.team_id != actor.team_id and all(other in some for some in reached[1:])] if len(reached) > 1 else []
+    twice = [other for other in reached[0] if opposed(other, actor) and all(other in some for some in reached[1:])] if len(reached) > 1 else []
     for action, start, target, spot in casts:
         if not target.active or not row.get("paid") and not engine._can_pay(actor, action.costs, source_id=action.source_definition_id):
             continue
@@ -321,7 +323,7 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
     reach = aims[action.source_definition_id]
     who = engine.state.actors
     if not reach.keys() & who.keys():
-        name, foes = action.display_name, [one.position for one in bodies if one.team_id != actor.team_id]
+        name, foes = action.display_name, [one.position for one in bodies if opposed(one, actor)]
         ids = sorted(reach, key=lambda key: min((engine.grid.distance_ft(reach[key][2], foe) for foe in foes), default=0))
         at = pick(engine, actor, MOVE_QUESTION + "place", name, ids, subject=actor, preferred=ids[:1], optional=True,
                   labels={key: f"Put it at {reach[key][2].x},{reach[key][2].y}" for key in ids}, trigger=f"{name}: where?", prompt_context={"action_name": name})

@@ -37,6 +37,8 @@ import copy
 from dataclasses import replace
 from typing import Any
 
+from .relation_models import opposed
+
 
 
 def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
@@ -78,7 +80,7 @@ def _burst_center(ctx: Any, burst: dict[str, Any]) -> Any:
     from .save_context import pick
 
     engine, me = ctx.engine, ctx.actor
-    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != me.team_id]
+    foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, me)]
     cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(me.position, burst["within_ft"] // engine.grid.square_size_ft)
              if _legal_center(engine, cell)}
     order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
@@ -124,7 +126,7 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
     engine, me = ctx.engine, ctx.actor
     starts = _places(ctx, row["from"], first)
     bodies = [other for other in engine.state.actors.values() if other.active]
-    aims = _places(ctx, row["to"], first) if row.get("to") else [(foe.display_name, foe.position) for foe in bodies if foe.team_id != me.team_id]
+    aims = _places(ctx, row["to"], first) if row.get("to") else [(foe.display_name, foe.position) for foe in bodies if opposed(foe, me)]
     ways = {}
     for place, (label, at) in enumerate(starts):
         for goal, (toward, aim) in enumerate(aims):
@@ -138,7 +140,7 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
             inside = lambda cell, at=at, aim=aim, area=area: in_area(engine, at, aim, cell, area)
             caught = [other for other in bodies if other is not me and inside(other.position)]
             for struck in (False, True) if row.get("may_include_first") and first in caught and label != first.display_name else (False,):
-                count = sum((1 if other.team_id != me.team_id else 0) for other in caught if struck or other is not first)
+                count = sum((1 if opposed(other, me) else 0) for other in caught if struck or other is not first)
                 text = f"From {label} {'to' if row.get('to') else 'toward'} {toward}" + (f", {first.display_name} too" if struck else "") + f" ({count} caught)"
                 ways[f"{place}:{goal}:{int(struck)}"] = (count, text, inside, struck, at, aim)
     if row.get("to") == ["targets"]:
@@ -315,24 +317,24 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         count = min(count, len(mine) - pair.get("leave", 0))
         if count <= 0:
             return []
-    preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if other.team_id != actor.team_id][:1]
+    preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if opposed(other, actor)][:1]
     default_count = None
     automatic = True
     default = "first"
     prefer, side = row.get("prefer"), row.get("automatic_recipients")
     automatic_ids = None
     if prefer == "hostile_or_decline":
-        automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
+        automatic_ids = [other.entity_id for other in others if opposed(other, actor)]
         preferred = automatic_ids[:count]
         automatic = bool(preferred)
         default = "first" if preferred else "decline"
         default_count = len(preferred)
     elif prefer in ("all_hostile", "all"):
-        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if prefer == "all" or other.team_id != actor.team_id]]))[:count]
+        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if prefer == "all" or opposed(other, actor)]]))[:count]
         default_count = len(preferred)
     if side in {"enemies", "allies", "allies_and_self"}:
         automatic_ids = [other.entity_id for other in others
-                         if (other.team_id != actor.team_id if side == "enemies"
+                         if (opposed(other, actor) if side == "enemies"
                              else other.team_id == actor.team_id and
                              (side == "allies_and_self" or other is not actor))]
     nth = ctx.damage_cache["_picks"] = ctx.damage_cache.get("_picks", 0) + 1  # one use may ask twice with nothing happening in between

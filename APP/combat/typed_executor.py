@@ -29,6 +29,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, NamedTuple
 
+from .relation_models import opposed
 from .effect_rows import walk_effects
 from .gate2_runtime_models import ActionDefinition, ActorState, DiceSpec, LegalCandidate, ActionIntent, Position, RollRecord
 from rule_files import rule_json
@@ -866,7 +867,7 @@ def _declared_subjects(ctx: Context, effect: dict[str, Any], *, harmful: bool) -
             found = [subject for subject in found if subject.entity_id != ctx.actor.entity_id]
         policy = harmful_effect_scope(area, effect, inherited=getattr(ctx, "area_harmful_scope", None)) if harmful else None
         if applies == "enemies_in_area" and policy not in {"all", "other_creatures"}:
-            return [subject for subject in found if subject.team_id != ctx.actor.team_id]
+            return [subject for subject in found if opposed(subject, ctx.actor)]
         if applies in {"allies_in_area", "allies"} and not policy:
             return [subject for subject in found if subject.team_id == ctx.actor.team_id]
         if not found and applies == "target" and not harmful and _aimed_at_itself(ctx, effect):
@@ -2734,7 +2735,7 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
                 else:
                     success_effects = _without_save_damage(success_effects)
         if failed:
-            if subject.team_id != ctx.actor.team_id:
+            if opposed(subject, ctx.actor):
                 typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_save_failed", source_id=ctx.source, via=ctx.damage_source)
             run_effects(inner, fail_effects)
             continue
@@ -4534,7 +4535,7 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
                 if effect.get("along"):  # every other enemy whose space, or one beside it, the moved creature crossed
                     crossed = ctx.engine.grid.ray_cells(start, subject.position)
                     caught = [other for other in ctx.engine.state.actors.values() if other.active and other is not subject
-                              and other.team_id != ctx.actor.team_id and any(ctx.engine._distance_actor_to_cell(other, Position(x=x, y=y)) <= 5 for x, y in crossed)]
+                              and opposed(other, ctx.actor) and any(ctx.engine._distance_actor_to_cell(other, Position(x=x, y=y)) <= 5 for x, y in crossed)]
                     for other in caught:
                         run_effects(replace(ctx, target=other, targets=[other]), copy.deepcopy(effect["along"]))
 
@@ -5064,7 +5065,7 @@ def _sealed_way_holds(engine: Any, actor: ActorState, source: str, destination: 
            for n in range(1, steps + 1)}
     for zone in list(engine.state.zones.values()):
         seal, owner = zone.trigger_profile.get("seal") or {}, engine.state.actors.get(zone.owner_id)
-        if zone.active and (zone.trigger_profile.get("wall") or {}).get("object") and owner is not None and owner.team_id != actor.team_id \
+        if zone.active and (zone.trigger_profile.get("wall") or {}).get("object") and owner is not None and opposed(owner, actor) \
                 and way & {(c.x, c.y) for c in zone.affected_cells} and any(rule.get("unbreakable_barriers") == "teleport_check" for rule in condition_rules(owner)):
             dc = zone.trigger_profile["numbers"]["save_dc"]
             if roll_aspect(zones.context(engine, actor, source, numbers_of(engine, actor), []), "Cultivation Check", dc).total < dc:
@@ -5948,7 +5949,7 @@ def block_cleave(ctx: Context, effect: dict[str, Any]) -> None:
     if first is None or ctx.actor.turn_flags.get("typed_once_turn:cleave"):
         return
     reach = int(ctx.action.range_ft or 5)
-    others = [actor for actor in ctx.engine.state.actors.values() if actor.active and actor.team_id != ctx.actor.team_id
+    others = [actor for actor in ctx.engine.state.actors.values() if actor.active and opposed(actor, ctx.actor)
               and actor.entity_id != first.entity_id and ctx.engine._distance_actor_to_actor(first, actor) <= 5
               and ctx.engine._distance_actor_to_actor(ctx.actor, actor) <= reach]
     if not others:
@@ -6009,7 +6010,7 @@ def ranged_attack_crowded(ctx: Context) -> bool:
         return False
     from .target_knowledge import can_see
 
-    return any(other.active and other.team_id != ctx.actor.team_id
+    return any(other.active and opposed(other, ctx.actor)
                and ctx.engine._distance_actor_to_actor(ctx.actor, other) <= 5
                and can_see(ctx.engine, other, ctx.actor)
                and not any(row.get("no_actions") for row in condition_rules(other))
@@ -6458,7 +6459,7 @@ def block_sweep(ctx: Context, effect: dict[str, Any]) -> None:
     if first is None:
         return
     reach = int(ctx.action.range_ft or 5)
-    others = [actor for actor in ctx.engine.state.actors.values() if actor.active and actor.team_id != ctx.actor.team_id
+    others = [actor for actor in ctx.engine.state.actors.values() if actor.active and opposed(actor, ctx.actor)
               and actor.entity_id != first.entity_id and ctx.engine._distance_actor_to_actor(first, actor) <= 5
               and ctx.engine._distance_actor_to_actor(ctx.actor, actor) <= reach]
     if others:
@@ -7233,7 +7234,7 @@ def _turn_back(ctx: Context, technique: Context, seized: bool = False) -> None:
     from .needle import CHOICE, ask, checkpoint_id
 
     engine, reach = ctx.engine, int(technique.typed.get("range_ft") or 5)
-    foes = {other.entity_id: other for other in engine.state.actors.values() if other.active and other.team_id != ctx.actor.team_id
+    foes = {other.entity_id: other for other in engine.state.actors.values() if other.active and opposed(other, ctx.actor)
             and engine._distance_actor_to_actor(ctx.actor, other) <= reach}
     foes[technique.actor.entity_id] = technique.actor
     order = sorted(foes, key=lambda key: key != technique.actor.entity_id)
@@ -7260,7 +7261,7 @@ def block_summon(ctx: Context, effect: dict[str, Any]) -> None:
     ``held_by``: what keeps Concentration. ``effects`` on each arrival, e.g. a choice of Speed."""
     from . import summons
 
-    foes = [other for other in ctx.engine.state.actors.values() if other.active and other.team_id != ctx.actor.team_id]
+    foes = [other for other in ctx.engine.state.actors.values() if other.active and opposed(other, ctx.actor)]
     near = min(foes, key=lambda other: ctx.engine._distance_actor_to_actor(ctx.actor, other)).position if foes else None
     chosen = ctx.intent.destination if 'cell_placement' in ctx.action.parameters else None
     beside = (ctx.target.position, int(effect["within_ft_of_target"])) if "within_ft_of_target" in effect else None
@@ -7774,12 +7775,12 @@ def _left_out(engine: Any, actor: ActorState, other: ActorState) -> bool:
 def _area_recipient_matches(actor: ActorState, other: ActorState, recipients: str, *, include_self: bool = False) -> bool:
     """Apply reviewed recipient scopes; unknown values fail closed to enemies."""
     if recipients in ("hostile", "enemies_in_area"):
-        return other.entity_id != actor.entity_id and other.team_id != actor.team_id
+        return other.entity_id != actor.entity_id and opposed(other, actor)
     if recipients in ("allies", "allies_in_area"):
         return other.team_id == actor.team_id and (include_self or other.entity_id != actor.entity_id)
     if recipients in ("all", "creatures_in_area"):
         return True
-    return other.team_id != actor.team_id
+    return opposed(other, actor)
 
 
 def _clear_line(engine: Any, origin, position) -> bool:
@@ -9242,7 +9243,7 @@ def start(engine: Any, actor: Any) -> None:
                    for c in holder.conditions.values()):
                 _fire(engine, holder, actor, condition, spec.get("grappler_turn_start") or [])
             near = spec.get("near_hostile_turn_start") or {}
-            if near and actor.team_id != holder.team_id and engine._distance_actor_to_actor(holder, actor) <= int(near["radius_ft"]):
+            if near and opposed(actor, holder) and engine._distance_actor_to_actor(holder, actor) <= int(near["radius_ft"]):
                 _fire(engine, holder, actor, condition, near.get("effects") or [], round_only=bool(near.get("once_per_round")))
 
 

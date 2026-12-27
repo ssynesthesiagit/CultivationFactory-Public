@@ -29,7 +29,7 @@ def setup(tmp_path):
             'x': 4, 'y': 6, 'interaction': 'simple_door', 'door_open': 0,
             'door_locked': 0, 'door_jammed': 0}]}))
     bundles = [compile_character(document, actor_id=actor) for actor in (ME, FOE)]
-    mid = combat._finish_factory_match(bundles, [ME, FOE], {ME:'team:a', FOE:'team:b'},
+    mid = combat._finish_factory_match(bundles, [ME, FOE], {ME:'team:factory', FOE:'team:opponents'},
         {ME:{'x':3,'y':6}, FOE:{'x':6,'y':6}}, arena, [ME], [FOE],
         control_modes={ME:'MANUAL',FOE:'MANUAL'}, match_seed='STATELOAD1',
         display_name='Snapshot courtyard', maximum_rounds=5)['match_id']

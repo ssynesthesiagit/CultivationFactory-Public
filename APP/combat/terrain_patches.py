@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 from typing import Any
 
+from .relation_models import opposed
 from .gate2_runtime_models import ZoneState
 
 
@@ -142,7 +143,7 @@ def select_terrain_enemies(ctx, row):
     if zone is None:
         return
     pool = [a for a in sorted(ctx.engine.state.actors.values(), key=lambda a:a.entity_id)
-            if a.active and a.team_id != ctx.actor.team_id and can_see(ctx.engine,ctx.actor,a)
+            if a.active and opposed(a, ctx.actor) and can_see(ctx.engine,ctx.actor,a)
             and zones._inside(ctx.engine,a,zone)]
     ids = [a.entity_id for a in pool]
     picked = ask(ctx.engine,ctx.intent,checkpoint_id(ctx.engine,'GROWTH_TERRAIN',ctx.source),ctx.actor,
@@ -311,7 +312,7 @@ def move_ground(ctx: Any, effect: dict[str, Any]) -> None:
 
     def caught(cells: set[tuple[int, int]]) -> list[Any]:
         return [other for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id) if other.active
-                and other.team_id != owner.team_id and any((cell.x, cell.y) in cells for cell in actor_positions(engine, other))]
+                and opposed(other, owner) and any((cell.x, cell.y) in cells for cell in actor_positions(engine, other))]
 
     best = max(sorted(ways), key=lambda key: len(caught(slide(key)[3] if effect.get("effects") else {(cell.x, cell.y) for cell in slide(key)[2]})))
     name = str(effect.get("name") or ctx.action.display_name)
@@ -340,7 +341,7 @@ def ground_trail(ctx: Any, effect: dict[str, Any]) -> None:
 
     engine, actor = ctx.engine, ctx.actor
     ground = {(cell.x, cell.y): cell for zone in zones.owned(engine, actor, effect["from"]) for cell in zone.affected_cells}
-    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)]
     name, trail = str(effect.get("name") or ctx.action.display_name), []
     for number in range(1, effect["squares"] + 1):
         ways = {cell_id(cell): cell for spot in ground.values() for cell in engine.grid.cells_in_radius(spot, 1)
@@ -401,7 +402,7 @@ def change_ground(ctx: Any, effect: dict[str, Any]) -> None:
                      effect={"duration": {"kind": "rounds", "amount": rounds or 10}, **effect, "terrain": effect["to"]})
     zones.sync_inside(engine, ctx.source)
     standing = [other for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id)
-                if other.active and (effect.get("who") == "any" or other.team_id != actor.team_id)
+                if other.active and (effect.get("who") == "any" or opposed(other, actor))
                 and any(engine.grid.distance_ft(cell, spot) <= effect.get("within_ft", 0) for cell in cells for spot in actor_positions(engine, other))]
     for other in standing:
         run_effects(replace(ctx, target=other, targets=[other]), copy.deepcopy(effect.get("effects") or []))

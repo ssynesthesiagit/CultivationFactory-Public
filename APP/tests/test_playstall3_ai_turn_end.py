@@ -55,7 +55,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
     mid = combat._finish_factory_match(
         [ai_bundle, ally_bundle, human_bundle],
         [AI_ACTOR, ALLY_ACTOR, HUMAN_ACTOR],
-        {AI_ACTOR: "team:a", ALLY_ACTOR: "team:a", HUMAN_ACTOR: "team:b"},
+        {AI_ACTOR: "team:factory", ALLY_ACTOR: "team:factory", HUMAN_ACTOR: "team:opponents"},
         {
             AI_ACTOR: {"x": 26, "y": 18},
             ALLY_ACTOR: {"x": 24, "y": 18},

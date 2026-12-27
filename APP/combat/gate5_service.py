@@ -1096,16 +1096,8 @@ class CombatService:
         if not bundles:
             return {"battlefield": self._training_court, "projections": []}, {}
         arena = engine.battlefield_document
-        try:
-            factory_match = self._read_metadata(match_id).get("factory_match") or {}
-        except Exception:
-            factory_match = {}
-        side_a = {FACTORY_ACTOR_PREFIX + pid for pid in factory_match.get("project_ids") or []}
         catalog = {"battlefield": arena or self._training_court, "projections": [
             {"runtime_entity_id": bundle["actor_id"], "display_name": bundle["actor_template"]["display_name"],
-             **({"team_id": "team:factory", "team_display_name": "Your characters", "team_index": 0}
-                if bundle["actor_id"] in side_a or not side_a else
-                {"team_id": "team:opponents", "team_display_name": "Opponents", "team_index": 1}),
              "primary_combatant": True, "character_sheet_identity": f"character_mapping:{bundle['actor_id']}"}
             for bundle in bundles
         ]}
@@ -1388,6 +1380,7 @@ class CombatService:
                               retry_safe=True, recommended_action="Choose one of the listed arenas.",
                               details={"arenas": sorted(self.factory_arenas())})
         grid = SquareGrid(arena)
+        middle = (grid.width // 2, grid.height // 2)  # where neutral people stand, unless the map has places for them
         team_starts = arena.get("team_starts")
         if team_starts:  # tabletop maps say where each side starts
             positions = {}
@@ -1399,10 +1392,11 @@ class CombatService:
             team1_x = sum(x for x, _ in team1_spots) / len(team1_spots) if team1_spots else 0
             team2_x = sum(x for x, _ in team2_spots) / len(team2_spots) if team2_spots else grid.width - 1
             team1_direction = "west" if team1_x <= team2_x else "east"
+            aside = [(int(spot["x"]), int(spot["y"])) for spot in team_starts.get("neutral") or []] or [middle]
             for side, ids, spots, direction in (("team1", factory_ids, team1_spots, team1_direction),
                                                  ("team2", opponents, team2_spots,
                                                   "east" if team1_direction == "west" else "west"),
-                                              ("neutral", neutrals, [(int(p["x"]), int(p["y"])) for p in team_starts.get("neutral") or []], "neutral")):
+                                              ("neutral", neutrals, aside, "neutral")):
                 # Extra fighters begin beside their side's printed spots, behind
                 # its front spot, on open ground that fits their full footprint.
                 front_x = (max(x for x, _ in spots) if direction == "west" else min(x for x, _ in spots)) if spots and side != "neutral" else None
@@ -1412,7 +1406,7 @@ class CombatService:
                     spot = self._free_spot(grid, wanted, taken, footprint=footprint, team_spots=spots,
                                            side=direction, front_x=None if wanted or aid in fish else front_x, swims=aid in fish)
                     if spot is None:
-                        self._refuse_crowded_setup(arena, len(ids), 1 if side == "team1" else 2)
+                        self._refuse_crowded_setup(arena, len(ids), {"team1": "on Team 1", "team2": "on Team 2"}.get(side, "who are neutral"))
                     taken.update((spot[0] + dx, spot[1] + dy) for dx in range(footprint) for dy in range(footprint))
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
@@ -1458,24 +1452,24 @@ class CombatService:
                 spot = self._free_spot(grid, wanted, occupied, footprint=size, team_spots=spots,
                                        side=side, front_x=front_x if wanted is None else None)
                 if spot is None:
-                    self._refuse_crowded_setup(arena, len(ids), team_number)
+                    self._refuse_crowded_setup(arena, len(ids), f"on Team {team_number}")
                 occupied.update((spot[0] + dx, spot[1] + dy) for dx in range(size) for dy in range(size))
                 positions[aid] = {"x": spot[0], "y": spot[1]}
         for aid in neutrals:
             size = self._actor_footprint_size(aid, sheet=sheets.get(aid))
-            spot = self._free_spot(grid, (grid.width // 2, grid.height // 2), occupied, footprint=size)
+            spot = self._free_spot(grid, middle, occupied, footprint=size)
             if spot is None:
-                raise ValueError('There is no free starting space for a neutral fighter.')
+                self._refuse_crowded_setup(arena, len(neutrals), "who are neutral")
             occupied.update((spot[0] + dx, spot[1] + dy) for dx in range(size) for dy in range(size))
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
                                           maximum_rounds=maximum_rounds, surprised=surprised, computer_skill=computer_skill)
 
-    def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, team_number: int) -> None:
+    def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, whose: str) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
         name = arena.get("display_name") or "this map"
-        raise self._error("COMBAT_SETUP_NO_ROOM", f"Not enough room on {name} for {count} fighters on Team {team_number}",
+        raise self._error("COMBAT_SETUP_NO_ROOM", f"Not enough room on {name} for {count} fighters {whose}",
                           subsystem="combat.factory", retry_safe=True, status_code=422,
                           recommended_action="Choose a larger map or fewer fighters.")
 
@@ -1764,6 +1758,18 @@ class CombatService:
         self._write_metadata(match_id, metadata)
         session.engine.typed_control_modes = dict(modes)
         return self._match_view(session, metadata)
+
+    def change_side(self, session: Gate4PersistentSession, actor_id: str, team_id: str) -> None:
+        """Somebody joins another side or becomes neutral, at once and at no cost; what they command goes along."""
+        from .relation_models import RelationChange
+        from .relations import command_candidate
+
+        change = RelationChange(kind="ACTOR_SIDE", subject=actor_id, other=team_id)
+        candidate = command_candidate(session.engine, change)
+        session.submit_intent(ActionIntent(
+            intent_id=f"intent:side:{candidate.candidate_id}", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
+            state_version=candidate.state_version, actor_id=candidate.actor_id, relation_change=change,
+        ), primary_decision_record=None, reaction_provider=None)
 
     # ------------------------------------------------------------------
     # Decision and validation

@@ -27,6 +27,7 @@ import os
 import re
 import tempfile
 import threading
+from .limits import MAX_FIGHTERS_PER_SIDE
 from .map_openings import placed_wall_cells
 import path_keys
 from rule_files import rule_json
@@ -1333,12 +1334,12 @@ class TeamPresetStore:
         if not name:
             raise TabletopError("TEAM_PRESET_NAME", "Give the team setup a name.")
         teams = preset.get("teams")
-        if not isinstance(teams, list) or len(teams) != 2:
-            raise TabletopError("TEAM_PRESET_INVALID", "A team setup has two sides.")
+        if not isinstance(teams, list) or len(teams) not in (2, 3):
+            raise TabletopError("TEAM_PRESET_INVALID", "A team setup has two sides, and maybe neutral people.")
         sides = []
-        for side in teams:
-            if not isinstance(side, list) or not 1 <= len(side) <= 6:
-                raise TabletopError("TEAM_PRESET_INVALID", "Each side needs one to six fighters.")
+        for index, side in enumerate(teams):
+            if not isinstance(side, list) or not (index < 2) <= len(side) <= MAX_FIGHTERS_PER_SIDE:
+                raise TabletopError("TEAM_PRESET_INVALID", f"Each side needs one to {MAX_FIGHTERS_PER_SIDE} fighters.")
             members = []
             for member in side:
                 pid = str((member or {}).get("pid") or "")
@@ -1391,7 +1392,7 @@ class SingleTeamPresetStore(TeamPresetStore):
         # Reuse the setup member validation, including control and pre-fight choices.
         members = preset.get("members")
         if not isinstance(members, list) or any(not isinstance(member, dict) for member in members):
-            raise TabletopError("TEAM_PRESET_INVALID", "A saved team needs one to six fighters.")
+            raise TabletopError("TEAM_PRESET_INVALID", f"A saved team needs one to {MAX_FIGHTERS_PER_SIDE} fighters.")
         if any(member.get("prefight") is not None and not isinstance(member["prefight"], list) for member in members):
             raise TabletopError("TEAM_PRESET_INVALID", "Casts before the fight must be a list.")
         normalized = TeamPresetStore._normalize({"name": preset.get("name"), "teams": [members, members]})

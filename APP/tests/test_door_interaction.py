@@ -39,7 +39,7 @@ def setup(tmp_path, *, owner_sheet=None, other_objects=(), walls=(), start=(3, 6
         'height_squares': 12, 'walls': list(walls), 'objects': [{'id': 1, 'kind': 'door', 'name': 'Wooden door',
             'x': 4, 'y': 6, 'interaction': 'simple_door', 'door_open': 0,
             'door_locked': 0, 'door_jammed': 0, **door_flags}, *other_objects], **(scene or {})}))
-    mid = service._finish_factory_match(bundles, [ME, FOE], {ME: 'team:a', FOE: 'team:b'},
+    mid = service._finish_factory_match(bundles, [ME, FOE], {ME: 'team:factory', FOE: 'team:opponents'},
         {ME: {'x': start[0], 'y': start[1]}, FOE: {'x': 6, 'y': 6}}, arena, [ME], [FOE],
         control_modes={ME: 'MANUAL', FOE: 'MANUAL'}, match_seed='DOORACT',
         display_name='Door yard', maximum_rounds=5)['match_id']
@@ -255,7 +255,7 @@ def test_roster_creature_gets_general_interaction_without_compiled_ability(tmp_p
     arena = to_battlefield(normalize_map({'width_squares': 12, 'height_squares': 12,
         'objects': [{'id': 1, 'kind': 'door', 'x': 4, 'y': 6,
                      'interaction': 'simple_door', 'door_open': 0, 'door_locked': 0, 'door_jammed': 0}]}))
-    mid = service._finish_factory_match([bundle, foe_bundle()], [ME, H1_FOE], {ME: 'team:a', H1_FOE: 'team:b'},
+    mid = service._finish_factory_match([bundle, foe_bundle()], [ME, H1_FOE], {ME: 'team:factory', H1_FOE: 'team:opponents'},
         {ME: {'x': 6, 'y': 6}, H1_FOE: {'x': 3, 'y': 6}}, arena, [ME], [H1_FOE],
         control_modes={ME: 'MANUAL', H1_FOE: 'MANUAL'}, match_seed='DOORACT-ROSTER',
         display_name='Roster door', maximum_rounds=5)['match_id']

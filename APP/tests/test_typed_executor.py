@@ -671,7 +671,7 @@ def _move_engine() -> Gate2Engine:
         ROOT, match_seed="MOVETYPE1AF2",
         typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
         roster_setup={"primary_actor_ids": [MOVE_MOVER, FOE2, FOE],
-                      "team_by_actor": {MOVE_MOVER: "team:a", FOE2: "team:b", FOE: "team:a"}},
+                      "team_by_actor": {MOVE_MOVER: "team:factory", FOE2: "team:opponents", FOE: "team:factory"}},
     )
     engine.typed_actor_ids = {*engine.typed_actor_ids, MOVE_MOVER, FOE2, FOE}
     return engine
@@ -1240,7 +1240,7 @@ def test_engpush338_hall_of_mirrors_grants_the_casters_ac_in_play():
         ROOT, match_seed="ENGPUSH338F1",
         typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
         roster_setup={"primary_actor_ids": [caster_id, FOE, FOE2],
-                      "team_by_actor": {caster_id: "team:a", FOE: "team:a", FOE2: "team:b"},
+                      "team_by_actor": {caster_id: "team:factory", FOE: "team:factory", FOE2: "team:opponents"},
                       "starting_positions": {caster_id: {"x": 5, "y": 5}, FOE: {"x": 6, "y": 5},
                                              FOE2: {"x": 7, "y": 5}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(caster_id)
@@ -1271,7 +1271,7 @@ def test_engpush338_hall_of_mirrors_grants_the_casters_ac_in_play():
 def _odrc13f1_engine(talents, cl, seed):
     bundle = compile_character(sheet(talents, cl=cl), actor_id=ME)
     return Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
-                       roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                       roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                                      "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
 
 
@@ -1444,7 +1444,7 @@ def test_odrc13f1_staff_reach_scales_at_cl_11():
                                    actor_id=ME)
         engine = Gate2Engine(ROOT, match_seed=f"ODRC13F1-STAFF{cl}", typed_bundles=(bundle, foe_bundle()),
                              roster_setup={"primary_actor_ids": [ME, FOE],
-                                           "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                           "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                                            "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
         variants = [a for a in engine.action_catalog.values()
                     if a.owner_id == ME and f".reach_{feet}." in a.source_definition_id]
@@ -4346,7 +4346,7 @@ def _retype12_engine(talent_id, aspect_id):
     bundle = compile_character(sheet, actor_id="actor:factory.guard")
     engine = Gate4ControllerEngine(ROOT, match_seed="RETYPE12", typed_bundles=(bundle, foe_bundle()),
                                    roster_setup={"primary_actor_ids": ["actor:factory.guard", FOE],
-                                                 "team_by_actor": {"actor:factory.guard": "team:a", FOE: "team:b"},
+                                                 "team_by_actor": {"actor:factory.guard": "team:factory", FOE: "team:opponents"},
                                                  "starting_positions": {"actor:factory.guard": {"x": 3, "y": 6},
                                                                         FOE: {"x": 14, "y": 6}}})
     return engine, bundle, engine.state.actors["actor:factory.guard"]
@@ -5190,7 +5190,7 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     match_id = combat._finish_factory_match(
-        bundles, IDS, {actor_id: "team:a" if index < 2 else "team:b" for index, actor_id in enumerate(IDS)},
+        bundles, IDS, {actor_id: "team:factory" if index < 2 else "team:opponents" for index, actor_id in enumerate(IDS)},
         dict(zip(IDS, [{"x": 3, "y": 6}, {"x": 3, "y": 8}, {"x": 4, "y": 6}, {"x": 5, "y": 8}])),
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), IDS[:2], IDS[2:],
         control_modes={actor_id: "MANUAL" for actor_id in IDS}, match_seed="L9-STAGGER-PAIR",
@@ -5351,7 +5351,7 @@ def test_beast_scripture_overlapping_acquisitions_register_once():
     assert len(reach) == 1 and reach[0]["range_ft"] == 10
     Gate4ControllerEngine(
         ROOT, match_seed="typedcoll1", typed_bundles=(bundle, foe_bundle()),
-        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+        roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}},
     )
 
@@ -5910,7 +5910,7 @@ def test_the_creature_it_lands_on_chooses_to_abandon_or_resolve_then_suffer():
         caster_bundle = compile_character(sheet([], cl=10, dc=15), actor_id=ME)
         bundle = compile_character(SHEET, actor_id=REACTOR, typed_authority={"mechanics": {}})
         engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(caster_bundle, bundle),
-            roster_setup={"primary_actor_ids": [REACTOR, ME], "team_by_actor": {REACTOR: "team:a", ME: "team:b"},
+            roster_setup={"primary_actor_ids": [REACTOR, ME], "team_by_actor": {REACTOR: "team:factory", ME: "team:opponents"},
                           "starting_positions": {REACTOR: {"x": 5, "y": 6}, ME: {"x": 9, "y": 6}}})
         caster = engine.state.actors[ME]
         reactor = engine.state.actors[REACTOR]
@@ -6019,7 +6019,7 @@ def test_pending_technique_otherwise_denies_reactions_only_without_an_attack_rol
         caster_bundle = compile_character(sheet([], cl=10, dc=15), actor_id=ME)
         bundle = compile_character(SHEET, actor_id=REACTOR, typed_authority={"mechanics": {}})
         engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(caster_bundle, bundle),
-            roster_setup={"primary_actor_ids": [REACTOR, ME], "team_by_actor": {REACTOR: "team:a", ME: "team:b"},
+            roster_setup={"primary_actor_ids": [REACTOR, ME], "team_by_actor": {REACTOR: "team:factory", ME: "team:opponents"},
                           "starting_positions": {REACTOR: {"x": 5, "y": 6}, ME: {"x": 9, "y": 6}}})
         caster = engine.state.actors[ME]
         reactor = engine.state.actors[REACTOR]
@@ -7431,7 +7431,7 @@ def _mp_engine(bundle):
     from combat.gate4_engine import Gate4ControllerEngine
 
     engine = Gate4ControllerEngine(ROOT, match_seed="MOVEPERM", typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [_MP_ME, FOE], "team_by_actor": {_MP_ME: "team:a", FOE: "team:b"},
+                                   roster_setup={"primary_actor_ids": [_MP_ME, FOE], "team_by_actor": {_MP_ME: "team:factory", FOE: "team:opponents"},
                                                  "starting_positions": {_MP_ME: {"x": 3, "y": 6}, FOE: {"x": 9, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(_MP_ME)
     engine.state.current_actor_id = _MP_ME

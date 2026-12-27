@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .relation_models import opposed
 from .relations import relation, ALLY, ENEMY, enabled
 from .read_queries import candidate_pass, memo, read_frame
 
@@ -359,7 +360,7 @@ def _best_destination(engine: Any, owner: Any, zone: Any, cells: list[Any], *, p
                                                                    "shape": zone.trigger_profile.get("shape"),
                                                                    "spreads": zone.trigger_profile.get("spreads")})}
         return sum(1 for other in engine.state.actors.values()
-                   if other.active and other.team_id != owner.team_id
+                   if other.active and opposed(other, owner)
                    and (not perceived_only or senses.perceives(engine, owner, other))
                    and covered & set(engine._actor_cells(other)))
 

@@ -46,7 +46,7 @@ def _fight(tmp_path, source, *, battlefield=None):
         # Preserve the historical base geometry instead of depending on catalog order.
         arena = {**combat.factory_arena("battlefield:factory_mist_courtyard", include_retired=True), **(battlefield or _grid_document()),
                  "stable_id": "battlefield:summon-regression", "display_name": "Summon regression"}
-        view = combat._finish_factory_match(bundles, [OWNER, FOE], {OWNER: "team:a", FOE: "team:b"},
+        view = combat._finish_factory_match(bundles, [OWNER, FOE], {OWNER: "team:factory", FOE: "team:opponents"},
             {OWNER: {"x": 0, "y": 0}, FOE: {"x": 6, "y": 6}}, arena, [OWNER], [FOE],
             control_modes={OWNER: "MANUAL", FOE: "MANUAL"}, match_seed="H64-SUMMON-TABLE",
             display_name="Summon regression", maximum_rounds=20)
@@ -154,7 +154,7 @@ def test_starting_rider_at_corner_shares_large_mount_space():
     from tests.generic_reactions_support import foe_bundle
     from tests.test_mounts import rider_bundle, ME, MOUNT, FOE as MOUNT_FOE
     engine = Gate2Engine(ROOT, match_seed="CORNER-RIDER", typed_bundles=(rider_bundle(), foe_bundle(MOUNT_FOE)),
-        roster_setup={"primary_actor_ids": [ME, MOUNT_FOE], "team_by_actor": {ME: "team:a", MOUNT_FOE: "team:b"},
+        roster_setup={"primary_actor_ids": [ME, MOUNT_FOE], "team_by_actor": {ME: "team:factory", MOUNT_FOE: "team:opponents"},
                       "starting_positions": {ME: {"x": 0, "y": 0}, MOUNT_FOE: {"x": 12, "y": 6}}})
     rider, mount = engine.state.actors[ME], engine.state.actors[MOUNT]
     assert mount.active and mount.summon["status"] == "present"

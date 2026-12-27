@@ -20,6 +20,7 @@ effect is already in the sheet or the compiled actions (e.g. Unarmored Defense i
 
 from __future__ import annotations
 
+from .relation_models import opposed
 from .roll_mode_semantics import require_roll_target
 
 import copy
@@ -5219,7 +5220,7 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
         if not watcher.active or watcher.entity_id not in getattr(engine, "typed_actor_ids", set()):
             continue
         itself = watcher.entity_id == subject.entity_id
-        hostile = watcher.team_id != subject.team_id
+        hostile, friend = opposed(watcher, subject), watcher.team_id == subject.team_id
         reacted = False
         for row in _ordered_generic_rows(engine, watcher.entity_id, kind):
             with _row_guard(engine, watcher, subject, row):
@@ -5235,7 +5236,7 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                     continue  # a bare temp-HP moment has no amount; an answered heal is not asked twice
                 if (reacted and not row.get("free")) or not _can_trigger(engine, watcher, row) or not _generic_affordable(engine, watcher, row):
                     continue
-                if (itself and not row.get("includes_self")) or (row.get("allies_only") and hostile):
+                if (itself and not row.get("includes_self")) or (row.get("allies_only") and not friend):
                     continue  # "you or a willing creature ...": the reactor's own event only when the reading names it
                 if row.get("subject_relation") == "own_summon" and (
                         subject.owner_id != watcher.entity_id
@@ -5246,9 +5247,9 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                     stance = _stance(row)
                     if doer or row.get("any_subject"):
                         pass
-                    elif (kind == "moved" and not hostile and not itself) or (stance == "harmful" and not hostile) or (stance == "helpful" and hostile):
+                    elif (kind == "moved" and not hostile and not itself) or (stance == "harmful" and not hostile) or (stance == "helpful" and not friend):
                         continue
-                elif (relation == "hostile" and not hostile and not itself) or (relation == "ally" and hostile):
+                elif (relation == "hostile" and not hostile and not itself) or (relation == "ally" and not friend):
                     continue
                 measured_ft = moved_ft
                 if kind == "moved" and row.get("movement_measure") == "turn":
@@ -5349,12 +5350,12 @@ def on_d20_pending(engine: Any, roller: Any, roll_kind: str, *, ability: str | N
     for watcher in list(engine.state.actors.values()):
         if not watcher.active or watcher.entity_id not in typed:
             continue
-        itself, hostile = watcher.entity_id == roller.entity_id, watcher.team_id != roller.team_id
+        itself, hostile = watcher.entity_id == roller.entity_id, opposed(watcher, roller)
         for row in _ordered_generic_rows(engine, watcher.entity_id, "creature_d20"):
             with _row_guard(engine, watcher, roller, row):
                 if row.get("outcome") or not _roll_limits_ok(row, roll_kind, ability, conditions):
                     continue
-                if (itself and not row.get("includes_self")) or (row.get("allies_only") and hostile):
+                if (itself and not row.get("includes_self")) or (row.get("allies_only") and watcher.team_id != roller.team_id):
                     continue
                 if row.get("self_only") and not itself:
                     continue  # "you" only: another creature's roll (ally or enemy) is not the reactor's to answer
@@ -5518,9 +5519,9 @@ def on_moved_geometry(engine: Any, mover: Any, start: Any, end: Any, *, zones_ha
     on_creature_event(engine, mover, "moves_in_reach", accept=lambda _row, watcher: max(
         feet(start, watcher.position), feet(end, watcher.position)) <= int(opportunity_reach(engine, watcher) or 5))
     for other in list(engine.state.actors.values()):
-        if other.active and other.team_id != mover.team_id and left({}, other):
+        if other.active and opposed(other, mover) and left({}, other):
             on_event(engine, {"kind": "left_reach", "actor": mover, "subject": other})
-        elif other.active and other.team_id != mover.team_id and came_near(other):
+        elif other.active and opposed(other, mover) and came_near(other):
             on_event(engine, {"kind": "entered_reach", "actor": mover, "subject": other})
 
 

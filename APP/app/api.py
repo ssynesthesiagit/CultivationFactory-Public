@@ -31,6 +31,7 @@ from app.core import (
 from app.static_build import BUILD_HEADER, StaticBuild
 from app.models import (
     TabletopSeatRequest,
+    TabletopSideRequest,
     TabletopPlaybackRequest,
     TabletopActRequest,
     TabletopSettingsRequest,
@@ -171,6 +172,10 @@ def match_routes(seats, *, route_class=APIRoute):
     @app.post("/api/tabletop/matches/{match_id}/seat")
     def tabletop_set_seat(match_id: str, body: TabletopSeatRequest) -> dict[str, Any]:
         return _tabletop(lambda: seats.set_seat(match_id, body.actor_id, body.control, body.provider_id, body.style))
+
+    @app.post("/api/tabletop/matches/{match_id}/side")
+    def tabletop_change_side(match_id: str, body: TabletopSideRequest) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.change_side(match_id, body.actor_id, body.team_id))
 
     @app.get("/api/tabletop/matches/{match_id}/seat-status")
     def tabletop_seat_status(match_id: str) -> dict[str, Any]:

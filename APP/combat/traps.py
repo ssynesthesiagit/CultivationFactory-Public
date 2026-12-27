@@ -21,6 +21,8 @@ import copy
 from dataclasses import replace
 from typing import Any
 
+from .relation_models import opposed
+
 FALSE_TRIGGER = "false_trigger"
 
 
@@ -243,7 +245,7 @@ def set_several(ctx: Any, row: dict[str, Any]) -> None:
     from .zones import create, free_square
 
     engine, actor, known = ctx.engine, ctx.actor, _kinds(ctx)
-    foes = [other for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    foes = [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
     reach = int(row["within_ft"]) // engine.grid.square_size_ft
     here = actor.position
     cells = [Position(x=here.x + dx, y=here.y + dy, z=here.z) for dx in range(-reach, reach + 1) for dy in range(-reach, reach + 1)

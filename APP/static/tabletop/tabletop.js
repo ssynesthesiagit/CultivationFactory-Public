@@ -369,7 +369,7 @@ function openViewerPicker(selectedIds = null) {
     const name = document.createElement("strong"), detail = document.createElement("span");
     name.textContent = actor.display_name || "Unnamed fighter";
     detail.className = "tt-sub";
-    detail.textContent = `Side ${teamIndex(actor) + 1}${actor.active === false ? " · Fallen" : ""}`
+    detail.textContent = `${actor.team_display_name}${actor.active === false ? " · Fallen" : ""}`
       + (isModelSeat(app.seatStatus, actor.entity_id) ? " · Played by a model" : !isManualActor(actor) ? " · Played by AI" : "");
     text.append(name, detail);
     row.append(box, text);
@@ -379,7 +379,7 @@ function openViewerPicker(selectedIds = null) {
     const all = document.createElement("button");
     all.type = "button";
     all.className = "tt-tool";
-    all.textContent = `All of Side ${side + 1}`;
+    all.textContent = `All: ${side}`;
     all.addEventListener("click", () => {
       const boxes = [...choices.querySelectorAll("input")].filter(box => ids.includes(box.value)), tick = boxes.some(box => !box.checked);
       for (const box of boxes) box.checked = tick;
@@ -388,7 +388,7 @@ function openViewerPicker(selectedIds = null) {
   };
   const rows = [...new Set(roster.map(teamIndex))].sort().flatMap(side => {
     const own = roster.filter(actor => teamIndex(actor) === side);
-    return own.length > 2 ? [wholeSide(side, own.map(actor => actor.entity_id)), ...own.map(choice)] : own.map(choice);
+    return own.length > 2 ? [wholeSide(own[0].team_display_name, own.map(actor => actor.entity_id)), ...own.map(choice)] : own.map(choice);
   });
   // The fight goes on loading behind the open window; the same rows stay, so a tap is never lost under the finger.
   if (selectedIds || !dialog.open || rows.length !== choices.children.length || rows.some((row, i) => !row.isEqualNode(choices.children[i]))) choices.replaceChildren(...rows);
@@ -663,7 +663,7 @@ function render(state, {fit = false} = {}) {
   // rebuilt when the map changes or a wall rises, falls or has a fighter step into or out of it.
   const owners = new Map((p.actors || []).map(actor => [actor.entity_id, actor]));
   const walls = wallSightCells(p.zones || [], {occupied: (p.actors || []).filter(actor => actor.active && actor.position).map(actor => actor.position),
-    hostile: zone => { const owner = owners.get(zone.owner_id); return !owner || teamIndex(owner) !== 0; }});
+    hostile: zone => { const owner = owners.get(zone.owner_id); return !owner || teamIndex(owner) === 1; }});
   const opaqueKey = JSON.stringify([key, walls]);
   if (opaqueKey !== app.opaqueKey) {
     app.opaqueKey = opaqueKey;
@@ -1063,7 +1063,7 @@ function renderZones() {
     round: p?.round_number ?? 0,
     teamOf: ownerId => {
       const owner = everyone.find(actor => actor.entity_id === ownerId);
-      return owner ? {color: TEAM_HEX[teamIndex(owner)] || TEAM_HEX[0], owner: owner.display_name, foe: teamIndex(owner) !== 0} : null;
+      return owner ? {color: TEAM_HEX[teamIndex(owner)] || TEAM_HEX[0], owner: owner.display_name, foe: teamIndex(owner) === 1} : null;
     },
   });
 }
@@ -1087,9 +1087,9 @@ const lifeWord = actor => ({DYING: "Dying", CONSCIOUS: "Conscious at 0 HP"})[act
 function chipFor(actor) {
   const id = actor.entity_id;
   if (!app.chips.has(id)) {
-    const chip = {numbers: h("small"), meter: h("i")};
+    const chip = {numbers: h("small"), meter: h("i"), face: faceOf(actor)};
     chip.button = h("button", {type: "button", onclick: () => { selectActor(id); if (phone.on) return phone.aim(id); const {x, y} = actorById(id).position; board.centerOn(x, y); }},
-      faceOf(actor), h("span", null, h("b", null, actor.display_name), chip.numbers, h("span", {class: "meter", "aria-hidden": "true"}, chip.meter)));
+      chip.face, h("span", null, h("b", null, actor.display_name), chip.numbers, h("span", {class: "meter", "aria-hidden": "true"}, chip.meter)));
     chip.node = h("li", null, chip.button);
     app.chips.set(id, chip);
   }
@@ -1102,6 +1102,7 @@ function renderInitiative() {
   const chips = rows.map(actor => {
     const chip = chipFor(actor), {current, maximum} = actor.hit_points, now = !p.terminal && actor.entity_id === p.current_actor_id;
     put(chip.numbers, [`HP ${current}`, lifeWord(actor)].filter(Boolean).join(" · "));
+    chip.face.style.setProperty("--team", TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]);  // a fighter can change sides
     chip.meter.style.setProperty("--fill", maximum ? Math.min(1, current / maximum) : 0);
     chip.node.className = `${now ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
     chip.button.setAttribute("aria-current", String(now));
@@ -1143,13 +1144,13 @@ function showCreature(place, actor, plate, body) {
   if (!actor) { delete app.shown[place]; plate.replaceChildren(); body.replaceChildren(); return; }
   const id = actor.entity_id, sheet = loadedSheet(id) || NO_SHEET, primary = Boolean(actor.primary_combatant);
   let shown = app.shown[place];
-  if (shown?.id !== id || shown.sheet !== sheet) {
+  if (shown?.id !== id || shown.sheet !== sheet || shown.team !== actor.team_id) {
     const button = (name, label, attrs) => h("button", {type: "button", class: "icon-btn", "aria-label": label, title: label, ...attrs}, icon(name));
     const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = place === "picked" ? createPips() : null;
     const controls = h("div");
-    shown = app.shown[place] = {id, sheet, vitals, pips, controls, name: h("p"), rest: h("div")};
+    shown = app.shown[place] = {id, sheet, team: actor.team_id, vitals, pips, controls, name: h("p"), rest: h("div")};
     plate.replaceChildren(...[h("div", {class: "tt-plate-head"}, faceOf(actor), h("h2", null, actor.display_name), shown.name,
-      h("div", {class: "tt-plate-tools"}, primary && button("person", "Who plays this fighter", {popovertarget: `ttWho-${place}`}),
+      h("div", {class: "tt-plate-tools"}, primary && button("person", "Who plays this fighter, and on which side", {popovertarget: `ttWho-${place}`}),
         primary && projectOf(id) && button("sheet", "Open the full sheet", {onclick: () => openSheetFor(id)}),
         place === "picked" && button("close", "Close", {"data-opens": "", onclick: () => { app.picked = null; renderInspector(); }}))), vitals.numbers,
       place === "panel" && h("button", {type: "button", class: "tt-phone tt-plate-more", "data-opens": "you", "aria-expanded": "false", "aria-label": `More about ${actor.display_name}`}),
@@ -1172,7 +1173,7 @@ function showCreature(place, actor, plate, body) {
   // Buttons, not a dropdown: a focused <select> changed on a mouse-wheel turn or a typed "a" and handed a played
   // character to the AI. Only a click on the other button changes who plays.
   const current = seat ? "MODEL" : actor.controller === "SUGGESTED" ? "SUGGESTED" : controlOf(app.seatStatus, id, isManualActor(actor));
-  const drawn = JSON.stringify([current, over, app.providers]);
+  const drawn = JSON.stringify([current, actor.team_index, over, app.providers]);
   if (shown.drawn === drawn) return;
   shown.drawn = drawn;
   controls.innerHTML = playedByHtml(app.providers);
@@ -1185,6 +1186,9 @@ function showCreature(place, actor, plate, body) {
       else if (!mine) setControl(id, control.dataset.control);
     });
   }
+  controls.append(h("h2", null, "On which side"), h("span", {class: "tt-control", role: "group", "aria-label": "Side"}, SIDES.map(([team, name], index) =>
+    h("button", {type: "button", class: "tt-tool", "aria-pressed": String(index === actor.team_index), disabled: over,
+      onclick: () => index !== actorById(id).team_index && changeSide(id, team)}, name))));
 }
 
 function escapeHtml(text) {
@@ -1229,14 +1233,14 @@ function openFightSummary() {
 }
 
 function fightSummaryOptions(p) {
-  const teamOf = id => (p.teams || []).find(team => team.team_id === id || team.runtime_team_ids?.includes(id));
+  const teamOf = id => (p.teams || []).find(team => team.team_id === id);
   const result = p.terminal_result || {};
   return {
     // Every actor, including summons that have left the map, so a departed summon keeps its name and portrait.
     nameOf: id => (p.actors || []).find(actor => actor.entity_id === id)?.display_name,
     imageOf: id => { const actor = (p.actors || []).find(row => row.entity_id === id); return actor ? tokenImage(actor) : null; },
     initials, teamName: id => teamOf(id)?.display_name || "Team",
-    teamColor: id => TEAM_COLORS[Math.max(0, (p.teams || []).indexOf(teamOf(id)))] || TEAM_COLORS[0],
+    teamColor: id => TEAM_COLORS[teamOf(id)?.team_index ?? 0],
     winner: result.winning_team_id || null,
   };
 }
@@ -1254,6 +1258,7 @@ function maybeOpenFightSummary() {
 
 // ------------------------------------------------------------------ model seats (seats.js)
 // Who plays a fighter, as it stands after "Played by".
+const SIDES = [["team:factory", "Your characters"], ["team:opponents", "Opponents"], ["team:neutral", "Neutral"]];
 const PLAYERS = {MANUAL: "you", SUGGESTED: "you, with suggestions", LOCAL_AUTO: "the AI"};
 function playedBy(actor) {
   const seat = modelOwner(app.seatStatus, actor);
@@ -1412,7 +1417,7 @@ function renderActionBar() {
     bar.querySelector("[data-summary]").addEventListener("click", openFightSummary);
     // Shown once when a fight ends; the button reopens it.
     maybeOpenFightSummary();
-    bar.querySelector(".tt-muted").textContent = `${result.reason || ""} ${result.winning_team_id ? `Winner: ${(p.teams || []).find(team => team.runtime_team_ids?.includes(result.winning_team_id) || team.team_id === result.winning_team_id)?.display_name || "Winning team"}` : ""}`;
+    bar.querySelector(".tt-muted").textContent = `${result.reason || ""} ${result.winning_team_id ? `Winner: ${(p.teams || []).find(team => team.team_id === result.winning_team_id)?.display_name || "Winning team"}` : ""}`;
     bar.querySelector("[data-lobby]").addEventListener("click", openLobby);
     return;
   }
@@ -3363,6 +3368,14 @@ async function refresh({observe = false, choiceRead = null} = {}) {
   }
 }
 
+async function changeSide(actorId, team) {
+  if (app.busy) { toast("Still working on your last action…"); return; }
+  try {
+    await api(`/api/tabletop/matches/${enc(app.matchId)}/side`, {body: {actor_id: actorId, team_id: team}});
+    await refresh();
+  } catch (error) { toast(error.message, true); }
+}
+
 async function setControl(actorId, mode) {
   if (app.busy) { toast("Still working on your last action…"); return; }
   const actor = actorById(actorId);
@@ -4107,7 +4120,7 @@ async function buildFightBuilder() {
     clearTimeout(lineupTimer);
     lineupTimer = setTimeout(() => {
       const picked = sides.map(side => side.slots.map(slot => slot.who.value).filter(Boolean));
-      if (!host.isConnected || !picked.every(team => team.length)) return;
+      if (!host.isConnected || !picked[0].length || !picked[1].length) return;
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
   };
@@ -4124,14 +4137,15 @@ async function buildFightBuilder() {
       return row.project_id;
     } catch (error) { toast(error.message, true); return null; }
   };
-  for (const [index, title] of ["Team 1", "Team 2"].entries()) {
+  for (const [index, title] of ["Team 1", "Team 2", "Neutral"].entries()) {
+    const optional = title === "Neutral";
     const box = document.createElement("div");
     box.className = "tt-team";
     box.style.setProperty("--team", `var(--team-${index})`);
     box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>
       <label class="tt-check tt-surprised" title="These fighters roll Initiative with Disadvantage and start without Martial Focus."><input type="checkbox"> Taken by surprise</label>`;
-    box.querySelector("h4").textContent = title;
-    const side = {slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged, surprised: box.querySelector(".tt-surprised input")};
+    box.querySelector("h4").textContent = optional ? "Neutral: stands on the map and keeps out of the fight" : title;
+    const side = {optional, slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged, surprised: box.querySelector(".tt-surprised input")};
     const addButton = box.querySelector("button");
     const updateAddButton = () => {
       const atLimit = !canAddFighter(side.slots.length);
@@ -4166,7 +4180,7 @@ async function buildFightBuilder() {
       const entry = {who, control, slot, prefight: null, side};
       entry.showWho = () => fighterPicker.fillSlotFace(face, characters.find(row => row.project_id === who.value), title);
       entry.drop = () => { side.slots.splice(side.slots.indexOf(entry), 1); slot.remove(); updateAddButton(); };
-      remove.addEventListener("click", () => { if (side.slots.length > 1) entry.drop(); else { who.value = ""; entry.showWho(); loadPrefight(entry, buffs); } updatePresetSaveButtons(side); side.changed(); });
+      remove.addEventListener("click", () => { if (side.slots.length > 1 || optional) entry.drop(); else { who.value = ""; entry.showWho(); loadPrefight(entry, buffs); } updatePresetSaveButtons(side); side.changed(); });
       entry.buffs = buffs;
       who.addEventListener("change", () => { entry.showWho(); loadPrefight(entry, buffs); });
       face.addEventListener("click", () => choose(entry, false));
@@ -4195,12 +4209,12 @@ async function buildFightBuilder() {
           target = null;
           return canAddFighter(side.slots.length);
         },
-        onCancel: () => { if (added && !entry.who.value && side.slots.length > 1) { entry.drop(); updatePresetSaveButtons(side); } },
+        onCancel: () => { if (added && !entry.who.value && (side.slots.length > 1 || optional)) { entry.drop(); updatePresetSaveButtons(side); } },
       });
     };
     side.addSlot = addSlot;
     addButton.addEventListener("click", () => { const entry = addSlot(); if (entry) choose(entry, true); });
-    addSlot();
+    if (!optional) addSlot();
     box.appendChild(singleTeamBar(side, characters, teamBars, title));
     teams.appendChild(box);
     sides.push(side);
@@ -4301,7 +4315,7 @@ async function buildFightBuilder() {
     try {
       if (!pendingSetup) {
         const view = await api("/api/combat/factory-matches", {body: {
-          project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid),
+          project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
           control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, prefight,
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
           computer_skill: Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),
@@ -4389,7 +4403,7 @@ async function fillSavedTeam(side, members, characters) {
   side.slots.length = 0;
   const present = members.filter(member => known.has(member.pid));
   const restores = [];
-  for (const member of present.length ? present : [null]) {
+  for (const member of present.length || side.optional ? present : [null]) {
     const entry = side.addSlot();
     if (!member) continue;
     entry.who.value = member.pid;
@@ -4420,7 +4434,7 @@ function singleTeamBar(side, characters, refreshers, sideName) {
   updatePresetSaveButtons(side);
   select.setAttribute("aria-label", `${sideName} saved teams`);
   bar.querySelector("[data-team-save]").title = "Save this side's fighters, who controls them, and their casts before the fight.";
-  bar.querySelector("[data-team-load]").title = `Replace the fighters on ${sideName} with a saved team. The other side, map and fight name stay as they are.`;
+  bar.querySelector("[data-team-load]").title = `Replace the fighters on ${sideName} with a saved team. The other sides, map and fight name stay as they are.`;
   let savedTeams = [];
   const refresh = async (pick = select.value) => {
     try {
@@ -4476,7 +4490,7 @@ function singleTeamBar(side, characters, refreshers, sideName) {
 function presetBar(sides, fightName, mapSelect, skillSelect, characters, describe) {
   const bar = document.createElement("details");
   bar.className = "tt-presets";
-  bar.innerHTML = `<summary>Saved setups: both sides, map and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
+  bar.innerHTML = `<summary>Saved setups: all sides, map and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
     <button type="button" class="tt-tool" data-preset-load>Load</button>
     <button type="button" class="tt-tool" data-preset-save>Save…</button>
     <button type="button" class="tt-tool" data-preset-delete>Delete</button></div>`;
@@ -4494,7 +4508,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
   bar.querySelector("[data-preset-load]").addEventListener("click", async () => {
     const preset = presets.find(row => row.name === select.value);
     if (!preset) return toast("Choose a saved setup first.", true);
-    const restores = preset.teams.map((members, index) => fillSavedTeam(sides[index], members, characters));
+    const restores = sides.map((side, index) => fillSavedTeam(side, preset.teams[index] || [], characters));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
     skillSelect.value = preset.computer_skill || COMPUTER_SKILLS.length;
     describe();

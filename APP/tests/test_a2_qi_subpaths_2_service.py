@@ -31,7 +31,7 @@ def fight(tmp_path, *, dc=30, cl=16, nonbreather=False, automatic=False, foe_pos
     modes = {who:'MANUAL' for who in ids}
     if automatic:
         modes[ME] = 'LOCAL_AUTO'
-    mid = svc._finish_factory_match(bundles,ids,{ME:'team:a',ALLY:'team:a',FOE:'team:b'},
+    mid = svc._finish_factory_match(bundles,ids,{ME:'team:factory',ALLY:'team:factory',FOE:'team:opponents'},
         {ME:{'x':3,'y':6},ALLY:{'x':4,'y':7},FOE:{'x':foe_position[0],'y':foe_position[1]}},arena,[ME],[ALLY,FOE],
         control_modes=modes,match_seed='A2GQISUB2',display_name='Field alchemy',maximum_rounds=10)['match_id']
     if not automatic:

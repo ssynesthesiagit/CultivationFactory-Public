@@ -55,7 +55,7 @@ def _bundle(sheet=None, actor_id=ME):
 def _fight(sheet=None, seed="MMX34"):
     bundle = _bundle(sheet)
     engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
-                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                   roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
     engine.state.current_actor_id = ME
@@ -85,7 +85,7 @@ def _table_match(tmp_path, bundle):
     from combat.tabletop_service import TabletopService
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(
-        [bundle, foe_bundle()], [ME, FOE], {ME: "team:a", FOE: "team:b"},
+        [bundle, foe_bundle()], [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],
         control_modes={ME: "MANUAL", FOE: "MANUAL"}, match_seed="EQUIPMENT-PERSISTENCE",

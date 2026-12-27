@@ -50,7 +50,7 @@ def fight(tmp_path, talents=(), *, band=None, flight=False, foe_at=None, equal=F
         starts = list(arena["starting_positions"].values())
         positions = {OWNER: min(starts, key=lambda p: (p["x"], p["y"])),
                      FOE: max(starts, key=lambda p: (p["x"], p["y"]))}
-    mid = combat._finish_factory_match(bundles, [OWNER, FOE], {OWNER: "team:a", FOE: "team:b"},
+    mid = combat._finish_factory_match(bundles, [OWNER, FOE], {OWNER: "team:factory", FOE: "team:opponents"},
         positions, arena, [OWNER, FOE], [],
         control_modes={OWNER: "MANUAL", FOE: "MANUAL"}, match_seed=seed, display_name="Tactics",
         maximum_rounds=maximum_rounds)["match_id"]

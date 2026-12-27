@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, NamedTuple
 
+from .relation_models import opposed
 from .gate4_models import ComponentScore
 from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
@@ -411,7 +412,7 @@ def _reach_ft(engine: Any, actor: Any) -> int:
 
 def _enemy_in_reach(engine: Any, actor: Any) -> bool:
     reach = _reach_ft(engine, actor)
-    return any(other.active and other.team_id != actor.team_id and engine._distance_actor_to_actor(actor, other) <= reach
+    return any(other.active and opposed(other, actor) and engine._distance_actor_to_actor(actor, other) <= reach
                for other in roster(engine, actor))
 
 
@@ -474,7 +475,7 @@ def _close_in(engine: Any, actor: Any, candidate: Any) -> _Walk | None:
         return memo[1]
     walk = None
     if _has_attack(engine, actor) and not _enemy_in_reach(engine, actor):
-        foes = tuple(other for other in roster(engine, actor) if other.active and other.team_id != actor.team_id)
+        foes = tuple(other for other in roster(engine, actor) if other.active and opposed(other, actor))
         foe_ids = tuple(other.entity_id for other in foes)
         if foe_ids:
             from . import zones
@@ -600,7 +601,7 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
     acting = summon.get("commanded") or summon.get("command") == "free"  # commanded now, or a tamed beast that needs none
     if source in ("system:combat.dodge", "system:combat.disengage") and acting and actor.movement_remaining_ft > 0 \
             and not _enemy_in_reach(engine, actor) and (not enabled(engine) or any(
-                other.active and other.team_id != actor.team_id for other in roster(engine, actor))):
+                other.active and opposed(other, actor) for other in roster(engine, actor))):
         return False  # it closes in rather than Dodge or Disengage where no enemy can reach it (the command would be wasted)
     kind = getattr(candidate, "kind", None)
     if acting and (kind == CandidateKind.MOVE or kind in _STAY or source in _NOT_A_STRIKE) and _can_strike(engine, actor):
@@ -660,7 +661,7 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
              if z.active and z.owner_id == actor.entity_id and same_activation(z)]
     if zones:
         from .target_knowledge import actors_for
-        hostiles = {(a.position.x, a.position.y) for a in actors_for(engine, actor) if a.active and a.team_id != actor.team_id}
+        hostiles = {(a.position.x, a.position.y) for a in actors_for(engine, actor) if a.active and opposed(a, actor)}
         catching = any((cell.x, cell.y) in hostiles for zone in zones for cell in zone.affected_cells)
         if catching or not int((candidate.metadata or {}).get("hostiles_in_area") or 0):
             return False

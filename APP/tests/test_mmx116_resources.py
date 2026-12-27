@@ -39,7 +39,7 @@ def _engine():
     bundle = compile_character({**SHEET, "foundation": FOUNDATION}, actor_id=ME)
     engine = Gate4ControllerEngine(ROOT, match_seed="MMX116", typed_bundles=(bundle, foe_bundle()),
                                    roster_setup={"primary_actor_ids": [ME, FOE],
-                                                 "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                                 "team_by_actor": {ME: "team:factory", FOE: "team:opponents"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(FOE)
     engine.state.current_actor_id = FOE
