@@ -4534,6 +4534,9 @@
          }
         }
        ]
+      },
+      {
+       "type": "end_concentration"
       }
      ]
     }

@@ -458,6 +458,13 @@ def _anchor_id(ctx: Any, spec: dict[str, Any]) -> str | None:
     return str(anchor)
 
 
+def _leaves_with_its_creature(ctx: Any, spec: dict[str, Any]) -> bool:
+    """Whether the area surrounds a creature that the same ability called and that leaves when the user's Concentration on it ends:
+    the area leaves with it, so the place Concentration has for an area stays free for the ability's own one."""
+    body = ctx.engine.state.actors.get(_anchor_id(ctx, spec))
+    return bool(body and body.summon and body.summon["concentration"] and f".{ctx.source.split('#', 1)[0]}".endswith("." + body.summon["source"]))
+
+
 def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> ZoneState | None:
     """Place the zone an ability leaves (once per activation and anchor) at its aim point, around its user, or ``at`` a chosen space."""
     engine, actor = ctx.engine, ctx.actor
@@ -726,7 +733,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
     zone = ZoneState(
         zone_id=zone_id, source_definition_id=ctx.source, owner_id=actor.entity_id, center=center,
         radius_cells=0 if wall else max(0, spec_size_ft(spec) // engine.grid.square_size_ft), affected_cells=cells,
-        concentration_link=bool(duration.get("concentration")), duration_rounds=_duration_rounds(duration),
+        concentration_link=bool(duration.get("concentration")) and not _leaves_with_its_creature(ctx, spec), duration_rounds=_duration_rounds(duration),
         created_round=engine.state.round_number,
         trigger_profile={"kind": KIND, "name": spec.get("name"), "terrain": list(spec.get("terrain") or []),
                          **({"ability": spec["ability"]} if spec.get("ability") else {}),
@@ -1338,7 +1345,7 @@ def owned(engine: Any, owner: Any, name: str, *, linked_from: ActorState | None 
         return [a for a in areas if any(a is not b and engine.grid.distance_ft(a.center, b.center) <= int(span) for b in starts)]
     fields = owned(engine, owner, inside) if inside else ()
     return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
-            and (not inside or any(zone.center in field.affected_cells for field in fields)) and (name in ("any", zone.zone_id) or not ground_names(zone).isdisjoint(name.lower().split("|")))]
+            and (not inside or any(zone.center in field.affected_cells for field in fields)) and (name in ("any", zone.zone_id) or not ground_names(zone).isdisjoint(map(str.strip, name.lower().split("|"))))]
 
 
 def crosses_threshold(engine: Any, who: ActorState, start: Position, end: Position, areas: list | None = None) -> bool:

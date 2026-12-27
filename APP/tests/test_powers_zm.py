@@ -2,7 +2,7 @@
 one test per shared rule built for them, each with what must not happen."""
 import pytest
 
-from combat import cost_reductions, effect_cover, typed_executor, typed_reactions, zones
+from combat import cost_reductions, effect_cover, event_filters, typed_executor, typed_reactions, zones
 from tests.foundation_fight import *
 from tests.test_powers_zb import marked
 
@@ -144,6 +144,36 @@ def test_a_repainted_beast_keeps_its_wounds():
     assert (new.current_hp, new.position, new.entity_id != old.entity_id) == (41, old.position, True)
 
 
+@pytest.mark.parametrize("opened,other", [("Painted Landscape: Mountain Pass at 8,8", "Imperial Tiger"), ("Guardian Beast: Imperial Tiger", "Mountain Pass")])
+def test_the_beast_and_its_landscape_stand_together(opened, other):
+    """Catches: the aura around the beast pushing the landscape off the board, or staying behind when the beast is repainted."""
+    f = fight("the_beast_belongs_in_the_landscape", "masterpiece_scroll")
+    areas = lambda: {zone.trigger_profile["name"]: zone.trigger_profile.get("anchor_id") for zone in f.e.state.zones.values() if zone.active}
+    with picking(other):
+        f.me_uses("Masterpiece Scroll: " + opened)
+    assert "tiger" in areas()["Guardian Aura"] and "Painted Landscape" in areas()
+    with picking("Repaint and command", "Heaven Crane"):
+        f.me_uses("Compose the Scene")
+    assert "crane" in areas()["Guardian Aura"] and "Painted Landscape" in areas()
+    f.e._end_concentration(f.me, "TEST")
+    assert not {"Guardian Aura", "Painted Landscape"} & set(areas())
+
+
+@pytest.mark.parametrize("primary,names,called,laid,area", [
+    ("Qi", ("kite_cultivator.feature.spirit_kite", "signal_formation"), "Spirit Kite", "Signal Formation", "Signal Formation"),
+    ("Resonance", ("borrowed_reflection", "world_behind_the_glass"), "Borrowed Reflection at 4,4", "Around your Reflection Double", "World Behind the Glass"),
+])
+def test_an_area_laid_on_an_older_creature_ends_with_its_own_concentration(primary, names, called, laid, area):
+    """Catches: the area left around a kite or a double, which stays, after the Concentration that holds the area has ended."""
+    f = fight(*names, primary=primary)
+    f.me_uses(called)
+    f.me_uses(button(f, laid))
+    areas = lambda: [zone for zone in f.e.state.zones.values() if zone.active and zone.trigger_profile["name"] == area]
+    assert ".summon." in areas()[0].trigger_profile["anchor_id"]
+    f.e._end_concentration(f.me, "TEST")
+    assert not areas()
+
+
 @pytest.mark.parametrize("arms,changed", [(("Stow Jian", "Draw Gun", "Stow Gun", "Draw Jian"), True), (("Stow Jian", "Draw Jian"), False)])
 def test_only_an_arm_of_another_family_is_a_change(arms, changed):
     """Catches: the same weapon drawn again taken for a change of arms."""
@@ -204,3 +234,27 @@ def test_a_struck_skin_burns_an_affliction_away_only_where_there_is_one(poisoned
             f.save(ME, "WIS", success=False, condition="poisoned")
         f.foe_hits(60)
     assert bears(f, ME, "cast_off") is poisoned and not bears(f, ME, "poisoned")
+
+
+@pytest.mark.parametrize("stands", [True, False])
+def test_a_shell_left_behind_hatches_at_the_next_turn(stands):
+    """Catches: the shell gone before it can hatch, one that hatches though it was destroyed, or one that stays afterwards."""
+    f = fight("the_shell_hatches", "brood_substitution", "internal_brood", cl=23)
+    f.foe_hits(20)
+    shell = next(one for one in f.e.state.actors.values() if one.summon)
+    assert shell.active
+    if not stands:
+        f.e._defeat(shell, "test")
+    f.e.state.round_number, f.e.state.current_actor_id, f.foe.saving_throws["CON"] = f.e.state.round_number + 1, ME, -30
+    f.e._system_start_turn()
+    assert bears(f, FOE, "infested") is stands and not shell.active
+
+
+@pytest.mark.parametrize("cut", ["Arm", "Leg"])
+def test_a_foe_still_cut_by_precision_strike_makes_the_answer_free(cut):
+    """Catches: a cut that only lowers the Speed not counted as an effect the foe still suffers."""
+    f = fight("the_instant_before", "karate.feature.precision_strike", primary="Stamina")
+    f.foe.saving_throws["CON"] = -30
+    with picking(cut):
+        f.me_hits()
+    assert event_filters._in_state(f.e, f.me, f.foe, "affected by precision_strike")

@@ -3160,7 +3160,16 @@
    "activation": {
     "economy": "passive",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "summon": {
+     "creature": "dream_beast",
+     "group": "waking_beast",
+     "arrives": "action",
+     "count": 1,
+     "command": "bonus_action",
+     "command_range_ft": 120,
+     "range_ft": 120
+    }
    },
    "cost": [],
    "use_limit": null,
@@ -3190,7 +3199,7 @@
      "effects": [
       {
        "type": "summon",
-       "group": "dream_beast",
+       "group": "waking_beast",
        "within_ft_of_target": 5,
        "duration": {
         "kind": "minutes",
@@ -3199,7 +3208,7 @@
       },
       {
        "type": "granted_weapon_attack",
-       "summon": "dream_beast",
+       "summon": "waking_beast",
        "at": "target"
       }
      ]
@@ -3207,7 +3216,7 @@
     {
      "type": "on_event",
      "event": "hit",
-     "by": "dream_beast",
+     "by": "waking_beast",
      "on": "enemy",
      "subject": "drowsy",
      "limit": "once_per_turn",
@@ -3222,6 +3231,58 @@
        },
        "damage_types": [
         "psychic"
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_from_user": false,
+       "sight": false,
+       "exclude_first": true,
+       "bearing_mark": "Dream Seed",
+       "effects": [
+        {
+         "type": "state",
+         "name": "dream_landing",
+         "applies_to": "target",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_summon",
+       "summon": "waking_beast",
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "target",
+         "distance_ft": 90,
+         "where": {
+          "beside": "enemy",
+          "state": [
+           "dream_landing"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_from_user": false,
+       "sight": false,
+       "exclude_first": true,
+       "bearing_mark": "Dream Seed",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.dream_landing"
+        }
        ]
       }
      ]
@@ -3375,55 +3436,102 @@
      "to": "subject",
      "effects": [
       {
-       "type": "movement",
+       "type": "state",
+       "name": "follow_swing",
        "applies_to": "self",
-       "distance_ft": "speed",
-       "now": true
-      },
-      {
-       "type": "extra_targets",
-       "count": 1,
-       "who": "hostile",
-       "range_ft": 5,
-       "exclude_first": true,
-       "bearing_mark": "Off-Rhythm",
-       "effects": [
-        {
-         "type": "save",
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 34,
-            "sides": 10
-           },
-           "damage_types": [
-            "bludgeoning"
-           ]
-          },
-          {
-           "type": "condition",
-           "condition": "prone",
-           "applies_to": "target"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target"
-          }
-         ]
-        }
-       ]
+       "duration": "until_end_of_turn"
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+     ],
+     "by_label": {
+      "Grant it a False Opening": {
+       "effects": [
+        {
+         "type": "state",
+         "name": "opening_granted",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      }
+     },
+     "attack": {
+      "on_miss": [
+       {
+        "type": "if_state",
+        "states": [
+         "follow_swing"
+        ],
+        "effects": [
+         {
+          "type": "remove_condition",
+          "condition": "state.follow_swing",
+          "applies_to": "self"
+         },
+         {
+          "type": "rider_step",
+          "distance_ft": "speed",
+          "label": "Follow the swing"
+         },
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "hostile",
+          "range_ft": 5,
+          "exclude_first": true,
+          "bearing_mark": "Off-Rhythm",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "dex",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 34,
+               "sides": 10
+              },
+              "damage_types": [
+               "bludgeoning"
+              ]
+             },
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage",
+              "applies_to": "target"
+             }
+            ],
+            "disadvantage_if_state": "owner opening_granted"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "condition": "state.opening_granted",
+        "applies_to": "self"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.dual_wielding.keep_one_hand_in_reserve": {
    "text_sha256": "225badf25f64ac8c898304ec9553bb4c38ccd9c493da83010bd2e024bed202e1",
@@ -4184,53 +4292,6 @@
          "condition": "burning"
         },
         {
-         "type": "extra_targets",
-         "from": [
-          "self"
-         ],
-         "to": [
-          "first"
-         ],
-         "may_include_first": true,
-         "area": {
-          "shape": "line",
-          "size_ft": 120,
-          "width_ft": 10
-         },
-         "count": "any",
-         "choose": false,
-         "who": "hostile",
-         "range_ft": 0,
-         "sight": false,
-         "effects": [
-          {
-           "type": "save",
-           "ability": "dex",
-           "applies_to": "target",
-           "dc": "technique_save_dc",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "dice": {
-              "count": 34,
-              "sides": 10
-             },
-             "damage_types": [
-              "fire"
-             ]
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ]
-        },
-        {
          "type": "terrain_patch",
          "terrain": "fire",
          "name": "Fire Terrain",
@@ -4241,8 +4302,77 @@
          }
         }
        ]
+      },
+      {
+       "type": "extra_targets",
+       "from": [
+        "self"
+       ],
+       "to": [
+        "targets"
+       ],
+       "area": {
+        "shape": "line",
+        "size_ft": 120,
+        "width_ft": 10
+       },
+       "count": "any",
+       "choose": false,
+       "who": "hostile",
+       "range_ft": 0,
+       "sight": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "applies_to": "target",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 34,
+            "sides": 10
+           },
+           "damage_types": [
+            "fire"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "each": true,
+       "overlap": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         }
+        },
+        {
+         "part_of": "tianxia.talent.fire.draw_the_wildfire_home",
+         "part": [
+          "effects",
+          0,
+          "effects",
+          1,
+          "effects",
+          0
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "prefer": "all"
     }
    ],
    "options": []
@@ -5379,7 +5509,10 @@
      "type": "on_event",
      "event": "turn_end",
      "on": "self",
-     "self": "holding harm",
+     "self": [
+      "holding harm",
+      "friend 30 interposed|friend 30 interposed_last_turn"
+     ],
      "limit": "once_per_turn",
      "optional": true,
      "costs": [
@@ -5404,18 +5537,50 @@
          "most": {
           "formula": "3*cl"
          }
+        },
+        {
+         "type": "clear_held_harm",
+         "applies_to": "self",
+         "formula": "3*cl"
         }
+       ],
+       "requires_state": [
+        "interposed",
+        "interposed_last_turn"
        ]
-      },
-      {
-       "type": "clear_held_harm",
-       "applies_to": "self",
-       "formula": "3*cl"
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "GUARDIAN_BASE_INTERPOSE"
+     ],
+     "effects": [
+      {
+       "type": "damage_recipient_effects",
+       "effects": [
+        {
+         "type": "state",
+         "name": "interposed",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "on_expire": [
+          {
+           "type": "state",
+           "name": "interposed_last_turn",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.guardian.the_gate_marches_out": {
    "text_sha256": "d6b74324b9237056b9132b3060cd793e293308c3e5a7ff690b21c7a59f73337c",
@@ -7493,24 +7658,17 @@
        "type": "damage_recipient_effects",
        "effects": [
         {
-         "type": "paid_option",
-         "payer": "target",
+         "type": "choose_effects",
+         "chooser": "target",
          "name": "Purify the Pulse",
-         "ways": [
-          []
-         ],
-         "effects": [
-          {
-           "type": "cast_technique",
-           "name": "Purify the Pulse",
-           "of": [
-            "LIFE_BASE_PURIFY_THE_PULSE"
-           ],
-           "from": "target",
-           "at": "target",
-           "paid": true
-          }
-         ]
+         "allow_decline": true,
+         "count": 1,
+         "options": {
+          "part_of": "LIFE_BASE_PURIFY_THE_PULSE",
+          "part": [
+           "options"
+          ]
+         }
         }
        ]
       }
@@ -13396,11 +13554,20 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "direction": "toward_area",
-         "area": "Tripwire|Activation Trap",
-         "distance_ft": 60
+         "type": "each_area",
+         "area": "Tripwire | Activation Trap | Net | Alarm Trap | Flash Trap | Noose | Terrain Trap",
+         "choose": true,
+         "count": 1,
+         "within_ft": 120,
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward_area",
+           "area": "here",
+           "distance_ft": 60
+          }
+         ]
         }
        ]
       }
@@ -13588,7 +13755,7 @@
       "kind": "hit",
       "where": {
        "melee": true,
-       "self": "not empty_handed"
+       "self": "cracked_weapon"
       }
      }
     ]
@@ -13611,7 +13778,26 @@
    "effects": [
     {
      "type": "crack",
-     "applies_to": "self"
+     "applies_to": "self",
+     "on_break": [
+      {
+       "type": "negate_attack"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "ruin_channel",
+       "duration": "until_end_of_your_next_turn",
+       "on_expire": {
+        "part_of": "TAL_UNMAKING_RUIN_CHANNEL",
+        "part": [
+         "effects",
+         0,
+         "on_expire"
+        ]
+       }
+      }
+     ]
     },
     {
      "type": "damage_modifier",
@@ -15215,62 +15401,92 @@
       "Wind": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "state",
-             "name": "wind_mantle",
-             "applies_to": "target",
-             "duration": "one_minute"
+             "type": "after_technique",
+             "effects": [
+              {
+               "type": "end_concentration",
+               "applies_to": "self"
+              }
+             ]
             },
             {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": 30,
-             "duration": "one_minute"
-            },
-            {
-             "type": "disadvantage",
-             "applies_to": "target",
-             "stance": "helpful",
-             "roll_target": {
-              "kind": "opportunity_attack",
-              "side": "target",
-              "after_moving_ft": 10
-             },
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "state",
+               "name": "wind_mantle",
+               "applies_to": "target",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 30,
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "stance": "helpful",
+               "roll_target": {
+                "kind": "opportunity_attack",
+                "side": "target",
+                "after_moving_ft": 10
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
@@ -15281,60 +15497,89 @@
       "Rain": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "state",
-             "name": "rain_mantle",
-             "applies_to": "target",
-             "duration": "one_minute"
+             "type": "after_technique",
+             "effects": [
+              {
+               "type": "end_concentration",
+               "applies_to": "self"
+              }
+             ]
             },
             {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "check",
-              "checks": [
-               "STR",
-               "DEX"
-              ]
-             },
-             "hazards": [
-              "grappled"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "state",
+               "name": "rain_mantle",
+               "applies_to": "target",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "check",
+                "checks": [
+                 "STR",
+                 "DEX"
+                ]
+               },
+               "hazards": [
+                "grappled"
+               ],
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
-             ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
@@ -15345,64 +15590,93 @@
       "Cold": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "state",
-             "name": "cold_mantle",
-             "applies_to": "target",
-             "duration": "one_minute",
-             "rule": {
-              "terrain_immunity": {
-               "names": [
-                "mundane ice",
-                "ice",
-                "snow",
-                "frost lattice"
-               ],
-               "owner": "any"
+             "type": "after_technique",
+             "effects": [
+              {
+               "type": "end_concentration",
+               "applies_to": "self"
               }
-             }
+             ]
             },
             {
-             "type": "resistance",
-             "applies_to": "target",
-             "damage_types": [
-              "cold"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "state",
+               "name": "cold_mantle",
+               "applies_to": "target",
+               "rule": {
+                "terrain_immunity": {
+                 "names": [
+                  "mundane ice",
+                  "ice",
+                  "snow",
+                  "frost lattice"
+                 ],
+                 "owner": "any"
+                }
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "resistance",
+               "applies_to": "target",
+               "damage_types": [
+                "cold"
+               ],
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
-             ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
@@ -15413,63 +15687,92 @@
       "Heat": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "ongoing",
-             "condition": "heat_mantle",
-             "applies_to": "target",
-             "duration": "one_minute",
-             "turn_start_effects": [
+             "type": "after_technique",
+             "effects": [
               {
-               "type": "temp_hp",
-               "applies_to": "target",
-               "formula": "pb"
+               "type": "end_concentration",
+               "applies_to": "self"
               }
              ]
             },
             {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "save",
-              "against": [
-               "exhaustion"
-              ]
-             },
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "ongoing",
+               "condition": "heat_mantle",
+               "applies_to": "target",
+               "turn_start_effects": [
+                {
+                 "type": "temp_hp",
+                 "applies_to": "target",
+                 "formula": "pb"
+                }
+               ],
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
@@ -15480,58 +15783,87 @@
       "Dry": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "state",
-             "name": "dry_mantle",
-             "applies_to": "target",
-             "duration": "one_minute"
+             "type": "after_technique",
+             "effects": [
+              {
+               "type": "end_concentration",
+               "applies_to": "self"
+              }
+             ]
             },
             {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "save",
-              "against": [
-               "disease",
-               "poisoned",
-               "damage:poison"
-              ]
-             },
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "state",
+               "name": "dry_mantle",
+               "applies_to": "target",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "disease",
+                 "poisoned",
+                 "damage:poison"
+                ]
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
@@ -15542,69 +15874,116 @@
       "Thunder": {
        "on_fail": [
         {
-         "type": "paid_option",
-         "name": "Wear the Passing Storm",
-         "talent": "tianxia.talent.weather.wear_the_passing_storm",
-         "ways": [
-          []
+         "type": "if_state",
+         "target_states": [
+          [
+           "enemy",
+           "owner not fleeting_shroud"
+          ]
          ],
-         "limit": "once_per_round",
          "effects": [
           {
-           "type": "end_concentration",
-           "applies_to": "self"
-          },
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 60,
+           "type": "paid_option",
+           "name": "Wear the Passing Storm",
+           "talent": "tianxia.talent.weather.wear_the_passing_storm",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
            "effects": [
             {
-             "type": "state",
-             "name": "thunder_mantle",
-             "applies_to": "target",
-             "duration": "one_minute"
+             "type": "after_technique",
+             "effects": [
+              {
+               "type": "end_concentration",
+               "applies_to": "self"
+              }
+             ]
             },
             {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "death_save"
-             },
-             "duration": "one_minute"
-            },
-            {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "save",
-              "against": [
-               "stunned",
-               "frightened"
-              ]
-             },
-             "duration": "one_minute"
-            },
-            {
-             "type": "end_effect",
-             "applies_to": "target",
-             "conditions": [
-              "burning",
-              "frightened"
+             "type": "extra_targets",
+             "who": "ally",
+             "count": 1,
+             "within_ft_of_first": 60,
+             "effects": [
+              {
+               "type": "state",
+               "name": "sky_mantle",
+               "label": "Sky Mantle",
+               "applies_to": "target",
+               "stance": "helpful",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "state",
+               "name": "thunder_mantle",
+               "applies_to": "target",
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "death_save"
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "stunned",
+                 "frightened"
+                ]
+               },
+               "turns": 10,
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "conditions": [
+                "burning",
+                "frightened"
+               ],
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end"
+              },
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "4*pb"
+              }
              ],
-             "select": "any",
-             "choose_instance": true,
-             "on_success": "end"
-            },
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "4*pb"
+             "exclude_self": true,
+             "range_ft": 0
             }
            ]
           }
          ]
+        }
+       ]
+      },
+      "(one strike)": {
+       "before": [
+        {
+         "type": "state",
+         "name": "fleeting_shroud",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.fleeting_shroud"
         }
        ]
       }

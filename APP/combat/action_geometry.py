@@ -3,6 +3,7 @@
 An origin changes effect geometry, never the actor's physical position, footprint,
 movement, auras or reaction reach. Candidate identity binds the selected record.
 """
+import math
 from contextlib import contextmanager
 from .gate2_runtime_models import Position
 from .space import point as coordinates
@@ -273,7 +274,8 @@ def spend_lent(engine, actor, action, origin, intent):
 
 
 def marked_places(engine, actor, row):
-    """The creatures of one "origin_choice" row, or the creatures and places bearing its mark, within the user's reach."""
+    """The creatures of one "origin_choice" row, or the creatures and places bearing its mark, within the user's reach ("reach_ft"; without one,
+    wherever the user perceives them)."""
     from .senses import perceives
     from .typed_executor import bears_mark, condition_rules
 
@@ -289,7 +291,7 @@ def marked_places(engine, actor, row):
                 continue
             reach_ft = mine['command_range_ft']
         elif bears_mark(other, row.get('by') or actor.entity_id, row.get('mark')):  # a lent origin: the lender's mark
-            reach_ft = int(row.get('reach_ft') or 0)
+            reach_ft = row.get('reach_ft', math.inf)
         else:
             continue
         # Reach is measured from the user's own body, whatever origin is active.
@@ -309,7 +311,7 @@ def marked_places(engine, actor, row):
         body = engine._actor_cells(actor)
         out.extend(_area_origin(zone, None, len(marks) > 1) for zone in typed_zones(engine)
                    if zone.owner_id == actor.entity_id and (marks := _marks(zone, row['mark']))
-                   and engine.grid.distance_between_cell_sets_ft(body, {_xy(cell) for cell in marks}) <= int(row.get('reach_ft') or 0))
+                   and engine.grid.distance_between_cell_sets_ft(body, {_xy(cell) for cell in marks}) <= row.get('reach_ft', math.inf))
     return out
 
 

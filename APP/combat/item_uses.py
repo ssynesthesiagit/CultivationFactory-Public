@@ -196,9 +196,9 @@ def strike_weapon(ctx: Any, eff: dict[str, Any]) -> None:
         destroy(engine, owner, source=ctx.source, weapon=weapon, why="shattered")
 
 
-def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_first: bool = False) -> None:
+def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_first: bool = False) -> bool:
     """One Crack on the weapon ``holder`` last attacked with, or with ``shield_first`` on the Shield it wields. It breaks at 3, a refined one at 2 + its refinement; artifacts take none. A "would_crack" line may stop it
-    ("prevent_crack"); a "cracked" line hears of one that landed (actor: the holder, subject: ``other``)."""
+    ("prevent_crack"); a "cracked" line hears of one that landed (actor: the holder, subject: ``other``). True: it broke."""
     from . import carry, typed_reactions
     from .armour import shield_item_key, wielding_a_shield
 
@@ -207,15 +207,15 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
     action = engine.action_catalog.get(weapon)
     profile = ((action.parameters or {}).get("typed") or {}).get("weapon") if action is not None else None
     if key is None and (not profile or ".natural." in weapon or ".unarmed." in weapon or is_destroyed(holder, weapon=weapon)):
-        return  # no weapon of its own to crack
+        return False  # no weapon of its own to crack
     item = carry.item_of(carry.carried_identity(engine, holder.entity_id), key=key or "", weapon_action=weapon) or {}
     if item.get("artifact"):
-        return
+        return False
     event = {"actor": holder, "subject": other or holder, "source_id": weapon or None}
     holder.turn_flags.pop("crack_prevented", None)
     typed_reactions.on_event(engine, {"kind": "would_crack", **event})
     if holder.turn_flags.pop("crack_prevented", False):
-        return
+        return False
     condition_id = CRACK + (key or weapon).replace("action:typed.", "")
     old = next((c for c in holder.conditions.values() if c.condition_id == condition_id), None)
     count = 1 + (int(old.data["count"]) if old else 0)
@@ -224,7 +224,7 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
     if key and count >= limit:
         typed_reactions.on_own_event(engine, holder, other, "shield_breaking")
         if holder.turn_flags.pop("crack_prevented", False):
-            return
+            return False
     if old:
         engine._remove_condition(holder, condition_id, old.source_definition_id)
     if count >= limit:
@@ -234,6 +234,7 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
                                 data={"label": f"{name}: Crack {count} of {limit}", "count": count}, unavoidable=True)
     typed_reactions.on_event(engine, {"kind": "cracked", **event})
     typed_reactions.dispatch_creature_reactions(engine, holder, "cracked", source_id=weapon or None)
+    return count >= limit
 
 
 def mend_crack(engine: Any, holder: Any, *, source: str) -> bool:

@@ -95,7 +95,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                    elsewhere (its attack or technique in flight starts from another place than its own space), "origin flying" (from a creature in that state), "at most 50 hp" (it has that many Hit Points or fewer),
                    "full of fate_tension" (that pool of its is at its maximum), acted (its Action is spent),
                    unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), surprised (until its first turn ends), began_surprised, dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
-                   empty_handed (no weapon and no Shield), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
+                   empty_handed (no weapon and no Shield), cracked_weapon (holds one with a Crack), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
@@ -384,8 +384,12 @@ def _hurt(engine: Any, owner: Any, doer: Any, hurt: set[str]) -> bool:
 
 
 def _dealt(engine: Any, owner: Any, doer: Any, prefix: str) -> bool:
+    """Whether doer struck the owner with something the owner has such a state against, or bears the owner's note that it is
+    to count as having done so ("dealt": the kind; a wound of an ally the owner learned from)."""
     lead = f"condition:typed.state.{prefix}_"
     to = {held.condition_id[len(lead):] for held in owner.conditions.values() if held.condition_id.startswith(lead)}
+    if any(held.source_actor_id == owner.entity_id and (held.data or {}).get("dealt") in to for held in doer.conditions.values()):
+        return True
     return bool(to) and any(
         event.actor_id == doer.entity_id and event.event_type == "DAMAGE_COMMITTED" and owner.entity_id in (event.target_ids or ())
         and str(event.payload.get("damage_type")).lower() in to
@@ -1008,6 +1012,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return bool(free_hands(engine, who))
     if state == "empty_handed":
         return _in_state(engine, owner, who, "shieldless") and not weapons_in_hand(engine, who)
+    if state == "cracked_weapon":
+        from .carry import weapon_grips
+        from .item_uses import CRACK
+
+        held = {CRACK + weapon.replace("action:typed.", "") for weapon in weapon_grips(engine, who)}
+        return any(row.condition_id in held for row in who.conditions.values())
     if state == "concentrating":
         return who.concentration is not None
     if state in ("in_metal", "bears_metal"):
@@ -1108,7 +1118,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from . import zones
 
         families = tuple(state[12:].split(","))
-        return any(c.source_actor_id == owner.entity_id and c.source_definition_id.partition("#")[0].endswith(families) for c in who.conditions.values()) or any(
+        return any(c.source_actor_id == owner.entity_id and c.source_definition_id.partition("#")[0].endswith(families) for c in (*who.conditions.values(), *who.modifiers.values())) or any(
             z.source_definition_id.partition("#")[0].endswith(families) and zones._inside(engine, who, z) for z in zones.owned(engine, owner, "any"))
     if state.startswith("inside "):
         from . import zones

@@ -121044,17 +121044,17 @@
        "label": "Move the creature 5 feet",
        "effects": [
         {
+         "type": "end_areas",
+         "own": "Go Stone",
+         "touching": true
+        },
+        {
          "type": "movement",
          "applies_to": "ally",
          "distance_ft": 5,
          "no_opportunity_attacks": true,
          "optional": true,
          "choose_subject_destination": true
-        },
-        {
-         "type": "end_areas",
-         "own": "Go Stone",
-         "touching": true
         }
        ]
       },

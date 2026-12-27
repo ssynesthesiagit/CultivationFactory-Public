@@ -1,10 +1,14 @@
 """Neutral people in a fight: nobody's enemy and nobody's ally, until they take a side."""
 
+import json
+
 from combat.gate2_runtime_models import ActionIntent
+from combat.gate5_service import CombatService
 from combat.relation_models import NEUTRAL_TEAM, RelationChange
 from combat.relations import command_candidate
 from tests.foundation_fight import Fight
-from tests.h1_support import ALLY, FOE, duel, give, use
+from tests.h1_support import ALLY, FOE, ROOT, duel, give, sheet, use
+from tests.tabletop_support import ALLY as FRIEND, LEFT, PROJECTS, RIGHT
 
 CLAP, STOMP = "TAL_BRUTE_THUNDEROUS_CLAP", "TAL_BRUTE_EARTHQUAKE_STOMP"  # "enemies only", "all creatures other than you"
 FURNACE = "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace"  # mends allies, burns enemies who start there
@@ -52,3 +56,27 @@ def test_a_neutral_is_neither_healed_nor_burned_beside_you():
     assert hp_after_a_turn_beside(None) > 0
     assert hp_after_a_turn_beside(NEUTRAL_TEAM) == 0
     assert hp_after_a_turn_beside("team:opponents") < 0
+
+
+def test_a_friend_goes_over_when_the_hero_is_down_to_half_and_only_once(tmp_path):
+    for name in ("left", "ally", "right"):
+        document = sheet([])
+        document["identity"]["display_name"] = name.title()
+        path = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(document))
+    begun = CombatService(ROOT, tmp_path).create_factory_match(
+        project_ids=[PROJECTS["left"], PROJECTS["ally"]], opponent_actor_ids=[RIGHT], control_modes=dict.fromkeys((LEFT, FRIEND, RIGHT), "MANUAL"),
+        turns={FRIEND: {"team": "team:opponents", "when": LEFT}})["match_id"]
+
+    engine = CombatService(ROOT, tmp_path)._load_session(begun).engine  # a fight read back from disk still knows who will turn
+
+    def side_as_a_turn_begins():
+        engine._system_start_turn()
+        return engine.state.actors[FRIEND].team_id
+
+    assert side_as_a_turn_begins() == "team:factory"
+    engine.state.actors[LEFT].current_hp = engine.state.actors[LEFT].maximum_hp // 2
+    assert side_as_a_turn_begins() == "team:opponents"
+    take_side(engine, FRIEND, "team:factory")
+    assert side_as_a_turn_begins() == "team:factory"
