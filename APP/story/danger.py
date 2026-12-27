@@ -16,7 +16,7 @@ BODILY = {"Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handli
 AVENGES = 1 / 2  # how often somebody comes for whoever has killed a beaten one
 HUNTS = 1 / 3  # how often a matter is that somebody who hates the character has come for them
 FORCED = ((0, 1, 2, 3, 4, 6, 9), (8, 4, 3, 2, 1, 1, .5))  # how strong strangers are who live by force, whoever they meet
-STAYS = ("you", "ask", "fight", "open", "join", "again", "part", "cling")  # whatever else the player does with a button turns away from what is before them
+STAYS = ("you", "ask", "look", "fight", "open", "join", "again", "part", "cling")  # whatever else the player does with a button turns away from what is before them
 AWAY = "I turn away from {foe} and leave it at that."
 
 ASKED = "Who: {who}\nThere: {there}\nBefore: {before}\nWhat they do: {does}\nAnswer:"
@@ -26,7 +26,7 @@ A roll: they try something that could go wrong here, and it would cost them some
 skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake, in three to ten words
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
 Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
-What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words.
+What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words. It follows from what was told before: a fall ends on what is told to lie below them, and a blow comes from what somebody there is told to have in their hands. It is death only where what was told before shows plainly what it is that could kill them.
 Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
 
 """ + "\n\n".join(ASKED.format(who=who, there=there, before=before, does=does) + " " + answer for who, there, before, does, answer in (
@@ -76,7 +76,7 @@ def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
     is_ = lambda each: f"a cultivator, level {fight.level(each)}" if fight.level(each) else "a mortal"
     gives = [item for item in treasures.among(scene.items(one["id"])) if "advantage" in item["about"].lower()]
     question = ASKED.format(who=f"{one['name']}, {is_(one)}" + f". Carries {treasures.told(gives)}" * bool(gives),
-                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := (on := scene.leads["data"]["errand"]["is"] if scene.leads else {}).get("law")) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(scene.last.split()[-80:]), does=does)
+                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := (on := scene.leads["data"]["errand"]["is"] if scene.leads else {}).get("law")) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(" ".join(line["text"] for line in scene.lines if line["kind"] in ("gm", "look")).split()[-260:]), does=does)
     said = ask(JUDGE, question.removesuffix("Answer:") + ANY[1:] + "\nAnswer:" if sure else question, "root ::= " + '"NO" | ' * (not sure) + LINE)
     if said.startswith("NO") and not sure:
         return None

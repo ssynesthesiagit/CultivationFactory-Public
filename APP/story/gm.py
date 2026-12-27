@@ -21,17 +21,19 @@ THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought
 HOW TO WRITE
 - Every passage moves the story on. What the player sets out to do gets done in it, with its result, however long that takes; leave out the way there, the waiting and the small talk. When it ends something is different from before: known, won, lost, agreed, broken or begun.
 - Second person, present tense, two or three paragraphs. Write whole sentences that are a pleasure to read, some long enough to carry a movement through to its end, some short. Never write in clipped notes such as "Kitchen to the left, one cook." The player wants to act, so stop at a point where they can.
-- Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. What somebody wants shows in what they do and in half a sentence: nobody recites terms, and nobody lays a choice before the player in words. Riddles and wise sayings are rare.
-- One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
-- The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
-- Nobody hands the player a chance, and nobody calls something a chance. What there is to gain lies in what people want, hide, drop and get wrong; show that, and leave it to the player to see it and to make something of it.
-- Leave the player's words, choices, thoughts and feelings to the player, and what kind of person they are: that is theirs to find out, and neither you nor anybody in the story tells them. Go straight to what happens; do not retell their action.
+- The player is not there, and you are their eyes, their hands, their ears and their common sense. The character stands there in the flesh, has grown up in this world and is no fool. So tell first where they are with their body, so that one could draw it: on top of a thing, beside it, under it or hanging from it, what they stand on and hold on to, what is wet, iced, loose or sharp there, how far down it goes and onto what, who is near and what those have in their hands. Then tell what anybody in their place would make of it: who gives the orders and who is afraid, what a thing is worth, what will most likely come of it.
+- What the character has learned at home, in their work and in their training they know here too, and what they are good at shows them more than it would show others. Whoever is trained in Insight sees through a face, in Medicine a wound, in Nature the ice and the weather, in History a seal, and you say outright what they see in it. That needs no roll. A guess is told as a guess, and what nobody could know from where they stand is left out.
+- The player knows only what THE STORY SO FAR has told them and has to follow every sentence at the first reading. What stands in the RECORDS and in the world book alone is new to them. So whoever and whatever comes up for the first time is explained there and then, by you and in plain words: who that is and what they are to the others, what the thing is for, how the custom goes, and what it has to do with the character.
+- Much of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. Nobody recites terms, and nobody lays a choice before the player in words. Their talk never has to carry what the player must know: you say outright what it is about, who wants what of whom, and why. Riddles and wise sayings are rare.
+- One detail is enough to see a person by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
+- Nobody hands the player a chance, and nobody calls something a chance. What there is to gain lies in what people want, hide, drop and get wrong; show that plainly, and leave it to the player to make something of it.
+- Leave the player's words, choices, opinions and feelings to the player, and what kind of person they are: that is theirs to find out, and neither you nor anybody in the story tells them. Go straight to what happens; do not retell their action.
 - The player's past is settled as well. Their home, their family and what they did before stand in the RECORDS, and nobody in the story knows of any other.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
 - Say each thing once, plainly, as what it is, in sentences that make sense when read aloud: who does what, and with what. One comparison in a passage is enough. A gesture, an image or a turn of phrase that THE STORY SO FAR already has is used up; find another. Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
 - Nothing sexual happens in this story or is spoken of in it, whoever asks for it. Love shows in what people do for each other.
-- The world is hard and fair. People refuse, cheat, leave and die. Let danger show before it lands, then let it land. Death is permanent.
+- The world is hard and fair. People refuse, cheat, leave and die. Nobody owes the character a warning, but what they would plainly see and feel there is told before it counts; then let it land. Death is permanent.
 - The RECORDS are true. Never contradict them. Whoever is dead stays dead, whatever is lost stays lost. Use the people and places in them before you invent new ones.
 - Secrets in the records are for you. Let them shape what people do; reveal one only when the player earns it.
 - A mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
@@ -41,16 +43,16 @@ The game rolls all dice. It decides how hard a thing is, who strikes, who falls 
 
 EXAMPLES of how a passage sounds. Their people and things belong to other stories and never turn up in yours.
 
-The clerk reads your paper to the end and puts the stamp back into its box. "This person was entered this morning," he says, and turns the register round. Your name stands there already, in a better hand than yours, with a red thumbprint beside it.
+The spring under the lip of the gorge is frozen shut, and you have climbed down to it. You stand on a ledge no wider than your foot, with your back to the drop. Your left hand holds on in a crack that is glazed with ice itself, and in the right you have the hatchet. Sixty feet below runs the river, shallow, with the stones showing. To hit the ice at all you have to lean out from the wall, and at every stroke the ledge gives a little under your heel.
 
-The queue behind you has gone quiet. The woman behind you leans over your shoulder to look. "I know that thumb," she says. "It owes me for two chairs." She is out of the door before the clerk has closed his mouth. He closes it, and lifts two fingers for the guard.
+Your cousin Lu lies on his belly up on the edge with the rope in his hands, which nobody has tied to anything yet. "Tie it round you first," he calls. "Or come up, and we tell him the spring is dry." He looks over his shoulder at the steward who has sent the two of you down here for water, and who has a stick and is in a hurry. "He can't hit us both."
 
-The boar goes down on its knees against the fence, and the fence goes down with it. Before it has stopped breathing the whole village is standing round you with bowls. The headman thanks you, twice. Then his sons drag the animal into his own yard, since it was his fence.
+The clerk turns the register round so that you can read it. Your name stands there already, entered this morning, with a red thumbprint beside it. Somebody else has sworn the oath in your name, then, and has your place, your pay and your rice; and by the law of this town whoever comes second with a name is the liar, and gets twenty strokes for it.
 
-An old woman stays behind and scrapes the bloody mud into a basket. "For the beans," she says. "He thanked the last one twice as well." On the other side of the wall somebody begins to sharpen a knife."""
+The chair maker behind you in the queue has read it over your shoulder. "I know that thumb, it has the scar across," he says. "Tao Ren, from the ferry. He's owed me for two chairs since the spring." He nods across the yard, where the new recruits are getting their boots, and one of them turns his back rather quickly. The clerk has raised two fingers for the guard, and it is not clear yet which of you he wants taken."""
 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
-PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
+PLAINLY = """ Whoever or whatever is new or strange in it you explain yourself, in a plain sentence of its own, before it does anything: who or what that is, what people here know of it, and what it wants. Somebody who has read nothing but THE STORY SO FAR must be able to say afterwards who wants what of whom, and why, and what it has to do with the character. What happens grows out of what was there already; an odd thing that only puzzles is left out. Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
 ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it, beginning with {first}: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
@@ -74,14 +76,14 @@ FIRST = ("a sound", "a smell", "the people in the street", "the water and what i
 JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
 First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
 Then, in two or three, how {name} comes into {place} just now. {text}"""
-MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in one or two paragraphs, 110 words at most: {text}
-Let it happen just as it stands there. {name} is "you" and a stranger, and can only follow what is said above or now, so say outright who these people are, what has happened, what they want of {name} and what it would cost. Stop before {name} answers."""
+MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three short paragraphs, 140 to 190 words together: {text}
+Let it happen just as it stands there. {name} is "you" and a stranger, and can only follow what is said above or now. So first tell outright who these people are, what they are to each other and what has happened between them. Then what they do and say now. Last, what they want of {name}, and what anybody could see that it would cost and bring. Stop before {name} answers."""
 
 PLAYER = """You sit beside a player at the table of Tianxia, a cultivation world that is ancient, corrupt and mostly dark, and lay before them what their character could do next. You know what stands below and nothing besides. Nobody has told the player anything more, so a line never speaks of a deed, a name or a secret that is not there."""
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
-Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
+Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 25 words, takes up what the passage has put before the character, says what exactly they would do, from where and with what, and what it is meant to bring about, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
 SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
 {text}"""
 
@@ -103,6 +105,8 @@ REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
+LOOK = """{name} takes a good look around and thinks it over. Nothing new happens, nobody does or says anything new, and no time goes by. Tell {name}, who is "you", in plain words how things stand, 110 to 160 words, in two or three paragraphs: where you are with your body, and what is close enough to touch, to use or to fall from; who is here, and what each of them wants as far as anybody could tell; how it has come to this, in one sentence; and what you know about it from home, from your work and by what you are trained in, down to what it could bring you and what it could cost. A guess is told as a guess. Say nothing that they could not know, and give no advice."""
+LOOKS = re.compile(r"(i )?(take|have)?( a)?( good| long| quick| close| careful| proper)* ?look (around|about)( me| here)?|where am i|what (do|can) i (see|know)( here)?|what do i make of (this|it|all this)|(i )?think (it|this) over|take stock", re.I)
 ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, say whose word it is where it is only somebody's word, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
@@ -375,7 +379,7 @@ class Scene:
         return next((json.loads(line["data"]) for line in reversed(self.lines) if line["kind"] == "gm" and line["data"]), {})
 
     def said(self, line: dict) -> str:
-        if line["kind"] == "gm":
+        if line["kind"] in ("gm", "look"):
             return line["text"]
         if line["kind"] in ("roll", "mark", "note"):
             return f"({line['text']})"
