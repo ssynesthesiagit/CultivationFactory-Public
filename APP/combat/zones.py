@@ -46,7 +46,7 @@ from rule_files import rule_json
 from .read_queries import enumeration_cache, pure, read_frame, shared_query
 from .shot_geometry import sight_action
 from .effect_cover import stats
-from .spatial_areas import surface_recipient, zone_contains
+from .spatial_areas import surface_recipient, uses_shape, zone_contains
 from .area_recipients import delayed_area_context
 from .effect_harm import classify_effect
 from .zone_subjects import allowed
@@ -700,7 +700,7 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
     return placed
 
 
-def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_id: str | None = None) -> ZoneState:
+def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_id: str | None = None, preview: bool = False) -> ZoneState:
     """Pure zone construction shared by actual placement and area-safety previews.
 
     A line with ``height_ft: 30`` fills those columns up to its height.
@@ -714,25 +714,12 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
     zone_id = zone_id or f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 1}"
     duration = spec.get("duration") or {}
     wall = spec.get("wall")
-    # Exact cells are a public geometry seam for effects whose area follows an
-    # existing footprint. The caller supplies Position values; they are saved
-    # with the zone and participate in the same suppression and terrain rules.
-    sized = {**spec, "size_ft": spec_size_ft(spec)}
-    cells = (tuple(spec["cells"]) if spec.get("cells") is not None else
-        tuple(dict.fromkeys(Position(x=x, y=y) for one, two in zip(ctx.targets, ctx.targets[1:]) for x, y in engine.grid.ray_cells(one.position, two.position)))
-        if spec.get("shape") == "between" else  # the straight lines from each of its targets to the next
-        _walked_cells(ctx, spec) if spec.get("shape") == "path" else
-        wall_cells_for(engine, actor, center, spec_size_ft(spec), int(wall.get("thick_ft") or 5)) if wall and not wall.get("ring") else
-        _cells(engine, center, sized, origin))
-    if wall and wall.get("ring"):
-        cells = _edge(engine, cells) if wall["ring"] != "outside" else tuple(
-            cell for cell in _edge(engine, _with_border(engine, cells)) if (cell.x, cell.y) not in {(own.x, own.y) for own in cells})
     from .source_compilation import sees_own_areas
 
     source_profile = zone_sources.capture(spec.get("source_profile"), ctx.numbers)
     zone = ZoneState(
         zone_id=zone_id, source_definition_id=ctx.source, owner_id=actor.entity_id, center=center,
-        radius_cells=0 if wall else max(0, spec_size_ft(spec) // engine.grid.square_size_ft), affected_cells=cells,
+        radius_cells=0 if wall else max(0, spec_size_ft(spec) // engine.grid.square_size_ft), affected_cells=(),
         concentration_link=bool(duration.get("concentration")) and not _leaves_with_its_creature(ctx, spec), duration_rounds=_duration_rounds(duration),
         created_round=engine.state.round_number,
         trigger_profile={"kind": KIND, "name": spec.get("name"), "terrain": list(spec.get("terrain") or []),
@@ -810,6 +797,23 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          "numbers": dict(ctx.numbers), **({"wall": dict(wall)} if wall else {}),
                          **({"source_profile": source_profile} if source_profile is not None else {})},
     )
+    # Safety only asks who is inside. Native volumes answer without drawing the map projection.
+    if preview and uses_shape(zone):
+        return zone
+    # Exact cells are a public geometry seam for effects whose area follows an
+    # existing footprint. The caller supplies Position values; they are saved
+    # with the zone and participate in the same suppression and terrain rules.
+    sized = {**spec, "size_ft": spec_size_ft(spec)}
+    cells = (tuple(spec["cells"]) if spec.get("cells") is not None else
+        tuple(dict.fromkeys(Position(x=x, y=y) for one, two in zip(ctx.targets, ctx.targets[1:]) for x, y in engine.grid.ray_cells(one.position, two.position)))
+        if spec.get("shape") == "between" else  # the straight lines from each of its targets to the next
+        _walked_cells(ctx, spec) if spec.get("shape") == "path" else
+        wall_cells_for(engine, actor, center, spec_size_ft(spec), int(wall.get("thick_ft") or 5)) if wall and not wall.get("ring") else
+        _cells(engine, center, sized, origin))
+    if wall and wall.get("ring"):
+        cells = _edge(engine, cells) if wall["ring"] != "outside" else tuple(
+            cell for cell in _edge(engine, _with_border(engine, cells)) if (cell.x, cell.y) not in {(own.x, own.y) for own in cells})
+    zone.affected_cells = cells
     return zone
 
 

@@ -89,26 +89,25 @@ def _observed_reactors(engine, actor):
 
 def expected_attacks(engine, actor, path, *, cache=None, reactors=None):
     reactors = _observed_reactors(engine, actor) if reactors is None else reactors
+    cache = {} if cache is None else cache
+    if not engine._opportunity_reactors(actor, reactors, cache):
+        return []
     free = int(actor.turn_flags.get('oa_free_ft') or 0)
     attacks = set()
     for a, b in zip(path, path[1:]):
         key = ('oa_edge', a.x, a.y, a.z, b.x, b.y, b.z, bool(free))
-        if cache is None:
-            eligible = engine.opportunity_eligible(actor, a, b, free_ft=free, reactors=reactors)
-        else:
-            if key not in cache:
-                cache[key] = engine.opportunity_eligible(actor, a, b, free_ft=free, reactors=reactors, cache=cache)
-            eligible = cache[key]
-        attacks.update(eligible)
+        if key not in cache:
+            cache[key] = engine.opportunity_eligible(actor, a, b, free_ft=free, reactors=reactors, cache=cache)
+        attacks.update(cache[key])
         free = max(0, free - engine.grid.square_size_ft)
     return sorted(attacks)
 
 
 def threat_metadata(engine, actor, path, *, cache=None, reactors=None):
     reactors = _observed_reactors(engine, actor) if reactors is None else reactors
-    ids = expected_attacks(engine, actor, path, reactors=reactors, cache={} if cache is None else cache)
-    names = {r.entity_id: r.display_name for r in reactors}
-    return {'expected_opportunity_attack_count': len(ids),
+    ids = expected_attacks(engine, actor, path, reactors=reactors, cache=cache)
+    names = {r.entity_id: r.display_name for r in reactors} if ids else {}
+    return {'reaction_exposure': ids, 'expected_opportunity_attack_count': len(ids),
             'expected_opportunity_attacks': [{'actor_id': aid, 'display_name': names[aid]} for aid in ids]}
 
 
@@ -126,16 +125,10 @@ def explicit_candidate(engine, actor_id, path, mode='walk'):
     with terrain_for(engine, actor):
         cost = validate_path(engine, actor, path, mode)
     hazard = hazard_test(engine, actor)
-    # One OA pass over this path: reaction_exposure and the threat names are
-    # the same attack set, so share the edge cache and reactor list instead
-    # of eligibility-checking every step twice.
-    reactors = _observed_reactors(engine, actor)
-    oa_cache = {}
     metadata = {'explicit_movement_path': True, 'movement_mode': mode,
                 'compressed_path': [p.model_dump(mode='json') for p in engine.grid.compress_path(path)],
-                'reaction_exposure': expected_attacks(engine, actor, path, cache=oa_cache, reactors=reactors),
                 'hazard_exposure': engine._path_intersects_cells(actor, path[1:], engine.grid.qi_hazard),
-                **threat_metadata(engine, actor, path, cache=oa_cache, reactors=reactors)}
+                **threat_metadata(engine, actor, path)}
     if hazard is not None:
         metadata['zone_hazard_exposure'] = any(hazard(p) for p in path[1:])
         metadata['hazard_exposure'] |= metadata['zone_hazard_exposure']
@@ -193,6 +186,7 @@ def safe_selector(engine, actor):
     reactors = _observed_reactors(engine, actor)
     zone_hazard = hazard_test(engine, actor)
     cache, edge_cache, hazard_cache = {}, {}, {}
+    ready = engine._opportunity_reactors(actor, reactors, cache)
     initial_free = int(actor.turn_flags.get('oa_free_ft') or 0)
     positions = {}
     def pos(cell):
@@ -207,15 +201,19 @@ def safe_selector(engine, actor):
                 p = pos(b)
                 hazard_cache[b] = int(engine._path_intersects_cells(actor, (p,), engine.grid.qi_hazard)
                                      or (zone_hazard is not None and zone_hazard(p)))
-            edge_cache[key] = (len(engine.opportunity_eligible(actor, pos(a), pos(b),
-                free_ft=free, reactors=reactors, cache=cache)), hazard_cache[b])
+            attacks = engine.opportunity_eligible(actor, pos(a), pos(b), free_ft=free,
+                                                  reactors=reactors, cache=cache) if ready else ()
+            edge_cache[key] = (len(attacks), hazard_cache[b])
         return edge_cache[key]
     def select(start, previous, costs, legacy_parents=None):
         from .spatial_routes import horizontal_steps, projected_path
         out = SelectedPaths()
-        order = sorted(previous, key=lambda c: (costs[c], c))
-        # A square no dangerous step leads to keeps its native path: nothing can rank below no danger at all.
         native = len(start) == 2 or legacy_parents is not None
+        # With no possible exposure every native path wins its tie. Receipt
+        # searches still need their own ordering between resource states.
+        if native and not (ready or engine.grid.qi_hazard or zone_hazard):
+            return out
+        order = sorted(previous, key=lambda c: (costs[c], c))
         exposed = set() if native else set(order)
         for cell in order if native else ():
             if any(parent in exposed or score(parent, cell, 0) != (0, 0) for parent in previous[cell]):

@@ -144,7 +144,7 @@ def zone_contains(engine, actor, zone, *, at=None):
 
 
 def _zone_columns(engine, zone):
-    """Stored column set and clipping flags for one area, shared inside a query.
+    """Surviving columns for one area, shared inside a query.
 
     Building the column set from ``affected_cells`` (and subtracting removed
     sections) is fixed for one unchanged area object, while membership is asked
@@ -153,11 +153,12 @@ def _zone_columns(engine, zone):
     """
     def build():
         spec = zone.trigger_profile
-        columns = {(cell.x, cell.y) for cell in zone.affected_cells}
         suppressed = spec.get('suppressed') or []
+        if any(row.get('all') for row in suppressed):
+            return frozenset()
+        columns = {(cell.x, cell.y) for cell in zone.affected_cells}
         held = {tuple(cell)[:2] for row in suppressed for cell in row.get('cells') or []}
-        return (frozenset(columns - held), bool(spec.get('footprint_is_authoritative') or suppressed),
-                any(row.get('all') for row in suppressed))
+        return frozenset(columns - held)
 
     return shared_query(engine, ('zone_columns', id(zone)), build, refs=(zone,))
 
@@ -172,6 +173,14 @@ def _grown(zone):
     return {**spec, 'size_ft': spec_size_ft(spec)}
 
 
+def uses_shape(zone):
+    """Whether membership uses the native volume rather than the drawn columns."""
+    spec = zone.trigger_profile
+    return (zone.radius_cells > 0 and (spec.get('size_ft') or spec.get('size_delta_ft'))
+            and spec.get('footprint_height_ft') is None
+            and spec.get('shape') not in (None, 'wall', 'painted', 'cube', 'square'))
+
+
 def positions_inside_zone(engine, positions, zone):
     """Public point-volume query shared by actor membership and attack paths.
 
@@ -180,16 +189,14 @@ def positions_inside_zone(engine, positions, zone):
     This pure query neither widens a footprint nor changes saved zone state.
     """
     spec = _grown(zone)
-    # Some zones use affected_cells as an authoritative, deliberately reduced
-    # footprint (for example after a physical section is removed). Keep the
-    # native height/volume rules below, but do not let the original radius
-    # refill removed columns.
-    columns, clip, all_suppressed = _zone_columns(engine, zone)
-    if all_suppressed:
-        return False
-    volume = list(positions)
-    if clip and not any((x, y) in columns for x, y, _z in volume):
-        return False
+    if uses_shape(zone):
+        # Only clipped shapes need the drawing too: do not refill missing sections.
+        if spec.get('footprint_is_authoritative') or spec.get('suppressed'):
+            columns = _zone_columns(engine, zone)
+            positions = ((x, y, z) for x, y, z in positions if (x, y) in columns)
+        vertex = position(spec.get('area_vertex', point(zone.center)))
+        return any(reaches(engine, vertex, zone.center, position(cell), spec, everywhere=True) for cell in positions)
+    columns = _zone_columns(engine, zone)
     # Explicit footprint extrusions keep their recorded columns and base plane.
     # The exclusive top is independent of the display shape/radius. Unstamped
     # saved areas retain their historical geometry below.
@@ -199,35 +206,24 @@ def positions_inside_zone(engine, positions, zone):
             raise ValueError('footprint_height_ft must be positive integer feet')
         base = zone.center.z * engine.grid.square_size_ft
         return any((x, y) in columns and base <= z * engine.grid.square_size_ft < base + height
-                   for x, y, z in volume)
+                   for x, y, z in positions)
     # A saved block owns its recorded horizontal footprint, including legacy
     # cubes. New blocks already record the half-open grid geometry. Altitude
     # uses the block's size; radial membership is a separate rule below.
     if spec.get('shape') in ('cube', 'square') and spec.get('size_ft'):
         half = int(spec['size_ft']) / 2
         return any((x, y) in columns and -half <= (z-zone.center.z)*engine.grid.square_size_ft < half
-                   for x, y, z in volume)
-    # Painted terrain and explicit zero-radius footprints own their recorded
-    # cells. A copied ability profile must not expand those cells into an Aspect.
-    # Clipped, prove membership at a column that actually survived rather than
-    # anywhere inside the original radius.
-    if (zone.radius_cells > 0 and spec.get('shape') not in (None, 'wall', 'painted')
-            and spec.get('size_ft')):
-        vertex = position(spec.get('area_vertex', point(zone.center)))
-        if clip:
-            return any((x, y) in columns and reaches(engine, vertex, zone.center, position((x, y, z)), spec, everywhere=True)
-                       for x, y, z in volume)
-        return any(reaches(engine, vertex, zone.center, position(cell), spec, everywhere=True) for cell in volume)
+                   for x, y, z in positions)
     # Explicit painted terrain stays on its stated plane. Radius-backed native
     # zones and plug-in auras also extend above/below the recorded center.
     if spec.get('wall'):
         height = spec['wall'].get('height_ft')
         base = spec['wall'].get('base_altitude_ft', zone.center.z*5)
         return any((x, y) in columns and (height is None or base <= z*5 < base+height)
-                   for x, y, z in volume)
+                   for x, y, z in positions)
     radius = zone.radius_cells
     return any((x, y) in columns and abs(z-zone.center.z) <= radius
-               for x, y, z in volume)
+               for x, y, z in positions)
 
 
 def zone_contains_cells(engine, volume, zone):

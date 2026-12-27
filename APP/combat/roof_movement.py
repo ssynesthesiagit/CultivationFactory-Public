@@ -286,7 +286,7 @@ def faces(engine, actor, at, *, include_virtual=True):
     above a real wall. It cannot bridge a taller gap or replace a missing wall.
     """
     virtual = include_virtual and profile(engine, actor).virtual_wall
-    if profile(engine, actor).physical_disabled:
+    if not surfaces(engine, actor) or profile(engine, actor).physical_disabled:
         if virtual:
             from types import SimpleNamespace
             return (SimpleNamespace(id='virtual-wall', climb_check='none'),)
@@ -420,27 +420,29 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     climber = travel.climber
     exact = travel.nearness
 
-    def step(here, there, offset):
-        """(whether it climbs, its price, how much movement may be spent by its end), or None where there is no hold."""
-        a, b = position(here), position(there)
-        key = (there, climber.square(a), not a.z, here if exact else None, offset if reach > 1 else offset[2] != 0)
-        if key not in steps:
-            steps[key] = ((climber.climbs(a, b), travel.cost(a, b, 'climb'), edge_limit(a, b))
-                          if climber.holds(a, b) else None)
-        return steps[key]
     with repriced(engine, actor):
         while queue:
             spent, cell = heapq.heappop(queue)
             if spent != costs[cell] or spent >= allowance:
                 continue
             here = cell[:3]
+            a = position(here)
+            origin = (climber.square(a), not a.z, here if exact else None)
             for offset in offsets:
                 there = (here[0] + offset[0], here[1] + offset[1], here[2] + offset[2])
                 if not fits(there):
                     continue
                 if not cell[3] and not virtual and spent + foot * (1 + squares_to_a_face(*there[:2])) > allowance:
                     continue  # still on the ground, and from there no wall is in reach
-                found = step(here, there, offset)
+                # A climb stays a climb. A positive step cannot improve a settled price.
+                if cell[3] and costs.get((*there, True), allowance) <= spent:
+                    continue
+                key = (there, origin, offset if reach > 1 else offset[2] != 0)
+                if key not in steps:
+                    b = position(there)
+                    steps[key] = ((climber.climbs(a, b), travel.cost(a, b, 'climb'), edge_limit(a, b))
+                                  if climber.holds(a, b) else None)
+                found = steps[key]
                 if found is None:
                     continue
                 climbs, price, limit = found
@@ -459,11 +461,12 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
                              MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
     from .creature_passage import endpoint_volumes
-    occupied = endpoint_volumes(engine, actor, observed=True)
+    stops = endpoint_volumes(engine, actor, observed=True)
+    check_stop = stops != occupied  # fits() already checked the whole volume in transit
     result = {}
     for cell in sorted(parents):
         at = position(cell)
-        if not cell[3] or at == actor.position or not engine.grid.volume_legal(at, footprint=engine._footprint(actor), occupied_cells=occupied):
+        if not cell[3] or at == actor.position or (check_stop and not engine.grid.volume_legal(at, footprint=footprint, occupied_cells=stops)):
             continue
         chain = [cell]
         while chain[-1] != start:
