@@ -28,14 +28,15 @@ READIES = {
              "does": "sat for two hours under the open sky and read it for what waits behind the next wall", "came": "The signs agree. Heaven is getting two trials ready for {name}: {forms}. This is what it holds against them: {held} Let {name} understand both from what they see, plainly enough that they could tell a friend what is coming. A first hint of it is this: {omen}", "fails": "One sign says one thing and the next another, and it comes to nothing."}}
 TOP = realm_bands.TOP
 MANY, FRESH = 3, 5  # so many errands are on offer in a place, and after so many days others have done those that nobody takes
+PAY = {1: 8, 2: 20, 3: 45, 4: 70, 5: 100, 6: 150}  # for a duty by how dangerous it is, and for each bout in a row that is won
 HUNTED = 60  # one in so many free turns, for every point of heat, brings somebody who hunts those without papers
 
 KINDS = {
-    "disciple": {"offers": "ON THE DUTY BOARD at the {at}, and there are no other duties today", "unit": "merit", "pay": {1: 8, 2: 20, 3: 45}, "costs": {"pill": 25, "reading": 5, "chamber": 25},
+    "disciple": {"offers": "ON THE DUTY BOARD at the {at}, and there are no other duties today", "unit": "merit", "pay": PAY, "costs": {"pill": 25, "reading": 5, "chamber": 25},
                  "took": "has taken a duty from the board", "along": "is sent along",
                  "won": "{name} stands before {clerk} at the {at}, who asks one dry question and, whatever they make of it, writes down {pay}. If {name} left it undone, {clerk} writes nothing",
                  "lost": "{name} stands before {clerk} at the {at}, who asks one dry question and writes nothing"},
-    "sectless": {"offers": "JOBS THAT {clerk} HAS at {at}, and there are no others today", "unit": "GT", "pay": {1: 8, 2: 20, 3: 45}, "costs": {"pill": 50, "reading": 5, "chamber": 20},
+    "sectless": {"offers": "JOBS THAT {clerk} HAS at {at}, and there are no others today", "unit": "GT", "pay": PAY, "costs": {"pill": 50, "reading": 5, "chamber": 20},
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
                  "won": "{name} stands before {clerk} at {at}, who asks one dry question and, whatever they make of it, counts out {pay}. If {name} left it undone, {clerk} pays nothing",
                  "lost": "{name} stands before {clerk} at {at}, who asks one dry question and pays nothing"},
@@ -166,7 +167,7 @@ def rungs(scene) -> range:
 
 def levels(scene, many: int) -> list[int]:
     """How far as many people have come as one happens to meet there: the further, the fewer, whatever the character's own level."""
-    return mortal.chance.choices(rungs(scene), range(len(rungs(scene)), 0, -1), k=many)
+    return days.met(rungs(scene), many)
 
 
 def company(scene, levels: list[int], but=(), friends: bool = False) -> list[dict]:

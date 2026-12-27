@@ -94,6 +94,7 @@
       "chamber": "The Kite Baskets",
       "mat": "The Colts' Wagon",
       "bouts": {
+        "field": 32,
         "name": "The Ox Floor",
         "at": "The Ox Floor",
         "hour": 16,

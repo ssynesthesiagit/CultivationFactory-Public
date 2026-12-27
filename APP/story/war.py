@@ -4,21 +4,22 @@ The land's file (regions/*_wars.md) and whoever writes new ones (fresh.py) say w
 well when anywhere in the story a crowd comes at the character. Of the whole crowd the game fights out what is near the character, blow by
 blow like any other fight (fight.py): the knot they stand in, and the one on either side of it. The rest is counted. Every push costs both
 sides people, and it costs them more or less by how it goes near the character. After three pushes it is decided, and everybody hears of
-it. Whoever goes down or walks off has the rest of it go on without them, as it does when no player goes out at all.
+it. Whoever goes down or walks off has the rest of it go on without them, as it does when no player goes out at all: one knot is fought for
+every push that is left (afar.py), and the crowds go by that.
 """
 from __future__ import annotations
 
 from functools import lru_cache
 import re
 
-from . import days, fight, mind, mortal, standing, treasures
+from . import afar, days, fight, mind, mortal, standing, treasures
 from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
 STAYS = 4 * HOUR  # how long the next push waits for somebody who has other things to do
 NEAR = (3, 2, 2)  # how many fight in each knot, on either side
 COSTS = (.1, .2)  # for each of the others who comes at them, so much of one goes down in a push
-WITHOUT = (-.4, .8)  # how it goes near a character who is not there, from -1 to 1
+KNOT = 2  # how many fight on either side where no character is
 DIES = (1 / 3, 1 / 2)  # of those who go down further along, on this side and on the other
 
 GOES = """({name} has gone out with the others: {event}, at {at}. It is {clock}. {about} {ours} stand on this side, and {theirs} come against them. What is behind it, known to you alone: {why}
@@ -98,7 +99,12 @@ def _beside(scene, war: dict, levels: list[int], but: list[int]) -> list[dict]:
 
 
 def _come(scene, what: str, level: int) -> dict:
-    return scene.stranger(what, level, 14 + 4 * level + mortal.chance.randrange(8))
+    return scene.stranger(what, *_like(level))
+
+
+def _like(level: int) -> tuple[int, int]:
+    """Somebody who has come this far, and the age for it."""
+    return level, 14 + 4 * level + mortal.chance.randrange(8)
 
 
 def _leader(scene, war: dict) -> dict:
@@ -241,21 +247,41 @@ def _held(war: dict) -> bool:
     return ours >= theirs
 
 
-def passes(world, land: dict, war: dict, at: int, about=()) -> None:
-    """It goes on to its end by itself, and people hear of it. Somebody from here may not come home."""
-    spot = world.named(war["place"], "place")
-    if "whys" in war and war["push"] < PUSHES:
-        went = [one for kind in land["standing"].values() if "clerk" in kind for one in days.able(world, land, world.named(kind["at"], "place")["id"]) if not days.needed(world, land, one)]
-        if went and mortal.chance.random() < DIES[0]:
-            one = mortal.chance.choice(went)
-            world.change(one["id"], f"Killed in {war['event']}", state="dead")
-            world.bodies.end(one)
-            world.happened(f"{one['name']} went out to {war['event']} and was killed at {war['place']}.", place=spot["id"], region=land["key"], reach="town", about=(one["id"],), at=at)
-    while war["push"] < PUSHES:
-        _push(war, mortal.chance.uniform(*WITHOUT))
-    result = war["ends"][_held(war)]
-    world.happened(result, place=spot["id"], region=land["key"], reach="region", about=about, at=at)
-    world.note(spot["id"], result.rstrip("."))
+def passes(world, land: dict, war: dict, at: int, about=(), level: int = 1) -> None:
+    """It goes on to its end without a character: for every push that is left one knot is fought, by people of the town and others of the realm of this ``level``."""
+    pushes, ours = range(PUSHES - war["push"]) if all(war["left"]) else (), "whys" in war or war["mine"]
+    if not (pushes and ours):
+        return _settled(world, land, war, at, about)
+    rungs = mortal.within(level)
+    went = [one for kind in land["standing"].values() if "clerk" in kind for one in days.able(world, land, world.named(kind["at"], "place")["id"], rungs[0], rungs[-1]) if not days.needed(world, land, one)] if "whys" in war else []
+    mortal.chance.shuffle(went)
+    comer = next(kind["bouts"]["comer"] for kind in land["standing"].values() if "bouts" in kind) if "whys" in war else war["mine"]
+    new = lambda what: days.stranger(world, land, what, *_like(days.met(rungs, 1)[0]))
+    knots = [[[went.pop() if went else new(comer) for _ in range(KNOT)], [new(war["kind"]) for _ in range(KNOT)]] for _ in pushes]
+    afar.begins(world, "war", land, world.named(war["place"], "place")["id"], knots, at, war=war, about=list(about))
+
+
+def decided(world, land: dict, now: dict, fights: list[dict]) -> None:
+    """The knots have been fought, and people hear of it. Somebody from here may not come home."""
+    war, spot = now["war"], now["place"]
+    for how in fights:
+        downs = afar.down(how)
+        _push(war, (len(downs[1]) - len(downs[0])) / KNOT, tuple(map(len, downs)))
+        for each in sum(how["sides"], []):
+            one = world.thing(each["id"])
+            if not one["place"]:
+                off(world, one)
+            elif one["id"] in downs[0] and mortal.chance.random() < DIES[0]:
+                world.change(one["id"], f"Killed in {war['event']}", state="dead")
+                world.bodies.end(one)
+                world.happened(f"{one['name']} went out to {war['event']} and was killed at {war['place']}.", place=spot, region=land["key"], reach="town", about=(one["id"],), at=now["at"])
+    _settled(world, land, war, now["at"], now["about"])
+
+
+def _settled(world, land: dict, war: dict, at: int, about) -> None:
+    result, spot = war["ends"][_held(war)], world.named(war["place"], "place")["id"]
+    world.happened(result, place=spot, region=land["key"], reach="region", about=about, at=at)
+    world.note(spot, result.rstrip("."))
 
 
 def ends(scene, about=()) -> None:
@@ -264,7 +290,7 @@ def ends(scene, about=()) -> None:
     scene.party["data"].pop("fight", None)
     for each in sum((foes for _, foes in war["knots"][1:]), []):
         off(scene.world, scene.world.thing(each))
-    passes(scene.world, scene.land, war, scene.world.now, about)
+    passes(scene.world, scene.land, war, scene.world.now, about, scene.actor["body"]["level"])
     scene.actor["data"]["field"] = {"at": war["at"], "until": scene.world.now + STAYS, "homes": war["homes"]}
 
 

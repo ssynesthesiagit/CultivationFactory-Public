@@ -4,7 +4,8 @@ The year turns: seasons of 15 days, each with its customs and its skies, from th
 to do with each other (days.md); each does what they are like (mind.py), and both keep what they make of it. What is secretly
 true begins to show: an answer in the world book may carry signs, which come out one by one as news. A promise whose time
 is up brings whoever is waiting for it. And every season has its great days: a sale, a run of bouts or a war, and something that
-opens for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land.
+opens for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land, and where they
+come to blows over it the game fights it out (afar.py).
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import beasts, book, mind, mortal, mysteries, roads, spirits, treasures, war
+from . import afar, beasts, book, mind, mortal, mysteries, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -28,6 +29,7 @@ GROWS = 1 / 20  # how often on a day somebody in the land comes a level further
 WALKS = 1 / 12  # and how often somebody sets out for one of the far places
 SIGNS, AT_ONCE = 1 / 2, 4  # how often on a day something secret shows itself, and how many secrets do so at a time
 COMES = 1 / 10  # how often somebody moves in, as long as a town has fewer people than it began with
+FIELD = 8  # how many go in where the land's file does not say it
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
 
@@ -73,7 +75,8 @@ def born(world: World, everybody: list[dict], embed) -> None:
             world.change(one["id"], data=one["data"])
         for one in new:
             world.change(one["id"], data=one["data"])
-            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
+            if "comes" not in one["data"]:  # a crowd that is there for a day would carry off all there is
+                treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
 
 
 def go_on(world: World, land: dict, embed) -> None:
@@ -106,7 +109,7 @@ def go_on(world: World, land: dict, embed) -> None:
             _grows(world, land, day * DAY)
             _walks(world, land, day * DAY)
             beasts.goes_on(world, land, day, lambda: _daring(world, land))
-            if signs:
+            if any(one["place"] and world.thing(one["place"])["region"] == land["key"] for one in signs if not one["state"]):  # nobody hears of what is held at the other end of the world
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
@@ -159,12 +162,35 @@ def _meeting(world: World, land: dict, at: int) -> None:
     other = mortal.chance.choices(others, [begun(other) * (SELDOM if "spirit" in other["data"] else 1) for other in others])[0]
     score = world.bond(one["id"], other["id"])
     if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and not needed(world, land, other) and mind.does(one, "weaker", score) == 0:
-        world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
-        world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
-        world.bodies.end(other)
-        world.happened(f"{other['name']} was found dead at first light, and nobody has seen anything.", place=one["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=at)
+        if not (mind.level(one) and mind.level(other)):  # without qi nobody can stand up to a knife in the dark
+            _killed(world, one, other, at)
+        elif not any(each["kind"] == "killing" for each in afar.waiting(world)):
+            afar.begins(world, "killing", land, one["place"], [[[one], [other]]], at, caught=[other["id"]])
     else:
         happens(world, deal(world, one, other), at)
+
+
+def _killed(world: World, one: dict, other: dict, at: int) -> None:
+    world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
+    world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
+    world.bodies.end(other)
+    world.happened(f"{other['name']} was found dead at first light, and nobody has seen anything.", place=one["place"], region=one["region"], reach="town", about=(one["id"], other["id"]), at=at)
+
+
+def struck(world: World, land: dict, now: dict, fights: list[dict]) -> None:
+    """Somebody has come for somebody else in the night, and one of the two is dead, or neither."""
+    (one, other), [fought] = [world.thing(side[0]) for side in now["rings"][0]], fights
+    if fought["won"] == 0:
+        return _killed(world, one, other, now["at"])
+    text = f"{one['name']} came for {other['name']} in the night, with a blade. "
+    if fought["won"] and not needed(world, land, one):
+        world.change(one["id"], f"Killed by {other['name']}, whom they had come to kill", state="dead")
+        world.bodies.end(one)
+        text += f"In the morning it was {one['name']} who lay dead in the yard."
+    else:
+        world.feels(other["id"], one["id"], -4, "came for them in the night, with a blade")
+        text += "Both are alive, and everybody has heard it."
+    world.happened(text, place=now["place"], region=land["key"], reach="town", about=(one["id"], other["id"]), at=now["at"])
 
 
 def _grows(world: World, land: dict, at: int) -> None:
@@ -224,6 +250,36 @@ def over(world: World, where: str, day: int) -> None:
     world.set("held", {**(world.setting("held") or {}), where: day})
 
 
+def met(rungs: range, many: int) -> list[int]:
+    """How far as many people have come as one happens to meet: the further, the fewer."""
+    return mortal.chance.choices(rungs, range(len(rungs), 0, -1), k=many)
+
+
+def field(size: int, low: int = 1) -> list[int]:
+    """The levels of those who go against each other, one realm from ``low`` on. Whoever is left of the first two meets one of the next two, then of the next four: the further on, the stronger."""
+    return [low + further for further in (0, 0, 1, 1, 2, 2, 3, *mortal.chance.choices(range(4), (4, 3, 2, 1), k=size - 7))]
+
+
+def comers(world: World, land: dict, event: dict, levels: list[int]) -> list[dict]:
+    """Whoever comes for this day from elsewhere, and is gone again in the evening. Those who have been there before come back, by now a level further perhaps."""
+    known, out = world.things("kind='person' AND state='' AND json_extract(data,'$.comes')=?", event["at"]), []
+    mortal.chance.shuffle(known)
+    for level in levels:
+        one = next((each for each in known if level - 1 <= each["data"]["level"] <= level), None)
+        if one:
+            known.remove(one)
+            one["data"]["level"] = level
+            world.change(one["id"], data=one["data"])
+        out.append(one or stranger(world, land, event["comer"], level, 13 + 4 * level + mortal.chance.randrange(4), comes=event["at"]))
+    return out
+
+
+def stranger(world: World, land: dict, what: str, level: int, age: int, place: int | None = None, **more) -> dict:
+    """Somebody new, who stays in the world from now on."""
+    name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age)
+    return world.thing(world.add("person", name, f"{what}, {words}", place=place, region=land["key"], data={"level": level, **more}))
+
+
 def _held(world: World, land: dict, day: int) -> None:
     """A great day that no player had a part in: somebody won, somebody bought, somebody came back with something."""
     if not (what := great(day * DAY)):
@@ -237,16 +293,33 @@ def _held(world: World, land: dict, day: int) -> None:
         if not event or (world.setting("held") or {}).get(event["at"]) == day:
             continue
         place = world.named(event["at"], "place")
-        if there := able(world, land, place["id"]):
-            one = mortal.chance.choices(there, [mind.level(each) for each in there])[0]
-            takes(world, one, offered(world, what, event["at"], day * DAY)[-2 if what == "sale" else -1], what, event, day * DAY)  # the dearest leaves the town again
+        there, prize = able(world, land, place["id"]), offered(world, what, event["at"], day * DAY)[-2 if what == "sale" else -1]  # the dearest leaves the town again
+        if what == "bouts":
+            size = event.get("field", FIELD)
+            goes = mortal.chance.sample(there, min(size, len(there)))
+            goes += comers(world, land, event, mortal.chance.sample(field(size), size - len(goes)))
+            bouts(world, land, event, prize, mortal.chance.sample(goes, size), day * DAY + event["hour"] * HOUR)
+        elif there:
+            takes(world, mortal.chance.choices(there, [mind.level(each) for each in there])[0], prize, what, event, day * DAY)
         over(world, event["at"], day)
+
+
+def bouts(world: World, land: dict, event: dict, prize: dict, goes: list[dict], at: int) -> None:
+    """Those who are still in it go on against each other until one is left."""
+    afar.begins(world, "bouts", land, world.named(event["at"], "place")["id"], [[[one] for one in goes]], at, prize=prize, event={key: event[key] for key in ("name", "at")})
+
+
+def won(world: World, land: dict, now: dict, fights: list[dict]) -> None:
+    """The last bout of those that no player saw to the end."""
+    last = fights[-1]
+    (one,), (other,) = last["sides"][last["on"]], last["sides"][not last["on"]]
+    takes(world, world.thing(one["id"]), now["prize"], "bouts", {**now["event"], "foe": other["name"]}, now["at"])
 
 
 def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int) -> int:
     """Somebody has this now, and people talk about it."""
-    how = {"bouts": "won {event} and took home {prize}", "sale": "bought {prize} at {event}", "opening": "came back with {prize} from where it had opened for a day, and will not say what it was like"}[what]
-    world.happened(f"{one['name']} {how.format(event=event['name'], prize=treasures.the(prize['name']))}.", place=world.named(event["at"], "place")["id"], region=one["region"], reach="town", about=(one["id"],), at=at)
+    how = {"bouts": "won {event}, the last bout of it against {foe}, and took home {prize}", "sale": "bought {prize} at {event}", "opening": "came back with {prize} from where it had opened for a day, and will not say what it was like"}[what]
+    world.happened(f"{one['name']} {how.format(event=event['name'], foe=event.get('foe'), prize=treasures.the(prize['name']))}.", place=world.named(event["at"], "place")["id"], region=one["region"], reach="town", about=(one["id"],), at=at)
     return treasures.lay(world, prize, one["id"], one["region"])
 
 

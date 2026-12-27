@@ -848,9 +848,7 @@ class Scene:
 
     def stranger(self, what: str, level: int, age: int, home: int | None = None) -> dict:
         """Somebody new, who stays in the world from now on."""
-        world = self.world
-        name, words = mortal.stranger(mortal.chance, self.land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age)
-        return world.thing(world.add("person", name, f"{what}, {words}", place=home or self.place["id"], region=self.party["region"], data={"level": level}))
+        return days.stranger(self.world, self.land, what, level, age, home or self.place["id"])
 
     def _about(self, name: str) -> dict | None:
         return self._who(name) or self.world.named(name, near=self.place["id"], land=self.land["key"])

@@ -19,10 +19,11 @@ test("an art goes into the lowest free place it fits, extras last, and a second 
 });
 
 // The answer of the AI can arrive after the player took something by hand.
-test("the AI and the dice change nothing the player keeps", () => {
-  const draft = {name: "Shen", title: "", kept: ["path", "name", "looks"], choices: {path: ["body"], weapon: ["bow"]}, story: {looks: "Grey silk", past: ""}};
-  const made = withKept(draft, {name: "Gu", title: "the Reed", choices: {path: ["qi"], weapon: ["sword"], kit: ["a"]}, story: {looks: "Red", past: "A shrine"}});
-  assert.deepEqual(made.choices, {path: ["body"], weapon: ["sword"], kit: ["a"]});
+test("the AI and the dice change nothing the player chose since they were asked, and fill up what was kept", () => {
+  const asked = {name: "", title: "", kept: ["skills"], choices: {skills: ["Insight"], weapon: ["bow"]}, story: {looks: "", past: ""}};
+  const draft = {...asked, name: "Shen", kept: ["skills", "path", "name", "looks"], choices: {...asked.choices, path: ["body"]}, story: {looks: "Grey silk", past: ""}};
+  const made = withKept(asked, draft, {name: "Gu", title: "the Reed", choices: {skills: ["Insight", "Nature"], path: ["qi"], weapon: ["sword"], kit: ["a"]}, story: {looks: "Red", past: "A shrine"}});
+  assert.deepEqual(made.choices, {skills: ["Insight", "Nature"], path: ["body"], weapon: ["sword"], kit: ["a"]});
   assert.deepEqual([made.name, made.title, made.story], ["Shen", "the Reed", {looks: "Grey silk", past: "A shrine"}]);
 });
 
