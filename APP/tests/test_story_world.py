@@ -1522,6 +1522,7 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
 
 def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # no summary in between
+    assert all(forming._sign({"name": "Lin"}, body._foundation(key)) for key in body.foundation_mechanics.verified_foundation_records())  # every one in the book has its page
     monkeypatch.setattr(forming, "SHOWS", 1)  # whatever can show itself does
     monkeypatch.setattr(danger, "hunts", lambda *_: None)
     who, world = disciple(play, coin=900)
