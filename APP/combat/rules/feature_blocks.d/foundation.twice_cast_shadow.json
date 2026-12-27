@@ -1,0 +1,50 @@
+{
+ "features": {
+  "foundation.twice_cast_shadow.early_feet": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ],
+   "also": [
+    {
+     "block": "resistance",
+     "damage_types": [
+      "necrotic"
+     ]
+    }
+   ]
+  },
+  "foundation.twice_cast_shadow.generate_spare_outline": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "crowd_of_two"
+    },
+    {
+     "event": "teleported",
+     "by": "self"
+    },
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

@@ -1,9 +1,31 @@
 {
  "features": {
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
+   "block": "foundations3_vessel",
+   "abilities": [
+    "STR",
+    "CON"
+   ],
+   "against": [
+    "forced_movement",
+    "prone",
+    "grappled",
+    "restrained",
+    "body_suppression",
+    "formation",
+    "gravity",
+    "fate",
+    "spatial"
+   ],
+   "checks": true
+  },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.generate_origin_bell_tone": {
    "block": "generate",
    "resource": "foundation",
    "refresh": false,
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "creature_save_succeeded",
@@ -26,13 +48,6 @@
      "by": "self",
      "on": "enemy",
      "scoped": true
-    },
-    {
-     "event": "hit",
-     "by": "self",
-     "on": "enemy",
-     "weapon": true,
-     "melee": true
     }
    ]
   },
@@ -50,6 +65,7 @@
       "STR",
       "CON"
      ],
+     "other": "enemy",
      "against": [
       "forced_movement",
       "prone",
@@ -76,24 +92,20 @@
     }
    ]
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
-   "block": "foundations3_vessel",
-   "abilities": [
-    "STR",
-    "CON"
-   ],
-   "against": [
-    "forced_movement",
-    "prone",
-    "grappled",
-    "restrained",
-    "body_suppression",
-    "formation",
-    "gravity",
-    "fate",
-    "spatial"
-   ],
-   "checks": true
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Body-Dao Root",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "advantage",
+     "concentration": true
+    }
+   ]
   }
  }
 }

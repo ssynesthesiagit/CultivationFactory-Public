@@ -1,5 +1,16 @@
 {
  "features": {
+  "foundation.heavenly_body_v0_2F.jade_gold_vessel": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ]
+    }
+   ]
+  },
   "foundation.heavenly_body_v0_2F.generate_heavenly_integrity": {
    "block": "generate",
    "resource": "foundation",
@@ -26,15 +37,27 @@
       "DEX",
       "CON"
      ],
+     "other": "enemy",
      "op": "bonus",
      "bonus": [
-      "pb"
+      "pb",
+      "key_mod"
      ],
      "costs": [
       {
        "heavenly_integrity": 1
       }
-     ]
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "condition",
+        "applies_to": "attacker",
+        "condition": "blinded",
+        "expires_on": "END_OF_TARGET_NEXT_TURN"
+       }
+      ]
+     }
     }
    ]
   }

@@ -1,0 +1,28 @@
+{
+ "features": {
+  "foundation.hundred_hand_pulse.running_hands": {
+   "block": "already_applied"
+  },
+  "foundation.hundred_hand_pulse.generate_quick_beat": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "rain_under_the_roof"
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "own_turn": true
+    }
+   ]
+  }
+ }
+}

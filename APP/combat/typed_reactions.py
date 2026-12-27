@@ -324,7 +324,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
 
                 # The techniques it draws on: the Foundation's printed Legal Aspects, unless the row names others.
                 printed = verified_foundation_records().get(mechanic_id.split(".")[1]) or {}
-                scope = {"aspects": (printed.get("compatibility_traits") or {}).get("affinity_aspect_ids") or [], **(spec.get("scope") or {})}
+                scope = {"aspects": printed.get("affinity_aspect_ids") or [], **(spec.get("scope") or {})}
                 own = resource or "resource:named." + re.sub(r"[^a-z0-9]+", "_", spec["resource"].lower())
                 passives.append({**row, "resource_id": own, "per": "round", "refresh": False,
                                  "expires": "end_of_next_turn" if resource else None,

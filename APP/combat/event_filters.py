@@ -1653,7 +1653,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("powered") is not None and line["powered"] != bool(typed.get("qi_powered") or _costs_cp(engine, event)) \
                 or line.get("tagged") and not any(word in tag for tag in typed.get("tags") or () for word in line["tagged"]) \
                 or line.get("opened") and not is_opened(actor, str(typed.get("source") or event.get("source_id")), aspect) \
-                or line.get("scoped") and not in_scope(engine, owner, typed):
+                or line.get("scoped") and not in_scope(engine, owner, {**typed, "aspect": aspect}):
             return False
         if line.get("paid") and not _cp_cost(engine, event.get("via") or event.get("source_id")):
             return False

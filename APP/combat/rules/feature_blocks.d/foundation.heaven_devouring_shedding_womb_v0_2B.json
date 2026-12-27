@@ -3,7 +3,9 @@
   "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
    "block": "generate",
    "resource": "foundation",
-   "refresh": false,
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "damaged",

@@ -1,0 +1,37 @@
+{
+ "features": {
+  "foundation.arsenal_spine.backplate": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "SLASHING"
+     ]
+    }
+   ]
+  },
+  "foundation.arsenal_spine.generate_woken_edge": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "weapon"
+     ]
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "features": {
+  "foundation.twin_tide_heart.two_deep_wells": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ]
+    }
+   ]
+  },
+  "foundation.twin_tide_heart.generate_turning_tide": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "paid",
+     "by": "self",
+     "spent": [
+      "resource:core.stamina",
+      "resource:core.qi"
+     ]
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "the_ford_that_runs_both_ways"
+    }
+   ]
+  }
+ }
+}

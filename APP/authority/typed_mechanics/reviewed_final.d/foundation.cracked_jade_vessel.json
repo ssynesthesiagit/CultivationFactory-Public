@@ -1,0 +1,390 @@
+{
+ "mechanics": {
+  "foundation.cracked_jade_vessel.tip_the_vessel": {
+   "text_sha256": "4ba921341021e9f378193183b6f2ee0722014fff84bb42b5be5162a465736adf",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Tip the Vessel",
+     "count": 1,
+     "options": [
+      {
+       "label": "Regain 1 Stamina",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.stamina",
+         "flat": 1
+        }
+       ]
+      },
+      {
+       "label": "Regain 1 Qi",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.qi",
+         "flat": 1
+        }
+       ]
+      },
+      {
+       "label": "Regain 1 Resonance",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.resonance",
+         "flat": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 4
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "if_state",
+     "states": [
+      "bloodied"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "CON"
+        ],
+        "next": true
+       },
+       "on": "your next Constitution save",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Jade Bead"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.cracked_jade_vessel.splinter_through": {
+   "text_sha256": "4bb153a11613b0f0c797ec0ad35afa845ed173658b3ec30fc175d5bbe4dcfb80",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 4
+     },
+     "damage_types": [
+      "slashing"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "if_state",
+     "states": [
+      "bloodied"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "reaction_denied",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature with a technique of this Foundation or it fails a save against one.",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy",
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Jade Bead"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.cracked_jade_vessel.refined_a_wider_seam": {
+   "text_sha256": "b8b3f3c7c07f08f2c1dd0715fff108106252ebb7f4c34b1885846b4c937d0790",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.cracked_jade_vessel.tip_the_vessel",
+      "foundation.cracked_jade_vessel.splinter_through"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.cracked_jade_vessel.refined_glaze_the_break": {
+   "text_sha256": "3e89a31f64f25ad67749851227451ef28a91be36a6869d034eb2fb14efc31bdf",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.cracked_jade_vessel.tip_the_vessel"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.cracked_jade_vessel.perfected_the_green_spill": {
+   "text_sha256": "0e962420da27d652ea62103b9875771157cb8a7f99091259996ec97a2ae0e414",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "The Green Spill",
+     "label": "The Green Spill",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "name": "The Green Spill",
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "slashing"
+           ]
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 15,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.cracked_jade_vessel.thick_walls": {
+   "text_sha256": "41268999f5a08f7be65b2d80c871c693d00ca72d564fc27cbaa067061e81b3d4",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.cracked_jade_vessel.generate_jade_bead": {
+   "text_sha256": "98dfae39c5fdf027a82d37ff6bb22e5ed4fa44f67ef53aa199e4d915582e3805",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

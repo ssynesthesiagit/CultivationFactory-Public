@@ -1,0 +1,38 @@
+{
+ "features": {
+  "foundation.needle_point_nerves.fine_branches": {
+   "block": "already_applied"
+  },
+  "foundation.needle_point_nerves.between_the_fibres": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "piercing"
+     ]
+    }
+   ]
+  },
+  "foundation.needle_point_nerves.generate_true_point": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "mark_applied",
+     "by": "self",
+     "on": "enemy"
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

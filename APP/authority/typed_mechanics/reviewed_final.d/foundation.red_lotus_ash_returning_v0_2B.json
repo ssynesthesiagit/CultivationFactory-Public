@@ -1,20 +1,245 @@
 {
  "mechanics": {
-  "foundation.red_lotus_ash_returning_v0_2B.refined_ash_mercy_boundary": {
-   "text_sha256": "d99208993128a7be8a7f91bce68b29b30e2ac0139613617399e803024830f315",
+  "foundation.red_lotus_ash_returning_v0_2B.ash_returning_strike": {
+   "text_sha256": "0e29c3ec9417d79a9b626a0c9ee124a2c66010ba2ff11fe5b09be85dd9b04d4a",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "fire",
+      "necrotic",
+      "poison",
+      "slashing"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "below_half"
+     ],
+     "effects": [
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "trigger": "Funeral Ash spends in scenes where the cultivator uses the Foundation to preserve, cauterize, spare, or end cleanly rather than harvest cruelty",
-    "source": "printed_action_type"
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
+    }
    },
    "range": {
-    "kind": "feet",
-    "feet": 30
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Funeral Ash"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.red_lotus_cautery": {
+   "text_sha256": "3350ab07d5789f16dcc9c2fa18182c7b7018121aafc86331a7cbb74e6e355189",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "protected_if": {
+      "below_half": true,
+      "source": "below_half"
+     }
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Funeral Ash"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
    },
    "target": {
-    "text": "Self or one creature within 30 feet"
+    "text": "Self"
    },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "allow_self_source": true
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.ash_veil_mercy": {
+   "text_sha256": "1ff59be6546417663d0ebf970073e6212778d4220d369b37ce7a56cfcab28fc4",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "save",
+      "next": true
+     },
+     "duration": "until_start_of_your_next_turn",
+     "on": "your next saving throw"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "until_start_of_your_next_turn",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "exclude_owner": true,
+       "effects": [
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        },
+        {
+         "type": "movement",
+         "applies_to": "ally",
+         "distance_ft": 15,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 10,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Funeral Ash"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.refined_red_lotus_heart_ash": {
+   "text_sha256": "ea43946938370d91dbcdc60249677e55635852594f5cf78d9f9c0d9bb2c8c117",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
    "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.red_lotus_ash_returning_v0_2B.ash_returning_strike",
+      "foundation.red_lotus_ash_returning_v0_2B.red_lotus_cautery"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.refined_ash_mercy_boundary": {
+   "text_sha256": "58771e41b1adfb62582128c12ec69769eb5ea15216cd2ab32ee220af27be4d11",
    "effects": [
     {
      "type": "on_event",
@@ -33,20 +258,37 @@
          "type": "temp_hp",
          "applies_to": "target",
          "formula": "pb"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
         }
        ]
       }
      ]
     }
    ],
+   "options": [],
    "modifier": null,
-   "automation_coverage": "FULL",
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -63,6 +305,11 @@
          "type": "temp_hp",
          "applies_to": "target",
          "formula": "pb"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
         }
        ]
       }
@@ -70,224 +317,8 @@
     }
    ]
   },
-  "foundation.red_lotus_ash_returning_v0_2B.ash_veil_mercy": {
-   "text_sha256": "c6e589198416841b6dfd8d935efc9613cff826ff84297ab44dbf1187c6cb9996",
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": "On your turn while you have Funeral Ash.",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "target": {
-    "text": "Self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Funeral Ash"
-     }
-    ]
-   ],
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "parts": [
-      {
-       "formula": "pb"
-      },
-      {
-       "formula": "key_ability_modifier"
-      }
-     ],
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:265"
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": true,
-      "against": [
-       "frightened",
-       "poison",
-       "poisoned",
-       "disease",
-       "fire",
-       "necrotic",
-       "blood_loss",
-       "despair",
-       "corpse_contamination",
-       "battlefield_contamination"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "the next saving throw against fear, poison, disease, fire, necrotic, blood-loss, despair pressure, or corpse/battlefield contamination"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "the next saving throw against fear, poison, disease, fire, necrotic, blood-loss, despair pressure, or corpse/battlefield contamination",
-     "duration": "until_start_of_your_next_turn",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:265"
-    }
-   ],
-   "modifier": null,
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.red_lotus_ash_returning_v0_2B.generate_funeral_ash": {
-   "text_sha256": "35b7e1cd8ad083a427212e334f92ff570f5b9c727afd00269905c1bf1d2d4cba",
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:262",
-     "origin": "model_v2"
-    }
-   ],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you damage a hostile creature below its Hit Point maximum with a Foundation-aligned method; after you survive hostile fire, poison, disease, necrotic, blood-loss, or attrition damage while below your Hit Point maximum; or after a meaningful enemy defeat/mercy/cautery event resolves under real danger."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self resource"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.red_lotus_ash_returning_v0_2B.refined_red_lotus_heart_ash": {
-   "text_sha256": "2000d17e4132af1a64bc151b33c41b00cba53805a3fa45f47b611bd1c6db683b",
-   "effects": [],
-   "modifier": null,
-   "options": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active after the Foundation is Refined."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.red_lotus_ash_returning_v0_2B.ash_returning_strike",
-      "foundation.red_lotus_ash_returning_v0_2B.red_lotus_cautery"
-     ],
-     "plus": "pb"
-    }
-   ]
-  },
-  "foundation.red_lotus_ash_returning_v0_2B.red_lotus_cautery": {
-   "text_sha256": "64c2b24e6cb94a0cd41b6dfa398f354278f1948482ff2e824607c8e0b73fd938",
-   "activation": {
-    "economy": "reaction",
-    "trigger": "the triggering damage",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger_reading": {
-     "kind": "damaged"
-    }
-   },
-   "allow_self_source": true,
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "target": {
-    "text": "Self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Funeral Ash"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "pb+key",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "origin": "reviewed"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb",
-     "protected_if": {
-      "below_half": true,
-      "source": "below_half"
-     }
-    }
-   ],
-   "automation_coverage": "FULL"
-  },
   "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden": {
-   "text_sha256": "75b8c3328c0719a2bb9631636cc8425a9463112520385a9f242d852cdaddf25f",
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "modifier": null,
+   "text_sha256": "19455b78b64fa9fffd45122294815c0e9097e0b143ace7feb65d9d8d820219c7",
    "effects": [
     {
      "type": "temp_hp",
@@ -296,22 +327,15 @@
     },
     {
      "type": "state",
-     "name": "Ninefold Red Lotus Ash Garden",
+     "name": "ninefold_red_lotus_ash_garden",
      "label": "Ninefold Red Lotus Ash Garden",
      "applies_to": "self",
      "duration": "one_minute"
     },
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "follows_owner": true,
-     "duration": "one_minute",
-     "triggers": []
-    },
-    {
      "type": "on_event",
      "event": "hit",
-     "while": "Ninefold Red Lotus Ash Garden",
+     "while": "ninefold_red_lotus_ash_garden",
      "subject": "wounded",
      "by": "self",
      "on": "enemy",
@@ -319,27 +343,64 @@
      "effects": [
       {
        "type": "extra_damage",
+       "on_hit_bonus": null,
        "applies_to": "target",
        "formula": "pb",
        "damage_types": [
-        "fire",
-        "necrotic",
-        "poison",
-        "slashing"
+        "fire"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "fire"
+           ]
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
        ]
       }
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "On your turn after the Foundation is Perfected."
+    "economy": "bonus_action"
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
    "area": {
     "shape": "emanation",
@@ -347,76 +408,67 @@
     "centered_on_self": true,
     "follows_owner": true
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Once per long rest"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": "once_per_long_rest",
-   "target": null,
-   "automation_coverage": "FULL"
-  },
-  "foundation.red_lotus_ash_returning_v0_2B.ash_returning_strike": {
-   "text_sha256": "9b1d7fc866804851850765a1d7c92923b55b2da4daeedcf9e932bc996128f48e",
-   "effects": [
-    {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "formula": "pb+key",
-     "damage_types": [
-      "fire",
-      "necrotic",
-      "poison",
-      "slashing"
-     ],
-     "on_hit_bonus": null
-    },
-    {
-     "type": "if_target_state",
-     "effects": [
-      {
-       "type": "healing_reduction",
-       "applies_to": "target",
-       "amount": "none",
-       "duration": "until_start_of_your_next_turn"
-      }
-     ],
-     "states": [
-      "below_half"
-     ]
-    }
-   ],
-   "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
-    "trigger_reading": {
-     "kind": "own_hit"
-    }
-   },
-   "range": null,
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Funeral Ash"
-     }
-    ]
-   ],
-   "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
+    "kind": "minutes",
+    "amount": 1,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "free": true
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.ash_returning_meridian": {
+   "text_sha256": "9ed11ff0762ec5cb511c9ef9b2d3aa6ccccca5dbba1ed4a9e2ff37791890fb1d",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.red_lotus_ash_returning_v0_2B.generate_funeral_ash": {
+   "text_sha256": "38549cdd46d84f5acaa141110c55a2c58c9d906750c0ca7bfb9433e729223b9a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

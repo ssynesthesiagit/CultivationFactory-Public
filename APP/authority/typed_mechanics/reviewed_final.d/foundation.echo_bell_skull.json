@@ -1,0 +1,408 @@
+{
+ "mechanics": {
+  "foundation.echo_bell_skull.break_the_measure": {
+   "text_sha256": "22cbd8c226ae5d470980ddccf1c34144f04d9df2b36ad1ad5e3b1b5b77cc2613",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "thunder"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "deafened",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy",
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Kept Note"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.echo_bell_skull.swallow_the_clapper": {
+   "text_sha256": "972c65d220df2eeddf89ad7a5f195abaecb33707286b1142dc2bb0f3c0a795c7",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "silenced",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "only_if_zero": true
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature within 30 feet damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy",
+      "by_within_ft": 30
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Kept Note"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.echo_bell_skull.knock_twice": {
+   "text_sha256": "d2068e1fb849c3b0600a7bd0b38ab1d855c025f61d5f0a039b4f748a6aee7156",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 10
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Bell Mark",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "mark": "Bell Mark",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Kept Note"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hostile creature you can see"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.echo_bell_skull.refined_find_the_hollow": {
+   "text_sha256": "77cdc1ad6f6b0523b4f4b9001828ab45d96c93c9fd7ebed55284881a2329b8f8",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.echo_bell_skull.break_the_measure"
+     ],
+     "effects": [
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.echo_bell_skull.refined_the_tongue_goes_still": {
+   "text_sha256": "7a2ace59e0f5a26c57500fcf13f3b9b0292ce6e516b54e293acb8df77cdb930e",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.echo_bell_skull.knock_twice"
+     ],
+     "to_events": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "silenced",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.echo_bell_skull.perfected_the_bell_without_a_tower": {
+   "text_sha256": "2a67b03b2fb9d6dadd7c33d51cf7c91fc1ef45aab619f943f0029a304f86ba11",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "the_bell_without_a_tower",
+     "label": "The Bell Without a Tower",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "thunder"
+           ]
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_its_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.echo_bell_skull.bronze_lip": {
+   "text_sha256": "79da4ae38ecf24bde3602a1abbc2ea2a9614851d4853522c61f9f4e4bbfb30af",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.echo_bell_skull.generate_kept_note": {
+   "text_sha256": "818f711e9bdba6c3c560ef080fbfbf4051a950efb26cee2afd098a0b35fdf2e8",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

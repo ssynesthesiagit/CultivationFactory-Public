@@ -1,0 +1,33 @@
+{
+ "features": {
+  "foundation.smoke_lunged_wanderer.kiln_legs": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "foundation.smoke_lunged_wanderer.generate_banked_smoke": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

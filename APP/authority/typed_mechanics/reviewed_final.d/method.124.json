@@ -1,0 +1,201 @@
+{
+ "mechanics": {
+  "method.124.circulation_refine_the_three_treasures": {
+   "text_sha256": "32560c464bc12f400aa4a04d3c94f175b3f5267e006c98e2e6e9f47becd76b68",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "treasure_essence",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "treasure_breath",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.resonance",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "treasure_spirit",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.124.great_circulation_the_vessel_is_empty": {
+   "text_sha256": "751e8ec89895e17b9e8041e87566f23fa81d06cfb20d481ea1161209843a4172",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.124.circulation_refine_the_three_treasures"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "spent": "resource:core.resonance",
+       "limit": "once_per_round",
+       "once_group": "treasure_return",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.stamina",
+         "flat": 1
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.stamina",
+       "effects": [
+        {
+         "type": "state",
+         "name": "refined_essence",
+         "label": "Refined Essence",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.qi",
+       "effects": [
+        {
+         "type": "state",
+         "name": "refined_breath",
+         "label": "Refined Breath",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.resonance",
+       "effects": [
+        {
+         "type": "state",
+         "name": "refined_spirit",
+         "label": "Refined Spirit",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "self": [
+        "refined_essence",
+        "refined_breath",
+        "refined_spirit"
+       ],
+       "limit": "once_per_round",
+       "effects": [
+        {
+         "type": "resistance",
+         "applies_to": "self",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

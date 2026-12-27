@@ -118,7 +118,6 @@ def main() -> None:
             portable / CREATION_RECORDS_RUNTIME,
             portable / "Runtime" / "catalog_authority" / "cat1" / "data" / "canonical_aspects.v1.json",
             portable / "Runtime" / "non_aspect_authority" / "authority" / "NS1R_AUTHORITY_IDENTITIES.json",
-            portable / "Runtime" / "non_aspect_authority" / "authority" / "open_ended_compatibility_resolver.py",
             portable / "Runtime" / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
             portable / "Runtime" / "app" / "core.py",
             portable / "Runtime" / "combat_gate1" / "generated" / "Battlefield.json",

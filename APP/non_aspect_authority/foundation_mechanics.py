@@ -6,22 +6,13 @@ must subsequently enter the causal calculator, not a second sheet calculator.
 """
 from copy import deepcopy
 from collections.abc import Mapping
-from hashlib import sha256
-import json
-from pathlib import Path
 import re
 from typing import Any
 
 from app.core import FoundryError, canonical_json, sha256_json
 from character_creation.path_attainment import CANONICAL_PATH_IDS
+from non_aspect_authority.book import FOUNDATIONS_BOOK, foundations as verified_foundation_records
 from non_aspect_authority.subpath_excerpts import bible_section
-
-_AUTHORITY_ROOT = Path(__file__).resolve().parents[1] / "non_aspect_authority" / "authority"
-FOUNDATION_REGISTRY_PATH = _AUTHORITY_ROOT / "Foundation_Runtime_Authority_v0_4C.json"
-_REGISTRY_BYTES = FOUNDATION_REGISTRY_PATH.read_bytes()
-_REGISTRY_SHA256 = sha256(_REGISTRY_BYTES).hexdigest()
-_ORTHODOX_RECORDS = {row["foundation_id"]: row for row in json.loads(_REGISTRY_BYTES)["orthodox"]}
-FOUNDATIONS_BOOK = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
 
 
 FOUNDATION_INITIAL_STATE_SCHEMA = "TianxiaFoundry.InitialFoundationState.v1"
@@ -31,7 +22,6 @@ INITIAL_FOUNDATION_MECHANICS_POLICY = {
     "schema": "TianxiaFoundry.InitialFoundationMechanicsPolicy.v1",
     "record_version": FOUNDATION_MECHANICS_PACK_VERSION,
     "acquisition_cl": 5,
-    "initial_stage": "published_default_or_explicit_published_choice",
     "active_expressions": "supported_selected_paths",
     "refill_current": False,
     "stage_advancement_inferred_from_cl": False,
@@ -43,8 +33,8 @@ _CANONICAL_PATHS = {
 }
 
 
-# One progression for every Foundation. Latent prints no features; Unstable is not a stable stage, so it grants none.
-STAGE_ORDER = ("Latent", "Common Expression", "Awakened", "Integrated", "Refined", "Perfected")
+# One progression for every Foundation; each page prints the stage it starts at.
+STAGE_ORDER = ("Awakened", "Integrated", "Refined", "Perfected")
 
 
 def stage_at(stage: str | None, cl: int) -> str | None:
@@ -55,22 +45,12 @@ def stage_at(stage: str | None, cl: int) -> str | None:
     return "Perfected" if cl >= 15 else "Refined"
 
 
-def foundation_registry_sha256() -> str:
-    """Hash of the runtime Foundation registry as read (no descriptor pin)."""
-    return _REGISTRY_SHA256
-
-
 def _invalid(reason: str, **details: Any) -> FoundryError:
     return FoundryError(
         "NS1R_INITIAL_FOUNDATION_AUTHORITY_INVALID",
         "Initial Foundation state requires its exact published source and explicit choices.",
         details={"reason": reason, **details}, status_code=409,
     )
-
-
-def verified_foundation_records() -> dict[str, dict[str, Any]]:
-    """The 30 orthodox Foundation records, from the runtime registry."""
-    return dict(_ORTHODOX_RECORDS)
 
 
 def foundation_bible_section(record: Mapping[str, Any]):
@@ -107,9 +87,14 @@ def foundation_summary(record: Mapping[str, Any]) -> str:
     return " ".join(body)
 
 
-def foundation_compatibility_text(record: Mapping[str, Any]) -> str:
-    """Compatibility subsection of the Bible entry, or empty if unprinted."""
-    return _bible_subsections(foundation_bible_section(record).text).get("Compatibility", "").strip()
+def foundation_opening(record: Mapping[str, Any]) -> str:
+    """What its page says before the rules: what it is, does, looks like and costs."""
+    return foundation_bible_section(record).text.split("\n### ")[0].split("\n", 1)[1].strip()
+
+
+def foundation_in_short(record: Mapping[str, Any]) -> str:
+    """What it does for its bearer in a fight, in plain words: the line of a list."""
+    return re.search(r"^- \*\*In Short:\*\* (.+)$", foundation_bible_section(record).text, re.M)[1]
 
 
 def foundation_resource_rules(record: Mapping[str, Any]) -> tuple[str, dict[str, str], str]:
@@ -174,7 +159,7 @@ def _verified_record(foundation: dict[str, Any]) -> dict[str, Any]:
 def initial_foundation_options(
     foundation: dict[str, Any], selected_path_ids: list[str],
 ) -> dict[str, Any]:
-    """Expose recorded defaults and all supported active Path expressions."""
+    """The stage it starts at and all supported active Path expressions."""
     foundation = _verified_record(foundation)
     if (
         not isinstance(selected_path_ids, list) or not selected_path_ids
@@ -182,51 +167,28 @@ def initial_foundation_options(
         or len(selected_path_ids) != len(set(selected_path_ids))
     ):
         raise _invalid("selected_paths")
-    stages = foundation["stage"].split(" or ")
-    if any(not stage or stage.strip() != stage for stage in stages) or len(stages) != len(set(stages)):
-        raise _invalid("recorded_stage_options")
     supported = {_CANONICAL_PATHS[path] for path in foundation["compatible_path_ids"]}
     active = sorted(supported & set(selected_path_ids))
     if not active:
         raise _invalid("no_supported_active_expression", foundation_id=foundation["foundation_id"])
     return {
         "foundation_id": foundation["foundation_id"],
-        "stage_options": stages,
-        "default_stage": stages[0] if len(stages) == 1 else None,
+        "stage": foundation["stage"],
         "active_expression_path_ids": active,
         "unsupported_active_path_ids": sorted(set(selected_path_ids) - supported),
         "dormant_expression_path_ids": sorted(supported - set(selected_path_ids)),
         "source": deepcopy(foundation["source"]),
-        "source_record_sha256": sha256_json(foundation),
     }
 
 
-def resolve_initial_foundation_state(
-    foundation: dict[str, Any], selected_path_ids: list[str], *, stage: str | None = None,
-) -> dict[str, Any]:
-    """Resolve only an explicitly recorded initial stage, never a CL upgrade."""
+def resolve_initial_foundation_state(foundation: dict[str, Any], selected_path_ids: list[str]) -> dict[str, Any]:
+    """The state a new Foundation starts in, never a CL upgrade."""
     options = initial_foundation_options(foundation, selected_path_ids)
-    chosen_stage = options["default_stage"] if stage is None else stage
-    if chosen_stage is None:
-        raise FoundryError(
-            "CG1_FOUNDATION_INITIAL_STAGE_REQUIRED",
-            "Choose one of this Foundation's published initial stages.",
-            details={"foundation_id": options["foundation_id"], "stage_options": options["stage_options"]},
-            status_code=409,
-        )
-    if not isinstance(chosen_stage, str) or chosen_stage not in options["stage_options"]:
-        raise _invalid("unpublished_initial_stage", stage=chosen_stage, stage_options=options["stage_options"])
-    resource_name, rules, resource_text = foundation_resource_rules(foundation)
-    # The pinned playable release explicitly supplies these values for all30;
-    # absence or a changed representation is not a default-zero permission.
-    if rules.get("Maximum") != "1" or rules.get("Starting") != "0":
-        raise _invalid("initial_resource_authority")
-    if not resource_name or foundation["foundation_resource"] != f"{resource_name} {rules['Starting']}/{rules['Maximum']}":
-        raise _invalid("resource_identity")
+    resource_name, rules, _ = foundation_resource_rules(foundation)
     return {
         "schema": FOUNDATION_INITIAL_STATE_SCHEMA,
         "foundation_id": options["foundation_id"],
-        "stage": chosen_stage,
+        "stage": options["stage"],
         "stage_origin": "published_initial_stage",
         "active_expression_path_ids": options["active_expression_path_ids"],
         "unsupported_active_path_ids": options["unsupported_active_path_ids"],
@@ -235,12 +197,9 @@ def resolve_initial_foundation_state(
             "resource_id": "foundation.resource." + options["foundation_id"],
             "name": resource_name, "initial_current": 0, "maximum": 1,
             "rules": rules,
-            "source_surface_sha256": sha256_json(resource_text),
             "execution_authority": False,
         },
         "source": options["source"],
-        "source_record_sha256": options["source_record_sha256"],
-        "registry_sha256": foundation_registry_sha256(),
         "refill_current": False,
         "grants_path_attainment": False,
         "awards_stage_advancement": False,
@@ -305,7 +264,6 @@ def foundation_passive_definitions(foundation: dict[str, Any]) -> dict[str, Any]
         "schema": "TianxiaFoundry.FoundationPassiveDefinitions.v1",
         "foundation_id": foundation["foundation_id"],
         "source": deepcopy(foundation["source"]),
-        "source_record_sha256": sha256_json(foundation),
         "passives": rows,
         "numeric_definitions_are_not_evaluated_values": True,
         "stage_advancement_inferred_from_cl": False,
@@ -313,7 +271,7 @@ def foundation_passive_definitions(foundation: dict[str, Any]) -> dict[str, Any]
 
 
 def resolve_initial_foundation_mechanics(
-    foundation: dict[str, Any], selected_path_ids: list[str], *, stage: str | None = None,
+    foundation: dict[str, Any], selected_path_ids: list[str], *,
     cl: int = INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"],
 ) -> dict[str, Any]:
     """Compile source formulas eligible at the stage this Foundation has reached at ``cl`` from its initial stage.
@@ -323,15 +281,14 @@ def resolve_initial_foundation_mechanics(
     in its existing calculators. Conditional effects keep their complete source
     fields instead of becoming unconditional numeric bonuses.
     """
-    initial = resolve_initial_foundation_state(foundation, selected_path_ids, stage=stage)
+    initial = resolve_initial_foundation_state(foundation, selected_path_ids)
     definitions = foundation_passive_definitions(foundation)
     chosen = stage_at(initial["stage"], cl)
-    rank = STAGE_ORDER.index(chosen) if chosen in STAGE_ORDER else None
+    rank = STAGE_ORDER.index(chosen)
     result = {
         "schema": FOUNDATION_INITIAL_MECHANICS_SCHEMA,
         "foundation_id": initial["foundation_id"],
         "initial_state": initial,
-        "source_record_sha256": initial["source_record_sha256"],
         "resource_modifiers": [], "hp_maximum_modifiers": [], "statistic_modifiers": [],
         "conditional_modifiers": [],
         "source_passives": deepcopy(definitions["passives"]),
@@ -344,9 +301,6 @@ def resolve_initial_foundation_mechanics(
 
     def availability(fields: dict[str, str], statistic: str) -> str:
         requirement = fields.get("Available At", "").split(";", 1)[0].strip()
-        # An Unstable Foundation has no ranked stage, so it meets no feature's stage.
-        if rank is None:
-            return "condition_required"
         if rank < STAGE_ORDER.index(requirement):
             return "unavailable"
         if statistic == "speed_ft" and re.search(
@@ -371,12 +325,6 @@ def resolve_initial_foundation_mechanics(
                 f"foundation.{initial['foundation_id']}.{statistic}.initial."
                 f"{chosen.lower().replace(' ', '-')}.v1"
             )
-            effect = fields.get("Effect", "")
-            if (rank or 0) >= STAGE_ORDER.index("Integrated") and statistic in {"hp_maximum", "path_resource_maximum"} and re.search(
-                r"(?:Integrated:.*?another PB|reaches Integrated,.*?additional proficiency bonus)", effect,
-                re.IGNORECASE,
-            ):
-                formula["root"]["terms"][0]["value"] += 1
             if modifier["availability"] != "available":
                 result["conditional_modifiers"].append(modifier)
             elif statistic == "hp_maximum":
@@ -422,9 +370,6 @@ def verified_initial_foundation_record_source(record):
         or authority.get("foundation_id") != source["foundation_id"]
         or authority.get("rule_id") != f"ns1r.{source['foundation_id']}.initial-foundation-mechanics.v1"
         or mechanics.get("schema") != FOUNDATION_INITIAL_MECHANICS_SCHEMA
-        or mechanics.get("registry_sha256") != foundation_registry_sha256()
-        or mechanics.get("source_record_sha256") != sha256_json(source)
-        or mechanics.get("initial_stage_options") != source["stage"].split(" or ")
         or canonical_json(mechanics.get("passive_definitions")) != canonical_json(foundation_passive_definitions(source))
         or mechanics.get("refill_current") is not False
         or mechanics.get("stage_advancement_inferred_from_cl") is not False
@@ -434,12 +379,12 @@ def verified_initial_foundation_record_source(record):
     return source
 
 
-def initial_foundation_mechanics_for_record(record, selected_path_ids, *, stage=None, cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]):
+def initial_foundation_mechanics_for_record(record, selected_path_ids, *, cl=INITIAL_FOUNDATION_MECHANICS_POLICY["acquisition_cl"]):
     """Consume only a source-proved record of the supported installed version."""
     source = verified_initial_foundation_record_source(record)
     if source is None:
         return None
-    return resolve_initial_foundation_mechanics(source, selected_path_ids, stage=stage, cl=cl)
+    return resolve_initial_foundation_mechanics(source, selected_path_ids, cl=cl)
 
 
 def installed_foundation_state(mechanics, record_id, event_id):
@@ -451,7 +396,7 @@ def installed_foundation_state(mechanics, record_id, event_id):
     ]
     return {
         **initial, "record_id": record_id, "event_id": event_id,
-        "state": "active", "status": "dormant" if initial["stage"] == "Latent" else "unstable" if initial["stage"] == "Unstable" else "active",
+        "state": "active", "status": "active",
         "expression_record_id": None, "path_id": None,
         "mechanics_schema": mechanics["schema"],
     }

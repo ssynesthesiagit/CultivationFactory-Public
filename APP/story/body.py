@@ -75,7 +75,7 @@ NONE_MADE = {"forged": []}  # what a level brings holds none: in the Story they 
 def _choices(level: int, chosen: dict[str, list[str]]) -> dict[str, list[str]]:
     """What is chosen on the way to a level. In the Story nobody has more arts than their levels give, and nobody enters a second path
     or takes up a version of an Aspect without being asked."""
-    return {"second_path": [], "versions": [], **{f"training:{number}": [] for number in range(1, level + 1)}, "foundation_stage": ["Awakened"], **chosen}
+    return {"second_path": [], "versions": [], **{f"training:{number}": [] for number in range(1, level + 1)}, **chosen}
 
 
 class Bodies:
@@ -281,7 +281,7 @@ class Bodies:
     def _foundations(self, one: dict, options: list[dict]) -> list[dict]:
         """The Foundations that would hold somebody with this path and scripture, those first that suit the Way that leads them. The forbidden ones never show themselves."""
         mine, order = dao.every()[dao.leads(one)]["record"], [row["id"] for row in options]
-        suits = lambda key: mine in foundation_mechanics.verified_foundation_records()[key]["compatibility_traits"]["affinity_aspect_ids"]
+        suits = lambda key: mine in foundation_mechanics.verified_foundation_records()[key]["affinity_aspect_ids"]
         random.Random(one["id"]).shuffle(order)  # the same ones every time they look
         return [each for key in sorted(order, key=suits, reverse=True) if (each := _foundation(key))["grade"] != "Forbidden"]
 

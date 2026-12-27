@@ -1,30 +1,49 @@
 {
  "features": {
+  "foundation.beast_echo_marrow_v0_2A.beast_marrow_frame": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "frightened",
+      "forced_movement"
+     ]
+    }
+   ]
+  },
   "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "refresh": true,
    "on": [
     {
      "event": "own_hit",
      "by": "self",
+     "on": "enemy",
      "scoped": true,
      "subject": "beside_ally"
     },
     {
      "event": "own_hit",
      "by": "self",
+     "on": "enemy",
      "kinds": [
       "beast",
       "monstrosity",
       "spirit beast",
       "demon beast"
      ]
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Beast-Echo Marrow State"
     }
-   ],
-   "scope": {
-    "weapon": true
-   }
+   ]
   },
   "foundation.beast_echo_marrow_v0_2A.beast_sense_witness": {
    "block": "d20_rewrite",
@@ -33,8 +52,7 @@
      "name": "Beast-Sense Witness",
      "rolls": [
       "save",
-      "check",
-      "attack"
+      "check"
      ],
      "who": "self",
      "op": "bonus",
@@ -45,7 +63,54 @@
       {
        "pack_echo": 1
       }
-     ]
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "no_opportunity_attacks": true,
+        "optional": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "Beast-Sense Witness",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "who": "ally",
+     "range_ft": 30,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "pack_echo": 1
+      }
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "no_opportunity_attacks": true,
+        "optional": true
+       },
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "no_opportunity_attacks": true,
+        "optional": true
+       }
+      ]
+     }
     }
    ]
   }

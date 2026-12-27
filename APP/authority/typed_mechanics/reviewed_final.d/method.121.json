@@ -1,0 +1,297 @@
+{
+ "mechanics": {
+  "method.121.circulation_mouth_of_the_moon": {
+   "text_sha256": "3e8a988bf5923e3a72c0422ffe3233ab8ea298ee0cae58b31d6596875a0c3f12",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "moon_draw",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "toward",
+         "distance_ft": 10
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "hungry_new_moon"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "necrotic"
+           ],
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "moon_give",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "hungry_new_moon"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "hungry_new_moon"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.hungry_new_moon"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "state",
+         "name": "hungry_new_moon",
+         "label": "New Moon",
+         "applies_to": "self",
+         "duration": "until_removed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.121.great_circulation_the_sea_walks_inland": {
+   "text_sha256": "db84ae3cb148db85092eecaf1dbbc7d9b2d02ee692895bf355d7d333dfcab540",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.121.circulation_mouth_of_the_moon"
+     ],
+     "first": [
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.qi",
+       "effects": [
+        {
+         "type": "state",
+         "name": "moon_draw",
+         "label": "Drawing Tide",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.resonance",
+       "effects": [
+        {
+         "type": "state",
+         "name": "moon_give",
+         "label": "Giving Tide",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "turn_end",
+       "by": "self",
+       "self": [
+        "moon_draw",
+        "moon_give"
+       ],
+       "limit": "once_per_round",
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "hungry_new_moon"
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": "any",
+           "choose": false,
+           "range_ft": 15,
+           "sight": false,
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "target",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "cold"
+               ],
+               "dice": {
+                "count_formula": "pb",
+                "sides": 6
+               }
+              }
+             ],
+             "on_success": [
+              {
+               "type": "half_damage",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "count": "any",
+           "choose": false,
+           "range_ft": 15,
+           "sight": false,
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "target",
+             "dice": {
+              "count_formula": "pb",
+              "sides": 6
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "mechanics": {
+  "foundation.arsenal_spine.backplate": {
+   "text_sha256": "ac9204816c44789c8a37d1ed3aa485066aebdec08dbfdccc4c1dc18876d65dcd",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.arsenal_spine.generate_woken_edge": {
+   "text_sha256": "c644ccbd813ee001340d1ebebeae17ae254b42024e959612dfa8eae3c4c3c244",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.arsenal_spine.old_steel": {
+   "text_sha256": "bda62a62800fd7dfd3875e6e5c0400d6a40385a4b3f46c04640391c97504c304",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "slashing",
+      "piercing",
+      "bludgeoning"
+     ],
+     "owner_chooses_type": true,
+     "on_hit_bonus": null
+    },
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_oa": true,
+     "label": "Old Steel"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature with a weapon.",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy",
+      "of": [
+       "weapon"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Woken Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.arsenal_spine.crossed_guards": {
+   "text_sha256": "c30f21dccf72f40e51dc092b0c2a5d10ee97d46bb0aa4b08d2948019709e5624",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Woken Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "allow_self_source": true
+  },
+  "foundation.arsenal_spine.leave_the_weapon": {
+   "text_sha256": "f44807eb093c1542e6bce9abeef80a86eb1a245c79e55c61ff11775658dd2105",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "disarmed",
+       "applies_to": "target"
+      },
+      {
+       "type": "forced_movement",
+       "direction": "away",
+       "applies_to": "target",
+       "distance_ft": 15
+      }
+     ]
+    },
+    {
+     "type": "if_state",
+     "states": [
+      [
+       "holding 1 resource:core.stamina",
+       "holding 1 resource:core.resonance"
+      ]
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 15
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Woken Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "kind": "enemy",
+    "text": "One hostile creature you can see"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.arsenal_spine.refined_deep_grooves": {
+   "text_sha256": "ae262c8d67d9d13a34a151b8cb6b36fe909edd05156b2e30c517f4349a26fe61",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.arsenal_spine.old_steel",
+      "foundation.arsenal_spine.crossed_guards"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.arsenal_spine.refined_claim_the_rack": {
+   "text_sha256": "29a21e016aef6cb8f0a3aaedf1996254efcfc257def8cad797d0664d22cd6ef9",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.arsenal_spine.leave_the_weapon"
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "no_oa": true,
+       "label": "Claim the Rack"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.arsenal_spine.perfected_the_hill_of_blades": {
+   "text_sha256": "d9ab7de5a5af679798816f8145f2c51f8d019517675b1e539a5acfd26c6499cb",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "the_hill_of_blades",
+     "label": "The Hill of Blades",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "the_hill_of_blades",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.woken_edge",
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "to": "subject",
+     "within_ft": 20,
+     "while": "the_hill_of_blades",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "piercing"
+         ]
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

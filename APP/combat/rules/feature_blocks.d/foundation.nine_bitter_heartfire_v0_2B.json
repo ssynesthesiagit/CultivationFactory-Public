@@ -1,8 +1,22 @@
 {
  "features": {
+  "foundation.nine_bitter_heartfire_v0_2B.bitter_heartfire_vessel": {
+   "block": "foundations3_vessel",
+   "abilities": [],
+   "against": [
+    "frightened",
+    "despair",
+    "shame_pressure",
+    "heart_demon_temptation",
+    "recent_failure_pressure"
+   ]
+  },
   "foundation.nine_bitter_heartfire_v0_2B.generate_bitter_heartfire": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "refresh": false,
    "on": [
     {
@@ -18,19 +32,9 @@
     },
     {
      "event": "own_d20_fail",
+     "by": "self",
      "on": "enemy"
     }
-   ]
-  },
-  "foundation.nine_bitter_heartfire_v0_2B.bitter_heartfire_vessel": {
-   "block": "foundations3_vessel",
-   "abilities": [],
-   "against": [
-    "frightened",
-    "despair",
-    "shame_pressure",
-    "heart_demon_temptation",
-    "recent_failure_pressure"
    ]
   },
   "foundation.nine_bitter_heartfire_v0_2B.refuse_the_bitter_lesson": {
@@ -53,18 +57,7 @@
        "bitter_heartfire": 1
       }
      ],
-     "reaction": true,
-     "then": {
-      "failure": [
-       {
-        "type": "damage_reduction",
-        "applies_to": "self",
-        "formula": "pb",
-        "next": true,
-        "duration": "until_end_of_turn"
-       }
-      ]
-     }
+     "reaction": true
     }
    ]
   }

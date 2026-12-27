@@ -17,7 +17,6 @@ from . import foundation_mechanics as _fm
 
 STAGE_ORDER = _fm.STAGE_ORDER
 # The catalog's shared "Integrated or Intermediate Expressions" heading uses Intermediate for the same tier.
-_STAGE_ALIASES = {"Intermediate": "Integrated"}
 
 
 def _slug(value: str) -> str:
@@ -47,17 +46,7 @@ def foundation_feature_blocks(record: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def features_for_stage(foundation_id: str, stage: str | None) -> list[dict[str, Any]]:
-    """Every feature available at or below ``stage`` (cumulative), catalog order.
-
-    An unrecognized or unstable stage (e.g. a Foundation's alternate "Unstable"
-    initial state) grants none, matching how the initial-mechanics layer already
-    treats an unstable Foundation as unable to claim its stable benefits.
-    """
-    if not isinstance(stage, str):
-        return []
-    stage = _STAGE_ALIASES.get(stage, stage)
-    if stage not in STAGE_ORDER:
-        return []
+    """Every feature available at or below ``stage`` (cumulative), catalog order. No Foundation, no features."""
     record = _fm.verified_foundation_records().get(foundation_id)
     if record is None:
         return []
@@ -68,45 +57,17 @@ def features_for_stage(foundation_id: str, stage: str | None) -> list[dict[str, 
     ]
 
 
-def expression_choice(foundation_id: str | None) -> str:
-    """The build choice (rules/feature_build_choices.json) of a Foundation that prints ONE chosen Refined expression."""
-    return f"foundation.{foundation_id}.refined_expression"
-
-
 def owned_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
-    """The printed features this character's Foundation has given by now: every one of its stage and below, and of
-    several Refined expressions only the chosen one where the Bible has the player choose."""
-    from character_creation.feature_choices import contracts
-
+    """The printed features this character's Foundation has given by now: every one of its stage and below."""
     foundation = sheet.get("foundation") or {}
-    foundation_id = foundation.get("foundation_id")
     cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
-    rows = features_for_stage(foundation_id, _fm.stage_at(foundation.get("stage"), cl))
-    choice = expression_choice(foundation_id)
-    if choice not in contracts():
-        return rows
-    built = (sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {}
-    chosen = (built.get(choice) or {}).get("choice")
-    return [row for row in rows if row["stage"] != "Refined" or row["id"] == chosen]
+    return features_for_stage(foundation.get("foundation_id"), _fm.stage_at(foundation.get("stage"), cl))
 
 
-_HP_RAISED = re.compile(r"(?:hit points?(?: maximum)?|hp) (?:increase|bonus)[^.]*? becomes \**(twice|three times|2\s*×|3\s*×)", re.IGNORECASE)
-
-
-def raised_hp(sheet: dict[str, Any], pb: int) -> int:
-    """The Hit Points an owned Refined expression adds above the Foundation's saved contribution, where it prints
-    "the Hit Point increase becomes twice (or three times) your Proficiency Bonus"."""
-    saved = ((sheet.get("foundation") or {}).get("mechanics") or {}).get("hp_maximum_modifiers")
-    if not saved:
-        return 0
-    for row in owned_features(sheet):
-        found = _HP_RAISED.search(" ".join(str(value) for value in row["fields"].values()))
-        if found:
-            from stage2.formulas import evaluate_formula
-
-            times = 3 if found[1].lower().startswith(("three", "3")) else 2
-            return max(0, times * pb - sum(evaluate_formula(m["formula"]["root"], {"pb": pb}).value for m in saved))
-    return 0
+def working_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """The owned features a fight may use: none while the Foundation is strained. What it gave the body for good
+    (Hit Points, CP) stays; its powers come back when it is repaired."""
+    return [] if (sheet.get("foundation") or {}).get("status") == "strained" else owned_features(sheet)
 
 
 def iter_all_features() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:

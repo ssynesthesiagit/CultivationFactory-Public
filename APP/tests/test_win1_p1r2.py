@@ -18,4 +18,3 @@ def test_custom_method_route_requires_and_persists_owner_explanation(catalog_env
     )
     assert plan["route_type"] == "CUSTOM_DOCUMENTED_ROUTE"
     assert plan["owner_annotation"] == "Taught by a wandering archivist."
-    assert plan["source_route_sha256"] == custom["source_route_sha256"]

@@ -1,0 +1,43 @@
+{
+ "features": {
+  "foundation.spilled_wine_meridians.long_way_home": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "foundation.spilled_wine_meridians.generate_loose_measure": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "The Inn Tips Over"
+    },
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "forced_moved",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

@@ -1,26 +1,5 @@
 {
  "features": {
-  "foundation.golden_mandate_seal_v0_2B.generate_edict_seal": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    {
-     "event": "creature_save_failed",
-     "by": "self",
-     "on": "enemy",
-     "scoped": true
-    },
-    {
-     "event": "creature_save_succeeded",
-     "on": "self",
-     "by": "enemy",
-     "against": [
-      "frightened",
-      "charmed"
-     ]
-    }
-   ]
-  },
   "foundation.golden_mandate_seal_v0_2B.golden_mandate_vessel": {
    "block": "defense",
    "defenses": [
@@ -35,6 +14,31 @@
       "commanded",
       "compelled",
       "false_authority"
+     ]
+    }
+   ]
+  },
+  "foundation.golden_mandate_seal_v0_2B.generate_edict_seal": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "frightened",
+      "charmed",
+      "silenced"
      ]
     }
    ]
@@ -63,7 +67,7 @@
         "type": "condition",
         "condition": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_target_next_turn"
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
        }
       ]
      },

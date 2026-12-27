@@ -1,21 +1,61 @@
 {
  "features": {
+  "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "POISON"
+     ]
+    }
+   ]
+  },
+  "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "healed",
+     "on": "team",
+     "within_ft": 30
+    },
+    {
+     "event": "creature_save_succeeded",
+     "on": "team",
+     "within_ft": 30,
+     "against": [
+      "poison",
+      "poisoned",
+      "damage:poison",
+      "disease",
+      "diseased"
+     ]
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Lotus Recovery Field"
+    }
+   ]
+  },
   "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
    "block": "d20_rewrite",
    "rules": [
     {
      "name": "Humble Medicine Witness",
-     "against": [
-      "poison",
-      "poisoned",
-      "disease",
-      "diseased",
-      "rot",
-      "polluted_water",
-      "sickness_exhaustion",
-      "terrain_contamination",
-      "failed_medicine_backlash"
+     "rolls": [
+      "save"
      ],
+     "who": "self",
      "op": "bonus",
      "bonus": [
       "pb"
@@ -25,74 +65,47 @@
        "lotus_dew": 1
       }
      ],
+     "then": {
+      "always": [
+       {
+        "type": "healing",
+        "applies_to": "self",
+        "dice": {
+         "count_formula": "pb",
+         "sides": 6
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "Humble Medicine Witness",
      "rolls": [
-      "save",
-      "check"
-     ]
-    }
-   ]
-  },
-  "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
-   "block": "generate",
-   "resource": "foundation",
-   "on": [
-    {
-     "event": "healed",
-     "on": "team",
-     "within_ft": 30,
-     "scoped": true
-    },
-    {
-     "event": "temp_hp_gained",
-     "on": "team",
-     "within_ft": 30,
-     "scoped": true
-    },
-    {
-     "event": "creature_save_succeeded",
-     "on": "team",
-     "within_ft": 30,
-     "against": [
-      "poison",
-      "poisoned",
-      "disease",
-      "diseased",
-      "rot",
-      "polluted_water",
-      "sickness_exhaustion",
-      "terrain_contamination",
-      "failed_medicine_backlash"
-     ]
-    },
-    {
-     "event": "technique_paid",
-     "by": "self",
-     "scoped": true
-    }
-   ]
-  },
-  "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
-   "block": "defense",
-   "defenses": [
-    {
-     "kind": "save_advantage",
-     "abilities": [
-      "CON",
-      "WIS"
+      "save"
      ],
-     "against": [
-      "poison",
-      "poisoned",
-      "disease",
-      "diseased",
-      "rot",
-      "polluted_water",
-      "sickness_exhaustion",
-      "terrain_contamination",
-      "failed_medicine_backlash",
-      "humble_origin_shame",
-      "low_status_shame"
-     ]
+     "who": "ally",
+     "range_ft": 30,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "lotus_dew": 1
+      }
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count_formula": "pb",
+         "sides": 6
+        }
+       }
+      ]
+     }
     }
    ]
   }

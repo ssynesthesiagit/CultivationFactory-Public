@@ -6,6 +6,9 @@
     {
      "kind": "speed_bonus",
      "ft": 5
+    },
+    {
+     "kind": "ignore_difficult"
     }
    ]
   },
@@ -13,6 +16,8 @@
    "block": "generate",
    "resource": "foundation",
    "refresh": false,
+   "exclude_own_spend": true,
+   "unless": "prone|grappled|restrained|speed 0",
    "on": [
     {
      "event": "moved",

@@ -1,0 +1,39 @@
+{
+ "features": {
+  "foundation.hollow_sky_vessel.air_between_the_ribs": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PSYCHIC"
+     ]
+    }
+   ]
+  },
+  "foundation.hollow_sky_vessel.generate_empty_mile": {
+   "block": "generate",
+   "resource": "foundation",
+   "exclude_own_spend": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "teleported",
+     "by": "self"
+    },
+    {
+     "event": "creature_save_succeeded",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

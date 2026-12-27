@@ -33,7 +33,7 @@ def test_owner_sheet_library_excludes_grant_keeps_concrete_choice_and_fitting_ru
     entries = {r.get("id"): r for _, r in library_entries(library)}
     assert "chosen-talent" in entries
     training = entries["EQUIPMENT_BASE_ARMAMENTS_TRAINING"]
-    assert training["status"] == "gm" and training["kind"] == "Base ability"
+    assert training["status"] == "build" and training["kind"] == "Base ability"
     assert "Fitted Armor" in training["text"] and "Mortal Way of Armaments talent" in training["text"]
     assert sheet == sealed
 

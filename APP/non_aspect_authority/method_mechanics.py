@@ -1,96 +1,45 @@
-"""Compile typed Method profiles into the existing causal formula contract.
-
-The caller authenticates the registry and selected record. This module does
-not select a Method, grant access, activate it, or calculate a second set of
-resource totals. Stage 2 evaluates these formulas after causal activation.
-"""
+"""What a Method does: its share of each pool it feeds, as a formula, and the features of its circulation."""
 
 from copy import deepcopy
-import re
 from typing import Any
 
-from app.core import FoundryError, sha256_json
-
+from .book import methods
 
 METHOD_MECHANICS_SCHEMA = "TianxiaFoundry.MethodMechanicalAuthority.v1"
 METHOD_MECHANICS_PACK_VERSION = "0.6.0-mechanics.1"
 
 
-_PATH_RESOURCES = {
-    "BODY_REFINING": ("tianxia.resource.stamina", "Stamina"),
-    "QI_CULTIVATION": ("tianxia.resource.qi", "Qi"),
-    "SPIRIT_AWAKENING": ("tianxia.resource.resonance", "Resonance"),
-}
-
-
-def compile_method_mechanics(method: dict[str, Any], registry_sha256: str) -> dict[str, Any]:
-    """Translate every independent typed Path profile without prose inference."""
-    def invalid(reason: str) -> None:
-        raise FoundryError(
-            "NS1R_METHOD_MECHANICS_AUTHORITY_INVALID",
-            "The authenticated Method has incomplete or inconsistent mechanical authority.",
-            details={"method_id": method.get("method_id"), "reason": reason},
-            status_code=409,
-        )
-
-    method_id = method.get("method_id")
-    if not isinstance(method_id, str) or not re.fullmatch(r"METHOD-\d{3}", method_id):
-        invalid("method_identity")
-    if not isinstance(registry_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", registry_sha256):
-        invalid("registry_commitment")
-    profiles = method.get("per_path_resource_profiles")
-    grants = method.get("explicit_ap_grants")
-    if not isinstance(profiles, list) or not profiles or not isinstance(grants, list):
-        invalid("profile_or_grant_shape")
-    granted_paths = [
-        row.get("path_id") for row in grants
-        if isinstance(row, dict) and row.get("grants_attainment_points") is True
-    ]
-    if not granted_paths or len(granted_paths) != len(set(granted_paths)):
-        invalid("grant_identity")
-    seen = set()
-    modifiers = []
-    for profile in profiles:
-        if not isinstance(profile, dict):
-            invalid("profile_shape")
-        path_id = profile.get("path_id")
-        if not isinstance(path_id, str) or path_id not in _PATH_RESOURCES or path_id in seen:
-            invalid("path_identity")
-        seen.add(path_id)
-        resource_id, name = _PATH_RESOURCES[path_id]
-        units = profile.get("delta_proficiency_bonus_units")
-        if (
-            profile.get("resource_id") != resource_id
-            or profile.get("resource_name") != name
-            or type(units) is not int
-            or units not in {-1, 0, 1, 2, 3}
-            or profile.get("applies_independently") is not True
-            or profile.get("conversion_permitted") is not False
-            or profile.get("conversion_rule") is not None
-            or not isinstance(profile.get("source_text"), str)
-            or not profile["source_text"].strip()
-        ):
-            invalid("resource_profile")
-        modifiers.append({
-            "resource_id": resource_id,
-            "formula": {
-                "schema_version": "TianxiaFoundry.SafeFormula.v1",
-                "formula_id": f"ns1r.{method_id}.{path_id.lower()}.resource-delta.v1",
-                "root": {
-                    "op": "multiply",
-                    "terms": [{"op": "constant", "value": units}, {"op": "pb"}],
-                },
-            },
-        })
-    if seen != set(granted_paths):
-        invalid("resource_profiles_do_not_match_granted_paths")
+def compile_method_mechanics(method: dict[str, Any]) -> dict[str, Any]:
+    """A Method of the book with one formula for every pool it feeds; creation and the table work them out."""
     return {
         "schema": METHOD_MECHANICS_SCHEMA,
-        "method_id": method_id,
-        "registry_sha256": registry_sha256,
-        "method_record_sha256": sha256_json(method),
-        "per_path_resource_profiles": deepcopy(profiles),
-        "resource_modifiers": sorted(modifiers, key=lambda row: row["resource_id"]),
+        "method_id": method["method_id"],
+        "per_path_resource_profiles": deepcopy(method["per_path_resource_profiles"]),
+        "resource_modifiers": sorted(({
+            "resource_id": row["resource_id"],
+            "formula": {
+                "schema_version": "TianxiaFoundry.SafeFormula.v1",
+                "formula_id": f"ns1r.{method['method_id']}.{row['path_id'].lower()}.resource-delta.v1",
+                "root": {"op": "multiply", "terms": [{"op": "constant", "value": row["delta_proficiency_bonus_units"]}, {"op": "pb"}]},
+            },
+        } for row in method["per_path_resource_profiles"]), key=lambda row: row["resource_id"]),
         "activation_min_cl": 1,
         "refill_current": False,
     }
+
+
+def primary_id(sheet: dict[str, Any], fallback: str = "") -> str:
+    method = sheet.get("method") or {}
+    if fallback and not method.get("table_acquired"):
+        return fallback  # Existing creation-authority state, until Grow records its own transition.
+    if method.get("state") in ("active", "acquired") and method.get("record_id"):
+        return str(method["record_id"])
+    identity, cultivation = sheet.get("identity") or {}, sheet.get("cultivation") or {}
+    value = identity.get("primary_method_id") or cultivation.get("primary_method_id") or cultivation.get("primary_method")
+    return str((value.get("method_id") if isinstance(value, dict) else value) or fallback or "")
+
+
+def owned_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the circulation of the Primary Method gives this character at their level."""
+    method = methods().get(primary_id(sheet))
+    return [row for row in method["features"] if row["cl"] <= int((sheet.get("identity") or {}).get("cultivation_level") or 1)] if method else []

@@ -69,21 +69,6 @@ def test_a_count_that_is_already_a_number_is_used():  # a repeat save printing "
     assert typed_amounts.formula_value(1, {}) == (1, None)
 
 
-def test_a_refined_hit_point_bonus_of_twice_pb_is_applied():
-    from combat.table_foundation import initial_mechanics
-    from non_aspect_authority.foundation_features import raised_hp
-
-    foundation_id = "moon_mirror_still_water_v0_2B"
-    saved = initial_mechanics(foundation_id, ("tianxia.path.qi_cultivation",), "Awakened", 10)
-    owned = next(r["id"] for r in features_for_stage(foundation_id, "Awakened") if r["id"] in mechanics())
-    foundation = {"foundation_id": foundation_id, "stage": "Awakened", "mechanics": saved}
-    character = sheet(owned, foundation=foundation, cl=10)
-    assert raised_hp(character, 4) == 4  # the sheet saved PB once; the expression makes it twice
-    base = character["ability_scores_and_statistics"]["hit_points"]["maximum"]
-    hp = bundle([owned], foundation=foundation, cl=10)["actor_template"]["maximum_hp"]
-    assert hp == base + 4
-
-
 @pytest.mark.parametrize("name,cost", [("Draw the Line: Pull", 0), ("Draw the Line: Pull (Qi Thread)", 1)])
 def test_printed_price_is_charged(name, cost):
     f = fight([THREAD])

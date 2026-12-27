@@ -2810,12 +2810,14 @@ def _authority_index() -> dict[str, dict[str, Any]]:
 
 @lru_cache(maxsize=None)
 def _authority_index_of(authority: Path) -> dict[str, dict[str, Any]]:
-    """record id -> {aspect_id, economy, coverage, printed text} from the typed-mechanics authority."""
+    """record id -> {aspect_id, economy, coverage, printed text, what it adds to} from the typed-mechanics authority."""
     # The full printed rules text (tools/build_typed_mechanics_authority.py), not the parser's untyped remainder.
     texts_path = authority.parent / "typed_mechanics" / "rules_text.json"
     texts = rule_json(texts_path) if texts_path.is_file() else {}
     return {key: {"name": row.get("name"), "kind": row.get("kind"), "aspect_id": row.get("aspect_id"),
                   "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
+                  "acts": any(row.get(key) for key in ("effects", "options", "modifier", "upgrades")),
+                  "adds_to": [of for upgrade in row.get("upgrades") or [] for of in upgrade.get("of") or []],
                   "description": texts.get(key) or ("\n".join(str(line) for line in row.get("description") or [])
                                                     if isinstance(row.get("description"), list) else str(row.get("description") or ""))}
             for key, row in rule_json(authority)["mechanics"].items()}
@@ -2838,17 +2840,18 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
 ECONOMY_LABELS = {"action": "Action", "bonus_action": "Bonus action", "reaction": "Reaction", "passive": "Passive", "free": "Free"}
 
 
-INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": "gm"}
+INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": "gm", "build": "build"}
 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],
                    insight_boundaries: dict[str, dict[str, Any]] | None = None, numbers: dict[str, Any] | None = None,
-                   texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = []) -> dict[str, Any]:
+                   texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = [], skipped: dict[str, list[str]] = {}) -> dict[str, Any]:
     """Everything the character has, with its full rules text, grouped for reading and searching.
 
     Each entry says how the table handles it: ``action`` (a button runs it through the engine;
     ``partial`` when the GM adjudicates extra lines), ``auto`` (a passive or reaction the engine
-    applies by itself), ``gm`` (the GM rules on it) or ``info`` (not a combat rule).
+    applies by itself), ``build`` (a number or a choice the character already carries), ``gm`` (the
+    fight skips it) or ``info`` (not a combat rule). ``skipped``: what the compiler set aside, by why.
 
     ``numbers`` are the character's own, for the text of the techniques it forged.
     ``insight_boundaries`` is the compiled per-Insight record (factory_compiler
@@ -2871,6 +2874,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     boundaries = insight_boundaries or {}
     sections = sheet.get("selected_record_sections") or {}
     index = _authority_index()
+    aside = {name.lower(): status for why, status in (("passive", "gm"), ("reaction", "gm"), *((one, one) for one in ("build", "outside", "definition", "table")))
+             for name in skipped.get(why) or []}
     by_record: dict[str, dict[str, Any]] = {}
     options_by_record: dict[str, list[dict[str, Any]]] = {}
     for button in buttons:
@@ -2885,8 +2890,11 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         # Explicit plug-in options supersede a generic row for the same record.
         if option in index and fallback != option and "#opt" not in source:
             options_by_record.setdefault(option, []).append(button)
+        elif "#" in record:  # one part of a talent that is several abilities
+            options_by_record.setdefault(record.split("#")[0], []).append(button)
     for record, options in options_by_record.items():
         by_record[record] = options[0]
+    automated = automated | {part.split("#")[0] for part in automated}
 
     def entry(row: dict[str, Any], kind: str, combat: bool = True) -> dict[str, Any]:
         record_id = str(row.get("record_id") or "")
@@ -2902,13 +2910,18 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             # The compiled boundary is the truth about this Insight: a manual
             # Insight is a fight rule the table skips, not reference reading.
             status = INSIGHT_BOUNDARY_STATUS[boundary["status"]]
-            automation = automation or f"{row.get('display_name') or record_id} is not run by the fight table."
         elif not combat:
             status = "info"
         elif button:
             status = _button_status(button)
         elif record_id in automated or kind in ("Version", "Realm gift"):
             status = "auto"
+        elif told := aside.get(record_id) or aside.get(str(row.get("display_name") or "").lower()):
+            status = told
+        elif info.get("coverage") == "FULL":
+            status = "auto" if info["acts"] else "build"
+        elif info.get("coverage") == "CORE_WITH_RIDERS" and info["acts"]:
+            status = "partial"
         else:
             status = "gm"
         one_line = str(row.get("one_line_description") or "").strip()
@@ -2998,7 +3011,9 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
                    key=lambda item: (item["cl"] or 0, item["name"]))
     # The sheet's own "Foundation" row (above) only carries the short description; list its
     # printed features too, cumulative by stage (non_aspect_authority/foundation_features.py).
+    from non_aspect_authority import method_mechanics
     from non_aspect_authority.foundation_features import owned_features
+    from non_aspect_authority.foundation_mechanics import foundation_opening, verified_foundation_records
 
     foundation_features = [
         entry({"record_id": row["id"], "display_name": row["name"], "one_line_description": row["fields"].get("Effect") or "",
@@ -3006,6 +3021,19 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
               "Foundation feature")
         for row in owned_features(sheet)
     ]
+    # The Method and the Foundation it has now, which may not be the ones it was built with.
+    method = method_mechanics.methods().get(method_mechanics.primary_id(sheet))
+    cultivation = [entry({"record_id": method["method_id"], "display_name": method["name"], "full_description": method["text"]}, "Cultivation Method", combat=False)] if method else []
+    cultivation += [entry({"record_id": row["id"], "display_name": row["name"], "one_line_description": row["text"], "full_description": row["text"], "acquisition_cl": row["cl"]}, row["kind"])
+                    for row in method_mechanics.owned_features(sheet)]
+    foundation = sheet.get("foundation") or {}
+    if record := verified_foundation_records().get(foundation.get("foundation_id")):
+        cultivation.append(entry({"record_id": record["foundation_id"], "display_name": record["display_name"], "full_description": foundation_opening(record)}, "Foundation", combat=False))
+    if foundation.get("status") == "strained":
+        repairs = verified_foundation_records()[foundation["foundation_id"]]["repair_practice_names"]
+        foundation_features.insert(0, entry({"record_id": "foundation.strained", "display_name": "Strained Foundation",
+                                             "one_line_description": "Its powers are silent in a fight until it is repaired: " + ", or ".join(repairs) + "."},
+                                            "Foundation", combat=False))
     techniques = sheet.get("forged_techniques")
     forged_rows = [] if isinstance(techniques, dict) else [
         {**entry({"record_id": technique["technique_id"], "display_name": technique["name"], "acquisition_cl": technique.get("cl_created")}, "Forged Technique"),
@@ -3020,7 +3048,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         {"key": "techniques", "title": "Forged Techniques", "entries": forged_rows},
         {"key": "arts", "title": "Immortal Arts", "entries": [entry(row, "Immortal Art") for row in of("Immortal Art")]},
         {"key": "cultivation", "title": "Method & Foundation",
-         "entries": [entry(row, row.get("subsection") or "", combat=False) for row in of("Cultivation Method") + of("Foundation")] + foundation_features},
+         "entries": cultivation + foundation_features},
         {"key": "insights", "title": "Insights", "entries": [entry(row, "Insight", combat=False) for row in sections.get("insights") or []]},
         {"key": "manuals", "title": "Manuals & Recorded Arts", "entries": [entry(row, "Manual", combat=False) for row in sections.get("manuals") or []]},
         {"key": "origin", "title": "Background & Origin",
@@ -3038,7 +3066,11 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         if button:
             item["button_id"] = button["id"]
             item["status"] = _button_status(button)
+    listed = {item["id"]: item for group in groups for part in [group, *(group.get("aspects") or [])] for item in part.get("entries") or []}
+    for item in listed.values():
+        if added := [listed[of]["name"] for of in dict.fromkeys(one.split("#")[0] for one in (index.get(item["id"]) or {}).get("adds_to") or []) if of in listed]:
+            item.setdefault("automation", f"Adds to {', '.join(added)}.")
     return {"groups": [group for group in groups if group.get("entries") or group.get("aspects")],
-            "legend": {"action": "A button runs it through the rules engine", "partial": "Button runs the roll, damage and movement; some extra lines aren't automated yet",
+            "legend": {"action": "A button runs it through the rules engine", "partial": "The fight runs its main part; some extra lines aren't automated yet",
                        "auto": "Always on / fires by itself; the engine applies it", "gm": "Not automated yet; the fight skips it",
                        "info": "Not a combat rule"}}

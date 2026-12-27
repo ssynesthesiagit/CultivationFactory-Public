@@ -1,0 +1,42 @@
+{
+ "features": {
+  "foundation.rift_furnace_blood.stone_crucible": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "FIRE"
+     ]
+    }
+   ]
+  },
+  "foundation.rift_furnace_blood.generate_buried_heat": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "self": "unmoved",
+     "scoped": true
+    },
+    {
+     "event": "turn_end",
+     "by": "self",
+     "self": "unmoved"
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "the_mountain_comes_up_red"
+    }
+   ]
+  }
+ }
+}

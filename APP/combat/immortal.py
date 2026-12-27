@@ -24,7 +24,7 @@ from .forged import _walk, known_as, mechanic_for as forged_mechanic, payload
 from .reaction_triggers import READINGS_PATH, classify_mechanic_all, rows_by_text
 
 RULES = Path(__file__).resolve().parent / "rules" / "immortal_arts.json"
-KINDS = {"base_ability", "talent", "path_feature", "subpath_feature", "cultivation_insight", "origin_insight", "foundation_feature", "treasure", "forged_technique"}
+KINDS = {"base_ability", "talent", "path_feature", "subpath_feature", "cultivation_insight", "origin_insight", "foundation_feature", "method_feature", "treasure", "forged_technique"}
 CP = {"cp", "qi", "stamina", "resonance"}
 NOT_ITS_OWN = {"options", "upgrades", "answers", "granted_with", "split_into", "modifier", "source", "evidence", "min_cl", "dice_by_cl", "loadout", "augments"}
 NEVER = {"summon", "command_summons", "on_event", "aspect_check", "toggle_augment", "choose_effects", "manual", "spend_resource"}

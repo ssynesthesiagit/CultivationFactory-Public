@@ -1,5 +1,37 @@
 {
  "features": {
+  "foundation.dream_mirror_soul_anchor_v0_2B.mirror_root_reserve": {
+   "block": "resistance",
+   "damage_types": [
+    "psychic"
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
+   "block": "generate",
+   "resource": "foundation",
+   "refresh": true,
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "missed",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Dream-Mirror Domain"
+    }
+   ]
+  },
   "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness": {
    "block": "d20_rewrite",
    "rules": [
@@ -19,40 +51,17 @@
       {
        "mirror_trace": 1
       }
-     ]
-    }
-   ]
-  },
-  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
-   "block": "generate",
-   "resource": "foundation",
-   "refresh": true,
-   "on": [
-    {
-     "event": "missed",
-     "by": "enemy",
-     "on": "self"
-    },
-    {
-     "event": "creature_save_failed",
-     "by": "self",
-     "on": "enemy",
-     "scoped": true
-    },
-    {
-     "event": "missed",
-     "by": "enemy",
-     "on": "ally",
-     "within_ft": 30,
-     "while": "Dream-Mirror Domain"
-    },
-    {
-     "event": "creature_save_failed",
-     "by": "ally",
-     "on": "enemy",
-     "by_within_ft": 30,
-     "scoped": true,
-     "while": "Dream-Mirror Domain"
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "invisible",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
     }
    ]
   }

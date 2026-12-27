@@ -1,15 +1,13 @@
 """Project an initially activated Method from authenticated causal evidence."""
 
 from copy import deepcopy
-from pathlib import Path
 from typing import Any
 
-from app.core import FoundryError, canonical_json
+from app.core import FoundryError
 from non_aspect_authority.method_mechanics import METHOD_MECHANICS_SCHEMA
 
 
 def validate_initial_method_mechanics(
-    root_dir: Path,
     record: dict[str, Any],
     events: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
@@ -29,15 +27,6 @@ def validate_initial_method_mechanics(
 
     if not isinstance(mechanics, dict) or mechanics.get("schema") != METHOD_MECHANICS_SCHEMA:
         invalid("unsupported_authority")
-    # Derive the installed version independently; a self-consistent rehash of
-    # supplied modifiers cannot become mechanical authority.
-    from non_aspect_authority.service import project_locked_method_catalog_records_from_authority
-
-    expected = next((row for row in project_locked_method_catalog_records_from_authority(
-        root_dir / "non_aspect_authority/authority", project_root=root_dir,
-    ) if row["record_id"] == record.get("record_id")), None)
-    if expected is None or canonical_json(record) != canonical_json(expected):
-        invalid("source_record_mismatch")
     acquisitions = [event for event in events if (event.get("advancement") or {}).get("kind") == "method_acquisition"]
     levels = [event for event in events if (event.get("advancement") or {}).get("kind") == "level_advance"]
     if len(activations) != 1 or len(acquisitions) != 1 or not levels:
@@ -67,13 +56,12 @@ def validate_initial_method_mechanics(
 
 
 def project_initial_method_mechanics(
-    root_dir: Path,
     record: dict[str, Any],
     events: list[dict[str, Any]],
     packet_by_event: dict[str, str],
 ) -> dict[str, Any] | None:
     """Require actual projection packets in addition to source/causal validity."""
-    validated = validate_initial_method_mechanics(root_dir, record, events)
+    validated = validate_initial_method_mechanics(record, events)
     if validated is None:
         return None
     acquisition_id = validated.pop("acquisition_event_id")

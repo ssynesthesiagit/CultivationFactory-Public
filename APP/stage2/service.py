@@ -228,7 +228,6 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "subpath_acquisition": frozenset(),
     "method_acquisition": frozenset(),
     "method_activation": frozenset({"refill_current"}),
-    "foundation_acquisition": frozenset({"stage"}),
     "foundation_expression": frozenset(),
     "training_source_access": frozenset({"access_mode"}),
     "aspect_training_attempt": frozenset({"attempt_id", "retry_of_attempt_id", "training_source_record_id", "selected_ability", "time_die_result", "dc_die_result", "check_die_result"}),
@@ -272,8 +271,6 @@ def _canonical_event_details(kind: str, details: dict[str, Any]) -> dict[str, An
     """Return only replay-required, validated facts for the canonical event."""
     if kind == "path_acquisition":
         return {"key_ability": details["key_ability"]}
-    if kind == "foundation_acquisition":
-        return {"stage": details["stage"]} if "stage" in details else {}
     if kind == "foundation_expression":
         return {
             "foundation_record_id": details["foundation_record_id"],
@@ -1232,7 +1229,7 @@ class RulesCausalStage2Service:
         if record is None:
             return None
         from non_aspect_authority.foundation_mechanics import initial_foundation_mechanics_for_record
-        return initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=(state.get("foundation") or {}).get("stage"), cl=cl)
+        return initial_foundation_mechanics_for_record(record, list(state["paths"]), cl=cl)
 
     def _foundation_hp_adjustment(self, conn, project_id, state, result, *, cl, pb):
         """Replace one flat maximum contribution as PB changes; never add it per level."""
@@ -2593,9 +2590,7 @@ class RulesCausalStage2Service:
                 blockers.append(_block("FOUNDATION_ALREADY_ACQUIRED", pointer, "A Foundation is already acquired."))
             if kind == "foundation_acquisition":
                 from non_aspect_authority.foundation_mechanics import initial_foundation_mechanics_for_record, installed_foundation_state
-                initial_mechanics = initial_foundation_mechanics_for_record(record, list(state["paths"]), stage=details.get("stage"))
-                if initial_mechanics is None and "stage" in details:
-                    blockers.append(_block("FOUNDATION_STAGE_AUTHORITY_REQUIRED", pointer, "Historical acquisition-only authority does not authorize an initial stage."))
+                initial_mechanics = initial_foundation_mechanics_for_record(record, list(state["paths"]))
                 if initial_mechanics is not None:
                     if state["current_cl"] != cl or cl != 5:
                         blockers.append(_block("FOUNDATION_INITIAL_TIMING_INVALID", pointer, "Initial Foundation installation must follow the CL5 level event."))

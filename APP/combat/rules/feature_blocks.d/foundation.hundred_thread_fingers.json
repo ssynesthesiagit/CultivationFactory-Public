@@ -1,0 +1,44 @@
+{
+ "features": {
+  "foundation.hundred_thread_fingers.full_spools": {
+   "block": "already_applied"
+  },
+  "foundation.hundred_thread_fingers.spread_the_hurt": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "psychic"
+     ]
+    }
+   ]
+  },
+  "foundation.hundred_thread_fingers.generate_taut_silk": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "hit",
+     "by": "ally",
+     "by_within_ft": 30,
+     "on": "enemy"
+    }
+   ]
+  }
+ }
+}

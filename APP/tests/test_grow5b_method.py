@@ -14,7 +14,7 @@ def method_sheet(path=BODY, mid="METHOD-002"):
     sheet = baseline(path)
     authority = lu.source()
     record = authority.methods[mid]
-    mechanics = compile_method_mechanics(record, authority.method_registry_commitment_sha256)
+    mechanics = compile_method_mechanics(record)
     sheet["method"] = {"state": "active", "status": "active", "record_id": mid, "display_name": record["name"],
                        "mechanical_projection": True, "mechanics": mechanics}
     sheet["identity"]["primary_method_id"] = mid
@@ -80,8 +80,8 @@ def test_preview_commit_cold_reload_keeps_attainment_choices_and_consequences(tm
         "METHOD-002": "inactive", "METHOD-003": "inactive", "METHOD-004": "active"}
     method_terms = [c for c in pool(after)["authority_components"] if c.get("role") == "method_delta"]
     assert {c["record_id"] for c in method_terms} == {"METHOD-004"}
-    assert after["method"]["breakthrough_shape"] == lu.source().methods["METHOD-004"]["source_text"]["breakthrough_shape"]
-    assert after["method"]["foundation_shape"] == lu.source().methods["METHOD-004"]["source_text"]["foundation_shape"]
+    assert after["method"]["breakthrough_shape"] == lu.source().methods["METHOD-004"]["breakthrough_shape"]
+    assert after["method"]["foundation_shape"] == lu.source().methods["METHOD-004"]["foundation_shape"]
     fields = {r["label"]: r["text"] for r in after["method"]["printed_entry"]["fields"]}
     assert "Foundation relationship" in fields
 
@@ -148,24 +148,6 @@ def test_blank_starting_sect_replaced_freely_once(tmp_path):
         cold.change_method(PID, payload("METHOD-010", source="", note=""))
     cold.undo_method(PID)
     assert cold.combat._factory_owner_sheet(PID) == before
-
-
-def test_incompatible_foundation_shown_and_gm_grant_survives_reload(tmp_path):
-    foundation = {"record_id": "synthetic.foundation", "display_name": "Quiet Heart", "stage": "Awakened"}
-    s = start(tmp_path, foundation=foundation,
-              method_foundation_compatibility={"METHOD-004": {"compatible_foundation_ids": ["a.different.foundation"]}})
-    view = s.advancement(PID)
-    blocked = next(r for r in view["method_change"]["options"] if r["id"] == "METHOD-004")
-    assert not blocked["legal"] and "Quiet Heart" in "; ".join(blocked["reasons"])
-    with pytest.raises(FoundryError, match="GM grant"):
-        s.change_method(PID, payload(save=True))
-    pv = s.change_method(PID, payload(gm=True))
-    assert pv["change"]["gm"]
-    s.change_method(PID, payload(gm=True, save=True))
-    cold = service(tmp_path, BODY)
-    assert cold.combat._factory_owner_sheet(PID)["method"]["gm"]
-    assert cold.advancement(PID)["method_change"]["history"][-1]["gm"]
-    assert cold.combat._factory_owner_sheet(PID)["foundation"] == foundation
 
 
 def test_undo_exact_old_primary_and_lifo_across_levels_and_campaign_gains(tmp_path):

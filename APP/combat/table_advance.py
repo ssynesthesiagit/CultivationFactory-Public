@@ -67,7 +67,7 @@ NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (a sane cap)
 
 
 def empty() -> dict[str, Any]:
-    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "notes": []}
+    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "foundation_status": "", "notes": []}
 
 
 def normalized(document: Any) -> dict[str, Any]:
@@ -76,6 +76,7 @@ def normalized(document: Any) -> dict[str, Any]:
         for key in ("aspects", "talents", "forged", "manuals", "levels", "insights", "immortal_arts", "method_changes", "feature_choices"):
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
+        out["foundation_status"] = document.get("foundation_status") or ""
         out["notes"] = [row for row in document.get("notes") or []
                         if isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("text"), str)]
         picks = document.get("feature_picks")
@@ -248,7 +249,7 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
     visit(published_path_records())
     visit(insight_resources())
     for method in source().methods.values():
-        for row in compile_method_mechanics(method, source().method_registry_commitment_sha256)["resource_modifiers"]:
+        for row in compile_method_mechanics(method)["resource_modifiers"]:
             visit(row["formula"])
     return found
 
@@ -526,9 +527,9 @@ def manual_source(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def overlay_key(document: Any) -> str:
-    """Fingerprint of the rules-bearing record. Notes are excluded: they change no rules, so writing one never
-    blocks an Undo of a level or Primary Method change."""
-    rules = {key: value for key, value in normalized(document).items() if key != "notes"}
+    """Fingerprint of the rules-bearing record. Notes and the health of the Foundation are excluded: neither is part of
+    a level or of a Primary Method change, so neither ever blocks an Undo of one."""
+    rules = {key: value for key, value in normalized(document).items() if key not in ("notes", "foundation_status")}
     return hashlib.sha256(json.dumps(rules, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
@@ -922,8 +923,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices")) \
-            and not table["variant_key_abilities"]:
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status")):
         return sheet
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
@@ -933,6 +933,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         # Refining Aspect. It is a saved table decision read by the compiler,
         # never a change to the sheet's own identity key ability.
         out["body_refining_key_abilities"] = {**dict(out.get("body_refining_key_abilities") or {}), **dict(table["variant_key_abilities"])}
+    if table["foundation_status"] and out.get("foundation"):
+        out["foundation"] = {**out["foundation"], "status": table["foundation_status"]}
     feature_choices.normalize_acquisition_occurrences(out)
     block = out.setdefault("aspects_and_talents", {})
     aspects = list(block.get("aspect_record_ids") or [])
