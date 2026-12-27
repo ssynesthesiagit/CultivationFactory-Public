@@ -5608,8 +5608,8 @@
      "effects": [
       {
        "type": "gain_resource",
-       "resource": "cp",
-       "amount": 2,
+       "resource_id": "cp",
+       "flat": 2,
        "applies_to": "self"
       },
       {

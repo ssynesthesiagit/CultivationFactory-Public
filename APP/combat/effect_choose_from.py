@@ -169,10 +169,11 @@ def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> 
     """Whether every effect of a menu option does nothing (:func:`idle`), comes before a strike that is already made, changes an attack roll when no attack is being answered, or lands on a fallen enemy."""
     from .attack_declaration import turn_targets
 
-    fallen = not subject.active and subject.team_id != ctx.actor.team_id
+    fallen, attack = not subject.active and subject.team_id != ctx.actor.team_id, ctx.typed.get("triggering_attack_spec")
     return bool(effects) and all(fallen and row.get("applies_to") == "target" or ctx.target is not ctx.actor and row.get("when") == "before"
-                                 or row.get("type") == "redirect_miss" and not turn_targets(ctx.engine, ctx.actor, subject, ctx.typed["triggering_attack_spec"], row)
-                                 or row.get("duration") == "triggering_attack" and not ctx.typed.get("triggering_attack_spec")
+                                 or row.get("type") == "redirect_miss" and not (attack and turn_targets(ctx.engine, ctx.actor, subject, attack, row))
+                                 or row.get("duration") == "triggering_attack" and not attack
+                                 or row.get("type") == "save" and nothing_to_act_on(ctx, subject, [*(row.get("on_fail") or []), *(row.get("on_success") or [])])
                                  or idle(ctx.engine, ctx.actor, subject, row) for row in effects)
 
 

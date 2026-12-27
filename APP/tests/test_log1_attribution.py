@@ -43,16 +43,3 @@ def test_legacy_complete_prose_marks_and_zone_names():
     assert "placed the Opened mark on Spirit" in feed[1]["summary"]
     assert "Actor:Factory" not in feed[1]["summary"]
     assert "Elbow in the Door: difficult terrain for Spirit" in feed[2]["summary"]
-
-
-def test_unautomated_rider_is_preserved_without_a_matching_recorded_outcome():
-    """fix/ds-text b37727f9 (QUEUE: DSFIX1r + marker fix approval) names GM reminders."""
-    events = [{"sequence": 2, "event_type": "GM_RIDER", "actor_id": "tabik", "target_ids": ["spirit"],
-               "source_definition_id": "attack", "trigger_or_intent_id": "this-hit",
-               "payload": {"rider": "Open the Gate: Centerline Impact"}},
-              {"sequence": 1, "event_type": "DAMAGE_COMMITTED", "actor_id": "tabik", "target_ids": ["spirit"],
-               "source_definition_id": "attack.open_the_gate", "trigger_or_intent_id": "other-hit", "payload": {"hp_damage": 4}}]
-    feed = format_history_feed(events, [], post_state={"actors": {}},
-                               actor_names={}, definition_names={})
-    assert "Resolve only effects that the recorded outcomes have not already applied." in feed[0]["summary"]
-    assert "Rule reminder: Open the Gate: Centerline Impact." in feed[0]["summary"]

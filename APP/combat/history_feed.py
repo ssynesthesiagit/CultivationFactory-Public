@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from typing import Any, Iterable
-from .history_text import reaction_words, duration_clause, expiry_text, history_name, modifier_text, passive_text, rider_text
+from .history_text import reaction_words, duration_clause, expiry_text, history_name, modifier_text, passive_text
 from .condition_names import condition_label, printed_name
+from .display_text import display_text
 from .item_uses import DESTROYED
 from .state_events import is_retained_update
 from .feed_brief import brief
@@ -807,12 +808,8 @@ def format_history_feed(
                 detailed = False
                 summary = "Detailed breakdown was not recorded for this event."
         elif event_type == "GM_RIDER":
-            profile = (action_profiles or {}).get(source_id)
-            if profile is not None:
-                payload = {"selected_augments": profile.get("augments") or [], **payload}
-            summary = rider_text(payload, actor, source, targets)
-            if not summary:
-                continue  # typing commentary alone records no effect for the GM
+            text = display_text(str(payload["rider"]))  # what happened, in a plain line (typed_executor.Context.rider)
+            summary = text if source_id.startswith("system:") or source in text or text.split(":")[0] in source else f"{source}: {text}"
         elif event_type == "MAXIMUM_HP_CHANGED":
             summary = str(payload.get('log') or f"{targets or actor}'s Hit Point maximum changed.")
         elif event_type == "STOOD_UP":

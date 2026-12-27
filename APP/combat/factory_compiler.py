@@ -2185,48 +2185,9 @@ def _add_ways(built: dict[str, dict[str, Any]], key: str, ways: list[tuple[int, 
     return made
 
 
-def _resolve_resource_effects(effects: list[dict[str, Any]], *, mechanic: dict[str, Any], primary: str, pools: Any,
-                              foundation_resource: dict[str, Any] | None) -> list[dict[str, Any]]:
-    """Which resource a gain_resource/spend_resource effect names, matched from its printed evidence
-    text against the character's own resources (owner 2026-09-26): a Path pool the character actually
-    has (by name, or the generic "CP" shorthand resolved the same way ``_choose_pool`` resolves a
-    printed cost -- the ability's own Path pool if it has one, else the primary pool), Martial Focus,
-    or the Foundation's own named resource -- the same idea as ``_costs``'s Foundation-resource-name
-    match, so combat/typed_executor.py's blocks have a real id to spend/gain. Mutates and returns
-    ``effects`` in place; unmatched effects (a homebrew counter this compiler does not know) are left
-    for the executor's rider fallback rather than guessed."""
-    for effect in effects:
-        if isinstance(effect, dict):  # a save's or an attack's branches too (owner 2026-09-26: Demon Mark's on_fail)
-            for branch in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
-                if isinstance(effect.get(branch), list):
-                    _resolve_resource_effects(effect[branch], mechanic=mechanic, primary=primary, pools=pools,
-                                              foundation_resource=foundation_resource)
-        if not isinstance(effect, dict) or effect.get("type") not in ("gain_resource", "spend_resource"):
-            continue
-        text = str(effect.get("evidence") or "")
-        named_hit = _named_match(text, foundation_resource)
-        if named_hit:
-            effect["resource_id"] = named_hit[0]["resource_id"]
-            continue
-        if re.search(r"\bmartial focus\b", text, re.I):
-            effect["resource_id"] = RESOURCE_IDS["martial_focus"]
-            continue
-        for name in pools:
-            if re.search(rf"\b{re.escape(name)}\b", text, re.I):
-                effect["resource_id"] = RESOURCE_IDS[name]
-                break
-        else:
-            if re.search(r"\bcp\b", text, re.I):
-                own_pool = PATH_POOLS.get(str(mechanic.get("path_id") or ""))
-                effect["resource_id"] = RESOURCE_IDS[own_pool if own_pool in pools else primary]
-    return effects
-
-
 def _resolve_required_resource(name: str, *, primary: str, pools: Any, foundation_resource: dict[str, Any] | None) -> str | None:
-    """The real resource id a "while you have X"/"already have X" trigger name (owner 2026-09-26)
-    resolves to for this character -- the same places ``_resolve_resource_effects`` matches a
-    gain/spend effect's evidence text against: the character's own Foundation resource, a Path pool
-    it actually has, or Martial Focus. None when the character does not hold anything by that name (a
+    """The real resource id a "while you have X"/"already have X" trigger name resolves to for this
+    character: its own Foundation resource, a Path pool it actually has, or Martial Focus. None when the character does not hold anything by that name (a
     stance/mode word like "Body Lightening", or another Foundation's resource)."""
     for row in _named_list(foundation_resource):
         if name.lower().rstrip("s") == row["name"].lower().rstrip("s"):
@@ -2323,24 +2284,19 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     One row per trigger the reaction answers (owner 2026-09-26, "i want all the reactions usable": a reading in
     authority/typed_mechanics/trigger_readings.jsonl can name several, e.g. "knocked Prone or moved against your will");
     they share the feature id, so the reaction plan, costs and once-limits treat them as the one reaction."""
-    from .reaction_triggers import classify_mechanic_all, classify_trigger, trigger_qualifiers
+    from .reaction_triggers import classify_mechanic_all, trigger_qualifiers
 
-    printed = trigger = (mechanic.get("activation") or {}).get("trigger")
-    if free and not trigger:
-        # A generator printed as one sentence with no Trigger line ("when you hit ..., gain 1 Pack Echo"): the
-        # sentence is the trigger (owner 2026-09-26, "we need the different resources to be generated").
-        trigger = next((str(effect.get("evidence") or "") for effect in _walk(mechanic.get("effects") or [])
-                        if effect.get("type") == "gain_resource" and effect.get("evidence")), None)
+    trigger = (mechanic.get("activation") or {}).get("trigger")
     # The same reading the reaction report counts (reaction_triggers.distribution): the normalized-trigger rewrites
     # and "you or an ally" included. The compiler read the phrase classifier alone, so 10 reactions the rewrites
     # make runnable were never compiled and 8 "you or an ally" ones covered only you (Astra's audit, 2026-09-26).
-    matches = [match for match in (classify_mechanic_all(mechanic) if trigger == printed else [classify_trigger(trigger)]) if match.runnable]
+    matches = [match for match in classify_mechanic_all(mechanic) if match.runnable]
     if not matches:
         return None
     match = matches[0]
-    qualifiers = (mechanic.get("activation") or {}).get("trigger_qualifiers") if trigger == printed else None
+    qualifiers = (mechanic.get("activation") or {}).get("trigger_qualifiers")
     if qualifiers is None:
-        qualifiers = trigger_qualifiers(trigger, printed, mechanic.get("use_limit"))
+        qualifiers = trigger_qualifiers(trigger, mechanic.get("use_limit"))
     # Auto keeps its preset/default. Retain every resolved mode for manual
     # consent: eligibility must inspect the chosen effect tree, not the preset.
     # The preset is per trigger row below: an option needing the triggering attack
@@ -2374,8 +2330,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     costs, extra, choice, ways, variable = _costs_and_ways(mechanic, primary, pb, action_id, diagnostics, pools, powering, foundation_resource=foundation_resource)
     choice_entry = (action_id, mechanic["name"], choice) if choice else None
     def resolve_effects(raw):
-        resolved = _variable_spend_effects(_resolve_resource_effects(name_damage_effects(raw, mechanic["name"]), mechanic=mechanic,
-            primary=primary, pools=pools, foundation_resource=foundation_resource), variable)
+        resolved = _variable_spend_effects(name_damage_effects(raw, mechanic["name"]), variable)
         # Reviewed distance scaling applies equally to preset and manual modes.
         for effect in _walk(resolved):
             for low, high, feet in effect.get("distance_ft_by_cl") or []:
@@ -2797,10 +2752,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             build_choices=(owner_sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {},
                             numbers_by_source=subpath_numbers, character_numbers=numbers)
     blocks["passives"] = reach_of_rules(blocks["passives"], mechanics)
-    for row in blocks["passives"]:
-        if row["block"] == "on_event":
-            _resolve_resource_effects(row.get("effects") or [], mechanic=mechanics[row["feature_id"]], primary=primary, pools=pools,
-                                      foundation_resource=foundation_resource)
     blocks["automated"].extend([*skill_features, *offered])
 
     from .source_compilation import compile_passives
@@ -3275,8 +3226,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             # nothing applies every option at once any more (the bug tonight's tournament found).
             keys = []
             for index, option in enumerate(options):
-                option_effects = _variable_spend_effects(_resolve_resource_effects(name_damage_effects(option.get("effects", mechanic.get("effects")) or [], mechanic["name"]), mechanic=mechanic, primary=primary,
-                                                                                  pools=pools, foundation_resource=foundation_resource), variable)
+                option_effects = _variable_spend_effects(name_damage_effects(option.get("effects", mechanic.get("effects")) or [], mechanic["name"]), variable)
                 # Each option is aimed by its own effects: an attacking option of a menu whose shared part is empty
                 # compiled as an ally-only action (Astra's audit, 2026-09-26).
                 option_area = option["area"] if "area" in option else mechanic.get("area")  # its own area first; null = this option has none
@@ -3346,8 +3296,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 keys += _add_ways(built, option_key, option_ways)  # "Cost: 15 Stamina or 15 CP": a row for each way to pay it
             option_index[mechanic_id] = keys
             continue
-        action_effects = _variable_spend_effects(_resolve_resource_effects(name_damage_effects(mechanic.get("effects") or [], mechanic["name"]), mechanic=mechanic, primary=primary, pools=pools,
-                                                                          foundation_resource=foundation_resource), variable)
+        action_effects = _variable_spend_effects(name_damage_effects(mechanic.get("effects") or [], mechanic["name"]), variable)
         typed = {"effects": action_effects, "riders": _gm_lines(mechanic.get("riders"), mechanic, action_effects), "numbers": action_numbers,
                  "weapon": None, "duration": mechanic.get("duration") or {"kind": "instant"},
                  "area": _aimed_area(mechanic, source_numbers.get("cl")),
@@ -7283,8 +7232,6 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
         dealt = _dealt_damage_type(modifier.get("precondition"))
         dealt_fields = {"requires_dealt_damage_type": dealt} if dealt else {}
         added = [{**row, **gate_fields, **dealt_fields, "source_modifier": key} for row in name_damage_effects(modifier.get("effects") or [], mechanic["name"].split(":", 1)[0])]
-        # A modifier's own resource gains/spends name the same resources.
-        added = _resolve_resource_effects(added, mechanic=mechanic, primary=primary, pools=pools, foundation_resource=foundation_resource)
         # Targets that name a mark, not an ability (the _resolve_targets mark seam): their effects ride where
         # the mark lands in each ability, not at its top level. A target naming a real ability never does this.
         at_mark = [t for t in modifier.get("targets") or [] if not owned_by_name.get(_norm_name(t))] or None

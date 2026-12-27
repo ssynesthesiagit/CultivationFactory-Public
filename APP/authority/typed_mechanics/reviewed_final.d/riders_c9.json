@@ -971,7 +971,7 @@
             "kind": "incoming_attack",
             "next": true
            },
-           "on": "the next attack against it",
+           "on": "attack rolls against it",
            "duration": "next_attack"
           }
          ]
@@ -1049,7 +1049,7 @@
             "kind": "incoming_attack",
             "next": true
            },
-           "on": "the next attack against it",
+           "on": "attack rolls against it",
            "duration": "next_attack"
           }
          ]

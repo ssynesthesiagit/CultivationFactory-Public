@@ -34,5 +34,5 @@ def test_a_hollowed_creature_gains_no_temporary_hp_and_regains_no_cp():
     assert me.temporary_hp == temp_before
     pool = next(resource for resource in me.resources if resource in typed_executor.CP_POOLS)
     me.resources[pool] = 0
-    typed_executor.run_effects(_ctx(engine, me, me), [{"type": "gain_resource", "applies_to": "self", "resource": pool, "amount": 2}])
+    typed_executor.run_effects(_ctx(engine, me, me), [{"type": "gain_resource", "applies_to": "self", "resource_id": pool, "flat": 2}])
     assert me.resources[pool] == 0

@@ -461,7 +461,7 @@ def release(ctx, target, effect):
     ctx.damage_cache["thrown_copy"] = (owner.entity_id, base, contract, weapon_identity(ctx.engine, ctx.action.source_definition_id, ctx.typed, getattr(ctx.action, 'parameters', None), owner_id=getattr(ctx.action, 'owner_id', None)))
     reweigh(ctx)
     if not contract["returning_inscription"]:
-        _automated_rider(ctx, f"{ctx.action.display_name}: the weapon lands at {target.display_name}'s space; pick it up before using it again.")
+        ctx.rider(f"{ctx.action.display_name}: the weapon lands at {target.display_name}'s space; pick it up before using it again.")
 
 
 def return_inscription(ctx, target, hit, effect):
@@ -469,12 +469,6 @@ def return_inscription(ctx, target, hit, effect):
     if thrown is None or not thrown[2]["returning_inscription"]:
         return
     return_copy(ctx, thrown, "Returning Inscription")
-
-
-def _automated_rider(ctx, text):
-    """Return-path outcomes are automated by the engine (no GM call); mark the rider so it is not read as a GM ruling."""
-    ctx.engine._append_event("GM_RIDER", ctx.source, actor_id=ctx.actor.entity_id,
-                             target_ids=tuple(t.entity_id for t in ctx.targets), payload={"automated": True, "rider": text})
 
 
 def return_copy(ctx, thrown, label):
@@ -496,7 +490,7 @@ def return_copy(ctx, thrown, label):
         rule = zone.trigger_profile.get("rule") or {}
         inside = any(cell.x == spot["x"] and cell.y == spot["y"] for cell in zone.affected_cells)
         if zone.active and (rule.get("no_teleport") or rule.get("no_extradimensional_movement")) and inside:
-            _automated_rider(ctx, "Returning Inscription is blocked: the weapon stays where it landed; pick it up before using it again.")
+            ctx.rider("Returning Inscription is blocked: the weapon stays where it landed; pick it up before using it again.")
             return
     remove(ctx, owner, iid)
     # A returning weapon comes back to its grip; a thrown one was stowed above.
@@ -508,4 +502,4 @@ def return_copy(ctx, thrown, label):
         ctx.engine._apply_condition(owner, carry.DROPPED, ctx.source, ctx.actor.entity_id,
             expires_on="UNTIL_REMOVED", data={"disables_action": thrown[1], "held_by": ctx.actor.entity_id})
     reweigh(ctx)
-    _automated_rider(ctx, f"{label}: the weapon returns to {ctx.actor.display_name}'s hand without an action.")
+    ctx.rider(f"{label}: the weapon returns to {ctx.actor.display_name}'s hand without an action.")

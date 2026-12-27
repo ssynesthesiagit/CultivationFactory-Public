@@ -419,7 +419,10 @@
         }
        ]
       }
-     ]
+     ],
+     "visual": {
+      "material": "water"
+     }
     }
    ],
    "options": [],

@@ -126,20 +126,6 @@
      "applies_to": "self",
      "condition": "none",
      "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:63",
-     "flat": 0,
-     "formula": "pb",
-     "on": "",
-     "origin": "model_v2",
-     "type": "spend_resource"
-    },
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
      "dice": {
       "bonus": null,
       "bonus_formula": null,
@@ -302,22 +288,7 @@
   },
   "tianxia.path.body_refining.feature.tempered_response": {
    "text_sha256": "040e0707cbf0b32cec014a1efb379540c28b29c486e91bc39f494cf30271d16c",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/04_body_refining.md:47",
-     "flat": 1,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "spend_resource"
-    }
-   ],
+   "effects": [],
    "modifier": {
     "effects": [],
     "group": "",

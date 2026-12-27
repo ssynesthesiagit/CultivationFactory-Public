@@ -1309,9 +1309,9 @@
     },
     {
      "type": "gain_resource",
+     "resource_id": "cp",
      "applies_to": "self_and_allies",
-     "flat": 10,
-     "evidence": "cp"
+     "flat": 10
     },
     {
      "type": "end_effect",

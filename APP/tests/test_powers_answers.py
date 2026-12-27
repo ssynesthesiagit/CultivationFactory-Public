@@ -244,6 +244,17 @@ def missed_blow(ids, at=(0, 1), others=(5,), marked=(), ac=10, reaction=True, **
     return f, [hp - friend.current_hp for hp, friend in zip(before, friends)], f.pool("focus")
 
 
+def test_an_item_in_use_is_snatched_and_no_swing_is_turned():
+    """Borrowed Treasure answers a swing or an item: with no attack to turn, the turned swing is not offered."""
+    from combat.prepared_attack import act_begins
+
+    f = Fight([T + "monkey_style.trickster_reversals_stances#borrowed_treasure"], cl=6)
+    f.e.state.current_actor_id, f.e.roller._die = FOE, lambda sides, r=f.e.roller: (1, r.counter)
+    act_begins(f.e, f.foe, "ACTION", "tianxia.treasure.consumable.146.news_sheet_dated_tomorrow")
+    assert "REACTION_RESOLVED" in [e.event_type for e in f.e.events] and "ATTACK_RETARGETED" not in [e.event_type for e in f.e.events]
+    assert not f.me.reaction_available
+
+
 def test_a_missed_attack_strikes_another():
     """The same roll, against the new target's own AC; nothing is paid when nobody can be struck."""
     for name, ids, setting, lost, focus in [

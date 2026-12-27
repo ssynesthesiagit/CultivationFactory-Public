@@ -14,7 +14,7 @@ does not determine its group or whether it can report an outcome.
 
 Brief kinds: ``head`` (who used which ability on whom), ``turn`` (a turn header), ``clause`` (one
 sentence of what happened) and ``quiet`` (nothing new: the row stays in the entry's detailed lines).
-The entry says what happened, never what a rule would do: a GM reminder is quiet.
+The entry says what changed; a line that only explains it (GM_RIDER) is quiet.
 """
 from __future__ import annotations
 

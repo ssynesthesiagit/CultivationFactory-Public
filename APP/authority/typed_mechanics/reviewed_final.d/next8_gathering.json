@@ -359,22 +359,7 @@
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
    "text_sha256": "abac405f9b1883c55e2e7dbaed26ad2931a24891a7123daa837029d835331fe5",
-   "effects": [
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:67",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
@@ -398,22 +383,7 @@
   },
   "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_clean_cut": {
    "text_sha256": "0ca5e7b67dbd3e4696d107c52c78136bfa1563baf60a470c18fed8a5a2f2fd3e",
-   "effects": [
-    {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 8,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:112",
-     "origin": "model_v2"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {

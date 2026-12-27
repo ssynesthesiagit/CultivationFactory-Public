@@ -317,7 +317,10 @@
         }
        ]
       }
-     ]
+     ],
+     "visual": {
+      "material": "radiance"
+     }
     }
    ],
    "options": [],

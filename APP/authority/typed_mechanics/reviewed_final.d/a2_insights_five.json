@@ -109,9 +109,9 @@
    "effects": [
     {
      "type": "gain_resource",
+     "resource_id": "cp",
      "applies_to": "self",
-     "formula": "2*pb",
-     "evidence": "regain CP"
+     "formula": "2*pb"
     }
    ],
    "options": [],

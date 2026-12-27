@@ -393,30 +393,6 @@ def _drop_factory_fields(text: str) -> str:
     return pattern.sub("", text)
 
 
-def _drop_scaling_lookup(text: str) -> str:
-    """Remove a run of "CL 1-4: 1d8. CL 5-10: 2d8" band lookups.
-
-    Fight log only -- see ``log_text``. On a printed card the same table is the
-    rule the ability deals, not a lookup, and a card that says "deal the damage
-    below" has to show what "below" is.
-    Only a run of two or more bands is removed, so "CL 11 or higher" survives,
-    and the label introducing the run goes with it, so no "Damage:" is left
-    pointing at nothing.
-    """
-    band = r"(?:CL\s*)?\d+\s*[-\u2013]\s*\d+\s*:\s*[^\n.;]*"
-    # "Damage:" introduces a band run in printed cards too, so it leaves with it.
-    labels = "|".join(re.escape(name) for name in _PRINTED_LABELS + ("Damage",))
-    out, removed = re.subn(rf"(?:(?:{labels})\s*:\s*)?(?:{band}\s*\.?\s*){{2,}}", "", text)
-    if not removed:
-        return out
-    # A pointer to the run just removed ("the damage below", "listed below")
-    # now points at nothing, so the pointer goes and the noun stays: "deal the
-    # damage below" reads as "deal the damage".
-    out = re.sub(r"\s*(?:shown|listed|given|set out|printed|provided)?\s*"
-                 r"(?:in|on)\s+(?:the\s+)?(?:table\s+|list\s+|row\s+)?below\b", "", out, flags=re.I)
-    return re.sub(r"\s+below\b", "", out, flags=re.I)
-
-
 def _fix_glued_labels(text: str) -> str:
     """Separate a field label glued to the word before it.
 
@@ -516,18 +492,3 @@ def plain(text: Any) -> str:
 @lru_cache(maxsize=4096)
 def _plain_string(text: str) -> str:
     return one_paragraph(_clean_string(text))
-
-
-def log_text(text: Any) -> str:
-    """clean() plus the one suppression that belongs to the fight log alone.
-
-    A run of Cultivation Level damage bands is a lookup on a card and a rule in
-    a log the player cannot roll, so ``history_text.rider_text`` and the battle
-    log use this and every hover, card and reference catalogue uses ``clean``.
-    """
-    return _drop_scaling_lookup(clean(text))
-
-
-def log_plain(text: Any) -> str:
-    """log_text() as the single paragraph a log line is."""
-    return one_paragraph(log_text(text))

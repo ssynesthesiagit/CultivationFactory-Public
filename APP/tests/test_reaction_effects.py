@@ -27,7 +27,7 @@ def _mechanic(key: str, name: str, economy: str, effects: list, *, trigger: str 
 AUTHORITY = {"mechanics": {
     "SCALE_WARD": _mechanic("SCALE_WARD", "Scale Ward", "reaction",
         [{"type": "damage_modifier", "applies_to": "self", "formula": "pb", "flat": 2, "evidence": "reduce the damage by PB + 2"},
-         {"type": "spend_resource", "applies_to": "self", "flat": 3, "formula": "none", "evidence": "spend 3 Qi"}],
+         {"type": "spend_resource", "applies_to": "self", "flat": 3, "resource_id": "resource:core.qi"}],
         trigger="You take damage."),
     "IRON_WILL": _mechanic("IRON_WILL", "Iron Will", "reaction",
         [{"roll_target": {'kind': 'save'}, "type": "attack_modifier", "applies_to": "self", "formula": "pb",
@@ -40,7 +40,7 @@ AUTHORITY = {"mechanics": {
         [{"roll_target": None, "type": "attack_modifier", "applies_to": "attacker", "flat": 6, "evidence": "Subtract 6 from the attack roll."}],
         trigger="A creature makes an attack roll against you"),
     "GATHER_RESOLVE": _mechanic("GATHER_RESOLVE", "Gather Resolve", "no_action",
-        [{"type": "gain_resource", "applies_to": "self", "flat": 5, "formula": "none", "evidence": "gain 5 Qi"}],
+        [{"type": "gain_resource", "applies_to": "self", "flat": 5, "resource_id": "resource:core.qi"}],
         trigger="Once per round, after a hostile creature misses you with an attack."),
 }}
 REACTOR = "actor:factory.reaction_effects_reactor"

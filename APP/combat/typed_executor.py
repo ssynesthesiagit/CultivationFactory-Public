@@ -670,6 +670,7 @@ class Context:
         return duration_expiry(self.engine, duration, source=self.actor, holder=self.target)
 
     def rider(self, text: str) -> None:
+        """One line for the fight's log: what just happened, in words a player reads."""
         self.engine._append_event("GM_RIDER", self.source, actor_id=self.actor.entity_id,
                                   target_ids=tuple(t.entity_id for t in self.targets), payload={"rider": text})
 
@@ -5820,7 +5821,6 @@ def block_attack_modifier(ctx: Context, effect: dict[str, Any]) -> None:
     """A penalty on the attack roll being answered, taken from a choice or a failed save inside the reaction."""
     spec = ctx.typed.get("triggering_attack_spec")
     if spec is None or effect.get("applies_to") != "attacker":
-        block_rider(ctx, effect)
         return
     spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) - effect_flat(effect, ctx.numbers) - int(ctx.formula(effect.get("formula")))
 
@@ -6604,16 +6604,6 @@ def block_advantage(ctx: Context, effect: dict[str, Any]) -> None:
         ctx.rider(description or f"{mode.title()} on {effect.get('on')}")
 
 
-def block_rider(ctx: Context, effect: dict[str, Any]) -> None:
-    """An effect with no engine code yet: the GM gets its own words, else the ability's printed rule."""
-    from .history_text import history_name
-    from .loadout import rule_text
-    from .observer_information import source_of
-
-    source = ctx.effect_source.removeprefix("passive:") if ctx.effect_source else source_of(ctx.action)
-    ctx.rider(str(effect.get("evidence") or rule_text(source) or history_name(source, {})))
-
-
 def _resource_amount(ctx: Context, effect: dict[str, Any]) -> int:
     spec = _effect_dice(ctx, effect)
     dice = ctx.dice(spec, flat=effect_flat(effect, ctx.numbers), formula=effect.get("formula"))
@@ -6650,14 +6640,9 @@ def pool_of(subject: ActorState, resource_id: str) -> str:
 
 
 def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
-    """combat/factory_compiler.py resolves ``resource_id`` from the printed evidence text (a Path
-    pool, Martial Focus, or the character's Foundation resource) at compile time;
-    an unresolved effect (a resource this compiler does not know) stays a GM rider.
+    """``resource_id`` names the pool ("cp": whichever Cultivation Point pool the creature has).
     With divide: true the user splits one amount between the selected recipients ("hp": heal and run "then" per share)."""
-    resource_id = effect.get("resource_id")
-    if not resource_id:
-        ctx.rider(f"Gain resource not identified: {effect.get('evidence') or ''}")
-        return
+    resource_id = effect["resource_id"]
     amount = _resource_amount(ctx, effect)
     from . import unmaking
 
@@ -6713,10 +6698,6 @@ def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
 def block_spend_resource(ctx: Context, effect: dict[str, Any]) -> None:
     """Clamped to what the subject actually holds: the sealed engine's ``_spend_resource`` raises on
     an overspend, and a bad typed row must never end a fight."""
-    resource_id = effect.get("resource_id")
-    if not resource_id:
-        ctx.rider(f"Spend resource not identified: {effect.get('evidence') or ''}")
-        return
     amount = _resource_amount(ctx, effect)
     for subject in effect_subjects(ctx, effect, harmful=False):
         resource_id = pool_of(subject, effect["resource_id"])
@@ -7308,7 +7289,6 @@ def block_zone(ctx: Context, effect: dict[str, Any]) -> None:
     """
     spec = effect.get("zone_spec") or ctx.typed.get("zone_spec")
     if not spec:
-        block_rider(ctx, effect)
         return
     if effect.get("only_if_attack_misses"):
         # The area is left behind only when the step carries the defender out of the triggering
@@ -7654,7 +7634,7 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
 
                 block = EFFECTS.get(effect.get("type"))
                 if block is None:
-                    block = block_rider  # an engine effect kind (combat/effect_kinds.py) or the GM rider fallback
+                    continue  # a row that says something about its ability: another module reads it (a puppet's own Reactions, talents that work in an area)
             if effect.get("type") == "temp_hp":
                 effect = _fold_temp_hp(ctx, effects, effect, folded)
             # Named modifier packets retain their attribution through save branches.
@@ -7951,9 +7931,8 @@ ACTIVE_ABILITY = CONDITION_PREFIX + "active_ability"
 _CHANGES = {"CONDITION_APPLIED", "MODIFIER_APPLIED", "ZONE_CREATED", "SUMMON_CREATED", "CONCENTRATION_STARTED"}
 
 
-def _mark_lasting_gm_ability(ctx: Context, first_event: int, riders: list[str]) -> None:
-    """An ability that lasts but whose effects the GM applies leaves a marker on its user for as long as it lasts, with its
-    text on hover (Court of Measured Openings was cast and nothing showed it was up)."""
+def _mark_lasting_ability(ctx: Context, first_event: int) -> None:
+    """An ability that lasts but does nothing in a fight leaves a marker on its user for as long as it lasts, with its text on hover."""
     duration = ctx.typed.get("duration") or {}
     if ctx.typed.get("effects") or str(duration.get("kind") or "instant") in ("instant", "") or not ctx.actor.active:
         return  # only an ability the fight runs nothing for
@@ -7965,7 +7944,7 @@ def _mark_lasting_gm_ability(ctx: Context, first_event: int, riders: list[str]) 
     amount, kind = duration.get("amount"), str(duration.get("kind"))
     span = f"{amount} {kind.rstrip('s')}{'s' if amount not in (None, 1) else ''}" if amount else kind.replace("_", " ")
     ctx.engine._apply_condition(ctx.actor, ACTIVE_ABILITY, ctx.source, ctx.actor.entity_id, expires_on=expires,
-                                data={"label": f"{ctx.action.display_name} ({span})", "reading": " / ".join(riders)[:900] or None})
+                                data={"label": f"{ctx.action.display_name} ({span})", "reading": " / ".join(ctx.typed.get("riders") or [])[:900] or None})
 
 
 def activation_reactions(ctx: Context) -> bool:
@@ -8203,16 +8182,7 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
         typed_reactions.after_technique(engine, actor, {target_id for event in engine.events[first_event:]
                                                           if event.event_type == "DAMAGE_COMMITTED" and event.source_definition_id == action.source_definition_id
                                                           for target_id in event.target_ids})
-    # One GM call per use carries every untyped line (a CL10 fighter
-    # produced 1,405 separate calls in 11 fights, one per line per use).
-    riders = [" ".join(str(rider).split()) for rider in typed.get("riders") or [] if str(rider).strip()]
-    if riders:
-        ctx.rider(" / ".join(riders)[:1200])
-    elif (action.parameters or {}).get("inert") and "gm_text" in typed and not any(event.event_type == "GM_RIDER" for event in engine.events[first_event:]):
-        # Nothing here is automated: say so, with its text. Only
-        # for characters compiled since (their "gm_text"), so fights saved before replay unchanged.
-        ctx.rider(f"{action.display_name} is not automated; the GM resolves it. {typed.get('gm_text') or ''}".strip()[:1200])
-    _mark_lasting_gm_ability(ctx, first_event, riders)
+    _mark_lasting_ability(ctx, first_event)
     if typed["numbers"].get("_cp_cost"):
         from .cost_reductions import paid
 

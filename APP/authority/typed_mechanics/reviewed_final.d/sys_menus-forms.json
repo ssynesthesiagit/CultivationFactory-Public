@@ -922,7 +922,7 @@
     {
      "applies_to": "self",
      "duration": "next_attack",
-     "on": "the next attack roll",
+     "on": "attack rolls",
      "roll_target": {
       "kind": "attack",
       "preview": {

@@ -338,7 +338,10 @@
         }
        ]
       }
-     ]
+     ],
+     "visual": {
+      "material": "blood"
+     }
     }
    ],
    "options": [],

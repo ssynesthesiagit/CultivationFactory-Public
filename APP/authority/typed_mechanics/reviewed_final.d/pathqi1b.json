@@ -3238,6 +3238,7 @@
          "effects": [
           {
            "type": "spend_resource",
+           "resource_id": "cp",
            "applies_to": "target",
            "flat": 1
           }

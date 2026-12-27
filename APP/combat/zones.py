@@ -3472,7 +3472,7 @@ def context(engine: Any, owner: Any, source: str, numbers: dict[str, Any], targe
 
 
 def note(engine: Any, source: str, actor: Any, text: str, targets: Any = ()) -> None:
-    """A plain log line for something that happened (a GM_RIDER prints as "Not automated", which is the wrong words here)."""
+    """A plain log line for something that happened (a GM_RIDER is quiet in the entry)."""
     engine._append_event("PASSIVE_TRIGGERED", source, actor_id=getattr(actor, "entity_id", actor), target_ids=tuple(t.entity_id for t in targets),
                          payload={"text": text})
 
