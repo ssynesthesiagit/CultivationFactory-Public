@@ -428,8 +428,7 @@ async function loadStatus() {
       ["Project store / database", data.project_store || data.readiness?.project_store],
       ["Rules source", data.producer_corpus || data.readiness?.producer_corpus],
       ["Core catalog", data.catalog],
-      ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
-      ["Native Windows acceptance", data.native_windows || {status: "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"}]
+      ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority]
     ];
     const cards = document.getElementById("statusCards"); clearNode(cards);
     for (const [title, value] of entries) {

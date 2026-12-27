@@ -227,7 +227,7 @@ APP/tests/test_projector_subpath_milestone.py	Generic projections require subpat
 APP/tests/test_project_permanent_deletion.py	Permanent deletion removes exactly one project, restore works	APP/project_store/permanent_deletion.py:delete
 APP/tests/test_prompt_moment_wording.py	Ask-me prompts read as plain English sentences	APP/combat/decision_text.py:_moment_sentence
 APP/tests/test_provider_transport.py	AI seat replies bounded, errors propagate without retry	APP/agent_seats/providers.py:complete
-APP/tests/test_public_ci_shard_guard.py	Public CI runs every test file once and names each red, hung, killed or unrun one; every test file has a reason row; the Windows build lists only existing tests	ci/public_test_shard.py
+APP/tests/test_public_ci_shard_guard.py	Public CI runs every test file once and names each red, hung, killed or unrun one; every test file has a reason row	ci/public_test_shard.py
 APP/tests/test_public_scratch_fixtures.py	Public GM sheet fixtures hold no real owner data	owner order 2026-10-17
 APP/tests/test_pulls_and_ranges.py	Pulls push nowhere, ranges match printed feet	APP/factory_authoring/typed_structure.py:derive_forced_movement_directions
 APP/tests/test_qiang_reach.py	Qiang reach and hand rules work at table	APP/combat/factory_compiler.py:compile_character
@@ -350,13 +350,11 @@ APP/tests/test_ui_themes.py	app styles define theme tokens readable text contras
 APP/tests/test_unarmed_strike_options.py	grapple shove replace attacks saves prone push	APP/combat/factory_compiler.py:_unarmed_options
 APP/tests/test_unmaking.py	Black Trace Ruin Channel strain backlash reaction denial	APP/combat/unmaking.py:after_strain_gained
 APP/tests/test_viewer_identity.py	per-tab viewer identity survives reload two player views	APP/combat/tabletop_service.py:commit_move_path
-APP/tests/test_w1_owner_workflow.py	the Windows launcher picks the data folder and brings an older one along without losing files	APP/packaging/windows_portable/portable_launcher.py:ensure_owner_layout
 APP/tests/test_wall_heights.py	finite wall heights roofs persist editor table reload	APP/combat/map_heights.py:wall_height_ft
 APP/tests/test_walls.py	walls block movement sight cost movement by type	APP/combat/zones.py:wall_cells
 APP/tests/test_wax_tempered_body.py	Wax advantage once per scene grapple restrain prone saves	APP/combat/typed_reactions.py:_rows
 APP/tests/test_weapon_dice.py	printed weapon dice roll named weapon group die	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_win1_p1r2.py	every Method has a plain access route; custom routes keep the reason	APP/non_aspect_authority/service.py:resolve_initial_method_access
-APP/tests/test_windows_portable_packaging.py	windows portable app starts saves state outside runtime	APP/packaging/windows_portable/portable_launcher.py
 APP/tests/test_zones.py	zones leave terrain trigger entry start turn	APP/combat/zones.py:block_cells
 APP/static/tabletop/board-terrain.test.mjs	Region cliffs, natural terrain, and overlay redraw render	APP/static/tabletop/board.js:createBoard
 APP/static/tabletop/board.test.mjs	Moves, teleports and ruler drags behave and stay on the committed square	APP/static/tabletop/board.js:createBoard/animateMove/moveFrames

@@ -18,7 +18,6 @@ from app.core import (
 from catalog.service import CatalogService
 from canonical_catalog import CanonicalCatalogAuthorityService
 
-NATIVE_WINDOWS_STATUS = "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"
 BOOTSTRAP_READY = "CANONICAL_CATALOG_PRODUCT_INTEGRATION_READY"
 CLEAN_ROOT_BOOTSTRAP_LINEAGE = "CLEAN_ROOT_PRODUCT_BOOTSTRAP_READY"
 BOOTSTRAP_BLOCKED = "CLEAN_ROOT_PRODUCT_BOOTSTRAP_BLOCKED"
@@ -123,14 +122,13 @@ class ProductReadinessService:
             "canonical_catalog_authority": canonical,
             "character_creation": self._capability(creator_ready, list(blockers)),
             "portable_import": self._capability(import_ready, list(import_blockers)),
-            "native_windows": {"status": NATIVE_WINDOWS_STATUS, "accepted": False},
             "blocking_reasons": blockers,
             "product_ready": product_ready,
         }
 
 
 class ProductBootstrapService:
-    """Single idempotent catalog bootstrap used by Linux and Windows launchers."""
+    """Single idempotent catalog bootstrap used by the launcher."""
 
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -213,5 +211,4 @@ class ProductBootstrapService:
                 "catalog_action": catalog_action,
                 "catalog_build": catalog_build,
                 "readiness": final,
-                "native_windows": NATIVE_WINDOWS_STATUS,
             }

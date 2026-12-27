@@ -76,7 +76,7 @@ from character_sheet.service import CharacterSheetService
 from project_store.service import ProjectStore
 from security.local_identity import BoundPrincipalProvider, PrincipalProvider, ProcessPrincipalProvider
 from combat.gate5_service import DEFAULT_FACTORY_ARENA, CombatService, CombatServiceError
-from product_bootstrap import NATIVE_WINDOWS_STATUS, ProductReadinessService
+from product_bootstrap import ProductReadinessService
 from non_aspect_authority import NonAspectAuthorityService
 
 
@@ -413,7 +413,6 @@ def create_app(
             "canonical_catalog_ready": readiness.get("canonical_catalog_authority", {}).get("ready", False),
             "character_creation_ready": readiness["character_creation"]["ready"],
             "portable_import_ready": readiness["portable_import"]["ready"],
-            "native_windows_status": NATIVE_WINDOWS_STATUS,
             "blocking_reasons": readiness["blocking_reasons"],
             "readiness": readiness,
         }
@@ -511,7 +510,6 @@ def create_app(
             "producer_corpus": readiness["producer_corpus"],
             "catalog": readiness["catalog"],
             "canonical_catalog_authority": readiness.get("canonical_catalog_authority"),
-            "native_windows": readiness["native_windows"],
             "recent_errors": recent_errors,
             "directories": {
                 "data": str(settings.data_dir),

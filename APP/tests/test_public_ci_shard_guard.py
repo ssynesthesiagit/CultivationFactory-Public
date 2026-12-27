@@ -2,7 +2,6 @@
 always named, never lost. No network."""
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -91,10 +90,3 @@ def test_every_test_file_has_a_reason_row():
     rows = {line.split('\t')[0] for line in (app / 'tests/WHY.tsv').read_text().splitlines()}
     missing = sorted(set(f.relative_to(ROOT).as_posix() for f in files) - rows)
     assert not missing, f'add a row (file, what it guards, source) to APP/tests/WHY.tsv for: {missing}'
-
-
-def test_the_windows_build_lists_only_existing_tests():
-    """A deleted test file still on the list stops the whole Windows build."""
-    script = (ROOT / 'APP/packaging/windows_portable/Build-WindowsPortable.ps1').read_text()
-    listed = re.findall(r'"(tests/[^":]+)', script[script.index('$FocusedTestNodes = @('):])
-    assert listed and [t for t in listed if not (ROOT / 'APP' / t).is_file()] == []

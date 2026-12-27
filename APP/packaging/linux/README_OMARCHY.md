@@ -57,27 +57,8 @@ if a separate loopback adapter is still required. The expected current model
 ID is `gemma4-26b-a4b`.
 
 Do not start or select Lemonade. Do not place a bearer token in this repository,
-shell history, service template, logs, or migration archive. Linux does not use
-the Windows DPAPI saved-key store; local endpoints should remain token-free, or
+shell history, service template or logs. Local endpoints should remain token-free, or
 receive any required credential through a private runtime-only environment.
-
-## Moving owner data from Windows
-
-Git carries source and authenticated installation artifacts, not owner runtime
-state. Before leaving Windows:
-
-1. Stop Factory, the loopback adapter, and Gemma cleanly.
-2. Preserve the complete persistent Factory data root, not anything under
-   `/tmp`. Keep the database, security state, portable characters, exports,
-   evidence, and retained package hashes together.
-3. Preserve the external handoff and evidence directory separately from Git.
-4. Copy the stopped data root to the Linux persistent root using a filesystem
-   method that preserves bytes and filenames. Do not merge two live data roots.
-5. Keep the Windows copy unchanged until Linux `/api/health`, Character Library,
-   package import/reopen, and accepted-run identity have been verified.
-
-The Windows DPAPI credential store is intentionally not portable. Configure the
-Gemma loopback endpoint again on Linux rather than copying protected tokens.
 
 ## First Linux acceptance
 
