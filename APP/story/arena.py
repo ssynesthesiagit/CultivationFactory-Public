@@ -17,7 +17,6 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServ
 from combat.land import make_map
 from combat.tabletop import MAP_PREFIX
 from combat.tabletop_service import TabletopService
-from combat.typed_executor import CP_POOLS
 from . import arts, fight, mortal
 
 MEMORY = "/dev/shm"
@@ -48,7 +47,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: 
     try:
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": dict.fromkeys(CP_POOLS, arts.left(one))} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
             computer_skill={actor(one): skill(one) for one in (*ours, *foes)})["match_id"]
     finally:
         maps.delete(land)
@@ -71,7 +70,7 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
     def left(one: dict) -> dict:
         row = rows[actor(one)]
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
-        return {"hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
+        return {"hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
     return {"won": next((number for number, side in enumerate(sides) if rows[actor(side[0])]["team_id"] == winner), None), "rounds": end["rounds"],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}

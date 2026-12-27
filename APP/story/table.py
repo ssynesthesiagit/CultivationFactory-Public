@@ -93,6 +93,7 @@ class Table:
             world.db.execute("UPDATE thing SET name='The Last Hitching Post' WHERE kind='place' AND name='Foot of the Grass Stair'")
             world.db.execute("UPDATE thing SET data=json_set(data,'$.sect',region) WHERE kind='player' AND json_extract(data,'$.sect') IS NULL")
             world.db.execute("UPDATE thing SET data=json_set(data,'$.heat',json_object((SELECT region FROM thing AS party WHERE party.id=json_extract(thing.data,'$.party')),json_extract(data,'$.heat'))) WHERE kind='player' AND json_type(data,'$.heat')='integer'")
+            world.db.execute("UPDATE thing SET data=json_set(json_remove(data,'$.spent'),'$.attained',json_object(coalesce(json_extract(data,'$.path'),'Qi Cultivation'),coalesce(json_extract(data,'$.attained'),0))) WHERE kind='player' AND 'integer' IN (json_type(data,'$.attained'),json_type(data,'$.spent'))")  # from when nobody walked two paths
             if not world.thing(self.number * SPAN):
                 world.db.execute("INSERT INTO thing(id,kind,name) VALUES(?,'world',?)", (self.number * SPAN, land["reigns"][self.number % len(land["reigns"])]))
             world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
@@ -736,7 +737,7 @@ class Table:
         return f"({scene.actor['name']} rested an hour. It is now {clock_label(self.world.now)}. Write what has changed around them while they sat.)"
 
     def _sleep(self, party_id: int, scene: gm.Scene, _) -> str:
-        hurt, sits = scene.actor["data"].get("hurt"), scene.actor["body"]["pool"] in ("Qi", "Resonance")
+        hurt, sits = scene.actor["data"].get("hurt"), bool({"Qi", "Resonance"} & scene.actor["body"]["pools"].keys())
         dreamt = souls.dream(scene) if "past" in scene.actor["data"] else dao.dream(scene.actor)
         if scene.rank == "waiting":
             bell = pace.bell(scene)
@@ -821,7 +822,7 @@ class Table:
             marks.append({"type": "got", "text": f"{name} now carries: {', '.join(gear)}"})
         scene.on_coin(marks, name, coin, "for what a new cultivator starts with")
         self._marks(party_id, marks)
-        return (f"({came}. They wake to the {aspect}, on the path of {path}. What it rests on: {way['principle']} Write the waking: what it does to the body, and how it moves for the first time when told, "
+        return (f"({came}. They wake to the {aspect}, on the path{'s' * (len(one['body']['paths']) > 1)} of {' and '.join(one['body']['paths'])}. What it rests on: {way['principle']} Write the waking: what it does to the body, and how it moves for the first time when told, "
                 f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}. {then} The scripture: {method['text']})")
 
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:
@@ -931,6 +932,11 @@ class Table:
     def _lead(self, party_id: int, scene: gm.Scene, way: str) -> str:
         """Of two Ways that they have learned as much of, somebody follows this one. Nobody sees it, so nothing is told."""
         scene.actor["data"]["leads"] = way
+        return ""
+
+    def _works(self, party_id: int, scene: gm.Scene, path: str) -> str:
+        """Of their paths they work on this one. Nobody sees it, so nothing is told."""
+        scene.actor["data"]["works"] = path
         return ""
 
     def _forge(self, party_id: int, scene: gm.Scene, design: str) -> str:
@@ -1134,7 +1140,7 @@ class Table:
         opens = [[home["art"] for home in first["homes"]], *(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
-                "ways": [{**way, "paths": sorted((path for path in first["ways"][way["name"]] if not book or path == book["path"]), key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: [book] if book else dao.suited(way["name"], path, "way" in data) for path in first["ways"][way["name"]]}} for way in ways],
+                "ways": [{**way, "paths": sorted((path for path in first["ways"][way["name"]] if not book or path in book["paths"]), key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: [book] if book else dao.suited(way["name"], path, "way" in data) for path in first["ways"][way["name"]]}} for way in ways],
                 "homes": first["homes"],
                 "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
                 "kits": {path: mortal.kits(path) for path in dao.PATHS}}

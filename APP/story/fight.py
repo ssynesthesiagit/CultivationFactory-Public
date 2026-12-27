@@ -371,7 +371,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         things += treasures.among(scene.items(each["id"]))
         gone = treasures.fought(scene, each, left[each["id"]]["pieces"])
         if each in players:
-            each["data"].update(hurt=each["body"]["hp"] - left[each["id"]]["hp"], spent=each["body"]["most"] - left[each["id"]]["left"])
+            each["data"].update(hurt=each["body"]["hp"] - left[each["id"]]["hp"], spent={pool: most - left[each["id"]]["left"][pool] for pool, most in each["body"]["pools"].items()})
             marks += gone
         else:
             each["body"], each["data"]["fought"] = world.bodies.of(each), world.now

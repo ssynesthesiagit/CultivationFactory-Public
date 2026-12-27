@@ -34,16 +34,16 @@ def gifts(one: dict) -> list[dict]:
     return [gift for least, gift in _given(dao.leads(one)).items() if least <= level] if level > mortal.BEGIN[4] else []
 
 
-def form(one: dict, level: int) -> dict:
-    """What takes form in them with this level, the first of a realm."""
+def form(one: dict, path: str, level: int) -> dict:
+    """What takes form in them with this level of a path, the first of a realm."""
     realm = mortal.REALMS[mortal.realm(level)]
     row = realms()[realm]
-    return {"realm": realm, "is": row.get("All") or row[one["data"]["path"]], "gift": level > mortal.BEGIN[4] and _given(dao.leads(one))[level]}
+    return {"realm": realm, "is": row.get("All") or row[path], "gift": level > mortal.BEGIN[4] and _given(dao.leads(one))[level]}
 
 
-def told(one: dict) -> str:
+def told(one: dict, path: str) -> str:
     """The same for the game master, once they stand there."""
-    new = form(one, one["body"]["level"])
+    new = form(one, path, one["body"]["level"])
     return f"{new['is']} {f'It is called {new["gift"]["name"]}, and it is always there: {new["gift"]["about"]}' if new['gift'] else ''} What people make of somebody in the {new['realm']}: {seen(one['body']['level'])}"
 
 

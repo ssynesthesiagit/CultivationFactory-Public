@@ -301,9 +301,11 @@ def spend(scene, use: dict) -> list[dict]:
     if one and use["heals"]:
         mortal.heal(one, use["heals"])
         marks.append({"type": "heal", "text": f"{one['name']} recovers {use['heals']}: {mortal.hp(one)} of {one['body']['hp']} HP"})
-    if one and (returns := RETURNS.search(text(item))) and (back := min(one["data"].get("spent", 0), one["body"]["pb"] * (2 if returns[1] else 1))):
-        one["data"]["spent"] -= back
-        marks.append({"type": "heal", "text": f"+{back} {one['body']['pool']}"})
+    if one and (returns := RETURNS.search(text(item))) and (spent := one["data"].get("spent")):
+        pool = max(spent, key=spent.get)
+        back = min(spent[pool], one["body"]["pb"] * (2 if returns[1] else 1))
+        spent[pool] -= back
+        marks += [{"type": "heal", "text": f"+{back} {pool}"}] * (back > 0)
     return marks
 
 

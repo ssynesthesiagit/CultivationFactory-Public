@@ -300,7 +300,7 @@ def key(data: dict) -> str:
 
 def body(data: dict) -> dict:
     """What somebody without qi is."""
-    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "pool": "", "most": 0, "key": "", "scores": data["abilities"], "skills": {}, "learned": {}, "versions": [], "arts": [], "own": [], "raised": [], "open": [], "asks": {}, "met": {}}
+    return {"level": 0, "pb": 0, "hp": max(1, 6 + mod(data["abilities"]["CON"])), "die": 6, "paths": {}, "pools": {}, "key": "", "scores": data["abilities"], "skills": {}, "learned": {}, "versions": [], "arts": [], "own": [], "raised": [], "open": [], "asks": {}, "met": {}}
 
 
 def trained(one: dict) -> list[str]:
@@ -393,7 +393,7 @@ def rest(one: dict, long: bool) -> None:
     data, has = one["data"], one["body"]
     if long:
         sore = max((mark["weight"] for mark in data.get("marks", []) if mark["flares"] == "night"), default=0)
-        data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, spent=0, breaths=0, worn=max(0, data.get("worn", 0) - 1))
+        data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, spent={}, breaths=0, worn=max(0, data.get("worn", 0) - 1))
         for gift in data.get("boons", []):
             gift["used"] = False
         data.pop("dying", None)
@@ -402,10 +402,9 @@ def rest(one: dict, long: bool) -> None:
     while data.get("hurt") and data.get("dice", 0) < max(1, has["level"]):
         data["dice"] = data.get("dice", 0) + 1
         heal(one, max(1, roll(f"1d{has['die']}{mod(has['scores']['CON']):+d}")[0]))
-    strong = has["pool"] == "Stamina"
-    if has["pool"] and data.get("breaths", 0) < (2 if strong else 1):
-        data["breaths"] = data.get("breaths", 0) + 1
-        data["spent"] = max(0, data.get("spent", 0) - (has["most"] // 2 if strong else has["level"]))
+    spent, breath = data.get("spent", {}), data.get("breaths", 0)
+    back = {row["pool"]: has["pools"]["Stamina"] // 2 if row["pool"] == "Stamina" else 0 if breath else row["level"] for row in has["paths"].values()} if breath < 2 else {}
+    data.update(spent={pool: max(0, gone - back.get(pool, 0)) for pool, gone in spent.items()}, breaths=breath + any(back.values()))
 
 
 def coins(amount: int) -> str:

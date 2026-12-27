@@ -10,13 +10,13 @@ from functools import lru_cache
 import random
 import re
 
-from combat import aspect_versions
+from combat import aspect_versions, table_method
 from factory_authoring import aspect_dao
-from . import mortal, signs
+from . import arts, mortal, signs
 
 BIBLE = mortal.APP / "authority" / "bible"
 ASPECTS = BIBLE / "02_aspects_of_the_dao"
-PATHS = ("Body Refining", "Qi Cultivation", "Spirit Awakening")
+PATHS = {"Body Refining": "Stamina", "Qi Cultivation": "Qi", "Spirit Awakening": "Resonance"}  # and what fills a body on each of them
 
 WAYS = {  # how somebody answers when it counts, by the trigram that this is the nature of
     "LEAD": ((1, 1, 1), "takes it in hand, decides it for everybody there and answers for it"),
@@ -131,19 +131,36 @@ def follows(person: dict) -> str:
 
 @lru_cache(maxsize=1)
 def methods() -> dict[str, dict]:
-    """The Methods of a single path, by id. ``grade`` is how hard one is to come by, ``holds`` what it does to the qi in a body, ``rises`` how it is on the way up, and ``more`` what it makes a body hold beyond the rest, in proficiency bonuses."""
-    entry = re.compile(r"### (METHOD-\d+) — (.+)\n\*\*Granted Path\(s\):\*\* (.+?) · .*\*\*Access:\*\* (.+)\n\n- \*\*Resource Shape:\*\* (.+)\n- \*\*Breakthrough Shape:\*\* (.+)\n- \*\*Foundation Shape:\*\* .+? — (.+)\n(?:- \*\*(?:Great )?Circulation: .+\n)*\n(.+)")
-    text = (BIBLE / "04_methods_and_foundations" / "01_cultivation_methods_catalog.md").read_text(encoding="utf-8")
-    grades = ((0, "^Open|^Common"), (4, "Forbidden|Sovereign"), (3, "Restricted"), (2, "Specialist|Rare"), (1, ""))
-    return {key: {"id": key, "name": name, "path": path, "access": access, "grade": next(at for at, words in grades if re.search(words, access)), "holds": holds, "rises": rises,
-                  "more": 0 if holds.startswith("Neutral") else int((re.search(r"(\d) × PB", holds) or "11")[1]), "themes": re.split(r", | and ", themes.lower().strip(". ")), "text": said}
-            for key, name, path, access, holds, rises, themes, said in entry.findall(text) if path in PATHS}
+    """The Methods, by id. ``paths`` are those that one feeds, ``shares`` its rule for what each of them gets and ``first`` the one that gets most by it (standing.shares), ``takes`` how many times as much a level takes by it.
+    ``grade`` is how hard one is to come by, ``holds`` what it does to the qi in a body, ``rises`` how it is on the way up, ``more`` what it makes a body hold beyond the rest, in proficiency bonuses, and ``does`` what else comes with it."""
+    grades = ((0, "OPEN|COMMON"), (4, "FORBIDDEN|SOVEREIGN"), (3, "RESTRICTED"), (2, "SPECIALIST|RARE"), (1, ""))
+    out = {}
+    for key, row in table_method._source().methods.items():
+        called = {each: each.replace("_", " ").title() for each in (each["path_id"] for each in row["explicit_ap_grants"] if each["grants_attainment_points"])}
+        paths, tier = list(called.values()), row["acquisition"]["access_tier"]
+        said = lambda part: "; ".join(f"{called[each['path_id']]}: {each['source_text']}" for each in row[part]) if len({each["source_text"] for each in row[part]}) > 1 else row[part][0]["source_text"]
+        out[key] = {"id": key, "name": row["name"], "paths": paths, "shares": row["allocation_rule"], "first": next((path for path in paths if f"For every 2 AP to {path}" in str(row["explicit_ap_grants"])), paths[0]), "takes": row["ap_cost_multiplier"],
+                    "tier": tier, "grade": next(at for at, words in grades if re.match(words, tier)), "holds": said("per_path_resource_profiles"), "rises": said("per_path_breakthrough_profiles"),
+                    "more": {called[each["path_id"]]: each["delta_proficiency_bonus_units"] for each in row["per_path_resource_profiles"]}, "themes": re.split(r", | and ", row["foundation_shape"].partition(" — ")[2].partition(";")[0].lower().strip(". ")),
+                    "text": row["text"].partition("\n\n")[2].partition("\n")[0], "does": [{"name": each["name"], "text": arts.plain(each["text"]), "from": each["cl"]} for each in row["features"]]}
+    return out
+
+
+def method(one: dict) -> dict:
+    """The one that carries somebody."""
+    return next(row for row in methods().values() if row["name"] == one["body"]["method"])
+
+
+def feeds(one: dict) -> list[str]:
+    """The paths of theirs that their Method feeds, the one that they work on first."""
+    walks, works = one["body"]["paths"], one["data"].get("works", one["data"].get("path"))
+    return sorted((path for path in method(one)["paths"] if path in walks), key=lambda path: path != works) if walks else []
 
 
 @lru_cache(maxsize=1)
 def scriptures() -> list[dict]:
-    """Those that a teacher has to give to somebody new. One that makes a body hold less qi leaves a beginner with none."""
-    return [one for one in methods().values() if re.match("Open Sect|Common|Sect|Major Orthodox Sect", one["access"]) and "decrease" not in one["holds"]]
+    """Those that a teacher has to give to somebody new, each for one path. One that makes a body hold less qi leaves a beginner with none."""
+    return [one for one in methods().values() if len(one["paths"]) == 1 and re.match("OPEN_SECT|COMMON|SECT|MAJOR_ORTHODOX_SECT", one["tier"]) and "decrease" not in one["holds"]]
 
 
 @lru_cache(maxsize=None)
@@ -163,7 +180,7 @@ def suited(aspect: str, path: str, alone: bool = False) -> list[dict]:
     """The three scriptures of a path closest to an Aspect: those whose themes stand on its page oftener than on the others'. Whoever wakes ``alone`` gets one that wandering people have, and no sect's."""
     often, pages = lambda page, theme: page.count(f" {theme} ") / len(page), _pages()
     close = lambda one: sum(often(_page(aspect), theme) / (sum(often(page, theme) for page in pages) or 1) for theme in one["themes"])
-    return sorted((one for one in scriptures() if one["path"] == path and not (alone and one["grade"])), key=close, reverse=True)[:3]
+    return sorted((one for one in scriptures() if one["paths"] == [path] and not (alone and one["grade"])), key=close, reverse=True)[:3]
 
 
 @lru_cache(maxsize=1)
@@ -184,12 +201,12 @@ def _near(aspect: str, themes: tuple[str, ...]) -> bool:
     return any(often(_page(aspect), theme) >= NEAR * (sum(often(page, theme) for page in pages) or 1) / len(pages) for theme in themes)
 
 
-def carries(one: dict, mends: bool = False) -> int:
-    """What somebody's Method adds to a breakthrough, or takes from it, as the Way that leads them lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way. A mortal follows none."""
+def carries(one: dict, path: str = "", mends: bool = False) -> int:
+    """What somebody's Method adds to a breakthrough on a path, or takes from it, as the Way that leads them lies close to what it helps or hinders. The ``mends`` ones help only to heal what has gone wrong on the way. A mortal follows none."""
     if not one["body"]["level"]:
         return 0
-    data, method = one["data"], one["body"]["method"]
-    kind, helps, hinders = _shapes().get((method, data["path"])) or _shapes().get((method, ""), ("", [], []))
+    named = one["body"]["method"]
+    kind, helps, hinders = _shapes().get((named, path)) or _shapes().get((named, ""), ("", [], []))
     much = {"Stable": (1, 0), "Profoundly Stable": (2, 0), "Harsh": (1, 1), "Severe": (2, 2)}.get(kind, (0, 0))
     return one["body"]["pb"] * ((kind == "Corrective") if mends else much[0] * _near(leads(one), tuple(helps)) - much[1] * _near(leads(one), tuple(hinders)))
 
@@ -276,7 +293,7 @@ def night(one: dict) -> list[dict]:
     if len(unrest) < ASTRAY or mortal.chance.random() >= len(unrest) / 10:
         return []
     lost = min(mortal.hp(one) - 1, mortal.roll("2d6")[0])
-    data.update(hurt=data.get("hurt", 0) + lost, attained=data.get("attained", 0) * 3 // 4, unrest=unrest[:-2])
+    data.update(hurt=data.get("hurt", 0) + lost, attained={path: points * 3 // 4 for path, points in data.get("attained", {}).items()}, unrest=unrest[:-2])
     return [{"type": "odds", "text": f"In the night {one['name']}'s qi went the wrong way: {lost} hit points and a quarter of what was gathered are lost"}]
 
 
@@ -309,7 +326,7 @@ def view(one: dict) -> dict:
 def opens(scene) -> list[dict]:
     """The Aspects that answer somebody who wakes, by what they did when it counted: the one closest to it, one that is close in another way, and the one that nothing they did leads to."""
     one, data = scene.actor, scene.actor["data"]
-    walks = {methods()[data["book"]]["path"]} if "book" in data else {*PATHS} - (set() if "way" in data else scene.land["paths"].keys())  # a school takes only those who can walk a path it knows
+    walks = {*methods()[data["book"]]["paths"]} if "book" in data else {*PATHS} - (set() if "way" in data else scene.land["paths"].keys())  # a school takes only those who can walk a path it knows
     names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() & walks]
     mortal.chance.shuffle(names)
     first, *rest = sorted(names, key=lambda name: -sum(data.get("lived", {}).get(way, 0) for way in halves(name)))
