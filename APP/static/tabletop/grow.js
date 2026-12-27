@@ -2,6 +2,7 @@
 // Rules-checked, with a GM override; the server decides legality (combat/table_advance.py). Additions apply to new fights.
 
 import { createDesigns } from "./designs.js";
+import { renderReadableRules } from "./rules.js?v=tablelook1";
 
 let deps = null;          // {h, $, fetchJson, toast, reloadSheet, projectId}
 let data = null;          // GET /advancement
@@ -270,21 +271,25 @@ function methodBlock() {
   const {h}=deps, info=data.method_change;
   if (!info) return null;
   const selected=info.options.find(r=>r.id === methodDraft.method_id);
-  const select=(key,label,rows)=>h("label",null,label," ",h("select",{class:"input",dataset:{methodField:key}},
-    h("option",{value:""},"Choose…"),...rows.map(r=>h("option",{value:r.id,selected:methodDraft[key] === r.id || null},r.name))));
+  const options=(key,rows)=>rows.map(r=>h("option",{value:r.id,selected:methodDraft[key] === r.id || null},r.name));
+  const select=(key,label,rows)=>h("label",null,label," ",h("select",{class:"input",dataset:{methodField:key}},h("option",{value:""},"Choose…"),...rows));
+  const walked=path=>(data.paths || []).includes("tianxia.path."+path.toLowerCase().replace(/ /g,"_"));
+  const known=(data.paths || []).length;
+  const groupOf=r=>!r.paths.some(walked) ? "For other Paths" : !r.paths.every(walked) ? "For a Path you walk and another" : r.paths.length === known ? "For the Paths you walk" : "For some of the Paths you walk";
+  const groups=["For the Paths you walk","For some of the Paths you walk","For a Path you walk and another","For other Paths"].map(label=>[label,info.options.filter(r=>groupOf(r) === label)]).filter(([,rows])=>rows.length);
   return h("section",{id:"grow-method",class:"def-block"},h("h3",null,"Change Primary Method"),
     h("p",null,"Primary Method: "+info.primary.name),
     h("p",{class:"def-note"},"Only your Primary Method changes resource limits, breakthroughs, and Foundation relationships. Old Methods remain Known but inactive. Attainment Points (AP) advance a Path; only your Primary Method routes future points. PB means your proficiency bonus. Existing Path attainment, required choices, Foundation choices, scars, injuries, and deviations remain. No resources are restored."),
     h("p",{class:"def-note"},info.free_replacement
       ? "Your blank starting sect Method can be replaced freely for the first time; this is not a risky change."
       : "Requires a campaign source and completed downtime or story training. Not during combat, a short rest, or a daily loadout change."),
-    select("method_id","New Primary Method",info.options.map(r=>({...r,name:r.name+(r.current ? " (current)" : "")+(!r.legal ? " — "+r.reasons.join("; ") : "")}))),
-    selected ? h("div",null,h("p",null,selected.summary),
-      ...[selected.foundation].map(t=>h("p",{class:"def-note"},t)),
+    select("method_id","New Primary Method",groups.map(([label,rows])=>h("optgroup",{label},...options("method_id",
+      rows.map(r=>({...r,name:r.name+(r.paths.length > 1 || known > 1 || !walked(r.paths[0]) ? ` (${r.paths.join(", ")})` : "")+(r.current ? " (current)" : "")+(!r.legal ? " — "+r.reasons.join("; ") : "")})))))),
+    selected ? h("div",null,renderReadableRules(document,selected.summary),
       !selected.legal ? h("p",{class:"grow-why"},selected.reasons.join("; ")+" Requires GM override; recorded as a GM grant.") : null) : null,
-    select("source","Campaign source",info.sources.map(s=>({id:s,name:s === "gm" ? "GM override" : s}))),
+    select("source","Campaign source",options("source",info.sources.map(s=>({id:s,name:s === "gm" ? "GM override" : s})))),
     h("label",null,"Name the source or permission ",h("input",{class:"input",value:methodDraft.note,maxLength:500,dataset:{methodField:"note"}})),
-    select("opportunity","Completed cultivation opportunity",info.opportunities.map(s=>({id:s,name:s}))),
+    select("opportunity","Completed cultivation opportunity",options("opportunity",info.opportunities.map(s=>({id:s,name:s})))),
     h("label",null,h("input",{type:"checkbox",checked:methodDraft.completed || null,dataset:{methodField:"completed"}}),
       " Training or story event is complete; not a short rest or routine daily change."),
     h("div",{class:"powering-row"},h("button",{type:"button",class:"btn",disabled:busy || !selected || selected.current || (!selected.legal && !gm()) || null,dataset:{methodAction:"preview"}},"Preview Method change"),

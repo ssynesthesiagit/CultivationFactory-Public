@@ -12,7 +12,7 @@ from combat.body_variants import inward_line
 from creation.ways import CLOSED
 from factory_authoring.record_display import record_display
 from rule_files import rule_json
-from . import mortal, scars
+from . import dao, mortal, scars
 from .world import clock_label
 
 RECORD = mortal.APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
@@ -81,10 +81,10 @@ def titled(name: str) -> str:
 
 @lru_cache(maxsize=None)
 def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
-    """One art: its name, its price, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
+    """One art: its name, its price and the pool ``of`` which alone it can be paid, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
     one, text, inward = rule_json(RECORD)["mechanics"][key], record_display(key)["text"], inward_line(key, paths, insights) or ""
-    paid = [part["amount"] or 2 for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
-    return {"key": key, "name": titled(one["name"]), "cost": sum(paid), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
+    paid = [part for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
+    return {"key": key, "name": titled(one["name"]), "cost": sum(part["amount"] or 2 for part in paid), "of": next((part["resource"].title() for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}
 
 
@@ -157,8 +157,21 @@ def open_to(one: dict) -> list[dict]:
     return [art(key, *one["body"]["walks"]) | {"asks": one["body"]["asks"].get(key, [])} for key in one["body"]["open"]]
 
 
-def left(one: dict) -> int:
-    return one["body"]["most"] - one["data"].get("spent", 0)
+def left(one: dict) -> dict[str, int]:
+    """What is left in each of their pools. Every path of theirs has one."""
+    return {pool: most - one["data"].get("spent", {}).get(pool, 0) for pool, most in one["body"]["pools"].items()}
+
+
+def pays(one: dict, this: dict) -> str:
+    """The pool that an art is paid from: its own, or the fullest of theirs, as in a fight. Nothing where too little is left."""
+    has = {pool: now for pool, now in left(one).items() if this.get("of") in ("", None, pool)} or left(one)
+    pool = max(has, key=has.get)
+    return pool if this["cost"] <= has[pool] else ""
+
+
+def price(one: dict, this: dict) -> str:
+    """What an art costs, with its pool where that could be another."""
+    return f"{this['cost']} {this['of']}" if this.get("of") and len(one["body"]["pools"]) > 1 else str(this["cost"])
 
 
 def _named(some: list[dict], words: str) -> list[dict]:
@@ -172,12 +185,12 @@ def harms(one: dict, words: str) -> bool:
 
 def called(one: dict, words: str) -> tuple[str, dict | None]:
     """The art that the player's words name: what the game master is told of it, and the art if it is to be paid for."""
-    name, pool = one["name"], one["body"]["pool"]
+    name = one["name"]
     mine, others = _named(known(one), words), _named(open_to(one), words)
     if mine:
         this = max(mine, key=lambda each: len(each["name"]))
-        if this["cost"] > left(one):
-            return f"({name} reaches for {this['name']} and has too little {pool} left for it. It does not come, whoever is there sees that, and there is nothing to roll for.)", None
+        if not (pool := pays(one, this)):
+            return f"({name} reaches for {this['name']} and has too little {this.get('of') or ' or '.join(one['body']['pools'])} left for it. It does not come, whoever is there sees that, and there is nothing to roll for.)", None
         return f"({name} uses {this['name']}{f', which takes {this["cost"]} {pool}' if this['cost'] else ''}. What it does: {does(this)})", this if this["cost"] else None
     if others:
         return f"({name} has never learned {others[0]['name']}. Nothing answers but a warmth under the skin, whoever is there sees that, and there is nothing to roll for.)", None
@@ -185,9 +198,10 @@ def called(one: dict, words: str) -> tuple[str, dict | None]:
 
 
 def spend(one: dict, this: dict) -> list[dict]:
-    """The qi that an art takes. Much of it at once goes through old injuries, and the last of it leaves the body exhausted."""
-    had, one["data"]["spent"] = left(one), one["data"].get("spent", 0) + this["cost"]
-    return [{"type": "coin", "text": f"−{this['cost']} {one['body']['pool']} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + (scars.emptied(one) if had and not left(one) else [])
+    """The qi that an art takes. Much of it at once goes through old injuries, and the last of a pool leaves the body exhausted."""
+    pool, spent = pays(one, this), one["data"].get("spent", {})
+    one["data"]["spent"] = {**spent, pool: spent.get(pool, 0) + this["cost"]}
+    return [{"type": "coin", "text": f"−{this['cost']} {pool} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + ([] if left(one)[pool] else scars.emptied(one))
 
 
 def taken(one: dict, before: list[dict]) -> str:
@@ -197,9 +211,9 @@ def taken(one: dict, before: list[dict]) -> str:
 
 def sheet(one: dict) -> list[str]:
     """What the game master has to know."""
-    has, now = one["body"], left(one)
-    return [f"{has['pool']} {now} of {has['most']}." + ("" if now or not has["most"] else " It is spent: nothing that costs any will come before they have rested."),
-            "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {gist(does(each))}" for each in known(one)),
+    has = one["body"]
+    return [" ".join(f"{pool} {now} of {has['pools'][pool]}." + ("" if now or not has["pools"][pool] else " It is spent: nothing that costs any will come before they have rested.") for pool, now in left(one).items()),
+            "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{f' (costs {price(one, each)})' if each['cost'] else ''}: {gist(does(each))}" for each in known(one)),
             *(f"They follow {row['name']} of the {row['group']}." for row in has["versions"]),
             *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + (f"It is strained, and none of its powers answers until this is mended: {silent}." if (silent := scars.strain(one)) else " ".join(f"{each['name']}: {each['about']}" for each in form(one)))] if has["foundation"] else []),
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
@@ -246,6 +260,8 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
 
 def view(one: dict) -> dict | None:
     has = one["body"]
-    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
+    if not has["pools"]:
+        return None
+    return {"pools": [{"name": pool, "left": now, "most": has["pools"][pool]} for pool, now in left(one).items()], "method": {key: dao.method(one)[key] for key in ("name", "text", "holds", "rises", "does")}, "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
-            "lesson": one["data"].get("lesson"), "practice": spare(one)} if has["pool"] else None
+            "lesson": one["data"].get("lesson"), "practice": spare(one)}

@@ -701,41 +701,87 @@ def thresholds() -> dict[int, int]:
     return {int(level): int(points.replace(",", "")) for level, points in re.findall(r"\*\*(\d+) → \d+\*\*[^|]*\| ([\d,]+)", text)}
 
 
+SHARES = {"EQUAL_SPLIT": "Your Method gives each path the same.", "PRIMARY_WITH_SECONDARY_MINIMUM": "Your Method gives {first} two parts for every one that another path gets.",
+          "MILESTONE_LOCKED": "By your Method the paths rise together: none goes ahead of another.", "OWNER_DISTRIBUTED": "Your Method leaves it to you which path you work on. What goes beyond its next level goes to the other."}
+
+
+def need(one: dict, path: str) -> int:
+    """What the next level of a path takes. A Method that feeds several makes each of them dearer."""
+    level = one["body"]["paths"][path]["level"]
+    return thresholds()[level] * dao.method(one)["takes"] if level < TOP else 0
+
+
+def room(one: dict) -> dict[str, int]:
+    """How much more each path can take that their Method feeds, the one that they work on first."""
+    return {path: max(0, need(one, path) - one["data"].get("attained", {}).get(path, 0)) for path in dao.feeds(one)}
+
+
+def _shares(one: dict, points: int) -> dict[str, int]:
+    """What each path gets of it, by the rule of the Method: equal parts, two parts for the first and one for each other, or all for the one that they work on and what goes beyond that for the next.
+    Where paths have to rise together the lowest comes first. None is left with nothing at all."""
+    how, free = dao.method(one), room(one)
+    if how["shares"] in ("EQUAL_SPLIT", "PRIMARY_WITH_SECONDARY_MINIMUM"):
+        parts = {path: 1 + (how["shares"] != "EQUAL_SPLIT" and path == how["first"]) for path in free}
+        return {path: min(free[path], points * part // sum(parts.values())) for path, part in parts.items()}
+    order, out = sorted(free, key=lambda path: how["shares"] == "MILESTONE_LOCKED" and one["body"]["paths"][path]["level"]), dict.fromkeys(free, 0)
+    for path, most in [*((path, 1) for path in order if not one["data"].get("attained", {}).get(path)), *((path, points) for path in order)]:
+        got = min(most, points, free[path] - out[path])
+        out[path], points = out[path] + got, points - got
+    return out
+
+
 def gain(one: dict, points: int) -> list[dict]:
     """Attainment points, up to what the next level needs. Only they themselves are told."""
-    data, level = one["data"], one["body"]["level"]
-    got = min(points, thresholds()[level] - data.get("attained", 0)) if 0 < level < TOP else 0
-    data["attained"] = data.get("attained", 0) + got
-    return [{"type": "got", "text": f"+{got} attainment", "who": one["id"]}] if got else []
+    if not (got := {path: more for path, more in _shares(one, points).items() if more} if one["body"]["level"] else {}):
+        return []
+    had = one["data"].get("attained", {})
+    one["data"]["attained"] = {**had, **{path: had.get(path, 0) + more for path, more in got.items()}}
+    return [{"type": "got", "text": f"+{sum(got.values())} attainment" + (f": {', '.join(f'{more} in {path}' for path, more in got.items())}" if len(one["body"]["paths"]) > 1 else ""), "who": one["id"]}]
 
 
-def ripe(one: dict) -> bool:
-    level = one["body"]["level"]
-    return 0 < level < TOP and ("open" in one["data"] or one["data"].get("attained", 0) >= thresholds()[level] and not scars.shuts(one))
+def ripe(one: dict) -> str:
+    """The path on which they can try for the next level, if there is one. Where a Method makes paths rise together, none goes ahead of another."""
+    data, walks = one["data"], one["body"]["paths"]
+    if "open" in data:
+        return data["opened"]
+    fed = room(one) if walks and not scars.shuts(one) else {}
+    if fed and dao.method(one)["shares"] == "MILESTONE_LOCKED":
+        fed = {path: free for path, free in fed.items() if walks[path]["level"] == min(walks[each]["level"] for each in fed)}
+    return next((path for path, free in fed.items() if not free and need(one, path)), "")
 
 
-def _wall(one: dict) -> int:
+def _gate(one: dict, path: str) -> bool:
+    """Does Heaven see the next level of a path? A new realm is theirs once, on whatever path they come to it first."""
+    return mortal.gate(one["body"]["level"]) and one["body"]["paths"][path]["level"] == one["body"]["level"]
+
+
+def _on(one: dict, path: str) -> str:
+    """The path by name, for whoever walks more than one."""
+    return f" in {path}" if len(one["body"]["paths"]) > 1 else ""
+
+
+def _wall(one: dict, path: str) -> int:
     """What the roll for the next level is against: a new realm is much harder to reach, and so is any for somebody at odds with themselves."""
-    level = one["body"]["level"]
+    level = one["body"]["paths"][path]["level"]
     return 10 + (level + 1) * (2 if mortal.gate(level) else 1) + len(one["data"].get("unrest", []))
 
 
-def breakthrough(one: dict, calm: bool) -> dict:
+def breakthrough(one: dict, path: str, calm: bool) -> dict:
     """The roll for the next level. Ten undisturbed hours give advantage.
     A Method that suits its Path carries whoever goes by it, and what a body has kept of earlier attempts holds it back."""
     data, has = one["data"], one["body"]
-    key = has["key"]
+    key = has["paths"][path]["key"]
     fell = [mortal.chance.randint(1, 20) for _ in range(2 if calm else 1)]
     light = sum(mortal.roll(die)[0] for die in data.get("light", []))
-    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light + dao.carries(one) - mortal.off(one, "Breakthrough"), _wall(one)
+    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light + dao.carries(one, path) - mortal.off(one, "Breakthrough"), _wall(one, path)
     total = max(fell) + bonus
     return mortal.lifted(one, {"skill": "Breakthrough", "ability": key, "dc": dc, "dice": fell, "kept": max(fell), "bonus": bonus, "total": total, "edge": "advantage" if calm else "", "passed": total >= dc, "left": ""}, "Breakthrough")
 
 
-def _thrown(one: dict, by: int) -> tuple[str, list[dict]]:
+def _thrown(one: dict, path: str, by: int) -> tuple[str, list[dict]]:
     """What an attempt that has missed ``by`` so much costs, and what it teaches: the worse the fall, the more of both. Returns it for the roll, and what stays in the body."""
     data = one["data"]
-    data["attained"] //= 2
+    data["attained"] = {**data["attained"], path: data["attained"][path] // 2}
     data["light"] = [*data.get("light", []), light := "1d4" if by < 5 else "1d6" if by < 10 else "1d8"]
     learned = f"something was understood: {light} more on every later breakthrough"
     if by < 5:
@@ -747,7 +793,7 @@ def _thrown(one: dict, by: int) -> tuple[str, list[dict]]:
 def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """Ten hours of sitting, and then the attempt. At home a disciple has a mat in the dormitory, or a cave where nobody disturbs them; anybody else sits where they are.
     ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score, a version of a Way. Before a new realm there is nothing to reach for yet."""
-    one, kind, way = scene.actor, of(scene), dao.every()[dao.leads(scene.actor)]
+    one, kind, way, path = scene.actor, of(scene), dao.every()[dao.leads(scene.actor)], ripe(scene.actor)
     where, *reach = (part.strip() for part in chosen.split("|"))
     here = home(scene)
     cave = where == "mat" and here and caves.held(scene.world, one)
@@ -757,19 +803,19 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     if spot := cave or kind["chamber" if calm else "mat"] if calm or here and "mat" in kind else "":
         scene.on_go(marks, spot)
     scene.on_time(marks, "10 hours")
-    level, roll = one["body"]["level"], breakthrough(one, calm)
+    level, gate, on, roll = one["body"]["paths"][path]["level"], _gate(one, path), _on(one, path), breakthrough(one, path, calm)
     if not roll["passed"]:
-        stake, stays = _thrown(one, roll["dc"] - roll["total"])
+        stake, stays = _thrown(one, path, roll["dc"] - roll["total"])
         marks += stays
         came = (f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
                 + "".join(f". {each['text']}" for each in stays))
-    elif mortal.gate(level):
-        one["data"]["storm"] = realm.storm(scene)
+    elif gate:
+        one["data"].update(storm=realm.storm(scene), opened=path)  # the realm is that path's until it has taken its form, whichever they work on meanwhile
         stake, came = f"the gate of the {mortal.REALMS[mortal.realm(level + 1)]} is open, and Heaven has seen it", "and the wall gave way"
     else:
-        stake, new = _grown(scene, reach)
-        came = f"broke through to {mortal.rung(level + 1)}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
-    return mortal.staked(roll, stake), f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next {'realm' if mortal.gate(level) else 'level'}, and {came.rstrip('.')}.)"
+        stake, new = _grown(scene, path, reach)
+        came = f"broke through to {mortal.rung(level + 1)}{on}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
+    return mortal.staked(roll, stake), f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next {'realm' if gate else 'level'}{on}, and {came.rstrip('.')}.)"
 
 
 def prepare(scene, marks: list[dict], how: str) -> tuple[dict | None, str]:
@@ -806,34 +852,36 @@ def know(scene, marks: list[dict], said: str) -> str:
         return dao.HOLLOW.format(name=one["name"], words=words, deed=deed)
     data.update(dao=words, calm=0, unrest=[], understood=data.get("understood", 0) + 1, light=[*data.get("light", []), "1d4"], marks=[mark for mark in data.get("marks", []) if mark["from"] != "unrest"])  # what their unrest had done to the body goes with it
     mortal.rest(one, True)
-    marks += [{"type": "dao", "text": f"{one['name']} has understood: {words}", "dao": words}, {"type": "got", "text": "1d4 more on every later breakthrough"}, *gain(one, thresholds().get(one["body"]["level"], 0) // 4)]
+    marks += [{"type": "dao", "text": f"{one['name']} has understood: {words}", "dao": words}, {"type": "got", "text": "1d4 more on every later breakthrough"}, *gain(one, sum(need(one, path) for path in dao.feeds(one)[:1]) // 4)]
     return dao.KNOWN.format(name=one["name"], words=words, nature=dao.every()[dao.leads(one)]["nature"], deeds="; ".join(deed["text"] for deed in data["deeds"] if deed["way"] == dao.nature(one)))
 
 
 def settle(scene, marks: list[dict], chosen: str) -> str:
     """After the storm, what is open in the character takes the form that the player chose, and with it comes the new realm."""
     one, reach, was = scene.actor, [part.strip() for part in chosen.split("|")], scene.actor["body"]["foundation"]
+    path = one["data"].pop("opened")
     del one["data"]["open"]
-    stake, new = _grown(scene, reach, "region")
+    stake, new = _grown(scene, path, reach, "region")
     form, level = one["body"]["foundation"], one["body"]["level"]
     marks += [{"type": "got", "text": f"{one['name']} stands at {stake}"}, *(crack := forming.taken(one) if level == forming.GATE else [])]
-    return (f"(What is open in {one['name']} takes its form, and they stand at {mortal.rung(level)}. {f'The form is their Foundation, the {form["name"]}. {form["about"]} {form["saying"]}' if level == forming.GATE else heights.told(one)}{f' Their Foundation, the {form["name"]}, has gone deeper with it and is {form["stage"]} now.' if was and was["stage"] != form["stage"] else ''} "
+    return (f"(What is open in {one['name']} takes its form, and they stand at {mortal.rung(level)}. {f'The form is their Foundation, the {form["name"]}. {form["about"]} {form["saying"]}' if level == forming.GATE else heights.told(one, path)}{f' Their Foundation, the {form["name"]}, has gone deeper with it and is {form["stage"]} now.' if was and was["stage"] != form["stage"] else ''} "
             f"Write how it settles into the body, what it looks like from inside and what somebody standing near would see, and the first thing that is different when they stand up.{''.join(' It was never proved, and there is a crack in it from the first breath on. ' + each['text'] for each in crack)} {new})")
 
 
-def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
-    """The next level, with what was chosen for it. ``word`` is how far people hear of it. Returns what it brought, for the player and for the game master."""
+def _grown(scene, path: str, reach: list[str], word: str = "town") -> tuple[str, str]:
+    """The next level of a path, with what was chosen for it. ``word`` is how far people hear of it. Returns what it brought, for the player and for the game master."""
     one, has, can = scene.actor, scene.actor["body"], lambda: {each.get("key", each["name"]): each for each in (*arts.known(scene.actor), *arts.form(scene.actor))}
     had = can()
-    school = next((each for each in scene.world.bodies.ahead(one)["schools"] if each["id"] in reach), None)
-    scene.world.bodies.rise(one, *reach)
-    one["data"].update(attained=0, pills=0)
+    school = next((each for each in scene.world.bodies.ahead(one, path)["schools"] if each["id"] in reach), None)
+    scene.world.bodies.rise(one, path, *reach)
+    one["data"].update(attained={**one["data"].get("attained", {}), path: 0}, pills=0)
     if of(scene)["unit"] != "merit":
         _heat(scene, 3)
-    rung = mortal.rung(one["body"]["level"])
+    now, pool = one["body"], one["body"]["paths"][path]["pool"]
+    rung = mortal.rung(now["paths"][path]["level"]) + _on(one, path)
     scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
     new = " ".join(f"{each['name']}: {each['about']}" for key, each in can().items() if key not in had)
-    return f"{rung}, with {one['body']['hp'] - has['hp']} more hit points", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])}"
+    return f"{rung}, with {f'{more} more hit points' if (more := now['hp'] - has['hp']) else f'room for {now['pools'][pool] - has['pools'][pool]} more {pool}'}", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])}"
 
 
 # What the player sees
@@ -852,15 +900,16 @@ def view(scene) -> dict | None:
     if not (kind := of(scene)):
         return None
     one, data, level = scene.actor, scene.actor["data"], scene.actor["body"]["level"]
-    lead, here, unit, able = scene.leads, home(scene), kind.get("unit"), ripe(one)
+    lead, here, unit, able, fed = scene.leads, home(scene), kind.get("unit"), ripe(one), dao.feeds(one)
     on = lead and lead["data"]["errand"]
     town = on.get("town", "") if on else away(scene)
     giver = gives(scene, town)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(giver, errand)}
     mine = has(scene)
-    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "light": data.get("light", []), "wall": able and {"dc": _wall(one), "method": dao.carries(one), "off": mortal.off(one, "Breakthrough")},
-            "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if mortal.gate(level) and "open" not in data else (ahead := scene.world.bodies.ahead(one)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, level + 1) if mortal.gate(level) and level >= forming.GATE else None}),
-            "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
+    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "light": data.get("light", []), "wall": able and {"dc": _wall(one, able), "method": dao.carries(one, able), "off": mortal.off(one, "Breakthrough")},
+            "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
+            "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
+            "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
             "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": on and {"title": on["title"], "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
             "board": [] if on else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},

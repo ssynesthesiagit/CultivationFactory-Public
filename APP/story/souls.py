@@ -159,7 +159,7 @@ def inscribe(scene, marks: list[dict]) -> str:
 def tablets(scene) -> list[dict]:
     """The jade tablets in the character's hands that still have something to teach them, once they have qi and room for more."""
     one, who = scene.actor, str(scene.actor["id"])
-    if not 0 < one["body"]["level"] < standing.TOP or standing.ripe(one):
+    if not 0 < one["body"]["level"] < standing.TOP or not any(standing.room(one).values()):
         return []
     return [{"id": item["id"], "name": item["name"], "part": TABLET[done][0], "dice": TABLET[done][1]} for item in scene.items(scene.actor["id"])
             if "by" in item["data"] and item["data"]["by"] != scene.actor["id"] and (done := item["data"]["read"].get(who, 0)) < len(TABLET)]

@@ -30,7 +30,7 @@ def every() -> dict[str, list[dict]]:
 
 def fits(one: dict, source: str, weight: int = 1) -> list[dict]:
     """Those that can stay in this body from that. A grave one always touches the way up."""
-    return [mark for mark in every()[source] if mark["path"] in (one["data"]["path"].split()[0], "any") and (weight < 3 or "Breakthrough" in mark["touches"])]
+    return [mark for mark in every()[source] if mark["path"] in ("any", *(path.split()[0] for path in one["body"]["paths"])) and (weight < 3 or "Breakthrough" in mark["touches"])]
 
 
 def leave(one: dict, source: str, weight: int = 1, **more) -> list[dict]:

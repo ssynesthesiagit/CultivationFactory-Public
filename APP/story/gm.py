@@ -403,7 +403,7 @@ class Scene:
     def sheet(self, one: dict) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
-        is_ = f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}" if has["level"] else "a mortal without qi"
+        is_ = f"cultivator at {mortal.rung(has['level'])}, on {self._walks(one)}, {data['aspect']}, by the {has['method']}" if has["level"] else "a mortal without qi"
         stands = "; ".join([is_, *self.stands(one)])
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
@@ -412,7 +412,7 @@ class Scene:
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         if rare := treasures.among(things):
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
-        if has["pool"]:
+        if has["pools"]:
             lines += arts.sheet(one)
         lines += heights.sheet(one) + scars.sheet(one) + forming.sheet(one)
         if data.get("dao"):
@@ -427,6 +427,11 @@ class Scene:
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
 
+    def _walks(self, one: dict) -> str:
+        """The path of a cultivator, or the paths, with how far they have come on each that lags behind."""
+        has = one["body"]
+        return f"the path{'s' * (len(has['paths']) > 1)} of " + " and ".join(path + (f" (there only at {mortal.rung(row['level'])})" if row["level"] < has["level"] else "") for path, row in has["paths"].items())
+
     def stands(self, one: dict) -> list[str]:
         """What somebody is in the eyes of this land, and what it makes of where they come from."""
         data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
@@ -438,8 +443,7 @@ class Scene:
         if "was" in data:
             out.append(f"once of the {data['was']}, and out of it for good")
         out += halls.known(self.world, one) + caves.known(self.world, one)
-        if data.get("path") in self.land["paths"]:
-            out.append(f"on the path of {data['path']}. {self.land['paths'][data['path']]}")
+        out += [f"on the path of {path}. {self.land['paths'][path]}" for path in one["body"]["paths"] if path in self.land["paths"]]
         if home["speech"] != self.land["speech"]:
             learned = {*self.land["speech"]} & {*data["trained"]} or self.world.now - data.get("came", 0) > TONGUE
             out.append(f"a stranger here, from {home['name']}, " + ("who has learned to speak as people do in this land" if learned else "who follows most of what is said here and answers in broken sentences, which people hear before they hear anything else"))
@@ -936,7 +940,7 @@ class Scene:
     def on_rest(self, marks, length="short", *_) -> None:
         long, now = "long" in length.lower(), self.world.now
         night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits, otherwise eight hours
-        sits = long and any(one["body"]["pool"] in ("Qi", "Resonance") for one in self.living)  # sleep alone brings back only half of these
+        sits = long and any({"Qi", "Resonance"} & one["body"]["pools"].keys() for one in self.living)  # sleep alone brings back only half of these
         slept = HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR
         self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:

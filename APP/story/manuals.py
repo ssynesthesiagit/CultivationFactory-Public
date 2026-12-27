@@ -88,7 +88,9 @@ def subject(kind: str, key: str) -> dict:
         this = dao.versions()[key]
         return {**this, "name": f"{this['name']} of the {this['of']}", "says": f"It describes how some walk the {this['of']}, and nobody else does: {arts.art(key)['text']}"}
     method = dao.methods()[key]
-    return {"name": f"the {method['name']}", "grade": method["grade"], "path": method["path"], "says": f"It is a scripture for {method['path']}: a mortal can wake by it, and whoever walks that path already can go over to it."}
+    walks, several, (both, rest, times) = " and ".join(method["paths"]), len(method["paths"]) > 1, ("both", "other", "three") if method["takes"] == 3 else ("all three", "others", "five")
+    return {"name": f"the {method['name']}", "grade": method["grade"], "paths": method["paths"], "says": f"It is a scripture for {walks}: " + (
+        f"a mortal who wakes by it walks {both} from the first day, and whoever walks one already takes up the {rest} with it. Every level takes {times} times as much by it, on each path." if several else "a mortal can wake by it, and whoever walks that path already can go over to it.")}
 
 
 @lru_cache(maxsize=None)
@@ -161,12 +163,19 @@ def passed_on(dice: random.Random, kind: str, key: str) -> dict:
     return written(kind, key, dice.choices(list(STATES), STATES.values())[0], copy=dice.choice(list(_copies())))
 
 
+def _carry(one: dict, keys: list[str], dice: random.Random) -> list[str]:
+    """Those of the scriptures that carry somebody on every path they walk, or if there is none, on one of them. Every second time it is one that opens another path to them."""
+    walks, goes = {*one["body"]["paths"]}, lambda key: {*dao.methods()[key]["paths"]}
+    whole = [key for key in keys if walks <= goes(key)] or [key for key in keys if walks & goes(key)]
+    return dice.random() < 1 / 2 and [key for key in whole if goes(key) - walks] or [key for key in whole if walks >= goes(key)] or whole
+
+
 def fair(scene, dice: random.Random) -> list[dict]:
-    """The books that a sect has copied for its disciples: a scripture of their path, a Way, an art, every second time one of their own, now and then a version of a Way of theirs, and what its library has had copied for this one (journal.py)."""
+    """The books that a sect has copied for its disciples: a scripture that they can go over to, a Way, an art, every second time one of their own, now and then a version of a Way of theirs, and what its library has had copied for this one (journal.py)."""
     has = scene.actor["body"]
     grade = 1 + (has["level"] >= 5 and dice.random() < 1 / 2)
     own = [key for key in _every("art", grade) if teachable()[key]["aspect"] in has["learned"]]
-    rows = {"method": [key for key in _every("method", 1) if dao.methods()[key]["path"] == scene.actor["data"]["path"]], "way": _every("way", 1), "art": own if own and dice.random() < 1 / 2 else _every("art", grade)}
+    rows = {"method": _carry(scene.actor, _every("method", 1), dice), "way": _every("way", 1), "art": own if own and dice.random() < 1 / 2 else _every("art", grade)}
     if (other := [key for key in _every("version", 1) if dao.versions()[key]["aspect"] in has["learned"]]) and dice.random() < SHARED:
         rows["version"] = other
     books = [written(kind, dice.choice(keys), "whole", copy="Fair Copy") for kind, keys in rows.items()] + [written(kind_of(key), key, "whole", copy="Fair Copy") for key in scene.actor["data"].get("copied", ())]
@@ -179,8 +188,9 @@ def legacy(scene, grade: int, of: str = "") -> tuple[dict, dict] | None:
     world, one, dice = scene.world, scene.actor, mortal.chance
     if not (free := [who for who, dead in _dead().items() if dead["land"] == scene.land["key"] and not world.one("SELECT id FROM thing WHERE kind='person' AND name=?", who)]):
         return None
-    kind, who, path = dice.choices(list(LEFT), LEFT.values())[0], dice.choice(free), one["data"].get("path")
-    keys = [key for key in _every(kind, grade) if not _has(one, {"teaches": kind, "id": key}) and (kind != "method" or path in (None, dao.methods()[key]["path"]))]
+    kind, who = dice.choices(list(LEFT), LEFT.values())[0], dice.choice(free)
+    keys = [key for key in _every(kind, grade) if not _has(one, {"teaches": kind, "id": key})]
+    keys = _carry(one, keys, dice) if kind == "method" else keys
     if of:
         kind, keys = dice.choice([(kind, own) for kind in ("way", "art", "version") if (own := [key for key in (_every(kind, grade) if kind != "way" else [dao.every()[of]["record"]]) if subject(kind, key)["of"] == of and not _has(one, {"teaches": kind, "id": key})])] or [(kind, keys)])
     left, dead = written(kind, dice.choice(keys or _every(kind, grade)), "whole", of=who), _dead()[who]
@@ -295,7 +305,7 @@ def _shut(scene, item: dict) -> str:
     if not has["level"]:
         return "Only somebody with qi can learn from it." if kind != "method" else "First there is the trial." if data["trial"] != "refused" else "Nobody wakes by it: it makes a body hold less than it has." if "decrease" in dao.methods()[spec["id"]]["holds"] else ""
     if kind == "method":
-        return f"It is for {this['path']}." if this["path"] != data["path"] else f"Not before {clock_label(data['turns'])}." if data.get("turns", 0) > scene.world.now else scene.world.bodies.refuses(one, spec["id"])
+        return f"It is for {' and '.join(this['paths'])}." if not has["paths"].keys() & {*this["paths"]} else f"Not before {clock_label(data['turns'])}." if data.get("turns", 0) > scene.world.now else scene.world.bodies.refuses(one, spec["id"])
     if kind == "version":
         return aspect_versions.refused(spec["id"], arts.held(one)) or ("The leaves that say how it goes are the missing ones." if item["data"].get("known") and spec["state"] == "torn" else "")
     if has["level"] < this.get("level", 1):
@@ -363,14 +373,16 @@ def train(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         came = SEEN.format(name=one["name"]) if roll["passed"] else FALSE.format(harm=_harms(one, marks, item, this["grade"]))
         ends = "Write the days in passing, how sure of it they were, and then that."
     elif kind == "method" and woken:
-        old = one["body"]["method"]
+        old, walked = one["body"]["method"], one["body"]["paths"]
         if roll["passed"]:
             world.bodies.turns(one, spec["id"], item["name"])
             marks.append({"type": "got", "text": f"{one['name']} follows the {one['body']['method']} now"})
+            new = [path for path in one["body"]["paths"] if path not in walked]
+            marks += [{"type": "got", "text": f"{one['name']} has set out on another path: {path}"} for path in new]
         else:
             data.update(worn=data.get("worn", 0) + 1, turns=world.now + 7 * DAY)
         method = dao.methods()[spec["id"]]
-        came = TURNED[roll["passed"]].format(old=old, new=method["name"], says=method["text"], holds=f"{method['holds']}; {method['rises']}")
+        came = TURNED[roll["passed"]].format(old=old, new=method["name"], says=method["text"], holds=f"{method['holds']}; {method['rises']}") + ("".join(f" With it {one['name']} has set out on another path, that of {path}, from its very beginning: show what wakes there that had slept until now." for path in new) if roll["passed"] else "")
         ends = "Write the days in passing, how the old breath and the new one got in each other's way, and then the last night."
     elif kind == "method":
         if roll["passed"]:
@@ -480,7 +492,7 @@ def _view(scene, item: dict) -> dict:
     dc, twice = ("", False) if shut else shown_dc(one, spec["teaches"], this, TORN * torn)
     return {"look": None if data.get("known") or "of" in spec else {"dc": 10 + 3 * this["grade"], "skill": best(one, LOOKS), "ready": ready},
             "mend": {"city": data["leaves"], "here": here == data["leaves"], "dc": FINDS, "skill": best(one, SEEKS), "cost": mortal.coins(_asked(item)), "ready": ready, "can": here == data["leaves"] and ready and one["data"]["coin"] >= _asked(item)} if torn else None,
-            "shut": shut, "kind": spec["teaches"], "dc": dc, "twice": twice and bool(data.get("known")) and not torn, "days": 7 if spec["teaches"] == "method" else PORES if spec["teaches"] == "version" else one["data"].get("halves", {}).get(spec["id"], 0),
+            "shut": shut, "kind": spec["teaches"], "method": {key: dao.methods()[spec["id"]][key] for key in ("text", "holds", "rises", "does")} if spec["teaches"] == "method" else None, "dc": dc, "twice": twice and bool(data.get("known")) and not torn, "days": 7 if spec["teaches"] == "method" else PORES if spec["teaches"] == "version" else one["data"].get("halves", {}).get(spec["id"], 0),
             "wakes": not one["body"]["level"], "firsts": [{key: each[key] for key in ("key", "name", "cost", "inward", "about")} for each in (arts.art(key, *one["body"]["walks"]) for key in world.bodies.first(one, spec["id"]))] if spec["teaches"] == "way" and not shut else []}
 
 
