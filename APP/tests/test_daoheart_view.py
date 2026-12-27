@@ -43,6 +43,16 @@ def test_an_enemy_out_of_sight_is_not_forgotten():
     assert raw["rel"][FOE] == "E" and raw["foes"][FOE] == (40, 60, 15) and raw["actors"][-1][9:12] == (5, 0, 0)
 
 
+def test_whoever_changed_sides_is_still_known():
+    """Catches: the fight that stopped for good when a former friend, now an enemy, was down or out of sight, and the same the other way round."""
+    memory = Memory(); friend, enemy = body(PAL, "us", hp=20, ac=17), body(FOE, "them", hp=100, top=100, ac=0)
+    memory.fill(record([body(ME, "us"), friend, enemy], {FOE: (40, 70, 15)}, 10))
+    unseen = [body(who, side, hp=100, top=100, ac=0, speed=0) for who, side in ((PAL, "them"), (FOE, "us"))]
+    raw = record([body(ME, "us"), *unseen], {}, 14, blows=[(12, FOE, PAL, 7, "action:cut", 20, 7)]); raw["rel"].update({PAL: "E", FOE: "A"})
+    raw = memory.fill(raw)
+    assert raw["foes"] == {PAL: (13, 60, 17)} and raw["actors"][2][5:9] == (40, 70, 0, 15)
+
+
 def test_a_blow_costs_no_more_than_was_left_and_a_stance_holds_nobody():
     assert took((1, FOE, ME, 34, None, 10, 30)) == 14  # ten were left to lose, and a shield took four
     assert bound(body(ME, "us", conditions=("condition:typed.prone",))) and not bound(body(ME, "us", conditions=("condition:typed.state.rooted_spear_stance",)))

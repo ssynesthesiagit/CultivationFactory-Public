@@ -81,7 +81,7 @@ class DaoheartController(LocalDeterministicController):
         if raw["me"] in asked and asked[raw["me"]][0] == raw["sv"]:
             memory.restore(raw["me"], asked[raw["me"]][1]); stream = asked[raw["me"]][2]
         else:
-            if raw["me"] not in asked and past and person(raw["me"]):  # the first time it is asked in a fight that has a past
+            if raw["me"] not in memory.past and past and person(raw["me"]):  # the first time it is asked on this side of a fight that has a past
                 pages = past["pages"].get(person(raw["me"]), []); kept = feeling(pages, self.soul.kept)
                 memory.past[raw["me"]], memory.said[raw["me"]] = about(pages, [a[0] for a in raw["actors"] if a[3] and a[0] != raw["me"] and person(a[0])])
                 if kept.any(): streams[raw["me"]] = self.soul.wake(kept)
