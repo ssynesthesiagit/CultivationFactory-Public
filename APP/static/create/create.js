@@ -150,7 +150,7 @@ async function imagine(chapters, wish) {
       if (part.say || Object.keys(part.choices || {}).length) work.got.add(part.chapter);
       work.now = work.got.size ? list.find(id => !work.got.has(id)) : part.chapter;
       if (part.say) say(`${TITLES[part.chapter]}: ${part.say}`);
-      const next = part.draft ? {...withKept(draft, part.draft), said: draft.said} : withKept(draft, {...draft, ...part, choices: {...draft.choices, ...part.choices}, designs: {...draft.designs, ...part.designs}, story: {...draft.story, ...part.story}});
+      const next = part.draft ? {...withKept(before, draft, part.draft), said: draft.said} : withKept(before, draft, {...draft, ...part, choices: {...draft.choices, ...part.choices}, designs: {...draft.designs, ...part.designs}, story: {...draft.story, ...part.story}});
       if (part.say) next.said = {...draft.said, [part.chapter]: part.say};
       if (part.draft || Object.keys(part.choices || {}).length) change(next, {undo: false}); else { draft = next; paint(); }
     }
@@ -163,7 +163,7 @@ async function imagine(chapters, wish) {
 async function roll(chapters) {
   work = {dice: true, list: chapters || ORDER.slice(1), got: new Set(), stop: new AbortController()};
   paint();
-  try { const next = await net.fill(draft, chapters); work = null; await change({...withKept(draft, next), said: Object.fromEntries(Object.entries(draft.said || {}).filter(([id]) => chapters && !chapters.includes(id)))}); say("The dice have chosen."); }
+  try { const asked = draft, next = await net.fill(asked, chapters); work = null; await change({...withKept(asked, draft, next), said: Object.fromEntries(Object.entries(draft.said || {}).filter(([id]) => chapters && !chapters.includes(id)))}); say("The dice have chosen."); }
   catch { work = null; notice("The dice fell off the table. Roll again."); paint(); }
 }
 

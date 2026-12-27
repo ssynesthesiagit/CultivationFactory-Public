@@ -17,7 +17,7 @@ import re
 
 from creatures import beast
 
-from . import atlas, mortal, roads, spirits, treasures
+from . import afar, atlas, mind, mortal, roads, spirits, treasures
 from .world import DAY, HOUR, clock_label
 
 ROOM = 6  # how many live in one land at a time
@@ -51,6 +51,7 @@ PRICE = " The people of {town} pay {pay} to whoever brings them peace from it."
 MOVED = "Nobody has seen {beast} near {town} for many days. Its tracks lead out of {ground}, and none lead back."
 TAKEN = "{who} of {town} has gone after {beast} to {ground} and brought home {lot}."
 ENDED = "{who} of {town} went to {ground} after {beast} and should have been back long ago. Nobody expects them any more."
+NEITHER = "{who} of {town} went to {ground} after {beast} and came home with torn clothes and nothing else. It is still there."
 RID = "{who} went to {ground} after {beast}, and {town} is rid of it."
 PEACE = "{who} went to {ground} after {beast} and came back with empty hands. It has touched nothing at {town} since then."
 
@@ -367,22 +368,30 @@ def _stirs(world, one: dict, day: int) -> None:
 
 def _ends(world, one: dict, day: int, able: list[dict]) -> None:
     """Its time there is up: it moves on, or somebody of the land goes after it, and one of the two stays there."""
-    dice = mortal.chance
-    if able and dice.random() < 1 / 2:
-        who = dice.choice(able)
-        if dice.random() < 1 / (2 + max(0, one["level"] - who["data"].get("level", 1))):
-            lot = _lot(one)
-            treasures.lay(world, lot, who["id"], one["land"])
-            _happens(world, one, TAKEN, day, (who["id"],), who=who["name"], lot=treasures.the(lot["name"]))
-            return _goes(world, one, "dead")
-        for item in world.things("kind='item' AND holder=? AND state=''", who["id"]):
-            world.change(item["id"], f"{who['name']} died with it", holder=_place(world, one["title"], one["land"]))
-        world.change(who["id"], f"Went after {one['name']} and never came back", state="dead", place=_place(world, one["title"], one["land"]))
-        world.bodies.end(who)
-        _happens(world, one, ENDED, day, (who["id"],), who=who["name"])
-        return _marked(world, one["title"], until=day + _days(STAYS, great(one)), deeds=one["deeds"] + 2)
+    who = mortal.chance.choice(able) if able else None
+    if who and mortal.chance.random() < 1 / (2 + max(0, one["level"] - mind.level(who))):  # the stronger it is, the fewer try it
+        _marked(world, one["title"], until=day + _days(STAYS, great(one)))
+        return afar.begins(world, "hunt", mortal.region(one["land"]), _place(world, one["title"], one["land"]), [[[who], [world.thing(one["beast"])]]], day * DAY + 12 * HOUR, title=one["title"])
     _happens(world, one, MOVED, day)
     _goes(world, one)
+
+
+def hunted(world, land: dict, now: dict, fights: list[dict]) -> None:
+    """Somebody of the land has gone after it, and one of the two stays there, or neither."""
+    one, who, day, [fought] = every(world, land["key"])[now["title"]], world.thing(now["rings"][0][0][0]), now["at"] // DAY, fights
+    if fought["won"] == 0:
+        lot = _lot(one)
+        treasures.lay(world, lot, who["id"], one["land"])
+        _happens(world, one, TAKEN, day, (who["id"],), who=who["name"], lot=treasures.the(lot["name"]))
+        return _goes(world, one, "dead")
+    _marked(world, one["title"], deeds=one["deeds"] + 2)
+    if fought["won"] is None:
+        return _happens(world, one, NEITHER, day, (who["id"],), who=who["name"])
+    for item in world.things("kind='item' AND holder=? AND state=''", who["id"]):
+        world.change(item["id"], f"{who['name']} died with it", holder=now["place"])
+    world.change(who["id"], f"Went after {one['name']} and never came back", state="dead", place=now["place"])
+    world.bodies.end(who)
+    _happens(world, one, ENDED, day, (who["id"],), who=who["name"])
 
 
 # Whoever has heard of it

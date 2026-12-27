@@ -10,7 +10,7 @@ import traceback
 
 from combat.busy import busy
 
-from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, fight, folds, forming, fresh, gm, great, ground, halls, heights, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, scars, sect, souls, standing, stones, treasures, trial, voice, walls, war
+from . import afar, arena, arts, atlas, beasts, book, caves, crossing, danger, dao, days, fight, folds, forming, fresh, gm, great, ground, halls, heights, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, scars, sect, souls, standing, stones, treasures, trial, voice, walls, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -44,6 +44,7 @@ ROOM = {**dict.fromkeys(("cross", "gate"), "230 words at most, in four"), **dict
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
+ENDS = {"bouts": days.won, "killing": days.struck, "war": war.decided, "hunt": beasts.hunted}  # what becomes of a fight where no player was
 GOES = ("climb", "part", "join")  # with these somebody leaves the others or comes to them
 WAKING = threading.Lock()  # a new page is read once: the first world reads it, and the others take it over
 READS, REMEMBERS = 8, 600  # as many texts at a time get their meaning, and as many meanings are kept at hand
@@ -67,6 +68,7 @@ class Table:
         self.meant: dict[str, list[float]] = {}
         self.pen = ThreadPoolExecutor(1)  # events that are written while the story is read
         self.arena, self.booked = ThreadPoolExecutor(8), {}  # fights that go on while the story is read: party -> who against whom -> how it goes
+        self.away = ThreadPoolExecutor(1)  # and those where no player is
         self.world.shelve(book.pages())
         self._begun()
         for land in mortal.LANDS:
@@ -489,6 +491,26 @@ class Table:
             days.go_on(self.world, land, self._embed)
         except OSError:
             pass  # nobody lives without the reader of meanings; the next turn tries again
+        self.away.submit(self._afar)
+
+    def _afar(self) -> None:
+        """Have the game fight out what has come to blows where no player is, two bouts at a time, so that whoever plays need not wait for it."""
+        world = self.world
+        while waiting := afar.waiting(world):
+            now, fights = waiting[0], []
+            land = mortal.region(now["land"])
+            try:
+                for ring in now["rings"]:
+                    with world.turn:
+                        booked = self._book(land, world.thing(now["place"]), [[world.thing(one) for one in side] for side in ring], now.get("caught", []), now["at"], 2)
+                    fights += booked.result()
+            except Exception:
+                traceback.print_exc()  # nobody hears of a fight that could not be fought
+            with world.turn, world.saving():
+                self._keep_sheets()
+                world.set("afar", afar.waiting(world)[1:])
+                if fights:
+                    ENDS[now["kind"]](world, land, now, fights)
 
     def _picture(self, party_id: int, player_id: int, line: int, kind: str, passage: str) -> None:
         """A picture of this passage, if it is worth one. It comes when it is ready, whatever is being told by then."""
@@ -625,10 +647,11 @@ class Table:
 
     def _prepare(self, scene: gm.Scene) -> None:
         """If it has come to a fight here, it begins while the player still waits for how it starts, and reads it. What nobody waits for any more is dropped."""
-        now, (needed, later) = scene.party["data"].get("fight"), great.meanwhile(scene)
+        world, now, (needed, later) = self.world, scene.party["data"].get("fight"), great.meanwhile(scene)
         had = {key: one for key, one in self.booked.get(scene.party["id"], {}).items() if not (one.done() and one.exception())}  # what went wrong is tried again
         wanted = ([now["sides"]] if now and "match" not in now else []) + needed + later
-        self.booked[scene.party["id"]] = {key: had.get(key) or self._book(scene, sides) for sides in wanted for key in [self._as_they_are(scene, sides)]}
+        self.booked[scene.party["id"]] = {key: had.get(key) or self._book(scene.land, world.thing(scene.place["id"]), [fight.fighters(scene, side) for side in sides], self._caught(scene), world.now)
+                                          for sides in wanted for key in [self._as_they_are(scene, sides)]}
 
     def _fought(self, scene: gm.Scene, sides: list[list[int]]) -> list[dict]:
         return self.booked[scene.party["id"]].pop(self._as_they_are(scene, sides)).result()
@@ -641,17 +664,17 @@ class Table:
         """Whoever knows nothing yet of the fight that is about to start."""
         return (scene.party["data"].get("fight") or {}).get("caught", [])
 
-    def _book(self, scene: gm.Scene, sides: list[list[int]]) -> Future:
-        """The place gets its ground and everybody in a fight their sheet, and then it is fought."""
-        caught, sides = self._caught(scene), [[{**one, "data": {**one["data"]}} for one in fight.fighters(scene, side)] for side in sides]
-        others, place = [one for side in sides for one in side if one["kind"] == "person"], self.world.thing(scene.place["id"])
+    def _book(self, land: dict, place: dict, sides: list[list[dict]], caught: list[int], at: int, many: int = arena.AT_ONCE) -> Future:
+        """The place gets its ground and everybody in a fight their sheet, and then it is fought, ``many`` bouts at a time."""
+        sides = [[{**one, "data": {**one["data"]}} for one in side] for side in sides]
+        others = [one for side in sides for one in side if one["kind"] == "person"]
         if "ground" not in place["data"] and place["id"] not in self.made:
             self.made[place["id"]] = self.arena.submit(ground.laid, place, sum(sides, []), self.model())
         days.born(self.world, [one for one in others if "beast" not in one["data"]], self._embed)  # a sheet is made from a life
         for one in others:
             if one["id"] not in self.made:
                 self.made[one["id"]] = self.tailor.submit(self._sheet, one, treasures.among(self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", one["id"])))
-        return self.arena.submit(self._fight_out, sides, {one["id"]: self.made[one["id"]] for one in [place, *others] if one["id"] in self.made}, place, scene.land, self.world.now, caught)
+        return self.arena.submit(self._fight_out, sides, {one["id"]: self.made[one["id"]] for one in [place, *others] if one["id"] in self.made}, place, land, at, caught, many)
 
     def _sheet(self, one: dict, carries: list[dict]) -> dict:
         """Whoever has never fought gets a character of their own, and everybody has on them what they carry."""
@@ -666,17 +689,22 @@ class Table:
                 if not (made := self.made.pop(one)).exception():  # whatever could not be made is tried again when it is needed
                     self.world.change(one, data=self.world.thing(one)["data"] | made.result())
 
-    def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict, land: dict, at: int, caught: list[int]) -> list[dict]:
-        """More than two sides go against each other two by two until one is left, and every fight on the way is there, the last one last."""
+    def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict, land: dict, at: int, caught: list[int], many: int) -> list[dict]:
+        """More than two sides go against each other two by two until one is left, and every fight on the way is there, the last one last. The odd one out goes on."""
         fights = []
         for one in (one for one in [place, *sum(sides, [])] if one["id"] in sheets):
             one["data"] |= sheets[one["id"]].result()
         here = ground.now(place, land, at)
-        while len(sides) > 1:
-            pairs = [(pair, self.world.bodies.fight(pair, here, caught)) for pair in map(list, zip(sides[::2], sides[1::2]))]
-            went = [{"sides": pair, "on": great.ahead(pair, how.result()), **how.result()} for pair, how in pairs]
-            sides = [each["sides"][each["on"]] for each in went]
-            fights += went
+
+        def fought(pair: list[list[dict]]) -> dict:
+            how = self.world.bodies.fight(pair, here, caught).result()
+            return {"sides": pair, "on": great.ahead(pair, how), **how}
+
+        with ThreadPoolExecutor(many) as ring:
+            while len(sides) > 1:
+                went = list(ring.map(fought, map(list, zip(sides[::2], sides[1::2]))))
+                sides = [each["sides"][each["on"]] for each in went] + sides[len(went) * 2:]
+                fights += went
         return fights
 
     # What the game settles by itself, and then has told

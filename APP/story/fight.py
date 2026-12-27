@@ -420,10 +420,11 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         if hurt := [each for each in winners if each not in (one, winner) and left[each["id"]]["hp"] <= 0]:
             ends.append(HURT.format(hurt=listed(hurt), are="is" if len(hurt) == 1 else "are", winner=winner["name"]))
         end = " ".join(ends)
-    beside = fought.get("beside", ())
+    beside, also = fought.get("beside", ()), ""
     if "ring" in one["data"]:
         won = great.ahead(sides, fought)
-        end += great.fought(scene, marks, sides[won][0], fought)
+        more, also = great.fought(scene, marks, sides[won][0], sides, fought)
+        end += more
     journal.saw(scene, marks, everybody, fought["story"])
     used = {art["name"]: arts.does(art) for art in (*(art for each in everybody for art in (*arts.known(each), *arts.form(each))), *things)}
     if "hall" in now:
@@ -435,7 +436,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     for whose, bet in now.get("bets", {}).items():
         end += bets.settle(scene.beside(int(whose)), marks, bet, sides, [[level(each) for each in side] for side in sides], won)
     in_it, many = one in everybody, len(everybody) > 2
-    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside or "hall" in now or caved else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many
+    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside or "hall" in now or caved else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + also
     return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), sprung=now.get("sprung", ""), story=fought["story"], end="How it ended: " + end,
                        used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 

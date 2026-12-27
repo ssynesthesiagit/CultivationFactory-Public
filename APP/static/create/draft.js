@@ -15,10 +15,11 @@ export function taking(slots, choices, option) {
   return free ? {slot: free.slot, picks: [...picksIn(free, choices), option.id]} : null;
 }
 
-/** What the AI or the dice made of a draft, with everything the player keeps as it is now. */
-export function withKept(draft, made) {
-  const keep = (from, own) => ({...from, ...Object.fromEntries(draft.kept.filter(key => own?.[key]).map(key => [key, own[key]]))});
-  return {...draft, name: made.name, title: made.title, ...keep({}, {name: draft.name, title: draft.title}), choices: keep(made.choices, draft.choices), story: keep(made.story, draft.story), ...made.designs && {designs: made.designs}};
+/** What the AI or the dice made of the draft they were asked about, with what the player chose since. What was kept by then is in their
+    answer, and they may have filled up a place with room left in it. */
+export function withKept(asked, draft, made) {
+  const keep = (from, own, had) => ({...from, ...Object.fromEntries(draft.kept.filter(key => own?.[key] && own[key] !== had?.[key]).map(key => [key, own[key]]))});
+  return {...draft, ...keep({name: made.name, title: made.title}, {name: draft.name, title: draft.title}, asked), choices: keep(made.choices, draft.choices, asked.choices), story: keep(made.story, draft.story, asked.story), ...made.designs && {designs: made.designs}};
 }
 
 /** The draft after the rules answered: without what no longer fits, and with the picks the rules made by themselves.

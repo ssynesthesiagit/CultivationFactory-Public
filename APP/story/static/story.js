@@ -789,8 +789,8 @@ function riddle(one, free) {
 /** What is held next, or opens. On the day itself one can go there. */
 function greatDay(free) {
   const { what, name, about, at, when, prize, open } = view.great;
-  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: eight fight it out, two by two, with an hour in between. Every bout you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.`, war: `At ${at}. Three pushes, with an hour of quiet between them. You and whoever stands beside you fight in earnest, and the others around you do as well. If you stand to the end, it is paid.` }[what]),
-    prize ? el("details", {}, el("summary", {}, what === "sale" ? "The best of it: " : "For winning all three: ", el("strong", {}, prize.name)), ...lines(prize.text)) : null,
+  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}, two by two, with an hour in between. Every bout you win is paid, each better than the one before. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.`, war: `At ${at}. Three pushes, with an hour of quiet between them. You and whoever stands beside you fight in earnest, and the others around you do as well. If you stand to the end, it is paid.` }[what]),
+    prize ? el("details", {}, el("summary", {}, what === "sale" ? "The best of it: " : "For whoever is left: ", el("strong", {}, prize.name)), ...lines(prize.text)) : null,
     free && open ? button({ bouts: "Put your name down", sale: "Go to the sale", war: "Go out with them" }[what], () => send(what, "")) : null, free && open && what === "bouts" ? button("Only watch", () => send(what, "Watch"), "quiet") : null);
 }
 
