@@ -192,7 +192,7 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
     service = CombatService(ROOT, tmp_path)
     session = service.persistence.create_match(
         match_seed="OPENING-AFTER-SETUP", typed_bundles=(service._with_prefight(bundle, {owner: [karmic]}), foe_bundle()),
-        roster_setup={"primary_actor_ids": [owner, FOE], "team_by_actor": {owner: "team:a", FOE: "team:b"},
+        roster_setup={"primary_actor_ids": [owner, FOE], "team_by_actor": {owner: "team:factory", FOE: "team:opponents"},
                       "starting_positions": {owner: {"x": 3, "y": 6}},
                       "settings_presets_v1": {owner: [preset]}, "participant_control_modes": {owner: "LOCAL_AUTO"}},
         genesis_setup={owner: {"placement": placed, "resources": {qi: starting_qi}}},

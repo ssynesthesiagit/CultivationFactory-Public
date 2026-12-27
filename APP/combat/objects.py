@@ -62,6 +62,7 @@ import copy
 import re
 from typing import Any
 from factory_authoring.typed_mechanics import dice_for_cl
+from .relation_models import opposed
 from .gate2_runtime_models import Position, ZoneState
 from .read_queries import invariant_memo
 from .object_geometry import target_cells
@@ -789,7 +790,7 @@ def _shatters(engine: Any, mark: dict[str, Any], obj: Any) -> None:
 
     owner, action = engine.state.actors[mark["owner"]], engine.action_catalog[mark["source"]]
     near = {who.entity_id: who for who in engine.state.actors.values() if who.active and engine.grid.distance_ft(who.position, obj.position) <= 5}
-    foes = [key for key, who in near.items() if who.team_id != owner.team_id]
+    foes = [key for key, who in near.items() if opposed(who, owner)]
     for key in ask(engine, engine._active_intent, checkpoint_id(engine, "TURN", mark["source"] + "#broken"), owner, CHOICE + "object_broken", list(near),
                    labels={key: who.display_name for key, who in near.items()}, preferred=foes, default="first" if foes else "decline", allow_decline=True,
                    name=mark["mark"], prompt="It breaks: which creature beside it do the pieces strike?") if near else ():
@@ -1111,7 +1112,7 @@ def _burst(ctx: Any, obj: Any, burst: dict[str, Any]) -> None:
     if burst.get("who") == "self":
         creatures = [ctx.actor]
     elif burst.get("who") == "enemy":
-        creatures = sorted((one for one in creatures if one.team_id != ctx.actor.team_id and away(one) <= reach), key=away)[:1]
+        creatures = sorted((one for one in creatures if opposed(one, ctx.actor) and away(one) <= reach), key=away)[:1]
     else:
         creatures = [one for one in creatures if away(one) <= reach]
     for creature in creatures:

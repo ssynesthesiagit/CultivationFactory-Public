@@ -38,6 +38,7 @@ import copy
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
+from .relation_models import opposed
 from . import senses, damage_context, joined_areas, object_interaction, traps, concentration, zone_sources
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
@@ -511,7 +512,7 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(actor.position, feet // engine.grid.square_size_ft)
              if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))
              and (not spec.get("visible") or engine._line_of_sight_actor_to_cell(actor, cell))}
-    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
+    foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)]
     if spec.get("unoccupied"):  # nobody stands in the area it would fill
         there = [other.position for other in engine.state.actors.values() if other.active]
         cells = {key: cell for key, cell in cells.items() if all(engine.grid.distance_ft(cell, one) > spec["size_ft"] for one in there)}
@@ -666,7 +667,7 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
     engine, piece = ctx.engine, spec["second_area"]
     size = piece.get("size_ft") or next(feet for low, high, feet in piece["size_ft_by_cl"] if low <= int(ctx.numbers["cl"]) <= high)
     reach = piece.get("within_ft", 0) // engine.grid.square_size_ft
-    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != ctx.actor.team_id]
+    foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, ctx.actor)]
     name = str(spec.get("name") or ctx.action.display_name)
     plain = {**{key: value for key, value in spec.items() if key not in ("second_area", "blocks", "becomes", "at_once")}, "size_ft": size, "shape": piece.get("shape", "cube"),
              **({"inside": [], "triggers": [], "difficult": None, **piece["each"]} if piece.get("each") else {})}
@@ -1402,7 +1403,12 @@ def hostile_to(engine: Any, zone: ZoneState, actor: ActorState) -> bool:
     if zone.owner_id == MAP_OWNER:
         return True  # the map's own terrain takes no side
     owner = engine.state.actors.get(zone.owner_id)
-    return owner is not None and owner.team_id != actor.team_id
+    return owner is not None and opposed(owner, actor)
+
+
+def allied_to(engine: Any, zone: ZoneState, actor: ActorState) -> bool:
+    owner = engine.state.actors.get(zone.owner_id)
+    return owner is not None and owner.team_id == actor.team_id
 
 
 MAP_OWNER = "map"
@@ -1813,7 +1819,7 @@ def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[s
                 who = "any" if ruling["recipients"] == "everyone" else "hostile"
     if who == "self":  # "you", in your own area
         return creature.entity_id == zone.owner_id and allowed(engine, zone, creature, trigger)
-    return (who == "any" or (who == "ally") != hostile_to(engine, zone, creature)) and allowed(engine, zone, creature, trigger)
+    return (who == "any" or (allied_to if who == "ally" else hostile_to)(engine, zone, creature)) and allowed(engine, zone, creature, trigger)
 
 
 def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str, *, forced: bool = False) -> None:
@@ -2953,7 +2959,7 @@ def field_step(ctx, target):
                      target_id=target.entity_id)
         if chosen and chosen[0] != stay:
             ignored = [a.entity_id for a in ctx.engine.state.actors.values()
-                       if a.active and a.team_id != target.team_id]
+                       if a.active and opposed(a, target)]
             move(ctx.engine, target, destinations[chosen[0]], ctx.intent, feet, ignored, name=name)
 
 

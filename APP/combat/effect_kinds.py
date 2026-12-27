@@ -20,6 +20,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import Any, Callable
 
+from .relation_models import opposed
 from . import (
     action_geometry, deferred_damage, borrowed_abilities, borrowed_traits, ability_checks, blessings, action_availability, action_text as escape_options,
     area_safety, armour, attack_completion, attack_declaration, carry, concentration, condition_text, creature_attachment, creature_passage,
@@ -230,7 +231,7 @@ def piercing_area(ctx, row):
         raise ValueError('piercing_area requires a line')
     save = deepcopy(row['effects'][0])
     damage = next(e for e in save['on_fail'] if e['type'] == 'damage')
-    known = [t for t in ctx.targets if t.team_id != actor.team_id and can_see(engine, actor, t)]
+    known = [t for t in ctx.targets if opposed(t, actor) and can_see(engine, actor, t)]
     kinds = [str(k).upper() for k in damage.get('damage_types') or []]
     if len(kinds) > 1:
         # Only perceived recipients inform the automatic preference. The line
@@ -253,7 +254,7 @@ def piercing_area(ctx, row):
     shape = {**area, 'spreads': True}
     entries = []
     for creature in engine.state.actors.values():
-        if creature.active and (row.get('all_creatures') is True or creature.team_id != actor.team_id):
+        if creature.active and (row.get('all_creatures') is True or opposed(creature, actor)):
             cells = [position(p) for p in engine._actor_volume(creature) if te.in_area(engine, origin, aim, position(p), shape)]
             if cells:
                 entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 1, creature.entity_id, creature))
@@ -547,7 +548,7 @@ def _shove(ctx: Any, eff: dict[str, Any]) -> None:
         return
     ways = {f"{action.source_definition_id}|{foe.entity_id}": (action, foe) for action in engine.action_catalog.values()
             if action.owner_id == shover.entity_id and str(((action.parameters or {}).get("typed") or {}).get("unarmed_option")).startswith("shove_")
-            for foe in engine.state.actors.values() if foe.active and foe.team_id != shover.team_id and engine._distance_actor_to_actor(shover, foe) <= 5}
+            for foe in engine.state.actors.values() if foe.active and opposed(foe, shover) and engine._distance_actor_to_actor(shover, foe) <= 5}
     for key in ways and ask(engine, ctx.intent, checkpoint_id(engine, "shove", ctx.source, shover.entity_id), shover, CHOICE + "shove", list(ways), allow_decline=True,
                             labels={key: f"{action.display_name}: {foe.display_name}" for key, (action, foe) in ways.items()},
                             prompt=f"{ctx.action.display_name}: {shover.display_name} may shove an enemy.") or ():
@@ -577,7 +578,7 @@ def basic_action(ctx: Any, eff: dict[str, Any]) -> None:
         if wanted == "shove":
             _shove(mine, eff)
         elif wanted == "help":
-            foes = [who for who in engine.state.actors.values() if who.active and who.team_id != subject.team_id
+            foes = [who for who in engine.state.actors.values() if who.active and opposed(who, subject)
                     and engine._distance_actor_to_actor(subject, who) <= 5]
             if foes:
                 help_advantage(replace(mine, target=foes[0], targets=[foes[0]]), {})
@@ -628,7 +629,7 @@ def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = 
         if melee and "ranged" in str(next((row.get("attack_kind") for row in weapon.parameters["typed"]["effects"] if row.get("type") == "attack"), "")):
             continue
         for other in engine.state.actors.values():
-            if (other.active and other is not actor and (anyone or other.team_id != (chooser or actor).team_id) and only in (None, other)
+            if (other.active and other is not actor and (anyone or opposed(other, chooser or actor)) and only in (None, other)
                     and distance(engine, actor, other) <= reach
                     and engine._line_of_sight_actor_to_actor(actor, other)):
                 pairs[f"{key}|{other.entity_id}"] = (weapon, other)
@@ -1464,7 +1465,7 @@ def slide_spaces(ctx: Any, eff: dict[str, Any]) -> None:
         zone.affected_cells = zones._cells(engine, cell, zone.trigger_profile)
         republish(engine, zone, ctx.source)
         for other in engine.state.actors.values():
-            if other.active and other.team_id != ctx.actor.team_id and (set(engine._actor_cells(other)) & {(c.x, c.y) for c in set(zone.affected_cells) - before}):
+            if other.active and opposed(other, ctx.actor) and (set(engine._actor_cells(other)) & {(c.x, c.y) for c in set(zone.affected_cells) - before}):
                 met.setdefault(other.entity_id, other)
     for other in met.values():
         run_effects(replace(ctx, targets=[other], target=other), eff.get("effects") or [])

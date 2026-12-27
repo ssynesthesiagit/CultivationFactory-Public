@@ -72,7 +72,7 @@ def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
     bundles = [compile_character(doc, actor_id=actor) for doc, actor in zip(docs, ids)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
-    teams = {actor: "team:a" if i < 2 else "team:b" for i, actor in enumerate(ids)}
+    teams = {actor: "team:factory" if i < 2 else "team:opponents" for i, actor in enumerate(ids)}
     positions = dict(zip(ids, [{"x": 3, "y": 6}, {"x": 3, "y": 5},
                                {"x": 4, "y": 6}, {"x": 4, "y": 5}]))
     mid = combat._finish_factory_match(

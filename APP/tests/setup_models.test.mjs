@@ -165,7 +165,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
   // the panels by what they are rather than by position.
   const teamHost = host.children.find(node => node.className === 'tt-teams');
   const bars = teamHost.children.map(box => box.children.at(-1));
-  const sides = bars.map(bar => bar.querySelector('[data-team-save]').presetSides[0]);
+  const sides = bars.slice(0, 2).map(bar => bar.querySelector('[data-team-save]').presetSides[0]);  // the neutral side stays empty here
   sides.forEach((side, i) => {side.slots[0].who.value = characters[i].project_id; side.slots[0].prefight = new Set();});
   const foot = host.children.at(-1);
   const [openCreated, create] = foot.children.at(-1).children;

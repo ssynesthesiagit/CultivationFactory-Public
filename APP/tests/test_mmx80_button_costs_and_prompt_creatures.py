@@ -81,7 +81,7 @@ def _match(tmp_path, *talents):
     combat = CombatService(ROOT, tmp_path)
     match_id = combat._finish_factory_match(
         [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
-         compile_character(_sheet(), actor_id=H1_FOE)], [ME, H1_FOE], {ME: "team:a", H1_FOE: "team:b"},
+         compile_character(_sheet(), actor_id=H1_FOE)], [ME, H1_FOE], {ME: "team:factory", H1_FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 4, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [H1_FOE],
         control_modes={ME: "MANUAL", H1_FOE: "MANUAL"}, match_seed="MMX80", display_name="MMX80 costs",

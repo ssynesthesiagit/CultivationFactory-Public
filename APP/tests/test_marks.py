@@ -215,7 +215,7 @@ REACTOR_SHEET = {
 def _reaction_engine() -> Gate2Engine:
     bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY)
     return Gate2Engine(ROOT, match_seed="MARKS-REACTION-ENGINE", typed_bundles=(bundle, foe_bundle()),
-                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:factory", FOE: "team:opponents"}})
 
 
 def test_mark_gated_reaction_fires_only_against_a_creature_bearing_the_reactors_mark():
@@ -267,7 +267,7 @@ def test_a_marker_keeps_at_most_its_cap_and_the_oldest_mark_ends():
     assert caps["rising mark"] == 6 and caps["rivalry mark"] == 1  # PB 6 at CL17; "only one Rivalry Mark at a time"
     engine = Gate2Engine(ROOT, match_seed="MARK-CAP",
                          typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
-                         roster_setup={"primary_actor_ids": [ACTOR, FOE, FOE2], "team_by_actor": {ACTOR: "team:a", FOE: "team:b", FOE2: "team:b"}})
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE, FOE2], "team_by_actor": {ACTOR: "team:factory", FOE: "team:opponents", FOE2: "team:opponents"}})
     me = engine.state.actors[ACTOR]
     action = next(engine.action_catalog[a] for a in me.action_ids if ".weapon." in a)
     for target_id in (FOE, FOE2):
@@ -305,7 +305,7 @@ def test_yin_character_keeps_at_most_proficiency_bonus_waning_marks():
     engine = Gate2Engine(ROOT, match_seed="YIN-MARK-LIMIT",
                          typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2), foe_bundle(FOE3)),
                          roster_setup={"primary_actor_ids": [ACTOR, FOE, FOE2, FOE3],
-                                       "team_by_actor": {ACTOR: "team:a", FOE: "team:b", FOE2: "team:b", FOE3: "team:b"}})
+                                       "team_by_actor": {ACTOR: "team:factory", FOE: "team:opponents", FOE2: "team:opponents", FOE3: "team:opponents"}})
     me = engine.state.actors[ACTOR]
     action = next(engine.action_catalog[a] for a in me.action_ids if ".weapon." in a)
     for target_id in (FOE, FOE2, FOE3):
@@ -329,7 +329,7 @@ def _hold_engine(plan=None) -> Gate2Engine:
     bundle = compile_character(HOLD_SHEET, actor_id=REACTOR, typed_authority=HOLD_AUTHORITY, reaction_plan=plan)
     return Gate2Engine(ROOT, match_seed="MARKS-HOLD",
                        typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
-                       roster_setup={"primary_actor_ids": [REACTOR, FOE, FOE2], "team_by_actor": {REACTOR: "team:a", FOE: "team:b", FOE2: "team:b"}})
+                       roster_setup={"primary_actor_ids": [REACTOR, FOE, FOE2], "team_by_actor": {REACTOR: "team:factory", FOE: "team:opponents", FOE2: "team:opponents"}})
 
 
 def _attacked_by(engine: Gate2Engine, attacker_id: str) -> None:

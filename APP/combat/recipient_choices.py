@@ -14,6 +14,8 @@ from dataclasses import replace
 import re
 from typing import Any
 
+from .relation_models import opposed
+
 
 
 def apply(ctx):
@@ -161,7 +163,7 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
     candidates = sorted((row for row in pool if row.active and (spec.get("requires_visibility") is False
                          or ((spec.get("area_only") or spec.get("range_from_weapon")) and row.entity_id == ctx.actor.entity_id)
                          or stealth.sees(ctx.engine, ctx.actor, row))
-                         and (not spec.get("hostile_only") or row.team_id != ctx.actor.team_id)
+                         and (not spec.get("hostile_only") or opposed(row, ctx.actor))
                          and (not spec.get("requires_mark") or _bears_mark(ctx.actor, row, spec["requires_mark"]))
                          and (not spec.get("condition") or any(c.condition_id == te.CONDITION_PREFIX + spec["condition"]
                                                                  for c in row.conditions.values()))
@@ -174,13 +176,13 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
     if spec.get("automatic_hostile_only"):
         from .zones import uses_default_shape
         if uses_default_shape(ctx.engine, ctx.actor):
-            candidates = [row for row in candidates if row.team_id != ctx.actor.team_id]
+            candidates = [row for row in candidates if opposed(row, ctx.actor)]
     side = spec.get("automatic_side")
     if side and not needle.answerable(ctx.engine, ctx.actor):
         if side not in {"enemies", "allies", "allies_and_self"}:
             raise ValueError("invalid automatic recipient side")
         candidates = [row for row in candidates if (
-            row.team_id != ctx.actor.team_id if side == "enemies" else
+            opposed(row, ctx.actor) if side == "enemies" else
             row.team_id == ctx.actor.team_id and (side == "allies_and_self" or row.entity_id != ctx.actor.entity_id))]
     from .target_selection import target_count
 
@@ -421,12 +423,12 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
             candidates = [row for row in candidates if (known := knowledge(ctx.engine, ctx.actor, row)) is not None
                           and known.mode == 'DIRECT']
     elif automatic and not spec.get("automatic_friendly"):
-        candidates = [row for row in candidates if row.team_id != ctx.actor.team_id]
+        candidates = [row for row in candidates if opposed(row, ctx.actor)]
     if automatic and spec.get("perceived_only_for_automatic"):
         from .target_knowledge import can_see
         candidates = [row for row in candidates if can_see(ctx.engine, ctx.actor, row)]
     if spec.get("hostile_only"):
-        candidates = [row for row in candidates if row.team_id != ctx.actor.team_id]
+        candidates = [row for row in candidates if opposed(row, ctx.actor)]
     ids = [row.entity_id for row in candidates]
     labels = {row.entity_id: row.display_name for row in candidates}
     from .target_selection import target_count

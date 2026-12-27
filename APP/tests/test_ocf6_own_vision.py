@@ -105,7 +105,7 @@ def walled_yard(tmp_path_factory):
         "walls": [{"shape": "rect", "points": [[8, 0], [9, 7]], "filled": True}], "starts": {}})
     arena = combat.factory_arena("battlefield:map." + saved["map_id"])
     mid = combat._finish_factory_match(
-        bundles, ids, {MINE: "team:a", ALLY: "team:a", FOE: "team:b"},
+        bundles, ids, {MINE: "team:factory", ALLY: "team:factory", FOE: "team:opponents"},
         {MINE: {"x": 2, "y": 4}, ALLY: {"x": 12, "y": 4}, FOE: {"x": 13, "y": 4}},
         arena, [MINE, ALLY], [FOE],
         # The player drives MINE by hand; ALLY is an ally the AI plays for them.

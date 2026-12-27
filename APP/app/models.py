@@ -129,6 +129,11 @@ class TabletopActRequest(StrictModel):
     menu_read: TabletopMenuRead | None = None
 
 
+class TabletopSideRequest(StrictModel):
+    actor_id: str
+    team_id: str
+
+
 class TabletopPlaybackRequest(StrictModel):
     paused: StrictBool
 

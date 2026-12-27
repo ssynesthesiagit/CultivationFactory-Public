@@ -49,7 +49,7 @@ def table_fixture(tmp_path, *, owner_hp=1, abilities=None, plan=None, seed="MMX8
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
-        bundles, ids, {OWNER: "team:a", ALLY: "team:a", FOE: "team:b", SECOND: "team:b"},
+        bundles, ids, {OWNER: "team:factory", ALLY: "team:factory", FOE: "team:opponents", SECOND: "team:opponents"},
         {OWNER: {"x": 3, "y": 6}, ALLY: {"x": 2, "y": 6}, FOE: {"x": 4, "y": 6}, SECOND: {"x": 5, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [OWNER, ALLY], [FOE, SECOND],
         control_modes={actor_id: "MANUAL" for actor_id in ids}, match_seed=seed,
@@ -207,7 +207,7 @@ def _servant_engine(tmp_path=None, rider=False):
     bundle = compile_character(_sheet([SERVANT], cl=10), actor_id=OWNER)
     engine = Gate2Engine(ROOT, match_seed="MMX89-SEAM",
                          typed_bundles=(bundle, foe_bundle()),
-                         roster_setup={"primary_actor_ids": [OWNER, SHARED_FOE], "team_by_actor": {OWNER: "team:a", SHARED_FOE: "team:b"},
+                         roster_setup={"primary_actor_ids": [OWNER, SHARED_FOE], "team_by_actor": {OWNER: "team:factory", SHARED_FOE: "team:opponents"},
                                        "starting_positions": {OWNER: {"x": 3, "y": 6}, SHARED_FOE: {"x": 12, "y": 6}}})
     return engine, OWNER, SHARED_FOE
 

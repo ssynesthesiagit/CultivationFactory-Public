@@ -149,7 +149,7 @@ export function createPhone(table) {
     const seen = inView(), acting = seen.find(actor => actor.entity_id === table.actingId()) || seen.find(isOwned) || seen[0];
     if (!acting) return [];
     if (!isOwned(acting)) return [acting, ...seen.filter(isOwned).slice(0, 1)];
-    const foes = seen.filter(actor => actor.active && table.teamIndex(actor) !== table.teamIndex(acting));
+    const foes = seen.filter(actor => actor.active && ![2, table.teamIndex(acting)].includes(table.teamIndex(actor)));
     const away = actor => rulerMeasure(acting.position, actor.position).cells;
     return [acting, ...foes.sort((a, b) => away(a) - away(b)).slice(0, 1)];
   }

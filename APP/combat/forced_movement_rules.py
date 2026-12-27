@@ -19,6 +19,7 @@ from __future__ import annotations
 import math
 
 from .realm_bands import realm_of
+from .relation_models import opposed
 
 # The eight one-square steps a grid move can take.
 _STEPS = ((1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1))
@@ -103,7 +104,7 @@ def _own(ctx: Any, subject: Any, row: dict[str, Any], effect: dict[str, Any]) ->
 
 
 def _area(ctx: Any, subject: Any, zone: Any, owner: Any, row: dict[str, Any]) -> bool:
-    if row.get("who") == "hostile" and subject.team_id == owner.team_id:
+    if row.get("who") == "hostile" and not opposed(subject, owner):
         return False
     if row.get("pusher") == "owner" and ctx.actor.entity_id != owner.entity_id:
         return False

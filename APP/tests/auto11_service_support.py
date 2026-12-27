@@ -47,8 +47,8 @@ def fight(tmp_path, talents, *, victim_kit=PACK, thief_kit=PACK, seed="AUTO11F1-
     ``thief_kit``: a third fighter holding the same things is what lets a test tell two identical objects apart.
     """
     ids = [THIEF, VICTIM, ALLY, RIVAL] if (ally or rival) else [THIEF, VICTIM]
-    team = {THIEF: "team:a", VICTIM: "team:b",
-            **({ALLY: "team:a"} if ally else {}), **({RIVAL: "team:b"} if rival else {})}
+    team = {THIEF: "team:factory", VICTIM: "team:opponents",
+            **({ALLY: "team:factory"} if ally else {}), **({RIVAL: "team:opponents"} if rival else {})}
     where = {THIEF: {"x": 3, "y": 6}, VICTIM: {"x": 4, "y": 6},
              **({ALLY: {"x": 3, "y": 7}} if ally else {}), **({RIVAL: {"x": 2, "y": 6}} if rival else {})}
     docs = {THIEF: _doc(talents, kit=thief_kit, name="Thief"),

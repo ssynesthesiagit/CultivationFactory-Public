@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from .relation_models import opposed
 from .typed_executor import ABSENT, CONDITION_PREFIX, effect_subjects, _roll, _walk_rows, absent, active, bears_mark, run_effects
 
 MEMORY = "former_states"
@@ -299,8 +300,8 @@ def repeat_technique(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("anew"):
         zone, reach = _armament(engine, ctx.actor), max(5, int(action.range_ft or 0))
         places = {"self": ctx.actor.position, **({"armament": zone.center} if zone else {})}
-        hostile = any(one.team_id != caster.team_id for one in targets) or not targets
-        near = {key: [one for one in state.actors.values() if one.active and (one.team_id != ctx.actor.team_id) == hostile
+        hostile = any(opposed(one, caster) for one in targets) or not targets
+        near = {key: [one for one in state.actors.values() if one.active and (opposed(one, ctx.actor)) == hostile
                       and engine._distance_actor_to_cell(one, at) <= reach] for key, at in places.items()}
         ways = [key for key in places if near[key]]
         if not ways:

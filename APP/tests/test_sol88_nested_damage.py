@@ -42,7 +42,7 @@ def _table(tmp_path, initial_damage, periodic_damage):
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
-        bundles, [SOURCE, TARGET, ALLY], {SOURCE: "team:b", TARGET: "team:a", ALLY: "team:a"},
+        bundles, [SOURCE, TARGET, ALLY], {SOURCE: "team:opponents", TARGET: "team:factory", ALLY: "team:factory"},
         {SOURCE: {"x": 3, "y": 6}, TARGET: {"x": 4, "y": 6}, ALLY: {"x": 4, "y": 7}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [SOURCE, TARGET, ALLY], [],
         control_modes={aid: "MANUAL" for aid in (SOURCE, TARGET, ALLY)},

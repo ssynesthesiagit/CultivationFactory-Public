@@ -41,6 +41,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from itertools import combinations
 from typing import Any, Iterator, NamedTuple
+from .relation_models import opposed
 from . import typed_executor
 from .read_queries import memo
 from .source_compilation import has_trait
@@ -827,7 +828,7 @@ def passed_foes(ctx, squares):
 
     engine, actor = ctx.engine, ctx.actor
     standing = [actor.model_copy(update={"position": square}) for square in squares]
-    return [foe for foe in actors_for(engine, actor) if foe.active and foe.team_id != actor.team_id
+    return [foe for foe in actors_for(engine, actor) if foe.active and opposed(foe, actor)
             and any(engine._target_in_range(at, foe, ctx.action) and line_of_effect(engine, at, target=foe) for at in standing)]
 
 

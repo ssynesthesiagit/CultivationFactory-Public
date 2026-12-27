@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 
+from .relation_models import opposed
 from .effect_harm import rows, children, classify_effect
 from .area_recipient_rules import is_martial, recipient_override
 
@@ -585,7 +586,7 @@ def harmful_area_subject_allowed(actor, subject, area, effect, *, explicit_self=
         return not effect.get("exclude_self") and (scope in {"all", "creatures_in_area"}
                                                     or (bool(area.get("include_self")) and effect.get("applies_to") != "enemies_in_area"))
     if scope in {"hostile", "enemies_in_area"}:
-        return subject.team_id != actor.team_id
+        return opposed(subject, actor)
     if scope in {"ally", "allies", "allies_in_area"}:
         return subject.team_id == actor.team_id
     return scope in {"all", "creatures_in_area"}

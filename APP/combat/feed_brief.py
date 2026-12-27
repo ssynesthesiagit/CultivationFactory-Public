@@ -102,7 +102,7 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
             return "The attack missed after defenses" if payload.get("hit_after_recheck") is False else ""
         words = reaction_words(payload, actor, targets, source)
         return words.rstrip(".") + "; the attack missed" if payload.get("hit_after_recheck") is False else words
-    if event_type in {"SUMMONS_COMMANDED", "SUMMON_APPEARED"}:
+    if event_type in {"SUMMONS_COMMANDED", "SUMMON_APPEARED", "ACTOR_SIDE_CHANGED"}:
         return summary
     if event_type == "SAVE_ROLLED":
         success, dc = payload.get("success"), payload.get("dc")

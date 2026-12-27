@@ -14,6 +14,7 @@ require sight.
 
 from typing import Any
 
+from .relation_models import opposed
 from .history_feed import note
 from . import zones
 
@@ -56,7 +57,7 @@ def nearest_foes(engine, actor, at=None):
 
     feet = {other.entity_id: engine._distance_actor_to_actor(actor, other, actor_position=at or actor.position)
             for other in engine.state.actors.values()
-            if other.active and other.team_id != actor.team_id and can_see(engine, actor, other)}
+            if other.active and opposed(other, actor) and can_see(engine, actor, other)}
     return tuple(engine.state.actors[key] for key in sorted(feet) if feet[key] == min(feet.values()))
 
 

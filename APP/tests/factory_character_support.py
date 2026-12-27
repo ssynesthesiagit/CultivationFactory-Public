@@ -38,7 +38,7 @@ SHEET = {
 
 def _duel(bundle, seed, *, gap=1):
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
-                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})
+                         roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:factory", FOE: "team:opponents"}})
     me, foe = engine.state.actors[ACTOR], engine.state.actors[FOE]
     me.position, foe.position = me.position.model_copy(update={"x": 3, "y": 6}), foe.position.model_copy(update={"x": 3 + gap, "y": 6})
     engine.state.current_actor_id = ACTOR
@@ -52,7 +52,7 @@ def factory_engine(seed, *, foes=(FOE, FOE2, FOE3), foe_hp=200, **engine_options
     bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe) for foe in foes))
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=bundles,
                          roster_setup={"primary_actor_ids": [ACTOR, *foes],
-                                       "team_by_actor": {ACTOR: "team:a", **{foe: "team:b" for foe in foes}}},
+                                       "team_by_actor": {ACTOR: "team:factory", **{foe: "team:opponents" for foe in foes}}},
                          **engine_options)
     for foe in foes:
         engine.state.actors[foe].maximum_hp = engine.state.actors[foe].current_hp = foe_hp
@@ -71,7 +71,7 @@ def factory_match(persistence, seed, *, foes=(FOE,), **options):
         typed_bundles=bundles,
         roster_setup={
             "primary_actor_ids": [ACTOR, *foes],
-            "team_by_actor": {ACTOR: "team:a", **{foe: "team:b" for foe in foes}},
+            "team_by_actor": {ACTOR: "team:factory", **{foe: "team:opponents" for foe in foes}},
             "starting_positions": {ACTOR: {"x": 1, "y": 1},
                                    **{foe: {"x": 5 + 2 * n, "y": 5} for n, foe in enumerate(foes)}},
             "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"},

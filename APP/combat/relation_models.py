@@ -7,6 +7,14 @@ from .models import StrictModel
 
 Relation = Literal['ALLY', 'ENEMY', 'NEUTRAL']
 Opposition = Literal['GENUINE', 'STAGED', 'UNKNOWN']
+NEUTRAL_TEAM = 'team:neutral'
+# The sides of a fight: what the table calls each and which of its colours it wears.
+SIDES = {'team:factory': ('Your characters', 0), 'team:opponents': ('Opponents', 1), NEUTRAL_TEAM: ('Neutral', 2)}
+
+
+def opposed(a, b) -> bool:
+    """Whether two creatures are on opposing sides; somebody neutral is on nobody's side."""
+    return a.team_id != b.team_id and NEUTRAL_TEAM not in (a.team_id, b.team_id)
 
 
 class Relations(StrictModel):

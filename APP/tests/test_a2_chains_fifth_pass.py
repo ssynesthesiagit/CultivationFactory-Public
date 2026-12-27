@@ -348,7 +348,7 @@ def test_ai_area_excludes_unperceived_enemy_inside_radius(tmp_path):
     bundles=[compile_character(docs[who],actor_id=who,reaction_plan={'ask':True} if who==S.THIEF else None) for who in ids]
     combat=CombatService(S.ROOT,tmp_path);table=TabletopService(combat,tmp_path)
     arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
-    mid=combat._finish_factory_match(bundles,ids,{who:'team:a' if who in (S.THIEF,S.ALLY) else 'team:b' for who in ids},where,arena,[S.THIEF],[who for who in ids if who!=S.THIEF],control_modes={who:'MANUAL' for who in ids},match_seed='A2SCOUNDRE-perception',display_name='Scoundrel perception',maximum_rounds=10)['match_id']
+    mid=combat._finish_factory_match(bundles,ids,{who:'team:factory' if who in (S.THIEF,S.ALLY) else 'team:opponents' for who in ids},where,arena,[S.THIEF],[who for who in ids if who!=S.THIEF],control_modes={who:'MANUAL' for who in ids},match_seed='A2SCOUNDRE-perception',display_name='Scoundrel perception',maximum_rounds=10)['match_id']
     S.to_thief(table,mid)
     engine=S.engine(combat,mid)
     from combat.target_knowledge import can_see
@@ -478,7 +478,7 @@ def _drunken_fight(ids, *, foe_at=(4, 6)):
     engine = Gate4ControllerEngine(
         ROOT, match_seed="C10", typed_bundles=tuple(bundles),
         roster_setup={"primary_actor_ids": [_DRUNKEN_ME, FOE],
-                      "team_by_actor": {_DRUNKEN_ME: "team:a", FOE: "team:b"},
+                      "team_by_actor": {_DRUNKEN_ME: "team:factory", FOE: "team:opponents"},
                       "starting_positions": {_DRUNKEN_ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(_DRUNKEN_ME)
     engine.state.current_actor_id = _DRUNKEN_ME

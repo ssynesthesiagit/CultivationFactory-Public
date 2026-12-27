@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .relation_models import opposed
+
 
 def _mouths(zone: Any) -> tuple[list[Any], list[Any]]:
     far = {tuple(cell) for cell in zone.trigger_profile.get("far_end") or ()}
@@ -54,7 +56,7 @@ def open_far_end(ctx: Any, row: dict[str, Any]) -> None:
     if not spots:
         ctx.rider(f"{ctx.action.display_name}: there is no place for the far opening.")
         return
-    foes = [a.position for a in engine.state.actors.values() if a.active and a.team_id != actor.team_id] or [actor.position]
+    foes = [a.position for a in engine.state.actors.values() if a.active and opposed(a, actor)] or [actor.position]
     spots.sort(key=lambda cell: min(engine.grid.distance_ft(cell, foe) for foe in foes))
     chosen = ask(engine, ctx.intent, checkpoint_id(engine, "far_end", actor.entity_id), actor, CHOICE + "teleport_destination",
                  [cell_id(cell) for cell in spots], preferred=[cell_id(spots[0])], required=True, name=ctx.action.display_name,
@@ -77,7 +79,7 @@ def _through_own(ctx: Any, row: dict[str, Any]) -> None:
     here = [zone for zone in areas if zones.actor_inside_zone(engine, mover, zone)]
     ways = {zone.zone_id: zone for zone in areas if zone not in here
             and any(engine.grid.distance_ft(zone.center, start.center) <= int(row["within_ft"]) for start in here)}
-    foes = [a.position for a in engine.state.actors.values() if a.active and a.team_id != mover.team_id] or [mover.position]
+    foes = [a.position for a in engine.state.actors.values() if a.active and opposed(a, mover)] or [mover.position]
     ids = sorted(ways, key=lambda key: min(engine.grid.distance_ft(ways[key].center, foe) for foe in foes))
     if not ids or mover.movement_remaining_ft < int(row["cost_ft"]):
         return

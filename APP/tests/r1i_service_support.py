@@ -58,7 +58,7 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
     if arena_edit is not None:
         arena = {**arena}
         arena_edit(arena)
-    mid = combat._finish_factory_match(bundles, ids, {aid: "team:a" if aid == OWNER or aid in allies else "team:b" for aid in ids},
+    mid = combat._finish_factory_match(bundles, ids, {aid: "team:factory" if aid == OWNER or aid in allies else "team:opponents" for aid in ids},
         positions or {OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, SECOND: {"x": 5, "y": 6}},
         arena, [OWNER], ids[1:],
         control_modes={aid: "MANUAL" for aid in ids}, match_seed=seed, display_name="R1i", maximum_rounds=10)["match_id"]

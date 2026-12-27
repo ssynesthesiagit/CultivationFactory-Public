@@ -44,7 +44,7 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
     bundles = (compile_character(sheet(talents), actor_id=OWNER, summon_plan={'beasts': ['wolf']}), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVEREJECT-TABLE-'+kind, typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
-            'team_by_actor': {OWNER: 'team:a', ENEMY: 'team:b'},
+            'team_by_actor': {OWNER: 'team:factory', ENEMY: 'team:opponents'},
             'starting_positions': {OWNER: {'x': 2, 'y': 7}, ENEMY: {'x': 17, 'y': 7}}})
     mid = session.match_id
     for who in (OWNER, ENEMY):
@@ -97,7 +97,7 @@ def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypa
     bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
     session = combat.persistence.create_match(match_seed='MOVECOMMIT-SNAPSHOT-LOAD', typed_bundles=bundles,
         battlefield=battlefield, roster_setup={'primary_actor_ids': [OWNER, ENEMY],
-            'team_by_actor': {OWNER: 'team:a', ENEMY: 'team:b'},
+            'team_by_actor': {OWNER: 'team:factory', ENEMY: 'team:opponents'},
             'starting_positions': {OWNER: {'x': 2, 'y': 7}, ENEMY: {'x': 17, 'y': 7}}})
     mid = session.match_id
     for who in (OWNER, ENEMY):

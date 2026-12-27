@@ -32,6 +32,8 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
+from .relation_models import opposed
+
 SELECTOR_KEYS = frozenset({
     "who", "requires_mark", "requires_condition", "within_ft", "within_ft_of_first", "count",
 })
@@ -52,7 +54,7 @@ def _matches_relation(actor: Any, other: Any, who: str) -> bool:
     if who == "servant":  # a creature the user summoned
         return (other.summon or {}).get("owner") == actor.entity_id
     if who == "hostile":
-        return other.team_id != actor.team_id
+        return opposed(other, actor)
     raise ValueError(f"unknown who: {who!r}")
 
 

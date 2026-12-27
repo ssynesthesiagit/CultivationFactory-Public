@@ -57,7 +57,7 @@ def table_yard(tmp_path, obstacle, *, mode="cell", airborne=False, altitude=6, r
     # Seal intrinsic flight into synthetic input; do not wrap engine methods
     # to grant it during a transaction. Starting altitude is independent.
     bundles[0]["actor_template"].update(fly_speed_ft=30, hover=True)
-    mid = combat._finish_factory_match(bundles, ids, {ids[0]: "team:a", ids[1]: "team:b"},
+    mid = combat._finish_factory_match(bundles, ids, {ids[0]: "team:factory", ids[1]: "team:opponents"},
         {ids[0]: {"x": 2, "y": 3, "z": altitude if airborne else 0}, ids[1]: {"x": 5, "y": 3}}, arena, [ids[0]], [ids[1]],
         control_modes={aid: "MANUAL" for aid in ids}, match_seed="FLIGHTSIGHT", display_name="Flight sight",
         maximum_rounds=10)["match_id"]

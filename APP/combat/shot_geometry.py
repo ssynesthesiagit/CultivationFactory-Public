@@ -6,6 +6,7 @@ ignore_sight routes are for source-backed attacks that need location, not sight.
 """
 from contextlib import contextmanager
 from copy import deepcopy
+from .relation_models import opposed
 from .gate2_runtime_models import Position
 from .attack_reach import maximum
 from .effect_cover import rays
@@ -103,7 +104,7 @@ def bent(engine, actor, target, action):
     corners=sorted({(x+dx,y+dy) for x,y in walls for dx in (-1,1) for dy in (-1,1) if free(x+dx,y+dy) and free(x+dx,y) and free(x,y+dy)})
     corners=[Position(x=x,y=y,z=start.z) for x,y in corners]
     armor={(foe.position.x,foe.position.y):foe.armor_class for foe in engine.state.actors.values()
-           if any(row.get('bends_off') for row in rules) and foe.active and foe.team_id!=actor.team_id and foe is not target}
+           if any(row.get('bends_off') for row in rules) and foe.active and opposed(foe, actor) and foe is not target}
     corners+=[Position(x=x,y=y,z=start.z) for x,y in armor]
     turns=lambda a,b,c: (b.x-a.x)*(c.x-b.x)+(b.y-a.y)*(c.y-b.y)>=0
     feet=lambda path: sum(engine.grid.distance_ft(a,b) for a,b in zip(path,path[1:]))

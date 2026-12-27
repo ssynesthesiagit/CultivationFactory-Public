@@ -23,6 +23,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .relation_models import opposed
+
 
 _PIECES_PER_UNIT = {
     "tianxia.mortal.gear.arrows_20": 20,
@@ -377,7 +379,7 @@ def _area_targets(ctx: Any, row: dict[str, Any]) -> int:
     cells = area_cells(engine, actor.position, aim.position,
                        {"shape": str(row.get("shape") or "sphere"), "size_ft": int(row.get("area_ft") or 0)})
     return sum(1 for other in engine.state.actors.values()
-               if other.active and other.team_id != actor.team_id and other.position in cells)
+               if other.active and opposed(other, actor) and other.position in cells)
 
 
 def _compiled_record(engine: Any, actor: Any, item_id: str) -> dict[str, Any] | None:

@@ -31,7 +31,7 @@ def fixture(tmp_path, mids, *, seed, foe_score, configure):
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
-        bundles, ids, {P: "team:a", F: "team:b"},
+        bundles, ids, {P: "team:factory", F: "team:opponents"},
         {P: {"x": 3, "y": 6}, F: {"x": 6, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [P], [F],
         control_modes={i: "MANUAL" for i in ids}, match_seed=seed,
