@@ -2,6 +2,7 @@
 from combat import effect_cover, zones
 from combat.effect_cover import covered_levels
 from combat.typed_executor import bears_mark
+from combat.weapon_delivery import available_weapons
 from tests.h1_support import ALLY, FOE, ME, script, use
 from tests.test_powers_uf_ink import MINUTE, damage, fight, holds, place, press
 from tests.test_reaction_effects_r6 import _typed_action, _use
@@ -115,7 +116,15 @@ def test_what_a_state_looks_past():
     strike = next(iter(f.e.action_catalog.values()))
     f._give(ME, {"type": "condition", "condition": "state.lens_sight", "applies_to": "self", "duration": MINUTE,
                  "condition_data": {"rule": {"half_cover_ignored": True}}})
-    assert [covered_levels(f.me, f.foe, strike, cover) for cover in (2, 5)] == [2, None]
+    assert [covered_levels(f.e, f.me, f.foe, strike, cover) for cover in (2, 5)] == [2, None]
+
+
+def test_a_weapon_that_steps_cover_down():
+    """Pursuant Shot: one grade less for the shots of the mandated weapon. The question for its name used to stop the fight."""
+    f = fight("IMBUEMENT_BASE_PLACE_MANDATE", "tianxia.talent.imbuement.guided_vessel_venom_retuning")
+    press(f, "Place Mandate: Pursuant Shot", target=ME)
+    assert {arm.display_name: covered_levels(f.e, f.me, f.foe, arm, 5) for arm in available_weapons(f.e, f.me, ()).values()} == {
+        "Unarmed Strike": 1, "Grab an improvised weapon": None}
 
 
 def test_a_lens_dulls_one_attack_through_it():

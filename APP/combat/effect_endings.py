@@ -1558,7 +1558,8 @@ def _whole_effects(holder: Any, rows: list) -> list:
 
 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
-    """A ward (a state, e.g. until scene end) bars the same condition from its maker after ending or suppressing it."""
+    """A ward (a state, e.g. until scene end) bars the same condition from its maker after ending or suppressing it.
+    A ``then`` state with ``record: true`` remembers which technique was ended for ``recorded_in``."""
     from . import typed_executor
 
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
@@ -1653,7 +1654,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if success and eff.get("resource_id"):  # "when this ends or suppresses an effect, gain one ..."
                 ctx.engine._gain_resource(ctx.actor, eff["resource_id"], 1, ctx.source)
             if success and eff.get("then"):  # what the user gets besides
-                typed_executor.run_effects(ctx, eff["then"])
+                typed_executor.run_effects(ctx, [{**row, "rule": {"recorded": item.source_definition_id}} if row.get("record") else row
+                                                 for row in eff["then"]])
             warded = eff.get("ward") and (success or eff.get("on_failure") == "suppress")
             if warded:
                 rule = {"immune_from": item.source_actor_id, "condition_immunities": [item.condition_id.removeprefix(CONDITION_PREFIX)]}

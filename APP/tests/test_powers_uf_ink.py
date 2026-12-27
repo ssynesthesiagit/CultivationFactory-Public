@@ -122,8 +122,8 @@ def test_an_area_answers_what_happens_in_it():
     before = len(f.e.events)
     f.foe_misses(ALLY)
     assert damage(f.e.events[before:], FOE) == [f.me.proficiency_bonus]
-    assert covered_levels(f.me, f.foe, next(iter(f.e.action_catalog.values())), 5) == 2
-    assert covered_levels(f.foe, f.me, next(iter(f.e.action_catalog.values())), 5) is None
+    assert covered_levels(f.e, f.me, f.foe, next(iter(f.e.action_catalog.values())), 5) == 2
+    assert covered_levels(f.e, f.foe, f.me, next(iter(f.e.action_catalog.values())), 5) is None
 
     f = fight(T + "lightning.court_of_charged_paths_domain", two_foes=True)
     place(f, FOE, 2), place(f, ALLY, 3)

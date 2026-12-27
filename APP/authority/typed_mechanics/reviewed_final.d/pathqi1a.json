@@ -2171,7 +2171,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis": {
    "text_sha256": "bd13bfb827e98caf4cf08aa8c24f1ac774a927ff541f2d24bab898253a8421ec",
@@ -2246,7 +2246,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": "once_per_scene",
    "holds": {
     "state": "transcendent_state",

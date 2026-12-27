@@ -266,6 +266,7 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None, safe
 
 
 def _fall(engine, actor, cause, intent, dice, safe):
+    """Report fall_damage_less as damage_reduced by the fall's end, e.g. 4 points prevented on landing."""
     # Each arrival is a native forced entry, in the accepted action transaction.
     # Entry may remove provisional support. Continue below it before calculating
     # one damage packet for the complete descent; zone receipts still enforce
@@ -317,7 +318,7 @@ def _fall(engine, actor, cause, intent, dice, safe):
         immune = upright = True
     from .source_compilation import _traits
     upright = upright or any(_traits(engine, actor, "lands_upright")) and not incapacitated(actor)
-    amount = 0
+    amount = prevented = 0
     if not immune:
         from .typed_executor import condition_rules
         ignored, less = cushion(engine, actor, distance)
@@ -326,6 +327,7 @@ def _fall(engine, actor, cause, intent, dice, safe):
             roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, counted//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
             engine._record_roll(roll)
             engine._append_event("DAMAGE_ROLLED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload=roll.model_dump(mode="json"))
+            prevented = min(less, roll.total)
             amount = max(0, roll.total - less) // (2 if any(rule.get("fall_damage_half") for rule in condition_rules(actor)) else 1)
     prior = (getattr(engine, "_fall_packet", None), getattr(engine, "_fall_land_prone", True), getattr(engine, "_fall_damage_taken", 0))
     engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = Fall(actor.entity_id, distance, cause), not upright, amount
@@ -347,6 +349,10 @@ def _fall(engine, actor, cause, intent, dice, safe):
     landed = supported(engine, actor)
     if landed and prone and not engine._has_condition(actor, "condition:typed.prone"):
         engine._apply_condition(actor, "condition:typed.prone", SOURCE, actor.entity_id, expires_on=None)
+    if landed and prevented:
+        from .typed_reactions import on_amount
+        on_amount(engine, {"kind": "damage_reduced", "actor": actor, "subject": actor, "amount": prevented, "left": amount,
+                           "damage_type": "BLUDGEONING", "source_id": SOURCE})
     suffix = f" It is still {destination.z*5} ft. above the ground." if not landed else " It climbs out at the nearest edge." if over else ""
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id,
         payload={"log": f"{actor.display_name} falls {distance} ft. and takes {taken} Bludgeoning damage.{suffix}",
@@ -364,8 +370,8 @@ def drop(engine, actor, intent=None):
         engine._deliberate_falls = prior
 
 
-def displace(engine, actor, steps, source, *, intent=None, settle_after=True, trigger_entry=False):
-    """An explicitly authorized launch/descent; no movement payment or OA."""
+def displace(engine, actor, steps, source, *, intent=None, settle_after=True, trigger_entry=False, willing=False):
+    """An explicitly authorized launch/descent; no payment or OA. ``willing`` counts it as the follower’s own movement."""
     if type(steps) is not int or type(trigger_entry) is not bool:
         raise ValueError("vertical displacement requires integer five-foot steps and boolean entry policy")
     if steps > 0 and not profile(engine, actor).can_ascend:
@@ -387,7 +393,7 @@ def displace(engine, actor, steps, source, *, intent=None, settle_after=True, tr
     if len(path) > 1:
         engine._append_event("MOVEMENT_COMMITTED", source, actor_id=actor.entity_id,
             payload={"destination": actor.position.model_dump(mode="json"), "path": [p.model_dump(mode="json") for p in path],
-                     "cost_ft": 0, "forced": True})
+                     "cost_ft": 0, "forced": not willing})
         if trigger_entry:
             from . import zones
             zones.on_moved(engine,actor,previous,actor.position,forced=True)

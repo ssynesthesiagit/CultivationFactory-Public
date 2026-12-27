@@ -27,10 +27,23 @@
       "end_effect": {
        "then": [
         {
-         "type": "gain_resource",
-         "applies_to": "self",
-         "resource_id": "resource:named.thunder_charge",
-         "flat": 2
+         "type": "choose_effects",
+         "name": "Ground the Ward",
+         "limit": "activation",
+         "count": 1,
+         "options": [
+          {
+           "label": "Recover 2 Charges",
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.thunder_charge",
+             "flat": 2
+            }
+           ]
+          }
+         ]
         },
         {
          "type": "state",
@@ -101,18 +114,36 @@
      "of": [
       "tianxia.subpath.body.adamant_thunderbolt_body.feature.adamantine_descent"
      ],
-     "damage": {
-      "at_least": {
-       "count": 34,
-       "sides": 10
-      },
-      "types": [
-       "lightning"
-      ]
-     },
      "rows": {
       "spend_pool_scaled": {
-       "per_unit": null
+       "reserve": {
+        "label": "Reserve 2 Charges",
+        "amount": 2,
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 34,
+           "sides": 10
+          },
+          "damage_types": [
+           "lightning"
+          ]
+         },
+         {
+          "part_of": "tianxia.subpath.body.adamant_thunderbolt_body.feature.heaven_breaking_knuckle",
+          "part": [
+           "effects",
+           0,
+           "effects",
+           1,
+           "on_fail",
+           0
+          ]
+         }
+        ]
+       }
       }
      }
     }
@@ -641,6 +672,38 @@
           {
            "type": "swap_places",
            "applies_to": "target"
+          },
+          {
+           "type": "redirect_miss",
+           "applies_to": "target",
+           "sure": true
+          }
+         ]
+        },
+        {
+         "type": "choose_effects",
+         "name": "Falling Fist",
+         "allow_decline": true,
+         "count": 1,
+         "options": [
+          {
+           "label": "Fall Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "self",
+             "condition": "prone"
+            },
+            {
+             "part_of": "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk",
+             "part": [
+              "effects",
+              5,
+              "effects",
+              0
+             ]
+            }
+           ]
           }
          ]
         }
@@ -699,17 +762,49 @@
         ],
         "effects": [
          {
-          "type": "stand_up",
-          "applies_to": "self"
-         },
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "condition": "prone"
+          "type": "choose_effects",
+          "name": "Wrong Foot",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Stand and knock Prone",
+            "effects": [
+             {
+              "type": "stand_up",
+              "applies_to": "self"
+             },
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "prone"
+             }
+            ]
+           }
+          ]
          }
         ]
        }
+      ],
+      "modes": [
+       {
+        "self": "prone",
+        "mode": "ADVANTAGE"
+       }
+      ],
+      "remove_modes": [
+       "DISADVANTAGE:prone"
       ]
+     },
+     "set": {
+      "reaction_target": null
+     },
+     "attack_targets": {
+      "who": "any",
+      "exclude_self": true,
+      "range_ft": "reach",
+      "sight": false,
+      "count": 1
      }
     }
    ]
@@ -826,7 +921,8 @@
       ]
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.eight_doors_slam_shut": {
    "text_sha256": "a9d7e0f68733499acb4c76d44855d604a623768e17733a346df9f5a234b2b721",
@@ -1209,7 +1305,27 @@
           "dragging"
          ]
         }
-       ]
+       ],
+       "rule": {
+        "per_hand": {
+         "size": "Huge",
+         "count": 2,
+         "holds": "size Large"
+        }
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.body.flesh_crucible.feature.crushing_grip"
+     ],
+     "rows": {
+      "extra_targets": {
+       "one_hand": true,
+       "choose": false,
+       "count": "any",
+       "sight": false
       }
      }
     }
@@ -1240,7 +1356,8 @@
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 40
+    "size_ft": 40,
+    "throw_hand": true
    },
    "target": null,
    "duration": {
@@ -1256,7 +1373,8 @@
      }
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.goruden.feature.a_thousand_golden_faces": {
    "text_sha256": "aaaad28c3161bde3bbb3ca2f01cacabbc8d208b525ad77c664c9a8ead3b31da1",
@@ -1770,10 +1888,40 @@
        ]
       },
       {
-       "type": "if_target_state",
-       "states": [
-        "partner 5 Draw the Net"
-       ],
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Tethered",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Draw the Net",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "collided",
+     "by": "self",
+     "about": "struck",
+     "subject": "marked Draw the Net",
+     "answers_own": true,
+     "of": [
+      "tianxia.subpath.body.heaven_binding_chain_body.feature.draw_the_net"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "sight": false,
+       "choose": false,
+       "range_ft": 0,
+       "bearing_mark": "Draw the Net",
        "effects": [
         {
          "type": "condition",
@@ -1792,24 +1940,12 @@
          ]
         }
        ]
-      },
-      {
-       "type": "mark",
-       "applies_to": "target",
-       "mark": "Tethered",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       }
-      },
-      {
-       "type": "spend_mark",
-       "mark": "Draw the Net",
-       "applies_to": "target"
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.reel_in_the_prison": {
    "text_sha256": "2e83bec44ab66ac7b23f45f1fe8126c9d42c9dd3de29dd7cecf2d7886541c768",
@@ -1899,7 +2035,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.a_second_mouth": {
    "text_sha256": "2cf3b0411d5c229c94db707181a154de08eea4204bc4a9226dd48df9a5704873",
@@ -1988,35 +2125,35 @@
        },
        "effects": [
         {
-         "type": "attack",
-         "attack_kind": "cultivation_ranged",
-         "count": 1,
-         "on_hit": [
+         "type": "use_kept",
+         "resource_id": "resource:named.devoured_essence",
+         "count": "paid",
+         "distinct": true,
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 26,
-            "sides": 10
-           },
-           "damage_types_from": "resource:named.devoured_essence",
-           "damage_types": [
-            "acid",
-            "cold",
-            "fire",
-            "force",
-            "lightning",
-            "necrotic",
-            "poison",
-            "psychic",
-            "radiant",
-            "thunder"
-           ],
-           "owner_chooses_type": true
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 26,
+              "sides": 10
+             },
+             "damage_types": "$kinds",
+             "owner_chooses_type": true
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "needs": "distinct 2 resource:named.devoured_essence",
+       "target": {
+        "kind": "enemy"
+       }
       },
       {
        "label": "Mixed Line",
@@ -2039,42 +2176,39 @@
        },
        "effects": [
         {
-         "type": "save",
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "applies_to": "creatures_in_area",
-         "on_fail": [
+         "type": "use_kept",
+         "resource_id": "resource:named.devoured_essence",
+         "count": "paid",
+         "distinct": true,
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 26,
-            "sides": 10
-           },
-           "damage_types_from": "resource:named.devoured_essence",
-           "damage_types": [
-            "acid",
-            "cold",
-            "fire",
-            "force",
-            "lightning",
-            "necrotic",
-            "poison",
-            "psychic",
-            "radiant",
-            "thunder"
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "creatures_in_area",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 26,
+              "sides": 10
+             },
+             "damage_types": "$kinds",
+             "owner_chooses_type": true
+            }
            ],
-           "owner_chooses_type": true
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target"
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "needs": "distinct 2 resource:named.devoured_essence"
       }
      ]
     }
@@ -3119,7 +3253,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.iron_shirt.feature.a_bell_without_a_clapper": {
    "text_sha256": "9fe19282b92c720155eba5593b74859c33566a4d8594daf92dee77bea3eace74",
@@ -5095,7 +5230,8 @@
      "own": "Reserved Star"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.oni_blood.feature.bite_the_mask": {
    "text_sha256": "b9f48e0fa5f55eaef4fa8bef55ca81eb1416bae62e158d12dca7a1f129b9343f",
@@ -5596,119 +5732,29 @@
    },
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "self",
-     "zone_spec": {
-      "name": "Starting Space",
-      "shape": "square",
-      "size_ft": 5,
-      "centered_on_self": true,
-      "duration": {
-       "kind": "until_end_of_turn"
-      }
-     }
-    },
-    {
-     "type": "state",
-     "name": "doubled_back",
-     "label": "The Road Doubles Back",
-     "applies_to": "target",
-     "duration": "until_end_of_turn"
-    },
-    {
-     "type": "save",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 34,
-        "sides": 10
-       },
-       "damage_types": [
-        "force"
-       ],
-       "damage_bonus_group": "returning_impact"
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 20,
-       "direction": "perpendicular"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "prone"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "damage_types": [
-        "force"
-       ]
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 5,
-       "direction": "perpendicular"
-      }
-     ]
-    },
-    {
-     "type": "move_to_aim",
-     "applies_to": "self",
-     "straight": true,
-     "distance_ft": 120,
-     "stopped": [
-      {
-       "type": "damage",
-       "applies_to": "self",
-       "formula": "2*cl",
-       "damage_types": [
-        "force"
-       ]
-      }
-     ]
-    },
-    {
-     "type": "creature_passage",
-     "applies_to": "self",
-     "duration": "until_end_of_turn"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 120,
-     "no_opportunity_attacks": true,
-     "ignore_difficult_terrain": true,
-     "optional": true,
-     "now": true
-    },
-    {
-     "type": "extra_targets",
-     "who": "hostile",
-     "count": "any",
-     "choose": false,
-     "range_ft": 5,
-     "beside_the_way": true,
-     "range_from_user": false,
-     "sight": false,
-     "requires_state": [
-      "not doubled_back"
-     ],
+     "type": "spend_pool_scaled",
+     "resource_id": "resource:named.momentum",
+     "counted_cost": 6,
      "effects": [
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Starting Space",
+        "shape": "sphere",
+        "size_ft": 5,
+        "centered_on_self": true,
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      },
+      {
+       "type": "state",
+       "name": "doubled_back",
+       "label": "The Road Doubles Back",
+       "applies_to": "target",
+       "duration": "until_end_of_turn"
+      },
       {
        "type": "save",
        "ability": "dex",
@@ -5759,21 +5805,124 @@
          "direction": "perpendicular"
         }
        ]
-      }
-     ]
-    },
-    {
-     "type": "if_state",
-     "applies_to": "self",
-     "states": [
-      "inside Starting Space"
-     ],
-     "effects": [
+      },
       {
-       "type": "gain_resource",
+       "type": "move_to_aim",
        "applies_to": "self",
-       "resource_id": "resource:named.momentum",
-       "flat": 3
+       "straight": true,
+       "distance_ft": 120,
+       "stopped": [
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "formula": "2*cl",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "move_to_aim",
+       "applies_to": "self",
+       "straight": true,
+       "distance_ft": 120,
+       "stopped": [
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "formula": "2*cl",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "aim_again": true,
+       "beside_ft": 5
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_ft": 0,
+       "sight": false,
+       "requires_state": [
+        "not doubled_back"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 34,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ],
+           "damage_bonus_group": "returning_impact"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "direction": "perpendicular"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "perpendicular"
+          }
+         ]
+        }
+       ],
+       "area_only": true
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.momentum",
+         "formula": "half_pool_spent"
+        }
+       ],
+       "states": [
+        "by 0 Starting Space"
+       ]
+      },
+      {
+       "type": "end_areas",
+       "own": "Starting Space"
       }
      ]
     }
@@ -6436,44 +6585,73 @@
          "label": "Lift and pursue",
          "effects": [
           {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "direction": "up",
-           "distance_ft": 15
-          },
-          {
-           "type": "reaction_move",
-           "applies_to": "self",
-           "direction": "toward",
-           "distance_ft": "speed",
-           "no_opportunity_attacks": true
-          },
-          {
-           "type": "attack",
-           "attack_kind": "unarmed",
-           "strike_with": "unarmed",
-           "count": 1,
-           "on_hit": [
-            {
-             "type": "damage",
-             "weapon_damage": true
-            },
+           "type": "with_reaction",
+           "effects": [
             {
              "type": "forced_movement",
              "applies_to": "target",
              "direction": "up",
-             "distance_ft": 30
-            },
-            {
-             "type": "movement",
-             "applies_to": "self",
-             "distance_ft": 30,
-             "mode": "fly",
-             "no_opportunity_attacks": true
+             "distance_ft": 15,
+             "follow": true,
+             "before_fall": [
+              {
+               "type": "state",
+               "name": "lifted",
+               "applies_to": "target",
+               "duration": "until_end_of_turn",
+               "rule": {
+                "flight_suspended": true
+               }
+              },
+              {
+               "type": "attack",
+               "attack_kind": "unarmed",
+               "strike_with": "unarmed",
+               "count": 1,
+               "on_hit": [
+                {
+                 "type": "damage",
+                 "weapon_damage": true
+                },
+                {
+                 "type": "paid_option",
+                 "name": "Kick and follow",
+                 "ways": [
+                  []
+                 ],
+                 "effects": [
+                  {
+                   "type": "forced_movement",
+                   "applies_to": "target",
+                   "direction": "up",
+                   "distance_ft": 30,
+                   "follow": true,
+                   "before_fall": [
+                    {
+                     "type": "same_effects",
+                     "of": "tianxia.subpath.body.sky_treading_tendon_school.feature.heel_above_the_clouds",
+                     "only_with": "tianxia.subpath.body.sky_treading_tendon_school.feature.heel_above_the_clouds"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "remove_condition",
+               "condition": "state.lifted",
+               "applies_to": "target"
+              }
+             ],
+             "optional_distance_ft": 15
             }
            ]
           }
-         ]
+         ],
+         "while": "can_react",
+         "once": "round",
+         "once_group": "tianxia.subpath.body.sky_treading_tendon_school.feature.pursuit_without_horizon"
         }
        ]
       }
@@ -6496,67 +6674,51 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": [],
-   "upgrades": [
+   "effects": [
     {
-     "of": [
-      "tianxia.subpath.body.sky_treading_tendon_school.feature.heaven_kicking_leg"
-     ],
-     "attack": {
-      "on_hit": [
+     "type": "paid_option",
+     "name": "Heel Above the Clouds",
+     "talent": "heel_above_the_clouds",
+     "limit": "once_per_turn",
+     "ways": [
+      [
        {
-        "type": "choose_effects",
-        "name": "Heel Above the Clouds",
-        "count": 1,
-        "allow_decline": true,
-        "options": [
-         {
-          "label": "Dive",
-          "costs": [
-           [
-            "resource:core.stamina",
-            8
-           ]
-          ],
-          "effects": [
-           {
-            "type": "state",
-            "name": "falling_heel",
-            "applies_to": "self",
-            "duration": "until_end_of_turn"
-           },
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "direction": "down",
-            "distance_ft": 120
-           },
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 34,
-             "sides": 10
-            },
-            "damage_types": [
-             "bludgeoning"
-            ]
-           },
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "prone"
-           }
-          ],
-          "while": "not falling_heel"
-         }
-        ]
+        "resource_id": "resource:core.stamina",
+        "amount": 8
        }
       ]
-     }
+     ],
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "down",
+       "distance_ft": 120,
+       "follow": true,
+       "on_collision": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 34,
+          "sides": 10
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ],
+       "optional_distance_ft": 120
+      }
+     ]
     }
-   ]
+   ],
+   "options": []
   },
   "tianxia.subpath.body.still_water_draw_body.feature.cut_across_the_wake": {
    "text_sha256": "dec474ff400957962532c9a722b42a2cb7e98d84890e6c09937ec26472dc2bc0",
@@ -7690,10 +7852,8 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "aimed",
+     "event": "attacked",
      "by": "enemy",
-     "actor": "not inside Heaven's Closed Gate",
-     "subject": "inside Heaven's Closed Gate",
      "to": "actor",
      "limit": "once_per_round",
      "optional": true,
@@ -7710,7 +7870,18 @@
          "weapon_damage": true
         },
         {
-         "type": "fail_act"
+         "type": "negate_attack"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "becomes": 0,
+         "expires_on": "END_OF_CURRENT_TURN"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         },
         {
          "type": "choose_effects",
@@ -7758,12 +7929,15 @@
            "label": "Mark",
            "effects": [
             {
-             "type": "mark",
+             "type": "creature_bar",
              "applies_to": "target",
-             "mark": "Challenged",
-             "duration": {
-              "kind": "until_start_of_your_next_turn"
-             }
+             "bar": {
+              "penalty": {
+               "mode": "DISADVANTAGE",
+               "vs": "others"
+              }
+             },
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
             }
            ]
           }
@@ -7771,7 +7945,8 @@
         }
        ]
       }
-     ]
+     ],
+     "each_post": "heaven's closed gate"
     }
    ],
    "options": []
@@ -7967,7 +8142,19 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.white_elephant_sovereign_body.feature.world_bearing_elephant_king"
+     ],
+     "lend": {
+      "world_bearing_elephant_king:trample": {
+       "subject": "not marked Remembered"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.the_reed_bends_back": {
    "text_sha256": "0e6c21032541854990a4d9302733606945a465ca9ca8bee8eb9ce74a36eddf38",
@@ -7998,6 +8185,12 @@
          "label": "Crescent Reaping Circle",
          "effects": [
           {
+           "type": "state",
+           "name": "reed_sweep",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          },
+          {
            "type": "cast_technique",
            "name": "The Reed Bends Back",
            "of": [
@@ -8006,6 +8199,34 @@
            "from": "left",
            "paid": true,
            "again": true
+          },
+          {
+           "type": "remove_condition",
+           "condition": "state.reed_sweep",
+           "applies_to": "self"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle"
+     ],
+     "rows": {
+      "choose_effects": {
+       "options": [
+        {
+         "label": "Pull 15 feet",
+         "while": "reed_sweep",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 15,
+           "direction": "toward"
           }
          ]
         }
@@ -8104,9 +8325,8 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "descends",
+     "event": "damage_reduced",
      "on": "self",
-     "least": 10,
      "while": "waterfall_stance",
      "effects": [
       {
@@ -8155,6 +8375,9 @@
         }
        ]
       }
+     ],
+     "of": [
+      "system:combat.falling"
      ]
     }
    ],
@@ -8319,59 +8542,69 @@
          "label": "Coil",
          "effects": [
           {
-           "type": "condition",
-           "condition": "grappled",
-           "applies_to": "target",
-           "duration": "one_minute"
+           "part_of": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.leviathan_s_womb",
+           "part": [
+            "effects",
+            8,
+            "effects",
+            0,
+            "on_fail",
+            0
+           ]
           },
           {
-           "type": "ongoing",
-           "condition": "crushing_coil",
-           "base_condition": "restrained",
-           "applies_to": "target",
-           "duration": "one_minute",
-           "rule": {
-            "no_teleport": true
-           },
-           "turn_start_effects": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "cold",
-              "force"
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 8
-             }
-            }
-           ],
-           "repeat_save": {
-            "ability": "STR",
-            "when": "end",
-            "ends": [
-             "grappled"
-            ]
-           }
+           "part_of": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.leviathan_s_womb",
+           "part": [
+            "effects",
+            8,
+            "effects",
+            0,
+            "on_fail",
+            1
+           ]
           },
           {
-           "type": "mark",
-           "mark": "Crushing Coil",
-           "applies_to": "target",
-           "duration": {
-            "kind": "minutes",
-            "amount": 1
-           }
+           "part_of": "tianxia.subpath.qi.abyssal_depths_cultivator.feature.leviathan_s_womb",
+           "part": [
+            "effects",
+            8,
+            "effects",
+            0,
+            "on_fail",
+            2
+           ]
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "subject": "not larger 2"
     }
    ],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.abyssal_depths_cultivator.feature.leviathan_s_womb"
+     ],
+     "rows": {
+      "mark": {
+       "limit": 3
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.qi.abyssal_depths_cultivator.feature.moon_s_pull"
+     ],
+     "rows": {
+      "forced_movement": {
+       "unless_state": "marked Crushing Coil"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.abyssal_depths_cultivator.feature.the_tide_goes_out": {
    "text_sha256": "5c56cddbccea6bf92729f432abe322baf0212f699722f6271b7666cd329c08dd",
@@ -9220,7 +9453,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.a_mouth_in_every_current": {
    "text_sha256": "718a7997276a78d3d233e733f9fb04f07578788ce1094adf668bad6f804f934e",
@@ -10312,11 +10546,13 @@
               }
              ]
             }
-           ]
+           ],
+           "all_areas": "Sovereign Heat"
           }
          ]
         }
-       ]
+       ],
+       "each": true
       }
      ]
     }
@@ -10444,7 +10680,8 @@
      "option": "Carrying a creature"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cloud_walker.feature.empty_the_sky": {
    "text_sha256": "a5e19b2244a219bbf5bfbd46dcf1512bc1f50b1c82b8f38132965dcefd76c76f",
@@ -10551,7 +10788,7 @@
       "where": {
        "by": "enemy",
        "actor": "inside Cremate Heaven and Earth",
-       "self": "scripture_ash"
+       "recorded_in": "scripture_ash"
       }
      }
     ]
@@ -10601,7 +10838,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cremation_cinder_heart.feature.kindle_the_prison": {
    "text_sha256": "9bb514aba0fb2c0b15dd1997717b67dd1bde983bced6fdc9090caf7f34cb526c",
@@ -11214,84 +11452,84 @@
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.the_devil_pays_the_difference": {
    "text_sha256": "235476b675e77a4812444e12d530fef5163497161d95660e56be4c718d0b4fa5",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
-    "source": "reviewed_final",
-    "button": true,
-    "needs": [
-     "second_engine",
-     "not holds 10 corruption"
-    ]
+    "source": "reviewed_final"
    },
-   "cost": [
-    [
-     {
-      "resource": "devil_qi",
-      "amount": 3
-     }
-    ]
-   ],
-   "use_limit": "once_per_round",
+   "cost": [],
+   "use_limit": null,
    "range": null,
    "area": null,
    "target": null,
    "duration": {
     "kind": "instant"
    },
-   "effects": [
+   "options": [],
+   "upgrades": [
     {
-     "type": "paid_option",
-     "name": "Pay both points",
-     "ways": [
-      [
-       {
-        "resource_id": "resource:named.devil_qi",
-        "amount": 3
-       }
-      ]
+     "of": [
+      "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_emperor_s_second_engine"
      ],
-     "effects": [
-      {
-       "type": "state",
-       "name": "swift_overdraw",
-       "label": "Emperor’s Overdraw",
-       "applies_to": "self",
-       "duration": "until_end_of_turn",
-       "free_use": [
+     "by_label": {
+      "Overdraw price": {
+       "options": [
         {
-         "techniques": true,
-         "economy": "bonus_action",
-         "once": "turn"
+         "label": "Pay 3 Devil Qi",
+         "while": "not holds 10 corruption",
+         "costs": [
+          [
+           "resource:named.devil_qi",
+           3
+          ]
+         ],
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.corruption",
+           "flat": 1
+          },
+          {
+           "type": "mark",
+           "mark": "Engine Corruption",
+           "applies_to": "self",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "stacking": 99
+          }
+         ]
+        },
+        {
+         "label": "Pay 6 Devil Qi",
+         "costs": [
+          [
+           "resource:named.devil_qi",
+           6
+          ]
+         ],
+         "effects": [
+          {
+           "type": "state",
+           "name": "swift_overdraw",
+           "label": "Emperor’s Overdraw",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "free_use": [
+            {
+             "techniques": true,
+             "economy": "bonus_action",
+             "once": "turn"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
-     ],
-     "otherwise": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "resource_id": "resource:named.corruption",
-       "flat": 1
-      }
-     ]
-    },
-    {
-     "type": "condition",
-     "condition": "next_cost_less",
-     "applies_to": "self",
-     "duration": "until_end_of_current_turn",
-     "condition_data": {
-      "label": "Emperor’s Overdraw",
-      "rule": {
-       "cost_plus": {
-        "amount": "-double_pb",
-        "only": "next"
-       }
-      }
      }
     }
-   ],
-   "options": []
+   ]
   },
   "tianxia.subpath.qi.divination_cultivator.feature.both_ends_of_the_thread": {
    "text_sha256": "e9d87c52dd855e529e47ac288843e8596aca6dad230c946f679b875a8183a9b2",
@@ -11540,57 +11778,79 @@
         {
          "type": "teleport",
          "applies_to": "target",
-         "where": "within_5:Imperial Anchor",
-         "distance_ft": "any"
-        },
+         "where": {
+          "center": "Imperial Anchor",
+          "within_ft": 5
+         },
+         "distance_ft": "any",
+         "destination_requires_sight": false,
+         "unwilling": false,
+         "chooser": "target"
+        }
+       ]
+      }
+     ],
+     "self": [
+      "departure 5 Imperial Anchor",
+      "by 5 Imperial Anchor"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "teleported_another",
+     "by": "self",
+     "on": "ally",
+     "of": [
+      "tianxia.subpath.qi.dragon_vein_geomancer.feature.the_province_moves_as_one"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Arrival",
+       "count": 1,
+       "options": [
         {
-         "type": "choose_effects",
-         "name": "Arrival",
-         "count": 1,
-         "options": [
+         "label": "Harden the Mountain",
+         "effects": [
           {
-           "label": "Harden the Mountain",
-           "effects": [
-            {
-             "type": "ac_bonus",
-             "applies_to": "target",
-             "flat": 2,
-             "duration": "until_start_of_your_next_turn"
-            },
-            {
-             "type": "advantage",
-             "applies_to": "target",
-             "on": "saving throws",
-             "roll_target": {
-              "kind": "save",
-              "against": [
-               "forced_movement"
-              ],
-              "next": true
-             },
-             "duration": "until_start_of_your_next_turn"
-            }
-           ]
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": 2,
+           "duration": "until_start_of_your_next_turn"
           },
           {
-           "label": "Feed the Forest",
-           "effects": [
-            {
-             "type": "healing",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "formula": "key_ability_modifier"
-            }
-           ]
+           "type": "advantage",
+           "applies_to": "target",
+           "on": "saving throws",
+           "roll_target": {
+            "kind": "save",
+            "against": [
+             "forced_movement"
+            ],
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Feed the Forest",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "answers_own": true
     }
    ],
    "options": []
@@ -11812,7 +12072,8 @@
       }
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.dust_cultivator.feature.grit_in_the_seams": {
    "text_sha256": "4de2cdd534e2412c343b9c0677bb46edc5bf99c6733be7b2c3303321e89e73ed",
@@ -11985,6 +12246,14 @@
        "duration": {
         "kind": "concentration"
        }
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Weather of the Heart",
+       "duration": {
+        "kind": "concentration"
+       }
       }
      ]
     },
@@ -12000,74 +12269,41 @@
      "types": [
       "psychic"
      ],
-     "subject": "marked Emotional Pulse",
+     "subject": "marked Weather of the Heart",
      "limit": "once_per_round",
      "effects": [
       {
        "type": "extra_targets",
        "who": "ally",
-       "count": 1,
+       "count": "any",
        "requires_state": "inside Weather of the Heart",
        "effects": [
         {
-         "type": "healing",
+         "type": "gain_resource",
          "applies_to": "target",
-         "formula": "trigger_damage"
-        },
-        {
-         "type": "choose_effects",
-         "name": "Heartmend",
-         "count": 1,
-         "options": [
+         "resource_id": "hp",
+         "divide": true,
+         "formula": "trigger_damage",
+         "then": [
           {
-           "label": "End Charmed",
-           "effects": [
-            {
-             "type": "remove_condition",
-             "applies_to": "target",
-             "condition": "charmed"
-            }
-           ]
-          },
-          {
-           "label": "End Frightened",
-           "effects": [
-            {
-             "type": "remove_condition",
-             "applies_to": "target",
-             "condition": "frightened"
-            }
-           ]
-          },
-          {
-           "label": "Repeat save",
-           "effects": [
-            {
-             "type": "repeat_save",
-             "applies_to": "target",
-             "conditions": [
-              "charmed",
-              "frightened"
-             ],
-             "advantage": true,
-             "count": 1
-            }
-           ]
-          },
-          {
-           "label": "Temporary Hit Points",
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "2*pb"
-            }
+           "part_of": "tianxia.subpath.qi.emotion_cultivator.feature.heartbreak_and_heartmend",
+           "part": [
+            "options",
+            1,
+            "effects",
+            1
            ]
           }
          ]
         }
-       ]
+       ],
+       "range_ft": null,
+       "sight": false,
+       "prefer": "all"
       }
+     ],
+     "from_save": [
+      "WIS"
      ]
     }
    ],
@@ -12620,49 +12856,53 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [
+   "options": [],
+   "upgrades": [
     {
-     "type": "on_event",
-     "event": "technique_used",
-     "by": "self",
      "of": [
-      "tianxia.subpath.qi.go_stone_cultivator.feature.shape_the_board+sacrifice_a_stone"
+      "tianxia.subpath.qi.go_stone_cultivator.feature.shape_the_board"
      ],
-     "effects": [
-      {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area": "Go Stone",
-       "distance_ft": 20,
-       "choice": "place_stone",
-       "label": "Slide first Stone"
-      },
-      {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area": "Go Stone",
-       "distance_ft": 20,
-       "choice": "place_stone",
-       "label": "Slide second Stone"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "requires_state": "ringed 3 go stone|enclosed go stone",
-       "count": 1,
-       "allow_none": true,
-       "within_ft_of_first": 10,
+     "by_label": {
+      "Sacrifice a Stone": {
+       "before": [
+        {
+         "type": "move_typed_area",
+         "applies_to": "self",
+         "area": "Go Stone",
+         "distance_ft": 20,
+         "choice": "place_stone",
+         "label": "Slide first Stone"
+        },
+        {
+         "type": "move_typed_area",
+         "applies_to": "self",
+         "area": "Go Stone",
+         "distance_ft": 20,
+         "choice": "place_stone",
+         "label": "Slide second Stone",
+         "another": true
+        }
+       ],
        "effects": [
         {
-         "type": "use_now",
-         "of": "tianxia.subpath.qi.go_stone_cultivator.feature.capture_the_group"
+         "type": "extra_targets",
+         "who": "hostile",
+         "requires_state": "ringed 3 go stone|enclosed go stone",
+         "count": 1,
+         "allow_none": true,
+         "within_ft_of_first": 10,
+         "effects": [
+          {
+           "type": "use_now",
+           "of": "tianxia.subpath.qi.go_stone_cultivator.feature.capture_the_group"
+          }
+         ]
         }
        ]
       }
-     ]
+     }
     }
-   ],
-   "options": []
+   ]
   },
   "tianxia.subpath.qi.go_stone_cultivator.feature.two_eyes": {
    "text_sha256": "5714e82980a918543c6f7b76222562c5b63bf087a20e041b893926a4fdd4cad8",
@@ -13501,7 +13741,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.empty_the_cauldron": {
    "text_sha256": "876433e4bff611df2b0970911db5355e15fdb61a14227948dc621100b30fc343",
@@ -13509,7 +13750,10 @@
     "economy": "action",
     "trigger": null,
     "source": "reviewed_final",
-    "needs": "heaven_devouring_cauldron"
+    "needs": [
+     "heaven_devouring_cauldron",
+     "distinct 3 resource:named.essence"
+    ]
    },
    "cost": [
     [
@@ -13537,49 +13781,45 @@
      "area_source": "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.heaven_devouring_cauldron"
     },
     {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "use_kept",
+     "resource_id": "resource:named.essence",
+     "count": "paid",
+     "distinct": true,
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types_from": "resource:named.essence",
-       "owner_chooses_type": true,
-       "damage_types": [
-        "acid",
-        "cold",
-        "fire",
-        "force",
-        "lightning",
-        "necrotic",
-        "poison",
-        "psychic",
-        "radiant",
-        "thunder"
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "owner_chooses_type": true,
+         "damage_types": "$kinds",
+         "dice": {
+          "count": 34,
+          "sides": 10
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_its_next_turn"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -15,
+         "duration": "until_start_of_your_next_turn"
+        }
        ],
-       "dice": {
-        "count": 34,
-        "sides": 10
-       }
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_its_next_turn"
-      },
-      {
-       "type": "speed",
-       "applies_to": "target",
-       "flat": -15,
-       "duration": "until_start_of_your_next_turn"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target"
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     },
@@ -13590,7 +13830,8 @@
      "distance_ft": 90
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.season_the_shell": {
    "text_sha256": "6ba7869032b468fcb1e6ffd39211c72e37a12dd7fb30798eaa64e294fda4e7bf",
@@ -14964,7 +15205,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.break_the_great_kiln": {
    "text_sha256": "601d2079652b8f1da7f62dfb3804481d4ae87ffcb4de2c5d73969334ead8eec6",
@@ -15318,9 +15560,10 @@
       {
        "type": "teleport",
        "applies_to": "ally",
-       "distance_ft": 130,
-       "where": "Light the Way",
-       "optional": true
+       "distance_ft": "any",
+       "optional": true,
+       "beside_center": "nearest 120 lantern",
+       "through": true
       }
      ]
     }
@@ -15375,27 +15618,41 @@
      ]
     },
     {
-     "type": "end_areas",
-     "own": "light the way",
-     "one": true
-    },
-    {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 6,
-      "sides": 10
-     }
-    },
-    {
-     "type": "teleport",
-     "applies_to": "target",
-     "distance_ft": "any",
-     "where": "Light the Way",
-     "optional": true
+     "type": "extra_targets",
+     "count": "any",
+     "who": "ally",
+     "sight": false,
+     "range_ft": null,
+     "prefer": "all",
+     "requires_state": "inside Ten Thousand Lantern Road",
+     "pair": {
+      "area": "Light the Way",
+      "inside": "Ten Thousand Lantern Road",
+      "leave": 1
+     },
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       }
+      },
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": "any",
+       "optional": true,
+       "inside": "Ten Thousand Lantern Road",
+       "unwilling": false,
+       "beside_center": "Light the Way"
+      }
+     ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.a_court_of_different_faces": {
    "text_sha256": "94a28d7b54273ccf0feb5fb38e881b55ab0dab1c0de1b89e6d72be4747c2a6c2",
@@ -16564,9 +16821,13 @@
    },
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "duration": {
     "kind": "instant"
    },
@@ -16585,12 +16846,37 @@
      "count": 1,
      "allow_decline": true,
      "requires_state": [
-      "inside Cutting Force"
+      "near Cutting Force"
      ],
      "effects": [
       {
-       "type": "same_effects",
-       "of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke"
+       "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
+       "part": [
+        "effects",
+        0
+       ]
+      },
+      {
+       "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
+       "part": [
+        "effects",
+        1
+       ]
+      },
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "strike_with": "weapon",
+       "reach_ft": 300,
+       "count": 1,
+       "on_hit": {
+        "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
+        "part": [
+         "effects",
+         2,
+         "on_hit"
+        ]
+       }
       }
      ]
     },
@@ -16626,26 +16912,36 @@
           },
           {
            "type": "zone",
-           "name": "Cutting Force",
-           "area": {
+           "zone_spec": {
+            "name": "Cutting Force",
             "shape": "line",
             "size_ft": 300,
             "width_ft": 20,
             "height_ft": 60,
-            "centered_on_self": true
-           },
-           "applies_to": "creatures_in_area",
-           "duration": {
-            "kind": "until_dispelled"
+            "duration": {
+             "kind": "until_dispelled"
+            },
+            "inside": [
+             {
+              "id": "cutting_force",
+              "name": "Cutting Force",
+              "who": "hostile",
+              "rule": {
+               "no_entering": true
+              }
+             }
+            ]
            }
           }
          ]
         }
-       ]
+       ],
+       "applies_to": "self"
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.the_far_side_falls": {
    "text_sha256": "0b3e114ac41db51b928df0de6b9f9426493145507c3343be29a828345fa91710",
@@ -18371,7 +18667,8 @@
      "own": "Monsoon Wall"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.riverway_cultivator.feature.ferry_to_the_door": {
    "text_sha256": "061e764767b2e595fb74e091d6ac1013a91aeaecae0bca5d30057af56f4eff92",
@@ -18978,6 +19275,11 @@
      "formula": "key_ability_modifier"
     },
     {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "hp_of_soul_satellite"
+    },
+    {
      "type": "on_summon",
      "summon": "soul_satellite",
      "within_ft": 60,
@@ -18996,7 +19298,8 @@
     }
    ],
    "options": [],
-   "once_group": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.artifact_flesh"
+   "once_group": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.artifact_flesh",
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.the_treasure_wields_its_bearer": {
    "text_sha256": "d54640753e2b4aac95166a405357963a1589783451016999b58345e7239a5e5a",
@@ -19946,25 +20249,30 @@
                "type": "forced_movement",
                "applies_to": "target",
                "distance_ft": 60,
-               "direction": "away"
-              },
-              {
-               "type": "condition",
-               "condition": "nailed_to_the_earth",
-               "applies_to": "target",
-               "duration": "until_start_of_its_next_turn",
-               "condition_data": {
-                "label": "Nailed to the Earth",
-                "rule": {
-                 "speed_zero": true
+               "direction": "away",
+               "to_wall": true,
+               "on_collision": [
+                {
+                 "type": "condition",
+                 "condition": "nailed_to_the_earth",
+                 "applies_to": "target",
+                 "duration": "until_start_of_its_next_turn",
+                 "condition_data": {
+                  "label": "Nailed to the Earth",
+                  "rule": {
+                   "speed_zero": true
+                  }
+                 },
+                 "collision": "surface"
+                },
+                {
+                 "type": "cannot_stand",
+                 "applies_to": "target",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN",
+                 "label": "Nailed to the Earth",
+                 "collision": "surface"
                 }
-               }
-              },
-              {
-               "type": "cannot_stand",
-               "applies_to": "target",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "label": "Nailed to the Earth"
+               ]
               }
              ]
             }
@@ -20411,7 +20719,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.the_mark_is_the_center": {
    "text_sha256": "de69c338370f919d88d7c2b10373b6131815b60dcd0270f091ef5fde8b75d41c",
@@ -21159,7 +21468,23 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "self",
+     "conditions": [
+      "state.law_of_nonexistence"
+     ],
+     "answers_own": true,
+     "effects": [
+      {
+       "type": "end_areas",
+       "own": "Second Hollow Field"
+      }
+     ]
+    }
+   ],
    "options": [],
    "upgrades": [
     {
@@ -21181,15 +21506,85 @@
          ],
          "effects": [
           {
-           "type": "use_now",
-           "of": "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field",
-           "free": true
+           "type": "zone",
+           "zone_spec": {
+            "name": "Second Hollow Field",
+            "profile": {
+             "counts_as": [
+              "hollow field"
+             ]
+            },
+            "shape": "sphere",
+            "size_ft": 20,
+            "center": "target",
+            "at_once": 1,
+            "duration": {
+             "kind": "until_removed"
+            },
+            "overlap": {
+             "area": "Hollow Field",
+             "effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "next": true
+               }
+              }
+             ]
+            },
+            "inside": {
+             "part_of": "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field",
+             "part": [
+              "effects",
+              0,
+              "inside"
+             ]
+            },
+            "triggers": {
+             "part_of": "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field",
+             "part": [
+              "effects",
+              0,
+              "triggers"
+             ]
+            },
+            "visual": {
+             "part_of": "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field",
+             "part": [
+              "effects",
+              0,
+              "visual"
+             ]
+            }
+           }
           }
          ]
         }
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence"
+     ],
+     "zone": {
+      "overlap": {
+       "area": "Hollow Field",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         }
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -22805,36 +23200,6 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "technique_used",
-     "by": "enemy",
-     "within_ft": 60,
-     "actor": "written_phrase",
-     "repeats": "written_phrase",
-     "to": "actor",
-     "effects": [
-      {
-       "type": "with_reaction",
-       "effects": [
-        {
-         "type": "same_effects",
-         "of": "tianxia.tradition.spirit.echo_scribe.feature.written_rebuke"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "conditions": [
-          "state.written_phrase"
-         ],
-         "select": "any"
-        }
-       ]
-      }
-     ]
-    }
-   ],
    "options": [],
    "upgrades": [
     {
@@ -22857,7 +23222,24 @@
         }
        ]
       }
-     ]
+     ],
+     "set": {
+      "costless_when": [
+       {
+        "repeats": "written_phrase",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "state.written_phrase"
+          ],
+          "select": "any"
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -24906,7 +25288,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.strike_the_silver_side": {
    "text_sha256": "f8646ff77e6f0bda95696aa63a68c09b595a7d265fffe8e22520b750e2bb4453",
@@ -24980,7 +25363,14 @@
    "activation": {
     "economy": "passive",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "summon": {
+     "group": "portrait",
+     "creature": "reflection_double",
+     "arrives": "action",
+     "command": "free",
+     "kin": "reflection_double"
+    }
    },
    "cost": [],
    "use_limit": null,
@@ -24990,35 +25380,34 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [
+   "effects": [],
+   "options": [],
+   "upgrades": [
     {
-     "type": "on_event",
-     "event": "condition_gained",
-     "by": "self",
-     "on": "enemy",
-     "conditions": [
-      "spatial_absence"
-     ],
      "of": [
       "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass"
      ],
-     "effects": [
-      {
-       "type": "summon",
-       "applies_to": "self",
-       "creature": "reflection_double",
-       "group": "reflection_double",
-       "count": 1,
-       "within_ft_of_target": 5,
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+     "rows": {
+      "spatial_absence": {
+       "on_return": [
+        {
+         "type": "on_summon",
+         "summon": "portrait",
+         "ends": "defeated",
+         "all": true
+        }
+       ],
+       "on_departure": [
+        {
+         "type": "summon",
+         "group": "portrait",
+         "within_ft_of_target": 0
+        }
+       ]
       }
-     ]
+     }
     }
-   ],
-   "options": []
+   ]
   },
   "tianxia.tradition.spirit.mudang.feature.change_masks_on_the_beat": {
    "text_sha256": "15b9e6873f6b3994ead3e0fe303b9ff2c188206965b9ee68ec240541e2f012af",
@@ -26756,8 +27145,6 @@
      "of": [
       "tianxia.tradition.spirit.thrum_of_the_grave.feature.dead_march"
      ],
-     "subject": "inside grave fracture",
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "paid_option",
@@ -26782,7 +27169,7 @@
           "grounded"
          ],
          "near_my_zone": {
-          "name": "grave fracture",
+          "name": "$event:crossed",
           "within_ft": 20
          },
          "effects": [
@@ -26820,12 +27207,13 @@
         },
         {
          "type": "end_areas",
-         "own": "grave fracture",
-         "under_target": true
+         "own": "$event:crossed"
         }
-       ]
+       ],
+       "limit": "once_per_turn"
       }
-     ]
+     ],
+     "crossed": "grave fracture"
     }
    ],
    "options": []
@@ -27295,7 +27683,28 @@
       }
      ]
     }
-   ]
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord"
+     ],
+     "zone": {
+      "inside": [
+       {
+        "id": "court_grapple",
+        "name": "Hunt of the Four Courts",
+        "who": "hostile",
+        "rule": {
+         "in_reach_of": "grapple",
+         "while": "lord_kappa"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.the_mask_bites_first": {
    "text_sha256": "ac16ea9d73a88c6d6d21b611a6856e3e01e91e9a8d2f1434ee54ce5f31064598",

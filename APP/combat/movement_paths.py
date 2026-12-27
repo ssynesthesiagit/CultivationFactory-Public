@@ -152,7 +152,7 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
     if actor.active and (len(path) > 1 or blocked is not None):
         start, end = path[0], path[-1]
         _was_moved(engine, actor, engine.state.actors.get(source_actor_id), source, (len(path)-1)*engine.grid.square_size_ft,
-                   blocked=blocked is not None, pushed=pushed,
+                   path=path, blocked=blocked is not None, pushed=pushed,
                    heading=((end.x > start.x) - (end.x < start.x), (end.y > start.y) - (end.y < start.y)))
     return path, blocked
 
@@ -182,4 +182,4 @@ def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None)
     engine._append_event('MOVEMENT_COMMITTED', source, actor_id=actor.entity_id, payload={
         'destination': spot.model_dump(mode='json'), 'path': [p.model_dump(mode='json') for p in (start, spot)], 'cost_ft': 0, 'forced': True})
     zones.on_moved(engine, actor, start, spot, forced=True, triggers=False)
-    _was_moved(engine, actor, by, source, engine.grid.distance_ft(start, spot))
+    _was_moved(engine, actor, by, source, engine.grid.distance_ft(start, spot), path=(start, spot))

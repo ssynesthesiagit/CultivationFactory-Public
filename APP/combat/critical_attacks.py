@@ -695,6 +695,7 @@ def selected_roll_bonus(engine, attacker, target, spec, intent, source):
 
 
 def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _groups=None):
+    """Record distinct confirmed choices per target for turn requirements such as ``riders 2 Form``."""
     from .typed_executor import _walk_rows
     if roll_groups is None and ctx.attack_damage_context is not None:
         target = ctx.engine.state.actors[ctx.attack_damage_context.target_id]
@@ -776,6 +777,8 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
             for row in _walk_rows(effects):
                 if damage in (row.get("damage_types") or []):
                     row["damage_types"] = [damage]
+        if group.get("one_of"):
+            ctx.actor.turn_flags[f"rider:{target.entity_id}:{group['one_of']}:{group['id']}"] = True
         if roll_groups is not None:
             bonus_rows = [row for row in effects if is_roll_modifier(row)]
             total += fold_confirmed_rows(ctx, target, bonus_rows)

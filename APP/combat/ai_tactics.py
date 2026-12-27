@@ -263,6 +263,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "guard": action.resolution_kind in {"DODGE", "DISENGAGE"},
                 "conditions": [c for c in conditions if isinstance(c, str)],
                 **({"commands": True} if "command_summons" in kinds else {}),
+                **({"calls": True} if damage and "summon" in kinds else {}),
                 # It mends whoever it is aimed at: never something to use on a foe.
                 **({"heals": True} if not damage and any(
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}

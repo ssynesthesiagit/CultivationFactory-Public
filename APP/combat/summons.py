@@ -275,7 +275,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     """(the character's creatures, {ability id: what using it does now, "_options": what the sheet offers}) -- the
     Painted Beast's own action summons the beast instead of making its Ink Fang attack itself (the typed text alone gave
     Ning Kai the beast's bite and AC); ``plan`` ({"counts": {group: n}, "beasts": [keys]}) is the owner's pick for this
-    character: fewer than the most (0 leaves a group at home), and which beasts a Tamer brings."""
+    character: fewer than the most (0 leaves a group at home), and which beasts a Tamer brings.
+    ``activation.summon`` adds an independent creature slot, e.g. a second decoy from a passive."""
     table = rules()
     owned = set(ids)
     names = {"pb": pb, "cl": cl, "key": int(numbers.get("key_mod") or 0), "atk": int(numbers.get("attack_bonus") or pb),
@@ -288,7 +289,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]] = []
     options: dict[str, Any] = {"groups": [], "tamer": False, "beast_limit": max(1, pb),
                                "beasts": [{"key": key, "name": row["name"], "cr": row.get("cr")} for key, row in (table.get("beasts") or {}).items()]}
-    for source_id, source in (table.get("sources") or {}).items():
+    extra_slots = {key: slot for key in ids if (slot := ((mechanics.get(key) or {}).get("activation") or {}).get("summon"))}
+    for source_id, source in {**table["sources"], **extra_slots}.items():
         if source_id in ("tamer", "rider") or (source.get("ability") or source_id) not in owned or not all(need in owned for need in source.get("requires") or []):
             continue
         if (mechanics.get(source_id) or {}).get("inward"):  # combat/body_variants.py: it rises within reach
@@ -337,6 +339,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                       source_id=source.get("ability") or source_id, source=source, names=names, cl=cl, pb=pb, extra=extra,
                                       table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owned=owned, owner_saves=owner_saves or mods,
                                       reaction_ask=reaction_ask)
+            if source_id in extra_slots:
+                bundle["summon"]["independent"] = True
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
             if creature.get("mountable") and (source_id == "rider" or riding or creature.get("trained")):
@@ -685,7 +689,8 @@ def _leave(engine: Any, creature: ActorState, status: str, reason: str, *, log: 
 def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures the next call brings: all of them, or one more where a "limit" says how many may be out
     (past the limit the first one out is raised anew)."""
-    creatures = owned_by(engine, owner.entity_id, group)
+    creatures = [body for body in owned_by(engine, owner.entity_id, group)
+                 if not (body.summon or {}).get("independent") or body.summon["group"] == group]
     if not creatures or not creatures[0].summon.get("limit"):
         return creatures
     from .typed_executor import active

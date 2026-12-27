@@ -110,6 +110,16 @@ def test_an_enemy_who_is_down_is_neither_an_aim_nor_a_danger(tmp_path):
     assert worth.here == 0
 
 
+def test_a_creature_is_called_near_the_enemy_it_shall_strike(tmp_path):
+    combat, _, session = fight(tmp_path, ["PUPPETRY_BASE_RAISE_THE_VESSEL"], foe_at=FAR)
+    owner, foe = (session.engine.state.actors[key] for key in (OWNER, FOE))
+    owner.action_available = False
+    choice, called = selected(context_for(combat, session))
+    assert called.display_name.startswith("Raise the Vessel")
+    feet = session.engine.grid.distance_ft
+    assert feet(choice.intent.placement_destination, foe.position) < feet(owner.position, foe.position)
+
+
 def test_the_last_point_of_a_pool_is_dearer_than_the_one_before(tmp_path):
     combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
     worth = Worth(context_for(combat, session))

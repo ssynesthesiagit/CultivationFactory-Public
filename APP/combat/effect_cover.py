@@ -104,7 +104,7 @@ def reduction(engine, attacker, target, cover, mode=None):
     # "Your attacks ignore Half Cover": a "defense" row of kind ignore_cover, its amount the most cover it passes (2 or 5).
     if any(cover <= row['amount'] for row in attack_defenses(engine, attacker, target, 'ignore_cover', typed, current.source_definition_id, mode)):
         return 2
-    return covered_levels(attacker, target, current, cover)
+    return covered_levels(engine, attacker, target, current, cover)
 
 
 def passes(typed):
@@ -112,7 +112,7 @@ def passes(typed):
     return 5 if typed.get('ignores_cover') else 2 if typed.get('ignores_half_cover') else 0
 
 
-def covered_levels(attacker, target, current, cover):
+def covered_levels(engine, attacker, target, current, cover):
     """Pure shared query for attack and spatial-save cover consumers."""
     if attacker is None or current is None or cover > 5:
         return None
@@ -136,8 +136,9 @@ def covered_levels(attacker, target, current, cover):
     if any((condition.data.get('rule') or {}).get(word) for condition in target.conditions.values() for word in ('laid_open', 'loses_cover')):
         return 2
     # a weapon whose shots step Cover down (rule "cover_steps"; the condition names the weapon)
+    from .weapon_delivery import weapon_identity
     return next((condition.data['rule']['cover_steps'] for condition in attacker.conditions.values()
-                 if (condition.data.get('rule') or {}).get('cover_steps') and condition.data.get('weapon') == current.action_id), None)
+                 if (condition.data.get('rule') or {}).get('cover_steps') and condition.data.get('weapon') == weapon_identity(engine, current.source_definition_id, typed, current.parameters)), None)
 
 
 def rays(engine, origins, targets, *, purpose='attack'):

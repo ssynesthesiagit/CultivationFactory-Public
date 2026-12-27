@@ -56,13 +56,15 @@ def dice_from_text(text: str | None) -> dict[str, Any] | None:
 
 def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_modifier=None,
                   ability_mods=None):
-    """Return an integer and optional narration; never mutate state or roll."""
+    """Return an integer and optional narration; never mutate state or roll. ``half_pool_spent`` rounds down."""
     if isinstance(name, int):
         return name, None  # "count": 1
     if not name or name == 'none':
         return 0, None
     if name in {'pb', 'cl', 'array_load'}:
         return int(numbers.get(name, 0)), None
+    if name == 'half_pool_spent':
+        return numbers['pool_spent'] // 2, None
     if name == 'half_pb':
         return int(numbers.get('pb', 0)) // 2, None
     if name == 'half_pb_up':
@@ -316,9 +318,9 @@ def formula_bounds(name, numbers=None, *, ability_mods=None, weapon=None):
     values = _name_values(numbers, ability_mods, weapon)
     if name in values or name in _LEVEL_INPUTS:
         return _input_bounds(name, values)
-    if name == 'half_pb':
+    if name in ('half_pb', 'half_pool_spent'):
         # ``//`` floors, and pb is nonnegative, so each end floors with it.
-        return _floor_half(_input_bounds('pb', values))
+        return _floor_half(_input_bounds(name[5:], values))
     if name == 'pb_x_cl':
         return int(numbers.get('pb', 0)) * int(numbers.get('cl', 0)), None
     if name in {'double_pb', 'triple_pb'}:

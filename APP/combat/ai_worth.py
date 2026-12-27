@@ -21,6 +21,7 @@ LIFE = 1000
 SUMMON = 0.4         # a summoned creature, next to the one who called it
 CONTROL = 15         # one point of combat/rider_value.py: a lost turn is 8 of them
 NEXT_TURN = 0.5      # a strike that must wait until the next turn
+CALLED_HIT = 0.65    # how often a called creature hits
 SEARCH = 200         # finding the enemy, before any preparation for a fight nobody is in yet
 STEP = 2             # what any walk costs, so a move that changes nothing is not made
 OUT_OF_REACH = 60    # one enemy that can no longer strike at a flier
@@ -30,7 +31,7 @@ CROWDED = 0.7        # a shot with an enemy beside the shooter
 EXHAUSTED = 60       # the level of Exhaustion for emptying a CP pool: about half a lost turn over the rest of a fight
 # What each part of a move's worth is, in the words of its reason.
 WORDS = {"harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
-         "command": "it sends the summoned creatures into the fight", "setup": "it makes the next moves stronger",
+         "command": "it brings its creatures into the fight", "setup": "it makes the next moves stronger",
          "help": "it helps a creature that needs it", "guard": "it keeps this fighter safer",
          "reach": "more can be done from there", "danger": "it is safer there", "ground": "it is better ground to fight from",
          "escape": "it leaves an area that hurts", "stand": "it stands up", "way": "it opens the way", "cost": "what it spends", "step": "the walk itself",
@@ -225,6 +226,8 @@ class Worth:
             if not info.get("conditions") or not set(info["conditions"]) <= already:
                 parts["control"] = sum(points * CONTROL * self.dao["control"] * (1 if foe.primary_combatant else SUMMON)
                                        * self.chance(info, foe) for foe in targets.values())
+        elif info.get("calls"):
+            parts["command"] = self.calling(candidate, damage)
         elif info.get("commands"):
             parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
         elif not damage and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
@@ -256,8 +259,19 @@ class Worth:
             return 0
         if info.get("this_turn"):
             return self.edge(info)
-        # The longer the fight has gone on, and the more is up already, the less one more preparation can still give back.
-        return min(points, 8) * 12 * self.dao["setup"] * 4 / (3 + self.context.round_number) / (1 + self.standing)
+        # The more is up already, the less one more preparation can add.
+        return min(points, 8) * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
+
+    def lasting(self):
+        """The longer the fight has gone on, the less something that pays off later can still give back."""
+        return 4 / (3 + self.context.round_number)
+
+    def calling(self, candidate, damage):
+        """A creature brought into the fight: the harm of its first strikes to the enemy they hurt most (to one like its caller while
+        none is in sight), and set down near an enemy rather than far from one."""
+        harm = max((self.harm(damage, foe) for foe in self.foes), default=self._share(damage, self.actor.maximum_hp, self.actor.maximum_hp))
+        far = min((_feet(candidate.destination, foe.position) for foe in self.foes), default=0) if candidate.destination else 0
+        return harm * CALLED_HIT * self.lasting() - far / 5
 
     def edge(self, info):
         """What makes only the strikes of this turn better. It comes before them or not at all, so it counts together with the strike

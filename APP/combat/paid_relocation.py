@@ -457,7 +457,7 @@ def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: A
     from .read_queries import shared_query
     from .space import point
     viewer = actor if viewer is None else viewer
-    anchors = landing_cells(engine, actor, action, where)
+    anchors = landing_cells(engine, actor, action, where, viewer=viewer)
     walk = lambda: _landings(engine, actor, feet, where, action, viewer, requires_sight, include_altitude, anchors)
     if anchors is not None:
         return walk()
@@ -501,9 +501,10 @@ def _areas_named(engine: Any, actor: Any, name: str) -> list[Any]:
     return [zone for owner in engine.state.actors.values() if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, name)]
 
 
-def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None) -> frozenset | None:
+def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None, *, viewer: Any = None) -> frozenset | None:
     """The finite set of (x, y, z) cells printed anchor rules allow this teleport to land in, or None (no anchor rule).
 
+    ``{"center": "Beacon", "within_ft": 10, "visible_ft": 60}`` measures from allied centers visible within reach.
     A ``teleport_landing_cells`` provider answers for its own ability ("lands only next to a creature bearing your
     Blood Thread") with the (x, y, z) cells that rule allows, or None; cells past the map edge are dropped here, once. The landing queries then walk only those cells instead
     of every square in reach; several answers intersect.
@@ -511,6 +512,12 @@ def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None) -> fr
     typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
     where = where or teleport_requirement(typed) or ""
     if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
+        if "center" in where:
+            radius = where["within_ft"] // engine.grid.square_size_ft
+            return frozenset((cell.x, cell.y, cell.z) for zone in _areas_named(engine, actor, where["center"])
+                             if not where.get("visible_ft") or (engine._distance_actor_to_cell(viewer, zone.center) <= where["visible_ft"]
+                             and senses.perceives(engine, viewer, senses.cell_probe(zone.center)))
+                             for cell in engine.grid.cells_in_radius(zone.center, radius))
         return None
     if "|" in where:  # any of these places
         return frozenset().union(*(landing_cells(engine, actor, action, one) or () for one in where.split("|")))
@@ -580,7 +587,7 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
     team, named = where[7:].startswith("allied "), where[7:].removeprefix("allied ").replace("_", " ").replace("+", "|")  # "between their ally's anchors"
     # An area (or a summoned creature) that counts as one of the anchors is an anchor in each of its squares.
     anchors = [cell for zone in (_areas_named if team else zones.owned)(engine, actor, named)
-               for cell in (zone.affected_cells if (zone.trigger_profile.get("profile") or {}).get("counts_as") else (zone.center,))]
+               for cell in (zone.affected_cells if {kind.lower() for kind in zones._kinds(zone.trigger_profile)} & set(named.lower().split("|")) else (zone.center,))]
     anchors += [creature.position for creature in summons.counted_as(engine, actor, named)]
     from .event_filters import _in_state
     anchors += [holder.position for holder in engine.state.actors.values() if holder.active and _in_state(engine, actor, holder, where[7:])]
@@ -631,7 +638,8 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     """
     if cell is None or cell == actor.position or engine.grid.distance_ft(actor.position, cell) > feet:
         return False
-    if not anchors_checked and (anchors := landing_cells(engine, actor, action, where)) is not None \
+    viewer = actor if viewer is None else viewer
+    if not anchors_checked and (anchors := landing_cells(engine, actor, action, where, viewer=viewer)) is not None \
             and (cell.x, cell.y, cell.z) not in anchors:
         return False
     if not volume_checked:
@@ -643,7 +651,6 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         # means to stay aloft. The one landing rule is falling.can_stand, shared with the menu.
         if not legal or not falling.can_stand(engine, actor, cell):
             return False
-    viewer = actor if viewer is None else viewer
     # General seam (Void Step and any other printed destination rule): an
     # ability that states its own "visible or precisely known" condition owns
     # the perception half of this query after reach and occupancy. True admits
@@ -668,6 +675,8 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return any(landing_allowed(engine, actor, cell, feet, where=one, volume_checked=True, anchors_checked=True,
                                    requires_sight=False) for one in where)
     if isinstance(where, dict):
+        if "center" in where:
+            return True
         from .event_filters import _in_state, _related
         return (not where.get("while") or _in_state(engine, actor, actor, where["while"])) and any(
             other.active and other is not actor and _related(engine, actor, other, where["beside"])

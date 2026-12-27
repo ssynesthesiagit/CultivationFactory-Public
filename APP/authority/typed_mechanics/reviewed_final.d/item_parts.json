@@ -1205,7 +1205,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -2649,7 +2649,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "charges": 3
   },
   "tianxia.treasure.armor_enhancement.deflecting_shield_face": {

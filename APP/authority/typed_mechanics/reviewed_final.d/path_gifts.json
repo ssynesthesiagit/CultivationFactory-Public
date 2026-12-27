@@ -72,7 +72,8 @@
      "effects": "$decree"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.path.body_refining.feature.judgment_by_hand": {
    "text_sha256": "ddd4a329ae0250fbe579572076d76e0d7ae8275c4df25158dc56d1e22fd71b87",

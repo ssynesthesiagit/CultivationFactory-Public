@@ -457,7 +457,7 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
     """"straight": the user crosses its own line to the aimed square, through creatures, liquids and open air, and stops in the
     last free space of it. What it does to objects comes first; something solid that still stands there ends the way, and
     the "stopped" effects follow. "barrier": what it does to each object or raised wall in its way before going on; each one
-    counts against the most targets it may choose. "beside_ft": the creatures that near the way it went become the targets."""
+    counts against the most targets it may choose. "aim_again" asks for a new endpoint, e.g. a second leg. "beside_ft": the creatures that near the way it went become the targets."""
     from .creature_passage import finish
     from .gate2_runtime_models import Position
     from .objects import technique_used
@@ -475,6 +475,13 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
     technique_used(ctx)
     ctx.damage_cache["_objects_struck"] = True
     here, aim = actor.position, ctx.damage_cache["_checkpoint_aim"]
+    if row.get("aim_again"):
+        from .zones import _asked_place
+        aim = _asked_place(ctx, {"name": ctx.action.display_name, "ask_place": reach, "visible": True, "asks": "choose where your next line ends,"})
+        if not aim:
+            ctx.targets, ctx.target = [], None
+            return
+        ctx.typed["_area_aim"] = (aim.x, aim.y)
     ways = [getattr(aim, axis) - getattr(here, axis) for axis in "xyz"]
     steps = max(map(abs, ways))
     path, free, stopped = [here], 1, False
@@ -735,7 +742,9 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 
 
 def reposition(ctx, row):
-    """``toward_link: "10 60 beacon"`` requires a landing closer to another connected area."""
+    """``toward_link: "10 60 beacon"`` requires a landing closer to another connected area.
+    "nearest_center": true lands at the nearest open space to the aim; "beside_center" within 5 feet of a named center.
+    ``chooser: "target"`` lets the moving creature pick its destination."""
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
@@ -770,6 +779,11 @@ def reposition(ctx, row):
         requires_sight = not altitude
         cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
+        if row.get("nearest_center") and cells:
+            cells = [min(cells, key=lambda c: engine.grid.distance_ft(ctx.destination, c))]
+        if row.get("beside_center"):
+            ends = zones.owned(engine, controller, row["beside_center"], inside=row.get("inside"), linked_from=subject if row.get("through") else None)
+            cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
         if row.get("beside_user"):  # pulled or carried to the user's side
             cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
         if row.get("toward_link"):
@@ -852,7 +866,7 @@ def reposition(ctx, row):
         try:
             chosen = needle.ask(engine, ctx.intent,
                 needle.checkpoint_id(engine, "subject_destination", hop),
-                controller, "choice:needle.subject_destination", [needle.cell_id(cell) for cell in order],
+                subject if row.get("chooser") == "target" else controller, "choice:needle.subject_destination", [needle.cell_id(cell) for cell in order],
                 labels={needle.cell_id(cell): f"{verb.title()} {subject.display_name} to {cell.x},{cell.y}"
                     + (f", {cell.z * engine.grid.square_size_ft} feet high" if altitude else "") for cell in order},
                 preferred=[needle.cell_id(order[0])], allow_decline=True,
@@ -879,8 +893,12 @@ def reposition(ctx, row):
         if teleport:
             forced = row.get("forced") if isinstance(row.get("forced"), bool) else None
             teleport_subject(ctx, subject, destination,
-                             unwilling=bool(row.get("unwilling", row.get("applies_to") == "target")),
-                             forced=forced)
+                             unwilling=unwilling, forced=forced)
+            if row.get("through") and subject.position == destination:
+                from .effect_cover import hit_points_left
+                end = min(ends, key=lambda zone: engine.grid.distance_ft(destination, zone.center))
+                zones.remove(engine, end, "SPENT")
+                engine._heal(subject, hit_points_left(end, end.center), ctx.source, controller.entity_id, notify_healed=True)
         else:
             # "without Opportunity Attacks from marked foes": it walks by itself, and only those foes let it go
             mark = row.get("oa_unless_marked")

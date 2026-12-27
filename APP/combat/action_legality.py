@@ -232,7 +232,6 @@ def _candidate_rules():
         effect_eligibility.candidate_allowed,
         carry.require_free_hands,
         turn_uses._offered_while_the_state_lasts,
-        posture.hide_grapple_without_part,
         item_uses.destroyed_delivery,
         lingering_areas.offered,
         prepared_actions.regain_allowed,

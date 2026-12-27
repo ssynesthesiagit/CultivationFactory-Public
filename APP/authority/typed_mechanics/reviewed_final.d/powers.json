@@ -31341,7 +31341,8 @@
          "name": "scripture_ash",
          "applies_to": "self",
          "duration": "until_removed",
-         "label": "Scripture Ash"
+         "label": "Scripture Ash",
+         "record": true
         }
        ],
        "restored_by": {
@@ -33771,7 +33772,12 @@
        "PSYCHIC"
       ]
      },
-     "at_once": "pb"
+     "at_once": "pb",
+     "profile": {
+      "counts_as": [
+       "lantern"
+      ]
+     }
     }
    ],
    "activation": {
@@ -61886,7 +61892,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null,
    "answers": [
     {
@@ -82566,7 +82572,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.bind_the_living_treasure": {
    "text_sha256": "595ded886b4a430f56db07f83e3c2a2e05f72de1536500f439159a17a354652c",
@@ -97044,14 +97050,6 @@
        "requires_mark": "Crushing Coil",
        "effects": [
         {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "conditions": [
-          "grappled",
-          "crushing_coil"
-         ]
-        },
-        {
          "type": "spend_mark",
          "applies_to": "target",
          "mark": "Crushing Coil"
@@ -97166,34 +97164,24 @@
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "extra_targets",
-         "who": "hostile",
-         "count": "any",
-         "range_ft": 600,
-         "sight": false,
-         "choose": false,
-         "requires_mark": "Crushing Coil",
-         "effects": [
-          {
-           "type": "remove_condition",
-           "applies_to": "target",
-           "conditions": [
-            "grappled",
-            "crushing_coil"
-           ]
-          },
-          {
-           "type": "spend_mark",
-           "applies_to": "target",
-           "mark": "Crushing Coil"
-          }
-         ]
+         "type": "mark",
+         "mark": "Crushing Coil",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "limit": 1,
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
+         }
         },
         {
          "type": "condition",
          "condition": "grappled",
          "applies_to": "target",
-         "duration": "one_minute"
+         "duration": "one_minute",
+         "parent_condition": "mark:Crushing Coil"
         },
         {
          "type": "ongoing",
@@ -97218,22 +97206,7 @@
            }
           }
          ],
-         "repeat_save": {
-          "ability": "STR",
-          "when": "end",
-          "ends": [
-           "grappled"
-          ]
-         }
-        },
-        {
-         "type": "mark",
-         "mark": "Crushing Coil",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "exclusive": true
+         "parent_condition": "mark:Crushing Coil"
         }
        ],
        "on_success": [
@@ -97564,7 +97537,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -116134,34 +116107,46 @@
        }
       },
       {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "resource_id": "resource:named.corruption",
-       "flat": 2
-      },
-      {
-       "type": "if_state",
-       "names": [
-        "second_engine"
-       ],
-       "effects": [
+       "type": "choose_effects",
+       "count": 1,
+       "name": "Overdraw price",
+       "options": [
         {
-         "type": "mark",
-         "mark": "Engine Corruption",
-         "applies_to": "self",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "stacking": 99
-        },
-        {
-         "type": "mark",
-         "mark": "Engine Corruption",
-         "applies_to": "self",
-         "duration": {
-          "kind": "until_removed"
-         },
-         "stacking": 99
+         "label": "Gain 2 Corruption",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.corruption",
+           "flat": 2
+          },
+          {
+           "type": "if_state",
+           "names": [
+            "second_engine"
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Engine Corruption",
+             "applies_to": "self",
+             "duration": {
+              "kind": "until_removed"
+             },
+             "stacking": 99
+            },
+            {
+             "type": "mark",
+             "mark": "Engine Corruption",
+             "applies_to": "self",
+             "duration": {
+              "kind": "until_removed"
+             },
+             "stacking": 99
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -116257,7 +116242,8 @@
      },
      "target": {
       "kind": "self"
-     }
+     },
+     "once_group": "emperors_overdraw"
     },
     {
      "name": "Emperor's Overdraw with a Furnace Breach",
@@ -116330,6 +116316,17 @@
          "duration": {
           "kind": "until_removed"
          }
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "count": 1,
+       "name": "Overdraw price",
+       "options": [
+        {
+         "label": "Breach only",
+         "effects": []
         }
        ]
       },
@@ -116426,7 +116423,8 @@
      "unless_state": "furnace_unstable",
      "target": {
       "kind": "self"
-     }
+     },
+     "once_group": "emperors_overdraw"
     }
    ],
    "upgrades": [
@@ -157621,7 +157619,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.sovereign_weave_arts#heaven_tuned_modulation": {
    "text_sha256": "417844c1b6703359669a01d55fbafefc67373dc1264611e122d9e01265f91886",
@@ -185382,7 +185380,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true,
    "riders": [
     "It also stands in for its owner against a ghost, a curse or a summons."
@@ -190614,7 +190612,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "riders": [
     "Against an Imperial effect: an opposed ability check, DC 19."
    ]
@@ -197002,7 +197000,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Emergency Relocation",
@@ -199961,7 +199959,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Gather Storm",
@@ -201317,7 +201315,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "charges": 3,
    "riders": [
     "Releasing, flying (40 feet a turn) and recalling the linked swords is played at the table."

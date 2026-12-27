@@ -954,7 +954,7 @@ def raise_maximum_hp(ctx: Any, row: dict[str, Any]) -> None:
 
 def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
     """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage"), or on "all"
-    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature is spent and leaves the map.
+    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature leaves the map ("defeated": at 0 HP).
     ``change_form`` ("Repaint"): another of its family in its place at the same Hit Points and for the time left.
     ``together`` (3): the area in flight starts from all of them as well; its effects here reach only that many overlaps or more."""
     from .save_context import pick
@@ -989,7 +989,9 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
             labels={key: f"{row.display_name} at {row.position.x},{row.position.y}" for key, row in every.items()}, trigger=eff["choose"])}
     for creature in every.values() if eff.get("all") or eff.get("choose") else [one] if one else []:
         run_effects(ctx.on_hit_context(creature), eff.get("effects") or [])
-        if eff.get("ends"):
+        if eff.get("ends") == "defeated":
+            ctx.engine._defeat(creature, ctx.source)
+        elif eff.get("ends"):
             dismiss(ctx.engine, creature, "SPENT")
 
 
@@ -1016,6 +1018,7 @@ def serve_as(ctx: Any, eff: dict[str, Any]) -> None:
 def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     """The effects once from each of the user's own areas of this name ("each Shield protects one creature within 5 feet");
     "here": only from the one that just struck. "count": at most this many areas (e.g. 3).
+    "choose": pick up to count in range; "centre_object": give each a breakable center (e.g. a tree).
     "sequence_ft": choose from these and your space in order, up to e.g. 30 feet apart; "uses_up" spends each area used."""
     from . import zones
     from .action_geometry import _area_origin, activate, here, record_for
@@ -1023,7 +1026,12 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     from .save_context import pick
     from .typed_executor import run_effects
 
-    areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else zones.owned(ctx.engine, ctx.actor, eff["area"].lower())
+    areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else own_areas(ctx.engine, ctx.actor, eff)
+    if eff.get("choose"):
+        labels = {area.zone_id: _area_label(area, ctx.actor) for area in areas}
+        chosen = pick(ctx.engine, ctx.actor, AREA_QUESTION + eff["area"], ctx.action.display_name, list(labels), subject=ctx.actor,
+                      labels=labels, maximum=eff["count"], preferred=list(labels)[:eff["count"]])
+        areas = [ctx.engine.state.zones[key] for key in chosen]
     if gap := eff.get("sequence_ft"):
         first = record_for(ctx.engine, ctx.actor)
         key = first["id"] if first else ctx.actor.entity_id
@@ -1044,7 +1052,11 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
             origin = None if key == ctx.actor.entity_id and previous == ctx.actor.position else {
                 "id": key, "position": previous.model_dump(), "fixed": 1}
         else:
+            if obj := eff.get("centre_object"):
+                zones.reshape(ctx.engine, areas[index], profile={"centre_object": obj})
             origin = _area_origin(areas[index], None)
+            if areas[index].trigger_profile.get("centre_object"):
+                origin["fixed"] = 1
         with activate(ctx.engine, ctx.actor, ctx.source, origin, action=ctx.action):
             run_effects(ctx, eff["effects"])
         if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:

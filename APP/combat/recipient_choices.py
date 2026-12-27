@@ -342,6 +342,7 @@ def _spare(ctx: Any, spec: dict[str, Any]) -> None:
 def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     """Restrict a printed area effect to recipients selected from the full area roster.
 
+    ``spare_radius_ft`` (15): leave a pocket untouched; ``shield_per_die`` gives each ally there that much per damage die.
     Typed rows opt in only when their printed rule says creatures are chosen by the user.
     Ordinary area targeting includes every creature permitted by the printed text. AI receives the
     preferred hostile roster automatically; player-owned and Ask-me actors use the normal
@@ -357,6 +358,24 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
 
     area = ctx.typed.get("area") or {}
     if not area.get("size_ft"):
+        return
+    if spec.get("spare_radius_ft"):
+        from . import typed_executor as te, action_geometry, save_context
+        from .gate2_engine import MOVE_QUESTION
+        from .typed_amounts import dice_terms
+        cells = {needle.cell_id(p): p for p in te.area_cells(ctx.engine, action_geometry.point(ctx.engine, ctx.actor), ctx.intent.destination, area)}
+        pocket = {key: [t for t in ctx.targets if ctx.engine._distance_actor_to_cell(t, cell) <= spec["spare_radius_ft"]] for key, cell in cells.items()}
+        order = sorted(cells, key=lambda key: sum(-1 if t.team_id == ctx.actor.team_id else 1 for t in pocket[key]))
+        chosen, = save_context.pick(ctx.engine, ctx.actor, MOVE_QUESTION + "spare", ctx.action.display_name, order, subject=ctx.actor, optional=False,
+                                    preferred=order[:1], choose="Choose the middle of the sheltered space.")
+        spared = pocket[chosen]
+        ctx.targets[:] = [t for t in ctx.targets if t not in spared]
+        ctx.typed["_area_recipients_preselected"] = True
+        damage = next(row for row in te._walk_rows(ctx.typed["effects"]) if row["type"] == "damage")
+        hp = spec["shield_per_die"] * dice_terms(te._effect_dice(ctx, damage), resolve=ctx.formula)[0]
+        for ally in spared:
+            if ally.team_id == ctx.actor.team_id:
+                te.state(replace(ctx, target=ally, targets=[ally]), {**spec["shield"], "absorbs": hp, "most": hp})
         return
     # typed_executor has already applied geometry, recipient and hearing
     # rules. Selection may narrow that roster, never widen it.
