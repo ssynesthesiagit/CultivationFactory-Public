@@ -26,7 +26,7 @@ from factory_authoring.typed_mechanics import dice_for_cl
 
 Design = dict[str, Any]
 FIRST = {"primary": "", "form": "", "secondaries": [], "augments": [], "drawbacks": [], "choices": {}, "name": "", "idea": "", "job": "", "picture": ""}
-LISTS = ("augments", "secondaries", "drawbacks")
+LISTS = ("secondaries", "augments", "drawbacks")  # in this order: an Augment may work on what a second art brings
 PIECES = ("primary", "form", "secondaries", "augments", "drawbacks", "choices")
 HINDRANCES = ("minor_hindrance", "major_condition", "severe_hindrance")
 DAMAGE = ("damage", "extra_damage")
@@ -551,14 +551,20 @@ class Forge:
 
     # ------------------------------------------------------------------ saying it
 
+    def seen(self, design: Design, key: str) -> str:
+        """What an Augment or a Drawback adds to the picture."""
+        row = self.table["augments"].get(key) or self.table["drawbacks"][key]
+        return dict(zip(row["choices"], row["seen"]))[design["choices"].get(key, row["default"])] if key in HINDRANCES else row["seen"]
+
     def named(self, design: Design, apart: Iterable[Design] = ()) -> Design:
         """Name, idea and picture said from the pieces, where nobody wrote better ones."""
         art, form = self.sources[design["primary"]]["display_name"], self.table["forms"][design["form"]]
         heavy = sorted((key for key in design["augments"] if key != "reaction_activation"), key=lambda key: -int(self.augments[key]["complexity"]))
         turns = [*(self.table["augments"][key]["turn"] for key in heavy), form["turn"]]
         turn = next((turn for turn in turns if not any(turn in other["name"] for other in apart)), form["turn"])
-        picture = form["seen"].format(art=art)
-        return {**design, "name": design["name"] or f"{art}, {turn}", "picture": design["picture"] or picture, "idea": design["idea"] or f"{art}, {form['how']}, {self.table['jobs'][design['job']]['aim']}."}
+        made = " laced with ".join(filter(None, [art, " and ".join(self.sources[key]["display_name"] for key in design["secondaries"])]))
+        picture = " ".join([form["seen"].format(art=made), *(self.seen(design, key) for key in (*design["augments"], *design["drawbacks"]))])
+        return {**design, "name": design["name"] or f"{art}, {turn}", "picture": design["picture"] or picture, "idea": design["idea"] or f"{made}, {form['how']}, {self.table['jobs'][design['job']]['aim']}."}
 
     # ------------------------------------------------------------------ the builder
 

@@ -98,9 +98,9 @@ def said_anew(design: dict[str, Any], before: dict[str, str], model: dict[str, A
     """What a changed technique is for and what one sees of it, in the voice of what was said of it ``before``. Nothing while the AI cannot answer."""
     words: dict[str, str] = {}
     if state(model) == "ready":
-        asked = moves.ANEW.format(n=1, name=design["name"], made_of=", ".join(design["made_of"]), lines="\n".join(design["lines"]), **before)
+        asked = moves.ANEW.format(name=design["name"], made_of=", ".join(design["made_of"]), lines="\n".join(design["lines"]), plain=f"{design['own']['idea']} {design['own']['picture']}", **before)
         take = {"WHY 1": lambda said: words.update(idea=said), "SEEN 1": lambda said: words.update(picture=said)}
-        answered(model, moves.SYSTEM, asked, '"WHY 1 | " said "\\nSEEN 1 | " said', take, 160)
+        answered(model, moves.SYSTEM, asked, '"WHY 1 | " said "\\nSEEN 1 | " told', take, 200)
     return words
 
 
