@@ -323,7 +323,12 @@ def able(one: dict, skill: str) -> tuple[str | None, str, int]:
 def off(one: dict, *on: str) -> int:
     """What a body that has gone too far takes from a roll on something: its exhaustion, and the heaviest of its marks that touches this (scars.py)."""
     data = one["data"]
-    return 2 * data.get("worn", 0) + max((mark["weight"] if mark["weight"] < 3 else max(3, one["body"]["pb"]) for mark in data.get("marks", []) if {*on} & {*mark["touches"]}), default=0)
+    return 2 * data.get("worn", 0) + max((mark["weight"] if mark["weight"] < 3 else max(3, one["body"]["pb"]) for mark in data.get("marks", []) if {*on} & {*mark["touches"]} and not astray(mark, *on)), default=0)
+
+
+def astray(mark: dict, *on: str) -> bool:
+    """Whether this is qi that has gone the wrong way and is in the way of a breakthrough. It takes nothing off that roll: it is thrown twice, and the worse one counts."""
+    return mark["kind"] == "deviation" and "Breakthrough" in on and "Breakthrough" in mark["touches"]
 
 
 def check(one: dict, skill: str, dc: int, edge: str = "") -> dict:
@@ -388,12 +393,27 @@ def cling(one: dict) -> dict:
     return {"die": fell, "end": "", **state}
 
 
+def drained(one: dict) -> bool:
+    """Whether sleep alone leaves something open: it brings back half of what qi or resonance there is room for, and all of a body's strength."""
+    return any(gone > one["body"]["pools"][pool] // 2 for pool, gone in one["data"].get("spent", {}).items() if pool != "Stamina")
+
+
+def sits(one: dict, hours: int) -> bool:
+    """So many hours of cultivation. Two of them bring back all that a body works with, once between two nights. Returns whether they have."""
+    data = one["data"]
+    data["sat"] = data.get("sat", 0) + hours
+    if hours < 2 or data.get("filled") or not any(data.get("spent", {}).values()):
+        return False
+    data.update(spent={}, filled=True)
+    return True
+
+
 def rest(one: dict, long: bool) -> None:
-    """A night brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
+    """A night, with the meditation that goes with it, brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
     data, has = one["data"], one["body"]
     if long:
         sore = max((mark["weight"] for mark in data.get("marks", []) if mark["flares"] == "night"), default=0)
-        data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, spent={}, breaths=0, worn=max(0, data.get("worn", 0) - 1))
+        data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, breaths=0, worn=max(0, data.get("worn", 0) - 1), sat=0, filled=drained(one) and data.get("filled", False), spent={})  # whoever has meditated that day already does it in the morning, out of the next one
         for gift in data.get("boons", []):
             gift["used"] = False
         data.pop("dying", None)

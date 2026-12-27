@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, beasts, bets, caves, days, doors, great, halls, journal, mind, mortal, standing, treasures, war
+from . import arts, beasts, bets, caves, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -428,6 +428,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         for each in ours:
             rival = min(world.bond(foe["id"], each["id"]) for foe in beaten) <= HATE
             marks += standing.gain(each, GAIN["rival" if rival else "fight"] * sum(map(level, beaten)) // len(winners))
+            marks += insight.beaten(each, sum(map(level, beaten)) // len(winners), f"{listed(beaten)} at {place['name']}")
         ends = [ALONE.format(winner=winner["name"])] * risen
         for each in sorted(down, key=lambda each: each is one):  # it is settled with each of them in turn, as if the turn were theirs
             scene.actor = each
@@ -510,6 +511,7 @@ def lost(scene, marks: list[dict], foe: dict, bout: bool) -> str:
         one["data"]["hurt"], scene.fell = one["body"]["hp"] - 1, ""
         return f"{name} is down and the bout is over. They come to a few breaths later, hardly able to stand, and everybody has seen it."
     one["data"]["dying"], scene.fell = {"good": 0, "bad": 0}, "dying"
+    insight.dying(one, scene.place["name"])
     did = wills(scene, foe)
     if did == 0:
         del one["data"]["dying"]

@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from . import afar, atlas, days, houses, mortal, mysteries, pace, roads, standing, war
+from . import afar, atlas, days, houses, insight, mortal, mysteries, pace, roads, standing, war
 from .atlas import RULES, towns
 from .world import DAY
 
@@ -375,6 +375,7 @@ def sides(scene, marks: list[dict], title: str) -> str:
     scene.on_coin(marks, one["name"], f"+{PAYS[data['size']]} GT", this["name"])
     if "pay" in standing.of(scene):
         marks += standing.gain(one, standing.ATTAINED[2 + (data["size"] == "great")])
+    marks += insight.keeps(one, f"scheme {this['id']}", f"saw through what was going on behind {this['name']}", data["size"] == "great")
     _ends(world, land, this, world.now, helps, scene.ids)
     if not helps and ties(world, land["key"]).get(_pair(data["home"], data["town"])) != "war":
         _turn(world, land["key"], "ties", _pair(data["home"], data["town"]), "foe")

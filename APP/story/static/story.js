@@ -752,7 +752,7 @@ const WANTS = { beasts: "what comes out of a beast", plants: "plants that hold q
 const climbs = ({ name, level, attained, needed, fed }, several) => !fed ? [el("p", { className: "muted" }, `${name}, level ${level}. Your Method does not feed this path.`)] : !needed ? [el("p", {}, `There is no step above this one${several ? ` in ${name}` : ""}.`)]
   : [el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}${several ? ` in ${name}` : ""}`), el("progress", { max: needed, value: attained, ariaLabel: `Attainment${several ? ` in ${name}` : ""}` })];
 function standing() {
-  const { kind, merit, heat, paths, shares, works, ripe, home, city, errand, board, costs, shelf, wants, light, books, chamber } = view.standing, { dc, method, off } = view.standing.wall || {}, { purse } = view.you, words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
+  const { kind, merit, heat, paths, shares, works, ripe, home, city, errand, board, costs, shelf, wants, books, chamber } = view.standing, { dc, bonus, astray } = view.standing.wall || {}, { purse, light = [] } = view.you, dice = light.map(one => one.die), words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
   const still = !errand && !view.you.storm && !document.querySelector("#composer").hidden, free = home && still, door = view.door, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
   const reach = ripe && still && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const rooms = view.caves.rooms.toSorted((a, b) => b.mine - a.mine), mine = rooms.find(one => one.mine);
@@ -766,8 +766,9 @@ function standing() {
   errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.own ? errand.own.head : given.on}: ${errand.title}`), el("p", {}, errand.about), errand.law ? el("p", {}, `What holds for everybody in here: ${errand.law}`) : null, el("p", { className: "muted" }, errand.lead ? `${errand.lead} has taken this on, and you and ${errand.mate} came along. Do what you like here. Whether it works out depends on how ${errand.lead} does, and you learn from it as well.` : errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.own ? `${errand.mate} went with you. Walk away from it or fail two rolls, and ${errand.own.else}.` : given.with(errand.mate))) : null,
   ripe && still ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${ripe.level}`}${paths.length > 1 ? ` in ${ripe.path}` : ""}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
-    el("p", {}, `It takes ten hours and one roll against ${dc}. Failing costs half of your attainment, and often blood or worse.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}${method ? ` Your Method ${method > 0 ? "adds" : "takes"} ${Math.abs(method)}.` : ""}${off ? ` What stays in your body takes ${off}.` : ""}`),
-    el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
+    el("p", {}, `It takes ten hours and one roll: a d20 ${bonus < 0 ? "−" : "+"} ${Math.abs(bonus)}${dice.length ? `, and ${dice.join(" + ")} from what you have understood,` : ""} against `, el("strong", {}, dc), `.${20 + bonus + dice.reduce((sum, die) => sum + Number(die.slice(2)), 0) < dc ? " Even the best throw does not reach that today. Cultivate, and turn over what you have lived through." : ""}`),
+    el("p", {}, ripe.gate ? "Failing costs half of your attainment, and it always leaves something in the body." : "Failing costs half of your attainment. Whoever misses by 5 or more carries something away from it in the body."),
+    el("p", { className: astray ? "at-odds" : "muted" }, astray ? `${astray}: your qi has gone the wrong way. You roll twice and keep the worse one, or once where nothing disturbs you. Treat it first.` : "Where nothing disturbs you, you roll twice and keep the better one."),
     el("div", { className: "act-row" }, button(!home ? "Try where you are" : mine ? `Try in ${the(mine.title)}` : words.mat, () => goes("mat")), home ? bought(chamber, costs.chamber, () => goes("chamber")) : null)) : null,
   still && door ? el("section", { className: "group" }, el("h3", {}, `The gate of the ${door.sect}`), el("p", {}, door.line), el("p", {}, door.creed), el("p", {}, el("strong", {}, "The one law."), ` ${door.law}`),
     door.trial ? el("p", {}, el("strong", {}, "The trial."), ` ${door.trial}`) : el("p", {}, "You have qi already, so there is no trial for you. One of theirs who has come as far as you meets you in the ring, and if you win that bout they take you in."),
@@ -937,7 +938,7 @@ function stays(idle) {
   const { worn, marks, gifts } = view.scars;
   return [worn ? el("p", { className: "at-odds" }, `You are exhausted: −${worn} on every roll. Each night takes back 2 of it.`) : null,
     marks.length ? group("What stays in your body", marks.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.feels),
-      el("p", { className: "muted" }, `${sentence(one.grade)}. ${one.takes}.${{ qi: " It flares when much qi goes through you.", night: " It costs you hit points every night." }[one.flares] || ""}`),
+      el("p", { className: "muted" }, `${sentence(one.grade)}. ${sentence(one.takes)}.${{ qi: " It flares when much qi goes through you.", night: " It costs you hit points every night." }[one.flares] || ""}`),
       one.days ? el("p", {}, `${one.treats} Medicine or Cultivation against ${one.dc}, easier with somebody at your side.`) : null,
       one.days && idle ? Object.assign(button(one.ready ? `Treat it, ${one.days === 1 ? "a day" : `${one.days} days`}` : "Not before tomorrow", () => send("treat", one.name)), { disabled: !one.ready }) : null))) : null,
     gifts.length ? group("What Heaven has left you", gifts.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.text),
@@ -954,6 +955,23 @@ function grows(idle) {
     ...one.proofs.map(proof => el("div", { className: "entry" }, el("strong", {}, proof.title), el("p", {}, proof.about), el("p", { className: "muted" }, `${proof.place}, ${proof.hours} hours. It may turn ugly.`),
       idle && (proof.here ? button("Prove it here", () => send("errand", proof.title)) : el("p", { className: "muted" }, "You need a town around you for this."))))]
     : [idle && (town ? Object.assign(button(one.ready ? "Ask what it is, 1 hour" : "Ask again tomorrow", () => send("name", "")), { disabled: !one.ready }) : el("p", { className: "muted" }, "Somebody in a town may know what it is.")), el("p", { className: "muted" }, "Medicine, Cultivation or Insight against 12.")]))) : null;
+}
+
+/** Hours of cultivation: how many, where, and what to turn over meanwhile. */
+function sitting() {
+  const { left, hour, cave, chamber, watch, back, bonus, mulls } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
+  if (!left) return el("section", { className: "group" }, el("h3", {}, "Cultivate"), el("p", { className: "muted" }, "You have cultivated for ten hours since you last slept. A body bears no more between two nights."));
+  const form = same(`sit ${view.you.id} ${JSON.stringify(view.sits)}`, () => el("form", { className: "entry" },
+    el("label", { htmlFor: "sitting" }, `For how many hours? You have ${left} left before you sleep.`), el("input", { id: "sitting", type: "number", min: 1, max: left, value: Math.min(left, 2), required: true, inputMode: "numeric" }),
+    mulls.length ? el("fieldset", {}, el("legend", {}, "What do you turn over meanwhile?"), mulls.map((one, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "mull", value: one.key, checked: !index }),
+      el("span", {}, `You ${one.what}. `, el("span", { className: "muted" }, `${one.sat} of ${one.takes} hours, then Cultivation ${bonus < 0 ? "−" : "+"}${Math.abs(bonus)} against ${one.dc}, for ${one.die}.`))))) : null));
+  const sits = where => form.reportValidity() && send("cultivate", `${form.querySelector("#sitting").value} | ${form.querySelector(":checked")?.value || ""} | ${where}`);
+  form.onsubmit = event => { event.preventDefault(); sits(""); };
+  return el("section", { className: "group" }, el("h3", {}, "Cultivate"),
+    el("p", {}, `Every hour gathers ${cave ? 2 * hour : hour} attainment${cave ? ` in ${the(cave)}, twice what it would elsewhere` : ", and twice that in a cave of your own or a chamber that is paid for"}.${back ? ` Two hours bring back all your ${qi}, once between two nights.` : ""}`),
+    watch ? el("p", { className: "at-odds" }, `Nobody keeps watch here. Perception or Survival against ${watch}, or something comes too near and the hours are lost. A friend at your side makes it easier.`) : null,
+    el("p", { className: "muted" }, mulls.length ? "What you have lived through can become an insight: a die that is thrown with every breakthrough, for good." : "Nothing that you have lived through is waiting to be understood. A win over somebody as strong as you, a book, a teacher, a far place, a war or a loss can stay with you."),
+    form, el("div", { className: "act-row" }, button(cave ? `Cultivate in ${the(cave)}` : "Cultivate", () => sits(""), "primary"), chamber && !cave ? bought(`In ${the(chamber)}`, costs.chamber, () => sits("chamber")) : null));
 }
 
 /** Whether there is time for something that takes hours or days. */
@@ -973,6 +991,8 @@ function you() {
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
   idle && view.wall.text ? el("p", {}, view.wall.text) : null,
   idle ? el("div", { className: "act-row" }, ...view.wall.shut ? [button("Wait for the gate", () => send("sleep", ""))] : [button("Rest an hour", () => send("rest", "")), button("Sleep", () => send("sleep", ""))]) : null,
+  idle && view.sits && !view.wall.shut ? sitting() : null,
+  one.light?.length ? group("What you have understood", one.light.map(each => el("li", { className: "entry" }, el("strong", {}, each.name), el("p", { className: "muted" }, `You ${each.from}. ${each.die} on every breakthrough.`)))) : null,
   ...stays(idle),
     grows(idle),
   ...view.arts ? arts(idle) : [],

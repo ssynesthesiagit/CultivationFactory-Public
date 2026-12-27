@@ -19,7 +19,7 @@ import re
 from itertools import takewhile
 
 from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, sect, signs, standing, walls
-from .world import DAY, HOUR, named
+from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
 LEAVES = """You read what is going on around somebody in a story and what they do next, and answer one question: do they leave it for something else, YES or NO? NO as long as what they do still has to do with it, even if they go somewhere for it.
@@ -32,13 +32,20 @@ LEAVES = """You read what is going on around somebody in a story and what they d
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I go and find whoever signed", "NO"),
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I shrug and go to the market for a knife", "YES")))
 ASKS = re.compile(r"\?|\bask", re.I)
-NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit)\b.*\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
+NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cultivate)\b.*\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
 SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or waiting for the morning, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
     ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
+SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
+MEDITATES = """You read what somebody in a story does next and answer one question: do they sit down now and cultivate or meditate, for an hour or longer, YES or NO?
+
+""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
+    ("I meditate for two hours", "YES"), ("I ask her how she meditates", "NO"), ("I find a quiet spot behind the wall and cultivate until my qi is back", "YES"), ("I sit down beside the monk and pretend to meditate, and listen", "NO"),
+    ("Go meditate under a tree for a few hours", "YES"), ("I gather my qi in my fist and hit the door", "NO"), ("I tell him that I have cultivated for six years", "NO"), ("I sit and circulate my qi for a while", "YES"), ("I close my eyes and gather myself for a breath", "NO"),
+    ("I look for somewhere quiet where I could meditate tonight", "NO"), ("I spend the whole day cultivating", "YES"), ("I sit down for six hours and turn over how I beat him while my qi gathers", "YES"), ("I offer to cultivate beside her tomorrow", "NO")))
 TRIES = "The trial: {is_}\nWhat goes on: {goes}\nWhat they do: {does}\nAnswer:"
 BELL, SHEET = "The bell has been struck. Whoever keeps the gate asks you: now, or tomorrow with the next ones?", "A washerwoman holds out one end of a wet sheet to you and asks you to wring it with her."
 LOFT, HORSE = "The innkeeper says that the loft is full, and that somebody up there has a knife.", "Two grooms want to know which of their horses limps, and ask you to sit on one after the other."
@@ -127,6 +134,15 @@ def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
     if not scene.leads and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "sleep", ""
+
+
+def meditates(scene, words: str, ask) -> tuple[str, str] | None:
+    """Whether the player's own words are hours of cultivation, and how many: two if they do not say. They turn over what their words are about, or else whatever they were at."""
+    if not scene.leads and standing.left(scene.actor) > 0 and SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+        said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
+        about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
+        turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
+        return "cultivate", f"{standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2} | {turns['key']}"
 
 
 def talk(scene, words: str, ask) -> dict:

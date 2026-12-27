@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from . import atlas, danger, fight, mind, mortal, pace, powers, roads, standing, treasures
+from . import atlas, danger, fight, insight, mind, mortal, pace, powers, roads, standing, treasures
 from .world import DAY, clock_label
 
 MOST, BEGINS, AWAY = 2, 1 / 6, 1 / 3  # so many are open in a land at a time, so often a day brings one if there are fewer, and so often it is in a city where nobody plays
@@ -192,6 +192,7 @@ def accuses(scene, marks: list[dict], name: str) -> str:
         scene.on_coin(marks, one["name"], f"+{_pays(this)}", title)
         if "pay" in standing.of(scene):
             marks += standing.gain(one, standing.ATTAINED[3] * max(1, fight.level(who)))
+        marks += insight.keeps(one, f"riddle {this['id']}", f"found out who was behind {title}", 1)
         world.happened(f"{one['name']} found out who was behind {title}: {who['name']}. {this['hidden']}", place=this["place"], region=scene.land["key"], reach="region", about=(this["id"], who["id"], *scene.ids))
     else:
         world.change(this["id"], data={**this["data"], "until": min(this["data"]["until"], world.now + WARNED * DAY)})

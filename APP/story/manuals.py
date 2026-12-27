@@ -18,7 +18,7 @@ import re
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from character_creation import feature_choices
 from combat import aspect_versions
-from . import arts, atlas, dao, mind, mortal, scars, sect
+from . import arts, atlas, dao, insight, mind, mortal, scars, sect
 from .world import DAY, DEEP, clock_label
 
 HERE = Path(__file__).parent
@@ -358,6 +358,7 @@ def train(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         if state == "whole":
             came, ends = opens(scene, marks, spec["id"], how, item["name"]), READS
             _reveals(scene, item)
+            marks += insight.keeps(one, f"book {spec['id']}", _read(item), max(0, this["grade"] - 1))
         else:
             scene.on_time(marks, f"{PORES} days")
             mortal.rest(one, True)
@@ -397,9 +398,15 @@ def train(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         came, ends = CAME[roll["passed"]].format(does=shown(kind, this, art)), PASSES[roll["passed"]]
         if roll["passed"]:
             marks.append(knows(one, kind, this, art))
+    if state == "whole" and roll["passed"]:
+        marks += insight.keeps(one, f"book {spec['id']}", _read(item), max(0, this["grade"] - 1))
     if state == "torn" and not roll["passed"] and short >= 5:
         came += f" And where the leaves are missing they have made something up. {_harms(one, marks, item, 1)} That stays in the body."
     return roll, READ.format(name=one["name"], days=days, book=f"the {item['name']}", came=came, state=f" What they know of the book now: {seen}" if seen and not known and state != "false" else "", when=clock_label(world.now), ends=ends)
+
+
+def _read(item: dict) -> str:
+    return f"read {item['name']} to its end"
 
 
 def _harms(one: dict, marks: list[dict], item: dict, weight: int) -> str:
@@ -451,7 +458,7 @@ def taught(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     if roll["passed"]:
         art = gains(scene, kind, what, this["id"], this.get("first", ""), "taught", who["name"])
         one["data"]["taught"] = {**one["data"].get("taught", {}), str(who["id"]): one["body"]["level"]}
-        marks.append(knows(one, kind, what, art))
+        marks += [knows(one, kind, what, art), *insight.keeps(one, f"teacher {who['id']}", f"learned from {who['name']} for days", int(mortal.realm(mind.level(who)) > mortal.realm(one["body"]["level"])))]
     else:
         art = arts.art(this["id"], *one["body"]["walks"]) if kind == "art" else None
     return roll, TAUGHT.format(teacher=who["name"], days=days, name=one["name"], what=what["name"], came=CAME[roll["passed"]].format(does=shown(kind, what, art)), when=clock_label(scene.world.now), ends=ENDS[roll["passed"]])

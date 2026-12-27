@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from . import arts, danger, dao, forming, mortal, scars, treasures
+from . import arts, danger, dao, forming, insight, mortal, scars, treasures
 from .trial import STAY
 
 RACE = 3  # so many answers that hold, or that do not, and it is over
@@ -245,11 +245,12 @@ def after(scene, stumbles: int) -> list[dict]:
             data["marks"] = [*data.get("marks", []), scar]
         return [{"type": "got", "text": f"Heaven's storm has left you this: {trying['boon']['name']}. {trying['boon']['text']}"}] + scarred * hard
     broken = not trying["won"] or bool(data.get("dying"))
-    data["light"] = [*data.get("light", []), light := "1d8" if broken else "1d6"]
-    out = [{"type": "gone", "text": f"The realm is open in you and does not settle. It will when this has healed, and what the storm would have left you waits with it. Something was understood: {light} more on every later breakthrough"},
+    realm = mortal.REALMS[mortal.realm(one["body"]["level"] + 1)]
+    out = [{"type": "gone", "text": "The realm is open in you and does not settle. It will when this has healed, and what the storm would have left you waits with it"},
+           *insight.gains(one, f"The Storm Before the {realm}", f"went through Heaven's storm before the {realm}", "1d8" if broken else "1d6"),
            *scars.leave(one, "storm", 3 if broken else 2, holds=trying["boon"], **trying["wound"])]
     if broken:
         data["marks"].append(scar)
-    world.happened(f"{one['name']} reached for the {mortal.REALMS[mortal.realm(one['body']['level'] + 1)]} in {scene.place['name']}, and Heaven's storm broke over them. The realm stands open in them and does not settle.",
+    world.happened(f"{one['name']} reached for the {realm} in {scene.place['name']}, and Heaven's storm broke over them. The realm stands open in them and does not settle.",
                    place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
     return out + scarred * broken
