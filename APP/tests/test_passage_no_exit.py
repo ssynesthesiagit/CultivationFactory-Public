@@ -5,29 +5,40 @@ import pytest
 from combat.diagnostics import error, RecoveryDisposition
 from combat.gate5_service import CombatService, CombatServiceError
 from combat.creature_passage import finish
-from combat.gate2_runtime_models import Position, ActionIntent
+from combat.gate2_runtime_models import Position
 from tests import lock8_support as S
 from tests.factory_character_support import factory_match
 
 
-def test_inactive_mover_needs_no_exit_when_start_and_stop_are_occupied():
+def _stuck_between_occupied_places():
+    """The mover stands on the foe, and its ally stands where the mover came from."""
     e = S.fight(S.bundle('SAND_BASE_SCOURING_HAND'), foe_at=(4, 6),
                 ally=S.bundle('SAND_BASE_SCOURING_HAND', actor_id=S.ALLY), ally_at=(3, 8))
     mover = e.state.actors[S.ME]
     start = mover.position
     e.state.actors[S.ALLY].position = start
     mover.position = e.state.actors[S.FOE].position
-    mover.active = False
     traversed = [start, mover.position]
     occupied = e._occupied_volumes_except(mover.entity_id)
     assert all(not e.grid.volume_legal(p, footprint=e._footprint(mover), occupied_cells=occupied)
                for p in traversed)
-    intent = ActionIntent(intent_id='no-exit', decision_id='test', candidate_id='test',
-                          state_version=e.state.state_version, actor_id=mover.entity_id)
+    return e, mover, start, traversed
+
+
+def test_inactive_mover_needs_no_exit_when_start_and_stop_are_occupied():
+    e, mover, start, traversed = _stuck_between_occupied_places()
+    mover.active = False
     before = len(e.events)
-    finish(e, mover, traversed, intent)
+    finish(e, mover, traversed)
     assert not mover.active and mover.position == Position(x=4, y=6)
     assert traversed == [start, mover.position] and len(e.events) == before
+
+
+def test_a_mover_with_no_free_place_left_goes_back_to_where_it_began():
+    e, mover, start, traversed = _stuck_between_occupied_places()
+    finish(e, mover, traversed)
+    assert mover.position == start and traversed[-1] == start
+    assert 'returns to the last free space' in e.events[-1].payload['log']
 
 
 def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
@@ -42,7 +53,7 @@ def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
         def __getattr__(self, name):
             return getattr(original, name)
         def submit_intent(self, *args, **kwargs):
-            raise error('GATE2_PASSAGE_NO_EXIT', 'No free space remains along this movement; choose a different move.',
+            raise error('GATE2_STALE_OR_ILLEGAL_CANDIDATE', 'No free space remains along this movement; choose a different move.',
                         phase='INTENT_VALIDATION', subsystem='GATE2_ENGINE',
                         recommended_action='Choose another move.', recovery=RecoveryDisposition.RETRY)
     with pytest.raises(CombatServiceError) as caught:

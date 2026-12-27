@@ -857,6 +857,33 @@
     }
    ]
   },
+  "tianxia.subpath.qi.go_stone_cultivator.feature.shape_the_board": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Sacrifice a Stone",
+     "who": "team",
+     "range_ft": 300,
+     "roller": "inside go stone",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true,
+     "limit": "round",
+     "then": {
+      "always": [
+       {
+        "type": "end_areas",
+        "own": "Go Stone",
+        "touching": true
+       }
+      ]
+     }
+    }
+   ]
+  },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.reversal": {
    "block": "d20_rewrite",
    "rules": [

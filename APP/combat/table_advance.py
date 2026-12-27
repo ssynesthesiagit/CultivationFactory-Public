@@ -32,6 +32,7 @@ from projector import path_feature_statistics
 from . import aspect_versions
 from .ability_scores import ABILITIES, base_scores as current_scores, score_modifier as ability_modifier
 from .realm_bands import REALMS, realm_of
+from .resource_labels import resource_name
 from .sheet_fields import (
     armor_class_basis, decode, initiative_ability, maximum_hp, overall_cl, published_total,
     saving_throw_totals, skill_rows,
@@ -205,9 +206,15 @@ def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
     return {"legal": not reasons, "gm": False, "reasons": reasons}
 
 
+def path_levels(sheet: dict[str, Any]) -> dict[str, int]:
+    """The level of each Path. The character's own level is the highest of them; a Path nothing is written about stands there too."""
+    have = known(sheet)
+    return {**dict.fromkeys(have["paths"], have["cl"]), **((sheet.get("identity") or {}).get("path_levels") or {})}
+
+
 def _formula_context(sheet: dict[str, Any], scores: dict[str, int]) -> dict[str, Any]:
     identity = sheet.get("identity") or {}
-    return {"cl": int(identity.get("cultivation_level") or 1),
+    return {"cl": int(identity.get("cultivation_level") or 1), "path_levels": path_levels(sheet),
             "pb": published_total(identity.get("proficiency_bonus"), default=2), "ability_scores": scores,
             "ability_modifiers": {a: ability_modifier(v) for a, v in scores.items()},
             "path_key_abilities": path_keys.recorded_keys(sheet)}
@@ -254,6 +261,35 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
     return found
 
 
+@lru_cache(maxsize=1)
+def _path_of_pool() -> dict[str, str]:
+    return {row["resource_id"]: path_id for path_id, record in published_path_records().items()
+            for row in record["compatibility"]["factory"]["stage2_authority"].get("resources", ())}
+
+
+def _at_path_level(context: dict[str, Any], resource_id: str) -> dict[str, Any]:
+    """A Path's pool is reckoned with the level of that Path."""
+    return {**context, "cl": context["path_levels"].get(_path_of_pool().get(resource_id), context["cl"])}
+
+
+def path_pools(paths: Iterable[str], method_id: str | None, context: dict[str, Any]) -> list[dict[str, Any]]:
+    """The full pools these Paths bring, shaped by the Primary Method."""
+    from non_aspect_authority.method_mechanics import compile_method_mechanics
+    from .table_levelup import source
+    method = source().methods.get(method_id)
+    shapes = compile_method_mechanics(method)["resource_modifiers"] if method else []
+    pools = []
+    for path_id in paths:
+        for resource in published_path_records()[path_id]["compatibility"]["factory"]["stage2_authority"]["resources"]:
+            parts = [{"role": "path_base", "record_id": path_id, "base_formula": resource["base_formula"]}]
+            parts += [{"role": "method_delta", "record_id": method_id, "base_formula": row["formula"]} for row in shapes if row["resource_id"] == resource["resource_id"]]
+            for part in parts:
+                part["value"] = evaluate_formula(part["base_formula"]["root"], _at_path_level(context, resource["resource_id"])).value
+            total = max(0, sum(part["value"] for part in parts))
+            pools.append({"resource_id": resource["resource_id"], "name": resource_name(resource["resource_id"]), "authority_components": parts, "current": total, "max": total})
+    return sorted(pools, key=lambda pool: pool["name"])
+
+
 def _recompute_resources(block: dict[str, Any], old_context: dict[str, Any], context: dict[str, Any]) -> None:
     """Re-evaluate each stored pool's formula components; preserve its deficit.
 
@@ -269,13 +305,14 @@ def _recompute_resources(block: dict[str, Any], old_context: dict[str, Any], con
         components = pool.get("authority_components") or []
         terms = components or [pool]
         moved = 0
+        earlier, later = (_at_path_level(each, pool.get("resource_id")) for each in (old_context, context))
         for term in terms:
             formula = term.get("base_formula") or term.get("formula_trace") or _published_formulas().get(term.get("formula_id"))
             if not isinstance(formula, dict):
                 continue
             root = _formula_root(formula)
-            before = evaluate_formula(root, old_context).value
-            after = evaluate_formula(root, context)
+            before = evaluate_formula(root, earlier).value
+            after = evaluate_formula(root, later)
             moved += after.value - before
             if term is not pool and isinstance(term.get("value"), int):
                 term["value"] = after.value

@@ -56,6 +56,16 @@ def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -
     return [{"canonical_id": row["canonical_id"], "display_name": row["display_name"]} for row in rows]
 
 
+def risen(stood: dict[str, int], paths: list[str], cl: int, climbs: bool, choices: dict[str, list[str]]) -> dict[str, range]:
+    """The levels each Path passes with a level of the character (``climbs``: a new one). Each comes as far as was chosen for it.
+    Without a choice those that stand at the top rise with the character, a new Path begins at 1, and one that stands lower stays."""
+    def to(path_id: str, at: int) -> int:
+        chosen = choices.get(f"raise:{path_id}")
+        return min(cl, int(chosen[0])) if chosen else cl if climbs and at == cl - 1 else max(at, 1)
+
+    return {path_id: range(at + 1, to(path_id, at) + 1) for path_id in paths for at in (stood.get(path_id, 0),)}
+
+
 class Walk:
     def __init__(self, rules: Any, menus: Any, draft: dict[str, Any], dice: Any = None, fills: list[str] | None = None, finished: Iterable[str] = (), quiet: bool = False) -> None:
         self.rules, self.menus, self.draft, self.dice = rules, menus, draft, dice
@@ -72,6 +82,8 @@ class Walk:
         self.have: dict[str, Any] = {"cl": 1, "pb": 2, "paths": [], "aspects": set(), "talents": set()}
         self.insights: list[str] = []
         self.subpaths: list[str] = []
+        self.stood: dict[str, int] = {}  # the level of each Path
+        self.scores = numbers(self.wanted.get("scores", []))
         self.built: dict[str, dict[str, str]] = {}
         self.taught: dict[str, list[str]] = {}
         self.armed: set[str] = set()  # what the kit has put into the pack already
@@ -231,13 +243,8 @@ class Walk:
 
     def grow(self, cl: int) -> None:
         self.have.update(cl=cl, pb=proficiency_bonus(cl))
-        paths = self.have["paths"]
-        for path_id in paths:
-            if cl == 3:
-                self.subpath(path_id, cl)
-        for row in level_features(self.rules, paths, self.subpaths, cl) if paths else []:
-            self.pick_feature("path", row, cl)
-        if cl >= 5 and paths:
+        self.walk_paths(cl)
+        if cl >= 5 and self.have["paths"]:
             self.foundation(cl)
         if cl in RISE_LEVELS:
             self.advance(cl)
@@ -245,6 +252,17 @@ class Walk:
         self.note(cl, (row["id"] for row in self.menus.aspects), self.why_aspect)
         self.note(cl, self.near(), self.why_talent)
         self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
+
+    def walk_paths(self, cl: int, climbs: bool = True) -> None:
+        """What each Path brings on the levels it passes now."""
+        for path_id, passed in risen(self.stood, self.have["paths"], cl, climbs, self.choices).items():
+            if 3 in passed:
+                self.subpath(path_id, cl)
+            schools = [key for key in self.subpaths if source().subpaths[key]["owning_path_id"] == path_id]
+            for level in passed:
+                self.stood[path_id] = level
+                for row in level_features(self.rules, [path_id], schools, level):
+                    self.pick_feature("path", row, cl)
 
     def subpath(self, path_id: str, cl: int) -> None:
         picked = self.slot("path", f"subpath:{path_id}", f"Subpath of {path_keys.path_name(path_id)}", self.menus.subpaths(path_id), level=cl)

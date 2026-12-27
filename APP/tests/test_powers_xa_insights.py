@@ -2,7 +2,7 @@
 event or changes its number is caught by a real fight."""
 import pytest
 
-from combat import needle
+from combat import needle, typed_reactions
 from combat.factory_compiler import PATH_POOLS
 from tests.foundation_fight import *
 from tests.test_powers_path_insights import fight, status, walked
@@ -142,3 +142,10 @@ def test_a_path_synergy_makes_one_technique_a_turn_cheaper():
 def test_a_longer_range_reaches_what_a_reaction_answers():
     f = Fight(["TAL_FATE_TWIST_OF_FATE", "synergy.spirit.fate"], cl=10)
     assert {row["range_ft"] for row in f.e.typed_passive_rows[ME] if row["feature_id"] == "TAL_FATE_TWIST_OF_FATE"} == {60}
+
+
+# "An enemy that attacks ... is marked": the mark is the attacker's, whoever it attacks.
+def test_an_attack_on_an_ally_marks_the_attacker():
+    f = Fight(["synergy.spirit.barrage"], cl=10, allies=["TAL_SPACE_FOLD_STEP"])
+    typed_reactions.on_attacked(f.e, f.foe, f.ally, {"source_definition_id": unarmed(f, FOE)})
+    assert "intent_read" in str(f.foe.conditions) and "intent_read" not in str(f.ally.conditions)

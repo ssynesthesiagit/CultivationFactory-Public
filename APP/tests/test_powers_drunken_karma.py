@@ -1,6 +1,6 @@
 """Beauty, Destruction, Drunken Style, Karma, Music and Stars rows written as data: each one in a small fight."""
 from combat import typed_reactions, zones
-from combat.gate2_runtime_models import ActionIntent
+from combat.gate2_runtime_models import ActionIntent, RuntimeObjectState
 from tests.foundation_fight import ALLY, FOE, ME, Fight, give, ready, script, use
 from tests.h1_support import force_save
 from tests.test_hit_rider_powers_2 import press
@@ -239,12 +239,23 @@ def soul_stirring_refrain():
     assert lost(f.foe) > before, "the armed ally beside the foe attacks"
 
 
+def refrain_beside_a_barrel():
+    """The ally's Water Lash may strike objects too; the Refrain asks for a creature, and a barrel in reach is none."""
+    f = fight([MU + "core_concertos_heart_sound_palace#soul_stirring_refrain"], cl=10, qi=30, allies=["WATER_BASE_WATER_LASH"])
+    here = f.ally.position
+    f.foe.position = here.model_copy(update={"x": here.x + 2})
+    f.e.state.objects["barrel"] = RuntimeObjectState(object_id="barrel", object_kind="barrel", position=here.model_copy(update={"y": here.y + 2}),
+                                                     unattended=True, flammable=False, component={}, ac=10, current_hp=20, maximum_hp=20)
+    press(f, "Soul-Stirring Refrain", die=18)
+    assert lost(f.foe) and f.e.state.objects["barrel"].current_hp == 20
+
+
 def unbroken_rhythm():
     f = fight([MU + "choruses_echoes_counter_harmonies#unbroken_rhythm"], cl=10)
     assert any(r.get("concentration") == "music" for r in f.e.typed_passive_rows[ME])
 
 
-MUSIC = [soul_stirring_refrain, unbroken_rhythm]
+MUSIC = [soul_stirring_refrain, refrain_beside_a_barrel, unbroken_rhythm]
 
 
 def test_music():

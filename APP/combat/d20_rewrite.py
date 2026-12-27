@@ -647,7 +647,7 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
         if options := (row.get("menu") or {}).get("options"):
             extra = [option for option in options if source and _in_state(engine, actor, source, option["other"])]
             effects = [{**effect, "options": [*effect["options"], *extra]} if effect["type"] == "choose_effects" else effect for effect in effects]
-        _run_generic_effects(engine, actor, source or roller, row, effects, recipient=roller if roller is not actor or row.get("menu") else None,
+        _run_generic_effects(engine, actor, source or roller, row, effects, protects=roller, recipient=roller if roller is not actor or row.get("menu") else None,
                              attack_spec=context.get("spec"))
 
 

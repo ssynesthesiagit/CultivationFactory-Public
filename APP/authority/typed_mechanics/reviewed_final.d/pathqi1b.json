@@ -10746,6 +10746,7 @@
       "trigger": "An attack is made against you",
       "trigger_reading": {
        "kind": "attacked",
+       "range_ft": 1000,
        "where": {
         "near_summon": {
          "summon": "quicksilver_body",

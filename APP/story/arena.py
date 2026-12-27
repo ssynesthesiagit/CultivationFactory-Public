@@ -17,6 +17,7 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServ
 from combat.land import make_map
 from combat.tabletop import MAP_PREFIX
 from combat.tabletop_service import TabletopService
+from combat.typed_executor import CP_POOLS
 from . import arts, fight, mortal
 
 MEMORY = "/dev/shm"
@@ -47,7 +48,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: 
     try:
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": dict.fromkeys(CP_POOLS, arts.left(one))} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
             computer_skill={actor(one): skill(one) for one in (*ours, *foes)})["match_id"]
     finally:
         maps.delete(land)

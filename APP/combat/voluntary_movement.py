@@ -16,7 +16,7 @@ from typing import Any
 
 from .relation_models import opposed
 from .history_feed import note
-from . import zones
+from . import movement_steps, zones
 
 
 def _blocking_conditions():
@@ -95,15 +95,19 @@ def unconditional_sources(engine, actor):
 
 def approach_bar(engine, actor):
     """What keeps this creature from a willing step, as one question for one read-only query: ``bar(previous,
-    destination)`` names the creature that forbids the step, or None. None instead of a question when nothing holds it.
+    destination)`` says why the step is refused, or None. None instead of a question when nothing holds it.
 
     A source that carries at least one rule which needs no sight forbids the step wherever the step starts; a source
     whose only rules require sight (Frightened) forbids it only while it is visible from the step's starting space.
+    A hold at a distance (movement_steps) refuses the steps that cross its line, an area (zones.edges_refused) those over its edge.
     A route search asks about thousands of steps between a few hundred squares, so the question remembers what is seen
     and how far each source is from each square.
     """
     sources = fear_sources(engine, actor)
-    if not sources:
+    holds = [(row, engine.state.actors[row["anchor_id"]]) for row in movement_steps.records(engine, actor)
+             if row["anchor_id"] in engine.state.actors and row["anchor_id"] != actor.entity_id]
+    edges = zones.edges_refused(engine, actor)
+    if not sources and not holds and edges is None:
         return None
     from .target_knowledge import can_see
     from .space import point
@@ -137,11 +141,22 @@ def approach_bar(engine, actor):
                 nearest[here] = nearest_foes(engine, actor, previous)
             foes = nearest[here]
             if foes and all(distance(foe, destination) > distance(foe, previous) for foe in foes):
-                return foes[0]
+                return movement_steps.refusal("farther", actor.display_name, foes[0].display_name)
         for source, needs_sight in bars:
             if distance(source, destination) < distance(source, previous) and (not needs_sight or visible(source, previous)):
-                return source
-        return None
+                return (f"{actor.display_name} stops: Frightened prevents a step closer to {source.display_name} while that creature is visible."
+                        if needs_sight else movement_steps.refusal("closer", actor.display_name, source.display_name))
+        for row, anchor in holds:
+            mode = row["mode"]
+            if mode == "threshold":
+                crossed = zones.crosses_threshold(engine, actor, previous, destination)
+            else:
+                was, now = distance(anchor, previous), distance(anchor, destination)
+                crossed = now > (row.get("within_ft") or 0) and (now < was and mode != "farther" or now > was and mode != "closer")
+            if crossed:
+                return movement_steps.refusal(mode, actor.display_name, anchor.display_name)
+        stop = edges and edges(previous, destination)
+        return stop["label"] if stop else None
     return bar
 
 
@@ -158,12 +173,8 @@ def edge_predicate(engine, actor):
     Capture source identities once per query. The grid invokes this only for
     geometrically legal edges; commit still rechecks current fear and sight.
     """
-    from .zones import edges_refused
-    bar, refused = approach_bar(engine, actor), edges_refused(engine, actor)
-    if bar is None and refused is None:
-        return None
-    return lambda previous, destination: ((bar is None or bar(previous, destination) is None)
-                                          and not (refused and refused(previous, destination)))
+    bar = approach_bar(engine, actor)
+    return bar and (lambda previous, destination: bar(previous, destination) is None)
 
 
 # The approach restriction's one deliberate gap: a voluntary teleport closer.

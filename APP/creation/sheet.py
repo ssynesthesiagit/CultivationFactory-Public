@@ -10,11 +10,9 @@ from character_creation.feature_choices import contracts, creation_features
 from combat import immortal as combat_immortal, table_advance, table_method
 from combat.armour import UNARMORED_AC_RULE
 from combat.factory_compiler import compile_character
-from combat.resource_labels import resource_name
 from combat.tabletop import auto_buttons, collapse_weapon_copies, sheet_summary
 from combat.table_levelup import ROOT
 from factory_authoring.starting_kits import highest_path
-from non_aspect_authority.method_mechanics import compile_method_mechanics
 from proficiency_bonus import proficiency_bonus
 from projector.path_feature_statistics import resolve_armor_class
 from projector.v3_bridge import starting_kit_row
@@ -26,7 +24,7 @@ from . import immortal
 from .forging import Forge, smithy
 from .menus import insight_text
 from .rows import ABILITIES, SKILL_ABILITY, numbers
-from .walk import level_features
+from .walk import level_features, risen
 
 
 @lru_cache(maxsize=1)
@@ -53,21 +51,6 @@ def proficient(rules: Any, choices: dict[str, list[str]]) -> dict[str, list[str]
         for name in choices.get(f"skills:{path_id}", []):
             held.setdefault(name, []).append(path_id)
     return held
-
-
-def _pools(rules: Any, authorities: dict[str, dict[str, Any]], method_id: str | None, context: dict[str, Any]) -> list[dict[str, Any]]:
-    method = rules.authority.methods.get(method_id)
-    shapes = compile_method_mechanics(method)["resource_modifiers"] if method else []
-    pools = []
-    for path_id, authority in authorities.items():
-        for resource in authority["resources"]:
-            parts = [{"role": "path_base", "record_id": path_id, "base_formula": resource["base_formula"]}]
-            parts += [{"role": "method_delta", "record_id": method_id, "base_formula": row["formula"]} for row in shapes if row["resource_id"] == resource["resource_id"]]
-            for part in parts:
-                part["value"] = evaluate_formula(part["base_formula"]["root"], context).value
-            total = max(0, sum(part["value"] for part in parts))
-            pools.append({"resource_id": resource["resource_id"], "name": resource_name(resource["resource_id"]), "authority_components": parts, "current": total, "max": total})
-    return sorted(pools, key=lambda pool: pool["name"])
 
 
 def starting_kit(draft: dict[str, Any], seed: str) -> dict[str, Any]:
@@ -98,13 +81,13 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
     keys = {path_id: choices[f"key:{path_id}"][0] for path_id in paths}
     modifiers = {name: (score - 10) // 2 for name, score in scores.items()}
     pb = proficiency_bonus(1)
-    context = {"cl": 1, "pb": pb, "ability_scores": scores, "ability_modifiers": modifiers, "path_key_abilities": keys}
+    context = {"cl": 1, "pb": pb, "ability_scores": scores, "ability_modifiers": modifiers, "path_key_abilities": keys, "path_levels": dict.fromkeys(paths, 1)}
     authorities = {path_id: published_path_records()[path_id]["compatibility"]["factory"]["stage2_authority"] for path_id in paths}
     names = {row["id"]: row["name"] for row in menus.paths}
     path_rows = [{"path_id": path_id, "display_name": names[path_id], "effective_cl": 1, "key_ability": keys[path_id]} for path_id in paths]
     features = creation_features(paths)
     feature_ids = list(dict.fromkeys(row["canonical_id"] for row in features))
-    pools = _pools(rules, authorities, (choices.get("method") or [None])[0], context)
+    pools = table_advance.path_pools(paths, (choices.get("method") or [None])[0], context)
     hit_points = max(evaluate_formula(row["hp_level1_formula"]["root"], context).value for row in authorities.values())
     armour = evaluate_formula(unarmored()["formula"]["root"], context)
     armour = resolve_armor_class(table_advance._path_statistic_formulas(), feature_ids, baseline_rule=unarmored(),
@@ -238,9 +221,10 @@ def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]
 
 
 def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
-           own: dict[str, list[dict[str, Any]]], *, climbing: bool = False) -> dict[str, Any]:
-    """The growth record with these levels added. ``subpaths``: those entered before, by Path. ``climbing``: a finished
-    character; an older open choice answered on the way goes with the first level, so taking that back opens it again."""
+           own: dict[str, list[dict[str, Any]]], *, climbs_from: tuple[int, dict[str, int]] | None = None) -> dict[str, Any]:
+    """The growth record with these levels added. ``subpaths``: those entered before, by Path. ``climbs_from``: the level of a
+    finished character and of each of its Paths; an older open choice answered on the way goes with the first level, so taking
+    that back opens it again."""
     menus = rules.menus
     names, at, rows = menus.names, table_advance.now(), []
     picks = {slot[5:]: picked[0] for slot, picked in choices.items() if slot.startswith("pick:")}
@@ -259,13 +243,13 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
     def learned(record_id: str, cl: int, **more: Any) -> dict[str, Any]:
         return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
 
-    table["talents"] = [*saved["talents"], *(learned(key, span[0] if climbing else 1, gm=False) for key in versions)]
+    table["talents"] = [*saved["talents"], *(learned(key, span[0] if climbs_from else 1, gm=False) for key in versions)]
     paths, waiting = list(choices["path"]), (saved["levels"] or [{}])[-1].get("waiting", 0)
+    top, stood = climbs_from or (1, dict.fromkeys(paths, 1))
     for cl in span:
-        before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbing and cl == span[0] else table).items() if key not in ("levels", "notes")}
+        before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbs_from and cl == span[0] else table).items() if key not in ("levels", "notes")}
         row: dict[str, Any] = {"cl": cl, "feature_choices": {}, "at": at, "source": "level"}
-        joined = choices.get("second_path", []) if cl == span[0] else []
-        for path_id in joined:
+        for path_id in choices.get("second_path", []) if cl == span[0] else []:
             paths.append(path_id)
             method_id = choices["method"][0]
             row["add_path"] = {"path_id": path_id, "access": "primary_method", "source_id": method_id, "confirmed": False, "method_id": method_id, "key_ability": choices[f"key:{path_id}"][0]}
@@ -273,7 +257,11 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
                 table = table_method.recorded(table, {
                     "from_method_id": choices["old_method"][0], "method_id": method_id, "name": names[method_id], "cl": cl, "source": "teacher", "note": "It teaches the new Path too.",
                     "opportunity": "breakthrough preparation", "completed": True, "free_replacement": False, "gm": False, "reasons": [], "at": at})
-        row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id in paths if cl >= 3 and path_id not in subpaths and choices.get(f"subpath:{path_id}")}
+        passed = risen(stood, paths, cl, cl > top, choices)
+        stood = {path_id: stood.get(path_id, 0) + len(levels) for path_id, levels in passed.items()}
+        if {*stood.values()} != {cl}:
+            row["path_levels"] = stood
+        row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id, levels in passed.items() if 3 in levels and choices.get(f"subpath:{path_id}")}
         subpaths = {**subpaths, **row["subpaths"]}
         if cl == max(5, span[0]) and choices.get("foundation"):
             foundation_id = choices["foundation"][0]
@@ -290,15 +278,16 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         for kind, made in own.items():
             table[kind] = table[kind] + [each for each in made if each["cl"] == cl]
         aspects, talents = gained[cl]
-        if waiting := waiting + 1 - len(choices.get(f"talent:{cl}", ())):  # talents for which the known Aspects had nothing yet
+        if waiting := waiting + (cl > top) - len(choices.get(f"talent:{cl}", ())):  # talents for which the known Aspects had nothing yet
             row["waiting"] = waiting
         table["aspects"] = table["aspects"] + [learned(record_id, cl) for record_id in aspects]
         recorded = [record_id for record_id in talents if record_id in choices.get("recorded", ())]
         table["talents"] = table["talents"] + [learned(record_id, cl, gm=False) for record_id in talents if record_id not in recorded]
         table["manuals"] = table["manuals"] + [{"id": f"journal.{record_id}", "name": names[record_id], "talents": [record_id], "cl": cl} for record_id in recorded]
-        caught_up = [each for earlier in range(1, cl) for each in level_features(rules, joined, [subpaths[key] for key in joined if key in subpaths], earlier)] if joined else []
-        row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for each in [*caught_up, *level_features(rules, paths, list(subpaths.values()), cl)]]
+        row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for path_id, levels in passed.items() for level in levels
+                           for each in level_features(rules, [path_id], [subpaths[path_id]] if path_id in subpaths else [], level)]
         row["talents"] = [{"id": record_id, "name": names[record_id]} for record_id in [*aspects, *talents]]
+        top = cl
         rows.append({**row, "before": before, "after_key": table_advance.overlay_key(table)})
     return {**table, "levels": [*saved["levels"], *rows]}
 

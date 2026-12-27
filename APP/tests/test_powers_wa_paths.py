@@ -3,9 +3,9 @@ import re
 
 import pytest
 
-from combat import mark_limits, summons
+from combat import mark_limits, summons, zones
 from tests.foundation_fight import FOE, ME, Fight
-from tests.h1_support import ready, script, use
+from tests.h1_support import ALLY, force_save, ready, script, use
 
 Q = "tianxia.subpath.qi."
 THUNDER = Q + "heaven_thunder_storm_soul.feature."
@@ -149,3 +149,47 @@ def test_a_reaction_calls_its_creature_beside_the_attacker():
     assert double.active and f.e._distance_actor_to_actor(double, f.foe) <= 10
     f.e._end_concentration(f.me, "DROPPED")
     assert not double.active
+
+
+# Sacrifice a Stone: whoever stands in it is helped, a friend or its user, whichever half of the choice answers, and the Stone is gone.
+@pytest.mark.parametrize("danger", ["a blow", "a save", "a save of my own"])
+def test_a_stone_given_up_helps_who_stands_in_it(danger):
+    f = fight(STONES + "place_stone", STONES + "shape_the_board")
+    f.e.turn = None
+    press(f, "Place Stone: White Stone", at=f"{f.ally.position.x + 1},{f.ally.position.y}")
+    assert [z for z in f.e.state.zones.values() if z.active]
+    if danger == "a blow":
+        f.foe_hits(24, who=ALLY)
+        assert f.ally.current_hp == f.ally.maximum_hp - 20 and f.me.current_hp == f.me.maximum_hp
+    else:
+        f.me.reaction_available = True
+        f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 7})
+        who = f.ally if danger == "a save" else f.me
+        f.e.state.current_actor_id, f.e._active_intent = FOE, f._intent(FOE, who.entity_id)
+        script(f.e, [13 - who.saving_throws.get("DEX", 0)] * 2)  # two short of the DC
+        force_save(f.e, who.entity_id, "DEX", dc=15, typed=True, condition="prone", forcer=FOE)
+        assert not who.conditions
+    assert not [z for z in f.e.state.zones.values() if z.active]
+
+
+# A Water Clone takes one hit for its maker, from near or far, and is a Basin after that.
+def test_a_water_clone_takes_one_hit():
+    f = fight("tianxia.talent.water.core_oceanic_arts#water_clone")
+    press(f, "Water Clone")
+    clone, = summons.owned_by(f.e, ME)
+    f.foe_hits(24, reach=60)
+    assert f.me.current_hp == f.me.maximum_hp and not clone.active
+    basin, = [z for z in f.e.state.zones.values() if z.active]
+    assert (basin.center.x, basin.center.y) == (clone.position.x, clone.position.y)
+    f.foe_hits(24)
+    assert f.me.current_hp < f.me.maximum_hp
+
+
+# Whoever stands in a corner of the map beside the edge of an area is at a threshold; there is nothing beyond the map to ask.
+def test_a_threshold_in_the_corner_of_the_map():
+    f = fight(STONES + "place_stone")
+    f.e.turn = None
+    f.me.position = f.me.position.model_copy(update={"x": 1, "y": 1})
+    press(f, "Place Stone: White Stone", at="0,0")
+    f.me.position = f.me.position.model_copy(update={"x": 0, "y": 0})
+    assert zones.at_threshold(f.e, f.me)

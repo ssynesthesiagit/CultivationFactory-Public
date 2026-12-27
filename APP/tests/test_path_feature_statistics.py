@@ -114,7 +114,7 @@ def _sheet(paths, key, rows=(), **scores):
         "ability_scores_and_statistics": {
             "abilities": [{"ability": a, "score": v, "modifier": mods[a]} for a, v in values.items()],
             "armor_class": {"base_value": 12}, "hit_points": {"maximum": 40}, "speed": {"walking_ft": 30},
-            "primary_resource": {"name": "Stamina", "maximum": 12}},
+            "primary_resource": {"name": "Stamina", "maximum": 12, "definitions": []}},
         "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": []},
         "selected_record_sections": {},
     }
@@ -182,7 +182,7 @@ def test_grow_added_body_records_its_pick_and_is_refused_without_one():
     add["key_ability"] = "STR"
     assert table_levelup._add_problem(sheet, add, 3) == ""
     table_levelup._grant_path(sheet, BODY, 3, table_levelup._add_key(add))
-    assert {"path_id": BODY, "display_name": "Body Refining", "effective_cl": 3, "key_ability": "STR"} in sheet["identity"]["paths"]
+    assert {"path_id": BODY, "display_name": "Body Refining", "effective_cl": 0, "key_ability": "STR"} in sheet["identity"]["paths"]
     assert path_keys.sheet_key(sheet, BODY) == "STR" and path_keys.sheet_key(sheet) == "INT"
 
 

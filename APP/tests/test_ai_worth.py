@@ -64,6 +64,18 @@ def test_it_goes_to_an_enemy_it_can_strike_and_then_does_not_pace(tmp_path, flig
     assert selected(context_for(combat, session))[1].kind == "END_TURN"
 
 
+def test_it_walks_toward_an_enemy_from_the_other_end_of_a_large_map(tmp_path):
+    combat, _, session = fight(tmp_path, melee=True, arena_id="battlefield:map.builtin-frontier-fortress-wall", bench_starts=True)
+    actor, foe = (session.engine.state.actors[key] for key in (OWNER, FOE))
+    before = session.engine._distance_actor_to_actor(actor, foe)
+    for _step in range(3):
+        choice, candidate = selected(context_for(combat, session))
+        if candidate.kind == "END_TURN":
+            break
+        session.engine.execute_intent(choice.intent)
+    assert before > 250 and session.engine._distance_actor_to_actor(actor, foe) <= before - 25
+
+
 @pytest.mark.parametrize("hit_points", [60, 1])
 def test_alone_it_strikes_rather_than_dodges(tmp_path, hit_points):
     combat, _, session = fight(tmp_path, melee=True, foe_at=BESIDE)

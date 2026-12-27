@@ -306,7 +306,7 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
             if calls and aim.destination:
                 aims.setdefault(source, {})[cell_id(aim.destination)] = (0, start, aim.destination)
                 continue
-            at = [actor] if action.target_kind == "SELF" else [engine.state.actors[key] for key in aim.target_ids] or \
+            at = [actor] if action.target_kind == "SELF" else [engine.state.actors[key] for key in aim.target_ids if key in engine.state.actors] or \
                 [one for one in bodies if one.position == aim.destination]
             for one in at:
                 if one is ctx.target or row.get("at") != "target" or action.target_kind == "SELF":

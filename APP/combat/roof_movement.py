@@ -182,10 +182,11 @@ def hold_virtual_wall(engine, actor, path):
             or capability.virtual_hold_turns <= 0
             or not any(getattr(square, 'z', 0) for square in path)):
         return
-    boundary = (actor.turns_started + capability.virtual_hold_turns - 1
-                + int(engine.state.current_actor_id != actor.entity_id))
+    until = f'END_OF_SOURCE_TURN_AT:{actor.turns_started + capability.virtual_hold_turns - 1 + int(engine.state.current_actor_id != actor.entity_id)}'
+    if any(held.condition_id == capability.virtual_hold_condition and held.expires_on == until for held in actor.conditions.values()):
+        return  # it holds on already
     engine._apply_condition(actor, capability.virtual_hold_condition, capability.virtual_hold_source or 'system:combat.climbing',
-                            actor.entity_id, expires_on=f'END_OF_SOURCE_TURN_AT:{boundary}',
+                            actor.entity_id, expires_on=until,
                             data={'label': capability.virtual_hold_label})
 
 

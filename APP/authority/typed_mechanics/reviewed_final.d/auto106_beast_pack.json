@@ -103,6 +103,7 @@
       "modifies": null,
       "trigger_reading": {
        "kind": "attacked",
+       "range_ft": 1000,
        "where": {
         "self": "with 5 beast_ally"
        }
@@ -150,6 +151,7 @@
       "modifies": null,
       "trigger_reading": {
        "kind": "damaged",
+       "range_ft": 1000,
        "where": {
         "self": "with 5 beast_ally"
        }

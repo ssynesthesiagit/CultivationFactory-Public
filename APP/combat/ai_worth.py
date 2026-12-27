@@ -157,6 +157,10 @@ class Worth:
         """How much one foe that far away threatens to end it."""
         return self.deadly * (1 if foe.primary_combatant else SUMMON) * max(0.3, 1 - feet / 120)
 
+    def _off(self, feet):
+        """How far that is from where it likes to fight; every step nearer counts, over any distance."""
+        return 0.8 * min(max(0, low - feet, feet - high) for low, high in self.bands)
+
     def place(self, position, cover=0):
         if not self.foes:
             return 0, {}
@@ -165,8 +169,7 @@ class Worth:
         beside = sum(1 for feet, foe in distances if feet <= 5)
         danger = 15 * max(0, beside - 1) * (1 + 2 * self.missing) + sum(self._exposed(foe, feet) for feet, foe in distances)
         nearest = min(feet for feet, _foe in distances)
-        off = min(max(0, low - nearest, nearest - high) for low, high in self.bands)
-        ground = 5 * (cover or 0) - min(40, 0.8 * off)
+        ground = 5 * (cover or 0) - self._off(nearest)
         light = self.light.get((position.x, position.y, position.z))
         ground += 2 * self.darkness if light == 0 else self.brightness * 2 - self.darkness if light == 2 else 0
         if self.profile.get("flank_positions"):
@@ -312,6 +315,7 @@ class Worth:
             walked = max(5, feet - self.actor.movement_remaining_ft)
             dashed = max(5, walked - self.actor.speed_ft)
             return max(0, self._reach_worth(foe, dashed, False) - self._reach_worth(foe, walked, False)
+                       + (self._off(walked) - self._off(dashed)) * self.footing
                        - (self._exposed(foe, dashed) - self._exposed(foe, walked)) * self.dao["safety"])
         return 40 if self.missing >= 0.75 and self.here_parts.get("danger") and self.fighting_friends else 0
 

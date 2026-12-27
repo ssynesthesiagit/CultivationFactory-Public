@@ -4,8 +4,10 @@ import random
 import pytest
 
 from combat.factory_compiler import compile_character
+from combat.gate2_runtime_models import ConditionInstance
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
+from tests.factory_character_support import factory_match
 from tests.h1_support import ROOT, sheet
 from tests.persistence_support import replays
 
@@ -88,10 +90,9 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
         assert replays(loaded)
 
 
-def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypatch):
-    """MOVECOMMIT1F2: a cold load replays only the commits after the latest
-    validated checkpoint; replaying from genesis re-hashes the whole state
-    after every commit, so every table read slows as the fight grows."""
+def test_a_fight_opens_as_its_last_step_left_it(tmp_path, monkeypatch):
+    """Every step keeps the state it ended in, and opening the fight takes that one: worked out again from the events it
+    took longer as the fight grew, and whatever no event tells (which way a shield is turned) was lost."""
     combat = CombatService(ROOT, tmp_path)
     battlefield = combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     bundles = (compile_character(sheet([]), actor_id=OWNER), compile_character(sheet([]), actor_id=ENEMY))
@@ -103,15 +104,10 @@ def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypa
     for who in (OWNER, ENEMY):
         combat.set_controller_mode(mid, actor_id=who, controller_mode='MANUAL')
     table = TabletopService(combat, tmp_path)
-    for _ in range(14):
+    for _ in range(3):
         state = table.state(mid)
         commit(table, mid, state['menu']['end_turn'])
-    match_dir = combat._match_dir(mid)
-    assert list((match_dir / 'Snapshots').glob('Snapshot_*.json'))
     before = combat._load_session(mid)
-    expected_version = before.engine.state.state_version
-    total_commits = sum(1 for row in before.mechanical._records if row['record_type'] == 'COMMIT')
-    assert total_commits >= 10
     cold = CombatService(ROOT, tmp_path)
     applied = []
     original = cold.persistence.reducer.apply_events_in_place
@@ -122,5 +118,18 @@ def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypa
 
     monkeypatch.setattr(cold.persistence.reducer, 'apply_events_in_place', counting)
     loaded = cold._load_session(mid)
-    assert loaded.engine.state.state_version == expected_version
-    assert len(applied) < total_commits
+    assert loaded.engine.state == before.engine.state and not applied
+
+
+def test_effects_keep_their_order_through_a_save(tmp_path):
+    """Who answers first follows the order in which effects came into being, so a reloaded fight must keep it."""
+    combat = CombatService(ROOT, tmp_path)
+    session = factory_match(combat.persistence, 'EFFECT-ORDER')
+    engine = session.engine
+    actor = engine.state.actors[engine.state.current_actor_id]
+    for name in ('zeal', 'anger'):
+        actor.conditions[name] = ConditionInstance(instance_id=name, condition_id='test', source_definition_id='test',
+                                                   source_actor_id=actor.entity_id, target_id=actor.entity_id, applied_sequence=1)
+    session.store.write_snapshot(engine.state, commanded_cui_this_turn=False, journal_record_sequence=1)
+    saved = session.store.latest_snapshot(1).state.actors[actor.entity_id].conditions
+    assert [name for name in saved if name in ('zeal', 'anger')] == ['zeal', 'anger']

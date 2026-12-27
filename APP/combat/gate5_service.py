@@ -1327,7 +1327,7 @@ class CombatService:
         control_modes: dict[str, str] | None = None, match_seed: str | None = None,
         display_name: str | None = None, maximum_rounds: int = 20, arena_id: str | None = None,
         prefight: dict[str, list[str]] | None = None,
-        starts: dict[str, dict[str, int]] | None = None,
+        starts: dict[str, dict[str, Any]] | None = None,
         surprised: list[str] | None = None,
         computer_skill: dict[str, int] | None = None,
     ) -> dict[str, Any]:
@@ -1337,7 +1337,7 @@ class CombatService:
         rules or equipment show up in the next fight.  The compiled bundles are
         saved with the match, so a resumed or replayed fight uses exactly them.
         Factory fighters default to the local AI driven by their Dao policy.
-        `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": 1}.
+        `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": {"resource:core.qi": 1}}.
         `surprised` names the fighters taken by Surprise, by actor id.
         `computer_skill` says how well the computer plays a fighter, by actor id (combat/daoheart/skill.py); without it as a master.
         """
@@ -1501,18 +1501,16 @@ class CombatService:
         return native_actor_footprint(actor_id, (sheet.get("identity") or {}).get("size")).width_cells
 
     @staticmethod
-    def _with_start(bundle: dict[str, Any], start: dict[str, int] | None) -> dict[str, Any]:
+    def _with_start(bundle: dict[str, Any], start: dict[str, Any] | None) -> dict[str, Any]:
         """The same fighter, already wounded or with part of its CP spent; its pre-fight buffs are paid from what is left."""
-        from .typed_executor import CP_POOLS
-
         if not start:
             return bundle
         template = dict(bundle["actor_template"])
         if "current_hp" in start:
             template["initial_hp"] = start["current_hp"]
-        if "cp" in start:
-            template["resources"] = [{**pool, "initial": min(start["cp"], pool["maximum"])} if pool["resource_id"] in CP_POOLS else pool
-                                     for pool in template["resources"]]
+        left = start.get("cp", {})
+        template["resources"] = [{**pool, "initial": min(left[pool["resource_id"]], pool["maximum"])} if pool["resource_id"] in left else pool
+                                 for pool in template["resources"]]
         return {**bundle, "actor_template": template}
 
     def _with_prefight(self, bundle: dict[str, Any], requested: dict[str, list[str]] | None) -> dict[str, Any]:

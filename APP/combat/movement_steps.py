@@ -60,7 +60,6 @@ def _step_replies(point, engine, mover, previous, nxt, intent):
     if point == 'movement_attempt':
         from . import phasing
         from .zones import edge_save
-        yield stop_at_the_line(engine, mover, previous, nxt, intent)
         from .prepared_attack import leaving_space
         yield leaving_space(engine, mover, previous, nxt)
         yield edge_save(engine, mover, previous, nxt)
@@ -322,30 +321,15 @@ def records(engine: Any, actor: Any) -> list[dict[str, Any]]:
     """The held-at-distance records on ``actor``, newest last.  Empty for every other creature.
 
     ``condition_data.held_at_distance`` ("closer") ties a hold to the condition itself.
-    Public so a shared helper (or a test) can read the lock without touching a private function.
+    ``voluntary_movement.approach_bar`` asks them of every willing step.
     """
-    if actor is None:
-        return []
     return [{"instance_id": key, "anchor_id": condition.source_actor_id, "mode": condition.data.get("held_at_distance"), **condition.data}
             for key, condition in actor.conditions.items() if condition.condition_id == CONDITION or condition.data.get("held_at_distance")]
 
 
-def _locked(record: dict[str, Any], engine: Any, mover: Any, previous: Any, nxt: Any) -> bool:
-    """True when the step ``previous`` -> ``nxt`` would cross ``record``'s boundary."""
-    anchor = engine.state.actors.get(str(record.get("anchor_id") or ""))
-    if anchor is None or mover is None or mover.entity_id == anchor.entity_id or previous is None or nxt is None:
-        return False
-    if record.get("mode") == "threshold":
-        from . import zones
-        return zones.crosses_threshold(engine, mover, previous, nxt)
-    was = engine.grid.distance_ft(previous, anchor.position)
-    now = engine.grid.distance_ft(nxt, anchor.position)
-    if now == was or now <= int(record.get("within_ft") or 0):
-        return False
-    mode = str(record.get("mode") or "closer")
-    if mode not in MODES:
-        mode = "closer"
-    return (mode in {"closer", "both"} and now < was) or (mode in {"farther", "both"} and now > was)
+def refusal(mode: str, name: str, who: str) -> str:
+    """Why the creature stops, for the fight's record."""
+    return _STEP[mode].format(name=name, who=who)
 
 
 def _names(record: dict[str, Any], engine: Any, mover: Any) -> tuple[str, str]:
@@ -395,23 +379,6 @@ def held_at_distance(ctx: Any, effect_row: dict[str, Any]) -> None:
         ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=expires, data=data)
 
 
-def stop_at_the_line(engine: Any, mover: Any, previous: Any, nxt: Any, intent: Any) -> dict[str, Any] | None:
-    """Refuse the step that would cross a held-at-distance boundary, before it is paid.
-
-    None (inert) whenever the mover holds no such record.  The reply leaves position, step cost and movement budget
-    untouched, as the strict ``movement_attempt`` contract requires.
-    """
-    for record in records(engine, mover):
-        if not _locked(record, engine, mover, previous, nxt):
-            continue
-        name, who = _names(record, engine, mover)
-        mode = str(record.get("mode") or "closer")
-        # the strict checkpoint accepts exactly stop/source_id/label and prints the label itself
-        return {"stop": True, "source_id": CONDITION,
-                "label": _STEP.get(mode, _STEP["closer"]).format(name=mover.display_name, who=who)}
-    return None
-
-
 def held_at_distance_text(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]) -> dict[str, str] | None:
     """Say on the condition pill what the lock does, when it ends, and in the same words the refusal uses."""
     if str(row.get("condition_id") or "") != CONDITION:
@@ -420,4 +387,4 @@ def held_at_distance_text(engine: Any, holder: Any, row: dict[str, Any], data: d
     name, who = _names(record, engine, holder)
     mode = str(record.get("mode") or "closer")
     reading = str(record.get("reading") or _sentence(mode, who, name, str(record.get("until") or "")))
-    return {"text": reading, "handling": "The table stops the step that would cross the line; forced movement and teleports are unaffected."}
+    return {"text": reading, "handling": "The table offers no step that would cross the line; forced movement and teleports are unaffected."}

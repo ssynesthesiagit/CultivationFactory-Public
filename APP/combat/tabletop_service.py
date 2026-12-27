@@ -2907,22 +2907,10 @@ class TabletopService:
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         self.buttons.save_advancement(project_id, {**saved, "foundation_status": "strained" if strained else ""})
 
-    def _require_method_downtime(self, project_id: str) -> None:
-        """An unfinished fight containing this character blocks Method changes."""
-        from .table_method import reject
-        actor_id = FACTORY_PREFIX + project_id
-        for match in self.combat.list_matches():
-            if match.get("status") in ("COMPLETE", "UNSUPPORTED", "IDENTITY_INVALID"):
-                continue
-            state = self.combat.get_match(match["match_id"])["state"]
-            if state.get("terminal_result") is None and any(a.get("entity_id") == actor_id for a in state.get("actors") or []):
-                reject("Finish this character's fight before changing Primary Method.")
-
     @serialized_write
     def change_method(self, project_id: str, choices: dict[str, Any], *, primary_method_id: str = "") -> dict[str, Any]:
         """Preview or atomically save a source-backed Method lifecycle record."""
         from . import table_advance, table_method
-        self._require_method_downtime(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)
         sheet = self.combat._factory_owner_sheet(project_id)
@@ -2939,7 +2927,6 @@ class TabletopService:
     @serialized_write
     def undo_method(self, project_id: str, *, primary_method_id: str = "") -> dict[str, Any]:
         from . import table_advance, table_method
-        self._require_method_downtime(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         proposed = table_method.undo(saved)
         restored_method_id = saved["method_changes"][-1]["from_method_id"]

@@ -154,7 +154,7 @@ def endpoint_volumes(engine, mover, *, observed=False):
     return engine._occupied_volumes_except(mover.entity_id, observed=observed)
 
 
-def finish(engine, mover, traversed, intent):
+def finish(engine, mover, traversed):
     """A reaction stopping transit cannot leave overlapping creatures on the map.
 
     Return along the already traversed path to its last unoccupied placement,
@@ -174,15 +174,12 @@ def finish(engine, mover, traversed, intent):
     if phasing.ejected(engine, mover):
         traversed.append(mover.position)
         return
-    for i in range(len(traversed) - 2, -1, -1):
-        cell = traversed[i]
-        if placement_legal(engine, mover, cell):
-            traversed.extend(reversed(traversed[i:-1]))
-            mover.position = cell
-            engine._append_event('PASSIVE_TRIGGERED', 'system:combat.move', actor_id=mover.entity_id,
-                payload={'log': f'{mover.display_name} cannot stop in the occupied or blocked space and returns to the last free space.'})
-            return
-    raise engine._intent_error('GATE2_PASSAGE_NO_EXIT', 'No free space remains along this movement; choose a different move.', intent)
+    # Where the move began is always free to go back to: a wall that closed behind the mover opens for it again.
+    i = next((i for i in range(len(traversed) - 2, 0, -1) if placement_legal(engine, mover, traversed[i])), 0)
+    mover.position = traversed[i]
+    traversed.extend(reversed(traversed[i:-1]))
+    engine._append_event('PASSIVE_TRIGGERED', 'system:combat.move', actor_id=mover.entity_id,
+        payload={'log': f'{mover.display_name} cannot stop in the occupied or blocked space and returns to the last free space.'})
 
 
 def entered(engine, mover, previous, intent):

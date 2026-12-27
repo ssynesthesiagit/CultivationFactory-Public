@@ -904,7 +904,7 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
         return
     if row.get("own"):  # the user takes down its own areas of that name
         mine = zones.owned(ctx.engine, ctx.actor, row["own"])[-1 if row.get("newest") else 0:]
-        who = ctx.target or ctx.actor
+        who = ctx.engine.state.actors.get(ctx.typed.get("protects")) or ctx.target or ctx.actor
         if row.get("under_target"):  # only what the target stands in
             mine = [zone for zone in mine if zones._inside(ctx.engine, ctx.target, zone)]
         if row.get("touching"):  # one of those the triggering creature stands in ("destroy that Stone")
