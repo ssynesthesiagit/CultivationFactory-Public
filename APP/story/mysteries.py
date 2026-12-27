@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from . import atlas, danger, fight, mind, mortal, pace, roads, standing, treasures
+from . import atlas, danger, fight, mind, mortal, pace, powers, roads, standing, treasures
 from .world import DAY, clock_label
 
 MOST, BEGINS, AWAY = 2, 1 / 6, 1 / 3  # so many are open in a land at a time, so often a day brings one if there are fewer, and so often it is in a city where nobody plays
@@ -88,12 +88,12 @@ def _closes(world, one: dict, how: str) -> None:
 
 # For the character
 
-def _found(one: dict, mystery: dict) -> int:
+def found(one: dict, mystery: dict) -> int:
     """How much of it they know. Below nothing: they have accused the wrong one, and nobody listens to them any more."""
     return one["data"].get("clues", {}).get(str(mystery["id"]), 0)
 
 
-def _keeps(scene, mystery: dict, many: int) -> None:
+def keeps(scene, mystery: dict, many: int) -> None:
     for one in scene.living:
         one["data"]["clues"] = one["data"].get("clues", {}) | {str(mystery["id"]): many}
 
@@ -104,11 +104,11 @@ def near(scene) -> list[dict]:
         return []
     world = scene.world
     towns = {world.town(scene.place["id"]), *([world.town(world.named(scene.land["start"], "place")["id"])] if standing.home(scene) else [])}
-    return [one for one in open_(world, scene.land["key"]) if one["place"] in towns and _found(scene.actor, one) >= 0]
+    return [one for one in open_(world, scene.land["key"]) if one["place"] in towns and found(scene.actor, one) >= 0]
 
 
-def _known(scene, one: dict) -> str:
-    return " ".join(f"{where}: {what}" for where, what in one["data"]["clues"][:_found(scene.actor, one)])
+def known(scene, one: dict) -> str:
+    return " ".join(f"{where}: {what}" for where, what in one["data"]["clues"][:found(scene.actor, one)])
 
 
 def _pays(one: dict) -> str:
@@ -120,14 +120,14 @@ def page(scene) -> str:
     world, name = scene.world, scene.actor["name"]
     return "\n".join(PAGE.format(title=one["name"], about=one["about"], since=atlas.label(max(1, (world.now - one["data"]["since"]) // DAY)), pays=_pays(one),
                                  who=" ".join(f"{each['name']}: {each['about']}." for each in map(world.thing, one["data"]["who"])),
-                                 knows=f"{name} has found out this so far. {known}" if (known := _known(scene, one)) else f"{name} has found out nothing yet.") for one in near(scene))
+                                 knows=f"{name} has found out this so far. {so_far}" if (so_far := known(scene, one)) else f"{name} has found out nothing yet.") for one in near(scene))
 
 
 def brings(scene) -> tuple[dict, dict] | None:
     """Now and then one of the three comes to the character by themselves: who it is, and the matter (pace._matter)."""
     for one in near(scene):
         there = [each for each in map(scene.world.thing, one["data"]["who"]) if not each["state"] and "being" in each["data"]]
-        if there and not _found(scene.actor, one) and mortal.chance.random() < BRINGS:
+        if there and not found(scene.actor, one) and mortal.chance.random() < BRINGS:
             who = mortal.chance.choice(there)
             did = who["id"] == one["data"]["did"]
             return who, {"text": ASKS.format(who=who["name"], title=one["name"], about=one["about"], name=scene.actor["name"], pays=_pays(one), where=one["data"]["clues"][0][0]), "own": False,
@@ -139,25 +139,25 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """For words that go after one of them, or name who it was (standing.meant)."""
     every = {}
     for one in near(scene):
-        if len(one["data"]["clues"]) > _found(scene.actor, one) and (LOOKS.search(words) or roads.called(one["name"], words)):
+        if len(one["data"]["clues"]) > found(scene.actor, one) and (LOOKS.search(words) or roads.called(one["name"], words)):
             every[f"Look into {one['name']}"] = ("trace", words, "")
-        if _found(scene.actor, one) >= ENOUGH and SAYS.search(words):
+        if found(scene.actor, one) >= ENOUGH and SAYS.search(words):
             every |= {f"Accuse {each['name']}": ("accuse", each["name"], "") for each in map(scene.world.thing, one["data"]["who"])}
     return every
 
 
 def looks(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
-    """The next thing that there is to find out. Returns the roll, whether anybody has noticed, and what the game master is told."""
+    """The next thing that there is to find out, about one of these or about what the powerful are doing (powers.py). Returns the roll, whether anybody has noticed, and what the game master is told."""
     world, one = scene.world, scene.actor
-    this = next((each for each in near(scene) if each["name"] == title.removeprefix("Look into ") and len(each["data"]["clues"]) > _found(one, each)), None)
+    this = next((each for each in (*near(scene), *powers.near(scene)) if each["name"] == title.removeprefix("Look into ") and len(each["data"]["clues"]) > found(one, each)), None)
     if not this:
         return None, ""
-    many, hours = _found(one, this), mortal.chance.randint(2, 5)
+    many, hours = found(one, this), mortal.chance.randint(2, 5)
     where, clue = this["data"]["clues"][many]
     roll = mortal.staked(mortal.check(one, "Investigation", FIRST + NEXT * many), "to ask without being noticed")
     scene.on_time(marks, f"{hours} hours")
     scene.on_go(marks, where, "", world.thing(this["place"])["name"])
-    _keeps(scene, this, many + 1)
+    keeps(scene, this, many + 1)
     marks.append({"type": "got", "text": f"Found out: {title.removeprefix('Look into ')}, {many + 1} of {len(this['data']['clues'])}"})
     more, comes = "", {}
     if not roll["passed"]:
@@ -166,23 +166,24 @@ def looks(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
         comes = {"threat": {"new": [[new, level]], "wants": WANTS.format(who=name, name=one["name"], title=this["name"])}}
         more = NOTICED.format(who=new, is_=danger.stands(level), name=one["name"])
     pace.begins(scene, comes)
-    return roll, FINDS.format(name=one["name"], title=this["name"], about=this["about"], hours=f"{hours} hours", when=clock_label(world.now), place=where, clue=clue, more=more)
+    whole = powers.WHOLE.format(name=one["name"], truth=this["hidden"]) if many + 1 == len(this["data"]["clues"]) else ""
+    return roll, (powers.FINDS if this["kind"] == "plot" else FINDS).format(name=one["name"], town=world.thing(this["place"])["name"], title=this["name"], about=this["about"], hours=f"{hours} hours", when=clock_label(world.now), place=where, clue=clue, more=more, whole=whole)
 
 
 def accuses(scene, marks: list[dict], name: str) -> str:
     """The character says who it was. Returns what the game master is told."""
     world, one, name = scene.world, scene.actor, name.removeprefix("Accuse ")
-    this, who = next(((each, who) for each in near(scene) if _found(one, each) >= ENOUGH for who in map(world.thing, each["data"]["who"]) if who["name"] == name), (None, None))
+    this, who = next(((each, who) for each in near(scene) if found(one, each) >= ENOUGH for who in map(world.thing, each["data"]["who"]) if who["name"] == name), (None, None))
     if not this:
         return ""
-    known, title, right = _known(scene, this), this["name"], who["id"] == this["data"]["did"]
+    told, title, right = known(scene, this), this["name"], who["id"] == this["data"]["did"]
     if right:  # only now does anybody see how strong they are and what they have, the game master too
         who["data"]["level"] = level = this["data"]["pays"] // PAYS - 1
         world.change(who["id"], data=who["data"])
         treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["id"], scene.land["key"])
     did = 0 if who["state"] else mind.toward(scene, who)
     strikes = did == 0 and not who["state"]
-    _keeps(scene, this, -1)
+    keeps(scene, this, -1)
     scene.on_time(marks, "1 hour")
     if right:
         _closes(world, this, "solved")
@@ -198,12 +199,12 @@ def accuses(scene, marks: list[dict], name: str) -> str:
         world.happened(f"{one['name']} said before everybody that {who['name']} was behind {title}, and was wrong.", place=this["place"], region=scene.land["key"], reach="town", about=(this["id"], who["id"], *scene.ids))
     marks.append({"type": "got" if right else "gone", "text": f"{'It was' if right else 'It was not'} {name}: {title}"})
     pace.begins(scene, {"threat": {"who": who["id"], "wants": f"{name} wants {'to get away from here, and nobody left who can say what they know' if right else one['name'] + ' to pay for the shame, with blood or on their knees'}."}} if strikes else {} if who["state"] else {"who": who["id"]})
-    return (RIGHT if right else WRONG).format(name=one["name"], title=title, who=name, looks=who["about"], truth=this["hidden"], known=known, is_=danger.stands(fight.level(who)) if fight.level(who) else "a mortal", how="are dead, and answer nothing any more" if who["state"] else mind.HOW[did], pays=_pays(this), force=STRIKES.format(who=name) * strikes)
+    return (RIGHT if right else WRONG).format(name=one["name"], title=title, who=name, looks=who["about"], truth=this["hidden"], known=told, is_=danger.stands(fight.level(who)) if fight.level(who) else "a mortal", how="are dead, and answer nothing any more" if who["state"] else mind.HOW[did], pays=_pays(this), force=STRIKES.format(who=name) * strikes)
 
 
 def view(scene) -> list[dict]:
     """For the player: those of this land, for people talk of them everywhere, and what they have found out."""
     world, here = scene.world, [one["id"] for one in near(scene)]
-    return [{"title": one["name"], "about": one["about"], "town": world.thing(one["place"])["name"], "days": max(1, (world.now - one["data"]["since"]) // DAY), "pays": _pays(one), "here": one["id"] in here, "more": len(one["data"]["clues"]) > (many := _found(scene.actor, one)),
+    return [{"title": one["name"], "about": one["about"], "town": world.thing(one["place"])["name"], "days": max(1, (world.now - one["data"]["since"]) // DAY), "pays": _pays(one), "here": one["id"] in here, "more": len(one["data"]["clues"]) > (many := found(scene.actor, one)),
              "found": [{"place": where, "text": what} for where, what in one["data"]["clues"][:many]], "who": [{"name": each["name"], "about": each["about"], "say": many >= ENOUGH} for each in map(world.thing, one["data"]["who"])]}
-            for one in open_(world, scene.land["key"]) if standing.of(scene) and _found(scene.actor, one) >= 0]
+            for one in open_(world, scene.land["key"]) if standing.of(scene) and found(scene.actor, one) >= 0]

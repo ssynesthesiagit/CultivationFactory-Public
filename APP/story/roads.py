@@ -13,7 +13,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, manuals, mortal, sect, treasures
+from . import atlas, manuals, mortal, powers, sect, treasures
 from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
@@ -110,6 +110,7 @@ def settle(world, key: str) -> None:
 def there(world, region: str, road: dict) -> dict:
     if "house" in road:  # a sect or a clan and its town come into a world with the first who go there
         settle(world, road["house"])
+    powers.sits(world, region, road["title"])
     return kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
 
 

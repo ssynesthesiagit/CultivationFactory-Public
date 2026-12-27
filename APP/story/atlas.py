@@ -25,6 +25,7 @@ WILD = (130, 230)  # kilometres from a town to where a plant grows that people g
 NEAR = 4  # days of riding: that far around everybody knows the names
 OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
 WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
+RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {rung}. {how}"
 
 
 @lru_cache(maxsize=None)
@@ -48,6 +49,23 @@ def seats(key: str) -> dict[str, dict]:
     for house, town in ((land, home),
                         *((mortal.region(each), *_read(houses.page(each)["Town"]).values()) for each in houses.every(key))):
         out[town["title"]] = town | {key: house[key] for key in ("house", "sect", "order", "size", "known")}
+    return out
+
+
+@lru_cache(maxsize=None)
+def towns(region: str) -> dict[str, dict]:
+    """Who has the say in every town, what people live by there, who its criminals are, and with whom it is on good and on bad terms (powers.py)."""
+    places, out = read(region, "cities") | seats(region), {}
+    for title, rows in re.findall(r"^## (.+)\n((?:.+\n?)+)", (mortal.REGIONS / f"{region}_powers.md").read_text(encoding="utf-8"), re.M):
+        said, spot = dict(row.split(": ", 1) for row in rows.splitlines()), places[title]
+        if "house" in spot:
+            head = houses.head(spot["house"])
+            rule = {"house": spot["sect"], "kind": f"a {spot['size']} {spot['order']}", "head": f"{head['name']}, {head['title'][0].lower()}{head['title'][1:]}", "level": head["level"], "how": "", "wants": "", "page": spot["house"]}
+        else:
+            house, kind, head, level, how = said["Rule"].split(" | ")
+            rule = {"house": house.removeprefix("The "), "kind": kind[0].lower() + kind[1:], "head": head, "level": int(level), "how": how, "wants": said["Wants"], "page": ""}
+        under, crimes, behind = said["Under"].split(" | ")
+        out[title] = rule | {"at": spot["at"], "lives": said["Lives"], "under": under.removeprefix("The "), "crimes": crimes, "behind": behind, "office": said.get("Office", "").split(" | "), **{kind.lower(): said[kind].split(" | ") for kind in ("Friend", "Foe")}}
     return out
 
 
@@ -218,8 +236,14 @@ def pages(region: str) -> list[tuple[str, str]]:
         land = mortal.region(town["house"])
         return f" It lives by the {land['sect']}, a {land['size']} {land['order']}. {land['known']} What is believed there: {land['creed']} The one law of the house: {land['law']} At its head: {land['head']['name']}, {land['head']['title']}. {land['head']['fame']}"
 
+    def rule(town: str) -> str:
+        """What everybody knows of the house that has the say there, and of the neighbours."""
+        one = towns(region)[town]
+        who = "" if one["page"] else f" {RULES.format(**one, rung=mortal.rung(one['level']))}"
+        return f"{who} It lives by this: {one['lives']} On bad terms with {one['foe'][0]}: {one['foe'][1]} On good terms with {one['friend'][0]}: {one['friend'][1]}"
+
     return [(title, f"{one['about']} {far(one)}") for title, one in read(region, "roads").items()] + [
-        (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]
+        (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])}{rule(title)} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]
 
 
 def view(scene) -> dict:

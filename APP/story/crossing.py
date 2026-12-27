@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, hidden, mortal, pace, roads, standing, walls
+from . import atlas, great, hidden, mortal, pace, powers, roads, standing, walls
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -78,7 +78,7 @@ def cities(scene) -> list[dict]:
     """The home town and the cities, for the map."""
     one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
-    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": town["title"] in (home["title"], *one.get("been", [])), "here": town["at"] == now, "gate": walls.told(scene, town)}
+    return [{**{key: town[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")}, "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": town["title"] in (home["title"], *one.get("been", [])), "here": town["at"] == now, "power": powers.card(scene.world, scene.land["key"], town["title"]), "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]
 
 

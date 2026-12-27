@@ -5,7 +5,7 @@ to do with each other (days.md); each does what they are like (mind.py), and bot
 true begins to show: an answer in the world book may carry signs, which come out one by one as news. A promise whose time
 is up brings whoever is waiting for it. And every season has its great days: a sale, a run of bouts or a war, and something that
 opens for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land, and where they
-come to blows over it the game fights it out (afar.py).
+come to blows over it the game fights it out (afar.py). What the powerful do to each other meanwhile is in powers.py.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, houses, mind, mortal, mysteries, roads, spirits, treasures, war
+from . import afar, beasts, book, houses, mind, mortal, mysteries, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -91,6 +91,7 @@ def go_on(world: World, land: dict, embed) -> None:
             spirits.arrive(world, land, day)
             _comes(world, land, day * DAY, town)
             mysteries.goes_on(world, land, day * DAY)
+            powers.goes_on(world, land, day * DAY)
     born(world, people(world, land), embed)
     with world.saving():
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps

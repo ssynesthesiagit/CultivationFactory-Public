@@ -340,7 +340,7 @@ function choices() {
 function blows() {
   const { sides, names, mine, friend, beside, aside, joins, bout, sprung, bet, waits, laid, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, ""), enter = joins ? names.map((name, side) => does(`Step in for ${name}`, String(side), side === friend ? "primary" : "")) : [];
   if (friend) enter.reverse();
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && !match && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
     el("div", { className: "act-row" }, ...waits ? [] : over ? [rest("Go on")] : mine === null ? match ? [] : friend === null ? [does("Watch", "", "primary"), ...enter] : [...enter, rest("Let it play out")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet, waits));
 }
 
@@ -779,6 +779,7 @@ function standing() {
       el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
     fed.length ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null,
   view.riddles.length ? group("What nobody can explain", view.riddles.map(one => riddle(one, still && one.here))) : null,
+  view.schemes.length ? group("What you are looking into", view.schemes.map(one => scheme(one, still && one.here))) : null,
   rooms.length ? group(`Better places to sleep: ${view.caves.are}`, [el("li", {}, el("p", {}, view.caves.custom)), ...rooms.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about), one.lives && el("p", {}, one.lives),
     el("p", { className: "muted" }, `${one.mine ? "Yours" : `${one.holder} holds it, ${one.rung}`}. A night in it gives ${one.gives} attainment.${one.shut && !one.mine ? ` ${one.shut}` : ""}`),
     free && !one.shut && button(`Ask for it: ${one.by}`, () => send("cave", one.title))))]) : null,
@@ -823,6 +824,13 @@ function riddle(one, free) {
     free && more && button(found.length ? "Look further into it" : "Look into it", () => send("trace", title)),
     el("details", { open: found.length > 0 }, el("summary", {}, "Whom people suspect"), ...who.map(each => el("div", { className: "suspect" }, el("p", {}, el("strong", {}, `${each.name}. `), each.about), free && each.say && button(`Say before everybody that it was ${each.name}`, () => send("accuse", each.name))))),
     free && who.some(each => each.say) && el("p", { className: "muted" }, "People listen to you once. Whoever accuses the wrong one is not heard again."));
+}
+
+/** Something odd that the character has begun to look into: what anybody can see, what they have found out, and in the end what is behind it. */
+function scheme({ title, about, town, more, found, truth, sides }, free) {
+  return el("li", { className: "entry" }, el("strong", {}, title), el("p", {}, about), el("p", { className: "muted" }, `${town}. Nobody else thinks anything of it.`),
+    ...found.map(({ place, text }) => el("p", {}, el("strong", {}, `${place}. `), text)), truth ? el("p", {}, el("strong", {}, "What is behind it. "), truth) : null,
+    free && more && button("Look further into it", () => send("trace", title)), free && sides ? el("div", { className: "act-row" }, ...sides.map(text => button(text, () => send("side", text)))) : null);
 }
 
 /** What is held next, or opens. On the day itself one can go there. */
@@ -1045,7 +1053,7 @@ function map() {
   const opens = one => [one.entry ? el("p", {}, `What opens it: ${one.entry}`) : null,
     one.riddle ? el("p", {}, `Nobody gets in who has not found out what opens it. Do what you think it is, or sit down before it and watch: that takes ${one.riddle.hours} hours and a roll of ${one.riddle.skill} against ${one.riddle.dc}, and every try makes the next one easier.`) : null];
   const tells = one => one.plant ? [el("p", {}, one.plant.takes), el("p", {}, one.plant.text),
-    el("p", {}, `Taking it is ${one.plant.hours} hours and one roll of ${one.plant.skill} against `, el("strong", {}, one.plant.dc), ". Either way, nothing is left there until it has grown again.")] : one.level === undefined ? [one.house ? el("p", {}, `It lives by the ${one.house.sect}, a ${one.house.size} ${one.house.order}. ${one.house.known}`) : null, one.gate ? el("p", {}, one.gate) : null, one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
+    el("p", {}, `Taking it is ${one.plant.hours} hours and one roll of ${one.plant.skill} against `, el("strong", {}, one.plant.dc), ". Either way, nothing is left there until it has grown again.")] : one.level === undefined ? [one.house ? el("p", {}, `It lives by the ${one.house.sect}, a ${one.house.size} ${one.house.order}. ${one.house.known}`) : null, one.gate ? el("p", {}, one.gate) : null, el("p", {}, one.power.rule), el("p", {}, `It lives by this: ${one.power.lives}`), el("p", { className: "muted" }, `${one.power.terms} ${one.power.office}`), one.been && !one.here ? el("p", { className: "muted" }, "You have been there before.") : null] : one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
     el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),
     one.shut && standing ? el("p", { className: "muted" }, one.shut) : null] : one.level === "?" ? one.beast ? [] : [el("p", {}, "It is on no map, and nobody can tell you how deep it goes. What one sees before it is the only warning.")] : [
     el("p", {}, `What lives there has come as far as ${one.rung}. Every move is a roll against `, el("strong", {}, one.hard), one.hard > 20 ? ", and a 20 on the die always does it" : "", `. Fail two of three, and you go home with nothing.`),
