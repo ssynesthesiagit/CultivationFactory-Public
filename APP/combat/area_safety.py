@@ -156,7 +156,7 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     if choice and choice.get('hostile_only'):
         allies = []
     automatic_spares = choice is not None and not choice.get('automatic_friendly')
-    metadata = {'hostile_damage_by_id': {
+    metadata = {'creatures_in_area': [target.entity_id for target in targets], 'hostile_damage_by_id': {
         who: amount for (who, own), amount in direct_risk.items()
         if not own and amount > 0 and who in by_id and relation(engine, actor, by_id[who]) == ENEMY}}
     if (actor.entity_id, True) in risk:

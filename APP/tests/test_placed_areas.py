@@ -470,5 +470,17 @@ def test_gather_sand_creates_more_squares_at_higher_cultivation_levels():
     assert blocks(17) == 8
 
 
+@pytest.mark.parametrize("power,heights", [("unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut", [3]), ("poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud", [0, 3])])
+def test_an_aim_at_a_flyers_square_is_at_its_height(power, heights):
+    """The slash is offered where it strikes the flyer, not on the ground below it; an area that stays may lie at either height."""
+    from tests.foundation_fight import Fight
+
+    f = Fight(["tianxia.talent." + power], qi=20, cl=15)
+    f.foe.position = Position(x=f.me.position.x + 3, y=f.me.position.y - 3, z=3)
+    aims = [c for c in f.e.legal_candidates() if power in c.source_definition_id and c.destination and (c.destination.x, c.destination.y) == (f.foe.position.x, f.foe.position.y)]
+    assert sorted(c.destination.z for c in aims) == heights
+    assert [c.metadata["creatures_in_area"] for c in aims if c.destination.z] == [[f.foe.entity_id]]
+
+
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(pytest.main([__file__, "-q"]))

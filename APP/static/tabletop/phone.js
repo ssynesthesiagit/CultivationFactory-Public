@@ -107,15 +107,17 @@ export function createPhone(table) {
     if (document.body.dataset.drawer) open(); else table.tapCell(cell);
   }
 
+  const aims = cell => app.targeting?.areas.filter(option => same(option.area.center, cell)) || [];
+
   function reach(cell) {
-    const area = app.targeting?.areas.find(option => same(option.area.center, cell)), pick = app.mapPick;
-    const option = pick?.options.get(`${cell.x},${cell.y}`);
-    return area?.area.affected_cells || option && pick.prompt.choice.map_pick?.areas?.[option.id] || [];
+    const [aim] = aims(cell), pick = app.mapPick, option = pick?.options.get(`${cell.x},${cell.y}`);
+    return aim?.area.affected_cells || option && pick.prompt.choice.map_pick?.areas?.[option.id] || [];
   }
 
   function preview(cell) {
     table.hoverCell(cell);
-    const cells = reach(cell), hit = inView().filter(actor => cells.some(place => same(place, actor.position)));
+    const cells = reach(cell), known = aims(cell).flatMap(option => option.reaches || []);
+    const hit = inView().filter(actor => aims(cell)[0]?.reaches ? known.includes(actor.entity_id) : cells.some(place => same(place, actor.position)));
     const hint = $("#ttHint");
     hint.querySelectorAll(".tt-use-here").forEach(node => node.remove());
     hint.firstChild.textContent = hit.length ? `Reaches ${hit.map(actor => actor.display_name).join(", ")}` : "Reaches no one you can see";

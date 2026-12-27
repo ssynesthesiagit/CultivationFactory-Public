@@ -636,6 +636,8 @@ class TabletopService:
                 "candidate_id": candidate["candidate_id"], "target_ids": targets,
                 "target_names": [names.get(target, target) for target in targets],
                 "destination": candidate.get("destination"), "option_ids": candidate.get("option_ids") or [],
+                **({'reaches': candidate['metadata']['creatures_in_area']}
+                   if 'creatures_in_area' in (candidate.get('metadata') or {}) else {}),
                 **({'effect_origin': candidate['metadata']['effect_origin']}
                    if (candidate.get('metadata') or {}).get('effect_origin') else {}),
                 "area": area, "label": (candidate.get('metadata') or {}).get('target_label') or candidate.get("display_name"),

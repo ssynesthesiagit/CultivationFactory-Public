@@ -7835,8 +7835,18 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
     size = int(area.get("size_ft") or 0)
     reach = size // engine.grid.square_size_ft + 1
     origin, in_shape = _shape_origin(vertex, aim, area), _in_shape(engine, vertex, aim, area)
-    xs = range(max(0, origin.x - reach), min(engine.grid.width, origin.x + reach + 1))
-    ys = range(max(0, origin.y - reach), min(engine.grid.height, origin.y + reach + 1))
+    west = east = origin.x
+    north = south = origin.y
+    ray = _line_ray(engine, vertex, aim, area) if area.get("shape") in ("line", "cone") else None
+    if ray is None:
+        west, east, north, south = west - reach, east + reach, north - reach, south + reach
+    else:  # only the squares along its way: from its start to its far end, and its width around both
+        (dx, dy, dz), beside = ray[1], (size if area["shape"] == "cone" else float(area.get("width_ft") or 5.0) / 2) / engine.grid.square_size_ft + 1
+        far = reach / max(abs(dx), abs(dy), abs(dz))
+        west, east = (math.floor(min(0, dx * far) - beside) + west, math.ceil(max(0, dx * far) + beside) + east)
+        north, south = (math.floor(min(0, dy * far) - beside) + north, math.ceil(max(0, dy * far) + beside) + south)
+    xs = range(max(0, west), min(engine.grid.width, east + 1))
+    ys = range(max(0, north), min(engine.grid.height, south + 1))
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
     inside = (cell for z in zs for y in ys for x in xs if in_shape(cell := _Cell(x, y, z)))
     if not area.get("spreads") and not area.get("levels"):

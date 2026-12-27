@@ -58,7 +58,7 @@ from .movement_routes import merge_modes, native_selector, threat_metadata, trav
 from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
-from .placement_menu import foes_only, representative, squares
+from .placement_menu import foes_only, reaching, representative, squares
 from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
@@ -2106,6 +2106,7 @@ class Gate2Engine:
             max_cells = (action.range_ft or 0) // self.grid.square_size_ft
             start = self._effect_volume(actor)
             radius_cells = (action.radius_ft or 0) // self.grid.square_size_ft
+            shaped = ((action.parameters.get("typed") or {}).get("area") or {}).get("size_ft")  # drawn in its own shape (area_projection)
             levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
             for pos in squares(self.grid, intent, levels):
                 if intent is not None and pos != intent.destination:
@@ -2121,7 +2122,7 @@ class Gate2Engine:
                         area = CandidateAreaProjection(
                             center=pos,
                             radius_cells=radius_cells,
-                            affected_cells=self.grid.cells_in_radius(pos, radius_cells),
+                            affected_cells=() if shaped else self.grid.cells_in_radius(pos, radius_cells),
                         )
                     metadata = None
                     shape, safety, warning = {}, {}, ''
@@ -2170,7 +2171,7 @@ class Gate2Engine:
                     root = representative(self, actor, action, out[-1], intent=intent)
                     if root is not None:
                         return [root]
-            return out or deny(source, 'NO_AREA', 'No square within range has a clear line of effect and an eligible target or permits this area effect.')
+            return reaching(action, out) or deny(source, 'NO_AREA', 'No square within range has a clear line of effect and an eligible target or permits this area effect.')
         if action.target_kind == "HOSTILE_ENTITY":
             targets = [a for a in self.state.actors.values() if relation(self, a, actor) == ENEMY]
         elif action.target_kind == "ALLY_OR_SELF":
