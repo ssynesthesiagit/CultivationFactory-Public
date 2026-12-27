@@ -154728,7 +154728,8 @@
         }
        ]
       }
-     ]
+     ],
+     "prefer": "hostile_or_decline"
     }
    ],
    "activation": {
