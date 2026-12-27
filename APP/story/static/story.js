@@ -590,8 +590,7 @@ const liked = change => localStorage.setItem("story-voice", JSON.stringify(Objec
 function read(line) {
   hush();
   aloud = line;
-  const by = el("select", { ariaLabel: "Who reads", onchange: () => { liked({ by: by.value }); read(aloud); } }, Object.entries(view.voices).map(([key, name]) => el("option", { value: key }, name)));
-  if (taste.by) by.value = taste.by;
+  const by = el("select", { ariaLabel: "Who reads", onchange: () => { liked({ by: by.value }); read(aloud); } }, Object.entries(view.voices).map(([key, name]) => el("option", { value: key, selected: key === taste.by }, name)));
   const every = el("input", { type: "checkbox", checked: taste.every, onchange: () => liked({ every: every.checked }) });
   document.querySelector("#reader").replaceChildren(el("button", { type: "button", id: "halt", onclick: () => speaker.paused ? speaker.play() : speaker.pause() }), by,
     el("button", { type: "button", className: "quiet", ariaLabel: "Stop reading", onclick: hush }, icon("close")), el("label", { className: "tick" }, every, "Read every new passage"), el("span", { id: "reads", role: "status" }));

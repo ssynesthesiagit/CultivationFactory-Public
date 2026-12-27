@@ -228,7 +228,8 @@ def _changes(world, land: dict, data: dict, at: int) -> str:
 def _follows(world, land: dict, town: str, at: int, why: str, by: str = "") -> str:
     """Somebody else sits at the head of a house, and may owe it to the house of another town. Returns what everybody hears of it."""
     key, one, old = land["key"], towns(land["key"])[town], ruler(world, land["key"], town)["head"]
-    head = "Prefect " * old.startswith("Prefect ") + mortal.called(land, mortal.chance, mortal.chance.choice("fm"))["name"]
+    taken = {name.removeprefix("Prefect ") for name in [who["name"] for who in world.things("kind='person' AND region=?", key)] + [ruler(world, key, other)["head"] for other in towns(key)]}
+    head = "Prefect " * old.startswith("Prefect ") + mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
     _turn(world, key, "heads", town, {"head": head, "level": max(5, one["level"] - mortal.chance.randrange(4)), "how": NEWHEAD.format(head=head, day=at // DAY + 1, why=why)} | ({"wants": OWES.format(head=head, house=towns(key)[by]["house"], town=by)} if by else {}))
     for gone in world.things("kind='person' AND region=? AND name=?", key, old):
         if not gone["state"]:

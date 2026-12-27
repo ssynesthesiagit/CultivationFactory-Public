@@ -2,15 +2,13 @@
 
 import asyncio
 from concurrent.futures import Future, ThreadPoolExecutor
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import itertools
 import json
 import random
+import sys
 import threading
-import time
 from types import SimpleNamespace
-from urllib.parse import parse_qs
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -464,35 +462,22 @@ def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play
 
 
 def test_whoever_turns_to_another_passage_hears_it_at_once_and_what_was_read_is_kept(tmp_path, monkeypatch):
-    class Voice(BaseHTTPRequestHandler):
-        """Says a text back. One with "slow" in it goes on until nobody is on the line."""
-        def do_POST(self):
-            text = parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode())["text"][0].encode()
-            self.send_response(200)
-            self.send_header("Transfer-Encoding", "chunked")
-            self.end_headers()
-            self.wfile.write(b"%x\r\n%s\r\n" % (len(text), text))
-            if b"slow" in text:
-                gone.append(self.rfile.read(1))
-            self.wfile.write(b"0\r\n\r\n")
+    speaks = """import sys, time
+with open(sys.argv[2], "w") as file:
+    for word in sys.stdin.read().split():
+        print(sys.argv[1], word, end=".", file=file, flush=True)
+        time.sleep(60 * (word == "slow"))"""  # says a text back, and goes on for a minute after this one word
 
     async def hear():
-        slow = voice.listen(1, tmp_path / "voice" / "line-1-lady.mp3", "A slow one.\n\nMore of it.", "lady")
-        assert await anext(slow) == b"A slow one."
-        assert b"".join([piece async for piece in voice.listen(1, other, "*Short.*\n\nThe end.", "lady")]) == b"Short.-The end.-"
+        slow = voice.listen(1, tmp_path / "voice" / "line-1-queen.mp3", "slow or not", "queen")
+        assert await anext(slow) == b"queen slow."
+        assert b"".join([piece async for piece in voice.listen(1, other, "*Qi.*\n\n◇", "queen")]) == b"queen Chi.."
         assert [piece async for piece in slow] == []
 
-    gone, other = [], tmp_path / "voice" / "line-2-lady.mp3"
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Voice)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    for name, value in (("AT", server.server_address), ("MP3", ("cp", "/dev/stdin")), ("PAUSE", b"-"), ("SECOND", 2), ("_sleep_later", lambda: None)):
-        monkeypatch.setattr(voice, name, value)
+    other = tmp_path / "voice" / "line-2-queen.mp3"
+    monkeypatch.setattr(voice, "SPEAKS", (sys.executable, "-c", speaks))
     asyncio.run(hear())
-    server.shutdown()
-    assert gone == [b""] and [file.name for file in other.parent.iterdir()] == [other.name] and other.read_bytes() == b"Short.-The end.-"
-    minute = voice.Reading(tmp_path / "voice" / "line-3-lady.mp3", "a" * 900, "lady")
-    minute.began = time.monotonic() - 10
-    assert [minute.ahead(spoken) for spoken in (7, 10, 13)] == [False, True, True]  # slower than one listens, as fast, faster
+    assert [file.name for file in other.parent.iterdir()] == [other.name] and other.read_bytes() == b"queen Chi.."
 
 
 CODEX = """#!/usr/bin/env python3
@@ -1427,7 +1412,7 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     scene = gm.Scene(world, who["party"], who["player"])
     assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[1] and "wants none over them" in play.asked[1]  # the first evening brings word of a way that they can take
     town = scene.city["title"]  # any but the sect's, which is too far away to take its trial after all
-    assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.climbs(scene, "I climb after all.", lambda *_: "YES")
+    assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.climbs(scene, "I climb after all.", lambda *_: "BEGINS")
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])

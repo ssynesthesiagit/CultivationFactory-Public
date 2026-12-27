@@ -150,7 +150,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         path = world.folder / "voice" / f"line-{line}-{by}.mp3"
         if path.exists():
             return FileResponse(path, headers={"Cache-Control": "private, max-age=31536000"})
-        if not voice.ready():
+        if not voice.PYTHON.exists():
             raise HTTPException(503, "The voice cannot run now.")
         return StreamingResponse(voice.listen(player, path, world.one("SELECT text FROM line WHERE id=?", line)["text"], by), media_type="audio/mpeg")
 
