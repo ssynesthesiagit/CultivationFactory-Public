@@ -19,7 +19,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, routes, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -104,7 +104,8 @@ class Sheets:
         self.kept[one["data"]["project"]]["own"].append(own.read(self, design, ()))
         one["body"] = self.of(one)
 
-    FORMS = [{"id": name, "name": name, "grade": grade, "about": "It is calm.", "saying": "", "does": []} for name, grade in
+    FORMS = [{"id": name, "name": name, "grade": grade, "stage": "Awakened", "about": "It is calm.", "saying": "", "does": [{"name": "Iron Answer", "text": "It holds.", "about": "It holds."}],
+              "strain": {"name": "Rusted Oath", "feels": "It flakes."}, "mends": ["Oil. Rub it in."]} for name, grade in
              (("Heaven Tyrant Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
 
     def ahead(self, one):
@@ -1654,6 +1655,16 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
     seen = does("settle", f"{art}= |  |  |  |  |  | core=stable | High Art")
     assert (seen["you"]["level"], seen["heights"], seen["arts"]["foundation"]["name"], mine["level"]) == (21, [body_of_it], "Iron Oath Skin", 21)
     assert (world.bodies.shapes, world.bodies.raised) == ("core=stable", "High Art") and body_of_it["about"] in play.asked[-2] and heights.seen(21) in play.asked[-2]
+    scene, sheets = gm.Scene(world, who["party"], who["player"]), []
+    assert "Rusted Oath" in str(scars.leave(scene.actor, "gate", 3)) and [mark["treats"] for mark in scene.actor["data"]["marks"][1:]] == ["Oil. Rub it in."]  # what is grave goes through to it
+    for _ in range(2):
+        body.Bodies.bears(SimpleNamespace(table=SimpleNamespace(strain_foundation=lambda *told: sheets.append(told))), scene.actor, [])
+    assert sheets == [(scene.actor["data"]["project"], True)]  # and its powers are silent in a fight, too
+    with world.saving():
+        scene.keep()
+    assert play.game.view(who["party"], who["player"])["arts"]["foundation"]["silent"] == "Rusted Oath"
+    does("treat", "Rusted Oath")
+    assert "Iron Answer" not in play.asked[-2] and does("treat", "Rusted Oath")["arts"]["foundation"]["silent"] == "" and "Iron Answer" in play.asked[-2]
 
 
 def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_it_hid(play, monkeypatch):

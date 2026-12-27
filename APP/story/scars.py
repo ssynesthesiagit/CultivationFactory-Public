@@ -2,7 +2,8 @@
 
 A night brings back hit points and qi. A mark stays until it has been treated for days. It takes something from every roll it touches (mortal.off), some flare
 when much qi goes through them and some at night, and the same thing once more makes the old one worse. A grave one that touches the way up shuts it, and so does
-whatever the storm has left between somebody and their new realm (realm.py). The texts are in scars.md, by what they come from.
+whatever the storm has left between somebody and their new realm (realm.py). A grave one also strains the Foundation somebody stands on, and its powers are silent
+until that is mended. The texts are in scars.md, by what they come from, and those of a strain in the Bible, under its Foundation.
 """
 from __future__ import annotations
 
@@ -40,7 +41,7 @@ def leave(one: dict, source: str, weight: int = 1, **more) -> list[dict]:
         return _worse(one, old, weight)
     mark = {**({} if "name" in more else mortal.chance.choice(fits(one, source, weight))), "from": source, "weight": weight, "most": weight, **more}
     mine.append(mark)
-    return [{"type": "odds", "text": f"This stays in {one['name']}, {GRADES[weight][0]}: {mark['name']}. {mark['feels']}"}]
+    return [{"type": "odds", "text": f"This stays in {one['name']}, {GRADES[weight][0]}: {mark['name']}. {mark['feels']}"}, *_shakes(one, mark)]
 
 
 def _worse(one: dict, mark: dict, weight: int = 1) -> list[dict]:
@@ -48,7 +49,18 @@ def _worse(one: dict, mark: dict, weight: int = 1) -> list[dict]:
         return []
     now = max(mark["weight"] + 1, weight)
     mark.update(weight=now, most=max(now, mark["most"]))
-    return [{"type": "odds", "text": f"{mark['name']} is worse, and {GRADES[now][0]} by now. {mark['worse']}"}]
+    return [{"type": "odds", "text": f"{mark['name']} is worse, and {GRADES[now][0]} by now. {mark['worse']}"}, *_shakes(one, mark)]
+
+
+def strain(one: dict) -> str:
+    """What has silenced the Foundation that somebody stands on, if anything has."""
+    return next((mark["name"] for mark in one["data"].get("marks", []) if mark["from"] == "foundation"), "")
+
+
+def _shakes(one: dict, mark: dict) -> list[dict]:
+    """What is grave goes through to the Foundation. One of its own practices mends that again."""
+    form = one["body"].get("foundation")
+    return leave(one, "foundation", 2, **form["strain"], kind="strain", path="any", touches=["Cultivation"], flares="-", treats=mortal.chance.choice(form["mends"]), worse="It goes deeper into what everything else stands on.") if mark["weight"] == 3 and form and not strain(one) else []
 
 
 def owes(world, one: dict) -> list[dict]:

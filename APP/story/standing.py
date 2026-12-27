@@ -812,18 +812,19 @@ def know(scene, marks: list[dict], said: str) -> str:
 
 def settle(scene, marks: list[dict], chosen: str) -> str:
     """After the storm, what is open in the character takes the form that the player chose, and with it comes the new realm."""
-    one, reach = scene.actor, [part.strip() for part in chosen.split("|")]
+    one, reach, was = scene.actor, [part.strip() for part in chosen.split("|")], scene.actor["body"]["foundation"]
     del one["data"]["open"]
     stake, new = _grown(scene, reach, "region")
     form, level = one["body"]["foundation"], one["body"]["level"]
     marks += [{"type": "got", "text": f"{one['name']} stands at {stake}"}, *(crack := forming.taken(one) if level == forming.GATE else [])]
-    return (f"(What is open in {one['name']} takes its form, and they stand at {mortal.rung(level)}. {f'The form is their Foundation, the {form["name"]}. {form["about"]} {form["saying"]}' if level == forming.GATE else heights.told(one)} "
+    return (f"(What is open in {one['name']} takes its form, and they stand at {mortal.rung(level)}. {f'The form is their Foundation, the {form["name"]}. {form["about"]} {form["saying"]}' if level == forming.GATE else heights.told(one)}{f' Their Foundation, the {form["name"]}, has gone deeper with it and is {form["stage"]} now.' if was and was["stage"] != form["stage"] else ''} "
             f"Write how it settles into the body, what it looks like from inside and what somebody standing near would see, and the first thing that is different when they stand up.{''.join(' It was never proved, and there is a crack in it from the first breath on. ' + each['text'] for each in crack)} {new})")
 
 
 def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
     """The next level, with what was chosen for it. ``word`` is how far people hear of it. Returns what it brought, for the player and for the game master."""
-    one, has, had = scene.actor, scene.actor["body"], {each["key"] for each in arts.known(scene.actor)}
+    one, has, can = scene.actor, scene.actor["body"], lambda: {each.get("key", each["name"]): each for each in (*arts.known(scene.actor), *arts.form(scene.actor))}
+    had = can()
     school = next((each for each in scene.world.bodies.ahead(one)["schools"] if each["id"] in reach), None)
     scene.world.bodies.rise(one, *reach)
     one["data"].update(attained=0, pills=0)
@@ -831,7 +832,7 @@ def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
         _heat(scene, 3)
     rung = mortal.rung(one["body"]["level"])
     scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
-    new = " ".join(f"{each['name']}: {each['about']}" for each in arts.known(one) if each["key"] not in had)
+    new = " ".join(f"{each['name']}: {each['about']}" for key, each in can().items() if key not in had)
     return f"{rung}, with {one['body']['hp'] - has['hp']} more hit points", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])}"
 
 

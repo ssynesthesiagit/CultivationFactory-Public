@@ -302,7 +302,7 @@ Gate: 21 | 1 | Aunt Dew, a clear drop in the heart of a dry flower | Give a runn
 
 ## Pratishthana
 11 | 81.0 26.9 | by river boat and post cart, eastward
-Clerk of the Master Ell, Ganaka | A stooping man of 49 with a brass ruler on a chain, who measures a door before he goes through it. | The master ell has been getting shorter, by a hair each year. So have all the ells made after it. So, he believes, have the people.
+Ganaka of the Master Ell | A stooping man of 49 with a brass ruler on a chain, who measures a door before he goes through it. | The master ell has been getting shorter, by a hair each year. So have all the ells made after it. So, he believes, have the people.
 The Old Seat of Measures. An empire was ruled from here that nobody else remembers. The offices are still open. The measures and weights of the whole country are kept here, and they hold, since the city itself stands by them.
 - In the courtyards sit clerks who quarrel about a boundary between two states of which neither exists.
 - One should not tell people here that it must have been a great city once.
