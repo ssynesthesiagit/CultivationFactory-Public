@@ -12,6 +12,7 @@ from typing import Any
 
 from .relation_models import NEUTRAL_TEAM, SIDES, RelationChange, Relations
 from .effect_eligibility import source_ability
+from .victory import can_act
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
 SOURCE = 'system:combat.relations'
@@ -168,11 +169,12 @@ def turn_sides(engine):
     state = engine.state
     if state.terminal_result or state.pending_resolution or state.setup_tasks:
         return
-    for name, turn in list(state.turns.items()):
-        other = state.actors[turn['when']]
-        if state.actors[name].active and other.current_hp * 2 <= other.maximum_hp:
-            del state.turns[name]
-            apply_change(engine, RelationChange(kind='ACTOR_SIDE', subject=name, other=turn['team']))
+    with engine.victory_deferred():  # whoever goes over at the same moment goes over together; only then it is asked who has won
+        for name, turn in list(state.turns.items()):
+            other = state.actors[turn['when']]
+            if can_act(state.actors[name]) and other.current_hp * 2 <= other.maximum_hp:
+                del state.turns[name]
+                apply_change(engine, RelationChange(kind='ACTOR_SIDE', subject=name, other=turn['team']))
 
 
 def record_scene_opposition(engine, subject, other, opposition):
