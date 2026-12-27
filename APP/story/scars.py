@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from . import dao, mortal
+from . import dao, insight, mortal
 from .world import DAY, clock_label
 
 GRADES = ((), ("slight", 1, 12), ("notable", 3, 15), ("grave", 7, 18))  # days of treatment, and what they are rolled against
@@ -121,8 +121,9 @@ def eases(one: dict, mark: dict) -> list[dict]:
     if not mark["weight"]:
         data["marks"].remove(mark)
         if mark["most"] == 3:
-            data["light"] = [*data.get("light", []), "1d4"]
-            marks.append({"type": "got", "text": "What it took to heal has taught them something: 1d4 more on every later breakthrough"})
+            marks += insight.gains(one, f"{mark['name']}, Healed", f"got over {mark['name']}", "1d4")
+        elif mark["kind"] == "burden":
+            marks += insight.keeps(one, f"burden {mark['name']}", f"laid down a burden, {mark['name']}", 0)
         if "holds" in mark:  # the realm that was open and would not settle
             data["open"], data["boons"] = 2, [*data.get("boons", []), mark["holds"]]
             marks.append({"type": "got", "text": "What the storm has opened is quiet at last, and waits for a form"})
@@ -143,7 +144,11 @@ def sheet(one: dict) -> list[str]:
 def view(scene) -> dict:
     """What the player sees of it."""
     data = scene.actor["data"]
-    takes = lambda mark: f"−{mark['weight'] if mark['weight'] < 3 else max(3, scene.actor['body']['pb'])} on {' and '.join(mark['touches'])}"
+
+    def takes(mark: dict) -> str:
+        off = " and ".join(each for each in mark["touches"] if not mortal.astray(mark, each))
+        return " and ".join([f"−{mark['weight'] if mark['weight'] < 3 else max(3, scene.actor['body']['pb'])} on {off}"] * bool(off) + ["the worse of two rolls for a breakthrough"] * mortal.astray(mark, "Breakthrough"))
+
     return {"worn": 2 * data.get("worn", 0), "shuts": shuts(scene.actor), "gifts": [{key: gift[key] for key in ("name", "text", "touches")} | {"used": bool(gift.get("used"))} for gift in data.get("boons", [])],
             "marks": [{"name": mark["name"], "grade": mark["kind"] if mark["kind"] == "scar" else GRADES[mark["weight"]][0], "feels": mark["feels"], "takes": takes(mark), "flares": mark["flares"], "holds": "holds" in mark,
                        **({} if mark["kind"] == "scar" else {"days": GRADES[mark["weight"]][1], "dc": GRADES[mark["weight"]][2], "ready": mark.get("after", 0) <= scene.world.now, "treats": mark["treats"]})} for mark in data.get("marks", [])]}

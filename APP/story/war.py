@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import afar, days, fight, houses, mind, mortal, powers, standing, treasures
+from . import afar, days, fight, houses, insight, mind, mortal, powers, standing, treasures
 from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
@@ -216,7 +216,7 @@ def fought(scene, marks: list[dict], fights: list[dict]) -> str:
             pay = kind["pay"][2 + held]
             standing.pay(scene, marks, pay, war["event"])
             behind = BEHIND.format(name=name, why=war["why"], clerk=kind["clerk"], pay=f"{pay} {kind['unit']}")
-        marks.append({"type": "got" if held else "gone", "text": war["ends"][held]})
+        marks += [{"type": "got" if held else "gone", "text": war["ends"][held]}, *insight.keeps(one, f"war {mortal.realm(one['body']['level'])}", f"fought at {war['place']} until it was over", 1)]
         ends(scene, scene.ids)
         return told + ENDS.format(how="held" if held else "lost", result=war["ends"][held], name=name, behind=behind)
     mortal.rest(one, False)

@@ -11,8 +11,8 @@ import json
 import random
 import re
 
-from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, manuals, mind, mortal, mysteries, powers, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
-from .world import COUNT, DAY, GONE, HOUR, World, clock_label, named, plain, recaps, tale
+from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, manuals, mind, mortal, mysteries, powers, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
+from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
@@ -414,7 +414,7 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pools"]:
             lines += arts.sheet(one)
-        lines += heights.sheet(one) + scars.sheet(one) + forming.sheet(one)
+        lines += heights.sheet(one) + scars.sheet(one) + forming.sheet(one) + insight.sheet(one)
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
@@ -692,6 +692,8 @@ class Scene:
         """Hurt a character. Returns how it left them. It counts once the turn is saved."""
         amount, _ = mortal.roll(dice)
         self.fell = end = mortal.hurt(one, amount)
+        if end == "dying":
+            insight.dying(one, self.place["name"])
         return f"{one['name']} takes {amount} damage and " + {
             "": f"has {mortal.hp(one)} of {one['body']['hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
 
@@ -851,6 +853,10 @@ class Scene:
                         marks += standing.rid(self, beasts.on(self, found))
                 elif found["id"] in spared or named(self.actor["name"], why) or re.search(r"\byou\b", why):
                     danger.avenged(self, found)
+                else:
+                    for one in self.living:
+                        if world.bond(found["id"], one["id"]) >= DEEP:
+                            marks += insight.keeps(one, f"loss {found['id']}", f"lost {found['name']}", 1)
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
                     world.change(item["id"], f"{found['name']} died with it", holder=(self.began if found["place"] == self.began["id"] else self.place)["id"])
 
@@ -900,6 +906,8 @@ class Scene:
             state = "broken" if "brok" in how.lower() else "kept"
             days.settled(self.world, best, state)
             marks.append({"type": "done", "text": f"Promise {state}: {best['about']}"})
+            if state == "kept" and "else" in best["data"]:  # it was given to somebody dead (manuals.py)
+                marks += insight.keeps(self.beside(best["holder"]).actor, f"promise {best['id']}", f"kept a promise to {best['name']}, who was dead", 1)
 
     def _whose(self, one: dict) -> str:
         """Friends see each other's marks, so there they say whose purse it is."""
@@ -940,14 +948,14 @@ class Scene:
     def on_rest(self, marks, length="short", *_) -> None:
         long, now = "long" in length.lower(), self.world.now
         night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits, otherwise eight hours
-        sits = long and any({"Qi", "Resonance"} & one["body"]["pools"].keys() for one in self.living)  # sleep alone brings back only half of these
         slept = HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR
+        sits = long and any(map(mortal.drained, self.living))
         self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:
             mortal.rest(one, long)
             astray = dao.night(one) if long else []
             marks += astray + (scars.leave(one, "unrest") if astray else []) + (scars.owes(self.world, one) if long else [])
-        marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and cultivated for two hours" * sits)})
+        marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and meditated for two hours" * sits)})
 
     def on_event(self, marks, text, reach="", *_) -> None:
         reach = next((word for word in ("world", "region") if word in reach.lower()), "here" if "unseen" in reach.lower() else "town")

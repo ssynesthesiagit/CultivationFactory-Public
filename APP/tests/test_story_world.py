@@ -17,7 +17,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -186,7 +186,7 @@ def play(tmp_path, monkeypatch):
             return ""
         for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
@@ -698,7 +698,7 @@ def test_what_somebody_does_when_it_counts_makes_them_and_only_they_can_say_what
     set_(calm=4)
     seen = play.act(who, "CARRIED", "The step.", "TIME | 1 minute", kind="know", text="I am the one who stays.")
     assert "- I let them all in.\n" in play.asked[-3] and "bears it out, this above all: I bar the gate.; I stay on the step.; I keep the key." in play.asked[-2]
-    assert seen["nature"]["words"] == "I am the one who stays." and seen["you"]["light"] == ["1d4"] and seen["you"]["hp"] == seen["you"]["max_hp"] and gathered(seen) > 75 and not seen["nature"]["odds"] and not seen["scars"]["marks"]
+    assert seen["nature"]["words"] == "I am the one who stays." and seen["you"]["light"] == [{"name": "I am the one who stays", "from": "said it aloud, and it held", "die": "1d4"}] and seen["you"]["hp"] == seen["you"]["max_hp"] and gathered(seen) > 75 and not seen["nature"]["odds"] and not seen["scars"]["marks"]
 
     # The Way of which somebody has learned the most leads them, and between equals they choose
     leads = lambda seen: (seen["way"]["name"], seen["way"]["even"])
@@ -1565,13 +1565,13 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     assert dao.aspects()["Way of Air"]["shadow"] in play.asked[-2] and "whole force of the storm" in play.asked[-2]
     seen = answers(False, "It goes through you.", text="Who are you?")
     held = next(mark for mark in seen["scars"]["marks"] if mark["holds"])
-    assert "storm" not in seen["you"] and "open" not in seen["you"] and (gathered(seen), seen["you"]["light"], seen["scars"]["gifts"]) == (3800, ["1d8"], []) and {mark["grade"] for mark in seen["scars"]["marks"]} == {"grave", "scar"}
+    assert "storm" not in seen["you"] and "open" not in seen["you"] and (gathered(seen), [one["die"] for one in seen["you"]["light"]], seen["scars"]["gifts"]) == (3800, ["1d8"], []) and {mark["grade"] for mark in seen["scars"]["marks"]} == {"grave", "scar"}
     assert not seen["standing"]["ripe"] and seen["scars"]["shuts"] == held["name"] and held["feels"] in play.asked[-2]  # what the storm has opened does not settle
     began = world.now
     falls(True)
     for _ in range(3):
         seen = play.act(who, *told, kind="treat", text=held["name"])
-    assert world.now >= began + (7 + 3 + 1) * 1440 and (seen["you"]["open"], len(seen["scars"]["gifts"]), seen["you"]["light"]) == (2, 1, ["1d8", "1d4"])
+    assert world.now >= began + (7 + 3 + 1) * 1440 and (seen["you"]["open"], len(seen["scars"]["gifts"]), [one["die"] for one in seen["you"]["light"]]) == (2, 1, ["1d8", "1d4"])
     seen = play.act(who, "It settles.", "TIME | 1 minute", kind="settle", text=f"{art}= |  |  |  | Sword Bones |  |  | ")
     assert seen["you"]["level"] == 5 and seen["arts"]["foundation"]["name"] == "Sword Bones" and "the Sword Bones. It is calm." in play.asked[-2] and "open" not in seen["you"]
 
@@ -1682,7 +1682,7 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
 
 
 def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_it_hid(play, monkeypatch):
-    who, world = disciple(play, dao="You count what others drop.", light=["1d6"], coin=700)
+    who, world = disciple(play, dao="You count what others drop.", light=[{"name": "A Cup Still Warm", "from": "lost Old Hu", "die": "1d6"}], coin=700)
     name, told = world.thing(who["player"])["name"], ("Done.", "TIME | 1 minute")
     lamp = next(item["id"] for item in play.game.view(who["party"], who["player"])["you"]["items"])
     with world.saving():
@@ -1701,7 +1701,7 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
     new = play.born("The terrace. Cold hands.", "A cloth is lifted.", "TIME | 5 minutes", past=who["player"])
     asked, seen = "\n".join(play.asked[-3:]), play.game.view(new["party"], new["player"])
     assert all(each in asked for each in ("a fall from the terrace", "You count what others drop.", "They carried him home", "sold the wet grain", "under the third stone"))
-    assert (seen["you"]["level"], seen["you"]["light"], seen["soul"]["past"]["name"]) == (0, ["1d6"], name) and not seen["soul"]["hidden"][0]["here"]
+    assert (seen["you"]["level"], seen["you"]["light"][0]["name"], seen["soul"]["past"]["name"]) == (0, "A Cup Still Warm", name) and not seen["soul"]["hidden"][0]["here"]
     assert "Ma Wen" not in str(seen["you"]) and not play.game.view(who["party"], who["player"])["soul"]["returns"]
     seen = play.act(new, "You wake.", "TIME | 1 minute", kind="sleep")
     assert "In the night they were " + name in play.asked[-2]
@@ -1717,6 +1717,59 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
     seen = play.act(new, *told, kind="tablet", text=str(tablet))
     assert gathered(seen) == 5 and "their own voice" in play.asked[-2] and seen["soul"]["tablets"][0]["dice"] == "10d100"
+
+
+def test_what_somebody_has_lived_through_is_understood_by_cultivating_and_carries_them_up(play, monkeypatch):
+    who, world = disciple(play, merit=60)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    dice = lambda high: monkeypatch.setattr(mortal.chance, "randint", lambda low, most: most if high else low)
+
+    def lives(*through, **more):
+        with world.saving():
+            now = scene()
+            for what in through:
+                what(now.actor)
+            now.actor["data"].update(sat=0, **more)
+            now.keep()
+            unthreatened(world, who)
+
+    sits = lambda *answers, text: play.act(who, *answers, "It gathers.", "TIME | 1 minute", kind="cultivate", text=text)
+    lives(lambda one: insight.beaten(one, 0, "a drunk"), lambda one: insight.beaten(one, 1, "Han Bo"), lambda one: insight.beaten(one, 4, "Old Ox"), lambda one: insight.beaten(one, 2, "Kuang Ren"), lambda one: insight.dying(one, "the Salt Stair"))
+    seen = play.game.view(who["party"], who["player"])
+    assert [(one["key"], one["what"], one["die"], one["takes"]) for one in seen["sits"]["mulls"]] == [("win 1", "beat Old Ox", "1d8", 16), ("dying 0", "lay dying at the Salt Stair", "1d6", 8)]  # what there was most in, and of each thing only one
+
+    dice(True)
+    seen = sits(text="6 | dying 0 | ")
+    assert (seen["sits"]["left"], seen["sits"]["mulls"][0]["sat"], gathered(seen)) == (4, 6, 6) and "lay dying at the Salt Stair. It has not come together yet" in play.asked[-2]
+    dice(False)
+    assert play.act(who, "YES", "It gathers.", "TIME | 1 minute", text="I cultivate for four hours and think of the Salt Stair")["sits"]["mulls"][0]["sat"] == 4 and "It was nearly there" in play.asked[-2]  # half of it has to be gone over again
+    lives()
+    dice(True)
+    seen = sits("Cold Water Over Stone", text="4 | dying 0 | chamber")
+    assert (gathered(seen), seen["standing"]["merit"], seen["place"]["name"]) == (10 + 8, 35, "The Spirit Chambers")  # twice as much in a chamber that is paid for
+    assert seen["you"]["light"] == [{"name": "Cold Water Over Stone", "from": "lay dying at the Salt Stair", "die": "1d6"}] and "they call it \"Cold Water Over Stone\"" in play.asked[-2]
+    lives(lambda one: insight.dying(one, "the Reed Gate"))
+    assert [one["key"] for one in play.game.view(who["party"], who["player"])["sits"]["mulls"]] == ["win 1"]  # nobody understands the same thing twice
+
+    up = lambda calm: standing.breakthrough(scene().actor, QI, calm)
+    assert (up(False)["dice"], up(True)["dice"], up(True)["edge"], up(False)["bonus"] - standing._bonus(scene().actor, QI)) == ([20], [20, 20], "advantage", 6)
+    lives(marks=[{**next(mark for mark in scars.every()["gate"] if mark["kind"] == "deviation" and "Breakthrough" in mark["touches"]), "from": "gate", "weight": 2, "most": 2}])
+    assert (up(False)["edge"], up(True)["edge"], up(False)["bonus"] - standing._bonus(scene().actor, QI), mortal.off(scene().actor, "Breakthrough")) == ("disadvantage", "", 6, 0)
+    assert play.game.view(who["party"], who["player"])["scars"]["marks"][0]["takes"] == "the worse of two rolls for a breakthrough"
+    for gate, stays in ((False, 0), (True, 1)):  # before a new realm there is no fall that leaves nothing
+        lives(marks=[], attained={QI: 300})
+        assert [mark["type"] for mark in standing._thrown(scene().actor, QI, 1, gate)[1]] == ["done"] + ["odds"] * stays
+
+    with world.saving():  # where nobody keeps watch, somebody may come too near
+        place = world.add("place", "The Burnt Mill", "", region="empire")
+        world.change(who["party"], place=place)
+        world.change(who["player"], place=place)
+    lives(marks=[])
+    monkeypatch.setattr(standing, "home", lambda _: False)
+    dice(False)
+    before = gathered(play.game.view(who["party"], who["player"]))
+    seen = sits(text="3 | | ")
+    assert (seen["sits"]["left"], gathered(seen), seen["sits"]["mulls"][0]["sat"]) == (9, before, 0) and "came too near" in play.asked[-2]
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
@@ -1735,7 +1788,22 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     assert play.act(who, "Nothing.", "TIME | 1 minute", text=f"I use {costly['name']} on the post")["arts"]["pools"][0]["left"] == left and "too little Qi" in play.asked[-2]
     play.act(who, "Nothing.", "TIME | 1 minute", text=f"I use {third['name']} on the post")
     assert f"has never learned {third['name']}" in play.asked[-2]
-    assert play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")["arts"]["pools"][0]["left"] == 2
+    assert (seen := play.act(who, "Morning.", "TIME | 1 minute", kind="sleep"))["arts"]["pools"][0]["left"] == 2 and not seen["you"]["filled"]  # out of the day that ends
+
+    def sits(*answers, before=0, **turn):
+        """What is left, the hours of cultivation since the last night, and the hours that this took."""
+        with world.saving():
+            unthreatened(world, who)
+            world.change(who["player"], data=world.thing(who["player"])["data"] | {"spent": {"Qi": before}})
+        start, seen = world.now, play.act(who, *answers, "It gathers.", "TIME | 1 minute", **turn)
+        return seen["arts"]["pools"][0]["left"], seen["you"]["sat"], (world.now - start) // 60
+
+    assert sits("YES", before=2, text="I meditate for two hours") == (2, 2, 2) and "All of their Qi is back." in play.asked[-2]
+    assert sits("YES", before=2, text="I cultivate for three hours") == (0, 5, 3)  # it comes back once between two nights
+    assert sits("YES", text="I spend the whole day cultivating")[1:] == (10, 5) and sits(text="I cultivate for an hour")[1:] == (10, 0)  # and a body bears ten hours
+    assert sits(before=2, kind="sleep")[:2] == (2, 0)  # sleep brings half, and the meditation of the new day the rest
+    assert sits(before=2, kind="cultivate", text="2") == (0, 2, 2)
+    assert sits(before=1, kind="sleep")[:2] == (2, 0) and sits(before=2, kind="cultivate", text="2") == (2, 2, 2)
     start = world.now
     with world.saving():
         unthreatened(world, who)
@@ -2044,6 +2112,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert (me["hurt"], me["spent"]["Qi"]) == (sheets.of(world.thing(who["player"]))["hp"] - 3, 1) and world.bond(ren["id"], who["player"]) == -2
     seen = play.act(who, "He limps away.", "TIME | 1 minute", text="I let him go.")
     assert world.bond(ren["id"], who["player"]) == 1 and gathered(seen) == before + (50 + 25) * 2
+    assert [(one["what"], one["die"]) for one in seen["sits"]["mulls"]] == [(f"beat Kuang Ren at {yard}", "1d6")]  # he stood a level above
     assert not play.act(who, *blows)["fight"]  # nobody who was beaten today comes back for more
 
     def later():

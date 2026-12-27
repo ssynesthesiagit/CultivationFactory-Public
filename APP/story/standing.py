@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, beasts, book, caves, dao, days, forming, heights, herbs, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
+from . import arts, atlas, beasts, book, caves, dao, days, forming, heights, herbs, insight, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -560,6 +560,7 @@ def _home(scene, road: dict, done: bool, on: dict) -> list[dict]:
         return marks + rid(scene, road)
     for each in scene.living:  # whoever came along has been there as well
         each["data"]["walked"] = list({*each["data"].get("walked", []), road["title"]})
+        marks += insight.keeps(each, f"place {road['title']}", f"came through {road['title']}", 1)
     if "teaches" in road:
         scene.hand(marks, scene.world.thing(on["find"]), one)
         one["data"]["lesson"] = road["teaches"]  # the next practice takes a day (arts.practise)
@@ -596,7 +597,7 @@ def swallow(scene, marks: list[dict]) -> tuple[dict | None, str]:
     had, roll, came = one["data"].get("pills", 0), None, ""
     pay(scene, marks, -kind["costs"]["pill"], "a cultivation pill")
     marks += gain(one, PILL_GAIN)
-    scene.on_time(marks, "2 hours")
+    scene.on_time(marks, "10 minutes")
     one["data"]["pills"] = had + 1
     if had:
         roll = mortal.staked(mortal.check(one, "Constitution", 10 + 2 * had), "to get the dregs of it out of the body again")
@@ -604,7 +605,7 @@ def swallow(scene, marks: list[dict]) -> tuple[dict | None, str]:
             stays = scars.leave(one, "pill")
             marks += stays
             came = f" Not all of it has gone through them: {stays[0]['text']}"
-    return roll, (f"({one['name']} bought a cultivation pill at {kind['at']} for {kind['costs']['pill']} {kind['unit']}, found a quiet corner, swallowed it and sat with it for two hours. It is {clock_label(scene.world.now)}. "
+    return roll, (f"({one['name']} bought a cultivation pill at {kind['at']} for {kind['costs']['pill']} {kind['unit']}, found a quiet corner, swallowed it and meditated on it for ten minutes. It is {clock_label(scene.world.now)}. "
                   f"Write what it tastes of, what it does in the body, in the image of {way['nature']}, and who has been watching.{came})")
 
 
@@ -771,25 +772,34 @@ def _wall(one: dict, path: str) -> int:
 def breakthrough(one: dict, path: str, calm: bool) -> dict:
     """The roll for the next level. Ten undisturbed hours give advantage.
     A Method that suits its Path carries whoever goes by it, and what a body has kept of earlier attempts holds it back."""
-    data, has = one["data"], one["body"]
-    key = has["paths"][path]["key"]
-    fell = [mortal.chance.randint(1, 20) for _ in range(2 if calm else 1)]
-    light = sum(mortal.roll(die)[0] for die in data.get("light", []))
-    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light + dao.carries(one, path) - mortal.off(one, "Breakthrough"), _wall(one, path)
-    total = max(fell) + bonus
-    return mortal.lifted(one, {"skill": "Breakthrough", "ability": key, "dc": dc, "dice": fell, "kept": max(fell), "bonus": bonus, "total": total, "edge": "advantage" if calm else "", "passed": total >= dc, "left": ""}, "Breakthrough")
+    edge = {(True, False): "advantage", (False, True): "disadvantage"}.get((calm, bool(_astray(one))), "")
+    fell = [mortal.chance.randint(1, 20) for _ in range(2 if edge else 1)]
+    kept, light = (min if edge == "disadvantage" else max)(fell), sum(mortal.roll(each["die"])[0] for each in one["data"].get("light", []))
+    bonus, dc = _bonus(one, path) + light, _wall(one, path)
+    return mortal.lifted(one, {"skill": f"Breakthrough, with {light} from what they have understood," if light else "Breakthrough", "ability": one["body"]["paths"][path]["key"], "dc": dc, "dice": fell, "kept": kept, "bonus": bonus,
+                               "total": kept + bonus, "edge": edge, "passed": kept + bonus >= dc, "left": ""}, "Breakthrough")
 
 
-def _thrown(one: dict, path: str, by: int) -> tuple[str, list[dict]]:
-    """What an attempt that has missed ``by`` so much costs, and what it teaches: the worse the fall, the more of both. Returns it for the roll, and what stays in the body."""
+def _bonus(one: dict, path: str) -> int:
+    """What is added to the die, before what they have understood."""
+    has = one["body"]
+    return mortal.mod(has["scores"][has["paths"][path]["key"]]) + has["pb"] + dao.carries(one, path) - mortal.off(one, "Breakthrough")
+
+
+def _astray(one: dict) -> str:
+    """The deviation that is in the way of a breakthrough, if there is one."""
+    return next((mark["name"] for mark in one["data"].get("marks", []) if mortal.astray(mark, "Breakthrough")), "")
+
+
+def _thrown(one: dict, path: str, by: int, gate: bool) -> tuple[str, list[dict]]:
+    """What an attempt that has missed ``by`` so much costs, and what it teaches: the worse the fall, the more of both, and before a new realm every fall is a bad one. Returns it for the roll, and what the player should be told."""
     data = one["data"]
     data["attained"] = {**data["attained"], path: data["attained"][path] // 2}
-    data["light"] = [*data.get("light", []), light := "1d4" if by < 5 else "1d6" if by < 10 else "1d8"]
-    learned = f"something was understood: {light} more on every later breakthrough"
-    if by < 5:
-        return f"half of what was gathered is lost, and {learned}", []
+    marks = insight.gains(one, f"The Wall Before Level {one['body']['paths'][path]['level'] + 1}", f"failed at the wall before level {one['body']['paths'][path]['level'] + 1}", "1d4" if by < 5 else "1d6" if by < 10 else "1d8")
+    if by < 5 and not gate:
+        return "half of what was gathered is lost, and something is understood", marks
     data["hurt"] = data.get("hurt", 0) + min(mortal.hp(one) - 1, mortal.roll("2d6")[0])
-    return f"half of what was gathered is lost, the qi tore something on its way out, and {learned}", scars.leave(one, "gate", 2 if by < 10 else 3)
+    return "half of what was gathered is lost, the qi tears something on its way out, and something is understood", marks + scars.leave(one, "gate", 2 if by < 10 else 3)
 
 
 def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
@@ -807,10 +817,10 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     scene.on_time(marks, "10 hours")
     level, gate, on, roll = one["body"]["paths"][path]["level"], _gate(one, path), _on(one, path), breakthrough(one, path, calm)
     if not roll["passed"]:
-        stake, stays = _thrown(one, path, roll["dc"] - roll["total"])
+        stake, stays = _thrown(one, path, roll["dc"] - roll["total"], gate)
         marks += stays
         came = (f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
-                + "".join(f". {each['text']}" for each in stays))
+                + "".join(f". {each['text']}" for each in stays if each["type"] == "odds"))
     elif gate:
         one["data"].update(storm=realm.storm(scene), opened=path)  # the realm is that path's until it has taken its form, whichever they work on meanwhile
         stake, came = f"the gate of the {mortal.REALMS[mortal.realm(level + 1)]} is open, and Heaven has seen it", "and the wall gave way"
@@ -818,6 +828,77 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
         stake, new = _grown(scene, path, reach)
         came = f"broke through to {mortal.rung(level + 1)}{on}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
     return mortal.staked(roll, stake), f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next {'realm' if gate else 'level'}{on}, and {came.rstrip('.')}.)"
+
+
+SITS = 10  # hours of cultivation that a body bears between two nights
+WATCH = 12  # what it is against to sit undisturbed where nobody keeps the door
+CULTIVATES = "({name} {where} and cultivated for {hours}.{back} It is {when}. Write in two or three sentences how the qi gathers in them, in the image of {nature}.{over} Then tell in a few words what has changed around them while they sat.)"
+BROKEN = "({name} sat down to cultivate at {place}, where nobody keeps watch. After {hours} something or somebody came too near, the breath broke off, and nothing has come of it. It is {when}. Show who or what it is, out of what lives or goes about there, close and concrete, and stop before {name} decides anything.)"
+
+
+def left(one: dict) -> int:
+    """The hours that they can still cultivate before they sleep. Whoever has no qi cannot."""
+    return SITS - one["data"].get("sat", 0) if one["body"]["pools"] else 0
+
+
+def _quiet(scene) -> bool:
+    """Whether somebody can sit here for hours without looking up: at home, or in a town."""
+    return home(scene) or bool(scene.city)
+
+
+def called(scene, chosen: str, ask) -> str:
+    """The name of the insight that these hours may bring, before anybody has thrown for it. "" if it takes longer."""
+    hours, key = [part.strip() for part in f"{chosen} | ".split("|")][:2]
+    return insight.named(scene.actor, key, min(int(hours), left(scene.actor)), dao.every()[dao.leads(scene.actor)]["nature"], ask)
+
+
+def cultivate(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
+    """Hours of gathering qi, up to ten between two nights. Each brings attainment, twice as much in a room of one's own or in a chamber that is paid for, and two bring the qi back that was spent.
+    Whoever goes with them sits as long. ``chosen``: the name of the insight that may come of it, the hours, what they turn over meanwhile, and "chamber" for whoever pays for one."""
+    one, kind, world = scene.actor, of(scene), scene.world
+    name, hours, key, where = [part.strip() for part in f"{chosen} |  | ".split("|")][:4]
+    hours = min(int(hours), left(one))
+    many = lambda number: f"{number} hour{'s' * (number != 1)}"
+    if not _quiet(scene):
+        watch = mortal.check(one, max(("Perception", "Survival"), key=lambda skill: mortal.able(one, skill)[2]), WATCH, "advantage" if scene.friend() or len(scene.living) > 1 else "")
+        if not watch["passed"]:
+            gone = mortal.chance.randint(1, hours)
+            scene.on_time(marks, many(gone))
+            one["data"]["sat"] = one["data"].get("sat", 0) + gone
+            return mortal.staked(watch, f"{many(hours)} without anybody coming near"), BROKEN.format(name=one["name"], place=scene.place["name"], hours=many(gone), when=clock_label(world.now))
+        marks.append({"type": "done", "text": f"Nobody has come near: {watch['skill']} {watch['total']} against {WATCH}"})
+    cave = home(scene) and caves.held(world, one)
+    sits = f"found a quiet place at {scene.place['name']}"
+    if where == "chamber":
+        pay(scene, marks, -kind["costs"]["chamber"], f"{many(hours)} in {kind['chamber']}")
+        sits = f"shut the door of {kind['chamber']} behind them"
+    elif cave:
+        sits = f"sat down in a room of their own, {cave}"
+    if where == "chamber" or cave:
+        scene.on_go(marks, kind["chamber"] if where == "chamber" else cave)
+    scene.on_time(marks, many(hours))
+    back = ""
+    for each in scene.living:
+        if long := min(hours, left(each)):
+            if mortal.sits(each, long) and each is one:
+                back = f" All of their {' and '.join(one['body']['pools'])} is back."
+                marks.append({"type": "heal", "text": f"All of your {' and '.join(one['body']['pools'])} is back"})
+            marks += gain(each, long * each["body"]["level"] * (2 if where == "chamber" or cave else 1))
+    roll, over = None, ""
+    if this := insight.turned(one, key):
+        roll, got, over = insight.dawns(one, this, hours, name)
+        marks += got
+    return roll, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over)
+
+
+def sits(scene) -> dict | None:
+    """What the player has to know before they sit down."""
+    one = scene.actor
+    if not one["body"]["pools"]:
+        return None
+    kind, here = of(scene), home(scene)
+    return {"left": left(one), "hour": one["body"]["level"], "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else WATCH,
+            "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
 
 
 def prepare(scene, marks: list[dict], how: str) -> tuple[dict | None, str]:
@@ -852,9 +933,9 @@ def know(scene, marks: list[dict], said: str) -> str:
         data.update(calm=data["calm"] // 2, unrest=[*data.get("unrest", []), f"I say of myself: {words}"])
         marks.append({"type": "odds", "text": f"\"{words}\" The words do not hold"})
         return dao.HOLLOW.format(name=one["name"], words=words, deed=deed)
-    data.update(dao=words, calm=0, unrest=[], understood=data.get("understood", 0) + 1, light=[*data.get("light", []), "1d4"], marks=[mark for mark in data.get("marks", []) if mark["from"] != "unrest"])  # what their unrest had done to the body goes with it
+    data.update(dao=words, calm=0, unrest=[], understood=data.get("understood", 0) + 1, marks=[mark for mark in data.get("marks", []) if mark["from"] != "unrest"])  # what their unrest had done to the body goes with it
     mortal.rest(one, True)
-    marks += [{"type": "dao", "text": f"{one['name']} has understood: {words}", "dao": words}, {"type": "got", "text": "1d4 more on every later breakthrough"}, *gain(one, sum(need(one, path) for path in dao.feeds(one)[:1]) // 4)]
+    marks += [{"type": "dao", "text": f"{one['name']} has understood: {words}", "dao": words}, *insight.gains(one, words.strip(" ."), "said it aloud, and it held", "1d4"), *gain(one, sum(need(one, path) for path in dao.feeds(one)[:1]) // 4)]
     return dao.KNOWN.format(name=one["name"], words=words, nature=dao.every()[dao.leads(one)]["nature"], deeds="; ".join(deed["text"] for deed in data["deeds"] if deed["way"] == dao.nature(one)))
 
 
@@ -908,7 +989,7 @@ def view(scene) -> dict | None:
     giver = gives(scene, town)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(giver, errand)}
     mine = has(scene)
-    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "light": data.get("light", []), "wall": able and {"dc": _wall(one, able), "method": dao.carries(one, able), "off": mortal.off(one, "Breakthrough")},
+    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "wall": able and {"dc": _wall(one, able), "bonus": _bonus(one, able), "astray": _astray(one)},
             "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
