@@ -147,23 +147,23 @@ class Sheets:
     def actor(self, one):
         return one["data"]["project"]
 
-    def fight(self, sides, ground, caught):
-        how = Future()
-        how.set_result(self.fought(sides, self.match(sides, ground, caught, False)))
-        return how
+    def fight(self, sides, ground, how):
+        went = Future()
+        went.set_result(self.fought(sides, self.match(sides, ground, how, False)))
+        return went
 
-    def match(self, sides, ground, caught, by_hand=True):
-        self.caught = caught
+    def match(self, sides, ground, how, by_hand=True):
+        self.how = how
         assert all(self.of(one) for side in sides for one in side)
-        self.fights.append((*([one["name"] for one in side] for side in sides), ground["plan"]["name"], by_hand))
+        self.fights.append((*([one["name"] for one in side] for side in sides[:2]), ground["plan"]["name"], by_hand))
         return f"MATCH-{len(self.fights)}"
 
     def over(self, match):
         return False
 
     def fought(self, sides, match):
-        """``goes``: the side that wins and, by name, what somebody has left. Of the others, those who lost are down."""
-        ends = {one["id"]: {"hp": 5 * (self.goes["won"] in (number, None)), "full": 5, "left": {"Qi": 0}, "pieces": {}, "page": {}, **self.goes.get(one["name"], {})} for number, side in enumerate(sides) for one in side}
+        """``goes``: the side that wins and, by name, what somebody has left. Of the others, those who lost are down, and whoever stands by has changed nothing."""
+        ends = {one["id"]: {"on": number if number < 2 else None, "hp": 5 * (self.goes["won"] in (number, None)), "full": 5, "left": {"Qi": 0}, "pieces": {}, "page": {}, **self.goes.get(one["name"], {})} for number, side in enumerate(sides) for one in side}
         return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
 
 
@@ -1322,7 +1322,7 @@ def test_a_beast_is_heard_of_read_from_its_trail_and_hunted_for_what_the_town_pa
     play.act(who, "It circles.", "TIME | 1 hour")
     assert one["breaks"] in beasts.offers(gm.Scene(world, who["party"], who["player"]))
     play.act(who, "You go at it.", f"FIGHT | {my} | {one['name']} | blood")  # whoever has read its trail to the end comes from where it does not look
-    assert sheets.caught == [one["beast"]] and not beasts.beaten(world, one, world.now)
+    assert sheets.how["caught"] == [one["beast"]] and not beasts.beaten(world, one, world.now)
     play.act(who, "It is down.", "TIME | 1 minute", kind="fight", text="")
     assert sheets.fights[-1][:2] == ([my], [one["name"]]) and beasts.beaten(world, one, world.now) and world.thing(who["party"])["data"]["mercy"] == [one["beast"]]
     with world.saving():  # whoever lets it go has won all the same, after a bad trail and a long way home
@@ -2083,7 +2083,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     seen = play.act(who, kind="fight", text="1")  # the player steps in, beside Kuang Ren
     assert seen["fight"]["mine"] == 1
     seen = play.act(who, "She is down.", "TIME | 1 minute", kind="fight", text="")
-    assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], yard, False) and sheets.caught == [ren["id"]] and "It is an ambush" in play.asked[-2] and world.thing(who["party"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
+    assert sheets.fights[-1] == (["Lu Shan"], [my, "Kuang Ren"], yard, False) and sheets.how["caught"] == [ren["id"]] and "It is an ambush" in play.asked[-2] and world.thing(who["party"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
     assert f"{my} had gone down as well. What fought at their side" in play.asked[-2] and seen["you"]["hp"] == 1
     play.act(who, "She lets go of it.", "TIME | 1 minute", text="I take the sword out of her hand.")
     later()
@@ -2128,6 +2128,24 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
         left = [play.game.view(one["party"], one["player"]) for one in both]
         assert [one["you"]["hp"] for one in left] == [4 * won, 3 * won] and ["dying" in one["you"] for one in left] == [not won] * 2
         assert [gathered(now) > had for now, had in zip(left, before)] == [bool(won)] * 2
+
+
+def test_whoever_stands_by_may_come_in_and_whoever_hates_their_own_side_turns(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play)
+    sheets, my, names = play.game.world.bodies, world.thing(who["player"])["name"], ("Kuang Ren", "Lu Shan", "Tan Bo")
+    play.act(who, "Three of them wait by the gate.", "TIME | 1 minute" + "".join(f"\nPERSON | {name} | a tall disciple, twenty-two | | here" for name in names), text="I walk on.")
+    ren, lu, tan = (world.named(name, "person")["id"] for name in names)
+    with world.saving():
+        world.feels(lu, ren, -4, "he sold her brother")
+        world.feels(tan, who["player"], 4, "they carried him home")
+        world.feels(tan, ren, -5, "he burned the boat")
+    sheets.goes = {"won": 1, "Lu Shan": {"on": 1}, "Tan Bo": {"on": 1}}
+    seen = play.act(who, "Two of them draw.", "TIME | 1 minute\nFIGHT | Kuang Ren, Lu Shan | you | blood", text="I walk on.")
+    play.act(who, "He goes down.", "TIME | 1 minute", kind="fight", text="")
+    assert seen["fight"]["aside"].startswith("Tan Bo") and sheets.how["aside"][0] == tan and sheets.how["turns"] == {str(lu): [1, ren], str(tan): [1, who["player"]]}
+    assert play.asked[-2].count("Lu Shan began on the side of Kuang Ren and then turned on them (he sold her brother). Tan Bo only stood by at first, and then came into it to help " + my) == 2  # in the notes, and again in what the passage has to tell
+    assert world.thing(who["party"])["data"]["mercy"] == [ren]  # it is settled as they stood at the end
 
 
 def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(play, monkeypatch):
