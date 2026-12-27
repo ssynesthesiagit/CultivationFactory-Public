@@ -17,7 +17,7 @@ Tell how {name} comes to where names are written down, who has the brush, what {
 ASKS = """({name} has gone up to the {sect} at {town} and asked to be taken in. What is believed there: {creed} The one law of the house: {law} {name} has qi already and is no candidate for the trial, so the custom is a bout in the ring, against one of the house who has come as far as {name}: {foe} ({known}).
 Tell how {name} is let in, what somebody at the gate wants to know about where the qi comes from, how word goes round, and how {foe} takes off the outer coat at {ring}. No blow falls yet.)"""
 STANDS = "({foe} stands at {ring} and waits for {name}, for the bout that decides whether the {sect} takes {name} in. Nobody strikes in this passage; the bout begins when {name} steps in.)"
-TAKEN = " With that {name} is taken in, and is an outer disciple of the {sect} from now on. {host}, gives them {gives}, {enters}, and says the one law of the house aloud once: {law} Then somebody shows {name} the way to {mat}, and {name} stands there in {wears}."
+TAKEN = " With that {name} is taken in and belongs to the {sect} from now on. {host}, gives them {gives}, {enters}, and says the one law of the house aloud once: {law} Then somebody shows {name} the way to {mat}, and {name} stands there in {wears}."
 SENT = " With that {name} stays outside. They are seen to first, properly, and then led to the gate by the same people who let them in. Whoever has lost there may ask again after {again} days."
 
 

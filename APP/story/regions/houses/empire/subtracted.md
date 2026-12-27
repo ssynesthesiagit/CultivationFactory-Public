@@ -51,6 +51,20 @@ Three families from the Iron Gate built here to be near the monks. Two took vows
 - master | Sister Paring | The Small Quarry | A woman of 43 with a pebbly face and an apron full of holes. She laughs through her nose at things coming apart. | She has nearly finished carving her own likeness. Her sight is failing and she wants a pupil to check the face before she cuts it free.
 - master | Empty Sleeve Zeng | The Seventh Seat | A neat man of 78 in a coat with both arms hanging loose. He works his hands in the warmth against his stomach. | He gave away his memories of life outside the temple. His daughter has bought back a year of family dinners and intends to return them before the council.
 
+# Head
+## Ren Shouqiao
+The Master of the Pass | 16 | The Seventh Seat
+There is a dreadful moment on the road up from the Iron Gate when the people walking ahead turn round and begin to run. Then the mountain between them and the temple is gone and they are running to meet Ren Shouqiao. He has taken the distance out of the road for them. He stands among the six elders in a grey coat worn white at the shoulders, a very old man with the fine straight back of a porter. When he looks at somebody across the crowd their faces are a handspan apart. Men who command the pass have found themselves weeping against his shoulder in front of their troops.
+He carried salt over the ridge for thirty years. In the winter of the great slide he was on the wrong side with eight hundred other men while their families starved below. He spent nine days walking the same stretch of road, giving up a year's strength for every mile he took out of it. On the tenth morning the men stepped straight from the salt store into the village with grain on their backs. He came through last, older than his father. The road has stayed that short ever since. Every family in the valley eats at his expense.
+Speaks: He speaks with the easy intimacy of a man who has walked a long way beside you. He asks a porter where the load hurts and waits while the man takes it off to show him. When somebody lies he asks who will suffer if the truth comes out. He gives a frightened visitor his arm. He hears objections all the way to the end and thanks the speaker by name. He never promises to wait for consent from anyone whose life he means to save.
+Wants: He means to bring every hamlet within a step of the granary before the next slide. He has spent all the years he can spare. The seventh elder, his younger brother, gave his body to open the first of the new roads. Only Ren knows the road closed again the moment his brother asked to come home. He is looking for six more volunteers and has told them the crossing will take a day.
+- "Please walk beside me. You have been limping since the bridge."
+- "I bought that road once. I am curious to hear why I owe you a toll."
+- "Your brother asked me to let him go first because he knew you would follow."
+# Audience
+## A porter comes to the mats and calls for {name} to walk with the Master of the Pass. The other monks begin folding up their bedding for them. One step across the pebbles brings {name} to the Seventh Seat. Ren Shouqiao is reading the words his brother has traced in the grass. He moves aside so that {name} can read them too. They say, "I want to sit beside you again." Ren turns to {name}. "My brother gave his body to shorten the road to the northern farms. I can give it back if somebody lends him theirs until spring. He chose you because you are new and still have all your senses. Will you lend it to him? You will stay here in the grass and I will come every day to hear what you need. If you decline he will stay here another winter. His wife is dying and she wants to hold him once more."
+- His brother asked for a single evening. Ren wants the rest of the winter to find out whether he can keep a road open with a living monk in the grass.
+- His brother has refused every offer of a body until now. Ren has learnt that his own years will run out at the first snow and wants his brother to succeed him.
 # Ranks
 ## Offcut
 a grey coat cut off at the hip and a hard wedge to work the joints loose

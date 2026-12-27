@@ -13,13 +13,14 @@ from . import mortal
 KIN = "father|mother|parents?|brothers?|sisters?|sons?|daughters?|child|children|wife|husband|cousins?|uncles?|aunts?|grand(?:father|mother|parents?|son|daughter)|family|kin|orphan|widow|widower"
 TOUCHED = re.compile(rf"\b(?:{KIN}|village|hometown|born|raised|grew up|childhood|came from|come from|years ago|when you were|before you came)\b", re.I)
 TITLE = re.compile(r"\b(?:Second |Third |Old |Quarter )?(?:Uncle|Aunt|Auntie|Brother|Sister|Cousin|Father|Mother|Grandfather|Grandmother) [A-Z]\w+")  # what half the town is called
+THEIRS = re.compile(rf"\b(?:my|our|his|her|their)(?: \w+)? (?:(?:{KIN})(?:'s (?:{KIN}))?|village|hometown)\b", re.I)  # and what is said of somebody else's
 YOU = re.compile(r"\byou(?:r|rs|'re|'ve)?\b", re.I)
 SENTENCE = re.compile(r'(?:(?<=[.!?])|(?<=[.!?]["”]))\s+')
 
 HELD = "Settled: {settled}\nPassage: {passage}\nAnswer:"
 _REN = "Pei Ren, man of 19, from the salt pans at Oxbow. Pei Ren wants to pay off a debt. Family: Mother, Shu, rakes salt; a sister, Nian, married into the next village. Father, Dong, drowned nine years ago."
 _YIN = "Mo Yin, woman of 22, from a lime kiln on the Tarn road. Mo Yin was told that she would never pass. Family: None. She was left at the kiln as a baby, and the kiln master, old Fu, raised her."
-JUDGE = """You check a story that is told to "you". The past of "you" is settled: home, family and what brought them here. Does the passage state something else about it, in its own voice or out of somebody's mouth? SO if what it states agrees or adds something small that fits, and also if it states nothing: a question, a guess, a threat, other people's families, and whatever has happened since they came here. WRONG if it says otherwise, or gives them kin whom nobody has settled. Half the town is called Uncle, Auntie, Brother or Cousin and is nobody's kin. For WRONG write what the passage has it that, and what is so instead.
+JUDGE = """You check a story that is told to "you". The past of "you" is settled: home, family and what brought them here. Does the passage state something else about it, in its own voice or out of somebody's mouth? SO if what it states agrees or adds something small that fits, and also if it states nothing: a question, a guess, a threat, other people's families, and whatever has happened since they came here. WRONG if it says otherwise, or gives them kin whom nobody has settled. Half the town is called Uncle, Auntie, Brother or Cousin and is nobody's kin. Whoever speaks says "I" and "my" of themselves: their daughter, their house and their years are none of yours. For WRONG write what the passage has it that, and what is so instead.
 
 """ + "\n\n".join(HELD.format(settled=settled, passage=passage) + " " + answer for settled, passage, answer in (
     (_REN, "The rope-maker lays his knife down. \"Your father went up that stair and never came down,\" he says. \"I sold him the rope.\"", "WRONG | their father climbed the stair and never came back | their father, Dong, drowned nine years ago and never climbed"),
@@ -29,6 +30,7 @@ JUDGE = """You check a story that is told to "you". The past of "you" is settled
     (_REN, "He licks his thumb and turns the page. \"Four measures of rice, on your son's name. He has made his mark here, see, a small one.\"", "WRONG | they have a son who made his mark for rice | they have no children, only their mother, Shu, and a sister, Nian"),
     (_YIN, "\"Nobody sleeps in the boat shed,\" says Uncle Tan. You put your bundle down between him and Sister Hua, who has moved her feet to make room.", "SO"),
     (_REN, "The girl holds on to her brother's sleeve and looks at you. \"Our mother said to wait here,\" she says. \"That was yesterday.\"", "SO"),
+    (_YIN, "\"My daughter has shut herself in the mill,\" the miller says, and he hands you the lamp. \"I took in the man who robbed her, and she has not eaten at my table for ten years. You are new here. She may open to you.\"", "SO"),
     (_REN, "From the bottom of the well your father's voice says your name, twice, the way he said it before the water took him. The rope moves.", "SO"),
     (_YIN, "The old woman takes your chin in her hand. \"You have your mother's eyes. She danced in this house, and she owed me for the shoes.\"", "WRONG | their mother danced in this house and had debts | nobody knows who their mother was, since they were left at the kiln as a baby"),
     (_YIN, "\"Sign, or I send word to the Tarn road,\" says the bailiff, \"and your master pays for the cart.\" Behind him two children fight over a melon rind.", "SO"),
@@ -105,7 +107,7 @@ def right(land: dict, one: dict, known: list[str], passage: str, ask) -> str:
             passage = re.sub(rf"\b{name}\b", mortal.called(land, mortal.chance, "f" if who == "ANOTHER WOMAN" else "m")["name"].split()[-1], passage)
     parts = passage.split("\n\n")
     for at, part in enumerate(parts):
-        for _ in range(2 * any(YOU.search(said) and TOUCHED.search(TITLE.sub("", said)) for said in SENTENCE.split(part))):  # now and then it leaves half of it standing
+        for _ in range(2 * any(YOU.search(said) and TOUCHED.search(THEIRS.sub("", TITLE.sub("", said))) for said in SENTENCE.split(part))):  # now and then it leaves half of it standing
             held = ask(JUDGE, HELD.format(settled=slip, passage=parts[at]), SHAPE).split(" | ")
             if held[0] == "SO":
                 break

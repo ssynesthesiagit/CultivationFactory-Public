@@ -52,6 +52,20 @@ The back lane of the seal cutters of Jade Seal City has a flower shop at each en
 - master | Partner Tao Fenshui | The Fold in the Silk | A man of twenty-nine with one pale eye who comes in sideways and stays to help put the chairs away. | He has been hiding a fugitive in his shadow for eleven years. She wants to come out and see her daughter married, even if the guards see her too.
 - master | Mister Still Expected | The Partners' Table | A gentleman of ninety with two liver spots on his head who brings the best wine to dinner and takes the bottle home. | He accepted the job of killing himself thirty years ago. His contract gives him dinner here until he dies. He alone knows where the partners get their seals.
 
+# Head
+## Shen Duanhe
+The First Partner | 18 | The Complaints Window
+A grey head appears at the little window on the street side. The partners rise. It takes a stranger a moment to understand that the man who rules the Office has stood in the queue with them all morning. Shen Duanhe is seventy, with the fine hands of a bookbinder and an exquisitely cut coat the colour of a dove's breast. When he gives somebody his attention their shadow comes out from under their feet and stands at his shoulder. It will go home with them if he permits it. The commander of the palace guard comes here at noon, when he has very little shadow to lose.
+He bound court records in Jade Seal City when the great families were killing one another off by burning whole streets at night. His wife died in the third fire. Shen took the names of the men who paid for the oil from the testimony of the carters. He went to each house in broad daylight and came away with its master's shadow. That evening the shadows killed their owners at dinner. The families came to terms within a week. Ever since, the Office has undertaken to settle a feud for the price of a single life.
+Speaks: He speaks pleasantly through the window and asks a caller to begin with the name of the person they miss. He gives a frightened junior his own chair. When a client lies he asks the clerk to read back the last true thing the client said and takes the business up again from there. He likes an objection well enough to have it entered beside his ruling. He never tells a bereaved person that he understands.
+Wants: He means to make every family in the Empire answer for a private war with the life of its head. His daughter commands the troops who have kept two valleys at peace for fifteen years. Yesterday she burnt a village to keep an army from crossing the ford. He alone has read her report. He has already written to his grandchildren to apologise.
+- "Please give the lady my place. She has come a great deal further than I have."
+- "You are quite fond of your brother. It is his wife you want to punish."
+- "I remember your husband. He stayed to help us carry out the beds."
+# Audience
+## A clerk asks {name} to leave the last bed unoiled and come to the window. The other juniors slide out from under the desks and stand up. A short walk through the callers' room brings them to Shen Duanhe, who is helping a woman in mourning sign her name. He lets her through to the garden. "Her husband set fire to a house last night. Six people died. He came here this morning and I took his shadow. His captain gave the order and has gone back to the palace. You heard them talking over your bed yesterday. If you will give evidence in your own name, I can have the captain tried and send this man home to his wife. The captain's friends will know where to find you. If you decline, I shall send the shadow after its owner tonight. You will keep your place here either way. Please take my seat whilst you consider it."
+- Shen has already secured the captain's arrest. He needs a witness willing to live under his roof for years because the last two witnesses died on their way home.
+- The soldier's wife lost her parents in the fire. She has offered Shen the name of the prince who ordered it if he can find a witness to clear her husband.
 # Ranks
 ## Junior Correspondent
 a dove grey coat with a soft leather seal pocket and felt overshoes

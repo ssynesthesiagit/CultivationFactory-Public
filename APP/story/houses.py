@@ -1,7 +1,7 @@
 """The houses of a land: every sect and clan that has a seat of its own, besides the one whose town the land's own file tells of.
 
 Each has a page, ``regions/houses/<land>/<house>.md``, with everything that is its own: what it believes, its one law, its village, its
-trial, its duties, masters, rooms and bouts. ``mortal.region("<land>/<house>")`` is the land as whoever belongs to that house has it: the
+trial, its duties, masters, rooms and bouts, and who rules it. ``mortal.region("<land>/<house>")`` is the land as whoever belongs to that house has it: the
 land's own record with the page laid over it. The parts that the land's own house has in files of their own (``*_sect.md``, ``*_trial.md``,
 ``*_duties.md``, ``*_matters.md``) have the same form here, each under its title.
 """
@@ -25,8 +25,17 @@ def every(land: str) -> tuple[str, ...]:
 
 @lru_cache(maxsize=None)
 def page(key: str) -> dict[str, str]:
-    """A house's page."""
-    return parts(FOLDER / f"{key}.md")
+    """A house's page, or what the file of a land says about its own house."""
+    return parts(FOLDER / f"{key}.md" if "/" in key else FOLDER.parent / f"{key}_sect.md")
+
+
+@lru_cache(maxsize=None)
+def head(key: str) -> dict:
+    """Whoever rules a house, what everybody in the land knows of them, and for what they send, once, for somebody who has risen in it (sect.sent_for)."""
+    has = page(key)
+    (name, stands, looks, fame, speaks, wants, *says), (matter, *behind) = (has[part].strip().removeprefix("## ").split("\n") for part in ("Head", "Audience"))
+    title, level, place = stands.split(" | ")
+    return {"name": name, "title": title, "level": int(level), "at": place, "about": f"{title}. {looks}", "fame": fame, "hidden": " ".join((wants, speaks, *says)), "matter": matter, "behind": [one.removeprefix("- ") for one in behind]}
 
 
 def parts(file: Path) -> dict[str, str]:
@@ -50,13 +59,14 @@ def over(land: dict, key: str) -> dict:
     town, _, at, by = re.match(r"## (.+)\n(\d+) \| ([\d.]+ [\d.]+) \| (.+)", has["Town"]).groups()
     spots, people = _rows(has["Places"]), _rows(has["People"])
     where, who = {role: name for role, name, _ in spots}, {role: name for role, name, *_ in people}
+    lowest, all_ = ("a sworn retainer", "Retainers") if own["order"] == "clan" else ("an outer disciple", "Disciples")
     disciple = {
-        "is": f"an outer disciple of the {own['name']}, who has passed its trial and is no candidate any more: {own['wears']}", "wears": own["wears"], "gives": own["gives"], "enters": own["enters"],
-        "page": f"Disciples of the {own['name']}", "errands": "duties", "at": where["hall"], "clerk": who["clerk"], "books": where["books"], "chamber": where["chamber"], "mat": where["mat"],
+        "is": f"{lowest} of the {own['name']}, who has passed its trial and is no candidate any more: {own['wears']}", "wears": own["wears"], "gives": own["gives"], "enters": own["enters"],
+        "page": f"{all_} of the {own['name']}", "errands": "duties", "at": where["hall"], "clerk": who["clerk"], "books": where["books"], "chamber": where["chamber"], "mat": where["mat"],
         "costs": {what: int(own[what]) for what in ("pill", "reading", "chamber")}, "pay": dict(enumerate(map(int, own["pay"].split()), 1)), "wants": own["wants"].split(),
         "bouts": {**bouts, "field": FIELD[own["size"]], "at": where["ring"], "hour": int(bouts["hour"]), "healed": True}, "sale": {**sale, "at": where["hall"], "hour": int(sale["hour"]), "host": who["clerk"], "comer": bouts["comer"]}}
     return land | {
-        "house": key, "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
+        "house": key, "head": head(key), "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
         "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by}, "starts": land["starts"] | {"trial": own["trial"]},
         "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
         "standing": land["standing"] | {"disciple": disciple, "refused": {"is": f"who took the trial of the {own['name']} and was turned away", "page": "Turned away", "errands": "ways", "at": where["start"]}},

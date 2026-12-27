@@ -51,6 +51,20 @@ A tongue of sand at the island landing, two days out of Danpu. The shops stand o
 - master | Papa Dusk | The Cool Half | A large, grey man of 65 with the firm cold hands of a fish seller, who smiles when people shiver. | He keeps his room cold enough for the ghost of a fisherwoman who died in winter. She is his mother and no longer recognises him in daylight.
 - master | Widow Dab | The House Fair | A tall woman of 35 with a shaved crown and a red thumb. She leaves a print on each forehead within reach. | She draws a red door on the foreheads of the homeless dead. It admits them to a paper house where she keeps thirteen tenants hidden from the rent collectors.
 
+# Head
+## Qiao Yanshu
+The First Ferryman | 18 | The Common Verandah
+There is an empty place on the rail where the old captains sit. At the turn of the tide a wet hand comes up over the edge and the captains make room. Qiao Yanshu has been dead for eighty years. He comes aboard in the prime of life, broad across the chest, his black hair bound high in the style their fathers wore. When he looks at a living visitor they hear every dead person who still remembers them call them by name. He gives them time to answer. A famous admiral once stood there until nightfall greeting his crew.
+He took the last ferry out of a harbour struck by fever. The governor had ordered the sick put out to sea, so Qiao took them to the island and went back until the fever took him too. That winter the dead came home in the bodies of the men who had cast them off. Qiao went from door to door offering the dead a room on the hill in return for the freedom of the living. Three thousand people walked home in their own bodies. Every port along the coast now keeps a list of the dead for his boats.
+Speaks: His voice carries from one end of the gallery to the other without effort. He gives a deck hand the same formal greeting he gives the owner of a fleet. He asks who waited on the shore and listens closely to the answer. He offers a frightened caller a hand to hold. When somebody lies he asks leave to call the dead by name. He enjoys being corrected on a point of seamanship. He never speaks over a farewell.
+Wants: He wants a living companion for every soul the sea takes. Voluntary places ran out last winter. He means to take one person from every household he saved, for life. His daughter refused the first summons and went inland with her family. He alone knows how many of the voices a visitor hears belong to people who would sooner be left to sleep.
+- "Thank you for coming back for the cook. He has been asking after you."
+- "You have given me the names of your officers twice. Please begin again with the oarsmen."
+- "You loved him very much. I think you came here to ask when you could stop visiting."
+# Audience
+## Two captains come to the Family Floor and ask {name} to bring both keys. Every neighbour gets up to see them off. They walk the length of the gallery to the rail where Qiao Yanshu is teaching a young sailor how to tie up a boat with one hand. He thanks the sailor and turns to {name}. "That man lent his right arm to his dead brother for a day. He signed a paper he could barely read. It gave his brother the arm for life. I have found a way to release him. His brother will take a place at your table instead if you and your companion agree to feed him. You will have a third mouth to feed for as long as you live. I can give you a room of your own. If you refuse, the sailor leaves tonight with one good arm and the captain will put him ashore at the first port. Shall I call your companion here?"
+- Qiao wrote the agreement himself. He cannot bring himself to admit it to the sailor and will take the brother into his own room if {name} insists on seeing the original.
+- The sailor sold the arm to pay his mother's passage. Qiao has learnt that she died on the crossing and wants a household willing to receive her as well before he breaks the news.
 # Ranks
 ## Other Occupant
 a striped wrapper with a pocket for coins and one for the ashes of coins

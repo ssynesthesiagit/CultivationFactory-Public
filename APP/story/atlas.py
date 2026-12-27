@@ -216,7 +216,7 @@ def pages(region: str) -> list[tuple[str, str]]:
         if "house" not in town:
             return ""
         land = mortal.region(town["house"])
-        return f" It lives by the {land['sect']}, a {land['size']} {land['order']}. {land['known']} What is believed there: {land['creed']} The one law of the house: {land['law']}"
+        return f" It lives by the {land['sect']}, a {land['size']} {land['order']}. {land['known']} What is believed there: {land['creed']} The one law of the house: {land['law']} At its head: {land['head']['name']}, {land['head']['title']}. {land['head']['fame']}"
 
     return [(title, f"{one['about']} {far(one)}") for title, one in read(region, "roads").items()] + [
         (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]

@@ -79,7 +79,7 @@ def region(key: str) -> dict:
     land, _, house = key.partition("/")
     if house:
         return houses.over(region(land), key)
-    own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8")) | {"house": key}
+    own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8")) | {"house": key, "head": houses.head(key)}
     return region(own["within"]) | own if "within" in own else own
 
 

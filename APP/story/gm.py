@@ -283,8 +283,11 @@ def ago(minutes_past: int) -> str:
     return f"{minutes_past // HOUR} hours ago" if minutes_past < DAY else f"{(days := minutes_past // DAY)} day{'s' * (days > 1)} ago"
 
 
+RULER = "WHO RULES THE {sect}: {name}, {title}. What everybody in the land knows of them: {fame} They come into a passage only if the game brings them, or if somebody has gone to where they are. People talk of them at any time."
+
+
 def system(land: dict) -> str:
-    return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], "Money: " + land["money"]])
+    return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], RULER.format(**land["head"], sect=land["sect"]), "Money: " + land["money"]])
 
 
 class Scene:
@@ -427,7 +430,7 @@ class Scene:
     def stands(self, one: dict) -> list[str]:
         """What somebody is in the eyes of this land, and what it makes of where they come from."""
         data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
-        out = [f"woken without a sect ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
+        out = [f"woken without a sect ({data['way']})"] if "way" in data else [f"one of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
         if rank == "refused" and "against" in data:
             out.append(f"who has no power, belongs to no {self.land['order']} and wants none over them ({data['against'].rstrip('.')}), and who asks in every town how a body is woken without one")
         elif means := self.land["standing"].get(rank, {}).get("is"):
