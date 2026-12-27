@@ -254,19 +254,23 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
 
 
 def offered_when_it_does_something(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    """No button whose every effect would do nothing to the creature it is aimed at."""
+    return False if all_effects_idle(engine, actor, action, candidate.target_ids, candidate.area is not None) else None
+
+
+def all_effects_idle(engine, actor, action, target_ids, area):
+    """An area need only affect someone in the fight, regardless of the square aimed at."""
     typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
     rows = [row for group in (typed, *(typed.get("options") or [])) for row in group.get("effects") or []
             if isinstance(row, dict) and row.get("type") != "origin_choice"]  # that row only says where the action starts
     if not rows:
-        return None
+        return False
     paid = {resource for resource, _ in action.costs}
-    if candidate.area is not None or (typed.get("area") or {}).get("centered_on_self"):  # an area is offered while it can change something for anyone in the fight
+    if area or (typed.get("area") or {}).get("centered_on_self"):
         subjects = [other for other in engine.state.actors.values() if other.active]
     else:
-        subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
-    return False if all(row.get("resource_id") not in paid and all(idle(engine, actor, subject, row) for subject in subjects)
-                        for row in rows) else None
+        subjects = [engine.state.actors[t] for t in target_ids or () if t in engine.state.actors] or [actor]
+    return all(row.get("resource_id") not in paid and all(idle(engine, actor, subject, row) for subject in subjects)
+               for row in rows)
 
 
 def _affords(chooser: Any, option: dict[str, Any]) -> bool:

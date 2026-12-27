@@ -12,6 +12,7 @@ from .gate4_models import ComponentScore
 from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import CandidateKind
+from .read_queries import shared_query
 from .knowledge_policy import enabled, roster
 from .rider_value import LASTING_KINDS, damage_against, estimate_rider_utility
 from .settings_service import is_setting_action
@@ -388,6 +389,10 @@ def _self_only(action: Any) -> bool:
 
 
 def _has_own_attack(engine: Any, actor: Any) -> bool:
+    return shared_query(engine, ("has_own_attack", actor.entity_id), lambda: _own_attack(engine, actor))
+
+
+def _own_attack(engine: Any, actor: Any) -> bool:
     if any("disarmed" in c.condition_id for c in actor.conditions.values()):
         # A natural weapon or Iron Fist strike keeps it armed; the shared 1 + Strength Unarmed Strike does not (an improvised
         # weapon hits harder, and grabbing one is a free object interaction).

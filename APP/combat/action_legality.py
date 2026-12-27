@@ -100,46 +100,25 @@ def action_vetoed(engine, actor, action):
 
 
 def vetoed(engine, actor, candidate, action, *, action_blocked=None):
-    """Whether an engine rule leaves this candidate out of what the fighter is offered now.
-
-    The rules are asked in their fixed order and stop at the first refusal. No
-    candidate rule records a refusal reason (none calls ``deny``, ``plugin_denial``
-    or ``cannot_pay``): the caller records it after this returns, so observe()
-    reasons are the same either way. Shared by attack_declaration.can_target and
-    flight_decision.native_attack_candidates.
-
-    ``action_blocked`` is the ``action_vetoed`` answer a candidate loop computed
-    once for this actor and action. True refuses the candidate at once; False
-    asks only the candidate-level rules (in their usual relative order); None,
-    the default for single-candidate callers, asks every rule as before.
-    """
-    if action_blocked is True:
+    """A loop supplies its action verdict. Ask target rules once for all aims at the same subjects."""
+    _candidate_rules()
+    if action_blocked is None:
+        return any(rule(engine, actor, candidate, action) is False for rule in _CANDIDATE_RULES)
+    if action_blocked:
         return True
-    if action_blocked is False:
-        return any(rule(engine, actor, candidate, action) is False
-                   for rule in _candidate_only_rules())
-    return any(rule(engine, actor, candidate, action) is False for rule in _candidate_rules())
+    key = ('target_vetoed', id(actor), id(action), candidate.source_definition_id,
+           candidate.kind, candidate.target_ids, candidate.area is not None)
+    blocked = invariant_query(engine, key, lambda: any(
+        rule(engine, actor, candidate, action) is False for rule in _TARGET_RULES), refs=(actor, action))
+    return blocked or any(rule(engine, actor, candidate, action) is False for rule in _SQUARE_RULES)
 
 
-_CANDIDATE_RULES = None
-_ACTION_RULES = None
-_CANDIDATE_ONLY_RULES = None
+_CANDIDATE_RULES = _ACTION_RULES = _TARGET_RULES = _SQUARE_RULES = None
 
 
 def _candidate_rules():
-    """The candidate rules, in their fixed order (one list, shared by vetoed/vetoing).
-
-    Built once and bound for the life of the process: the plug-in rule
-    functions are fixed at import, so rebuilding the tuple on every call was
-    pure waste (7,669 calls per cold menu in the owner's profile).
-
-    The same build partitions the list for ``action_vetoed``: the action-level
-    rules are the ones that never read the candidate (actor and ability only),
-    and every other rule stays candidate-level because it reads the target,
-    the square, the path, the candidate kind or its options. A rule that reads
-    the candidate for only some actions stays candidate-level whole.
-    """
-    global _CANDIDATE_RULES, _ACTION_RULES, _CANDIDATE_ONLY_RULES
+    """All vetoes in diagnostic order, grouped by the inputs each reads during enumeration."""
+    global _CANDIDATE_RULES, _ACTION_RULES, _TARGET_RULES, _SQUARE_RULES
     if _CANDIDATE_RULES is not None:
         return _CANDIDATE_RULES
     from . import factory_compiler, granted_movement
@@ -236,14 +215,10 @@ def _candidate_rules():
         loadout.offered,
         turn_uses.nick_extra_attack_available,
     )
-    # Action-level partition (see the docstring above): each rule here takes
-    # its answer from the engine, the actor and the action alone, and never
-    # reads its candidate argument. Checked rule by rule against the bodies
-    # in combat/;
-    # a rule that reads the candidate for any action (a target, a
-    # destination, the candidate kind, a path) is not listed. Each name here
-    # is the exact object in _CANDIDATE_RULES above.
     action_level = {
+        no_attacks,
+        no_area_outside,
+        effect_eligibility.fresh,
         event_filters.needs_met,
         action_availability.barred,
         activation_requirements.candidate_ready,
@@ -275,21 +250,23 @@ def _candidate_rules():
         turn_uses.nick_extra_attack_available,
         summon_requires_command,
     }
+    # Destination, path, area centre or metadata can change between two aims at the same subjects.
+    square_level = {
+        area_safety.only_where_something_is, area_safety.centred_on_remains, area_safety.on_own_ground,
+        docket_walls.wall_candidates, divisions.candidate_allowed, granted_movement.visible_destination,
+        mounts.offered, voluntary_movement.gate, movement_budget.movement_allowed, objects.candidate_allowed,
+        zones.a_line_aimed_at_its_user_own_square, spatial_areas.surface_target, spatial_areas.moving_surface,
+        paid_relocation.player_candidate,
+    }
     _ACTION_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule in action_level)
-    _CANDIDATE_ONLY_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule not in action_level)
+    _TARGET_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule not in action_level and rule not in square_level)
+    _SQUARE_RULES = tuple(rule for rule in _CANDIDATE_RULES if rule in square_level)
     return _CANDIDATE_RULES
 
 
 def _action_rules():
-    """The action-level subset of ``_candidate_rules``, in the same relative order."""
     _candidate_rules()
     return _ACTION_RULES
-
-
-def _candidate_only_rules():
-    """The candidate-level subset of ``_candidate_rules``, in the same relative order."""
-    _candidate_rules()
-    return _CANDIDATE_ONLY_RULES
 
 
 def vetoing(engine, actor, candidate, action):

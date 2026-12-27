@@ -38,26 +38,19 @@ def _searching(action):
         _FOES_ONLY.reset(token)
 
 
+@contextmanager
+def aiming(engine, actor, action):
+    """The native square loop draws its range from the current effect origin."""
+    token = _RANGE.set((engine, actor, action))
+    try:
+        yield
+    finally:
+        _RANGE.reset(token)
+
+
 def axes(grid, intent, levels):
-    """Exact aims visit one square; on-demand ranges omit impossible coordinates."""
+    """An exact aim visits one square. An any_cell menu visits the whole board."""
     if intent is None:
-        bounded = _RANGE.get()
-        frame = getattr(bounded[0], '_shot_geometry', None) if bounded is not None else None
-        if (bounded is not None and bounded[0].grid is grid and frame is not None
-                and not bounded[2].parameters.get('any_cell')
-                and frame['actor_id'] == bounded[1].entity_id
-                and frame['action'] is bounded[2]):
-            engine, actor, action = bounded
-            # Native distance is the minimum Chebyshev distance from the
-            # activation volume. Special any_cell queries have no native
-            # action frame and conservatively keep their complete axes.
-            # Its x/y bounding box is a necessary, never sufficient, range
-            # test. Retain every altitude and leave final legality native.
-            volume = engine._effect_volume(actor)
-            reach = max(0, int(action.range_ft or 0) // grid.square_size_ft)
-            xs, ys = [p[0] for p in volume], [p[1] for p in volume]
-            return (range(max(0, min(xs) - reach), min(grid.width, max(xs) + reach + 1)),
-                    range(max(0, min(ys) - reach), min(grid.height, max(ys) + reach + 1)), levels)
         return range(grid.width), range(grid.height), levels
     pos = intent.destination
     if pos is None or not (0 <= pos.x < grid.width and 0 <= pos.y < grid.height and pos.z in levels):
@@ -65,13 +58,42 @@ def axes(grid, intent, levels):
     return (pos.x,), (pos.y,), (pos.z,)
 
 
+def _bounds(grid, volume, action):
+    """The effect volume's box expanded by range. Exact volume distance stays a native gate."""
+    reach = max(0, int(action.range_ft or 0) // grid.square_size_ft)
+    xs, ys = [p[0] for p in volume], [p[1] for p in volume]
+    return (range(max(0, min(xs) - reach), min(grid.width, max(xs) + reach + 1)),
+            range(max(0, min(ys) - reach), min(grid.height, max(ys) + reach + 1)))
+
+
 def squares(grid, intent, levels):
-    """What the native square loop looks at: the square aimed at, the squares search() asks about, or all in range."""
+    """The chosen square, a sample, or rows in map order until the menu finds a witness."""
+    from .area_knowledge import needs_sight
+    from .read_queries import shared_query
+    from .senses import perceives_cell
+    from .targeting import line_of_effect
+
     asked = _SQUARES.get()
     if intent is None and asked is not None:
         return [position for position in asked if position.z in levels]
-    xs, ys, zs = axes(grid, intent, levels)
-    return (Position(x=x, y=y, z=z) for y in ys for x in xs for z in zs)
+    bound = _RANGE.get()
+    if intent is not None or bound is None:
+        xs, ys, zs = axes(grid, intent, levels)
+        return (Position(x=x, y=y, z=z) for y in ys for x in xs for z in zs)
+    engine, actor, action = bound
+    volume = engine._effect_volume(actor)
+    xs, ys = _bounds(grid, volume, action)
+    # Point origins needing sight share the same clear, visible squares. Work row by row
+    # so a menu that finds a witness near the start never has to scan the rest of the map.
+    seen = needs_sight(engine, action)
+    key = ('aim_row', id(grid), id(actor), _spot(actor.position), frozenset(volume), xs, tuple(levels), seen)
+
+    def row(y):
+        points = (Position(x=x, y=y, z=z) for x in xs for z in levels)
+        return tuple(p for p in points if not seen or (
+            line_of_effect(engine, actor, destination=p) and perceives_cell(engine, actor, p)))
+
+    return (p for y in ys for p in shared_query(engine, (key, y), lambda: row(y), refs=(grid, actor)))
 
 
 @contextmanager
@@ -193,14 +215,12 @@ def cells(engine, root, *, squares=None):
     # at every cell. Disable only the presentation placeholder, retaining any
     # caller's observed-knowledge scope and the native altitude/range gates.
     token = _QUERY.set(False)
-    range_token = _RANGE.set((engine, actor, action))
     squares_token = _SQUARES.set(squares)
     try:
         with candidate_pass(engine):
             rows = engine._action_candidates(actor, action)
     finally:
         _SQUARES.reset(squares_token)
-        _RANGE.reset(range_token)
         _QUERY.reset(token)
     origin = root.metadata.get('effect_origin')
     # Actor-and-ability vetoes do not vary across this action's squares: ask once.
@@ -229,6 +249,11 @@ def search(engine, root, context, *, budget=None, held=None):
     from .candidate_knowledge import query as observed
     actor = engine.state.actors[root.actor_id]
     action = getattr(engine, "action_catalog", {}).get(getattr(root, "source_definition_id", None))
+    # Native any_cell offers mark every square empty unless the ability opts out.
+    # probe() discards all of them without scoring or spending the work budget.
+    if (action is not None and action.parameters.get('any_cell') and action.resolution_kind == 'TYPED'
+            and action.parameters.get('ai_empty_area_filter', True)):
+        return None
     if action is not None and ((action.parameters.get("typed") or {}).get("area") or action.radius_ft):
         from .relations import relation, ENEMY
         # Ordinary harmful empty areas are already passed over in probe(). With
@@ -248,20 +273,9 @@ def search(engine, root, context, *, budget=None, held=None):
     controller = LocalDeterministicController()
     from .gate4_controller import _deals_damage
     strike_available = any(_deals_damage(c) for c in context.legal_candidates)
-    # Same necessary x/y range bound the lazy range query uses (axes()): a
-    # sample or remembered creature square outside the acting volume's box
-    # expanded by the printed range cannot be a legal aim, so its exact query
-    # can only return no row. This is a filter, never an offer: every point
-    # inside the box still goes through the native exact() gate.
-    in_bounds = None
+    xs, ys = range(width), range(height)
     if action is not None and not action.parameters.get('any_cell'):
-        volume = engine._effect_volume(actor)
-        reach = max(0, int(action.range_ft or 0) // engine.grid.square_size_ft)
-        xs = [p[0] for p in volume]
-        ys = [p[1] for p in volume]
-        box = (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach)
-        in_bounds = lambda position: (box[0] <= position.x <= box[1]
-                                      and box[2] <= position.y <= box[3])
+        xs, ys = _bounds(engine.grid, engine._effect_volume(actor), action)
     seen, scored = set(), []
     shared = next((c.metadata for c in context.legal_candidates if c.candidate_id == root.candidate_id), root.metadata)
     shared = {k: v for k, v in shared.items() if k not in {
@@ -284,7 +298,7 @@ def search(engine, root, context, *, budget=None, held=None):
     def probe(points, *, bounded=True):
         """Score the squares not looked at yet; the squares of a bounded look are weighed while the budget lasts."""
         points = [p for p in points if 0 <= p.x < width and 0 <= p.y < height]
-        new = [p for p in points if _spot(p) not in seen and (in_bounds is None or in_bounds(p))]
+        new = [p for p in points if _spot(p) not in seen and p.x in xs and p.y in ys]
         bounded = bounded and budget is not None
         if bounded and scored and not budget.open():
             return

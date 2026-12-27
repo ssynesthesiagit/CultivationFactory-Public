@@ -370,6 +370,26 @@ def dash_reach(engine, actor) -> int:
     return max(0, best)
 
 
+@pure
+def checked_step(engine, actor, previous, destination, mode):
+    """Price one legal step and return its ground stop restrictions. Ask again after reactions.
+
+    A flight uses the same occupied volumes for passage and price. Ground terrain and
+    ground stop restrictions play no part in it, even when it flies at height zero.
+    """
+    if mode == 'fly':
+        from .creature_passage import volume_geometry
+        occupied, passage = volume_geometry(engine, actor)
+        difficult = end_blocked = None
+    else:
+        _, end_blocked, extra, _ = geometry(engine, actor)
+        difficult = engine._hostile_difficult_cells(actor) | extra
+        occupied = passage = None
+    if not step_allowed(engine, actor, previous, destination, mode=mode, occupied=occupied):
+        return None, end_blocked
+    return step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult=passage), end_blocked
+
+
 def step_cost(engine, actor, previous, destination, mode="walk", difficult=None, *, passage_difficult=None):
     """Price the actual segment, including a high jump's walking approach.
 
