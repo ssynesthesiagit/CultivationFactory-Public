@@ -81,13 +81,13 @@ KILLED = """You read a passage of a story that is told to "you", and answer one 
     ("Old Supper", "The boar gets its legs under it, looks at you for a long time and goes back into the reeds.", "NO"),
     ("Shen Lan", "\"Do it,\" says Shen Lan. You wipe the blade on her sleeve and ask Cook Hu what there is to eat.", "NO"),
     ("Shen Lan", "You turn your back. When you look round, Cook Hu is standing over her with the cleaver, and nobody in the yard says anything. \"Somebody had to,\" he says.", "YES")))
-BREATH = """Write the breath before it and nothing more, 70 words at most, in one paragraph of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
-FACES = """Write the breath before it and nothing more, 80 words at most, in one paragraph of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
+BREATH = """Write the breath before it and nothing more, 60 to 80 words, in one paragraph of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
+FACES = """Write the breath before it and nothing more, 60 to 100 words, in one paragraph of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
 RULE = " If a disciple, a cultivator or a beast with a name of its own goes at {name}, or two of them go at each other, write up to the moment before the first blow lands and stop there: the game fights it out."
-UNSEEN = """Write the breath before it and nothing more, 70 words at most, in one paragraph of full sentences: what {foe} is doing, who knows nothing of it, and how {name} comes close. {name} is "you" and is still on the way when it ends."""
+UNSEEN = """Write the breath before it and nothing more, 60 to 80 words, in one paragraph of full sentences: what {foe} is doing, who knows nothing of it, and how {name} comes close. {name} is "you" and is still on the way when it ends."""
 BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.{sprung}{new})"
 CAUGHT, NOTICED = " It is an ambush, and {caught} {have} noticed nothing of it.", " It was meant as an ambush, but {foe} noticed it in time."
-STRUCK = """What {name} tried has failed, as the roll says. Write what came of it and how {foe} goes at them, and nothing more, 70 words at most, in one paragraph of full sentences. {name} is "you". Stop before the first blow lands."""
+STRUCK = """What {name} tried has failed, as the roll says. Write what came of it and how {foe} goes at them, and nothing more, 60 to 80 words, in one paragraph of full sentences. {name} is "you". Stop before the first blow lands."""
 FELLED = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement. {end})"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"  # two others
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
@@ -101,7 +101,7 @@ What these arts are: {used}
 
 {end})"""
 BY = " while {name} stood by and watched"
-ORDER = """Now tell that fight as {name} {saw}, {words} words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
+ORDER = """Now tell that fight as {name} {saw}, {words} words, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
 OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybody has seen it."
 MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide{when}."
 LIES = " {beaten} {are} helpless and can do nothing about it: what {name} says they do with them now is done as they say it, and whoever is killed by it is dead when the passage ends."
@@ -438,7 +438,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     for whose, bet in now.get("bets", {}).items():
         end += bets.settle(scene.beside(int(whose)), marks, bet, sides, [[level(each) for each in side] for side in sides], won)
     in_it, many = one in everybody, len(everybody) > 2
-    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside or "hall" in now or caved or asked else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + also
+    scene.tells = ORDER.format(name=name, words="290 to 400" if at_war else "260 to 360" if many or beside or "hall" in now or caved or asked else "180 to 250", saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + also
     return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), sprung=now.get("sprung", ""), story=fought["story"], end="How it ended: " + end,
                        used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 

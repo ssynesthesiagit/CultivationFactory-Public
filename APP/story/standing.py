@@ -74,8 +74,8 @@ RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 AGAIN = """({name} tries a way to wake once more that has shut to them for good: {title}, at {place}. {about} Take up exactly what {name} does now, and tell how they do it with all they have left. The body stays shut, plainly and for good, and nobody is hurt by it.)"""
 ALONG = "It is {lead} who has taken this on, and {name} has come along. This passage tells what {name} does now and what comes of it, and it stays in the middle of the matter: how all of it ends lies with {lead}."
-THEN = "Now the end of it, 60 words at most: {end}."
-BACK = "Now the end of it, {room} words at most. It is {when}, and {name} and {mate} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
+THEN = "Now the end of it, 50 to 70 words: {end}."
+BACK = "Now the end of it, {room} words. It is {when}, and {name} and {mate} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
 TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
@@ -441,7 +441,7 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
     if "pay" not in kind and not far and "back" not in errand:
         return THEN.format(end=end), ""
     when = clock_label(max(scene.world.now, on["until"]) + on.get("days", 0) * DAY)
-    return BACK.format(room=140 if won and (deep or errand.get("own") == "rank") else 80, when=when, name=name, mate=scene.world.thing(on["mate"])["name"], back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
+    return BACK.format(room="110 to 160" if won and (deep or errand.get("own") == "rank") else "70 to 100", when=when, name=name, mate=scene.world.thing(on["mate"])["name"], back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
 
 
 def _spoilt(on: dict, more: int = 0) -> bool:

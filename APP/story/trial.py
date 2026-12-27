@@ -18,18 +18,18 @@ SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
 FRAME = """THE TRIAL of the {sect}: {is}. {name} is in {place} now. {about} What it does, known to you alone: {work}{along}
 Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue.
 """
-CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 70 words at most. It was their answer, whatever it was, and it is over."
+CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 60 to 80 words. It was their answer, whatever it was, and it is over."
 STAY = " Stop there; you will be asked for the rest."
 NEW = """this:
 {event}
-Let it happen to {name}, just as it stands there, and leave out whatever else has happened here. Say where they are now, who is there, what that one wants from them and what it costs, so plainly that a listener could answer at once. {whose} Dark, close and concrete, 110 words at most. Never say that it is a test. Stop at the moment before they decide."""
+Let it happen to {name}, just as it stands there, and leave out whatever else has happened here. Say where they are now, who is there, what that one wants from them and what it costs, so plainly that a listener could answer at once. {whose} Dark, close and concrete, 90 to 130 words. Never say that it is a test. Stop at the moment before they decide."""
 OWN = """It is about {name}'s own past. Take that from what is true of them, and from this before all:
 {ties}
 """
 OTHERS = "Everybody new in it is a stranger to {name}, and it is about them, never about {name}'s family or home."
 FIRST = "Write one line of how the trial has begun for {name}, and then " + NEW
 NEXT = "The trial goes on, and what was there just now and whoever was in it stay behind. {moved} Now something else, " + NEW
-LAST = "Now the end of it, 80 words at most: {end}. Nobody says how it went."
+LAST = "Now the end of it, 60 to 100 words: {end}. Nobody says how it went."
 FAILED = "THE TRIAL of the {sect} ends here, and {name} has failed it. " + CAME + " Then, in 80 words, how they are turned away and brought back to the {gate}, where it is {later} by then, and the one thing said to them there."
 ANSWERS = """You read what somebody does at one moment of a trial. What is it: OUT, BODY or WORD?
 OUT: they give up the trial, whatever else they do with it. They turn back, go home, carry or lead somebody home, or follow somebody out.
