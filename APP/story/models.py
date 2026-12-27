@@ -1,7 +1,7 @@
 """The game master models: local servers first, an account of one's own as an option for playing alone.
 
 The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server, which is a
-local one if it needs no ``key``, a file in that folder), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``) or ``argv``
+local one if it needs no ``key``, a file in that folder; it is sent the ``options``, and the ``prose`` ones with every passage), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``) or ``argv``
 (an official command-line login, run unmodified on this computer).
 """
 from __future__ import annotations
@@ -13,8 +13,9 @@ from urllib.request import Request, urlopen
 
 from . import chatgpt
 
-# Qwen 4 sometimes copies old text out of a long prompt. This makes ten words in a row that were already there less and less likely.
-QWEN = {"chat_template_kwargs": {"enable_thinking": False}, "dry_multiplier": 0.8, "dry_allowed_length": 10, "dry_penalty_last_n": 16384,
+# Some models copy old text out of a long prompt. This makes ten words in a row that were already there less and less likely.
+FRESH = {"dry_multiplier": 0.8, "dry_allowed_length": 10, "dry_penalty_last_n": 16384}
+QWEN = {"chat_template_kwargs": {"enable_thinking": False}, **FRESH,
         "logit_bias": [[" user", False], [248069, False]]}  # with this word, or the mark that ends its thinking, it now and then begins to think aloud in the middle of a passage
 
 DEFAULTS = [
@@ -22,6 +23,8 @@ DEFAULTS = [
      "options": QWEN},
     {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
      "options": QWEN},
+    {"id": "glimmer", "name": "Muse Glimmer", "about": "Local, on Swarmlord. While it runs, there are no new pictures", "url": "http://127.0.0.1:8193/v1", "model": "muse-glimmer-1.5-30b",
+     "prose": FRESH},  # in what it writes down, it would misspell names and turn facts around to say them differently
     {"id": "sundance", "name": "Sundance", "about": "Local, on Tabik, made for role-playing", "url": "http://127.0.0.1:8197/v1", "model": "sundance-26b-dpo"},
     {"id": "deepseek", "name": "DeepSeek", "about": "Your own OpenCode plan, for playing alone", "url": "https://opencode.ai/inference/go/openai/v1", "model": "deepseek-v4.1-flash-fast",
      "key": "opencode.key", "options": {"thinking": {"type": "disabled"}}},
@@ -102,9 +105,9 @@ def embed(texts: list[str], patience: float) -> list[list[float]]:
         return [row["embedding"] for row in json.load(answer)["data"]]
 
 
-def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 900, heat: float = 0.6, shape: str = "") -> str:
+def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, limit: int = 900, heat: float = 0.6, shape: str = "", tells: bool = False) -> str:
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
-    as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of."""
+    as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of. ``tells`` if it is a passage of the story."""
     if "chatgpt" in row:
         return chatgpt.ask(row["key"].parent, row["chatgpt"], system, talk, on_text)
     if "url" not in row:
@@ -114,7 +117,7 @@ def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, l
         return text
     messages = [{"role": "system", "content": system},
                 *({"role": "assistant" if turn % 2 else "user", "content": text} for turn, text in enumerate(talk))]
-    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, **row.get("options", {})}
+    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, **row.get("options", {}), **(row.get("prose", {}) if tells else {})}
     headers = {"Content-Type": "application/json"}
     if local(row):
         body["grammar"] = shape

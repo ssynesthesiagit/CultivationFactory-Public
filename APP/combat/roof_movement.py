@@ -437,7 +437,12 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
                 # A climb stays a climb. A positive step cannot improve a settled price.
                 if cell[3] and costs.get((*there, True), allowance) <= spent:
                     continue
-                key = (there, origin, offset if reach > 1 else offset[2] != 0)
+                # A wide body enters different strips of ground from different sides.
+                # In clear air only the destination volume and rise or fall matter.
+                direction = offset[2] != 0
+                if reach > 1:
+                    direction = offset if difficult or not (here[2] or there[2]) else offset[2]
+                key = (there, origin, direction)
                 if key not in steps:
                     b = position(there)
                     steps[key] = ((climber.climbs(a, b), travel.cost(a, b, 'climb'), edge_limit(a, b))
