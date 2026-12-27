@@ -50,7 +50,7 @@ def backgrounds() -> list[dict]:
         rows.append({
             "name": name, "wealth": wealth, "abilities": re.findall(r"[A-Z]{3}", line["Abilities"]),
             "skills": [part.strip() for part in line["Skills"].split(",")], "trades": line.get("Tools/Languages", ""),
-            "equipment": [part.strip() for part in re.split(r",\s*(?![^(]*\))", re.sub(r"[`*]", "", line["Equipment"]))],
+            "equipment": [part.strip() for part in re.split(r",\s*(?![^(]*\))", re.sub(r"[`*]", "", line["Equipment"]).replace("Gun (staff)", "staff"))],  # nobody who reads of a charred gun thinks of a staff
             "origins": [part.strip() for part in line["Suggested Origins"].split(",")]})
     return rows
 

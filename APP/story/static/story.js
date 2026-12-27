@@ -198,7 +198,7 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
   const look = () => {
     const kin = one => one.order === "clan", halves = [houses.filter(one => !kin(one)), houses.filter(kin)], list = el("ul", {}), which = el("div", { className: "act-row" });
     const show = half => {
-      which.replaceChildren(...halves.map((all, at) => button(`${all.length} ${at ? "families" : "sects and orders"}`, () => show(at))));
+      which.replaceChildren(...halves.map((all, at) => button(`${all.length} ${at ? "families" : all.length === 1 ? all[0].order : "sects and orders"}`, () => show(at))));
       which.children[half].ariaPressed = "true";
       list.replaceChildren(...["vast", "great", "middling", "small"].flatMap(size => halves[half].filter(one => one.size === size)).map(one => el("li", {}, el("button", { type: "button", ariaPressed: String(one === chosen), onclick: () => { over.close(); anew({ spent, gate: one.house }); } },
         el("strong", {}, one.sect), el("span", {}, one.known), el("span", { className: "muted" }, whose(one))))));
@@ -855,7 +855,9 @@ function arts(idle) {
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
     el("p", { className: "muted" }, `Your scripture is the ${method}.`),
     ...versions.map(one => el("section", { className: "group" }, el("h3", {}, `${one.group}: ${one.name}`), ...lines(one.line))),
-    foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about), does(foundation)),
+    foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about),
+      el("p", { className: "muted" }, { Refined: "It is Refined, and goes deeper once more at level 15.", Perfected: "It is Perfected, as deep as it goes." }[foundation.stage] || "It goes deeper by itself at level 10, and once more at level 15."),
+      foundation.silent && el("p", { className: "at-odds" }, `It is strained. None of its powers answers you until you have mended this: ${foundation.silent}.`), does(foundation)),
     ...view.heights.map(one => el("section", { className: "group" }, el("h3", {}, `Your Way in you: ${one.name}`), ...lines(one.text))),
     ...insights.map(one => el("section", { className: "group" }, el("h3", {}, `Insight: ${one.name}`), el("p", {}, one.text))),
     idle && practice > 0 && open.length ? el("section", { className: "group" }, el("h3", {}, "What you could learn"),

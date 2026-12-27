@@ -43,7 +43,7 @@ Last Muster was the camp where the nine regiments drew their pay after the march
 # People
 - host | Helian Suying | The North Trough | A long-legged woman of seventy-eight with a soldier's queue. She feels the feet of every mule before she permits it to climb. | Her mother led the ninth regiment. She has found the start of the path her mother tried to climb and wants a companion to find the other end.
 - clerk | Helian Duan | The Hall of the Widows | The Marshal's heir is a soft-spoken man of twenty-six who gives up his seat whenever somebody comes in tired. | He sends himself on every dangerous duty he can. The widows fear he will leave the house without an heir and have begun hiding orders from him.
-- judge | Helian Meizhen | The Hall of the Widows | At ninety she still wears her husband's blue coat. She has a deep, carrying voice and takes evidence standing up. | Her husband commanded the first regiment. She wants a hearing on the Marshal's last order and needs one member of his family to bring the charge.
+- judge | Helian Shuzhen | The Hall of the Widows | At ninety she still wears her husband's blue coat. She has a deep, carrying voice and takes evidence standing up. | Her husband commanded the first regiment. She wants a hearing on the Marshal's last order and needs one member of his family to bring the charge.
 - inn | Bao Renke | The Remount Inn | A square man of fifty with a lame foot. He brings hot bricks to the beds of people who have come down in snow. | His father charged the fleeing families a silver piece a head for shelter. He keeps the names and returns the money when their children come through.
 - mate | Tao Yuncheng | The Empty Barracks | A slight youth of eighteen who folds his bedding into a square small enough to carry under one arm. | His family has swept the parade for nine generations. He wants to give the order for one day's rest before his grandmother dies.
 - mate | Mou Jialan | The Empty Barracks | A brisk woman of thirty-seven with grey temples who knows the songs of every company by heart. | Her mother was born after the muster and denied a pension. She wants a witness who saw her grandmother married in camp.
@@ -147,7 +147,7 @@ Listen to the claimants before the chests open and find those too proud to say t
 - A mother leaves empty-handed because her sons came in fine clothes borrowed for the hearing.
 
 # Called to account
-## The First Name | Helian Meizhen | she
+## The First Name | Helian Shuzhen | she
 The clerk reads the order that brought the accused to this place, beginning with the name of whoever gave it. The judge hears that person first. Then she walks to the far end of the hall and asks the last in line what order reached them.
 - fine: The widows take twenty-five merit from the offender to buy a pill for the next casualty on the road.
 - pain: The judge gives six strokes across the seat with the flat of a scabbard.

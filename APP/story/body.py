@@ -23,22 +23,26 @@ from creation.walk import level_features
 from creation.ways import Ways
 from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
-from non_aspect_authority import foundation_mechanics
+from non_aspect_authority import foundation_features, foundation_mechanics
 from path_keys import sheet_key
-from . import arena, arts, dao, forming, mortal, own
+from . import arena, arts, dao, forming, mortal, own, scars
 
 
 ROLLED = re.compile(r"^[\w ]+ Attack Roll: .*? Hit: [^.]* damage[.,]? ?")  # how a beast's attack is printed: its numbers are for the board
 ODD = 1 / 30  # so many of the cultivators in a land walk a path that its people do not
+SEEN = " Everybody there sees it, friend and foe, and it leaves nobody as they were."
 
 
 @lru_cache(maxsize=None)
-def _foundation(key: str) -> dict:
-    """A Foundation in the Bible's words: what it is, what it says of itself, and what it does from the start."""
+def _foundation(key: str, level: int = forming.GATE) -> dict:
+    """A Foundation in the Bible's words: what it is, what it says of itself, how deep it goes at a level and what it does there, how it is strained, and what mends it."""
     record = foundation_mechanics.verified_foundation_records()[key]
+    stage = foundation_mechanics.stage_at(record["stage"], level)
     text = foundation_mechanics.foundation_bible_section(record).text
+    [(strain, feels)] = re.findall(r"\*\*Strains:\*\*\n  - \*\*(.+?):\*\* (.+)", text)
     return {"id": key, "name": record["display_name"], "grade": record["grade"], "about": arts.plain(foundation_mechanics.foundation_summary(record)), "saying": next(iter(re.findall(r"^> \*(.+)\*$", text, re.M)), ""),
-            "does": [{"name": each["name"], "text": arts.plain(each["text"]), "about": arts.short(arts.plain(each["text"]), each["name"])} for each in foundation_mechanics.foundation_bible_features(record) if each["stage"] == "Awakened"]}
+            "stage": stage, "does": [{"name": each["name"].removeprefix(f"{each['stage']}: "), "text": (says := arts.plain(each["fields"]["Effect"])), "about": arts.short(says, each["name"]) + SEEN * (each["stage"] == "Perfected")} for each in foundation_features.features_for_stage(key, stage)],
+            "strain": {"name": strain, "feels": feels}, "mends": [f"{name}. {how}" for name, how in re.findall(r"^- \*\*Repair: (.+?):\*\* (.+)", text, re.M)]}
 
 
 def _path(sheet: dict) -> list[str]:
@@ -107,7 +111,7 @@ class Bodies:
                 "own": [own.read(smith, design, walks) for smith, made in [self.smith(one)] for design in made] if have["forged"] else [],
                 "raised": [own.raised(shop, design, walks) for shop in [Workshop(sheet)] for design in high if shop.source(design)] if (high := immortal.designs(sheet)) else [],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
-                "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "met": self.ways.of(one["data"]["project"]), "foundation": _foundation(sheet["foundation"]["foundation_id"]) if table_foundation.possessed(sheet) else None}
+                "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "met": self.ways.of(one["data"]["project"]), "foundation": _foundation(sheet["foundation"]["foundation_id"], have["cl"]) if table_foundation.possessed(sheet) else None}
 
     def drawn(self, one: dict) -> tuple[Path, str] | None:
         """The picture that the player has of their character on the sheet, and how they look in it."""
@@ -176,8 +180,11 @@ class Bodies:
             self.state.project_deletion_queue.request(project, requested_by="story", confirmation=project)
 
     def bears(self, one: dict, treasures: list[dict]) -> None:
-        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it."""
+        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it. So is what a strained Foundation does."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
+        if one["data"].get("silent", "") != (silent := scars.strain(one)):
+            self.table.strain_foundation(project, bool(silent))
+            one["data"]["silent"] = silent
         has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))

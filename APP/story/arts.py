@@ -149,8 +149,8 @@ def met(one: dict) -> set[str]:
 
 
 def form(one: dict) -> list[dict]:
-    """What the Foundation does for them, for whoever stands on one."""
-    return (one["body"].get("foundation") or {}).get("does", [])
+    """What the Foundation does for them, for whoever stands on one that is not strained."""
+    return [] if scars.strain(one) else (one["body"].get("foundation") or {}).get("does", [])
 
 
 def open_to(one: dict) -> list[dict]:
@@ -201,7 +201,7 @@ def sheet(one: dict) -> list[str]:
     return [f"{has['pool']} {now} of {has['most']}." + ("" if now or not has["most"] else " It is spent: nothing that costs any will come before they have rested."),
             "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{' (costs ' + str(each['cost']) + ')' if each['cost'] else ''}: {gist(does(each))}" for each in known(one)),
             *(f"They follow {row['name']} of the {row['group']}." for row in has["versions"]),
-            *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + " ".join(f"{each['name']}: {each['about']}" for each in form(one))] if has["foundation"] else []),
+            *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + (f"It is strained, and none of its powers answers until this is mended: {silent}." if (silent := scars.strain(one)) else " ".join(f"{each['name']}: {each['about']}" for each in form(one)))] if has["foundation"] else []),
             *(f"Insight, {name}: {short(plain(text), name)}" for name, text in has["insights"])]
 
 
@@ -246,6 +246,6 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
 
 def view(one: dict) -> dict | None:
     has = one["body"]
-    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"],
+    return {"pool": {"name": has["pool"], "left": left(one), "most": has["most"]}, "method": has["method"], "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
             "lesson": one["data"].get("lesson"), "practice": spare(one)} if has["pool"] else None
