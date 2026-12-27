@@ -178,7 +178,7 @@ def test_a_water_clone_takes_one_hit():
     press(f, "Water Clone")
     clone, = summons.owned_by(f.e, ME)
     f.foe_hits(24, reach=60)
-    assert f.me.current_hp == f.me.maximum_hp and not clone.active
+    assert f.me.current_hp == f.me.maximum_hp and not clone.active and f.me.concentration is None
     basin, = [z for z in f.e.state.zones.values() if z.active]
     assert (basin.center.x, basin.center.y) == (clone.position.x, clone.position.y)
     f.foe_hits(24)

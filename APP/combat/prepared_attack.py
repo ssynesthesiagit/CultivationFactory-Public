@@ -152,7 +152,7 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
             preserve_pending(engine, "_typed_countered")
             engine._typed_countered = True
             if row.get("refund"):
-                give_back(ctx)
+                give_back(engine, foe, reached.action, ctx.source)
     if "attack" in acts:
         attack = engine._typed_pending_attack
         preserve_pending(engine, "_typed_negated")
@@ -177,14 +177,14 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
                              payload={"log": f"{ctx.action.display_name}: what {foe.display_name} was doing fails."})
 
 
-def _put_off(engine: Any, actor: Any, economy: str, candidate: Any) -> bool:
-    """A state whose rule ``puts_off`` acts holds this one back until the end of the creature's turn; it is over with that."""
+def put_off(engine: Any, actor: Any, candidate: Any) -> bool:
+    """A state whose rule ``puts_off`` acts holds this one back, unpaid, until the end of the creature's turn; it is over with that."""
     from .condition_requirements import remove_instance
     from .history_feed import note
     from .typed_executor import condition_rule_instances
 
-    held = next((c for c, rule in condition_rule_instances(actor) if rule.get("puts_off")), None)
-    if held is None or economy not in ("ACTION", "BONUS_ACTION"):
+    held, economy = next((c for c, rule in condition_rule_instances(actor) if rule.get("puts_off")), None), candidate.kind.value
+    if held is None:
         return False
     remove_instance(engine, actor, held.instance_id, held.source_definition_id)
     actor.turn_flags["put_off"] = {"economy": economy, "source": candidate.source_definition_id, "targets": list(candidate.target_ids),
@@ -198,6 +198,7 @@ def resume_put_off(engine: Any, actor: Any) -> None:
     """The held-back act happens now, if it still can; otherwise it is lost and what it would have cost is kept."""
     from .gate2_runtime_models import ActionIntent
     from .history_feed import note
+    from .placement_menu import resolve as place
     from .technique_interception import activation
 
     kept = actor.turn_flags.pop("put_off", None)
@@ -215,24 +216,26 @@ def resume_put_off(engine: Any, actor: Any) -> None:
                           **{key: getattr(candidate, key) for key in ("decision_id", "candidate_id", "state_version", "actor_id", "target_ids", "destination")})
     action = engine.action_catalog[candidate.source_definition_id]
     with activation(engine, actor, action, candidate, intent):
-        if engine._resolve_action(actor, action, candidate, intent) is not False:
+        placed = place(engine, actor, action, candidate, intent)
+        if engine._pay_action(actor, action) and engine._resolve_action(actor, action, *placed) is not False:
             engine._run_final_riders("resolution_final", engine, actor, action, candidate, intent)
 
 
-def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None = None, candidate: Any = None) -> bool | None:
-    """A creature is about to take an Action, a Bonus Action or a Reaction (creature_acts). False: it no longer happens, and what it
-    would have cost is lost. None: it no longer happens and costs nothing (fail_act "kept"). ``via`` is the button pressed."""
+def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, action: Any = None, via: str | None = None) -> bool:
+    """A creature is about to take an Action, a Bonus Action or a Reaction it has paid for (creature_acts). False: it no longer happens, and what
+    it cost is lost, except that fail_act "kept" gives ``action`` and its costs back. ``via`` is the button pressed."""
+    from .technique_interception import give_back
     from .typed_executor import condition_rules
     from .typed_reactions import dispatch_creature_reactions
 
-    if candidate is not None and _put_off(engine, actor, economy, candidate):
-        return None
-    via = candidate and candidate.source_definition_id  # the button pressed
     outer, engine._act_beginning, before = getattr(engine, "_act_beginning", None), actor.entity_id, engine.state.event_sequence
     try:
         dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
                                     event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via})
-        return None if engine._act_beginning == "kept" else engine.state.event_sequence == before or engine._act_beginning is not None and actor.active and not any(
+        if action and engine._act_beginning == "kept":
+            setattr(actor, economy.lower() + "_available", True)
+            give_back(engine, actor, action, via)
+        return engine.state.event_sequence == before or engine._act_beginning == actor.entity_id and actor.active and not any(
             rule.get("no_actions") for rule in condition_rules(actor))
     finally:
         engine._act_beginning = outer

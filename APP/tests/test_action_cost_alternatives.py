@@ -240,3 +240,18 @@ def test_who_is_felled_by_the_answer_to_an_act_has_nothing_left_to_pay(monkeypat
     monkeypatch.setattr(prepared_attack, "act_begins", felled)
     fight.me_uses("Capering Footwork")
     assert [c.display_name for c in fight.e.legal_candidates()] == ["End inactive turn"]
+
+
+def test_an_act_is_paid_for_before_anybody_answers_its_beginning(monkeypatch):
+    """Whoever answers the beginning of its own act (a save against what interrupts it) no longer has the points the act costs."""
+    from combat import prepared_attack
+
+    held = []
+
+    def answered(_engine, actor, *_args):
+        held.append((actor.bonus_action_available, actor.resources["resource:core.qi"]))
+        return True
+    monkeypatch.setattr(prepared_attack, "act_begins", answered)
+    engine = _engine(_great_sage(primary=QI_ONLY))
+    before = next(iter(engine.state.actors.values())).resources["resource:core.qi"]
+    assert _lost(engine, GREAT_SAGE)[0] == {"qi": 12} and held == [(False, before - 12)]

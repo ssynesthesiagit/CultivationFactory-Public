@@ -5315,11 +5315,13 @@ def block_deny_invisible(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_crack(ctx: Context, effect: dict[str, Any]) -> None:
+    """``on_break``: what follows when the weapon breaks from this Crack."""
     from . import item_uses
 
     for holder in effect_subjects(ctx, effect, harmful=effect.get("applies_to") != "self"):
-        item_uses.crack(ctx.engine, holder, source=ctx.source, other=ctx.target if holder is ctx.actor else ctx.actor,
-                        shield_first=effect.get("applies_to") != "self")
+        if item_uses.crack(ctx.engine, holder, source=ctx.source, other=ctx.target if holder is ctx.actor else ctx.actor,
+                           shield_first=effect.get("applies_to") != "self"):
+            run_effects(ctx, effect.get("on_break") or [])
 
 
 def block_prevent_crack(ctx: Context, effect: dict[str, Any]) -> None:

@@ -1243,6 +1243,7 @@ class Gate2Engine:
             initiative_order=order, current_actor_id=order[0],
             actors=actors, maximum_rounds=maximum_rounds, relations=relations,
             rules=dict(self._roster_setup.get("rules") or {}),
+            turns=self._roster_setup.get("turns") or {},
             # Initiative is rolled before the state exists (_record_roll cannot move its cursor yet): without this the
             # sealed state says 0 rolls were made, and recovery of a failed first commit re-rolls from the wrong point.
             roll_counter=self.roller.counter,
@@ -1521,6 +1522,7 @@ class Gate2Engine:
         begin_turn(self, actor)
         self._commanded_cui_this_turn = False
         from .movement_budget import start_turn
+        from .relations import turn_sides
         # This turn opens before its own start-of-turn effects run, so an effect
         # that ends the fight closes this turn with its one TURN_ENDED, and no
         # turn starts after MATCH_ENDED. TURN_STARTED is
@@ -1531,6 +1533,7 @@ class Gate2Engine:
         try:
             self._expire_for_checkpoint("START_OF_TURN", actor.entity_id)
             start_turn(self, actor)
+            turn_sides(self)
         finally:
             self._turn_starting = False
         if self.state.terminal_result is not None:
@@ -2493,15 +2496,16 @@ class Gate2Engine:
                     stored = False
                     try:
                         with activation(self, actor, action, candidate, intent):
-                            from .prepared_attack import act_begins
+                            from .placement_menu import resolve as place
+                            from .prepared_attack import act_begins, put_off
                             from .speech import _record
-                            from .victory import can_act
-                            completed = act_begins(self, actor, candidate.kind.value, _record(action)[0], candidate)
-                            if completed is False and can_act(actor):  # what it would have cost is lost
-                                self._consume_economy(actor, action)
-                                self._spend_costs(actor, action.costs, action.source_definition_id)
-                            if completed:
-                                completed = self._resolve_action(actor, action, candidate, intent) is not False
+                            completed = False
+                            if not put_off(self, actor, candidate):
+                                placed = place(self, actor, action, candidate, intent)
+                                # paid first, like a Reaction: nobody answers its beginning with the points it cost
+                                completed = (self._pay_action(actor, action)
+                                             and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id)
+                                             and self._resolve_action(actor, action, *placed) is not False)
                             if completed:
                                 self._run_final_riders("resolution_final", self, actor, action, candidate, intent)
                             stored = completed
@@ -2981,8 +2985,6 @@ class Gate2Engine:
     # Action resolution
     # ------------------------------------------------------------------
     def _resolve_action(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
-        from .placement_menu import resolve
-        candidate, intent = resolve(self, actor, action, candidate, intent)
         from .action_geometry import activate, spend_lent, valid
         origin = candidate.metadata.get('effect_origin')
         with activate(self, actor, action.source_definition_id, origin):
@@ -3025,7 +3027,8 @@ class Gate2Engine:
         with deferred(self, enabled=action.resolution_kind not in {'ATTACK', 'MULTI_ATTACK', 'TYPED'}):
             return self._resolve_action_effect(actor, action, candidate, intent)
 
-    def _resolve_action_effect(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
+    def _pay_action(self, actor: ActorState, action: ActionDefinition) -> bool:
+        """The Action or Bonus Action and its costs are spent; whether its user can still go on with it."""
         self._consume_economy(actor, action)
         self._spend_costs(actor, action.costs, action.source_definition_id)
         # Payment can deliver damage or conditions through recorded event riders.
@@ -3035,6 +3038,9 @@ class Gate2Engine:
             self._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                                payload={"log": f"{actor.display_name} cannot finish this action after paying its cost."})
             return False
+        return True
+
+    def _resolve_action_effect(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
         if candidate.target_ids and candidate.target_ids[0] in self.state.objects:
 
             obj = self.state.objects[candidate.target_ids[0]]

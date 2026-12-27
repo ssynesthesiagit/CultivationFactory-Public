@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .relation_models import NEUTRAL_TEAM, SIDES, Relations
+from .relation_models import NEUTRAL_TEAM, SIDES, RelationChange, Relations
 from .effect_eligibility import source_ability
 
 ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
@@ -160,6 +160,19 @@ def apply_change(engine, change):
         engine._end_match(TerminalKind.DRAW_SIMULTANEOUS, None, 'No opposing primary combatants remain.')
     else:
         engine._check_victory()
+
+
+def turn_sides(engine):
+    """Who goes over during the fight, as the fight's maker names it under ``turns``: {actor id: {"team": where they go, "when": whose
+    half of the hit points it waits for}}. Asked as every turn begins; each of them goes over once, and only while they can still act."""
+    state = engine.state
+    if state.terminal_result or state.pending_resolution or state.setup_tasks:
+        return
+    for name, turn in list(state.turns.items()):
+        other = state.actors[turn['when']]
+        if state.actors[name].active and other.current_hp * 2 <= other.maximum_hp:
+            del state.turns[name]
+            apply_change(engine, RelationChange(kind='ACTOR_SIDE', subject=name, other=turn['team']))
 
 
 def record_scene_opposition(engine, subject, other, opposition):

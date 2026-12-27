@@ -958,6 +958,7 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
     of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature leaves the map ("defeated": at 0 HP).
     ``change_form`` ("Repaint"): another of its family in its place at the same Hit Points and for the time left.
     ``together`` (3): the area in flight starts from all of them as well; its effects here reach only that many overlaps or more."""
+    from . import zones
     from .save_context import pick
     from .summons import dismiss, nearest, owned_by, summon
     from .typed_executor import run_effects
@@ -968,6 +969,9 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
         forms = {row.summon["group"]: row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if not row.active}
         for group in pick(ctx.engine, ctx.actor, "choice:summon", eff["change_form"], list(forms), subject=one,
                           labels={key: row.display_name for key, row in forms.items()}):
+            for zone in zones.typed_zones(ctx.engine):
+                if zone.trigger_profile.get("anchor_id") == one.entity_id:  # what stands around it stays around the new form
+                    zone.trigger_profile["anchor_id"] = forms[group].entity_id
             if summon(ctx.engine, ctx.actor, group, ctx.source, beside=(one.position, 0), held_by=one.summon["source"]):
                 forms[group].current_hp = one.current_hp
                 forms[group].summon.update({key: one.summon[key] for key in ("expires_on", "duration_text", "commanded")})

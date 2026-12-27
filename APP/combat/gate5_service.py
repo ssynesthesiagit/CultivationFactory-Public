@@ -1329,6 +1329,7 @@ class CombatService:
         prefight: dict[str, list[str]] | None = None,
         starts: dict[str, dict[str, Any]] | None = None,
         surprised: list[str] | None = None,
+        turns: dict[str, dict[str, str]] | None = None,
         computer_skill: dict[str, int] | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
@@ -1339,6 +1340,7 @@ class CombatService:
         Factory fighters default to the local AI driven by their Dao policy.
         `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": {"resource:core.qi": 1}}.
         `surprised` names the fighters taken by Surprise, by actor id.
+        `turns` names who changes sides during the fight, by actor id: {"team": "team:opponents", "when": the actor id whose half of the hit points it waits for}.
         `computer_skill` says how well the computer plays a fighter, by actor id (combat/daoheart/skill.py); without it as a master.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
@@ -1380,7 +1382,7 @@ class CombatService:
                               retry_safe=True, recommended_action="Choose one of the listed arenas.",
                               details={"arenas": sorted(self.factory_arenas())})
         grid = SquareGrid(arena)
-        middle = (grid.width // 2, grid.height // 2)  # where neutral people stand, unless the map has places for them
+        edge = (grid.width // 2, 0)  # where neutral people stand, out of the line of fire, unless the map has places for them
         team_starts = arena.get("team_starts")
         if team_starts:  # tabletop maps say where each side starts
             positions = {}
@@ -1392,7 +1394,7 @@ class CombatService:
             team1_x = sum(x for x, _ in team1_spots) / len(team1_spots) if team1_spots else 0
             team2_x = sum(x for x, _ in team2_spots) / len(team2_spots) if team2_spots else grid.width - 1
             team1_direction = "west" if team1_x <= team2_x else "east"
-            aside = [(int(spot["x"]), int(spot["y"])) for spot in team_starts.get("neutral") or []] or [middle]
+            aside = [(int(spot["x"]), int(spot["y"])) for spot in team_starts.get("neutral") or []] or [edge]
             for side, ids, spots, direction in (("team1", factory_ids, team1_spots, team1_direction),
                                                  ("team2", opponents, team2_spots,
                                                   "east" if team1_direction == "west" else "west"),
@@ -1411,7 +1413,7 @@ class CombatService:
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                              maximum_rounds=maximum_rounds, surprised=surprised, computer_skill=computer_skill)
+                                              maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
         for aid, pos in fixture_positions.items():
@@ -1457,14 +1459,14 @@ class CombatService:
                 positions[aid] = {"x": spot[0], "y": spot[1]}
         for aid in neutrals:
             size = self._actor_footprint_size(aid, sheet=sheets.get(aid))
-            spot = self._free_spot(grid, middle, occupied, footprint=size)
+            spot = self._free_spot(grid, edge, occupied, footprint=size)
             if spot is None:
                 self._refuse_crowded_setup(arena, len(neutrals), "who are neutral")
             occupied.update((spot[0] + dx, spot[1] + dy) for dx in range(size) for dy in range(size))
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                          maximum_rounds=maximum_rounds, surprised=surprised, computer_skill=computer_skill)
+                                          maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, whose: str) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
@@ -1581,14 +1583,14 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds, surprised=None, computer_skill=None) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
         session = self.persistence.create_match(
             match_seed=seed, maximum_rounds=maximum_rounds,
             roster_setup={"primary_actor_ids": primary, "team_by_actor": teams, "starting_positions": positions,
-                          **({"settings_presets_v1": presets} if presets else {}), "surprised": surprised or [],
+                          **({"settings_presets_v1": presets} if presets else {}), "surprised": surprised or [], "turns": turns or {},
                           "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"},
                           "participant_control_modes": {aid: (control_modes or {}).get(aid, "LOCAL_AUTO") for aid in primary}},
             typed_bundles=tuple(bundles), battlefield=arena,

@@ -308,7 +308,7 @@ The Cloud Herd Weather Method teaches the cultivator to guide changing pressure 
   - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization
 - **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.
 
-A fail-closed transitional Method that redirects future advancement into Qi without erasing history.
+For somebody whose qi has gone wrong. Walk the old road of your breath backwards, a finger's breadth a day, and stop wherever it hurts. There the channel is bound up, as a broken bridge is with rope, and when it bears you go on. What you have learned stays with you. From here on everything you gather flows into your qi.
 
 ### METHOD-088 — Three Treasures Returning-to-Source Method
 **Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Rare Internal Alchemy Lineage
@@ -1083,7 +1083,7 @@ The Sitting-in-Forgetfulness Clear Emptiness Method trains the awakened spirit t
   - **Qi Cultivation Breakthrough Shape:** Baseline — no modifier; compatible themes: safe circulation and basic qi refinement
 - **Foundation Shape:** Open — supports basic Body and Qi expressions without focusing either.
 
-A safe but slow primer for parallel Body and Qi advancement.
+Copied out for every novice who cannot decide. The morning belongs to the body: forty slow squats with a full bucket in each hand. The evening belongs to the breath: sit down where the buckets stand and follow the air into your belly until the water in them lies still. It goes slowly, and in three hundred years the worst it has done to anybody is a strained back.
 
 ### METHOD-082 — Iron Furnace Meridian Concordance
 **Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Qi Cultivation.), Qi Cultivation (min Equal cumulative AP in Body Refining and Qi Cultivation.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Sect or Smith Lineage
@@ -1096,7 +1096,7 @@ A safe but slow primer for parallel Body and Qi advancement.
   - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks
 - **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.
 
-An integrated Body + Qi furnace route with unequal resource pressure.
+A smith's scripture, written on the back of an order book. Lay both palms on the warm side of the furnace and breathe in step with the bellows. The heat goes into the bones and stays there, and a thread of it runs on through the channels. The apprentices have thick arms after the first year. Their qi comes thin and very hot.
 
 ### METHOD-083 — Ancestor-Bone Lantern Covenant
 **Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Restricted Clan Covenant
@@ -1109,7 +1109,7 @@ An integrated Body + Qi furnace route with unequal resource pressure.
   - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks
 - **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.
 
-An integrated Body + Spirit covenant built on ancestry and embodied duty.
+On the night of the covenant the eldest lights a lantern before the bones of the family, and the young one holds up the roof beam until it has burned down. From then on the dead of the house look in on whoever practises. They bring something every time, and they ask what has been done today. A clan gives this to its own and writes down to whom.
 
 ### METHOD-084 — Jade Mirror Soul-Root Scripture
 **Granted Path(s):** Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Scripture and Mirror Trial
@@ -1122,7 +1122,7 @@ An integrated Body + Spirit covenant built on ancestry and embodied duty.
   - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks
 - **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.
 
-An integrated Qi + Spirit scripture centered on reflection and truthful milestones.
+At the hour when the lamps go out, sit before a polished disc of jade and tell it one true thing about the day. The breath that clouds it is your qi, and the face that comes back when it clears is your spirit. They take every step together. For somebody who has lied the disc stays dull until they have put it right.
 
 ### METHOD-087 — Wandering Reed-and-Lantern Method
 **Granted Path(s):** Body Refining (min At least 1 AP to each Path per Realm.), Spirit Awakening (min At least 1 AP to each Path per Realm.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common Wandering Teacher with Oath
@@ -1135,7 +1135,7 @@ An integrated Qi + Spirit scripture centered on reflection and truthful mileston
   - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact
 - **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.
 
-A setting-rich wandering Body + Spirit parallel route with a narrow Resonance pool.
+Pedlars and night watchmen hand it on. By day walk lightly, with the pack high on your shoulders, and give way to the wind as a reed does. At night hang a lantern over the place where you sleep and greet whatever comes to look at it. After a year your feet find the road in the dark. The lantern stays small, and it burns until morning.
 
 ### METHOD-103 — Marrow-Fire Reversal Canon
 **Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture
@@ -1479,7 +1479,7 @@ The night physician hands you a needle and lies down on the empty bed beside the
   - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
 - **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.
 
-A severe triple-orthodox route whose burden is greater than its breadth.
+Three courts sit in one body, the flesh, the breath and the spirit, and every morning all three are heard. Begin before light, with a stone on your neck, a candle before your mouth and a name to hold in your mind, and let none of them slip until the sun is up. Most who take this up look old at thirty. The few who are left fill three seats at once.
 
 ### METHOD-124 — Three Treasures Returning Canon
 **Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance

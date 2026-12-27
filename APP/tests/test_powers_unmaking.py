@@ -83,6 +83,27 @@ def test_a_weapon_breaks_at_its_third_crack():
     assert seen == [[1], [2], []] and "destroyed_item" in names(f.me)
 
 
+# Pay with the Hilt: only behind a cracked weapon, and the Crack that breaks it takes the whole blow and charges a fist.
+def test_a_cracked_weapon_takes_the_blow():
+    f = fight(T + "pay_with_the_hilt", kit=DAGGER, cl=21)
+    f.me.maximum_hp = f.me.current_hp = 900
+    f.me.resources["resource:core.qi"] = 20
+    lost = []
+
+    def blow():
+        hp = f.me.current_hp
+        f.foe_hits(80)
+        lost.append(hp - f.me.current_hp)
+
+    blow()
+    channel(f, "Bi Shou")
+    blow()
+    assert cracks(f) == [2] and "ruin_channel" not in names(f.me)
+    blow()
+    assert lost[0] == 80 and 20 <= lost[1] <= 74 and lost[2] == 0
+    assert {"destroyed_item", "ruin_channel"} <= names(f.me)
+
+
 def test_a_would_crack_line_can_stop_the_crack_and_a_mend_clears_one():
     f = fight(T + "weapon_pays_first_channel_1_turn", kit=DAGGER)  # 2 x PB instead of the Crack
     hp = f.me.current_hp

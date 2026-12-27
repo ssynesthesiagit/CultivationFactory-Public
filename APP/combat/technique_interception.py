@@ -143,7 +143,7 @@ def apply(ctx: Any, row: dict) -> None:
         return
     if row.get('cancel'):
         if row.get('refund'):  # "abandon ... before paying its cost": what was paid comes back
-            give_back(ctx)
+            give_back(engine, ctx.target, pending['context'].action, ctx.source)
         engine._typed_countered = True
         return
     if row.get('less'):  # the technique's first damage or healing roll is this much lower
@@ -225,13 +225,12 @@ def resume(engine: Any, user: Any, held: Any) -> None:
                             targets, targets[0] if targets else None, {}), typed.get('effects') or [])
 
 
-def give_back(ctx: Any) -> None:
-    """What the technique being answered cost is returned, never more than was paid."""
+def give_back(engine: Any, payer: Any, action: Any, source_id: str) -> None:
+    """What this use of an ability cost is returned, never more than was paid."""
     from .technique_costs import refund
 
-    action = ctx.engine._typed_pending_technique['context'].action
     for resource, amount in action.costs:
-        refund(ctx.engine, ctx.target, action.source_definition_id, action.costs, resource, int(amount), ctx.source)
+        refund(engine, payer, action.source_definition_id, action.costs, resource, int(amount), source_id)
 
 
 ONE_ROUND = {'kind': 'rounds', 'amount': 1, 'concentration': False}

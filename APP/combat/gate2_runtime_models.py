@@ -371,6 +371,7 @@ class MatchState(RuntimeModel):
     current_actor_id: str
     actors: dict[str, ActorState]
     rules: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    turns: dict[str, dict[str, str]] = Field(default_factory=dict, exclude_if=lambda value: not value)
     relations: Relations | None = Field(default=None, exclude_if=lambda value: value is None)
     objects: dict[str, RuntimeObjectState] = Field(default_factory=dict, exclude_if=lambda value: not value)
     zones: dict[str, ZoneState] = Field(default_factory=dict)
