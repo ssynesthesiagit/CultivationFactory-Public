@@ -566,14 +566,14 @@ def allowance(engine, actor, row):
             // int(row.get("speed_denominator", 1))) if distance == "speed" else int(distance)
 
 
-def routes(engine, actor, row, feet, used=()):
+def routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
     """Share one immutable route search across weapon/target geometry queries."""
     used = frozenset(used)
-    return dict(memo(engine, ("move_attack_routes", id(actor), id(row), feet, used),
-                     lambda: (actor, row, search_routes(engine, actor, row, feet, used)))[2])
+    return dict(memo(engine, ("move_attack_routes", id(actor), id(row), feet, used, flight_end_z),
+                     lambda: (actor, row, search_routes(engine, actor, row, feet, used, flight_end_z=flight_end_z)))[2])
 
 
-def search_routes(engine, actor, row, feet, used=()):
+def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
     """Every legal endpoint with its cheapest native route and passage grant.
 
     Search each allowed set of at most N hostile creatures independently.
@@ -598,7 +598,7 @@ def search_routes(engine, actor, row, feet, used=()):
             # keys across terrain/passage scopes in the same menu.
             projected = actor.model_copy()
             with traits(engine, projected, row, through), motion.terrain_for(engine, projected):
-                found = granted_movement.routes(engine, projected, feet)
+                found = granted_movement.routes(engine, projected, feet, flight_end_z=flight_end_z)
             for cell, (path, cost, mode) in found.items():
                 if cell not in out or cost < out[cell][1]:
                     out[cell] = (granted_movement.Route(tuple(path), mode), cost, through)
@@ -619,11 +619,10 @@ def attack_routes(engine, actor, target, action, row, weapon=None, destination=N
     return dict(striking_routes(engine, actor, target, action, row, weapon, destination))
 
 
-def _way_fits(row, path, square_ft):
-    """What the text asks of the way itself: one straight run ("straight_ft": at least this long), or a dive ("descent_ft": it ends that much lower)."""
-    steps = {(b.x - a.x, b.y - a.y, b.z - a.z) for a, b in zip(path, path[1:])}
-    return ((not row.get("straight_ft") or len(steps) == 1 and (len(path) - 1) * square_ft >= row["straight_ft"])
-            and (path[0].z - path[-1].z) * square_ft >= row.get("descent_ft", 0))
+def _straight_run(path, square_ft, feet):
+    """A single direction over at least the required distance."""
+    return ((len(path) - 1) * square_ft >= feet
+            and len({(b.x - a.x, b.y - a.y, b.z - a.z) for a, b in zip(path, path[1:])}) == 1)
 
 
 def striking_routes(engine, actor, target, action, row, weapon=None, destination=None):
@@ -641,8 +640,13 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
         limit = maximum(engine, actor, strike)
         if limit is not None and engine._effect_distance(actor, target) > limit + feet:
             return  # out of reach even after the whole movement
-    for cell, route in routes(engine, actor, row, feet).items():
-        if not _way_fits(row, route[0], engine.grid.square_size_ft):
+    # Only the strike has a descent requirement. Movement left after it is unrestricted.
+    square = engine.grid.square_size_ft
+    end_z = actor.position.z - (row.get("descent_ft", 0) + square - 1) // square
+    if end_z < 0:
+        return
+    for cell, route in routes(engine, actor, row, feet, flight_end_z=end_z).items():
+        if cell.z > end_z or (row.get("straight_ft") and not _straight_run(route[0], square, row["straight_ft"])):
             continue
         at = actor.model_copy(update={"position": cell})
         if destination is not None:

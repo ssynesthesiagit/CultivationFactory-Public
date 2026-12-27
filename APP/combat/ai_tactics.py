@@ -13,7 +13,7 @@ from .gate4_models import ComponentScore
 from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import CandidateKind
-from .read_queries import shared_query
+from .read_queries import invariant_query, shared_query
 from .knowledge_policy import enabled, roster
 from .rider_value import LASTING_KINDS, damage_against, estimate_rider_utility
 from .settings_service import is_setting_action
@@ -630,6 +630,17 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
     # areas retain the scorer's tradeoff; delayed hazards require a safe aim.
     if typed.get('zone_spec') and int((candidate.metadata or {}).get('unavoidable_allies_in_area') or 0):
         return False
+    # A different landing is not a different activation. Only whether the aim
+    # catches a foe remains relevant to recasting a technique already in play.
+    targets = getattr(candidate, "target_ids", ())
+    catches = bool(int((candidate.metadata or {}).get("hostiles_in_area") or 0))
+    key = ("ai_activation", id(actor), id(action), source, targets, catches)
+    return invariant_query(engine, key, lambda: _activation_allowed(engine, actor, action, source, targets, catches),
+                           refs=(actor, action))
+
+
+def _activation_allowed(engine, actor, action, source, targets, catches):
+    typed = (action.parameters or {}).get("typed") or {}
     technique = concentration.technique_of(engine, source)
     same = lambda other: bool(other) and concentration.technique_of(engine, str(other)) == technique  # noqa: E731
     # Recipient-aware Melds already passed senses' grant/upgrade check.
@@ -663,7 +674,7 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
         from .target_knowledge import actors_for
         hostiles = {(a.position.x, a.position.y) for a in actors_for(engine, actor) if a.active and opposed(a, actor)}
         catching = any((cell.x, cell.y) in hostiles for zone in zones for cell in zone.affected_cells)
-        if catching or not int((candidate.metadata or {}).get("hostiles_in_area") or 0):
+        if catching or not catches:
             return False
     if _self_only(action):
         effects = _action_effects(action)
@@ -674,9 +685,9 @@ def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | Non
                 any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in actor.conditions.values()) or
                 any(same(m.source_definition_id) and not m.consumed for m in actor.modifiers.values())):
             return False
-    elif len(candidate.target_ids) == 1 and not action.parameters.get("expected_damage"):
+    elif len(targets) == 1 and not action.parameters.get("expected_damage"):
         effects = _action_effects(action)
-        subject = engine.state.actors.get(candidate.target_ids[0])
+        subject = engine.state.actors.get(targets[0])
         if (subject is not None and not any(e.get("stacking") or e.get("type") in ("attack", "healing", "temp_hp") for e in effects)
                 and any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in subject.conditions.values())):
             return False  # what it would leave on that creature is still there

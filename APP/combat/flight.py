@@ -499,9 +499,10 @@ class Steps:
                 # Difficult ground doubles a climb into its square, as it doubles a
                 # walking step into it; the vertical branch above only sees
                 # volumetric areas, so ground sources are read here.
-                entered = set(engine._actor_cells(actor, destination))
-                if not (entered - set(engine._actor_cells(actor, previous)) or entered).isdisjoint(self.ground):
-                    multiplier = max(2, multiplier)
+                if self.ground:
+                    entered = set(engine._actor_cells(actor, destination))
+                    if not (entered - set(engine._actor_cells(actor, previous)) or entered).isdisjoint(self.ground):
+                        multiplier = max(2, multiplier)
                 multiplier += self.climber.extra(previous, destination)
         elif mode == 'walk':
             multiplier += walking_extra(engine, actor)
@@ -547,7 +548,7 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
 
 
 @pure
-def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, crossing=None, edge_allowed=None):
+def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, crossing=None, edge_allowed=None, flight_end_z=None):
     """Existing move candidates gain height; no separate altitude action or choice.
 
     One read-only route search shares terrain queries across its edges. The
@@ -564,6 +565,8 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     progress coordinate to spatial search nodes, never to physical geometry.
     An optional pure edge_allowed predicate also prunes both movement modes.
     None preserves the original searches and route-selector contract.
+    ``flight_end_z`` tells the flight search the highest endpoint a caller
+    needs. It does not bound transit or replace the caller's landing check.
     Elevated walking continues through the existing supported spatial search;
     the ground-grid answer applies only to ground starts.
     """
@@ -643,6 +646,18 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
         if cell not in legal:
             legal[cell] = (0 <= cell[2] <= ceiling and movement_grid.volume_legal(cell, footprint=footprint, occupied_cells=occupied))
         return legal[cell]
+    # A strike can require a low landing without limiting the height of the route.
+    # Find the possible stops, not just the squares the mover can pass through.
+    check_stop = stand_grid is not movement_grid or endpoint_occupied != occupied
+    def can_stop(cell):
+        return not check_stop or stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied)
+
+    landings = None
+    if flight_end_z is not None and flight_end_z < ceiling and crossing is None:
+        reach = budget // engine.grid.square_size_ft
+        axes = (range(max(0, n - reach), min(limit, n + reach + 1))
+                for n, limit in zip(anchor, (engine.grid.width, engine.grid.height, flight_end_z + 1)))
+        landings = {cell for cell in product(*axes) if fits(cell) and can_stop(cell)}
     costs, parents, predecessors = {start: 0}, {}, {}
     queue = [(0, start)]
     neighbors = tuple(offset for offset in product((-1, 0, 1), repeat=3)
@@ -679,8 +694,14 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     def search():
         steps = tuple((delta, corners[delta]) for delta in neighbors if delta[2] <= 0 or capability.can_ascend)
         roofs = engine.grid.roof_surfaces
+        pending = landings.copy() if landings is not None else None
         while queue:
             spent, cell = heapq.heappop(queue)
+            # Positive prices: by the first pop all equal-cost parents are known too.
+            if pending is not None:
+                pending.discard(cell)
+                if not pending:
+                    break
             if spent != costs[cell] or spent >= budget:
                 continue
             if mode == "walk" and not supported(engine, actor, position(cell)):
@@ -730,13 +751,11 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     from types import MappingProxyType
     selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
                              MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
-    # Every reached cell passed fits(). Only a different stopping rule needs another volume test.
-    check_stop = stand_grid is not movement_grid or endpoint_occupied != occupied
     result = {}
-    for cell in sorted(parents):
+    for cell in sorted(parents if landings is None else landings.intersection(parents)):
         if crossing is not None and not crossing.accepts(cell[3]):
             continue
-        if check_stop and not stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied):
+        if landings is None and not can_stop(cell):
             continue
         chain = projected_path(start, cell, predecessors, horizontal)
         if cell in selected:

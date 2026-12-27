@@ -116,7 +116,7 @@ def granted_pool(engine, actor, feet):
         engine._granted_movement_budget = previous
 
 
-def routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None):
+def routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None, flight_end_z=None):
     """Separate-budget movement uses the same receipt inventory as native routes."""
     from . import flight
     from .passage_routes import Resources, reachable
@@ -126,10 +126,10 @@ def routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None):
         limited = reachable(engine, actor, budget, mode or 'walk', edge_limit=edge_limit)
         if limited is not None:
             return limited
-    return _routes(engine, actor, feet, mode, crossing=crossing, edge_allowed=edge_allowed)
+    return _routes(engine, actor, feet, mode, crossing=crossing, edge_allowed=edge_allowed, flight_end_z=flight_end_z)
 
 
-def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None):
+def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None, flight_end_z=None):
     """Where a grant of ``feet`` can legally carry this creature: cell -> (path, cost, mode).
 
     The one reachability query behind :func:`candidates`, and the general seam a movement rule reads when it
@@ -160,7 +160,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
     if mode in {'fly', 'impulse'} or actor.position.z or (mode is None and _spatial(engine, actor)):
         return {cell: (tuple(path), cost, flown)
                 for cell, (path, cost, flown) in flight.reachable(engine, actor, grant_ft=feet, mode=mode,
-                    crossing=crossing, edge_allowed=edge_allowed).items()
+                    crossing=crossing, edge_allowed=edge_allowed, flight_end_z=flight_end_z).items()
                 if cell != actor.position and path_allowed(engine, actor, path, bar=bar)}
     feet, edge_limit = flight.route_limits(engine, actor, 'walk', feet)
     if not feet:

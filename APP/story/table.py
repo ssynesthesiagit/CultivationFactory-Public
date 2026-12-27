@@ -600,7 +600,7 @@ class Table:
         others = "" if kind == "ask" else "".join(pace.OTHERS.format(other=other["name"]) for other in pace.others(scene))
         asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + order() + others + gm.PLAINLY * (kind != "ask")
         shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD
-        passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
+        passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape, tells=True))
         if not passage:
             raise ValueError("the game master lost the thread. Send it again.")
         passage = sound(passage)
@@ -611,7 +611,7 @@ class Table:
             (tried or standing).then(scene, rolls) if tried or kind in ("you", "cling") and "next" not in beat else ("", "")
         if then:
             told = passage + "\n\n" + (f"{head}\n\n" if head else "")
-            passage = told + sound(gm.split(models.ask(model, scene.system(), [asked, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
+            passage = told + sound(gm.split(models.ask(model, scene.system(), [asked, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD, tells=True))[0])
         return asked, passage, called, rolls, leap
 
     # A fight
