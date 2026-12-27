@@ -954,11 +954,11 @@ _NUMBER_WORDS = {"one": 1, "a": 1, "an": 1, "two": 2, "three": 3, "four": 4, "fi
 
 def _named_match(text: str, named: Any) -> tuple[dict[str, Any], int | None] | None:
     """The named resource ``text`` mentions, with the number printed just before it ("Spend 2 Devoured Essence",
-    "one Reagent Stock")."""
+    "one Reagent Stock"); a key is read as its words ("inner sea depth" is Inner-Sea Depth)."""
     text = str(text or "").replace("’", "'")
     for row in _named_list(named):
-        name = row['name'].replace("’", "'")
-        for match in re.finditer(rf"(?:\b(\d+|one|two|three|four|five|a|an)\s+)?\b({re.escape(name)})(?:e?s)?\b", text, re.I):
+        name = re.escape(row['name'].replace("’", "'")).replace(r"\-", "[- ]")
+        for match in re.finditer(rf"(?:\b(\d+|one|two|three|four|five|a|an)\s+)?\b({name})(?:e?s)?\b", text, re.I):
             before = text[:match.start(2)].split()
             if row["name"].lower() in _GENERIC_POOL_NAMES and before and before[-1][:1].isupper() and not before[-1].isdigit():
                 continue  # "Mark" the pool is not the last word of "Waning Mark" (audit F6)
@@ -1533,7 +1533,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     if row.get("damage_types") and upgrade["damage"].get("types"):
                         row["damage_types"] = upgrade["damage"]["types"]
         if least := (upgrade.get("damage") or {}).get("at_least"):
-            for part in [option for option in record.get("options") or [] if option.get("effects")] or [record]:
+            for part in [*([option for option in record.get("options") or [] if option.get("effects")] or [record]), *(record.get("answers") or [])]:
                 at_least(part["effects"], least)
         for number, more in (upgrade.get("numbers") or {}).items():
             record["more_numbers"] = {**record.get("more_numbers", {}), number: record.get("more_numbers", {}).get(number, 0) + more}
@@ -1736,7 +1736,7 @@ def while_active(ids: list[str], mechanics: dict[str, Any], cl: int) -> tuple[li
     Each ``while_active`` row is an ability of its own ("while active, as your Action ..."): the ``state`` it needs on its user, its
     ``name``, and its own economy, cost, range, area, limit and effects (``activation``: when it answers something; ``same_use``: it spends the use of the ability it belongs to). An owned ability a form makes free or quicker is
     ``free_use`` (turn_uses) instead. An ``upgrades`` row with ``while`` changes an owned ability only in that state: the state
-    offers the changed one (``strike``: _form_strike, and every word of upgraded) in place of the usual one."""
+    offers the changed one (including a button like "feature+step"; ``strike``: _form_strike, and every word of upgraded) in place of the usual one."""
     beside: dict[str, Any] = {}
     changed: dict[str, Any] = {}
     for key in ids:
@@ -1744,9 +1744,11 @@ def while_active(ids: list[str], mechanics: dict[str, Any], cl: int) -> tuple[li
             beside[f"{key}+{re.sub('[^a-z0-9]+', '_', row['name'].lower())}"] = {
                 **mechanics[key], **dict.fromkeys(("cost", "use_limit", "range", "area", "target", "options", "upgrades", "answers", "while_active", "unless_state")),
                 "effects": [], "duration": {"kind": "instant"}, "part_of": key, **row, "activation": {"economy": row["economy"], "button": row["economy"] == "no_action", **(row.get("activation") or {})}}
+    mechanics = {**mechanics, **beside}
+    for key in ids:
         for row in (mechanics.get(key) or {}).get("upgrades") or []:
             for target in row["of"] if row.get("while") else ():
-                if target not in ids:
+                if target not in ids and target not in beside:
                     continue
                 usual = mechanics[target]
                 form = {**usual, "effects": [effect for effect in usual.get("effects") or [] if effect.get("type") != "on_event"]}  # standing rules stay the usual one's
@@ -1759,10 +1761,10 @@ def while_active(ids: list[str], mechanics: dict[str, Any], cl: int) -> tuple[li
                         {**option, "effects": _form_strike(option["effects"], row["strike"])} for option in usual.get("options") or []] or None)
                 beside[f"{target}+{row['while']}"] = own
                 changed[target] = {**usual, "unless_state": "|".join(filter(None, (changed.get(target, {}).get("unless_state"), row["while"])))}
-    return [*ids, *beside], {**mechanics, **changed, **beside}
+    return [*ids, *beside], {**mechanics, **beside, **changed}
 
 
-_ACTING_PARTS = ("effects", "options", "answers", "modifier", "rewrite")
+_ACTING_PARTS = ("effects", "options", "answers", "modifier", "rewrite", "substitute")
 
 
 def _every_row(value: Any):
@@ -2942,6 +2944,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             action_id = own_weapon_actions[index]["owner_action"]
             weapon_kinds.append({"action_id": action_id, "name": str(weapon["name"]), "item_id": weapon["item_id"],
                                  **weapon_delivery_flags({**book_row, "properties": properties}), "proficient": proficient[index],
+                                 "properties": properties,
                                  # A weapon a Qualifying Pair is made of (Cyclone Cut's "each weapon in your Qualifying Pair").
                                  "pairable": index in pairable and (mixed or _one_handed_melee(weapon))})
         part_hits = weapon_hits(weapon, mechanics)
@@ -3735,7 +3738,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     creature_value = {row["summon"]["group"]: int(row["summon"]["expected_damage"]) for row in creatures}
     for index, row in enumerate(actions):
         typed = row.parameters.get("typed")
-        called = summoning.get(str((typed or {}).get("option_of") or (typed or {}).get("source") or "")) if isinstance(typed, dict) else None
+        source = (typed or {}).get("option_of") or (typed or {}).get("source")
+        called = summoning.get((mechanics.get(source) or {}).get("form_of") or source)
         if isinstance(typed, dict) and typed.get("option_of") and typed.get("option_label"):
             # One form of a "Choose one" summon (Living Painting: Tiger, Crane ...): the source is keyed "<ability>#<form>".
             called = summoning.get(f"{typed['option_of']}#{str(typed['option_label']).lower()}") or called
@@ -4138,8 +4142,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
 
 
 def _fits(weapon: dict[str, Any], delivery: dict[str, Any]) -> bool:
+    """A delivery with ``properties`` needs any one of them, e.g. ["Light", "Finesse"]."""
     from weapon_requirements import fits_delivery_kind, fits_delivery_family, source_weapon_family
 
+    if delivery.get("properties") and not any(_has_property(weapon["properties"], name) for name in delivery["properties"]):
+        return False
     if not fits_delivery_kind(weapon, delivery):
         return False
     family = delivery.get("family")
@@ -4477,8 +4484,8 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # effect it makes and _zone_spec copies each once into the compiled spec. They are the record's
 # own vocabulary -- who the area rides, how long it lasts, where it is centred, who sees through
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
-_ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
-                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
+_ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
+                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "deals", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
                      "centre_object", "shots", "shot_cover", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
@@ -5119,7 +5126,8 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
     ("An Ashfall talent modifies an area created through Ashfall. Only one Ashfall talent normally modifies one Ashfall
     area": Soot in the Lungs, "a hostile creature entering Ashfall for the first time on a turn or starting its turn
     inside") is chosen before it is used -- "Shape Ashfall: Soot in the Lungs", a free choice that stays until changed
-    (owner 2026-09-27) -- and paid for when the area is made (_zone_shapes, combat/zones.py _shaped)."""
+    (owner 2026-09-27) -- and paid for when the area is made (_zone_shapes, combat/zones.py _shaped).
+    ``unoccupied: true`` uses the normal free-cell check for the anchor."""
     out: list[ActionDefinition] = []
     actions_by_id = {action.source_definition_id: action for action in actions}
     families: dict[str, dict[str, Any]] = {}
@@ -5200,6 +5208,7 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
         value += sum(_expected_damage(trigger["effects"], typed.get("numbers") or {}, source=row.source_definition_id)
                      for talent in spec.get("default_shape") or [] for trigger in spec["shapes"][talent]["triggers"])
         base = row.model_copy(update={"parameters": {**row.parameters, "typed": {**typed, "zone_spec": spec},
+                                                     **({"cell_placement": {}} if spec.get("unoccupied") else {}),
                                                      "expected_damage": max(int(row.parameters.get("expected_damage") or 0), value), "inert": False}})
         out.append(base)
         if not name or "#" in row.source_definition_id.split(".")[-1]:
@@ -6149,11 +6158,13 @@ def _reaction_plan(reactions: list[dict[str, Any]], plan: dict[str, Any] | None,
     reaction waits when a higher-ranked one can still answer the same attack later. Mandatory free
     triggers are never ranked or held back; optional paid triggers share the consent plan without
     spending a Reaction. Auto leaves the rows alone (its own rules are in typed_reactions.py).
+    ``substitute`` offers a free response for ``less`` (e.g. 1) of its price and the listed payment effects.
     ``plan["options"]`` ({id: option index}, step 14) is read by _generic_reaction in either mode; the returned
     plan lists each "Choose one" reaction's menu and the option it runs. {"ask": true} is Ask me (step 16)."""
     names: dict[str, str] = {}
     kinds: dict[str, str] = {}
     menus: dict[str, dict[str, Any]] = {}
+    alternatives = []
     for row in reactions:
         if _player_decision(row) and row.get("feature_id"):
             key = row["feature_id"]
@@ -6163,6 +6174,18 @@ def _reaction_plan(reactions: list[dict[str, Any]], plan: dict[str, Any] | None,
             if row.get("option_labels"):
                 # A "Choose one" reaction's menu and the option it runs (step 14), changeable in the plan.
                 menus.setdefault(key, {"options": list(row["option_labels"]), "option": row.get("option")})
+            payment = (mechanics.get(key) or {}).get("substitute")
+            if payment:
+                cost, = row["costs"]
+                offer = {**row, "free": True, "optional": True, "name": payment["name"], "pay_effects": payment["effects"],
+                         "costs": [{**cost, "amount": cost["amount"] - payment["less"]}]}
+                if row["block"] == "on_event":
+                    wrapper, = row["effects"]
+                    offer.update(payment["where"], effects=wrapper["effects"])
+                else:
+                    offer["where"] = {**(row.get("where") or {}), **payment["where"]}
+                alternatives.append(offer)
+    reactions = alternatives + reactions
     plan = dict(plan or {})
     if plan.get("hold") and not plan.get("order"):
         # A hold the character no longer has (a talent changed) is Auto, not "everything off".
@@ -6310,6 +6333,8 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
     for effect in effects:
         if not isinstance(effect, dict):
             continue
+        if effect.get("type") == "damage" and effect.get("applies_to") == "self":
+            continue  # what it costs its user in life is no harm to anybody else
         if effect.get("deferred") and not (effect.get("type") == "extra_damage" and require_on_hit(effect, source) is not None):
             continue  # a later trigger deals nothing on use; a "when you hit" bonus counts as one use (owner 2026-09-26)
         dice = dice_for_cl(effect.get("dice_by_cl"), numbers.get("cl")) or effect.get("dice")
@@ -7467,15 +7492,19 @@ def _target_mark(typed: dict[str, Any], mechanic: dict[str, Any]) -> None:
     creature within your reach has Bite from you, you may ... as a Bonus Action"; Lodged Axe Pull: "While the Bite lasts"):
     the mechanic's ``target.requires_mark`` becomes the same ``target_requires_mark`` a modifier's variant may carry
     (_reach_fields), which _action_definition turns into the engine's ``target_requires_condition``. ``target.inside`` names an
-    area of its user the target must stand in (recipients.allowed)."""
+    area of its user the target must stand in (recipients.allowed). ``within_sense`` limits reach, e.g. "blindsight"."""
     target = mechanic.get("target")
-    if isinstance(target, dict) and target.get("inside"):  # "one creature inside your array" (combat/zones.py only_from_inside)
+    if not isinstance(target, dict):  # "self", "ally": says whom, and no more
+        return
+    if target.get("within_sense"):
+        typed["within_sense"] = target["within_sense"]
+    if target.get("inside"):  # "one creature inside your array" (combat/zones.py only_from_inside)
         typed["target_inside"] = target["inside"]
-    if isinstance(target, dict) and target.get("from_inside"):  # "you and allies inside may ..."
+    if target.get("from_inside"):  # "you and allies inside may ..."
         typed["requires_inside"] = target["from_inside"]
-    if isinstance(target, dict) and target.get("lent"):  # allies have this button too (combat/zones.py lent_actions)
+    if target.get("lent"):  # allies have this button too (combat/zones.py lent_actions)
         typed["lent"] = True
-    if isinstance(target, dict) and target.get("requires_mark"):
+    if target.get("requires_mark"):
         typed["target_requires_mark"] = target["requires_mark"]  # one mark, or a list of which any will do
         if target.get("mark_count"):
             typed["target_mark_count"] = int(target["mark_count"])

@@ -38,7 +38,11 @@
       },
       {
        "type": "read_creature",
-       "applies_to": "target"
+       "applies_to": "target",
+       "facts": [
+        "half",
+        "body_state"
+       ]
       }
      ]
     },
@@ -68,7 +72,11 @@
       },
       {
        "type": "read_creature",
-       "applies_to": "target"
+       "applies_to": "target",
+       "facts": [
+        "half",
+        "body_state"
+       ]
       }
      ],
      "technique": true,
@@ -167,8 +175,51 @@
      },
      "effects": [
       {
-       "type": "read_creature",
-       "applies_to": "target"
+       "type": "rider_menu",
+       "id": "execution_line",
+       "label": "Read the Execution Line",
+       "count": 1,
+       "options": [
+        {
+         "id": "current_hp",
+         "label": "Current Hit Points",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "current_hp"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "current_cp",
+         "label": "Cultivation Points",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "current_cp"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "weaknesses",
+         "label": "Damage weaknesses",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "weaknesses"
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }

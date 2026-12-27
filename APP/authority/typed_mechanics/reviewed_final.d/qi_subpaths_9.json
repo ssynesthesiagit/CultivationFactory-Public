@@ -34,9 +34,25 @@
     {
      "label": "Repair a Construct",
      "target": {
-      "text": "One Construct"
+      "text": "One Construct",
+      "kind": "ally"
      },
-     "effects": []
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "only_kind": {
+        "kinds": [
+         "construct"
+        ]
+       },
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      }
+     ]
     }
    ],
    "modifier": null,

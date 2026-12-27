@@ -256,7 +256,7 @@ def test_a_guard_against_shots_ignores_a_blade(pick):
     for far in (True, False):
         f = owns("heaven_devouring_maw_body", "swallow_the_technique")
         pick("Swallow the Tech", "Use")
-        assert (lost(f, 12, "FIRE", **({} if far else {"source": fist(f)})) < 12) == far
+        assert (lost(f, 12, "FIRE", **({"range_ft": 60} if far else {"source": fist(f)})) < 12) == far
 
 
 DAO = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}

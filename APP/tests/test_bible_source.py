@@ -372,8 +372,8 @@ def test_olddata_landed_fate_glass_clauses():
         return [node for node in _typed_walk(mechanics[mechanic_id]["effects"]) if isinstance(node, dict)]
 
     # Twist of Fate: Fate Die by realm breakthroughs (CL 5/10/15), not 5/11/17.
-    twist = next(node for node in nodes("TAL_FATE_TWIST_OF_FATE") if node.get("type") == "roll_die")
-    assert twist["die_by_cl"] == [[1, 4, 4], [5, 9, 6], [10, 14, 8], [15, 40, 10]]
+    twist = json.loads((TYPED_APP / "combat" / "rules" / "feature_blocks.d" / "powers.json").read_text(encoding="utf-8"))["features"]["TAL_FATE_TWIST_OF_FATE"]
+    assert twist["rules"][0]["dice_by_cl"] == [[1, 4, 1, 4], [5, 9, 1, 6], [10, 14, 1, 8], [15, 40, 1, 10]]
 
     # Purity Edict: aura grows 10/15/20/25 at CL 1/5/11/17 and the Wisdom/death-save
     # advantage is the zone inside rule (a standalone death_save advantage granted
@@ -617,7 +617,7 @@ def test_typed_economy_matches_printed_own_word(key, rules_text):
 
 # Augment bullets under a parent ability ride the parent's activation: Persistent Darkness and Persistent Meld
 # print "(may apply on your turn after casting, no Action)" under Darkness and Meld, and Clinging Seal rides
-# Press Seal's failed save. Their typed economy is therefore passive. The engine's modifier filters skip any
+# Press Seal's failed save. Their typed economy is therefore passive, or no Action for those with a button after casting. The engine's modifier filters skip any
 # modifier whose economy is an action, bonus action or reaction, so one standalone economy here silently
 # removes the augment from every menu (COVMAP2AF8 hid the Persistent Darkness variant this way).
 AUGMENT_BULLET_ROWS = [
@@ -631,7 +631,7 @@ AUGMENT_BULLET_ROWS = [
 def test_augment_bullet_rows_carry_passive_economy(key):
     record = _typed_mechanics()[key]
     typed = record["activation"]["economy"]
-    assert typed == "passive", f"{key}: augment bullet carries {typed}, not passive"
+    assert typed in ("passive", "no_action"), f"{key}: augment bullet carries {typed}"
 
 
 # OLDDATATRAIN1 reader rows: the play readers that parse printed text follow the Bible's

@@ -10,6 +10,7 @@ from contextvars import ContextVar
 from .gate2_runtime_models import ActionIntent, Position
 from .canonical import canonical_sha256
 from .action_legality import vetoed as candidate_vetoed
+from .effect_rows import walk_effects
 import json
 
 _QUERY = ContextVar('placement_menu_query', default=False)
@@ -102,13 +103,21 @@ def exhaustive():
         _QUERY.reset(token)
 
 
+# What an area leaves where it is aimed, or brings there: its height counts, whomever it strikes.
+_PLACED = {'zone', 'summon', 'bound_object', 'terrain_patch', 'linger_area', 'move_to_aim', 'teleport'}
+
+
 def reaching(action, rows):
-    """An aim at a square is an aim at whoever is there, however high: a height that catches nobody is left out where another
-    height of the same square catches somebody. An area that stays may be laid at any height."""
-    if (action.parameters.get('typed') or {}).get('zone_spec'):
+    """An aim at a square is an aim at whoever is there, however high: the heights of one square that strike the same
+    creatures are one aim, and one that strikes nobody is none where another strikes somebody."""
+    typed = action.parameters.get('typed') or {}
+    if not (typed.get('area') or {}).get('size_ft') or any(row.get('type') in _PLACED for row in walk_effects(typed.get('effects'))):
         return rows
-    struck = {_spot(row.destination)[:2] for row in rows if row.metadata.get('creatures_in_area')}
-    return [row for row in rows if row.metadata.get('creatures_in_area') or _spot(row.destination)[:2] not in struck]
+    aims = {}
+    for row in rows:
+        aims.setdefault((_spot(row.destination)[:2], tuple(row.metadata.get('creatures_in_area') or ())), row)
+    struck = {square for square, caught in aims if caught}
+    return [row for (square, caught), row in aims.items() if caught or square not in struck]
 
 
 def representative(engine, actor, action, candidate, *, intent=None):

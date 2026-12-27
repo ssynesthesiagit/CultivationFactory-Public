@@ -5530,7 +5530,8 @@
               "poisoned",
               "damage:poison"
              ]
-            }
+            },
+            "blocks_mark_from_outside": "Contagion Token"
            }
           }
          ]

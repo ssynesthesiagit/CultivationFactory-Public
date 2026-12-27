@@ -7,7 +7,6 @@
     "economy": "action",
     "source": "reviewed_final"
    },
-   "compiled_by_plugin": true,
    "effects": [],
    "modifier": null,
    "range": {
@@ -19,20 +18,55 @@
     "shape": "cube",
     "size_ft": 5
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "NoneConcentration: Not required"
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "amount": 10,
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Image",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Image",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "Sound",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Sound",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "Smell",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Smell",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    },
+    {
+     "label": "Simple texture",
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Simple texture",
+       "applies_to": "creatures_in_area"
+      }
+     ]
+    }
+   ]
   }
  }
 }

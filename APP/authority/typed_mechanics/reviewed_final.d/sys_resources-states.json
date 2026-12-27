@@ -2078,7 +2078,8 @@
      "effects": [
       {
        "type": "redirect_damage_to_self",
-       "half": true
+       "half": true,
+       "unreducible": true
       },
       {
        "type": "if_state",
@@ -2573,7 +2574,8 @@
      "effects": [
       {
        "type": "redirect_damage_to_self",
-       "half": true
+       "half": true,
+       "unreducible": true
       }
      ]
     }

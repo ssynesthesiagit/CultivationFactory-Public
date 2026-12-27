@@ -60,14 +60,14 @@ def test_concealment_before_paid_fate_decision(tmp_path, monkeypatch, die, react
         assert prompt['context']['reaction_source_id'] == 'reaction:typed.' + TWIST
         assert prompt['reaction'] == 'Twist of Fate' and prompt['action'] == 'Unarmed Strike'
         assert prompt['trigger_actor'] == prompt['affected'] == 'Foe'
-        assert 'D20_PENDING' in prompt['context']['checkpoint']
+        assert 'D20_REROLL' in prompt['context']['checkpoint']
         result = send(cid, [use_reaction(prompt)], auto=attacker_auto)
     assert result['status'] == 'COMMITTED', result
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     events = [e for e in loaded.engine.events if e.sequence > seq]
     receipts = [e for e in events if 'miss_chance_percent' in e.payload]
     assert len(receipts) == 1 and receipts[0].payload['missed'] is (die == 1)
-    paid = [e for e in events if e.event_type == 'REACTION_RESOLVED' and TWIST in e.source_definition_id]
+    paid = [e for e in events if e.event_type == 'D20_REWRITTEN' and TWIST in e.source_definition_id]
     assert len(paid) == int(die == 100)
     owner = loaded.engine.state.actors[OWNER]
     assert owner.resources['resource:core.qi'] == qi - int(die == 100)
@@ -76,7 +76,7 @@ def test_concealment_before_paid_fate_decision(tmp_path, monkeypatch, die, react
     if paid:
         assert receipts[0].sequence < paid[0].sequence
     else:
-        assert not [r for r in loaded.engine.rolls if r.reason == 'REACTION_DIE' and r.actor_id == OWNER
+        assert not [r for r in loaded.engine.rolls if r.reason == 'D20_REWRITE_DIE' and r.actor_id == OWNER
                     and r.roll_id not in {v.roll_id for v in before.rolls}]
     assert replays(loaded)
 

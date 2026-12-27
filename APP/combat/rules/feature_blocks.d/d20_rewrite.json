@@ -759,6 +759,15 @@
           "label": "Take the Soot",
           "effects": [
            {
+            "type": "mark",
+            "mark": "Resonance",
+            "by_triggering_source": true,
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_next_turn"
+            }
+           },
+           {
             "type": "speed",
             "applies_to": "self",
             "flat": -10,
@@ -840,6 +849,15 @@
           "label": "Take the Soot",
           "effects": [
            {
+            "type": "mark",
+            "mark": "Resonance",
+            "by_triggering_source": true,
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_next_turn"
+            }
+           },
+           {
             "type": "speed",
             "applies_to": "self",
             "flat": -10,
@@ -916,6 +934,15 @@
           "label": "Take the Soot",
           "effects": [
            {
+            "type": "mark",
+            "mark": "Resonance",
+            "by_triggering_source": true,
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_next_turn"
+            }
+           },
+           {
             "type": "speed",
             "applies_to": "self",
             "flat": -10,
@@ -984,6 +1011,15 @@
          {
           "label": "Take the Soot",
           "effects": [
+           {
+            "type": "mark",
+            "mark": "Resonance",
+            "by_triggering_source": true,
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_next_turn"
+            }
+           },
            {
             "type": "speed",
             "applies_to": "self",

@@ -16,15 +16,20 @@ PENDING = "condition:typed.damage_taken_bonus.pending"
 
 
 def apply(ctx: Any, row: dict[str, Any]) -> None:
+    """With damage_types (e.g. ["cold"]), add a component to the next damage, not a bonus to a roll."""
     from .typed_executor import effect_subjects, _effect_dice, _roll, effect_expiry
 
     amount = _roll(ctx, ctx.dice(_effect_dice(ctx, row), flat=int(row.get("amount") or 0), formula=row.get("formula")), "NEXT_DAMAGE_TAKEN")
     if amount <= 0:
         return
+    data = {"amount": amount, "label": f"The first damage roll against it gains +{amount}"}
+    if row.get("damage_types"):
+        kind = row["damage_types"][0]
+        data = {"amount": amount, "damage_type": kind.upper(), "label": f"+{amount} {kind} damage"}
     for target in effect_subjects(ctx, row, harmful=True):
         refresh_owned(ctx.engine, target, CONDITION, ctx.actor.entity_id, ctx.source)
         ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, row, target, condition=True),
-                                    data={"amount": amount, "label": f"The first damage roll against it gains +{amount}"})
+                                    data=data)
 
 
 def add(engine: Any, target: Any, amount: int, damage_type: str, source_definition_id: str | None, source_actor_id: str | None) -> int:
@@ -50,7 +55,7 @@ def rolled(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
             if target is None:
                 continue
             for held in list(target.conditions.values()):
-                if held.condition_id != CONDITION:
+                if held.condition_id != CONDITION or held.data.get("damage_type"):
                     continue
                 remove_instance(engine, target, held.instance_id, "system:damage_taken_bonus.consumed")
                 engine._apply_condition(target, PENDING, held.source_definition_id, held.source_actor_id, expires_on="END_OF_CURRENT_TURN",
@@ -96,7 +101,7 @@ def _spend_next_check(engine: Any, actor_id: Any, payload: dict[str, Any]) -> No
     actor = engine.state.actors.get(actor_id)
     for iid, held in list(actor.conditions.items()) if actor is not None else ():
         rule = (held.data or {}).get('rule') or {}
-        if held.condition_id != 'condition:typed.check_mode' or not rule.get('next'):
+        if not rule.get('check_mode') or not rule.get('next'):
             continue
         if not {payload.get('ability'), payload.get('skill'), 'ALL'} & set(rule['check_mode']):
             continue
@@ -110,7 +115,10 @@ def consume(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     # ATTACK_ROLLED includes the already-computed target AC; consume on hit or miss.
     # A penalty created by the attack's later on-hit effects therefore survives for the next attack.
     if event_type == 'CHECK_ROLLED':
-        _spend_next_check(engine, kwargs.get('actor_id'), kwargs.get('payload') or {})
+        payload = kwargs['payload']
+        _spend_next_check(engine, kwargs.get('actor_id'), payload)
+        if payload.get('target_skill'):
+            _spend_next_check(engine, payload['target']['actor_id'], {'skill': payload['target_skill']})
     if event_type == 'ATTACK_ROLLED':
         for target_id in kwargs.get('target_ids') or ():
             target = engine.state.actors.get(target_id)

@@ -214,12 +214,16 @@ def kind_damage_bonus(ctx: Any, effect: Any, kinds: Any) -> int | None:
 
 def for_kind(ctx: Any, effect: dict[str, Any], subject: Any, amount: int) -> int:
     """One damage roll against one of those it falls on: ``for_kind`` {"kinds", "times", "dice"} is what these kinds take of it
-    ("double damage to Constructs", "+1 die against Constructs"; the extra dice are rolled once for all of them)."""
+    ("double damage to Constructs", "+1 die against Constructs"; the extra dice are rolled once for all of them).
+    ``subject`` can narrow it, e.g. "not cl above 1"."""
     from .damage_cache import effect_cache_key
+    from .event_filters import _in_state
     from .typed_executor import _roll
 
     row = effect.get("for_kind")
     if not row or not matches(subject, row["kinds"], ctx.actor):
+        return amount
+    if row.get("subject") and not _in_state(ctx.engine, ctx.actor, subject, row["subject"]):
         return amount
     if row.get("dice"):
         key = ("for_kind", effect_cache_key(ctx.damage_cache, effect))

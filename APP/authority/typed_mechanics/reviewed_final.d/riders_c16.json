@@ -1994,7 +1994,17 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "4f163496a2605540b854d176172a446d54c3833dee7a457195625caa0dc4fba2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+     ],
+     "zone": {
+      "own_ground": "self"
+     }
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#shelter_grove_posture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2172,7 +2182,14 @@
      },
      "visual": {
       "material": "vines"
-     }
+     },
+     "own_ground": [
+      "wielding staff",
+      "wielding bow",
+      "wielding spear",
+      "wielding fan",
+      "verdant_incarnation"
+     ]
     }
    ],
    "options": null,
@@ -2180,7 +2197,22 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+     ],
+     "zone": {
+      "ground_state": [
+       "outdoors",
+       "natural 0 wood",
+       "inside living medium",
+       "inside sow living claim"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.verdant_growth.staff_becomes_branch_graft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

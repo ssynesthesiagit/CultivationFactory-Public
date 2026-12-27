@@ -1,6 +1,7 @@
 """Gifts and talents of Cultivation Levels 21 to 40: an amount or a die that is kept and used later."""
 from combat import typed_reactions
 from combat.attack_reach import _is_melee
+from tests import foundation_fight
 from tests.foundation_fight import ALLY, FOE, Fight
 from tests.h1_support import mechanics
 
@@ -15,8 +16,10 @@ def _held(fighter, state):
 
 def test_the_kept_fate_die_goes_to_the_other_side_once():
     fight = Fight(_aspect("fate", "tianxia.talent.fate.the_other_face_of_the_coin"), cl=21, qi=20, resonance=20)
-    raised = typed_reactions.on_d20_pending(fight.e, fight.ally, "attack")["bonus"]  # Twist of Fate for the ally, the die is kept
-    assert raised > 0 and _held(fight.me, "fate_die_added")["holds"] == raised
+    foundation_fight.script(fight.e, [10, 4])
+    total = fight.e._roll_save(fight.ally, "WIS", 14, "test:save").total  # Twist of Fate for the ally, the die is kept
+    raised = _held(fight.me, "fate_die_added")["holds"]
+    assert total >= 14 and raised == 4
     assert typed_reactions.on_d20_pending(fight.e, fight.foe, "attack")["bonus"] == -raised
     assert _held(fight.me, "fate_die_added") is None
 

@@ -726,9 +726,12 @@ def bound_destination(ctx: Any, row: dict[str, Any], reach: int) -> Destination 
 
 def player_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """Narrow player self-teleport menus through the same query as the picker.
+    With ``landing: true`` the area aim itself must be a legal landing.
 
     Gate4 owns AI/canonical enumeration; this hook rechecks explicit players.
     """
+    if action and ((action.parameters.get("typed") or {}).get("area") or {}).get("landing"):
+        return landing_allowed(engine, actor, candidate.destination, action.range_ft, action=action)
     for row in sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):  # "if no legal space exists, it is not consumed"
         return bool(landings(engine, actor, row["distance_ft"], action=action))
     if (not player_controls(engine, actor) or not (candidate.metadata or {}).get("teleport")

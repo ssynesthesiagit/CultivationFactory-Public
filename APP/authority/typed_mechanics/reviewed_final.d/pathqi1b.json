@@ -131,7 +131,8 @@
            "conditions": [
             "spatial_absence",
             "swallowed"
-           ]
+           ],
+           "count": "all"
           }
          ]
         }
@@ -163,7 +164,7 @@
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "resource_id": "resource:named.inner-sea_depth",
+       "resource_id": "resource:named.inner_sea_depth",
        "flat": 1
       }
      ]
@@ -212,7 +213,8 @@
          "conditions": [
           "spatial_absence",
           "swallowed"
-         ]
+         ],
+         "count": "all"
         }
        ]
       },
@@ -1433,7 +1435,7 @@
        "count": 1,
        "range_ft": 95,
        "requires_state": [
-        "near 5 calamity banner"
+        "inside calamity banner"
        ],
        "choose": true,
        "automatic_recipients": "allies_and_self",
@@ -1445,20 +1447,9 @@
          "duration": "until_start_of_your_next_turn",
          "expires_on": "START_OF_SOURCE_NEXT_TURN",
          "condition_data": {
-          "label": "Guarded by the Calamity Banner while within 5 feet of it"
+          "label": "Guarded by the Calamity Banner while within 5 feet of it",
+          "lasts_inside": "Calamity Banner"
          }
-        },
-        {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 2,
-         "attack_kinds": [
-          "ranged"
-         ],
-         "next": true,
-         "on": "ranged attack rolls (Half Cover from the Banner, once)",
-         "duration": "until_start_of_your_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ]
       }
@@ -1503,7 +1494,10 @@
         "ranged_only": true,
         "includes_self": true,
         "where": {
-         "subject": "banner_guarded"
+         "subject": [
+          "banner_guarded",
+          "inside calamity banner"
+         ]
         }
        }
       ]
@@ -3194,7 +3188,7 @@
       "feet": 60
      },
      "target": {
-      "kind": "one_creature"
+      "kind": "any_creature"
      },
      "effects": [
       {
@@ -11092,6 +11086,128 @@
     }
    ]
   },
+  "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern": {
+   "text_sha256": "99e2e9a477d399f7804051691dfa6eb580e484d0c47fb1558ce293b64163ad39",
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 3
+     }
+    ]
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or one Quicksilver Body is affected by a hostile Qi-powered feature.",
+    "trigger_reading": [
+     {
+      "kind": "technique_targets",
+      "where": {
+       "by": "enemy",
+       "powered": true,
+       "carries": [
+        "typed_damage"
+       ]
+      }
+     },
+     {
+      "kind": "technique_used",
+      "where": {
+       "by": "enemy",
+       "powered": true,
+       "on": "quicksilver_body",
+       "carries": [
+        "typed_damage"
+       ]
+      }
+     }
+    ]
+   },
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "options": [],
+   "range": {
+    "kind": "self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [
+    {
+     "type": "remove_condition",
+     "conditions": [
+      "state.kept_pattern"
+     ],
+     "applies_to": "self"
+    },
+    {
+     "type": "keep_kind",
+     "applies_to": "self",
+     "from": "technique",
+     "resource_id": "pattern",
+     "into": "pattern",
+     "among": [
+      "$triggering_type"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "powered": true,
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Express Pattern",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:named.quicksilver_mass",
+          "amount": 1
+         }
+        ]
+       ],
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "use_kept",
+         "resource_id": "pattern",
+         "applies_to": "self",
+         "count": 1,
+         "stays": true,
+         "each": [
+          {
+           "type": "state",
+           "name": "express_pattern",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "rule": {
+            "damage_turned": {
+             "into": [
+              "$kind"
+             ],
+             "first": true
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "while": "kept_pattern",
+     "carries": [
+      "typed_damage"
+     ]
+    }
+   ]
+  },
   "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.thousandfold_quicksilver_court": {
    "text_sha256": "019679c4514c01c6b025a16f99945c212a10de141d05e49224866c305cc61702",
    "cost": [
@@ -11161,7 +11277,24 @@
    "options": [],
    "range": {
     "kind": "self"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo"
+     ],
+     "rows": {
+      "origin_choice": {
+       "pair": {
+        "resource": "resource:core.qi",
+        "amount": 2,
+        "free_while": "undying_prima_materia",
+        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.meridian_physician.feature.extract_and_redirect_affliction": {
    "text_sha256": "f03a9ff90c4b8a65ec1f7e903f96f98f4c2f508e1b656f6c6566f160bb40483e",
@@ -11227,6 +11360,26 @@
         "on_failure": "suppress"
        }
       ]
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "with": [
+      "staff",
+      "chui_jian_tong"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "medical_hit",
+       "label": "Medical implement hit",
+       "duration": "until_end_of_turn",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
      ]
     }
    ],
@@ -11349,7 +11502,7 @@
      "target": {
       "kind": "any_creature",
       "text": "One creature",
-      "requires_state": "team|hit this turn"
+      "requires_state": "team|medical_hit"
      },
      "effects": [
       {
@@ -11398,7 +11551,6 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "weapon": true,
      "limit": "once_per_turn",
      "costs": [
       {
@@ -11528,6 +11680,10 @@
         }
        ]
       }
+     ],
+     "with": [
+      "staff",
+      "chui_jian_tong"
      ]
     }
    ],
@@ -22204,6 +22360,10 @@
        ]
       },
       {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY"
+      },
+      {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
@@ -23067,6 +23227,10 @@
          ]
         }
        ]
+      },
+      {
+       "type": "rider_choose_area_recipients",
+       "automatic_side": "ENEMY"
       },
       {
        "type": "save",

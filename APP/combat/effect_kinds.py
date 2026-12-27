@@ -43,20 +43,21 @@ PREFIX = "condition:typed.after_technique."
 
 
 def defer(ctx: Any, row: dict[str, Any]) -> None:
+    """Rows that wait for the end of the technique now running, whichever of the two uses it; with none running they come at once."""
+    from .event_filters import in_flight
     from .typed_executor import run_effects
 
-    pending = getattr(ctx.engine, "_typed_pending_technique", None) or {}
-    if not pending or ctx.target is None or pending.get("actor") != ctx.target.entity_id:
+    running = in_flight(ctx.engine)
+    if running is None or ctx.target is None or running.actor.entity_id not in (ctx.target.entity_id, ctx.actor.entity_id):
         run_effects(ctx, row.get("effects") or [])
         return
-    intent = ctx.intent or getattr(ctx.engine, "_active_intent", None)
-    if intent is None:
+    if running.intent is None:
         # A direct declaration callback is not evidence that the technique completed.
         return
     condition_id = PREFIX + str(ctx.engine.state.event_sequence + 1)
-    ctx.engine._apply_condition(ctx.target, condition_id, ctx.source, ctx.actor.entity_id, expires_on="END_OF_CURRENT_TURN",
-                                data={"intent_id": intent.intent_id, "effects": copy.deepcopy(row.get("effects") or []),
-                                      "numbers": dict(ctx.numbers)})
+    ctx.engine._apply_condition(running.actor, condition_id, ctx.source, ctx.actor.entity_id, expires_on="END_OF_CURRENT_TURN",
+                                data={"intent_id": running.intent.intent_id, "effects": copy.deepcopy(row.get("effects") or []),
+                                      "numbers": dict(ctx.numbers), "target": ctx.target.entity_id})
 
 
 def finish(ctx: Any) -> None:
@@ -72,7 +73,7 @@ def finish(ctx: Any) -> None:
             ctx.engine._remove_condition(ctx.actor, held.condition_id, "system:after_technique.completed")
             if owner is None or not owner.active:
                 continue
-            inner = generic_reaction_context(ctx.engine, owner, ctx.actor, {"feature_id": held.source_definition_id,
+            inner = generic_reaction_context(ctx.engine, owner, ctx.engine.state.actors[data["target"]], {"feature_id": held.source_definition_id,
                                       "effects": data.get("effects") or [], "numbers": data.get("numbers") or {}}, ctx.intent)
             run_effects(inner, data.get("effects") or [])
 
@@ -1014,15 +1015,40 @@ def serve_as(ctx: Any, eff: dict[str, Any]) -> None:
 
 def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     """The effects once from each of the user's own areas of this name ("each Shield protects one creature within 5 feet");
-    "here": only from the one that just struck. "count": at most this many areas (e.g. 3)."""
+    "here": only from the one that just struck. "count": at most this many areas (e.g. 3).
+    "sequence_ft": choose from these and your space in order, up to e.g. 30 feet apart; "uses_up" spends each area used."""
     from . import zones
-    from .action_geometry import _area_origin, activate, here
+    from .action_geometry import _area_origin, activate, here, record_for
+    from .gate2_engine import AREA_QUESTION, _area_label
+    from .save_context import pick
     from .typed_executor import run_effects
 
     areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else zones.owned(ctx.engine, ctx.actor, eff["area"].lower())
-    for zone in areas[:eff.get("count")]:
-        with activate(ctx.engine, ctx.actor, ctx.source, _area_origin(zone, None), action=ctx.action):
+    if gap := eff.get("sequence_ft"):
+        first = record_for(ctx.engine, ctx.actor)
+        key = first["id"] if first else ctx.actor.entity_id
+        left = {zone.zone_id: zone.center for zone in areas}
+        left[ctx.actor.entity_id] = ctx.actor.position
+    available = len(left) if gap else len(areas)
+    for index in range(min(eff.get("count", available), available)):
+        if gap:
+            if index:
+                near = [k for k, cell in left.items() if ctx.engine.grid.distance_ft(previous, cell) <= gap]
+                labels = {k: ctx.actor.display_name if k == ctx.actor.entity_id else _area_label(ctx.engine.state.zones[k], ctx.actor) for k in near}
+                choice = pick(ctx.engine, ctx.actor, AREA_QUESTION + f"sequence:{index}", ctx.action.display_name, near,
+                              subject=ctx.actor, preferred=near[:1], labels=labels)
+                if not choice:
+                    break
+                key = choice[0]
+            previous = left.pop(key)
+            origin = None if key == ctx.actor.entity_id and previous == ctx.actor.position else {
+                "id": key, "position": previous.model_dump(), "fixed": 1}
+        else:
+            origin = _area_origin(areas[index], None)
+        with activate(ctx.engine, ctx.actor, ctx.source, origin, action=ctx.action):
             run_effects(ctx, eff["effects"])
+        if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:
+            zones.remove(ctx.engine, ctx.engine.state.zones[origin["id"]], "USED")
 
 
 def sever_calls(ctx: Any, eff: dict[str, Any]) -> None:

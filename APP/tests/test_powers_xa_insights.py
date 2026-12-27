@@ -141,4 +141,4 @@ def test_a_path_synergy_makes_one_technique_a_turn_cheaper():
 # "+30 ft range" on a Reaction: its trigger is heard as far away as it reaches.
 def test_a_longer_range_reaches_what_a_reaction_answers():
     f = Fight(["TAL_FATE_TWIST_OF_FATE", "synergy.spirit.fate"], cl=10)
-    assert {row["range_ft"] for row in f.e.typed_reaction_rows[ME] if row["feature_id"] == "TAL_FATE_TWIST_OF_FATE"} == {60}
+    assert {row["range_ft"] for row in f.e.typed_passive_rows[ME] if row["feature_id"] == "TAL_FATE_TWIST_OF_FATE"} == {60}

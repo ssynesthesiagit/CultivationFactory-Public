@@ -2441,12 +2441,14 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         effects = typed.get("effects") or []
         kinds = {effect.get("type") for effect in effects}
         attack = next((effect for effect in effects if effect.get("type") == "attack"), None)
-        save = next((effect for effect in effects if effect.get("type") == "save"), None)
+        # What it does to each creature it reaches stands one level down when it begins with choosing them.
+        shown = [*effects[0]["effects"], *effects[1:]] if effects and effects[0].get("type") == "extra_targets" else effects
+        save = next((effect for effect in shown if effect.get("type") == "save"), None)
         detail = {
             "to_hit": _signed(attack_to_hit(typed)) if attack else None,
             "attacks": int(attack.get("count") or 1) if attack else None,
             "save": saving_throw_text(save, numbers),
-            "damage": damage_text(typed, cl) or None,
+            "damage": damage_text({**typed, "effects": shown}, cl) or None,
             "range": f"{row['range_ft']} ft{_measured_from(effects, names)}" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
             "area": _area_text(typed, cl),
             "cost": _cost_text(row.get("costs")) or None,

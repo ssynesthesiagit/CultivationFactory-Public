@@ -14,16 +14,23 @@ def reserve_mark_slot(engine, condition_ids, capacity, source):
 
     ``condition_ids`` is the caller's source-owned mark family. Exact-instance
     removal preserves newer marks of that family on the same bearer and journals
-    the ordinary removal event for lifecycle subscribers and replay.
+    the ordinary removal event for lifecycle subscribers and replay. An area marked
+    by the same source also takes one slot, in order of creation.
     """
     if not capacity:
         return
-    placed = sorted(((c.applied_sequence, bearer, c)
-                     for bearer in engine.state.actors.values()
-                     for c in bearer.conditions.values() if c.condition_id in condition_ids),
-                    key=lambda row: row[0])
+    placed = [(c.applied_sequence, bearer, c)
+              for bearer in engine.state.actors.values()
+              for c in bearer.conditions.values() if c.condition_id in condition_ids]
+    placed.extend((int(zone.zone_id.rsplit(":", 1)[1]), None, zone) for zone in engine.state.zones.values()
+                  if zone.active and (name := zone.trigger_profile.get("mark")) and _mark_id(name, zone.owner_id) in condition_ids)
+    placed.sort(key=lambda row: row[0])
     for _, bearer, oldest in placed[:max(0, len(placed) - int(capacity) + 1)]:
-        engine._remove_condition_instance(bearer, oldest.instance_id, source)
+        if bearer is None:
+            from .zones import remove
+            remove(engine, oldest, "REPLACED")
+        else:
+            engine._remove_condition_instance(bearer, oldest.instance_id, source)
 
 # Generic mark-count caps: "a number of Faultline Marks equal to your Proficiency
 # Bonus". block_mark reads the cap from the mark_caps block; this compile hook

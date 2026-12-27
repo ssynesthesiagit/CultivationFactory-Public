@@ -1481,7 +1481,8 @@
          "duration": {
           "kind": "hours",
           "amount": 1
-         }
+         },
+         "limit": "pb"
         }
        ]
       }
@@ -4818,14 +4819,21 @@
    "text_sha256": "5d7e77bccfdce248b5879938e0da28ce5ab2ddebf8f244e1973de9c33349de2d",
    "effects": [
     {
-     "type": "mark",
-     "mark": "Shadow Mark",
-     "applies_to": "target",
-     "duration": {
-      "kind": "one_minute"
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:32",
-     "origin": "structure"
+     "type": "choose_willing",
+     "range_ft": 60,
+     "target_only": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Shadow Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:32",
+       "origin": "structure"
+      }
+     ]
     }
    ],
    "options": null,

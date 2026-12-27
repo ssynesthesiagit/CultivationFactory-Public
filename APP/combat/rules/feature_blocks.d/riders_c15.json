@@ -126,6 +126,7 @@
    "grants": [
     {
      "grant": "no_cost",
+     "once": "round",
      "covers": {
       "features": [
        "TAL_FATE_TWIST_OF_FATE"

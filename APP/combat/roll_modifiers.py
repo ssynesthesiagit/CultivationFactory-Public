@@ -550,6 +550,7 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
                    against: Any = None, damage_type: str | None = None, weapon: str | None = None, check: str | None = None) -> list[dict[str, Any]]:
     """The applicable records on ``creature`` for one ``roll``, consuming the "next" ones.
 
+    ``scope.aspect`` limits the roll to that Aspect, e.g. "tianxia.aspect.fire".
     Each answer is ``{"amount": int, "mode": str | None, "source_id": str | None}``.
     ``source`` is the ability or effect the roll belongs to (an attack's action, a save's
     cause, a damage packet's origin); a record scoped against another source is left
@@ -575,7 +576,10 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, sources, target, against, damage_type, weapon):
             continue
-        if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against")):
+        scope = data.get("scope") or {}
+        if scope.get("aspect") and _typed(engine, source).get("aspect") != scope["aspect"]:
+            continue
+        if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against") or scope.get("target")):
             continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this
         if roll == "check" and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
             continue

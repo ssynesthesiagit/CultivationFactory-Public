@@ -588,8 +588,8 @@ def perceives_cell(engine: Any, viewer: Any, position: Any) -> bool:
     as creatures; only obscuring walls block intervening ray cells. No separate
     far-side rule is inferred from painted area opacity.
     """
-    key = ('perceives_cell', id(viewer), (position.x, position.y, position.z))
-    return memo(engine, key, lambda: (viewer, perceives(engine, viewer, cell_probe(position))))[1]
+    key = ('perceives_cell', id(viewer), point(viewer.position), point(position))
+    return shared_query(engine, key, lambda: (viewer, perceives(engine, viewer, cell_probe(position))), refs=(viewer,))[1]
 
 
 def surface_probe(x, y, feet):

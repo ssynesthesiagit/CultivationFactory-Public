@@ -38,3 +38,6 @@ The pictures for `dream_beast`, `firebird_avatar`, `flying_sword`, `formation_fl
 same way on 2026-12-22, and the one for `puppet_vessel` on 2026-12-23.
 
 The other 27 kinds added on 2026-12-23 (from `ancestral_legion` to `unquiet_echo`) were generated the same way that day.
+
+The pictures for `paper_crane`, `paper_fox`, `paper_hound` and `paper_turtle` were generated on 2026-12-26 from written descriptions with a
+picture program that runs on this computer, and cropped here.

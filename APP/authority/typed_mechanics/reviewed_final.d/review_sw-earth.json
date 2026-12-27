@@ -2365,12 +2365,13 @@
      "of": [
       "TAL_FATE_TWIST_OF_FATE"
      ],
-     "while": "fate_sovereign_incarnation",
-     "set": {
-      "range": {
-       "kind": "feet",
-       "feet": 60
-      }
+     "rewrite": {
+      "wider": [
+       [
+        "fate_sovereign_incarnation",
+        60
+       ]
+      ]
      }
     }
    ],

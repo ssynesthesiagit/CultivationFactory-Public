@@ -355,7 +355,6 @@ TERRAIN_OPTIONS = {
     **{("tianxia.talent.fire.sun_devouring_firestorm", f"{turn} Fire Pillar"): [] for turn in ("First", "Second", "Third")},
     **{("tianxia.talent.magma.court_of_the_living_volcano_domain", f"Erupt a Pillar{at}"): [] for at in ("", " (at an object)")},
     **{("tianxia.talent.sand.court_of_ten_thousand_dunes_domain", f"To {kind} Sand Terrain"): [] for kind in ("Deep", "Storming")},
-    ("FIRE_BASE_IGNITE", "Fire Terrain Square"): ["fire terrain"],
     ("tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth", "Compress the Dune"): [],  # strikes the area it already has
 }
 TERRAIN_MENTIONS = {
@@ -426,7 +425,7 @@ def _ignite_square_on_the_table(tmp_path):
     assert _burning(engine.state.actors[RIGHT])
     (zone,) = engine.state.zones.values()
     assert zone.trigger_profile["terrain"] == ["fire terrain"]
-    assert any(t["name"] == "Fire Terrain" and t["who"] == "hostile" for t in zone.trigger_profile["triggers"])
+    assert len(zone.affected_cells) == 1 and [t["who"] for t in zone.trigger_profile["triggers"]] == ["hostile"]
     (attack,) = [e for e in engine.events if e.event_type == "ATTACK_ROLLED"]
     (placed,) = [e for e in engine.events if e.event_type == "ZONE_CREATED"]
     assert placed.sequence > attack.sequence
@@ -472,12 +471,14 @@ def test_gather_sand_creates_more_squares_at_higher_cultivation_levels():
 
 @pytest.mark.parametrize("power,heights", [("unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut", [3]), ("poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud", [0, 3])])
 def test_an_aim_at_a_flyers_square_is_at_its_height(power, heights):
-    """The slash is offered where it strikes the flyer, not on the ground below it; an area that stays may lie at either height."""
+    """The slash is offered where it strikes the flyer, not on the ground below it, and once on every other square; an area that stays may lie at either height."""
     from tests.foundation_fight import Fight
 
     f = Fight(["tianxia.talent." + power], qi=20, cl=15)
     f.foe.position = Position(x=f.me.position.x + 3, y=f.me.position.y - 3, z=3)
-    aims = [c for c in f.e.legal_candidates() if power in c.source_definition_id and c.destination and (c.destination.x, c.destination.y) == (f.foe.position.x, f.foe.position.y)]
+    offered = [c for c in f.e.legal_candidates() if power in c.source_definition_id and c.destination]
+    assert len(offered) == len(heights) * len({(c.destination.x, c.destination.y) for c in offered})
+    aims = [c for c in offered if (c.destination.x, c.destination.y) == (f.foe.position.x, f.foe.position.y)]
     assert sorted(c.destination.z for c in aims) == heights
     assert [c.metadata["creatures_in_area"] for c in aims if c.destination.z] == [[f.foe.entity_id]]
 

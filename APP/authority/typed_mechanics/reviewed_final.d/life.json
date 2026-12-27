@@ -175,6 +175,88 @@
      ],
      "on_miss": [],
      "origin": "model_v2"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon": true,
+     "optional": true,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Dose Mark",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": "PB"
+        },
+        {
+         "type": "if_failed_by",
+         "min": 5,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "type": "if_failed_by",
+         "min": 1,
+         "max": 4,
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Spend 1 CP: Poisoned",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.qi",
+              "amount": 1
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.stamina",
+              "amount": 1
+             }
+            ],
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 1
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "poisoned",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "without": [
+      "unarmed"
+     ],
+     "limit": "once_per_turn_per_target"
     }
    ],
    "options": null,
@@ -1947,7 +2029,28 @@
      "type": "attack"
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Blood Thread"
+    },
+    {
+     "label": "Willing Creature",
+     "target": {
+      "kind": "ally"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Blood Thread",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -3237,11 +3340,9 @@
      "type": "state",
      "name": "three_legged_cauldron",
      "label": "Court of the Three-Legged Cauldron",
-     "condition_data": {
-      "rule": {
-       "check_bonus": {
-        "alchemy": 2
-       }
+     "rule": {
+      "check_bonus": {
+       "alchemy": 2
       }
      }
     },

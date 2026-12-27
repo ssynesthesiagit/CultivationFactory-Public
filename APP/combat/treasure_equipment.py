@@ -103,6 +103,8 @@ def bound(parts, mechanics, features):
         block = features.get(part)
         record = _named(copy.deepcopy({**mechanics[part], "blocks": [block, *(block.get("also") or [])] if block else []}), key)
         state = f"borne {key} {part}"
+        if record.get("charges"):
+            record["tags"] = [*record.get("tags", ()), key]
         if seen[part] > 1:
             record["name"] = f"{record['name']} ({seen[part]})"
         record["activation"] = dict(record["activation"])
@@ -157,7 +159,7 @@ def borne(engine, actor, key, part, struck=None):
     item = carry.item_of(carry.carrying_of(engine, actor.entity_id), key=key)
     if item is None or item_uses.suppressed(engine, actor.entity_id, key, part):
         return False
-    if struck:
+    if struck or any(held.condition_id == carry.STORED and held.data["item_key"] == key and held.data.get("lends_origin") for held in actor.conditions.values()):
         return True
     if item.get("shield"):
         return armour.shield_item_key(engine, actor) == key and armour.shield_in_hand(engine, actor)

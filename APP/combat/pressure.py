@@ -103,7 +103,7 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
 
 
 def after_damage(engine: Any, event: Any) -> None:
-    """Publish damage once the whole hit has landed."""
+    """Publish damage once the whole hit has landed, including condition_ids_before for fragile conditions."""
     from .hit_settlement import after_damage as defer_notification
     from .typed_reactions import dispatch_creature_reactions, on_event
 
@@ -117,6 +117,7 @@ def after_damage(engine: Any, event: Any) -> None:
         if target_id in engine.state.actors:
             hurt = engine.state.actors[target_id]
             told = {"kind": "damaged", "actor": source, "subject": hurt, "amount": amount,
+                    "condition_ids_before": payload.get("condition_ids_before", ()),
                     "damage_type": payload.get("damage_type"), "source_id": event.source_definition_id}
             dispatch_creature_reactions(engine, hurt, "damage_landed", source_id=event.source_definition_id, event=told)
             on_event(engine, told)

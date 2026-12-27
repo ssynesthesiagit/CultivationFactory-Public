@@ -179,3 +179,14 @@ def test_cremation_touch_adds_fire_to_a_qi_hit():
     f = fight(["tianxia.subpath.qi.cremation_cinder_heart.feature.cremation_furnace_core", THREAD])
     press(f, "Draw the Line: Pull (Qi Thread)", FOE)
     assert "FIRE" in [event.payload.get("damage_type") for event in f.e.events if event.event_type == "DAMAGE_COMMITTED"]
+
+
+@pytest.mark.parametrize("part", range(4))
+def test_whoever_has_an_ability_can_enter_a_fight(part):
+    """One row the compiler cannot read keeps its owner out of every fight. A realm gift's "$reach" is filled in when it is taken."""
+    chapters = {}
+    for key, row in mechanics().items():
+        if "$reach" not in str(row):
+            chapters.setdefault(row.get("aspect_id") or key.rpartition(".")[0], []).append(key)
+    for ids in list(chapters.values())[part::4]:
+        assert bundle(ids, cl=40)["actor_id"] == ME

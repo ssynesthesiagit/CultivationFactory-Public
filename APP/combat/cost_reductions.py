@@ -143,7 +143,8 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
 
 def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """What the owner's Path takes off one of its techniques each turn (trait ``technique_cheaper``: {"of" (an Aspect, abilities, improvements or tags),
-    "amount", "minimum"}), while this turn's use is left ("once": "fight": the fight's). Only a technique it makes cheaper spends the use."""
+    "amount", "minimum"}), while this turn's use is left ("once": "fight": the fight's). Only a technique it makes cheaper spends the use.
+    "of": ["any"] covers every technique, "pools" limits the payment, "nonstacking": true skips an already reduced cost."""
     traits = list(_traits(engine, actor, "technique_cheaper"))
     if not traits:
         return None
@@ -151,16 +152,18 @@ def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {"source": source_id, "aspect": _aspect(source_id)}
     own = {*_names(typed), *str((typed.get("modifier") or {}).get("id")).split("+"), typed.get("aspect")}
     return next(((key, row) for row in traits
-                 if own & set(row["of"]) and not once_gate(engine, actor, key := f"cheaper{'_round_fight' if row.get('once') == 'fight' else ''}:{row['feature_id']}", "turn")), None)
+                 if (own & set(row["of"]) or row["of"] == ["any"] and typed and not typed.get("weapon"))
+                 and not once_gate(engine, actor, key := f"cheaper{'_round_fight' if row.get('once') == 'fight' else ''}:{row['feature_id']}", "turn")), None)
 
 
 def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:
     """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
     if not any(amount for _rid, amount in rows):
         return tuple(rows), []
-    rows, used = apply(engine, actor, rows, source_id), []
+    listed = tuple(rows)
+    rows, used = apply(engine, actor, listed, source_id), []
     for found in (next_cut(engine, actor, source_id), cheaper(engine, actor, source_id)):
-        if found:
+        if found and not (found[1].get("nonstacking") and any(now < full for (_, now), (_, full) in zip(rows, listed))):
             pools = found[1].get("pools") or CP_POOLS
             paid_for = tuple((rid, max(min(amount, found[1]["minimum"]), amount - found[1]["amount"]) if rid in pools else amount) for rid, amount in rows)
             if any(amount for rid, amount in rows if rid in pools):

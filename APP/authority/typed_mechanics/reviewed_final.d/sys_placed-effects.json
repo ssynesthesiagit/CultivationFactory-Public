@@ -1131,7 +1131,19 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_TRIPWIRE",
+      "TRAP_BASE_DART_MECHANISM",
+      "TRAP_BASE_ACTIVATION_TRAP"
+     ],
+     "zone": {
+      "unoccupied": false
+     }
+    }
+   ]
   },
   "tianxia.talent.trap.warning_trigger_trigger": {
    "text_sha256": "686d2f51de0c2c292f135df0f203f065fbda4ce157683cf3e154184ac4fd7c5f",
@@ -2558,7 +2570,18 @@
    "target": {
     "text": "One suitable puppet vessel"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Raise the Vessel",
+     "effects": []
+    },
+    {
+     "label": "Action",
+     "economy": "action",
+     "effects": []
+    }
+   ]
   },
   "tianxia.talent.puppetry.ironwood_practice_body_vessel": {
    "text_sha256": "d81dc53e8be1a0884f9e8f552bc95ab5d8192caa4b487a68b23d285823fd3b99",
@@ -4236,7 +4259,6 @@
      "limit": "once_per_turn",
      "once_group": "formation_maneuver",
      "while": "advancing_standard",
-     "self": "inside command banner",
      "effects": [
       {
        "type": "choose_effects",
@@ -4318,7 +4340,8 @@
        ],
        "allow_decline": true
       }
-     ]
+     ],
+     "actor": "inside command banner"
     }
    ],
    "activation": {

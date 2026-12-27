@@ -1,6 +1,46 @@
 {
   "schema": "TianxiaFoundry.SummonRules.v1",
   "sources": {
+    "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar": {
+      "creature": "paper_crane",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "family": "folded_familiar",
+      "family_name": "Folded Familiar",
+      "control": "folded_familiar",
+      "ability": "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar"
+    },
+    "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar#fox": {
+      "creature": "paper_fox",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "family": "folded_familiar",
+      "family_name": "Folded Familiar",
+      "control": "folded_familiar",
+      "ability": "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar"
+    },
+    "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar#turtle": {
+      "creature": "paper_turtle",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "family": "folded_familiar",
+      "family_name": "Folded Familiar",
+      "control": "folded_familiar",
+      "ability": "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar"
+    },
+    "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar#hound": {
+      "creature": "paper_hound",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "family": "folded_familiar",
+      "family_name": "Folded Familiar",
+      "control": "folded_familiar",
+      "ability": "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar"
+    },
     "tianxia.treasure.wondrous.104.cloud_riding_crane_carving": {
       "creature": "cloud_crane",
       "arrives": "action",
@@ -1082,6 +1122,9 @@
     "death": {
       "limit": "pb"
     },
+    "folded_familiar": {
+      "limit": 1
+    },
     "shikigami": {
       "limit": 1
     }
@@ -1343,6 +1386,126 @@
     }
   },
   "creatures": {
+    "paper_crane": {
+      "name": "Paper Crane",
+      "size": "tiny",
+      "ac": 13,
+      "hp": "2*cl",
+      "speed": 30,
+      "fly_speed_ft": 50,
+      "hover": true,
+      "saves_from_owner": true,
+      "vulnerable_damage": ["FIRE"],
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "immune_conditions": ["charmed", "frightened", "poisoned"],
+      "attacks": [],
+      "specials": [
+        {
+          "id": "crane_view",
+          "name": "Crane View",
+          "effect": {
+            "type": "state",
+            "name": "crane_view",
+            "label": "Crane View",
+            "applies_to": "owner",
+            "rule": {"sees_from": "paper_crane"},
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+        }
+      ]
+    },
+    "paper_fox": {
+      "name": "Paper Fox",
+      "size": "tiny",
+      "ac": 13,
+      "hp": "2*cl",
+      "speed": 50,
+      "saves_from_owner": true,
+      "vulnerable_damage": ["FIRE"],
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "immune_conditions": ["charmed", "frightened", "poisoned"],
+      "attacks": [],
+      "specials": [
+        {
+          "id": "ink_trail",
+          "name": "Ink Trail",
+          "range_ft": 30,
+          "target_kind": "ANY_CREATURE",
+          "effect": {
+            "type": "mark",
+            "mark": "Ink Trail",
+            "applies_to": "target",
+            "duration": {"kind": "until_start_of_next_turn"}
+          }
+        }
+      ]
+    },
+    "paper_turtle": {
+      "name": "Paper Turtle",
+      "size": "tiny",
+      "ac": 13,
+      "hp": "2*cl",
+      "speed": 20,
+      "saves_from_owner": true,
+      "vulnerable_damage": ["FIRE"],
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "immune_conditions": ["charmed", "frightened", "poisoned"],
+      "attacks": [],
+      "specials": [
+        {
+          "id": "folded_shelter",
+          "name": "Folded Shelter",
+          "range_ft": 5,
+          "target_kind": "ALLY_OR_SELF",
+          "effect": {
+            "type": "ac_bonus",
+            "applies_to": "target",
+            "amount": 2,
+            "on": "one ranged attack roll",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+        }
+      ]
+    },
+    "paper_hound": {
+      "name": "Paper Hound",
+      "size": "tiny",
+      "ac": 13,
+      "hp": "2*cl",
+      "speed": 40,
+      "saves_from_owner": true,
+      "vulnerable_damage": ["FIRE"],
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "immune_conditions": ["charmed", "frightened", "poisoned"],
+      "attacks": [],
+      "innate_reaction": {
+        "name": "Warning Rustle",
+        "kind": "enters_range",
+        "range_ft": 10,
+        "effects": [
+          {
+            "type": "extra_targets",
+            "who": "ally",
+            "exclude_self": true,
+            "range_ft": 5,
+            "count": 1,
+            "effects": [
+              {
+                "type": "choose_effects",
+                "name": "Warning Rustle",
+                "count": 1,
+                "options": [
+                  {"label": "Move 5 feet", "effects": [{"type": "movement", "applies_to": "target", "distance_ft": 5, "no_opportunity_attacks": true}]},
+                  {"label": "Temporary Hit Points", "effects": [{"type": "temp_hp", "applies_to": "target", "formula": "pb"}]}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
     "cloud_crane": {
       "name": "Cloud Crane",
       "ac": 17,

@@ -97,7 +97,7 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
         kinds = [row["or"].upper()]
     if not kinds:
         return
-    kind = _ask(ctx, kinds, 1, f"{ctx.action.display_name}: choose the damage type to keep.")[0] if len(kinds) > 1 else kinds[0]
+    kind = _ask(ctx, kinds, 1, f"{ctx.action.display_name}: choose what to keep.")[0] if len(kinds) > 1 else kinds[0]
     if row.get("into"):
         store(ctx.engine, ctx.actor, row["into"], kept(engine, ctx.actor, row["into"]) + [kind], ctx.source)
         return
@@ -107,17 +107,19 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def use(ctx: Any, row: dict[str, Any]) -> None:
+    """``among`` limits which units can pay, e.g. ["fire", "cold"]."""
     pool = row["resource_id"]
     held = kept(ctx.engine, ctx.actor, pool)
+    options = [kind for kind in held if kind.lower() in row["among"]] if row.get("among") else held
     count = len(held) if row["count"] == "all" else len(held) - ctx.actor.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
     if row.get("stays"):
         taken = _ask(ctx, list(dict.fromkeys(held)), 1, f"{ctx.action.display_name}: choose a damage type.")
     elif row.get("matching"):
         taken = [str(ctx.engine._typed_pending_damage_type).upper()] * count
-    elif len(set(held)) > 1 and count < len(held):
-        taken = _ask(ctx, held, count, f"{ctx.action.display_name}: choose what to spend.")
+    elif len(set(options)) > 1 and count < len(options):
+        taken = _ask(ctx, options, count, f"{ctx.action.display_name}: choose what to spend.")
     else:
-        taken = held[:max(0, count)] or ([row["or"].upper()] if "or" in row else [])
+        taken = options[:max(0, count)] or ([row["or"].upper()] if "or" in row else [])
     if not row.get("stays"):
         for kind in taken:
             if kind in held:

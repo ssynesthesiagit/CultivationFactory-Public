@@ -114,7 +114,15 @@ def requires_seen_origin(engine, action):
 
 
 def origin_allowed(engine, actor, action, destination):
-    """Square sight only; callers also enforce range and line of effect."""
+    """A zone may require one of ``ground_state`` at the aim (["natural 0 wood"]) or one of ``own_ground`` on the user's square (["wielding staff"])."""
+    from .event_filters import _in_state
+
+    zone = (action.parameters.get("typed") or {}).get("zone_spec") or {}
+    if zone.get("ground_state"):
+        aim = actor.model_copy(update={"position": destination})
+        if not any(_in_state(engine, actor, aim, state) for state in zone["ground_state"]) and (
+                destination != actor.position or not any(_in_state(engine, actor, actor, state) for state in zone["own_ground"])):
+            return False
     if directional_area_aim(action):
         return True  # its cell chooses a direction, not a point origin
     return (not enabled(engine) or not requires_seen_origin(engine, action) or

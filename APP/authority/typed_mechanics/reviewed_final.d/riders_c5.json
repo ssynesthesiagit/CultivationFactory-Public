@@ -4136,7 +4136,10 @@
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:29",
        "origin": "model_v2"
       }
-     ]
+     ],
+     "target": {
+      "kind": "ally"
+     }
     },
     {
      "label": "Awake Unwilling Target",
@@ -4169,6 +4172,36 @@
         }
        ],
        "on_success": [],
+       "origin": "model_v2"
+      }
+     ],
+     "target": {
+      "kind": "enemy",
+      "requires_state": [
+       "not sleeping",
+       "not asleep",
+       "not sleep",
+       "not dream_sleep",
+       "not cursed_sleep"
+      ]
+     }
+    },
+    {
+     "label": "Sleeping Target",
+     "target": {
+      "kind": "enemy",
+      "requires_state": "sleeping|asleep|sleep|dream_sleep|cursed_sleep"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Dream Seed",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       },
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:29",
        "origin": "model_v2"
       }
      ]
@@ -4268,7 +4301,19 @@
          ],
          "on_success": []
         }
-       ]
+       ],
+       "target": {
+        "kind": "enemy",
+        "requires_state": {
+         "part_of": "DREAMS_BASE_DREAM_SEED",
+         "part": [
+          "options",
+          1,
+          "target",
+          "requires_state"
+         ]
+        }
+       }
       }
      ]
     }
@@ -5167,83 +5212,19 @@
      "of": [
       "TAL_FATE_TWIST_OF_FATE"
      ],
-     "set": {
-      "options": [
-       {
-        "label": "Twist of Fate",
-        "effects": [
-         {
-          "type": "roll_die",
-          "die": 6,
-          "origin": "reviewed",
-          "die_by_cl": [
-           [
-            1,
-            4,
-            4
-           ],
-           [
-            5,
-            9,
-            6
-           ],
-           [
-            10,
-            14,
-            8
-           ],
-           [
-            15,
-            40,
-            10
-           ]
-          ]
-         }
-        ]
-       },
-       {
-        "label": "Three Coins in the Sleeve: roll the Fate Die twice",
-        "cost": [
-         [
-          {
-           "resource": "cp",
-           "amount": 2,
-           "amount_formula": null
-          }
-         ]
-        ],
-        "effects": [
-         {
-          "type": "roll_die",
-          "die": 6,
-          "origin": "reviewed",
-          "die_by_cl": [
-           [
-            1,
-            4,
-            4
-           ],
-           [
-            5,
-            9,
-            6
-           ],
-           [
-            10,
-            14,
-            8
-           ],
-           [
-            15,
-            40,
-            10
-           ]
-          ],
-          "twice": true
-         }
-        ]
-       }
-      ]
+     "rewrite": {
+      "for": {
+       "op": "bonus"
+      },
+      "option": {
+       "name": "Three Coins in the Sleeve",
+       "costs": [
+        {
+         "cp": 2
+        }
+       ],
+       "twice": true
+      }
      }
     }
    ]

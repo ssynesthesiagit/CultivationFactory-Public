@@ -321,12 +321,13 @@ def _sentence(mode: str, who: str, name: str, until: str = "") -> str:
 def records(engine: Any, actor: Any) -> list[dict[str, Any]]:
     """The held-at-distance records on ``actor``, newest last.  Empty for every other creature.
 
+    ``condition_data.held_at_distance`` ("closer") ties a hold to the condition itself.
     Public so a shared helper (or a test) can read the lock without touching a private function.
     """
     if actor is None:
         return []
-    return [{"instance_id": key, **(condition.data or {})} for key, condition in actor.conditions.items()
-            if condition.condition_id == CONDITION]
+    return [{"instance_id": key, "anchor_id": condition.source_actor_id, "mode": condition.data.get("held_at_distance"), **condition.data}
+            for key, condition in actor.conditions.items() if condition.condition_id == CONDITION or condition.data.get("held_at_distance")]
 
 
 def _locked(record: dict[str, Any], engine: Any, mover: Any, previous: Any, nxt: Any) -> bool:

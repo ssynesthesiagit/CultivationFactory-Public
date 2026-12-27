@@ -336,7 +336,7 @@ def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
                 # mechanic feeds the funding key; source_record is provenance. Equal here, but distinct fields.
                 every = [{"state": str(row["name"]), "mechanic": key, "source_record": key, "range_for": row.get("range_for") or {}, **spec, "origin": "state"}
                          for spec in row["free_use"]]
-                out.extend(one for one in every if one not in out)  # each option of a choice may give the same state: that is one grant
+                out.extend([one for one in every if one not in out])  # each option of a choice may give the same state: that is one grant; twice in one list is two
     for provider in PROVIDERS:
         out.extend({**spec, "origin": provider_origin(provider)} for spec in provider(info) or [])
     return out
@@ -467,13 +467,13 @@ def _spend_the_free_use(ctx: Any) -> None:
         # Spend the least flexible grant by default; all alternatives remain
         # available through a journaled choice for human and model seats.
         preferred = sorted(available, key=lambda g: (len(g.get('of', [])), g['state'], g['key']))
-        selected = ([available[0]['key']] if len(available) == 1 else
+        labels = {g['key']: grant_label(g) + f' — spend this {g.get("once", "turn")}\'s free use of ' + ' or '.join(g.get('of', [ctx.action.display_name]))
+                  for g in available}
+        selected = ([available[0]['key']] if len(set(labels.values())) == 1 else
                     ask(ctx.engine, getattr(ctx, 'intent', None), 'free-use:' + ctx.action.source_definition_id,
                         ctx.actor, CHOICE, [g['key'] for g in available],
                         preferred=[g['key'] for g in preferred],
-                        labels={g['key']: grant_label(g) +
-                                f' — spend this {g.get("once", "turn")}\'s free use of ' + ' or '.join(g.get('of', [ctx.action.display_name]))
-                                for g in available},
+                        labels=labels,
                         name=ctx.action.display_name,
                         prompt=f'Choose which free use funds {ctx.actor.display_name}\'s {ctx.action.display_name}.',
                         prompt_context={'action_name': ctx.action.display_name, 'affected_id': ctx.actor.entity_id}))

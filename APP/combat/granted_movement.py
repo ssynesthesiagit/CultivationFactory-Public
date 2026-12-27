@@ -735,6 +735,7 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 
 
 def reposition(ctx, row):
+    """``toward_link: "10 60 beacon"`` requires a landing closer to another connected area."""
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
@@ -771,6 +772,10 @@ def reposition(ctx, row):
                              include_altitude=altitude)
         if row.get("beside_user"):  # pulled or carried to the user's side
             cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
+        if row.get("toward_link"):
+            ends = zones.owned(engine, controller, row["toward_link"], linked_from=subject)
+            distance = engine.grid.distance_ft
+            cells = [cell for cell in cells if any(distance(cell, end.center) < distance(subject.position, end.center) for end in ends)]
         if row.get("heading"):  # "away"/"toward": it ends farther from / nearer to the user (``anchor`` "chosen": a creature the user points out)
             origin = measured_from(ctx, row).position
             began = engine.grid.distance_ft(origin, subject.position)
@@ -924,7 +929,7 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
                 movement_distance_ft(engine, actor, printed, ctx.numbers))
     if row.get('after_bite_ft') and ctx.target is not None and ctx.damage_cache.get('_rider_bite_consumed') == ctx.target.entity_id:
         feet = int(row['after_bite_ft'])
-    if not isinstance(printed, str) and row.get('mode') != 'fly':  # extra movement cannot override effective Speed; "2*speed" already counts it
+    if not isinstance(printed, str) and row.get('mode') != 'fly' and not row.get('now'):  # extra movement cannot override effective Speed; "2*speed" already counts it
         feet = min(max(0, feet), engine._effective_speed(actor))
     if feet < engine.grid.square_size_ft:
         return

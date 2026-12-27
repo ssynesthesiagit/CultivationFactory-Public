@@ -1,5 +1,59 @@
 {
  "features": {
+  "TAL_FATE_TWIST_OF_FATE": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Twist of Fate",
+     "rolls": ["attack", "check", "save"],
+     "who": "any",
+     "range_ft": 30,
+     "wider": [["fate_sovereign_incarnation", 60]],
+     "see": true,
+     "reaction": true,
+     "costs": [{"cp": 1}],
+     "limit": "round",
+     "shared": true,
+     "op": "bonus",
+     "dice_by_cl": [[1, 4, 1, 4], [5, 9, 1, 6], [10, 14, 1, 8], [15, 40, 1, 10]]
+    }
+   ]
+  },
+  "BLACKSMITH_BASE_NAME_THE_PURPOSE": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Name the Purpose",
+     "rolls": ["attack", "check"],
+     "op": "advantage",
+     "when": "before",
+     "limit": "fight"
+     }
+    ]
+   },
+  "tianxia.subpath.qi.painting_cultivator.feature.quick_sketch": {
+   "block": "made_weapon",
+   "while": "sketched_club",
+   "weapon": "tianxia.mortal.weapon.bang",
+   "name": "Sketched Club",
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "made_weapon",
+     "while": "sketched_mace",
+     "weapon": "tianxia.mortal.weapon.gu_duo",
+     "name": "Sketched Mace",
+     "keeps_compiling": true
+    },
+    {
+     "block": "made_weapon",
+     "while": "sketched_sickle",
+     "weapon": "tianxia.mortal.weapon.lian",
+     "name": "Sketched Sickle",
+     "keeps_compiling": true
+    }
+   ]
+  },
   "TAL_AXES_HEWING_STRIKE": {
    "block": "mark_caps",
    "caps": {
@@ -3931,6 +3985,7 @@
    "rules": [
     {
      "name": "Returning Flame",
+     "roller": "by 10 light the way",
      "who": "team",
      "range_ft": 60,
      "against": [
@@ -4079,7 +4134,7 @@
      "shared": true,
      "costs": [
       {
-       "resource:named.calamity_charge": 2
+       "calamity_charge": 2
       }
      ],
      "self": "not walking_tribulation",
@@ -4316,7 +4371,7 @@
      "shared": true,
      "costs": [
       {
-       "resource:named.calamity_charge": 1
+       "calamity_charge": 1
       }
      ],
      "self": "walking_tribulation",
@@ -5479,7 +5534,7 @@
      "event": "hit",
      "by": "self",
      "on": "enemy",
-     "walked_ft": 10,
+     "approached_ft": 10,
      "with": [
       "saber"
      ]
@@ -5548,6 +5603,16 @@
      "opportunity_attack"
     ]
    }
+  },
+  "tianxia.subpath.body.bojutsu.feature.staff_of_one": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ac_in_state",
+     "amount": 1,
+     "requires_self": "wielding staff"
+    }
+   ]
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.first_and_second_gates": {
    "block": "motion",
@@ -5867,7 +5932,7 @@
     {
      "event": "damage_reduced",
      "by": "self",
-     "cause": "stamina_guard",
+     "of": ["tianxia.path.body_refining.feature.stamina_guard"],
      "least": "pb"
     },
     {
@@ -6057,6 +6122,7 @@
     {
      "name": "Exact Counterweight: Intent",
      "who": "team",
+     "roller": "self|marked Resonance",
      "range_ft": 30,
      "abilities": [
       "INT",
@@ -6191,6 +6257,7 @@
     {
      "name": "Exact Counterweight: Motion",
      "who": "team",
+     "roller": "self|marked Resonance",
      "range_ft": 30,
      "abilities": [
       "STR",
@@ -6238,6 +6305,7 @@
     {
      "name": "Exact Counterweight: Intent, by its Debt",
      "who": "team",
+     "roller": "self|marked Resonance",
      "range_ft": 30,
      "abilities": [
       "INT",
@@ -6380,6 +6448,7 @@
     {
      "name": "Exact Counterweight: Motion, by its Debt",
      "who": "team",
+     "roller": "self|marked Resonance",
      "range_ft": 30,
      "abilities": [
       "STR",
@@ -10718,15 +10787,9 @@
      "dice_by_cl": [
       [
        1,
-       10,
-       1,
-       4
-      ],
-      [
-       11,
        40,
        1,
-       6
+       4
       ]
      ],
      "spend_mark": "Kindled Mark"
@@ -10770,7 +10833,7 @@
       }
      ],
      "bonus": [
-      6
+      4
      ],
      "spend_mark": "Kindled Mark"
     }
@@ -11008,7 +11071,7 @@
     {
      "event": "damage_reduced",
      "by": "self",
-     "cause": "stamina_guard",
+     "of": ["tianxia.path.body_refining.feature.stamina_guard"],
      "least": "pb"
     },
     {
@@ -15361,7 +15424,7 @@
    "block": "natural_weapon",
    "keeps_compiling": true,
    "name": "Spirit Bow",
-   "damage": "1d8",
+   "dice": "1d8",
    "damage_types": [
     "FORCE",
     "PIERCING"
@@ -15497,40 +15560,6 @@
       {
        "qi": 2
       }
-     ]
-    },
-    {
-     "name": "Corrective Pour: Turn the Bitter Current",
-     "rolls": [
-      "save"
-     ],
-     "who": "team",
-     "range_ft": 30,
-     "see": true,
-     "reaction": true,
-     "limit": "round",
-     "op": "advantage",
-     "other": "not cl above 1",
-     "while": "one_cup_beneath_heaven",
-     "costs": [
-      {}
-     ]
-    },
-    {
-     "name": "Corrective Pour: Turn the Bitter Current",
-     "rolls": [
-      "save"
-     ],
-     "who": "team",
-     "range_ft": 30,
-     "see": true,
-     "reaction": true,
-     "limit": "round",
-     "op": "reroll",
-     "other": "cl above 1",
-     "while": "one_cup_beneath_heaven",
-     "costs": [
-      {}
      ]
     }
    ]

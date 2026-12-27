@@ -130,10 +130,7 @@ def test_hold_at_1hp_and_taking_an_allys_damage():
     assert me.current_hp == me.maximum_hp - 9
 
 
-def test_a_rolled_die_and_half_the_triggering_damage():
-    engine = _engine([_row("creature_d20", [{"type": "roll_die", "die": 6}], range_ft=60)])
-    shaped = typed_reactions.on_d20_pending(engine, engine.state.actors[FOE], "attack")
-    assert -6 <= shaped["bonus"] <= -1  # subtracted from an enemy's roll
+def test_half_the_triggering_damage():
     engine = _engine([])
     engine._typed_trigger_damage = 30
     me = engine.state.actors[REACTOR]

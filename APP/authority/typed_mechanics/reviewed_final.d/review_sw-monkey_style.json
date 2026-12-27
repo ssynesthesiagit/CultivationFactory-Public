@@ -2009,11 +2009,30 @@
   "POISON_BASE_APPRAISE_THE_VENOM": {
    "effects": [
     {
-     "type": "state",
-     "name": "antidote_profile",
-     "applies_to": "self",
-     "duration": "until_long_rest",
-     "label": "Antidote Profile"
+     "type": "read_creature",
+     "applies_to": "target",
+     "facts": [
+      "poison"
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "conditions": [
+      "poisoned"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "antidote_profile",
+       "applies_to": "self",
+       "duration": "until_long_rest",
+       "label": "Antidote Profile"
+      }
+     ],
+     "states": [
+      "bears Dose Mark",
+      "bears Toxin Burden"
+     ]
     }
    ],
    "options": null,
@@ -2038,7 +2057,8 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature, corpse, object, wound, food, drink, weapon, sample, patch of terrain, or visible contamination source"
+    "text": "One creature, corpse, object, wound, food, drink, weapon, sample, patch of terrain, or visible contamination source",
+    "kind": "any_creature"
    },
    "text_sha256": "66c3e60f330ec10460bada7f9e111bcb1118ea47169612de7f113501ffb1e4e3",
    "decoded_rules_text_sha256": "39ee306edfffa683cad887972e68ed007986f760905ce0dd6318e1cf1a97eda8",

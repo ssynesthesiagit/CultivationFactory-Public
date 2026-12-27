@@ -149,7 +149,7 @@ def test_a_closed_system_is_forced_open_and_an_affliction_waits_in_a_needle():
     """Catches: a system that stays shut (or stays open once the price is paid), and an effect that is lost between its two bearers."""
     from combat.effect_endings import round_token
     subpath = "tianxia.subpath.qi.meridian_physician.feature."
-    f = Fight([subpath + "open_the_twelve_gates", subpath + "extract_and_redirect_affliction", "AIR_BASE_WIND_LASH"], cl=18, qi=30)
+    f = Fight([subpath + "open_the_twelve_gates", subpath + "extract_and_redirect_affliction", "AIR_BASE_WIND_LASH"], cl=18, qi=30, kit=kit("weapon.gun"))
     source = next(key for key, action in f.e.action_catalog.items() if action.owner_id == FOE)
     f.e._apply_condition(f.me, "condition:typed.system_sealed_air", source, FOE, expires_on=None, data={"label": "Suppressed: Air"})
     names = lambda: {c.display_name for c in f.e.legal_candidates()}
@@ -166,7 +166,7 @@ def test_a_closed_system_is_forced_open_and_an_affliction_waits_in_a_needle():
     f.e._apply_condition(f.ally, "condition:typed.poisoned", source, FOE, expires_on=round_token(f.e, 4), data={})
     f.me_uses("Extract and Redirect Affliction", ALLY)
     assert not poisoned(f.ally)
-    f.me_hits(); script(f.e, [1, 1]); f.me_uses("Redirect Affliction", FOE)
+    f.me_hits("Gun (Staff) attack"); script(f.e, [1, 1]); f.me_uses("Redirect Affliction", FOE)  # the physician's staff
     assert poisoned(f.foe) == [round_token(f.e, 4)] and not any("sealed_affliction" in c.condition_id for c in f.me.conditions.values())
 
 

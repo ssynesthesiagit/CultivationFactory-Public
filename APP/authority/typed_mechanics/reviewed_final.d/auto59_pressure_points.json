@@ -241,7 +241,10 @@
           "preview": {
            "kind": "save",
            "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
-          }
+          },
+          "checks": [
+           "Athletics"
+          ]
          },
          "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
          "duration": "until_start_of_your_next_turn"
@@ -264,7 +267,10 @@
           "preview": {
            "kind": "save",
            "group": "the next dexterity save or dexterity [acrobatics] check"
-          }
+          },
+          "checks": [
+           "Acrobatics"
+          ]
          },
          "on": "the next Dexterity save or Dexterity [Acrobatics] check",
          "duration": "until_start_of_your_next_turn"

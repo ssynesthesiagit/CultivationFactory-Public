@@ -2876,7 +2876,18 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3217b7558b6967f6aba3204980f6c9b8fc10aae70c0178f702d83031f32ee7fc",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+     ],
+     "from_cl": 6,
+     "zone": {
+      "own_ground": "self"
+     }
+    }
+   ]
   },
   "synergy.body.void": {
    "effects": [
@@ -7556,7 +7567,9 @@
      "of": [
       "TAL_FATE_TWIST_OF_FATE"
      ],
-     "plus_range_ft": 30
+     "rewrite": {
+      "range_ft": 60
+     }
     }
    ]
   },

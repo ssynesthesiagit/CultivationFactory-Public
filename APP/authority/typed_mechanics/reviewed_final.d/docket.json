@@ -106,14 +106,21 @@
      "concentration": false
     }
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "persist_without_concentration",
+     "name": "Persistent Meld",
+     "technique": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "cp": 2
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": null,
-    "trigger_reading": null
+    "economy": "no_action",
+    "button": true,
+    "needs": "concentrating"
    },
    "cost": [],
    "duration": {
@@ -121,7 +128,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": null
   },
   "tianxia.talent.fire.hungry_flame_ignite_augment": {
    "text_sha256": "db736008d42da41a2b91fcf6dd68162335c7d1349a0aeb350c798cb35980d100",

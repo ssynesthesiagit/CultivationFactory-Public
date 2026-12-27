@@ -84,6 +84,7 @@ def _move_bound(ctx: Any, row: dict[str, Any], name: str) -> None:
 
 
 def displace_object(ctx: Any, row: dict[str, Any]) -> None:
+    """Move an unattended object of a listed size and, with materials (e.g. ["wood"]), material."""
     from . import object_rules
     from . import needle
     from .history_feed import note
@@ -100,6 +101,7 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     feet, radius = int(row['distance_ft']), int(row['within_ft'])
     eligible = {o.object_id: o for o in sorted(engine.state.objects.values(), key=lambda o: o.object_id)
                 if not o.destroyed and o.unattended and (o.component or {}).get('size') in sizes
+                and (not row.get("materials") or o.component.get("material") in row["materials"])
                 and engine.grid.distance_ft(near, o.position) <= radius}
     selected = needle.ask(engine, ctx.intent,
         needle.checkpoint_id(engine, 'displace_object_subject', ctx.source, target_id), owner,

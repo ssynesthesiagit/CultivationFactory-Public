@@ -710,7 +710,9 @@
      "kind": "inscription",
      "reader": "talismans",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/72_talismans.md:41",
-     "origin": "auto10"
+     "origin": "auto10",
+     "ability": "INT",
+     "skill": "Calligrapher's Tools"
     }
    ],
    "activation": {

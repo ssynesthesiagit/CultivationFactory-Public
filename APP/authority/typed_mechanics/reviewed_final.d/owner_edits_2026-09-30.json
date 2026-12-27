@@ -296,7 +296,8 @@
       }
      ],
      "on_miss": [],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "object_target": "any"
     }
    ],
    "options": null,

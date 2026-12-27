@@ -1115,7 +1115,13 @@
        ]
       }
      ],
-     "cost": []
+     "cost": [],
+     "area": {
+      "shape": "line",
+      "size_ft": 20,
+      "width_ft": 5,
+      "centered_on_self": false
+     }
     },
     {
      "label": "Mist Basin (Water Source)",
@@ -1397,7 +1403,13 @@
         }
        ]
       }
-     ]
+     ],
+     "area": {
+      "shape": "line",
+      "size_ft": 20,
+      "width_ft": 5,
+      "centered_on_self": false
+     }
     },
     {
      "label": "Mist Basin",
@@ -3049,7 +3061,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs": "tempered_glass_body|near 5 glass surface"
    },
    "range": {
     "kind": "feet",
@@ -4442,18 +4455,18 @@
        "duration": "until_start_of_next_turn"
       },
       {
+       "type": "state",
+       "name": "conduction_circuit",
+       "label": "Conduction Circuit: laying a Charge makes you Conductive",
+       "duration": "until_start_of_next_turn"
+      },
+      {
        "type": "mark",
        "mark": "Charged",
        "applies_to": "self",
        "duration": {
         "kind": "until_start_of_your_next_turn"
        }
-      },
-      {
-       "type": "state",
-       "name": "conduction_circuit",
-       "label": "Conduction Circuit: laying a Charge makes you Conductive",
-       "duration": "until_start_of_next_turn"
       }
      ]
     }

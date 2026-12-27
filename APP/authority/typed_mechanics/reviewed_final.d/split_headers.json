@@ -114,6 +114,18 @@
       "amount": 1
      }
     }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_TRIPWIRE",
+      "TRAP_BASE_DART_MECHANISM",
+      "TRAP_BASE_ACTIVATION_TRAP"
+     ],
+     "zone": {
+      "unoccupied": true
+     }
+    }
    ]
   },
   "YANG_BASE_FORCE_THE_RISING": {

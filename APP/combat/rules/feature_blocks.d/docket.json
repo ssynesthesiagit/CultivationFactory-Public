@@ -4,7 +4,7 @@
    "block": "aura",
    "radius_ft": 10,
    "difficult": "hostile",
-   "while_stance": "Rooted Stance",
+   "while": "rooted_stance",
    "name": "Yokozuna Presence",
    "ally_cover": {
     "within_ft": 5,

@@ -452,7 +452,32 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Read the Spirit",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "any_creature",
+      "within_sense": "spiritual_sense"
+     },
+     "effects": [
+      {
+       "type": "read_creature",
+       "applies_to": "target",
+       "facts": [
+        "creature_type",
+        "compared_cl",
+        "effects"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.soul_gaze": {
    "text_sha256": "06ca058a4ec8a7937894ed6701015f68125029157365a4ac502b3946f31bd945",
@@ -470,7 +495,15 @@
    "effects": [
     {
      "type": "read_creature",
-     "applies_to": "target"
+     "applies_to": "target",
+     "facts": [
+      "hp",
+      "creature_type",
+      "path",
+      "compared_cl",
+      "defenses",
+      "effects"
+     ]
     }
    ],
    "activation": {
@@ -810,6 +843,14 @@
        "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:100"
       },
       {
+       "type": "mark",
+       "mark": "Vessel Imprint",
+       "applies_to": "ally",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
        "type": "origin_choice",
        "summon": "soul_fragment"
       }
@@ -857,9 +898,18 @@
          }
         },
         {
+         "type": "mark",
+         "mark": "Vessel Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
+        {
          "type": "escape_option",
          "guards": [
-          "mark:Resonance"
+          "mark:Resonance",
+          "mark:Vessel Imprint"
          ],
          "kind": "save",
          "abilities": [
@@ -955,6 +1005,45 @@
        "summon": "soul_fragment"
       }
      ]
+    },
+    {
+     "name": "Soul Vessel: Soul Gaze",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "target": {
+      "kind": "any_creature",
+      "requires_mark": "Vessel Imprint",
+      "unseen_exception": {
+       "mark": "Vessel Imprint",
+       "owner": "caster",
+       "range_ft": 5280
+      }
+     },
+     "effects": [
+      {
+       "type": "read_creature",
+       "applies_to": "target",
+       "facts": [
+        "hp",
+        "creature_type",
+        "path",
+        "compared_cl",
+        "defenses",
+        "effects"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1001,7 +1090,8 @@
      "applies_to": "self",
      "bar": {
       "attack": "any",
-      "saves": true
+      "saves": true,
+      "objects": true
      },
      "label": "Projected: it cannot attack or use hostile techniques",
      "duration": {
@@ -1449,7 +1539,33 @@
    "use_limit": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null
+   "min_cp_cost": null,
+   "while_active": [
+    {
+     "name": "Analyze Qi",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "any_creature",
+      "within_sense": "qi_sensing"
+     },
+     "effects": [
+      {
+       "type": "read_creature",
+       "applies_to": "target",
+       "facts": [
+        "creature_type",
+        "compared_cl",
+        "systems",
+        "effects"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath": {
    "text_sha256": "e4982c0b00e46a657e422138f5f38b14eeed057759a947d54a1b21e62194cca7",

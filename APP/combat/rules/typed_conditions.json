@@ -414,7 +414,7 @@
  "condition_id_aliases": {"condition:core.dodge": "dodge"},
  "mark_durations": {"tension mark": "until_end_of_your_next_turn", "thread line": "until_end_of_your_next_turn", "fracture mark": "until_end_of_your_next_turn", "faultline mark": "until_end_of_your_next_turn", "burden mark": "until_end_of_your_next_turn", "shadow mark": "until_start_of_your_next_turn"},
  "mark_lines": ["thread line"],
- "mark_families": {"rising": ["kindled mark", "overkindled mark", "rising mark"]},
+ "mark_families": {"hourglass": ["hourglass mark", "resonance"], "rising": ["kindled mark", "overkindled mark", "rising mark"]},
  "durations": {
   "instant": null,
   "until_end_of_turn": "END_OF_CURRENT_TURN",

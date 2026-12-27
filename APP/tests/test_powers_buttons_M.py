@@ -86,6 +86,7 @@ def test_a_word_frees_and_a_word_primes_the_next_heal():
         f = Fight([WORDS], cl=10, seed=f"M{seed}")
         f.save(ALLY, "wis", success=False, condition="charmed")
         again(f)
+        script(f.e, [2 + 6 * seed])
         took = lost(f, "Exorcising Name: Radiant", ALLY)
         free = not any(c.condition_id == "condition:typed.charmed" for c in f.e.state.actors[ALLY].conditions.values())
         assert (4 <= took <= 32) if free else took == 0

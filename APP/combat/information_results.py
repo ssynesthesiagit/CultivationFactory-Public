@@ -4,6 +4,8 @@ Providers project only facts their observer is entitled to learn. Results never
 enter team observations, targeting, public events or the underlying actor roster.
 """
 
+from .borrowed_traits import held
+
 
 def _direction(here, there):
     dx, dy, dz = [(value > 0) - (value < 0) for value in (there.x - here.x, there.y - here.y, there.z - here.z)]
@@ -11,12 +13,14 @@ def _direction(here, there):
     return (dx, dy, dz), horizontal + (" above" if dz > 0 else " below" if dz < 0 else "")
 
 
-def _effect_text(engine, held):
+def _effect_text(engine, held, reader=None):
     """One effect on a creature: its name, its source's Cultivation Level, and whether the creature's next turn ends it."""
     from .condition_names import condition_label
     from .unmaking import cultivation_level
 
     source = engine.state.actors.get(held.source_actor_id or "")
+    if reader and source:
+        return condition_label(held.condition_id) + " (" + _compared("Source CL", cultivation_level(engine, source), cultivation_level(engine, reader)) + ")"
     soon = str(held.expires_on or "").endswith("TARGET_NEXT_TURN")
     return condition_label(held.condition_id) + (f" (CL {cultivation_level(engine, source)}{', ends on its next turn' if soon else ''})" if source else "")
 
@@ -27,6 +31,7 @@ def read_creature(ctx, row):
     is below half its Hit Points), "creature_type", "conditions", "cultivation_points" (above half, at or below it, or none), "body_saves" or "body" (which of them is best and which worst),
     "guard" (which of STR, DEX and WIS resists best), "pools" (each Path pool: full, above half, below half or empty), "direction", "concealed", "hurt_us" (whether it has
     damaged the reader's side in this fight), "warded" (whether an area of its own side covers it).
+    "hp", "current_hp", "current_cp", "compared_cl", "effects" (relative Source CL), "path", "systems", "defenses", "weaknesses", "saves" (best and worst), "attack", "speeds", "body_state" and "poison".
     ``about``: "links": how it is joined to its own side; "cultivation": its Cultivation Points and what runs in it; "direction": only where
     it is from the user; "karma": what it has done to others in this fight, and to whom most."""
     from .deeds import karma
@@ -74,7 +79,7 @@ def read_creature(ctx, row):
 
 def _tell(ctx, creature, facts):
     ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(creature.entity_id,),
-                             payload={"log": f"{creature.display_name}: " + "; ".join(facts) + "."})
+                             payload={"audience_actor_ids": [ctx.actor.entity_id], "log": f"{creature.display_name}: " + "; ".join(facts) + "."})
 
 
 _CONDITIONS = ("blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "incapacitated", "paralyzed", "petrified",
@@ -111,8 +116,8 @@ def _creature_type(engine, reader, creature):
     return "creature type " + (", ".join(sorted(str(kind).title() for kind in creature.creature_types)) or "none")
 
 
-def _conditions(engine, reader, creature):
-    return "under " + (", ".join(sorted({_effect_text(engine, held) for held in creature.conditions.values()})) or "no effect")
+def _conditions(engine, reader, creature, relative=False):
+    return "under " + (", ".join(sorted({_effect_text(engine, held, reader if relative else None) for held in creature.conditions.values()})) or "no effect")
 
 
 def _level(engine, creature):
@@ -121,11 +126,13 @@ def _level(engine, creature):
     return cultivation_level(engine, creature)
 
 
-def _points(engine, reader, creature):
+def _points(engine, reader, creature, exact=False):
     from .roll_modifiers import cp_pool
 
     pool = cp_pool(creature)
     now = creature.resources.get(pool, 0) if pool else 0
+    if exact:
+        return f"{now} Cultivation Points"
     share = "at 0" if not now else "above half" if now * 2 > creature.resource_maximums.get(pool, 0) else "at or below half"
     return f"Cultivation Points {share}"
 
@@ -163,7 +170,58 @@ def _warded(engine, reader, creature):
     return "stands in " + ", ".join(names) + " of its own side" if names else "stands in no area of its own side"
 
 
-_FACTS = {"cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "hurt_us": _hurt_us, "warded": _warded,
+def _defenses(engine, reader, creature, weaknesses=False):
+    from .factory_compiler import _DAMAGE_TYPES
+    from .typed_reactions import _defenses as defenses
+
+    live = {kind: defenses(engine, creature, kind, None, None, native=True) for kind in sorted(_DAMAGE_TYPES)}
+    return "; ".join(label + " " + (", ".join(kind.title() for kind, row in live.items() if row[key]) or "none")
+                     for key, label in (("resist", "Resistances"), ("immune", "Immunities"), ("vulnerable", "Vulnerabilities"))
+                     if not weaknesses or key == "vulnerable")
+
+
+def _attack(engine, reader, creature):
+    actions = [engine.action_catalog[key] for key in creature.action_ids if key in engine.action_catalog]
+    attacks = [a for a in actions if (a.attack_bonus is not None or (a.parameters.get("typed") or {}).get("weapon"))
+               and not a.parameters.get("requires_condition") and not a.parameters.get("requires_held_weapon")]
+    return "primary attack: " + (max(attacks, key=lambda a: a.parameters.get("expected_damage") or 0).display_name if attacks else "none")
+
+
+def _body_state(engine, reader, creature):
+    from .event_filters import _in_state
+    from .typed_reactions import _ordered_generic_rows
+
+    projected = any(c.data.get("returns_to") for c in creature.conditions.values())
+    body = "projected" if projected else next((label for state, label in (("possessed", "possessed"), ("transformation", "transformed"))
+                                             if _in_state(engine, reader, creature, state)), "ordinary")
+    protected = _ordered_generic_rows(engine, creature.entity_id, "drop_to_zero")
+    return "; ".join((body + " body", "regenerating" if held(engine, creature, "regeneration") else "no regeneration",
+                      "protected at 0 HP" if protected else "no protection at 0 HP"))
+
+
+def _poison(engine, reader, creature):
+    from .typed_reactions import _typed
+
+    toxins = [c for c in creature.conditions.values() if c.condition_id == "condition:typed.poisoned"]
+    kinds = {"cultivation-grade" if _typed(engine, c.source_definition_id).get("aspect") else "ordinary" for c in toxins}
+    return "poison: " + (", ".join(sorted(kinds)) or "none")
+
+
+def _systems(engine, reader, creature):
+    from .chosen_system import _used, label
+
+    return "cultivates " + (", ".join(label(system) for system in _used(engine, creature)) or "nothing you can name")
+
+
+_FACTS = {"defenses": _defenses, "attack": _attack, "poison": _poison, "body_state": _body_state,
+          "weaknesses": lambda e, r, c: _defenses(e, r, c, weaknesses=True),
+          "hp": lambda e, r, c: f"{c.current_hp} of {c.maximum_hp} HP", "current_hp": lambda e, r, c: f"{c.current_hp} HP",
+          "current_cp": lambda e, r, c: _points(e, r, c, exact=True), "compared_cl": lambda e, r, c: _compared("Cultivation Level", _level(e, c), _level(e, r)),
+          "effects": lambda e, r, c: _conditions(e, r, c, relative=True), "systems": _systems,
+          "path": lambda e, r, c: "Path: " + (", ".join(path for pool, path in (("qi", "Qi"), ("stamina", "Body"), ("resonance", "Spirit")) if c.resource_maximums.get("resource:core." + pool)) or "none"),
+          "saves": lambda e, r, c: f"highest save {max(c.saving_throws, key=c.saving_throws.get)}, lowest {min(c.saving_throws, key=c.saving_throws.get)}",
+          "speeds": lambda e, r, c: ", ".join(f"{mode} {ft} ft" for mode, ft in {"walk": e._effective_speed(c), **held(e, c, "speeds")}.items()),
+          "cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "hurt_us": _hurt_us, "warded": _warded,
           "direction": lambda engine, reader, creature: "to the " + _direction(reader.position, creature.position)[1] + " of you", "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
           "ac": lambda engine, reader, creature: f"Armor Class {creature.armor_class}", "body": _body,
           "cl": lambda engine, reader, creature: f"Cultivation Level {_level(engine, creature)}",
@@ -174,7 +232,6 @@ _FACTS = {"cultivation_points": _points, "pools": _pools, "guard": _guard, "conc
 
 
 def _cultivation(engine, creature):
-    from .chosen_system import _used, label
     from .condition_names import condition_label
     from .resource_labels import resource_name
 
@@ -182,7 +239,7 @@ def _cultivation(engine, creature):
               for pool, amount in creature.resources.items() if pool.startswith("resource:core.")]
     running = sorted({str((held.data or {}).get("label") or condition_label(held.condition_id)) for held in creature.conditions.values()
                       if held.source_actor_id == creature.entity_id})
-    return [*(points or ["no Cultivation Points"]), "cultivates " + (", ".join(label(system) for system in _used(engine, creature)) or "nothing you can name"),
+    return [*(points or ["no Cultivation Points"]), _systems(engine, creature, creature),
             "running: " + (", ".join(running) or "nothing")]
 
 

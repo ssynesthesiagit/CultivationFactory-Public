@@ -1,5 +1,41 @@
 {
  "features": {
+  "tianxia.tradition.spirit.mudang.feature.spirit_dance": {
+   "block": "generate",
+   "resource": "trance_rhythm",
+   "max": "pb",
+   "per": "turn",
+   "on": [
+    {
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "while": "spirit_dance",
+     "self": "moved 10"
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "own_turn": true,
+     "on": "enemy",
+     "of": ["path_feature"]
+    },
+    {
+     "event": "healed",
+     "by": "self",
+     "own_turn": true,
+     "on": "ally",
+     "spent": "resource:core.resonance"
+    },
+    {
+     "event": "damage_reduced",
+     "by": "self",
+     "own_turn": true,
+     "on": "ally",
+     "spent": "resource:core.resonance"
+    }
+   ]
+  },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
    "block": "defense",
    "defenses": [
@@ -25,7 +61,7 @@
     },
     {
      "block": "generate",
-     "resource": "inner-sea_depth",
+     "resource": "inner_sea_depth",
      "max": "pb",
      "per": "round",
      "on": [

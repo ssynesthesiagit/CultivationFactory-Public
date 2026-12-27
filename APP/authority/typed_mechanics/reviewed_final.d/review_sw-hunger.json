@@ -2743,7 +2743,14 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Borrowed Voice",
+     "applies_to": "creatures_in_area",
+     "duration": "concentration"
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -2756,7 +2763,10 @@
     "kind": "feet",
     "feet": 60
    },
-   "area": null,
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   },
    "cost": [],
    "use_limit": null,
    "duration": {
@@ -2766,7 +2776,23 @@
    },
    "target": null,
    "text_sha256": "41007b5b6491a5bef5d60d309eea156e53ff882c864ab0aae07b353a04f16114",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Move Borrowed Voice",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+       "distance_ft": 30,
+       "choice": "move_voice",
+       "label": "Move Borrowed Voice"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain": {
    "effects": [

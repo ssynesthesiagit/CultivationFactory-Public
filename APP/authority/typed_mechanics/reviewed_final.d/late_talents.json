@@ -674,7 +674,8 @@
        "beside_user": true,
        "distance_ft": "any"
       }
-     ]
+     ],
+     "range_from_user": false
     }
    ],
    "options": []
@@ -1095,7 +1096,8 @@
      "type": "movement",
      "applies_to": "self",
      "distance_ft": "speed",
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "now": true
     },
     {
      "type": "extra_targets",
@@ -1209,36 +1211,13 @@
   "tianxia.talent.beauty.the_cost_of_a_second_glance": {
    "text_sha256": "1fef16265b6690490e063d66e1da05ab81527dbd8a2019d4d350ba501003318e",
    "activation": {
-    "economy": "reaction",
-    "trigger": "An enemy within 120 feet passes a save against one of your Beauty talents",
-    "source": "reviewed_final",
-    "trigger_reading": [
-     {
-      "kind": "creature_save_succeeded",
-      "range_ft": 120,
-      "where": {
-       "by": "self",
-       "aspects": [
-        "tianxia.aspect.beauty"
-       ],
-       "on": "enemy"
-      }
-     }
-    ]
+    "economy": "passive",
+    "trigger": null,
+    "source": "reviewed_final"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 9
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
-   "range": {
-    "kind": "feet",
-    "feet": 120
-   },
+   "range": null,
    "area": null,
    "target": null,
    "duration": {
@@ -1246,54 +1225,77 @@
    },
    "effects": [
     {
-     "type": "extra_targets",
-     "count": 3,
-     "exclude_first": true,
-     "range_ft": 120,
-     "bearing_mark": "Beauty Mark",
-     "prefer": "all",
-     "effects": [
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "on": "enemy",
+     "cause": "tianxia.talent.beauty.",
+     "within_ft": 120,
+     "self": "can_react",
+     "costs": [
       {
-       "type": "spend_mark",
-       "mark": "Beauty Mark",
-       "applies_to": "target"
-      },
-      {
-       "type": "extra_targets",
-       "count": 1,
-       "who": "ally",
-       "range_ft": 120,
-       "effects": [
-        {
-         "type": "granted_weapon_attack",
-         "by": "target"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "save",
-     "ability": "cha",
-     "applies_to": "target",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic"
-       ],
-       "dice": {
-        "count": 30,
-        "sides": 10
-       }
+       "resource_id": "cp",
+       "amount": 9
       }
      ],
-     "on_success": [
+     "effects": [
       {
-       "type": "half_damage",
-       "applies_to": "target"
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 3,
+         "exclude_first": true,
+         "range_ft": 120,
+         "bearing_mark": "Beauty Mark",
+         "prefer": "all",
+         "effects": [
+          {
+           "type": "spend_mark",
+           "mark": "Beauty Mark",
+           "applies_to": "target"
+          },
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "ally",
+           "range_ft": 120,
+           "effects": [
+            {
+             "type": "granted_weapon_attack",
+             "by": "target"
+            }
+           ],
+           "exclude_self": true
+          }
+         ]
+        },
+        {
+         "type": "save",
+         "ability": "cha",
+         "applies_to": "target",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic"
+           ],
+           "dice": {
+            "count": 30,
+            "sides": 10
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -1341,9 +1343,11 @@
     },
     {
      "type": "on_event",
-     "event": "effect_ended",
+     "event": [
+      "effect_ended",
+      "any_drop_to_zero"
+     ],
      "on": "enemy",
-     "condition": "captivated",
      "self": [
       "not foe 60 captivated"
      ],
@@ -1366,8 +1370,13 @@
          "applies_to": "target",
          "mark": "Unnoticed Guest"
         }
-       ]
+       ],
+       "range_ft": null
       }
+     ],
+     "conditions": [
+      "captivated",
+      null
      ]
     }
    ],
@@ -3312,7 +3321,8 @@
       {
        "type": "movement",
        "applies_to": "self",
-       "distance_ft": "speed"
+       "distance_ft": "speed",
+       "now": true
       },
       {
        "type": "extra_targets",
@@ -4219,12 +4229,13 @@
        "range_ft": 90,
        "effects": [
         {
-         "type": "mark",
-         "mark": "Banked Ember",
+         "type": "state",
          "applies_to": "target",
          "duration": {
           "kind": "until_start_of_your_next_turn"
-         }
+         },
+         "name": "passed_coal",
+         "label": "Banked Ember"
         }
        ]
       }
@@ -4240,27 +4251,24 @@
       "trigger": "The bearer of the Banked Ember is hit.",
       "trigger_reading": [
        {
-        "kind": "ally_hit",
-        "where": {
-         "subject": "marked Banked Ember"
-        }
+        "kind": "hit",
+        "self": "passed_coal"
        }
       ]
      },
      "effects": [
       {
        "type": "damage_modifier",
-       "applies_to": "ally",
+       "applies_to": "self",
        "dice": {
         "count": 12,
         "sides": 10
        }
       },
       {
-       "type": "spend_mark",
-       "mark": "Banked Ember",
-       "applies_to": "ally",
-       "count": 1
+       "type": "remove_condition",
+       "condition": "state.passed_coal",
+       "applies_to": "self"
       },
       {
        "type": "condition",
@@ -4268,7 +4276,9 @@
        "applies_to": "attacker",
        "duration": "until_end_of_your_next_turn"
       }
-     ]
+     ],
+     "lent_to": "passed_coal",
+     "free": true
     }
    ],
    "automation_coverage": "FULL"
@@ -4576,46 +4586,13 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "own_action",
+     "event": "creature_acted",
      "by": "self",
-     "action": "dodge",
-     "optional": true,
-     "costs": [
-      {
-       "resource_id": "cp",
-       "amount": 4
-      }
+     "of": [
+      "system:combat.dodge",
+      "system:combat.disengage"
      ],
-     "effects": [
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 20,
-       "effects": [
-        {
-         "type": "reaction_move",
-         "applies_to": "self",
-         "direction": "toward",
-         "distance_ft": 20,
-         "no_opportunity_attacks": true
-        },
-        {
-         "type": "choose_effects",
-         "name": "Response",
-         "group": "Response",
-         "count": 1,
-         "allow_decline": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_action",
-     "by": "self",
-     "action": "disengage",
+     "self": "not focused",
      "optional": true,
      "costs": [
       {
@@ -7178,6 +7155,27 @@
          "most": {
           "formula": "4*cl"
          }
+        },
+        {
+         "type": "if_target_state",
+         "of": "attacker",
+         "marks": [
+          "Red Thread"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Red Thread",
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "target",
+             "resource_id": "cp",
+             "flat": 3
+            }
+           ]
+          }
+         ]
         }
        ],
        "exclude_self": true
@@ -8877,12 +8875,27 @@
            "duration": "until_end_of_turn"
           },
           {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "half",
+            "conditions"
+           ]
+          },
+          {
            "type": "roll_modifier",
            "applies_to": "self",
-           "roll": "attack",
            "amount": "1d4",
            "consume": "next",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "until_start_of_your_next_turn",
+           "rolls": [
+            "attack",
+            "save_dc"
+           ],
+           "vs": "target",
+           "scope": {
+            "aspect": "tianxia.aspect.pressure_points"
+           }
           },
           {
            "type": "choose_effects",
@@ -9117,6 +9130,19 @@
      "while": "thousand_puppets"
     },
     {
+     "type": "spend_mark",
+     "mark": "Tension Mark",
+     "applies_to": "target"
+    },
+    {
+     "type": "mark",
+     "mark": "Reel In the Dancer",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_turn"
+     }
+    },
+    {
      "type": "on_summon",
      "summon": "puppet_vessel",
      "choose": "Reel In the Dancer",
@@ -9125,52 +9151,52 @@
        "type": "forced_movement",
        "applies_to": "target",
        "direction": "toward_mark",
-       "mark": "Tension Mark",
+       "mark": "Reel In the Dancer",
        "distance_ft": 35
+      },
+      {
+       "type": "if_state",
+       "target_states": [
+        "foe 5 marked Reel In the Dancer"
+       ],
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "self",
+         "roll": "attack",
+         "mode": "ADVANTAGE",
+         "consume": "next",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "state",
+         "name": "reeled_in",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "cast_technique",
+         "name": "Reel In the Dancer",
+         "of": [
+          "PUPPETRY_BASE_PUPPET_STRIKE"
+         ],
+         "paid": true,
+         "again": true,
+         "from": "target"
+        },
+        {
+         "type": "remove_condition",
+         "condition": "state.reeled_in",
+         "applies_to": "self"
+        }
+       ]
       }
      ]
     },
     {
      "type": "spend_mark",
-     "mark": "Tension Mark",
+     "mark": "Reel In the Dancer",
      "applies_to": "target"
-    },
-    {
-     "type": "if_state",
-     "target_states": [
-      "with 5 puppet_vessel"
-     ],
-     "effects": [
-      {
-       "type": "roll_modifier",
-       "applies_to": "self",
-       "roll": "attack",
-       "mode": "ADVANTAGE",
-       "consume": "next",
-       "duration": "until_end_of_turn"
-      },
-      {
-       "type": "state",
-       "name": "reeled_in",
-       "applies_to": "self",
-       "duration": "until_end_of_turn"
-      },
-      {
-       "type": "cast_technique",
-       "name": "Reel In the Dancer",
-       "of": [
-        "PUPPETRY_BASE_PUPPET_STRIKE"
-       ],
-       "at": "target",
-       "paid": true,
-       "again": true
-      },
-      {
-       "type": "remove_condition",
-       "condition": "state.reeled_in",
-       "applies_to": "self"
-      }
-     ]
     }
    ],
    "options": [],
@@ -9181,7 +9207,8 @@
      ],
      "while": "reeled_in",
      "drop": [
-      "mark"
+      "mark",
+      "origin_choice"
      ],
      "attack": {
       "on_hit": [
@@ -9197,6 +9224,9 @@
         ]
        }
       ]
+     },
+     "aim": {
+      "requires_mark": "Reel In the Dancer"
      }
     }
    ]
@@ -10367,7 +10397,7 @@
              "type": "extra_targets",
              "who": "ally",
              "exclude_self": true,
-             "count": 1,
+             "count": 2,
              "range_ft": 60,
              "sight": false,
              "effects": [
@@ -10375,7 +10405,8 @@
                "type": "gain_resource",
                "applies_to": "target",
                "resource_id": "cp",
-               "formula": "pool_spent"
+               "formula": "pool_spent",
+               "divide": true
               }
              ]
             }
@@ -10401,7 +10432,7 @@
              "type": "extra_targets",
              "who": "ally",
              "exclude_self": true,
-             "count": 1,
+             "count": 2,
              "range_ft": 60,
              "sight": false,
              "effects": [
@@ -10409,7 +10440,8 @@
                "type": "gain_resource",
                "applies_to": "target",
                "resource_id": "cp",
-               "formula": "pool_spent"
+               "formula": "pool_spent",
+               "divide": true
               }
              ]
             }
@@ -12257,31 +12289,39 @@
      ]
     },
     {
-     "type": "ac_bonus",
-     "applies_to": "target",
-     "flat": 2,
-     "duration": "minutes:1"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "target",
-     "damage_types": [
-      "radiant",
-      "force"
+     "type": "if_target_state",
+     "states": [
+      "marked Guard Star"
      ],
-     "duration": "minutes:1"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "target",
-     "roll_target": {
-      "kind": "save",
-      "against": [
-       "unwilling_spatial_transport",
-       "category:unwilling_spatial_transport"
-      ]
-     },
-     "duration": "minutes:1"
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 2,
+       "duration": "minutes:1"
+      },
+      {
+       "type": "resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant",
+        "force"
+       ],
+       "duration": "minutes:1"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "against": [
+         "unwilling_spatial_transport",
+         "category:unwilling_spatial_transport"
+        ]
+       },
+       "duration": "minutes:1"
+      }
+     ]
     },
     {
      "type": "on_event",
@@ -12301,11 +12341,73 @@
        "distance_ft": 300,
        "where": "within_5:Star Anchor",
        "optional": true
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "not marked Guard Star"
+       ],
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "any",
+         "of": [
+          "tianxia.talent.stars.the_missing_star"
+         ],
+         "count": "all"
+        }
+       ]
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "answers": [
+    {
+     "name": "Burst of the last star",
+     "lent_to": [
+      "marked Guard Star",
+      "not marked 2 Guard Star"
+     ],
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A hit extinguishes a star",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "self": "bears Borrowed Orbit"
+       }
+      }
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "range_ft": 10,
+       "sight": false,
+       "choose": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sword.sheathe_the_whole_formation": {
    "text_sha256": "ee7276c04288f2c31963b12d798f918675ffbcfbf35530a865fe08bdedd3b7e3",
@@ -13629,9 +13731,6 @@
      "type": "on_event",
      "event": "structure_destroyed",
      "by": "self",
-     "with": [
-      "TAL_VOID_VOID_NEEDLE"
-     ],
      "costs": [
       {
        "resource_id": "cp",
@@ -13658,6 +13757,9 @@
         }
        ]
       }
+     ],
+     "with": [
+      "TAL_VOID_VOID_NEEDLE"
      ]
     }
    ],
@@ -13814,13 +13916,16 @@
    ],
    "use_limit": null,
    "range": {
-    "kind": "special",
-    "text": "Command Range"
+    "kind": "feet",
+    "feet": 120
    },
    "area": null,
    "target": {
     "kind": "enemy",
-    "requires_state": "hemmed"
+    "requires_state": [
+     "hemmed",
+     "inside Press the Opening"
+    ]
    },
    "duration": {
     "kind": "instant"
@@ -13886,7 +13991,8 @@
         }
        ]
       }
-     ]
+     ],
+     "requires_state": "inside Press the Opening"
     },
     {
      "type": "on_event",
@@ -14531,8 +14637,7 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final",
-    "needs": "foe 180 severity 2"
+    "source": "reviewed_final"
    },
    "cost": [
     [
@@ -14563,9 +14668,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside wind weather|severity 2"
-       ],
+       "requires_state": "severity 2 wind weather",
        "effects": [
         {
          "type": "save",
@@ -14616,9 +14719,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "wind weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 wind weather"
     },
     {
      "label": "Rain",
@@ -14629,9 +14734,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside rain weather|severity 2"
-       ],
+       "requires_state": "severity 2 rain weather",
        "effects": [
         {
          "type": "save",
@@ -14683,9 +14786,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "rain weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 rain weather"
     },
     {
      "label": "Cold",
@@ -14696,9 +14801,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside cold weather|severity 2"
-       ],
+       "requires_state": "severity 2 cold weather",
        "effects": [
         {
          "type": "save",
@@ -14739,9 +14842,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "cold weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 cold weather"
     },
     {
      "label": "Heat",
@@ -14752,9 +14857,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside heat weather|severity 2"
-       ],
+       "requires_state": "severity 2 heat weather",
        "effects": [
         {
          "type": "save",
@@ -14802,9 +14905,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "heat weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 heat weather"
     },
     {
      "label": "Dry",
@@ -14815,9 +14920,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside dry weather|severity 2"
-       ],
+       "requires_state": "severity 2 dry weather",
        "effects": [
         {
          "type": "save",
@@ -14859,9 +14962,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "dry weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 dry weather"
     },
     {
      "label": "Thunder",
@@ -14872,9 +14977,7 @@
        "count": "any",
        "choose": false,
        "range_ft": 180,
-       "requires_state": [
-        "2 of inside thunder weather|severity 2"
-       ],
+       "requires_state": "severity 2 thunder weather",
        "effects": [
         {
          "type": "save",
@@ -14915,9 +15018,11 @@
        "radius_ft": 180,
        "severity": 2,
        "steps": 1,
-       "count": 1
+       "count": 1,
+       "area_name": "thunder weather"
       }
-     ]
+     ],
+     "needs": "foe 180 severity 2 thunder weather"
     }
    ]
   },

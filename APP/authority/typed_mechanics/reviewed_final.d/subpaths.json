@@ -3669,7 +3669,7 @@
      "free_use": [
       {
        "of": [
-        "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement"
+        "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement+dream_ascension"
        ],
        "once": "fight",
        "costless": true,
@@ -4470,7 +4470,7 @@
        "duration": "until_start_of_your_next_turn",
        "label": "Foxfire Double",
        "rule": {
-        "attacked_with": "disadvantage"
+        "attacked_with": "DISADVANTAGE"
        }
       }
      ]
@@ -4505,7 +4505,7 @@
        "duration": "until_start_of_your_next_turn",
        "label": "Foxfire Double",
        "rule": {
-        "attacked_with": "disadvantage"
+        "attacked_with": "DISADVANTAGE"
        }
       }
      ]
@@ -5809,7 +5809,7 @@
      "once_group": "crushing_water",
      "costs": [
       {
-       "resource_id": "resource:named.inner-sea_depth",
+       "resource_id": "resource:named.inner_sea_depth",
        "amount": 1
       }
      ],
@@ -6051,10 +6051,9 @@
     {
      "type": "on_event",
      "event": "damaged",
-     "once_group": "ambush",
+     "once_group": "modifier:ambush",
      "by": "self",
      "on": "enemy",
-     "subject": "unwritten",
      "own_turn": true,
      "effects": [
       {
@@ -6090,7 +6089,8 @@
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
-     "limit": "once_per_turn"
+     "limit": "once_per_turn",
+     "had_condition": "unwritten"
     }
    ],
    "options": null,
@@ -6131,7 +6131,7 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "own_hit",
+     "event": "attacked",
      "by": "self",
      "on": "enemy",
      "weapon": true,
@@ -6150,55 +6150,11 @@
        ],
        "effects": [
         {
-         "type": "if_condition",
-         "condition": "unwritten",
+         "type": "state",
+         "name": "committed_strike",
+         "label": "Between-Thought Strike",
          "applies_to": "target",
-         "else": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "psychic"
-           ],
-           "dice_by_cl": [
-            [
-             1,
-             9,
-             1,
-             6
-            ],
-            [
-             10,
-             17,
-             2,
-             6
-            ],
-            [
-             18,
-             40,
-             3,
-             6
-            ]
-           ]
-          }
-         ],
-         "effects": []
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "rider_step",
-         "distance_ft": 10,
-         "no_oa": true,
-         "applies_to": "self"
-        },
-        {
-         "type": "spend_mark",
-         "applies_to": "target",
-         "mark": "Unwritten Trace"
+         "expires_on": "END_OF_CURRENT_TURN"
         }
        ]
       }
@@ -6206,7 +6162,7 @@
     },
     {
      "type": "on_event",
-     "event": "creature_save_failed",
+     "event": "save_forced",
      "by": "self",
      "on": "enemy",
      "of": [
@@ -6227,57 +6183,111 @@
        ],
        "effects": [
         {
-         "type": "if_condition",
-         "condition": "unwritten",
+         "type": "state",
+         "name": "committed_strike",
+         "label": "Between-Thought Strike",
          "applies_to": "target",
-         "else": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "psychic"
-           ],
-           "dice_by_cl": [
-            [
-             1,
-             9,
-             1,
-             6
-            ],
-            [
-             10,
-             17,
-             2,
-             6
-            ],
-            [
-             18,
-             40,
-             3,
-             6
-            ]
-           ]
-          }
-         ],
-         "effects": []
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "rider_step",
-         "distance_ft": 10,
-         "no_oa": true,
-         "applies_to": "self"
-        },
-        {
-         "type": "spend_mark",
-         "applies_to": "target",
-         "mark": "Unwritten Trace"
+         "expires_on": "END_OF_CURRENT_TURN"
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "hit",
+      "creature_save_failed"
+     ],
+     "by": "self",
+     "on": "enemy",
+     "subject": "committed_strike",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "applies_to": "target",
+       "mark": "Unwritten Trace"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "state.committed_strike"
+       ],
+       "select": "any"
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "not unwritten"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           1,
+           6
+          ],
+          [
+           10,
+           17,
+           2,
+           6
+          ],
+          [
+           18,
+           40,
+           3,
+           6
+          ]
+         ],
+         "modifier_once": "ambush",
+         "modifier_once_period": "turn"
+        }
+       ]
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "no_oa": true,
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "missed",
+      "creature_save_succeeded"
+     ],
+     "by": "self",
+     "on": "enemy",
+     "subject": "committed_strike",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "applies_to": "target",
+       "mark": "Unwritten Trace"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "state.committed_strike"
+       ],
+       "select": "any"
       }
      ]
     }
@@ -8749,7 +8759,7 @@
      "limit": "once_per_turn",
      "name": "Thunder Edge (free)",
      "while": "living_tribulation",
-     "once_group": "edge_free",
+     "once_group": "edge",
      "effects": [
       {
        "type": "damage",
@@ -8859,7 +8869,8 @@
         }
        ]
       }
-     ]
+     ],
+     "unless": "living_tribulation"
     }
    ],
    "activation": {
@@ -11893,155 +11904,170 @@
        "reach_ft": 30
       },
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
+       "type": "each_area",
+       "area": "Echo Position",
        "count": 3,
-       "on_hit": [
+       "sequence_ft": 30,
+       "uses_up": true,
+       "effects": [
         {
-         "type": "if_marked",
-         "mark": "Three-Step Hit",
-         "applies_to": "target",
-         "effects": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "psychic",
-            "force",
-            "slashing",
-            "necrotic"
-           ],
-           "dice": {
-            "count": 2,
-            "sides": 8
-           }
-          }
-         ]
-        },
-        {
-         "type": "if_not_marked",
-         "mark": "Three-Step Hit",
-         "effects": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "psychic",
-            "force",
-            "slashing",
-            "necrotic"
-           ],
-           "dice": {
-            "count": 3,
-            "sides": 8
-           }
-          }
-         ]
-        },
-        {
-         "type": "mark",
-         "mark": "Three-Step Hit",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_turn"
-         }
-        },
-        {
-         "type": "choose_effects",
-         "name": "Step to an Echo Position",
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
          "count": 1,
-         "allow_decline": true,
-         "options": [
+         "on_hit": [
           {
-           "label": "Spiritual step",
+           "type": "if_marked",
+           "mark": "Three-Step Hit",
+           "applies_to": "target",
            "effects": [
             {
-             "type": "teleport",
-             "applies_to": "self",
-             "distance_ft": 30,
-             "no_opportunity_attacks": true,
-             "where": "echo position"
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "psychic",
+              "force",
+              "slashing",
+              "necrotic"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 8
+             }
             }
            ]
-          }
-         ]
-        }
-       ],
-       "on_miss": [
-        {
-         "type": "choose_effects",
-         "name": "Step to an Echo Position",
-         "count": 1,
-         "allow_decline": true,
-         "options": [
+          },
           {
-           "label": "Spiritual step",
+           "type": "if_not_marked",
+           "mark": "Three-Step Hit",
            "effects": [
             {
-             "type": "teleport",
-             "applies_to": "self",
-             "distance_ft": 30,
-             "no_opportunity_attacks": true,
-             "where": "echo position"
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "psychic",
+              "force",
+              "slashing",
+              "necrotic"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
             }
            ]
-          }
-         ]
-        }
-       ],
-       "after_hits": 3,
-       "after_hits_effects": [
-        {
-         "type": "if_marked",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "effects": [
+          },
           {
-           "type": "save",
-           "ability": "cha",
-           "dc": "technique_save_dc",
+           "type": "mark",
+           "mark": "Three-Step Hit",
            "applies_to": "target",
-           "on_fail": [
+           "duration": {
+            "kind": "until_end_of_turn"
+           },
+           "stacking": 3
+          },
+          {
+           "type": "choose_effects",
+           "name": "Step to an Echo Position",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
             {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "halved": true,
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            },
-            {
-             "type": "disadvantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "save",
-              "next": true,
-              "abilities": [
-               "INT",
-               "WIS",
-               "CHA"
-              ]
-             },
-             "on": "its next saves",
-             "harmful": true,
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "label": "Spiritual step",
+             "effects": [
+              {
+               "type": "teleport",
+               "applies_to": "self",
+               "distance_ft": 30,
+               "no_opportunity_attacks": true,
+               "where": "origin"
+              }
+             ]
             }
+           ]
+          },
+          {
+           "type": "if_state",
+           "target_states": [
+            "marked 3 Three-Step Hit"
            ],
-           "on_success": [
+           "effects": [
             {
-             "type": "reaction_denied",
+             "type": "if_marked",
+             "mark": "Resonance",
              "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "effects": [
+              {
+               "type": "save",
+               "ability": "cha",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "reaction_denied",
+                 "applies_to": "target",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                },
+                {
+                 "type": "speed",
+                 "applies_to": "target",
+                 "halved": true,
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                },
+                {
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "abilities": [
+                   "INT",
+                   "WIS",
+                   "CHA"
+                  ]
+                 },
+                 "on": "its next saves",
+                 "harmful": true,
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "reaction_denied",
+                 "applies_to": "target",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ]
             }
            ]
           }
-         ]
+         ],
+         "on_miss": [
+          {
+           "type": "choose_effects",
+           "name": "Step to an Echo Position",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Spiritual step",
+             "effects": [
+              {
+               "type": "teleport",
+               "applies_to": "self",
+               "distance_ft": 30,
+               "no_opportunity_attacks": true,
+               "where": "origin"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "applies_to": "target"
         }
-       ],
-       "applies_to": "target"
+       ]
       }
      ],
      "range": {
@@ -12058,75 +12084,176 @@
        "reach_ft": 30
       },
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "damage_types": [
-          "psychic",
-          "force",
-          "slashing",
-          "necrotic"
-         ],
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "applies_to": "target"
-        }
-       ],
-       "applies_to": "target"
-      },
-      {
-       "type": "choose_effects",
-       "name": "Step to an Echo Position",
-       "count": 1,
-       "allow_decline": true,
-       "options": [
-        {
-         "label": "Spiritual step",
-         "effects": [
-          {
-           "type": "teleport",
-           "applies_to": "self",
-           "distance_ft": 30,
-           "no_opportunity_attacks": true,
-           "where": "echo position"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "extra_targets",
-       "count": 2,
-       "who": "hostile",
-       "range_ft": 30,
-       "exclude_first": true,
+       "type": "each_area",
+       "area": "Echo Position",
+       "count": 3,
+       "sequence_ft": 30,
+       "uses_up": true,
        "effects": [
         {
-         "type": "attack",
-         "attack_kind": "cultivation_melee",
+         "type": "extra_targets",
          "count": 1,
-         "on_hit": [
+         "who": "hostile",
+         "range_ft": 30,
+         "effects": [
           {
-           "type": "damage",
-           "damage_types": [
-            "psychic",
-            "force",
-            "slashing",
-            "necrotic"
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "if_marked",
+             "mark": "Three-Step Hit",
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "psychic",
+                "force",
+                "slashing",
+                "necrotic"
+               ],
+               "dice": {
+                "count": 2,
+                "sides": 8
+               }
+              }
+             ]
+            },
+            {
+             "type": "if_not_marked",
+             "mark": "Three-Step Hit",
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "psychic",
+                "force",
+                "slashing",
+                "necrotic"
+               ],
+               "dice": {
+                "count": 3,
+                "sides": 8
+               }
+              }
+             ]
+            },
+            {
+             "type": "mark",
+             "mark": "Three-Step Hit",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_turn"
+             },
+             "stacking": 3
+            },
+            {
+             "type": "choose_effects",
+             "name": "Step to an Echo Position",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Spiritual step",
+               "effects": [
+                {
+                 "type": "teleport",
+                 "applies_to": "self",
+                 "distance_ft": 30,
+                 "no_opportunity_attacks": true,
+                 "where": "origin"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 Three-Step Hit"
+             ],
+             "effects": [
+              {
+               "type": "if_marked",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "effects": [
+                {
+                 "type": "save",
+                 "ability": "cha",
+                 "dc": "technique_save_dc",
+                 "applies_to": "target",
+                 "on_fail": [
+                  {
+                   "type": "reaction_denied",
+                   "applies_to": "target",
+                   "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  },
+                  {
+                   "type": "speed",
+                   "applies_to": "target",
+                   "halved": true,
+                   "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  },
+                  {
+                   "type": "disadvantage",
+                   "applies_to": "target",
+                   "roll_target": {
+                    "kind": "save",
+                    "next": true,
+                    "abilities": [
+                     "INT",
+                     "WIS",
+                     "CHA"
+                    ]
+                   },
+                   "on": "its next saves",
+                   "harmful": true,
+                   "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  }
+                 ],
+                 "on_success": [
+                  {
+                   "type": "reaction_denied",
+                   "applies_to": "target",
+                   "expires_on": "START_OF_TARGET_NEXT_TURN"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
            ],
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
+           "on_miss": [
+            {
+             "type": "choose_effects",
+             "name": "Step to an Echo Position",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Spiritual step",
+               "effects": [
+                {
+                 "type": "teleport",
+                 "applies_to": "self",
+                 "distance_ft": 30,
+                 "no_opportunity_attacks": true,
+                 "where": "origin"
+                }
+               ]
+              }
+             ]
+            }
+           ],
            "applies_to": "target"
           }
-         ],
-         "applies_to": "target"
+         ]
         }
        ]
       }
@@ -12163,7 +12290,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
@@ -12947,10 +13076,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "fear"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13001,10 +13134,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "fear"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13068,10 +13205,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "courage"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13136,10 +13277,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "courage"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13200,10 +13345,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "rage"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13265,10 +13414,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "rage"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13311,10 +13464,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "loyalty"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13358,10 +13515,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "loyalty"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13404,10 +13565,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "calm"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13451,10 +13616,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "calm"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13497,10 +13666,14 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "attachment"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13544,10 +13717,14 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "attachment"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13587,10 +13764,19 @@
          }
         },
         {
-         "type": "gain_resource",
+         "type": "keep_kind",
          "applies_to": "self",
          "resource_id": "resource:named.stolen_sentiment",
-         "flat": 1
+         "from": "choice",
+         "among": [
+          "love",
+          "joy",
+          "grief",
+          "shame",
+          "hatred",
+          "other"
+         ],
+         "count": 1
         }
        ],
        "on_success": []
@@ -13631,10 +13817,19 @@
              }
             },
             {
-             "type": "gain_resource",
+             "type": "keep_kind",
              "applies_to": "self",
              "resource_id": "resource:named.stolen_sentiment",
-             "flat": 1
+             "from": "choice",
+             "among": [
+              "love",
+              "joy",
+              "grief",
+              "shame",
+              "hatred",
+              "other"
+             ],
+             "count": 1
             }
            ],
            "on_success": []
@@ -13651,6 +13846,12 @@
     {
      "label": "Use a Stolen Sentiment: implant it in a willing creature",
      "effects": [
+      {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1
+      },
       {
        "type": "remove_condition",
        "applies_to": "target",
@@ -13713,6 +13914,12 @@
      "label": "Use a Stolen Sentiment: Advantage on your next attack roll",
      "effects": [
       {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1
+      },
+      {
        "type": "advantage",
        "applies_to": "self",
        "roll_target": {
@@ -13744,6 +13951,12 @@
      "label": "Use a Stolen Sentiment: Advantage on your next saving throw",
      "effects": [
       {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1
+      },
+      {
        "type": "advantage",
        "applies_to": "self",
        "roll_target": {
@@ -13774,6 +13987,12 @@
     {
      "label": "Use a Stolen Sentiment: Advantage on your next Cultivation Check",
      "effects": [
+      {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1
+      },
       {
        "type": "advantage",
        "applies_to": "self",
@@ -13809,6 +14028,12 @@
      "label": "Use a Stolen Sentiment: the next Emotional Pulse against its owner",
      "effects": [
       {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1
+      },
+      {
        "type": "state",
        "name": "heart_key",
        "label": "The next Emotional Pulse against someone you stole from has a higher save DC",
@@ -13838,6 +14063,19 @@
      "label": "Use a Stolen Sentiment: Temporary Hit Points",
      "effects": [
       {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.stolen_sentiment",
+       "count": 1,
+       "among": [
+        "courage",
+        "loyalty",
+        "love",
+        "joy",
+        "calm"
+       ]
+      },
+      {
        "type": "temp_hp",
        "applies_to": "target",
        "formula": "double_pb"
@@ -13856,35 +14094,64 @@
      ],
      "target": {
       "kind": "ally_or_self"
-     }
+     },
+     "needs": "kept courage stolen_sentiment|kept loyalty stolen_sentiment|kept love stolen_sentiment|kept joy stolen_sentiment|kept calm stolen_sentiment"
     },
     {
      "label": "Use a Stolen Sentiment: a dread feeling",
      "effects": [
       {
-       "type": "save",
-       "ability": "wis",
-       "applies_to": "target",
-       "on_fail": [
+       "type": "choose_effects",
+       "name": "The feeling",
+       "count": 1,
+       "options": [
         {
-         "type": "choose_effects",
-         "name": "The feeling",
-         "count": 1,
-         "options": [
+         "label": "Fear",
+         "effects": [
           {
-           "label": "Fear",
-           "effects": [
+           "type": "use_kept",
+           "applies_to": "self",
+           "resource_id": "resource:named.stolen_sentiment",
+           "count": 1,
+           "among": [
+            "fear"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
             {
              "type": "condition",
              "condition": "frightened",
              "applies_to": "target",
              "duration": "until_start_of_your_next_turn"
             }
+           ],
+           "on_success": []
+          }
+         ],
+         "while": "kept fear stolen_sentiment"
+        },
+        {
+         "label": "Grief or Shame",
+         "effects": [
+          {
+           "type": "use_kept",
+           "applies_to": "self",
+           "resource_id": "resource:named.stolen_sentiment",
+           "count": 1,
+           "among": [
+            "grief",
+            "shame"
            ]
           },
           {
-           "label": "Grief or Shame",
-           "effects": [
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
             {
              "type": "roll_modifier",
              "applies_to": "target",
@@ -13896,11 +14163,30 @@
              "consume": "next",
              "duration": "until_start_of_your_next_turn"
             }
+           ],
+           "on_success": []
+          }
+         ],
+         "while": "kept grief stolen_sentiment|kept shame stolen_sentiment"
+        },
+        {
+         "label": "Rage or Hatred",
+         "effects": [
+          {
+           "type": "use_kept",
+           "applies_to": "self",
+           "resource_id": "resource:named.stolen_sentiment",
+           "count": 1,
+           "among": [
+            "rage",
+            "hatred"
            ]
           },
           {
-           "label": "Rage or Hatred",
-           "effects": [
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
             {
              "type": "condition",
              "condition": "goaded_by_rage",
@@ -13913,12 +14199,13 @@
              },
              "duration": "until_start_of_your_next_turn"
             }
-           ]
+           ],
+           "on_success": []
           }
-         ]
+         ],
+         "while": "kept rage stolen_sentiment|kept hatred stolen_sentiment"
         }
-       ],
-       "on_success": []
+       ]
       }
      ],
      "activation": {
@@ -13933,8 +14220,9 @@
       ]
      ],
      "target": {
-      "kind": "one_creature"
-     }
+      "kind": "any_creature"
+     },
+     "needs": "kept fear stolen_sentiment|kept grief stolen_sentiment|kept shame stolen_sentiment|kept rage stolen_sentiment|kept hatred stolen_sentiment"
     }
    ],
    "modifier": null,

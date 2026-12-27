@@ -3176,24 +3176,7 @@
   "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
    "text_sha256": "38c86539f4b340b41fd7f50e9d124320d5fd4bf9c2349989ba68c26390115a6d",
    "modifier": null,
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "technique_paid",
-     "by": "self",
-     "least": 2,
-     "limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "resource_id": "resource:core.qi",
-       "flat": 1,
-       "formula": "none"
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,

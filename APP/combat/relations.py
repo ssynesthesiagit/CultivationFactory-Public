@@ -307,7 +307,7 @@ def _rows(action: Any) -> list[dict[str, Any]]:
 
 
 def _attacks(action: Any) -> bool:
-    return any(row.get("type") == "attack" for row in _rows(action))
+    return any(row.get("type") in ("attack", "object_attack") for row in _rows(action))
 
 
 def _forces_damaging_save(action: Any) -> bool:
@@ -342,9 +342,13 @@ def _spared(engine: Any, holder: Any, held: Any, bar: dict[str, Any]) -> str | N
 
 
 def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A bar with objects: true also prevents using equipment or interacting with objects."""
     if action is not None and silenced(engine, actor, action.source_definition_id):
         return False
     for _, held, bar in bars(actor):
+        if bar.get("objects") and action and (action.target_kind == "OBJECT" or any(row.get("type") in (
+                "grab_improvised", "handle_item", "equipment_grip", "pickup_item", "drop_item", "recover_weapon", "take_weapon") for row in _rows(action))):
+            return False
         if bar.get("one_activity"):
             from .hold_position import moved_ft
 

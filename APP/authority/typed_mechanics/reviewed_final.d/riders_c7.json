@@ -330,14 +330,6 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "bleeding"
-      },
-      {
-       "type": "mark",
-       "mark": "Thorn Wound",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
       }
      ],
      "on_success": [
@@ -650,14 +642,16 @@
      "rule": {
       "no_actions": true,
       "no_reactions": true,
-      "speed_zero": true
+      "speed_zero": true,
+      "falls_at_zero": true
      },
      "anchored": true,
      "on_expire": [
       {
        "type": "healing",
        "applies_to": "self",
-       "max_hp_divisor": 2
+       "max_hp_divisor": 2,
+       "to_half": true
       },
       {
        "type": "stand_up",
@@ -721,12 +715,9 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "formula": "5*cl"
+     ],
+     "absorbs": "5*cl",
+     "most": "5*cl"
     },
     {
      "type": "ac_becomes",
@@ -761,7 +752,8 @@
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "model_v2",
    "text_sha256": "9a290ec37825238d16b0bda06729ce4de3ed754edb7cc2d682397eda691e56da",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "once": "scene"
   },
   "tianxia.subpath.body.bone_monarch.feature.unbroken_bones": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6798,7 +6790,10 @@
    "area": {
     "shape": "cone",
     "size_ft": 30,
-    "centered_on_self": false
+    "centered_on_self": false,
+    "size_ft_by_size": {
+     "Huge": 40
+    }
    },
    "target": null,
    "duration": {
@@ -8649,19 +8644,15 @@
     "trigger": "A creature within 30 feet is hit by a ranged attack or would be moved at least 10 feet against its will.",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_reading": [
-     {
-      "kind": "ally_damaged",
-      "range_ft": 30,
-      "ranged_only": true,
-      "includes_self": true
-     },
-     {
-      "kind": "ally_forced_moved",
-      "range_ft": 30,
-      "min_move_ft": 10
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "includes_self": true,
+     "where": {
+      "attack": true,
+      "melee": false
      }
-    ]
+    }
    },
    "header_economy": true,
    "cost": [
@@ -8693,24 +8684,20 @@
      "formula": "key_ability_modifier"
     },
     {
-     "type": "forced_movement",
-     "applies_to": "target",
-     "flat": -20,
-     "distance_ft": 20
-    },
-    {
      "type": "on_event",
      "event": "damage_reduced",
      "by": "self",
-     "cause": "tianxia.subpath.body.heaven_binding_chain_body.feature.guardian_chain",
+     "of": [
+      "tianxia.subpath.body.heaven_binding_chain_body.feature.guardian_chain"
+     ],
      "to_zero": true,
      "answers_own": true,
      "effects": [
       {
-       "type": "movement",
+       "type": "forced_movement",
        "applies_to": "target",
        "distance_ft": 10,
-       "no_opportunity_attacks": true
+       "direction": "toward"
       }
      ]
     }
@@ -8722,7 +8709,47 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "d1e22f2830b4233f08fe4c76132a6d602f73d2268c31b437b1ae843aae101ffd",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Anchor the Body",
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": {
+       "kind": "ally_forced_moved",
+       "range_ft": 30,
+       "min_move_ft": 10
+      }
+     },
+     "use_limit": "once_per_round",
+     "cost": [
+      [
+       {
+        "resource": "stamina",
+        "amount": 2,
+        "amount_formula": null
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": -20,
+       "distance_ft": 20
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 5,
+       "only_if_zero": true
+      }
+     ],
+     "once": "round"
+    }
+   ],
+   "once": "round"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.heaven_binding_prison": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8839,7 +8866,7 @@
     },
     {
      "type": "bound_object",
-     "name": "Heaven-Binding Prison central Anchor",
+     "name": "Prison central Anchor",
      "kind": "anchor",
      "material": "chain",
      "blocks": true,
@@ -9712,24 +9739,66 @@
     "trigger": "You are affected by a ranged attack, line, cone, burst, other area effect, or hostile technique that forces a save and deals a valid stored type.",
     "requirement": null,
     "source": "reviewed",
-    "trigger_reading": {
-     "kind": "damaged",
-     "damage_types": [
-      "acid",
-      "cold",
-      "fire",
-      "force",
-      "lightning",
-      "necrotic",
-      "poison",
-      "psychic",
-      "radiant",
-      "thunder"
-     ],
-     "where": {
-      "melee": false
+    "trigger_reading": [
+     {
+      "kind": "damaged",
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "poison",
+       "psychic",
+       "radiant",
+       "thunder"
+      ],
+      "where": {
+       "attack": true,
+       "melee": false
+      }
+     },
+     {
+      "kind": "damaged",
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "poison",
+       "psychic",
+       "radiant",
+       "thunder"
+      ],
+      "where": {
+       "area": true
+      }
+     },
+     {
+      "kind": "damaged",
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "poison",
+       "psychic",
+       "radiant",
+       "thunder"
+      ],
+      "where": {
+       "from_save": [
+        "any"
+       ],
+       "by": "enemy"
+      }
      }
-    }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -10446,7 +10515,12 @@
     },
     {
      "type": "on_event",
-     "event": "attacked",
+     "event": [
+      "creature_acted",
+      "reaction_used",
+      "technique_used",
+      "paid"
+     ],
      "by": "enemy",
      "to": "actor",
      "mark": "Echoing",
@@ -10492,86 +10566,6 @@
      "to": "actor",
      "mark": "Echoing",
      "least": 10,
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Echoing",
-       "applies_to": "target"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "thunder"
-       ],
-       "dice": {
-        "count": 3,
-        "sides": 8
-       }
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "its next Concentration saving throw",
-       "roll_target": {
-        "kind": "concentration",
-        "next": true
-       },
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "technique_used",
-     "by": "enemy",
-     "to": "actor",
-     "mark": "Echoing",
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Echoing",
-       "applies_to": "target"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "thunder"
-       ],
-       "dice": {
-        "count": 3,
-        "sides": 8
-       }
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "its next Concentration saving throw",
-       "roll_target": {
-        "kind": "concentration",
-        "next": true
-       },
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "paid",
-     "by": "enemy",
-     "to": "actor",
-     "mark": "Echoing",
      "effects": [
       {
        "type": "spend_mark",
@@ -10688,7 +10682,7 @@
      "effects": [
       {
        "type": "save",
-       "applies_to": "creatures_in_area",
+       "applies_to": "enemies_in_area",
        "ability": "con",
        "on_fail": [
         {
@@ -10743,9 +10737,7 @@
          "duration": "until_start_of_next_turn",
          "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
-       ],
-       "exclude_self": true,
-       "recipient_text": "The aspect originates from you and affects every other creature in the area. Allies are affected."
+       ]
       }
      ]
     }
@@ -10957,7 +10949,8 @@
           }
          ]
         }
-       ]
+       ],
+       "learn": 3
       }
      ]
     },
@@ -11197,7 +11190,8 @@
              }
             ]
            }
-          ]
+          ],
+          "learn": 4
          }
         ]
        },
@@ -14326,8 +14320,8 @@
      ],
      "by": "self",
      "answers_own": true,
-     "with": [
-      "unarmed form"
+     "of": [
+      "unarmed"
      ]
     },
     {
@@ -15335,6 +15329,12 @@
            "sides": 6
           },
           "dice_by_cl": [
+           [
+            10,
+            17,
+            2,
+            6
+           ],
            [
             18,
             40,
@@ -17200,7 +17200,8 @@
     "source": "reviewed",
     "trigger_reading": {
      "kind": "missed",
-     "melee_only": true
+     "melee_only": true,
+     "source_within_reach": true
     }
    },
    "header_economy": true,
@@ -17555,7 +17556,8 @@
          "damage_types": [
           "bludgeoning"
          ],
-         "formula": "pb"
+         "formula": "pb",
+         "collision": "surface"
         },
         {
          "type": "save",
@@ -17661,16 +17663,16 @@
         "restrained"
        ],
        "abilities": []
+      },
+      "reaction_grant": {
+       "grant": "free",
+       "covers": {
+        "features": [
+         "tianxia.subpath.body.jujutsu.feature.redirect_force"
+        ]
+       }
       }
-     },
-     "free_use": [
-      {
-       "of": [
-        "Redirect Force"
-       ],
-       "once": "round"
-      }
-     ]
+     }
     },
     {
      "type": "disadvantage",
@@ -17718,7 +17720,10 @@
        "kind": "missed",
        "where": {
         "melee": true,
-        "self": "empty_body"
+        "self": [
+         "empty_body",
+         "not miss_turned"
+        ]
        }
       }
      },
@@ -17728,6 +17733,13 @@
      "effects": [
       {
        "type": "redirect_miss"
+      },
+      {
+       "type": "state",
+       "name": "miss_turned",
+       "label": "Miss turned aside",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }
@@ -19039,7 +19051,8 @@
    "area": null,
    "target": {
     "kind": "any_creature",
-    "text": "One creature you are Grappling"
+    "text": "One creature you are Grappling",
+    "requires_state": "held"
    },
    "duration": {
     "kind": "instant",
@@ -19667,7 +19680,10 @@
     "source": "printed_action_type",
     "trigger_reading": [
      {
-      "kind": "hit"
+      "kind": "damaged",
+      "where": {
+       "attack": true
+      }
      },
      {
       "kind": "damaged",
@@ -21476,7 +21492,60 @@
     "effects": []
    },
    "text_sha256": "7a6a67942416f2193b0edc9e0aea91b317c3ab679434d3fca5611640e7f73602",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.phoenix_rebirth_body.feature.ash_shedding_reversal"
+     ],
+     "rewrite": {
+      "for": {},
+      "option": {
+       "abilities": [],
+       "against": [
+        "paralyzed",
+        "stunned"
+       ]
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.body.phoenix_rebirth_body.feature.ash_shedding_reversal"
+     ],
+     "rewrite": {
+      "for": {},
+      "option": {
+       "abilities": [],
+       "against": [
+        "petrified"
+       ],
+       "costs": [
+        {
+         "rebirth_ember": 3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.body.phoenix_rebirth_body.feature.ash_shedding_reversal"
+     ],
+     "rewrite": {
+      "for": {
+       "abilities": [
+        "STR",
+        "DEX",
+        "CON"
+       ]
+      },
+      "except_against": [
+       "petrified"
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.rebirth_from_cinders": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -21847,7 +21916,8 @@
        "resource_id": "resource:named.momentum",
        "flat": 1
       }
-     ]
+     ],
+     "answers_own": true
     }
    ],
    "provenance": {
@@ -22581,7 +22651,8 @@
    },
    "area": {
     "shape": "sphere",
-    "size_ft": 5
+    "size_ft": 5,
+    "landing": true
    },
    "target": null,
    "duration": {
@@ -22896,7 +22967,8 @@
      },
      "area": {
       "shape": "sphere",
-      "size_ft": 5
+      "size_ft": 5,
+      "landing": true
      },
      "effects": [
       {
@@ -25881,18 +25953,6 @@
        ],
        "on_success": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "bludgeoning",
-          "force"
-         ],
-         "dice": {
-          "count": 6,
-          "sides": 8
-         }
-        },
-        {
          "type": "half_damage",
          "applies_to": "target"
         },
@@ -28035,7 +28095,14 @@
         "bludgeoning",
         "force"
        ],
-       "on_hit_bonus": null
+       "on_hit_bonus": null,
+       "for_kind": {
+        "kinds": [
+         "construct"
+        ],
+        "times": 2,
+        "subject": "not cl above 1"
+       }
       },
       {
        "type": "save",
@@ -28281,7 +28348,8 @@
          },
          "damage_types": [
           "bludgeoning"
-         ]
+         ],
+         "collision": "surface"
         },
         {
          "type": "save",
@@ -28342,7 +28410,8 @@
          },
          "damage_types": [
           "bludgeoning"
-         ]
+         ],
+         "collision": "surface"
         },
         {
          "type": "save",
@@ -29479,6 +29548,47 @@
     },
     {
      "type": "on_event",
+     "event": "creature_acted",
+     "by": "enemy",
+     "on": "any",
+     "to": "actor",
+     "actor": [
+      "infested",
+      "acting"
+     ],
+     "effects": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "gnawed",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "rule": {
+        "healing_denied": true,
+        "temp_hp_denied": true
+       }
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "poison",
+        "necrotic"
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "infested"
+      }
+     ],
+     "action": "dash"
+    },
+    {
+     "type": "on_event",
      "event": "technique_paid",
      "by": "enemy",
      "on": "any",
@@ -29763,7 +29873,8 @@
     },
     {
      "type": "summon",
-     "group": "swarm_shell"
+     "group": "swarm_shell",
+     "placed_at": "left"
     }
    ],
    "provenance": {
@@ -29911,9 +30022,6 @@
         {
          "type": "if_state",
          "applies_to": "target",
-         "names": [
-          "infested"
-         ],
          "effects": [
           {
            "type": "ongoing",
@@ -29942,6 +30050,9 @@
            "applies_to": "target",
            "condition": "infested"
           }
+         ],
+         "target_states": [
+          "infested"
          ]
         },
         {
@@ -32135,7 +32246,217 @@
    "modifier": null,
    "text_sha256": "6cac58ee086f262f92d16e454498caeca6364a39dc0183b42ec0b3e98238e407",
    "options": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_the_impact"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Edge Quench",
+        "effects": [
+         {
+          "type": "state",
+          "name": "edge_form",
+          "label": "Edge Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "ends": [
+           "spine_form",
+           "reed_form"
+          ]
+         },
+         {
+          "type": "state",
+          "name": "edge_quench",
+          "label": "Edge Quench",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Second Tempering Form",
+          "count": 1,
+          "options": [
+           {
+            "label": "Spine Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "spine_form",
+              "label": "Spine Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "rule": {
+               "save_against": {
+                "mode": "ADVANTAGE",
+                "against": [
+                 "prone"
+                ],
+                "abilities": []
+               }
+              }
+             }
+            ]
+           },
+           {
+            "label": "Reed Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "reed_form",
+              "label": "Reed Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "rule": {
+               "escape_checks": "ADVANTAGE"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Spine Quench",
+        "effects": [
+         {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier"
+         },
+         {
+          "type": "state",
+          "name": "spine_form",
+          "label": "Spine Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "ends": [
+           "edge_form",
+           "reed_form"
+          ],
+          "rule": {
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "prone"
+            ],
+            "abilities": []
+           }
+          }
+         },
+         {
+          "type": "choose_effects",
+          "name": "Second Tempering Form",
+          "count": 1,
+          "options": [
+           {
+            "label": "Edge Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "edge_form",
+              "label": "Edge Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Reed Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "reed_form",
+              "label": "Reed Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "rule": {
+               "escape_checks": "ADVANTAGE"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Reed Quench",
+        "effects": [
+         {
+          "type": "state",
+          "name": "reed_form",
+          "label": "Reed Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "ends": [
+           "edge_form",
+           "spine_form"
+          ],
+          "rule": {
+           "escape_checks": "ADVANTAGE"
+          }
+         },
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "no_opportunity_attacks": true
+         },
+         {
+          "type": "choose_effects",
+          "name": "Second Tempering Form",
+          "count": 1,
+          "options": [
+           {
+            "label": "Edge Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "edge_form",
+              "label": "Edge Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Spine Form",
+            "effects": [
+             {
+              "type": "state",
+              "name": "spine_form",
+              "label": "Spine Form",
+              "applies_to": "self",
+              "duration": "until_start_of_next_turn",
+              "rule": {
+               "save_against": {
+                "mode": "ADVANTAGE",
+                "against": [
+                 "prone"
+                ],
+                "abilities": []
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.body.vermilion_gate_guardian_body.feature.guardian_at_the_gate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

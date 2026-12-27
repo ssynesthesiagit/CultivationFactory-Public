@@ -31,32 +31,6 @@
        "reach_ft": 60
       }
      ]
-    },
-    {
-     "of": [
-      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes"
-     ],
-     "options": [
-      {
-       "label": "From you",
-       "effects": []
-      },
-      {
-       "label": "From an Ink Mark: 20-foot cone",
-       "area": {
-        "shape": "cone",
-        "size_ft": 20
-       },
-       "effects": [
-        {
-         "type": "origin_choice",
-         "mark": "Ink Mark",
-         "reach_ft": 60,
-         "only": true
-        }
-       ]
-      }
-     ]
     }
    ]
   },

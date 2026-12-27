@@ -1504,7 +1504,7 @@ function dockFor(actor) {
     const known = view.known(row);
     if (known) { toast(known, true); return; }
     const targetId = phone.target;
-    phone.pressed(row, node);
+    phone.pressed(row, node, id);
     if (!(await pressButton(row, id, targetId)).ok) return;
     view.sent(row);
     const now = actorById(id);

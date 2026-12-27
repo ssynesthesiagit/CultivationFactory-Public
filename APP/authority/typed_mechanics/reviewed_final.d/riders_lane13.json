@@ -642,6 +642,26 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "by": "self",
+     "opportunity": true,
+     "with": [
+      "staff"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
    "provenance": {
@@ -730,14 +750,17 @@
       ]
      ],
      "range": {
-      "kind": "feet",
-      "feet": 5
+      "kind": "special",
+      "text": "Staff reach",
+      "weapon_delivery": {
+       "kind": "melee",
+       "family": "staff"
+      }
      },
      "effects": [
       {
        "type": "attack",
        "attack_kind": "cultivation_melee",
-       "strike_with": "weapon",
        "count": 1,
        "on_hit": [
         {

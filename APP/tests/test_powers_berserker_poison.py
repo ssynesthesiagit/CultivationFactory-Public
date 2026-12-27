@@ -136,8 +136,10 @@ def test_point_care_and_counters():
 
 def test_poison_body_and_antidote():
     f = fight(["POISON_BASE_APPRAISE_THE_VENOM", CORE + "perfected_counterdose"], cl=15)
-    press(f, "Appraise the Venom")  # the counterdose needs an Antidote Profile
+    press(f, "Appraise the Venom", ME)
+    assert "state.antidote_profile" not in held(f.me)  # nothing to profile
     apply(f, f.me, {"type": "condition", "condition": "poisoned", "applies_to": "target", "duration": "one_minute"})
+    press(f, "Appraise the Venom", ME)  # the counterdose needs an Antidote Profile
     press(f, "Perfected Counterdose")
     assert "poisoned" not in held(f.me) and f.me.resources["resource:core.qi"] == 27
     for kind in ("POISON", "ACID"):

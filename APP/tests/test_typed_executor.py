@@ -404,7 +404,8 @@ def test_hit_ac_reaction_turns_a_ranged_hit_into_a_miss():
     assert typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, 16, 12, 15) == (15, True)  # melee: no
     assert typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": 60}, 20, 15, 15) == (15, True)    # would still hit
     ac, hit = typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": 60}, 16, 12, 15)
-    assert (ac, hit) == (18, False) and target.resources["resource:core.qi"] == 2 and engine._ac_modifier(target) == 3
+    assert (ac, hit) == (18, False) and target.resources["resource:core.qi"] == 2
+    assert [(m.target_field, m.value) for m in target.modifiers.values()] == [("armor_class_vs_ranged", 3)]
 
 
 def test_feature_blocks_compile_from_the_rules_file():
@@ -1578,7 +1579,7 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
     nested_save(fang_attack["on_hit"])
     unwilling_attack = next(e for e in variant_effects("Second Silhouette: Unwilling Creature + Grasping Silhouette")
                             if e.get("type") == "attack")
-    assert [r.get("type") for r in unwilling_attack["on_hit"]] == ["mark", "save", "damage"]
+    assert [r.get("type") for r in unwilling_attack["on_hit"]] == ["mark", "save", "extra_damage"]
     nested_save(unwilling_attack["on_hit"])
     willing_row = next(e for e in variant_effects("Second Silhouette: Willing Creature + Grasping Silhouette")
                        if e.get("type") == "choose_willing")

@@ -198,7 +198,10 @@
     "concentration": false
    },
    "target": {
-    "text": "One creature touching a mineral surface, or one unattended mineral object"
+    "text": "One creature touching a mineral surface, or one unattended mineral object",
+    "requires_state": [
+     "grounded"
+    ]
    },
    "automation_coverage": "FULL"
   },
@@ -699,7 +702,62 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Reeling Step",
+     "effects": [
+      {
+       "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+       "part": [
+        "effects",
+        0
+       ]
+      },
+      {
+       "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+       "part": [
+        "effects",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Move first",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+       "part": [
+        "effects",
+        1
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 10,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+         "part": [
+          "effects",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_DRUNKEN_STYLE_SWAYING_GUARD": {
    "text_sha256": "156690ab5028b9fafcc4c28dea04ed15f8c8e427bb301b6c47aa2f4ccf9666c5",

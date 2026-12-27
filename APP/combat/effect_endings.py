@@ -1558,6 +1558,7 @@ def _whole_effects(holder: Any, rows: list) -> list:
 
 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
+    """A ward (a state, e.g. until scene end) bars the same condition from its maker after ending or suppressing it."""
     from . import typed_executor
 
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
@@ -1653,7 +1654,11 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 ctx.engine._gain_resource(ctx.actor, eff["resource_id"], 1, ctx.source)
             if success and eff.get("then"):  # what the user gets besides
                 typed_executor.run_effects(ctx, eff["then"])
-            maker = ctx.engine.state.actors.get(str(item.source_actor_id)) if success and eff.get("to_maker") else None
+            warded = eff.get("ward") and (success or eff.get("on_failure") == "suppress")
+            if warded:
+                rule = {"immune_from": item.source_actor_id, "condition_immunities": [item.condition_id.removeprefix(CONDITION_PREFIX)]}
+                typed_executor.run_effects(ctx, [{**eff["ward"], "rule": rule}])
+            maker = ctx.engine.state.actors.get(str(item.source_actor_id)) if (success or warded) and eff.get("to_maker") else None
             if maker is not None:  # what whoever made the effect gets for it ("a backlash to the caster")
                 typed_executor.run_effects(replace(ctx, target=maker, targets=[maker]), eff["to_maker"])
             beats = eff.get("by_damage")  # this attack's damage against a number + so much for each Realm of the effect's maker

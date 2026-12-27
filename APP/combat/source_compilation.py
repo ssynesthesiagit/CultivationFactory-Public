@@ -118,7 +118,7 @@ _FIELDS = {
 }
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
 # "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
-_OPTIONAL = {"jump": frozenset({"standing_times", "high_ft"}), "safe_fall": frozenset({"distance_ft", "first"}), "technique_cheaper": frozenset({"once"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
+_OPTIONAL = {"jump": frozenset({"standing_times", "high_ft"}), "safe_fall": frozenset({"distance_ft", "first"}), "technique_cheaper": frozenset({"once", "pools", "nonstacking"}), "forced_movement_reduction": frozenset({"stops_lower_cl", "aspects", "from_cl"}), "crosses_creatures": frozenset({"hostile"}),
              "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"}),
              "fall_damage_less": frozenset({"per_cl", "amount"}), "slam_damage_less": frozenset({"per_cl", "amount"})}
 _ROLES = frozenset({"act", "resist"})

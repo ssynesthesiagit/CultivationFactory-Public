@@ -436,21 +436,18 @@
     ],
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "attack_or_aspect_technique",
+    "scope": "named",
     "source": "model_v2",
-    "targets": [],
+    "targets": [
+     "melee weapon attack",
+     "Unarmed Strike"
+    ],
     "when": "hit",
     "scope_filter": {
      "attack_flags": [
-      "weapon",
-      "unarmed",
-      "melee"
-     ],
-     "delivery": "melee",
-     "aspect_ids": [
-      "tianxia.aspect.thread"
-     ],
-     "attacks_only": true
+      "melee",
+      "unarmed"
+     ]
     }
    },
    "activation": {
@@ -1579,23 +1576,35 @@
    "text_sha256": "b0f63a3b14e1c80da99b393cfeef4cdf3a54a924cd94e8c0ed0e4525854bea0a",
    "effects": [
     {
-     "type": "extra_damage",
+     "type": "state",
+     "name": "sharpen",
+     "label": "Sharpen",
      "applies_to": "self",
-     "damage_types": [
-      "slashing",
-      "piercing"
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "sharpen",
+     "limit": "once_per_turn",
+     "of": [
+      "weapon",
+      "unarmed",
+      "TAL_METAL_NEEDLE_FLICK"
      ],
-     "deferred": true,
-     "duration": "one_minute",
-     "formula": "pb",
-     "on_hit_bonus": {
-      "attach_to_attack": true,
-      "bound": false,
-      "clause": " with a weapon, unarmed strike, or Metal needle",
-      "limit": "once_per_turn",
-      "named": false,
-      "trigger": "hit"
-     }
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "piercing"
+       ],
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "options": null,

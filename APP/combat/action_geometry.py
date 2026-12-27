@@ -169,14 +169,17 @@ def origins(engine, actor, action):
     user's own that "area_source" made or that is called "area" (its centre; with "linked_ft" only one with another of them that near), which may first move "moves_ft" toward its target; "anywhere": any point of
     the area, so the one nearest the target; "another": only one that has made no attack this turn. "ground_ft": a point of the ground within that reach; with "natural",
     only of such ground of the map itself ("water"). "stands_for": a state; an attack on that area, measured from the user's own body, lands on the
-    creature in that state and on nobody else. "object": "Ward" starts there; "holder" aims at its prisoner through it while both are "inside" the area.
+    creature in that state and on nobody else. A summon with ``pair`` (e.g. {"resource":"resource:core.qi", "amount":1,
+    "free_while":"awakened", "area_source":"ward"}) can project a Qi area with another origin once per turn. "object": "Ward" starts there; "holder" aims at its prisoner through it while both are "inside" the area.
     "holding" ("stored_art"): only a creature that holds this ability in that condition may serve as its origin."""
     from .typed_executor import condition_rules
 
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
         return []
     out = []
-    for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
+    typed = (action.parameters or {}).get('typed') or {}
+    pair = None
+    for row in (*(typed.get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
             continue
         maker = engine.state.actors.get(row.get('by'), actor)
@@ -206,10 +209,25 @@ def origins(engine, actor, action):
                        if in_leash(engine, zone, zone.center) and not suppressed(zone) and not (row.get('another') and zone.zone_id in struck)
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
+        if row.get('pair'):
+            pair, group = row['pair'], row['summon']
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
         out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out and (
             not row.get('holding') or any(held.condition_id == 'condition:typed.' + row['holding'] and held.data['ability'] == action.parameters['typed']['source']
                                           for held in engine.state.actors[record['id']].conditions.values())))
+    if pair and typed.get('area') and not actor.turn_flags.get('paired_origin'):
+        from .activation_settlement import profile
+        from .typed_executor import active
+        from itertools import combinations
+
+        amount = 0 if active(engine, actor, pair['free_while']) else pair['amount']
+        if profile(engine, actor, action)['qi_powered'] and engine._can_pay(actor, (*action.costs, (pair['resource'], amount)), source_id=action.source_definition_id):
+            places = [place for place in out if (summon := engine.state.actors.get(place['id'])) and (summon.summon or {}).get('group') == group
+                      or (zone := engine.state.zones.get(place['id'])) and zone.source_definition_id == pair['area_source']]
+            if not any(row.get('only') for row in typed['effects']):
+                places.append({'id': actor.entity_id, 'label': 'you', 'position': actor.position.model_dump()})
+            out.extend({**one, 'label': f"{one['label']} and {two['label']}", 'second': two,
+                        'resource': pair['resource'], 'amount': amount} for one, two in combinations(places, 2))
     return out
 
 

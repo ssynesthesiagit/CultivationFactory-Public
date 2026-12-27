@@ -1194,15 +1194,30 @@
          ]
         },
         {
-         "label": "Read the Body: +1d4 to your next attack",
+         "label": "Read the Body",
          "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "half",
+            "conditions"
+           ]
+          },
           {
            "type": "roll_modifier",
            "applies_to": "self",
-           "roll": "attack",
            "amount": "1d4",
            "consume": "next",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "until_start_of_your_next_turn",
+           "rolls": [
+            "attack",
+            "save_dc"
+           ],
+           "vs": "target",
+           "scope": {
+            "aspect": "tianxia.aspect.pressure_points"
+           }
           }
          ]
         }
@@ -1271,6 +1286,127 @@
         "kind": "hours",
         "amount": 24
        }
+      },
+      {
+       "type": "rider_menu",
+       "id": "characteristics",
+       "label": "Characteristics",
+       "count": 2,
+       "options": [
+        {
+         "id": "ac",
+         "label": "Armor Class",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "ac"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "wounds",
+         "label": "HP tier",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "wounds"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "saves",
+         "label": "Highest / lowest save",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "saves"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "defenses",
+         "label": "Damage defenses",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "defenses"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "speeds",
+         "label": "Speeds",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "speeds"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "creature_type",
+         "label": "Creature type",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "creature_type"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "systems",
+         "label": "Active school",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "systems"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "attack",
+         "label": "Primary attack mode",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "facts": [
+            "attack"
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "Primary Attack Mode",
+           "applies_to": "target",
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           }
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -1360,35 +1496,6 @@
      "set": {
       "activation": {
        "economy": "bonus_action"
-      }
-     }
-    },
-    {
-     "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
-     ],
-     "rows": {
-      "contest_against": {
-       "on_success": [
-        {
-         "type": "paid_option",
-         "name": "Learn primary attack",
-         "ways": [
-          []
-         ],
-         "effects": [
-          {
-           "type": "mark",
-           "mark": "Primary Attack Mode",
-           "applies_to": "target",
-           "duration": {
-            "kind": "hours",
-            "amount": 24
-           }
-          }
-         ]
-        }
-       ]
       }
      }
     }
@@ -5224,7 +5331,10 @@
    },
    "automation_coverage": "FULL",
    "target": {
-    "kind": "ally"
+    "kind": "ally",
+    "requires_state": [
+     "near sow living claim|near living medium|outdoors|natural 0 wood|wielding staff,bow,spear,fan|verdant_incarnation"
+    ]
    }
   },
   "TAL_VERDANT_GROWTH_FEED_THE_ROOT#bloom": {
@@ -5415,7 +5525,10 @@
    },
    "automation_coverage": "FULL",
    "target": {
-    "kind": "enemy"
+    "kind": "enemy",
+    "requires_state": [
+     "near sow living claim|near living medium|outdoors|natural 0 wood|wielding staff,bow,spear,fan|verdant_incarnation"
+    ]
    }
   },
   "LIFE_BASE_VITALITY_REBUKE": {
@@ -15543,7 +15656,7 @@
     {
      "type": "on_event",
      "event": "hit",
-     "by": "ally",
+     "by": "team",
      "by_within_ft": 30,
      "wider": [
       [
@@ -15559,7 +15672,7 @@
       ]
      ],
      "on": "enemy",
-     "while": "warleader_standard",
+     "while": "standard_press_the_opening",
      "limit": "once_per_turn",
      "effects": [
       {
@@ -15583,7 +15696,102 @@
         }
        ]
       }
-     ]
+     ],
+     "once_group": "standard_hit",
+     "subject": "hemmed"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "by_within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
+     "on": "enemy",
+     "while": "standard_deadly_herdsman",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.momentum_mark"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "court_of_moving_banners"
+       ],
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.momentum_mark"
+        }
+       ]
+      }
+     ],
+     "once_group": "standard_hit"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "by_within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
+     "on": "enemy",
+     "while": "standard_marked_objective",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.momentum_mark"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "court_of_moving_banners"
+       ],
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "flat": 1,
+         "resource_id": "resource:named.momentum_mark"
+        }
+       ]
+      }
+     ],
+     "once_group": "standard_hit",
+     "subject": "marked Marked Objective"
     }
    ],
    "activation": {
@@ -25454,7 +25662,8 @@
      "label": "Candleflare",
      "target": {
       "requires_mark": "Wax Seal",
-      "text": "a creature bearing your Wax Seal"
+      "text": "a creature bearing your Wax Seal",
+      "kind": "enemy"
      },
      "effects": [
       {
@@ -25463,12 +25672,69 @@
        "applies_to": "target"
       },
       {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           99,
+           4,
+           8
+          ]
+         ],
+         "damage_types": [
+          "fire"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      },
+      {
        "type": "extra_targets",
        "count": "any",
-       "within_ft": 10,
        "who": "hostile",
        "sight": false,
-       "prefer": "all_hostile",
        "effects": [
         {
          "type": "save",
@@ -25529,7 +25795,10 @@
           }
          ]
         }
-       ]
+       ],
+       "within_ft_of_first": 10,
+       "range_from_user": false,
+       "choose": false
       }
      ]
     },
@@ -26157,8 +26426,8 @@
        "applies_to": "self",
        "mode": "fly",
        "distance_ft": 120,
-       "no_opportunity_attacks": true,
-       "visible_destination": true
+       "visible_destination": true,
+       "no_opportunity_attacks": true
       }
      ]
     },
@@ -26182,12 +26451,12 @@
      },
      "effects": [
       {
-       "type": "movement",
+       "type": "rider_step",
        "applies_to": "self",
        "mode": "fly",
        "distance_ft": 120,
-       "no_opportunity_attacks": true,
-       "visible_destination": true
+       "visible_destination": true,
+       "no_oa": true
       },
       {
        "type": "movement",
@@ -26998,9 +27267,9 @@
     },
     {
      "type": "on_event",
-     "event": "creature_save_failed",
+     "event": "damaged",
      "by": "self",
-     "spent": "qi",
+     "spent": "resource:core.qi",
      "name": "Spit the Principle",
      "limit": "once_per_turn",
      "once_group": "spit",
@@ -27050,63 +27319,8 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
-     "spent": "qi",
-     "name": "Spit the Principle",
-     "limit": "once_per_turn",
-     "once_group": "spit",
-     "costs": [
-      {
-       "resource_id": "resource:named.essence",
-       "amount": 1
-      }
      ],
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "resource:named.essence",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "damage_types": [
-          "$kind"
-         ],
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           40,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      }
-     ]
+     "on": "enemy"
     }
    ],
    "activation": {
@@ -27313,7 +27527,10 @@
         "length_ft": 10,
         "thick_ft": 1
        },
-       "name": "Low Wall"
+       "name": "Low Wall",
+       "profile": {
+        "counts_as": "barrier"
+       }
       }
      ]
     },
@@ -27347,7 +27564,10 @@
         "length_ft": 10,
         "thick_ft": 1
        },
-       "name": "Tall Wall"
+       "name": "Tall Wall",
+       "profile": {
+        "counts_as": "barrier"
+       }
       }
      ]
     },
@@ -27382,7 +27602,10 @@
         "height_ft": 10,
         "walk_ft": 10
        },
-       "name": "Ramp"
+       "name": "Ramp",
+       "profile": {
+        "counts_as": "barrier"
+       }
       }
      ]
     },
@@ -27417,7 +27640,10 @@
         "height_ft": 10,
         "walk_ft": 10
        },
-       "name": "Platform"
+       "name": "Platform",
+       "profile": {
+        "counts_as": "barrier"
+       }
       }
      ]
     }
@@ -29492,10 +29718,22 @@
          "label": "Step around a foe within reach",
          "effects": [
           {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 15,
-           "no_opportunity_attacks": true
+           "type": "extra_targets",
+           "who": "hostile",
+           "range_ft": "reach",
+           "count": 1,
+           "sight": false,
+           "prefer": "all_hostile",
+           "effects": [
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "way": "orbited",
+             "distance_ft": 15,
+             "no_oa": true,
+             "label": "Step around"
+            }
+           ]
           }
          ]
         },
@@ -29581,10 +29819,22 @@
             "label": "Step around a foe within reach",
             "effects": [
              {
-              "type": "movement",
-              "applies_to": "self",
-              "distance_ft": 15,
-              "no_opportunity_attacks": true
+              "type": "extra_targets",
+              "who": "hostile",
+              "range_ft": "reach",
+              "count": 1,
+              "sight": false,
+              "prefer": "all_hostile",
+              "effects": [
+               {
+                "type": "rider_step",
+                "applies_to": "self",
+                "way": "orbited",
+                "distance_ft": 15,
+                "no_oa": true,
+                "label": "Step around"
+               }
+              ]
              }
             ]
            },
@@ -29670,6 +29920,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "slashing"
        }
       },
       {
@@ -29736,6 +29989,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "piercing"
        }
       },
       {
@@ -29802,6 +30058,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "bludgeoning"
        }
       },
       {
@@ -29868,6 +30127,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "force"
        }
       },
       {
@@ -29942,6 +30204,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "bludgeoning"
        }
       },
       {
@@ -30020,6 +30285,9 @@
        "at_once": 1,
        "visual": {
         "material": "metal"
+       },
+       "deals": {
+        "domain_armament": "bludgeoning"
        }
       },
       {
@@ -33329,7 +33597,10 @@
         "height_ft": 30,
         "walk_ft": 30
        },
-       "name": "Great Bridge"
+       "name": "Great Bridge",
+       "profile": {
+        "counts_as": "greater structure"
+       }
       }
      ]
     },
@@ -33364,7 +33635,10 @@
         "height_ft": 30,
         "walk_ft": 30
        },
-       "name": "Ascending Stair"
+       "name": "Ascending Stair",
+       "profile": {
+        "counts_as": "greater structure"
+       }
       }
      ]
     },
@@ -33404,7 +33678,10 @@
         "height_ft": 30,
         "walk_ft": 30
        },
-       "name": "Defensive Tower"
+       "name": "Defensive Tower",
+       "profile": {
+        "counts_as": "greater structure"
+       }
       }
      ]
     },
@@ -33442,7 +33719,10 @@
          "gate_ft": 10
         }
        },
-       "name": "Gatehouse"
+       "name": "Gatehouse",
+       "profile": {
+        "counts_as": "greater structure"
+       }
       }
      ]
     }
@@ -55420,22 +55700,33 @@
    "text_sha256": "8ff8c14b89083b3c3622f26842b7c218a07b57dd55244c13d07fc66e41174189",
    "effects": [
     {
-     "type": "ongoing",
-     "applies_to": "target",
-     "condition": "pinpointed",
-     "rule": {
-      "no_invisible": true,
-      "hiding_denied": [
-       "visual_concealment",
-       "sound_reliance"
-      ]
-     },
-     "duration": "until_start_of_your_next_turn"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "condition": "hidden"
+     "type": "extra_targets",
+     "count": 1,
+     "who": "hostile",
+     "range_ft": 120,
+     "sight": false,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "pinpointed",
+       "rule": {
+        "no_invisible": true,
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
+       },
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "hidden"
+      }
+     ],
+     "requires_state": "inside array"
     },
     {
      "type": "state",
@@ -55461,8 +55752,7 @@
     "requires_state": "sensing_eye"
    },
    "range": {
-    "kind": "feet",
-    "feet": 120
+    "kind": "self"
    },
    "area": null,
    "cost": [],
@@ -55471,8 +55761,7 @@
     "kind": "instant"
    },
    "target": {
-    "kind": "enemy",
-    "inside": "array"
+    "kind": "self"
    },
    "automation_coverage": "FULL",
    "modifier": null,
@@ -58744,7 +59033,8 @@
      "type": "movement",
      "applies_to": "target",
      "distance_ft": 15,
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "toward_link": "10 60 light the way"
     }
    ],
    "activation": {
@@ -58776,7 +59066,8 @@
     "concentration": false
    },
    "target": {
-    "text": "One ally beside a Lantern"
+    "text": "One ally beside a Lantern",
+    "requires_state": "connected 10 60 light the way"
    },
    "automation_coverage": "FULL"
   },
@@ -59561,16 +59852,19 @@
        "type": "extra_targets",
        "count": 1,
        "who": "ally",
-       "range_ft": 5,
+       "range_ft": 65,
        "exclude_self": true,
        "effects": [
         {
          "type": "teleport",
          "applies_to": "target",
-         "distance_ft": 60,
-         "beside_user": true
+         "distance_ft": 70,
+         "beside_user": true,
+         "unwilling": false
         }
-       ]
+       ],
+       "beside_departure": true,
+       "sight": false
       },
       {
        "type": "choose_effects",
@@ -60455,16 +60749,19 @@
        "type": "extra_targets",
        "count": 1,
        "who": "ally",
-       "range_ft": 5,
+       "range_ft": 65,
        "exclude_self": true,
        "effects": [
         {
          "type": "teleport",
          "applies_to": "target",
-         "distance_ft": 60,
-         "beside_user": true
+         "distance_ft": 70,
+         "beside_user": true,
+         "unwilling": false
         }
-       ]
+       ],
+       "beside_departure": true,
+       "sight": false
       },
       {
        "type": "choose_effects",
@@ -62933,12 +63230,6 @@
       "tianxia.subpath.qi.mirror_cultivator.feature.hall_of_mirrors"
      ],
      "limit": "once_per_turn",
-     "costs": [
-      {
-       "resource_id": "resource:core.qi",
-       "amount": 2
-      }
-     ],
      "effects": [
       {
        "type": "extra_targets",
@@ -62948,40 +63239,54 @@
        "within_ft_of_first": 30,
        "effects": [
         {
-         "type": "attack",
-         "attack_kind": "cultivation_ranged",
-         "count": 1,
-         "on_hit": [
+         "type": "paid_option",
+         "name": "Double Reflection",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.qi",
+            "amount": 2
+           }
+          ]
+         ],
+         "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "force"
-           ],
-           "types_from": "last",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "dice_by_cl": [
-            [
-             1,
-             10,
-             2,
-             8
-            ],
-            [
-             11,
-             16,
-             3,
-             8
-            ],
-            [
-             17,
-             40,
-             4,
-             8
-            ]
+           "type": "attack",
+           "attack_kind": "cultivation_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force"
+             ],
+             "types_from": "last",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               10,
+               2,
+               8
+              ],
+              [
+               11,
+               16,
+               3,
+               8
+              ],
+              [
+               17,
+               40,
+               4,
+               8
+              ]
+             ]
+            }
            ]
           }
          ]
@@ -66125,7 +66430,9 @@
         "where": {
          "by": "enemy",
          "alone": false,
-         "unless": "nine_shields"
+         "unless": "nine_shields",
+         "subject": "by 30 orbiting ward",
+         "while": "orbiting_ward"
         }
        }
       ]
@@ -66184,7 +66491,11 @@
           }
          }
         }
-       ]
+       ],
+       "near_my_zone": {
+        "name": "orbiting ward",
+        "within_ft": 30
+       }
       }
      ]
     },
@@ -66210,7 +66521,9 @@
         "where": {
          "by": "enemy",
          "alone": false,
-         "while": "nine_shields"
+         "while": "nine_shields",
+         "subject": "by 30 orbiting ward",
+         "self": "orbiting_ward"
         }
        }
       ]
@@ -66269,7 +66582,11 @@
           }
          }
         }
-       ]
+       ],
+       "near_my_zone": {
+        "name": "orbiting ward",
+        "within_ft": 30
+       }
       }
      ]
     }
@@ -66309,22 +66626,6 @@
   },
   "tianxia.subpath.qi.painting_cultivator.feature.quick_sketch": {
    "text_sha256": "584bcbf604536d4006f7fe64a0264c0c573a52f40f7a3e333bcbe4991e91c0c2",
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "name": "Sketched Object",
-     "at_once": 1,
-     "centre_object": {
-      "ac": 13,
-      "hp": "2*cl",
-      "immune": [
-       "POISON",
-       "PSYCHIC"
-      ]
-     }
-    }
-   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -66354,7 +66655,121 @@
     "amount": 10
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Mundane object",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Sketched Object",
+       "at_once": 1,
+       "centre_object": {
+        "ac": 13,
+        "hp": "2*cl",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       },
+       "profile": {
+        "counts_as": "sketched object"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Club",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Sketched Object",
+       "at_once": 1,
+       "centre_object": {
+        "ac": 13,
+        "hp": "2*cl",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       },
+       "profile": {
+        "counts_as": "sketched object",
+        "ends_state": "sketched_club"
+       }
+      },
+      {
+       "type": "state",
+       "name": "sketched_club",
+       "label": "Sketched Club",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Mace",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Sketched Object",
+       "at_once": 1,
+       "centre_object": {
+        "ac": 13,
+        "hp": "2*cl",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       },
+       "profile": {
+        "counts_as": "sketched object",
+        "ends_state": "sketched_mace"
+       }
+      },
+      {
+       "type": "state",
+       "name": "sketched_mace",
+       "label": "Sketched Mace",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Sickle",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Sketched Object",
+       "at_once": 1,
+       "centre_object": {
+        "ac": 13,
+        "hp": "2*cl",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       },
+       "profile": {
+        "counts_as": "sketched object",
+        "ends_state": "sketched_sickle"
+       }
+      },
+      {
+       "type": "state",
+       "name": "sketched_sickle",
+       "label": "Sketched Sickle",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.painting_cultivator.feature.masterpiece_scroll": {
    "text_sha256": "cca15dbeeda4d5121e8aec97e4b7f356def54d7ec305c605adbeb85c7a22db4d",
@@ -78741,21 +79156,23 @@
      "type": "movement",
      "applies_to": "ally",
      "distance_ft": 10,
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "after_damage": true
     },
     {
      "type": "if_target_state",
-     "in_my_zone": [
-      "tianxia.subpath.qi.riverway_cultivator.feature.flowing_passage"
-     ],
-     "applies_to": "ally",
      "effects": [
       {
        "type": "temp_hp",
-       "applies_to": "target",
+       "applies_to": "ally",
        "formula": "pb"
       }
-     ]
+     ],
+     "of": "ally",
+     "states": [
+      "inside flowing passage"
+     ],
+     "after_damage": true
     }
    ],
    "activation": {
@@ -89085,6 +89502,257 @@
      "on": "any",
      "self": "cal_shove10|cal_shove15",
      "name": "Spend Calamity"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "powered": true,
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Spend Calamity",
+       "limit": "once_per_turn",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.calamity_charge",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "use_kept",
+         "resource_id": "resource:named.calamity_charge",
+         "count": "paid",
+         "or": "general",
+         "into": "spent_charge"
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "not walking_tribulation"
+         ],
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Spend Calamity",
+           "count": 1,
+           "options": [
+            {
+             "label": "Add 1d8 damage to a damage roll",
+             "effects": [
+              {
+               "type": "state",
+               "name": "cal_edge",
+               "label": "+1d8 Calamity damage on your next damage roll",
+               "applies_to": "self",
+               "duration": "turn"
+              }
+             ]
+            },
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "double_pb"
+              }
+             ]
+            },
+            {
+             "label": "Move 10 feet",
+             "effects": [
+              {
+               "type": "movement",
+               "applies_to": "self",
+               "distance_ft": 10,
+               "no_opportunity_attacks": true
+              }
+             ]
+            },
+            {
+             "label": "Move a creature 10 feet farther",
+             "effects": [
+              {
+               "type": "state",
+               "name": "cal_shove10",
+               "label": "Your next forced movement goes 10 feet farther",
+               "applies_to": "self",
+               "duration": "turn"
+              }
+             ]
+            },
+            {
+             "label": "Move your Domain Armament 20 feet",
+             "while": "domain_armament",
+             "effects": [
+              {
+               "type": "move_typed_area",
+               "applies_to": "self",
+               "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+               "distance_ft": 20,
+               "choice": "domain_armament",
+               "label": "Move your Domain Armament"
+              }
+             ]
+            },
+            {
+             "label": "Add your Proficiency Bonus to a Cultivation Check",
+             "effects": [
+              {
+               "type": "roll_modifier",
+               "applies_to": "self",
+               "rolls": [
+                "check"
+               ],
+               "checks": [
+                "Cultivation Check"
+               ],
+               "amount": "pb",
+               "consume": "next",
+               "duration": "until_end_of_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "by": "self",
+     "of": [
+      "cultivation_melee",
+      "cultivation_ranged",
+      "cultivation",
+      "cultivation_thrown"
+     ],
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Spend Calamity",
+       "limit": "once_per_turn",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.calamity_charge",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "use_kept",
+         "resource_id": "resource:named.calamity_charge",
+         "count": "paid",
+         "or": "general",
+         "into": "spent_charge"
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "not walking_tribulation"
+         ],
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Spend Calamity",
+           "count": 1,
+           "options": [
+            {
+             "label": "Add 1d8 damage to a damage roll",
+             "effects": [
+              {
+               "type": "state",
+               "name": "cal_edge",
+               "label": "+1d8 Calamity damage on your next damage roll",
+               "applies_to": "self",
+               "duration": "turn"
+              }
+             ]
+            },
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "double_pb"
+              }
+             ]
+            },
+            {
+             "label": "Move 10 feet",
+             "effects": [
+              {
+               "type": "movement",
+               "applies_to": "self",
+               "distance_ft": 10,
+               "no_opportunity_attacks": true
+              }
+             ]
+            },
+            {
+             "label": "Move a creature 10 feet farther",
+             "effects": [
+              {
+               "type": "state",
+               "name": "cal_shove10",
+               "label": "Your next forced movement goes 10 feet farther",
+               "applies_to": "self",
+               "duration": "turn"
+              }
+             ]
+            },
+            {
+             "label": "Move your Domain Armament 20 feet",
+             "while": "domain_armament",
+             "effects": [
+              {
+               "type": "move_typed_area",
+               "applies_to": "self",
+               "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+               "distance_ft": 20,
+               "choice": "domain_armament",
+               "label": "Move your Domain Armament"
+              }
+             ]
+            },
+            {
+             "label": "Add your Proficiency Bonus to a Cultivation Check",
+             "effects": [
+              {
+               "type": "roll_modifier",
+               "applies_to": "self",
+               "rolls": [
+                "check"
+               ],
+               "checks": [
+                "Cultivation Check"
+               ],
+               "amount": "pb",
+               "consume": "next",
+               "duration": "until_end_of_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -89103,118 +89771,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "while_active": [
-    {
-     "name": "Spend Calamity",
-     "economy": "no_action",
-     "cost": [
-      [
-       {
-        "resource": "calamity_charge",
-        "amount": 1
-       }
-      ]
-     ],
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "use_kept",
-       "resource_id": "resource:named.calamity_charge",
-       "count": "paid",
-       "or": "general",
-       "into": "spent_charge"
-      },
-      {
-       "type": "choose_effects",
-       "name": "Spend Calamity",
-       "count": 1,
-       "options": [
-        {
-         "label": "Add 1d8 damage to a damage roll",
-         "effects": [
-          {
-           "type": "state",
-           "name": "cal_edge",
-           "label": "+1d8 Calamity damage on your next damage roll",
-           "applies_to": "self",
-           "duration": "turn"
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "double_pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move a creature 10 feet farther",
-         "effects": [
-          {
-           "type": "state",
-           "name": "cal_shove10",
-           "label": "Your next forced movement goes 10 feet farther",
-           "applies_to": "self",
-           "duration": "turn"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Add your Proficiency Bonus to a Cultivation Check",
-         "effects": [
-          {
-           "type": "roll_modifier",
-           "applies_to": "self",
-           "rolls": [
-            "check"
-           ],
-           "checks": [
-            "Cultivation Check"
-           ],
-           "amount": "pb",
-           "consume": "next",
-           "duration": "until_end_of_turn"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation": {
    "text_sha256": "807a752a3e8daa509a724fa94bef8bdd7dfd1c98dd7a8297c75079b3046c658b",
@@ -90143,14 +90700,28 @@
      "name": "twin_tide_domain",
      "label": "Twin-Tide Domain",
      "applies_to": "self",
-     "duration": "one_hour",
+     "duration": "one_hour"
+    },
+    {
+     "type": "state",
+     "name": "twin_tide_manifested",
+     "label": "Twin-Tide Domain",
+     "applies_to": "self",
+     "duration": "turn",
      "free_use": [
       {
        "of": [
-        "Domain Armament"
+        "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
        ],
        "costless": true,
-       "once": null
+       "once": "turn"
+      },
+      {
+       "of": [
+        "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       ],
+       "costless": true,
+       "once": "turn"
       }
      ]
     }
@@ -93536,7 +94107,14 @@
        "name": "Magnet Hand",
        "distance_ft": 15,
        "within_ft": 30,
-       "size": "small"
+       "size": "small",
+       "materials": [
+        "iron",
+        "steel",
+        "mithral",
+        "adamantine",
+        "metal"
+       ]
       }
      ]
     },
@@ -93548,7 +94126,14 @@
        "name": "Magnet Hand",
        "distance_ft": 15,
        "within_ft": 30,
-       "size": "small"
+       "size": "small",
+       "materials": [
+        "iron",
+        "steel",
+        "mithral",
+        "adamantine",
+        "metal"
+       ]
       }
      ],
      "economy": "bonus_action"
@@ -96778,21 +97363,18 @@
      "applies_to": "self",
      "duration": "one_minute",
      "label": "Artifact Resonance Field",
-     "free_use": [
-      {
-       "of": [
-        "Qi Armor"
-       ],
+     "rule": {
+      "condition_immunities_by_cl": {
+       "conditions": [
+        "disarmed"
+       ]
+      },
+      "reaction_grant": {
+       "grant": "no_cost",
        "once": "round",
-       "costless": true,
-       "keep_economy": true
-      }
-     ],
-     "condition_data": {
-      "rule": {
-       "condition_immunities_by_cl": {
-        "conditions": [
-         "disarmed"
+       "covers": {
+        "features": [
+         "tianxia.path.qi_cultivation.feature.qi_armor"
         ]
        }
       }
@@ -96812,12 +97394,11 @@
     },
     {
      "type": "on_event",
-     "event": "own_action",
+     "event": "creature_acted",
      "by": "self",
-     "item": true,
      "while": "artifact_resonance_field",
      "limit": "once_per_turn",
-     "once_group": "b2.3",
+     "once_group": "resonance_response",
      "effects": [
       {
        "type": "choose_effects",
@@ -96952,9 +97533,11 @@
           }
          ]
         }
-       ]
+       ],
+       "unlike": true
       }
-     ]
+     ],
+     "cause": ".treasure."
     }
    ],
    "activation": {
@@ -112817,7 +113400,8 @@
         "state.ashen_rebirth",
         "state.settled_ash",
         "incapacitated"
-       ]
+       ],
+       "count": "all"
       },
       {
        "type": "reduce_to_zero",
@@ -112860,7 +113444,8 @@
         "state.settled_ash",
         "incapacitated",
         "prone"
-       ]
+       ],
+       "count": "all"
       },
       {
        "type": "teleport",
@@ -113056,6 +113641,46 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "limit": "once_per_turn",
+     "once_group": "cinder_touch",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "revealing_ember",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "label": "Revealing Ember: cannot benefit from Invisible or hiding",
+        "rule": {
+         "no_benefit_from": [
+          "invisible",
+          "hidden"
+         ]
+        }
+       }
+      }
+     ],
+     "while": "cinder_sovereign",
+     "answers_own": true
     }
    ],
    "activation": {
@@ -113089,62 +113714,6 @@
    "target": null,
    "automation_coverage": "FULL",
    "upgrades": [
-    {
-     "of": [
-      "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch"
-     ],
-     "while": "cinder_sovereign",
-     "set": {
-      "effects": [
-       {
-        "type": "resistance",
-        "applies_to": "self",
-        "damage_types": [
-         "fire"
-        ],
-        "duration": "until_removed"
-       },
-       {
-        "type": "on_event",
-        "event": "damaged",
-        "by": "self",
-        "on": "enemy",
-        "powered": true,
-        "limit": "once_per_turn",
-        "once_group": "cinder_touch",
-        "effects": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "fire"
-          ],
-          "dice": {
-           "count": 3,
-           "sides": 8
-          }
-         },
-         {
-          "type": "condition",
-          "condition": "revealing_ember",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "condition_data": {
-           "label": "Revealing Ember: cannot benefit from Invisible or hiding",
-           "rule": {
-            "no_benefit_from": [
-             "invisible",
-             "hidden"
-            ]
-           }
-          }
-         }
-        ]
-       }
-      ]
-     }
-    },
     {
      "of": [
       "tianxia.subpath.qi.cinder_heart_cultivator.feature.ashen_rebirth"
@@ -113907,7 +114476,12 @@
    "text_sha256": "9a91f0108045d4e7f38d74a926d2e755fdc44794d01160e0e1bb21eae11593ec",
    "effects": [
     {
-     "type": "seal_object"
+     "type": "seal_object",
+     "force": [
+      "strength",
+      "tools",
+      "cultivation"
+     ]
     }
    ],
    "activation": {
@@ -134090,8 +134664,39 @@
        "once": "turn",
        "costless": true,
        "keep_economy": true
+      },
+      {
+       "of": [
+        "tianxia.treasure.armor_enhancement.ten_thousand_plate_domain",
+        "tianxia.treasure.enchantment.heaven_earth_severing_wave",
+        "tianxia.treasure.enchantment.sword_light_missile_inscription",
+        "tianxia.treasure.enchantment.ten_thousand_sword_domain",
+        "tianxia.treasure.enchantment.thousand_needle_division",
+        "tianxia.treasure.wondrous.014.wind_reading_travel_fan",
+        "tianxia.treasure.wondrous.027.clear_mind_bronze_bell",
+        "tianxia.treasure.wondrous.081.mountain_root_suppression_seal",
+        "tianxia.treasure.wondrous.082.five_feather_calamity_fan",
+        "tianxia.treasure.wondrous.083.god_striking_heartwood_rod",
+        "tianxia.treasure.wondrous.100.soul_wound_mending_needle_case",
+        "tianxia.treasure.wondrous.136.nine_dragon_binding_seal",
+        "tianxia.treasure.wondrous.146.ten_thousand_beast_command_bell",
+        "tianxia.treasure.wondrous.162.ghost_court_judgment_seal",
+        "tianxia.treasure.wondrous.209.heaven_meridian_needle_case",
+        "tianxia.treasure.wondrous.210.earth_meridian_needle_case",
+        "tianxia.treasure.wondrous.211.human_meridian_needle_case",
+        "tianxia.treasure.wondrous.226.jade_seal_of_decrees",
+        "tianxia.treasure.wondrous.228.bell_of_loyal_names"
+       ],
+       "once": "turn",
+       "economy": "bonus_action",
+       "title": "Accelerated Activation"
       }
-     ]
+     ],
+     "rule": {
+      "used_twice": [
+       "resonance_response"
+      ]
+     }
     },
     {
      "type": "state",
@@ -134099,21 +134704,18 @@
      "applies_to": "self",
      "duration": "one_minute",
      "label": "Artifact Resonance Field",
-     "free_use": [
-      {
-       "of": [
-        "Qi Armor"
-       ],
+     "rule": {
+      "condition_immunities_by_cl": {
+       "conditions": [
+        "disarmed"
+       ]
+      },
+      "reaction_grant": {
+       "grant": "no_cost",
        "once": "round",
-       "costless": true,
-       "keep_economy": true
-      }
-     ],
-     "condition_data": {
-      "rule": {
-       "condition_immunities_by_cl": {
-        "conditions": [
-         "disarmed"
+       "covers": {
+        "features": [
+         "tianxia.path.qi_cultivation.feature.qi_armor"
         ]
        }
       }
@@ -134132,295 +134734,47 @@
      "duration": "one_minute"
     },
     {
-     "type": "on_event",
-     "event": "own_action",
-     "by": "self",
-     "item": true,
-     "while": "artifact_resonance_field",
-     "limit": "once_per_turn",
-     "once_group": "b2.3",
-     "effects": [
-      {
-       "type": "choose_effects",
-       "name": "Resonance Response",
-       "count": 1,
-       "options": [
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "double_pb"
-          }
-         ]
-        },
-        {
-         "label": "Move Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Advantage on your next Cultivation Check",
-         "effects": [
-          {
-           "type": "advantage",
-           "applies_to": "self",
-           "on": "ability checks",
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "roll_target": {
-            "kind": "check",
-            "next": true,
-            "checks": [
-             "Cultivation"
-            ]
-           }
-          }
-         ]
-        },
-        {
-         "label": "Emit Bright Light",
-         "effects": [
-          {
-           "type": "light",
-           "applies_to": "self",
-           "light": {
-            "bright_ft": 20,
-            "dim_ft": 20,
-            "magical": true
-           },
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "An ally gains Temporary Hit Points",
-         "effects": [
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 30,
-           "exclude_self": true,
-           "choose": true,
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "pb"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Draw, stow, retrieve or store one item",
-         "effects": [
-          {
-           "type": "handle_item",
-           "applies_to": "self",
-           "ways": [
-            "draw",
-            "retrieve",
-            "stow",
-            "store"
-           ],
-           "slots_by_cl": [
-            [
-             10,
-             17,
-             3
-            ],
-            [
-             18,
-             40,
-             5
-            ]
-           ],
-           "pounds_by_cl": [
-            [
-             10,
-             17,
-             100
-            ],
-            [
-             18,
-             40,
-             500
-            ]
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "type": "handle_item",
+     "applies_to": "self",
+     "ways": [
+      "release"
+     ],
+     "as": "Treasure Satellite",
+     "any": true,
+     "slots_by_cl": [
+      [
+       18,
+       40,
+       2
+      ]
+     ],
+     "release_area": {
+      "shape": "sphere",
+      "size_ft": 0,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "serves_as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+      "leash_ft": 60
+     }
     },
     {
-     "type": "on_event",
-     "event": "own_action",
-     "by": "self",
-     "item": true,
-     "while": "treasury_overdrive",
-     "limit": "once_per_turn",
-     "once_group": "resonance_response_second",
+     "type": "if_state",
+     "states": [
+      [
+       "standing treasure satellite",
+       "not armament_assault",
+       "not armament_guard"
+      ]
+     ],
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Resonance Response (second, a different one)",
-       "count": 1,
-       "options": [
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "double_pb"
-          }
-         ]
-        },
-        {
-         "label": "Move Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Advantage on your next Cultivation Check",
-         "effects": [
-          {
-           "type": "advantage",
-           "applies_to": "self",
-           "on": "ability checks",
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "roll_target": {
-            "kind": "check",
-            "next": true,
-            "checks": [
-             "Cultivation"
-            ]
-           }
-          }
-         ]
-        },
-        {
-         "label": "Emit Bright Light",
-         "effects": [
-          {
-           "type": "light",
-           "applies_to": "self",
-           "light": {
-            "bright_ft": 20,
-            "dim_ft": 20,
-            "magical": true
-           },
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "An ally gains Temporary Hit Points",
-         "effects": [
-          {
-           "type": "extra_targets",
-           "who": "ally",
-           "count": 1,
-           "within_ft_of_first": 30,
-           "exclude_self": true,
-           "choose": true,
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "pb"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Draw, stow, retrieve or store one item",
-         "effects": [
-          {
-           "type": "handle_item",
-           "applies_to": "self",
-           "ways": [
-            "draw",
-            "retrieve",
-            "stow",
-            "store"
-           ],
-           "slots_by_cl": [
-            [
-             10,
-             17,
-             3
-            ],
-            [
-             18,
-             40,
-             5
-            ]
-           ],
-           "pounds_by_cl": [
-            [
-             10,
-             17,
-             100
-            ],
-            [
-             18,
-             40,
-             500
-            ]
-           ]
-          }
-         ]
-        }
-       ],
-       "allow_decline": true
+       "type": "state",
+       "name": "armament_assault",
+       "applies_to": "self",
+       "duration": "one_minute"
       }
      ]
     }
@@ -134453,7 +134807,68 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Move Treasure Satellites",
+     "state": "treasury_overdrive",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "activation": {
+      "needs": "standing treasure satellite"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "area": "Treasure Satellite",
+       "distance_ft": 30,
+       "each": true
+      }
+     ]
+    },
+    {
+     "name": "Imperial Charge",
+     "state": "treasury_overdrive",
+     "economy": "action",
+     "use_limit": "once_per_scene",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "cast_technique",
+       "name": "Imperial Charge",
+       "waive_charges": true,
+       "of": [
+        "tianxia.treasure.armor_enhancement.ten_thousand_plate_domain",
+        "tianxia.treasure.enchantment.heaven_earth_severing_wave",
+        "tianxia.treasure.enchantment.sword_light_missile_inscription",
+        "tianxia.treasure.enchantment.ten_thousand_sword_domain",
+        "tianxia.treasure.enchantment.thousand_needle_division",
+        "tianxia.treasure.wondrous.014.wind_reading_travel_fan",
+        "tianxia.treasure.wondrous.027.clear_mind_bronze_bell",
+        "tianxia.treasure.wondrous.081.mountain_root_suppression_seal",
+        "tianxia.treasure.wondrous.082.five_feather_calamity_fan",
+        "tianxia.treasure.wondrous.083.god_striking_heartwood_rod",
+        "tianxia.treasure.wondrous.100.soul_wound_mending_needle_case",
+        "tianxia.treasure.wondrous.136.nine_dragon_binding_seal",
+        "tianxia.treasure.wondrous.146.ten_thousand_beast_command_bell",
+        "tianxia.treasure.wondrous.162.ghost_court_judgment_seal",
+        "tianxia.treasure.wondrous.209.heaven_meridian_needle_case",
+        "tianxia.treasure.wondrous.210.earth_meridian_needle_case",
+        "tianxia.treasure.wondrous.211.human_meridian_needle_case",
+        "tianxia.treasure.wondrous.226.jade_seal_of_decrees",
+        "tianxia.treasure.wondrous.228.bell_of_loyal_names",
+        "tianxia.treasure.wondrous.144.mountain_and_river_suppression_map",
+        "tianxia.treasure.wondrous.151.ocean_stilling_pearl"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.body_refining.feature.body_refining_subpath": {
    "text_sha256": "7d2bdbfe00c717350ebba695f9ec7f65a0c33e7fdc3cdce6323ade69a2c7e489",
@@ -137656,25 +138071,7 @@
   },
   "BLACKSMITH_BASE_NAME_THE_PURPOSE": {
    "text_sha256": "33d251f1fa088e0385f4a6cc8c8dbdc3bb62c0c6356c3ef463e20c8467388394",
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "initiative",
-     "effects": [
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "one attack for the named purpose",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
-       },
-       "duration": "until_removed"
-      }
-     ],
-     "by": "self"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -137693,7 +138090,8 @@
    },
    "target": null,
    "automation_coverage": "FULL",
-   "preparation_time": null
+   "preparation_time": null,
+   "compiled_by_plugin": true
   },
   "BLACKSMITH_BASE_CORE_FORGE_RESPONSES": {
    "text_sha256": "b0d98b26a883cc82412f4a4892e3a21fcd67487b97c664c20371f7faeaa1fb1e",
@@ -159306,12 +159704,118 @@
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#borrowed_action_honest_consequence": {
    "text_sha256": "e78c6900924c97039189f34dcf2f65f3690194057e17aa53f02e559548903e46",
-   "effects": [],
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Borrowed Action",
+     "count": 1,
+     "options": [
+      {
+       "label": "Dash",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "dash"
+        }
+       ]
+      },
+      {
+       "label": "Disengage",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "disengage"
+        }
+       ]
+      },
+      {
+       "label": "Dodge",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "dodge"
+        }
+       ]
+      },
+      {
+       "label": "Help",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "help"
+        }
+       ]
+      },
+      {
+       "label": "Hide",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "hide"
+        }
+       ]
+      },
+      {
+       "label": "Search",
+       "effects": [
+        {
+         "type": "basic_action",
+         "action": "search"
+        }
+       ]
+      },
+      {
+       "label": "Study",
+       "effects": [
+        {
+         "type": "skill_check",
+         "skill": "Investigation",
+         "ability": "INT",
+         "applies_to": "self"
+        }
+       ]
+      },
+      {
+       "label": "Utilize",
+       "effects": [
+        {
+         "type": "free_interaction"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Foil: Show Your Hand",
+     "applies_to": "target"
+    },
+    {
+     "type": "spend_mark",
+     "mark": "Foil: Ignore the Fool",
+     "applies_to": "target"
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "reaction",
+    "trigger": "Your Foil fulfills your declared Proposition",
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "requires_mark": "Foil: Show Your Hand"
+     },
+     {
+      "kind": "ally_attacked",
+      "requires_mark": "Foil: Ignore the Fool"
+     },
+     {
+      "kind": "technique_used",
+      "requires_mark": "Foil: Ignore the Fool",
+      "where": {
+       "on": "ally"
+      }
+     }
+    ]
    },
    "range": {
     "kind": "self"
@@ -159324,7 +159828,8 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "min_cl": 12
   },
   "tianxia.talent.jester.reductio_ad_absurdum_painted_wall_no_shade_punchlines": {
    "text_sha256": "95099d7031085a4dcb6ca043514a839ea20f5559099cd75aa8de2417669ae2f8",
@@ -159975,54 +160480,6 @@
   },
   "PRESSURE_POINTS_BASE_PRECISION_CONTACT": {
    "text_sha256": "49012a795ca1b755737777170e7a83bdd70ee7869d00b50ad9644d4e0aaa14f5",
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "melee",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 6
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         6
-        ],
-        [
-         5,
-         10,
-         1,
-         8
-        ],
-        [
-         11,
-         16,
-         1,
-         10
-        ],
-        [
-         17,
-         40,
-         1,
-         12
-        ]
-       ],
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "piercing",
-        "bludgeoning"
-       ]
-      }
-     ]
-    }
-   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -160044,7 +160501,88 @@
    },
    "target": null,
    "automation_coverage": "FULL",
-   "replaces_attack": true
+   "replaces_attack": true,
+   "options": [
+    {
+     "label": "Precision Contact",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           10,
+           1,
+           8
+          ],
+          [
+           11,
+           16,
+           1,
+           10
+          ],
+          [
+           17,
+           40,
+           1,
+           12
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "piercing",
+          "bludgeoning"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Weapon",
+     "range": {
+      "kind": "special",
+      "text": "Melee Reach",
+      "weapon_delivery": {
+       "kind": "melee",
+       "properties": [
+        "Light",
+        "Finesse"
+       ]
+      }
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "effects": []
   },
   "tianxia.talent.pressure_points.twin_gate_method": {
    "text_sha256": "12f263368b243e3fbb617904c6d1ac98bd756276fdff3b8761127ac3dbb9d260",
@@ -164770,10 +165308,7 @@
     "trigger_reading": {
      "kind": "creature_turn_start",
      "range_ft": 120,
-     "requires_mark": "Waning Mark",
-     "where": {
-      "subject": "short by 10"
-     }
+     "requires_mark": "Waning Mark"
     }
    },
    "range": {
@@ -164791,8 +165326,7 @@
    "automation_coverage": "FULL",
    "free": true,
    "once": "round",
-   "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
-   "optional": true
+   "once_group": "TAL_YIN_SPENDING_A_WANING_MARK"
   },
   "TAL_YIN_SPENDING_A_WANING_MARK#diminish_power": {
    "text_sha256": "3e6090a853595ea32c3fde2153dfa27cda7d84b6209a19286c0eaddd54f119b4",
@@ -165704,11 +166238,6 @@
      "applies_to": "target",
      "flat": -15,
      "duration": "until_end_of_turn"
-    },
-    {
-     "type": "remaining_movement",
-     "applies_to": "target",
-     "flat": -15
     },
     {
      "type": "damage",
@@ -174053,7 +174582,9 @@
       {
        "type": "inspect_object",
        "kind": "inscription",
-       "reader": "talismans"
+       "reader": "talismans",
+       "ability": "INT",
+       "skill": "Calligrapher's Tools"
       },
       {
        "type": "state",

@@ -35,7 +35,7 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target",
+        "applies_to": "attacker",
         "duration": {
          "kind": "until_removed"
         }

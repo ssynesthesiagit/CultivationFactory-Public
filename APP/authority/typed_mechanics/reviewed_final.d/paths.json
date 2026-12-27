@@ -270,27 +270,22 @@
          ]
         },
         {
-         "type": "forced_movement",
-         "distance_ft": 10,
-         "direction": "up"
-        },
-        {
-         "type": "condition",
-         "condition": "timed_trait",
-         "condition_data": {
-          "label": "Lifted on the thorns",
-          "flight_suspended": 1
-         },
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
          "type": "condition",
          "condition": "restrained",
          "duration": "until_removed",
          "repeat_save": {
           "ability": "DEX",
           "when": "end"
+         },
+         "condition_data": {
+          "flight_suspended": 1,
+          "safe_landing": true
          }
+        },
+        {
+         "type": "forced_movement",
+         "distance_ft": 10,
+         "direction": "up"
         },
         {
          "type": "condition",
@@ -1443,6 +1438,45 @@
        "allow_decline": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "cause": "abyssal_maw",
+     "to_zero": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "swallowed_current",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn",
+       "label": "Swallowed Current: +3d8 to your next damaging Qi technique",
+       "ends": [
+        "swallowed_acid",
+        "swallowed_bludgeoning",
+        "swallowed_cold",
+        "swallowed_fire",
+        "swallowed_force",
+        "swallowed_lightning",
+        "swallowed_necrotic",
+        "swallowed_piercing",
+        "swallowed_poison",
+        "swallowed_psychic",
+        "swallowed_radiant",
+        "swallowed_slashing",
+        "swallowed_thunder"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "swallowed_$triggering_type",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn",
+       "label": "Swallowed Current ($triggering_type)"
+      }
+     ],
+     "answers_own": true
     }
    ],
    "activation": {
@@ -1507,44 +1541,7 @@
         "count": 3,
         "sides": 8
        },
-       "formula": "key_ability_modifier",
-       "on_zero": [
-        {
-         "type": "gain_resource",
-         "applies_to": "self",
-         "resource_id": "resource:named.inner-sea_depth",
-         "flat": 1
-        },
-        {
-         "type": "state",
-         "name": "swallowed_current",
-         "applies_to": "self",
-         "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current: +3d8 to your next damaging Qi technique",
-         "ends": [
-          "swallowed_acid",
-          "swallowed_bludgeoning",
-          "swallowed_cold",
-          "swallowed_fire",
-          "swallowed_force",
-          "swallowed_lightning",
-          "swallowed_necrotic",
-          "swallowed_piercing",
-          "swallowed_poison",
-          "swallowed_psychic",
-          "swallowed_radiant",
-          "swallowed_slashing",
-          "swallowed_thunder"
-         ]
-        },
-        {
-         "type": "state",
-         "name": "swallowed_$triggering_type",
-         "applies_to": "self",
-         "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current ($triggering_type)"
-        }
-       ]
+       "formula": "key_ability_modifier"
       }
      ]
     },
@@ -1565,7 +1562,7 @@
      "cost": [
       [
        {
-        "resource": "inner-sea_depth",
+        "resource": "inner_sea_depth",
         "amount": 1
        }
       ]
@@ -1579,44 +1576,7 @@
         "count": 3,
         "sides": 8
        },
-       "formula": "key_ability_modifier",
-       "on_zero": [
-        {
-         "type": "gain_resource",
-         "applies_to": "self",
-         "resource_id": "resource:named.inner-sea_depth",
-         "flat": 1
-        },
-        {
-         "type": "state",
-         "name": "swallowed_current",
-         "applies_to": "self",
-         "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current: +3d8 to your next damaging Qi technique",
-         "ends": [
-          "swallowed_acid",
-          "swallowed_bludgeoning",
-          "swallowed_cold",
-          "swallowed_fire",
-          "swallowed_force",
-          "swallowed_lightning",
-          "swallowed_necrotic",
-          "swallowed_piercing",
-          "swallowed_poison",
-          "swallowed_psychic",
-          "swallowed_radiant",
-          "swallowed_slashing",
-          "swallowed_thunder"
-         ]
-        },
-        {
-         "type": "state",
-         "name": "swallowed_$triggering_type",
-         "applies_to": "self",
-         "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current ($triggering_type)"
-        }
-       ]
+       "formula": "key_ability_modifier"
       }
      ]
     }
@@ -6039,14 +5999,14 @@
     },
     {
      "type": "on_event",
-     "event": "technique_paid",
+     "event": [
+      "technique_paid",
+      "technique_free"
+     ],
      "by": "self",
      "of": [
       "path_feature"
      ],
-     "near_summon": {
-      "summon": "reflection_double"
-     },
      "own_turn": true,
      "limit": "once_per_turn",
      "effects": [
@@ -6057,7 +6017,8 @@
        "duration": "until_end_of_turn",
        "label": "Exchange With the Image ready"
       }
-     ]
+     ],
+     "self": "origin my reflection_double"
     },
     {
      "type": "on_event",

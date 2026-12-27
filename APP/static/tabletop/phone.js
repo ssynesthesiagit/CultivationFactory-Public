@@ -255,13 +255,12 @@ export function createPhone(table) {
   }
 
   // ---------------------------------------------------------------- after every change of the fight
-  const recentKey = () => `tt-recent:${app.menu.actor_id}`;
-  const recent = () => JSON.parse(localStorage.getItem(recentKey()) || "[]");
+  const recent = id => JSON.parse(localStorage.getItem(`tt-recent:${id}`) || "[]");
 
-  function pressed(row, node) {
+  function pressed(row, node, id) {
     if (row.id === "turn:end" || node?.closest(".options, .tools")) return;
     returning = Boolean(aimed) && !node?.closest(".tt-aim-places"); // an area is placed with both of you in view
-    if (row.kind !== "roll") localStorage.setItem(recentKey(), JSON.stringify([row.id, ...recent().filter(id => id !== row.id)].slice(0, 6)));
+    if (row.kind !== "roll") localStorage.setItem(`tt-recent:${id}`, JSON.stringify([row.id, ...recent(id).filter(other => other !== row.id)].slice(0, 6)));
     open();
   }
 
@@ -284,7 +283,7 @@ export function createPhone(table) {
     markEdges();
   }
 
-  const quick = view => { if (screen.matches && app.menu) view.showQuick(recent(), 6); };
+  const quick = view => { if (screen.matches && app.menu) view.showQuick(recent(app.menu.actor_id), 6); };
 
   return {quick, floor, get on() { return screen.matches; }, get target() { return aimed; }, update, frame, aim, say, pressed, asksFirst, markEdges};
 }

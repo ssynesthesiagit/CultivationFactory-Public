@@ -231,8 +231,9 @@ def came_down(engine, actor, feet):
         on_creature_event(engine, actor, "descends", moved_ft=feet)
 
 
-def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
-    """``dice``: what a printed launch says this fall deals, [count, sides], in place of the height's own."""
+def settle(engine, cause="system:combat.effect", intent=None, *, dice=None, safe_landing=None):
+    """``dice``: what a printed launch says this fall deals, [count, sides], in place of the height's own.
+    A condition with ``safe_landing: true`` releases its holder without damage or Prone."""
     if getattr(engine, "_settling_falls", False) or not hasattr(engine, "state"):
         return
     from .paid_relocation import observe_falls, falling_scope
@@ -251,7 +252,7 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
         for actor in actors:
             if not required(engine, actor):
                 continue
-            if plan_distance(engine, actor) >= 10 and not settings(actor)[1]:
+            if actor.entity_id != safe_landing and plan_distance(engine, actor) >= 10 and not settings(actor)[1]:
                 from .typed_reactions import on_creature_event
 
                 engine._typed_trigger_damage = plan_distance(engine, actor)  # the feet of the fall, for an effect that spends them
@@ -259,12 +260,12 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
                 if not required(engine, actor):
                     continue  # caught
             with falling_scope(engine, actor):
-                _fall(engine, actor, cause, intent, dice)
+                _fall(engine, actor, cause, intent, dice, actor.entity_id == safe_landing)
     finally:
         engine._settling_falls = False
 
 
-def _fall(engine, actor, cause, intent, dice=None):
+def _fall(engine, actor, cause, intent, dice, safe):
     # Each arrival is a native forced entry, in the accepted action transaction.
     # Entry may remove provisional support. Continue below it before calculating
     # one damage packet for the complete descent; zone receipts still enforce
@@ -312,6 +313,8 @@ def _fall(engine, actor, cause, intent, dice=None):
     destination = actor.position
     came_down(engine, actor, distance)
     _, immune, upright = settings(actor)
+    if safe:
+        immune = upright = True
     from .source_compilation import _traits
     upright = upright or any(_traits(engine, actor, "lands_upright")) and not incapacitated(actor)
     amount = 0

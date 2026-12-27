@@ -133,7 +133,7 @@ def test_hostile_breath_guard_prompt_names_actual_source_and_target_after_reload
         action = next(a for a in e.action_catalog.values() if a.owner_id == H.ALLY
                       and BREATH in a.source_definition_id and 'Add +PB damage' in a.display_name)
         script(e, [1] * 100)
-        intent = SimpleNamespace(destination=Position(x=3, y=3), target_ids=(), option_ids=())
+        intent = SimpleNamespace(destination=Position(x=3, y=3), target_ids=(), option_ids=(), metadata={})
         te.resolve_typed(e, caster, None, action, intent, e._active_intent)
     H.on_hold(monkeypatch, breath)
     cold(tmp_path, mid)

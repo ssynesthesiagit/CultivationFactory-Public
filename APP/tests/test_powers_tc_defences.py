@@ -113,12 +113,14 @@ def test_an_area_softens_each_wound_once_a_round():
 ], ids=["ledger-ally", "ledger-foe", "serendipity-ally", "serendipity-foe", "mandala"])
 def test_fate_moves_a_roll_only_when_it_matters(ids, button, target, cl, who, rolls):
     f = cast(fight(*ids, cl=cl), button, target)
+    f.me.reaction_available = False  # Twist of Fate itself is not the question here
+    moves = lambda: [e for e in f.e.events if e.event_type == "D20_REWRITTEN" and "TWIST_OF_FATE" not in e.source_definition_id]
     for die, dc, moved in rolls:
-        before = sum(e.event_type == "D20_REWRITTEN" for e in f.e.events)
+        before = len(moves())
         saves(f, who, die, dc, 3, 3, 3)
-        assert (sum(e.event_type == "D20_REWRITTEN" for e in f.e.events) > before) == moved, (die, dc)
+        assert (len(moves()) > before) == moved, (die, dc)
     if ids == [MANDALA]:  # the bearer's own Reaction pays, and the Auspice is over
-        assert (f.ally.reaction_available, f.me.reaction_available, has(f.ally, "mandala")) == (False, True, 0)
+        assert (f.ally.reaction_available, has(f.ally, "mandala")) == (False, 0)
 
 
 # The Aegis holds its bearer at 1 HP once and gives its Temporary HP after the blow, to the one it saved.

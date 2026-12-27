@@ -318,13 +318,26 @@ def targets(engine, actor, action):
 
 
 def inspect(ctx, row):
+    """Inspect sealed evidence with the reader's check (e.g. ability INT, skill History)."""
+    from .ability_checks import ordinary_check_bonus
+
     selected = ctx.damage_cache.get("_object")
     if selected is None:
         raise ValueError("inspection needs an actual object")
     obj = ctx.engine.state.objects.get(selected.object_id)
     if obj is None or obj.destroyed:
         return
-    raise ValueError("inspection requires exactly one owning reader")
+    info = evidence(obj, row["kind"])
+    ability, skill = row["ability"], row["skill"]
+    bonus = ordinary_check_bonus(ctx.engine, ctx.actor, ability, skill, numbers=ctx.numbers)
+    roll = ctx.engine.roll_check(modifier=bonus, actor_id=ctx.actor.entity_id, reason=f"CHECK:{ctx.source}", ability=ability, skill=skill)
+    ctx.engine._record_roll(roll)
+    success = roll.total >= info.get("dc", 0)
+    payload = {"actor": roll.model_dump(mode="json"), "ability": ability, "skill": skill, "dc": info.get("dc"), "success": success}
+    if success:
+        payload["private_information"] = {"owner": ctx.actor.entity_id, "feature": row["reader"], "kind": "object_inspection",
+                                          "key": obj.object_id, "public": {"object_id": obj.object_id, "facts": info["facts"]}}
+    ctx.engine._append_event("CHECK_ROLLED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(obj.object_id,), payload=payload)
 
 
 def cleanse(ctx, row):
@@ -702,17 +715,17 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
     note(engine, record.get("source") or SOURCE, owner or record.get("owner"),
          f"{name} is destroyed, so its effect ends" + (f" and {holder.display_name} is free." if holder is not None else "."),
          targets=[holder] if holder is not None else ())
-    if holder is not None and freed:
-        by = destroyer(engine, obj)  # the held creature breaking its own prison, or someone breaking it from outside
+    blow = last_blow(engine, obj)
+    by = blow and blow.actor_id
+    if holder is not None and freed:  # the held creature breaking its own prison, or someone breaking it from outside
         escaped(engine, holder, freed, "physical" if by in (None, holder.entity_id) else "outside_assistance", by=by or holder,
                 source=record.get("source") or SOURCE, way="object", object_id=obj.object_id)
-    by = destroyer(engine, obj)
     if by is not None and owner is not None:
         from .typed_reactions import on_event
 
         engine._broken_at = obj.position
         on_event(engine, {"kind": "structure_destroyed", "actor": engine.state.actors[by], "subject": owner,
-                          "source_id": record.get("source"), "at": obj.position})
+                          "source_id": record.get("source"), "struck_with": blow.source_definition_id, "at": obj.position})
     rows = record.get("on_destroyed") or []
     action = engine.action_catalog.get(record.get("source") or "")
     held = holder or owner  # an object that holds nobody (it carries an area): its rows are its owner's
@@ -722,12 +735,12 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
         typed_executor.run_effects(ctx, rows)
 
 
-def destroyer(engine: Any, obj: Any) -> str | None:
-    """Who brought a destroyed object to 0 hit points: the actor of its newest OBJECT_UPDATED that shows it destroyed."""
+def last_blow(engine: Any, obj: Any) -> Any | None:
+    """What brought a destroyed object to 0 hit points: its newest OBJECT_UPDATED that shows it destroyed."""
     for event in reversed(engine.events):
         if event.event_type == "OBJECT_UPDATED" and obj.object_id in (event.target_ids or ()):
             if ((event.payload or {}).get("object") or {}).get("destroyed") and event.source_definition_id != SOURCE:
-                return event.actor_id
+                return event
     return None
 
 

@@ -554,8 +554,12 @@ def _limited(engine: Any, actor: ActorState, source: str, spec: dict[str, Any]) 
 
 
 def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | None:
-    """An area with ``also_at`` can spread from a marked place to the others near a field, e.g. within 60 feet."""
+    """An area with ``also_at`` can spread from a marked place to the others near a field, e.g. within 60 feet.
+    A marked area with mark_limit (e.g. "pb") shares its slots with marks on creatures."""
     engine, actor = ctx.engine, ctx.actor
+    if spec.get("mark_limit"):
+        from .mark_limits import _mark_id, reserve_mark_slot
+        reserve_mark_slot(engine, {_mark_id(spec["mark"], actor.entity_id)}, ctx.formula(spec["mark_limit"]), ctx.source)
     zone_id = f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 1}"
     wall = spec.get("wall")
     if spec.get("menu_parts"):
@@ -691,7 +695,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
 
     The caller supplies the effective shape/spec. No payment, event or state
     mutation occurs; geometry, source provenance and recipient predicates match
-    the zone that creation commits.
+    the zone that creation commits. "deals" keeps a named damage type (e.g. {"blade": "fire"}) on this area.
     """
     engine, actor = ctx.engine, ctx.actor
     from .action_geometry import point
@@ -786,6 +790,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          # The same augments as mechanic ids, so a reader (a plug-in's zone_visual, a client)
                          # can tell which typed rows shaped the area without matching the display names above.
                          "augment_ids": [str(key) for key in ctx.typed.get("augments") or []],
+                         **({"deals": spec["deals"]} if spec.get("deals") else {}),
                          "visual": copy.deepcopy(spec.get("visual") or {"material": "generic"}),
                          # A plug-in's own configuration for this area (the material a Ward excludes, the families it
                          # repels). A plain JSON dict copied onto the zone and recorded by the ZONE_CREATED event like
@@ -1314,8 +1319,14 @@ def typed_zones(engine: Any) -> list[ZoneState]:
     return list(shared_query(engine, ('typed_zones',), collect))
 
 
-def owned(engine: Any, owner: Any, name: str) -> list[ZoneState]:
-    """The owner's areas of this name ("any": all of them), carrying the talent of this name, or counting as one (lower case; "a|b": of either)."""
+def owned(engine: Any, owner: Any, name: str, *, linked_from: ActorState | None = None) -> list[ZoneState]:
+    """The owner's areas of this name ("any": all of them), carrying the talent of this name, or counting as one (lower case; "a|b": of either).
+    ``linked_from`` with "10 60 beacon": another beacon within 60 feet of one within 10 feet of the mover."""
+    if linked_from is not None:
+        near, span, kind = name.split(" ", 2)
+        areas = owned(engine, owner, kind)
+        starts = [a for a in areas if engine._distance_actor_to_cell(linked_from, a.center) <= int(near)]
+        return [a for a in areas if any(a is not b and engine.grid.distance_ft(a.center, b.center) <= int(span) for b in starts)]
     return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
             and (name == "any" or not ground_names(zone).isdisjoint(name.lower().split("|")))]
 
@@ -2094,8 +2105,13 @@ def _through_obscuring_wall(engine: Any, attacker: ActorState, target: ActorStat
 # ------------------------------------------------------------------ what a wall leaves, and getting through one
 def on_zone_removed(engine: Any, zone_id: str) -> None:
     """A wall that leaves ground when it ends (Lava Wall: "its space becomes Molten Terrain until the start of your next
-    turn or Obsidian Terrain for 1 minute"). Once per wall, whichever path ended it."""
+    turn or Obsidian Terrain for 1 minute"). Once per wall, whichever path ended it.
+    ``profile.ends_state`` (e.g. "armed") ends the owner's corresponding state with the area."""
     zone = engine.state.zones.get(zone_id)
+    if zone and (name := (zone.trigger_profile.get("profile") or {}).get("ends_state")):
+        from .typed_executor import PREFIX, remove_conditions
+
+        remove_conditions(engine, engine.state.actors[zone.owner_id], zone.source_definition_id, zone.owner_id, PREFIX + name)
     done = engine.__dict__.setdefault("_walls_left", set())
     rule = ((zone.trigger_profile.get("wall") or {}).get("leaves") if zone is not None else None) or None
     if zone is None or not rule or zone_id in done:

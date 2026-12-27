@@ -412,7 +412,8 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         mine = [area for area in mine if area.zone_id not in moved]
     feet = int(eff.get("distance_ft") or 0)
     if not mine or feet <= 0:
-        ctx.rider(f"{ctx.action.display_name}: you have no area of that kind to move.")
+        if ctx.typed.get("effects") == [eff]:  # nothing else happens either
+            ctx.rider(f"{ctx.action.display_name}: you have no area of that kind to move.")
         return
     if str(eff.get("area_source") or "").startswith(ARMAMENT):
         feet = shortened(owner, feet, moves=True)
@@ -619,7 +620,7 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     """A failed save: "Take <damage> and you regain HP equal to half the damage dealt" -- the damage
     the failed branch just dealt this creature (after its save roll); a success regains nothing
     (the row sits in on_fail only). ``as``: "temp_hp" gives it as Temporary HP; ``since``: "use" counts the damage of
-    this whole use, for an ability without a save;
+    this whole use, for an ability without a save; ``cap: half_hp`` limits healing to half the user’s maximum;
     ``own``: half of what this ability itself added to the hit; ``who`` "ally": it goes to one of its side the user names, itself too."""
     from .typed_executor import BLOCKS, run_effects
 
@@ -631,6 +632,8 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     else:
         since = ("INTENT_ACCEPTED", ctx.actor) if eff.get("since") == "use" else ("SAVE_ROLLED", target)
     dealt = dealt_since(ctx.engine, ctx.actor, target, *since)
+    if eff.get("cap") == "half_hp":
+        dealt = min(dealt, ctx.actor.maximum_hp)
     if dealt // 2 > 0 and eff.get("who"):
         run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": dealt // 2}]}])
     elif dealt // 2 > 0:
@@ -1449,7 +1452,8 @@ class Gate2Engine:
             sync(self, source_definition_id)
         if event_type in {"CONDITION_APPLIED", "CONDITION_REMOVED", "MODIFIER_APPLIED", "MODIFIER_REMOVED", "TURN_STARTED", "ROUND_STARTED", "ACTOR_DEFEATED", "LIFE_STATE_CHANGED"}:
             from .falling import settle
-            settle(self, source_definition_id)
+            landing = event.target_ids[0] if event_type == "CONDITION_REMOVED" and _ended_effect and _ended_effect["data"].get("safe_landing") else None
+            settle(self, source_definition_id, safe_landing=landing)
         if event_type == 'CONDITION_REMOVED':
             from .movement_budget import condition_removed
             condition_removed(self, event, _ended_effect)
@@ -2990,6 +2994,10 @@ class Gate2Engine:
         with activate(self, actor, action.source_definition_id, origin):
             if not valid(self, actor, action):
                 raise self._intent_error("ORIGIN_UNAVAILABLE", "The selected origin is no longer available.", intent)
+            if origin and origin.get('second'):
+                actor.turn_flags['paired_origin'] = True
+                if origin['amount']:
+                    self._spend_resource(actor, origin['resource'], origin['amount'], action.source_definition_id)
             if origin:
                 self._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                     payload={'effect_origin': origin, 'log': f"{actor.display_name} uses {action.display_name} from {origin['label']}. No extra movement is used."})
@@ -3251,6 +3259,7 @@ class Gate2Engine:
             else:
                 spec.pop('critical_threshold', None)
             turned = spec.get("turned") or {}  # a missed attack turned on this creature keeps the roll it was made with
+            before_roll = target.position
             if "roll" in turned:
                 attack_roll = turned["roll"]
             else:
@@ -3292,6 +3301,8 @@ class Gate2Engine:
             from .attack_outcomes import forced_miss
             from .effect_cover import TOTAL
             forced = cover >= TOTAL or forced_miss(self, actor, target, source_definition_id, attack_index, attack_roll, checkpoint_results)
+            if target.position != before_roll and not check():
+                forced = True
             # The attack was rolled, so its printed after-roll responses (Active Defense) still
             # apply even when a before_attack reply forces the final miss; the forced outcome below is kept.
             from .typed_reactions import on_attack_rolled
@@ -3343,7 +3354,7 @@ class Gate2Engine:
             from .damage_context import AttackDamage
             attack_context = AttackDamage(source_definition_id, actor.entity_id, target.entity_id,
                 attack_index, attack_roll.roll_id, natural, total, critical,
-                kind=str((spec.get('parameters') or {}).get('attack_kind') or 'other'),
+                kind='ranged' if ranged_attack else 'melee',
                 critical_cancelled=critical_qualified and not critical)
             spec['resolved_attack_context'] = attack_context
             spec['hit_snapshots'] = {}
@@ -3438,16 +3449,24 @@ class Gate2Engine:
         reaction_depth: int,
         components=(),
     ) -> int:
+        """Consume typed bonuses (e.g. acid) once per packet, including flat damage."""
         if target.summon is not None:
             from .summons import struck_already
             if struck_already(self, target, source_definition_id, intent):
                 return 0
         pending = max(0, amount)
+        from . import penalty_instances
         from .typed_executor import condition_rules
         striker = self.state.actors.get(source_actor_id)
         if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
                 and typed_reactions._typed(self, source_definition_id).get("weapon"):
             pending //= 2
+        if pending:
+            for held in list(target.conditions.values()):
+                if held.condition_id == penalty_instances.CONDITION and held.data.get("damage_type"):
+                    self._remove_condition_instance(target, held.instance_id, source_definition_id)
+                    components = (*(components or ((pending, damage_type),)), (held.data["amount"], held.data["damage_type"]))
+                    pending += held.data["amount"]
         # A mixed hit's components must add up to the packet's value: an increase lands on the first
         # component, and a decrease is taken off the components in order so none goes negative.
         if components:
@@ -4538,10 +4557,15 @@ class Gate2Engine:
         cannot_pay(self, actor, source_id, totals, alternatives_checked=True)
         return False
     def _target_in_range(self,actor:ActorState,target:ActorState,action:ActionDefinition) -> bool:
+        """A target with within_sense (e.g. blindsight) must be in that sense's live reach."""
         max_ft=maximum(self,actor,action)
         if not origin_valid(self, actor, action):
             return False
-        aspect = (action.parameters.get("typed") or {}).get("aspect")
+        typed = action.parameters.get("typed") or {}
+        if sense := typed.get("within_sense"):
+            from .senses import reach
+            max_ft = reach(self, actor, sense, target)
+        aspect = typed.get("aspect")
         if aspect and any(rule.get("in_reach_of") == aspect and held.source_actor_id == actor.entity_id for held, rule in condition_rule_instances(target)):
             return True  # its maker's techniques of this Aspect reach it wherever it is
         routed = route(self, actor, target, action)
@@ -4719,6 +4743,7 @@ class Gate2Engine:
         and roll_source let an external repeat grant apply its printed roll mode
         and identify the grant in the log. Save-bonus statuses apply to the roll
         (combat/save_adjustments.py); a success removes the exact instance.
+        ``ends_if`` ("not inside Mist") ends it instead of repeating the save at the turn checkpoint.
         """
         from .save_adjustments import native_repeat_scope
         dc = int(repeat.get("dc") or 10)
@@ -4732,6 +4757,11 @@ class Gate2Engine:
         if repeat.get("skips"):  # "at the end of each turn after the first"
             self._update_condition_data(holder, c, {**c.data, "repeat_save": {**repeat, "skips": repeat["skips"] - 1}}, c.source_definition_id)
             return
+        if repeat.get("ends_if") and checkpoint == "END_OF_TURN":
+            from .event_filters import _in_state
+            if _in_state(self, self.state.actors[c.source_actor_id], holder, repeat["ends_if"]):
+                self._remove_condition_instance(holder, iid, c.source_definition_id, actor_id=holder.entity_id, expected=c)
+                return
         if repeat.get("disadvantage_while"):  # "with Disadvantage while three of the Stones remain"
             from .event_filters import _in_state
             if _in_state(self, self.state.actors[c.source_actor_id], holder, repeat["disadvantage_while"]):

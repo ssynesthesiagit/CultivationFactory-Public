@@ -90,11 +90,21 @@
         "kind": "until_end_of_your_next_turn"
        },
        "origin": "structure"
+      },
+      {
+       "type": "object_mark",
+       "mark": "Smoke Trace",
+       "applies_to": "object",
+       "count": 0,
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
       }
      ],
      "on_miss": [],
      "origin": "model_v2",
-     "object_target": "any"
+     "object_target": "any",
+     "object_on_hit_effects": [
+      "object_mark"
+     ]
     }
    ],
    "options": null,

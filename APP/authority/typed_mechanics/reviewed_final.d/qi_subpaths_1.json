@@ -61,7 +61,11 @@
        ],
        "origin": "reviewed"
       }
-     ]
+     ],
+     "target": {
+      "kind": "any_creature",
+      "requires_mark": "Emotional Pulse"
+     }
     },
     {
      "label": "Heartmend",
@@ -170,7 +174,28 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse"
+     ],
+     "by_label": {
+      "": {
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Emotional Pulse",
+         "applies_to": "target",
+         "duration": {
+          "kind": "scene"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.grandmaster_infusion": {
    "text_sha256": "4c1c69318057e2eaceac0b08b060637a929623ca2035095f2e7f2d430660348b",

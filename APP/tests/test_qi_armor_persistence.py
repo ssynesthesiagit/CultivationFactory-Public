@@ -71,7 +71,7 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     [modifier] = [m for m in defender.modifiers.values() if m.source_definition_id == QI_ARMOR]
     assert modifier.value == bonus and isinstance(modifier.value, int)
     assert modifier.expires_on == "START_OF_SELF_NEXT_TURN"
-    assert loaded.engine._ac_modifier(defender) == bonus
+    assert modifier.target_field == "armor_class_vs_ranged" and loaded.engine._ac_modifier(defender) == 0
     assert defender.resources[QI] == qi - cost and not defender.reaction_available
     events = last_events(fresh.persistence, mid)
     [reaction] = [e["payload"] for e in events

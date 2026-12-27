@@ -41,8 +41,22 @@
    ],
    "ac": "typed"
   },
+  "tianxia.path.qi_cultivation.feature.golden_core_efficiency": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": ["any"],
+     "pools": ["resource:core.qi"],
+     "nonstacking": true,
+     "amount": 1,
+     "minimum": 1
+    }
+   ]
+  },
   "tianxia.path.qi_cultivation.feature.cultivated_response": {
    "block": "save_rescue",
+   "unless_proficient": true,
    "abilities": [
     "DEX",
     "INT",
@@ -76,6 +90,22 @@
    "unless_proficient": true,
    "spare_if_owned": {
     "feature": "tianxia.path.spirit_awakening.feature.soul_armor",
+    "then": [
+     {
+      "type": "paid_option",
+      "name": "Soul Armor",
+      "ways": [[]],
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": ["mark:resonance", "spiritual_pressure"],
+        "choose_instance": true,
+        "count": 1
+       }
+      ]
+     }
+    ],
     "damage_types": [
      "PSYCHIC"
     ]
@@ -651,6 +681,12 @@
    "block": "defense",
    "defenses": [
     {
+     "kind": "ignore_resistance",
+     "damage_types": ["POISON"],
+     "immunity_as_resistance": "ignored",
+     "where": {"aspects": ["tianxia.subpath.body.hundred_venom_body"]}
+    },
+    {
      "kind": "immunity",
      "damage_types": [
       "POISON"
@@ -715,6 +751,22 @@
      "kind": "immunity",
      "damage_types": [
       "FIRE"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.rebirth_ember",
+     "max": "pb",
+     "on": [
+      {
+       "event": "immune",
+       "by": "enemy or hazard",
+       "on": "self",
+       "types": ["fire"],
+       "least": "pb"
+      }
      ]
     }
    ]

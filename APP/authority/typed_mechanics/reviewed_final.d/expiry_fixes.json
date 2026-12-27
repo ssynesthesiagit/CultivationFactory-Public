@@ -2745,21 +2745,20 @@
    "text_sha256": "ab9978751108e2849896bd10ec7c6b722f2c9bfc72fc45fac3a1a9424d9e4943",
    "effects": [
     {
-     "type": "state",
-     "name": "tread_the_empty_sky",
-     "label": "Tread the Empty Sky",
-     "applies_to": "self",
-     "duration": "until_start_of_next_turn"
-    },
-    {
      "type": "general_flight",
      "applies_to": "self",
      "speed_ft": "walk",
      "hover": true,
-     "state": "tread_the_empty_sky",
-     "duration": {
-      "kind": "rounds",
-      "amount": 1
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "state",
+     "name": "tread_the_empty_sky",
+     "label": "Tread the Empty Sky",
+     "applies_to": "self",
+     "duration": "until_end_of_your_next_turn",
+     "rule": {
+      "flight_suspended": true
      }
     },
     {

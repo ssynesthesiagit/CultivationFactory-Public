@@ -1185,7 +1185,7 @@
      "cost": [
       [
        {
-        "resource": "inner-sea_depth",
+        "resource": "inner_sea_depth",
         "amount": 1
        }
       ]
@@ -1470,7 +1470,7 @@
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "resource_id": "resource:named.inner-sea_depth",
+       "resource_id": "resource:named.inner_sea_depth",
        "flat": 1
       }
      ]
@@ -1681,7 +1681,8 @@
                      "conditions": [
                       "spatial_absence",
                       "swallowed"
-                     ]
+                     ],
+                     "count": "all"
                     }
                    ]
                   }
@@ -1933,7 +1934,8 @@
              "conditions": [
               "spatial_absence",
               "swallowed"
-             ]
+             ],
+             "count": "all"
             }
            ]
           }
@@ -2097,7 +2099,8 @@
               "conditions": [
                "spatial_absence",
                "swallowed"
-              ]
+              ],
+              "count": "all"
              }
             ]
            }
@@ -2146,13 +2149,7 @@
        "repeat_save": {
         "ability": "cha",
         "when": "end"
-       }
-      },
-      {
-       "type": "condition",
-       "condition": "no_teleport_0",
-       "applies_to": "target",
-       "duration": "concentration",
+       },
        "condition_data": {
         "label": "Character of Binding: no willing teleport, cannot become Incorporeal or possess",
         "rule": {
@@ -2170,8 +2167,7 @@
        "ac": 15,
        "hp": "3*cl",
        "guards": [
-        "restrained",
-        "no_teleport_0"
+        "restrained"
        ],
        "guards_zone": false,
        "resist": [
@@ -4807,43 +4803,17 @@
          "applies_to": "target",
          "on_fail": [
           {
-           "type": "choose_effects",
-           "name": "Damage type",
-           "count": 1,
-           "options": [
-            {
-             "label": "Slashing",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "dice": {
-                "count": 4,
-                "sides": 6
-               },
-               "damage_types": [
-                "slashing"
-               ]
-              }
-             ]
-            },
-            {
-             "label": "Necrotic",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "dice": {
-                "count": 4,
-                "sides": 6
-               },
-               "damage_types": [
-                "necrotic"
-               ]
-              }
-             ]
-            }
-           ]
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 6
+           },
+           "damage_types": [
+            "slashing",
+            "necrotic"
+           ],
+           "owner_chooses_type": true
           },
           {
            "type": "condition",
@@ -13897,6 +13867,11 @@
    "text_sha256": "e0954e3430181be3e02f29737f8db8786b4a6b10352b1cc403ea9ff79a4ae5d2",
    "effects": [
     {
+     "type": "zone",
+     "name": "Silken Prison",
+     "at_once": 1
+    },
+    {
      "type": "save",
      "ability": "dex",
      "applies_to": "creatures_in_area",
@@ -13916,11 +13891,6 @@
       }
      ],
      "on_success": []
-    },
-    {
-     "type": "zone",
-     "name": "Silken Prison",
-     "at_once": 1
     },
     {
      "type": "bound_object",
@@ -13956,8 +13926,8 @@
       {
        "type": "forced_movement",
        "applies_to": "target",
-       "distance_ft": 10,
-       "direction": "away_center"
+       "direction": "outside",
+       "area": "Silken Prison"
       }
      ]
     }
@@ -19771,7 +19741,22 @@
        "of": [
         "Smoke Jar",
         "Mending Cup",
-        "Shard Jar"
+        "Shard Jar",
+        "Ember Shard Jar",
+        "Frost Shard Jar",
+        "Cracked Shard Jar",
+        "Spirit (farther) Shard Jar",
+        "Spirit (wider) Shard Jar",
+        "Cracked Smoke Jar",
+        "Spirit (farther) Smoke Jar",
+        "Spirit (wider) Smoke Jar",
+        "Iron Mending Cup",
+        "Jade Mending Cup",
+        "Spirit Mending Cup",
+        "Cooling Vessel (Iron Glaze)",
+        "Cooling Vessel (Spirit Glaze)",
+        "Warming Vessel (Iron Glaze)",
+        "Warming Vessel (Spirit Glaze)"
        ],
        "once": "turn",
        "costless": true,
@@ -20285,7 +20270,9 @@
        "range_ft": 120,
        "includes_self": true,
        "where": {
-        "while": "festival_sky"
+        "while": "festival_sky",
+        "subject": "inside festival of the heavenly sky",
+        "actor": "not cl above 1"
        }
       }
      },
@@ -20295,8 +20282,38 @@
       {
        "type": "forced_movement",
        "applies_to": "ally",
-       "distance_ft": 60,
-       "direction": "away"
+       "distance_ft": "any"
+      },
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally inside would be forcibly moved",
+      "trigger_reading": {
+       "kind": "ally_forced_moved",
+       "range_ft": 120,
+       "includes_self": true,
+       "where": {
+        "while": "festival_sky",
+        "subject": "inside festival of the heavenly sky",
+        "actor": "cl above 1"
+       }
+      }
+     },
+     "cost": [],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "ally",
+       "distance_ft": 20
       },
       {
        "type": "movement",
@@ -22277,6 +22294,45 @@
        "group": "stealth checks"
       }
      }
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "creature_hit",
+      "missed",
+      "creature_save_failed",
+      "creature_save_succeeded",
+      "condition_gained"
+     ],
+     "by": "self",
+     "on": "enemy",
+     "while": "vanishing",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "invisible"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "while": "vanishing",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "invisible"
+      }
+     ],
+     "without": [
+      "weapon",
+      "weapon_ranged",
+      "unarmed"
+     ]
     },
     {
      "type": "on_event",
@@ -50538,7 +50594,7 @@
      "duration": "concentration",
      "triggers": [
       {
-       "who": "hostile",
+       "who": "any",
        "on": [
         "enter",
         "start"

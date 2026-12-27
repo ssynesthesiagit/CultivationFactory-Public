@@ -3518,28 +3518,29 @@
     "text_sha256": "8492becb0593ddf3777d025c28c3f3619b97fd7518b172e4a9858d8caee34efc"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "model_v2",
-    "modifies": "Darkness"
+    "economy": "no_action",
+    "button": true,
+    "needs": "concentrating"
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
    "range": null,
-   "area": {
-    "shape": "sphere",
-    "size_ft": 15,
-    "centered_on_self": false
-   },
+   "area": null,
    "target": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "persist_without_concentration",
+     "name": "Persistent Darkness",
+     "technique": "DARK_BASE_DARKNESS",
+     "cp": 2
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -5123,7 +5124,20 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "dad8d4e734372ee425be3f62ca2600224ecc3432ce7b614b9abf2644c13b85ed",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "zone": {
+      "at_once": 1,
+      "profile": {
+       "counts_as": "ward"
+      }
+     }
+    }
+   ]
   },
   "PROTECTION_BASE_SUCCOR": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

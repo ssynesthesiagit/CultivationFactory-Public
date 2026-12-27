@@ -24,6 +24,7 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
     and with ``aspect`` only those of that Aspect ("against your Yang"), with ``of`` only those of abilities with one of
     these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force;
     ``and``: the save must also be one of these ("Frightened by darkness": against the Aspect, and frightened);
+    ``first_each_round``: true limits the mode to the first matching save each round.
     ``source_area`` {"area", "within_ft"}: only while one of the forcer's areas of that name is this near.
     """
     code = str(ability or "").upper()[:3]
@@ -59,6 +60,11 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
             continue
         if not rule or (abilities and code not in abilities) or (against and not against & wanted) or rule.get("and") and not wanted & set(rule["and"]):
             continue
+        if rule.get("first_each_round"):
+            key = f"once_per_round:save:{instance_id}"
+            if subject.turn_flags.get(key) == engine.state.round_number:
+                continue
+            subject.turn_flags[key] = engine.state.round_number
         mode = str(rule.get("mode") or "ADVANTAGE")
         modes.append(mode)
         if mode == 'ADVANTAGE' and condition.source_actor_id and condition.source_definition_id:
@@ -106,9 +112,10 @@ def _label(amount: int, abilities: list[str], against: list[str]) -> str:
 
 
 def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
+    """A save bonus can use a formula such as "half_pb_up"; first: true spends it on the first matching save."""
     from . import typed_executor
 
-    amount = int(eff.get("flat") or eff.get("amount") or (eff.get("allies_within_ft") and ctx.numbers["pb"]) or 0)
+    amount = int(eff.get("flat") or eff.get("amount") or (eff.get("formula") and ctx.formula(eff["formula"])) or (eff.get("allies_within_ft") and ctx.numbers["pb"]) or 0)
     if not amount:
         return
     abilities = [str(value).upper()[:3] for value in eff.get("abilities") or [] if str(value).strip()]
@@ -126,6 +133,7 @@ def save_bonus(ctx: Any, eff: dict[str, Any]) -> None:
             subject, SAVE_BONUS_CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=typed_executor.effect_expiry(ctx, eff, subject, condition=True) or "END_OF_HOLDER_NEXT_TURN",
             data={"rule": {"save_bonus": {"bonus": amount, "abilities": abilities, "against": against, "family": family,
+                                          **({"first": True} if eff.get("first") else {}),
                                           **({"allies_within_ft": eff["allies_within_ft"]} if eff.get("allies_within_ft") else {})}},
                   "label": _label(amount, abilities, against)})
 
@@ -162,6 +170,7 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
     from .save_proficiencies import base
     from .typed_executor import is_active_typed_condition
     total, proficiency_bonus = 0, 0
+    spent = []
     strongest = max(subject.saving_throws, key=subject.saving_throws.get, default=None)
     for condition in subject.conditions.values():
         if not is_active_typed_condition(condition):
@@ -184,6 +193,10 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
             from .mark_limits import count
             bonus *= count(engine, engine.state.actors[condition.source_actor_id], subject, rule["per_mark"])
         total += bonus
+        if rule.get("first"):
+            spent.append(condition)
+    for condition in spent:
+        engine._remove_condition_instance(subject, condition.instance_id, condition.source_definition_id)
     return total + proficiency_bonus
 
 

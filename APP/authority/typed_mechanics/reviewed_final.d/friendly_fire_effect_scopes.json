@@ -743,7 +743,8 @@
         "Break the Infantry Line"
        ],
        "once": "turn",
-       "costless": true
+       "costless": true,
+       "keep_economy": true
       }
      ]
     },

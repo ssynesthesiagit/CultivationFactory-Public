@@ -78,7 +78,7 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
 
 def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """The techniques of its own that this row lets the actor set aside: Qi ones of up to ``max_cp``, or (``realms``) a base
-    ability or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool."""
+    ability or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool. A trap’s ``holds`` has no effect type."""
     from .event_filters import _names
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
@@ -103,7 +103,7 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
             record = authority_mechanics().get(str(typed.get("source") or "")) or {}
             if not record.get("aspect_id") or _realm(record) not in row["realms"]:
                 continue
-        elif not (typed.get("qi_powered") or costs.get(QI) or row.get("resource_id") or row["type"] == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
+        elif not (typed.get("qi_powered") or costs.get(QI) or row.get("resource_id") or row.get("type") == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
             continue
         if typed.get("weapon") and not (row.get("any") and typed.get("source") in authority_mechanics()) or action.parameters.get("basic") or not typed.get("effects") or not (typed.get("aspect") or row.get("any")) \
                 or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key and not row.get("any") \
@@ -178,14 +178,29 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
-    """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim."""
-    from . import action_geometry
+    """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
+    ``waive_charges``: true pays everything but the first property's charges.
+    ``pair``: two floating items ("area") offer a second property (grant "title", e.g. "Quick Use") from either origin."""
+    from . import action_geometry, zones
+    from .save_context import pick
     from .typed_executor import run_effects
 
     ctx = ctx.on_hit_context(ctx.actor, actor=ctx.target) if row.get("by") == "target" else ctx
     engine, actor, casts = ctx.engine, ctx.actor, []
+    pair = row.get("pair")
+    if pair and len(areas := zones.owned(engine, actor, pair["area"])) == 2:
+        origins = {area.zone_id: {**action_geometry._area_origin(area, None), "fixed": 1} for area in areas}
+        chosen = pick(engine, actor, "choice:pair_origin", pair["name"], list(origins), subject=actor,
+                      labels={key: origin["label"] for key, origin in origins.items()}, prompt="Use both from where?")
+        if chosen:
+            row = {**row, "count": 2, "origin": origins[chosen[0]], "items": [area.trigger_profile["profile"] for area in areas]}
     while len(casts) < row.get("count", 1) and (cast := _aimed(ctx, row, casts)):
         casts.append(cast)
+    if pair and len(casts) == 2:
+        first = pick(engine, actor, "choice:pair_order", pair["name"], ["first", "second"], subject=actor, optional=False,
+                     labels={key: cast[0].display_name for key, cast in zip(("first", "second"), casts)}, prompt="Which resolves first?")
+        if first == ["second"]:
+            casts.reverse()
     reached = [_caught(engine, actor, *cast) for cast in casts] if row.get("both") else [[]]
     twice = [other for other in reached[0] if other.team_id != actor.team_id and all(other in some for some in reached[1:])] if len(reached) > 1 else []
     for action, start, target, spot in casts:
@@ -197,6 +212,9 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
         for other in twice:
             run_effects(ctx.on_hit_context(other), copy.deepcopy(row["both"]))
         go_off(ctx, action, start, [target], spot)
+        if row.get("waive_charges"):
+            from .typed_reactions import on_action_completed
+            on_action_completed(engine, actor, action.economy.value, action.source_definition_id)
     if casts and row.get("another"):
         cast_technique(ctx, row)
 
@@ -238,6 +256,13 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
     engine, actor, aims, ways = ctx.engine, ctx.actor, {}, {}
     bodies = [one for one in engine.state.actors.values() if one.active]
     starts = [_start(zones.zone_center(ctx, {"center": row["from"]}, None))] if row.get("from") else None
+    if row.get("items"):
+        from .event_filters import _names
+
+        starts = [row["origin"]]
+        previous = _names(before[0][0].parameters["typed"]) if before else set()
+        available = {name for item in row["items"] if not previous.intersection((item["item"], item["key"]))
+                     for name in (item["item"], item["key"])}
     if row.get("places"):
         used = {start["id"] for _action, start, *_ in before}
         starts = [{**action_geometry._area_origin(zone, None), "fixed": 1} for zone in zones.owned(engine, actor, row["places"]) if zone.zone_id not in used]
@@ -248,6 +273,17 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(action.parameters["typed"]["effects"])):
             continue
         source = action.source_definition_id
+        if row.get("items") and not available.intersection(_names(action.parameters["typed"])):
+            continue
+        if row.get("waive_charges"):
+            grant = action.parameters.get("free_use")
+            if before and (not grant or grant.get("title") != row["pair"]["title"]) or not before and grant:
+                continue
+            if not before:
+                costs = tuple(cost for cost in action.costs if not cost[0].startswith("resource:item."))
+                if costs == action.costs:
+                    continue
+                action = action.model_copy(update={"costs": costs})
         if row.get("again"):  # though its uses are spent
             action = action.model_copy(update={"costs": tuple(cost for cost in action.costs if not cost[0].startswith("resource:uses."))})
         if row.get("damage"):

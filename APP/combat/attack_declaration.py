@@ -241,11 +241,15 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
 
 
 def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:
+    """The attack that missed strikes a foe near enough instead; ``applies_to`` "collided_creature": the one its attacker was thrown into."""
     from .needle import CHOICE, ask, checkpoint_id
-    from .typed_executor import run_effects
+    from .typed_executor import effect_subjects, run_effects
 
     spec, attacker = ctx.typed["triggering_attack_spec"], ctx.target
-    foes = turn_targets(ctx.engine, ctx.actor, attacker, spec, effect)
+    if effect.get("applies_to") == "collided_creature":
+        foes = [foe for foe in effect_subjects(ctx, effect, harmful=True) if foe.team_id != ctx.actor.team_id and not spec.get("turned")]
+    else:
+        foes = turn_targets(ctx.engine, ctx.actor, attacker, spec, effect)
     if not foes:
         run_effects(ctx, effect.get("otherwise") or [])
         return

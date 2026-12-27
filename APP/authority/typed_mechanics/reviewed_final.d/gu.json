@@ -1670,7 +1670,7 @@
        "type": "damage",
        "applies_to": "target",
        "flat": 0,
-       "formula": "key_ability_modifier",
+       "formula": "self_mod_str",
        "damage_types": [
         "bludgeoning"
        ],

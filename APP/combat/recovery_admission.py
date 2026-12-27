@@ -17,13 +17,13 @@ CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
 
 
 def bonus(ctx, row: dict) -> None:
-    from .typed_executor import effect_subjects, block_healing
+    from .typed_executor import effect_subjects, block_healing, _roll, _effect_dice, effect_flat
 
     event = getattr(ctx.engine, "_yang_recovery_event", None) or {}
     if event.get("kind") != "temp_hp_gained":
         block_healing(ctx, {**row, "type": "healing"})
         return
-    amount = int(ctx.numbers.get("pb") or 0) + int(ctx.numbers.get("key_mod") or 0)
+    amount = _roll(ctx, ctx.dice(_effect_dice(ctx, row), flat=effect_flat(row, ctx.numbers), formula=row.get("formula")), "TEMP_HP", preserve_sign=True)
     for subject in effect_subjects(ctx, row, harmful=False):
         if subject.entity_id == event.get("subject"):
             ctx.engine._grant_temp_hp(subject, max(0, subject.temporary_hp + amount), ctx.source, ctx.actor.entity_id)

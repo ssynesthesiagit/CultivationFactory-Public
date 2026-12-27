@@ -40,6 +40,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
   under_passive    only a roll that does not beat the owner's passive score in this Dexterity skill
   bonus            what is added, a list of "pb", "key_mod" and numbers; taken off a foe's roll. A reroll may carry one too
   half_if_trained  true: half the bonus when the roller is proficient in the skill it rolls
+  twice            true: roll the bonus twice and keep the higher result
   flat_by_cl       a bonus that grows, [[from CL, to CL, amount], ...]
   plus             {state: [amounts]}: more bonus while the owner is in that state
   dice_by_cl       dice added the same way, [[from CL, to CL, count, sides], ...]
@@ -85,7 +86,8 @@ _POOLS = {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonan
 
 
 def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any], record: dict[str, Any]) -> list[dict[str, Any]]:
-    """One passive row for each printed option, with the owner's numbers and its upgrades filled in."""
+    """One passive row for each printed option, with the owner's numbers and its upgrades filled in.
+    ``substitute`` offers the same rewrite without a Reaction, e.g. ``less: 1`` for a matching stored type."""
     def total(parts: list[Any]) -> int:
         return sum(numbers[part] if part in numbers else int(part) for part in parts)
 
@@ -95,6 +97,12 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
     made = []
     options = [{**rule, **change["option"], "share_payment": change["option"].get("shared")}
                for change in changes if "option" in change for rule in spec["rules"] if change["for"].items() <= rule.items()]
+    payment = record.get("substitute")
+    if payment:
+        for rule in spec["rules"]:
+            price, = rule["costs"]
+            options.append({**rule, "name": payment["name"], "reaction": False, "optional": True, "where": payment["where"],
+                            "costs": [{key: amount - payment["less"] for key, amount in price.items()}], "pay_effects": payment["effects"]})
     for index, rule in enumerate([*options, *spec["rules"]]):
         then = {name: list(effects) for name, effects in (rule.get("then") or {}).items()}
         for change in changes:
@@ -142,8 +150,18 @@ def _limit_key(row: dict[str, Any], roller: Any) -> str:
 
 
 def _used(engine: Any, actor: Any, row: dict[str, Any], roller: Any) -> int:
-    spent = actor.turn_flags.get(_limit_key(row, roller)) or 0
-    return int(spent == engine.state.round_number) if row["limit"] == "round" else int(spent)
+    spent = int(actor.turn_flags.get(_limit_key(row, roller)) or 0)
+    if row["limit"] != "round":
+        return spent
+    round_number, times = divmod(spent, 10)
+    return times if round_number == engine.state.round_number else 0
+
+
+def _uses(engine: Any, actor: Any, row: dict[str, Any]) -> int:
+    """How often the limit allows it: once more where a state of the user grants this very ability an additional Reaction."""
+    from .typed_reactions import named_again
+
+    return row["uses"] + named_again(engine, actor, row)
 
 
 def succeeded(engine: Any, context: dict[str, Any], roll: Any) -> bool | None:
@@ -267,7 +285,8 @@ def _marked(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: 
 
 
 def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any) -> bool:
-    """Whether the printed text lets this creature change this roll now."""
+    """Whether the printed text lets this creature change this roll now.
+    ``except_against`` excludes saves with their own price, e.g. ["petrified"]."""
     from . import concentration, event_filters, stealth
     from .action_geometry import gap_ft
     from .activation_settlement import profile
@@ -284,9 +303,13 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if row.get("abilities") and str(context["ability"] or "").upper()[:3] not in row["abilities"]:
         return False
+    if row.get("except_against") and set(row["except_against"]) & set(context["named"]):
+        return False
     if row.get("skills") and str(context["skill"] or "").lower() not in row["skills"]:
         return False
     source = _typed(engine, context["source_id"])
+    if row.get("where") and not event_filters.fits(engine, actor, row["where"], {"subject": roller, "typed": source}):
+        return False
     if row.get("against") and not set(row["against"]) & {  # what is at stake for a save, whatever an attack can bring, and where either comes from
             *context["named"], *_origin(engine, context["source_id"]),
             *(_origin(engine, getattr(engine, "_active_action_source_id", None)) if context["source_id"] == SYSTEM_CONCENTRATION else ()), *(event_filters.brings(source) if context["kind"] == "attack" else ())} \
@@ -363,7 +386,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if row["op"] == "plain" and not row.get("bonus") and not _hampered(roll, friend):
         return False
-    if row.get("limit") and _used(engine, actor, row, roller) >= row["uses"]:
+    if row.get("limit") and _used(engine, actor, row, roller) >= _uses(engine, actor, row):
         return False
     if not own and row.get("range_ft") and user is actor and gap_ft(engine, actor, roller, row.get("or_mark")) > widest(engine, actor, row, "range_ft"):
         return False
@@ -495,12 +518,14 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
         for pool, amount in price:
             engine._spend_resource(actor, pool, amount, source)
         _spend_once(engine, actor, row)
+        if row.get("pay_effects"):
+            _run_generic_effects(engine, actor, actor, row, row["pay_effects"])
         if row.get("spend_mark"):
             _run_generic_effects(engine, actor, _marked(engine, actor, row, roller, context), row,
                                  [{"type": "spend_mark", "mark": row["spend_mark"], "applies_to": "target"}])
         if row.get("limit"):
-            actor.turn_flags[_limit_key(row, roller)] = (
-                engine.state.round_number if row["limit"] == "round" else _used(engine, actor, row, roller) + 1)
+            times = _used(engine, actor, row, roller) + 1
+            actor.turn_flags[_limit_key(row, roller)] = engine.state.round_number * 10 + times if row["limit"] == "round" else times
         if row.get("unwilling") and roller.team_id != actor.team_id:
             dc = row["numbers"]["save_dc"]
             saved = engine._roll_save(roller, row["unwilling"], dc, source)
@@ -520,9 +545,10 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             from .gate2_runtime_models import DiceSpec
 
             count, sides = row["dice"]
-            die = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=actor.entity_id, reason="D20_REWRITE_DIE")
-            engine._record_roll(die)
-            rolled = die.total
+            for _ in range(2 if row.get("twice") else 1):
+                die = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=0), actor_id=actor.entity_id, reason="D20_REWRITE_DIE")
+                engine._record_roll(die)
+                rolled = max(rolled, die.total)
             if row.get("counter") and roller.reaction_available and cl(engine, roller.entity_id) >= row["numbers"]["cl"]:
                 roller.reaction_available = False
                 if engine._roll_save(roller, row["counter"], row["numbers"]["save_dc"], source).total >= row["numbers"]["save_dc"]:
@@ -574,6 +600,10 @@ def rewrite(engine: Any, roll: Any) -> Any:
                 continue
             if row.get("share_payment") and engine._active_intent and (actor.entity_id, row["feature_id"]) in engine._active_intent._shared_answers:
                 row = {**row, "reaction": False, "optional": True, "limit": None, "once": None, "ways": [{}], "then": {}}
+            if row.get("reaction") and any(row["ways"]):
+                from .typed_reactions import no_cost
+                if grant := no_cost(engine, actor, row):
+                    row = {**row, "ways": [{}], "waiver": grant}
             price = _price(actor, row)
             if price is None or not _qualifies(engine, actor, row, roller, context, roll) or not _matters(
                     engine, actor, row, roller, context, roll, [pair for pair in rows if (pair[0].entity_id, pair[1]["key"]) not in done]):

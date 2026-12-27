@@ -1331,32 +1331,47 @@
     },
     "when": "use",
     "optional": true,
-    "limit": "once_per_turn",
+    "limit": "none",
     "group": "",
     "precondition": "as part of your movement or attack",
     "effects": [
      {
-      "type": "save",
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "on_fail": [
+      "type": "if_state",
+      "effects": [
        {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "flat": 10,
-        "distance_ft": 10,
-        "direction": "toward"
+        "type": "response_use",
+        "group": "monkey_link",
+        "name": "Monkey Link",
+        "per": "turn",
+        "second_while": "great_sage_equal_to_heaven"
        },
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -10,
-        "damage_types": [],
-        "duration": "until_end_of_turn"
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 10,
+          "distance_ft": 10,
+          "direction": "toward"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "damage_types": [],
+          "duration": "until_end_of_turn"
+         }
+        ],
+        "on_success": [],
+        "applies_to": "target"
        }
       ],
-      "on_success": [],
-      "applies_to": "target"
+      "states": [
+       "monkey_chain"
+      ]
      }
     ]
    },

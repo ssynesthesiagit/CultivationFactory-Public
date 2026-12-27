@@ -12745,86 +12745,25 @@
   },
   "TAL_FATE_TWIST_OF_FATE": {
    "text_sha256": "801f2d039eda6f4bb0b11648cf6720b01c5e433ecfc725fd73b35f5c690ce8d0",
-   "effects": [
-    {
-     "type": "roll_die",
-     "die": 6,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:38",
-     "origin": "reviewed",
-     "die_by_cl": [
-      [
-       1,
-       4,
-       4
-      ],
-      [
-       5,
-       9,
-       6
-      ],
-      [
-       10,
-       14,
-       8
-      ],
-      [
-       15,
-       40,
-       10
-      ]
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "reviewed",
-    "trigger": "A visible creature rolls an attack, check, or save.",
-    "trigger_events": [
-     {
-      "kind": "creature_d20",
-      "range_ft": 30,
-      "rolls": [
-       "attack",
-       "check",
-       "save"
-      ],
-      "requires_sight": true,
-      "includes_self": true
-     }
-    ],
-    "trigger_qualifiers": {
-     "requires_resource": null,
-     "requires_zone_los": null,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "includes_self": true,
-     "reactor_hears": false,
-     "once": "round"
-    }
+    "economy": "passive"
    },
    "range": {
     "kind": "feet",
     "feet": 30
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 1,
-      "amount_formula": null
-     }
-    ]
-   ],
-   "use_limit": "once_per_round",
+   "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "compiled_by_plugin": true
   },
   "tianxia.talent.fate.words#violence_word": {
    "text_sha256": "8300ef61854973b3588b581d70dbbe3293aaf5982bc33842629d0cd81e044a62",

@@ -12,6 +12,8 @@ from . import traps
 from .chosen_system import _choices
 from .effect_endings import _FILTER_KEYS, eligibility, found
 from .paid_relocation import paid
+from .read_queries import shared_query
+from .space import point
 from .summons import nearest
 from .theft import reachable
 from .typed_executor import bears_mark, pool_of, resolve_disarm_weapon, state_holds
@@ -55,6 +57,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     ``rolled``: nobody chooses; a die of that many sides falls evenly over the options ("roll 1d6: 1-2 ..., 3-4 ...").
     ``added_to``: the options are what the user's talents add to that ability (factory_compiler.with_added); ``of_menu`` keeps
     those of the talent picked in that menu, and ``same_for_all`` asks once for every target of the use.
+    ``learn: 3`` asks once for the three options known, then offers only those for the rest of the fight.
     ``applies_to: "self"``: the choice is about the user, whoever else the ability touches (an area has no single target).
     ``allow_decline``: the printed "may" -- the chooser can pass and take nothing.
     A static option with nothing to act on is not offered. A chooser that is down (inactive or at 0 HP) is not asked at all.
@@ -75,6 +78,17 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         return []  # a down creature cannot be asked to choose
     entries: dict[str, dict[str, Any]] = {}
     offered = spec.get("options") or []
+    if spec.get("learn"):
+        from .effect_eligibility import MENU, _stored
+
+        menu = f"{ctx.source}:{spec['name']}"
+        known = _stored(chooser, menu)
+        if known is None:
+            lesson = {**spec, "name": f"Learn: {spec['name']}", "learn": None, "count": spec["learn"]}
+            known = [row["label"] for row in picked_options(ctx, lesson)]
+            ctx.engine._apply_condition(chooser, MENU, ctx.source, chooser.entity_id, expires_on="UNTIL_REMOVED",
+                                        data={"menu": menu, "picks": known, "label": "; ".join(known)})
+        offered = [row for row in offered if row["label"] in known]
     if spec.get("of_menu"):  # only what the user's standing pick names ("from that family")
         named = picks(ctx.engine, ctx.actor, str(spec["of_menu"]))
         offered = [row for row in offered if row.get("family") in named]
@@ -213,7 +227,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return not owned(engine, actor, effect["from"])
     if kind == "suppress_area" and effect.get("pick_within_ft"):
         from .area_safety import raised_near
-        return not raised_near(engine, actor, effect["pick_within_ft"], effect.get("of", "wall"))
+        feet, what = effect["pick_within_ft"], effect.get("of", "wall")
+        return not shared_query(engine, ("raised_near", id(actor), point(actor.position), feet, what), lambda: raised_near(engine, actor, feet, what), refs=(actor,))
     if kind == "handle_item":
         from .carry import handling
         return not handling(engine, actor if effect.get("applies_to") == "self" else subject, effect)

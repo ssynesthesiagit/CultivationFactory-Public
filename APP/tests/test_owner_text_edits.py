@@ -88,7 +88,8 @@ def test_a_ranged_hit_that_plus_3_would_not_stop_is_stopped_by_plus_5_before_dam
     assert resolved.payload["hit_after_recheck"] is False
     assert defender.current_hp == hp and defender.resources[QI] == qi - 2 and not defender.reaction_available
     assert not any(e.event_type == "DAMAGE_COMMITTED" and DEFENDER in e.target_ids for e in engine.events[start:])
-    assert engine._ac_modifier(defender) == 5  # until the start of its next turn
+    [armor] = [m for m in defender.modifiers.values() if m.source_definition_id == QI_ARMOR]
+    assert (armor.target_field, armor.value) == ("armor_class_vs_ranged", 5) and engine._ac_modifier(defender) == 0  # until the start of its next turn
 
 
 # ------------------------------------------------------------------------------------------------ guards

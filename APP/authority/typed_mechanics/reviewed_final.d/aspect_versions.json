@@ -11144,7 +11144,17 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+     ],
+     "zone": {
+      "own_ground": "self"
+     }
+    }
+   ]
   },
   "version.void.null_scripture": {
    "effects": [],

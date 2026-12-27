@@ -57,8 +57,7 @@
         {
          "type": "half_damage"
         }
-       ],
-       "qi5_delivery": "hearing"
+       ]
       }
      ]
     },
@@ -115,8 +114,7 @@
         {
          "type": "half_damage"
         }
-       ],
-       "qi5_delivery": "hearing"
+       ]
       }
      ]
     }
@@ -156,7 +154,8 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "59e811eefaf09746fc80253a39038c085ce808faed5792b1ffdc6d04781c2a49",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "requires_hearing": true
   },
   "tianxia.subpath.qi.sound_cultivator.feature.healing_melody": {
    "effects": [
@@ -593,14 +592,12 @@
            "duration": "concentration",
            "repeat_save": {
             "ability": "WIS",
-            "when": "end"
+            "when": "end",
+            "ends_if": "not inside Song of Fear"
+           },
+           "condition_data": {
+            "held_at_distance": "closer"
            }
-          },
-          {
-           "type": "held_at_distance",
-           "applies_to": "target",
-           "mode": "closer",
-           "duration": "concentration"
           }
          ],
          "on_success": [
@@ -613,9 +610,10 @@
          ]
         }
        ],
-       "per_round": true
+       "is": "hears"
       }
-     ]
+     ],
+     "name": "Song of Fear"
     }
    ],
    "options": [],
@@ -780,11 +778,19 @@
      "free_use": [
       {
        "of": [
-        "Heavenly Leap"
+        "Heavenly Leap: Alone"
        ],
        "once": "turn",
        "costless": true,
        "keep_economy": true
+      },
+      {
+       "of": [
+        "Heavenly Leap: Carrying a creature"
+       ],
+       "once": "turn",
+       "keep_economy": true,
+       "cp": 2
       }
      ]
     },

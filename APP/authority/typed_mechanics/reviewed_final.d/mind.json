@@ -192,7 +192,7 @@
          "type": "mark"
         },
         {
-         "type": "damage",
+         "type": "extra_damage",
          "applies_to": "target",
          "formula": "pb",
          "damage_types": [
@@ -302,7 +302,7 @@
            "type": "mark"
           },
           {
-           "type": "damage",
+           "type": "extra_damage",
            "applies_to": "target",
            "formula": "pb",
            "damage_types": [
@@ -316,6 +316,38 @@
         }
        ],
        "label": "Unwilling Creature (Bonus Action, 1 CP)",
+       "economy": "bonus_action",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "label": "Shadow Anchor (Bonus Action, 1 CP)",
+       "target": {
+        "kind": "point"
+       },
+       "area": {
+        "shape": "cube",
+        "size_ft": 5,
+        "placed": true
+       },
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       },
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "area",
+         "name": "Shadow Anchor"
+        }
+       ],
        "economy": "bonus_action",
        "cost": [
         [

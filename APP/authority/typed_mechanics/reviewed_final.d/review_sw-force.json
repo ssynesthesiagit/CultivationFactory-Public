@@ -1756,9 +1756,14 @@
        "duration": {
         "kind": "hours",
         "amount": 1
-       }
+       },
+       "limit": "pb"
       }
-     ]
+     ],
+     "target": {
+      "kind": "ally",
+      "requires_state": "not self"
+     }
     },
     {
      "label": "Object or 5-foot surface",
@@ -1775,7 +1780,8 @@
        "duration": {
         "kind": "hours",
         "amount": 1
-       }
+       },
+       "mark_limit": "pb"
       }
      ]
     }
@@ -1806,25 +1812,14 @@
    "automation_coverage": "FULL"
   },
   "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor": {
-   "effects": [
-    {
-     "type": "spend_mark",
-     "mark": "Pressure Anchor",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:20"
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed"
+    "economy": "passive"
    },
    "range": {
-    "kind": "feet",
-    "feet": 60
+    "kind": "self"
    },
    "area": null,
    "cost": [],
@@ -1835,9 +1830,31 @@
     "concentration": false
    },
    "target": {
-    "text": "willing creatures, unattended objects, or 5-ft surfaces"
+    "kind": "self"
    },
-   "text_sha256": "35289ab2b027179f2cd5743ae04a11675430477075056d8eef5b178f69d59098"
+   "text_sha256": "35289ab2b027179f2cd5743ae04a11675430477075056d8eef5b178f69d59098",
+   "while_active": [
+    {
+     "name": "Dismiss Anchor",
+     "economy": "no_action",
+     "any_times": true,
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "mark": "Pressure Anchor",
+       "only": true,
+       "uses_up": true,
+       "reach_ft": 1000
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.force.world_bracing_incarnation_sovereign_form": {
    "effects": [
