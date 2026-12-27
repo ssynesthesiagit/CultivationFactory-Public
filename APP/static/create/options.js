@@ -253,7 +253,7 @@ export function createScores(actions) {
     slot = group.tabs[0].slots[0];
     values = Object.fromEntries([...slot.options.map(o => [o.id, 8]), ...(draft.choices.scores || slot.picked).map(pick => pick.split(":")).map(([k, v]) => [k, +v])]);
     const free = slot.points.of - spent();
-    put(left, free ? `${free} points left` : "All points spent");
+    put(left, free === 1 ? "1 point left" : free ? `${free} points left` : "All points spent");
     left.classList.toggle("is-open", free > 0);
     pin.update();
     pin.node.hidden = !draft.choices.scores;

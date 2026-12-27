@@ -22,6 +22,7 @@ DEFAULTS = [
      "options": QWEN},
     {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
      "options": QWEN},
+    {"id": "sundance", "name": "Sundance", "about": "Local, on Tabik, made for role-playing", "url": "http://127.0.0.1:8197/v1", "model": "sundance-26b-dpo"},
     {"id": "deepseek", "name": "DeepSeek", "about": "Your own OpenCode plan, for playing alone", "url": "https://opencode.ai/inference/go/openai/v1", "model": "deepseek-v4.1-flash-fast",
      "key": "opencode.key", "options": {"thinking": {"type": "disabled"}}},
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
@@ -88,7 +89,7 @@ def silent(row: dict, problem: OSError) -> str:
 def ahead(row: dict, system: str, page: str) -> None:
     """Let a local model read the page the next question begins with, so that the next answer starts at once."""
     if local(row):
-        server, options = row["url"].removesuffix("/v1"), row.get("options", {})
+        server, options, page = row["url"].removesuffix("/v1"), row.get("options", {}), page.rstrip()  # Sundance is given no empty lines at the end
         send = lambda path, body: json.load(urlopen(Request(server + path, json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=60))
         whole = send("/apply-template", {"messages": [{"role": "system", "content": system}, {"role": "user", "content": page}], **options})["prompt"]
         send("/completion", {"prompt": whole[:whole.index(page) + len(page)], "n_predict": 0})

@@ -13,7 +13,8 @@ from creation.dice import Dice
 from creation.immortal import Workshop
 from creation.leveling import Leveling
 from story.body import Bodies
-from creation.walk import Walk
+from creation.rows import numbers
+from creation.walk import BUDGET, POINTS, Walk
 
 
 def writer(rng):
@@ -134,6 +135,12 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["background", "consumables"]}
     orphan = core.fill(rules, poor, seed=4)
     assert orphan["choices"]["consumables"] == news and orphan["choices"]["wondrous"] and not Walk(rules, rules.menus, orphan).dropped
+    # Points that are left keep the scores open, and the dice spend them on top of what the player chose.
+    chosen = {"STR": 10, "DEX": 12, "CON": 13, "INT": 8, "WIS": 14, "CHA": 8}
+    sparing = {**first, "choices": {**first["choices"], "scores": [f"{name}:{score}" for name, score in chosen.items()]}}
+    spent = numbers(core.fill(rules, sparing, seed=6)["choices"]["scores"])
+    assert "scores" in Walk(rules, rules.menus, sparing).missing
+    assert sum(POINTS[score] for score in spent.values()) == BUDGET and all(spent[name] >= score for name, score in chosen.items())
     # A chapter the player has finished stays as it is: Create buys nothing into it.
     bare = {**orphan, "choices": {slot: picks for slot, picks in orphan["choices"].items() if slot != "wondrous"}}
     assert {slot: set(picks) for slot, picks in core.fill(rules, bare, seed=5)["choices"].items()} == {slot: set(picks) for slot, picks in bare["choices"].items()}
