@@ -77749,6 +77749,7 @@
       "trigger": "An attack roll targets you while the Clone is within 30 feet",
       "trigger_reading": {
        "kind": "attacked",
+       "range_ft": 1000,
        "where": {
         "near_summon": {
          "summon": "paper_clone",
@@ -77789,6 +77790,7 @@
       "trigger": "An attack roll targets you while the Clone is within 30 feet",
       "trigger_reading": {
        "kind": "attacked",
+       "range_ft": 1000,
        "where": {
         "near_summon": {
          "summon": "paper_clone",
@@ -111688,6 +111690,7 @@
       "trigger_reading": [
        {
         "kind": "damaged",
+        "range_ft": 1000,
         "damage_types": [
          "fire",
          "cold"
@@ -111699,7 +111702,7 @@
      "use_limit": "once_per_round",
      "effects": [
       {
-       "type": "damage_reduction",
+       "type": "damage_modifier",
        "applies_to": "self",
        "formula": "pb"
       }
@@ -121003,35 +121006,13 @@
        ],
        "effects": [
         {
-         "type": "damage_reduction",
-         "applies_to": "target",
+         "type": "damage_modifier",
+         "applies_to": "ally",
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_mod"
-        },
-        {
-         "type": "end_areas",
-         "own": "Go Stone",
-         "touching": true
-        }
-       ]
-      },
-      {
-       "label": "Add your Proficiency Bonus to the save",
-       "answers": [
-        "creature_d20"
-       ],
-       "effects": [
-        {
-         "type": "attack_modifier",
-         "roll_target": {
-          "kind": "save"
-         },
-         "applies_to": "target",
-         "formula": "pb",
-         "on": "the saving throw"
         },
         {
          "type": "end_areas",
@@ -121064,7 +121045,7 @@
        "effects": [
         {
          "type": "movement",
-         "applies_to": "target",
+         "applies_to": "ally",
          "distance_ft": 5,
          "no_opportunity_attacks": true,
          "optional": true,

@@ -443,16 +443,12 @@ def _on_moved(engine: Any, kwargs: dict[str, Any]) -> None:
     if mount is not None:  # the mover is a rider
         if not any(delta):
             return
-        if forced or not controlled(mount):
-            # It was moved, or walked off an independent mount it does not steer: it is no longer in the saddle.
-            if not (_cells(engine, mover) <= _cells(engine, mount)):
+        anchor = None if forced or not controlled(mount) else _shifted(mount.position, *delta)  # the mount goes where its rider directs
+        if anchor is None or not _fits(engine, mount, anchor):
+            # It was moved, walked off a mount it does not steer, or went where its mount cannot follow: off the mount's back it rides no more.
+            if mover.position.z != mount.position.z or not _cells(engine, mover) <= _cells(engine, mount):
                 unbind(engine, mover, mount)
                 _say(engine, mover, f"{mover.display_name} leaves {mount.display_name}'s back.")
-            return
-        anchor = _shifted(mount.position, *delta)  # the mount goes where its rider directs
-        if anchor is None or not _fits(engine, mount, anchor):
-            unbind(engine, mover, mount)
-            _say(engine, mover, f"{mount.display_name} cannot follow there: {mover.display_name} is no longer mounted.")
             return
         _move(engine, mount, anchor, why=SRC, extra={"carried_by": mover.entity_id}, forced=forced,
               path=_carried_route(payload, mount.position))

@@ -19,7 +19,7 @@ const texts = new Map(), advice = new Map(); // what is printed about an option;
 // ---------------------------------------------------------------- where we are
 const picksOf = step => choices[step.slot] || [];
 const names = step => step.designs ? step.designs.map(one => one.name).join(", ") : picksOf(step).map(pick => step.options.find(option => option.id === pick)?.name).filter(Boolean).join(", ");
-const steps = () => look.steps.filter(step => step.slot !== "second_path" || picksOf(step).length || at === "second_path");
+const aside = step => step.aside && !picksOf(step).length, steps = () => look.steps.filter(step => !aside(step) || at === step.slot); // a rare choice has no screen before it is asked for
 const screens = () => [START, ...steps().map(step => step.slot), END];
 const go = (screen, replace) => { put($("trouble"), ""); history[replace ? "replaceState" : "pushState"](null, "", `#${encodeURIComponent(screen)}`); show(screen); };
 const beside = by => screens()[screens().indexOf(at) + by];
@@ -77,13 +77,13 @@ function startView() {
     less.disabled = look.level <= look.from + 1;
     more.disabled = look.level >= look.top;
     all.disabled = false;
-    const mine = steps(), another = look.steps.find(step => step.slot === "second_path");
+    const mine = steps();
     const bonus = look.rises.map(({label, from, to}) => h("div", null, h("span", null, label), h("span", null, h("span", {class: "was"}, `${from} → `), h("span", {class: "now"}, to))));
     rest.replaceChildren(...[
       h("section", null, h("h2", null, "This comes by itself"), h("div", {class: "lines"}, bonus, look.told.map(row => h("div", null, h("span", null, row.label), h("span", {class: "now"}, row.name))))),
       features(),
       h("section", null, h("h2", null, mine.length === 1 ? "You choose one thing" : `You choose ${mine.length} things`), h("div", {class: "lines"}, mine.map(line))),
-      another && !picksOf(another).length && h("button", {type: "button", class: "text-btn", onclick: () => { at = another.slot; go(another.slot); }}, "Walk another Path too"),
+      ...look.steps.filter(aside).map(step => h("button", {type: "button", class: "text-btn", onclick: () => { at = step.slot; go(step.slot); }}, step.aside)),
       (Object.keys(choices).length > 0 || Object.keys(designs).length > 0) && h("button", {type: "button", class: "text-btn", onclick: () => { advice.clear(); change(look.level, {}, {}); }}, "Start over")].filter(Boolean));
   }};
 }
@@ -209,7 +209,7 @@ function show(screen) {
 
 function route() {
   const screen = decodeURIComponent(location.hash.slice(1)) || START;
-  if (screen === "second_path") at = screen; // its screen is there while it is looked at
+  if (look.steps.some(step => step.slot === screen)) at = screen; // the screen of a rare choice is there while it is looked at
   show(screens().includes(screen) ? screen : START);
 }
 

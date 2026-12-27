@@ -32,7 +32,8 @@ def path_display(sheet: dict[str, Any]) -> dict[str, Any]:
             label = sub.get("display_name") or sub.get("name")
             if label and label not in names:
                 names.append(label)
-        entries.append({"path": name, "subpaths": names})
+        entries.append({"path": name, "subpaths": names, "level": row.get("effective_cl")})
+    apart = len({row["level"] for row in entries}) > 1  # each Path has a level of its own
     return {"path_entries": entries, "path_summary": " + ".join(
-        row["path"] + (f" ({', '.join(row['subpaths'])})" if row["subpaths"] else "")
+        row["path"] + (f" {row['level']}" if apart else "") + (f" ({', '.join(row['subpaths'])})" if row["subpaths"] else "")
         for row in entries) if len(entries) > 1 else None}

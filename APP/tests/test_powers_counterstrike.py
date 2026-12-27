@@ -254,6 +254,9 @@ def test_what_is_done_when_preparing_and_when_it_was_not_needed():
     f.me.bonus_action_available = True
     assert "frightened" in on(f.foe) and "Violent Pressure" not in buttons()
     f.e.state.current_actor_id, f.foe.bonus_action_available = FOE, True
+    feet = lambda square: f.e.grid.distance_ft(square, f.me.position)
+    walks = [c.canonical_path for c in f.e.legal_candidates() if c.kind.value == "MOVE"]
+    assert walks and all(feet(b) <= feet(a) for path in walks for a, b in zip(path, path[1:]))  # no square it would be stopped short of
     script(f.e, [20, 20, 1])  # it is Frightened
     use(f.e, "Break free", actor_id=FOE)
     assert "held_at_distance" not in on(f.foe)

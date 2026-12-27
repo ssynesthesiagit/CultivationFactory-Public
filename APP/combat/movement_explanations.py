@@ -50,6 +50,8 @@ def describer(engine, actor_id):
             delta = int(c.data['speed_delta']); causes.append(name)
             add('SPEED_PENALTY', f'{name} reduces Speed by {-delta} feet.', delta_ft=delta,
                 source_id=c.source_definition_id)
+        if c.condition_id == 'condition:typed.held_at_distance':
+            add('HELD_AT_DISTANCE', c.data['reading'])
         if c.condition_id == 'condition:typed.frightened' and c.source_actor_id in observed:
             add('FRIGHTENED_CLOSER', f'Frightened: you cannot willingly move closer to {observed[c.source_actor_id].display_name}.',
                 blocks=None, source_actor_id=c.source_actor_id,

@@ -7131,6 +7131,7 @@
     {
      "type": "on_event",
      "event": "attacked",
+     "about": "actor",
      "by": "enemy",
      "limit": "once_per_round",
      "once_group": "intent_piercing_shot",

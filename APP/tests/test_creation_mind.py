@@ -7,7 +7,7 @@ import pytest
 
 from app.api import create_app
 from combat import table_advance
-from combat.factory_compiler import equipment_list
+from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
 from creation.dice import Dice
 from creation.immortal import Workshop
@@ -183,12 +183,34 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert owed in table.buttons.get(made)["advancement"]["feature_picks"]
     grown = leveling.stand(made)["sheet"]
     assert [row["name"] for row in grown["forged_techniques"]] == [technique["name"]]
-    assert grown["identity"]["path_levels"] == {qi: 6, body: 6}
-    assert table.sheet(made)["summary"]["path_summary"].count(" + ") == 1
+    # The new Path begins at 1 with a pool of its own, whatever level the character has, and comes up by itself. Its features go
+    # by its own level, and nothing that comes with the character's level is given twice.
+    bodies = lambda sheet: {key for key in sheet["path_and_subpath"]["path_feature_record_ids"] if key.startswith(f"{body}.feature.")}
+    stamina = lambda sheet: next(row["maximum"] for row in compile_character(sheet, actor_id=made)["actor_template"]["resources"] if row["resource_id"] == "resource:core.stamina")
+    strength = max(table_advance.current_scores(grown)[whole["choices"][f"key:{body}"][0]] // 2 - 5, 0)
+    assert grown["identity"]["path_levels"] == {qi: 6, body: 1} and stamina(grown) == strength > 0
+    school = leveling.walk(made, 6, {f"raise:{body}": ["5"]}, quiet=True).rules.menus.subpaths(body)[0]["id"]
+    leveling.rise(made, 6, {f"raise:{body}": ["5"], f"subpath:{body}": [school]})
+    higher = leveling.stand(made)["sheet"]
+    assert higher["identity"]["path_levels"] == {qi: 6, body: 5} and stamina(higher) == 5 * strength and table_advance.known(higher)["cl"] == 6
+    assert bodies(grown) < bodies(higher) and school in higher["path_and_subpath"]["subpath_record_ids"]
+    same = lambda sheet: (table_advance.known(sheet)["talents"], table_advance.current_scores(sheet), sheet["ability_scores_and_statistics"]["hit_points"]["maximum"])
+    assert same(grown) == same(higher)
+    table.undo_level(made)
+    assert table.sheet(made)["summary"]["path_summary"] == "Qi Cultivation 6 + Body Refining 1"
     assert set(whole["choices"]["talent:6"]) <= set(grown["aspects_and_talents"]["learned_talent_record_ids"])
     table.undo_level(made)
     table.undo_level(made)
     assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"]["talents"] == record["talents"]
+
+    # A second Path may also begin without a new level. Of two Paths at the top one may stay where it is, but not both.
+    leveling.rise(made, 4, {"second_path": [body]})
+    leveling.rise(made, 4, {f"raise:{body}": ["4"], f"subpath:{body}": [school]})
+    leveling.rise(made, 6, {f"raise:{qi}": ["4"], f"raise:{body}": ["4"]})
+    assert leveling.stand(made)["sheet"]["identity"]["path_levels"] == {qi: 4, body: 6}
+    for _ in range(4):
+        table.undo_level(made)
+    assert leveling.stand(made)["sheet"] == stood
 
     # In the Story somebody grows by the same walk, but makes no technique of their own on the way.
     foe = {"id": 7, "name": "Shen", "data": {"project": made, "dao": "Way of Fire", "path": "Qi Cultivation"}}

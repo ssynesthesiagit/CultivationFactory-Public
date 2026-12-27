@@ -1354,7 +1354,7 @@ def crosses_threshold(engine: Any, who: ActorState, start: Position, end: Positi
 def at_threshold(engine: Any, who: ActorState) -> bool:
     here = who.position
     return any(crosses_threshold(engine, who, here, here.model_copy(update={"x": here.x + dx, "y": here.y + dy}))
-               for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+               for dx in (-1, 0, 1) for dy in (-1, 0, 1) if engine.grid.in_bounds((here.x + dx, here.y + dy)))
 
 
 def ground_names(zone: ZoneState) -> set[str]:
@@ -2593,36 +2593,37 @@ def run_effects(engine: Any, zone: ZoneState, creature: ActorState, effects: lis
 
 def edge_save(engine: Any, mover: ActorState, start: Position, end: Position, *, teleport: bool = False) -> dict[str, Any] | None:
     """An area edge that takes a save to cross ("inside" rule save_to_cross): one save a turn; a failure stops the step and runs ``on_fail``.
-    A jump over it needs one only where the rule says ``teleport``; "dc" is the edge's own, else the area's. The rules ``no_leaving``
-    and ``no_entering`` let nobody they name walk out or in at all; ground ``closed_to`` a creature lets it not walk in."""
+    A jump over it needs one only where the rule says ``teleport``; "dc" is the edge's own, else the area's."""
+    refused = edges_refused(engine, mover, teleport=teleport)
+    if refused and (stop := refused(start, end)):
+        return stop
     for zone in typed_zones(engine):
-        if _shut_out(engine, mover, zone, start, end) and not teleport:
-            return {"stop": True, "source_id": zone.source_definition_id, "label": f"{zone.trigger_profile['name']}: {mover.display_name} cannot enter."}
         for row in zone.trigger_profile.get("inside") or []:
-            if (row.get("rule") or {}).get("no_leaving") and _held_inside(engine, mover, zone, row, start, end):
-                return {"stop": True, "source_id": zone.source_definition_id, "label": f"{row['name']}: {mover.display_name} cannot leave."}
-            if (row.get("rule") or {}).get("no_entering") and not teleport and _barred(engine, mover, zone, row, start, end):
-                return {"stop": True, "source_id": zone.source_definition_id, "label": f"{row['name']}: {mover.display_name} cannot enter."}
             rule = (row.get("rule") or {}).get("save_to_cross")
             if not rule or teleport and not rule.get("teleport") or not continuous_rule_applies(engine, zone, mover, row) or not _crosses(engine, mover, zone, rule["way"], start, end):
                 continue
             key = _edge_key(row, zone)
-            if key not in mover.turn_flags:
-                dc = rule.get("dc") or zone.trigger_profile["numbers"]["save_dc"]
-                ability = max(rule["ability"].upper().split("_OR_"), key=lambda one: mover.saving_throws.get(one, 0))
-                if rule.get("check"):  # "must pass a Strength check to cross"
-                    from .ability_checks import ability_modifier
+            if key in mover.turn_flags:
+                continue
+            dc = rule.get("dc") or zone.trigger_profile["numbers"]["save_dc"]
+            ability = max(rule["ability"].upper().split("_OR_"), key=lambda one: mover.saving_throws.get(one, 0))
+            if rule.get("check"):  # "must pass a Strength check to cross"
+                from .ability_checks import ability_modifier
 
-                    roll = engine.roll_check(modifier=ability_modifier(mover, ability, engine=engine), actor_id=mover.entity_id, reason=f"CHECK:{ability}", ability=ability)
-                else:
-                    roll = engine._roll_save(mover, ability, dc, zone.source_definition_id)
-                mover.turn_flags[key] = bool(roll and roll.total >= dc)
-                outcome = row["rule"].get("on_success" if mover.turn_flags[key] else "on_fail")
-                if outcome:
-                    run_effects(engine, zone, mover, outcome, key)
+                roll = engine.roll_check(modifier=ability_modifier(mover, ability, engine=engine), actor_id=mover.entity_id, reason=f"CHECK:{ability}", ability=ability)
+            else:
+                roll = engine._roll_save(mover, ability, dc, zone.source_definition_id)
+            mover.turn_flags[key] = bool(roll and roll.total >= dc)
+            outcome = row["rule"].get("on_success" if mover.turn_flags[key] else "on_fail")
+            if outcome:
+                run_effects(engine, zone, mover, outcome, key)
             if not mover.turn_flags[key]:
-                return {"stop": True, "source_id": zone.source_definition_id, "label": f"{row['name']}: {mover.display_name} cannot cross the edge this turn."}
+                return _stop(zone, row["name"], mover, "cross the edge this turn")
     return None
+
+
+def _stop(zone: ZoneState, name: str, mover: ActorState, what: str) -> dict[str, Any]:
+    return {"stop": True, "source_id": zone.source_definition_id, "label": f"{name}: {mover.display_name} cannot {what}."}
 
 
 def _edge_key(row: dict[str, Any], zone: ZoneState) -> str:
@@ -2631,32 +2632,26 @@ def _edge_key(row: dict[str, Any], zone: ZoneState) -> str:
     return f"edge_save:{lasting}{row['id']}:{zone.zone_id}"
 
 
-def _held_inside(engine: Any, mover: ActorState, zone: ZoneState, row: dict[str, Any], start: Position, end: Position) -> bool:
-    return continuous_rule_applies(engine, zone, mover, row) and _crosses(engine, mover, zone, "out", start, end)
-
-
-def _barred(engine: Any, mover: ActorState, zone: ZoneState, row: dict[str, Any], start: Position, end: Position) -> bool:
-    return continuous_rule_applies(engine, zone, mover, row) and _crosses(engine, mover, zone, "in", start, end)
-
-
-def _shut_out(engine: Any, mover: ActorState, zone: ZoneState, start: Position, end: Position) -> bool:
-    return mover.entity_id in (zone.trigger_profile.get("closed_to") or ()) and _crosses(engine, mover, zone, "in", start, end)
-
-
-def edges_refused(engine: Any, mover: ActorState) -> Callable[[Position, Position], bool] | None:
-    """Steps a creature already failed its save against this turn, or may never take, so no route is offered through them."""
-    held = [(zone, row) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or [] if (row.get("rule") or {}).get("no_leaving")]
-    shut = [zone for zone in typed_zones(engine) if mover.entity_id in (zone.trigger_profile.get("closed_to") or ())]
-    barred = [(zone, row) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or [] if (row.get("rule") or {}).get("no_entering")]
-    if held or shut or barred:
-        return lambda start, end: any(_held_inside(engine, mover, zone, row, start, end) for zone, row in held) \
-            or any(_barred(engine, mover, zone, row, start, end) for zone, row in barred) \
-            or any(_shut_out(engine, mover, zone, start, end) for zone in shut)
-    if not any(key.startswith("edge_save:") and not passed for key, passed in mover.turn_flags.items()):
+def edges_refused(engine: Any, mover: ActorState, *, teleport: bool = False) -> Callable[[Position, Position], dict[str, Any] | None] | None:
+    """What an area's edge forbids a creature, as one question for one read-only query, or None when no area forbids it anything: the
+    rules ``no_leaving`` and ``no_entering``, ground ``closed_to`` it, and an edge it already failed its save against this turn."""
+    bars = []
+    for zone in typed_zones(engine):
+        if not teleport and mover.entity_id in (zone.trigger_profile.get("closed_to") or ()):
+            bars.append((zone, None, "in", _stop(zone, zone.trigger_profile["name"], mover, "enter")))
+        for row in zone.trigger_profile.get("inside") or []:
+            rule = row.get("rule") or {}
+            cross = rule.get("save_to_cross") or {}
+            if rule.get("no_leaving"):
+                bars.append((zone, row, "out", _stop(zone, row["name"], mover, "leave")))
+            if rule.get("no_entering") and not teleport:
+                bars.append((zone, row, "in", _stop(zone, row["name"], mover, "enter")))
+            if cross and (cross.get("teleport") or not teleport) and mover.turn_flags.get(_edge_key(row, zone)) is False:
+                bars.append((zone, row, cross["way"], _stop(zone, row["name"], mover, "cross the edge this turn")))
+    if not bars:
         return None
-    rows = [(zone, row["rule"]["save_to_cross"]["way"]) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or []
-            if (row.get("rule") or {}).get("save_to_cross") and mover.turn_flags.get(_edge_key(row, zone)) is False]
-    return lambda start, end: any(_crosses(engine, mover, zone, way, start, end) for zone, way in rows)
+    return lambda start, end: next((stop for zone, row, way, stop in bars if (row is None or continuous_rule_applies(engine, zone, mover, row))
+                                    and _crosses(engine, mover, zone, way, start, end)), None)
 
 
 def hazard_test(engine: Any, creature: ActorState, *,

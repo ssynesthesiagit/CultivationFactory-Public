@@ -149,6 +149,15 @@ def test_the_mount_follows_the_riders_move_at_the_mounts_speed(plain_bundle):
     assert not failed_lines(e)
 
 
+@pytest.mark.parametrize("seat, rides", [((3, 5), True), ((4, 5), False)])
+def test_a_rider_moved_where_the_mount_cannot_follow_stays_on_while_the_seat_is_its_back(plain_bundle, seat, rides):
+    e = fight(plain_bundle)
+    me, mount, foe = actors(e)  # the foe at 4,6 stands in the mount's way
+    me.position = mount.position = stood = Position(x=2, y=5)
+    mounts._move(e, me, Position(x=seat[0], y=seat[1]), why="system:combat.movement", forced=False)
+    assert mount.position == stood and (mounts.mount_of(e, me) is mount) == rides
+
+
 def test_a_route_the_mount_cannot_take_is_not_offered(plain_bundle):
     e = fight(plain_bundle)
     me, mount, _ = actors(e)

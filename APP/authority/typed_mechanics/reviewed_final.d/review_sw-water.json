@@ -4488,6 +4488,7 @@
       "trigger": "An attack hits you while your Water Clone stands",
       "trigger_reading": {
        "kind": "hit",
+       "range_ft": 1000,
        "where": {
         "near_summon": {
          "summon": "water_clone",
@@ -4503,9 +4504,36 @@
        "flat": 9999
       },
       {
-       "type": "summon_takes",
+       "type": "on_summon",
        "summon": "water_clone",
-       "within_ft": 500
+       "within_ft": 500,
+       "ends": true,
+       "effects": [
+        {
+         "type": "zone",
+         "name": "Water Basin",
+         "applies_to": "target",
+         "center": "target",
+         "area": {
+          "part_of": "WATER_BASE_SHAPE_CURRENT",
+          "part": [
+           "area"
+          ]
+         },
+         "duration": "one_minute",
+         "at_once": "pb",
+         "triggers": {
+          "part_of": "WATER_BASE_SHAPE_CURRENT",
+          "part": [
+           "options",
+           1,
+           "effects",
+           0,
+           "triggers"
+          ]
+         }
+        }
+       ]
       }
      ]
     }

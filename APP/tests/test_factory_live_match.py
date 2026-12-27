@@ -24,7 +24,7 @@ def test_two_factory_characters_fight_each_other(tmp_path):
     service = CombatService(ROOT, tmp_path)
     left, right = FACTORY_ACTOR_PREFIX + "left", FACTORY_ACTOR_PREFIX + "right"
     view = service.create_factory_match(project_ids=["left"], opponent_actor_ids=[right], match_seed="FACTORY-DUEL-TEST",
-                                        starts={right: {"current_hp": 3, "cp": 1}}, prefight={right: []})
+                                        starts={right: {"current_hp": 3, "cp": dict.fromkeys(CP_POOLS, 1)}}, prefight={right: []})
     actors = {actor["entity_id"]: actor for actor in view["state"]["actors"]}
     assert set(actors) >= {left, right}
     assert (actors[left]["current_hp"], actors[right]["current_hp"], actors[right]["maximum_hp"]) == (8, 3, 8)

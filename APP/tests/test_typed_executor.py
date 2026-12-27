@@ -2654,6 +2654,23 @@ def _probe_technique(engine, actor, foe, bystander) -> None:
     assert typed_executor.bears_mark(actor, actor.entity_id, TECHNIQUE_PROBE_MARK)
 
 
+def test_an_answer_goes_on_with_its_own_event_after_another_answered_in_between():
+    """Reversing Pulse: "the ended one" is still the condition that ended, though a mark it laid was answered first."""
+    engine = factory_engine("ON-EVENT-RESUME")
+    actor = engine.state.actors[engine.state.current_actor_id]
+    foe = next(a for a in engine.state.actors.values() if a.active and a.entity_id != actor.entity_id)
+    between = _on_event_install(engine, actor, "test.on_event.mark_applied")
+    outer = _on_event_install(engine, actor, "test.on_event.effect_ended")
+    engine.typed_passive_rows[actor.entity_id] = [*between, {**outer[0], "effects": [
+        {"type": "mark", "mark": MARK_TRIGGER_PROBE_MARK, "applies_to": "target"},
+        {"type": "condition", "condition": "the ended one", "applies_to": "target"}]}]
+    prone = typed_executor.CONDITION_PREFIX + "prone"
+    engine._apply_condition(foe, prone, "probe.source", actor.entity_id, expires_on="UNTIL_REMOVED")
+    engine._remove_condition(foe, prone, "probe.source")
+    assert len(_on_event_fired(engine, "test.on_event.mark_applied")) == 1
+    assert any(held.condition_id == prone for held in foe.conditions.values())
+
+
 def test_on_event_rows_fire_from_real_typed_blocks_and_stay_inert_without_a_row():
     rows = [
         ("condition_gained", "test.on_event.condition", _probe_condition),

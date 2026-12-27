@@ -153,6 +153,11 @@ class LocalMatchWriterLock:
         self._handle = None
 
 
+def write_in_order(path: Path, saved: Gate3Genesis | Gate3Snapshot) -> None:
+    """Write a fight's state with its effects in the order they came into being: that order decides who answers first."""
+    atomic_write_bytes(path, saved.model_dump_json(by_alias=True).encode() + b"\n")
+
+
 class Gate3MatchStore:
     def __init__(self, userdata_root: Path, match_id: str):
         userdata_root = Path(userdata_root).resolve()
@@ -256,9 +261,9 @@ class Gate3MatchStore:
         )
         path = self.snapshots_dir / f"Snapshot_{journal_record_sequence:08d}.json"
         self.snapshots_dir.mkdir(exist_ok=True)
-        atomic_write_bytes(path, canonical_bytes(snapshot.model_dump(mode="json", by_alias=True)) + b"\n")
+        write_in_order(path, snapshot)
         # A reader may be opening the one before this; older ones serve nobody.
-        for old in sorted(self.snapshots_dir.glob("Snapshot_*.json"), reverse=True)[3:]:
+        for old in sorted(self.snapshots_dir.glob("Snapshot_*.json"), reverse=True)[10:]:
             old.unlink(missing_ok=True)
         return path
 
@@ -335,11 +340,11 @@ class Gate3Persistence:
             for name, document in (
                 (TYPED_BUNDLES_FILE, list(typed_bundles)),
                 (ARENA_FILE, battlefield),
-                (store.genesis_path.name, genesis.model_dump(mode="json", by_alias=True)),
                 (store.match_lock_path.name, match_lock.model_dump(mode="json", by_alias=True)),
             ):
                 if document:
                     atomic_write_bytes(store.match_dir / name, canonical_bytes(document) + b"\n")
+            write_in_order(store.genesis_path, genesis)
             self._write_manifest(store, engine.state, 0)
         return PersistentMatchSession(self, store, match_lock, engine)
 
@@ -690,16 +695,12 @@ class PersistentMatchSession:
             self._records = records
             if on_commit is not None and refused is None:
                 on_commit(commit)
-            if (
-                sum(row["record_type"] == "COMMIT" for row in records) % 10 == 0
-                or any(event["event_type"] == "ROUND_STARTED" for event in commit.events)
-                or engine.state.terminal_result is not None
-            ):
-                self.store.write_snapshot(
-                    engine.state,
-                    commanded_cui_this_turn=bool(engine._commanded_cui_this_turn),
-                    journal_record_sequence=len(records),
-                )
+            # The state itself is kept after every step: worked out again from the events, a turned shield or a fallen wall was lost.
+            self.store.write_snapshot(
+                engine.state,
+                commanded_cui_this_turn=bool(engine._commanded_cui_this_turn),
+                journal_record_sequence=len(records),
+            )
             self.persistence._write_manifest(self.store, engine.state, len(records))
             if refused is not None:
                 # The refusal receipt is now durable. Surface the failed action

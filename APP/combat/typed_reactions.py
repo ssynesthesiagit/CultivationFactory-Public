@@ -2278,7 +2278,8 @@ def _run_generic_effects(engine: Any, reactor: Any, other: Any | None, row: dict
     from .typed_executor import run_effects
 
     if protects is None and row.get("includes_self"):
-        protects = recipient or reactor  # the user's side of "you or an ally ...": the "ally" effects are theirs
+        # the user's side of "you or an ally ...": the "ally" effects are theirs
+        protects = recipient or (other if other is not None and other.team_id == reactor.team_id else reactor)
     with engine._response_consequence(reactor, row["feature_id"], "reaction effects"):
         context = generic_reaction_context(engine, reactor, other, row, intent)
         context.critical_hit = critical
@@ -4863,6 +4864,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
     from . import mythic, zones
     from .turn_uses import reaction_allowed
 
+    outer = getattr(engine, "_event_told", {}), getattr(engine, "_event_doer", None)
     _ON_EVENT_DEPTH += 1
     try:
         told = event
@@ -4940,6 +4942,8 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     engine._typed_trigger_damage = before
     finally:
         _ON_EVENT_DEPTH -= 1
+        if _ON_EVENT_DEPTH:  # the answer that set this off goes on with its own event
+            engine._event_told, engine._event_doer = outer
 
 
 def support_added(engine: Any, actor: Any, subject: Any, source_id: str, support: str, amount: int) -> int:

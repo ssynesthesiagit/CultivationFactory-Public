@@ -1,7 +1,7 @@
 """Powers that answer an act or shape an area: one table per shape, one row per ability.
 Each row: what the printed text gives when its condition holds, and nothing when it does not."""
 from combat.attack_provenance import resolving_defenses
-from combat import needle, typed_executor, typed_reactions, zones
+from combat import needle, prefight, typed_executor, typed_reactions, zones
 from combat.paid_relocation import preserve_pending, transaction
 from combat.targeting import line_of_effect
 from combat.typed_executor import mark_condition_id
@@ -525,3 +525,18 @@ def test_every_question_reaches_the_player_whatever_it_is_called():
     needle.ask(f.e, intent, "k1", f.me, "choice:any", ["a", "b"])
     assert needle.ask(f.e, intent, "k2", f.me, "choice:any", ["a"], required=True) == ["a"]
     assert put == [["a", "b"]]
+
+
+def test_a_gift_laid_on_by_touch_answers_a_blow_from_afar():
+    """Furnace Armor: the Touch is how the gift is given; the first Fire or Cold damage each round is less from any distance."""
+    f = Fight(["tianxia.subpath.qi.cinder_heart_cultivator.feature.promethean_gift"], cl=20, qi=20)
+    options = prefight.options([a for key, a in f.e.action_catalog.items() if "promethean_gift" in key], ME)
+    pick = next(o["action_id"] for o in options if o["name"].endswith("Furnace Armor"))
+    prefight.cast(f.e, f.me, {"prefight": {"options": options, "picks": [pick]}})
+    f.foe.position = f.me.position.model_copy(update={"x": f.me.position.x + 6})
+    lost = []
+    for _ in range(2):
+        f.me.maximum_hp = f.me.current_hp = 300
+        f.foe_hits(60, "FIRE")
+        lost.append(300 - f.me.current_hp)
+    assert lost == [60 - f.me.proficiency_bonus, 60]

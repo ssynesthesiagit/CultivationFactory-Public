@@ -20,11 +20,12 @@ from .dice import Dice
 from .forging import Design, Forge
 from .immortal import Workshop
 from .menus import line
-from .walk import Walk, level_features
+from .walk import Walk
 
 # What each choice is for, in one sentence. A lasting choice of one feature shows its own printed prompt instead.
 PURPOSE = {
-    "second_path": "A second Path brings its own power, its first features at once, and a pool of its own.",
+    "second_path": "A second Path begins at level 1, with a pool of its own, and rises beside the others.",
+    "raise": "It brings its features, its Subpath and a larger pool, and nothing that comes with your own level.",
     "method": "The Method feeds your Paths, so it has to teach both of them.",
     "key": "Attacks, saves and power of this Path use this ability.",
     "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14, 18, 23 and 33.",
@@ -73,11 +74,13 @@ class Climb(Walk):
 
     def steps(self) -> None:
         self.stand()
-        first = self.have["cl"] + 1
+        stands, first = self.have["cl"], self.have["cl"] + 1
         self.unanswered()
+        self.paths_apart(min(first, self.level))
+        self.second_path(min(first, self.level))
+        if self.level == stands:  # no level of its own, only its Paths move
+            self.walk_paths(stands, climbs=False)
         for cl in range(first, self.level + 1):
-            if cl == first:
-                self.second_path(cl)
             self.grow(cl)
         self.versions(first - 1)
         self.craft()
@@ -88,6 +91,7 @@ class Climb(Walk):
         block, foundation = sheet["aspects_and_talents"], sheet.get("foundation") or {}
         self.have.update({key: have[key] for key in ("cl", "pb", "paths", "aspects", "talents")})
         self.scores = dict(table_advance.current_scores(sheet))
+        self.stood = table_advance.path_levels(sheet)
         self.schools = entered_subpaths(sheet)
         self.subpaths, self.insights = list(self.schools.values()), list(table_growth.insight_ids(sheet))
         self.built = dict((sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {})
@@ -148,6 +152,18 @@ class Climb(Walk):
         for row in feature_choices.acquisition_menu(self.sheet):
             self.pick_learning(row["feature_id"], feature_choices.contracts()[row["feature_id"]], self.have["cl"])
 
+    def paths_apart(self, cl: int) -> None:
+        """How far each of several Paths comes. One that stands lower stays there and one at the top rises with the character, unless
+        something else is chosen; one of them has to rise. ``aside``: no screen on the page before somebody asks for it by these words."""
+        rising = [path_id for path_id, stood in self.stood.items() if stood == self.have["cl"] < self.level]
+        for path_id, stood in self.stood.items():
+            slot, name = f"raise:{path_id}", path_keys.path_name(path_id)
+            if stood < self.have["cl"]:
+                self.slot("path", slot, f"{name}, now at level {stood}", [{"id": str(level), "name": f"Level {level}"} for level in range(stood + 1, self.level + 1)], optional=True, level=cl)
+            elif len(rising) > 1 and self.slot("path", slot, name, [{"id": str(level), "name": f"Stays at level {level}"} for level in range(stood, self.level)],
+                                               optional=True, level=cl, line="It rises with you, unless you choose where it stays.", aside=f"{name} stays behind"):
+                rising.remove(path_id)
+
     def second_path(self, cl: int) -> None:
         """Another Path joins by a Method that teaches it beside those the character walks."""
         paths, method_id = self.have["paths"], self.choices["method"][0]
@@ -160,7 +176,7 @@ class Climb(Walk):
         fresh = [row for row in self.menus.paths if row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
         if not fresh:
             return
-        for path_id in self.slot("path", "second_path", "Another Path", fresh, optional=True, level=cl):
+        for path_id in self.slot("path", "second_path", "Another Path", fresh, optional=True, level=cl, aside="Walk another Path too"):
             if path_id not in teaches.get(method_id, ()):
                 if not self.one_or_ask("path", "method", "The Method that teaches both", ways(path_id), level=cl):
                     return
@@ -169,12 +185,6 @@ class Climb(Walk):
             if not self.one_or_ask("path", f"key:{path_id}", f"Key ability for {name}", [{"id": key, "name": path_keys.ABILITY_NAMES[key]} for key in path_keys.key_options(path_id)], level=cl):
                 return
             self.have["paths"] = [*paths, path_id]
-            entered = len(self.subpaths)
-            if cl > 3:
-                self.subpath(path_id, cl)
-            for earlier in range(1, cl):
-                for row in level_features(self.rules, [path_id], self.subpaths[entered:], earlier):
-                    self.pick_feature("path", row, cl)
 
     def makes(self, kind: str, label: str, needs: int, **more: Any) -> None:
         """One screen with the builder of these arts (static/tabletop/designs.js), while there is room for another."""
@@ -286,8 +296,9 @@ class Climb(Walk):
 def climbed(rules: Any, now: dict[str, Any], walk: Climb, draft: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """The character with the new levels, and its growth record."""
     draft = {**(draft or walk.draft), "choices": walk.record()}
-    span = range(draft["from"] + 1, draft["level"] + 1)
-    sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(rules, now["saved"], draft["choices"], span, walk.schools, own, climbing=True))
+    span = range(min(draft["from"] + 1, draft["level"]), draft["level"] + 1)
+    sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(
+        rules, now["saved"], draft["choices"], span, walk.schools, own, climbs_from=(draft["from"], table_advance.path_levels(now["sheet"]))))
     return table_advance.memorized(sheet), table
 
 

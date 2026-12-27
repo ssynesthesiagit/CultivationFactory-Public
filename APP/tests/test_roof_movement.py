@@ -175,6 +175,22 @@ def _difficult_ground_zone(engine, owner, cells):
                          'visual': {'material': 'rubble'}})
 
 
+def test_a_climber_is_offered_no_way_over_an_edge_it_may_not_cross_and_grips_once():
+    """Climbing asked fear but not areas: the step was refused after a new grip, and the same climb was offered again."""
+    engine, actor = engine_at_wall()
+    condition(actor, 'condition:core.test_virtual_wall', data={'climb_virtual_wall': True, 'climb_physical_disabled': True,
+        'climb_virtual_hold_condition': 'condition:core.test_grip', 'climb_virtual_hold_turns': 1})
+    _difficult_ground_zone(engine, actor, [(x, y) for x in range(1, 5) for y in range(4, 7)])
+    climbs = roof_movement.routes(engine, actor).values()
+    assert climbs
+    engine.state.zones['zone:typed:test:climb-ground'].trigger_profile['inside'] = [
+        {'id': 'shut', 'name': 'Shut in', 'applies_to': 'all', 'rule': {'no_leaving': True}}]
+    assert not roof_movement.routes(engine, actor)
+    for _ in range(2):
+        roof_movement.hold_virtual_wall(engine, actor, next(path for path, _, _ in climbs if path[-1].z))
+    assert [held.condition_id for held in actor.conditions.values()].count('condition:core.test_grip') == 1
+
+
 @pytest.mark.parametrize('grip', ['climb_speed', 'virtual_wall'])
 def test_climb_routes_price_difficult_ground_like_validation(grip):
     # The climb search and native_path_cost must price every ground step the same way: a step through

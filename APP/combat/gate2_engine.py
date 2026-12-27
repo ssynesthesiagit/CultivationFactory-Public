@@ -2571,14 +2571,11 @@ class Gate2Engine:
 
     def _voluntary_step_allowed(self, actor: ActorState, previous: Position, destination: Position) -> bool:
         bar = approach_bar(self, actor)
-        source = bar and bar(previous, destination)
-        if source is None:
-            return True
-        farther = self._distance_actor_to_actor(actor, source, actor_position=destination) > self._distance_actor_to_actor(actor, source, actor_position=previous)
-        self._append_event("PASSIVE_TRIGGERED", SYSTEM_MOVE, actor_id=actor.entity_id,
-                           payload={"log": f"{actor.display_name} stops: " + (f"it cannot willingly move farther from {source.display_name}." if farther else
-                                    f"Frightened prevents a step closer to {source.display_name} while that creature is visible.")})
-        return False
+        refused = bar and bar(previous, destination)
+        if refused:
+            self._append_event("PASSIVE_TRIGGERED", SYSTEM_MOVE, actor_id=actor.entity_id, payload={"log": refused})
+        return not refused
+
     def _record_movement_collision(self, actor: ActorState, destination: Position) -> None:
         """An accepted move stops before an obstructed step without charging it."""
         from .target_knowledge import movement_contact
@@ -2802,7 +2799,7 @@ class Gate2Engine:
                         or (not prone_before and any(row.get("ends_on_stand_up") for row in condition_rules(actor)))):
                     break
         willing_ft = (len(traversed) - 1 - forced_steps) * self.grid.square_size_ft
-        finish(self, actor, traversed, intent)
+        finish(self, actor, traversed)
         from .movement_sequences import receipt
         self._append_event("MOVEMENT_COMMITTED", grant_source or SYSTEM_MOVE, actor_id=actor.entity_id, payload={
             "destination": actor.position.model_dump(mode="json"),

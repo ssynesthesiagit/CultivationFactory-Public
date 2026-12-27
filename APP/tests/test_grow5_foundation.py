@@ -23,7 +23,7 @@ def test_flat_hp_tracks_pb_without_stacking(tmp_path):
     assert first["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 6
     gain(s)
     assert service(tmp_path).combat._factory_owner_sheet(PID)["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 6
-    grown = lu.advance_sheet(first, [{"cl": cl} for cl in (6, 7, 8, 9)], preview=True)
+    grown = lu.advance_sheet(first, [{"cl": cl} for cl in (6, 7, 8, 9)])
     assert grown["ability_scores_and_statistics"]["hit_points"]["table_foundation_delta"] == 8
     assert grown["foundation"]["stage"] == "Awakened"  # CL alone never advances its stage.
 

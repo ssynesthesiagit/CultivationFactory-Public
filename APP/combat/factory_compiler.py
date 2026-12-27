@@ -2683,9 +2683,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .subpath_acquisition import acquired_features
     subpath_levels = acquired_features(owner_sheet, Path(__file__).resolve().parents[1])
     subpath_grants = {key: row['cl'] for key, row in subpath_levels.items() if row['cl'] >= row['min_cl']}
-    # Each acquired Subpath's CL-tier numbers use its own attainment level;
-    # general character values such as PB remain based on the character.
-    subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in subpath_grants.items()}, **{key: {**numbers, **owner_sheet["own_numbers"][key]} for key in creature}}
+    # What a Path or Subpath gives goes by the level of that Path; general character values such as PB remain based on the character.
+    from .table_levelup import features_of_lower_paths
+    by_path = {**subpath_grants, **features_of_lower_paths(owner_sheet)}
+    by_path |= {part: level for key, level in by_path.items() for part in (mechanics.get(key) or {}).get("split_into", ())}
+    subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in by_path.items()}, **{key: {**numbers, **owner_sheet["own_numbers"][key]} for key in creature}}
     ids += [*subpath_grants, *creature]
     ids += list(paths.get("source_granted_subpath_feature_record_ids") or [])
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
@@ -2742,7 +2744,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids, mechanics = per_charged_item(ids, mechanics, treasures)
     as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
     ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
-    mechanics = {**mechanics, **{key: of_level(mechanics[key], int(numbers["cl"])) for key in ids if key in mechanics}}
+    mechanics = {**mechanics, **{key: of_level(mechanics[key], by_path.get(key, int(numbers["cl"]))) for key in ids if key in mechanics}}
     from .mythic import Dao
 
     dao = Dao(owner_sheet, ids, mechanics, int(numbers["cl"]), authority.get("aspect_names") or {})

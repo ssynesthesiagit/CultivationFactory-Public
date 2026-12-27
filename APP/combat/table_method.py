@@ -10,7 +10,7 @@ from typing import Any
 
 from app.core import FoundryError
 from non_aspect_authority.method_mechanics import compile_method_mechanics, primary_id
-from non_aspect_authority.service import CANONICAL_TO_COMPACT
+from non_aspect_authority.service import CANONICAL_TO_COMPACT, COMPACT_TO_CANONICAL
 from stage2.formulas import evaluate_formula
 from . import table_advance as ta
 
@@ -47,6 +47,7 @@ def menu(sheet: dict[str, Any], saved: dict[str, Any], fallback: str = "") -> di
     for mid, method in authority.methods.items():
         rows.append({"id": mid, "name": method["name"], "current": mid == current,
                      "summary": method["text"],
+                     "paths": [authority.path_profiles[COMPACT_TO_CANONICAL[grant["path_id"]]]["display_name"] for grant in method["explicit_ap_grants"] if grant["grants_attainment_points"]],
                      "foundation": method["foundation_shape"],
                      **status(sheet, method)})
     return {"primary": {"id": current, "name": (authority.methods.get(current) or {}).get("name", "No Primary Method")},

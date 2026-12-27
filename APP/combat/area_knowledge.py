@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 from rule_files import rule_json
-from .read_queries import invariant_memo
+from .read_queries import invariant_memo, shared_query
 from .targeting import directional_area_aim
 from .senses import perceives_cell
 
@@ -134,23 +134,19 @@ def origin_allowed(engine, actor, action, destination):
 def preview_engine(engine, actor):
     """Pure knowledge projection; never pass this engine to execution.
 
-    Cached per live state object and actor: every area square of one candidate
-    menu asks for the same projection, so it is built once per state.
+    Every area square of one candidate menu asks for the same projection: it is built once in a pass over the menu.
     """
     if not enabled(engine):
         return engine
-    cache = engine.__dict__.setdefault('_cf_preview_views', {})
-    key = (id(engine.state), actor.entity_id)
-    hit = cache.get(key)
-    if hit is not None and hit[0] is engine.state:
-        return hit[1]
-    from .target_knowledge import actors_for
-    view = copy(engine)
-    view.state = engine.state.model_copy(update={
-        'actors': {other.entity_id: other for other in actors_for(engine, actor)}})
-    cache.clear()
-    cache[key] = (engine.state, view)
-    return view
+
+    def build():
+        from .target_knowledge import actors_for
+        view = copy(engine)
+        view.state = engine.state.model_copy(update={
+            'actors': {other.entity_id: other for other in actors_for(engine, actor)}})
+        return view
+
+    return shared_query(engine, ('area_preview', actor.entity_id), build)
 
 
 def record_area_knowledge_policy(engine):

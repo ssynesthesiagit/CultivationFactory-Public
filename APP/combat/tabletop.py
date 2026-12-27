@@ -3014,7 +3014,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     # printed features too, cumulative by stage (non_aspect_authority/foundation_features.py).
     from non_aspect_authority import method_mechanics
     from non_aspect_authority.foundation_features import owned_features
-    from non_aspect_authority.foundation_mechanics import foundation_opening, verified_foundation_records
+    from non_aspect_authority.foundation_mechanics import foundation_opening, foundation_resource_rules, verified_foundation_records
 
     foundation_features = [
         entry({"record_id": row["id"], "display_name": row["name"], "one_line_description": row["fields"].get("Effect") or "",
@@ -3030,6 +3030,12 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     foundation = sheet.get("foundation") or {}
     if record := verified_foundation_records().get(foundation.get("foundation_id")):
         cultivation.append(entry({"record_id": record["foundation_id"], "display_name": record["display_name"], "full_description": foundation_opening(record)}, "Foundation", combat=False))
+        # The card that says "after a trigger, gain 1" names the triggers, which the book prints with the resource.
+        pool, rules, _ = foundation_resource_rules(record)
+        for card in foundation_features:
+            if card["name"] == f"Generate {pool}":
+                card["summary"] = rules["Gain"]
+                card["text"] = "\n".join([card["text"], *(f"{name}: {rules[name]}" for name in ("Gain", "Frequency", "Expiry"))])
     if foundation.get("status") == "strained":
         repairs = verified_foundation_records()[foundation["foundation_id"]]["repair_practice_names"]
         foundation_features.insert(0, entry({"record_id": "foundation.strained", "display_name": "Strained Foundation",

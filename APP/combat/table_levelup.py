@@ -101,8 +101,15 @@ def _add_problem(sheet: dict[str, Any], add: dict[str, Any], cl: int) -> str:
     return ""
 
 
+def _hit_die(paths: list[str], context: dict[str, Any]) -> tuple[int, int]:
+    """Hit points of the largest Hit Die among these Paths: at the first level, and at each later one."""
+    return max((evaluate_formula(rules["hp_level1_formula"]["root"], context).value, evaluate_formula(rules["hp_later_formula"]["root"], context).value)
+               for rules in (_stage2(published_path_records()[pid]) for pid in paths))
+
+
 def _grant_path(out: dict[str, Any], pid: str, cl: int, key_ability: str | None) -> None:
-    """Add the Path to the sheet; its row records the key ability picked for it (None only in a preview)."""
+    """Initiate a Path: it stands at level 0 and rises from there. Its row records the key ability picked for it (None
+    only in a preview). ``cl``: the character's level, whose hit points move to a larger Hit Die at once."""
     current = list(ta.known(out)["paths"])
     if pid in current:
         return
@@ -110,43 +117,29 @@ def _grant_path(out: dict[str, Any], pid: str, cl: int, key_ability: str | None)
     identity["path_ids"] = current + [pid]
     if not isinstance(identity.get("paths"), list):
         identity["paths"] = []
-    row = {"path_id": pid, "display_name": published_path_records()[pid]["display_name"], "effective_cl": cl, **({"key_ability": key_ability} if key_ability else {})}
+    row = {"path_id": pid, "display_name": published_path_records()[pid]["display_name"], "effective_cl": 0, **({"key_ability": key_ability} if key_ability else {})}
     identity["paths"].append(row)
+    identity["path_levels"] = {**ta.path_levels({**out, "identity": {**identity, "path_ids": current}}), pid: 0}
     block = out.get("path_and_subpath")
     if isinstance(block, dict) and isinstance(block.get("path_record_ids"), list):
         block["path_record_ids"] = current + [pid]
         block["paths"] = [*(block.get("paths") or []), dict(row)]
+    context = ta._formula_context(out, ta.current_scores(out))
+    old, new = _hit_die(current, context), _hit_die([*current, pid], context)
+    _add_hit_points(out, new[0] - old[0] + (cl - 1) * (new[1] - old[1]))
+    pools = ta.path_pools([pid], _recorded_primary_method(out), context)
+    for pool in pools:  # as wide as if the Path had been there through the Mythic Realms before
+        for field in ("max", "current"):
+            pool[field] += 2 * len({ta.realm_of(level) for level in range(1, cl + 1)} & {*MYTHIC_VITALITY})
+    out["ability_scores_and_statistics"]["primary_resource"]["definitions"] += pools
 
 
-def _catch_up_entry(record: dict[str, Any], cl: int) -> dict[str, Any]:
-    """A Path added at cl takes its core features from CL1 through cl."""
-    ids: list[str] = []
-    for level in range(1, cl + 1):
-        for key in native_path_progressions([record], level)[0]["automatic_feature_record_ids"]:
-            if key not in ids:
-                ids.append(key)
-    return {**native_path_progressions([record], cl)[0], "automatic_feature_record_ids": ids}
-
-
-def authority(sheet: dict[str, Any], cl: int, add: str = "") -> dict[str, Any]:
-    paths = list(dict.fromkeys(ta.known(sheet)["paths"] + ([add] if add else [])))
-    records = [published_path_records()[key] for key in paths if key in published_path_records()]
-    if not paths or len(records) != len(paths) or not 2 <= cl <= TOP:
-        reject(f"Level up needs a published Path and a next cultivation level from 2 through {TOP}.")
-    entries = [_catch_up_entry(record, cl) if pid == add else native_path_progressions([record], cl)[0]
-               for pid, record in zip(paths, records)]
-    entries.sort(key=lambda entry: entry["path_id"])
-    milestones: list[dict[str, Any]] = []
-    seen: set = set()
-    for pid, record in zip(paths, records):
-        for row in _stage2(record)["required_milestones"]:
-            if row["cl"] == cl or (pid == add and row["feature_kind"] == "subpath_selection" and row["cl"] <= cl):
-                # One ASI/Insight per character level, however many Paths share it.
-                key = ("advancement", cl) if row["feature_kind"] == "advancement_choice" else (pid, row["feature_kind"], row["cl"])
-                if key not in seen:
-                    seen.add(key)
-                    milestones.append(row)
-    return {"entries": entries, "milestones": milestones, "path_records": records}
+def _add_hit_points(out: dict[str, Any], gain: int) -> dict[str, Any]:
+    hp = out["ability_scores_and_statistics"].setdefault("hit_points", {})
+    hp["maximum"] = int(hp.get("maximum") or 0) + gain
+    if isinstance(hp.get("build_state_current"), int):
+        hp["build_state_current"] += gain
+    return hp
 
 
 def entered_subpaths(sheet: dict[str, Any]) -> dict[str, str]:
@@ -169,12 +162,12 @@ def _dedupe_features(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], 
     return kept, dropped
 
 
-def _held_shared_keys(sheet: dict[str, Any], add: str) -> set[str]:
-    """Shared rule keys already granted by the Paths the character holds, other than the Path being added."""
+def _held_shared_keys(sheet: dict[str, Any], rising: str) -> set[str]:
+    """Shared rule keys already granted by the character's other Paths."""
     granted = set((sheet.get("path_and_subpath") or {}).get("path_feature_record_ids") or [])
     keys: set[str] = set()
     for pid in ta.known(sheet)["paths"]:
-        if pid == add or pid not in published_path_records():
+        if pid == rising:
             continue
         for row in _stage2(published_path_records()[pid])["features"]:
             if row["canonical_id"] in granted:
@@ -191,92 +184,69 @@ def _feature_text(key: str) -> str:
     return resolved[0] if resolved else ""
 
 
-def _feature_rows(sheet: dict[str, Any], cl: int, selected: dict[str, str], add: str = "",
-                  notes: list[str] | None = None) -> list[dict[str, Any]]:
-    plan = authority(sheet, cl, add)
-    held = _held_shared_keys(sheet, add)
+def _feature_rows(sheet: dict[str, Any], before: dict[str, int], after: dict[str, int], subpaths: dict[str, str],
+                  notes: list[str]) -> list[dict[str, Any]]:
+    """What the Paths and their Subpaths bring on the way from their levels before to those after. A rule that two Paths
+    share is granted once."""
     rows = []
-    for entry in plan["entries"]:
-        by_id = {row["canonical_id"]: row for row in _stage2(published_path_records()[entry["path_id"]])["features"]}
-        fresh = [by_id[key] for key in entry["automatic_feature_record_ids"]]
-        if entry["path_id"] == add:
-            # A Path added later catches up on core features; one shared rule another Path already granted is not granted twice.
-            for row in fresh:
-                key = row.get("shared_rule_id") or row["canonical_id"]
-                if key in held and notes is not None:
-                    notes.append(f"{row['display_name']} is granted once; the copy from the added Path is not added again.")
-            fresh = [row for row in fresh if (row.get("shared_rule_id") or row["canonical_id"]) not in held]
-        rows += fresh
-    for key in selected.values():
-        subpath = source().subpaths[key]
-        if subpath["owning_path_id"] == add:
-            rows += [row for row in subpath["feature_progression"] if row["granted_at_cl"] <= cl]
-        else:
-            rows += [row for row in subpath["feature_progression"] if row["granted_at_cl"] == cl]
+    for pid in sorted(after):
+        record, risen = published_path_records()[pid], range(before[pid] + 1, after[pid] + 1)
+        by_id, held = {row["canonical_id"]: row for row in _stage2(record)["features"]}, _held_shared_keys(sheet, pid)
+        for level in risen:
+            for row in (by_id[key] for key in native_path_progressions([record], level)[0]["automatic_feature_record_ids"]):
+                if (row.get("shared_rule_id") or row["canonical_id"]) in held:
+                    notes.append(f"{row['display_name']} is granted once; the copy from another Path is not added again.")
+                else:
+                    rows.append(row)
+        if pid in subpaths:
+            since = before[pid] if pid in entered_subpaths(sheet) else 0
+            rows += [row for row in source().subpaths[subpaths[pid]]["feature_progression"] if since < row["granted_at_cl"] <= after[pid]]
     kept, dropped = _dedupe_features(rows)
-    if notes is not None:
-        notes.extend(dropped)
+    notes.extend(dropped)
     return kept
 
 
-def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, preview: bool = False) -> dict[str, Any]:
-    """Reproject level-derived values from the sealed baseline; no saved totals.
+def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]]) -> dict[str, Any]:
+    """The sheet with these levels on it, reckoned anew from the one it began with.
 
-    Formula components preserve fixed equipment/Method/Foundation additions and
-    resource deficits. HP uses the same fixed later-level formula as Stage 2.
+    A row says the character's level after it (``cl``); ``path_levels`` that of each Path, where they do not all stand there;
+    ``add_path`` initiates one. Hit points, proficiency and Mythic Realms come with the character's level, features, Subpath
+    and pool with the Path's. Formula components keep what equipment, Method and Foundation add, and what is spent.
     """
     if not levels:
         return sheet
     out = ta.copy_to_write(sheet)
     scores = ta.current_scores(out)
     for level in levels:
-        residual_ac = ta.unrelated_ac_bonus(out)
-        old = ta._formula_context(out, scores)
-        cl = level.get("cl")
-        if type(cl) is not int or cl != old["cl"] + 1:
+        cl, stood = level["cl"], ta.known(out)["cl"]
+        if cl not in (stood, stood + 1):
             reject("Recorded levels must follow one another without gaps.")
+        residual_ac = ta.unrelated_ac_bonus(out)
         add = _level_add(level)
         if add:
-            # Access is required to commit; a preview may still show the Path's options.
-            problem = "" if preview else _add_problem(out, add, cl)
+            problem = _add_problem(out, add, cl)
             if problem:
                 reject(problem)
-            _grant_path(out, add["path_id"], cl, _add_key(add))
-        pid = add["path_id"] if add else ""
-        plan = authority(out, cl, pid)
-        selected = entered_subpaths(out)
-        selected.update(level.get("subpaths") or {})
-        if any(key not in source().subpaths or source().subpaths[key]["owning_path_id"] not in ta.known(out)["paths"]
-               for key in selected.values()):
+            _grant_path(out, add["path_id"], stood, _add_key(add))
+        old = ta._formula_context(out, scores)
+        before, after = old["path_levels"], level.get("path_levels") or dict.fromkeys(old["path_levels"], cl)
+        selected = {**entered_subpaths(out), **(level.get("subpaths") or {})}
+        if any(key not in source().subpaths or source().subpaths[key]["owning_path_id"] not in after for key in selected.values()):
             reject("A recorded Subpath does not belong to this Path.")
+        notes: list[str] = []
+        rows = _feature_rows(out, before, after, selected, notes)
         identity = out.setdefault("identity", {})
-        identity.update(cultivation_level=cl, proficiency_bonus=proficiency_bonus(cl), realm=ta.realm_of(cl), realm_display=f"{ta.realm_of(cl)} Realm")
-        for row in identity.get("paths") or []:
-            if row.get("path_id") in ta.known(out)["paths"]:
-                row["effective_cl"] = cl
-                if "path_cl" in row:
-                    row["path_cl"] = cl
-                if "cultivation_level" in row:
-                    row["cultivation_level"] = cl
-        # Every possessed Path carries the same level; the sheet reads this vector for attainment.
-        identity.setdefault("path_levels", {})
-        if isinstance(identity["path_levels"], dict):
-            for owned in ta.known(out)["paths"]:
-                identity["path_levels"][owned] = cl
+        identity.update(cultivation_level=cl, proficiency_bonus=proficiency_bonus(cl), realm=ta.realm_of(cl), realm_display=f"{ta.realm_of(cl)} Realm", path_levels=dict(after))
+        for row in [*(identity.get("paths") or []), *((out.get("path_and_subpath") or {}).get("paths") or [])]:
+            row["effective_cl"] = after.get(row.get("path_id"), cl)
         context = ta._formula_context(out, scores)
         block = out.setdefault("ability_scores_and_statistics", {})
-        path_auths = [row["compatibility"]["factory"]["stage2_authority"] for row in plan["path_records"]]
-        hp_auth = max(path_auths, key=lambda a: evaluate_formula(a["hp_level1_formula"]["root"], context).value)
-        hp_result = evaluate_formula(hp_auth["hp_later_formula"]["root"], context)
-        gain = max(1, hp_result.value) + MYTHIC_VITALITY.get(ta.realm_of(cl), 0)
-        hp = block.setdefault("hit_points", {})
-        hp["maximum"] = int(hp.get("maximum") or 0) + gain
-        if isinstance(hp.get("build_state_current"), int):
-            hp["build_state_current"] += gain
-        hp.setdefault("progression", {}).setdefault("levels", []).append(
-            {"cl": cl, "gain": gain, "maximum": hp["maximum"], "formula_trace": hp_result.trace})
+        if cl > stood:
+            gain = max(1, _hit_die([*after], context)[1]) + MYTHIC_VITALITY.get(ta.realm_of(cl), 0)
+            hp = _add_hit_points(out, gain)
+            hp.setdefault("progression", {}).setdefault("levels", []).append({"cl": cl, "gain": gain, "maximum": hp["maximum"]})
         ta._recompute_resources(block, old, context)
-        if ta.realm_of(cl) in MYTHIC_VITALITY and ta.realm_of(cl) != ta.realm_of(cl - 1):  # each Mythic Realm widens every pool by 2
+        if ta.realm_of(cl) in MYTHIC_VITALITY and ta.realm_of(cl) != ta.realm_of(stood):  # each Mythic Realm widens every pool by 2
             primary = block.get("primary_resource") or {}
             for pool in [primary, *(primary.get("definitions") or [])]:
                 for field in ("max", "maximum", "current", "build_state_current"):
@@ -302,11 +272,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
         paths["subpath_record_ids"] = list(selected.values())
         if len(selected) == 1:
             paths["subpath_record_id"] = next(iter(selected.values()))
-        notes: list[str] = []
-        rows = _feature_rows(out, cl, selected, pid, notes)
-        # Replay of a stored level: a level written before the choice existed has no pick, so it is not required here.
-        # prepare() still requires every pick for a new level before it is saved.
-        build = {} if preview else resolve_feature_choices(rows, level.get("feature_choices") or {}, required=False)
+        build = resolve_feature_choices(rows, level.get("feature_choices") or {}, required=False)
         paths.setdefault("duplicate_feature_notes", []).extend(notes)
         paths.setdefault("feature_build_choices", {}).update(build)
         feature_ids = paths.setdefault("path_feature_record_ids", [])
@@ -319,14 +285,6 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
             occurrences.append({"feature_id": key, "effective_cl": cl, "acquisition_source": "level"})
             sections.append({"record_id": key, "display_name": row["display_name"], "acquisition_cl": cl,
                              "full_description": _feature_text(key)})
-        # Keep the native Path level vector and the creator's representative
-        # path_progression_by_cl in the same shape as creation.
-        paths.setdefault("path_progression_by_cl", {})[str(cl)] = plan["entries"][0]["path_id"]
-        paths.setdefault("path_progression_entries_by_cl", {})[str(cl)] = [e["path_id"] for e in plan["entries"]]
-        for key in ("path_levels", "path_attainment"):
-            if isinstance(paths.get(key), dict):
-                for owned in ta.known(out)["paths"]:
-                    paths[key][owned] = cl
         armor = block.get("armor_class")
         if isinstance(armor, dict):
             # Existing AC alternatives and newly acquired passive AC features
@@ -343,6 +301,13 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
             table_foundation.install(out, level["foundation"], cl)
         table_foundation.project(out)
     return out
+
+
+def features_of_lower_paths(sheet: dict[str, Any]) -> dict[str, int]:
+    """The features of the Paths that stand lower than the character, each with the level of its Path: it goes by that."""
+    schools, cl = entered_subpaths(sheet), ta.known(sheet)["cl"]
+    return {row["canonical_id"]: level for pid, level in ta.path_levels(sheet).items() if level < cl
+            for row in [*_stage2(published_path_records()[pid])["features"], *(source().subpaths[schools[pid]]["feature_progression"] if pid in schools else ())]}
 
 
 def pending_feature_choices(sheet: dict[str, Any]) -> list[dict[str, Any]]:

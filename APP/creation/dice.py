@@ -32,7 +32,7 @@ class Dice:
     def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
         """``needs`` different options for this slot, the fitting ones more often."""
         if optional:
-            needs = 0 if name in ("wielded", "second_path", "versions") else 1
+            needs = 0 if name in ("wielded", "second_path", "versions") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -59,7 +59,10 @@ class Dice:
         return 0.001 + all(path_access.can_learn(key, [option["id"]]) for key in aspects)
 
     def _key(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        return 4.0 ** numbers(walk.wanted.get("scores", [])).get(option["id"], 0)
+        return 4.0 ** walk.scores.get(option["id"], 0)
+
+    def _raise(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        return float(option["id"])
 
     def _method(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """A Narrow Channel takes a low level's whole pool."""

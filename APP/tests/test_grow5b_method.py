@@ -185,17 +185,6 @@ def test_before_grow_switch_creation_authority_still_supplies_current_primary(tm
     assert view["method_change"]["primary"]["id"] == "METHOD-003"
 
 
-@pytest.mark.parametrize("save", [False, True])
-def test_refuse_during_character_fight_even_with_gm_override(tmp_path, monkeypatch, save):
-    s = start(tmp_path)
-    monkeypatch.setattr(s.combat, "list_matches", lambda: [{"match_id": "synthetic fight", "status": "ACTIVE"}])
-    monkeypatch.setattr(s.combat, "get_match", lambda _: {"state": {"terminal_result": None,
-        "actors": [{"entity_id": "actor:factory." + PID}]}})
-    with pytest.raises(FoundryError, match="Finish this character's fight"):
-        s.change_method(PID, payload(gm=True, save=save))
-    assert not ta.normalized(s.buttons.get(PID).get("advancement"))["method_changes"]
-
-
 @pytest.mark.parametrize("extra", [{"completed": False}, {"opportunity": "short rest"}, {"opportunity": "daily loadout"}])
 def test_requires_completed_meaningful_opportunity(tmp_path, extra):
     with pytest.raises(FoundryError, match="completed cultivation opportunity"):

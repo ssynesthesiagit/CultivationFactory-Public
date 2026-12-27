@@ -505,7 +505,7 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         step(engine, actor, went, ctx.source)
         if actor.position in went:  # something on the way may have stopped it inside a creature
             went = went[:went.index(actor.position) + 1]
-            finish(engine, actor, went, ctx.intent)
+            finish(engine, actor, went)
     if stopped:
         run_effects(ctx, row.get("stopped") or [])
     if row.get("beside_ft") is not None:
