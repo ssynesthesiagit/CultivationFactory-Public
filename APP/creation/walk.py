@@ -204,10 +204,10 @@ class Walk:
         scores = numbers(self.wanted.get("scores", []))
         # Until the player spends the points, the usual spread for the Path stands.
         usual = not self.dice and not scores and bool(self.have["paths"])
-        if usual or self.rolls("body") and len(scores) < len(ABILITIES):
+        if usual or self.rolls("body"):
             scores = (self.dice or Dice()).scores(self)
         spent = sum(POINTS[value] for value in scores.values())
-        full = len(scores) == len(ABILITIES) and spent <= BUDGET
+        full = len(scores) == len(ABILITIES) and spent == BUDGET
         self.choices.update({"scores": [f"{name}:{scores[name]}" for name in ABILITIES if name in scores]} if scores else {})
         if not full:
             self.missing.append("scores")

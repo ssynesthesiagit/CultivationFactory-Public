@@ -183,7 +183,7 @@ class Dice:
         return ":1" if uneven or not any(key.endswith(":2") for key in open_ids) else ":2"
 
     def scores(self, walk: Any) -> dict[str, int]:
-        """The best spread of 27 points for the character's key abilities, around the scores the player chose."""
+        """The best spread of 27 points for the character's key abilities, around the scores the player chose; those rise only for what is left then."""
         kept = numbers(walk.wanted.get("scores", []))
         keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
         order = list(dict.fromkeys(keys + [name for name in default_spread(keys[0]) if name != "STR"] + ["STR"]))
@@ -196,13 +196,14 @@ class Dice:
         from .walk import BUDGET, POINTS
 
         scores = {name: kept.get(name, 8) for name in ABILITIES}
-        rising = True
-        while rising:
-            rising = False
-            for name in order:
-                if name not in kept and scores[name] < 15 and sum(POINTS[value] for value in {**scores, name: scores[name] + 1}.values()) <= BUDGET:
-                    scores[name] += 1
-                    rising = True
+        for free in ([name for name in order if name not in kept], order):
+            rising = True
+            while rising:
+                rising = False
+                for name in free:
+                    if scores[name] < 15 and sum(POINTS[value] for value in {**scores, name: scores[name] + 1}.values()) <= BUDGET:
+                        scores[name] += 1
+                        rising = True
         return scores
 
     def extra(self, walk: Any, cl: int) -> int:
