@@ -1338,6 +1338,37 @@
        "mark": "Unnoticed Guest"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "enemy",
+     "condition": "captivated",
+     "self": [
+      "not foe 60 captivated"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "any",
+       "choose": false,
+       "sight": false,
+       "requires_state": "marked Unnoticed Guest",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "invisible"
+        },
+        {
+         "type": "spend_mark",
+         "applies_to": "target",
+         "mark": "Unnoticed Guest"
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [],
@@ -1348,33 +1379,42 @@
      ],
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Unnoticed Guest",
-       "count": 1,
-       "allow_decline": true,
-       "options": [
+       "type": "if_state",
+       "applies_to": "self",
+       "states": [
+        "foe 60 captivated"
+       ],
+       "effects": [
         {
-         "label": "Unnoticed Guest",
-         "costs": [
-          [
-           "resource:core.qi",
-           4
-          ]
-         ],
-         "effects": [
+         "type": "choose_effects",
+         "name": "Unnoticed Guest",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
           {
-           "type": "mark",
-           "mark": "Unnoticed Guest",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           }
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "condition": "invisible",
-           "duration": "until_start_of_your_next_turn"
+           "label": "Unnoticed Guest",
+           "costs": [
+            [
+             "cp",
+             4
+            ]
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Unnoticed Guest",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             }
+            },
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "invisible",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
           }
          ]
         }
@@ -2362,7 +2402,7 @@
        "applies_to": "target",
        "resource_id": "cp",
        "flat": 3,
-       "regained_as": "resource:core.qi"
+       "regained_as": "cp"
       },
       {
        "type": "gain_resource",
@@ -5318,6 +5358,11 @@
          }
         }
        ]
+      },
+      {
+       "type": "clear_held_harm",
+       "applies_to": "self",
+       "formula": "3*cl"
       }
      ]
     }
@@ -7968,16 +8013,27 @@
        "within_ft_of_first": 60,
        "effects": [
         {
-         "type": "roll_modifier",
-         "applies_to": "target",
-         "roll": "damage",
-         "formula": "pb",
-         "scope": {
-          "weapon": true
-         },
-         "consume": "all",
-         "once_per_turn": "sharpen",
-         "duration": "one_minute"
+         "type": "chosen_weapon",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "damage",
+           "formula": "pb",
+           "consume": "until_expiry",
+           "once_per_turn": "sharpen",
+           "duration": "one_minute"
+          },
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "critical",
+           "lowest": 17,
+           "vs": "first",
+           "consume": "until_expiry",
+           "duration": "one_minute"
+          }
+         ]
         }
        ]
       }
@@ -10222,7 +10278,24 @@
            "applies_to": "target",
            "formula": "trigger_damage",
            "most": 12,
-           "regained_as": "resource:core.qi"
+           "then": [
+            {
+             "type": "extra_targets",
+             "who": "ally",
+             "exclude_self": true,
+             "count": 1,
+             "range_ft": 60,
+             "sight": false,
+             "effects": [
+              {
+               "type": "gain_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "formula": "pool_spent"
+              }
+             ]
+            }
+           ]
           },
           {
            "type": "mark",
@@ -10239,7 +10312,24 @@
            "resource_id": "cp",
            "applies_to": "target",
            "flat": 3,
-           "regained_as": "resource:core.qi"
+           "then": [
+            {
+             "type": "extra_targets",
+             "who": "ally",
+             "exclude_self": true,
+             "count": 1,
+             "range_ft": 60,
+             "sight": false,
+             "effects": [
+              {
+               "type": "gain_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "formula": "pool_spent"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -14258,7 +14348,8 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": "foe 180 severity 2"
    },
    "cost": [
     [
@@ -14335,6 +14426,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     },
@@ -14394,6 +14493,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     },
@@ -14442,6 +14549,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     },
@@ -14497,6 +14612,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     },
@@ -14546,6 +14669,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     },
@@ -14594,6 +14725,14 @@
          ]
         }
        ]
+      },
+      {
+       "type": "unweave_patterns",
+       "applies_to": "self",
+       "radius_ft": 180,
+       "severity": 2,
+       "steps": 1,
+       "count": 1
       }
      ]
     }

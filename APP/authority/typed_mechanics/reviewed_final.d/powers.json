@@ -142986,7 +142986,7 @@
     {
      "type": "spend_resource",
      "applies_to": "self",
-     "resource_id": "resource:core.qi",
+     "resource_id": "cp",
      "flat": 999
     },
     {
@@ -143108,7 +143108,7 @@
       {
        "type": "spend_resource",
        "applies_to": "self",
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "flat": 999
       },
       {
@@ -183267,7 +183267,7 @@
      "optional": true,
      "costs": [
       {
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "amount": 3
       }
      ],

@@ -5165,10 +5165,10 @@ def block_open_the_gate(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_clear_held_harm(ctx: Context, effect: dict[str, Any]) -> None:
-    """Half of the damage a Guardian has stored is gone."""
+    """Half of the damage a Guardian has stored is gone, or as much as ``formula`` says."""
     from .deferred_damage import reduce
 
-    reduce(ctx.engine, ctx.actor, ctx.formula("held_harm") // 2, ctx.source)
+    reduce(ctx.engine, ctx.actor, ctx.formula(effect["formula"]) if effect.get("formula") else ctx.formula("held_harm") // 2, ctx.source)
 
 
 NO_TEMP_HP = CONDITION_PREFIX + "no_temp_hp"
@@ -5339,6 +5339,7 @@ def block_healing(ctx: Context, effect: dict[str, Any]) -> None:
     healing_targets = tuple(subject for subject in effect_subjects(ctx, effect, harmful=False)
                             if not life_state.is_dead(subject) and not healing_denied(subject, sources)
                            )
+    ctx.engine._typed_excess = 0  # nothing is left over where nobody is healed
     for subject in healing_targets:
         if effect.get("max_hp_divisor"):  # "regains Hit Points equal to half its maximum"
             rolled = subject.maximum_hp // int(effect["max_hp_divisor"]) + effect_flat(effect, ctx.numbers)
@@ -6619,8 +6620,9 @@ def block_spend_resource(ctx: Context, effect: dict[str, Any]) -> None:
             spend -= drain_reduction(ctx.engine, subject, resource_id, spend)
         if spend:
             ctx.engine._spend_resource(subject, resource_id, spend, ctx.source)
-            if effect.get("regained_as"):  # "which you regain as Qi up to your maximum"; "half": half of it, rounded up
-                ctx.engine._gain_resource(ctx.actor, effect["regained_as"], (spend + 1) // 2 if effect.get("half") else spend, ctx.source)
+            if effect.get("regained_as"):  # "which you regain as Qi up to your maximum" ("cp": as its own CP); "half": half of it, rounded up
+                ctx.engine._gain_resource(ctx.actor, pool_of(ctx.actor, effect["regained_as"]), (spend + 1) // 2 if effect.get("half") else spend, ctx.source)
+            run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spend}}), effect.get("then") or [])  # what becomes of it
         if effect.get("without") and (amount > subject.resources.get(resource_id, 0) if effect.get("whole") else not subject.resource_maximums.get(resource_id)):
             # a creature that has no such pool ("whole": that cannot pay it all) suffers this instead
             run_effects(replace(ctx, targets=[subject], target=subject), effect["without"])

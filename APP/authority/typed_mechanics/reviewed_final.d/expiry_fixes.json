@@ -231,34 +231,11 @@
      ],
      "watcher": "any_creature",
      "mark": "Black Sun",
-     "spent": "resource:core.qi"
-    },
-    {
-     "type": "on_event",
-     "event": "paid",
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Black Sun",
-       "applies_to": "target"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic",
-        "necrotic"
-       ],
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "duration": "instant"
-      }
-     ],
-     "watcher": "any_creature",
-     "mark": "Black Sun",
-     "spent": "resource:core.stamina"
+     "spent": [
+      "resource:core.qi",
+      "resource:core.stamina",
+      "resource:core.resonance"
+     ]
     },
     {
      "type": "on_event",
@@ -281,30 +258,11 @@
      ],
      "watcher": "any_creature",
      "mark": "Dimmed Dantian",
-     "spent": "resource:core.qi"
-    },
-    {
-     "type": "on_event",
-     "event": "paid",
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Dimmed Dantian",
-       "applies_to": "target"
-      },
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic",
-        "necrotic"
-       ],
-       "formula": "pb"
-      }
-     ],
-     "watcher": "any_creature",
-     "mark": "Dimmed Dantian",
-     "spent": "resource:core.stamina"
+     "spent": [
+      "resource:core.qi",
+      "resource:core.stamina",
+      "resource:core.resonance"
+     ]
     }
    ],
    "activation": {

@@ -256,3 +256,11 @@ def test_only_the_ways_the_actor_can_afford_are_legal(held, legal):
     assert {a.display_name for a in rows if engine._can_pay(actor, [
         cost for selected in a.parameters["typed"]["attack_modifier_selected"].values()
         for cost in selected["payment"]])} == legal
+
+
+def test_what_every_path_can_learn_is_paid_from_any_paths_pool():
+    """Catches: "1 CP" in a talent or treasure written as Qi alone, which a Body Refiner or an Awakened never has."""
+    pools = [f'"resource:core.{name}"' for name in ("qi", "stamina", "resonance")]
+    named = {key: sum(pool in json.dumps(row) for pool in pools) for key, row in _mechanics().items()
+             if row["kind"] in ("talent", "base_ability", "treasure")}
+    assert [key for key, count in named.items() if count in (1, 2)] == []

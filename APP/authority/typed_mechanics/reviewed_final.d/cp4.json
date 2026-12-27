@@ -1222,7 +1222,7 @@
         "count": 2,
         "sides": 4
        },
-       "resource_id": "resource:core.qi"
+       "resource_id": "cp"
       },
       {
        "type": "end_effect",

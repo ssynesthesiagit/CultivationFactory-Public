@@ -30,17 +30,7 @@
       "where": {
        "while": "demon_seed",
        "pool_below": {
-        "resource_id": "resource:core.qi",
-        "than": 1
-       }
-      }
-     },
-     {
-      "kind": "own_turn_start",
-      "where": {
-       "while": "demon_seed",
-       "pool_below": {
-        "resource_id": "resource:core.stamina",
+        "resource_id": "cp",
         "than": 1
        }
       }

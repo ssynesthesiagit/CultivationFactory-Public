@@ -1618,7 +1618,7 @@
      "optional": true,
      "costs": [
       {
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "amount": 1
       }
      ],

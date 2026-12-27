@@ -1623,7 +1623,8 @@
        "type": "forced_movement",
        "applies_to": "target",
        "distance_ft": 30,
-       "direction": "toward"
+       "direction": "toward_area",
+       "area": "Heaven-Binding Prison"
       },
       {
        "type": "save",
@@ -2676,7 +2677,12 @@
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "foe 60 nerve_venom",
+     "foe 60 blood_venom",
+     "foe 60 marrow_venom"
+    ]
    },
    "cost": [
     [
@@ -12606,7 +12612,10 @@
     "economy": "bonus_action",
     "trigger": null,
     "source": "reviewed_final",
-    "needs": "inside The Crater"
+    "needs": [
+     "inside The Crater",
+     "foe 120 marked 4 Anvil Fracture"
+    ]
    },
    "cost": [],
    "use_limit": null,

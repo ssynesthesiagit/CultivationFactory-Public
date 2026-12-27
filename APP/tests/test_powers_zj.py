@@ -2,7 +2,7 @@
 each with what must not happen."""
 import pytest
 
-from combat import life_state, needle, objects
+from combat import life_state, needle, objects, typed_reactions
 from combat.effect_cover import WallSection
 from combat.typed_executor import reaction_walks
 from tests.foundation_fight import *
@@ -195,3 +195,62 @@ def test_a_chain_laid_on_two_creatures_binds_both_and_not_its_user(monkeypatch):
     press(f, "Twin Tether", FOE)
     tied = {who.entity_id for who in (f.me, f.foe, f.ally) if any(c.condition_id.endswith("tied_together") for c in who.conditions.values())}
     assert tied == {FOE, ALLY}
+
+
+def test_what_greater_mend_leaves_over_is_stored_in_the_pulse_seal():
+    """Catches: a healing that stands in for the ability's own coming after what reads how much was left over."""
+    f = fight("LIFE_BASE_MEND_THE_PULSE", "#greater_mend", "the_pulse_under_the_scar")
+    mark(f, ALLY, "pulse_seal")
+    f.ally.current_hp = f.ally.maximum_hp - 10
+    press(f, "Mend the Pulse + Greater Mend", ALLY)
+    kept = next(c for c in f.ally.conditions.values() if c.condition_id.endswith("pulse_under_the_scar"))
+    assert f.ally.current_hp == f.ally.maximum_hp and kept.data["absorbs"] == 60
+
+
+@pytest.mark.parametrize("left,gained", [(3, 0), (0, 1)])
+def test_a_demon_seed_feeds_only_on_the_cultivators_own_empty_pool(left, gained):
+    """Catches: a limit in Cultivation Points that asks a Body Refiner for Qi they never have."""
+    f = Fight(parts("second_furnace_demon_heart_seed"), cl=20, primary="Stamina")
+    f.e._apply_condition(f.me, "condition:typed.state.demon_seed", "test", ME, expires_on="CONCENTRATION_END")
+    f.me.resources["resource:core.stamina"] = left
+    typed_reactions.on_turn_start(f.e, f.me)
+    assert f.me.resources["resource:named.corruption"] == gained
+
+
+def test_what_a_thief_really_took_goes_to_the_ally():
+    """Catches: the thief keeping the stolen CP, or the ally given more than the enemy had left."""
+    f = Fight(parts("nothing_up_either_sleeve"), cl=31, primary="wis")
+    qi = "resource:core.qi"
+    f.me.resources[qi] = f.me.resource_maximums[qi]
+    f.foe.resource_maximums[qi], f.foe.resources[qi], f.ally.resources[qi] = 40, 5, 2
+    script(f.e, [1] * 9)
+    mine = f.me.resources[qi]
+    typed_reactions.on_event(f.e, {"kind": "technique_paid", "actor": f.foe, "subject": f.foe, "amount": 9})
+    assert (f.foe.resources[qi], f.ally.resources[qi], mine - f.me.resources[qi]) == (0, 7, 10)
+
+
+def test_a_sharpened_ally_scores_critical_hits_on_the_struck_enemy_alone():
+    """Catches: a benefit against "that enemy", given to allies, bound to the giver instead."""
+    f = fight("the_tiger_rings_the_bell")
+    f.foe.maximum_hp *= 100
+    f.foe.current_hp = f.foe.maximum_hp // 4
+    press(f, "The Tiger Rings the Bell", FOE)
+    scopes = [c.data["scope"] for c in f.ally.conditions.values() if (c.data or {}).get("roll") == "critical"]
+    assert [scope["target"] for scope in scopes] == [FOE]
+
+
+def test_the_unnoticed_guest_is_seen_once_nobody_is_captivated():
+    """Catches: Invisible offered with no Captivated enemy near, or staying when the last one wakes."""
+    names = "BEAUTY_BASE_ADORN_THE_MOMENT", "BEAUTY_BASE_CATCH_THE_EYE", "the_unnoticed_guest"
+    hidden = lambda f: any(c.condition_id.endswith("invisible") for c in f.ally.conditions.values())
+    f = fight(*names)
+    with picking("Unnoticed Guest"):
+        press(f, "Adorn the Moment", ALLY)
+    assert not hidden(f)
+    f = fight(*names)
+    press(f, "Catch the Eye: Beauty Mark and Captivated", FOE, (1,))
+    with picking("Unnoticed Guest"):
+        press(f, "Adorn the Moment", ALLY)
+    assert hidden(f)
+    f.e._remove_condition(f.foe, "condition:typed.captivated", "test")
+    assert not hidden(f)
