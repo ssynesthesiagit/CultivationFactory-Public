@@ -10,7 +10,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import gm, models, mortal, own, slip, voice
+from . import gm, models, mortal, own, sect, slip, voice
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -65,7 +65,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         with lock:
             if all(game.world.things("kind='player'") for game in every):
                 every.append(_open(len(every)))
-        return {"regions": mortal.regions(), "worlds": [game.about() for game in reversed(every)], "lives": [life for game in reversed(every) for life in game.lives()],
+        return {"regions": sect.gates(), "worlds": [game.about() for game in reversed(every)], "lives": [life for game in reversed(every) for life in game.lives()],
                 "backgrounds": [row["name"] for row in mortal.backgrounds()]}
 
     @app.get("/api/story/masters")
@@ -80,7 +80,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.get("/api/story/draw")
     def draw(region: str, background: str | None = None, world: int = 0) -> dict:
-        worlds()[world].write(region)  # the first evening is not far
+        worlds()[world].write(mortal.region(region)["key"])  # the first evening is not far
         return slip.drawn(worlds()[world].world, region, background)
 
     @app.post("/api/story/who")

@@ -1,0 +1,289 @@
+# House
+name: Masked Dispensary
+order: dispensary
+size: middling
+line: At Fever Fence you pay the doctors while you're well. The day you fall ill, the fees stop and the house calls begin.
+creed: Our patients pay us two copper a round while they are well and nothing while they are ill. A cultivator here learns to coax a fever out of a patient and put it to bed in a ward of its own. The first lesson is to sit down by a bed and let the person in it finish a sentence, however long the business takes.
+law: Nobody is told their odds.
+trial: The fever ward has only three blue lozenges left for seven patients tonight. Each relieves one person's pain till dawn. Choose who gets them and comfort the others with wet cloths and company to earn a linen gown, a beaked mask and a bed near enough to hear a call.
+host: a stooping man behind a long white beak mended with blue thread
+wears: a linen gown buttoned behind, a long white beaked mask and a pad of clean rags
+gives: a wax print of their teeth for identification if they die masked, and they put it away
+enters: buttons the last button at the back of their neck and calls for somebody to show them where to lie down
+pill: 10
+reading: 5
+chamber: 20
+pay: 12 25 45
+wants: plants
+
+# Town
+## Fever Fence
+3 | 63.5 83 | by the pilgrims' path south from Heshan, turning at the wooden crane with a crutch
+Nurse E Shuang | A woman of 62 with white hair cropped close and two enormous pockets. She always has a chair to offer. | In fog she once roped off the wrong village for fever. The army leaves villages in quarantine alone. She has kept the rope up for seven years to save the young men from service. Each spring they send her a chair.
+A ribbon of houses between two walls of bamboo south of Heshan. The houses on the east side lodge the families. On the west side the convalescents sit out in the sun and receive advice across the road.
+- A good appetite can be hired to sit and eat outside a particular window until the occupant takes an interest.
+- When fever comes the doctors put a rope round the whole hamlet and nobody leaves, so neighbours offer cheap rent to a good cook.
+- On collection day people limp all the way up the street and forget on the way back.
+
+# Places
+- house | Masked Dispensary | Whitewashed wards stand on brick piers high enough for a man with a pail to walk underneath. Along the covered way between them pass pairs of white beaks with a stretcher in between.
+- start | The Visitors' Bench | The inn grew up round a bench under a plum tree. The trunk goes through the family room and in a good year one can pick breakfast without leaving bed.
+- gate | The Receiving Chair | A litter with the poles drawn out stands under the village arch. Here the new hands sit to have their masks fitted. A mirror on the seat back shows how pale the next one is.
+- market | The Street of Little Comforts | Dealers offer back scratchers and boxes of sweets thin enough to go under a ward door. A stand at the far end lets good brushes to those dictating wills.
+- hall | The Foot Round | A covered gallery runs past the foot of every bed in the house. At its widest point stand the duty desk and a row of stools graded by the length of time one can sit up.
+- mat | The Day Sleepers | Two rows of cots with thick curtains between. A hand comes through at intervals to try the brow of the sleeper. Beginners soon learn to sleep with their brows against the wall.
+- books | The Cases in Order | Beside each case history hangs a little cloth figure showing where it hurt. A row of them have come apart at the seams from being pointed at.
+- chamber | The Second Wind | A white room with a couch over a deep crack in the rock. When the sitter has breathed quite out the hill takes a second breath for them. The ribs open another finger's breadth.
+- ring | The Padded Ward | Bed quilts six deep cover the floor and run halfway up the walls. From the verandah the patients watch the bouts with the grave attention of people choosing a doctor.
+- yards | The Litter School | Two flights of stairs meet at a tight corner. Pupils carry a heavy dummy filled with millet up both flights without spilling the hot broth on its chest.
+- kitchen | The Appetite Room | Patients paint what they fancy on little squares of wood. The cook hangs each above a stove and does what can be done with rice. The roast duck has been up for nine years.
+- more | The Best Spare Bed | Fifty years ago a fever left a whole village in return for a private bed. While it sleeps here the villagers stay well. Guest Attendant Fei sits up with it every night.
+- more | The Ward of Seven Fans | Each of the seven patients wears a wrist cord that works a fan overhead. At the door a nurse counts the still fans to see who needs help moving.
+
+# People
+- host | Doctor He Sanchun | The Receiving Chair | A stooping man of 58 with a darned beak. He repeats the patient's last few words while drawing up a stool. | He can recall every word spoken near his stool. On her last night his mother spoke only to the woman in the next bed. He asks every visitor from Heshan to help him find her.
+- clerk | Matron Tao Crisp Linen | The Foot Round | At 46 she walks with one hand under her elbow and a small dry click of the beak at every step. | She pays a man to sit beside his sick wife so he can afford to stay. He thinks the house pays him. After two years her savings have run out and she is selling her days off.
+- judge | Elder White Crane | The Foot Round | A spare woman of about 70 with a long ivory beak and a brown thumb where she rubs the ink off the patients' instructions. | Three sisters take turns behind the same mask. The eldest is dying. She wants the others to announce her death and let the families whose cases they judged together demand fresh hearings.
+- inn | Old Pillow Nie | The Visitors' Bench | A man of 80, broad in the beam, who pats chairs before sitting and speaks to visitors in the voice appropriate to a sickroom. | The bench belongs to the village. He has had every other piece of furniture made to the same pattern so that the headman will never quite dare take one away.
+- mate | Duan Mian | The Day Sleepers | A round-faced woman of 29, formerly a maker of kites, who can get the creases out of a sheet with a flick. | She saw a porter stop a patient's fan to make him look too weak to go home. She wants a witness when she catches him asking for money to let the man leave.
+- mate | Mu Shitou | The Day Sleepers | Eighteen, very heavily built, with a voice that comes out of the beak in a high, penetrating squeak. He sings patients to sleep. | A son in Heshan pays him to sing his father to sleep at visiting time. He wants to know why the son fears a conversation between the old man and his daughters.
+- mate | Little Remedy Xun | The Day Sleepers | A thin lad of 16 who takes down every unfamiliar word on his cuffs and asks its meaning at dinner. | He has learnt the mark that means a patient must stay behind the rope. It appeared on his cot today. He wants somebody to fetch his sister before she sets off home alone.
+- master | Sister Ren of the Short Arm | The Litter School | A woman of 39 with one arm shorter than the other and a little copper beak. She is very fast on stairs. | She learnt to reach through a wall to hold the hand of a patient in quarantine. Her husband is in there now. She will teach a pupil the trick so he has company while she works.
+- master | Guest Attendant Fei | The Best Spare Bed | A dapper man of 51 in a mask with a turned-up tip. He carries a little tray everywhere, even when learning to fall. | He plans to retire next door to the fever. It has asked for his years of sound sleep as a parting gift. He needs someone who can persuade it to accept a lullaby instead.
+
+# Ranks
+## Night Hand
+a back-buttoned gown and a white mask with a beak long enough to turn a page
+They take the night calls, change the wet beds and sit in on the morning round until they fall asleep. They may borrow a case for five merit. The mask stays on before strangers, even when its owner is drinking soup.
+Doctor He shows {name} where to push the little spoon up under the chin. He gives them two goes with water, spreads a cloth on their knees and calls for the soup.
+
+## Bed Keeper
+a grey girdle with the figure of a bed sewn on and a beak with a silver tip
+They have six beds to fill or keep empty as they think fit. A keeper may send for a doctor at any hour. When the doctor arrives the keeper must be ready to give a reason in six words.
+The matron asks {name} to turn down six quilts. At the seventh bed she takes the end of the sheet out of their hands. "You can visit this one as a friend."
+
+## Physician of the Cord
+a travelling gown split to the knee and a beak carved from a single piece of boxwood
+A Physician sets fees for the healthy and puts a rope round infected houses to stop people carrying fever out. A pull on any knot reaches the Physician wherever they are. They must go, even in the middle of dinner.
+Elder White Crane ties the loose end about {name}'s middle. Somewhere beyond the wall a village gives an experimental tug. She waits for them to get up and shows them how to let out a little slack.
+
+# Masters
+## Doctor He Sanchun
+The Ward of Seven Fans | Way of Life | 13
+He lays the pupil's palm on a quilt over a sleeping heart. They learn the beat so well they can keep it going in the cloth after the patient gets up. Then they learn to help a failing heart.
+Takes: A Night Hand who noticed a still fan and woke the sleeper in time to hear her ask for help.
+Says: "Sit here. She likes to know there's somebody on the left too."
+Forbids: Telling a family that a patient can hear them until the patient agrees.
+Leaves: He brings their stool to the foot of the bed and carries on the lesson with the family.
+
+## Sister Ren of the Short Arm
+The Litter School | Way of Protection | 9
+She kicks a loose step out from under a loaded stretcher. The pupil below learns to hold the bearers up with one palm until both have found their footing again.
+Takes: Someone who let go of the poles in a fall to get underneath the litter.
+Says: "I shall want the loan of your good arm up to the elbow."
+Forbids: Blocking the passage to make a sick person feel safe.
+Leaves: She hoists the heavy end herself and goes up without spilling a drop.
+
+## Guest Attendant Fei
+The Best Spare Bed | Way of Disease | 11
+He teaches a pupil to ask a fever what would make it leave its patient. Then they prepare a bed to its liking. The lesson lasts until the patient cools and the empty bed grows warm.
+Takes: Anyone who found out why a shivering fit wanted the window open and stayed to see it satisfied.
+Says: "Put the tray down very gently. We have just got it off to sleep."
+Forbids: Letting the fever put a bare foot on the floor, where it can travel to another bed.
+Leaves: He asks the guest which of the pupil's little attentions it would like continued and does them himself.
+
+# Tests
+## Beds on loan
+The Foot Round | 6 | 2
+To become a Bed Keeper, find six beds for injured pilgrims before their cart reaches the gate. Six patients must agree to go home and reach the Receiving Chair on foot to show they can manage the journey.
+- The six who can walk promised to carry a seventh up to see the afternoon bouts. He expects to die tonight.
+- All six live behind the quarantine rope. A landlord wants a week's rent in advance for the only empty house outside it.
+- All six want to know their chances of falling ill again at home. The first man to ask has lost his wife to this same fever.
+- The six are ready. Their families refuse to take them back until the physician who sent them here admits the village well is fouled.
+
+## The shortest circuit
+Fever Fence | 8 | 3
+To earn the Cord, use a hundred paces of rope to close off houses where hot floors mean the guest fever has escaped. Keep a path to the well open or the whole village goes thirsty tonight.
+- The heat follows a party of bearers carrying the fever's own bed. They intend to cool it in the well.
+- The only heat comes from the stoves where the families cook for the ward. Rope them in and the patients miss supper.
+- Two streets agree to move into one house to save rope. The man whose name stands over the door wants a physician's promise that all will walk out.
+- Cellar families sleep under the proposed line. They can hear the orders through the grates and begin passing their bedding out onto the well path.
+
+# Turns
+## Let out the ties
+The Receiving Chair | 2 | Sleight of Hand
+Put longer ties on masks that have left a red groove behind the wearer's ears while keeping each face covered.
+- A pair of ears springs out with some force. Their owner hears the kettle for the first time this year and sends {name} the first cup.
+- A knot slips. The wearer has to hold the mask in place with both hands until {name} can fetch a fresh length of tape.
+
+## Learn the fans
+The Ward of Seven Fans | 3 | Perception
+Watch the wrist fans and fetch a basin when a patient begins to jerk the cord, the ward's signal for sickness.
+- Seven basins arrive in good order. The matron lets {name} sit down on the only dry chair left in the room.
+- A man has tied his cord to his toe to leave his hands free for supper. The first warning the nurse gets is the sound of the bowl breaking.
+
+## Carry a full chest
+The Litter School | 4 | Athletics
+Carry the millet dummy up both flights with a stone in each boot for the weight of an official's travelling dress and a bowl of broth on its chest.
+- The broth still has a skin on it at the top. Sister Ren sets out a little table and two sets of chopsticks.
+- The dummy falls at the turn and spills its millet. Sister Ren sets the bearers to picking up every grain.
+
+## Find a taste for rice
+The Appetite Room | 2 | Performance
+Describe the evening rice so well that patients agree to take down the pictures of the other dishes they want.
+- An old soldier takes down his picture of a duck and finishes the first whole bowl he has eaten since his return from Heshan.
+- A cook in the end bed recognises his own description of a banquet. He asks {name} for the names of the other eleven dishes.
+
+# Called to account
+## A Consultation at the Foot | Elder White Crane | she
+The accused lies in bed in a clean gown while the other hands report what went wrong on their watch. Elder White Crane draws the curtain and hears the defence alone. She asks what help they called for and who came before she passes judgement.
+- fine: The matron takes twenty-five merit from the offender to cover a night of private care for the patient they let down.
+- pain: A rolled stretcher strap falls six times across the backs of the thighs. A warm flannel follows it.
+- work: For five days they empty pans beneath the wards, starting at the end where the patients are trying solid food.
+- shame: They wear a cloth figure showing the injury they caused and explain it to every patient on the round.
+- out: She cuts the ties of their mask and leads them out beyond the rope. The matron strikes their name off the rolls for life.
+
+# Asks
+## The other end of the visit
+The Visitors' Bench | 3 | 1
+A man has sat beside his dying wife for two years. Today she died and he has nowhere to go. {master} needs {name} to find him company at the inn before the bearers take her body away.
+- He gave his house to a son on condition that he could live there. The son is at the inn telling neighbours that his father died too.
+- The other visitors fear he carries his wife's illness. He will sleep outside if somebody will sit beside him until he falls asleep.
+- His wife's first husband is waiting on the bench. Each thought the other dead. Both want to carry her home to be buried with their people.
+
+## A dry pair of slippers
+The Best Spare Bed | 4 | 2
+A fever sleeps here in return for leaving a village in peace. Wet footprints lead out of its room every morning. {master} wants {name} to follow it tonight and get it into dry slippers before it spreads through the floor.
+- It walks to the Receiving Chair to wait for its first nurse. She died last winter. It will go back if someone reads it her farewell.
+- A sick porter has borrowed the slippers to pass for the guest and get a private bed. The fever has gone to sleep in his crowded dormitory.
+- The fever is walking home to the village. The new nurse has been sleeping on its side of the bed and it considers the bargain broken.
+
+## A second opinion in cloth
+The Cases in Order | 5 | 2
+A patient's hands have grown together into a single fist. {master} needs {name} to fetch the cloth figure from the last such case before the surgeon cuts tonight. The stitches show where to separate the fingers safely.
+- The surgeon unpicked the stitches after the first patient lost both hands. The seamstress remembers them and begs for a chance to show what went wrong.
+- The figure is sewn into the dead patient's shroud. His widow will open it if the doctor comes to explain how he died.
+- Two figures show different cuts. The woman who kept her hands made one herself and can still thread a needle to prove it.
+
+# Duties
+## Collect from the healthy
+Fever Fence | 4 | 1
+Walk the east side with the fee bowl. Take two copper from every well person. A single cough earns a seat on the examining bench, which has room today for exactly eleven.
+- A choir of pilgrims cough together to save their fees. Their master offers to pay for everyone if the one truly sick singer can travel on tonight.
+- One family has paid for a grandmother who groans in her sleep. If she goes to the bench they lose their only chance to catch the Heshan cart.
+- A woman just discharged needs her family to see her pay before they let her go home. She has one copper and asks to borrow another from the bowl.
+
+## Find the right supper
+The Appetite Room | 3 | 1
+A patient has painted his supper request black for six nights and sent back every dish untouched. Find out what he wants before the cook burns another pot of rice trying to please him.
+- He went blind last week and thinks he has been drawing a goose. He begs the cook to keep it from the man who employs him to copy books.
+- Black means a last meal in the private wing. He overheard a doctor talking about the next bed and thinks he is dying.
+- He wants darkness so he can take his mask off and eat without showing the burns that cost him his job as an actor.
+
+## Change places at the rope
+Fever Fence | 6 | 2
+Relieve a watcher at the quarantine rope after two nights of rain. Two families have come in with fever and only one room is ready. Decide who comes inside before dark and who spends the night in the watcher's shelter.
+- Both families claim the patient in the shelter. He married twice on the same road and is trying to stand up to make introductions.
+- The family nearer the ward can pay for a dry room at the inn. The innkeeper threatens to turn out all the other guests if they come.
+- The watcher has fallen ill and is hiding it. His wife offers both families her house if he gets the room.
+
+## Bring the beak home
+The Street of Little Comforts | 5 | 2
+A Physician's boxwood mask lies on a pedlar's stall. A village has pulled the quarantine cord and the mask is calling its name. Find the missing Physician and get help to the village before the patients break the rope.
+- She sold the mask for a passage home to her dying husband. The pedlar will point out her cart if the house honours the fare.
+- A man she passed fit for the levy holds her behind the stall. He lost a leg and demands she sign his pension claim before he lets go.
+- She collapsed on the way to the village. The pedlar took off her mask to help her breathe and fears arrest for stealing it.
+
+## Sit up with the guest
+The Best Spare Bed | 9 | 3
+A fever agreed to spare a village for a comfortable bed here. On its worst night in fifty years, keep it company till dawn. Fit its slippers before it touches the floor or it will spread to every bed in the ward.
+- It believes it is dying and wants to know the odds from someone too new to have been told what to say.
+- The first nurse who cared for it is dying next door. It wants to sit with her but she begs to spend her last night well.
+- A villager has hidden the slippers. He wants his neighbours to fall ill again so the army cannot take his sons away.
+
+# Trial
+is: one night on the ward of the seven fans with a beak over the face and three blue lozenges to give out before the day hands come
+words: ward|take (?:the )?(?:night|watch|round)|mask\w*|sit up|lozenges?|patients?|nurs\w*
+begins: {name} sits in the Receiving Chair while a pair of hands at the back draws the white beak down over their face.
+dice: WORD
+end: the day hands come down the passage with the clean things and {host}, sits on the end of the nearest bed to hear how the night went
+## The First Round | evening
+Seven fans are going at seven speeds. The air smells of stewed plums. A woman in the end bed has been waiting with a spoon poised over her bowl for somebody to come in.
+Hear all seven patients. Three blue lozenges each buy one night free of pain. Promising somebody an easy night binds one dose to them. It crumbles if given to another. Nobody may be told their chances of recovery. A lie tears a hole in the mask, and the wearer must own it before dawn or lose their place.
+- The woman with the spoon asks {name} to promise her an easy night. Her husband in the next bed asks for exactly the words she gets. They have shared everything for thirty-seven years. Two such promises will leave one dose for the other five. She lowers the spoon and asks for his share alone. He shakes his head.
+- An old carrier wants {name} to tell his mates outside how small his chances are, so that they can divide up the hire and go home. They have a litter to pay for by the hour. Through the slats in the shutter one of the men shows the back of his purse turned inside out.
++ A patient rehearses telling his family he is going to die. {name} remembers hearing the very same words when somebody they loved was dying. He asks them to carry the message before the lamps are lit. The news will bring his family here in time to say goodbye, but he has guessed at his illness and the doctor has told him no such thing.
+## The Hottest Hour | midnight
+The cords rasp on the pole. In the lamplight the beak casts a great narrow shadow across the quilts. Under each fan a little patch of sheet has dried in the shape of an open hand.
+Give the promised doses first, then decide who gets any left. A blue tongue shows who has had one. The others must get through the hottest hour with wet cloths and company. The matron counts the still fans at midnight to decide which ward gets the spare nurse.
+- A man spits a promised lozenge intact into his palm. He asks {name} to give it to the woman at the end whose cries keep him awake. It will crumble at the change of hands. He says he will throw it away unless {name} can tell him how she is to get through the night.
+- Two patients have crossed their fan cords and lost the strength to pull them apart. They ask {name} to work the fans for them until the heat passes. The matron is coming to count the still fans. If she sees both moving she will send the spare nurse to another ward.
++ A patient asks {name} to hold her hand through a fit of shivering. The grip brings back the night {name} was too frightened to sleep until somebody held theirs. She begs for a promise to stay until morning. Across the aisle a man who cannot lift his head is trying to reach his cup.
+## The Handing Over | first light
+The night soil carts rattle under the boards. At the head of each bed the damp has come through the paper, and on the other side a relative leans close enough to make a print of an ear.
+Tell the day hand what each patient took and what each still needs. Families listen through the paper wall. A promise of relief left unfulfilled costs the candidate a place unless the patient freely releases them. A hole in the mask closes when the candidate admits the lie to the person who heard it. The day hand examines every mask.
+- A woman behind the paper begs {name} to say her father slept well. He spent the night crying out. If her brothers hear how ill he is they will hurry in with a deed for him to sign away her share of the farm. He has opened his eyes and is waiting to hear the report.
+- The day hand tells {name} that the matron needs three beds for a cart of sick travellers. She means to discharge everyone whose blue tongue shows they had an easy night. The oldest patient can barely sit up. His wife offers {name} a rag wet with plum juice to rub the colour off before the inspection.
++ A slip under the last quilt names somebody who once paid for {name}'s care when they had no money. They have paid again, this time for the next bed for themselves. The day hand asks {name} to read out the name. A family outside has waited all night for that bed and will hear who bought their place.
+
+# Bouts
+name: Leave to Get Up
+hour: 14
+host: Sister Ren of the Short Arm
+comer: A bone setter's pupil in a coat padded at every joint with two cousins to carry the poles
+about: Each fighter brings a litter to the Padded Ward. They begin lying down and rise at a call from the verandah. The first to put the other back on a litter wins. The winner carries the loser out with the help of the patient who cheered loudest.
+between: Warm quilts are drawn up to their chins and Doctor He coaxes the dents out of them through the ticking, and an hour later they are whole again
+
+# Sale
+name: The Things We Can Do Without
+hour: 11
+about: Crutches and the fine walking sticks of old patients come up with whatever comforts a grateful family has sent in twice. Prospective buyers sit in a row with merit tallies on their knees. To raise the bid one stands up. The matron gives everybody plenty of time to do it.
+
+# Rooms
+is: the sealed rooms of the quarantine
+custom: Pin a clean rag across the seal. A patient comes to the little window for two opinions, one from inside and one from out. The physician who finds the hurt with the fewest requests to have a bandage unwound sleeps inside.
+contest: Medicine
+## The Room for a Splinter
+1 | Way of Life
+Bi Pearl Nail | A woman of 25 who wears a thimble on the end of each forefinger. | She has been taking the pain out of a seamstress's hands so the woman can earn enough for her journey home.
+A clean little cell with walls of unplaned pine. At sunset the grain draws out a thousand fine threads of pain from the hands laid against it. In the morning a fist will close round twice its old weight.
+Its rule: Gather the threads before the sheets go to the wash. A thread caught in a seam passes the pain to the next sleeper.
+## The Moving Partition
+3 | Way of Protection
+Jia Fuyin | A man of 34 with a starched collar buttoned up to his lower lip. | He lets his mother in each night although she is under quarantine. The nurse has recognised the way she cuts the pears by his pillow.
+The inner wall comes up to the edge of the bed at dusk and stays till morning. Breath pushed out against the plaster holds it there. After a season the sleeper can keep a falling beam off a sickbed.
+Its rule: The lodger must keep a gap a palm wide beside the bed so the nurse can reach in and feel their wrist.
+## Nine Days Off
+5 | Way of Disease
+Oriole Kang | A broad-shouldered woman of 47 with the yellow beak of a convalescent and nine folds of blanket about her knees. | She has promised a porter the last couch tonight so he can recover in time for his journey home. She is too weak to get up from it.
+Nine couches give the lodger the nine days of a fever in a single night. On the first they ache in every joint. By the last they know each stage well enough to draw the illness out of another person.
+Its rule: Every ninth night the lodger must begin again at the first couch and describe each change to a pupil who waits beside it.
+## The High Observation
+8 | Way of Life
+Master Ban of the Open Palm | Eighty-two, very still, with a fine gold chain to keep his spectacles on the end of the beak. | He has been keeping the ward below empty by turning away families without money. He fears a full ward will take more breath than he has left.
+Eight little windows in the floor look down on beds kept for a bad year. Through each the lodger feels a sleeper's breath against their feet and learns to lend the weakest lungs a little of their own strength.
+Its rule: Answer every call through the speaking reed. Before going to bed count the patients below and tell the matron how many more can be helped.
+
+# The first evening
+## At the Visitors' Bench a man has been hired to eat chicken outside a sick woman's window until she fancies some herself. After two birds he can hardly breathe. He begs {name} to take a turn and keep the rest of the bird. Her daughter has gone to fetch the wages he needs for his rent. If she comes back to find the eating stopped and her mother still refusing supper, she will pay him nothing.
+- Her mother is hungry. She has seen the man's worn boots and wants him to take a whole bird home to his family. She will eat if he promises to do it.
+- Her mother cannot swallow. The daughter knows and has spent the day finding reasons to keep the wages. Old Pillow Nie heard the bargain and will stand witness.
+## At the Visitors' Bench a young woman asks {name} to put on the ivory mask of Elder White Crane and receive a petition. Her village has been free of fever for a week. Tonight the last grain cart leaves for Heshan and the villagers need the elder's leave to cross the rope or lose the year's earnings. She offers {name} a pair of fine felt slippers. The penalty for pretending to be a judge is a year carrying slops.
+- A sister who shares the elder's mask has refused to sign until she examines the last sick household. The woman intends to get her grain past the guards before the sister returns.
+- The woman is the elder's daughter. She wants witnesses to see how easily a stranger can pass for her mother. She will challenge the judgement that cost her family its farm.
+
+# The sect
+## On the first night round {who} asks {name} to change places for one bed only. A dying man has promised a walking stick with a head of solid jade to anyone who will take off their mask and let him see a human face. The stick would pay a year's rent. {who} swears to keep watch while {name} claims it. The matron is already coming down the row and anyone caught showing their face to a stranger loses their place.
+- The man is {who}'s father. They want him to die believing they hold a fine post in Heshan. If he recognises their voice they will ask {name} to explain why they came here.
+- The man is blind. He wants to feel the face of the person who robbed him last night. He knows the thief has a scar. {who} has one and will run if the man says so.
+## Only the healthy pay the doctors two copper a round. In the Day Sleepers {who} offers to paint a duck on the board over {name}'s cot. A picture of a meal tells the collector a patient lies here. They will do it for one copper, half the saving. The matron is coming with the cook today. He knows every patient who has asked for duck in the last nine years, and both hands could lose their beds.
+- The cook has begged {who} to find a willing accomplice. He wants to serve duck to the hands for once and can only draw one from stores for a patient. He will swear he took the order.
+- The matron promised {who} a day off for every cheat they catch. They need a day to see their mother before she sails and will show the matron the coin.
+## A pull on a quarantine rope calls the Physician who tied it. Tonight a whole hamlet is pulling and {who} has found the near end in the laundry instead of round the Physician's waist. They offer {name} a tray of sweets to run with them to the hamlet before the sick give up and cross the rope. The Physician ordered both hands to stay in the ward tonight. Leaving means the patients here will have to wait for water.
+- The Physician is ill and took the rope off to let somebody else answer. She will sign an order sending the hands out if they find her in the laundry.
+- The Physician cut himself free because the villagers threatened to hang him for keeping them behind the rope. They want someone to hear their case. They will hold the first arrival till a judge comes.
+
+# Corners
+- Under the plum tree a hollow full of clean plum stones shows how long one family waited.
+- A covered ditch crosses the path, with a row of discarded crutch tips wedged between the boards.
+- On the hill behind the bench an old man rehearses coming down unaided while his daughters look the other way.

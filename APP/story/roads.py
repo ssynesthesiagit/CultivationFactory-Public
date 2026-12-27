@@ -13,7 +13,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, manuals, mortal, treasures
+from . import atlas, manuals, mortal, sect, treasures
 from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
@@ -30,7 +30,7 @@ USES = "\nOne of the four turns to their own use what holds for everybody in thi
 MANY = 8  # as many of them do people speak of
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def every(region: str) -> dict[str, dict]:
     return {title: _errand(road) for title, road in atlas.read(region, "roads").items()}
 
@@ -76,17 +76,39 @@ def marked(scene, road: dict, **more) -> None:
     scene.world.set("found", now | {road["title"]: now[road["title"]] | more})
 
 
+def _same(world, kind: str, region: str, name: str) -> dict | None:
+    """Exactly this one: two people may share half a name."""
+    return next(iter(world.things("kind=? AND region=? AND name=?", kind, region, name)), None)
+
+
 def kept(world, region: str, name: str, about: str, keeper: str, own: dict) -> dict:
     """A place days away in this world, with whoever keeps it. Both have been there all along, and a passage may have named the place before anybody came."""
-    found = world.things("kind='place' AND region=? AND name=?", region, name)
-    place = found[0] if found else world.thing(world.add("place", name, region=region))
+    place = _same(world, "place", region, name) or world.thing(world.add("place", name, region=region))
     if "keeper" not in place["data"]:
         who, looks, hidden = keeper.split(" | ")
-        world.change(place["id"], about=about, place=None, data={"keeper": world.add("person", who, looks, hidden=hidden, place=place["id"], region=region, data=own | {"keeps": place["id"]})})
+        world.change(place["id"], about=about, place=None, data={"keeper": (_same(world, "person", region, who) or {}).get("id") or world.add("person", who, looks, hidden=hidden, place=place["id"], region=region, data=own | {"keeps": place["id"]})})
     return world.thing(place["id"])
 
 
+def settle(world, key: str) -> None:
+    """The standing places, people and factions of a land or of one of its houses, as their file has them today. Whatever happened to them stays."""
+    land = mortal.region(key)
+    masters = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in sect.texts(key)["masters"]}
+    rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in land["people"]] + [("faction", row, None) for row in land["factions"]]
+    with world.saving():
+        for kind, row, where in rows:
+            if not (found := _same(world, kind, land["key"], row["name"])):
+                world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", land["key"], where)["id"], region=land["key"],
+                          data=({"wares": row["wares"]} if "wares" in row else {}) | masters.get(row["name"], {}))
+            elif found["about"] != row["about"]:
+                world.change(found["id"], about=row["about"])
+            if found and found["data"].get("dao") != masters.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
+                world.change(found["id"], data={**found["data"], **masters[row["name"]]})
+
+
 def there(world, region: str, road: dict) -> dict:
+    if "house" in road:  # a sect or a clan and its town come into a world with the first who go there
+        settle(world, road["house"])
     return kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
 
 

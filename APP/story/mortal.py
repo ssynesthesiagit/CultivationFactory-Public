@@ -13,6 +13,8 @@ from combat import realm_bands
 from factory_authoring import names, starting_kits
 from weapon_requirements import owned_weapon_requirements
 
+from . import houses
+
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
@@ -70,32 +72,39 @@ def insights() -> dict[str, dict]:
             for name, training, body in re.findall(r"^### \d+\. (.+?)\n\*\*Proficiency:\*\* (.+?)\n(.*?)(?=^###|^---|\Z)", text, re.M | re.S)}
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def region(key: str) -> dict:
-    """A land as its file has it. One that lies ``within`` another has everything from there that it does not have itself."""
-    own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8"))
+    """A land as its file has it, with the house that the file tells of, or, by the key of another of its ``houses``, as whoever belongs to that one has it.
+    One that lies ``within`` another has everything from there that it does not have itself."""
+    land, _, house = key.partition("/")
+    if house:
+        return houses.over(region(land), key)
+    own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8")) | {"house": key}
     return region(own["within"]) | own if "within" in own else own
 
 
 def lands(key: str) -> list[str]:
     """The land, after the one that it lies within, if there is one."""
-    return [*filter(None, [region(key).get("within")]), key]
+    land = region(key)
+    return [*filter(None, [land.get("within")]), land["key"]]
 
 
-@lru_cache(maxsize=8)
-def _births(key: str) -> dict[str, dict[str, list[list[str]]]]:
+@lru_cache(maxsize=None)
+def _births(key: str, own: str = "") -> dict[str, dict[str, list[list[str]]]]:
+    """``own``: the house whose name no reason may have, because they go to another one."""
     text, out = (REGIONS / f"{key}_births.md").read_text(encoding="utf-8"), {}
     for title, body in re.findall(r"^## (.+)\n((?:.+\n?)+)", text, re.M):
         for line in body.splitlines():
             part, _, words = line.partition(" | ")
-            out.setdefault(title, {}).setdefault(part, []).append(words.split(" || "))
+            if not (own and part == "reason" and own in words):
+                out.setdefault(title, {}).setdefault(part, []).append(words.split(" || "))
     return out
 
 
 def births(key: str, background: str) -> dict[str, list[list[str]]]:
     """The homes, the reasons to take the trial and the families that fit a background. A home or a reason that tells of kin has them behind it."""
-    own, common = {}, {}
-    for every in map(_births, lands(key)):  # what a land within another says of anybody goes before what the other says of a background
+    own, common, land = {}, {}, region(key)
+    for every in (_births(each, "" if land["house"] == land["key"] else region(land["key"])["sect"].split()[-1]) for each in lands(key)):  # what a land within another says of anybody goes before what the other says of a background
         common |= every["Anybody"]
         own = {part: rows for part, rows in own.items() if part not in every["Anybody"]} | every.get(background, {})
     return {**common, **own, **({"reason": [one for one in common["reason"] if len(one) == 1]} if "kin" in own and "reason" not in own else {})}
@@ -104,11 +113,6 @@ def births(key: str, background: str) -> dict[str, list[list[str]]]:
 def plain(rows: list[list[str]]) -> str:
     """One of them that leaves the kin open."""
     return chance.choice([one[0] for one in rows if len(one) == 1])
-
-
-def regions() -> list[dict]:
-    """For the front page: the lands where one can be born."""
-    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "starts")} for land in LANDS]
 
 
 def outside(land: dict) -> list[str]:
@@ -120,7 +124,7 @@ def outside(land: dict) -> list[str]:
 def rank(one: dict, land: dict) -> str:
     """What somebody is in this land. The robe of another land's sect counts for nothing here, and whoever was turned away there may still take the trial."""
     stands = one["data"]["trial"]
-    return stands if one["data"]["sect"] == land["key"] else {"disciple": "sectless", "refused": "waiting"}.get(stands, stands)
+    return stands if one["data"]["sect"].partition("/")[0] == land["key"] else {"disciple": "sectless", "refused": "waiting"}.get(stands, stands)
 
 
 def mod(score: int) -> int:
@@ -149,7 +153,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     count, sides, worth = PURSE[past["wealth"]]
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
-        "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
+        "region": land["key"], "sect": land["house"], "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
         "age": chance.randint(16, 20), **_born(land, births(region_key, past["name"]), name["name"].split()[-1]),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew

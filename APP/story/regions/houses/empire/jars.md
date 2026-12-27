@@ -1,0 +1,289 @@
+# House
+name: Five Jars
+order: sect
+size: great
+line: At the Five Jars the beasts learn to speak and your friends put poison in your wine to keep you fit.
+creed: Shut a hundred snakes in a jar. The last one alive can talk, and the first thing we ask her is how she did it. One taught us to shed a skin with a sword wound in it. We give each other little doses of poison at dinner so that when somebody means to kill us it takes a great deal.
+law: Nobody refuses a cup that a fellow disciple has poured, and nobody has to say what is in it.
+trial: Survive a day and a night in a pit as wide as a threshing floor with thirty other candidates and the house beasts. Come up with your spoon for an indigo jacket, a hanging mat and a brood to tend.
+host: a handsome old woman with silver caterpillars sewn along both eyebrows
+wears: a short indigo jacket with a silver spoon pinned across the breast and a covered cup
+gives: a thimble of bitter green wine, and they swallowed it
+enters: introduces them to the breeding centipede in her left sleeve
+pill: 15
+reading: 5
+chamber: 25
+pay: 8 24 60
+wants: beasts plants
+
+# Town
+## Lid Market
+4 | 34.5 84 | west from Qianjie with the salt porters, over the saddle and down by the fig roots
+Silversmith Mo Wanzi | A smooth young man with green fingernails who can draw a wire down to the weight of a cobweb. | One of the five founding families lost its last stud centipede. He made the silver copy they show to buyers and now wants help getting his money before the eggs fail to hatch.
+The road from Qianjie ends on the high roofs of Lid Market. Below, in the wet red cut between two jungle mountains, the potters stand on one another's roofs to put the handles on their work.
+- At an engagement the couple try mild poisons on each other, so the price of a cure for blue tongue goes up.
+- A stranger getting off the road is offered a little brush to sweep the leeches off the backs of the knees.
+- A packet of antidote buys a night's lodging here, and the innkeeper opens it and tastes a pinch before handing over the key.
+
+# Places
+- house | Five Jars | Five courts of stilt houses cling to the mountainside. At the centre of each, sunk to the lip in red clay, stands a jar large enough to breed a hundred snakes.
+- start | The Six Good Wishes | An upstairs inn with silver paper pasted over every rat hole. Five wishes are set out in fine brushwork. The sixth is a good stout bar on the inside of the door.
+- gate | The Saucer | Under a broad scarlet awning a flight of steps goes down through the potters' clay. Thirty-one little hollows in a stone take the candidates' earrings for safe keeping.
+- market | The Exchange of Remedies | Buyers sit with their feet safe inside glazed pots while snake dealers demonstrate their wares. The sellers take payment in antidotes and give change in speckled beans that cure fever.
+- hall | The Family Dinner | Five long tables spread out from the judge's cushion. At breakfast each disciple finds the day's orders folded under a spoon. Those accused of misconduct stay behind to face the judge.
+- mat | The Swing Beds | Slings of blue matting hang in tiers between the stilts of the south court. Each string runs through a saucer of oil. Every morning something has got halfway across and thought better of it.
+- books | The Books of Descent | Keepers write the pedigree of each prized beast in gold on its last shed skin. Some drawers run the length of the room to take the larger snakes.
+- chamber | The Shut Gourd | Climb through the neck of this hollow gourd and breathe the steam of a hundred herbs. By dawn the lungs can take a full breath even after a dose of choking dust.
+- ring | The Great Stopper | A disc of cork bound with silver hoops covers the mouth of the west jar. The spectators lean on the handles. With every hard fall a fine yellow dust jumps out round the edge.
+- yards | The Stud Walk | Long bamboo troughs stand in running water. Keepers lead out the best centipedes on loops of silk and walk backwards before them with pieces of ripe melon on sticks.
+- kitchen | The Table of Returns | At supper each guest brings a dish for the person who fed them last night. The musicians play a lively air during the difficult business of standing up afterwards.
+- more | The Kind Pit | The potters dug this round pit under the last houses of Lid Market. Giant toads nest under a shelf of clay just beyond the reach of the steps.
+- more | The Porch of Settlements | Couples sit facing each other here with their matchmakers behind them. Silver chains run between the chairs, long enough for an exchange of cups and just too short for a retreat.
+
+# People
+- host | Mistress Ge of the Hundred Feet | The Saucer | At 73 she still dances at every engagement. Her eyebrows wriggle when she laughs, which she does at very slight encouragement. | The last female centipede of the east line has laid a hundred eggs in her wedding jacket. Ge promised to bury it with her husband tomorrow. She needs somebody to tell his family why she must break her word.
+- clerk | Baojin the Considerate | The Family Dinner | A plump bachelor of 36 who speaks excellent court speech and cuts everybody's meat the moment their hands begin to shake. | He arranges the duties so that his five prospective mothers-in-law have never yet met at breakfast. One has just bought another's house and is coming to measure the curtains.
+- judge | Father Yun Tuo | The Family Dinner | A very small widower of 69 in a magnificent pleated coat. He has his own chair brought in to stand on. | His grown daughters are training him to withstand a poison that puts him to bed till noon twice a week. He knows they mean to challenge the man who killed their mother and wants to go in their place.
+- inn | Madam Piao | The Six Good Wishes | She is 48, immensely tall, with a long white braid. She takes a guest's hand in both of hers and counts the rings. | She rents the space under the inn to breeders of pit toads. One has eaten a guest's purse. She knows which one and means to catch it before the breeders collect their stock.
+- mate | Fen Gooseberry | The Swing Beds | A girl of 18 with two black front teeth and a way of getting even the elders to hold her place at table. | Her father sold his buffalo to send her here. A dose of the antidote served at a rich betrothal would buy it back. She wants help getting work among the servants.
+- mate | Gong Rijun | The Swing Beds | A former parasol bearer of 32, very brown down one side. He can sleep standing and offers to take the upper sling. | His last employer left him a centipede that only runs in circles. He means to enter it for the stud walk and needs a keeper willing to bend a trough.
+- mate | Pearl Buttons Ke | The Swing Beds | Nineteen, with a fine round face, quick to blush, he undoes a button for each drink so somebody can count them later. | His intended gave him a cup that cost him his sense of taste. He wants somebody to taste the next one before he accuses her of trying to end the engagement.
+- master | Aunt Saffron Yan | The Porch of Settlements | A freckled woman of 55 with a beauty spot she moves about according to which family has engaged her to make the match. | She has arranged seven happy marriages between families at war. She paid the last dowry herself to stop a killing and now needs a loan to keep her home.
+- master | Doctor Pu of the Spots | The Shut Gourd | A serious man of 41 with large mobile ears. When he shows a pupil a blemish he apologises for the quality of the light. | He can draw a fever into a single red spot on his ear. His pupils think it fades by morning. He passes it to a hired man whose wages are overdue.
+
+# Ranks
+## Spoon at the Foot
+an indigo jacket with a silver spoon pinned across the breast and a little covered cup
+They look after a trough between two, sleep in a sling and go to dinner early to help people sit down. They may pour for anybody in the five courts. For the first year they buy their own remedies.
+Baojin takes {name} right up to the head of the table for introductions. All the way down to their place the elders stand up to drink with them. He brings a stool along behind.
+
+## Keeper of a Line
+a pleated blue coat with the feet of one's line embroidered round the hem
+A Keeper names the young of a breeding line and may keep one of each brood. The house pays for every cure they need. If the line dies out, the Keeper buys a new breeding pair at their own expense.
+A long wet thread of silk runs through {name}'s hands. At the other end a creature with red legs puts one foot on the new hem, then another. The embroiderer sits down to see how many.
+
+## Host of a Court
+silver breast plates over indigo silk and a pouring vessel with a spout at either end
+A Host has a house on the bridge and may invite a whole court to dinner at the house's expense. Every new remedy goes to the Host first. To test it they must first swallow the poison it cures.
+Before the five tables Mistress Ge fills the vessel and invites {name} to pour for the dearest friend they have made here. She puts her own mouth to the other spout. Both wait for the tilt.
+
+# Masters
+## Mistress Ge of the Hundred Feet
+The Stud Walk | Way of Beastmastery | 14
+She turns out a centipede on a white cloth and shows the pupil how to ask one foot to stand still. At the far end of the cloth the other feet begin to pile up.
+Takes: Someone who has picked out the foot that limps on a beast going at full speed.
+Says: "Walk on the inside, dear. If she bites, I want her to bite me."
+Forbids: Calling a beast by a pet name in front of its descendants.
+Leaves: She takes back the lead and walks the pupil's favourite beast home past their window for the last time.
+
+## Aunt Saffron Yan
+The Porch of Settlements | Way of Poison | 11
+She gives the pupil a poisoned plum and teaches them to draw the poison into one half before they cut it. They must eat the safe half while she stands by with the cure.
+Takes: A guest who gave a convincing account of the sweetness of a cup while the chair was being fetched.
+Says: "You have such a pleasant face in pain. I can use you this afternoon."
+Forbids: Sweetening anything for a person in mourning.
+Leaves: She recommends them very highly to a family with a long engagement and three vacancies at the testing table.
+
+## Doctor Pu of the Spots
+The Shut Gourd | Way of Disease | 8
+He teaches a pupil to draw a fever out of a patient into one finger of their own hand. They learn to hold it there until the medicine takes effect.
+Takes: Somebody who stayed beside a sick guest after the rest of the table had fled.
+Says: "You saw how frightened he was. Let me show you how to help him."
+Forbids: Passing an illness to somebody asleep.
+Leaves: He sits up with them until any fever they have taken from a patient has passed.
+
+# Tests
+## A seat at the stud dinner
+The Stud Walk | 5 | 2
+To become Keeper of a Line, lead the last of a hundred centipedes past the five breeders on a silk leash. Drink each breeder's toast and bring the beast home alive to breed.
+- Two have survived together. They bite through the silk when separated, and the breeders will grant only one a place in the trough.
+- A breeder slipped her own beast into the jar yesterday. Her earring is still in its jaws. She offers a harmless toast in return for the earring.
+- A small, well-fed frog comes out. It can tell the breeders how it got in and offers to keep silent if the keeper who dropped it gets to stay.
+- The survivor attacks its mother. A friend borrowed the money to buy her and will lose his farm if she dies.
+
+## The poor relation's feast
+The Family Dinner | 6 | 3
+To become Host of a Court, feed the sixty poorest kin of the five families. Ten common remedies are all you can afford. After the poisoned toasts all sixty must be fit to stand and bow to Father Yun.
+- All sixty have agreed to pour for their host at once. An uncle offers to collect the cups in a basin for one long draught.
+- A visiting Sun has bought every extra cure in the market. He will supply the table if seated above the widow whose land he took.
+- A nephew too lame to stand asks to be carried for the bow. His father would rather drag him home than let the family see his legs.
+- The guests' pet toad has swallowed the purse of remedies. Its owner begs for time to coax it to spit them up before the cooks cut it open.
+
+# Turns
+## Comb the velvet legs
+The Stud Walk | 2 | Animal Handling
+Use a little fan of split bamboo to get the melon seeds out of the leg fringes before inspection.
+- The old sire lifts each foot in turn and finally rolls over. His keeper lets {name} try the soft brush on his belly.
+- Three feet catch in the fan. The old sire drags them along the boards and his keeper sends {name} for a splint.
+
+## Catch the spoons
+The Swing Beds | 3 | Acrobatics
+Swing out under the bridge at breakfast with a shrimp net to catch the spoons that fall through the cracks.
+- A spoon heavy with a great lump of preserved ginger drops in, and its owner waves a generous hand down at {name}.
+- A whole place setting goes by into the red mud. The owner sits overhead counting out the pieces that ought to come up.
+
+## Read the gold dates
+The Books of Descent | 4 | History
+Match the cast skins of the south line to the feasts at which their owners took first honours.
+- The dates prove an old keeper bred the champion that beat a palace lizard. He gets his pension at last and sends {name} pickled eggs.
+- A breeder claimed first honours for a snake already served at supper. He offers {name} a cup in private to discuss the dates.
+
+## Feel for the stiff smile
+The Porch of Settlements | 2 | Medicine
+After the betrothal cups, rub the numbness out of the couple's cheeks so they can speak their vows.
+- One bridegroom gets his mouth shut just in time to keep his opinion of the dowry to himself. His sister slips {name} a cure for hiccups.
+- The bride still cannot speak when her father accepts the match for her. Under the table she squeezes {name}'s hand hard enough to hurt.
+
+# Called to account
+## The Return of Hospitality | Father Yun Tuo | he
+Father Yun seats the accused beside the person who brought the charge. Servants lay the table exactly as it stood when the trouble began. Each party shows who poured for whom. If their stories differ, he tastes what remains in the cups and calls the cook to give evidence.
+- fine: Baojin takes twenty-five merit from the offender to pay for the injured party's remedies.
+- pain: Six smart blows across the calves with a double length of the wet silk used to walk a sire.
+- work: For five days they go under the tables after supper and collect the things that people slipped out of their mouths.
+- shame: Before each table they repeat what they did and ask the person they wronged to teach them better manners.
+- out: Father Yun orders a cup poured for them. He tips it out himself, calls them a stranger and sends them down the steps with the spoon holes showing in their jacket.
+
+# Asks
+## The gift of a good appetite
+The Six Good Wishes | 3 | 1
+A visitor from the capital will buy a year's supply of pit toads if he can see one swallow a viper whole. Before his coach leaves, {master} asks {name} to persuade Madam Piao to lift the floorboards for a feeding.
+- The toad has seized the visitor's little dog. Madam Piao can make it let go only by giving it a draught that puts it to sleep until tomorrow.
+- Guests are betting on the fight below. The visitor's son is among them, wagering the money meant for the purchase.
+- The toad spits up the visitor's missing wedding ring. Madam Piao sacked a maid for stealing it and the maid is still in gaol.
+
+## A letter to a grandmother
+The Books of Descent | 4 | 2
+A brood will die out unless {master} can borrow a silver-footed male today. Take a letter to his grandmother, the great centipede behind the drawers. Her bite through the paper gives the keeper leave to lend him.
+- She wants her first skin to line her nest. The dates on it are the only proof of an old keeper's right to a pension.
+- She insists on biting through the letter against a bare back. The keeper will risk his for enough money to pay his rent.
+- Her daughter has eaten her. She offers to bite the letter if {name} will swear the old female was alive this morning.
+
+## Keep the guest for the music
+The Table of Returns | 5 | 2
+An enemy who once poisoned {master} has accepted an invitation to make peace. Watch him pour at supper and keep him here till the musicians arrive. They witnessed the poisoning and will name him before the judge.
+- The guest joined the house this morning and pours first for {name}. He offers the cure in exchange for a clear path to the door.
+- The musicians took money to lie about the guest. Their youngest player tells {name} because the real poisoner is about to serve the soup.
+- The guest has brought his own witness. The cook saw {master} drink the poison willingly to have a rival put out of the house.
+
+# Duties
+## Make change for a widow
+The Exchange of Remedies | 3 | 1
+A widow has one precious cure for the bite of the mountain king, a giant snake. Exchange it for enough common remedies to pay her husband's funeral singers before they leave halfway through his favourite song.
+- The mountain king has come to mourn its keeper. Buyers scatter at the sight of its head rising above the booths.
+- The packet is empty. Her husband used the cure and walks in very much improved. The singers insist on being paid in full.
+- The widow was bitten this morning and has told nobody. One singer recognises the swelling and begs {name} to look under her sleeve.
+
+## Fit a lid for two
+Lid Market | 4 | 1
+A betrothed pair must bring their two venomous wedding beasts to the feast in one pot. Fit its lid before the lovers drink the morning toast that numbs their hands and leaves them unable to hold it shut.
+- The two beasts together have outgrown the pot overnight. One can travel in a sleeve if somebody agrees to wear it.
+- The groom wants an escape hole for his snake. His intended has promised her mother both beasts for the wedding broth.
+- The potter has written the unpaid price of the lid inside it. He will read it aloud at the wedding unless somebody pays him now.
+
+## Take the sire visiting
+The Stud Walk | 6 | 2
+Carry the prized white centipede across the five bridges in his sedan chair. His daughters must recognise him before the breeders will pay his keeper. Bring a gift from each household as proof of the visit.
+- One daughter has gone wild in the creepers. Her attendants offer silver for time to catch her before the breeders hear of it.
+- The sire smells a rival and climbs out. The bearers have orders to drown him if he attacks a beast worth more than he is.
+- His daughters offer silk to tie him down. On each of his last five visits he ate the youngest centipede in the trough.
+
+## Answer the little cups
+The Porch of Settlements | 5 | 2
+A disciple away in Qianjie will lose his bride unless somebody accepts her first small poisons for him today. Drink them and describe the effects so his family can prepare the right cures for his wedding.
+- The first taste brings on a violent fondness for the giver. She asks {name} to break the engagement on his behalf and marry her instead.
+- The bride can barely hold the spout. Yesterday the disciple's brother gave her a full wedding dose and now refuses to name it.
+- The family promised the bride that even a substitute could drink unharmed. Their physician offers a secret antidote in return for a season of service.
+
+## Get the west jar shut
+The Great Stopper | 8 | 3
+The great cork has lifted a hand's breadth and a civil voice underneath asks for a place at dinner. Identify the survivor of last spring's hundred beasts and seal the jar before the supper crowd crosses the lid.
+- A centipede can name ninety-nine beasts. The missing keeper's wife recognises his voice and begs {name} to look for him before closing the jar.
+- A yellow snake slips through. The voice belongs to the keeper trapped below, who begs {name} to shut out the snake before it gets back to him.
+- All hundred snakes have learnt to speak in unison. They want their keeper freed from gaol and will push the cork off together if he misses dinner.
+
+# Trial
+is: a day and a night in the Kind Pit with thirty other candidates, giant toads under the ledge and one roast pig guarded by a centipede
+words: pit|descend\w*|go down|jump\w*|climb\w*|steps?
+begins: {name} goes down the steps until the last one comes away underfoot and drops with them into the clay.
+dice: BODY
+end: the steps are let down into the pit in the morning rain and {host}, leans over to offer a beautifully dry hand
+## The Damp Shelf | morning
+The wall is red and greasy, the floor pitted with the prints of great webbed feet. Under the shelf something is taking a breath so deep that the loose ends of thirty-one belts point inwards.
+Reach under the shelf for a silver spoon and keep it till dawn. The giant toads suck in hard enough to swallow a frightened candidate whole. A partner can brace against the wall and hold the seeker by the ankles. At noon the hosts take away any spoons still under the shelf. Those without one must go home.
+- A toad has sucked {name}'s sleeve halfway down its throat. A man with clay all over his face can slice the cloth free. He wants the first spoon they find for himself. The hosts are collecting the unclaimed spoons at the far end of the shelf already.
+- A woman beside {name} has reached the spoons. Further in she can feel a trapped candidate kicking feebly. She asks {name} to hold her by the ankles while she crawls in to pull him out. She will pass out two spoons if she can, but the toad has begun to breathe in again.
++ A toad spits up something {name} once promised to keep safe for another person and then lost. It lands beside a silver spoon just inside the toad's reach. There is time to snatch one thing before it draws breath. A candidate beside them offers to fetch the other if he can keep it.
+## Dinner on the Floor | evening
+A roast pig comes down on a litter of green leaves. A long narrow back comes out of a hole in the clay and goes round the pig twice before the tail has come clear of the hole.
+Eat one spoonful of the roast and keep it down. The centipede straddling the pig lets those who match her pace walk between her feet. She slows for somebody carrying a companion and speeds up at a shove. A second helping earns a bite that leaves the tongue numb for life.
+- The man beside {name} has caught his ankle between two of the centipede's feet. She drags him round and round the pig. He begs {name} to step into her path and carry him through the next turn. His spoon lies in the mud and he cannot bend to reach it.
+- A woman on the litter offers to throw the pig's ear out to {name} for the loan of a spoon. Hers has slipped down the pig's throat. A dozen candidates wait below with their hands out. If she drops the spoon it will be a long fight to get it back.
++ The smell of the crackling brings back the night somebody went hungry so that {name} could eat. A stranger with a twisted knee asks for a ride through the moving legs. He can carve for both of them, but only a scrap of meat remains on this side of the pig.
+## The Big Drink | midnight
+The pit fills with warm rain. Round the shelf stand five hosts with long silver ladles. The toads are afloat now and the occasional great white belly turns up to catch a little of the rain.
+Stay afloat till dawn with the spoon in sight. Drink alone from a host's ladle and the host lifts you out of the trial for good. Share a drink and the host ties the pair together by the wrists to swim for the steps. The toads swallow any loose silver.
+- An exhausted swimmer clings to {name}'s belt and calls for a ladle. He begs them to share the drink so he can finish the trial. The host has the cord ready to tie their wrists. The man's legs have stopped kicking and there are hours of swimming left.
+- A toad has a spoon sticking out of its nostril. A woman treading water empty-handed asks {name} to lure it closer with a flash of their own silver. She will take the first watch and tow them while they rest if she gets her spoon back. The toad opens its mouth.
++ A hand under the shelf taps out the signal {name} once learnt from somebody they loved so the two could call for help in secret. The hand taps it again. There is just room to swim in sideways. To get through the gap {name} would have to leave their spoon behind.
+
+# Bouts
+name: A Little Exercise Before Dinner
+hour: 16
+host: Father Yun Tuo
+comer: A hill fighter in a collar of beaten silver with a packet of cures tied into each braid
+about: Fight on the great cork. At the first fall the hosts salute the winner with a full cup. The winner must drink and stand unaided until the cup goes round the five tables or the other fighter takes the bout. Friends spend hours beforehand getting the hosts into a sweet temper.
+between: The keepers put the fighters into two clean pots and a very fat spotted toad draws the bruises through the clay, and an hour later they are whole again
+
+# Sale
+name: The Broken Engagements
+hour: 10
+about: When an engagement fails, the five families return everything that still fits in its box. The rest goes round the Porch on silver trays. Drop merit tallies down the spout of the bridal pot to bid. When the auctioneer rattles the pot the highest bidder takes the tray.
+
+# Rooms
+is: the lidded jars
+custom: Lay a spoon across the lifting ring. The tenant and challenger drink the same poison from one cup and each prescribes a remedy for the other. Whoever cures the other first gets the jar.
+contest: Medicine
+## The Apricot Pot
+1 | Way of Poison
+Meng Lusheng | A merry young cooper of 22 with orange stains down his chin. | The poison he tests for the keepers has left his throat too raw for anything sour. His friends bring sweet fruit and tell the keepers he is well.
+A round bed sits in the sugar crust at the bottom of a great preserve jar. The sugar draws poison through the skin in the night, so a pupil can practise with stronger doses each morning.
+Its rule: Chip out a saucer of sugar for the kitchen each morning and label it with the poison it holds. The cooks use it for the engagement cups.
+## The Thousand Shoes
+3 | Way of Beastmastery
+Dame Cui Small Change | At 37 she wears a full court skirt even on the ladder and keeps a duster in her hair. | She has lent her finest pair of shoes to a kitchen maid for her wedding. The maid's husband has sold them to pay the fiddlers.
+A thousand thumbprints spiral up the wall of the jar. Set a centipede in the lowest one and guide it to the rim by breathing in time with its feet. Each circuit makes a longer breath possible.
+Its rule: Count the empty places at dawn. Each centipede still asleep in a print must be carried down by hand before its keeper comes.
+## The Jar with Measles
+5 | Way of Disease
+Rong Wenshu | A long man of 43 with a squeaky laugh and a curling red beard. | He has learnt to move a fever through the clay into the next jar. Its tenant has fallen ill and he is painting over the spots outside.
+Red dots stand proud of the glaze all round the inside. Lie with a sore place against one and by morning the ache has gone into a hundred new dots. The heat stays in the muscles for days.
+Its rule: When the red dots touch, the jar can take no more pain. Its tenant must cool the clay with wet cloths before another night inside.
+## The First Supper
+8 | Way of Poison
+Grandfather Qu Dew | A man of 86, quite pink, with a little painted fan for keeping off the flies. | He was the keeper who let the first talking snake out. His brother died trying to follow it through the narrow hole and he means to widen it.
+Ninety-nine streams of water carry traces of different poisons into this deep green jar. In the pool where they meet each poison weakens the others. Bathers build up a tolerance to all ninety-nine in their sleep.
+Its rule: At dusk the keeper draws up the ladder. To earn another night the sleeper must squeeze out through the hole the first talking snake used.
+
+# The first evening
+## A couple in matching silver collars pass a tiny cup through a hole in the paper wall at the Six Good Wishes. Before they can marry, a stranger must taste their first poison and swear it is mild enough for both. They offer {name} a great wedge of salt, worth a week's board, to do it now. Their matchmaker is taking off her wet shoes downstairs. If she finds them without a witness she will send for their mothers, who oppose the match.
+- The groom put a sleeping draught in the cup. He wants the witness asleep long enough to run away and will tell {name} why if they go next door alone.
+- Their mothers have rejected every cup for three years because the bride is poor. The salt is the last of her dowry. The matchmaker will accept a stranger's word.
+## Madam Piao brings {name} a silver spoon bent almost into a circle. A guest who failed the trial six years ago has come back to put it under the toads' shelf. He means to climb down tonight without a rope. She took the spoon to stop him, and now he is tearing her inn apart looking for it. She offers a year's lodging if {name} will straighten the spoon and promise him to put it back during tomorrow's trial.
+- His sweetheart bent it with her teeth before a toad swallowed her. He believes she is still alive and will offer {name} everything he owns to look for her.
+- The guest sells candidates a spare spoon hidden in an easy place. Madam Piao has taken his fee from tomorrow's buyer and wants to keep it.
+
+# The sect
+## At the foot of the dinner table {who} pours a cup for {name}, then covers it with both hands. They have used a wedding poison by mistake. They have the cure in their pocket, but serving that dose to a new disciple will cost them their place. They offer {name} free remedies for as long as they eat together if they drink before Father Yun sees. Refusing a fellow disciple's cup will bring {name} before the judge instead. He is climbing onto his chair.
+- {who} used the right bottle. They saw the cook put poison in the whole pot and want a witness to fall ill before the other cups go round.
+- {who} has no cure. The north court has offered them a place at the high table if they can frighten a new disciple into a public refusal.
+## A little procession of centipedes climbs the cord of {name}'s sling. Each carries a melon seed. From the next sling {who} asks them to hide the brood under the blanket through inspection. The keeper feeds any young too small to breed to the pit toads, and these are the last of a line that {who} raised by hand. They offer {name} the pick of the young. The keeper is shaking out the next mat. Anyone caught hiding stock loses their sling.
+- {who} taught the brood to carry seeds for a blind keeper who follows the rattle. He will come to claim them if somebody sends for him.
+- The young belong to another court. Its keeper has offered a reward for their return and {who} means to collect it once the search moves on.
+## On the bridge to the east court {who} stops under the weight of a new clay lid. A wet handprint shows on its underside. Their brother went down to clean the jar this morning and nobody saw him climb out. Once the lid is fitted it stays shut for a year. The potter refuses to wait. If {name} will help tip the lid over the rail, {who} will take the blame and pay for the clay. Below them the keepers start raising the ladder.
+- The brother fled his debts. {who} helped him and wants his creditors to believe he fell from the bridge trying to save the lid.
+- The brother is inside. The potter heard him calling and ordered the ladder pulled up because the man saw him steal the silver fittings. He will cut the rope if challenged.
+
+# Corners
+- At the Rain Lip a roof tile pours a steady stream through the handles of seventeen cups hung up for luck.
+- Behind the salt shed two old porters play at racing centipedes with their hands on a wet plank.
+- The little bridge over the kiln drain has a silver railing on the side nearest the rich potters.

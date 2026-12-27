@@ -84,7 +84,7 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
-    if asked["kind"] == "lot":  # what somebody has taken from a beast (beasts.py)
+    if asked["kind"] == "lot":  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
         return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
@@ -148,6 +148,12 @@ def made(spec: dict, uses: int = 0, **more) -> dict:
     data = {"treasure": spec, **({"uses": uses} if uses else {}), **more}
     name, about = (manuals.name(spec), manuals.about(data)) if spec["kind"] == "manual" else (_record(json.dumps(spec))["name"], _about(spec))
     return {"name": name, "about": about, "worth": price({"data": data}), "data": data}
+
+
+def sort(item: dict) -> str:
+    """What it is to somebody who buys: something from "beasts" or "plants", one of the "books" or one of the "relics"."""
+    spec = item["data"]["treasure"]
+    return {"lot": "plants" if "plant" in spec else "beasts", "manual": "books", "consumable": "", "map": ""}.get(spec["kind"], "relics")
 
 
 def carried(level: int) -> int:

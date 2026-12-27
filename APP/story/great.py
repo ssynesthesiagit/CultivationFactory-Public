@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import re
 
-from . import caves, days, halls, mind, mortal, standing, treasures, war
+from . import caves, days, doors, halls, mind, mortal, standing, treasures, war
 from .world import DAY, HOUR, clock_label, counted
 
+STEPS = ("ring", "war", "hall", "cave", "door")  # what a character may be in the middle of, each under its name in their record
 NEAR = 8  # so many of those in the ring stand around it from the beginning, and whoever comes from elsewhere steps up when it is their turn
 TOLD = 4  # and so many bouts of a round are spoken of by name
 STAYS = 12 * HOUR  # nobody waits longer for somebody who has walked off
@@ -96,8 +97,8 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
 
 
 def _own(one: dict) -> dict | None:
-    """What this character has steps to take in: a tournament, a war, a school or a cave."""
-    return next((one["data"][each] for each in ("ring", "war", "hall", "cave") if each in one["data"]), None)
+    """What this character has steps to take in: a tournament, a war, a school, a bout for a room or one at the gate of a house."""
+    return next((one["data"][each] for each in STEPS if each in one["data"]), None)
 
 
 def busy(scene) -> dict | None:
@@ -106,9 +107,9 @@ def busy(scene) -> dict | None:
 
 
 def waits(scene) -> dict | None:
-    """The character whose next fight, in the ring, in a war, in a school or before a cave, waits for them, whatever they and their friends do before it."""
+    """The character whose next fight, in the ring, in a war, in a school, for a room or at a gate, waits for them, whatever they and their friends do before it."""
     whose = scene.party["data"].get("fight", {}).get("who")
-    return next((one for one in scene.players if one["id"] == whose and {"ring", "war", "hall", "cave"} & one["data"].keys()), None)
+    return next((one for one in scene.players if one["id"] == whose and {*STEPS} & one["data"].keys()), None)
 
 
 FIRST = "One bout at a time: somebody here has one before them already."  # those who are together have one place for a bout that waits
@@ -308,6 +309,8 @@ def now(scene) -> str:
         return halls.now(scene, one)
     if "cave" in one["data"]:
         return caves.now(scene, one)
+    if "door" in one["data"]:
+        return doors.now(scene, one)
     if ring := one["data"].get("ring"):
         front, foe = (world.thing(each)["name"] for (each,) in scene.party["data"]["fight"]["sides"])
         return (WAITS if ring["front"] == one["id"] else STANDS).format(front=front, foe=foe, event=ring["event"], name=one["name"])
@@ -351,11 +354,17 @@ def leaves(scene) -> list[dict]:
         ring, foe = scene.actor["data"].pop("ring"), scene.party["data"].pop("fight")["sides"][1][0]
         _part(scene, ring)
         left = [foe, *([ring["front"]] if ring["front"] != scene.actor["id"] else []), *ring["field"][2 ** (ring["round"] + 1):]]  # whoever is out already does not win it
-        days.bouts(scene.world, scene.land, _event(scene, "bouts"), ring["prize"], [scene.world.thing(each) for each in left], scene.world.now)
+        event, (last, *more) = _event(scene, "bouts"), [scene.world.thing(each) for each in left]
+        if more:
+            days.bouts(scene.world, scene.land, event, ring["prize"], [last, *more], scene.world.now)
+        else:  # it was the last bout, and the other one has won it
+            days.takes(scene.world, last, ring["prize"], "bouts", {**event, "foe": scene.actor["name"]}, scene.world.now)
     elif "hall" in scene.actor["data"]:
         halls.leaves(scene, marks)
     elif "cave" in scene.actor["data"]:
         return [caves.leaves(scene)]
+    elif "door" in scene.actor["data"]:
+        return [doors.leaves(scene)]
     else:
         _part(scene, scene.party["data"].pop("sale"))
     return [{"type": "gone", "text": f"{now['event']} has gone on without {scene.actor['name']}"}, *marks]

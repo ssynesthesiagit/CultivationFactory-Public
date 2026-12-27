@@ -53,10 +53,10 @@ def goes_on(world, land: dict, at: int) -> None:
     there = world.things("kind='player' AND state='' AND region=?", land["key"])
     if not there or len(now) >= MOST or mortal.chance.random() >= BEGINS:
         return
-    cities, town = atlas.read(land["key"], "cities"), world.thing(world.town(mortal.chance.choice(there)["place"]))["name"]
+    town = atlas.called(land["key"], world.thing(world.town(mortal.chance.choice(there)["place"]))["name"])
     if mortal.chance.random() < AWAY:
-        town = mortal.chance.choice(list(cities))
-    place = roads.there(world, land["key"], cities[town])["id"] if town in cities else world.town(world.named(land["start"], "place")["id"])
+        town = mortal.chance.choice(list(atlas.read(land["key"], "cities").values()))
+    place = roads.there(world, land["key"], town)["id"] if town else world.town(world.named(land["start"], "place")["id"])
     if place not in [one["place"] for one in now]:
         begins(world, land, place, at)
 

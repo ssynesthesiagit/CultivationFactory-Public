@@ -1,0 +1,289 @@
+# House
+name: Hall of the Blown Dragon
+order: sect
+size: middling
+line: Every glassblower wears a hollow bead that holds one truth about them. Break yours and you start again at the bottom.
+creed: A sack of sand will take a hundred blows with a club. Melt it down and a spoon can break the glass. Yet a lens made from that same sand can set fire to a ship half a mile away. We put ourselves through the fire for that power. Afterwards we trust one another to ask before so much as touching a cup.
+law: Nobody touches another's glass without being asked.
+trial: Blow a hollow bead and speak one truth into it. A lie cracks it. Finish with a whole bead to earn a linen coat, a mat by the flue and work washing sand. Break it later and you start again.
+host: a woman with blue lips and a little white beard of burns
+wears: a short linen coat with leather skirts and a hollow bead on red silk
+gives: a length of red silk and they threaded it through the eye of their bead and tied it round their neck
+enters: holds a black board behind the bead and draws the shape of its bubble in chalk
+pill: 25
+reading: 10
+chamber: 20
+pay: 8 20 45
+wants: relics
+
+# Town
+## Slagmouth
+2 | 12.5 43 | eight days by camel out of Huangjing into the white sand
+Deng Oyster | A salt picker of 72 with a sack down his front, who cracks lumps of furnace waste open against his knee. | Every morning he finds a glass tooth in the furnace waste. He has started taking them back to the Hall because he recognises the gaps in the dragon's jaw.
+The huts of Slagmouth face away from Huangjing. On that side a bank of green slag comes up to the roofs. The night pour runs down the bank in long fingers and lights the bedrooms.
+- At daybreak the women go along the new fingers with hammers and knock out what will do for hinges.
+- A lens grinder charges two copper to show a customer how well a pair of spectacles would let them see.
+- Every shop has a patch of black wool on the counter where the customer can put a thing down and think again.
+
+# Places
+- house | Hall of the Blown Dragon | Over the roofs of a fort of burnt sand rise eight hoops of glass. They form the back of a dragon so large that it has taken sixty years to cool.
+- start | The Thirsty Duck | Candidates sleep in the court under a wet awning. At the foot of each bed a clay duck with a narrow bill holds one night's water.
+- gate | The Lip Stall | An open booth at the end of the slag bank. Candidates try their mouths against iron pipes. A strip of blue wool goes over the end between mouths.
+- market | The Fault Fair | Dealers sit in shaded pits and hold flawed glass up to the sun. A streak of milk that ruins a green cup can make a fine cloud in a landscape.
+- hall | The Long Shelf | The clerk sets out a row of pots with the day's duties written on them. At the far end of the shelf the judge hears disputes over who may handle a piece.
+- mat | The Draught Beds | Two banks of brick beds either side of a flue. Sleepers prop their chins up on rolls of linen to keep the beads clear when they turn over.
+- books | The Boxes of Colour | Thin slips of coloured glass stand on edge in wooden boxes. Hold a slip over the account of a firing and the ingredients come out in black.
+- chamber | The Last Oven | The hot wind from the cooling chambers ends here. It goes in at the nose and a fine white salt of spent qi gathers on the upper lip.
+- ring | The Wine Tray | A disc of purple glass on eight posts over a shallow pit of flour. From the seats below one sees the white soles of the fighters and where the weight goes before a blow.
+- yards | The Pipe Walk | Between two furnaces the blowers walk backwards, turning their iron pipes to keep the weight of the hot glass from pulling it to one side.
+- kitchen | The Cold End | The tables stand in the last few feet of shade under the west wall. The soup goes out in gourds and comes back with sand on top.
+- more | The Belly Scaffold | A stair winds up between the dragon's ribs. Workers remove one brick of its casing each winter so the glass cools slowly. Speaking to the dragon costs a person their breath.
+- more | The Sand Laundry | Long silk sieves hang over pits of brackish water. The salt comes out in a crust on the cords and the white sand lies like cream underneath.
+
+# People
+- host | Mistress Kou Shuang | The Lip Stall | A woman of 63 with white pocks round the chin, her lower lip stained blue from biting the ends of pipes. She enunciates beautifully. | At nineteen she spoke to the dragon through its pipe for a dare. It stole her breath. She still needs someone to blow into her mouth after a long sentence.
+- clerk | Zhai Pincers | The Long Shelf | A nimble man of 39 with elbows going out in both directions, who carries the duty pots by the rims in his teeth. | He sells the cooler jobs to feverish disciples. He has seen a crack starting in his bead and is saving for the day he loses his rank.
+- judge | Old Father Gleam | The Long Shelf | A tall man of 81 with a shelf through one ample sleeve. He keeps very still while people are trying to remember their exact words. | He wears a glass arm under his sleeve. He made it while he worked for the Jade Curtain and fears the men he served will recognise his work.
+- inn | Duckwife Yun | The Thirsty Duck | At 46 she has the wide brown feet of a well treadler and a laugh that sends water out of her nose. | She sells the dregs of each candidate's water to the fault dealers. They look for ground crystal, a forbidden cure for nerves, and demand money from its users for their silence.
+- mate | Small Flask Nie | The Draught Beds | Seventeen, long in the waist and narrow in the shoulder, he can go on blowing the skin off soup for half a meal. | He wants to blow a vessel tall enough to bury his mother standing, according to her instructions. She has sent him the measurements in her own hair.
+- mate | Huo Yanshi | The Sand Laundry | A former carter of 34 who wears a plait down each cheek to keep the sun off a new nose. She picks up heavy things tenderly. | She was mistress of a furnace until a customer knocked a cup against her bead and broke it. She wants the same cup to break his.
+- mate | Fen Little Pepper | The Draught Beds | A brisk girl of 18 with a hot red face, she gives excellent advice on the care of one's linen. | Her bead recorded her wish to go home. She wants to keep her parents from hearing it after what they paid for her journey.
+- master | Sifter Moqiu | The Sand Laundry | A broad woman of 55 with a cropped grey head. She carries a spoon in her ear and takes samples of the ground wherever she sits. | The sand under the fort is moving east and taking the walls with it. She needs help measuring how far before she can persuade the keepers to move the beds.
+- master | Uncle Red Pan | The Pipe Walk | At 42 his left side is burnt smooth. He tells his best stories to people with their mouths full of pipe. | He saw the dragon curl a foot in pain when he stripped the casing too soon. For twelve years he has been quietly replacing the bricks at night.
+
+# Ranks
+## Washer
+short linen with a leather lap and the bead in a fold over the heart
+Wash a basket of sand before breakfast and spend the cool of the evening turning somebody else's pipe by invitation. The mouths of the furnaces are free for practice while the cooks are baking bread in them.
+Zhai hands {name} a sieve and introduces the Washer beside them. "She kept three furnaces until yesterday." The woman shows them how to tuck the bead safely under the chin.
+
+## Gatherer
+a long apron of goatskin with a loop for a pipe and the bead worn outside
+They draw their own glass from the pot, take a washer to turn for them and sell the sound pieces under their own mark. A flawed piece goes to the fair and the maker sits with it till it sells.
+Kou asks {name} to take her iron pipe. A ball of hot glass as big as a melon hangs from the tip. While they keep it turning she brings their bead out into plain view.
+
+## Keeper of a Mouth
+white sleeves laced tight at the wrists and the bead on a single strand of gold
+A Keeper runs a furnace for a season and takes a share of everything it produces. One night in nine they stand guard at the dragon's mouth. A visitor who speaks to it will lose the breath to finish the sentence.
+The oldest Washer draws gold through a diamond until the thread will pass through {name}'s bead. They must change the thread themselves over the bare stones. The Washer waits with a sieve in case it falls.
+
+# Masters
+## Mistress Kou Shuang
+The Lip Stall | Way of Glass | 13
+She blows a second skin round a ripe plum. The pupil has to turn the glass inside out with the breath and bring the stone to the outside. The first time the plum comes through whole she lets them eat it, still warm.
+Takes: Someone who slipped a cushion under a falling vase when the owner was too frightened to ask them to catch it.
+Says: "Please take the plum. You can put the glass in my hand when it comes off."
+Forbids: Looking through a bead at the sun.
+Leaves: She breaks the practice shells over a bowl and gives the pupil the last of the fruit.
+
+## Sifter Moqiu
+The Sand Laundry | Way of Sand | 10
+She tips a spoon of white grains onto a wet palm and makes the pupil walk each grain out along a hair on her wrist. At the first tickle she puts her hand in the water.
+Takes: A washer who has sent a buried scorpion up to the surface feet down.
+Says: "Show me which grain you want to move. I shall tell you when I feel it."
+Forbids: Putting a grain of grit under a rival's feet on the Wine Tray.
+Leaves: She shakes the sand out of their bedding and carries their cot back to the Draught Beds.
+
+## Uncle Red Pan
+The Pipe Walk | Way of Fire | 8
+He lays a row of raw eggs on the little door of the furnace. One is his dinner. He shows the pupil which by winking and goes on telling a story while they cook it in the row.
+Takes: Anybody who got a fire out of a sleeve before the wearer felt it.
+Says: "I like the white firm. The other eggs have to hatch."
+Forbids: Warming a cracked bead to close the crack.
+Leaves: He cooks breakfast in their iron cap and takes it to the new pupil in bed.
+
+# Tests
+## The second mouth
+The Pipe Walk | 5 | 2
+To become a Gatherer, blow two wedding cups joined at the lip with a Washer working the other pipe. Part them while hot. Each partner must bring away a whole cup without touching the other's glass uninvited.
+- The partner has fainted against the rail. Their cup is collapsing and the keeper holds out shears to save the other one.
+- The bride asks for the cups to stay joined until the vows. The groom has already promised his cup to his dying father.
+- The partner's bead has fallen into the hot glass. The only way to save it is to cut both cups open.
+- The partner wants to sell the joined cups intact. A dealer offers enough to buy back the house his mother lost last winter.
+
+## The day's cooling
+The Belly Scaffold | 8 | 3
+To become a Keeper, remove one brick from the casing round the cooling dragon this winter. Choose a spot cool enough to lay white silk against without scorching it. Expose hot glass to cold air and the whole belly may crack.
+- A workman trapped behind the bricks since yesterday is pounding for help. The nearest brick is still too hot to touch.
+- The coolest brick bears the dragon maker's thumbprint. A collector offers a purse of silver to pass off a copy at the inspection.
+- Uncle Red Pan begs for a season to put the foot right. The brick that supports his repairs is the only cool one left.
+- A rival has soaked the test silk in oil. It will burn even on warm glass. The keeper has sealed the silk box for the climb.
+
+# Turns
+## Take the scum off
+The Sand Laundry | 3 | Nature
+Skim the salt crystals off the washing pits before they leave white spots in the day's glass.
+- A dish of clean crystals buys {name} a wedge of melon from the carters. They want the salt for their camels' cracked heels.
+- Twenty green wine cups come out spotted. The buyer sends the whole set back and asks for his wedding money.
+
+## Trim the chins
+The Draught Beds | 2 | Medicine
+Cut the burnt ends off the chin rolls and dress the sores where the grit has worked in.
+- A gatherer can turn his head again and sees for the first time who has been bringing him soup. He asks {name} to supper.
+- The linen sticks fast. By morning the sleeper has taken a strip off {name}'s good coat to sleep on.
+
+## Get the pipes round
+The Pipe Walk | 4 | Athletics
+Roll the long hot irons between two flat stones until daylight shows clean through the bore.
+- Kou tries a pipe and blows a bubble the length of the walk. She sends the first foot of it to {name} for a lamp shade.
+- A bent pipe wobbles each time a keeper turns it. His new bowl has one high side and he wants another day's work from {name}.
+
+## Find cracks in the tray
+The Wine Tray | 2 | Perception
+Dust the underside with a feather dipped in flour and look for white lines where a crack has taken hold.
+- The flour catches on a small chip before it can spread. The judge pays {name} a silver for saving the tray.
+- A white line runs the whole length of the tray during practice. The people seated underneath race for the door.
+
+# Called to account
+## The Exact Request | Old Father Gleam | he
+Each party gets a clay copy of the disputed piece. They show Old Father Gleam where each hand went and repeat the words they heard. He asks the owner to point out which marks in the clay were left by fingers they invited to touch their glass.
+- fine: Zhai takes twenty-five merit out of the offender's pot and buys black wool for every shelf in the fort.
+- pain: Six smart cuts across the seat with the flat cane used to pat hot glass into plates.
+- work: For five days they sit by the scrap pit sorting splinters with wooden tweezers at the express request of each maker.
+- shame: They go down the Pipe Walk in big stuffed mittens and ask each blower to scratch their nose.
+- out: They unthread the bead themselves and blow it flat over the hole in the gate where their mark stood. For the rest of their life they can see in through it.
+
+# Asks
+## A breath for the gout
+The Last Oven | 4 | 1
+The salt left on a cultivator's lip after a night in the Last Oven eases the gout. Before the pain stops {master} walking, bring back a pinch in a sealed glass thimble with the sitter's leave.
+- The sitter fell asleep with her glass thimble in her hand. She gave leave to take the salt alone and waking her costs a night's work.
+- A dealer offers six pills for the salt. The sitter wants them for her sick father and asks {name} to bring ordinary salt back instead.
+- The sitter offers the salt for a promise to carry him home. His feet are so swollen that he cannot stand.
+
+## The blue slip at the back
+The Boxes of Colour | 3 | 1
+A crack has opened in the dragon's eye. To learn how the makers fired it, {master} wants {name} to read their account through the blue glass slip that reveals the ingredients. Ask its maker before she leaves this afternoon.
+- The maker has gone blind. She asks {name} to read her the names of the men who took credit for her work before she agrees.
+- The maker wants the record changed to give her credit for the eyes. Her sister made them and still lives on the fee.
+- She will lend it only if {name} blows a replacement. The last reader chipped it and the new glass needs a night to cool.
+
+## A private view
+The Fault Fair | 5 | 2
+A dealer claims his flawed glass shows the faces of the dead. A widow means to sell her house for a look. Before she signs, {master} asks {name} to get a private view and find out how he does it.
+- The glass shows the viewer's own face thirty years older. The dealer only takes customers who look like their dead parents.
+- The glass really holds the last image seen by a dying man. The dealer knows the widow will see who killed her husband.
+- The dealer hires strangers to stand behind a bent pane. He offers {name} half the price to play the husband tonight.
+
+# Duties
+## Get leave to wash up
+The Cold End | 3 | 1
+A keeper gave each cook a piece of the glass dinner service. Ask each new owner for leave to wash their piece before pudding. The kitchen has no other dishes.
+- The keeper kept one saucer for himself and left for Huangjing. The cook put all the pickled fruit on it before he heard.
+- A cook dismissed after dinner has locked up his dishes. He wants his last wages before anyone touches his bowls.
+- A guest offers to wash up for free. A maid saw him pour powder into a cup and wants the wash water kept for the judge.
+
+## Price a field of bubbles
+The Fault Fair | 4 | 1
+A Washer needs the price of a new pipe before the furnace opens tomorrow. Sell one bubble from her first pane to the highest bidder. She has given leave to cut out just one.
+- In sunlight the bubbles spell the name of a wanted man. He will pay to cut out the first stroke before the guard arrives.
+- Two dealers each want the same bubble and one has a knife thin enough to split it. The washer owes both for sand.
+- A widow heard her husband's voice in one bubble. She asks to listen to each in turn while the other buyers are leaving.
+
+## Walk the clean sand home
+Slagmouth | 6 | 2
+Sifter Moqiu has set a dune of clean sand walking towards the furnaces. Guide it through Slagmouth before the wind rises. If it brushes a single window the owner can bring a charge of touching glass without leave.
+- A potter tips broken bottles into the lane to turn the dune towards his yard. He has paid for a load that never came.
+- The dune is climbing a roof. The bedridden dealer beneath it is trying to give leave for each of his windows in turn.
+- The sand is following an old channel towards the well. The well keeper offers to open a sluice through the graves instead.
+
+## Free the wedding party
+The Pipe Walk | 5 | 2
+A bridal pair ordered a canopy blown over their heads for the vows. Cut them out of it. They have been inside since yesterday and the little air hole is closing.
+- The bride gave the canopy to her father in the middle of the quarrel. He wants an apology through the hole before he gives leave.
+- The bride has fainted. The groom begs for a cut over his head where the falling glass will land on him.
+- A dealer who wants the canopy whole has bought the only cutting wheel. He offers to lend it for the price of a year's charcoal.
+
+## Draw the dragon's bad tooth
+The Belly Scaffold | 7 | 3
+A split in a glass tooth is spreading towards the dragon's jaw. Cut the tooth off at the root before the head breaks apart. The Hall has given leave for the tooth alone. Speak to the dragon and it takes your breath.
+- A second tooth has grown behind the first and fused to it. The keeper who could grant leave for both has gone down to the village.
+- The tooth still contains molten glass. Uncle Red Pan offers to catch it in his hands to save the washers working below.
+- The maker set her own bead at the root. Breaking it will send her back to washing sand. She is climbing the scaffold to stop the cut.
+
+# Trial
+is: the making of a hollow bead from a spoonful of white sand and one true thing spoken through a pipe while the glass is soft
+words: blow\w*|beads?|pipes?|melt\w*|say the truth
+begins: {name} puts their lips to a cold pipe at the stall and blows a blue thread straight out at the far end.
+dice: WORD
+end: the beads come out of the ashes, and {host}, holds up red silk for those that are whole
+## The Lip Stall | morning
+The pipes taste of old coins. The blue wool at the end of each stirs in the hot wind off the bank. Somebody is trying to say a very long sentence on one breath.
+Practise saying one truth of your own through a pipe into a spoonful of sand. Your words leave furrows anyone can read. A lie turns one grain black for each person wronged by it. At noon the whole spoonful goes into your bead. Even if you tell the truth then, the black grains show for life.
+- A former headman lied about the grain he kept for himself in a famine. He begs {name} to trade half their white sand for his black grains before the magistrate's clerk comes to count them. He offers enough silver for a winter's food. Anyone looking at {name}'s bead will think the lies were theirs.
+- An old blower offers {name} a bent pipe so they can speak into the sand without the other candidates hearing. In return he wants a copy of the furrows pressed into wet silk. A dealer beside him explains quite openly that families will pay good money to learn what their relations said here.
++ A candidate who lived next door to {name} has spoken about the night their family left home. His account ends with an accusation against somebody they loved. He offers to smooth the sand and begin again if {name} tells him why they really left. The other candidates have moved close enough to hear.
+## The Little Mouth | noon
+The heat draws the skin tight across the cheeks. On the end of the iron a bead the colour of runny honey sags towards the floor every time the hand lets up.
+Turn the pipe so the ball of glass stays round. Blow one true thing about yourself into it. A lie cracks the bead and ends the trial. A helper can turn the pipe by invitation. Everything either person says into it stays in the glass, where a good ear can hear it for years.
+- The woman turning the pipe for {name} has started naming her debtors into a side hole. She wants a permanent record she can take to court. Let her finish and she will keep the glass turning, but {name} will have to appear before the judge every time she goes to collect.
+- A man opposite has blown a lie. A splinter of his bead sinks into the soft glass on {name}'s pipe. He offers to take it out with his tongs if asked. His hand is shaking. Kou reaches for the shears to cut the glass off altogether before the splinter can crack it.
++ Only a word will fit in the breath {name} has left. The name of someone they once blamed for their own mistake comes to mind. Kou can lend them breath enough to tell the whole truth about that day. She wants to hear it first, in front of the person waiting behind them.
+## The Bed of Ashes | evening
+Little mounds of ash stretch down the shelf under the dragon's lower jaw. Here and there a mound falls in with a soft tick. In the quiet afterwards the teeth overhead squeak against one another.
+Bury the bead in ash until it cools. It repeats the words you spoke into it once. Acknowledge them aloud to the examiner or the bead will split. The glass dragon above the bed sometimes speaks in the examiner's voice. A word addressed to the dragon costs the speaker their breath for life.
+- The next bead rolls into {name}'s ashes while its maker is away nursing a burn. The two will fuse if they cool together. A dealer offers to swear that he heard the maker ask {name} to move it. His price is a place close enough to hear both beads speak.
+- The dragon repeats {name}'s truth in Kou's voice and asks if they stand by it. Kou herself is bent over the far end of the shelf, out of earshot. The bead is almost cold. Answer the wrong voice and the dragon takes their breath. Wait too long and the bead will split.
++ The bead repeats the cruel words {name} once said to a friend in front of a laughing crowd. That friend is tending the ashes tonight. They ask {name} to deny the words this time, even if it costs them the bead. They cannot bear to hear the others laugh again.
+
+# Bouts
+name: White Feet
+hour: 16
+host: Huo Yanshi
+comer: A visiting boxer with a padded breast and two cheap beads for the eye to follow
+about: Hang your bead on a hook beneath the glass floor. The first fighter to step off the tray loses. A heel strike can shake a bead loose. Its owner must get down to catch it or ask a spectator for help. A broken bead sends even a Keeper back to washing sand.
+between: They lie in warm flour up to the chin while a blower draws the bruises into long purple rods, and an hour later they are whole again
+
+# Sale
+name: The Second Best
+hour: 10
+about: Gatherers sell pieces that came out better for a fault. Bid in silver and describe a flaw. Each newly discovered fault entitles the bidder to offer less than the last. When nobody can find another, the maker asks the last bidder to pick up the glass at the price they named.
+
+# Rooms
+is: the cooling chambers
+custom: Leave a pair of fine tongs at the vent. Both sit at the opening and take turns lifting a chain of hot glass bubbles out of a saucer by the last one. The first to burst one moves out.
+contest: Sleight of Hand
+## The Green Pea
+1 | Way of Glass
+Duan Pennyweight | A freckled man of 23 who sleeps with his hands spread out on a tray. | He blew a second shell round his cracked bead to keep his rank. He pays a dealer every week to keep quiet about it.
+A low tiled room where green drops from the day's work cool on a bed of lime. Each little contraction takes a pinch out of a sore muscle. A washer can sit cross-legged here all night after a shift.
+Its rule: Count the drops into the lime in pairs. A single one will burn through the mattress in search of a mate.
+## The Sand Bride
+3 | Way of Sand
+Maiden Xunlou | A married woman of 38 in a wedding jacket let out at the seams with coarse sackcloth. | Her husband guides caravans. She hides him among the sacks each time he comes home because the men who robbed his last caravan are looking for him.
+Warm sand falls between the double walls and carries the heat evenly out of a hundred wedding cups. A sleeper can follow a grain all the way down through the body and send it back up with the breath.
+Its rule: Bring the hundred wedding cups down at dawn. Each bride has to ask for hers before the tenant can lift it from the sand.
+## The Banked Coal
+5 | Way of Fire
+Keeper Niu Su | A heavy man of 51 with tiny pink ears and a collection of scorched fans. | He puts a spoon of his own heat in the coal each day against an old age he means to spend in the snow.
+Under a lid in the floor a coal the size of an ox gives up one day's heat in a year. Here a person can take a flame apart with the fingers and see which bit does the burning.
+Its rule: Turn the lid a little each morning to move the vent. Otherwise the heat chars one roof beam until it falls on the bed.
+## Between the Lungs
+8 | Way of Glass
+Twice Blue Qiao | At 70 she still wears the tiny iron mouthpiece of her first pipe on a ribbon in her hair. | She blew the dragon's left lung. Last night she felt her breath coming back through the pipe and means to clear the scaffold before it exhales.
+A glass blister between the lungs of the dragon. Every hour the walls draw in the width of a nail and ease out again. The breath that keeps them apart for a moment comes back with sixty years of strength in it.
+Its rule: Take supper outside. At the first smell of roast meat the walls come together quite fast and stay that way until breakfast.
+
+# The first evening
+## At the Thirsty Duck, Yun sets a clay duck with a glass bill beside {name}'s bed. A man under the awning offers a silver piece to anyone who can drink it dry. That would pay for another night if the trial goes badly. The bill belongs to him and he has yet to ask anyone to touch it. Yun is ready to pass the duck to the next bed. Through the glass {name} can see white grit in the water.
+- The man makes filters for desert wells. The grit is harmless salt. He will gladly ask {name} to test the filter if they point out his mistake.
+- He has bet Yun that he can make a candidate break the law before entering the Hall. She owes him eleven silver and hopes {name} will ask for a straw.
+## Two candidates at the Thirsty Duck have stolen a blue glass rod and need {name} to break it so they can get it round the corner. They offer a hand's length for tomorrow's trial. A shaving in the melt hides the black grains left by a lie. Outside, the owner is asking at every door for the glass that holds her father's last words. She will reach the inn before the thieves can turn back.
+- The rod holds the last lie of a man condemned for theft. His daughter wants it intact to prove he took the blame for his master.
+- The woman sold the rod to the candidates. She has just learnt what the Jade Curtain will pay for the names inside and wants the innkeeper to seize it for her.
+
+# The sect
+## Before dawn {who} wakes {name} in the Draught Beds. They say their bead has fallen into the flue and ask {name} to reach in from the nearest bed. In return they will wash sand for two. The morning fire will melt the bead and send its owner back to the lowest rank. Across the flue another sleeper is searching the blankets for a broken silk thread. Touch the wrong bead and {name} will face the judge.
+- The other sleeper is a Keeper who lost her bead while visiting the beds. {who} means to get it out for her before anyone learns where she spent the night.
+- The bead belongs to {who}. The other sleeper cut the silk for a dealer who wants the secret inside and will offer {name} a share of the price.
+## Somebody wants a glass ear small enough to hide in the judge's sleeve. It can hear the words in a bead through six folds of linen. If {name} will turn the pipe while {who} blows the ear during the bread hour, they can split a fee worth a year's wages. Old Father Gleam has just ordered the Washers to report anyone measuring his glass arm. The pattern in the hands of {who} fits it exactly.
+- Gleam placed the order himself. He wants to hear what witnesses said in their trials and will protect both makers if they tell him the truth.
+- A dealer wants to hear the judge's own bead. Once he has the ear he will denounce both makers to keep them from revealing who paid them.
+## Under the dragon's ribs {who} shows {name} a glassblower trapped on a ledge above the scaffold. The last rung of her glass ladder has broken off. She begs them to mend it before the men below brick up the opening for winter. If {name} holds the pipe while {who} blows a new rung, the woman promises her best tools. A shout would bring the men below, but the dragon's ear is against the ledge. Anyone it takes to be speaking to it loses their breath.
+- The woman has been repairing a crack she made in the ribs. She will give up her tools gladly if the two Washers keep her mistake from the inspectors.
+- She stole the tools from Uncle Red Pan. He saw her climb and will stop the bricklayers if someone signals to him without speaking.
+
+# Corners
+- The blue basin stands under the stall where candidates spit after their first pipe and dyers dip their yarn.
+- A slit in the slag bank gives a view of the desert through six feet of bottle green.
+- At the hinge maker's a glass door swings on cowhide and a hide door swings on glass for comparison.

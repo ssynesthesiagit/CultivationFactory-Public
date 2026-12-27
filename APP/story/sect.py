@@ -12,11 +12,12 @@ from functools import lru_cache
 import random
 import re
 
-from . import book, dao, mortal, scars
+from . import book, dao, houses, mortal, scars
 from .world import DAY, clock_label, counted
 
 MONTH, OWED = 30, 3  # days, and how many services a disciple owes in them
-STIPEND, CHAMBER, DIE = (10, 50, 150), (25, 15, 5), (6, 8, 10)  # by rank: what a month brings, what a night in the chamber costs, and how much weight a petition has
+COSTS = {"pill": 25, "reading": 5, "chamber": 25}  # in merit, where a house asks nothing else
+STIPEND, CHAMBER, DIE = (10, 50, 150), (1, .6, .2), (6, 8, 10)  # by rank: what a month brings, how much of the price a night in the chamber costs, and how much weight a petition has
 RAISED = ((3, 8), (7, 25))  # what it takes to be tried for the next rank: a level, and services
 SURE = 5  # who has come this far without the services is tried as well
 AGAIN, WAITS, CALLS, ASKS_IN = 15, 15, 5, 10  # days until one may be tried or may ask a master again, until a master asks for something else, until when one has to answer, and between two petitions
@@ -40,7 +41,7 @@ NOT_TAKEN = "{master} does not take them, and says why in one sentence that {nam
 PETITION = """({name} has handed in a petition at {at}, {asked}, and has waited an hour for the answer. {came} It is {when}. Write who read it and how long they took over it, and what the answer was. 120 words at most.)"""
 QUIT = """({name} has given back what belongs to the {sect} and has walked out by its gate for good. From now on they belong to no house, and whoever cultivates without one is hunted. It is {when}. Write what they had to lay on the table, who saw them go, what one of them said, and the road outside.)"""
 PAGE = """{name} IN THE {sect}: {rank}. What goes with it: {rights} Ranks, stipends, masters, hearings and who is put out are settled by the game when the player asks for it by a button. Until then people talk of them, and nobody grants, takes or promises any."""
-BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own house, or broke its law{or_})"""
+BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own house, or broke its one law, "{law}"{or_})"""
 
 FITS = """You know what a master looks for in a pupil, and what somebody has done when it counted. Say whether the master would see it in them.
 FITS: one of the deeds at least is of that kind, in its spirit, though it happened elsewhere and to other people.
@@ -60,9 +61,9 @@ EASIER = {"FITS": 4, "AGAINST": -4, "NEITHER": 0}
 
 
 @lru_cache(maxsize=None)
-def texts(land: str) -> dict:
-    """What a land's file says about its house."""
-    parts = dict(re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", (book.REGIONS / f"{land}_sect.md").read_text(encoding="utf-8"), re.M | re.S))
+def texts(key: str) -> dict:
+    """What the file of a land says about its house, or a house's own page."""
+    parts = houses.page(key) if "/" in key else houses.parts(book.REGIONS / f"{key}_sect.md")
     rows = lambda part: [(title, *text.strip().split("\n")) for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", parts[part], re.M | re.S)]
     said = lambda lines: {key: text for key, _, text in (line.removeprefix("- ").partition(": ") for line in lines)}
     masters, (court, how, *steps) = [], rows("Called to account")[0]
@@ -76,6 +77,13 @@ def texts(land: str) -> dict:
     return {"ranks": [dict(zip(("name", "wears", "rights", "raised"), row)) for row in rows("Ranks")], "masters": masters, "turns": turns,
             "tests": list(book.work(parts["Tests"]).values()), "asks": list(book.work(parts["Asks"]).values()),
             "court": {**dict(zip(("name", "judge", "they"), court.split(" | "))), "how": how, **said(steps)}}
+
+
+def gates() -> list[dict]:
+    """For the front page: the lands where one can be born, and in each the houses whose trial one can take, its own first."""
+    gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"],
+                         "ways": [each["way"].removeprefix("Way of ") for each in texts(land["house"])["masters"]]}
+    return [{**{key: mortal.region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "starts")}, "houses": [gate(mortal.region(each)) for each in (land, *houses.every(land))]} for land in mortal.LANDS]
 
 
 # What a disciple is
@@ -100,9 +108,10 @@ def rank(one: dict) -> dict:
 
 def stands(one: dict) -> dict:
     """What is different about a disciple who has been raised: what they are called and what they wear, and what things cost them."""
-    has = of(one)
-    grown = {"is": f"{rank(one)['name']} of the {mortal.region(one['data']['sect'])['sect']}, in {rank(one)['wears']}", "wears": rank(one)["wears"]} if has["court"] else {}
-    return grown | {"costs": {"chamber": CHAMBER[has["court"]]} | ({"reading": 0} if has["reads"] else {})}
+    has, land = of(one), mortal.region(one["data"]["sect"])
+    costs = land["standing"]["disciple"].get("costs", COSTS)
+    grown = {"is": f"{rank(one)['name']} of the {land['sect']}, in {rank(one)['wears']}", "wears": rank(one)["wears"]} if has["court"] else {}
+    return grown | {"costs": costs | {"chamber": round(costs["chamber"] * CHAMBER[has["court"]])} | ({"reading": 0} if has["reads"] else {})}
 
 
 def home(scene, one: dict | None = None) -> bool:
@@ -202,13 +211,13 @@ def goes_on(scene) -> list[dict]:
 
 
 def _out(scene, marks: list[dict], one: dict) -> None:
-    """From now on they belong to no house. Their name there, their merit and their cave are gone, and people talk."""
-    world, data, land = scene.world, one["data"], one["data"]["sect"]
-    sect = mortal.region(land)["sect"]
+    """From now on they belong to no house. Their name there, their merit and their room are gone, and people talk."""
+    world, data, house = scene.world, one["data"], mortal.region(one["data"]["sect"])
+    sect, land = house["sect"], house["key"]
     if master := _master(world, one):
         world.feels(master["id"], one["id"], -2, f"was put out of the {sect}")
     del data["house"]
-    data.update(trial="sectless", merit=0, was=sect, heat={**data.get("heat", {}), land: data.get("heat", {}).get(land, 0) + 3})
+    data.update(trial="sectless", sect=land, merit=0, was=sect, left=[*data.get("left", []), house["house"]], heat={**data.get("heat", {}), land: data.get("heat", {}).get(land, 0) + 3})
     world.set("caves", {title: row for title, row in world.setting("caves", {}).items() if row["who"] != one["id"]})
     world.happened(f"{one['name']} does not belong to the {sect} any more.", place=scene.place["id"], region=land, reach="region", about=[one["id"]])
     marks.append({"type": "gone", "text": f"{one['name']} does not belong to the {sect} any more"})
@@ -249,9 +258,10 @@ def hearing(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
             world.feels(other["id"], one["id"], -1, f"had to stand up and be shamed for this: {what}")
         marks.append({"type": "gone", "text": f"{name} is {rank(one)['name']} again" if fell else f"{name} is shamed before the whole house"})
     ends = court[STEPS[step]] if step else FREE.format(judge=judge, name=name)
+    told = HEARING.format(name=name, judge=judge, at=_here(scene), what=what, how=court["how"], plea=PLEAS[how][1], held=held, speaks=speaks, ends=ends, when=clock_label(world.now))
     if step == 5:
         _out(scene, marks, one)
-    return roll, HEARING.format(name=name, judge=judge, at=_here(scene), what=what, how=court["how"], plea=PLEAS[how][1], held=held, speaks=speaks, ends=ends, when=clock_label(world.now))
+    return roll, told
 
 
 def _others(scene) -> list[dict]:
@@ -470,8 +480,9 @@ def quits(scene, marks: list[dict], what: str) -> str:
         marks.append({"type": "gone", "text": f"{master['name']} is no longer the master of {one['name']}"})
         return f"({one['name']} has told {master['name']} that they will not be their pupil any longer. Write how it was said, and what {master['name']} did then. 100 words at most.)"
     scene.on_time(marks, "2 hours")
+    told = QUIT.format(name=one["name"], sect=scene.land["sect"], when=clock_label(world.now))
     _out(scene, marks, one)
-    return QUIT.format(name=one["name"], sect=scene.land["sect"], when=clock_label(world.now))
+    return told
 
 
 # What is told and shown
@@ -496,7 +507,7 @@ def record(scene) -> str:
     if not home(scene):
         return ""
     one, master = scene.actor, _master(scene.world, scene.actor)
-    return BREACH.format(who=f"the house, or {master['name']}" if master else "the house", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
+    return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the house, or {master['name']}" if master else "the house", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:
@@ -525,7 +536,7 @@ def view(scene) -> dict | None:
     errand = lambda row: {key: row[key] for key in ("title", "place", "hours", "danger")} | {"about": row["about"].format(name=one["name"], mate="whoever comes along")}
     shown = lambda master: {key: master[key] for key in ("id", "name", "place", "way", "level", "takes")}
     weight, land = sum(weight for _, weight in has["faults"]), mortal.region(one["data"]["sect"])
-    return {"name": land["sect"], "order": land["order"], "home": here, "rank": rank(one)["name"], "wears": rank(one)["wears"], "rights": rank(one)["rights"], "stipend": STIPEND[has["court"]],
+    return {**{key: land[key] for key in ("order", "size", "creed", "law")}, "name": land["sect"], "home": here, "rank": rank(one)["name"], "wears": rank(one)["wears"], "rights": rank(one)["rights"], "stipend": STIPEND[has["court"]],
             "month": {"days": max(1, has["month"][0] - today), "done": has["month"][1], "owed": OWED},
             "next": has["court"] < len(RAISED) and {"name": _texts(one)["ranks"][has["court"] + 1]["name"], "lacks": lacks, "wait": max(0, has["tested"] - today), "test": next(map(errand, tests(scene).values()), None)},
             "turns": [{key: turn[key] for key in ("title", "about", "place", "hours", "skill")} | {"pays": _pays(turn)} for turn in roster(scene)] if here else [],

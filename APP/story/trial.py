@@ -10,7 +10,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import mortal
+from . import houses, mortal
 
 EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
 SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
@@ -58,16 +58,17 @@ Whoever leaves others behind, sends them home or refuses to help them is still I
 OFFER = """This is the trial. Each of the four settles the moment: something done or said to someone, never a question to learn more. Each is what a different kind of person would do here, for a real reason and at a real cost, and none is hinted to be right."""
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def events(key: str) -> dict[str, list[tuple[str, str]]]:
     """What the trial's file has under each title: what may happen in a stage, with a + if it is about the candidate's own past, and who or what may go along."""
-    return {place: re.findall(r"^([-+]) (.+)$", body, re.M) for place, body in re.findall(r"^## (.+)\n((?:[-+] .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)}
+    found = re.findall(r"^## (.+) \| .+\n.+\n.+\n((?:[-+] .+\n)+)", houses.page(key)["Trial"], re.M) if "/" in key else re.findall(r"^## (.+)\n((?:[-+] .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)
+    return {place: re.findall(r"^([-+]) (.+)$", body, re.M) for place, body in found}
 
 
 def begin(world, one: dict, line: int, land: dict) -> None:
     """``line`` is where the trial starts in the story; everything after it is read at the end. Some of its places are others for everybody who takes it.
     The rest are empty: whoever others met in theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
-    draw, stages, along = lambda lot: world.fresh.take(land["key"], f"trial {lot}"), [], land["trial"].get("along")
+    draw, stages, along = lambda lot: world.fresh.take(land["house"], f"trial {lot}"), [], land["trial"].get("along")
     for spot in land["trial"]["stages"]:
         new = _another(world, land, spot) if "changes" in spot else {}
         happens = mortal.chance.sample(new["lot"], spot["events"]) if new else [draw(spot.get("lot", spot["place"])) for _ in range(spot["events"])]
@@ -86,7 +87,7 @@ def begin(world, one: dict, line: int, land: dict) -> None:
 
 def _another(world, land: dict, spot: dict) -> dict:
     """What stands in the place of this one today. A name that is taken is passed over: people live there."""
-    while (new := world.fresh.take(land["key"], f"place at {spot['hour']}"))["place"] != spot["place"] and world.named(new["place"], "place", land=land["key"]):
+    while (new := world.fresh.take(land["house"], f"place at {spot['hour']}"))["place"] != spot["place"] and world.named(new["place"], "place", land=land["key"]):
         pass
     return new
 
@@ -180,7 +181,7 @@ def after(scene, stumbles: int) -> list[dict]:
     over, later = lost(one, stumbles), words(scene)["later"]
     climb["stumbles"] += stumbles
     if over:
-        data.update(trial="refused", sect=land["key"])
+        data.update(trial="refused", sect=land["house"])
         scene.on_go(marks, land["gate"])
         scene.on_time(marks, "until " + later)
         marks.append({"type": "refused", "text": f"Turned away by the {land['sect']}"})

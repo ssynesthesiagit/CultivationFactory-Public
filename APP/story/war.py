@@ -1,7 +1,7 @@
 """A war: two crowds go at each other, and the character stands in the middle of one of them.
 
-The land's file (regions/*_wars.md) and whoever writes new ones (fresh.py) say who comes to blows, where and over what; one breaks out in every second season. It is a war as
-well when anywhere in the story a crowd comes at the character. Of the whole crowd the game fights out what is near the character, blow by
+The land's file (regions/*_wars.md) and whoever writes new ones (fresh.py) say who comes to blows, where and over what; one breaks out in every second season. To
+any other house of the land (houses.py) comes one of its neighbours instead (regions/everywhere_wars.md). It is a war as well when anywhere in the story a crowd comes at the character. Of the whole crowd the game fights out what is near the character, blow by
 blow like any other fight (fight.py): the knot they stand in, and the one on either side of it. The rest is counted. Every push costs both
 sides people, and it costs them more or less by how it goes near the character. After three pushes it is decided, and everybody hears of
 it. Whoever goes down or walks off has the rest of it go on without them, as it does when no player goes out at all: one knot is fought for
@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import afar, days, fight, mind, mortal, standing, treasures
+from . import afar, days, fight, houses, mind, mortal, standing, treasures
 from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
@@ -41,7 +41,7 @@ YET = " What is behind it, known to you alone until it is over: {why}"
 CAME = ("At {place}, {ours} had to give way to {theirs}.", "At {place}, {theirs} had to give way to {ours}.")
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def wars(region: str) -> list[dict]:
     text = (mortal.REGIONS / f"{region}_wars.md").read_text(encoding="utf-8")
     return [{"event": event, "place": place, "hour": int(hour), "strong": [int(ours), int(theirs)], "kind": kind, "leads": leads, "about": about, "whys": re.findall(r"^- (.+)$", whys, re.M), "before": before, "ends": [lost, held]}
@@ -51,12 +51,27 @@ def wars(region: str) -> list[dict]:
 
 def breaks(world, land: dict, at: int) -> dict:
     """The war of these two seasons. It is settled when somebody first asks for it."""
-    this, known = str(at // DAY // (2 * days.SEASON)), world.setting(f"war {land['key']}", {})
+    this, known = str(at // DAY // (2 * days.SEASON)), world.setting(f"war {land['house']}", {})
     if this not in known:
-        known = dict([*known.items()][-1:]) | {this: world.fresh.take(land["key"], "war")}
+        last = dict([*known.items()][-1:])
+        known = last | {this: world.fresh.take(land["key"], "war") if land["house"] == land["key"] else _feud(land, [one["event"] for one in last.values()])}
         with world.saving():  # a page only looks, and what it was shown has to hold
-            world.set(f"war {land['key']}", known)
+            world.set(f"war {land['house']}", known)
     return known[this]
+
+
+def _feud(land: dict, last: list[str]) -> dict:
+    """Another house of the land comes against this one."""
+    one = mortal.chance.choice([one for one in wars("everywhere") if one["event"] not in last])
+    foe = mortal.region(mortal.chance.choice([house for house in (land["key"], *houses.every(land["key"])) if house != land["house"]]))
+    names = {"house": land["sect"], "town": land["map"]["town"], "foe": foe["sect"], "foetown": foe["map"]["town"], "colours": foe["standing"]["disciple"]["wears"]}
+    said = lambda text: text.format(**names)
+    return one | {"place": land["spots"][one["place"]], **{part: said(one[part]) for part in ("kind", "leads", "about", "before")}, **{part: [*map(said, one[part])] for part in ("whys", "ends")}}
+
+
+def _homes(land: dict) -> list[dict]:
+    """Where those are at home who go out here: everybody of the land's own town, and from another house nobody but its disciples."""
+    return [kind for rank, kind in land["standing"].items() if "clerk" in kind and (rank == "disciple" or land["house"] == land["key"])]
 
 
 # The ranks
@@ -253,9 +268,9 @@ def passes(world, land: dict, war: dict, at: int, about=(), level: int = 1) -> N
     if not (pushes and ours):
         return _settled(world, land, war, at, about)
     rungs = mortal.within(level)
-    went = [one for kind in land["standing"].values() if "clerk" in kind for one in days.able(world, land, world.named(kind["at"], "place")["id"], rungs[0], rungs[-1]) if not days.needed(world, land, one)] if "whys" in war else []
+    went = [one for kind in _homes(land) for one in days.able(world, land, world.named(kind["at"], "place")["id"], rungs[0], rungs[-1]) if not days.needed(world, land, one)] if "whys" in war else []
     mortal.chance.shuffle(went)
-    comer = next(kind["bouts"]["comer"] for kind in land["standing"].values() if "bouts" in kind) if "whys" in war else war["mine"]
+    comer = next(kind["bouts"]["comer"] for kind in _homes(land) if "bouts" in kind) if "whys" in war else war["mine"]
     new = lambda what: days.stranger(world, land, what, *_like(days.met(rungs, 1)[0]))
     knots = [[[went.pop() if went else new(comer) for _ in range(KNOT)], [new(war["kind"]) for _ in range(KNOT)]] for _ in pushes]
     afar.begins(world, "war", land, world.named(war["place"], "place")["id"], knots, at, war=war, about=list(about))
@@ -274,7 +289,7 @@ def decided(world, land: dict, now: dict, fights: list[dict]) -> None:
             elif one["id"] in downs[0] and mortal.chance.random() < DIES[0]:
                 world.change(one["id"], f"Killed in {war['event']}", state="dead")
                 world.bodies.end(one)
-                world.happened(f"{one['name']} went out to {war['event']} and was killed at {war['place']}.", place=spot, region=land["key"], reach="town", about=(one["id"],), at=now["at"])
+                world.happened(f"{one['name']} went out to {war['event']} and was killed there.", place=spot, region=land["key"], reach="town", about=(one["id"],), at=now["at"])
     _settled(world, land, war, now["at"], now["about"])
 
 

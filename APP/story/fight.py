@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, beasts, bets, caves, days, great, halls, journal, mind, mortal, standing, treasures, war
+from . import arts, beasts, bets, caves, days, doors, great, halls, journal, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -431,12 +431,14 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         end += halls.fought(scene, marks, won is not None and one in winners)
     if caved := "cave" in one["data"]:
         end += caves.fought(scene, marks, next(each for each in (*winners, *beaten) if each is not one), won is not None and one in winners)
+    if asked := "door" in one["data"]:
+        end += doors.fought(scene, marks, next(each for each in (*winners, *beaten) if each is not one), won is not None and one in winners)
     if at_war:
         end += war.fought(scene, marks, [fought, *beside])
     for whose, bet in now.get("bets", {}).items():
         end += bets.settle(scene.beside(int(whose)), marks, bet, sides, [[level(each) for each in side] for side in sides], won)
     in_it, many = one in everybody, len(everybody) > 2
-    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside or "hall" in now or caved else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + also
+    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside or "hall" in now or caved or asked else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + also
     return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), sprung=now.get("sprung", ""), story=fought["story"], end="How it ended: " + end,
                        used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 

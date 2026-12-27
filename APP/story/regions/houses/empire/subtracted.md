@@ -1,0 +1,289 @@
+# House
+name: Subtracted Temple
+order: temple
+size: small
+line: The monks took off the roof for practice. After the walls went they got to work on themselves.
+creed: Here a monk can take the fear out of their heart as easily as a nail out of a board. Either can be sold. We believe a person grows stronger with each thing they can do without. We begin with the roof so that everyone has a winter to think about what to keep.
+law: Everybody takes one thing away each day and it may not be another's.
+trial: Give up something of your own at each of six doors. Tell the elders who you are with those six things gone. If you can, you get a short coat, a mat under the sky and work dismantling the temple.
+host: a wide man with a narrow strip of beard and bare brows
+wears: a short grey coat with a single toggle and a wedge of hard wood in the belt
+gives: a length of grey cloth and they held it out for him to cut
+enters: holds the cloth against them, takes enough off the bottom to make a collar and puts the rest on their shoulders
+pill: 20
+reading: 5
+chamber: 15
+pay: 10 24 55
+wants: books
+
+# Town
+## Three Houses, One Standing
+2 | 71 36.5 | up the chalk track east of the Iron Gate with the empty carts
+Axle Grandad Hu | A man of 90. He sits on the end of a cart shaft with his little felt boots a foot off the ground and sets the price of timber. | He bought the temple roof in pieces. His sons want to sell it for firewood. He needs one more tile to roof the village school before the rains.
+Three families from the Iron Gate built here to be near the monks. Two took vows. The third has put up curtains across the standing house and lets out the squares to dealers who follow the monks with carts.
+- They put a flag where a house stood and charge for the ground under the patch of shade.
+- Each morning the dealers take turns driving the people who failed the trial back to the Iron Gate.
+- Two brothers who gave away their farm still come down to help the new owner bring in the barley.
+
+# Places
+- house | Subtracted Temple | A pattern of pale lines on the turf high up the slope. The monks come and go along them, turn square corners and duck under a very low lintel on their way into the open.
+- start | A Quarter of the House | Two curtains meet in the middle of a long bed. A candidate gets the end against the wall and puts a foot out under the curtain to order a meal.
+- gate | The Standing Door | The first of the six doors stands in a field of stumps. Candidates empty their packs on the grass to decide what they can spare.
+- market | The Following Carts | Dealers come here to buy what the monks give up. They keep fine pairs of eyebrows alive in trays of wet moss until a buyer tries them on.
+- hall | The Obvious Hall | A clerk sits on the last floorboard with the duty list across his knees. At a hearing the two parties sit facing each other on the earth below him.
+- mat | The Narrow Ground | A line of mats is laid between two lines of white pebbles. Every evening the mats get a thread narrower. The oldest occupant sleeps very well on his side.
+- books | The Short Library | A single beam resting on forks holds the books clear of the grass. The editors go through each work in turn taking out what a reader ought to know by now.
+- chamber | The Bottom of the Jar | For fifteen merit a monk sits all night on the base of a great buried jar. The weight of the earth presses on their chest until they learn to push it back with each breath.
+- ring | The Last Square | Four sockets show where the pillars of the fighting hall stood. Spectators sit outside the square they mark and push fallen fighters back on to their feet.
+- yards | The Small Quarry | Pupils take their own weight in stone from here and work it down to a good likeness of themselves. All round the yard the faces stick out of the wall at different depths.
+- kitchen | The Short Commons | The cook tips a great iron pot to fill the bowls. Since he gave up his ladle it takes two strong monks to serve dinner without scalding anybody.
+- more | The Seventh Seat | Six elders sit in hollows on the turf. The seventh gave up his body. He still answers questions here by tracing letters in the grass with an invisible finger.
+- more | The Foot of the Stair | Stone stairs in pairs face each other across a steep gully. A step has been taken out of every flight. One can tell the visitors by the length of the stride at the bottom.
+
+# People
+- host | Elder Shave | The Standing Door | A squat man of 59, very broad below the belt. He has left himself a strip of beard exactly as wide as his smile. | He bought back his fear after he let a candidate give away her last memory of home. Now he stops the trial whenever his hands shake.
+- clerk | Pinch Fuhao | The Obvious Hall | Thirty-six, thin, speaks very fast to get the whole day's business in before the shade moves off his bald spot. | He gave up the use of the number between six and eight last year. He pays a boy to read out the full council roll.
+- judge | Abbess End Grain | The Obvious Hall | A brawny woman of 62 with a sliver of marking charcoal behind one ear. She takes a long sight down anybody who bows. | She helped the seventh elder give up his body. He begged her to stop before the last cut. She alone knows he changed his mind.
+- inn | Old Lady Curtain | A Quarter of the House | A handsome woman of 55 with the only pair of eyebrows in the household. She can use them quite independently. | She keeps the candidates' names embroidered in the curtain against the day one comes back in need of something to answer to. The oldest name is her own.
+- mate | Brother Last Inch | The Narrow Ground | A tall lad of 20 with his hair cut straight across above the ears. He stoops to talk to short people and stays there. | He wants to lose an inch of height a day until he will fit the description of a younger brother excused from the levy.
+- mate | Lu Little Knife | The Narrow Ground | A stocky woman of 25 with a trader's high call. She can whittle an apple down to the pips in one long curl. | She wants the monks to buy her father's cart so that he can retire. She has been pulling it uphill herself before dawn.
+- mate | The Monk by the Ditch | The Narrow Ground | A cheerful, round man of 47. People point him out to newcomers by where he sits. He has given up his name. | His wife sends letters addressed to the monk by the ditch. He wants a dry bed uphill, but he fears the post boy will never find him again.
+- master | Sister Paring | The Small Quarry | A woman of 43 with a pebbly face and an apron full of holes. She laughs through her nose at things coming apart. | She has nearly finished carving her own likeness. Her sight is failing and she wants a pupil to check the face before she cuts it free.
+- master | Empty Sleeve Zeng | The Seventh Seat | A neat man of 78 in a coat with both arms hanging loose. He works his hands in the warmth against his stomach. | He gave away his memories of life outside the temple. His daughter has bought back a year of family dinners and intends to return them before the council.
+
+# Ranks
+## Offcut
+a grey coat cut off at the hip and a hard wedge to work the joints loose
+They sleep on the Narrow Ground and may carry a wedge into the quarry. At the evening sitting each names the thing they took away that day. A failure gets the place on the end in the wind.
+Elder Shave shows {name} how to sit with one foot tucked up. He takes the measure of the other on the mat and cuts a good slice off the end of the matting.
+
+## Plain Face
+a grey sleeveless tunic and two white lines of new skin over the eyes
+A Plain Face may shorten the books in the library and take first pick of the stone in the yard. Each gives up both eyebrows for life. Their sale pays the fare home for candidates who fail.
+Abbess End Grain runs her thumbs over {name}'s brows. A dealer catches both in a tray of moss. Down on the road the first cart fills with passengers.
+
+## Remainder
+a length of grey wool fastened on the shoulder with a thorn
+They sit with the six elders and may ask the seventh for advice. They decide which part of the temple to dismantle next. Before work starts they take ownership of it and answer for any harm the work does.
+The six elders make room on the grass for {name}. The abbess points out a crack in the council floor and asks whether it is time to take up the last board.
+
+# Masters
+## Sister Paring
+The Small Quarry | Way of Unmaking | 11
+She gives a pupil a lump of chalk and has them take the white out of it. She holds a black apron under their hands. Even a speck of chalk on the cloth means a fresh lump.
+Takes: Somebody who got the white out entire and had a use for it afterwards.
+Says: "You kept the chalk whole. Tomorrow we shall take the fever out of a man."
+Forbids: Taking a feeling from anyone who cannot say whether they want to keep it.
+Leaves: She gives back the first lump of colourless chalk and sends the pupil to study alone.
+
+## Empty Sleeve Zeng
+The Seventh Seat | Way of the Void | 13
+Two pupils pull on opposite ends of a strip of cloth. He teaches them to take away the middle and still feel each other's pull. When they can do it, they can haul somebody across a gap without a rope.
+Takes: Someone who held on to a falling partner until help came.
+Says: "You held on until he was safe. Now we can try it across the gully."
+Forbids: Letting go until the other pupil has both feet on firm ground.
+Leaves: He takes his end of the cloth across the gully and cuts it in full view of the pupil.
+
+## Abbess End Grain
+The Last Square | Way of Force | 14
+She stands a roof tile on edge and tells a pupil to put it flat. First they must do it with both hands in the belt. After that she takes away the comfort of looking at the tile.
+Takes: One who put the tile down with the dust still lying on the top edge.
+Says: "The man who sold me that tile would like to see you do it again."
+Forbids: Giving a second push to a thing already falling.
+Leaves: From the far side of the square she pushes the pupil gently over the line and calls the next one in.
+
+# Tests
+## Take the head off
+The Small Quarry | 5 | 2
+To become a Plain Face, cut your own carved head free of the quarry wall before the dealers leave tonight. They buy only whole faces. Damage a neighbour's stone and you must spend another winter carving beside them.
+- The two heads share an ear. The other pupil needs the price of a horse for her journey home and refuses to sell a damaged face.
+- A frost crack runs up the neck. Sister Paring offers to seal it if the candidate will tell the buyer where it runs.
+- The quarryman sold this piece of chalk twice. His widow brings the other buyer, a mason who needs it for a grave today.
+- The candidate signed the stone over to the kitchen last autumn for meals. The cook wants his winter fuel paid for before he releases it.
+
+## The last useful prop
+The Obvious Hall | 6 | 3
+To join the council, accept ownership of the last timber holding up the bank below the hall. Replace it with stone before supper. If the bank slips it will bury the cart road and everyone waiting there.
+- A sawyer is cutting planks from the hollow prop. His legs are trapped and his mates want the prop split down the middle.
+- The carters built a widow's cottage against the lower end. She will let them dismantle it when she has somewhere dry to sleep.
+- The seventh elder has written in the grass that the bank is moving. The clerk refuses to clear the road until he sees it move himself.
+- The work has exposed army stores under the hill. The captain orders his archers to keep everyone away until his men have emptied them.
+
+# Turns
+## Sort the day's leavings
+The Following Carts | 3 | Insight
+Before the carts leave, find out which visitors have come to buy and which are too ashamed to ask for their own gifts back.
+- A father gets his courage back in time to speak at his son's hearing. He promises to speak for {name} if ever they need him.
+- A dealer buys a teamster's sense of direction before {name} can intervene. The teamster has to pay a boy to lead him home.
+
+## Take a thread from each mat
+The Narrow Ground | 2 | Sleight of Hand
+Ask each sleeper to pull one thread from their mat and wind the threads together for the night's kindling.
+- A pearl lost on her wedding night drops from a widow's mat. She offers {name} the price of a warm quilt for finding it.
+- The mat by the ditch unravels completely. Its owner comes to {name} at nightfall for half a bed.
+
+## Read what's left of the siege
+The Short Library | 3 | History
+Put the pages of the siege in order by the names of the gates that were still standing on each day.
+- The relief party arrives just in time on the last page and an old soldier who has been listening buys {name} a drink.
+- A gate falls two days early in the account. A veteran whose son died defending it demands to know who called his boy a deserter.
+
+## Try the stairs both ways
+The Foot of the Stair | 2 | Acrobatics
+Carry soft clay up each flight and measure every missing step so the carpenter can fit temporary steps for infirm visitors.
+- A man with a stiff knee finds a route all the way up on his good leg and gives {name} a sound spare stick.
+- A clay cast shrinks in the sun. A visitor puts her stick through the gap beside the new step and falls hard on her knee.
+
+# Called to account
+## Taking the Shavings | Abbess End Grain | she
+The accused planes a shaving off a pine board for each thing they admit doing. A witness who disputes their account lays the shaving back on the board. The abbess hears both sides on that point before the plane can move again. She gives judgement when the board is clear.
+- fine: Pinch deducts twenty-five merit in front of the offender and pays it to the person they wronged.
+- pain: Six strokes across the broad of the back with a bundle of green switches, one switch taken out after each stroke.
+- work: For five days they pull nails out of their share of the old panelling and hammer each one straight on a stone.
+- shame: At dinner they give the long account of what they did while the cook takes a spoonful away for every word he could have spared.
+- out: The abbess returns the cloth cut from their coat on admission and strikes them from the roll. Even if they pass all six doors again the elders will refuse them.
+
+# Asks
+## A little off the top
+The Following Carts | 4 | 1
+The seventh elder gave up his body and left his straw hat to {master}. A poor hatter needs work. Get him to trim it to a sweatband today so he can earn his rent before the landlord comes.
+- The elder writes in the grass that he only lent the hat. The hatter has already spent the advance and begs for other work.
+- The hatter's hands shake. His daughter can make the cut, but her father will lose his guild pension if he lets an outsider do it.
+- An old soldier recognises his belt in the chin strap. He wants it back intact to prove he served beside the elder and earned a pension.
+
+## Save a life in one line
+The Short Library | 3 | 1
+To shorten a book of exercises {master} cut a line from the directions for a leap. Try the leap on level ground and tell the class where to land before they attempt it over the gully at dusk.
+- The missing line told pupils to leave their packs behind. A courier refuses to put down the ashes he is taking home.
+- The cut erased the name of the woman who devised the leap. Her daughter bars the practice ground until her mother gets credit.
+- The new directions work only for tall people. The shortest pupil has been sent ahead to show the others how it is done.
+
+## Bring down the roof
+The Seventh Seat | 5 | 2
+A dealer bought the temple roof for a school. Now six elders say the seventh still owns a share. Get his written consent for {master} before the dealer's sons break up the timbers for fuel tonight.
+- The elder traces his answer in grass. He wants a seat in the school for every carter's daughter. The master admits only sons.
+- The elder sold his share to pay his nurse. She needs the money for a winter coat and the sons have offered twice its worth.
+- The elder consents at once. A son has already climbed up the stack to cut the ropes and a beam is slipping towards him.
+
+# Duties
+## Find the owners of the nails
+Three Houses, One Standing | 3 | 1
+Two families dismantled their houses when they joined the temple. Their nails have lamed a cart horse. Sort the nails by the families' marks and get the owners to clear the road before the next team leaves.
+- One family has gone up the pass. Their eldest daughter will do the work alone if somebody minds her fruit stall.
+- The best nails bear a third mark. A carpenter is pulling them from the standing house and will flee if he sees a monk.
+- A cobbler has laid the nails himself. He offers every monk a pair of thick soles for the right to leave them there.
+
+## Load the little vanities
+The Following Carts | 3 | 1
+Dealers buy the brows that monks give up on becoming Plain Faces. Collect the price of each pair by sundown or the candidates who failed today will have to walk back to the Iron Gate.
+- The driver has tried on a pair and refuses to give them back. He offers to carry two passengers in payment.
+- A young monk promised his brows to his mother after a fire burnt hers away. He offers to pull a cart himself instead.
+- The dealer pays by the hair. His assistant sweeps the shortest ones into his lap to keep the count low.
+
+## Bring the stair down whole
+The Foot of the Stair | 5 | 2
+A monk has given up the stair to his room. Lower it on two greased poles before the buyer leaves or the monk must repay the money he spent on his father's funeral.
+- A mason hangs by his fingers in the gap left by the missing step. He begs the crew to stop pushing.
+- The lower steps form the roof of a family tomb. The dead man's sons have come with clubs to keep it closed.
+- The monk is still at the top. He offers his remaining possessions for a ride down on the moving stair.
+
+## Cut the echo short
+The Bottom of the Jar | 6 | 2
+A shepherd gave up his warning cry here. It still circles the hollow and his dogs come running every time it sounds. Catch it in a stoppered pot before wolves reach his unguarded sheep tonight.
+- The shepherd's son has been calling in his father's voice. He will stop if his father lets him leave the flock to study here.
+- A dealer bought the cry for a mute watchman. He demands the pot now. The shepherd insists on calling his dogs home with it first.
+- A wolf has followed the dogs into the hollow. The shepherd recognises the bitch that reared his best dog and begs for her life.
+
+## Take the weight off
+The Last Square | 8 | 3
+Seven elders share a stone that seals a deep well under the ring. Six gave up their share of its weight this morning. Hold it down against the rising water until the seventh agrees to let the town drain the well.
+- The seventh needs the water for the lower farms. He will consent only if somebody gets the farmers out before the flood reaches them.
+- Collectors have chained the stone to a cart to haul it away. The driver is deaf and a party of old women has boarded for market.
+- The well has broken through into the quarry. A mason trapped there begs the elders to lift the stone so he can swim out.
+
+# Trial
+is: six doors on the hill, something of your own to give up at each door and a person left at the last one able to say who has arrived
+words: give\w*|givin\w*|doors?|six|part with|take .*away|surrender\w*
+begins: {name} knocks on the cedar door in the field and a hand comes round the edge palm upwards.
+dice: WORD
+end: the sixth door swings back on a clear view of the five below and {host}, holds up a length of grey cloth against the sky
+## The doors of the pack and the coat | morning
+The cedar door has a little bronze pan at its foot. A few paces up the hill two posts carry a crossbar hung with coats. The collectors have backed their carts right up to the pan.
+At the first door give up something useful from your pack. At the second give up something worn for comfort. Say how each became yours. If another person owns a share, the pan burns your palm and you must go home. Once the cart moves, even a gift made by mistake is gone for good.
+- A collector shows {name} a purse on the pan with their name freshly inked on it. He offers to swear he gave it to them and split the money afterwards. The purse would spare {name} their best tool. Behind the cart a candidate is searching the grass for her fare home.
+- A woman has offered the lining of her coat at the second door. The keeper will accept it once she cuts it free. Her hands are too cold to handle a knife. She asks {name} to cut it for her. The cart that would take her home warm and whole is about to leave.
++ {name} remembers borrowing something they badly needed and promising to return it. The lender has come to the first door. They offer to make it a gift so that {name} can surrender it safely, if {name} will promise to come home and work for them all winter.
+## The doors of thanks and blame | noon
+Two doorways are cut through a single upright slab of chalk. Above one a patch has been rubbed smooth by hands going up to make a mark. Above the other the marks are very sharp and deep.
+At the third door give up the thanks owed you for a kindness. At the fourth give up an apology somebody owes you. Name each deed. The keeper writes it on a slate and sells the claim. The buyer alone can now demand a favour in return or make the offender kneel in public.
+- A woman asks {name} to carry her up the steps to the third door. They could sell the thanks she owes for the lift and keep a far greater claim. Her son begs them to refuse. He spent a year working off the last debt of thanks his mother incurred here.
+- A young man spits on {name}'s shoe and offers to let them sell the right to his apology at the fourth door. In return he wants the same insult. His father is waiting with money to buy the right to make {name} kneel before the whole village.
++ The keeper asks {name} to remember a kindness they did for somebody who took a long time to thank them. He will accept that debt at the third door. A recruiting officer offers the highest price. He wants the person {name} helped to carry his baggage over the pass this winter.
+## The doors of habit and name | evening
+A pair of hinges stands up in the grass. Beyond it the sixth door is the width of a man between two elders holding out their arms. Their sleeves stir in the wind from the pass.
+Give up a bodily habit at the fifth door and something people recognise you by at the sixth. Once the next candidate passes, each loss is permanent. Tell the elders who you still are. Anyone who cannot answer stays in their care until a friend comes to claim them.
+- The man ahead of {name} gave up the habit of breathing in his sleep. Every time his eyes close his chest stops moving. The keeper can put the habit back if {name} gives up a second habit of their own before the next candidate passes. The man has been awake for two nights.
+- At the last door an elder offers to take the sound of {name}'s footsteps so they can keep their singing voice. A housebreaker waiting beside him has paid a deposit. He tells {name} quite openly that he intends to leave a witness alive to say whose steps were heard on the gravel.
++ {name} remembers the first person who could pick them out in a crowd and the particular thing that always gave them away. The elders will take that for the sixth door. A letter from that person says they are coming tonight to find {name} among the hundreds going down the hill.
+
+# Bouts
+name: One Less Each Time
+hour: 14
+host: Abbess End Grain
+comer: A heavy spearman with his beard tied up and a jointed shaft that comes apart in the middle
+about: Before the first exchange each fighter names a stroke they will do without. At every halt they surrender another. Step outside the four pillar sockets and you lose. A man left with the use of one shoulder once put six people out of the square.
+between: They sit on the sockets while Sister Paring takes away each hurt down to the place where it began, and an hour later they are whole again
+
+# Sale
+name: Before the Carts Go
+hour: 17
+about: Dealers sell the things the monks have taken off themselves and their temple. Call out a bid in merit. With each rise the dealer cuts a little more off the lot in full view of the buyers. The highest bidder takes what remains when the cart moves.
+
+# Rooms
+is: the rooms, each emptier than the next
+custom: Put a shaving from the end of the sleeping mat where the tenant steps in. Both parties give away as much merit as they please to people on the road. The one who parts with more has the room by supper.
+contest: merit
+## The Whole Window
+1 | Way of Force
+Carrion Crow Hanxi | A wiry youth of 19 in a cap with a long black peak. | He fitted a shutter so he could sleep at night. He will take it down before a challenger sees how little practice he gets.
+A window in its frame and a bench below it stand on a patch of turf. Every wind on the hill goes through the opening. A sitter can practise holding it back with one hand while eating with the other.
+Its rule: The holder must open the window for the miller at dawn. He needs the full wind off the hill to grind the day's flour.
+## The Corner
+3 | Way of Unmaking
+Quiet Birch Duan | A thickset woman of 34 with a little scar at the corner of her mouth. | She sold the stone from her father's grave to pay for this room. Her brothers are coming to tend the grave in spring.
+Two short lines meet on the bare stone. Timber laid across the angle splits cleanly along the grain. By moving the wood a finger's breadth at a time a pupil learns to find the weakest seam by touch.
+Its rule: The holder must split the kitchen wood before practising. If a splinter goes into the soup the holder serves supper for a week.
+## The Mark of a Nail
+5 | Way of the Void
+Tongs Jinzhu | A woman of 50 with a very long reach and a short temper. | She sends her breath through the hole each night to help her husband breathe in the sick ward. She fears a new tenant will refuse.
+A nail hole hangs in the air at eye height. A breath sent through it reaches anyone the sitter can picture. With practice a single breath will fill the lungs of a man across the valley.
+Its rule: The holder must wake at the first call from the sick ward and lend breath to whoever is having the most trouble drawing it.
+## The Seventh Room
+8 | Way of the Void
+Brother Half Past | A lean man of 69 with one side of his face burnt brown by the sun. | He has learnt to cross the valley in one step. Every night he goes home to put his wife to bed.
+Walk away from the Seventh Seat until the sound of your feet stops. Sit down there. With each breath you can take a little distance out of the road until you can reach the far hills in one stride.
+Its rule: When the seventh elder sends for somebody to claim a speechless candidate, the holder must go to fetch them, however far away they live.
+
+# The first evening
+## Old Lady Curtain keeps the names of guests stitched in the curtains so that she can tell them who they are if they fail at the sixth door. Tonight she has sold the curtains to pay for flour. She asks {name} to cut off the bottom handspan where the names are sewn. They can keep the cloth for tomorrow's trial once she unpicks the names. The buyer is measuring from the other end and will demand his money back if he finds it short.
+- The innkeeper stitched her true name there when she fled her creditors. The buyer knows the name on the debt and will seize the inn if he can identify her.
+- The names are safe in her book. She wants the buyer to cancel the sale because her son has just offered her twice the price. She will blame {name} for the damage.
+## At the inn a dealer asks {name} to hide a box in their bed until dawn. It holds the voice a man gave up at the sixth door. The dealer offers a night's lodging for keeping it safe from thieves. Beyond the curtain a mute guest is writing on the floor with his finger. He says the voice is his and he needs it tonight to sing his wife to sleep one last time. The dealer is fastening the lid.
+- The guest's wife is dying upstairs. The dealer promised her the loan of the voice and will honour his word if {name} brings witnesses.
+- The guest sells stolen voices. He overheard the dealer describe a dying woman upstairs and borrowed her story. He will run for the carts once he gets the box.
+
+# The sect
+## The clerk has promised his last floorboard to anyone who can free it before supper. Only the thin old wedge in {name}'s belt will fit under the peg. {who} offers either of two fine new wedges for it. They need the board to mend their mother's leaking roof tonight. The clerk is still sitting on it and says whoever splits the board must give him the timber from their own bed at home.
+- The clerk promised the board to the village school first. The teacher has the promise in writing and will come for it at supper.
+- The clerk owns the board outright. He has hidden the record of a bribe under it and will accuse whoever lifts it of putting it there.
+## At the evening sitting every monk must name something of their own they have given up. Today {who} has only the blanket they share with a sick brother. They ask {name} to give them a strip of ground between their mats to sell instead. They offer to take the windy end of the row all winter. A buyer is waiting with a spade. He wants to dig down a good foot beside the place where {name} sleeps.
+- The brother has died. {who} needs the price of a burial and will tell the truth if somebody offers to sit with them tonight.
+- The brother is well again and has sold the blanket himself. He means to take the money from the land too. He is waiting behind the buyer.
+## The six elders want a likeness of the seventh as he looked before he gave up his body. Only {name} still has a whole coat like the one he wore. At supper {who} asks them to stand in it for a sculptor until dusk. The elders offer a place at the council meal. A woman in mourning says the seventh was her husband and begs {name} to refuse. Once his statue stands among the dead she will lose his living allowance.
+- The elders want the allowance for a sick monk. The seventh has written his refusal in the grass and the sculptor is covering it with chalk.
+- The woman divorced the elder years ago. His present wife commissioned the likeness for her own garden and will bring their marriage papers if challenged.
+
+# Corners
+- A post in the stubble has a letter box cut in it for the use of the two absent houses.
+- Behind the carts a woman has spread the coats sold that morning so that mothers can see whose sons passed.
+- The smith sits under a pair of antlers beating the heads of old nails into very small coins.

@@ -1,0 +1,289 @@
+# House
+name: Drowned Fleet
+order: fleet
+size: great
+line: Forty wrecks off the Salt Coast take on hands. Learn to fight below the keel and bring both sides home.
+creed: The sea will have every ship we build. So we learn to draw air from the salt water and make our homes in the wrecks. We can come up under a warship and take her before her lookouts see a sail. Afterwards we go down again for the men we threw overboard. They can learn to live here too.
+law: Nobody is left in the water, an enemy included.
+trial: Dive on one breath with a line round your waist and bring up a nail from the wreck. Earn a blue jacket and a berth in the sail bin. Tomorrow you hold the line for another diver.
+host: a woman with a white plait tucked under a tarred hat
+wears: a short blue jacket with a stout loop between the shoulders and a shell knife on a string
+gives: a pickled lime in two halves and they ate their half while she sucked hers
+enters: drives their nail into the rail and hangs the next coil on it
+pill: 30
+reading: 10
+chamber: 25
+pay: 5 24 65
+wants: relics
+
+# Town
+## Keel Up
+3 | 93.5 79.5 | by sail from Wanghai with the land on the right until the white stacks part
+Pilot Mou Zhen | He is 55, wears a knee pad on his good leg and steers with the wooden one. | The navy pays him to find the Fleet. He leads the search north every year because his wife supplies the Fleet with rice and would lose her living if the navy found it.
+On a shelf of rock a day's sail from Wanghai the village roofs are the bottoms of boats. At spring tides the shopkeepers put their shutters back in the oar holes and sit on the goods.
+- The pilot's wife pays the boys on the headland a copper for every navy sail they spot.
+- When a crew votes out its captain they throw him overboard, and everybody brings a dip net to catch what falls from his pockets.
+- A man at the landing lends money against a share of the first ship a candidate takes.
+
+# Places
+- house | Drowned Fleet | Forty warships lie lashed together on the reef. Twenty show above water. In the other twenty the divers draw air out of the brine to keep whole cabins dry.
+- start | The Turned Turtle | Candidates sleep in two rows of swinging beds under an upturned ferry. Through a long slit in the floor the seasick can look straight down into the harbour.
+- gate | The Paying Out Steps | At the foot of the village street a ship's rail stands on the last dry step. Beyond it a flat boat waits with a tub of line in each end.
+- market | The Low Water Fair | Traders drive poles into the sand among the grounded boats and hang up what came ashore last night. A buyer can usually find the other boot by walking down the beach.
+- hall | The Prize Deck | Under a roof of captured flags the crew share out loot before they wash the blood off it. The clerk posts jobs on the mast and the judge sits beside him.
+- mat | The Sail Bin | The spare sails of twenty ships lie folded in a hold. Each sleeper has a fold to lie in and a corner to hold on to when a sail is called for.
+- books | The Pilot's Chest | A deckhouse lined with long drawers. Charts lie flat in bran to take up the damp. The lessons on getting air out of brine have buckled from being read at sea.
+- chamber | The Inverted Cup | A bronze dome over the reef holds a pocket of air. With every swell the sea squeezes another finger's depth of breath out of the white coral into whoever sits under it.
+- ring | The Steering Oar | Two steering oars laid blade to blade between the sterns of ships. When the ships part in a swell there is room between the blades for a thin loser to go through.
+- yards | The Boarding School | Six bows face one another across an open patch of water. The new hands learn to board across it with a pot of rice, and in time with somebody defending the rice.
+- kitchen | The Fat Gull | A ship given over to cooking from end to end, with a brick hearth on sand. Hot meals for the lower ships go down in the bladders of big fish.
+- more | The Voters' Net | Voters put a white shell in one basket to keep their captain or a black shell in another for a change. A net under the stern catches the loser when the crew throw them overboard.
+- more | The Bent Lady | On her side under the trial boat lies the first ship the Fleet took. A carved lady at the bow holds out her skirt to catch the nails worked loose by the sea.
+
+# People
+- host | Captain Pu Haixiu | The Paying Out Steps | Wiry at 68, with a white plait under her tarred hat, she can tie a bowline with her toes and does so during introductions. | She still owns the Bent Lady by imperial writ. She means to float her with air borrowed from the lower ships and sail into Wanghai for the wages the navy owes her crew.
+- clerk | Dividend Yu | The Prize Deck | A pretty man of 31 with a patch of sharkskin sewn to his jacket for sharpening his little knife. He speaks in fractions. | Whoever recovers a body gets the dead sailor's share. He has been pushing dying men off the sick boat and hauling them back himself. The nurse has seen him once.
+- judge | Aunt Rudder | The Prize Deck | A woman of 49 with a great belly and small feet, who uses her own folding seat even in a rowing boat. | She sold the admiral his freedom for the barge and has him aboard still. He rowed out again on his first night ashore, frightened of the width of his bed.
+- inn | Mister Fen Adrift | The Turned Turtle | An eager man of 76, bald except for a curl by each ear. He takes the landside end of every argument. | A prisoner he rescued cast the vote that cost him his command. He wants a new hand to count his old friends aboard before he stands again.
+- mate | Ding Little Skate | The Sail Bin | She is 18, wide through the hips, quick to duck. She dries her hair on the cleanest corner of the mainsail. | Her father sold her brother to the master of a salt junk for life to keep him sober. She wants help sinking the junk so the Fleet can take her brother aboard.
+- mate | Leather Lung Qiu | The Sail Bin | A pearl diver of 34 with pits in his cheeks, he practises holding his breath while others give him advice. | A sunken crew knock for help at night. He can hear them only in his left ear and wants a second diver to help him tell which ship they are under.
+- mate | Fu Anle | The Fat Gull | A plump youth of 17 who took ship in a fish hamper. He insists on a hot breakfast and knows how to get one. | His mother cooked aboard for years without a share of the prizes. He wants to show the next council how much the crew still owe her.
+- master | Boatswain Gou | The Voters' Net | A bent little fellow of 62 with long nails on one hand, who touches a link with each nail before trusting it. | He can haul in any chain he has touched. Smugglers have offered to free his imprisoned wife if he pulls down the chain across Wanghai harbour at noon.
+- master | Loose Shot Qian | The Boarding School | Thirty-eight, close cropped, with one shoulder much higher than the other. He flicks peas across the deck into the mouths of people who talk during drill. | He served on the navy ship sent to find the Fleet. Every autumn he sends in a report that the Fleet has turned north again, just in time to get his old messmates another year of sea pay.
+
+# Ranks
+## Line Hand
+the short blue jacket with a hauling loop on the back and a shell knife
+A Line Hand gets half a share of loot and a whole vote from the first evening. They work in pairs. One looks out for swimmers in trouble while the other feels for the diver's signal to haul them up.
+Ding takes {name} by the loop and lifts them clear of the deck. The stitches hold. She shows them the one stitch to cut to get away from anybody doing that.
+
+## Sounding Lead
+a red sash heavy with lead at one end, worn twice round the middle
+A Sounding Lead may take a boat through the reef, sleep in a dry bunk below water and draw a full share. Before any attack they must swim under the enemy ship and measure how deep she lies so the crew can choose where to strand her.
+Aunt Rudder shows {name} how to press grease into the hollow end of the lead. She sends them out to sound the passage and waits to see whether they bring back sand or splinters of coral.
+
+## Captain Elect
+a hat stiff with tar and a jacket with a loop big enough for two hands
+They stand for command of any ship at the turn of the tide. Even out of office they sit in council and have two shares. On losing a ship they stay on the spot until the sea has given up the last hand.
+The crew tip a basket of shells into {name}'s hat. Two old captains take an elbow apiece to show them just how they will go out of office. They have a practice throw.
+
+# Masters
+## Captain Pu Haixiu
+The Paying Out Steps | Way of Water | 13
+She has the pupil lie in the wash at the bottom step and pull a wave up over their knees after it has gone out. In rough weather they have to fold it back small enough to wash a face.
+Takes: A diver who came up short of a nail with both arms full of somebody else.
+Says: "You'll need a wider stance. Take your feet out of those things."
+Forbids: Stranding an occupied boat by drawing the water out from under it.
+Leaves: She sets the pupil ashore and stays until they have found another ship.
+
+## Boatswain Gou
+The Voters' Net | Way of Chains | 10
+He knots a chain under water and lets the pupil feel along it from the deck with a fingertip on the last link. When they can find his knot he ties it round a swimming man.
+Takes: A hand who felt a faint knock through the anchor cable and stopped the windlass.
+Says: "Hold here. That's my big toe at the other end."
+Forbids: Wearing a closed link round the neck.
+Leaves: He unhooks the pupil's chain from his own and hauls in his end for the last time.
+
+## Loose Shot Qian
+The Boarding School | Way of the Barrage | 8
+He sends a white duck through a passage full of black wooden ducks on strings. The pupil gets two handfuls of gravel to sink the black ones. The duck comes back dry for a bit of liver.
+Takes: Someone who picked the stones out of a wounded boarder and could tell whose hand threw each.
+Says: "Show me where you meant the other handful to go."
+Forbids: Throwing the last stone before seeing where the first has landed.
+Leaves: He opens the sack of spent gravel and picks out every miss for them to take away.
+
+# Tests
+## Bring her alongside
+The Boarding School | 5 | 2
+To become a Sounding Lead, take six new hands in a leaking cutter and board the nearest ship with breakfast for twelve. If anyone goes overboard, get them back before the cook calls for his pot.
+- The defenders throw themselves in, one at each oar, with orders to climb in over the same side when offered help.
+- A prisoner begs for a place in the cutter. His guards will throw breakfast over the side if he gets one.
+- The pot plugs the leak exactly. The man steering offers to sit on the hole while the others board, although he cannot swim.
+- The defenders are all down with the flux. Their surgeon flies the yellow rag and begs for breakfast at the end of a pole.
+
+## The first command
+The Prize Deck | 8 | 3
+To earn the right to stand for captain, bring everyone off a captured junk breaking up on the reef. Save enough dry silk to pay the boarding party too. They owe the innkeeper their entire share.
+- The rowers were sold along with the silk. They beg to hide inside the bales until the buyer has counted the survivors.
+- A navy launch is taking survivors aboard as bait. Its officer throws one back each time the rescuers draw out of bowshot.
+- The silk is dry because a cultivator holds back the sea in the hold. He will let go when his feet leave the planks.
+- The master can sail her off on the high tide. He demands custody of the men who moved the reef lights to wreck her.
+
+# Turns
+## Comb out the weed
+The Voters' Net | 3 | Athletics
+Haul up a belly of net at a time and drag the heavy weed out through a pair of oars.
+- A string of voting shells comes up still tied to a good silver buckle. The crew vote the buckle to {name}.
+- The weed hides a tear wide enough to swallow a captain. The crew have to mend it before the vote can begin.
+
+## Pick the meal out of the seams
+The Sail Bin | 2 | Nature
+Spread the sails and find which of the little white worms eat flax and which go in the bait pot.
+- The cook sends a fine mackerel to the bin with the worm that caught it tucked behind one fin.
+- The worms have eaten clean through the new foresail. The sailmaker brings {name} a needle and a stool.
+
+## Sweeten the drinking casks
+The Fat Gull | 4 | Survival
+Scour the empty casks with hot sand and catch enough of the morning shower to rinse them.
+- Water drawn at dinner tastes of the pear wine the prize ship carried. People come back with bigger cups.
+- A captain finds a little crab in her tea and sends every cask back for another scouring.
+
+## Read the surrender flags
+The Pilot's Chest | 3 | History
+Sort the captured flags by the terms under which each port on the coast will take prisoners home.
+- A whole boatload go free for a bolt of red cloth and stand waving it until the boat is out of sight.
+- One flag means the Fleet will take prisoners in. The harbour sends the boat back with six more mouths to feed.
+
+# Called to account
+## The Second Haul | Aunt Rudder | she
+They put the accused in the dip net on the Prize Deck. Whoever speaks for them takes a handle and lifts. Whoever has a charge to bring lays a wet coil in with them. Aunt Rudder hears the people at the handles first, while they still have the wind.
+- fine: Dividend Yu shaves twenty-five merit off the stick on which he keeps the offender's account.
+- pain: The wet end of a sail tie comes down six times across the seat of the blue trousers.
+- work: For five days they dive after the spoons dropped from the Fat Gull at every meal.
+- shame: At each change of watch they demonstrate how a person in trouble waves, from a basin of water on the Prize Deck.
+- out: The crew cut the loop from their jacket and put them ashore for good. Should they swim out again the crew will take them aboard and put them ashore again.
+
+# Asks
+## An air pocket to oneself
+The Inverted Cup | 4 | 2
+A wounded diver knows where a navy pay boat sank. He can barely speak. Before he dies, {master} asks {name} to fetch him a jar of air from the Cup. Each breath of it will close a little of his wound.
+- A pupil with crushed ribs has paid for ten hours under the dome. Take her last hour of air and she may never dive again.
+- The jar rises so fast it will drag its carrier through stinging jellyfish. Going round them will cost the wounded man precious time.
+- The diver stabbed his partner over the money. The surgeon knows it and will treat him only if he gives up the hiding place first.
+
+## A flag for the wrong sea
+The Low Water Fair | 2 | 1
+The navy still hunts the Fleet in the northern sea. To keep it there, {master} wants {name} to sew a strip of this season's pennant into a northern fisherman's net before he sails home.
+- He wants a written promise that the Fleet will feed his family if the navy catches him lying.
+- He has already told the southern admiral where the Fleet lies. He will change his story for a berth aboard.
+- His creditors have seized the net. They will give it up if he leaves his eldest son to work the debt off.
+
+## A bad place for a vote
+The Voters' Net | 3 | 2
+A captain may be stealing votes for her removal. Before the count, {master} wants {name} to swim under the net and see whether a hidden chain tips the black shells out of their basket.
+- The chain leads to a prisoner locked under the stern. The captain swore he was free. He begs to be hauled up where everyone can see him.
+- It holds up the net itself. A dozen hands are preparing to throw the loser over a hole someone has cut in the mesh.
+- Three divers are taking black shells out through the wicker. They offer a share of the captain's bribe for silence.
+
+# Duties
+## Portion out the red silk
+The Prize Deck | 2 | 1
+The crew vote on shares while the blood is still wet. Divide this morning's red silk before it dries, allowing half a share per Line Hand. Some latecomers say they helped take the ship.
+- The latecomers are widows. Their men died taking the silk and the divers who recovered them have claimed their shares.
+- The last six are enemy swimmers taken on between the boarding and the division. Their rescuers have already cut their own lengths.
+- A wounded weaver has sewn her wages into the hem. She asks for it whole and the first man has his knife in it.
+
+## Fetch the captain's teeth
+The Paying Out Steps | 3 | 1
+The crew threw their old captain overboard this morning and he lost eight false teeth. Find the little bone bridge under the steps before his wedding party lands. He wants to sing to his bride.
+- A mussel seller found the teeth. The captain still owes her for the wedding supper and she wants paying first.
+- A rival candidate caught them in his net. He wants the captain to admit in public that he bought votes.
+- The tide has carried them into a bed of biting shells. The bride offers a pair from her previous husband in return for silence.
+
+## Take supper down hot
+The Fat Gull | 4 | 2
+Swim two skins of broth down to the lookouts on the sunken masts. Have them blow up the empty skins. If either cannot spare the breath, bring both home before their air runs out.
+- Both lookouts breathe through the same reed. One wants to be relieved and the other stands to lose his diving allowance if it comes out.
+- A hungry ray has settled over the hatch. It follows the smell of hot fish closely enough to strip the skin off a knuckle.
+- The lookouts have given their air to a shipwrecked spy. They beg for another skin to keep him alive on the way up.
+
+## Close up the lashings
+The Boarding School | 6 | 2
+Two hulls are knocking together on the ebb. Pass a new cable under both before they beat the air out of the cabins below. There is a cry from the gap at every stroke.
+- A deserter has wedged himself there on a plank. The very men he fled are leaning over the rail with hooks to help him aboard.
+- The sound comes from a split seam in a lower ship. Driving the cable tight will open it wide enough for the trapped air to escape.
+- A navy diver has cut the lashings to free his imprisoned shipmates below. He will help tie up again if they come out first.
+
+## Bring off the boarding party
+The Bent Lady | 7 | 3
+A navy boat followed a supply boat from Keel Up and sank over the Bent Lady. Bring everyone up with the long hooks before the next patrol sees the rescue and finds the Fleet.
+- The officer has chained his men to the benches to keep them from deserting. He will surrender the key only for a promise of freedom.
+- One man's belt has caught on the pin that holds the wreck to the reef. Pull hard and the bow will roll over the others.
+- The marines sank their own boat to get aboard the Fleet. Each has a sword behind his back and orders to take the first ship that rescues him.
+
+# Trial
+is: a turn at the line for another diver and one dive of one's own, down to the Bent Lady for a ship's nail and back on the same breath
+words: div\w*|nails?|wreck|take the line|go down|swim\w*
+begins: {name} steps over the rail into the flat boat and takes a tub between their knees.
+dice: BODY
+end: the nail strikes the bottom of the brass pan, and {host}, takes the slack in both hands and calls for a lime
+## The Outward Boat | morning
+The coxswain rows facing the reef. A line runs through his toes to the tiller. The candidates have the smell of hot tar in their noses and a long view of the rocks going backwards.
+Each pays out a coil behind the boat, swims out along it to the last knot and comes back towing a bundle of cork in a navy coat. A false knot slips under a load. A swimmer who loses the coat has to go back alone through a lane of stinging weed. The white pits it leaves on the face stay white.
+- A navy sailor escaping his captors has slipped inside the coat on {name}'s bundle of cork. He begs to be towed under the stern past the man who put him in irons. That man is steering the boat. He has promised to put any candidate caught helping the prisoner ashore for good.
+- Two lines have tangled. The other swimmer has both round her wrist and the rope is cutting into the flesh. She begs {name} to cut their own line so she can get free. The coxswain has warned everyone that whoever loses a line must swim the whole course again before noon.
++ The coxswain names the person who once trusted {name} with a job they were afraid to take. He has a letter from that person addressed to {name}. He will hand it over now if {name} tells the company how that job ended. Otherwise he means to send it back unopened on the boat leaving for home.
+## The Tending Thwart | noon
+The flat boat rides over a white patch in the green. The diving line runs over a wooden roller worn into deep grooves. Whenever a head breaks water everybody on the thwart gets a slap of spray.
+Each candidate tends the one before them. One pull asks for slack, two to come up. A frightened hand feels two in every jerk of the boat. Haul early and the diver loses their only try. Leave it too late and the first breath they draw on deck may be their last. Whoever drops the line goes in after it.
+- Two pulls come up the line. A rival under the next bench has hooked a foot into a loose coil and is giving it another sharp jerk. He offers {name} his place at the front of the diving queue to haul now and spoil the woman's trial. Under the boat the line has gone quite still.
+- A diver went down with a knife to prise the navy badge off the bow for his father. Now his brother tells {name} that the badge holds the split bow together. He offers a gold piece to haul early. His brother will lose his only try, but the next diver may have a wreck to dive to.
++ Before going down the diver offered to pay off an old debt that once drove {name} from home. He wants time to prise a silver plate off the wreck even if he panics and signals to come up. Two hard pulls strike {name}'s palm. His wife leans over the side to watch for him.
+## The Lady's Lap | afternoon
+There is a short drop through warm water and a much longer one through cold. Green hair floats clear of the lady's forehead. Her apron lies open under the ribs of the bow, full of rust.
+Dive once with a line round the waist. Bring up a nail on one breath. The easiest nails lie in the carved lady's lap, where the ribs of the bow can catch a jacket. Two sharp pulls bring a diver straight up. Taking air from a wreck saves a life and ends that person's trial.
+- A sailor caught by his jacket loop on a spike holds out a nail to {name}. He wants to climb on their back for the ride up. The red thread in the line means it can carry only one. Cutting his jacket free will take both hands and the last of a breath.
+- A passing ray sweeps the loose nails into a crack. A man under the bow offers {name} a breath from his pocket of air to stay and help lift a beam off his legs. Taking it ends the trial. He points up at the boat and shakes his head when he sees how far it is.
++ The mark on a plank is the one {name} used to burn into timber at home. Behind it someone is tapping out the signal for help they learnt there. The last nail holds the plank over a pocket of air. Pull it and the air will escape. Swim up for help and the nail stays behind.
+
+# Bouts
+name: The Parting of the Ships
+hour: 14
+host: Loose Shot Qian
+comer: a shore fighter with grit glued to the soles and a dry change on the rail
+about: Each fighter has a blade of the steering oar to start on. The crews haul their ships apart by inches until somebody goes in or yields. A winner has to get the loser back aboard. On days of heavy seas the crowd pays good money for places down in the catching boat.
+between: They float face up in a sail full of warm water while the ship's doctor combs the bruises out into the folds, and an hour later they are whole again
+
+# Sale
+name: The Salt Share
+hour: 16
+about: The Fleet sells captured goods too large to cut into shares. Each bidder ties a name to a bundle of merit sticks and drops it through the mesh of a dip net. The largest bundle buys the prize. The clerk returns the rest and divides the winning bid among the crew.
+
+# Rooms
+is: the captains' cabins
+custom: A claimant brings a dry pillow to the cabin and knocks with it. The holder takes the other end out on deck. After the bout the winner beats it over the rail and makes the bed.
+contest: bout
+## The Hen Captain's Cabin
+1 | Way of the Barrage
+Mother Pin Ma | A farm woman of 35 in a jacket full of little holes, with an egg tucked under her chin. | Her son is standing against her for captain. She means to vote for him and leave the hens in his care.
+A snug box under the high poop with nests built all along the roof. The hens scratch loose the grains of qi caught in the ship's caulking and they fall on the sleeper in a fine warm shower.
+Its rule: The little brown hen comes through at first light to lay in the captain's hat. A tenant of lesser rank has to borrow one.
+## The Long Stern Walk
+3 | Way of Chains
+Twelve Fathom Mo | A tall youth of 23 with a dragging step and a grin full of little gold repairs. | He lost the use of his left foot saving the anchor. He needs someone to work the heavy chain for him before his crew find out.
+A cot hangs on chains across the whole stern gallery. Each swell sends a gentle pull from head to heel, easing the knots that stop qi passing along the spine.
+Its rule: Leave by the far end of the gallery after checking both chains for wear, even when a swell brings that end under water.
+## The Dry Dock
+5 | Way of Water
+Sedge Hat Qu | A woman of 42 with a green plait and a lotion for every sort of salt sore. | She crept aboard a captured ship and let the prisoners swim ashore. One has returned to ask her to free his wife too.
+Under six fathoms of brine stands a bed with a tent of air over it. The weight on top smooths the breath out so long and thin that a whole night's cultivation fits in one turn of the tide.
+Its rule: Slip out feet first through the narrow opening at the foot of the bed. Sit up too fast and the tent spills a night's air.
+## The Admiral's Dining Cabin
+8 | Way of the Barrage
+Rear Captain Suihe | He is 57, dresses in captured brocade and likes to have people tell him how well it fits. | He used to sew for the admiral, who now wants a chart of the Fleet sewn into his coat. He means to give him last year's chart.
+At the head of a table set for forty the tenant faces forty arrow holes. Each admits a fine jet of water rich in qi from a spring under the reef. A trained fighter can turn them all aside with one breath.
+Its rule: At high water the forty captains come to dinner. The tenant serves them all and must hear every complaint about the food.
+
+# The first evening
+## At the Turned Turtle a woman offers {name} the finest swinging bed for their place over the slit in the floor. Her husband escaped from a navy prison and she means to haul him through the slit tonight before the patrol comes. Mister Fen, the landlord, has offered money for the man alive or dead. He is coming along the row to check that everyone is in the right bed. A switch will cost both guests their lodging if he catches them.
+- Mister Fen is the man's father. He wants his son home to bury him beside his mother if he is dead. He will pay for the rescue.
+- She has agreed to lead a navy party to anyone willing to shelter a fugitive. The first hands through the slit will be seized and put in irons.
+## A salt runner at the Turned Turtle offers {name} a lead fish to wear on tomorrow's dive. The weight will take them straight to the wreck. It may also keep them there. In return he wants the name of the person who will hold their line. He says he can teach that person how to shake the weight off on the way up. The last boat out to the Fleet is taking passengers now.
+- The runner wants his own daughter to win the last berth. He will pay the tender to haul {name} up before they reach the wreck.
+- He has lost a son to a faulty catch on a lead fish. He wants the tender to see it fail in front of witnesses before the seller leaves town.
+
+# The sect
+## On {name}'s first night guarding the spare sails, {who} brings in the navy admiral who sold his barge for his freedom. The crew blame him for sinking their ship and are searching for him with knives. If {name} hides him among the sails until the shore boat comes, {who} will take their next watch. The sailors at the door have an order to take up the very sail the admiral has crawled inside.
+- The admiral ordered the sinking. He has promised {who} a navy pardon for desertion if he gets ashore, and they mean to send him straight to his own men.
+- The crew's captain sank the ship for the money he was owed on her loss. The admiral saw him do it. {who} wants him alive to give evidence.
+## A black shell lands in {name}'s rice. At the last boarding the captain made everyone rescue enemy sailors while the prize sailed away. Now {who} wants the whole mess to vote her out with black shells. Anyone who shows a black shell going into the basket can count on a place in the next raid. The captain is handing out new knives she bought with the sale of her house to cover the lost shares.
+- The captain knows nothing of the offer. Her rival has promised {who} command of the next raid for delivering the votes. He means to leave every dissenter ashore.
+- The prize ran aground within the hour. The captain sold it and kept most of the money. {who} has the bill of sale and will show it if challenged.
+## A pair of boots sticks out of the skin meant to carry broth down to the sunken ships. A man inside has paid {who} to take him to his wife on the lower watch. He cannot swim. Help carry him and {name} gets half the fare, enough for a new jacket. The cook needs the skin for supper and is about to pull out the funnel through which the man breathes. Without a ride he says he will jump.
+- The Fleet broke up his wife's ship for firewood. He knows she died aboard and wants to carry her bones home. {who} will give back the fare if the cook lends a boat.
+- His wife paid the cook to keep him away after he broke her arm. The cook recognises the boots and will call the watch the moment he sees the man's face.
+
+# Corners
+- The Widows' Beach has five stools facing seawards and a new one being made out of a floating door.
+- At the Knee Yard the pilot tries out wooden feet by kicking a row of melons with prices on them.
+- Inside a broken mast a fish smoker hangs up strips of shark and dries the village letters on the same hooks.

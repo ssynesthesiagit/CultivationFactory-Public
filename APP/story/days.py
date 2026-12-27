@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, mind, mortal, mysteries, roads, spirits, treasures, war
+from . import afar, beasts, book, houses, mind, mortal, mysteries, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -284,11 +284,14 @@ def _held(world: World, land: dict, day: int) -> None:
     """A great day that no player had a part in: somebody won, somebody bought, somebody came back with something."""
     if not (what := great(day * DAY)):
         return
+    lives = {one["data"]["sect"] for one in world.things("kind='player' AND state='' AND region=? AND json_extract(data,'$.house') IS NOT NULL", land["key"])}
+    others = [mortal.region(house) for house in houses.every(land["key"]) if house in lives]
     if what == "war":
-        if (world.setting("held") or {}).get((this := war.breaks(world, land, day * DAY))["place"]) != day:
-            war.passes(world, land, {**this, "push": 0, "left": this["strong"]}, day * DAY)
+        for each in (land, *others):
+            if (world.setting("held") or {}).get((this := war.breaks(world, each, day * DAY))["place"]) != day:
+                war.passes(world, each, {**this, "push": 0, "left": this["strong"]}, day * DAY)
         return
-    for kind in land["standing"].values():
+    for kind in (*land["standing"].values(), *(each["standing"]["disciple"] for each in others)):
         event = kind.get("sale" if what == "opening" else what)
         if not event or (world.setting("held") or {}).get(event["at"]) == day:
             continue
@@ -323,10 +326,15 @@ def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int)
     return treasures.lay(world, prize, one["id"], one["region"])
 
 
+@lru_cache(maxsize=None)
+def _posts(key: str) -> set[str]:
+    """Whoever takes in the candidates and keeps the books, in every house of a land."""
+    return {name for house in (key, *houses.every(key)) for land in [mortal.region(house)] for name in (land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values()))}
+
+
 def needed(world: World, land: dict, one: dict) -> bool:
     """Whoever takes in the candidates, keeps the books, is suspected of what nobody can explain, or is out on an errand with a player does not die on the side."""
-    keep = [land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())]
-    return one["name"] in keep or "riddle" in one["data"] or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
+    return one["name"] in _posts(land["key"]) or "riddle" in one["data"] or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))
 
 
 def deal(world: World, one: dict, other: dict) -> dict:
