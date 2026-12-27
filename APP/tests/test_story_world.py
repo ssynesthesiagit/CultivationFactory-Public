@@ -312,7 +312,11 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     seen = play.act(who, "TIME | 1 minute\nHEAL | you | a bandage", kind="cling")  # written down only now, and there is nothing left to hold on to
     assert "dying" not in world.thing(who["player"])["data"] and "error" not in seen["live"]
     play.act(who, "Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Kuang Ren | an outer disciple, twenty-two | | here")
+    stood = world.now, world.thing(who["party"])["data"]
+    seen = play.act(who, "The step is iced over.", text="I take a good look around.")  # the same as the button: the story stands still
+    assert seen["lines"][-1]["kind"] == "look" and stood == (world.now, world.thing(who["party"])["data"])
     seen = play.act(who, "Athletics | fair | name | Kuang Ren | plain | to throw Kuang Ren off the step", "He yawns.", "TIME | 1 minute")
+    assert "leans on the gate. The step is iced over." in play.asked[-3] and "iced over" in play.asked[-2]  # what a roll costs follows from all that has been told there
     ren = world.named("Kuang Ren", "person")["id"]
     assert " against 22: failure" in play.asked[-2] and "Kuang Ren thinks less of" in seen["lines"][-2]["text"] and world.bond(ren, who["player"]) == -1  # a mortal lays hands on a cultivator
     purse, now = seen["you"]["coin"], world.now
@@ -328,7 +332,7 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     play.act(who, kind="cling")  # two rolls of 1 are four failures
     seen = play.act(who, "The well rope stops.", "TIME | 1 minute", kind="cling")
     assert seen["you"]["state"] == "dead"
-    play.act(who, "Rain.", "HEAL | you | a miracle")
+    play.act(who, "Rain.", "HEAL | you | a miracle", "They fell, and it rained.")  # by now the oldest lines are summed up
     assert play.game.world.thing(who["player"])["state"] == "dead" and play.game.lives()[0]["state"] == "dead"
 
 

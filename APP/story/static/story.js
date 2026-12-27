@@ -250,7 +250,7 @@ async function play(player) {
       const before = view.fight?.match, last = view.lines.at(-1)?.id || 0;
       if (!await see(player, mine)) return;
       show();
-      const fresh = taste.every && view.lines.find(line => line.kind === "gm" && line.id > last);
+      const fresh = taste.every && view.lines.find(line => ["gm", "look"].includes(line.kind) && line.id > last);
       if (fresh) read(fresh.id);
       if (view.fight?.match && !before && view.fight.mine !== null) board();
     }
@@ -309,7 +309,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice")), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice")), offered.length > 0 && view.lines.findLast(line => ["gm", "look"].includes(line.kind)).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -501,6 +501,7 @@ function drawn(lines) {
   for (const line of lines) {
     if (line.kind === "note" && line.who && line.who !== view.you.id) continue;  // it is for the player whose character it is about
     if (line.kind === "gm") out.push(passage(line.text, line.id), ...line.data?.picture ? [picture(line.id)] : []);
+    else if (line.kind === "look") out.push(passage(line.text, line.id));
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
