@@ -10,7 +10,7 @@ import traceback
 
 from combat.busy import busy
 
-from . import afar, arena, arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, scars, sect, souls, standing, stones, treasures, trial, voice, walls, war
+from . import afar, arena, arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, scars, sect, souls, standing, stones, treasures, trial, voice, walls, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -34,18 +34,18 @@ SETTLED = {
     **dict.fromkeys(("chore", "hearing", "pupil", "petition", "quit"), ["TIME", "REST", "GO", "COIN", "HEAL"]),
     "buy": ["TIME", "REST", "COIN", "ITEM"],
     **dict.fromkeys(("bouts", "sale", "bid", "sell", "war", "yard", "stone", "cut", "deal", "hall", "sign", "cave", "door"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"]),
-    **dict.fromkeys(("trace", "accuse"), ["TIME", "REST", "GO", "COIN"]),
+    **dict.fromkeys(("trace", "accuse", "side"), ["TIME", "REST", "GO", "COIN"]),
     "study": ["TIME", "REST", "GO", "COIN"],
     "rise": ["TIME", "REST", "GO", "COIN", "HEAL"],
     "settle": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("cross", "travel", "fathom", "track", "gather"), ["TIME", "REST", "GO", "COIN"]),
     "eat": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
-ROOM = {**dict.fromkeys(("cross", "gate"), "180 to 240 words, in four"), **dict.fromkeys(("travel", "hall", "sign", "cave", "door", "trace", "accuse"), "150 to 210 words, in three or four")}  # a passage of this kind has more to tell than the others
+ROOM = {**dict.fromkeys(("cross", "gate"), "180 to 240 words, in four"), **dict.fromkeys(("travel", "hall", "sign", "cave", "door", "trace", "accuse", "side"), "150 to 210 words, in three or four")}  # a passage of this kind has more to tell than the others
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
-ENDS = {"bouts": days.won, "killing": days.struck, "war": war.decided, "hunt": beasts.hunted}  # what becomes of a fight where no player was
+ENDS = {"bouts": days.won, "killing": days.struck, "war": war.decided, "clash": powers.fought, "hunt": beasts.hunted}  # what becomes of a fight where no player was
 GOES = ("climb", "part", "join")  # with these somebody leaves the others or comes to them
 APART = ("ask", "look")  # with these the story stands still
 WAKING = threading.Lock()  # a new page is read once: the first world reads it, and the others take it over
@@ -294,7 +294,7 @@ class Table:
                 if away := bool(threat) and kind not in danger.STAYS:
                     kind, text = "you", danger.AWAY.format(foe=world.thing(threat["who"])["name"])
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and folds.fits(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | doors.meant(scene) | mysteries.meant(scene, text) | forming.meant(scene, text) | manuals.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, text) | herbs.meant(scene, text))))
+                meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and folds.fits(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | doors.meant(scene) | mysteries.meant(scene, text) | powers.meant(scene, text) | forming.meant(scene, text) | manuals.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, text) | herbs.meant(scene, text))))
                 if meant and kind == "you":
                     kind, text = meant
                 if kind in ("rest", "sleep") and walls.barred(scene):
@@ -900,6 +900,9 @@ class Table:
     def _accuse(self, party_id: int, scene: gm.Scene, name: str) -> str:
         return self._told_and_marked(party_id, scene, mysteries.accuses, name)
 
+    def _side(self, party_id: int, scene: gm.Scene, title: str) -> str:
+        return self._told_and_marked(party_id, scene, powers.sides, title)
+
     def _sign(self, party_id: int, scene: gm.Scene, how: str) -> str:
         return self._told_and_marked(party_id, scene, halls.decides, how)
 
@@ -1114,7 +1117,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one),
-            "standing": standing.view(scene), "sect": sect.view(scene), "scars": scars.view(scene), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "sect": sect.view(scene), "scars": scars.view(scene), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene), "cities": crossing.cities(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),

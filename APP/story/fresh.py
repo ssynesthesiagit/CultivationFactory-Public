@@ -14,7 +14,7 @@ import re
 from threading import Lock
 from typing import NamedTuple
 
-from . import atlas, book, mortal, trial, war
+from . import atlas, book, mortal, powers, trial, war
 
 LOW, MANY = 4, 4  # when fewer than so many of a kind are waiting, so many are written
 NAME = 80  # so many letters of a text tell it from every other
@@ -87,6 +87,15 @@ Then one line that begins with "Before:", 20 to 40 words: what people have been 
 Then one line of 45 to 75 words, on the day itself: who has come and how, what they want of exactly this place, why nobody can let them have it, and who has called everybody out.
 Then three lines with a dash, 15 to 35 words each: what may really be behind it. Each of them turns the war over, they exclude each other, and they say plainly who did what and why.
 Then one line that begins with "Held:" and one that begins with "Lost:", 15 to 30 words each: what is said everywhere after a fight in which many have died on both sides, if this side has held the place, and if it has lost it. Whatever these say has to be true whichever of the three was behind it."""
+PLOT = """A scheme is what one powerful house does to another behind everybody's back, in a town that belongs to the other. It may be any two houses and any town of this land. Write the {one} for the house that is behind it, the {other} for the one at which it is aimed, and {town} for the town, in curly brackets; the game puts the names there. You may also write {home} for the town of the {one}, and the {under} for the criminals of {town}. Everybody else is called by what they are, without a name, and no town has a sea or a mountain that it might not have.
+It takes three weeks, and nobody is told of it. Most people never notice more than something odd.
+First what people in the street call it, three to six words, as a harmless curiosity or a complaint.
+Then the line that stands behind the number, with its size and with what comes of it, copied as it is. "none" means that nothing is different afterwards but what the last line says. "friends": the two houses are bound to each other then, and "foes": they are enemies. "war": they go to war. "serves": the {other} have to serve the {one}. "head": whoever rules the {other} is gone, and somebody else sits there. "office" and a job: the {one} have taken over this job of the state in {town}.
+Then the truth in one line of 50 to 80 words, plainly and in the order in which it happens: what the {one} want and why, whom they use for it, what these people do step by step, and what has happened in the end. It is one idea that a clever person would really try, and it may even be good for the town.
+Then three lines with a dash, 15 to 32 words each: what anybody in the town can see of three steps of it, one after the other. Each looks like chance, bad service or gossip. They name neither house, and nobody in them guesses anything. Whoever has read the truth sees at once why it had to happen.
+Then three lines that begin with "> ", for somebody who asks and digs: a place, two to five words as on a map, then | and 25 to 48 words on what can be seen, touched, read or heard there. The first shows that it is no accident. The second leads to whoever does it with their own hands. The third leads from there to the {one}, and names them. None of them explains itself.
+Then one line that begins with "Done:", what people say when it has worked, and one that begins with "Failed:", what they say when it has gone wrong, 18 to 40 words each.
+Then one line that begins with "Since:", 8 to 25 words: what is different in {town} from now on, if it has worked."""
 
 SEX = re.compile(r"\b(s?he|his|hers?|him|\w*woman|\w*man|wife|widow|\w*daughter|son|\w*mother|brother|sister|lady|lord|bride|beauty|nun|monk|priest|boy|girl|child|twins|couple)\b")  # what the game rolls
 DEEP = ("What lives there could be got the better of by a beginner with courage", "What lives there kills most of those who go in", "What lives there has killed strong cultivators, and what they carried lies about at the mouth",
@@ -239,6 +248,19 @@ def kinds(key: str) -> dict[str, Kind]:
                     lambda one: "\n".join([f"## {one['title']}", one["truth"], one["about"], *(" | ".join((f"{{{name}}}", *what)) for name, what in one["who"].items()), _dashed([" | ".join(clue) for clue in one["clues"]]), f"If nobody finds out: {one['end']}"]),
                     rolls, reads)
 
+    def plot() -> Kind:
+        books = [powers.scheme(*block) for land in ("everywhere", key) for block in _blocks((book.REGIONS / f"{land}_plots.md").read_text(encoding="utf-8"))]
+
+        def rolls() -> dict:
+            size, effect = chance.choice([(one["size"], one["effect"]) for one in books])
+            return {"size": size, "effect": effect, "made": f"{size} | {effect}\nHow it is done: {roll('Schemes')}, or: {roll('Schemes')}. What is behind it: {roll('Motives')}{_page(key)}"}
+
+        def reads(rolled: dict, head: str, rows: list[str], ways: list[str]) -> dict | None:
+            one = powers.scheme(head, rows[:1] and [f"{rolled['size']} | {rolled['effect']}", *rows[1:]], ways)
+            return one if one and _holds(" ".join((one["truth"], *(text for clue in one["clues"] for text in clue))), {"one", "other", "town"}, {"home", "under"}) and _holds(" ".join((head, *ways)), set(), {"town"}) and _holds(" ".join((one["done"], one["failed"], one["since"])), set(), {"one", "other", "town", "home"}) else None
+
+        return Kind(PLOT, {"one", "other", "town"}, books, lambda one: "\n".join((f"## {one['title']}", f"{one['size']} | {one['effect']}", one["truth"], _dashed(one["signs"]), *(f"> {' | '.join(clue)}" for clue in one["clues"]), f"Done: {one['done']}", f"Failed: {one['failed']}", f"Since: {one['since']}")), rolls, reads)
+
     def battle() -> Kind:
         def rolls() -> dict:
             place, ours = chance.choice([name for name in about if name not in (land["start"], land["sect"])]), chance.randint(9, 15) * 5
@@ -266,7 +288,7 @@ def kinds(key: str) -> dict[str, Kind]:
             out[part] = matter(part, where, who)
     if "/" in key:
         return out | {"duties": errand("duties", ERRANDS["duties"])}
-    out |= {"mystery": riddle(), "war": battle()}
+    out |= {"mystery": riddle(), "plot": plot(), "war": battle()}
     for kind, where in ERRANDS.items():
         out[kind] = errand(kind, where)
     return out | {"hidden": place()}
@@ -286,13 +308,16 @@ class Shelf:
     def _keep(self, now: dict) -> None:
         self.file.write_text(json.dumps(now, ensure_ascii=False), encoding="utf-8")
 
-    def take(self, key: str, kind: str):
-        """One that has not happened in any world, as often out of the books as new. The last of the books are kept for when nothing new is there, and after that they begin again."""
+    def take(self, key: str, kind: str, fits=lambda one: True):
+        """One that has not happened in any world and that ``fits``, as often out of the books as new. The last of the books are kept for when nothing new is there, and after that they begin again."""
         key = key if kind in kinds(key) else key.partition("/")[0]
         with LOCK:
             now, books = self._read(), kinds(key)[kind].books
-            waiting, left = now["waiting"].get(f"{key} {kind}", []), [one for one in books if name(one) not in now["told"]]
-            one = waiting.pop(0) if waiting and (len(left) < len(waiting) or mortal.chance.random() < 1 / 2) else mortal.chance.choice(left or books)
+            waiting, left = ([one for one in some if fits(one)] for some in (now["waiting"].get(f"{key} {kind}", []), [one for one in books if name(one) not in now["told"]]))
+            if waiting and (len(left) < len(waiting) or mortal.chance.random() < 1 / 2):
+                now["waiting"][f"{key} {kind}"].remove(one := waiting[0])
+            else:
+                one = mortal.chance.choice(left or [one for one in books if fits(one)])
             now["told"].append(name(one))
             self._keep(now)
         return one

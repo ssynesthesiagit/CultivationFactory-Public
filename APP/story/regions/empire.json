@@ -85,8 +85,8 @@
   "primer": [
     "Shenzhou is an ancient empire, rich, crowded and rotten. Everything has a form, a fee and a hand held out for the bribe. Its tools are old: paper, bronze, barges, oil lamps, the abacus, the ox. There is no gunpowder weapon and no machine finer than a lock gate. Under the paper stand clan halls, ancestor tablets, magistrates, kowtows and Face. The law is real, exact and for sale. People survive by owing the right person.",
     "The world is dark and does not forgive. The strong take from the weak and call it order. Kindness exists, costs the one who shows it, and is remembered for years. The poor sell their hair, their names and their children. People joke about it, drily, because they have to live here. Things that should stay dead are fed at the back door.",
-    "Qi is power, and the state owns it. The Vermilion Audit maps the dragon veins, taxes what flows from them and keeps the census in red archive halls. Doctrine is the Five Phases: Wood, Fire, Earth, Metal, Water. Unregistered cultivation is a crime called an untaxed root, and the whole family pays for it. The Jade Curtain, the secret police, is spoken of quietly or not at all.",
-    "Mortals are most of the world. They dig, haul, cook, copy and bury. Cultivators are rare, watched and owed deference, and one of them can kill a street and be fined for the paving. Mortals have one hold over them: the right seal on the right paper.",
+    "Qi is power, and cultivators run the state. The Vermilion Audit maps the dragon veins, taxes what flows from them and keeps the census in red archive halls. Doctrine is the Five Phases: Wood, Fire, Earth, Metal, Water. Unregistered cultivation is a crime called an untaxed root, and the whole family pays for it. The Jade Curtain, the secret police, is spoken of quietly or not at all.",
+    "Mortals are most of the world. They dig, haul, cook, copy and bury. Cultivators are rare, watched and owed deference, and one of them can kill a street and be fined for the paving. Mortals have some hold over them through money and the right seal on the right paper.",
     "The White Lotus Cloud Granary is a great sect of food, medicine and floating rice terraces. It feeds nine canal cities and never lets them forget it. In trial season it takes mortals with nobody behind them, because it needs hands. Its trial opens at every dawn of the season, at the foot of the Cloud Stair above Baizha. Most candidates fail. Some die.",
     "Baizha, the White Lock, is the canal town under the terraces: weigh-locks, grain barges, boarding houses, pawnshops, trial tutors, bookmakers taking bets on who comes down in a basket."
   ],
@@ -153,7 +153,7 @@
   "factions": [
     {"name": "White Lotus Cloud Granary", "about": "Great sect of food, medicine and floating rice terraces. Runs the trial at the Cloud Stair."},
     {"name": "Vermilion Audit", "about": "The Empire's census, tax and registration service. Keeps the red archive halls and takes gifts at every window."},
-    {"name": "Jade Curtain", "about": "The secret police. Officially the inspectorate of post roads."},
+    {"name": "Jade Curtain", "about": "The secret police. Its green caps are officially inspectors of the post roads."},
     {"name": "Wet Rope", "about": "The lock gang. It hauls, smuggles, lends and drowns, and has a seat at the magistrate's new year dinner."}
   ],
   "reigns": ["Settled Waters", "Full Granaries", "Quiet Drums", "Obedient Rivers", "Long Autumn", "Clear Mandate", "Ten Thousand Seals", "Mended Sky", "Straight Roads", "Kind Winter", "Answered Prayers", "Even Scales", "Golden Ledgers", "Returned Virtue", "Open Gates", "Still Mountains", "Seven Harvests", "Deep Wells", "White Cranes", "Lasting Calm", "Unbroken Jade", "Heaven Assents", "Swept Courtyards", "Red Sunrise"],

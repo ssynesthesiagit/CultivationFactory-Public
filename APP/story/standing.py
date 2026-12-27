@@ -98,6 +98,8 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I go through the lanes and ask who has heard the bell at night", "Look into The Bell With Five Guesses"),
     ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I get up on the well and say before everybody that it was Pang Dali", "Accuse Pang Dali"),
     ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I ask Wen Daiyu if they had anything to do with it", "NOTHING"),
+    ("Count the lamps on Reed Street (pays 3 merit); Look into Geese on the Wrong Pond (Somebody has painted the feet of the magistrate's geese yellow)", "Why does anybody paint a goose? I ask the boy who feeds them", "Look into Geese on the Wrong Pond"),
+    ("Count the lamps on Reed Street (pays 3 merit); Look into Geese on the Wrong Pond (Somebody has painted the feet of the magistrate's geese yellow)", "I look for the magistrate and ask about my papers", "NOTHING"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "Seven silver for the cat. Put it under the saw", "The Sleeping Cat"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the cheapest one", "The Barrel"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the most expensive one", "The Priest"),

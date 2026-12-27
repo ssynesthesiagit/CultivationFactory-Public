@@ -39,6 +39,9 @@ Under the clans there is another land, with its own councils, taxes and manners.
 ## Shinobi
 They look like the person one has just bought radishes from. A shinobi is raised in a village that no map shows, sold for a season, and called back by a sign that means nothing to anybody else: a fan in the wrong month, a knot, a child's song. They walk on what others think of as a wall and can stop the heart for the length of a prayer. They are taught to want nothing. Those in whom it does not take are the dangerous ones, and the village sends somebody after them, usually a sister.
 
+## Hiring a shinobi
+One speaks to somebody who speaks to somebody. The one in the middle keeps a bath house or sells needles, takes a tenth, and has forgotten both faces by evening. A letter out of a locked room costs 15 GT, a whole season in somebody's kitchen 40. A death costs more than most people own, and they want to hear the reason as well. The same secret is sold once and never again. Whoever wants to hire them against the man who hired them yesterday is told so, politely, before he pays. Every lord condemns them aloud on the first day of the year. Secret: once a year, at a wedding among salt boilers, the heads of a few villages sit at the last table and agree on which lord has become too strong. In the year after that he has bad luck with everything.
+
 ## Peace and war
 There has been no war for longer than anybody has lived. There are "visits", "corrections" and "a misunderstanding at the bridge", with up to three hundred dead. They are fought by the calendar, outside of harvest, after a letter. Burning a village is considered rude. What everybody is afraid of is the Empire. On each headland stands a watch fire with dry wood beside it, and an old man who is paid to look west.
 

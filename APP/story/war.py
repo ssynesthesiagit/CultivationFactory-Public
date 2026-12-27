@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import afar, days, fight, houses, mind, mortal, standing, treasures
+from . import afar, days, fight, houses, mind, mortal, powers, standing, treasures
 from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
@@ -54,19 +54,19 @@ def breaks(world, land: dict, at: int) -> dict:
     this, known = str(at // DAY // (2 * days.SEASON)), world.setting(f"war {land['house']}", {})
     if this not in known:
         last = dict([*known.items()][-1:])
-        known = last | {this: world.fresh.take(land["key"], "war") if land["house"] == land["key"] else _feud(land, [one["event"] for one in last.values()])}
+        known = last | {this: world.fresh.take(land["key"], "war") if land["house"] == land["key"] else _feud(world, land, [one["event"] for one in last.values()])}
         with world.saving():  # a page only looks, and what it was shown has to hold
             world.set(f"war {land['house']}", known)
     return known[this]
 
 
-def _feud(land: dict, last: list[str]) -> dict:
-    """Another house of the land comes against this one."""
+def _feud(world, land: dict, last: list[str]) -> dict:
+    """Another house of the land comes against this one: the one with which it is at war (powers.py), or whichever it is this time."""
     one = mortal.chance.choice([one for one in wars("everywhere") if one["event"] not in last])
     foe = mortal.region(mortal.chance.choice([house for house in (land["key"], *houses.every(land["key"])) if house != land["house"]]))
-    names = {"house": land["sect"], "town": land["map"]["town"], "foe": foe["sect"], "foetown": foe["map"]["town"], "colours": foe["standing"]["disciple"]["wears"]}
+    names = {"house": land["sect"], "town": land["map"]["town"], "foe": foe["sect"], "foetown": foe["map"]["town"], "colours": foe["standing"]["disciple"]["wears"]} | (strife := powers.against(world, land))
     said = lambda text: text.format(**names)
-    return one | {"place": land["spots"][one["place"]], **{part: said(one[part]) for part in ("kind", "leads", "about", "before")}, **{part: [*map(said, one[part])] for part in ("whys", "ends")}}
+    return one | {key: strife[key] for key in ("strife", "side") if strife} | {"place": land["spots"][one["place"]], **{part: said(one[part]) for part in ("kind", "leads", "about", "before")}, **{part: [*map(said, one[part])] for part in ("whys", "ends")}}
 
 
 def _homes(land: dict) -> list[dict]:
@@ -297,6 +297,8 @@ def _settled(world, land: dict, war: dict, at: int, about) -> None:
     result, spot = war["ends"][_held(war)], world.named(war["place"], "place")["id"]
     world.happened(result, place=spot, region=land["key"], reach="region", about=about, at=at)
     world.note(spot, result.rstrip("."))
+    if "strife" in war:
+        powers.counts(world, land, war["strife"], war["side"] if _held(war) else 1 - war["side"], at)
 
 
 def ends(scene, about=()) -> None:

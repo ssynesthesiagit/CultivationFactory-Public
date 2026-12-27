@@ -19,7 +19,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -167,7 +167,7 @@ class Sheets:
         return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
 
 
-LEFT = pace.left
+LEFT, GOES_ON = pace.left, powers.goes_on
 
 
 def begun():
@@ -218,6 +218,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1), [world.set(f"great {each}", 9999) for each in mortal.LANDS]))  # the first afternoon, nothing before it, and no land has a great beast
     monkeypatch.setattr(hidden, "falls", lambda chance: False)  # nor does anybody stumble on anything
     monkeypatch.setattr(mysteries, "BEGINS", 0)  # and nothing happens that nobody can explain
+    monkeypatch.setattr(powers, "goes_on", lambda *_: None)  # and the powerful leave each other alone
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
     class Play:
@@ -2733,6 +2734,64 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     assert shows() == (new["data"]["pays"] // mysteries.PAYS - 1, items + 1) and world.thing(new["id"])["state"] == "solved" and world.thing(culprit["id"])["hidden"] == new["hidden"] and now["riddles"] == [] and world.thing(culprit["id"])["place"] == world.named(now["place"]["name"], "place")["id"]
 
 
+def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_who_has_the_say(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(danger, "hunts", lambda scene: None)  # whoever has been crossed may come back for that
+    who, world = disciple(play)
+    empire, seen, scene = mortal.region("empire"), lambda: play.game.view(who["party"], who["player"]), lambda: gm.Scene(world, who["party"], who["player"])
+    home, tie, said = empire["map"]["town"], lambda one: powers.ties(world, "empire").get(powers._pair(one["data"]["home"], one["data"]["town"])), lambda text: world.one("SELECT reach FROM event WHERE text=?", text)
+
+    def begins(effect):
+        """A scheme that ends like this, where the character is."""
+        with monkeypatch.context() as now, world.saving():
+            now.setattr(powers, "FITS", {what: ("", "friend", "foe") for what in powers.FITS})
+            now.setattr(world.fresh, "take", lambda key, kind, fits: next(one for one in fresh.kinds(key)[kind].books if one["effect"] == effect))
+            now.setattr(mortal.chance, "choices", lambda among, weights: [among[0]])
+            return world.thing(powers.begins(world, empire, home, world.now))
+
+    one = begins("friends")
+    data, clues = one["data"], one["data"]["clues"]
+    assert data["town"] == home and "{" not in str(data)[1:] + one["name"] + one["hidden"] and seen()["schemes"] == [] and said(data["signs"][0])["reach"] == "town" and data["signs"][1] not in one["about"]
+    assert one["hidden"] in powers.page(scene()) and "knows nothing of it." in powers.page(scene()) and one["hidden"] not in str(seen())
+    assert not powers.meant(scene(), "I sit down and drink my tea") and f"Look into {one['name']}" in powers.meant(scene(), f"I ask somebody about this: {data['signs'][0]}")
+    for number, (place, clue) in enumerate(clues):
+        with world.saving():
+            unthreatened(world, who)
+        now = play.act(who, "A thing.", "TIME | 1 minute", kind="trace", text=one["name"])
+        assert clue in play.asked[-2] and (one["hidden"] in play.asked[-2].split("(")[-1]) == (number == 2) and now["schemes"][0]["found"][-1] == {"place": place, "text": clue} and ("truth" in now["schemes"][0]) == (number == 2)
+    warn, aid = now["schemes"][0]["sides"]
+    with world.saving():
+        unthreatened(world, who)
+    now = play.act(who, "They listen.", "TIME | 1 minute", kind="side", text=warn)
+    assert one["hidden"] in play.asked[-2] and world.thing(one["id"])["state"] == "failed" and said(data["failed"]) and not said(data["done"]) and now["schemes"] == [] and tie(one) == "foe" and now["you"]["coin"] >= 100 * powers.PAYS[data["size"]]
+    assert world.one("SELECT 1 FROM bond WHERE toward=? AND score <= -5", who["player"])
+
+    one = begins("serves")  # nobody has looked into this one
+    with world.saving():
+        world.change(one["id"], data=one["data"] | {"shown": 3})
+        powers._ends(world, empire, world.thing(one["id"]), world.now, True)
+    by = one["data"]["home"]
+    assert f"answer to the {one['data']['one']} of {by}" in powers.page(scene()) and next(each for each in seen()["cities"] if each["title"] == home)["power"]["terms"].startswith(f"It answers to {by}.")
+    with world.saving():
+        powers._serves(world, "empire", by, home)
+    assert powers._turned(world, "empire")["lords"] == {by: home}  # nobody serves whoever serves them
+
+    monkeypatch.setattr(powers, "goes_on", GOES_ON)
+    monkeypatch.setattr(powers, "begins", lambda *_: None)
+    with world.saving():
+        world.db.execute("DELETE FROM setting WHERE key='powers empire'")  # as it is for the first who come into this land
+    play.game.world.bodies.goes = {"won": 0}  # the war that there is in every land
+    for _ in range(4):
+        with world.saving():
+            unthreatened(world, who)
+        play.act(who, "A week.", "TIME | 7 days")
+    strife, *_ = world.things("kind='strife'")
+    winner, loser = strife["data"]["towns"]
+    assert strife["state"] == "over" and strife["data"]["won"] == [3, 0] and powers._ties("empire")[powers._pair(winner, loser)] == "foe" and powers._turned(world, "empire")["lords"] == {loser: winner}
+    assert len([one for one in play.game.world.bodies.fights if not one[3]]) >= 3 and f"{loser} answers to {winner} from now on." in " ".join(row["text"] for row in world.rows("SELECT text FROM event WHERE reach='region'"))
+
+
 def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):
     monkeypatch.setattr(mortal, "chance", random.Random(1))
     assert all(kind.books and kind.rolls() for house in every_house() for kind in fresh.kinds(house).values())
@@ -2741,6 +2800,10 @@ def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatc
         assert all(part.reads({}, *next(fresh._blocks(part.shows(one))))["work"] == one["work"] for one in part.form)
     shown = riddle.shows(riddle.books[1])
     assert riddle.reads({}, *next(fresh._blocks(shown))) == riddle.books[1] and "| walks with a stick |" in shown
+    for land in mortal.LANDS:
+        plots = fresh.kinds(land)["plot"]
+        assert all(plots.reads(one, *next(fresh._blocks(plots.shows(one)))) == one for one in plots.books) and not any(one["effect"].startswith("office") for one in plots.books if land != "empire")
+        assert all(town["house"] and town["lives"] and {town["foe"][0], town["friend"][0]} <= powers.towns(land).keys() for town in powers.towns(land).values()) and powers.towns(land).keys() == atlas.seats(land).keys() | atlas.read(land, "cities").keys()
     for wrong in (shown.replace("| walks with a stick |", "| lisps |", 1), shown.replace("a mat where somebody", "a mat where the bonesetter"),
                   shown.replace("There is a mat", "The print is clear: a thumb, two fingers. There is a mat")):  # one that cannot be solved, one that gives somebody away, and one with a trace out of another one
         assert not riddle.reads({}, *next(fresh._blocks(wrong)))

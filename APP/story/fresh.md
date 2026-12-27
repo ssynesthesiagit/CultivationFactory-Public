@@ -504,6 +504,56 @@ for the recipe of a certain wine
 to starve out a rival house
 to be let home
 
+# Schemes
+a tariff that catches only one kind of cart
+a debt bought up quietly from a dozen small lenders
+a wedding arranged between two people who both owe money
+a doctor who writes the wrong cause of death
+a well that is declared unclean on the best market day
+a feast at which one guest is seated a place too low
+a forged letter that is meant to be recognised as forged
+a rumour that is true and comes a week too early
+a clerk promoted so that somebody else gets the clerk's desk
+an inspector who finds exactly what was put there an hour before
+a charity that feeds everybody and writes down who eats
+a lawsuit that nobody wants to win, only to have the books opened
+a servant sent into a house with excellent references
+a ferry that is under repair whenever a certain family wants to cross
+a gift so large that it cannot be returned or repaid
+an old map with one boundary drawn anew
+a guild vote at which the oldest members have been given the wrong day
+a duel provoked by somebody who has been paid to lose it
+a monopoly on something so small that nobody guards it
+a strike among the porters, paid for by the day
+a tutor who teaches an heir one wrong thing with great care
+a miracle, prepared with lamp oil and a rope
+a theft of something worthless, so that everybody will look at the lock
+a rescue from robbers who are on the same payroll
+a festival moved by a day
+weights that are honest in the morning and not in the evening
+grain bought standing in the field, at a very good price
+a bridge that carries people and no longer carries wagons
+an adoption, signed at a sickbed
+the same witness in three different courts
+an anonymous poem on a wall, with one name in it
+a tax forgiven for a year, and the paper that has to be signed for it
+an apprentice who is let go in public and hired back at night
+a monument whose foundations have to go right through somebody's cellar
+a horse race whose winner has been sold beforehand
+a quarantine around one single street
+a loan of guards who never go home again
+a secret told to the one person who cannot keep any
+a portrait that shows somebody next to the wrong person
+a toll keeper who has been told to be polite to only one side
+an amnesty that lets out one certain prisoner among forty
+a pilgrimage led past a place where nobody should be
+seed corn that has been boiled
+a will found in a book that was lent out
+a seal reported lost a month after it has been used
+a hostage who is treated so well that they do not want to go home
+a tea house in which everything said at one table is heard at another
+a school that takes the children of one's enemies for nothing
+
 # Quirks
 answers a question with the one before it
 peels things while listening
