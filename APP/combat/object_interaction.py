@@ -519,6 +519,7 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     """Make one bound object for ``spec`` (the typed row's shape) guarding the given condition instances on ``holder`` and
     the given areas. "absorb": {"object": "Ward", "within_ft": 60} adds their remaining hit points and runs its effects for each.
     "instead": {"object": "Ward"} may take its damage. "area_beside": {"kind": "post", "of": [...]} stands only as long as that post.
+    Its "on_end" runs from the departed object, with "linked" destinations beside surviving objects of that kind.
     Returns the object, or None when the printed numbers are missing or nothing is guarded."""
     from . import borrowed_abilities, object_rules, zones
     from .gate2_runtime_models import RuntimeObjectState
@@ -548,6 +549,10 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     if (area := spec.get("area_beside")) and area["kind"] == spec["kind"]:
         from dataclasses import replace
 
+        if area.get("on_end"):
+            record["area"] = None
+            record["link"] = area["kind"]
+            record["on_end"] = area["on_end"]
         action = borrowed_abilities.techniques(engine, ctx.actor, area)[0]
         typed = action.parameters["typed"]
         nearby = engine.grid.cells_in_radius(position, area["within_ft"] // engine.grid.square_size_ft)
@@ -721,11 +726,13 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
         escaped(engine, holder, freed, "physical" if by in (None, holder.entity_id) else "outside_assistance", by=by or holder,
                 source=record.get("source") or SOURCE, way="object", object_id=obj.object_id)
     if by is not None and owner is not None:
-        from .typed_reactions import on_event
+        from .typed_reactions import on_creature_event, on_event
 
         engine._broken_at = obj.position
         on_event(engine, {"kind": "structure_destroyed", "actor": engine.state.actors[by], "subject": owner,
                           "source_id": record.get("source"), "struck_with": blow.source_definition_id, "at": obj.position})
+        if freed:
+            on_creature_event(engine, holder, "bound_object_broken", by=owner, source_id=record["source"], struck_with=blow.source_definition_id)
     rows = record.get("on_destroyed") or []
     action = engine.action_catalog.get(record.get("source") or "")
     held = holder or owner  # an object that holds nobody (it carries an area): its rows are its owner's
@@ -751,9 +758,21 @@ def _sweep(engine: Any, *, native_only: bool = False) -> None:
         return
     for obj in objects:
         record = bound(obj)
-        if record.get("area") and not record.get("ended") and (obj.destroyed or not _guarded_left(engine, record)):
+        if "area" in record and not record.get("ended") and (obj.destroyed or not _guarded_left(engine, record)):
             from .zones import remove
-            remove(engine, engine.state.zones[record["area"]], "OBJECT_ENDED")
+            if record.get("area"):
+                remove(engine, engine.state.zones[record["area"]], "OBJECT_ENDED")
+            if record.get("link"):
+                from .action_geometry import activate
+                from .typed_executor import Context, run_effects
+                owner, source = engine.state.actors[record["owner"]], record["source"]
+                linked = [other.position for other in objects if not other.destroyed and other is not obj
+                          and (peer := bound(other)).get("link") == record["link"] and peer["source"] == source and _guarded_left(engine, peer)]
+                if linked:
+                    typed = {"numbers": record["numbers"], "source": source, "linked": linked}
+                    origin = {"id": obj.object_id, "position": obj.position.model_dump(), "fixed": 1}
+                    with activate(engine, owner, source, origin):
+                        run_effects(Context(engine, owner, engine.action_catalog[source], engine._active_intent, typed, [owner], owner), record["on_end"])
         if obj.destroyed:
             if not record.get("ended"):
                 # Destroyed by damage (objects.deal): end the effect once, and remember that it was done.

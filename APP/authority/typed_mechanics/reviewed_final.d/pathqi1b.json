@@ -11200,13 +11200,102 @@
           }
          ]
         }
-       ]
+       ],
+       "talent": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern"
       }
      ],
      "while": "kept_pattern",
      "carries": [
       "typed_damage"
+     ],
+     "unless": "undying_prima_materia"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "keep_kind",
+       "resource_id": "treasury",
+       "into": "treasury",
+       "up_to": "pb",
+       "prompt": "Which damage types have you preserved in your Living Treasury of Forms?",
+       "among": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder",
+        "void"
+       ],
+       "from": "choice"
+      }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Select active pattern",
+       "ways": [
+        []
+       ],
+       "effects": [
+        {
+         "type": "use_kept",
+         "resource_id": "treasury",
+         "into": "pattern",
+         "count": 1,
+         "stays": true
+        }
+       ]
+      }
+     ],
+     "while": "kept_treasury"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "powered": true,
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Express Pattern",
+       "ways": [
+        []
+       ],
+       "limit": "once_per_turn",
+       "effects": {
+        "part_of": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern",
+        "part": [
+         "effects",
+         2,
+         "effects",
+         0,
+         "effects"
+        ]
+       },
+       "talent": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern"
+      }
+     ],
+     "while": "kept_pattern",
+     "carries": [
+      "typed_damage"
+     ],
+     "self": "undying_prima_materia"
     }
    ]
   },
@@ -11283,7 +11372,8 @@
    "upgrades": [
     {
      "of": [
-      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo"
+      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo",
+      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.undying_prima_materia"
      ],
      "rows": {
       "origin_choice": {

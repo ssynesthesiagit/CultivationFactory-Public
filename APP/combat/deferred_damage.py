@@ -73,7 +73,7 @@ def absorb(engine: Any, target: Any, pending: int) -> int:
     for held in list(target.conditions.values()):
         bearer = target
         if shared := held.data.get("rule", {}).get("shares_reserve"):
-            bearer = engine.state.actors[held.source_actor_id]
+            bearer = engine.state.actors[held.data.get("other_end", held.source_actor_id)]
             held = active(engine, bearer, shared)
         left = held and held.data.get("absorbs")
         if left and pending > 0:

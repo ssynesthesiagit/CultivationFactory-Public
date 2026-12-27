@@ -691,6 +691,14 @@
         "stacking": "double_pb"
        },
        {
+        "type": "escape_option",
+        "guards": [
+         "mark:Blossom"
+        ],
+        "kind": "certain",
+        "name": "Pluck Blossom"
+       },
+       {
         "type": "extra_targets",
         "count": 1,
         "who": "ally",

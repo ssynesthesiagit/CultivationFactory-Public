@@ -52,7 +52,11 @@ def describer(engine, actor_id):
                 source_id=c.source_definition_id)
         if c.condition_id == 'condition:typed.held_at_distance':
             add('HELD_AT_DISTANCE', c.data['reading'])
-        if c.condition_id == 'condition:typed.frightened' and c.source_actor_id in observed:
+        if c.condition_id == 'condition:typed.frightened' and c.data.get('avoid') in engine.state.zones:
+            zone = engine.state.zones[c.data['avoid']]
+            add('FRIGHTENED_CLOSER', f"Frightened: you cannot willingly move closer to {zone.trigger_profile['name']} while it is visible.",
+                blocks=None, current_distance_ft=engine.grid.distance_ft(actor.position, zone.center))
+        elif c.condition_id == 'condition:typed.frightened' and c.source_actor_id in observed:
             add('FRIGHTENED_CLOSER', f'Frightened: you cannot willingly move closer to {observed[c.source_actor_id].display_name}.',
                 blocks=None, source_actor_id=c.source_actor_id,
                 current_distance_ft=engine.grid.distance_ft(actor.position, observed[c.source_actor_id].position))

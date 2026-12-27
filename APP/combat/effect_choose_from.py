@@ -21,7 +21,9 @@ from .zones import owned
 
 
 def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
-    """Ask (picked_options), then run what was picked."""
+    """Ask (picked_options), then run what was picked. ``both_ends`` offers effects on the target
+    and its chosen option’s ``connection``: summoner, tied, source of a removed condition,
+    recipients of ended concentration, or target alone when the other end is not a creature."""
     from .typed_executor import run_effects
 
     if ctx.target is None and ctx.targets and spec.get("applies_to") != "self":  # an effect on several creatures: one choice for each
@@ -31,15 +33,27 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     once = ("chosen", ctx.source, spec.get("name")) if spec.get("limit") == "activation" else None  # one target of the whole use
     if once in ctx.damage_cache:
         return
-    for row in picked_options(ctx, spec):
+    picked = picked_options(ctx, spec)
+    if saved := ctx.damage_cache.get("keep_choice"):
+        saved["effects"] = [eff for option in picked for eff in option["effects"]]
+    if not picked and spec.get("otherwise"):
+        run_effects(ctx, spec["otherwise"])
+    for row in picked:
         if once:
             ctx.damage_cache[once] = True
+        if spec.get("keep_rider"):
+            ctx.damage_cache["picked_rider"] = row["rider"]
         if row.get("_instance") is not None:
             from .effect_removal import remove_instance
 
             remove_instance(ctx, ctx.target, *row["_instance"])
         else:
-            run_effects(ctx, json.loads(json.dumps(row.get("effects") or []).replace("$act", spec.get("act", ""))))
+            if spec.get("both_ends") and row.get("connection"):
+                from .links import cut
+
+                cut(ctx, spec, row)
+            else:
+                run_effects(ctx, json.loads(json.dumps(row.get("effects") or []).replace("$act", spec.get("act", ""))))
 
 
 def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
@@ -57,6 +71,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     ``rolled``: nobody chooses; a die of that many sides falls evenly over the options ("roll 1d6: 1-2 ..., 3-4 ...").
     ``added_to``: the options are what the user's talents add to that ability (factory_compiler.with_added); ``of_menu`` keeps
     those of the talent picked in that menu, and ``same_for_all`` asks once for every target of the use.
+    A ``held_in_`` count allows one different pick per stored point.
+    ``same_for_all`` naming an area shares the pick for the turn among creatures beside the same center.
     An option with ``once`` ("round") and ``once_group`` shares that limit with the named reaction.
     ``learn: 3`` asks once for the three options known, then offers only those for the rest of the fight.
     ``applies_to: "self"``: the choice is about the user, whoever else the ability touches (an area has no single target).
@@ -94,8 +110,12 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     if spec.get("of_menu"):  # only what the user's standing pick names ("from that family")
         named = picks(ctx.engine, ctx.actor, str(spec["of_menu"]))
         offered = [row for row in offered if row.get("family") in named]
-    if spec.get("same_for_all"):  # one choice for every target of this use
-        made = ctx.damage_cache.get(f"_picked:{spec.get('name')}")
+    if shared := spec.get("same_for_all"):
+        cache, key = ctx.damage_cache, f"_picked:{spec.get('name')}"
+        if isinstance(shared, str):  # one arrival event per creature
+            area = min(owned(ctx.engine, ctx.actor, shared), key=lambda zone: ctx.engine._distance_actor_to_cell(subject, zone.center))
+            cache, key = chooser.turn_flags, f"{key}:{area.zone_id}"
+        made = cache.get(key)
         if made is not None:
             return [row for row in offered if row["label"] in made]
     # ``unlike``: a choice of this name made earlier this turn is not offered again ("with different effects")
@@ -126,6 +146,10 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         return [list(entries.values())[(die.total - 1) * len(entries) // spec["rolled"]]]
     # ``more_while``: one more while the user is in this state ("applies two Exploits on the same hit")
     count = spec.get("count") or 1
+    if str(count).startswith("held_in_"):
+        count = ctx.formula(count)
+        if not count:
+            return []
     if str(count).startswith("marks:"):  # one for each mark of the user's it bears
         from .mark_limits import count as held_marks
         count = held_marks(ctx.engine, ctx.actor, subject, count[6:])
@@ -160,8 +184,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         rows.append(row)
     if spec.get("unlike"):
         chooser.turn_flags[flag] = [*made, *(row["label"] for row in rows)]
-    if spec.get("same_for_all"):
-        ctx.damage_cache[f"_picked:{spec.get('name')}"] = [row["label"] for row in rows]
+    if shared:
+        cache[key] = [row["label"] for row in rows]
     return rows
 
 
@@ -296,6 +320,8 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
     used this fight instead; "$used" in the effects is the one picked.
     ``{"own": [<the same names>], "effects": [...]}``: each such ability of the user's own that costs something it can pay and is aimed at
     one creature (``cost_at_most``: in all).
+    ``{"recorded": <choice id>, "aspect": <slug>, "max_cp": 4}``: declare an eligible entry from the sheet's list;
+    ``damage`` rows use one of its damage types ("$type") if targets were damaged, ``self`` rows require self range.
     ``{"buttons_of": [<ability ids>], "effects": [...]}``: each button of these abilities that is for a foe, or for a friend, as the subject is.
     ``{"traits": true, "effects": [...]}``: each Damage Resistance, Condition Immunity, special Speed or sense, regeneration and CP recovery the
     subject has; "$name" in the effects is its name, "$trait" the rule that takes it away.
@@ -319,6 +345,23 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
                  and sum(amount for _, amount in action.costs) <= spec.get("cost_at_most", 99)
                  and ctx.engine._can_pay(ctx.actor, action.costs, source_id=key) and _names(action.parameters.get("typed") or {}) & set(spec["own"])}
         return [(key, action.display_name, None, json.loads(json.dumps(spec["effects"]).replace("$used", key))) for key, action in known.items()]
+
+    if spec.get("recorded"):
+        from character_creation.feature_choices import contracts
+        from .typed_numbers import authority_mechanics, cost
+        from .typed_reactions import _technique_types
+
+        options, records = [], authority_mechanics()
+        for option in contracts()[spec["recorded"]]["options"]:
+            key = option["id"]
+            art = records[key]
+            if art["aspect_id"].split(".")[-1] != spec["aspect"] or art.get("cost") and cost(art, "cp") not in range(spec["max_cp"] + 1):
+                continue
+            for kind in _technique_types(art) if ctx.targets and spec.get("damage") else ():
+                options.append((f"{key}:{kind}", f"{option['name']} — {kind.title()}", None, json.loads(json.dumps(spec["damage"]).replace("$type", kind))))
+            if (art.get("range") or {}).get("kind") == "self":
+                options.extend((f"{key}:{row['label']}", f"{option['name']} — {row['label']}", None, row["effects"]) for row in spec.get("self") or ())
+        return options
 
     if spec.get("buttons_of"):
         foe = subject.team_id != ctx.actor.team_id

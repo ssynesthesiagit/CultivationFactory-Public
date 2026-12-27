@@ -9,6 +9,9 @@ enters the area ... makes a save") and an attached talent's (Soot in the Lungs, 
 for the first time on a turn or starting its turn inside"). Each trigger happens once per turn to a creature. The
 table draws every active zone (static/tabletop/board.js).
 
+``until_start_of_its_next_turn`` uses the target's turn without following it. An ``inside`` row with ``throughout``
+reaches across that other named area; ``condition_from_center`` imposes a condition whose visible source is this area's center.
+
 Moments a trigger's ``on`` may list: enter, start, cross, technique, and ``prone`` -- a creature
 knocked Prone inside the area (Wax).
 
@@ -724,6 +727,8 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
         created_round=engine.state.round_number,
         trigger_profile={"kind": KIND, "name": spec.get("name"), "terrain": list(spec.get("terrain") or []),
                          **({"ability": spec["ability"]} if spec.get("ability") else {}),
+                         **({"clock_actor": ctx.target.entity_id, "start_of_owner_turn": ctx.target.turns_started + 1}
+                            if duration.get("kind") == "until_start_of_its_next_turn" else {}),
                          **({"end_after_owner_turn": actor.turns_started + 1}
                             if duration.get("kind") == "until_end_of_your_next_turn" else {}),
                          "difficult": spec.get("difficult"), "obscured": spec.get("obscured"), "color": spec.get("color"),
@@ -962,7 +967,8 @@ def _current_inside_grants(engine: Any, actor: ActorState, word: str) -> dict[st
             if not rows:
                 continue
             within = _inside(engine, actor, zone)
-            rows = [row for row in rows if within or row.get("beside") and touches(engine, actor, [zone])]
+            rows = [row for row in rows if (_in_state(engine, engine.state.actors[zone.owner_id], actor, "inside " + row["throughout"])
+                                         if row.get("throughout") else within or row.get("beside") and touches(engine, actor, [zone]))]
             if not rows:
                 continue
             if cut_off(engine, zone, actor):
@@ -973,7 +979,7 @@ def _current_inside_grants(engine: Any, actor: ActorState, word: str) -> dict[st
             for row in rows:
                 if not continuous_rule_applies(engine, zone, actor, row):
                     continue
-                same = (zone.owner_id, row.get("of") or technique, str(row.get("id")), str(row.get("name")))
+                same = (zone.owner_id, zone.zone_id if row.get("condition_from_center") else row.get("of") or technique, str(row.get("id")), str(row.get("name")))
                 if same not in newest or order > newest[same][0]:
                     newest[same] = (order, zone, row)
     return {f"{zone.zone_id}|{row.get('id')}": (zone, row) for _order, zone, row in newest.values()}
@@ -1138,7 +1144,7 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
                     remove_instance(engine, actor, "condition", iid, source)
         with read_frame(engine, answers):
             want = current_inside_grants(engine, actor)
-        have = {str((condition.data or {}).get("key")): iid for iid, condition in actor.conditions.items() if condition.condition_id == ZONE_EFFECT}
+        have = {str((condition.data or {}).get("key")): iid for iid, condition in actor.conditions.items() if "zone_modifiers" in condition.data}
         for key, iid in have.items():
             if key not in want:
                 condition = actor.conditions.get(iid)
@@ -1156,7 +1162,7 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
         if removals_only:
             continue
         for key, (zone, row) in want.items():
-            if key not in have and not any(c.condition_id == ZONE_EFFECT and (c.data or {}).get("key") == key
+            if key not in have and not any(c.data.get("key") == key and "zone_modifiers" in c.data
                                            for c in actor.conditions.values()):
                 before = set(actor.modifiers)
                 for modifier in row.get("modifiers") or []:
@@ -1167,8 +1173,11 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
                                          "WHILE_INSIDE_ZONE", expires_on="UNTIL_REMOVED",
                                          source_actor_id=zone.owner_id if operation == "ADD" else None)
                 speeds = {name: engine._effective_speed(actor) if feet == "speed" else feet for name, feet in (row.get("speeds") or {}).items()}
-                engine._apply_condition(actor, ZONE_EFFECT, zone.source_definition_id, zone.owner_id, expires_on="UNTIL_REMOVED",
+                condition = row.get("condition_from_center")
+                engine._apply_condition(actor, "condition:typed." + condition if condition else ZONE_EFFECT,
+                                        zone.source_definition_id, zone.owner_id, expires_on="UNTIL_REMOVED",
                                         data={"key": key, "zone_id": zone.zone_id, "name": row.get("name"), "reading": row.get("reading"),
+                                              **({"avoid": zone.zone_id} if condition else {}),
                                               **speeds,  # "allies gain Swim 60 ft": {"swim_speed_ft": 60}; "speed" is its walking Speed
                                               "rule": dict(row.get("rule") or {}), "muffles": bool(row.get("muffles")),
                                               "zone_modifiers": sorted(set(actor.modifiers) - before)})
@@ -1647,10 +1656,13 @@ def delayed_area_effect_context(engine: Any, zone: ZoneState, creature: ActorSta
     helper so the delayed-activation rule stays consistent across areas.
     """
     from . import typed_executor
+    # An area carried by the creature the caster entered still acts outside that body.
+    carried = zone.trigger_profile.get("anchor_id")
     # The recipient policy in typed["area"] is not the geometry of this
     # delayed activation. Save checkpoints must recheck the actual zone.
     return typed_executor.Context(engine, owner, action, intent, typed, [creature], creature,
-                                  {"_potency_used": True, "_delayed_zone": zone})
+                                  {"_potency_used": True, "_delayed_zone": zone},
+                                  effect_resolution="stored_consequence" if carried and carried == typed_executor.host_of(owner) else "ordinary")
 
 
 def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[str, Any], moment: str) -> None:
@@ -2244,6 +2256,10 @@ def breach(engine: Any, actor: ActorState, zone: ZoneState, cell: Position, last
     if not zone.affected_cells:
         remove(engine, zone, "COLLAPSED")
     sync_walls(engine)
+    if result == "opening":
+        from .typed_reactions import on_event
+
+        on_event(engine, {"kind": "wall_opened", "actor": engine.state.actors[zone.owner_id], "subject": actor, "source_id": zone.source_definition_id})
 
 
 def close_openings(engine: Any, actor: ActorState) -> None:

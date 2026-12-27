@@ -133,7 +133,8 @@ def _lent(actor, action):
     abilities (ids, tags, "path_feature", "weapon", "unarmed"), "weapons" to a weapon group. One that is "friendly" serves no technique aimed at an
     enemy, a "touch" one only those of 5 feet or less; a "mark" is one of whoever gave the state. A permission that lasts one turn is used up by
     the technique, a standing one is not; one with "uses_up" ends with its first use, and so does the mark or area it started from; its "then"
-    effects follow before that."""
+    effects follow before that. "saved_cell" keeps a zone center ("trigger": the expended area; "protected": the ally defended)
+    for the state's "grant" or the named "prepared" copy only."""
     typed = (action.parameters or {}).get('typed')
     if not typed or action.target_kind == 'SELF':
         return ()
@@ -184,6 +185,14 @@ def origins(engine, actor, action):
         if row.get('type') != 'origin_choice':
             continue
         maker = engine.state.actors.get(row.get('by'), actor)
+        if row.get('saved_cell'):
+            if row.get('grant') and (action.parameters.get('free_use') or {}).get('state') != row['grant']:
+                continue
+            if row.get('prepared') and not any(c.condition_id == 'condition:typed.borrowed_ability.' + row['prepared']
+                    and c.data['ability'] == action.source_definition_id and c.source_actor_id == maker.entity_id for c in actor.conditions.values()):
+                continue
+            out.append({'id': 'saved:' + row['label'], 'label': row['label'], 'position': row['position']})
+            continue
         if row.get('object'):
             from . import object_interaction, zones
             for obj in object_interaction.set_up(engine, maker, row['object']):
@@ -315,12 +324,12 @@ def marked_places(engine, actor, row):
     return out
 
 
-def use_up(engine, actor, source, mark):
+def use_up(engine, actor, source, mark, *, place=None):
     """The active origin's mark, or the area that bears it, is spent on what started from there."""
     from .mark_limits import spend
     from .zones import remove
 
-    row = record_for(engine, actor)
+    row = place or record_for(engine, actor)
     if row['id'] in engine.state.zones:
         remove(engine, engine.state.zones[row['id']], 'USED')
     else:

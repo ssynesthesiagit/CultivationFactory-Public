@@ -5,40 +5,15 @@
    "text_sha256": "4fa540b04a2da4718111feded0fb299e3f3b23977d129414f4fb63de2512024e",
    "effects": [
     {
-     "type": "if_target_state",
-     "states": [
-      "friend"
-     ],
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "bound",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "condition_data": {
-        "tether_ft": 30
-       }
-      }
-     ],
-     "otherwise": [
-      {
-       "type": "save",
-       "ability": "str",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "bound",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "condition_data": {
-          "tether_ft": 30
-         }
-        }
-       ]
-      }
-     ]
+     "type": "tie",
+     "name": "tether",
+     "tether_ft": 30,
+     "save": "str",
+     "condition": "bound",
+     "ground": true,
+     "range_ft": 30,
+     "within_ft_of_first": 30,
+     "duration": "until_start_of_your_next_turn"
     }
    ],
    "options": null,

@@ -1103,7 +1103,8 @@
            "riders": "Point",
            "name": "Point talent",
            "result": "was touched",
-           "count": 1
+           "count": 1,
+           "keep_rider": true
           },
           {
            "type": "mark",
@@ -1115,7 +1116,8 @@
            "stacking": {
             "cap": 1,
             "most": 3
-           }
+           },
+           "rider": "$picked"
           }
          ]
         },
@@ -125563,7 +125565,8 @@
               }
              ]
             }
-           ]
+           ],
+           "connection": "concentration"
           },
           {
            "label": "Summoner from summon (target the summon)",
@@ -125582,7 +125585,8 @@
              },
              "banded": true
             }
-           ]
+           ],
+           "connection": "summoner"
           },
           {
            "label": "Wielder from Domain Armament",
@@ -125611,7 +125615,8 @@
              "applies_to": "target",
              "condition": "state.armament_ward"
             }
-           ]
+           ],
+           "connection": "area"
           },
           {
            "label": "Possessing entity from host",
@@ -125626,7 +125631,8 @@
              "select": "any",
              "source_cl_at_most_mine": true
             }
-           ]
+           ],
+           "connection": "source"
           },
           {
            "label": "Formation function from Anchor",
@@ -125661,7 +125667,8 @@
               }
              ]
             }
-           ]
+           ],
+           "connection": "target"
           },
           {
            "label": "Healing tether or command link",
@@ -125680,7 +125687,8 @@
              },
              "banded": true
             }
-           ]
+           ],
+           "connection": "tied"
           },
           {
            "label": "Teleportation route",
@@ -125697,7 +125705,8 @@
              },
              "banded": true
             }
-           ]
+           ],
+           "connection": "target"
           },
           {
            "label": "Recorded Art or technique from its weapon",
@@ -125716,7 +125725,8 @@
              },
              "banded": true
             }
-           ]
+           ],
+           "connection": "target"
           },
           {
            "label": "A field from its moving origin",
@@ -125725,7 +125735,8 @@
              "type": "anchor_area",
              "release": true
             }
-           ]
+           ],
+           "connection": "target"
           },
           {
            "label": "Attuned item from its user",
@@ -125734,7 +125745,8 @@
              "type": "drop_item",
              "applies_to": "target"
             }
-           ]
+           ],
+           "connection": "target"
           }
          ]
         }
@@ -139924,15 +139936,12 @@
    "text_sha256": "08d7441fcfe1c3fbab1337e7f23c9b8ff68a50a53932d3e48f61f34e28cb785b",
    "effects": [],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
-    "trigger_reading": null,
-    "modifies": null,
-    "trigger_events": null
+    "economy": "no_action",
+    "button": true
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -139943,7 +139952,41 @@
    },
    "target": null,
    "automation_coverage": "FULL",
-   "modifier": null
+   "modifier": null,
+   "options": [
+    {
+     "label": "Draw or stow",
+     "once_group": "ready_implement",
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "draw",
+        "stow"
+       ],
+       "with": [
+        "not unarmed"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Swap kit",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "draw",
+        "stow"
+       ],
+       "kit": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.weapons.foundation_arsenal_mastery#armory_of_the_road": {
    "text_sha256": "e88196d7256ce768b3c59bada497d9b073017d6dbe785adacb5c3741cad8b833",

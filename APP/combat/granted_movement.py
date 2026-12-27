@@ -745,7 +745,8 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 def reposition(ctx, row):
     """``toward_link: "10 60 beacon"`` requires a landing closer to another connected area.
     "nearest_center": true lands at the nearest open space to the aim; "beside_center" within 5 feet of a named center.
-    ``chooser: "target"`` lets the moving creature pick its destination."""
+    ``saved_cell``: land beside the first target ("first") or a spent mark ("destination"), at the user's previous position ("left"), or at the position kept in a named condition.
+    ``chooser: "target"`` lets the moving creature pick its destination; ``on_arrival`` runs there on reaching it."""
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
@@ -780,6 +781,20 @@ def reposition(ctx, row):
         requires_sight = not altitude
         cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
+        if saved := row.get("saved_cell"):
+            if saved == "first":
+                first = engine.state.actors[ctx.damage_cache["_first_target"]]
+                cells = [cell for cell in cells if engine.grid.distance_ft(first.position, cell) == 5]
+            elif saved in ("destination", "linked"):
+                ends = ctx.typed["linked"] if saved == "linked" else [ctx.destination]
+                cells = [cell for cell in cells if any(engine.grid.distance_ft(end, cell) == 5 for end in ends)]
+            elif saved == "left":
+                from .movement_history import latest_start
+                start = latest_start(engine, controller)
+                cells = [min(cells, key=lambda cell: engine.grid.distance_ft(start, cell))] if cells else []
+            else:
+                places = [held.data["position"] for held in subject.conditions.values() if held.condition_id == "condition:typed." + saved]
+                cells = [cell for cell in cells if cell.model_dump() in places]
         if row.get("nearest_center") and cells:
             cells = [min(cells, key=lambda c: engine.grid.distance_ft(ctx.destination, c))]
         if row.get("beside_center"):
@@ -905,9 +920,16 @@ def reposition(ctx, row):
             mark = row.get("oa_unless_marked")
             walks = {"kind": "granted", "provokes": True, "ignore_oa_from": tuple(
                 other.entity_id for other in engine.state.actors.values() if bears_mark(other, controller.entity_id, mark))} if mark else {"kind": "forced"}
+            if row.get("chooser") == "target" and row.get("no_opportunity_attacks"):
+                walks = {"kind": "granted", "provokes": False}
             resolve(engine, subject, routes[(destination.x, destination.y, destination.z)], ctx.source, **walks,
                     feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
         ctx.hop_completed.add(hop)
+        if "arrivals" in ctx.damage_cache and subject.position == destination:
+            ctx.damage_cache["arrivals"].add(subject.entity_id)
+        if row.get("on_arrival") and subject.position == destination:
+            from .typed_executor import run_effects
+            run_effects(ctx, row["on_arrival"])
     return True
 
 

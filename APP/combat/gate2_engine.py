@@ -3356,7 +3356,7 @@ class Gate2Engine:
             attack_context = AttackDamage(source_definition_id, actor.entity_id, target.entity_id,
                 attack_index, attack_roll.roll_id, natural, total, critical,
                 kind='ranged' if ranged_attack else 'melee',
-                critical_cancelled=critical_qualified and not critical)
+                critical_cancelled=critical_qualified and not critical, ignore_resistance=spec.get("ignore_resistance", False))
             spec['resolved_attack_context'] = attack_context
             spec['hit_snapshots'] = {}
 # Main's typed delivery seam: confirmed hit, before any damage.

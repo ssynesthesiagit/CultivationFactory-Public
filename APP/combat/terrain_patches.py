@@ -16,7 +16,7 @@ from .gate2_runtime_models import ZoneState
 
 def ground_profile(zone_id: str, effect: dict[str, Any]) -> dict[str, Any]:
     """What a named terrain does to whoever is on it, as an area's fields; the effect's own words come before the terrain's,
-    its own ``triggers`` after them.
+    its own ``triggers`` after them. A terrain tag without hazards still counts for "on ground".
     ``light``: it sheds that ability's printed light."""
     from . import zones
     from .light_sources import light
@@ -24,7 +24,7 @@ def ground_profile(zone_id: str, effect: dict[str, Any]) -> dict[str, Any]:
     name = str(effect.get("terrain") or "").lower()
     terrain = zones.terrain_rules()["terrains"].get(name) or {}
     label = str(effect.get("name") or (name.title() if name else "Difficult terrain"))
-    return {"name": label, "terrain": [name] if terrain else [],
+    return {"name": label, "terrain": [name] if name else [],
             "difficult": effect.get("difficult") or terrain.get("difficult"), "obscured": effect.get("obscured") or terrain.get("obscured"),
             "color": terrain.get("color") or zones.terrain_rules().get("default_color"),
             "triggers": [*terrain_triggers(zone_id, label, terrain), *copy.deepcopy(effect.get("triggers") or [])], "move_through": copy.deepcopy(terrain.get("move_through")),

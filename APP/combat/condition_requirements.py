@@ -60,7 +60,12 @@ from .typed_executor import condition_rule_instances, condition_rules, formula_v
 def source_visible(engine: Any, actor: Any, source_id: str | None) -> bool:
     """Whether the condition bearer can currently see its recorded source."""
     source = engine.state.actors.get(source_id)
-    return source is not None and can_see(engine, actor, source)
+    if source is not None:
+        return can_see(engine, actor, source)
+    from .senses import perceives_cell
+
+    zone = engine.state.zones.get(source_id)
+    return zone is not None and perceives_cell(engine, actor, zone.center)
 
 
 def condition_defenses(engine, target, damage_type, typed, source_actor_id):
@@ -80,7 +85,7 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
     kind = str(damage_type).upper()
     for condition, rule in condition_rule_instances(target):
         kinds = [str(item).upper() for item in rule.get('damage_resistances') or ()]
-        if 'ALL' in kinds or kind in kinds:
+        if 'ALL' in kinds or kind in kinds or source_actor_id and rule.get('resist_from') == source_actor_id:
             rows.append({'kind': 'resistance', 'damage_types': [kind]})
         for defense in rule.get('damage_resistance_rules') or []:
             if kind in [str(item).upper() for item in defense.get('except_damage_types') or ()]:

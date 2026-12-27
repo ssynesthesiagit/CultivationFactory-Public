@@ -69,10 +69,16 @@ def held_to_nearest(actor):
 
 def fear_sources(engine, actor):
     """Resolve owned conditions, without treating remembered positions as sight."""
+    from types import SimpleNamespace
+
     blocking = _blocking_conditions()
-    return (nearest_foes(engine, actor) if held_to_nearest(actor) else ()) + tuple(engine.state.actors[aid] for aid in sorted({
-        approach_source_id(c) for c in actor.conditions.values()
-        if c.condition_id[len('condition:typed.'):] in blocking and approach_source_id(c) in engine.state.actors}))
+    sources = list(nearest_foes(engine, actor)) if held_to_nearest(actor) else []
+    for aid in sorted({approach_source_id(c) for c in actor.conditions.values() if c.condition_id[len('condition:typed.'):] in blocking}):
+        if aid in engine.state.actors:
+            sources.append(engine.state.actors[aid])
+        elif zone := engine.state.zones.get(aid):
+            sources.append(SimpleNamespace(entity_id=aid, position=zone.center, display_name=zone.trigger_profile["name"]))
+    return tuple(sources)
 
 
 def approach_source_id(condition):
@@ -80,7 +86,7 @@ def approach_source_id(condition):
 
     General movement_bar rows store a chosen creature in data['avoid']. Shared
     path and teleport queries must use that same identity, rather than imposing
-    an additional bar around the caster. Ordinary fear has no override.
+    an additional bar around the caster. An area can instead name its zone id for a fixed source.
     """
     return (condition.data or {}).get('avoid') or condition.source_actor_id
 
@@ -109,7 +115,7 @@ def approach_bar(engine, actor):
     edges = zones.edges_refused(engine, actor)
     if not sources and not holds and edges is None:
         return None
-    from .target_knowledge import can_see
+    from .condition_requirements import source_visible
     from .space import point
     held, blocking = held_to_nearest(actor), _blocking_conditions()
     bars = []
@@ -124,14 +130,15 @@ def approach_bar(engine, actor):
     def distance(source, position):
         key = (source.entity_id, point(position))
         if key not in feet:
-            feet[key] = engine._distance_actor_to_actor(actor, source, actor_position=position)
+            feet[key] = (engine._distance_actor_to_cell(actor, source.position, actor_position=position)
+                         if source.entity_id in engine.state.zones else engine._distance_actor_to_actor(actor, source, actor_position=position))
         return feet[key]
 
     def visible(source, position):
         key = (source.entity_id, point(position))
         if key not in seen:
             viewer = actor if actor.position == position else actor.model_copy(update={'position': position})
-            seen[key] = can_see(engine, viewer, source)
+            seen[key] = source_visible(engine, viewer, source.entity_id)
         return seen[key]
 
     def bar(previous, destination):
@@ -144,7 +151,7 @@ def approach_bar(engine, actor):
                 return movement_steps.refusal("farther", actor.display_name, foes[0].display_name)
         for source, needs_sight in bars:
             if distance(source, destination) < distance(source, previous) and (not needs_sight or visible(source, previous)):
-                return (f"{actor.display_name} stops: Frightened prevents a step closer to {source.display_name} while that creature is visible."
+                return (f"{actor.display_name} stops: Frightened prevents a step closer to {source.display_name} while it is visible."
                         if needs_sight else movement_steps.refusal("closer", actor.display_name, source.display_name))
         for row, anchor in holds:
             mode = row["mode"]
@@ -234,7 +241,7 @@ def plain_tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, 
     """The generic shape every unregistered tether shares: an integer tether_ft from the active
     creature that applied the condition; "no_farther" is as long as the two stand apart now."""
     length = (condition.data or {}).get("tether_ft")
-    anchor = engine.state.actors.get(condition.source_actor_id or "")
+    anchor = engine.state.actors.get(condition.data.get("other_end") or condition.source_actor_id)
     if anchor is not None and condition.data.get("tether_summon") and holder is not None:  # held by the applier's nearest creature of that group
         from .summons import nearest
 
@@ -263,7 +270,7 @@ def tether_to(engine: Any, holder: Any, held: Any) -> int | None:
         if condition.source_actor_id != holder.entity_id:
             continue
         tied = tether(engine, condition, held)
-        if tied is None or tied[0] != holder.position:
+        if tied is None or tied[0] != holder.position and not condition.data.get("link"):
             continue
         feet = int(tied[1])
         best = feet if best is None else max(best, feet)

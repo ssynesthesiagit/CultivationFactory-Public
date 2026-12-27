@@ -2,6 +2,7 @@
 one test per shared rule built for them, each with what must not happen."""
 import pytest
 
+from combat.carry import weapon_grips
 from combat import cost_reductions, effect_cover, event_filters, typed_executor, typed_reactions, zones
 from tests.foundation_fight import *
 from tests.test_powers_zb import marked
@@ -174,15 +175,18 @@ def test_an_area_laid_on_an_older_creature_ends_with_its_own_concentration(prima
     assert not areas()
 
 
-@pytest.mark.parametrize("arms,changed", [(("Stow Jian", "Draw Gun", "Stow Gun", "Draw Jian"), True), (("Stow Jian", "Draw Jian"), False)])
-def test_only_an_arm_of_another_family_is_a_change(arms, changed):
-    """Catches: the same weapon drawn again taken for a change of arms."""
-    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + arm, "name": arm, "quantity": 1} for arm in ("gun", "jian")]}}
+@pytest.mark.parametrize("stowed,drawn,kept", [("gun", "tie_bian", 1), ("tie_bian", "tie_jian", 0)])
+def test_the_method_of_the_weapon_put_away_serves_one_hit_with_another_family(stowed, drawn, kept):
+    """Catches: no Method remembered in the exchange, one remembered for a weapon of the same family, or one that serves two hits."""
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + arm, "name": arm, "quantity": 1} for arm in (stowed, drawn)]}}
     f = fight("the_tool_you_put_away", "WEAPONS_BASE", kit=kit)
-    for name in arms:
-        f.me_uses(button(f, name))
-    f.me_hits(button(f, "Jian (Straight Sword) attack"))
-    assert any("put_away" in flag for flag in f.me.turn_flags) is changed
+    remembered = lambda: sum("stored_method" in held.condition_id for held in f.me.conditions.values())
+    with picking("Stow " + stowed, "Draw " + drawn):
+        f.me_uses("Ready the Implement: Swap kit")
+    new, = weapon_grips(f.e, f.me)
+    assert (new.endswith("." + drawn), remembered()) == (True, kept)
+    f.me_hits(f.e.action_catalog[new].display_name)
+    assert not remembered()
 
 
 @pytest.mark.parametrize("target,asked", [(ME, False), (ALLY, True)])

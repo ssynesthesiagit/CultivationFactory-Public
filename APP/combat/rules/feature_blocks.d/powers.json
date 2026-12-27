@@ -9977,7 +9977,7 @@
      "who": "ally",
      "name": "Shieldbrothers",
      "reading": "Commanded allies gain +2 AC while adjacent to another Commanded ally",
-     "state": "in_line",
+     "is": "in_line",
      "modifiers": [
       {
        "field": "armor_class",

@@ -26,7 +26,8 @@ at the creature the row is about; ``from``: it starts from another place, in the
 about stands, "left": where the user's latest movement began, "departure", "impact"); ``again``: although it was used this turn; ``damage``: with at least these dice.
 One that starts from areas of its user does so here too; ``another``: once from each it has not started from in this use ("Assault Mode attacks with both").
 ``places``: from each of the user's areas of this name instead, ``count``: so many different ones, each from another of them, and ``both``: effects on every
-enemy they all catch, before each goes off. ``qi``: only what is paid in Qi.
+enemy they all catch, before each goes off. ``after_damage`` runs once per cast with those actually damaged as its area roster and
+``$event:aspect`` from the cast. ``qi``: only what is paid in Qi.
 
 A trap that ``holds`` a technique (combat/traps.py): it is paid for as the trap is laid, and ``release_technique`` lets it go
 from there at whoever set the trap off. ``of``: only these abilities ("<ability>#<option>": that option of it; "consumable": the items it carries). If it needs Concentration the trap keeps it up: one at a time, damage to the trap calls
@@ -181,6 +182,7 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
 
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
+    ``claimant`` names a mark this cast places for the protected creature to claim (spend_mark.heal_claimant).
     ``waive_charges``: true pays everything but the first property's charges.
     ``pair``: two floating items ("area") offer a second property (grant "title", e.g. "Quick Use") from either origin."""
     from . import action_geometry, zones
@@ -213,7 +215,23 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
                 engine._spend_costs(actor, action.costs, action.source_definition_id)
         for other in twice:
             run_effects(ctx.on_hit_context(other), copy.deepcopy(row["both"]))
+        before = engine.state.event_sequence
         go_off(ctx, action, start, [target], spot)
+        if row.get("after_damage"):
+            from dataclasses import replace
+            from .gate2_engine import dealt_since
+            from .typed_reactions import _of_event
+
+            damaged = [one for one in engine.state.actors.values() if one.active and
+                       dealt_since(engine, actor, one, "INTENT_ACCEPTED", actor, source=action.source_definition_id)]
+            run_effects(replace(ctx, targets=damaged, target=None), _of_event(row["after_damage"], action.parameters))
+        if row.get("claimant"):
+            from .typed_executor import mark_condition_id
+
+            name = mark_condition_id(row["claimant"], actor.entity_id)
+            for held in target.conditions.values():
+                if held.condition_id == name and held.applied_sequence > before:
+                    engine._update_condition_data(target, held, {**held.data, "claimant": ctx.typed["protects"]}, ctx.source)
         if row.get("waive_charges"):
             from .typed_reactions import on_action_completed
             on_action_completed(engine, actor, action.economy.value, action.source_definition_id)
@@ -258,6 +276,8 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
     engine, actor, aims, ways = ctx.engine, ctx.actor, {}, {}
     bodies = [one for one in engine.state.actors.values() if one.active]
     starts = [_start(zones.zone_center(ctx, {"center": row["from"]}, None))] if row.get("from") else None
+    if row.get("from") == "target":  # keep the creature, not just its square, as the origin of its hits
+        starts[0].update(id=ctx.target.entity_id, label=ctx.target.display_name)
     if row.get("items"):
         from .event_filters import _names
 
@@ -286,11 +306,23 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
                 if costs == action.costs:
                     continue
                 action = action.model_copy(update={"costs": costs})
-        if row.get("again"):  # though its uses are spent
+        if row.get("again"):  # repeat the activation, not a command of its summoned creature or a free copy
+            if action.parameters.get("summon_command") or action.parameters.get("free_use"):
+                continue
             action = action.model_copy(update={"costs": tuple(cost for cost in action.costs if not cost[0].startswith("resource:uses."))})
         if row.get("damage"):
             action = action.model_copy(update={"parameters": copy.deepcopy(action.parameters)})
             at_least(action.parameters["typed"]["effects"], row["damage"])
+        if row.get("resist_from"):
+            from .typed_executor import active
+            from .typed_reactions import _typed, _technique_types
+
+            held = active(engine, actor, row["resist_from"])
+            if held and (kinds := _technique_types(_typed(engine, held.data["rule"]["recorded"]))):
+                action = action.model_copy(deep=True)
+                for obj in _every_row(action.parameters["typed"]["effects"]):
+                    if obj.get("type") == "bound_object":
+                        obj["resist"] = [*obj.get("resist", []), *pick(engine, actor, "resist", obj["name"], kinds, subject=actor, optional=False)]
         ways[source] = action
         free = action.model_copy(update={"economy": EconomyKind.NONE, **({"costs": ()} if row.get("paid") else {}), "parameters": {
             **action.parameters, "free_primary": True, **({"blocked_by_turn_flag": None} if row.get("again") else {})}})

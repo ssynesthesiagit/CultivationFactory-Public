@@ -916,7 +916,7 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
         if feet:
             return "CELL", feet
         return "SELF", None
-    if reach.get("kind") == "self" or not harmful and (finds or not feet):
+    if reach.get("kind") == "self" or not harmful and (finds or not feet and not reach.get("command")):
         return "SELF", None
     if harmful:
         return "HOSTILE_ENTITY", feet or 5
@@ -1480,12 +1480,15 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
-    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
+    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that; "for_event" only for this event), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
     A named answer with options passes its "by_label" effects to each option; "options" adds choices to a named menu.
     "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
+    "instead" offers an "option" in place of an effect whose fields match "match"; "set" appends that effect with the given changes.
+    ``set.per_arrival`` adds a step and reduction per arriving ally when a Reaction commits.
+    A Reaction’s ``set.cost_credit`` maps a resource id to a held amount credited before payment.
     An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
 
@@ -1598,7 +1601,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for answer in record.get("answers") or [] if upgrade.get("to_answers") else ():
             answer["effects"] = [*answer["effects"], *upgrade["to_answers"].get(answer.get("name"), []), *upgrade["to_answers"].get("*", [])]
         for row in record["effects"]:  # "when <that ability> grants ...": it rides its trigger, before or after what that does
-            if row["type"] == "on_event":
+            if row["type"] == "on_event" and (not upgrade.get("for_event") or row["event"] == upgrade["for_event"]):
                 row["effects"] = [*upgrade.get("before_events", ()), *row["effects"], *upgrade.get("to_events", ())]
         for row in [*record["effects"], *(record.get("answers") or [])] if upgrade.get("lend") else ():
             row.update(upgrade["lend"].get(row.get("group") or row.get("once_group"), {}))
@@ -1631,6 +1634,17 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
                                    for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
+        if swap := upgrade.get("instead"):
+            parts = [changed[target].get(part) for part in ("effects", "options", "answers", "while_active")]
+            for effect in list(_every_row(parts)):
+                if all(effect.get(key) == value for key, value in swap["match"].items()):
+                    usual = dict(effect)
+                    option = copy.deepcopy(swap["option"])
+                    if swap.get("set"):
+                        option["effects"].append({**usual, **swap["set"]})
+                    effect.clear()
+                    effect.update(type="choose_effects", name=swap["name"], count=1, allow_decline=True,
+                                  options=[option], otherwise=[usual])
         for word, more in (upgrade.get("by_label") or {}).items():
             menus = [changed[target], *(_every_row([changed[target].get(part) for part in ("effects", "options")]) if word else ())]  # "": every button
             answers = [answer for part in ("answers", "while_active") if word for answer in changed[target].get(part) or [] if word in answer.get("name", "")]
@@ -1792,6 +1806,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     ``option``: only what that choice or button of it does. ``fewer_dice``: with that many damage dice less, at least one ("reducing its damage by one die"),
     ``lend``: give its grants to the target for this long ("until_end_of_turn").
     ``at_least`` {"count": 34, "sides": 10}: its greatest damage has at least these.
+    "override_if" runs a row with "set" changes (or just its nested effects with "unwrap") only on a target in the named "state".
     A value {"part_of": <id>, "part": ["area", "size_ft"], "plus": 30} is that part of the other ability's record, and so much more."""
     def lessened(node: Any, by: int) -> Any:
         if isinstance(node, list):
@@ -1807,6 +1822,10 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
 
     def fill(node: Any) -> Any:
         if isinstance(node, dict):
+            if change := node.get("override_if"):
+                ordinary = {k: fill(v) for k, v in node.items() if k != "override_if"}
+                changed = ordinary["effects"] if change.get("unwrap") else [{**ordinary, **fill(change["set"])}]
+                return {"type": "if_target_state", "states": [change["state"]], "effects": changed, "otherwise": [ordinary]}
             if "part_of" not in node:
                 return {name: fill(value) for name, value in node.items()}
             value = mechanics[node["part_of"]]
@@ -1860,7 +1879,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     for key in ids:
         record = mechanics.get(key) or {}
         parts = {part: record[part] for part in (*_ACTING_PARTS, "area") if record.get(part)}
-        if any(row.get("type") in ("same_effects", "area_talents") or "part_of" in row for row in _every_row(parts)):
+        if any(row.get("type") in ("same_effects", "area_talents") or "part_of" in row or "override_if" in row for row in _every_row(parts)):
             changed[key] = {**record, **fill(parts)}
     return {**mechanics, **changed}
 
@@ -1868,6 +1887,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
 def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools: Any, foundation_resource: Any) -> tuple[dict[str, Any], set[str]]:
     """The records with every "apply one of these talents" choice filled in, and the talents offered there.
 
+    ``repeat_rider`` maps a talent kind to extra targets and their ``ways`` of paying to repeat just the chosen rider.
     A ``choose_effects`` that names a kind of talent (``riders``: "Exploit") offers each owned talent of its Aspect that
     prints that kind, beside the options the choice prints itself (``offered_as``: where the print names the kind over a whole list), once per way of paying for it (``free``: at no cost). A talent that opens such a choice itself ("two different Exploits")
     is an option like any other, and its own choice leaves it out.
@@ -1912,8 +1932,13 @@ def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools:
                 offered.add(key)
                 payments = [(0, [], "")] if row.get("free") else _modifier_payments({"cost": talent.get("cost")}, [], primary, pools, foundation_resource)
                 for number, costs, _words in payments:
+                    body = fill(aspect, talent["effects"], skip | {key})
+                    if repeat := row.get("repeat_rider", {}).get(row["riders"]):
+                        targets = dict(repeat)
+                        extra = {"type": "paid_option", "name": targets["choice_name"], "ways": targets.pop("ways"), "effects": body}
+                        body = [*body, {"type": "extra_targets", **targets, "effects": [extra]}]
                     row["options"].append({"label": f"{key}:{number}", "rider": key, "display_label": talent["name"], "costs": costs,
-                                           "effects": fill(aspect, talent["effects"], skip | {key})})
+                                           "effects": body})
             row["options"].sort(key=lambda option: bool(option.get("costs")))  # what costs nothing first: nobody answering takes that
         return effects
 
@@ -2403,6 +2428,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         **({"where": where} if (where := {**(match.where or {}), **in_state}) else {}),
         "action": match.action, "source_name": match.source_name, "min_cost": match.min_cost, "grappling": match.grappling,
         "costs": [{"resource_id": resource, "amount": amount} for resource, amount in costs],
+        **{word: mechanic[word] for word in ("cost_credit", "per_arrival") if mechanic.get(word)},
         **({"or_costs": [[{"resource_id": resource, "amount": amount} for resource, amount in way] for _number, way, _words in ways]} if ways else {}),
         # Owner 2026-09-26: limits combat can now check (combat/reaction_triggers.py); empty/None means
         # the trigger named none on that axis, so the row is unrestricted there (unchanged behavior).
@@ -3707,6 +3733,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for index, row in enumerate(actions):
         typed = row.parameters.get("typed")
         source = (typed or {}).get("option_of") or (typed or {}).get("source")
+        if group := ((mechanics.get(source) or {}).get("range") or {}).get("command"):
+            for body in creatures:
+                if body["summon"]["group"] == group:
+                    typed["range_ft"] = body["summon"]["command_range_ft"]
+                    actions[index] = row.model_copy(update={"range_ft": typed["range_ft"]})
         called = summoning.get((mechanics.get(source) or {}).get("form_of") or source)
         if isinstance(typed, dict) and typed.get("option_of") and typed.get("option_label"):
             # One form of a "Choose one" summon (Living Painting: Tiger, Crane ...): the source is keyed "<ability>#<form>".
@@ -3732,6 +3763,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for row, source in zip(actions, sources):
         typed, part = row.parameters.get("typed"), mechanics.get(source) or {}
         if part.get("part_of"):  # its card is the whole ability's
+            if typed.get("option_label"):
+                typed["suboption"] = typed["option_label"]
             typed.update(option_of=part["part_of"], option_label=part["name"])
         if ((typed or {}).get("own_economy") or (part.get("activation") or {}).get("economy")) == "ritual":  # too long for a fight: chosen while setting it up (combat/prefight.py)
             row.parameters["before_fight"] = True

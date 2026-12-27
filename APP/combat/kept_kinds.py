@@ -7,11 +7,15 @@ The pool itself is an ordinary resource. The types wait on its holder as a condi
              "not_from_higher": types kept only from a source that is not above the user}: gains that many units. More than one
              type to keep is the holder's choice, and "from": "choice" lets them name any of "among". "as": {damage type or
              Aspect: the word or words it is kept as} in place of "among"; "from" may then be one such name ("$triggering_type"). "into": only remembered under that name, no unit gained.
+             ``up_to`` declares up to that many already held types from the list; declining records none.
+             ``among: aspects`` offers the user's playable Aspects, counting those of ``including`` techniques first.
+             ``distinct_from`` marks a new member of that list; on reaching ``most`` it runs ``effects`` once.
   use_kept   {"resource_id": ..., "count": n | "all", "matching": true (the type being dealt), "into": name, "each": rows for every unit,
              "effects": rows for all of them}: takes the types of units a cost has paid for. In the rows "$kind" is the type of
              the unit, "$kinds" every type taken and "$different" how many different ones. ``into``: they wait under that name
              instead, for a later ``use_kept`` of it. "stays": one of the types is only named, not taken. "count": "paid":
              as many as the pool has just paid; "or": the type of a unit that has none.
+             ``except_aspect`` skips that Aspect for ``each``; ``from: origin`` reads the acting origin's units; ``applies_to: target`` stores ``into`` on the target.
 
 A damage row with ``damage_types_from``: the pool's id may have the types of the units just spent, and the type chosen is the one
 they take with them. ``alike``: every unit spent was of that one type.
@@ -74,10 +78,34 @@ def _ask(ctx: Any, kinds: list[str], count: int, prompt: str) -> list[str]:
 
 def keep(ctx: Any, row: dict[str, Any]) -> None:
     engine, pool = ctx.engine, row["resource_id"]
+    if collection := row.get("distinct_from"):
+        kind = row["from"].rsplit(".", 1)[-1].upper()
+        marked = kept(engine, ctx.actor, pool)
+        if kind in kept(engine, ctx.actor, collection) and kind not in marked and len(marked) < row["most"]:
+            marked.append(kind)
+            store(engine, ctx.actor, pool, marked, ctx.source)
+            if len(marked) == row["most"]:
+                _run_effects_in_chain(ctx, row["effects"])
+        return
     words = row.get("as")
-    among = [kind.upper() for kind in row.get("among") or ()]
+    among = [kind.upper() for kind in row.get("among") or ()] if row.get("among") != "aspects" else []
     flight = getattr(engine, "_typed_pending_technique", None)
     if row["from"] == "choice":
+        if row.get("up_to"):
+            from .needle import CHOICE, ask, checkpoint_id
+
+            fixed = []
+            if row.get("among") == "aspects":
+                aspects = {typed.get("option_of") or typed["source"]: typed["aspect"].split(".")[-1].upper()
+                           for key in ctx.actor.action_ids if (typed := engine.action_catalog[key].parameters.get("typed"))
+                           and str(typed.get("aspect")).startswith("tianxia.aspect.")}
+                fixed = list(dict.fromkeys(aspects[key] for key in row["including"] if key in aspects))
+                among = sorted(set(aspects.values()) - set(fixed))
+            chosen = ask(engine, ctx.intent, checkpoint_id(engine, "KEPT_KIND", ctx.source), ctx.actor, CHOICE + "kept_kind", among,
+                         labels={kind: kind.replace("_", " ").title() for kind in among}, maximum=ctx.formula(row["up_to"]) - len(fixed),
+                         allow_decline=True, default="decline", prompt=row["prompt"], name=ctx.action.display_name)
+            store(engine, ctx.actor, row["into"], fixed + chosen, ctx.source)
+            return
         kinds = among
     elif words and row["from"] not in ("damage", "technique"):
         kinds = [row["from"]]  # "$triggering_type"
@@ -109,13 +137,20 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
 def use(ctx: Any, row: dict[str, Any]) -> None:
     """``among`` limits which units can pay, e.g. ["fire", "cold"]; ``distinct`` takes at most one of each kind."""
     pool = row["resource_id"]
-    held = kept(ctx.engine, ctx.actor, pool)
+    owner = ctx.actor
+    if row.get("from") == "origin":
+        from .action_geometry import record_for
+
+        owner = ctx.engine.state.actors[record_for(ctx.engine, ctx.actor)["id"]]
+    held = kept(ctx.engine, owner, pool)
     options = [kind for kind in held if kind.lower() in row["among"]] if row.get("among") else held
     if row.get("distinct"):
         options = list(dict.fromkeys(options))
     count = len(held) if row["count"] == "all" else len(held) - ctx.actor.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
-    if row.get("stays"):
-        taken = _ask(ctx, list(dict.fromkeys(held)), 1, f"{ctx.action.display_name}: choose a damage type.")
+    if row.get("except_aspect"):
+        options = [kind for kind in options if kind != row["except_aspect"].split(".")[-1].upper()]
+    if row.get("stays") and row["count"] != "all":
+        taken = _ask(ctx, list(dict.fromkeys(options)), 1, f"{ctx.action.display_name}: choose a damage type.")
     elif row.get("matching"):
         taken = [str(ctx.engine._typed_pending_damage_type).upper()] * count
     elif len(set(options)) > 1 and count < len(options):
@@ -126,9 +161,9 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
         for kind in taken:
             if kind in held:
                 held.remove(kind)
-        store(ctx.engine, ctx.actor, pool, held, ctx.source)
+        store(ctx.engine, owner, pool, held, ctx.source)
     if row.get("into"):
-        store(ctx.engine, ctx.actor, row["into"], taken, ctx.source)
+        store(ctx.engine, ctx.target if row.get("applies_to") == "target" else ctx.actor, row["into"], taken, ctx.source)
     kinds = json.dumps([kind.lower() for kind in dict.fromkeys(taken)])
     for kind in taken:
         _run_effects_in_chain(ctx, json.loads(json.dumps(row.get("each") or []).replace("$kind", kind.lower())))

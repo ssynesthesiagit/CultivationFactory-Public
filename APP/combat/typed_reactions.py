@@ -1110,6 +1110,8 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
     resist = ordinary or bool(next_groups)
     suppressed = any(m.target_field == "resistance_suppressed" and str(m.value) == kind for _, m in modifiers) or any(
         kind in rule.get("resistance_lost", ()) for rule in condition_rules(target))
+    if resist and (packet := engine.damage_context()) and packet.ignore_resistance and packet.target_id == target.entity_id:
+        suppressed = True
     if not suppressed:
         # A plug-in bypass receives the ordinary-Resistance decision as the "ordinary" hook argument,
         # so it asks and claims (daemonic_augment) only where ordinary Resistance really exists.
@@ -1980,6 +1982,11 @@ def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]
 
 def _paid_as_able(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, Any]:
     """"1 CP or Focus": the row at the first of its printed prices the creature can pay now."""
+    if credit := row.get("cost_credit"):
+        from .typed_executor import held_in
+
+        row = {**row, "costs": [{**cost, "amount": max(0, cost["amount"] - held_in(engine, actor, credit[cost["resource_id"]]))}
+                                if cost["resource_id"] in credit else cost for cost in row["costs"]]}
     price = next((price for price in (row["costs"], *row["or_costs"]) if _generic_affordable(engine, actor, {**row, "costs": price})), None) if row.get("or_costs") else None
     return row if price is None else {**row, "costs": price}
 
@@ -2302,6 +2309,13 @@ def _run_generic_effects(engine: Any, reactor: Any, other: Any | None, row: dict
             context.typed["triggering_source_id"] = getattr(other, "entity_id", None)
         if triggering_action:
             context.typed["triggering_action"] = str(triggering_action)
+        if row.get("keep_group") and row["keep_group"] == row.get("once_group"):
+            from .event_filters import in_flight
+
+            use = in_flight(engine)
+            if use and use.actor is reactor:
+                context.damage_cache["keep_choice"] = use.damage_cache[row["keep_group"]] = {
+                    "target": other, "effects": effects, "row": row, "who": "hostile" if opposed(reactor, other) else "ally"}
         first_event = len(engine.events)
         from .action_geometry import activate
         with activate(engine, reactor, row["feature_id"], _strike_origin(engine, reactor, other, row, context.action) or None, action=context.action):
@@ -2381,9 +2395,11 @@ def attack_reaches(engine: Any, reactor: Any, other: Any | None, effect: dict[st
 
 def _strike_origin(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any], action: Any) -> Any:
     """Where a Reaction's attack starts from: the reactor's own body (None), or the first effect origin the row offers that
-    reaches ``other`` (a mark, an area). False when none does."""
-    from .action_geometry import activate, choices
+    reaches ``other`` (a mark, an area). ``inherit_origin`` keeps the triggering act’s place instead. False when none does."""
+    from .action_geometry import activate, choices, record_for
 
+    if row.get("inherit_origin"):
+        return record_for(engine, reactor)
     attacks = [e for e in row.get("effects") or [] if isinstance(e, dict) and e.get("type") == "attack"]
     for start in choices(engine, reactor, action) if attacks else ():
         with activate(engine, reactor, row["feature_id"], start, action=action):
@@ -3002,6 +3018,23 @@ def offer_critical_hit(engine: Any, attacker: Any, target: Any) -> bool:
     return True
 
 
+def _arrival_reduction(engine, actor, protected, row, part):
+    """A Reaction's ``per_arrival`` lets creatures move before the hit settles, in the same range as
+    the reaction. Each completed move adds its formula to the reduction, up to ``most`` arrivals."""
+    from .event_filters import widest
+    from .typed_executor import run_effects
+    from .zones import sync_inside
+
+    ctx = generic_reaction_context(engine, actor, protected, row, getattr(engine, "_active_intent", None))
+    ctx.damage_cache["arrivals"] = set()
+    reach = widest(engine, actor, row["where"], "within_ft")
+    run_effects(ctx, [{**part["move"], "range_ft": reach}])
+    if not (arrived := ctx.damage_cache["arrivals"]):
+        return 0
+    sync_inside(engine, row["feature_id"])
+    return min(len(arrived), part["most"]) * ctx.formula(part["formula"])
+
+
 def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any], total: int, natural: int, effective_ac: int, *, correct_ac_miss=None, replace_ac_miss=None) -> tuple[int, bool]:
     """ally_hit: another active fighter on the target's team spends its own
     Reaction to protect the target -- an AC bonus or an attack_modifier penalty on the attacker can
@@ -3044,6 +3077,10 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
                     if not _spend_generic(engine, bystander, row):
                         continue
                     spend_reaction(engine, bystander, row)
+                    if part := row.get("per_arrival"):
+                        before = engine._ac_modifier(target)
+                        reduction += _arrival_reduction(engine, bystander, target, row, part)
+                        prevention += engine._ac_modifier(target) - before
                     _keep_ac(engine, target, row, ac_amount)
                     new_ac = effective_ac + prevention
                     hit_after = (natural >= int(spec.get("critical_threshold", 20)) or total >= new_ac
@@ -3123,7 +3160,7 @@ def on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any],
         record_attack_outcome(engine, attacker, faced, spec.get("source_definition_id") or "")
     # After the Reactions have resolved, so their order is unchanged.
     if hit:  # a miss is published by on_attack_missed, after its own answers
-        on_event(engine, {"kind": "hit", "actor": attacker, "subject": target, "amount": total, "source_id": spec.get("source_definition_id"),
+        on_event(engine, {"kind": "hit", "actor": attacker, "subject": target, "attack_spec": spec, "amount": total, "source_id": spec.get("source_definition_id"),
                           "ranged": _spec_ranged(spec),
                           "critical": natural >= int(spec.get("critical_threshold", 20))})
     return faced, hit
@@ -3457,6 +3494,10 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
     Query dice/terms are carried intact; no provider rerolls them. A newly zero
     result activates the same source-owned zero-result riders as the base path.
     """
+    if part := row.get("per_arrival"):
+        extra = _arrival_reduction(engine, actor, protected, row, part)
+        budget.append((extra, ()))
+        reduced = max(0, reduced - extra)
     if reduced < pending:
         reduced = max(0, reduced - support_added(engine, actor, protected, row["feature_id"], "damage_reduction", pending - reduced))
     reduced = max(0, reduced)
@@ -4841,6 +4882,47 @@ def roll_adjusted(engine: Any, actor: Any, roller: Any, amount: int, source_id: 
         on_amount(engine, {"kind": "roll_raised" if amount > 0 else "roll_lowered", "actor": actor, "subject": roller, "amount": abs(amount), "source_id": source_id})
 
 
+def _with_facts(engine: Any, owner: Any, row: dict[str, Any], event: dict[str, Any], cause: dict[str, Any]) -> dict[str, Any] | None:
+    """The event with what the row reads beside it, or None where there is no such thing: the area ``crossed``, the creature held at the
+    place the owner acts from (``to: "captive"``), the Aspect the subject used last (``against_last_aspect`` pairs it with the hit's own),
+    the condition whose arrival set this event off (``triggering_condition``)."""
+    if row.get("crossed"):
+        from . import zones
+
+        event = {**event, "crossed": next((zone.zone_id for a, b in zip(event["path"], event["path"][1:]) for zone in zones.owned(engine, owner, row["crossed"])
+                                           if zones._crosses(engine, event["subject"], zone, "any", a, b)), None)}
+        if not event["crossed"]:
+            return None
+    if row.get("to") == "origin":
+        from .action_geometry import record_for
+
+        origin = engine.state.actors.get((record_for(engine, owner) or {}).get("id"))
+        if not origin:
+            return None
+        event = {**event, "origin": origin}
+    if row.get("to") == "captive":
+        from .action_geometry import record_for
+        from .object_interaction import bound
+
+        origin = record_for(engine, owner)
+        guarded = origin and bound(engine.state.objects.get(origin["id"]))
+        captive = guarded and engine.state.actors.get(guarded.get("holder"))
+        if not captive or not captive.active or captive is event.get("subject"):
+            return None
+        event = {**event, "captive": captive}
+    if pairs := row.get("against_last_aspect"):
+        last = next((used["aspect"] for act in reversed(engine.events) if act.event_type == "INTENT_ACCEPTED" and act.actor_id == event["subject"].entity_id
+                     and (used := _typed(engine, act.source_definition_id)).get("aspect") and not used.get("weapon")), "").split(".")[-1]
+        hit = (event.get("typed") or _typed(engine, event.get("source_id"))).get("aspect") or ""
+        if not last or pairs.get(hit.split(".")[-1]) != last:
+            return None
+        event = {**event, "last_aspect": last}
+    if row.get("triggering_condition"):
+        event = {**event, "instance": next((held.instance_id for held in reversed(event["subject"].conditions.values()) if cause.get("kind") == "condition_gained"
+                                            and held.condition_id == "condition:typed." + cause["condition"] and held.source_actor_id == cause["actor"].entity_id), None)}
+    return event
+
+
 def on_event(engine: Any, event: dict[str, Any]) -> None:
     """Dispatch one engine event to every active mechanic's ``on_event`` rows.
 
@@ -4853,6 +4935,10 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
     and its effects read that creature as the subject ("creatures that damage another take ..."); ``about: "attacker"``
     is about whoever dealt the damage a Reaction reduced. ``lent_to``: a state; an ally in it towards the owner has the row too, as its own. ``costless_when``: [limits, ...]: when any of these holds on top
     of its own, the row costs nothing. ``each_post`` ("boundary"): across that area, count the limit by the post nearest the actor.
+    ``keep_group`` remembers that once_group's resolved choice and recipient on the technique in flight. ``cycle``
+    counts successful departures from consecutive ``while`` states, across turns; closing the circle repeats that
+    technique's ``repeat`` group against a different creature within ``within_ft`` of the original recipient.
+    ``triggering_condition`` supplies the parent event's new condition as ``$event:instance`` for a nested ending's ``maker_if``.
     ``crossed: "rift"`` on forced_moved binds the crossed area as ``$event:crossed``.
     In a collision the ``subject`` was moved and ``"about": "struck"`` reads the creature it was driven into; ``squares_left`` is the movement not done.
     """
@@ -4905,13 +4991,9 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                         row = {**row, "once_group": f"{row.get('once_group') or row['feature_id']}:{post.object_id}"}
                     if _once_used(engine, owner, row) or mythic.answers_itself(engine, row, told):
                         continue
-                    if row.get("crossed"):
-                        areas = zones.owned(engine, owner, row["crossed"])
-                        crossed = next((zone.zone_id for a, b in zip(event["path"], event["path"][1:]) for zone in areas
-                                        if zones._crosses(engine, event["subject"], zone, "any", a, b)), None)
-                        if not crossed:
-                            continue
-                        event = {**event, "crossed": crossed}
+                    event = _with_facts(engine, owner, row, event, outer[0] if _ON_EVENT_DEPTH > 1 else {})
+                    if event is None:
+                        continue
                     if row.get("only_one"):
                         row = _only_one(engine, owner, row)
                     if row and any(fits(engine, owner, {**row, **case}, event) for case in row.get("costless_when") or ()):
@@ -4935,10 +5017,23 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     before = getattr(engine, "_typed_trigger_damage", 0)
                     engine._typed_trigger_damage = int(event.get("amount") or 0) or before  # what "equal damage" reads, or the CP spent
                     typed = event.get("typed") or _typed(engine, event.get("via") or event.get("source_id"))
-                    _run_generic_effects(engine, row.get("lender", owner), subject, row, _of_event(row.get("effects") or [], {**event, "typed": typed}),
+                    resolved = _run_generic_effects(engine, row.get("lender", owner), subject, row, _of_event(row.get("effects") or [], {**event, "typed": typed}),
                                          critical=bool(event.get("critical")) and owner is event.get("actor"),
                                          protects=event.get("subject") if row.get("to") == "attacker" else None,
                                          attack_spec=event.get("attack_spec"), doer=event.get("attacker") or event.get("actor"))
+                    if circle := row.get("cycle"):
+                        from .typed_executor import active, state
+
+                        steps, name = circle["states"], circle["name"]
+                        previous = active(engine, owner, name, payload=row["while"])
+                        count = previous.data["holds"] + 1 if previous else 1
+                        following = steps[(steps.index(row["while"]) + 1) % len(steps)]
+                        state(resolved, {"name": name, "label": circle["label"], "menu": name, "option": following,
+                                         "applies_to": "self", "duration": "special", "holds": count % len(steps), "keeps": "new"})
+                        if count == len(steps) and (saved := event["resolved"].get(circle["repeat"])) and saved["effects"]:
+                            _run_generic_effects(engine, owner, saved["target"], saved["row"], [
+                                {"type": "extra_targets", "count": 1, "who": saved["who"], "prefer": "all", "sight": False,
+                                 "range_ft": 0, "within_ft_of_first": circle["within_ft"], "effects": saved["effects"]}])
                     engine._typed_trigger_damage = before
     finally:
         _ON_EVENT_DEPTH -= 1
@@ -5429,10 +5524,6 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
         from .event_filters import shows
 
         on_creature_event(engine, roller, "creature_nat", natural=natural, accept=lambda row, watcher: shows(natural, row.get("natural") or (1, 20)))
-    if roll_kind == "attack" and other is not None and (other.summon or {}).pop("destroyed_by_attack", None):
-        from .summons import dismiss
-
-        dismiss(engine, other, "SPENT")
     if roll_kind == "attack" and not success:
         after_attack_miss(engine, roller, melee=melee, source_id=source_id)
     if not success:
@@ -5576,6 +5667,7 @@ def on_technique_start(engine: Any, actor: Any, targets: list[Any], typed: dict[
 
     pending = (getattr(engine, "_typed_pending_technique", None) or {}).get("context")
     on_event(engine, {"kind": "technique_used", "actor": actor, "subject": actor, "typed": typed,
+                      "first": targets[0] if targets else None,
                       "source_id": typed.get("option_of") or typed.get("source"),
                       "via": pending.source if pending is not None else None})
     for target in targets:
@@ -5769,9 +5861,11 @@ def _of_event(effects: Any, event: dict[str, Any], key: str = "") -> Any:
     the system of cultivation it was done with), also inside a save, and
     "$triggering_type" with its damage type or condition, also inside a name ("adapted_$triggering_type"); "$event:aspect": the Aspect
     of the technique, "$event:brings": the list of what it can do (event_filters.brings).
-    A follow-up that waits for an event of its own keeps its words."""
+    ``same_effects`` with ``from: "mark"`` applies the mark chosen in the event. A follow-up waiting for its own event keeps its words."""
     if isinstance(effects, list):
         return [_of_event(effect, event) for effect in effects]
+    if isinstance(effects, dict) and effects.get("type") == "same_effects" and effects.get("from"):
+        return event[effects["from"]]
     if isinstance(effects, dict) and effects.get("type") != "on_event":
         return {name: _of_event(value, event, name) for name, value in effects.items()}
     if effects == "$event":
