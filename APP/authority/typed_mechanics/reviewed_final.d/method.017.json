@@ -1,0 +1,173 @@
+{
+ "mechanics": {
+  "method.017.circulation_put_down_roots": {
+   "text_sha256": "6cf1a20daf9f2ec1e2b952aa7b8bbdbc47eb2f4a3b147d7d6439baa56aea3238",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": "unmoved",
+     "limit": "once_per_round",
+     "once_group": "root_growth",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "green_root"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "green_root",
+       "label": "Live Roots",
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "walked_ft": 5,
+     "while": "green_root",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "state.green_root",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.017.great_circulation_split_the_paving": {
+   "text_sha256": "479ba8f7096af01413cddede04433818f530435db043452366a04e349747c821",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.017.circulation_put_down_roots"
+     ],
+     "rows": {
+      "if_state": {
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "deep_roots",
+         "label": "Deep Roots",
+         "duration": "one_minute"
+        }
+       ]
+      }
+     },
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "moved",
+       "by": "self",
+       "walked_ft": 5,
+       "while": "deep_roots",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "state.deep_roots",
+         "applies_to": "self"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "turn_start",
+       "on": "enemy",
+       "subject": "within 10",
+       "while": "deep_roots",
+       "limit": "once_per_round",
+       "once_group": "root_thorns",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "piercing"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "restrained",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "mechanics": {
+  "method.100.circulation_raise_the_shoot": {
+   "text_sha256": "2e9a93713bb0a7eb91c7ed3bb0364fb20af23fc62d854753366ead1c5ebf59e1",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 15,
+       "sight": false,
+       "requires_state": [
+        "bloodied",
+        "prone"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "formula": "key"
+        },
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.100.great_circulation_the_coppice_comes_up": {
+   "text_sha256": "468a7b572301628aacc002667844e4007cc88f2d6042cffcaac352d3f1e20ee2",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.100.circulation_raise_the_shoot"
+     ],
+     "rows": {
+      "extra_targets": {
+       "count": "any",
+       "choose": false,
+       "each": true
+      },
+      "healing": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

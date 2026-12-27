@@ -1,0 +1,128 @@
+{
+ "mechanics": {
+  "method.042.circulation_scrape_the_bottom": {
+   "text_sha256": "5a005804b5ee797d36fee5d0ed85463c9b3802de93cb0081c032c70402db1479",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "if_state",
+         "states": [
+          "not holding 5 resource:core.resonance"
+         ],
+         "effects": [
+          {
+           "type": "hp_cost",
+           "amount": 1
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 10
+          }
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.042.great_circulation_swallow_the_spoon": {
+   "text_sha256": "0e599c3aee60e3f6c363ed54d286ca801e660d73014d8a0ec7ca54752d7c3d0f",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.042.circulation_scrape_the_bottom"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "if_state",
+         "states": [
+          "not holding 1 resource:core.resonance"
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

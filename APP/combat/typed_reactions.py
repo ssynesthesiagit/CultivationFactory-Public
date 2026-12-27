@@ -5426,7 +5426,9 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
 
     on_creature_event(engine, roller, "creature_d20", accept=outcome_ok, short_by=short_by)
     if natural is not None:
-        on_creature_event(engine, roller, "creature_nat", natural=natural, accept=lambda row, watcher: natural in (row.get("natural") or (1, 20)))
+        from .event_filters import shows
+
+        on_creature_event(engine, roller, "creature_nat", natural=natural, accept=lambda row, watcher: shows(natural, row.get("natural") or (1, 20)))
     if roll_kind == "attack" and other is not None and (other.summon or {}).pop("destroyed_by_attack", None):
         from .summons import dismiss
 

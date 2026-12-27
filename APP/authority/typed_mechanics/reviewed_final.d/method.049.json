@@ -1,0 +1,134 @@
+{
+ "mechanics": {
+  "method.049.circulation_sow_the_fever": {
+   "text_sha256": "44d3307b915a5a7620358d3bfe489a4ceec7039faa142ba4461ae2416a1a45d4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "optional": true,
+     "limit": "once_per_round",
+     "once_group": "sow_fever",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Fever Seed",
+       "limit": "1",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "subject": "marked Fever Seed",
+     "limit": "once_per_round",
+     "once_group": "fever_bite",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "poison"
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_from_user": false,
+       "within_ft_of_first": 5,
+       "exclude_first": true,
+       "sight": false,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Fever Seed",
+         "move_from": "first"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.049.great_circulation_the_second_cough": {
+   "text_sha256": "e06e5a766b932e65636b04e1a20a373c6942e2a96814834a2fbe1d2405bd8795",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.049.circulation_sow_the_fever"
+     ],
+     "rows": {
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "poisoned",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

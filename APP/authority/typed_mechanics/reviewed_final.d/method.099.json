@@ -1,0 +1,152 @@
+{
+ "mechanics": {
+  "method.099.circulation_tip_the_basins": {
+   "text_sha256": "4cd2879b862ee6c1c6b38328f8dbb70c3325b165e47bf4717110c4f1ab519614",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "if_state",
+       "states": [
+        "holding 18 resource:core.qi"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": 1,
+         "range_ft": 30,
+         "sight": false,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "states": [
+          "holding 9 resource:core.qi"
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 1,
+           "range_ft": 30,
+           "sight": false,
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "lightning"
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "healing",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.099.great_circulation_rain_on_both_shores": {
+   "text_sha256": "69e5316408ab8eaf013caf2ade8f4544c4a92d760caa16aeeb3a143ee1d3118e",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.099.circulation_tip_the_basins"
+     ],
+     "rows": {
+      "extra_targets": {
+       "count": 2
+      },
+      "temp_hp": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "healing": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

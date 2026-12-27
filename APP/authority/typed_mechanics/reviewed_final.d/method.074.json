@@ -1,0 +1,105 @@
+{
+ "mechanics": {
+  "method.074.circulation_set_a_second_cup": {
+   "text_sha256": "88305f71cd0abce17bca2446a0a21f33a547a43fff7d3d1f5ed1c1fe5ca2a6b3",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "self": "near_ally",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "state",
+       "name": "shrine_guest",
+       "label": "Shrine Guest",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "absorbs": "double_pb",
+       "most": "double_pb"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.074.great_circulation_share_the_roof": {
+   "text_sha256": "b03b586c925b65a419980b1a6b33f0afa748cff159424303b8d76acda63a32e5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.074.circulation_set_a_second_cup"
+     ],
+     "rows": {
+      "state": {
+       "absorbs": "3*pb",
+       "most": "3*pb"
+      }
+     },
+     "to_events": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 5,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "state",
+         "name": "guest_roof",
+         "label": "Shared Roof",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "absorbs": "3*pb",
+         "most": "3*pb"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

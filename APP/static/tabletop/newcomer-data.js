@@ -1374,7 +1374,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Moon-Sea Radiance",
-      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Deep-Water Bearing"
+      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tide-Moon Interposition\n - Moon-Disc Descent\n - Deep-Water Bearing"
     }
   ],
   "Nightmare Essence": [

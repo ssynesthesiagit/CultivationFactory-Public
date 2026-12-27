@@ -1,0 +1,134 @@
+{
+ "mechanics": {
+  "method.095.circulation_drive_the_survey_peg": {
+   "text_sha256": "e937885f8d193969de90a57403fb48eb1a5ebc9a1e8e24cb882960b602e55a53",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "survey_peg",
+     "effects": [
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Survey Peg",
+        "at_once": 1,
+        "shape": "sphere",
+        "size_ft": 10,
+        "ask_place": 30,
+        "visible": true,
+        "difficult": "hostile",
+        "duration": {
+         "kind": "until_end_of_scene"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "limit": "once_per_round",
+     "once_group": "survey_ridge",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 0,
+       "sight": false,
+       "requires_state": [
+        "inside any"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.095.great_circulation_lift_the_ridge": {
+   "text_sha256": "e7c0de6a59086be5791b720748e4912c23df6e3efac9751dc3ed417f0502740a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.095.circulation_drive_the_survey_peg"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

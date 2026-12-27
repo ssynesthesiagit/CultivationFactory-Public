@@ -1,0 +1,103 @@
+{
+ "mechanics": {
+  "method.060.circulation_hang_the_veil": {
+   "text_sha256": "55bcce04cf8ad40b63a1e47a588cec8bef6a15c2d4a4f57db418866110f429a8",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "state",
+         "name": "incense_veil",
+         "label": "Incense Veil",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "rule": {
+          "attacked_beyond": {
+           "feet": 5,
+           "mode": "DISADVANTAGE"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.060.great_circulation_fold_in_the_ash": {
+   "text_sha256": "873278a5abcfe0a3db19fec537ee333583d05ece0f01e619e72dc508e6a51b91",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.060.circulation_hang_the_veil"
+     ],
+     "rows": {
+      "extra_targets": {
+       "count": 2,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb+key"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

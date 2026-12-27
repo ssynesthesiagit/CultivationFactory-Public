@@ -1,0 +1,128 @@
+{
+ "mechanics": {
+  "method.034.circulation_tap_the_keystone": {
+   "text_sha256": "217a942fb85001c01e04415e13349ec2bf1f9ff42f890b91734470069bc334c4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "if_state",
+         "target_states": [
+          "temp_hp|blessed"
+         ],
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": -1,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.034.great_circulation_pull_out_the_wedge": {
+   "text_sha256": "651c073b88e31260b951d10420d7902ed3d882115c1886f2de12e97f6e4ab719",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.034.circulation_tap_the_keystone"
+     ],
+     "rows": {
+      "ac_bonus": {
+       "flat": -2
+      },
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "strip_temp_hp",
+         "applies_to": "target",
+         "formula": "double_pb"
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "count": 1,
+         "choose_instance": true
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "mechanics": {
+  "method.018.circulation_open_both_veins": {
+   "text_sha256": "7892c0e8c28bf39c48f23f9af91e2dfc259f8c657444106a68cacad02f0759ac",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "range_ft": 5,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "formula": "pb"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.018.great_circulation_tie_off_the_return": {
+   "text_sha256": "d7bf77f1f8dc2bc622d56ec074fd05422b0d4b796f587022ce892cc0a7900996",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.018.circulation_open_both_veins"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     },
+     "to_events": [
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "amount": "none",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

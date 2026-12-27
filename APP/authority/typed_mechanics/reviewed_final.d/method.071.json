@@ -1,0 +1,145 @@
+{
+ "mechanics": {
+  "method.071.circulation_open_the_shutter": {
+   "text_sha256": "b3484e55c4400ba88971520a3fcacd02bc1ec4eea98c025b62393288a72463a7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "hidden",
+         "applies_to": "target"
+        },
+        {
+         "type": "mark",
+         "mark": "Lantern Spot",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "team",
+     "on": "enemy",
+     "subject": "marked Lantern Spot",
+     "to": "actor",
+     "limit": "once_per_round",
+     "once_group": "lantern_aim",
+     "effects": [
+      {
+       "type": "next_d20_mode",
+       "applies_to": "target",
+       "mode": "ADVANTAGE",
+       "kinds": [
+        "attack"
+       ],
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.071.great_circulation_burn_through_paper": {
+   "text_sha256": "909075f2d4901cac52e77c61bcef370185203b29ef60612b12c5b1da6fc4f00d",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.071.circulation_open_the_shutter"
+     ],
+     "rows": {
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "invisible",
+         "applies_to": "target"
+        }
+       ]
+      }
+     },
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "attacked",
+       "by": "team",
+       "on": "enemy",
+       "subject": "marked Lantern Spot",
+       "limit": "once_per_round",
+       "once_group": "lantern_burn",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "radiant"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

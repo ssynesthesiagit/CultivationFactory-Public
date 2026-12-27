@@ -1,0 +1,150 @@
+{
+ "mechanics": {
+  "method.082.circulation_strike_while_red": {
+   "text_sha256": "20d547c84b20b3111df65a9ad31bb8ae2cb7a2f0002b0d6d8bcb4e2520b10b7c",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "hot_iron",
+       "label": "Hot Iron",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "hammer_set",
+       "label": "Hammer Set",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "melee": true,
+     "while": "hot_iron",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.hot_iron"
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "on_hit_bonus": null
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "hammer_set"
+       ],
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 10
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.082.great_circulation_flatten_the_billet": {
+   "text_sha256": "f21f2c67dbabd76d70f4537ef48ae47fe8a42e17253e65d7599bcb5faf96f263",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.082.circulation_strike_while_red"
+     ],
+     "rows": {
+      "extra_damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "if_state": {
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "mechanics": {
+  "method.035.circulation_close_the_crescent": {
+   "text_sha256": "c5fab523739cbc3cbaf376744458536f196040d5ce9527a1bd70da090f4b3070",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "hits": {
+      "weapons": 2
+     },
+     "own_turn": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.035.great_circulation_part_the_clouds": {
+   "text_sha256": "7ec7e8abccce357e07031b88adf55559a99d70fe397732d8a097cc10e62b7e07",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.035.circulation_close_the_crescent"
+     ],
+     "rows": {
+      "extra_damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     },
+     "to_events": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -2,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

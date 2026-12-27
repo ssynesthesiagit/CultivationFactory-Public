@@ -115,8 +115,64 @@ def test_a_whole_fight_fills_the_pool_empties_it_and_never_breaks_down(fid, capl
 
 
 METHODS = {key: row for key, row in book.methods().items() if row["features"]}
-BY_WEAPON = ("METHOD-109", "METHOD-129")  # these turn with a change of weapon, a throw or a consumable, not with points
+BY_KIT = ("METHOD-035", "METHOD-039", "METHOD-059", "METHOD-097", "METHOD-109", "METHOD-129")  # these ask for a weapon, a shield, a consumable or Concentration
 PAY = ("tianxia.path.body_refining.feature.iron_voice", RAY, "tianxia.path.spirit_awakening.feature.soul_gaze")  # Stamina, Qi, Resonance
+
+
+def _pay(f, art):
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    use(f.e, next(c.display_name for c in f.e.legal_candidates() if c.source_definition_id.endswith(art)), FOE)
+
+
+def _walk(f, who, x, y):
+    ready(f.e)
+    f.e.state.current_actor_id = who
+    f.e.state.actors[who].movement_remaining_ft = 30
+    f.e.state.actors[who].conditions.clear()
+    use(f.e, f"Move to {x},{y}", actor_id=who)
+
+
+def _turn_of(f, who):
+    f.next_round()
+    _stand(f)
+    f.e.state.current_actor_id = who
+    f.e._system_start_turn()
+
+
+def _rounds(f):
+    """Two plain rounds, then what they do not hold: a miss, a mended friend, a walk, a foe that comes and goes, wounds, a second foe, distance."""
+    for order in (PAY, PAY[::-1]):
+        _turn_of(f, ME)
+        for art in order:
+            _stand(f)
+            _pay(f, art)
+        _stand(f)
+        f.me_hits(), f.foe_hits(24), f.my_turn_ends()
+    yield
+    for blow in (f.me_misses, lambda: f.heal(ALLY, 5), f.foe_misses, lambda: f.foe_hits(24, who=ALLY)):
+        _turn_of(f, ME)
+        blow()
+        _pay(f, RAY)
+        yield
+    _turn_of(f, ME)
+    _walk(f, ME, 3, 3), _walk(f, ME, 3, 6), f.me_hits()
+    yield
+    _turn_of(f, FOE)
+    _walk(f, FOE, 8, 6), _walk(f, FOE, 4, 6)
+    yield
+    _stand(f)
+    f.me.current_hp, f.foe.current_hp = f.me.maximum_hp // 3, f.foe.maximum_hp // 3
+    f.e._system_start_turn()
+    _pay(f, RAY)
+    yield
+    f.ally.team_id = f.foe.team_id
+    for x in (4, 9):
+        _turn_of(f, ME)
+        f.foe.position = f.foe.position.model_copy(update={"x": x})
+        for art in PAY[:2]:
+            _pay(f, art)
+        yield
 
 
 @pytest.mark.parametrize("key", METHODS)
@@ -125,16 +181,8 @@ def test_a_method_circulates(key, caplog):
     there = _fighter(f)
     assert [r["name"] for r in METHODS[key]["features"] if r["id"] not in there and not mechanics()[r["id"]].get("upgrades")] == []
     mark = len(f.e.events)
-    for order in (PAY, PAY[::-1]):
-        f.e._system_start_turn()
-        for art in order:
-            _stand(f)
-            ready(f.e)
-            use(f.e, next(c.display_name for c in f.e.legal_candidates() if c.source_definition_id.endswith(art)), FOE)
-        _stand(f)
-        f.me_hits(), f.foe_hits(24), f.my_turn_ends(), f.next_round()
-    answers = [e for e in f.e.events[mark:] if any(r["id"] in f"{e.source_definition_id} {e.payload}" for r in METHODS[key]["features"])]
-    assert answers or key in BY_WEAPON
+    answered = lambda: any(r["id"] in f"{e.source_definition_id} {e.payload}" for e in f.e.events[mark:] for r in METHODS[key]["features"])
+    assert any(answered() for _ in _rounds(f)) or key in BY_KIT
     _no_faults(f, caplog)
 
 

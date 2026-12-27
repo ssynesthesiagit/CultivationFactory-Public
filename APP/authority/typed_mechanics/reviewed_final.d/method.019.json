@@ -1,0 +1,119 @@
+{
+ "mechanics": {
+  "method.019.circulation_draw_the_chord": {
+   "text_sha256": "ee38963bb08725fe760c1d45e5c3f5a71b6f00873589b6898370e4ae0ef033db",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 0,
+       "sight": false,
+       "count": 1,
+       "from": [
+        "self"
+       ],
+       "to": [
+        "allies"
+       ],
+       "area": {
+        "shape": "line",
+        "size_ft": 35,
+        "width_ft": 5
+       },
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.019.great_circulation_tip_the_dipper": {
+   "text_sha256": "fcf4b538e333ccf125ea594e96c8c8c82f6cdcff244acccfca537689ccb92dbd",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.019.circulation_draw_the_chord"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "count": "any",
+       "choose": false,
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

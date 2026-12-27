@@ -1,0 +1,143 @@
+{
+ "mechanics": {
+  "method.098.circulation_boil_the_gold": {
+   "text_sha256": "87e58a14cfc88e09ed6589ade42c9a30026448cb04ff2db86f99d5e67b891d80",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "self",
+       "mark": "Refinement",
+       "stacking": 9,
+       "duration": {
+        "kind": "until_end_of_scene"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": "marked Refinement",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "marked 3 Refinement"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "marked 9 Refinement"
+       ],
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 2,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "states": [
+          "marked 6 Refinement"
+         ],
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.098.great_circulation_swallow_the_pearl": {
+   "text_sha256": "71da1d85a40debbb7fb0cc96b188550f7715a09cc43a87f3b068c62b1b4981eb",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.098.circulation_boil_the_gold"
+     ],
+     "rows": {
+      "temp_hp": {
+       "formula": "key",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

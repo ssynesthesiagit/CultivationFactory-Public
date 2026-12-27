@@ -1,0 +1,140 @@
+{
+ "mechanics": {
+  "method.102.circulation_set_the_plumb_line": {
+   "text_sha256": "4a305968881c06167ad7a93720a2f1ef49480d9e7804987310b4779f270aaa68",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": [
+      "not prone",
+      "beside 1"
+     ],
+     "limit": "once_per_round",
+     "once_group": "plumb_guard",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "conditions": [
+      "prone"
+     ],
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.102.great_circulation_drop_the_brass_weight": {
+   "text_sha256": "01fb63036e8a6a98520d1e560cb1217f083f7e13d622044ee9d8533c59b33135",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.102.circulation_set_the_plumb_line"
+     ],
+     "rows": {
+      "ac_bonus": {
+       "flat": 2
+      },
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

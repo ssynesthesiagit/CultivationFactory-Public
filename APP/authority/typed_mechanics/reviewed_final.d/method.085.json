@@ -1,0 +1,223 @@
+{
+ "mechanics": {
+  "method.085.circulation_lay_the_weights": {
+   "text_sha256": "3899d5df4d959e7eebcb34d9e98ea1ae6fadca4bd676f0d6bddb1b5f8593d6d7",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "court_stone",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "sight": false,
+       "count": 1,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Stone Weight",
+         "limit": "1",
+         "duration": {
+          "kind": "until_end_of_scene"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "court_brass",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "sight": false,
+       "count": 1,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Brass Weight",
+         "limit": "1",
+         "duration": {
+          "kind": "until_end_of_scene"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "court_jade",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "sight": false,
+       "count": 1,
+       "effects": [
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Jade Weight",
+         "limit": "1",
+         "duration": {
+          "kind": "until_end_of_scene"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "limit": "once_per_round",
+     "once_group": "court_verdict",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "sight": false,
+       "count": 1,
+       "requires_state": [
+        "marked Stone Weight",
+        "marked Brass Weight",
+        "marked Jade Weight"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         }
+        },
+        {
+         "type": "if_target_state",
+         "states": [
+          "3 of marked Stone Weight|marked Brass Weight|marked Jade Weight"
+         ],
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.085.great_circulation_two_courts_agree": {
+   "text_sha256": "698480eb32e759c01a6f88b1f5a4b1c8f20cd932793b58e9e28466a9fbdc7717",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.085.circulation_lay_the_weights"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "if_target_state": {
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "target_states": [
+          "2 of marked Stone Weight|marked Brass Weight|marked Jade Weight"
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

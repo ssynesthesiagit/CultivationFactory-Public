@@ -1,0 +1,117 @@
+{
+ "mechanics": {
+  "method.091.circulation_forget_the_name": {
+   "text_sha256": "df1cc50efb0a4d116eb1f3f9e5dbd8a8e112fcc192a3305e754a1b96ffd8dccd",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "select": "hostile",
+       "conditions": [
+        "charmed",
+        "frightened"
+       ],
+       "kinds": [
+        "mark"
+       ],
+       "choose_instance": true,
+       "count": 1,
+       "otherwise": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_oa": true,
+         "label": "Forget the Name"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.091.great_circulation_leave_the_seat_empty": {
+   "text_sha256": "c70326700599f854e8b39c3583f3bd9fefd4e30276b6f9d50e2fb2ef44c3f988",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.091.circulation_forget_the_name"
+     ],
+     "rows": {
+      "end_effect": {
+       "ended": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_oa": true,
+         "label": "Leave the Seat Empty"
+        }
+       ]
+      }
+     },
+     "to_events": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "formula": "key"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

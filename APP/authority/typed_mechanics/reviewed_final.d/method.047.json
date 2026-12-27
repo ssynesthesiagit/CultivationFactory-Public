@@ -1,0 +1,89 @@
+{
+ "mechanics": {
+  "method.047.circulation_miss_a_step": {
+   "text_sha256": "6f1a73ae43e3cf00c4e140de107f91d770bd5cf26b01ad43318da2f783e19591",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "team",
+     "actor": "within 30",
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "random",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.047.great_circulation_take_a_bow": {
+   "text_sha256": "fb3edde93324c8fb69780489f8be648c522f3d1636989fdd019ccab01e007657",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.047.circulation_miss_a_step"
+     ],
+     "to_events": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

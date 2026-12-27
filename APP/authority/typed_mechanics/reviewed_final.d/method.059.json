@@ -1,0 +1,102 @@
+{
+ "mechanics": {
+  "method.059.circulation_tip_the_shell": {
+   "text_sha256": "dd124b63cc0d6586169794daaa6e3f32e9ea20970123145ddc2d16dd19e758ea",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 10,
+     "self": "shielded",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.059.great_circulation_space_for_two": {
+   "text_sha256": "34fcd32ac016b8873c897fbce0707058d2d1b0ad9c599c49260bd04fde57572f",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.059.circulation_tip_the_shell"
+     ],
+     "to_events": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 10,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "movement",
+         "mode": "move",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 2,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

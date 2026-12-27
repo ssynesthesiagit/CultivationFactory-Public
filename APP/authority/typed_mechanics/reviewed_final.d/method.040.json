@@ -1,0 +1,140 @@
+{
+ "mechanics": {
+  "method.040.circulation_appoint_the_star": {
+   "text_sha256": "408f36a1720b6a168ef868dfc9de74efb6f9fdce2e06ca6137ba8f3c01e6bf70",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "North Star",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "on": "enemy",
+     "actor": "marked North Star",
+     "limit": "once_per_round",
+     "once_group": "north_sight",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -2,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.040.great_circulation_the_court_turns": {
+   "text_sha256": "66cc081ac3f2434856c54ed470280be0135b9dc6e77e84088f5c42e1f277d25b",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.040.circulation_appoint_the_star"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "hit",
+       "by": "ally",
+       "on": "enemy",
+       "actor": "marked North Star",
+       "limit": "once_per_round",
+       "once_group": "north_court",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "choose": false,
+         "sight": false,
+         "range_ft": 0,
+         "area": {
+          "shape": "sphere",
+          "size_ft": 5
+         },
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant"
+           ],
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

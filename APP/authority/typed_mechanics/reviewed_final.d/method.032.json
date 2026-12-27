@@ -1,0 +1,146 @@
+{
+ "mechanics": {
+  "method.032.circulation_catch_the_last_drop": {
+   "text_sha256": "ab90dc2b2cb6f789bc259b241eb1afe831def4cf2d46584d94c3a54dceb49dfd",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "actor": "within 30",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "gourd_drops",
+       "label": "Drops",
+       "holds": "1",
+       "most": "pb",
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "on": "ally",
+     "subject": "not wounded",
+     "within_ft": 30,
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "gourd_drops",
+       "label": "Drops",
+       "holds": "excess+1",
+       "most": "pb",
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "while": "gourd_drops",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "held_in_gourd_drops"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.gourd_drops",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.032.great_circulation_pass_the_gourd": {
+   "text_sha256": "8c18d57e1581118cba30f3c2967f9d9e4c0abbf2c35c4b21b66e15c96b0c2cb0",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.032.circulation_catch_the_last_drop"
+     ],
+     "first": [
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "spent": "resource:core.qi",
+       "while": "gourd_drops",
+       "limit": "once_per_round",
+       "once_group": "gourd_pass",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "range_ft": 30,
+         "count": 1,
+         "sight": false,
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

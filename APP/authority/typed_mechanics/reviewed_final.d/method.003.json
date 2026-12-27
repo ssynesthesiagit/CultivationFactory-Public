@@ -1,0 +1,131 @@
+{
+ "mechanics": {
+  "method.003.circulation_water_behind_the_bend": {
+   "text_sha256": "e89c0441356fdce8d9fd357c487d8f334243a21604edf376c2d1fc9d20120a54",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "river_bend",
+       "label": "Water Behind the Bend",
+       "holds": "pool_spent",
+       "most": "double_pb",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "river_bend",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "held_in_river_bend+pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.river_bend"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.003.great_circulation_break_the_bank": {
+   "text_sha256": "a9ffad82cae31eb49a98d3e59d23f68aa95829098d7d74fc7b48564440215ff5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.003.circulation_water_behind_the_bend"
+     ],
+     "first": [
+      {
+       "type": "on_event",
+       "event": "turn_start",
+       "by": "self",
+       "while": "river_bend",
+       "limit": "once_per_round",
+       "once_group": "break_bank",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 15,
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "held_in_river_bend+pb",
+           "damage_types": [
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

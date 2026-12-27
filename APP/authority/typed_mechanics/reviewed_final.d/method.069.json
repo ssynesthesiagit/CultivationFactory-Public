@@ -1,0 +1,111 @@
+{
+ "mechanics": {
+  "method.069.circulation_spill_the_cup": {
+   "text_sha256": "8b7d0b0f4479d5ea1f6bece3aea3b475a712c76dbecc72cdf57ce0928a7105a4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "spent": "resource:core.stamina",
+     "by": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "self",
+       "direction": "random",
+       "distance_ft": 10
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "formula": "key"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.069.great_circulation_catch_the_table": {
+   "text_sha256": "4234d516cdd1fd44518ca1faa53221ff1ae03b6d067f0b24178b0c2e92f68752",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.069.circulation_spill_the_cup"
+     ],
+     "to_events": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 10,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
