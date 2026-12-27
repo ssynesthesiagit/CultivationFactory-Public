@@ -57,6 +57,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     ``rolled``: nobody chooses; a die of that many sides falls evenly over the options ("roll 1d6: 1-2 ..., 3-4 ...").
     ``added_to``: the options are what the user's talents add to that ability (factory_compiler.with_added); ``of_menu`` keeps
     those of the talent picked in that menu, and ``same_for_all`` asks once for every target of the use.
+    An option with ``once`` ("round") and ``once_group`` shares that limit with the named reaction.
     ``learn: 3`` asks once for the three options known, then offers only those for the rest of the fight.
     ``applies_to: "self"``: the choice is about the user, whoever else the ability touches (an area has no single target).
     ``allow_decline``: the printed "may" -- the chooser can pass and take nothing.
@@ -65,6 +66,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     from .needle import CHOICE, ask, checkpoint_id
     from .effect_eligibility import picks
     from .event_filters import _holds_state, _in_state
+    from .typed_reactions import _once_used, _spend_once
 
     # A generic reaction's context (typed_reactions.generic_reaction_context) has no typed source: its own feature id stands in
     # (Smothering Mandate on Smother the Breath, Flaw Within the Golden Technique).
@@ -101,6 +103,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     flag = f"picked_round_{ctx.engine.state.round_number}:{spec.get('name')}" if spec.get("unlike") == "round" else f"picked:{spec.get('name')}"
     made = chooser.turn_flags.get(flag) or []
     for row in offered:
+        if row.get("once_group") and _once_used(ctx.engine, chooser, row):
+            continue
         if spec.get("unlike") and row["label"] in made:
             continue
         if row.get("while") and not _in_state(ctx.engine, ctx.actor, ctx.actor, row["while"]):
@@ -149,6 +153,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         if row.get("rider", label) in used or not _affords(chooser, row):
             continue  # the same talent paid another way, or the first pick spent what this one costs
         used.add(row.get("rider", label))
+        if row.get("once_group"):
+            _spend_once(ctx.engine, chooser, row)
         for resource, amount in row.get("costs") or ():
             ctx.engine._spend_resource(chooser, pool_of(chooser, resource), _price(chooser, amount), row.get("rider") or name)
         rows.append(row)

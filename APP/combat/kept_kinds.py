@@ -107,10 +107,12 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def use(ctx: Any, row: dict[str, Any]) -> None:
-    """``among`` limits which units can pay, e.g. ["fire", "cold"]."""
+    """``among`` limits which units can pay, e.g. ["fire", "cold"]; ``distinct`` takes at most one of each kind."""
     pool = row["resource_id"]
     held = kept(ctx.engine, ctx.actor, pool)
     options = [kind for kind in held if kind.lower() in row["among"]] if row.get("among") else held
+    if row.get("distinct"):
+        options = list(dict.fromkeys(options))
     count = len(held) if row["count"] == "all" else len(held) - ctx.actor.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
     if row.get("stays"):
         taken = _ask(ctx, list(dict.fromkeys(held)), 1, f"{ctx.action.display_name}: choose a damage type.")

@@ -124,7 +124,7 @@ def crossing_cover(engine, actor, target, source_id=None):
             if path_distance_ft(engine, zone, actor, target) <= 0:
                 continue
             least, less = row.get('with_posts') or (0, 0)
-            cover = max(cover, less if least and standing_posts(engine, zone.zone_id) < least else int(row.get('cover') or 0))
+            cover = max(cover, less if least and len(standing_posts(engine, zone.zone_id)) < least else int(row.get('cover') or 0))
             ac = max(ac, int(row.get('ac') or 0))
     return cover, ac
 
@@ -474,9 +474,12 @@ def used(engine, attacker, target, ranged, token):
 
 
 def owned_removals(engine, attacker, target, ranged, attack=None):
+    """An attack’s remove_modes (['DISADVANTAGE:prone']) cancels just those contributions on its own roll."""
     from .typed_executor import condition_rule_instances
     tokens = [token for row in _live(engine, attacker, target, ranged, (attack or (None,))[0]) for token in row.get('remove') or ()]
-    if ((attack or ('', {}))[1] or {}).get('ignores_disadvantage'):  # this one attack says so itself
+    effect = (attack or ('', {}))[1] or {}
+    tokens.extend(effect.get('remove_modes') or ())
+    if effect.get('ignores_disadvantage'):  # this one attack says so itself
         tokens.append('DISADVANTAGE')
     if target is not None and any(row.get('no_advantage') or row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
                                   for held, row in condition_rule_instances(attacker)):

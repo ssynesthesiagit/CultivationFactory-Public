@@ -250,63 +250,65 @@ def _physical_grapple(ctx: Any, effect: dict[str, Any]) -> bool:
     return typed.get("unarmed_option") == "grapple"
 
 
-def _holds(engine: Any, actor: Any) -> list[tuple[Any, Any]]:
+def _holds(engine: Any, actor: Any, *, one_hand: str = "") -> list[tuple[Any, Any]]:
+    """With one_hand (action label), take the occupants of one chosen gripping hand."""
     from .carry import physical_holds
-    return physical_holds(engine, actor)
+    from .save_context import pick
+    holds = physical_holds(engine, actor)
+    if one_hand and holds:
+        parts = {grip.data["grappling_part"] for _, grip in holds}
+        labels = {p["id"]: p["label"] for p in _parts(engine, actor) if p["id"] in parts}
+        chosen = pick(engine, actor, "grip", one_hand, list(labels), subject=actor, labels=labels, optional=False)
+        return [(who, grip) for who, grip in holds if grip.data["grappling_part"] in chosen]
+    return holds
 
 
 def _parts(engine: Any, actor: Any) -> list[dict[str, str]]:
     from .carry import hand_parts
-    parts = [{"id": part, "label": part.removeprefix("hand:").replace("_", " ").title() + " hand"}
+    return [{"id": part, "label": part.removeprefix("hand:").replace("_", " ").title() + " hand"}
              for part in hand_parts(engine, actor)]
-    return parts
 
 
-def _eligible_parts(engine: Any, actor: Any) -> list[dict[str, str]]:
-    # Each owning feature supplies only its currently eligible body parts.
-    return _parts(engine, actor)
-
-
-def _free_parts(engine: Any, actor: Any) -> list[dict[str, str]]:
+def _free_parts(engine: Any, actor: Any, subject: Any) -> list[dict[str, str]]:
+    """A rule ``per_hand: {size: Huge, count: 2, holds: size Large}`` allows sharing a hand."""
     from .carry import occupancy, free_hands
+    from .dynamic_size import current_category
+    from .event_filters import _in_state
+    from .typed_executor import condition_rules
     occupied = occupancy(engine, actor)
     hands = free_hands(engine, actor, occupied=occupied)
-    return [part for part in _eligible_parts(engine, actor) if part["id"] not in occupied
-            and (part["id"].startswith(BODY_PART_PREFIX) or part["id"] in hands)]
+    for rule in condition_rules(actor) if occupied else ():
+        cap = rule.get("per_hand")
+        if cap and current_category(engine, actor) == cap["size"] and _in_state(engine, actor, subject, cap["holds"]):
+            for who, grip in _holds(engine, actor):
+                hand = grip.data["grappling_part"]
+                if len(occupied[hand]) < cap["count"] and _in_state(engine, actor, who, cap["holds"]):
+                    hands += (hand,)
+    return [part for part in _parts(engine, actor) if part["id"] in hands
+            or part["id"].startswith(BODY_PART_PREFIX) and part["id"] not in occupied]
 
 
 def _choose_part(ctx: Any, subject: Any, effect: dict[str, Any]) -> str | None:
     engine, actor = ctx.engine, ctx.actor
     explicit = effect.get("grappling_part") or (effect.get("condition_data") or {}).get("grappling_part")
-    parts = _free_parts(engine, actor)
+    parts = _free_parts(engine, actor, subject)
     if isinstance(explicit, str):
         return explicit if any(part["id"] == explicit for part in parts) else None
     if not parts:
         return None
-    body_options = [part for part in parts if part["id"].startswith(BODY_PART_PREFIX)]
-    if not body_options:
-        return parts[0]["id"]
-    # The owning body feature supplies its part. The player chooses that part
-    # at the failed Grapple save; AI uses the first available option.
-    from .needle import CHOICE, ask, checkpoint_id
-
-    ids = [part["id"] for part in parts]
+    held = {grip.data["grappling_part"] for _, grip in _holds(engine, actor)}
+    if len(parts) == 1 or not any(part["id"].startswith(BODY_PART_PREFIX) or part["id"] in held for part in parts):
+        return parts[0]["id"]  # empty hands are all alike
+    from .save_context import pick
     labels = {part["id"]: part["label"] for part in parts}
-    picked = ask(engine, ctx.intent, checkpoint_id(engine, "grapple_part", actor.entity_id, subject.entity_id), actor,
-                 CHOICE + "grapple_part", ids, labels=labels,
-                 name="Choose what maintains the Grapple",
-                 prompt=f"{ctx.action.display_name} affects {subject.display_name}. Choose which free hand or eligible body part maintains it.",
-                 target_id=subject.entity_id, preferred=[ids[0]], automatic=True, default="first")
-    return picked[0] if picked else None
+    return pick(engine, actor, "grapple_part", ctx.action.display_name, list(labels), subject=subject, labels=labels,
+                preferred=list(labels)[:1], optional=False, intent=ctx.intent, choose="Choose the gripping hand or body part.")[0]
 
 
 def hide_grapple_without_part(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    if action is None:
+    if action is None or (action.parameters.get("typed") or {}).get("unarmed_option") != "grapple":
         return None
-    typed = (action.parameters or {}).get("typed") or {}
-    if typed.get("unarmed_option") != "grapple":
-        return None
-    return False if not _free_parts(engine, actor) else None
+    return False if not _free_parts(engine, actor, engine.state.actors[candidate.target_ids[0]]) else None
 
 
 def record_grappling_part(ctx: Any, subject: Any, effect: dict[str, Any]) -> dict[str, Any] | bool | None:
@@ -359,7 +361,7 @@ def reconcile_body_eligibility(engine: Any, event_type: str, kwargs: dict[str, A
 
 
 def reconcile_feature_parts(engine: Any, actor: Any) -> None:
-    eligible = {part["id"] for part in _eligible_parts(engine, actor)}
+    eligible = {part["id"] for part in _parts(engine, actor)}
     held_body_parts = {(row.data or {}).get("grappling_part") for _, row in _holds(engine, actor)}
     _remove_part_holds(engine, actor, {part for part in held_body_parts
                                       if isinstance(part, str) and part.startswith(BODY_PART_PREFIX)

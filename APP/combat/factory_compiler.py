@@ -1482,6 +1482,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
+    A named answer with options passes its "by_label" effects to each option; "options" adds choices to a named menu.
+    "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
     An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
 
@@ -1554,6 +1556,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for row in _walk([*record["effects"], *(record.get("options") or [])]) if upgrade.get("damage_types") else ():
             if row.get("type") == "damage":
                 row["damage_types"] = [*row["damage_types"], *(kind for kind in upgrade["damage_types"] if kind not in row["damage_types"])]
+        if upgrade.get("attack_targets"):
+            act["effects"] = [{"type": "extra_targets", **upgrade["attack_targets"], "effects": [e]} if e["type"] == "attack" else e for e in act["effects"]]
         added = upgrade.get("effects") or []
         act["effects"] = [*(upgrade.get("first") or []), *act["effects"], *added]
         if upgrade.get("paired_while"):
@@ -1627,8 +1631,14 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                                    for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
         for word, more in (upgrade.get("by_label") or {}).items():
             menus = [changed[target], *(_every_row([changed[target].get(part) for part in ("effects", "options")]) if word else ())]  # "": every button
-            for option in [*(option for part in ("answers", "while_active") if word for option in changed[target].get(part) or []), *(option for row in menus for option in row.get("options") or [])]:
-                if "effects" in option and word in (option.get("label") or option.get("name") or ""):
+            answers = [answer for part in ("answers", "while_active") if word for answer in changed[target].get(part) or [] if word in answer.get("name", "")]
+            if more.get("options"):
+                for menu in _every_row(changed[target]):
+                    if menu.get("type") == "choose_effects" and word == menu["name"]:
+                        menu["options"].extend(copy.deepcopy(more["options"]))
+            for option in [*(part for answer in answers for part in answer.get("options") or [answer]),
+                           *(option for row in menus for option in row.get("options") or [] if "effects" in option and word in (option.get("label") or option.get("name") or ""))]:
+                if "effects" in option:
                     turns = [tick for row in _walk(option["effects"]) for tick in row.get("turn_start_effects") or []]
                     for save in [row for row in _walk([*option["effects"], *turns]) if row.get("type") == "save" and word in row.get("label", word)]:
                         for outcome in ("on_fail", "on_success"):
@@ -2305,6 +2315,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     reported via ``diagnostics`` rather than compiled unrestricted.
     ``free`` (owner 2026-09-26) marks a Foundation resource-generation trigger (e.g. Generate Mirror
     Trace): a no_action printed effect, not a Reaction, so it never costs or requires one.
+    ``costless_when`` passes event limits such as {"repeats": "phrase"} to technique reactions.
     ``option_pick`` (owner 2026-09-26, step 14): which option of a split "Choose one" menu the character's
     reaction plan picked; without one, _default_reaction_option's pick for the trigger.
     One row per trigger the reaction answers (owner 2026-09-26, "i want all the reactions usable": a reading in
@@ -2447,6 +2458,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         # Reviewed trigger readings own their eligibility. A mark mentioned
         # in another printed alternative must not constrain every recipient.
         "requires_mark": match.requires_mark,
+        **({"costless_when": mechanic["costless_when"]} if mechanic.get("costless_when") else {}),
         **({"lent_to": mechanic["lent_to"]} if mechanic.get("lent_to") else {}),
         **({"requires_zone_los": zone_name} if (zone_name := match.requires_zone_los or qualifiers.get("requires_zone_los")) else {}),
         # "targets your bonded spirit, ...": an ally_* row naming its protected subject as the
@@ -3735,7 +3747,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                                         reaction_ask=bool((reaction_plan or {}).get("ask")),
                                                         owner_saves=saves)
     summon_options = summoning.pop("_options")
-    creature_value = {row["summon"]["group"]: int(row["summon"]["expected_damage"]) for row in creatures}
+    creature_value = {}  # what one call brings: the whole group, or one at a time where a "limit" says how many may be out
+    for record in (row["summon"] for row in creatures):
+        creature_value[record["group"]] = int(record["expected_damage"]) + (0 if record.get("limit") else creature_value.get(record["group"], 0))
     for index, row in enumerate(actions):
         typed = row.parameters.get("typed")
         source = (typed or {}).get("option_of") or (typed or {}).get("source")
@@ -4486,7 +4500,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
                      "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "deals", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
-                     "centre_object", "shots", "shot_cover", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
+                     "centre_object", "shots", "shot_cover", "overlap", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
                          r"\bstarts? (?:its|their) turn (?:in|inside|within)", re.I)
@@ -6917,7 +6931,7 @@ def _resolve_targets(modifier: dict[str, Any], modifier_mechanic: dict[str, Any]
                      option_index: dict[str, list[str]]) -> tuple[list[str], list[str]]:
     """(compiled abilities it changes, names it changes that are not compiled actions, e.g. reactions).
     A named target that is a "Choose one" ability (owner 2026-09-26) resolves to every one of its
-    compiled option actions -- ``option_index`` maps a mechanic id to its built key(s)."""
+    compiled option actions meeting ``target_requires`` (e.g. {"has_area": true}); ``option_index`` maps a mechanic id to its built keys."""
     if modifier.get("scope_kinds"):
         # Composable reach: each kind is matched on its own and the hits are unioned. A Daemonic Augment reaches a weapon
         # attack, an Unarmed Strike and any Aspect technique, so one scope string cannot name it.
@@ -6988,7 +7002,7 @@ def _resolve_targets(modifier: dict[str, Any], modifier_mechanic: dict[str, Any]
     # attack through a qualifying sword): both sets are targets, and the names keep their own routing.
     if modifier.get("scope_filter"):
         hits += _scope_filter_hits(modifier["scope_filter"], built)
-    return list(dict.fromkeys(hits)), list(dict.fromkeys(elsewhere))
+    return [key for key in dict.fromkeys(hits) if _meets_requirements(built[key], modifier.get("target_requires"))], list(dict.fromkeys(elsewhere))
 
 
 MAX_VARIANTS_PER_BROAD_MODIFIER = 3

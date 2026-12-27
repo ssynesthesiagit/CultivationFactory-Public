@@ -794,6 +794,7 @@ class Gate2Engine:
         self.typed_reaction_rows: dict[str, list[dict[str, Any]]] = {}
         self.typed_passive_rows: dict[str, list[dict[str, Any]]] = {}
         self._typed_roll_outcome: dict[str, str] = {}
+        self._typed_pending_attack = None
         self._typed_negated: set[tuple[str, str]] = set()
         # Summoned creatures and companions, by creature id (combat/summons.py).
         self.summon_records: dict[str, dict[str, Any]] = {}
@@ -4552,7 +4553,7 @@ class Gate2Engine:
         cannot_pay(self, actor, source_id, totals, alternatives_checked=True)
         return False
     def _target_in_range(self,actor:ActorState,target:ActorState,action:ActionDefinition) -> bool:
-        """A target with within_sense (e.g. blindsight) must be in that sense's live reach."""
+        """A target with within_sense must be in that sense's reach. ``in_reach_of`` grants an Aspect or unarmed option ("grapple") reach."""
         max_ft=maximum(self,actor,action)
         if not origin_valid(self, actor, action):
             return False
@@ -4560,9 +4561,11 @@ class Gate2Engine:
         if sense := typed.get("within_sense"):
             from .senses import reach
             max_ft = reach(self, actor, sense, target)
-        aspect = typed.get("aspect")
-        if aspect and any(rule.get("in_reach_of") == aspect and held.source_actor_id == actor.entity_id for held, rule in condition_rule_instances(target)):
-            return True  # its maker's techniques of this Aspect reach it wherever it is
+        from .typed_executor import active
+        kind = typed.get("unarmed_option") or typed.get("aspect")
+        if kind and any(rule.get("in_reach_of") == kind and held.source_actor_id == actor.entity_id
+                        and (not rule.get("while") or active(self, actor, rule["while"])) for held, rule in condition_rule_instances(target)):
+            return True
         routed = route(self, actor, target, action)
         if routed:
             return valid(self, actor, target, routed) and (max_ft is None or length(self, routed) <= max_ft)
@@ -4737,7 +4740,7 @@ class Gate2Engine:
         ability/DC, plus a descriptive trigger checkpoint. Optional extra_mode
         and roll_source let an external repeat grant apply its printed roll mode
         and identify the grant in the log. Save-bonus statuses apply to the roll
-        (combat/save_adjustments.py); a success removes the exact instance.
+        (combat/save_adjustments.py); the last success removes the exact instance and reports ``ended_on_save: true``.
         ``ends_if`` ("not inside Mist") ends it instead of repeating the save at the turn checkpoint.
         """
         from .save_adjustments import native_repeat_scope
@@ -4785,7 +4788,8 @@ class Gate2Engine:
                 self._update_condition_data(holder, c, {**c.data, "repeat_save": {**repeat, "failures": left} if left else None}, c.source_definition_id,
                                             **({} if left else {"expires_on": "UNTIL_REMOVED"}))
         typed_reactions.on_creature_event(self, holder, "creature_save_failed" if roll.total < dc else "creature_save_succeeded",
-                                          source_id=c.source_definition_id, by=self.state.actors.get(c.source_actor_id), ability=ability, against=set(named), repeat=True)
+                                          source_id=c.source_definition_id, by=self.state.actors.get(c.source_actor_id), ability=ability, against=set(named), repeat=True,
+                                          ended_on_save=roll.total >= dc and iid not in holder.conditions)
 
     def _expire_typed_for_checkpoint(self,checkpoint:str,actor_id:str, *, nominal: bool = False) -> None:
         """Typed abilities' expiry names whose turn it is. The legacy names above still end at the

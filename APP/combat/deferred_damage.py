@@ -68,16 +68,24 @@ def store(engine: Any, target: Any, pending: int, source_id: str, source_actor_i
 
 def absorb(engine: Any, target: Any, pending: int) -> int:
     """What is left of a packet after a condition that ``absorbs`` a printed amount of damage has taken its share.
+    ``shares_reserve`` ("shield") also draws on the source’s named reserve; a spent reserve with ``on_expire`` expires immediately.
     ``falls_at_zero: true`` ends the state at zero and costs the bearer its remaining HP."""
     for held in list(target.conditions.values()):
-        left = (held.data or {}).get("absorbs")
+        bearer = target
+        if shared := held.data.get("rule", {}).get("shares_reserve"):
+            bearer = engine.state.actors[held.source_actor_id]
+            held = active(engine, bearer, shared)
+        left = held and held.data.get("absorbs")
         if left and pending > 0:
             taken = min(left, pending)
             pending -= taken
-            if taken == left and held.data.get("rule", {}).get("falls_at_zero"):
-                engine._remove_condition_instance(target, held.instance_id, held.source_definition_id)
-                return target.current_hp + target.temporary_hp
-            engine._update_condition_data(target, held, {**held.data, "absorbs": left - taken, "label": f"{held.data['label'].rpartition(': ')[0]}: {left - taken}"},
+            falls = held.data.get("rule", {}).get("falls_at_zero")
+            if taken == left and (falls or held.data.get("on_expire")):
+                engine._remove_condition_instance(bearer, held.instance_id, held.source_definition_id, expiring=True)
+                if falls:
+                    return bearer.current_hp + bearer.temporary_hp
+                continue
+            engine._update_condition_data(bearer, held, {**held.data, "absorbs": left - taken, "label": f"{held.data['label'].rpartition(': ')[0]}: {left - taken}"},
                                           held.source_definition_id)
     return pending
 

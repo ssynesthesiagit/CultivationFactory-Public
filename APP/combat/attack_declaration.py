@@ -241,20 +241,19 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
 
 
 def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:
-    """The attack that missed strikes a foe near enough instead; ``applies_to`` "collided_creature": the one its attacker was thrown into."""
+    """The attack that missed strikes a foe near enough instead, or the one ``applies_to`` names: "target" (e.g. a failed saver), "collided_creature" the one its attacker was thrown into."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import effect_subjects, run_effects
 
-    spec, attacker = ctx.typed["triggering_attack_spec"], ctx.target
-    if effect.get("applies_to") == "collided_creature":
-        foes = [foe for foe in effect_subjects(ctx, effect, harmful=True) if foe.team_id != ctx.actor.team_id and not spec.get("turned")]
-    else:
-        foes = turn_targets(ctx.engine, ctx.actor, attacker, spec, effect)
+    spec, named = ctx.typed["triggering_attack_spec"], effect.get("applies_to")
+    attacker = ctx.engine.state.actors[ctx.typed["triggering_source_id"]] if named else ctx.target
+    foes = turn_targets(ctx.engine, ctx.actor, attacker, spec, effect) if not named else [
+        foe for foe in effect_subjects(ctx, effect, harmful=True) if foe.team_id != ctx.actor.team_id and not spec.get("turned")]
     if not foes:
         run_effects(ctx, effect.get("otherwise") or [])
         return
     ids = [foe.entity_id for foe in foes]
-    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_miss", ids,
+    picked = ids if named else ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_miss", ids,
                  labels={foe.entity_id: foe.display_name for foe in foes}, name=ctx.action.display_name,
                  prompt=f"{ctx.action.display_name}: choose who the missed attack strikes instead.")
     first = (picked or ids)[0]

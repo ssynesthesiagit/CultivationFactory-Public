@@ -458,11 +458,12 @@ def _anchor_id(ctx: Any, spec: dict[str, Any]) -> str | None:
 
 
 def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> ZoneState | None:
-    """Place the zone an ability leaves (once per activation) at its aim point, around its user, or ``at`` a chosen space."""
+    """Place the zone an ability leaves (once per activation and anchor) at its aim point, around its user, or ``at`` a chosen space."""
     engine, actor = ctx.engine, ctx.actor
-    if ctx.damage_cache.get(("zone_created", ctx.source)):
+    key = ("zone_created", ctx.source, _anchor_id(ctx, spec))
+    if ctx.damage_cache.get(key):
         return None
-    ctx.damage_cache[("zone_created", ctx.source)] = True
+    ctx.damage_cache[key] = True
     if spec.get("count"):  # "create up to three": each is laid down in turn
         made = [zone for _ in range(int(spec["count"])) if (cell := _asked_place(ctx, spec)) and (zone := _create(ctx, spec, cell))]
         return made[0] if made else None
@@ -497,7 +498,7 @@ def _walked_cells(ctx: Any, spec: dict[str, Any]) -> tuple[Position, ...]:
 
 def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     """Where its user lays an area on the ground when no button aims it ("at the start of each of your turns, place ..."):
-    ``ask_place`` is how far from its user in feet, or "reach"; ``unoccupied`` leaves out the places where the area would hold a creature. A line runs across the way from its user, ``size_ft`` long."""
+    ``visible`` requires line of sight. ``ask_place`` is how far from its user in feet, or "reach"; ``unoccupied`` leaves out the places where the area would hold a creature. A line runs across the way from its user, ``size_ft`` long."""
     from .gate2_engine import MOVE_QUESTION
     from .needle import cell_id
     from .save_context import pick
@@ -508,7 +509,8 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     taken = {tuple(cell) for cell in engine._occupied_cells_except(actor.entity_id)} | {(actor.position.x, actor.position.y)} | {
         (c.x, c.y) for old in owned(engine, actor, _kind(spec)) for c in old.affected_cells}
     cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(actor.position, feet // engine.grid.square_size_ft)
-             if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))}
+             if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))
+             and (not spec.get("visible") or engine._line_of_sight_actor_to_cell(actor, cell))}
     foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id]
     if spec.get("unoccupied"):  # nobody stands in the area it would fill
         there = [other.position for other in engine.state.actors.values() if other.active]
@@ -517,7 +519,7 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     name = str(spec["name"])
     chosen = pick(engine, actor, MOVE_QUESTION + "place", name, order, subject=actor, preferred=order[:1], optional=True,
                   labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
-                  trigger=f"{name}: lay it down within {feet} feet", prompt_context={"action_name": name})
+                  trigger=f"{name}: {spec.get('asks') or 'lay it down'} within {feet} feet", prompt_context={"action_name": name})
     return cells[chosen[0]] if chosen else None
 
 
@@ -649,8 +651,8 @@ def _given_up(ctx: Any, mine: list[ZoneState], count: int) -> list[ZoneState]:
 
     labels = {zone.zone_id: f"{zone.trigger_profile['name']} at {zone.center.x},{zone.center.y}" for zone in mine}
     chosen = pick(ctx.engine, ctx.actor, "area_replaced", ctx.action.display_name, list(labels), subject=ctx.actor, labels=labels,
-                  preferred=list(labels)[:count], maximum=count, minimum=count, optional=False, choose="Choose which one goes.")
-    return [zone for zone in mine if zone.zone_id in chosen]
+                  preferred=list(labels)[:count], maximum=count, minimum=count, optional=False, choose="Choose which one goes." if count == 1 else f"Choose which {count} go, in order.")
+    return [ctx.engine.state.zones[key] for key in chosen]
 
 
 def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneState]:
@@ -693,6 +695,7 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
 def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_id: str | None = None) -> ZoneState:
     """Pure zone construction shared by actual placement and area-safety previews.
 
+    A line with ``height_ft: 30`` fills those columns up to its height.
     The caller supplies the effective shape/spec. No payment, event or state
     mutation occurs; geometry, source provenance and recipient predicates match
     the zone that creation commits. "deals" keeps a named damage type (e.g. {"blade": "fire"}) on this area.
@@ -739,7 +742,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"seal": spec["seal"]} if spec.get("seal") else {}),  # the door it holds shut (object_interaction.seals)
                          **({"size_delta_ft": int(spec["size_delta_ft"])} if spec.get("size_delta_ft") else {}),
                          **({"size_while": copy.deepcopy(spec["size_while"])} if spec.get("size_while") else {}),  # _resize
-                         **({key: copy.deepcopy(spec[key]) for key in ("modes", "mode", "modes_while") if spec.get(key)}),  # _remode
+                         **({key: copy.deepcopy(spec[key]) for key in ("modes", "mode", "modes_while", "overlap") if spec.get(key)}),  # _remode
                          **({"lightly_obscured_viewer_ids": list(spec["lightly_obscured_viewer_ids"])}
                             if spec.get("lightly_obscured_viewer_ids") else {}),
                          # Creatures preselected as exempt from this area's inside rules (choose_viewers
@@ -761,7 +764,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"shot_cover": copy.deepcopy(spec["shot_cover"])} if spec.get("shot_cover") else {}),  # attack_modes.crossing_cover
                          **({"height_ft": spec["height_ft"]} if spec.get("height_ft") is not None else {}),
                          # A line laid by hand lies across the way from its user: its own squares count, not a ray from the user (spatial_areas).
-                         **({"footprint_height_ft": spec["height_ft"]} if spec.get("ask_place") and "height_ft" in spec else {}),
+                         **({"footprint_height_ft": spec["height_ft"]} if (spec.get("ask_place") or spec.get("shape") == "line") and "height_ft" in spec else {}),
                          **({"leash_ft": int(spec["leash_ft"])} if spec.get("leash_ft") else {}),
                          **({"leash_from": spec["leash_from"]} if spec.get("leash_from") else {}),
                          **({"serves_as": spec["serves_as"]} if spec.get("serves_as") else {}),  # gate2_engine._areas_of
@@ -1066,16 +1069,17 @@ def bind_area(ctx: Any, row: dict[str, Any]) -> None:
 
 def set_area_mode(ctx: Any, row: dict[str, Any]) -> None:
     """"Change the Mode of one Vein Anchor within 120 feet": up to ``count`` (1) of the user's own areas with several modes that
-    count as ``area``, each to a mode it does not have; "then": what the change of one brings."""
+    count as ``area``, each to a mode it does not have; "then": what the change of one brings.
+    "to": "containment" sets that mode around the aimed creature and resolves "then" on the occupants."""
     from .effect_kinds import republish
     from .save_context import pick
 
     engine, owner = ctx.engine, ctx.actor
     mine = {zone.zone_id: zone for zone in owned(engine, owner, row["area"]) if zone.trigger_profile.get("modes")
-            and engine.grid.distance_ft(owner.position, zone.center) <= row["range_ft"]}
+            and (not row.get("to") or _inside(engine, ctx.target, zone)) and engine.grid.distance_ft(owner.position, zone.center) <= row["range_ft"]}
     for _number in range(min(len(mine), int(row.get("count") or 1))):
         labels = {f"{key}|{word}": f"The one at {zone.center.x},{zone.center.y}: {mode['name']}" for key, zone in mine.items()
-                  for word, mode in zone.trigger_profile["modes"].items() if word != zone.trigger_profile["mode"]}
+                  for word, mode in zone.trigger_profile["modes"].items() if (word == row["to"] if row.get("to") else word != zone.trigger_profile["mode"])}
         chosen = pick(engine, owner, "choice:gate2.set_area_mode", ctx.action.display_name, list(labels), subject=owner, labels=labels, optional=True,
                       preferred=[], trigger=f"{ctx.action.display_name}: which one changes, and to what")
         if not chosen:
@@ -1087,6 +1091,9 @@ def set_area_mode(ctx: Any, row: dict[str, Any]) -> None:
         if row.get("then"):
             from .typed_executor import run_effects
 
+            if row.get("to"):
+                from dataclasses import replace
+                ctx = replace(ctx, target=None, targets=[a for a in engine.state.actors.values() if a.active and _inside(engine, a, zone)])
             run_effects(ctx, row["then"])
 
 
@@ -1319,16 +1326,18 @@ def typed_zones(engine: Any) -> list[ZoneState]:
     return list(shared_query(engine, ('typed_zones',), collect))
 
 
-def owned(engine: Any, owner: Any, name: str, *, linked_from: ActorState | None = None) -> list[ZoneState]:
-    """The owner's areas of this name ("any": all of them), carrying the talent of this name, or counting as one (lower case; "a|b": of either).
-    ``linked_from`` with "10 60 beacon": another beacon within 60 feet of one within 10 feet of the mover."""
+def owned(engine: Any, owner: Any, name: str, *, linked_from: ActorState | None = None, inside: str | None = None) -> list[ZoneState]:
+    """The owner's areas of this name or zone id ("any": all of them), carrying the talent of this name, or counting as one (lower case; "a|b": of either).
+    ``inside`` limits centers to an owned field, e.g. "Mist". ``linked_from`` with "10 60 beacon": another beacon within 60 feet of one within 10 feet (or "nearest") to the mover."""
     if linked_from is not None:
         near, span, kind = name.split(" ", 2)
         areas = owned(engine, owner, kind)
-        starts = [a for a in areas if engine._distance_actor_to_cell(linked_from, a.center) <= int(near)]
+        starts = sorted(areas, key=lambda a: engine._distance_actor_to_cell(linked_from, a.center))[:1] if near == "nearest" else [
+            a for a in areas if engine._distance_actor_to_cell(linked_from, a.center) <= int(near)]
         return [a for a in areas if any(a is not b and engine.grid.distance_ft(a.center, b.center) <= int(span) for b in starts)]
+    fields = owned(engine, owner, inside) if inside else ()
     return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id
-            and (name == "any" or not ground_names(zone).isdisjoint(name.lower().split("|")))]
+            and (not inside or any(zone.center in field.affected_cells for field in fields)) and (name in ("any", zone.zone_id) or not ground_names(zone).isdisjoint(name.lower().split("|")))]
 
 
 def crosses_threshold(engine: Any, who: ActorState, start: Position, end: Position, areas: list | None = None) -> bool:
@@ -1353,7 +1362,7 @@ def ground_names(zone: ZoneState) -> set[str]:
     row = zone.trigger_profile
     terrain = list(row.get("terrain") or [])
     known = terrain_rules()["terrains"]
-    return {str(name).lower() for name in (row.get("name"), stats(zone) and "structure", (row.get("plain") or {}).get("name"), row.get("ability"), *_kinds(row),
+    return {str(name).lower() for name in (row.get("name"), (row.get("centre_object") or {}).get("name"), stats(zone) and "structure", (row.get("plain") or {}).get("name"), row.get("ability"), *_kinds(row),
                                            *(row.get("talents") or ()), *(row["modes"][word]["name"] for word in row.get("modes_now") or ()), *terrain, *((row.get("facets") or {}).get("picked") or ()),
                                            *((known.get(name) or {}).get("kind_of") for name in terrain)) if name}
 
@@ -1631,6 +1640,7 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     """One trigger on one creature, once per turn (per zone and trigger); once per round when the talent says so (Hungry
     Darkness: "A creature may take this damage only once per round, regardless of how often it enters or leaves");
     ``requires_mark`` gates before spending a trigger; ``once_per_creature`` limits it to this activation.
+    ``overlap``: areas of e.g. "mist" share one trigger with extra effects where they overlap.
     ``first_each_round``: once per round for the whole area, whichever creature comes first.
     ``first_entrant``: once ever for the whole area, whichever creature comes first."""
     if not subject_allowed(engine, zone, creature):
@@ -1638,6 +1648,11 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     if trigger.get("requires_mark") and not _marked_by_owner(zone, creature, str(trigger["requires_mark"])):
         return
     base = trigger.get('id') or trigger.get('name')
+    if overlap := zone.trigger_profile.get("overlap"):
+        base = overlap["area"]
+        areas = owned(engine, engine.state.actors[zone.owner_id], overlap["area"])
+        if any(other is not zone and _inside(engine, creature, other) for other in areas):
+            trigger = {**trigger, "all_areas": base, "effects": overlap["effects"] + trigger["effects"]}
     key = f"{base}:{creature.entity_id}"
     when = -engine.state.round_number if trigger.get("per_round") else _turn_key(engine)
     marks = _runtime_marks(zone, creature)

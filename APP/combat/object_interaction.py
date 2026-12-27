@@ -640,9 +640,9 @@ def _cardinal_points(zone: Any) -> list[Any]:
             max(column, key=lambda cell: cell.y), min(row, key=lambda cell: cell.x)]
 
 
-def standing_posts(engine: Any, zone_id: str) -> int:
-    """How many objects still hold this area up."""
-    return sum(not obj.destroyed and zone_id in ((bound(obj) or {}).get("zones") or ()) for obj in engine.state.objects.values())
+def standing_posts(engine: Any, zone_id: str) -> list[Any]:
+    """The objects that still hold this area up."""
+    return [obj for obj in engine.state.objects.values() if not obj.destroyed and zone_id in ((bound(obj) or {}).get("zones") or ())]
 
 
 def carried(engine: Any, zone: Any) -> None:
@@ -703,7 +703,7 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
             remove_instance(engine, holder, iid, SOURCE)
     for zone_id in record.get("zones") or []:
         zone = engine.state.zones.get(zone_id)
-        left, holds = standing_posts(engine, zone_id), record.get("holds") or {"least": 1, "free": 0}
+        left, holds = len(standing_posts(engine, zone_id)), record.get("holds") or {"least": 1, "free": 0}
         if zone is not None and zone.active and left >= holds["least"]:
             note(engine, record.get("source") or SOURCE, owner or record.get("owner"), f"{name} is destroyed; {left} still hold the area.")
             if left < holds["free"] and not concentrating_on(owner, record["source"]):

@@ -29,7 +29,8 @@ same words, for a line that runs from one of these places to one of those, no fa
 ``may_include_first``: it may catch the struck creature too), ``if_harmed``
 ({"least": 2, "effects": [...]}: when that many of them lost Hit Points to it),
 ``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
-with ``fewest`` nothing happens below that number; ``after_protected``: the ally this Reaction shields is the first of the ``count``;
+``pair`` ({"area": "beacon", "within_ft": 60}) spends one area per creature, as its center ("leave": 1 keeps one standing);
+``one_hand: true`` takes one gripping hand's occupants; with ``fewest`` nothing happens below that number; ``after_protected``: the ally this Reaction shields is the first of the ``count``;
 and ``requires_state`` (a state of event_filters, or any of several; one that is a list needs all of its states) are checked per creature in ``eligible`` below.
 """
 import copy
@@ -101,6 +102,8 @@ def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
             out.append(("you", me.position))
         elif word == "first":
             out.append((first.display_name, first.position))
+        elif word == "targets":
+            out += [(other.display_name, other.position) for other in ctx.targets]
         elif word == "allies":
             out += [(other.display_name, other.position) for other in engine.state.actors.values()
                     if other.active and other is not me and other.team_id == me.team_id]
@@ -113,7 +116,8 @@ def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
 
 def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
     """Where a shape with several starting places ("from") starts and points, as the user picks it: (the test whether a square is in
-    it, whether the struck creature counts). It starts out on the pick that catches the most enemies and the fewest friends."""
+    it, whether the struck creature counts). ``to: ["targets"]`` counts paths for ``overlap``; ``midpoint: true`` sets the pull center.
+    ``endpoints_ft`` limits both places (e.g. 120). It starts out on the pick that catches the most enemies and the fewest friends."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import in_area
 
@@ -125,6 +129,8 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
     for place, (label, at) in enumerate(starts):
         for goal, (toward, aim) in enumerate(aims):
             area = row["area"]
+            if row.get("endpoints_ft") and max(engine._distance_actor_to_cell(me, cell) for cell in (at, aim)) > row["endpoints_ft"]:
+                continue
             if row.get("to"):
                 area = {**area, "size_ft": engine.grid.distance_ft(at, aim)}
             if aim == at or area["size_ft"] > row["area"].get("size_ft", area["size_ft"]):
@@ -134,14 +140,19 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
             for struck in (False, True) if row.get("may_include_first") and first in caught and label != first.display_name else (False,):
                 count = sum((1 if other.team_id != me.team_id else 0) for other in caught if struck or other is not first)
                 text = f"From {label} {'to' if row.get('to') else 'toward'} {toward}" + (f", {first.display_name} too" if struck else "") + f" ({count} caught)"
-                ways[f"{place}:{goal}:{int(struck)}"] = (count, text, inside, struck)
+                ways[f"{place}:{goal}:{int(struck)}"] = (count, text, inside, struck, at, aim)
+    if row.get("to") == ["targets"]:
+        return lambda cell: sum(way[2](cell) for way in ways.values()), True
     if not ways:
         return (lambda cell: False), False
     best = max(ways, key=lambda key: ways[key][0])
     picked = ask(engine, ctx.intent, checkpoint_id(engine, "shape", ctx.source, me.entity_id), me, CHOICE + "shape", list(ways),
                  labels={key: way[1] for key, way in ways.items()}, preferred=[best], minimum=1, maximum=1, name=row.get("choice_name") or ctx.action.display_name,
                  prompt=f"{row.get('choice_name') or ctx.action.display_name}: choose where it starts and where it points")
-    return ways[picked[0]][2:]
+    _, _, inside, struck, at, aim = ways[picked[0]]
+    if row.get("midpoint"):
+        ctx.typed["_area_centre"] = ((at.x + aim.x) // 2, (at.y + aim.y) // 2)
+    return inside, struck
 
 
 def feet_from_user(engine: Any, actor: Any, action: Any, row: dict[str, Any]) -> int | None:
@@ -183,6 +194,7 @@ def fits(engine: Any, actor: Any, other: Any, row: dict[str, Any]) -> bool:
 
 
 def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
+    """``each: true`` resolves the effects separately for each chosen target, e.g. one area per bearer."""
     from . import stealth
     from .event_filters import walked_routes
     from .typed_amounts import by_cl
@@ -213,9 +225,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     # "In a 60-foot cone toward the attacker": the shape starts at the user and points at the already-aimed creature.
     shape = None
     if row.get("from"):
+        ctx = replace(ctx, typed=dict(ctx.typed))
         inside, struck = _aimed_shape(ctx, row, first)
-        shape = {(other.position.x, other.position.y) for other in engine.state.actors.values()
-                 if other.active and inside(other.position) and (struck or other is not first)}
+        shape = {(other.position.x, other.position.y): hits for other in engine.state.actors.values()
+                 if other.active and (hits := inside(other.position)) and (struck or other is not first)}
     elif row.get("area"):
         from .typed_executor import area_cells
         shape = {(cell.x, cell.y) for cell in area_cells(engine, actor.position, first.position, row["area"])}
@@ -283,6 +296,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     if row.get("held"):  # whoever the user holds in a space of its own
         ctx.damage_cache["_reaches_held"] = True
     pool = list(ctx.targets) if row.get("area_only") else list(engine.state.actors.values())
+    if row.get("one_hand"):
+        from .posture import _holds
+        pool = [who for who, _ in _holds(engine, actor, one_hand=ctx.action.display_name)]
     from .target_selection import select_targets, spend_extras
     relation = {key: row[key] for key in ("who", "requires_mark", "requires_condition") if key in row}
     pool = select_targets(ctx, relation, pool)
@@ -292,35 +308,33 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
 
     options = [other.entity_id for other in others]
     count = _count(ctx, row, len(options)) - bool(shielded)
+    if pair := row.get("pair"):
+        from . import zones
+        mine = [zone for zone in zones.owned(engine, actor, pair["area"], inside=pair.get("inside"))
+                if "within_ft" not in pair or engine._distance_actor_to_cell(actor, zone.center) <= pair["within_ft"]]
+        count = min(count, len(mine) - pair.get("leave", 0))
+        if count <= 0:
+            return []
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if other.team_id != actor.team_id][:1]
     default_count = None
     automatic = True
     default = "first"
-    if row.get("prefer") == "hostile_or_decline":
-        # An optional harmful rider may still target allies by player choice,
-        # but the automatic controller declines when it has no enemy recipient.
-        preferred = [other.entity_id for other in others if other.team_id != actor.team_id][:count]
+    prefer, side = row.get("prefer"), row.get("automatic_recipients")
+    automatic_ids = None
+    if prefer == "hostile_or_decline":
+        automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
+        preferred = automatic_ids[:count]
         automatic = bool(preferred)
         default = "first" if preferred else "decline"
-        default_count = len(preferred)  # no-answer fallback takes the preferred hostiles, up to count
-    if row.get("prefer") in ("all_hostile", "all"):  # "all": everyone the row reaches ("healing allies within 15 feet")
-        # "Make saber attacks against up to your Proficiency Bonus creatures within reach" (Circle-Cleaving Saber): with
-        # no answer the user takes every hostile creature it may, the aimed one first.
-        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if row["prefer"] == "all" or other.team_id != actor.team_id]]))[:count]
         default_count = len(preferred)
-    side = row.get("automatic_recipients")
-    automatic_ids = None
+    elif prefer in ("all_hostile", "all"):
+        preferred = list(dict.fromkeys([*preferred, *[other.entity_id for other in others if prefer == "all" or other.team_id != actor.team_id]]))[:count]
+        default_count = len(preferred)
     if side in {"enemies", "allies", "allies_and_self"}:
         automatic_ids = [other.entity_id for other in others
                          if (other.team_id != actor.team_id if side == "enemies"
                              else other.team_id == actor.team_id and
                              (side == "allies_and_self" or other is not actor))]
-    elif row.get("prefer") == "hostile_or_decline":
-        # Same restriction the preferred list states: a computer-run chooser
-        # may only take hostile recipients (the controller otherwise fills
-        # the printed count with the nearest remaining creatures, the user
-        # themself included); a player chooser keeps the full pool.
-        automatic_ids = [other.entity_id for other in others if other.team_id != actor.team_id]
     nth = ctx.damage_cache["_picks"] = ctx.damage_cache.get("_picks", 0) + 1  # one use may ask twice with nothing happening in between
     ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, nth), actor,
                      "choice:needle.beauty_targets", options, labels={other.entity_id: other.display_name for other in others},
@@ -333,11 +347,29 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     if len(chosen) < row.get("fewest", 0):
         return []
     spend_extras(ctx, row, len(chosen))
-    if chosen:
+    if pair and chosen:
+        picked = zones._given_up(ctx, mine, len(chosen))
+        if not pair.get("on_arrival"):
+            for zone in picked:
+                zones.remove(engine, zone, "SPENT")
+        for other, zone in zip(chosen, picked):
+            typed = {**ctx.typed, "_area_centre": (zone.center.x, zone.center.y)}
+            single = replace(ctx, typed=typed, target=other, targets=[other], destination=zone.center, damage_cache=ctx.damage_cache.copy())
+            if pair.get("on_arrival"):
+                start = other.position
+                run_effects(single, pair["on_arrival"])
+                if other.position == start:
+                    continue
+                zones.remove(engine, zone, "SPENT")
+                single.damage_cache["teleport_departure", ctx.source] = start
+            run_effects(single, row["effects"])
+    elif chosen:
         ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
         before = {other.entity_id: other.current_hp + other.temporary_hp for other in chosen}
-        run_effects(replace(ctx, targets=chosen, target=chosen[0] if len(chosen) == 1 else None,
-                            damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(row.get("effects") or []))
+        for group in ([[other] for other in chosen] if row.get("each") else [chosen]):
+            effects = row["overlap"] if row.get("overlap") and shape[group[0].position.x, group[0].position.y] > 1 else row.get("effects")
+            run_effects(replace(ctx, targets=group, target=group[0] if len(group) == 1 else None,
+                                damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(effects or []))
         harmed = row.get("if_harmed")
         if harmed and sum(other.current_hp + other.temporary_hp < before[other.entity_id] for other in chosen) >= harmed["least"]:
             run_effects(ctx, copy.deepcopy(harmed["effects"]))

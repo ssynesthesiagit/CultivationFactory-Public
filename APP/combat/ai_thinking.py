@@ -14,7 +14,7 @@ _TAIL_BYTES = 4 * 1024 * 1024
 _REASONS = {
     "harm": "Damage it should do",
     "control": "Holds an enemy back",
-    "command": "Sends the summoned creatures to fight",
+    "command": "Its creatures join the fight",
     "setup": "Makes the next moves stronger",
     "help": "Healing and shelter",
     "guard": "Defends itself",

@@ -1812,13 +1812,13 @@
          "Perception": "ADVANTAGE"
         },
         "condition_immunities": [
-         "teleport",
          "unwilling_teleportation",
          "unwilling_spatial_transport"
         ],
         "senses": {
          "darkvision": 60
-        }
+        },
+        "no_unwilling_teleport": true
        },
        "reading": "You and allies inside: +1 AC and Advantage on Perception."
       },

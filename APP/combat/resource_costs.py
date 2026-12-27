@@ -67,7 +67,7 @@ def _scale(rows: Any, sides: int, extra: int) -> None:
         if not isinstance(row, dict):
             continue
         dice = row.get("dice")
-        if row.get("type") in ("damage", "extra_damage", "damage_modifier") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
+        if row.get("type") in ("damage", "extra_damage", "damage_modifier", "healing") and isinstance(dice, dict) and int(dice.get("sides") or 0) == sides \
                 and dice.get("count") is not None:
             row["dice"] = {**dice, "count": int(dice["count"]) + extra}
             if row.get("dice_by_cl"):  # the level table replaces "dice" when rolled, so it grows too
@@ -97,8 +97,10 @@ def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
 
 
 def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
-    """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies."""
+    """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies.
+    "reserve": {"amount": 2, "on_fail": [...]} spends those extra units on a replacement for the save's damage."""
     from .typed_executor import pool_of, run_effects
+    from .save_context import pick
 
     holder = ctx.targets[0] if row.get("from") == "target" and ctx.targets else ctx.actor
     resource = pool_of(holder, str(row["resource_id"]))
@@ -118,7 +120,11 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     spent = counted + extra
     per = row.get("per_unit") or {}
     rows = copy.deepcopy(row.get("effects") or [])
-    _scale(rows, int(per.get("sides") or 0), int(per.get("count") or 1) * spent)
+    reserve = row.get("reserve")
+    if reserve and extra >= reserve["amount"] and pick(ctx.engine, holder, "reserve", ctx.action.display_name, [reserve["label"]], subject=holder):
+        rows[0]["on_fail"][:1] = reserve["on_fail"]
+    else:
+        _scale(rows, int(per.get("sides") or 0), int(per.get("count") or 1) * spent)
     # Publish the total to the nested effects as the formula variable ``pool_spent`` in their context
     # numbers (a child context, so the caller's numbers and any later effects keep their own values).
     run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spent}}), rows)

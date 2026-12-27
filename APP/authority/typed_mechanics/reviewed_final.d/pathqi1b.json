@@ -11131,7 +11131,7 @@
    "range": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "remove_condition",
@@ -11273,7 +11273,7 @@
     "kind": "instant"
    },
    "use_limit": "text:once per scene",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [],
    "range": {
     "kind": "self"

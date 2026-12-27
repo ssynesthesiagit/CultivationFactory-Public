@@ -9582,6 +9582,20 @@
     }
    ]
   },
+  "tianxia.talent.the_hidden_eye.strike_between_breaths": {
+   "block": "motion",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "kind": "hide_kept",
+     "on": "marked",
+     "mark": "Rival",
+     "of": [
+      "tianxia.talent.the_hidden_eye.strike_between_breaths"
+     ]
+    }
+   ]
+  },
   "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
    "block": "motion",
    "keeps_compiling": true,

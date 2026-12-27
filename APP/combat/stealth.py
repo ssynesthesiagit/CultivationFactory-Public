@@ -112,10 +112,12 @@ def after_move(engine: Any, mover: ActorState) -> None:
 
 def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, source: str) -> None:
     """An attack gives a hidden attacker away, unless a "hide_kept" rule holds: a miss ("on": "miss", once a turn), or a
-    target it dropped ("on": "drop") when no other enemy's passive Perception reaches its Stealth."""
+    target it dropped ("on": "drop") when no other enemy's passive Perception reaches its Stealth,
+    or a target bearing the attacker's mark ("on": "marked", "mark": "Quarry")."""
     from . import motion
     from .ability_checks import ordinary_check_bonus, passive_score
     from .event_filters import _names
+    from .typed_executor import bears_mark
     from .typed_reactions import _typed
 
     iid = hidden(actor)
@@ -124,6 +126,8 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
     for row in motion._active(engine, actor, "hide_kept"):
         if row.get("of") and not _names(_typed(engine, source)) & set(row["of"]):
             continue
+        if row["on"] == "marked" and bears_mark(target, actor.entity_id, row["mark"]):
+            return
         if row["on"] == "drop" and hit and target.current_hp <= 0:
             total = int((actor.conditions[iid].data or {}).get("stealth_total") or HIDE_DC)
             if all(passive_score(ordinary_check_bonus(engine, foe, "WIS", "Perception") or 0) < total
