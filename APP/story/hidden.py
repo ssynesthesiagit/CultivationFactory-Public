@@ -12,7 +12,7 @@ from .world import DAY, HOUR, clock_label, listed
 
 ROAD, CORNER = 1 / 300, 1 / 80  # how often there is one on a day of travelling, and how often a new matter is one
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
-What can be seen here is the only warning that anybody gets: leave nothing of it out, and make it neither milder nor worse. 150 words at most, in three paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
+Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in three paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
 CROSSES = """({who} {goes} from {leaves} towards {to}, {by}. {how} After {days} it is {when}, and it is still far. Tell the way so far in two sentences, with one thing from it close up: {sight}. Then this: {mouth})"""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
 

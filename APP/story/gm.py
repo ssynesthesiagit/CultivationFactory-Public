@@ -54,26 +54,26 @@ The chair maker behind you in the queue has read it over your shoulder. "I know 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
 PLAINLY = """ Whoever or whatever is new or strange in it you explain yourself, in a plain sentence of its own, before it does anything: who or what that is, what people here know of it, and what it wants. Somebody who has read nothing but THE STORY SO FAR must be able to say afterwards who wants what of whom, and why, and what it has to do with the character. What happens grows out of what was there already; an odd thing that only puzzles is left out. Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
-ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 150 to 230 words together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it, beginning with {first}: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, what the trial is, {trial}, that most who take it fail, and that it begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
-SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you", has no power of any kind and belongs to nobody. Write four paragraphs, 210 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you", has no power of any kind and belongs to nobody. Write four paragraphs, 170 to 250 words together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} walks into it now, for the first time, beginning with {first}: what kind of place it is, who lives off it, and what a stranger sees, hears and smells first. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
 Then, in three, what they are looking for: {power}. Nearly everybody who has it was given it by a {order}, and belongs to that {order} from then on. {name} wants none over them, and this has to do with it: {against} People say that a body can also be woken without one. It is forbidden, and {name} asks about it wherever they come, in a low voice.
 Last, in two or three, where {name} has found a mat for the night: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
-WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator who belongs to no {order}, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator who belongs to no {order}, alone on the road. Write four paragraphs, 190 to 290 words together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} comes to it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
 Then, in two or three, two things that {name} did on the road since, to two different people, and what came of each: something done by a person who {one}, and something hard to be proud of, done by a person who {other}. Say what they did there, and never what kind of person that makes them.
 Last, in three: what came to them on that road some months ago: {power}. Nearly everybody who has it was given it by a {order}, and to {name} it came like this: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
 Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
-JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
+JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 70 to 110 words together.
 First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
 Then, in two or three, how {name} comes into {place} just now. {text}"""
 MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three short paragraphs, 140 to 190 words together: {text}

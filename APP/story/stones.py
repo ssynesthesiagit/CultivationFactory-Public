@@ -35,7 +35,7 @@ OWN = "{stone}, which is {name}'s, still lies under the saw as they left it, cut
 BARE = "The blocks are nearly bare: most of today's stones have been bought and cut, and the next cart comes tomorrow."
 OTHERS = {"grey": "it is gravel all the way through.", "light": "there is spirit crystal in it, about as much as was paid for it.", "thing": "something falls out of it that somebody has made; {who} puts it under their coat and is gone before anybody has seen it well.",
           "alive": "something in it breathes out, once. {keeper} has it nailed into a crate, and nobody says a word."}
-LOOKS = """{name} is still choosing. This passage answers what they just did or asked, and nothing else happens: what they see, feel or hear on the stones they turn to, or what somebody there says to them about these, right or wrong. Nobody pays for a stone here, and none is cut. 90 words at most, in one or two paragraphs."""
+LOOKS = """{name} is still choosing. This passage answers what they just did or asked, and nothing else happens: what they see, feel or hear on the stones they turn to, or what somebody there says to them about these, right or wrong. Nobody pays for a stone here, and none is cut. 70 to 110 words, in one or two paragraphs."""
 STONY = re.compile(r"\b(?:stones?|blocks?|saw|signs?|reads?|listens?)\b", re.I)
 
 BENCH = """ON THE BLOCKS AT {at} today: blind stones, uncut, and no others are for sale. Nobody knows what is in them, and neither do you. {name} buys one by saying so, and then the game settles what comes of it; in this passage nobody pays for a stone, and none is cut.
@@ -44,7 +44,7 @@ STONE = "- {name} ({price}), {bed}: {look}. {seen}. Only a roll that succeeds fi
 LISTENS = " For {fee} {listener} says that he hears {hears} in it."
 UNDER = """UNDER THE SAW AT {at} lies {stone}, which is {name}'s and was cut a hand deep. {window} {offer}It stays like that in this passage: nobody cuts further, and nobody sells it."""
 OFFERS = "{by} has offered {offer} for it as it lies. "
-DEAR = """({name} wants {stone}, which costs {price}, and has {coin}. {keeper} gives nobody anything on trust. Write how {name} asks for it and what they get to hear, from him and from those who stand around, in 60 words at most. Nobody pays it for them, and the stone stays on its block, uncut.)"""
+DEAR = """({name} wants {stone}, which costs {price}, and has {coin}. {keeper} gives nobody anything on trust. Write how {name} asks for it and what they get to hear, from him and from those who stand around, in 50 to 70 words. Nobody pays it for them, and the stone stays on its block, uncut.)"""
 BUYS = """({name} has paid {price} for a blind stone at {at}, {bed}: {stone}, {look}. {seen}. {keeper} has made the first cut, a hand deep. {window} {offer}It is {clock}. Write how the stone comes under the saw and who crowds around it, the cut, and then what shows, close up, and what people make of it{speaks}. What is inside nobody knows, and neither do you: promise nothing. Stop there, before {name} has it cut further, sells it or walks away.)"""
 OPENS = """({how}, and {stone} falls apart under the saw. {came} It is {clock}. Write the last of the cut and the breath that everybody holds, what lies there then, close up, and what the yard does: {crowd}.{after})"""
 CAME = {
@@ -54,7 +54,7 @@ CAME = {
     "thing": "In it lies this, and it is {owner}'s now: {what}"}
 CROWD = {"grey": "who laughs, who looks away, and who is already buying the next one", "light": "who counts along, and who has lost on the same day", "vein": "who shouts, who weeps, and who has begun to look at {owner} differently",
          "thing": "who wants to touch it, who wants to buy it, and who goes away quickly to tell somebody"}
-WAKES = """({how}, and {stone} opens under the saw. It is {clock}. What was in it is alive. {matter} Open with the last of the cut: the two halves, the breath that everybody holds, and how it comes out, close up. Then write the rest of this just as it stands here, with all of it said outright, in speech: who wants what, what {name} gets for it, and what happens otherwise. 130 words at most, in two or three paragraphs. Stop before {name} answers.)"""
+WAKES = """({how}, and {stone} opens under the saw. It is {clock}. What was in it is alive. {matter} Open with the last of the cut: the two halves, the breath that everybody holds, and how it comes out, close up. Then write the rest of this just as it stands here, with all of it said outright, in speech: who wants what, what {name} gets for it, and what happens otherwise. 100 to 160 words, in two or three paragraphs. Stop before {name} answers.)"""
 
 
 @lru_cache(maxsize=None)
