@@ -8,6 +8,9 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   group of its own creatures (summons.of_group: "beast_ally", "mount", "spirit", "pack")
   "aimed" is an attack about to be rolled: what it gives the attacker counts for that roll ("attacked": it is declared).
 
+  "mark_removed" (an escape action; conditions names the mark), "wall_opened" and "bound_object_broken" name the owner
+  as actor and the remover, solver or freed creature as subject;
+  "technique_used" offers its first target as "to": "first" and "heal_prevented" includes healing a standing modifier denied in full.
   to_another      true: whoever did it did it to another creature than itself
   helped          true: the subject healed, shielded or protected whoever did it earlier in this fight
   accepted        true: "damage_reduced" by taking the damage for the protected creature
@@ -28,9 +31,9 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   ended_on_save   true: this repeat save ended its effect
   weapon_of       only the weapon one of the owner's states was given for ("signature_weapon", see chosen_weapon)
   new_family      true: this weapon is of another family than the one it attacked with before
-  after_change    true: the weapon drawn in place of one of another family this turn
   other_weapon    true: another weapon, or another of its Domain Armaments, than the one its latest hit before this was made with; "delivered": than the one that delivered its latest technique this turn
-  new_aspect      true: an Aspect technique with a CP cost, of another Aspect than its user's last one
+  against_last_aspect  on_event: pair this hit's Aspect with the subject's last technique (e.g. {"water":"fire"}); "$event:last_aspect" is the latter.
+  new_aspect      true: an Aspect technique with a CP cost, of another Aspect than its user's last one; ``also_counts`` names a qualifying zero-cost technique
   aspects         only techniques of these Aspects ("tianxia.aspect.sabers") or Subpaths ("tianxia.subpath.qi.poison_cultivator"), and attacks with a
                   weapon Aspect's own weapons; ["any"]: of whatever Aspect
   technique       true: only an ability its user activates, not a plain weapon attack
@@ -61,8 +64,10 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   Aspect); abilities: STR, DEX, ...
   conditions      the condition gained is one of these names
   walked_ft       the owner walked at least this far since its latest turn began; "over_half_speed": more than half its Speed
+                  credit: add the feet held in this state on the subject during the owner's turn (walked_since_<state> stores steps)
   straight_ft     one straight run of this length since its latest turn began
   spent_this_round {"resource_id": ..., "least": 4}: the owner has spent that much of it since its last turn began (on its own turn: the one before)
+                  plus_states: each named state the owner holds counts as one more point spent
   own_turn        true: only on the owner's turn
   foe_within_ft   an enemy the owner can see is this close ("foe_is": and in this state, "bloodied")
   foes_over       (with foe_within_ft) more such enemies than the owner's modifier in this ability, at least one: "WIS"
@@ -79,7 +84,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   weakest         save_forced: the save is the worst the creature has among these abilities
   answered_with   the owner answered this attack with one of these abilities, or one that "stands_for" it
   hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities; {"foes": 2}: it has damaged that many creatures this turn;
-                  "anyone": true: whoever they hit; "weapons": 2: with that many different weapons (see other_weapon)
+                  "anyone": true: whoever they hit; "weapons": 2: with that many different weapons (see other_weapon);
+                  "origins": 2, "group": "pack": hits from that many different creatures of this group in this action
   natural         the die showed one of these ([1], [20]), an "even" or an "odd" number
   pushed, blocked true: a push (not a pull); a push or pull that something solid stopped
   spent           what the activation this belongs to has cost whoever did it: a resource id, or any of several
@@ -92,6 +98,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   rose            the healing brought the creature back from 0 Hit Points
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), "ally", "team", "enemy" (of the owner), hidden (when it attacked), stalking (hidden, or
                    concealed in a way its "hidden_also" rule counts), obscured,
+                   paired_origin (the act has two starting places), at_origin (it is the creature the owner is acting from), breath_dependent (it needs breath),
                    elsewhere (its attack or technique in flight starts from another place than its own space), "origin flying" (from a creature in that state), "at most 50 hp" (it has that many Hit Points or fewer),
                    "full of fate_tension" (that pool of its is at its maximum), acted (its Action is spent),
                    unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), surprised (until its first turn ends), began_surprised, dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
@@ -99,7 +106,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
-                  near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), grappling (it is grappling somebody),
+                  near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), "held by 30 marked Grip" (a holder within 30 feet bears the owner's mark), grappling (it is grappling somebody),
                   in_line (beside another of the owner's team; "in_line 10": within 10 feet), beside_object (something stands beside it), beside_wall (a face it could hold is in reach), hemmed (within the melee reach of two of them),
                   marked (it bears a mark the owner placed), "marked <mark>" (it bears the owner's mark of this name), "marked 2 <mark>" (that many), "bears <mark>" (anybody's),
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
@@ -126,7 +133,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "descended 10" (that many feet down since then, falling or not),
                   commanding (a war standard's aura is up around it, or a creature it called fights for it),
                   "low 15" (no more than that many feet above the ground),
-                  "tethered to me" (the owner's tether holds it), tethered (that, or their chain, whip, rope or hook reaches it),
+                  "has prisoner" (it holds a creature in a space of its own),
+                  "tied <name>" (an end of a link the owner tied: links.py), "tethered to me" (the owner's tether holds it), tethered (that, or their chain, whip, rope or hook reaches it),
                   "larger 2" (at least two sizes larger than the owner), "size Large" (Large or smaller), "borne <item key> <part>" (it has that
                   item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), lower_realm (a lower Mythic Realm), mount_ready (it rides a mount that has not acted this turn),
                   "wielding <words of ``with``, comma between>", "<state>|<state>" (either),
@@ -167,7 +175,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   prepared_by_me  only a copy the owner prepared under this name ("Inscription")
   kinds           creature kinds of the subject ("living": neither undead nor construct)
   mark_count      the subject holds at least this many of the owner's ``mark``
-  to              "actor": the effects go to whoever did it, not to whom it happened
+  to              "actor": the effects go to whoever did it, not to whom it happened; "origin": to the creature it acted from; "captive": to the creature held by the object it started from
   while           only while the owner is in this named state (a "state" effect started it); unless: only while it is not
   about           "actor": whoever did it is the subject: the line's limits and effects read that creature; "struck": in a
                   collision, the creature the moved one was driven into; "attacker": whoever dealt the damage a Reaction
@@ -388,17 +396,17 @@ def _hurt(engine: Any, owner: Any, doer: Any, hurt: set[str]) -> bool:
     return False
 
 
-def _dealt(engine: Any, owner: Any, doer: Any, prefix: str) -> bool:
+def _dealt(engine: Any, owner: Any, doer: Any, prefix: str, kind: str = "") -> bool:
     """Whether doer struck the owner with something the owner has such a state against, or bears the owner's note that it is
     to count as having done so ("dealt": the kind; a wound of an ally the owner learned from)."""
     lead = f"condition:typed.state.{prefix}_"
-    to = {held.condition_id[len(lead):] for held in owner.conditions.values() if held.condition_id.startswith(lead)}
+    to = {kind} if kind else {held.condition_id[len(lead):] for held in owner.conditions.values() if held.condition_id.startswith(lead)}
     if any(held.source_actor_id == owner.entity_id and (held.data or {}).get("dealt") in to for held in doer.conditions.values()):
         return True
     return bool(to) and any(
         event.actor_id == doer.entity_id and event.event_type == "DAMAGE_COMMITTED" and owner.entity_id in (event.target_ids or ())
         and str(event.payload.get("damage_type")).lower() in to
-        or event.actor_id == owner.entity_id and event.event_type == "CONDITION_APPLIED" and event.payload.get("source_actor_id") == doer.entity_id
+        or event.actor_id == doer.entity_id and event.event_type == "CONDITION_APPLIED" and owner.entity_id in (event.target_ids or ())
         and str(event.payload.get("condition_id")).rsplit(".", 1)[-1] in to for event in engine.events)
 
 
@@ -540,13 +548,15 @@ def made_with(engine: Any, actor: Any, source: str) -> dict[str, str]:
     return {"made_with": arm} if arm else {}
 
 
-def arms_used(engine: Any, actor: Any, subject: Any = None, this_turn: bool = False, misses: bool = False, upto: str | None = None) -> list[str]:
+def arms_used(engine: Any, actor: Any, subject: Any = None, this_turn: bool = False, misses: bool = False, upto: str | None = None, group: str | None = None) -> list[str]:
     """The weapons and Armaments its attacks hit with, latest first: the subject or anybody, since the turn began or in the whole fight
     (``upto``: up to its latest attack with this ability; others may have come in between)."""
     from .weapon_delivery import weapon_identity
 
     used = []
     for event in reversed(engine.events):
+        if group and event.event_type == "INTENT_ACCEPTED" and event.actor_id == actor.entity_id:
+            break
         if this_turn and event.event_type == "TURN_STARTED":
             break
         if event.event_type != "ATTACK_ROLLED" or event.actor_id != actor.entity_id or subject is not None and subject.entity_id not in event.target_ids:
@@ -557,6 +567,8 @@ def arms_used(engine: Any, actor: Any, subject: Any = None, this_turn: bool = Fa
         action = engine.action_catalog.get(event.source_definition_id)
         typed = action.parameters.get("typed") or {} if action is not None else {}
         arm = event.payload.get("made_with") or typed.get("weapon") and weapon_identity(engine, action.source_definition_id, typed, action.parameters, owner_id=actor.entity_id)
+        if group and (arm not in engine.state.actors or not _related(engine, actor, engine.state.actors[arm], group)):
+            continue
         if arm and (event.payload["provisional_hit"] or misses):
             used.append(str(arm).split("#")[0])
     return used
@@ -572,23 +584,18 @@ def _changed_family(engine: Any, actor: Any) -> bool:
     return next(families, latest) != latest
 
 
-def used_aspects(engine: Any, actor: Any, *, after: int = 0) -> list[str | None]:
-    """The Aspect of each thing it did in this fight, in order: None for what is no Aspect technique with a CP cost. A free use
-    of a technique counts by the technique's own cost."""
+def used_aspects(engine: Any, actor: Any, *, also_counts: str | None = None) -> list[str | None]:
+    """The Aspect of each qualifying act, in order. A free use counts by its printed cost."""
     from .typed_reactions import _typed
 
-    return [_typed(engine, one.source_definition_id).get("aspect") if _cp_cost(engine, str(one.source_definition_id).split("+free")[0]) else None
-            for one in engine.events if one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id and one.sequence > after]
+    return [typed.get("aspect") if _cp_cost(engine, str(one.source_definition_id).split("+free")[0]) or
+            also_counts and (typed.get("option_of") or typed.get("source")) == also_counts else None
+            for one in engine.events if one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id
+            for typed in [_typed(engine, one.source_definition_id)]]
 
 
 def _changed_aspect(engine: Any, actor: Any, line: dict[str, Any]) -> bool:
-    """With ``distinct_aspects`` 4, the fourth different Aspect since the state named by ``while`` began."""
-    if line.get("distinct_aspects"):
-        from .typed_executor import active
-
-        aspects = used_aspects(engine, actor, after=active(engine, actor, line["while"]).applied_sequence)
-        return len(set(aspects) - {None}) == line["distinct_aspects"] and aspects[-1] is not None and aspects[-1] not in aspects[:-1]
-    now, before = (aspects := used_aspects(engine, actor))[-1:], [aspect for aspect in aspects[:-1] if aspect][-1:]
+    now, before = (aspects := used_aspects(engine, actor, also_counts=line.get("also_counts")))[-1:], [aspect for aspect in aspects[:-1] if aspect][-1:]
     return bool(before) and now != [None] and now != before
 
 
@@ -727,12 +734,21 @@ def _any_of() -> dict[str, list[str]]:
     return rules()["states"]
 
 
-def linked(engine: Any, who: Any) -> bool:
+def linked(engine: Any, who: Any, other: Any = None) -> bool:
     """It shares a benefit with its own side: something an ally put on it, something it put on an ally, an ally's area it stands
     in, or an area of its own that moves with it or holds an ally."""
     from .zones import _inside, cut_off, follows_now, typed_zones
 
     side = {a.entity_id: a for a in engine.state.actors.values() if a.active and a.team_id == who.team_id and a is not who}
+    if other is not None:
+        if other.entity_id not in side:
+            return False
+        shared = {(c.source_actor_id, c.source_definition_id) for c in other.conditions.values() if c.source_actor_id in side}
+        if any(c.source_actor_id == other.entity_id or (c.source_actor_id, c.source_definition_id) in shared for c in who.conditions.values()) or any(
+                c.source_actor_id == who.entity_id for c in other.conditions.values()):
+            return True
+        return any(zone.owner_id in {*side, who.entity_id} and all(not cut_off(engine, zone, end) and (
+            zone.owner_id == end.entity_id or _inside(engine, end, zone)) for end in (who, other)) for zone in typed_zones(engine))
     if any(held.source_actor_id in side for held in who.conditions.values()) or any(
             held.source_actor_id == who.entity_id for ally in side.values() for held in ally.conditions.values()):
         return True
@@ -756,6 +772,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state[:1].isdigit():  # "3 of <state>|<state>|..."
         least, _, some = state.partition(" of ")
         return sum(_in_state(engine, owner, who, one) for one in some.split("|")) >= int(least)
+    if state == "has prisoner":  # still holding at least one creature in a space of its own
+        from .typed_executor import held_away
+
+        return any(held_away(other, who.entity_id) for other in engine.state.actors.values())
     if state == "hears":
         from .speech import can_hear_from
         return can_hear_from(engine, owner, who)
@@ -936,11 +956,18 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not any(len(route) > 1 for route in walked_routes(engine, who, "TURN_ENDED"))
     if state.startswith("at most "):  # "at most 50 hp"
         return who.current_hp <= int(state.split()[2])
-    if state == "elsewhere" or state.startswith("origin "):
+    if state == "breath_dependent":
+        from .physiology import trait
+        return trait(who, state)
+    if state in ("at_origin", "elsewhere", "paired_origin") or state.startswith("origin "):
         from .action_geometry import record_for
 
+        if state == "at_origin":
+            return (record_for(engine, owner) or {}).get("id") == who.entity_id
         place = record_for(engine, who)
-        return place is not None and (state == "elsewhere" or place["id"] in engine.state.actors
+        if state == "paired_origin":
+            return bool(place and place.get("second"))
+        return place is not None and (state == "elsewhere" or place.get("state") == state[7:] or place["id"] in engine.state.actors
                                       and _in_state(engine, owner, engine.state.actors[place["id"]], state[7:]))
     if state == "sheltered":
         return _sheltered(engine, who)
@@ -992,6 +1019,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return int(who.resources.get(pool) or 0) >= int(least)
     if state.startswith("wielding "):
         return any(suits(action.parameters["typed"], set(state[9:].split(","))) for action in weapons_in_hand(engine, who))
+    if state.startswith("tied "):
+        from .links import links
+
+        return bool(links(engine, owner, who, state[5:]))
     if state == "paired":
         held = {row.source_definition_id.split("#")[0]: row.parameters["typed"]["weapon"] for row in weapons_in_hand(engine, who)
                 if row.parameters["typed"].get("pair_role")}
@@ -1109,6 +1140,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import bears_mark
 
         return any(bears_mark(who, maker, state[6:]) for maker in engine.state.actors)
+    if state.startswith("held by "):
+        from .posture import is_hold
+
+        feet, state = state[8:].split(" ", 1)
+        return any((is_hold(c.condition_id) or c.condition_id.removeprefix("condition:typed.") in ("possessed", "swallowed", "engulfed"))
+                   and (maker := engine.state.actors.get(c.source_actor_id)) and _in_state(engine, owner, maker, ["within " + feet, state])
+                   for c in who.conditions.values())
     if state == "held":
         from .hold_position import grappled_by
 
@@ -1247,7 +1285,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "cannot_heal":
         from .typed_executor import healing_denied
 
-        return healing_denied(who)
+        return healing_denied(who) is not None
     if state.startswith("repeatable "):  # "repeatable poisoned,diseased": one of them is held, with a saving throw to repeat
         from .save_adjustments import repeatable
 
@@ -1281,9 +1319,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         _, least, group = state.split(" ")
         return _threatening(engine, owner, who, group) >= int(least)
     if state.startswith("with "):
-        from .summons import nearest
+        from .summons import in_command, nearest
 
         _, feet, group = state.split(" ")
+        if feet == "command":
+            return bool(in_command(engine, owner, group))
         return nearest(engine, owner, group, who, int(feet)) is not None
     if state.startswith("size "):  # "size Large": Large or smaller, as it stands now
         from .dynamic_size import CATEGORIES, current_category
@@ -1400,8 +1440,8 @@ def _holds_state(engine: Any, owner: Any, name: str) -> bool:
     return any(active(engine, owner, one) is not None for one in name.split("|"))
 
 
-def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
-    """The line's limits on the owner alone: they hold or not whatever the event is."""
+def ready(engine: Any, owner: Any, line: dict[str, Any], subject: Any = None) -> bool:
+    """The line's limits on its owner, including distance credited against the event subject."""
     if line.get("foe_within_ft"):
         from .ability_checks import ability_modifier
         from .target_knowledge import can_see
@@ -1423,13 +1463,24 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
             pool, than, pb = pool_of(owner, line[limit]["resource_id"]), line[limit]["than"], owner.proficiency_bonus
             if (owner.resources.get(pool, 0) >= {"pb": pb, "double_pb": 2 * pb, "half": owner.resource_maximums.get(pool, 0) / 2}.get(than, than)) != holds_enough:
                 return False
-    if line.get("spent_this_round") and _spent_this_round(engine, owner, line["spent_this_round"]["resource_id"]) < line["spent_this_round"]["least"]:
-        return False
+    if price := line.get("spent_this_round"):
+        paid = _spent_this_round(engine, owner, price["resource_id"])
+        if price.get("plus_states") and engine.state.current_actor_id == owner.entity_id:
+            paid += sum(_holds_state(engine, owner, name) for name in price["plus_states"])
+        if paid < price["least"]:
+            return False
     if line.get("walked_ft") == "over_half_speed":
         if not _in_state(engine, owner, owner, "hurried"):
             return False
-    elif line.get("walked_ft") and walked_ft(engine, owner) < line["walked_ft"]:
-        return False
+    elif line.get("walked_ft"):
+        feet = walked_ft(engine, owner)
+        if line.get("credit") and subject and engine.state.current_actor_id == owner.entity_id:
+            from .typed_executor import active
+            held = active(engine, subject, line["credit"])
+            if held and held.source_actor_id == owner.entity_id:
+                feet += held.data["holds"]
+        if feet < line["walked_ft"]:
+            return False
     if line.get("straight_ft") and straight_ft(engine, owner) < line["straight_ft"]:
         return False
     if line.get("prepared"):
@@ -1568,9 +1619,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     ``as: {"fire": ["flame"]}`` maps damage to the names in ``kept``; ``approached_ft: 10`` counts steps closer to its subject."""
     from .paid_relocation import paid
 
-    if not ready(engine, owner, line):
-        return False
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if not ready(engine, owner, line, subject):
+        return False
     if line.get("had_condition") and "condition:typed." + line["had_condition"] not in event["condition_ids_before"]:
         return False
     if line.get("approached_ft"):
@@ -1650,9 +1701,6 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         # A power that strikes with a weapon in hand counts as an attack with that weapon.
         arm = _typed(engine, getattr(engine, "_struck_with", {}).get(event.get("source_id"))) or typed
         attack = WEAPON_ATTACKS & _source_attack_kinds(arm)
-        if line.get("after_change") and (actor.turn_flags.get("drawn") != event["source_id"].split("#", 1)[0] or not actor.turn_flags.get("stowed")
-                                         or _typed(engine, actor.turn_flags["stowed"])["weapon"]["weapon_family"] == arm["weapon"]["weapon_family"]):
-            return False
         if line.get("technique") and (not typed or typed.get("weapon") and not typed.get("delivered_by")):
             return False
         if line.get("dealt_aspects") and _typed(engine, event.get("dealt_by")).get("aspect") not in line["dealt_aspects"]:  # the aspect of what dealt the damage
@@ -1829,6 +1877,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         if not lasts((event.get("typed") or _typed(engine, ended or getattr(engine, "_active_action_source_id", ""))).get("duration")):
             return False
     if line.get("answered_with") and not _answered_with(engine, owner, actor, line["answered_with"], (event.get("attack_spec") or {}).get("unrolled", False)):
+        return False
+    if line.get("hits") and line["hits"].get("origins") and len(set(arms_used(engine, owner, subject, group=line["hits"]["group"]))) < line["hits"]["origins"]:
         return False
     if line.get("hits") and line["hits"].get("weapons") and len(set(arms_used(engine, owner, subject, this_turn=True))) < line["hits"]["weapons"]:
         return False

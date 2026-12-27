@@ -45,10 +45,18 @@ def notify(engine, actor, target, spec, intent, source, hit, attack_index=1, *, 
     notice names the actual redirected target and cannot rewrite the original hit.
     Return whether the completion response ran, for the typed sequence recheck.
     """
+    target = engine.state.actors.get(spec.get('resolved_target_id'), target)
+    if target.summon and (spent := target.summon.pop("destroyed_by_attack", None)):
+        from .typed_reactions import _run_generic_effects
+
+        reactor, row, after = spent
+        if target.active:
+            engine._defeat(target, row["feature_id"])
+        if after:
+            _run_generic_effects(engine, engine.state.actors[reactor], target, row, after, intent)
     if (getattr(engine, '_attack_completion_active', False)
             or getattr(engine, '_final_rider_active', False) or engine.state.terminal_result is not None):
         return False
-    target = engine.state.actors.get(spec.get('resolved_target_id'), target)
     if kind is None:
         action = engine.action_catalog.get(source)
         parameters = spec.get('parameters') or (action.parameters if action else {})

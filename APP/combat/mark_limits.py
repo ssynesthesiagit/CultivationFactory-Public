@@ -149,6 +149,17 @@ def _mark(owner: Any, subject: Any, name: str) -> Any | None:
     return next((c for c in subject.conditions.values() if c.condition_id == _mark_id(name, owner.entity_id)), None) if subject else None
 
 
+def contributors(engine, owner, subject, state, mark):
+    """Other mark bearers bound by the same grant as this beneficiary."""
+    from .typed_executor import PREFIX, bears_mark
+
+    grants = {c.source_definition_id for c in subject.conditions.values()
+              if c.source_actor_id == owner.entity_id and c.condition_id == PREFIX + state}
+    return [other for other in engine.state.actors.values() if other.active and other is not subject
+            and bears_mark(other, owner.entity_id, mark) and any(c.condition_id == PREFIX + state
+            and c.source_actor_id == owner.entity_id and c.source_definition_id in grants for c in other.conditions.values())]
+
+
 def count(engine: Any, owner: Any, subject: Any, name: str) -> int:
     """How many of the owner's marks of this name it bears; the name of a shared pool counts every mark in that pool."""
     mark = _mark(owner, subject, name)
@@ -179,6 +190,10 @@ def _set(engine: Any, owner: Any, subject: Any, name: str, number: int, source: 
     old = _mark(owner, subject, name)
     lifetime = expires if expires is not None else old.expires_on if old else "UNTIL_REMOVED"
     kept = {**(data if data is not None else (old.data or {}) if old else {}), **(_grown(engine, owner, name, number) or {})}
+    rider = kept.pop("rider", None)
+    if rider or old and old.data.get("riders"):
+        previous = old.data.get("riders", []) if old else []
+        kept["riders"] = ([*previous, rider][-number:] if expires else previous[:number])
     owner.turn_flags.pop(_key(name, subject), None)
     if number > 0:
         origin = source if expires is not None or old is None else old.source_definition_id
@@ -252,6 +267,8 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
     if cap:
         number = min(number, cap)
     if shared is None:
+        if rider := effect.get("rider"):
+            data = {**(data or {}), "rider": ctx.damage_cache.get("picked_rider") if rider == "$picked" else rider}
         _set(ctx.engine, ctx.actor, subject, name, number, ctx.source, expires=expires, data=data)
         return True
     if cap:
@@ -273,6 +290,10 @@ def spent(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
     name = str(effect.get("mark") or "")
     if not _counted(ctx.actor, subject, name):
         return None
+    if effect.get("remember"):
+        held = _mark(ctx.actor, subject, name)
+        if held and (riders := held.data.get("riders")):
+            ctx.damage_cache["spent_rider"] = riders[-1]
     return spend(ctx.engine, ctx.actor, subject, name, ctx.source, max(1, int(effect.get("count") or 1)))
 
 
@@ -334,7 +355,12 @@ def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool |
     target = engine.state.actors.get(next(iter(getattr(candidate, "target_ids", None) or ()), "")) if rows else None
     if target is None:
         return None
-    held = lambda r: count(engine, actor, target, str(r["mark"])) >= int(r.get("count") or 1)
+    def held(r):
+        amount = count(engine, actor, target, r["mark"])
+        if r.get("party") and amount:
+            amount = 1 + len(contributors(engine, actor, target, r["party"], r["mark"]))
+        return amount >= int(r.get("count") or 1)
+
     own = [r for r in rows if r in effects and r.get("applies_to") == "target"]
     several = [r for r in rows if r.get("all") or int(r.get("count") or 1) > 1]
     return None if (not own or any(map(held, own))) and all(map(held, several)) else False

@@ -479,7 +479,7 @@ def nominal_slot(engine: Any, actor: Any) -> None:
                 key = expiry_key(row)
                 holder.turn_flags[key] = skipped_expiry_slots(holder, row) + 1
     for zone in engine.state.zones.values():
-        if zone.active and zone.owner_id == actor.entity_id and any(
+        if zone.active and zone.trigger_profile.get("clock_actor", zone.owner_id) == actor.entity_id and any(
                 key in zone.trigger_profile for key in ("start_of_owner_turn", "end_after_owner_turn")):
             zone.per_turn_triggered[_SKIPPED] = int(zone.per_turn_triggered.get(_SKIPPED, 0)) + 1
     for checkpoint, edge in (("START_OF_TURN", "start"), ("END_OF_TURN", "end")):
@@ -704,7 +704,7 @@ def _end_owned_zones(engine: Any, actor: Any, edge: str) -> None:
     field = "start_of_owner_turn" if edge == "start" else "end_after_owner_turn"
     for zone in zones.typed_zones(engine):
         deadline = zone.trigger_profile.get(field)
-        if zone.owner_id == actor.entity_id and deadline is not None and actor.turns_started + int(zone.per_turn_triggered.get(_SKIPPED, 0)) >= int(deadline):
+        if deadline is not None and zone.trigger_profile.get("clock_actor", zone.owner_id) == actor.entity_id and actor.turns_started + int(zone.per_turn_triggered.get(_SKIPPED, 0)) >= int(deadline):
             zones.remove(engine, zone, "DURATION_ENDED")
 
 
@@ -1559,7 +1559,14 @@ def _whole_effects(holder: Any, rows: list) -> list:
 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     """A ward (a state, e.g. until scene end) bars the same condition from its maker after ending or suppressing it.
-    A ``then`` state with ``record: true`` remembers which technique was ended for ``recorded_in``."""
+    A ``then`` state with ``record: true`` remembers which technique was ended for ``recorded_in`` or ``resist_from`` on a cast that creates a bound object.
+    ``maker`` limits the chosen instance by its source's state; ``return_to`` names the ended conditions whose ``to_maker``
+    runs after removal, with ``$event:condition`` and the former holder as origin for a push or a condition named by ``from_holder``.
+    ``turn_hit`` changes the triggering hit and its extra damage to the surrendered state’s type; ``ignore_resistance`` covers that packet.
+    ``dealt`` limits a state family to what the target inflicted; ``remove_condition`` reads its suffix as ``$ended``.
+    ``companions`` ends effects ``of`` the listed abilities from the same maker and activation when the ended technique
+    is among the ``records`` of the user's ``recorded_in`` state.
+    ``remember: true`` lets a later repeat_save with ``conditions: "ended"`` repeat only the condition actually ended in this use."""
     from . import typed_executor
 
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
@@ -1571,6 +1578,15 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         if holder is None or not holder.active:
             continue
         eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        if eff.get("maker"):
+            from .event_filters import _in_state
+
+            eligible = [row for row in eligible if (maker := ctx.engine.state.actors.get(row[2].source_actor_id))
+                        and _in_state(ctx.engine, ctx.actor, maker, eff["maker"])]
+        if prefix := eff.get("dealt"):
+            from .event_filters import _dealt
+
+            eligible = [row for row in eligible if _dealt(ctx.engine, holder, ctx.target, prefix, row[2].condition_id.split(prefix + "_")[-1])]
         if eff.get("select") and not eff.get("conditions"):
             eligible = _whole_effects(holder, eligible)
         if (check or {}).get("pattern"):  # one row for each pattern, however many pieces it has
@@ -1661,7 +1677,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 rule = {"immune_from": item.source_actor_id, "condition_immunities": [item.condition_id.removeprefix(CONDITION_PREFIX)]}
                 typed_executor.run_effects(ctx, [{**eff["ward"], "rule": rule}])
             maker = ctx.engine.state.actors.get(str(item.source_actor_id)) if (success or warded) and eff.get("to_maker") else None
-            if maker is not None:  # what whoever made the effect gets for it ("a backlash to the caster")
+            if maker is not None and not eff.get("return_to") and eff.get("maker_if", key) == key:
                 typed_executor.run_effects(replace(ctx, target=maker, targets=[maker]), eff["to_maker"])
             beats = eff.get("by_damage")  # this attack's damage against a number + so much for each Realm of the effect's maker
             if beats:
@@ -1700,6 +1716,30 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 note(ctx.engine, ctx.source, ctx.actor, f"{holder.display_name}'s {label} now ends with its next turn.", (holder,))
             elif success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
+                if companions := eff.get("companions"):
+                    from .concentration import technique_of
+
+                    held = typed_executor.active(ctx.engine, ctx.actor, companions["recorded_in"])
+                    if held and technique_of(ctx.engine, item.source_definition_id) in held.data["rule"]["records"]:
+                        uses = {event.payload.get("instance_id") or event.payload.get("modifier_id"): event.transaction_id
+                                for event in ctx.engine.events if event.event_type in ("CONDITION_APPLIED", "MODIFIER_APPLIED")
+                                and event.actor_id == item.source_actor_id and holder.entity_id in event.target_ids}
+                        for other_kind, other_key, other in found(ctx.engine, holder, {"select": "any"}):
+                            if key in uses and uses.get(other_key) == uses[key] and technique_of(
+                                    ctx.engine, other.source_definition_id).removeprefix("passive:") in companions["of"]:
+                                _remove(ctx, holder, other_kind, other_key, other)
+                if (prefix or eff.get("remember")) and kind == "condition":
+                    ctx.damage_cache["ended_condition"] = item.condition_id.removeprefix(f"{CONDITION_PREFIX}state.{prefix}_" if prefix else CONDITION_PREFIX)
+                    if eff.get("turn_hit"):
+                        attack = ctx.typed["triggering_attack_spec"]
+                        damage = ctx.damage_cache["ended_condition"].upper()
+                        attack.update(damage_type=damage, damage_types=[damage], ignore_resistance=eff.get("ignore_resistance", False))
+                        ctx.damage_cache["turn_hit"] = attack
+                if maker is not None and eff.get("return_to") and item.condition_id.removeprefix(CONDITION_PREFIX) in eff["return_to"]:
+                    from .typed_reactions import _of_event
+
+                    back = replace(ctx, target=maker, targets=[maker], typed={**ctx.typed, "from_holder": holder.entity_id})
+                    typed_executor.run_effects(back, _of_event(eff["to_maker"], {"condition": item.condition_id.removeprefix(CONDITION_PREFIX)}))
                 ended += 1
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {holder.display_name}'s {label}.", (holder,))
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff.get("ended") or [])

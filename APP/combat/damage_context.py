@@ -15,6 +15,7 @@ class AttackDamage:
     kind: str = 'other'
     component: str = 'primary'
     critical_cancelled: bool = False
+    ignore_resistance: bool = False
 
 
 def packet_metadata(engine, source_id, attack, label=None):

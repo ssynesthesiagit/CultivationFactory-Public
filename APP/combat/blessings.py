@@ -8,6 +8,7 @@ The ability that gives the blessing carries a row for each button:
     "target": "ally", "range_ft": 30   an ally, or "enemy", it is aimed at (default: the bearer itself),
     "cp": "pb"               Cultivation Points of the bearer's own that it costs,
     "alone_ft": 5            only while no other creature is that near,
+    "while_grant": true only while the blessing's own Temporary HP remain;
     "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in, or a list of them; a button without "state" is
                              anyone's who fits "needs" (a neighbour of something the ability set up)}
 
@@ -75,8 +76,14 @@ def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
     from .typed_amounts import formula_value
     from .typed_reactions import _can_react
 
-    if row.get("state") and held(bearer, row["state"], row["giver"]) is None or row.get("release") and not _can_react(engine, bearer):
+    state = row.get("state") and held(bearer, row["state"], row["giver"])
+    if row.get("state") and not state or row.get("release") and not _can_react(engine, bearer):
         return False
+    if row.get("while_grant"):
+        from .temp_hp_terms import held_grant
+        grant = bearer.temporary_hp and held_grant(engine.events, bearer.entity_id)
+        if not grant or grant[0] != state.source_definition_id:
+            return False
     if row.get("needs") and not _in_state(engine, engine.state.actors[row["giver"]], bearer, row["needs"]):
         return False
     if row.get("cp") and not of(bearer, at_least=formula_value(row["cp"], numbers_of(engine, engine.state.actors[row["giver"]]))[0]):

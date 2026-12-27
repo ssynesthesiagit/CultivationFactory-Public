@@ -340,20 +340,27 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
 
 
 def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
+    """With conditions=ended only the recipient already reached repeats the removed condition’s save."""
     engine, actor = ctx.engine, ctx.actor
-    reach = float("inf") if (zone := ctx.damage_cache.get("_delayed_zone") is not None) else int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
+    fixed = ctx.damage_cache.get("_delayed_zone") is not None or eff.get("conditions") == "ended"
+    reach = float("inf") if fixed else int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
     count = eff.get("count") or "pb"
     count = max(1, count if isinstance(count, int) else ctx.formula(count))
     aimed = ctx.target if ctx.target is not None else actor
-    others = [] if zone else sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
+    if eff.get("conditions") == "ended":
+        ended = ctx.damage_cache.get("ended_condition")
+        if not ended:
+            return
+        eff = {**eff, "conditions": [ended]}
+    others = [] if fixed else sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
                     key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
     chosen = [subject for subject in [aimed, *others] if _in_reach(engine, actor, subject, reach) and _answerable(subject, eff)][:count]
-    if (ctx.typed.get("area") or {}).get("centered_on_self"):  # everyone the area holds, not only the nearest
+    if not fixed and (ctx.typed.get("area") or {}).get("centered_on_self"):  # everyone the area holds, not only the nearest
         from .typed_executor import default_subjects
 
         chosen = [subject for subject in default_subjects(ctx, eff) if _answerable(subject, eff)]
     if eff.get("choose_targets"):
-        available = sorted((subject for subject in ([aimed] if zone else engine.state.actors.values())
+        available = sorted((subject for subject in ([aimed] if fixed else engine.state.actors.values())
                             if _in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, eff)),
                            key=lambda subject: (subject is not aimed, subject.team_id != actor.team_id,
                                                 engine._distance_actor_to_actor(actor, subject), subject.entity_id))

@@ -5599,7 +5599,8 @@
      "Calamity Curtain",
      "Release the Mantle",
      "Ram with the Calamity",
-     "Ruin-Tempered Armament"
+     "Ruin-Tempered Armament",
+     "The Ruin Underfoot"
     ],
     "scope": "named",
     "when": "hit",
@@ -5677,7 +5678,8 @@
      "Calamity Curtain",
      "Release the Mantle",
      "Ram with the Calamity",
-     "Ruin-Tempered Armament"
+     "Ruin-Tempered Armament",
+     "The Ruin Underfoot"
     ],
     "scope": "named",
     "when": "hit",

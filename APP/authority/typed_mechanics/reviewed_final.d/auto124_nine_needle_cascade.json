@@ -48,7 +48,8 @@
            "stacking": {
             "cap": 1,
             "most": 3
-           }
+           },
+           "rider": "PRESSURE_POINTS_BASE_NUMBING_POINT"
           },
           {
            "type": "choose_effects",
@@ -175,42 +176,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "on_event",
-     "event": "spend_mark",
-     "mark": "Point",
-     "by": "self",
-     "limit": "once_per_turn",
-     "once_group": "nine_needle_seal",
-     "costs": [
-      {
-       "resource_id": "resource:core.martial_focus",
-       "amount": 1
-      }
-     ],
-     "effects": [
-      {
-       "type": "extra_targets",
-       "count": 1,
-       "who": "hostile",
-       "within_ft_of_first": 10,
-       "exclude_first": true,
-       "range_from_user": false,
-       "requires_mark": "Point",
-       "prefer": "hostile_or_decline",
-       "choice_name": "Nine-Needle Cascade: the same Seal",
-       "effects": [
-        {
-         "type": "choose_effects",
-         "riders": "Seal",
-         "name": "The same Seal",
-         "result": "bears your Point",
-         "count": 1
-        }
-       ]
-      }
-     ]
     }
    ],
    "modifier": null,
@@ -229,7 +194,38 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL",
-   "offered_as": []
+   "offered_as": [],
+   "upgrades": [
+    {
+     "of": [
+      "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+     ],
+     "rows": {
+      "choose_effects": {
+       "repeat_rider": {
+        "Seal": {
+         "count": 1,
+         "who": "hostile",
+         "within_ft_of_first": 10,
+         "exclude_first": true,
+         "range_from_user": false,
+         "requires_mark": "Point",
+         "prefer": "hostile_or_decline",
+         "choice_name": "Nine-Needle Cascade: the same Seal",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.martial_focus",
+            "amount": 1
+           }
+          ]
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
   }
  }
 }

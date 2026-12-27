@@ -1716,6 +1716,12 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         escaped(engine, held, freed, how_for(ability, held, roller), by=roller, source=ctx.source,
                 way="save" if data.get("kind") == "save" else "check")
         owner = engine.state.actors[record.source_actor_id]
+        for grip in freed:
+            if grip.condition_id.startswith("condition:typed.mark."):
+                from .typed_reactions import on_creature_event
+
+                on_creature_event(engine, roller, "mark_removed", by=owner, condition=grip.condition_id.split(".")[2],
+                                  source_id=record.source_definition_id)
         if data.get("on_success"):
             run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_success"])
         if data.get("frees_another_by") and _last_check(engine) >= dc + data["frees_another_by"]:

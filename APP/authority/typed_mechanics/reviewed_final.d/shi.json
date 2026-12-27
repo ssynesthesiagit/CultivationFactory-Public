@@ -1267,7 +1267,8 @@
          "type": "forced_movement",
          "applies_to": "target",
          "direction": "away",
-         "distance_ft": 20
+         "distance_ft": 20,
+         "optional_distance_ft": true
         }
        ],
        "on_success": [

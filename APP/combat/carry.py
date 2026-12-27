@@ -685,11 +685,19 @@ def ready_starting_equipment(engine: Any) -> None:
 
 
 def change_grip(ctx: Any, row: dict[str, Any]) -> None:
-    ctx.actor.turn_flags["drawn"] = row["weapon"] if row["held"] else None
+    """A draw and the preceding stow form one exchange. ``on_change`` on either end answers a change of family."""
+    from .typed_executor import run_effects
+
+    engine, actor, weapon = ctx.engine, ctx.actor, row["weapon"]
+    set_weapon_readiness(engine, actor, weapon, bool(row["held"]), source=ctx.source, source_actor_id=actor.entity_id)
     if not row["held"]:
-        ctx.actor.turn_flags["stowed"] = row["weapon"]
-    set_weapon_readiness(ctx.engine, ctx.actor, row["weapon"], bool(row["held"]),
-                         source=ctx.source, source_actor_id=ctx.actor.entity_id)
+        actor.turn_flags["stowed"] = (weapon, row.get("on_change"))
+    elif previous := actor.turn_flags.pop("stowed", None):
+        old, effects = previous
+        effects = effects or row.get("on_change")
+        if effects and len({engine.action_catalog[key].parameters["typed"]["weapon"]["weapon_family"] for key in (old, weapon)}) == 2:
+            ctx.damage_cache["exchange"] = (old, weapon)
+            run_effects(ctx, effects)
 
 
 def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
@@ -747,7 +755,7 @@ def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
 
 def handle_item(ctx: Any, row: dict[str, Any]) -> None:
     """One item changes place as part of an ability, the holder's pick of the row's ways (:func:`handling`); ``any`` lets it name
-    several at once, or none ("the items already in your Treasury"). The computer only takes things to hand, never puts them away."""
+    several at once, or none ("the items already in your Treasury"). ``kit`` lets the holder change each item once, freeing hands as it goes. The computer only takes things to hand, never puts them away."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_amounts import by_cl
     from .typed_executor import _reweigh, default_subjects
@@ -755,16 +763,23 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
 
     engine = ctx.engine
     for subject in default_subjects(ctx, row):
+        changed = set()
         choices = handling(engine, subject, row)
         if not choices:
             continue
-        most = by_cl(row["slots_by_cl"], {"cl": cultivation_level(engine, subject)}, 0) if row.get("any") else 1
-        picked = ask(engine, ctx.intent, checkpoint_id(engine, "handle_item", ctx.source, subject.entity_id), subject, CHOICE + "handle_item",
-                     list(choices), labels=choices, minimum=int(not row.get("any")), maximum=min(most, len(choices)), default_count=int(not row.get("any")),
-                     allow_decline=bool(row.get("any")), automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|"))],
-                     prompt=row["as"] if row.get("release_area") else f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
-        for way, key in (choice.split("|", 1) for choice in picked):
-            _handle(ctx, subject, way, key, row)
+        while choices:
+            most = by_cl(row["slots_by_cl"], {"cl": cultivation_level(engine, subject)}, 0) if row.get("any") else 1
+            optional = bool(row.get("any") or row.get("kit"))
+            picked = ask(engine, ctx.intent, checkpoint_id(engine, "handle_item", ctx.source, subject.entity_id), subject, CHOICE + "handle_item",
+                         list(choices), labels=choices, minimum=int(not optional), maximum=min(most, len(choices)), default_count=int(not row.get("any")),
+                         allow_decline=optional, automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|"))],
+                         prompt=row["as"] if row.get("release_area") else f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
+            for way, key in (choice.split("|", 1) for choice in picked):
+                _handle(ctx, subject, way, key, row)
+                changed.add(key)
+            if not row.get("kit") or not picked:
+                break
+            choices = {way: name for way, name in handling(engine, subject, row).items() if way.split("|", 1)[1] not in changed}
         _reweigh(ctx)
 
 
@@ -805,6 +820,8 @@ def _handle(ctx: Any, subject: Any, way: str, key: str, row: dict[str, Any]) -> 
             lay_down(engine, subject, item, ctx.source)  # with no free hand it appears in the space beside its owner
         elif weapon:
             set_weapon_readiness(engine, subject, weapon, True, source=ctx.source, source_actor_id=ctx.actor.entity_id)
+    elif weapon and subject is ctx.actor:
+        change_grip(ctx, {**row, "weapon": weapon, "held": way == "draw"})
     elif weapon:
         set_weapon_readiness(engine, subject, weapon, way == "draw", source=ctx.source, source_actor_id=ctx.actor.entity_id)
     else:

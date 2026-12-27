@@ -95,6 +95,7 @@ def _paid_amount(paid: dict[str, Any]) -> tuple[str, int, int, int]:
 def target_count(ctx: Any, spec: dict[str, Any]) -> int | None:
     """The maximum number of targets ``spec`` allows, or None for no limit.
 
+    A ``held_in_`` count reads the live amount stored by the actor.
     A paid count allows its printed ``base`` free targets plus as many extras
     as the user can afford. It never spends: :func:`spend_extras` pays for the
     targets actually taken, after the choice.
@@ -111,6 +112,8 @@ def target_count(ctx: Any, spec: dict[str, Any]) -> int | None:
         return None
     if isinstance(value, int):
         return int(value)
+    if value.startswith("held_in_"):
+        return ctx.formula(value)
     # Any other string is an amount formula read by the one amount evaluator damage uses
     # (typed_amounts.formula_value over the row's numbers, plus "speed"), so counts can read
     # pool_spent and PB exactly as a damage amount does; "pb"/"double_pb" resolve there too.

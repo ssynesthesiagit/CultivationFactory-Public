@@ -341,6 +341,8 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                       reaction_ask=reaction_ask)
             if source_id in extra_slots:
                 bundle["summon"]["independent"] = True
+                if source.get("per_ally"):
+                    bundle["summon"]["per_ally"] = True
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
             if creature.get("mountable") and (source_id == "rider" or riding or creature.get("trained")):
@@ -413,7 +415,22 @@ def _body(actor_id: str, record: dict[str, Any]) -> Any:
 def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], teams: dict[str, str]) -> list[str]:
     """Each summoner's creatures: after the summoner in initiative, on its side; one present from the start is placed
     on the nearest free squares to it, one called later waits off the map (inactive) at its summoner's square."""
-    records = getattr(engine, "summon_records", {})
+    records = {}
+    for key, record in getattr(engine, "summon_records", {}).items():
+        if not record.get("per_ally"):
+            records[key] = record
+            continue
+        # One extra body per teammate, using the same creature template. Keep the summoner's own slots separate.
+        engine.typed_actor_ids.discard(key)
+        owner = actors.get(record["owner"])
+        for ally in actors.values():
+            if owner and ally.team_id == owner.team_id and ally is not owner:
+                slot = f"{key}.{ally.entity_id}"
+                records[slot] = {**record, "for_ally": ally.entity_id}
+                engine.typed_actor_ids.add(slot)
+                engine.typed_reaction_rows[slot] = engine.typed_reaction_rows[key]
+                engine.typed_passive_rows[slot] = engine.typed_passive_rows[key]
+                engine.actor_templates[slot] = engine.actor_templates[key].model_copy(update={"entity_id": slot})
     for actor_id, record in records.items():
         engine.actor_footprints[actor_id] = _body(actor_id, record)
     placed: list[str] = []
@@ -533,7 +550,8 @@ def unled(engine: Any, owner: ActorState, creature: ActorState) -> bool:
 
 def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -> bool:
     """Whether the creature is one of the owner's of this group, family, command group or ``kin`` (combat/rules/summons.json:
-    "beast_ally", "spirit"). "mount" is whichever creature the owner rides, "pack" the owner and its Beast Allies."""
+    "beast_ally", "spirit"). "assigned:<group>" is the per-ally body assigned to this ally.
+    "mount" is whichever creature the owner rides, "pack" the owner and its Beast Allies."""
     if group == "mount":
         from .mounts import mount_of
 
@@ -548,6 +566,8 @@ def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -
     if group == "pack":
         return creature is owner or of_group(engine, owner, creature, "beast_ally")
     record = creature.summon or {}
+    if group.startswith("assigned:"):
+        return record.get("for_ally") == owner.entity_id and record["group"] == group[9:]
     return record.get("owner") == owner.entity_id and group in (
         record["group"], record.get("family"), record.get("command_group"), record.get("kin"))
 
@@ -573,6 +593,15 @@ def nearest(engine: Any, owner: ActorState, group: str, who: ActorState, within_
         within_ft or (engine.state.actors[min(feet, key=feet.get)].summon or {}).get("command_range_ft", 120)) else None
 
 
+def in_command(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
+    """Present, within this creature's own command range, whether or not commanded this round."""
+    from .typed_executor import absent
+
+    return [actor for actor in owned_by(engine, owner.entity_id, group)
+            if actor.active and actor.summon["status"] == "present" and not absent(actor)
+            and engine._distance_actor_to_actor(owner, actor) <= actor.summon["command_range_ft"]]
+
+
 def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures a command now reaches: on the map, not yet commanded this round, within range.
 
@@ -583,9 +612,7 @@ def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
 
     if any(rule.get("no_commands") for rule in condition_rules(owner, engine=engine)):
         return []
-    reach = [actor for actor in owned_by(engine, owner.entity_id, group)
-             if actor.active and actor.summon["status"] == "present" and not actor.summon["commanded"]
-             and engine._distance_actor_to_actor(owner, actor) <= int(actor.summon["command_range_ft"])]
+    reach = [actor for actor in in_command(engine, owner, group) if not actor.summon["commanded"]]
     return [actor for actor in reach if command_reachable(engine, owner, group, actor) is not False]
 
 
@@ -704,7 +731,8 @@ def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
 
 def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Position | None = None,
            *, destination: Position | None = None, action: Any = None, beside: tuple[Position, int] | None = None,
-           duration: dict[str, Any] | None = None, held_by: str | None = None) -> list[str]:
+           duration: dict[str, Any] | None = None, held_by: str | None = None,
+           for_ally: str | None = None, restore: bool = False) -> list[str]:
     """Bring the group's creatures onto the map beside the summoner (toward ``near``, e.g. the nearest foe), or within
     ``beside`` = (that place, feet), fresh. ``held_by``: the ability whose Concentration keeps it here ("it disappears when Paper Heaven ends").
     Calling one that is already out calls it again ("only one Painted Beast may be active at a time")."""
@@ -716,6 +744,8 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
         note(engine, source_id, owner, f"{owner.display_name} cannot summon anything now.")
         return arrived
     for creature in called(engine, owner, group):
+        if creature.summon.get("for_ally") != for_ally or restore and creature.summon["status"] != "destroyed":
+            continue
         if destination is not None and not arrived:
             from .cell_placement import legal
             if action is None or not legal(engine, owner, action, destination):

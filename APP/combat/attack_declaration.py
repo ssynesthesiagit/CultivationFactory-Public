@@ -118,7 +118,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
     never for a summoned body.
     With ``onto`` "another" the attack goes to a foe of the reactor's instead.
     With ``summon`` the reactor's nearest creature of that group within ``within_ft`` takes it: it steps in (``move_ft``), or changes
-    places with the target; ``destroyed``: that creature is gone once the attack is over, hit or miss (typed_reactions.after_d20)."""
+    places with the target; ``destroyed``: that creature is gone once the attack is over, hit or miss; ``after`` runs on the destroyed creature."""
     from . import summons, typed_reactions as reactions
     from .activation_settlement import known_level
     from .typed_executor import commit_reaction_walk, reaction_walks
@@ -168,7 +168,7 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),
                                  payload={"checkpoint": "ATTACK_DECLARED", "protects": ally.entity_id})
             if step.get("destroyed"):
-                taker.summon["destroyed_by_attack"] = True
+                taker.summon["destroyed_by_attack"] = (bystander.entity_id, row, step.get("after"))
             return {"source_id": row["feature_id"], "target_id": taker.entity_id}
     return None
 

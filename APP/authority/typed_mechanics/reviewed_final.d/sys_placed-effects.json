@@ -1308,6 +1308,14 @@
        "duration": {
         "kind": "one_hour"
        }
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "mark:Blossom"
+       ],
+       "kind": "certain",
+       "name": "Pluck Blossom"
       }
      ]
     },
@@ -1326,6 +1334,14 @@
          "duration": {
           "kind": "one_hour"
          }
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Blossom"
+         ],
+         "kind": "certain",
+         "name": "Pluck Blossom"
         }
        ],
        "on_miss": []

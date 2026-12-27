@@ -625,7 +625,8 @@
      "mode": "jump"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.shoulder_to_shoulder": {
    "text_sha256": "46f9ab68a8fd3f810bad4e937f91f27ea7363389ea12b05241b808533511e52e",
@@ -728,6 +729,92 @@
        "mark": "Bite"
       },
       {
+       "type": "choose_effects",
+       "name": "Hewing Strike",
+       "same_for_all": true,
+       "count": 1,
+       "options": [
+        {
+         "label": "Bite",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           0,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        },
+        {
+         "label": "Drive",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           1,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        },
+        {
+         "label": "Hook",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           2,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        },
+        {
+         "label": "Hook: Prone",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           3,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        },
+        {
+         "label": "Split Guard",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           4,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        },
+        {
+         "label": "Hamper",
+         "effects": {
+          "part_of": "TAL_AXES_HEWING_STRIKE",
+          "part": [
+           "options",
+           5,
+           "effects",
+           0,
+           "on_hit"
+          ]
+         }
+        }
+       ]
+      },
+      {
        "type": "extra_targets",
        "count": 4,
        "who": "hostile",
@@ -741,6 +828,15 @@
          "type": "spend_mark",
          "applies_to": "target",
          "mark": "Bite"
+        },
+        {
+         "part_of": "tianxia.talent.axes.a_single_grain_through_many_trunks",
+         "part": [
+          "effects",
+          0,
+          "on_hit",
+          2
+         ]
         },
         {
          "type": "save",
@@ -773,7 +869,8 @@
     }
    ],
    "options": [],
-   "replaces_attack": 1
+   "replaces_attack": 1,
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.turn_the_buried_edge": {
    "text_sha256": "15d78616160836f8ed034530fb8ddbb629bfc4f0884b8679f24cb02915f9c926",
@@ -929,7 +1026,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.two_ranks_one_bow": {
    "text_sha256": "0bcd49fad0baf7542b0b53e04bc05eab097f5aa9bc3c1bb2d0ea2b32a2b46c95",
@@ -1304,7 +1402,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.the_unnoticed_guest": {
    "text_sha256": "e203a234729d4df14d1f89f860f58d5a3113453ba22718fc41869630fffffda6",
@@ -1435,7 +1534,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.berserker.blood_runs_hotter_in_company": {
    "text_sha256": "6c4781d6c3acb017f544d7edf6c6f170b0910ffb88de8fc157f363fda97158ae",
@@ -2114,7 +2214,8 @@
      "into": "surface"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.take_up_the_slack": {
    "text_sha256": "cb401b507652273ca7435afac43a43475301eafc5e121e808f73dbff8d240d4b",
@@ -2139,10 +2240,7 @@
    "area": null,
    "target": {
     "kind": "any_creature",
-    "requires_state": [
-     "bound",
-     "tethered"
-    ]
+    "requires_state": "tied tether"
    },
    "duration": {
     "kind": "instant"
@@ -2155,32 +2253,9 @@
      ],
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "target",
-       "distance_ft": 90,
-       "beside_user": true,
-       "no_opportunity_attacks": true,
-       "unwilling": false
-      },
-      {
-       "type": "end_effect",
-       "conditions": [
-        "bound"
-       ],
-       "select": "any",
-       "of": [
-        "CHAINS_BASE_SET_THE_TETHER"
-       ],
-       "applies_to": "target"
-      },
-      {
-       "type": "condition",
-       "condition": "bound",
-       "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "condition_data": {
-        "tether_ft": 5
-       }
+       "type": "tied",
+       "name": "tether",
+       "reel_ft": 5
       }
      ],
      "otherwise": [
@@ -2191,37 +2266,25 @@
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "forced_movement",
-         "direction": "toward",
-         "distance_ft": 90,
-         "applies_to": "target"
-        },
+         "type": "tied",
+         "name": "tether",
+         "reel_ft": 5
+        }
+       ],
+       "on_success": [
         {
-         "type": "end_effect",
-         "conditions": [
-          "bound"
-         ],
-         "select": "any",
-         "of": [
-          "CHAINS_BASE_SET_THE_TETHER"
-         ],
-         "applies_to": "target"
-        },
-        {
-         "type": "condition",
-         "condition": "bound",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "condition_data": {
-          "tether_ft": 5
-         }
+         "type": "tied",
+         "name": "tether",
+         "reel_ft": 5,
+         "instead": true
         }
        ]
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.the_last_link_holds": {
    "text_sha256": "c3085bb9bc3610291af7efc97859413b016a0a05247d5216d1a393509676a572",
@@ -2235,11 +2298,9 @@
       "range_ft": 120,
       "any_subject": true,
       "where": {
-       "subject": [
-        "bound",
-        "tethered to me"
-       ]
-      }
+       "subject": "tied tether"
+      },
+      "includes_self": true
      }
     ]
    },
@@ -2263,20 +2324,27 @@
    },
    "effects": [
     {
-     "type": "end_effect",
-     "conditions": [
-      "bound"
-     ],
-     "select": "any",
-     "of": [
-      "CHAINS_BASE_SET_THE_TETHER"
-     ],
-     "applies_to": "protected"
+     "type": "tied",
+     "name": "tether",
+     "applies_to": "protected",
+     "ends": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "linked_shield",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "shares_reserve": "last_link"
+       },
+       "other_end": "protected"
+      }
+     ]
     },
     {
      "type": "state",
      "name": "last_link",
-     "applies_to": "self",
+     "applies_to": "protected",
      "absorbs": "6*cl",
      "most": "6*cl",
      "duration": "until_start_of_your_next_turn",
@@ -2300,18 +2368,10 @@
        "again": true
       }
      ]
-    },
-    {
-     "type": "state",
-     "name": "linked_shield",
-     "applies_to": "protected",
-     "duration": "until_start_of_your_next_turn",
-     "rule": {
-      "shares_reserve": "last_link"
-     }
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.daemonic_cultivation.a_mouth_behind_the_wound": {
    "text_sha256": "501da3a19ac12e147fc4274f0d53ca6562c89c74e17db654cbeee5a02279b535",
@@ -2810,7 +2870,8 @@
    "area": {
     "shape": "line",
     "size_ft": 120,
-    "width_ft": 15
+    "width_ft": 15,
+    "centered_on_self": true
    },
    "target": null,
    "duration": {
@@ -2845,18 +2906,8 @@
         "sides": 10
        },
        "damage_types": [
-        "force",
-        "fire",
-        "cold",
-        "lightning",
-        "thunder",
-        "acid",
-        "necrotic",
-        "bludgeoning",
-        "piercing",
-        "slashing"
-       ],
-       "owner_chooses_type": true
+        "force"
+       ]
       }
      ],
      "on_success": [
@@ -2867,7 +2918,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.disease.draw_the_fever_down": {
    "text_sha256": "399115e697c391572a0140ef5d7f78063a5425628d48498214047f66d7fd4594",
@@ -3288,7 +3340,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.drunken_style.leave_the_door_wide_open": {
    "text_sha256": "d3d072f56bb7015e12c13ca9db445f03916736e26e4adf434d079221f3cd69a1",
@@ -3531,7 +3584,8 @@
       ]
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dual_wielding.keep_one_hand_in_reserve": {
    "text_sha256": "225badf25f64ac8c898304ec9553bb4c38ccd9c493da83010bd2e024bed202e1",
@@ -4474,14 +4528,17 @@
    "text_sha256": "2e79943899f95f98c6fda5e549c38dbf202f08995138f9de4d02471f7b5e2191",
    "activation": {
     "economy": "reaction",
-    "trigger": "An enemy plucks a dormant Blossom or hits an ally bearing one within 90 feet.",
+    "trigger": "An enemy plucks one of your dormant Blossoms.",
     "source": "reviewed_final",
     "trigger_reading": [
      {
-      "kind": "ally_hit",
-      "range_ft": 90,
+      "kind": "mark_removed",
+      "by": "self",
+      "on": "enemy",
       "where": {
-       "subject": "marked Blossom"
+       "conditions": [
+        "blossom"
+       ]
       }
      }
     ]
@@ -4506,12 +4563,6 @@
    },
    "effects": [
     {
-     "type": "spend_mark",
-     "applies_to": "ally",
-     "mark": "Blossom",
-     "count": 1
-    },
-    {
      "type": "save",
      "ability": "dex",
      "dc": "technique_save_dc",
@@ -4535,6 +4586,14 @@
        "duration": {
         "kind": "one_hour"
        }
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "mark:Blossom"
+       ],
+       "kind": "certain",
+       "name": "Pluck Blossom"
       }
      ],
      "on_success": [
@@ -4545,7 +4604,46 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "answers": [
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy hits an ally bearing one of your dormant Blossoms within 90 feet.",
+      "source": "reviewed_final",
+      "trigger_reading": [
+       {
+        "kind": "ally_hit",
+        "range_ft": 90,
+        "where": {
+         "subject": "marked Blossom"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "spend_mark",
+       "applies_to": "ally",
+       "mark": "Blossom",
+       "count": 1
+      },
+      {
+       "type": "same_effects",
+       "of": "tianxia.talent.flowers.a_thorn_for_the_picking"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.the_garden_changes_places": {
    "text_sha256": "022dff368e1c7af1b7fbfc155065dc934bebe8b525ff05716a966fd04c36014a",
@@ -4629,7 +4727,8 @@
      "prefer": "all"
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.a_river_has_two_banks": {
    "text_sha256": "72d3d717564894c7e6af42f65784be1ddc1bcd5303dac522f80d25f746a28453",
@@ -4758,7 +4857,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowing_river.yield_before_contact": {
    "text_sha256": "dfe5ec896ea3e2d6687934fd681c4fd81a4b414f6f4e8e322a53c401db0802c0",
@@ -4818,7 +4918,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.force.brace_from_both_ends": {
    "text_sha256": "35184520be2c583ca00fbe52a1c48390e2e334b3c4f82b73f0f7e2a9c4c6af82",
@@ -4990,7 +5091,8 @@
      "endpoints_ft": 120
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.formations.a_gate_where_the_eye_was": {
    "text_sha256": "67b65ecabd0a4b9fa0895f9caebd328696574b2f8af940002f4a5c6bbed757d6",
@@ -5220,7 +5322,8 @@
      }
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.cut_along_the_crack": {
    "text_sha256": "6c4c29e650bb1e8d5cf31e4b0c87eaeb661131b89368b4d6ec145872653853e5",
@@ -5580,7 +5683,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.guardian.the_gate_marches_out": {
    "text_sha256": "d6b74324b9237056b9132b3060cd793e293308c3e5a7ff690b21c7a59f73337c",
@@ -5927,7 +6031,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.hunger.an_empty_bowl_has_room": {
    "text_sha256": "2dde49a106cd7f30934d69bfbe4a8666761e2dcda12e8c6409834470ab503ef6",
@@ -6055,11 +6160,27 @@
    },
    "effects": [
     {
+     "type": "state",
+     "name": "courses_lost",
+     "label": "Benefits given up",
+     "applies_to": "self",
+     "holds": {
+      "options_of": [
+       "HUNGER_BASE_DIGESTIVE_MANTLE",
+       "tianxia.talent.hunger.an_empty_bowl_has_room",
+       "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses"
+      ]
+     },
+     "keeps": "new",
+     "duration": "until_end_of_turn"
+    },
+    {
      "type": "end_effect",
      "applies_to": "self",
      "of": [
       "HUNGER_BASE_DIGESTIVE_MANTLE",
-      "tianxia.talent.hunger.an_empty_bowl_has_room"
+      "tianxia.talent.hunger.an_empty_bowl_has_room",
+      "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses"
      ],
      "select": "any",
      "count": "all"
@@ -6082,13 +6203,10 @@
        ]
       },
       {
-       "type": "rider_menu",
-       "id": "last_course",
-       "label": "The Last Course Bites",
-       "count": 1,
+       "type": "choose_effects",
+       "count": "held_in_courses_lost",
        "options": [
         {
-         "id": "slow",
          "label": "Halve speed",
          "effects": [
           {
@@ -6105,7 +6223,6 @@
          ]
         },
         {
-         "id": "stop",
          "label": "Strip reactions",
          "effects": [
           {
@@ -6116,7 +6233,6 @@
          ]
         },
         {
-         "id": "weaken",
          "label": "Hinder attacks",
          "effects": [
           {
@@ -6132,7 +6248,8 @@
           }
          ]
         }
-       ]
+       ],
+       "name": "The Last Course Bites"
       }
      ],
      "on_miss": [
@@ -6360,7 +6477,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.a_blade_in_every_empty_hand": {
    "text_sha256": "e161aae5757cc7cab035ee1f6fa56ffc0fccf91e460089950f35d0e91f9933e6",
@@ -6519,7 +6637,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.a_vessel_can_hold_only_so_much": {
    "text_sha256": "1323bb664228b7f5a867eb7342a10816360df04a6b5a70853373f5a4f8c097b8",
@@ -6619,7 +6738,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.the_reverse_inscription": {
    "text_sha256": "1c80feca147179fd0ff9bd9f2499c1a6f625e1cfcf88b221f83865b86afb5193",
@@ -6709,14 +6829,18 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.a_scroll_cut_down_the_middle": {
    "text_sha256": "79c0641edf2d1591ad96e42f30d4cda5f665b772c34518d5edf8220c0dfd9d75",
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "marked places 2 120 Ink Mark"
+    ]
    },
    "cost": [
     [
@@ -6731,11 +6855,6 @@
     "kind": "feet",
     "feet": 120
    },
-   "area": {
-    "shape": "line",
-    "size_ft": 120,
-    "width_ft": 10
-   },
    "target": null,
    "duration": {
     "kind": "instant"
@@ -6748,12 +6867,6 @@
      "count": "any",
      "sight": false,
      "choose": false,
-     "from": [
-      "mark:Ink Mark"
-     ],
-     "to": [
-      "mark:Ink Mark"
-     ],
      "area": {
       "shape": "line",
       "width_ft": 10
@@ -6784,47 +6897,44 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "extra_targets",
-     "count": 2,
-     "fewest": 2,
-     "prefer": "all",
-     "who": "any",
-     "range_ft": 120,
-     "requires_mark": "Ink Mark",
-     "sight": false,
-     "effects": [
-      {
-       "type": "spend_mark",
-       "mark": "Ink Mark",
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "type": "zone",
-     "name": "Scripture Wall",
-     "duration": {
-      "kind": "one_minute"
+     ],
+     "spend_places": "Ink Mark",
+     "endpoints_ft": 120,
+     "along": {
+      "name": "Scripture Wall",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "wall": {
+       "height_ft": 10,
+       "blocks_movement": true,
+       "object": {
+        "ac": "14+pb",
+        "hp": "10*pb",
+        "scope": "wall",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       }
+      },
+      "shape": "line",
+      "size_ft": 120
      },
-     "wall": {
-      "height_ft": 10,
-      "blocks_movement": true,
-      "object": {
-       "ac": "14+pb",
-       "hp": "10*pb",
-       "scope": "wall",
-       "immune": [
-        "POISON",
-        "PSYCHIC"
-       ]
+     "midpoint": {
+      "name": "Ink Mark",
+      "mark": "Ink Mark",
+      "shape": "square",
+      "size_ft": 5,
+      "duration": {
+       "kind": "hours",
+       "amount": 1
       }
      }
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.draw_the_beast_back_in": {
    "text_sha256": "c918e01ee2151840bd55b16b7c1626ee11e7695cff0fb549b27a5ab666a0c60c",
@@ -6838,7 +6948,7 @@
       "range_ft": 90,
       "where": {
        "on": "painted_beast",
-       "self": "near 90 Ink Mark"
+       "self": "marked places 1 90 Ink Mark"
       }
      }
     ]
@@ -6863,22 +6973,20 @@
    },
    "effects": [
     {
-     "type": "extra_targets",
-     "count": 1,
-     "who": "any",
-     "range_ft": 90,
-     "requires_mark": "Ink Mark",
-     "sight": false,
-     "effects": [
-      {
-       "type": "spend_mark",
-       "applies_to": "target",
-       "mark": "Ink Mark"
-      }
-     ]
+     "type": "negate_attack"
     },
     {
-     "type": "negate_attack"
+     "type": "extra_targets",
+     "spend_places": "Ink Mark",
+     "endpoints_ft": 90,
+     "then": [
+      {
+       "type": "teleport",
+       "applies_to": "ally",
+       "distance_ft": "any",
+       "saved_cell": "destination"
+      }
+     ]
     },
     {
      "type": "healing",
@@ -6889,7 +6997,8 @@
      }
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.close_the_gate_behind_the_fist": {
    "text_sha256": "d5f19ee7363f8e992c0b328b0b8afdd8dff9c91e4d5ebdd5124b11de0cf06792",
@@ -7340,7 +7449,8 @@
       }
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.a_kindness_passed_along": {
    "text_sha256": "378b723c253dc678c7f7436af72119f72abee956ce4d5df7fc0ac324ec27a9f9",
@@ -7424,7 +7534,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.both_sides_of_the_ledger": {
    "text_sha256": "b8525b94173775c9d913008b43ab069b540932b377cf8be0c8b718f121ee64bb",
@@ -7675,7 +7786,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.life.the_pulse_under_the_scar": {
    "text_sha256": "b5c05af6c847b7357726dcf49177308d60341b7ac88a68de8795f9147371a006",
@@ -8335,7 +8447,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.miss_by_a_tail": {
    "text_sha256": "b98f5495e515be9a3605d8a0030a17025edfe62328628d8f4db3007dfc590c73",
@@ -8602,7 +8715,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.the_last_beat_is_yours": {
    "text_sha256": "aface02908ec844d685bfb00429e33f66a4b49a0860955d95ab76df3d515da55",
@@ -8767,9 +8881,21 @@
          }
         },
         {
-         "type": "remove_condition",
+         "type": "end_effect",
          "applies_to": "target",
-         "condition": "poisoned"
+         "select": "any",
+         "conditions": [
+          "poisoned"
+         ],
+         "count": "all",
+         "companions": {
+          "recorded_in": "antidote_profile",
+          "of": [
+           "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose",
+           "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose",
+           "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose"
+          ]
+         }
         }
        ]
       }
@@ -8796,21 +8922,16 @@
        "range_ft": 60,
        "count": 2,
        "prefer": "all",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 5,
-          "sides": 10
-         }
-        },
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "condition": "poisoned"
-        }
-       ]
+       "effects": {
+        "part_of": "tianxia.talent.poison.a_cure_in_every_drop",
+        "part": [
+         "options",
+         0,
+         "effects",
+         1,
+         "effects"
+        ]
+       }
       }
      ]
     },
@@ -8835,25 +8956,21 @@
        "range_ft": 60,
        "count": 3,
        "prefer": "all",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 5,
-          "sides": 10
-         }
-        },
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "condition": "poisoned"
-        }
-       ]
+       "effects": {
+        "part_of": "tianxia.talent.poison.a_cure_in_every_drop",
+        "part": [
+         "options",
+         0,
+         "effects",
+         1,
+         "effects"
+        ]
+       }
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.the_second_dose_is_air": {
    "text_sha256": "a97939f84f211ca2d90649df1e01464c328ede75b03d09c8f7e83ce19267174a",
@@ -9031,7 +9148,8 @@
           {
            "type": "spend_mark",
            "mark": "Point",
-           "applies_to": "target"
+           "applies_to": "target",
+           "remember": true
           }
          ]
         },
@@ -9068,13 +9186,27 @@
            ]
           }
          ]
+        },
+        {
+         "type": "if_state",
+         "spent_rider": "PRESSURE_POINTS_BASE_NUMBING_POINT",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "optional": true,
+           "distance_ft": "speed",
+           "no_opportunity_attacks": true
+          }
+         ]
         }
        ]
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.pressure_points.read_with_the_other_hand": {
    "text_sha256": "a0f54d5dc6543aadf1fbb6039d1a260deba63a1748798a8a26e795cdd53f0f07",
@@ -9098,8 +9230,8 @@
      "of": [
       "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
      ],
-     "rows": {
-      "choose_effects": {
+     "by_label": {
+      "Touch the Point": {
        "options": [
         {
          "label": "Read and Apply a Point",
@@ -9137,7 +9269,8 @@
            "type": "choose_effects",
            "riders": "Point",
            "name": "Point talent",
-           "count": 1
+           "count": 1,
+           "keep_rider": true
           },
           {
            "type": "mark",
@@ -9149,7 +9282,8 @@
            "stacking": {
             "cap": 1,
             "most": 3
-           }
+           },
+           "rider": "$picked"
           }
          ],
          "while": "not other_hand"
@@ -9165,12 +9299,29 @@
            "duration": "until_end_of_turn"
           },
           {
+           "part_of": "PRESSURE_POINTS_BASE_TOUCH_THE_POINT",
+           "part": [
+            "effects",
+            0,
+            "effects",
+            0,
+            "options",
+            2,
+            "effects",
+            0
+           ]
+          },
+          {
            "type": "roll_modifier",
            "applies_to": "self",
            "roll": "save_dc",
            "amount": "1d4",
            "consume": "next",
-           "duration": "until_end_of_turn"
+           "duration": "until_end_of_turn",
+           "vs": "target",
+           "scope": {
+            "source": "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+           }
           },
           {
            "type": "choose_effects",
@@ -9185,7 +9336,8 @@
       }
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.protection.spend_the_wall": {
    "text_sha256": "aff2f3c4d1240335631976985942d3a8b72ff7f26eae59c4e250509bcd59035e",
@@ -9226,7 +9378,8 @@
       }
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.protection.turn_the_ward_inside_out": {
    "text_sha256": "04e300600e3fbcbe9711a2b8a5dc163223d58bf19d9edf1927aa947d6ebb0eca",
@@ -9475,7 +9628,7 @@
     "trigger": null,
     "source": "reviewed_final",
     "needs": [
-     "with 60 puppet_vessel"
+     "with command puppet_vessel"
     ]
    },
    "cost": [
@@ -9489,7 +9642,7 @@
    "use_limit": null,
    "range": {
     "kind": "feet",
-    "feet": 60
+    "command": "puppet_vessel"
    },
    "area": null,
    "target": {
@@ -9502,12 +9655,6 @@
    },
    "effects": [
     {
-     "type": "temp_hp",
-     "applies_to": "target",
-     "formula": "hp_of_puppet_vessel",
-     "duration": "one_minute"
-    },
-    {
      "type": "on_summon",
      "summon": "puppet_vessel",
      "effects": [
@@ -9516,36 +9663,46 @@
        "applies_to": "target",
        "duration": "one_minute"
       }
+     ],
+     "choose": "Fold a Vessel",
+     "required": true,
+     "in_command": true,
+     "for_target": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "hp_of_puppet_vessel",
+       "duration": "one_minute"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stunned"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "dazed"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "restrained"
+      },
+      {
+       "type": "state",
+       "name": "folded_vessel",
+       "applies_to": "target",
+       "label": "Folded Vessel",
+       "duration": "one_minute"
+      }
      ]
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "condition": "stunned"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "condition": "dazed"
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "condition": "restrained"
-    },
-    {
-     "type": "state",
-     "name": "folded_vessel",
-     "applies_to": "target",
-     "label": "Folded Vessel",
-     "duration": "one_minute"
     },
     {
      "type": "bearer_action",
      "state": "folded_vessel",
      "name": "Puppet Strike",
      "economy": "bonus_action",
-     "needs": "temp_hp",
      "effects": [
       {
        "type": "extra_targets",
@@ -9559,10 +9716,12 @@
         }
        ]
       }
-     ]
+     ],
+     "while_grant": true
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.a_spool_of_loose_qi": {
    "text_sha256": "c12c3c27cc279ec5270629d2af7a405b9357b56e300317005f70cfe3036ee469",
@@ -9760,7 +9919,8 @@
        "mark": "Dawnmark",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       }
+       },
+       "resist_attacker": true
       },
       {
        "type": "state",
@@ -9793,7 +9953,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.radiance.the_longest_shadow_at_noon": {
    "text_sha256": "61392b9b7b7b8262f9a514aeb2612896aef13658087f3f5e9bfd05412768091d",
@@ -9868,43 +10029,15 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "radiant"
-       ],
-       "dice": {
-        "count": 34,
-        "sides": 10
-       }
-      },
-      {
-       "type": "mark",
-       "mark": "Dawnmark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
-      }
      ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target"
-      }
-     ]
+     "covering_origins": "first",
+     "extra_if": "kind unclean",
+     "sight": false,
+     "range_ft": 0
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.retribution.collect_the_unspent_blow": {
    "text_sha256": "7dd54f45b6f21554b0f1115f712da15ff234e36a125cf5df5f0df1d53ec76a37",
@@ -10351,6 +10484,13 @@
        "restrained",
        "marked Glass Prison"
       ]
+     },
+     {
+      "kind": "bound_object_broken",
+      "by": "self",
+      "of": [
+       "tianxia.talent.sand.core_dune_glass_arts#glass_prison"
+      ]
      }
     ]
    },
@@ -10439,7 +10579,8 @@
     }
    ],
    "options": [],
-   "reaction_target": "subject"
+   "reaction_target": "subject",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.the_dune_turns_over": {
    "text_sha256": "94e3b0475ceee80befe5b0bda63019bc8d26a9f8dbd72961bacf9518c28cf5b0",
@@ -10691,7 +10832,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sect_stewardship.a_place_on_the_medicine_roster": {
    "text_sha256": "3fccc9504ff39caec9fc3d0595937d15a3b22237374017009891ccbfb08dee0a",
@@ -10831,7 +10973,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.hiding_under_one_skin": {
    "text_sha256": "d4369c4a13b3cc91cea83bebd188f3dda89da79e0664d9a5dd6bced5a695e739",
@@ -10946,7 +11089,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.shadow.leave_the_shadow_standing": {
    "text_sha256": "de40c30fbc56778087587272b1f330a0a1c73fed6af384340e780ba18e72a37c",
@@ -12137,7 +12281,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spear.the_butt_of_the_spear": {
    "text_sha256": "21badc237c9e9b32ae327b755736529e1e01127b50b7fc9137f1cfd46558018a",
@@ -12243,7 +12388,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spirit_companions.the_spirit_chooses_a_champion": {
    "text_sha256": "5f5d30117b3a1ff010af613ef110c5f9eb9766c0c5acf30de3e0a298697766a0",
@@ -12902,7 +13048,8 @@
      "paid": true
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.a_warning_without_a_sound": {
    "text_sha256": "ebb9452b305fb3717ecb8a5dc85d66190a5ee6e38d08f9ce05d9e682f1d4340f",
@@ -13186,7 +13333,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_piercing_needle.offer_the_wrist": {
    "text_sha256": "e563a28df283dfe8eff03c1c70ddf30ab1339845750025a28062c55354a65b88",
@@ -13491,7 +13639,8 @@
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.every_dart_has_a_string": {
    "text_sha256": "76050453f746e551da2033bf5ddfd4859b981e57bcbdcf17a8741f286f7bf47d",
@@ -13625,26 +13774,11 @@
   "tianxia.talent.unmaking.let_the_black_vein_burst": {
    "text_sha256": "f8d26bb92145bb84ebbcbcb1b258e98fb004d5f7ec96b32489f73ead66af68b0",
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": null,
-    "source": "reviewed_final",
-    "button": true,
-    "requires_state": "vein_burst"
+    "source": "reviewed_final"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 10
-     }
-    ]
-   ],
-   "use_limit": "once_per_round",
    "range": null,
-   "area": {
-    "shape": "cone",
-    "size_ft": 60
-   },
    "target": null,
    "duration": {
     "kind": "instant"
@@ -13656,93 +13790,64 @@
      "by": "self",
      "effects": [
       {
-       "type": "state",
-       "applies_to": "self",
-       "name": "vein_burst",
-       "label": "Black Vein Burst",
-       "duration": "until_end_of_turn"
-      }
-     ]
-    },
-    {
-     "type": "remove_condition",
-     "applies_to": "self",
-     "condition": "state.vein_burst"
-    },
-    {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "ruin"
-       ],
-       "dice": {
-        "count": 34,
-        "sides": 10
-       }
-      },
-      {
-       "type": "choose_effects",
-       "count": 1,
-       "name": "Backlash mark",
-       "same_for_all": true,
-       "applies_to": "target",
-       "options": [
+       "type": "extra_targets",
+       "who": "hostile",
+       "choose": false,
+       "count": "any",
+       "sight": false,
+       "range_ft": 0,
+       "area": {
+        "shape": "cone",
+        "size_ft": 60
+       },
+       "effects": [
         {
-         "label": "No healing",
-         "effects": [
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
           {
-           "type": "healing_reduction",
+           "type": "damage",
            "applies_to": "target",
-           "amount": "none",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "label": "No reactions",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
-        },
-        {
-         "label": "Disadvantage",
-         "effects": [
-          {
-           "type": "roll_modifier",
-           "applies_to": "target",
-           "rolls": [
-            "attack",
-            "save",
-            "check"
+           "damage_types": [
+            "ruin"
            ],
-           "mode": "DISADVANTAGE",
-           "consume": "next",
-           "duration": "until_start_of_your_next_turn"
+           "dice": {
+            "count": 34,
+            "sides": 10
+           }
+          },
+          {
+           "type": "same_effects",
+           "from": "mark"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
           }
          ]
         }
+       ],
+       "from": [
+        "self"
        ]
       }
      ],
-     "on_success": [
+     "optional": true,
+     "limit": "once_per_round",
+     "costs": [
       {
-       "type": "half_damage",
-       "applies_to": "target"
+       "resource_id": "cp",
+       "amount": 10
       }
      ]
     }
    ],
-   "options": []
+   "options": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.pay_with_the_hilt": {
    "text_sha256": "b305ee3968543d3580824a9c57b2a8093d78aba677d6322da86689d57e8af89f",
@@ -13893,7 +13998,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.walk_old_orchard": {
    "text_sha256": "b39e97898621783501e4cf20b04a40ff18066faced34ad0d3c2eef6efb10c139",
@@ -14224,26 +14330,40 @@
      "of": [
       "WARLEADER_BASE_MOMENTUM_MARKS#brace"
      ],
-     "first": [
-      {
-       "type": "extra_targets",
-       "who": "ally",
-       "count": "any",
-       "exclude_first": true,
-       "within_ft_of_first": 15,
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 15,
-         "no_opportunity_attacks": true,
-         "optional": true
-        }
-       ]
+     "set": {
+      "per_arrival": {
+       "move": {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": "any",
+        "within_ft_of_first": 15,
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "no_opportunity_attacks": true,
+          "saved_cell": "first",
+          "chooser": "target"
+         }
+        ],
+        "choose": false,
+        "sight": false,
+        "requires_state": [
+         [
+          "not down",
+          "not unconscious",
+          "hears|not unsighted"
+         ]
+        ]
+       },
+       "formula": "2*pb",
+       "most": 3
       }
-     ]
+     }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.drive_the_wedge": {
    "text_sha256": "c97b773137219c82f68a5669a09975173a78dc2061b0bb287b0d4981b1360bd0",
@@ -14688,7 +14808,8 @@
       }
      ]
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wax.a_mold_for_the_wound": {
    "text_sha256": "0db13ae046ea496a043493437b4ff1f6c226940c0cd8720ddf8423eadfa797ac",
@@ -14964,8 +15085,6 @@
      "event": "hit",
      "by": "self",
      "weapon": true,
-     "after_change": true,
-     "limit": "once_per_round",
      "effects": [
       {
        "type": "choose_method",
@@ -14973,12 +15092,35 @@
        "kinds": [
         "major"
        ],
-       "of_stowed": true
+       "remembered": "stored_method"
       }
-     ]
+     ],
+     "while": "stored_method"
     }
    ],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "WEAPONS_BASE_READY_THE_IMPLEMENT"
+     ],
+     "rows": {
+      "handle_item": {
+       "on_change": [
+        {
+         "type": "choose_method",
+         "name": "The Tool You Put Away",
+         "kinds": [
+          "major"
+         ],
+         "remember": "stored_method"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.weather.spend_the_season": {
    "text_sha256": "217448bf0a671fc04e8f06cec99911f06abcb9807baf157e3aa2c0791ccc271c",
@@ -15989,7 +16131,8 @@
       }
      }
     }
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.catch_the_second_wrist": {
    "text_sha256": "4e1ac649a4fdc1f0efd3468864cc45b784398d868aef0e0c08c6fd54140c3eed",

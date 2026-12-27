@@ -103,7 +103,7 @@ RUNNABLE_KINDS = frozenset({
     # A trap goes off, or only clicks (combat/traps.py).
     "trap_triggered", "trap_clicked", "sigil_triggered",
     # A wall is struck, about to break, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
-    "structure_damaged", "structure_destroyed", "structure_would_break", "object_would_break", "cracked",
+    "mark_removed", "wall_opened", "bound_object_broken", "structure_damaged", "structure_destroyed", "structure_would_break", "object_would_break", "cracked",
     # A creature moved through another's space (creature_passage.entered): actor the mover, subject the one passed.
     "passed_through",
     # A creature failed its roll to get out of a hold (posture.stayed_held): actor the held one, subject its holder.

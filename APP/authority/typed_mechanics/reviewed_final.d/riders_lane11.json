@@ -26980,6 +26980,199 @@
      "visual": {
       "material": "light"
      }
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "while": "heaven_as_witness",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": 1,
+       "range_ft": 0,
+       "requires_state": [
+        [
+         "inside Heaven as Witness",
+         "covenant_accepted|marked recorded promise|marked recorded oath"
+        ]
+       ],
+       "choice_name": "Heavenly Confirmation",
+       "each": true,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Heavenly Confirmation",
+         "count": 1,
+         "options": [
+          {
+           "label": "Honoring",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Honoring",
+             "count": 1,
+             "options": [
+              {
+               "label": "Restore Hit Points",
+               "effects": [
+                {
+                 "type": "healing",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 },
+                 "formula": "key_ability_modifier"
+                }
+               ]
+              },
+              {
+               "label": "Restore 2 Cultivation Points",
+               "effects": [
+                {
+                 "type": "gain_resource",
+                 "applies_to": "target",
+                 "flat": 2,
+                 "resource_id": "cp"
+                }
+               ]
+              },
+              {
+               "label": "+2 AC",
+               "effects": [
+                {
+                 "type": "ac_bonus",
+                 "applies_to": "target",
+                 "flat": 2,
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ]
+              },
+              {
+               "label": "Move 15 feet",
+               "effects": [
+                {
+                 "type": "movement",
+                 "applies_to": "target",
+                 "distance_ft": 15,
+                 "no_opportunity_attacks": true
+                }
+               ]
+              },
+              {
+               "label": "End one condition",
+               "effects": [
+                {
+                 "type": "remove_condition",
+                 "applies_to": "target",
+                 "conditions": [
+                  "restrained",
+                  "grappled",
+                  "frightened",
+                  "charmed",
+                  "prone"
+                 ],
+                 "count": 1
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Breaching",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Breaching",
+             "count": 1,
+             "options": [
+              {
+               "label": "Psychic or Force damage",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "psychic",
+                  "force"
+                 ],
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Remove 2 Cultivation Points",
+               "effects": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "flat": 2
+                }
+               ]
+              },
+              {
+               "label": "Prevent Reactions",
+               "effects": [
+                {
+                 "type": "reaction_denied",
+                 "applies_to": "target",
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              },
+              {
+               "label": "Push 15 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 15,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull 15 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 15,
+                 "direction": "toward"
+                }
+               ]
+              },
+              {
+               "label": "Suppress the technique it used",
+               "effects": [
+                {
+                 "type": "ability_lockout",
+                 "applies_to": "target",
+                 "mode": "barred",
+                 "pick": "seen",
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [],
@@ -27016,181 +27209,6 @@
    "target": null,
    "automation_coverage": "FULL",
    "while_active": [
-    {
-     "name": "Heavenly Confirmation: honoring",
-     "economy": "no_action",
-     "state": "heaven_as_witness",
-     "range": {
-      "kind": "feet",
-      "feet": 40
-     },
-     "target": {
-      "kind": "any_creature",
-      "count": 1,
-      "text": "One creature you can perceive"
-     },
-     "options": [
-      {
-       "label": "Restore Hit Points",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        }
-       ]
-      },
-      {
-       "label": "Restore 2 Cultivation Points",
-       "effects": [
-        {
-         "type": "gain_resource",
-         "applies_to": "target",
-         "flat": 2,
-         "resource_id": "cp"
-        }
-       ]
-      },
-      {
-       "label": "+2 AC",
-       "effects": [
-        {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Move 15 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 15,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "End one condition",
-       "effects": [
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "conditions": [
-          "restrained",
-          "grappled",
-          "frightened",
-          "charmed",
-          "prone"
-         ],
-         "count": 1
-        }
-       ]
-      }
-     ],
-     "use_limit": "once_per_turn",
-     "once_group": "heavenly confirmation"
-    },
-    {
-     "name": "Heavenly Confirmation: breaching",
-     "economy": "no_action",
-     "state": "heaven_as_witness",
-     "range": {
-      "kind": "feet",
-      "feet": 40
-     },
-     "target": {
-      "kind": "enemy",
-      "count": 1,
-      "text": "One creature"
-     },
-     "options": [
-      {
-       "label": "Psychic or Force damage",
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic",
-          "force"
-         ],
-         "dice": {
-          "count": 3,
-          "sides": 8
-         }
-        }
-       ]
-      },
-      {
-       "label": "Remove 2 Cultivation Points",
-       "effects": [
-        {
-         "type": "spend_resource",
-         "applies_to": "target",
-         "resource_id": "cp",
-         "flat": 2
-        }
-       ]
-      },
-      {
-       "label": "Prevent Reactions",
-       "effects": [
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Push 15 feet",
-       "effects": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 15,
-         "direction": "away"
-        }
-       ]
-      },
-      {
-       "label": "Pull 15 feet",
-       "effects": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 15,
-         "direction": "toward"
-        }
-       ]
-      },
-      {
-       "label": "Suppress the technique it used",
-       "effects": [
-        {
-         "type": "ability_lockout",
-         "applies_to": "target",
-         "mode": "barred",
-         "pick": "seen",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
-        }
-       ]
-      }
-     ],
-     "use_limit": "once_per_turn",
-     "once_group": "heavenly confirmation"
-    },
     {
      "name": "Heaven records a Fulfillment",
      "economy": "no_action",

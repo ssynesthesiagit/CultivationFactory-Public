@@ -25,11 +25,11 @@ _BANDS = ((1, 4), (5, 9), (10, 14), (15, 20))
 _OVERDRAW_ADD = (3, 6, 10, 14)   # d6 of added Ruin damage by Realm
 _OVERDRAW_SELF = (1, 2, 3, 4)    # d6 of self-damage by Realm, + PB
 # Ruin Backlash leaves one of these on its bearer until the start of its next turn.
-_BACKLASH_MARKS = [{"type": "choose_effects", "count": 1, "applies_to": "self", "name": "Ruin Backlash", "result": "is marked by the backlash", "options": [
+_BACKLASH_MARKS = {"count": 1, "applies_to": "self", "name": "Ruin Backlash", "result": "is marked by the backlash", "options": [
     {"label": "You cannot regain HP", "effects": [{"type": "healing_reduction", "amount": "none", "applies_to": "self", "duration": "until_start_of_your_next_turn"}]},
     {"label": "You have no Reactions", "effects": [{"type": "reaction_denied", "applies_to": "self", "duration": "until_start_of_your_next_turn"}]},
     {"label": "Disadvantage on your next roll", "effects": [{"type": "roll_modifier", "applies_to": "self", "rolls": ["attack", "check", "save"], "mode": "DISADVANTAGE",
-                                                            "consume": "next", "duration": "until_start_of_your_next_turn"}]}]}]
+                                                            "consume": "next", "duration": "until_start_of_your_next_turn"}]}]}
 # "Bloodied, Restrained, Stunned, or Reaction-less targets" (Bitter Release, Tianxia Bible
 # 02_aspects_of_the_dao/75_unmaking.md:58). Bloodied is read from hit points at the call site; Restrained and
 # Stunned are named conditions; "Reaction-less" is read at the call site through the shared condition rules
@@ -109,12 +109,16 @@ def _instead_of_strain(ctx: Any, amount: int, source: str, key: str, name: str, 
 
 def backlash(engine: Any, actor: Any, source: str) -> None:
     """Ruin Backlash itself: 2d6 + Cultivation Level Ruin self-damage and one of its marks (the Strain reduction belongs to reaching 5 Strain)."""
-    from .typed_reactions import _run_generic_effects, on_event
+    from .effect_choose_from import picked_options
+    from .typed_executor import run_effects
+    from .typed_reactions import generic_reaction_context, on_event
 
     self_damage(engine, actor, _roll(engine, actor, 2, 6, cultivation_level(engine, actor), f"RUIN_BACKLASH:{source}"), f"{source}.ruin_backlash")
     if actor.active:
-        _run_generic_effects(engine, actor, actor, {"feature_id": f"{source}.ruin_backlash", "name": "Ruin Backlash"}, _BACKLASH_MARKS)
-        on_event(engine, {"kind": "ruin_backlash", "actor": actor})
+        ctx = generic_reaction_context(engine, actor, actor, {"feature_id": f"{source}.ruin_backlash", "name": _BACKLASH_MARKS["name"]})
+        for choice in picked_options(ctx, _BACKLASH_MARKS):
+            run_effects(ctx, choice["effects"])
+            on_event(engine, {"kind": "ruin_backlash", "actor": actor, "mark": {**choice["effects"][0], "applies_to": "target"}})
 
 
 def after_strain_gained(engine: Any, actor: Any, source: str) -> None:

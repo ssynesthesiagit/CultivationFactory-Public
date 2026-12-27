@@ -100,16 +100,16 @@ def deadline_name(engine, expires_on, *, source_actor_id, holder_id):
 def held_grant(events, entity_id):
     """(source_definition_id, pool it put there, sequence, expires) of the grant ``entity_id`` holds, or None.
 
-    One pass over the fight's own receipts, reading identity only: whose Temporary Hit Points a creature
-    is holding is decided by ``advance_grant`` and nothing else. Used by wax_footing to recover a
-    Living Wax Form grant from a fight saved before that lane's own record existed.
+    Stop at the latest receipt that raised or emptied the pool; a rejected offer does not replace it.
     """
-    held = None
-    for event in events:
+    for event in reversed(events):
         if event.event_type != "TEMP_HP_GRANTED" or entity_id not in (event.target_ids or ()):
             continue
-        held = advance_grant(held, event.payload, event.source_definition_id, event.sequence)
-    return held
+        grant = advance_grant(None, event.payload, event.source_definition_id, event.sequence)
+        if grant or event.payload.get("before") and not event.payload.get("after"):
+            return grant
+    return None
+
 
 
 LIFETIME = 'condition:typed.temp_hp_lifetime'

@@ -2016,23 +2016,20 @@
      ]
     },
     {
-     "type": "if_target_state",
-     "conditions": [
-      "poisoned"
-     ],
-     "effects": [
-      {
-       "type": "state",
-       "name": "antidote_profile",
-       "applies_to": "self",
-       "duration": "until_long_rest",
-       "label": "Antidote Profile"
-      }
-     ],
-     "states": [
-      "bears Dose Mark",
-      "bears Toxin Burden"
-     ]
+     "type": "state",
+     "name": "antidote_profile",
+     "applies_to": "self",
+     "duration": "until_long_rest",
+     "label": "Antidote Profile",
+     "records": {
+      "select": "any",
+      "conditions": [
+       "poisoned",
+       "mark:dose mark",
+       "mark:toxin burden"
+      ]
+     },
+     "most": "pb"
     }
    ],
    "options": null,

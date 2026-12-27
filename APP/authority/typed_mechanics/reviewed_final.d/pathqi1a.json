@@ -2251,7 +2251,22 @@
    "holds": {
     "state": "transcendent_state",
     "limit": "once_per_scene"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum"
+     ],
+     "rows": {
+      "keep_kind": {
+       "up_to": 4,
+       "including": [
+        "$pick"
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.sigil_scribe.feature.stored_technique": {
    "text_sha256": "e492cb3a66c642e79443ac84e2d512aab915adefb55f0f2c32eb351078f519ff",
@@ -19061,7 +19076,6 @@
      "aspects": [
       "any"
      ],
-     "paid": true,
      "new_aspect": true,
      "limit": "once_per_turn",
      "effects": [
@@ -19145,7 +19159,8 @@
       }
      ],
      "self": "not transcendent_state",
-     "once_group": "art_rotation"
+     "once_group": "art_rotation",
+     "also_counts": "$pick"
     },
     {
      "type": "on_event",
@@ -19155,7 +19170,6 @@
      "aspects": [
       "any"
      ],
-     "paid": true,
      "new_aspect": true,
      "limit": "once_per_turn",
      "effects": [
@@ -19239,7 +19253,8 @@
       }
      ],
      "self": "transcendent_state",
-     "once_group": "art_rotation"
+     "once_group": "art_rotation",
+     "also_counts": "$pick"
     },
     {
      "type": "on_event",
@@ -19270,10 +19285,31 @@
     "kind": "instant"
    },
    "automation_coverage": "FULL",
-   "options": []
+   "options": [],
+   "pick_of": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum"
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "keep_kind",
+       "resource_id": "curriculum",
+       "into": "curriculum",
+       "from": "choice",
+       "among": "aspects",
+       "up_to": 3,
+       "including": [
+        "$pick"
+       ],
+       "prompt": "Which other playable Aspects are in your Curriculum?"
+      }
+     ]
+    }
+   ],
    "holds": {},
    "activation": {
     "economy": "passive",
