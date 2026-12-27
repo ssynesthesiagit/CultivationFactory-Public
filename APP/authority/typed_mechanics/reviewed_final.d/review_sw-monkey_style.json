@@ -2518,7 +2518,7 @@
      }
     ]
    ],
-   "use_limit": null,
+   "use_limit": "once_per_turn",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -2542,7 +2542,11 @@
         "of": [
          "POISON_BASE_DELIVER_THE_DOSE"
         ],
-        "spent": "resource:core.qi"
+        "spent": [
+         "resource:core.qi",
+         "resource:core.stamina",
+         "resource:core.resonance"
+        ]
        }
       }
      },
@@ -2602,9 +2606,12 @@
        "duration": "until_start_of_your_next_turn",
        "origin": "model_v2"
       }
-     ]
+     ],
+     "use_limit": "once_per_turn",
+     "once_group": "paralytic_dose"
     }
-   ]
+   ],
+   "once_group": "paralytic_dose"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
    "effects": [

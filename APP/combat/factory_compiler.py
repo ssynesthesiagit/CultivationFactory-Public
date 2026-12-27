@@ -6486,7 +6486,8 @@ def _attach(effects: list[dict[str, Any]], added: list[dict[str, Any]], when: st
         tree = _attach(tree, [{key: value for key, value in row.items() if key != "lands"}], row["lands"], zone_saves=zone_saves)
     added = [row for row in added if not row.get("lands")]
     if when == "replace_healing":
-        return [row for row in tree if row.get("type") != "healing"] + added
+        at = next((index for index, row in enumerate(tree) if row.get("type") == "healing"), len(tree))
+        return [*tree[:at], *added, *(row for row in tree[at:] if row.get("type") != "healing")]  # in its place: what follows reads what it healed
     attack = next((row for row in _walk(tree) if row.get("type") == "attack"), None)
     save = next((row for row in _walk(tree) if row.get("type") == "save" and isinstance(row.get("on_fail"), list)), None)
     # An area whose save comes when a creature enters it or starts its turn there keeps that save in its zone triggers

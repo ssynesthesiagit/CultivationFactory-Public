@@ -101,7 +101,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
                   pillar or larger creature), "inside <area>" / "near <area>" (in, or in or beside, an area
                   of the owner of this name; "inside any": in any of its areas), "near 15 <area>" (within that many feet of it, or of a
-                  creature that bears the owner's mark of this name), "by 15 <area>" (of its center, or of an object of this name the owner set up), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
+                  creature that bears the owner's mark of this name), "by 15 <area>" (of its center, or of an object of this name the owner set up), "foe 60 <state>" (an enemy of the owner in that state is that close to it), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
                   that many areas of the owner of this name have their center within 10 feet), "not <state>",
                   "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
@@ -173,7 +173,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   into            "creature": only a collision with a creature
   to_half         true: "damage_reduced" that stopped at least half of the damage
   to_bloodied     true: "damaged" that has just made the subject Bloodied
-  pool_below      {"resource_id": ..., "than": 1 or "pb" or "double_pb" or "half" (of its maximum)}: the owner holds less than this of that resource
+  pool_below      {"resource_id": ... ("cp": its own CP pool), "than": 1 or "pb" or "double_pb" or "half" (of its maximum)}: the owner holds less than this of that resource
   kept            a pool of the owner whose units remember a damage type (kept_kinds.py) holds the type being dealt
   cost_most       "pb": the act cost no more CP than the owner's Proficiency Bonus; cost_least: at least so many CP are printed for it
   pool_from       the same, turned round: the owner holds this much of it or more
@@ -1135,6 +1135,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("near "):
         feet, _, area = state[5:].partition(" ")
         return near(engine, owner, who, area, int(feet)) if feet.isdigit() else near(engine, owner, who, state[5:])
+    if state.startswith("foe "):  # "foe 60 captivated": an enemy of the owner in that state is that close to it
+        feet, _, held = state[4:].partition(" ")
+        return any(foe.active and foe.team_id != owner.team_id and engine._distance_actor_to_actor(who, foe) <= int(feet)
+                   and _in_state(engine, owner, foe, held) for foe in engine.state.actors.values())
     if state.startswith("natural "):  # "natural 60 water": such ground of the map itself is that close, not what somebody made
         feet, kind = state[8:].split(" ")
         return natural_ground(engine, who.position, kind, int(feet))
@@ -1340,7 +1344,9 @@ def ready(engine: Any, owner: Any, line: dict[str, Any]) -> bool:
             return False
     for limit, holds_enough in (("pool_below", False), ("pool_from", True)):
         if line.get(limit):
-            pool, than, pb = line[limit]["resource_id"], line[limit]["than"], owner.proficiency_bonus
+            from .typed_executor import pool_of
+
+            pool, than, pb = pool_of(owner, line[limit]["resource_id"]), line[limit]["than"], owner.proficiency_bonus
             if (owner.resources.get(pool, 0) >= {"pb": pb, "double_pb": 2 * pb, "half": owner.resource_maximums.get(pool, 0) / 2}.get(than, than)) != holds_enough:
                 return False
     if line.get("spent_this_round") and _spent_this_round(engine, owner, line["spent_this_round"]["resource_id"]) < line["spent_this_round"]["least"]:

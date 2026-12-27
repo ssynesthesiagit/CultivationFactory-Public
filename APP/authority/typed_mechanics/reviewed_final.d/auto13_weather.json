@@ -412,6 +412,12 @@
           "resource_id": "resource:core.stamina",
           "amount": 1
          }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
         ]
        ],
        "effects": [
@@ -444,6 +450,12 @@
         [
          {
           "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
           "amount": 2
          }
         ]

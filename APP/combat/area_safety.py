@@ -675,7 +675,7 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     for each). ``aspect``: only areas made by that Aspect; ``hostile``: only what a foe made; ``count``: the user picks
     this many; ``on_failure`` "suppress": what holds is quiet for 1 round; ``feedback``: {"dice", "most", "ability",
     "on_fail", "on_success"}: what a maker suffers for each of its patterns undone; ``steps`` lowers the Severity of weather by
-    that many and ends what has none left."""
+    that many and ends what has none left; ``severity``: only weather of that Severity or worse."""
     from . import effect_endings, typed_executor
     from .on_hit_data import roll_aspect
 
@@ -686,7 +686,8 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     patterns: dict[str, dict[str, Any]] = {}
     for zone in zones.typed_zones(engine):
         if _stored(engine, zone) and zone.active and zone.owner_id != zones.MAP_OWNER and any(near(c) for c in zone.affected_cells) \
-                and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone)):
+                and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone)) \
+                and ((zone.trigger_profile.get("profile") or {}).get("severity") or 0) >= (row.get("severity") or 0):
             dc = save_dc(engine, zone)
             if check.get("pattern"):
                 dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
