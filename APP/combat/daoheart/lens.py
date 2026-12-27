@@ -60,12 +60,12 @@ class Memory:
         raw = {**raw, "actors": [*raw["actors"], *gone], "rel": {**raw["rel"], **{a[0]: "E" for a in gone}}}
         for a in raw["actors"]:
             i, foe = a[0], raw["rel"][a[0]] == "E"; hidden = i not in foes if foe else a[5] == a[6] == 100 and a[8] == 0 and a[12] == 0
-            if not hidden: s.body[i] = raw["now"], foes[i] if foe else a
+            if not hidden: s.body[i] = raw["now"], (*a[:5], *foes[i][:2], 0, foes[i][2], *a[9:]) if foe else a  # one form for friend and enemy: people change sides
             elif i in s.body:
-                at, was = s.body[i]; life, full = was[:2] if foe else was[5:7]
+                at, was = s.body[i]; life, full = was[5:7]
                 for q, whom, x, had in heard:
                     if q > at and whom == i: life = 0 if x is None else max(0, had + x) if had else max(0, min(full, life + x))
-                if foe: foes[i] = (life, *was[1:]); a = (*a[:9], *s.spot[i][9:12], *a[12:]) if i in s.spot else a
+                if foe: foes[i] = (life, full, was[8]); a = (*a[:9], *s.spot[i][9:12], *a[12:]) if i in s.spot else a
                 else: a = (*was[:5], life, *was[6:]); unseen.add(i)
             out.append(a)
         return {**raw, "actors": out, "foes": foes, "unseen": unseen}
