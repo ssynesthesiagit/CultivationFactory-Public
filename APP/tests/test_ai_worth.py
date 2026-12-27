@@ -136,6 +136,17 @@ def test_what_harms_is_never_worth_using_on_a_friend(tmp_path):
     assert worth["Field Formula: Corrosive Dregs"] < 0 < worth["Field Formula: Medicinal Smoke"]
 
 
+def test_what_binds_is_no_preparation_for_its_own_side(tmp_path):
+    """Catches: the computer chaining itself or its friend, because a binding harms no Hit Points."""
+    combat, _, session = fight(tmp_path, ["tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison"], foe_at=BESIDE)
+    actors = session.engine.state.actors
+    actors[FOE].team_id = actors[OWNER].team_id
+    context = context_for(combat, session)
+    worth = {(c.display_name, c.target_ids): sum(Worth(context).ability(c).values()) for c in context.legal_candidates
+             if c.display_name in ("Set the Tether", "Twin Tether", "Chain Gang Method")}
+    assert {target for _, (target,) in worth} == {OWNER, FOE} and max(worth.values()) < 0
+
+
 def test_two_daos_go_to_different_places(tmp_path):
     combat, _, session = fight(tmp_path, ["FIRE_BASE_IGNITE"])
     spent(session)

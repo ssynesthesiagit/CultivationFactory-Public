@@ -141,6 +141,17 @@ STRIKE_KINDS = frozenset({"attack", "save", "damage",
 # recovery row stays non-attack, while every custom attack keeps its real reach.
 
 
+def _works_against(rows):
+    """Whether it goes against whoever it is aimed at: it strikes or forces a save, or puts something hindering on it."""
+    from .condition_tone import hurts, rule_for
+
+    aimed = [row for row in rows if row.get("applies_to") in {None, "target"}]
+    done = _effects(row for row in rows if row.get("type") != "on_event" and row.get("who") != "hostile")
+    return any(row.get("type") in _AGAINST for row in aimed) or any(
+        row.get("harmful") or row.get("type") == "condition" and row.get("applies_to") in {None, "target"}
+        and hurts(rule_for(str(row.get("condition")), row.get("condition_data"))) for row in done)
+
+
 def _position_key(position):
     return f"{position.x},{position.y},{position.z}"
 
@@ -190,7 +201,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     from . import loadout
     actions = {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}
-    allies = {a.entity_id for a in known_actors if a.entity_id != actor.entity_id and relation(engine, actor, a) == ALLY}
+    allies = {actor.entity_id, *(a.entity_id for a in known_actors if relation(engine, actor, a) == ALLY)}
     friendly = {c.source_definition_id for c in candidates if allies.intersection(c.target_ids)}
     # Augment variants the chosen loadout does not currently offer are not options.
     hidden = loadout.hidden(engine, actor)
@@ -257,9 +268,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     for e in effects) else {}),
                 "non_damage_zone": non_damage_zone,
                 **({"finds": _found(engine, actor, action, around, foes)} if around else {}),
-                **({"harms_friend": True} if aid in friendly and not typed.get("area") and (
-                    any(e.get("type") in _AGAINST and e.get("applies_to") in {None, "target"} for e in typed["effects"]) or any(e.get("harmful") for e in effects)
-                    if effects else strike) else {}),
+                **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
+                    _works_against(typed["effects"]) if effects else strike) else {}),
             }
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}

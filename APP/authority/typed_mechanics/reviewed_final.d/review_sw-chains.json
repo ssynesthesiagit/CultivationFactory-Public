@@ -223,7 +223,8 @@
         }
        ]
       }
-     ]
+     ],
+     "prefer": "hostile_or_decline"
     }
    ],
    "options": null,

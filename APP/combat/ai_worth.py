@@ -214,8 +214,7 @@ class Worth:
             targets = around
         damage = 0 if info.get("non_damage_zone") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
         parts["harm"] = sum(self.harm(caught.get(key, damage), foe) * self.chance(info, foe) for key, foe in targets.items())
-        wronged = [self.friends[key] for key in candidate.target_ids if key in self.friends and key != self.actor.entity_id
-                   ] if info.get("harms_friend") else []
+        wronged = [self.friends[key] for key in candidate.target_ids if key in self.friends] if info.get("harms_friend") else []
         points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught or around else 0)
         if info.get("heals"):
             parts["harm"] -= sum(self.harm(self.life[key][1], foe) for key, foe in targets.items())  # it would mend an enemy

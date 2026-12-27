@@ -400,20 +400,25 @@ def asks_consent(engine, intent, subject, ability, prompt, *, prefer_accept, ask
 
 
 def choose_willing(ctx, row):
-    """Select one active creature, ask its consent, then run target-scoped effects."""
+    """Ask consent of everyone the ability is aimed at (``target_only``), or of one creature the user picks, then run its effects on each."""
+    engine, me = ctx.engine, ctx.actor
+    if row.get("target_only"):
+        subjects = [ctx.target] if ctx.target else ctx.targets or [me]
+    else:
+        subjects = sorted(engine.state.actors.values(), key=lambda a: (a is not me, a.entity_id))
+    # Out of the row's own range_ft (a target_only Touch reach can be longer) nothing is applied.
+    subjects = [a for a in subjects if a.active and engine._distance_actor_to_actor(me, a) <= int(row["range_ft"])]
+    if not row.get("target_only"):
+        picked = _choose(ctx, me, "targets", [a.entity_id for a in subjects], {a.entity_id: a.display_name for a in subjects}, [me.entity_id],
+                         f"{me.display_name} uses {ctx.action.display_name}: choose yourself or one willing creature.")
+        subjects = [a for a in subjects if a.entity_id in picked[:1]]
+    for subject in subjects:
+        _offer(ctx, row, subject)
+
+
+def _offer(ctx, row, subject):
     from .typed_executor import run_effects
 
-    available = sorted((a for a in ctx.engine.state.actors.values() if a.active and
-                        ctx.engine._distance_actor_to_actor(ctx.actor, a) <= int(row["range_ft"])),
-                       key=lambda a: (a is not ctx.actor, a.entity_id))
-    selected = [(ctx.target or ctx.actor).entity_id] if row.get("target_only") else _choose(ctx, ctx.actor, "targets", [a.entity_id for a in available],
-                       {a.entity_id: a.display_name for a in available}, [ctx.actor.entity_id],
-                       f"{ctx.actor.display_name} uses {ctx.action.display_name}: choose yourself or one willing creature.")
-    if not selected:
-        return
-    subject = next((a for a in available if a.entity_id == selected[0]), None)
-    if subject is None:
-        return  # the chosen creature is outside the row's range_ft (a target_only Touch reach can be longer): nothing is applied, no crash
     scoped = replace(ctx, targets=[subject], target=subject)
     if subject is not ctx.actor:
         accepted = _choose(ctx, subject, "consent", ["accept", "refuse"],

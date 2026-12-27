@@ -183,3 +183,15 @@ def test_what_strikes_every_tethered_enemy_needs_nobody_beside_its_user():
     before = f.foe.current_hp
     press(f, "Reel in the Prison")
     assert f.foe.current_hp < before
+
+
+def test_a_chain_laid_on_two_creatures_binds_both_and_not_its_user(monkeypatch):
+    """Catches: Twin Tether with two chosen enemies asking no save of them and tying up its user instead."""
+    f = fight("#twin_tether")
+    f.ally.team_id = f.foe.team_id
+    ask = needle.ask
+    monkeypatch.setattr(needle, "ask", lambda engine, intent, key, actor, kind, options, **more:
+                        [ALLY, FOE] if FOE in options else ask(engine, intent, key, actor, kind, options, **more))
+    press(f, "Twin Tether", FOE)
+    tied = {who.entity_id for who in (f.me, f.foe, f.ally) if any(c.condition_id.endswith("tied_together") for c in who.conditions.values())}
+    assert tied == {FOE, ALLY}
