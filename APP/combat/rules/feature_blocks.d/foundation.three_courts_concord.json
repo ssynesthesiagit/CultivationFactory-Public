@@ -1,0 +1,39 @@
+{
+ "features": {
+  "foundation.three_courts_concord.three_benches": {
+   "block": "resistance",
+   "damage_types": [
+    "force"
+   ]
+  },
+  "foundation.three_courts_concord.generate_joint_seal": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "empty_bench"
+    },
+    {
+     "event": "paid",
+     "by": "self",
+     "spent": [
+      "resource:core.stamina",
+      "resource:core.qi",
+      "resource:core.resonance"
+     ]
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

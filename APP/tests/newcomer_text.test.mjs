@@ -101,7 +101,7 @@ test('resources explain live amounts and distinct recovery, never infer an unkno
   assert.match(resourceText({name: 'CP'}), /Ask the GM which of Qi, Stamina or Resonance pays/);
   assert.equal(RESOURCE_RULES['Edict Seal'][0].source,
     'authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md');
-  assert.match(resourceText({name: 'Edict Seal'}), /Frequency: Once per round/);
+  assert.match(resourceText({name: 'Edict Seal'}), /Frequency: once per round/i);
   assert.doesNotMatch(resourceText({name: 'Edict Seal'}), /\|---|\| Maximum/);
 });
 

@@ -1,335 +1,69 @@
 {
  "mechanics": {
-  "foundation.nine_bitter_heartfire_v0_2B.heartfire_surge": {
-   "text_sha256": "12b50b4f8786518233095d9839d7ef55ee62e407915662aeb5a446aa7958e792",
+  "foundation.nine_bitter_heartfire_v0_2B.bitter_heartfire_vessel": {
+   "text_sha256": "f0a3a83593aecc382abd199429cb8b6433e9a2d016e86a3df6c2ee34087988db",
+   "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": "On your turn while you have Bitter Heartfire.",
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
-   "target": {
-    "text": "Self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Bitter Heartfire"
-     }
-    ]
-   ],
-   "effects": [],
-   "options": [
-    {
-     "label": "Advantage on your next attack roll",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "double_pb",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      },
-      {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "the next attack roll you make against a hostile creature",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next saving throw",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "double_pb",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [],
-        "abilities": [
-         "STR",
-         "DEX",
-         "CON",
-         "INT",
-         "WIS",
-         "CHA"
-        ],
-        "preview": {
-         "kind": "save",
-         "group": "the next saving throw you make against hostile pressure"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "the next saving throw you make against hostile pressure",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next ability check",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "double_pb",
-       "dice": {
-        "count": 0,
-        "sides": 0,
-        "bonus_formula": "key_ability_modifier"
-       },
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      },
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "ALL"
-        ],
-        "next": true,
-        "preview": {
-         "kind": "check",
-         "group": "the next ability check you make against hostile pressure"
-        }
-       },
-       "type": "advantage",
-       "applies_to": "self",
-       "on": "the next eligible ability check you make against hostile pressure",
-       "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:958"
-      }
-     ]
-    }
-   ],
-   "modifier": null,
+   "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.nine_bitter_heartfire_v0_2B.generate_bitter_heartfire": {
-   "text_sha256": "8ab23b29e311b971be3e7b8fd26c385f0baef94c8060e882259c47a597e16316",
+   "text_sha256": "a78d316209d7c3406ea18bcb0c6d1371a300702dc03b61325deb46b2560b33d8",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you miss a hostile creature with an attack or Foundation-aligned technique, after a hostile creature succeeds on a saving throw against your Foundation-aligned technique, or after you fail a saving throw or ability check against a hostile effect and remain conscious."
+    "economy": "no_action"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
    "use_limit": "once_per_round",
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.nine_bitter_heartfire_v0_2B.refined_pain_becomes_method": {
-   "text_sha256": "4eedb494e64bec11300c89c4d09b1351f3289ee088853b9ab23139e535e8cbaf",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Heartfire Surge"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "resistance",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [
-       "fire",
-       "psychic"
-      ],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:961",
-      "origin": "model_v2"
-     }
-    ]
-   },
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you spend Bitter Heartfire on Heartfire Surge."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.nine_bitter_heartfire_v0_2B.bitter_heartfire_vessel": {
-   "text_sha256": "c0169b83496a24bbd73cce7e4aeb3e63a3d24373c67552eb31e58991258d607c",
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while the Foundation is available."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.nine_bitter_heartfire_v0_2B.perfected_nine_bitter_heartfire_mandala": {
-   "text_sha256": "5f21a2059b2e1bcd72b31d728d092797ae980388fc8e4a131c38c02a898c9029",
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "formula": "cl+key"
-    },
-    {
-     "type": "stance",
-     "name": "Nine-Bitter Heartfire Mandala",
-     "hit_riders": [
-      {
-       "attack_kinds": [
-        "other"
-       ],
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "damage_types": [
-          "fire",
-          "psychic",
-          "radiant"
-         ],
-         "on_hit_bonus": null
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "on": "saving throws against fear, despair, shame-pressure and heart-demon temptation",
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "frightened",
-       "despair",
-       "shame_pressure",
-       "heart_demon_temptation"
-      ],
-      "abilities": []
-     }
-    }
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "On your turn while conscious and the Foundation is Perfected."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_long_rest",
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.nine_bitter_heartfire_v0_2B.bitter_return_strike": {
-   "text_sha256": "c67200cd5ece65fe26a7c875db3395a93608a30b4bd31728f45d38977870998a",
+   "text_sha256": "b19d610ddfeeb9f5c274404e0ff1f0e7c45b91add08ff30a200ccbebfe16fb6d",
    "effects": [
     {
      "type": "extra_damage",
      "applies_to": "target",
-     "formula": "pb+key",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
      "damage_types": [
       "fire",
       "psychic",
       "radiant"
      ],
+     "owner_chooses_type": true,
      "on_hit_bonus": null
     },
     {
@@ -343,11 +77,7 @@
        "applies_to": "target",
        "formula": "pb",
        "inherit_damage_type": true,
-       "damage_types": [
-        "fire",
-        "psychic",
-        "radiant"
-       ]
+       "on_hit_bonus": null
       }
      ]
     },
@@ -356,6 +86,7 @@
      "event": "pool_gained",
      "by": "self",
      "on": "enemy",
+     "pool": "resource:foundation.bitter_heartfire",
      "effects": [
       {
        "type": "mark",
@@ -369,16 +100,21 @@
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "You hit a hostile creature.",
     "trigger_reading": {
-     "kind": "own_hit"
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -390,33 +126,129 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.nine_bitter_heartfire_v0_2B.refined_nine_coals_remember": {
-   "text_sha256": "be14a72c987cb80496aba1236db81c2357ba4988c52b42167a2f384a0b59a9bd",
+  "foundation.nine_bitter_heartfire_v0_2B.refuse_the_bitter_lesson": {
+   "text_sha256": "e226e965946ac71dbe5d020696b9d469b8a284d8d3abfcc2be2c62e5c0926b97",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.heartfire_surge": {
+   "text_sha256": "07af715de8c768a8100a6566fffc1fac78d49d7a7b3753e4e38700f660c5503d",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "2*pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "duration": "until_end_of_your_next_turn"
+    },
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 1,
+     "choose": false,
+     "range_ft": 60,
+     "sight": false,
+     "bearing_mark": "Bitter Return",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true
+       },
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Bitter Heartfire"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.refined_nine_coals_remember": {
+   "text_sha256": "184bcb7ac20a8005daec94ae2e0133de2862cce76a46bdeac6f79ab6b5cf76b9",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -427,6 +259,136 @@
      "plus": "pb"
     }
    ]
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.refined_pain_becomes_method": {
+   "text_sha256": "019b374a9ce499887817eb11ae57904a609a589194d8710f58313082c206e447",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.nine_bitter_heartfire_v0_2B.heartfire_surge"
+     ],
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "psychic"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.nine_bitter_heartfire_v0_2B.perfected_nine_bitter_heartfire_mandala": {
+   "text_sha256": "8d908b7a619556b4a1e42133b0eb7ab9e2eb53e115f0b5e2999c4cda24c4619a",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Nine-Bitter Heartfire Mandala",
+     "label": "Nine-Bitter Heartfire Mandala",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "Nine-Bitter Heartfire Mandala",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.bitter_heartfire",
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "within_ft": 20,
+     "while": "Nine-Bitter Heartfire Mandala",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "fire"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "frightened",
+         "applies_to": "target",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

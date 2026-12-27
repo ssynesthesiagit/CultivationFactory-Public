@@ -1,11 +1,22 @@
 {
  "features": {
   "foundation.red_lotus_ash_returning_v0_2B.ash_returning_meridian": {
-   "block": "already_applied"
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "NECROTIC"
+     ]
+    }
+   ]
   },
   "foundation.red_lotus_ash_returning_v0_2B.generate_funeral_ash": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "damaged",
@@ -27,6 +38,11 @@
     {
      "event": "any_drop_to_zero",
      "on": "enemy"
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "ninefold_red_lotus_ash_garden"
     }
    ]
   }

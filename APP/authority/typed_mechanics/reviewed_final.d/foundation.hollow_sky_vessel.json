@@ -1,0 +1,434 @@
+{
+ "mechanics": {
+  "foundation.hollow_sky_vessel.air_between_the_ribs": {
+   "text_sha256": "b59b9d90f7dde154d094bac8e32f5d4dc3cc41be8c9cb44f49100ad1c0502832",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.hollow_sky_vessel.burden_out_of_earshot": {
+   "text_sha256": "bd4aa6afc59d5c741b910e29e722ca717d6ee23d6d9e72737fac2a697be7a8c4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "save",
+        "abilities": [
+         "WIS"
+        ],
+        "next": true
+       },
+       "duration": "until_removed"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.hollow_sky_vessel.generate_empty_mile": {
+   "text_sha256": "5c55e7e36ac6df25fe3ea9162865ac1b3a51ae3d5441094727a7de83a10d61e5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.hollow_sky_vessel.nail_the_horizon": {
+   "text_sha256": "8f641b8f480923e94c21be93e701895ae3982d8b064f0bd8c0df3af85086ea53",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "cannot_teleport",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature with a technique of this Foundation or it fails a save against one.",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy",
+       "scoped": true
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "scoped": true
+      }
+     }
+    ]
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Empty Mile"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.hollow_sky_vessel.through_the_middle": {
+   "text_sha256": "4d385eb9532866b77a84d73353b60412ae811f2117bd44d452cb00222f73131f",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 30
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Empty Mile"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.hollow_sky_vessel.lost_in_transit": {
+   "text_sha256": "98f1744c45b8fb51ed6063793d3d26619cc034a4f0a0c40356d46b5067bf935b",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "fail_act",
+       "of": "technique"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature within 30 feet targets only you with a technique.",
+    "trigger_reading": {
+     "kind": "technique_targets",
+     "range_ft": 30,
+     "where": {
+      "by": "enemy",
+      "alone": true
+     }
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Empty Mile"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.hollow_sky_vessel.refined_further_still": {
+   "text_sha256": "5e37fb8590c7ef8e40b9d4dc11c7ff2aae939aa4053fde0025de41fb9625059f",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.hollow_sky_vessel.nail_the_horizon"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.hollow_sky_vessel.refined_shut_the_door": {
+   "text_sha256": "fd0c31ae312f28c5f5e1cb77b260700810a6ad6c9d6e25982fd772d083194167",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.hollow_sky_vessel.through_the_middle"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "range_ft": 10,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.hollow_sky_vessel.perfected_a_mouthful_of_sky": {
+   "text_sha256": "07b625778d7ec15147b6879fd3f08a12bfdaa87890914548a237e5951e701609",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "a_mouthful_of_sky",
+     "label": "A Mouthful of Sky",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "a_mouthful_of_sky",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.empty_mile",
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "enemy",
+     "to": "subject",
+     "within_ft": 40,
+     "while": "a_mouthful_of_sky",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "cannot_teleport",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

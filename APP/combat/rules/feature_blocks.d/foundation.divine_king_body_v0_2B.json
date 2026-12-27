@@ -3,6 +3,9 @@
   "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
    "block": "generate",
    "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "technique_paid",
@@ -19,6 +22,11 @@
      "event": "damage_reduced",
      "by": "self",
      "on": "team"
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "sea_risen_moon_court"
     }
    ]
   }

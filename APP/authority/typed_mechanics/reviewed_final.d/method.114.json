@@ -1,0 +1,157 @@
+{
+ "mechanics": {
+  "method.114.circulation_the_thief_and_the_constable": {
+   "text_sha256": "68ddc9fa030534ce45637c28d3466e13bf3cdf7f8956b550c73d56739dd64227",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "mask_thief",
+     "effects": [
+      {
+       "type": "state",
+       "name": "thief_mask",
+       "label": "The Thief",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "mode": "move",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "once_group": "mask_constable",
+     "effects": [
+      {
+       "type": "state",
+       "name": "constable_mask",
+       "label": "The Constable",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 15,
+       "sight": false,
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "its next attack roll",
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.114.great_circulation_arrest_the_wrong_man": {
+   "text_sha256": "9fbdc1edfa0973d13b9116f491441010912e98cfbbee95d516557da08a3bd541",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.114.circulation_the_thief_and_the_constable"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "turn_end",
+       "by": "self",
+       "self": [
+        "thief_mask",
+        "constable_mask"
+       ],
+       "limit": "once_per_round",
+       "once_group": "mask_arrest",
+       "optional": true,
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 15,
+         "sight": false,
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "swap_places",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

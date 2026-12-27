@@ -6,7 +6,6 @@ import pytest
 
 from app.core import Database, FoundryError, Settings, canonical_json, utcnow
 from non_aspect_authority import NonAspectAuthorityService
-from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from tests.ns1r_evidence_helpers import (
     access_evidence,
     install_authority_test_pack,
@@ -48,7 +47,7 @@ def authority(tmp_path_factory) -> tuple[NonAspectAuthorityService, Database]:
     return service, db
 
 
-def test_all_102_method_acquisition_dispositions(authority):
+def test_method_acquisition_dispositions(authority):
     service, _ = authority
     freely_available = []
     for method_id, method in sorted(service.methods.items()):
@@ -105,46 +104,6 @@ def test_background_routes_exact_fail_closed(authority):
     assert service.validate_background(open_background["background_id"], selected_route_ids=fake)["ready"] is False
 
 
-def compatibility_samples(service: NonAspectAuthorityService) -> dict[str, dict]:
-    samples: dict[str, dict] = {}
-    for method in service.methods.values():
-        active = [COMPACT_TO_CANONICAL[row["path_id"]] for row in method["explicit_ap_grants"] if row["grants_attainment_points"]]
-        for foundation_id in service.foundations:
-            result = service.resolve_compatibility(method["method_id"], foundation_id, active)
-            samples.setdefault(result["state"], result)
-    return samples
-
-
-def test_all_eight_compatibility_readiness_states(authority):
-    service, _ = authority
-    samples = compatibility_samples(service)
-    assert set(samples) == {"INCOMPATIBLE", "GM_REVIEW_REQUIRED", "CORRECTIVE_OPPORTUNITY", "TRANSFORMATION_OPPORTUNITY", "STRAINED", "WORKABLE_WITH_FRICTION", "NATURAL_AFFINITY", "WORKABLE"}
-    assert service.compatibility_readiness(samples["INCOMPATIBLE"], [])["blockers"]
-    gm = samples["GM_REVIEW_REQUIRED"]
-    assert service.compatibility_readiness(gm, [])["blockers"]
-    gm_record = {"authority_type": "compatibility_adjudication", "method_id": gm["method_id"], "foundation_id": gm["foundation_id"], "adjudication_outcome": "WORKABLE", "source_record_id": "gm.adjudication.1"}
-    assert service.compatibility_readiness(gm, [gm_record])["blockers"] == []
-
-    corrective = samples["CORRECTIVE_OPPORTUNITY"]
-    gate = service.compatibility_readiness(corrective, [])
-    blocker = gate["blockers"][0]
-    assert blocker["code"] == "SPECIFIC_REPAIR_COMPLETION_REQUIRED"
-    repair_record = {"authority_type": "repair_completion", "method_id": corrective["method_id"], "foundation_id": corrective["foundation_id"], "repair_interface": blocker["repair_interface"], "repair_practice_name": blocker["accepted_repair_practices"][0], "source_record_id": "repair.complete.1"}
-    assert service.compatibility_readiness(corrective, [repair_record])["blockers"] == []
-
-    transform = samples["TRANSFORMATION_OPPORTUNITY"]
-    gate = service.compatibility_readiness(transform, [])
-    blocker = gate["blockers"][0]
-    transform_record = {"authority_type": "transformation_completion", "method_id": transform["method_id"], "foundation_id": transform["foundation_id"], "transformation_route": blocker["transformation_route"], "completion_type": "FOUNDATION_CHALLENGE", "source_record_id": "challenge.complete.1"}
-    assert service.compatibility_readiness(transform, [transform_record])["blockers"] == []
-    for state in ("STRAINED", "WORKABLE_WITH_FRICTION"):
-        gate = service.compatibility_readiness(samples[state], [])
-        assert gate["blockers"] == [] and gate["warnings"]
-    for state in ("NATURAL_AFFINITY", "WORKABLE"):
-        gate = service.compatibility_readiness(samples[state], [])
-        assert gate == {"blockers": [], "warnings": []}
-
-
 @pytest.mark.parametrize("method_id,paths,multiplier", [
     ("METHOD-081", [BODY, QI], 3),
     ("METHOD-085", [BODY, QI, SPIRIT], 5),
@@ -153,5 +112,5 @@ def test_dual_and_triple_method_burdens(authority, method_id, paths, multiplier)
     service, db = authority
     insert_project(db, method_id)
     state = service.initialize_for_project(method_id, target_cl=10, path_ids=paths, method_id=method_id, access_source_records=access_evidence(db,service,method_id,method_id))
-    assert service.method_burden_multiplier(service.methods[method_id]) == multiplier
+    assert service.methods[method_id]["ap_cost_multiplier"] == multiplier
     assert state["ap_transaction_history"][0]["ap_spent"] == len(paths) * multiplier

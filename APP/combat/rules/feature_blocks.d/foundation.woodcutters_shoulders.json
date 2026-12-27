@@ -1,0 +1,23 @@
+{
+ "features": {
+  "foundation.woodcutters_shoulders.winter_back": {
+   "block": "already_applied"
+  },
+  "foundation.woodcutters_shoulders.generate_clean_notch": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "melee": true,
+     "scoped": true
+    }
+   ]
+  }
+ }
+}

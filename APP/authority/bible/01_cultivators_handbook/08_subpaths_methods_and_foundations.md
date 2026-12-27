@@ -35,7 +35,8 @@ A **Cultivation Method** is the breathing scripture, meridian circuit, or medita
   1. **Resource Shape:** Modifies maximum CP, recovery rate, or circulation efficiency.
   2. **Breakthrough Shape:** Grants bonuses, rerolls, stability, or failure protection on compatible breakthroughs—or penalties on incompatible ones.
   3. **Foundation Shape:** Determines which Foundations align smoothly with the Method and whether transitioning into Foundation Realm carries synergy or friction.
-- **No Automatic Extra Grants:** Methods route AP and shape resources/breakthroughs; they do not automatically grant Aspects, talents, or Foundations unless a special scripture explicitly says so.
+- **Circulation:** Some Methods also teach a **Circulation**, a rhythm that works in every fight, and a **Great Circulation** from CL 10.
+- **No Automatic Extra Grants:** Methods do not automatically grant Aspects, talents, or Foundations unless a special scripture explicitly says so.
 
 ### Changing Your Primary Method
 Switching to a superior or better-fitting Method is a classic turning point in cultivation:
@@ -44,7 +45,7 @@ Switching to a superior or better-fitting Method is a classic turning point in c
 3. **Success:** The new Method becomes your Primary Method. Recalculate maximum CP and future AP routing immediately. Existing Path levels, HP, Aspects, and talents remain intact.
 4. **Failure:** Your meridians suffer conversion strain (1 level of Exhaustion, and you cannot retry for 7 days). Switching to an incompatible Method while holding a rigid Foundation may inflict temporary **Method Instability** (**−2** on Cultivation Checks and Breakthrough rolls until harmonized through a **2-hour Full Cultivation Session** or sect master alignment).
 
-All 102 Methods with complete AP routing tables live in **Book 4: Cultivation Methods & Foundations**.
+All 132 Methods with complete AP routing tables live in **Book 4: Cultivation Methods & Foundations**.
 
 ---
 
@@ -62,4 +63,4 @@ Entering the **Foundation Realm (CL 5)** is the first great divide of cultivatio
 - **Multi-Path Interaction:** A Foundation persists across all your Paths and interacts with whichever Paths its rules support.
 - **Realm Suppression:** Voluntarily suppressing your CL hides active higher-CL Foundation techniques, but never erases your Foundation's passive bodily quality, identity, or existing damage.
 
-All 34 Foundation Families (86 expressions) live in **Book 4: Cultivation Methods & Foundations**.
+All 54 Foundations live in **Book 4: Cultivation Methods & Foundations**.

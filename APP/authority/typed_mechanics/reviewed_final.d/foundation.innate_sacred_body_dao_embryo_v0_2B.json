@@ -1,39 +1,112 @@
 {
  "mechanics": {
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.generate_origin_bell_tone": {
-   "text_sha256": "eb7265c62e7dd24b0920d138231449e112622bc35a58d07510147effc2c355b4",
-   "modifier": null,
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
+   "text_sha256": "3fc1ecd968f2ea39f85dac956154feaf8bc32f48329b7f7d0d2f535bf0b39557",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you withstand eligible hostile body-control, suppression, authority, formation, gravity, fate, or spatial pressure, or after you hit a hostile creature with a Foundation-aligned close/body-bound or Dao-authority method."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.generate_origin_bell_tone": {
+   "text_sha256": "fa1cbff0ab280a3455336014180e5c50a4db5bb9c5f1b76779d5a7da88188a09",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
    "cost": [],
    "use_limit": "once_per_round",
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
+   "text_sha256": "776eea1883914fbbd5fff75e19da3ffb8840d828b773a8577d2d135f4b9be5ca",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy"
+     }
+    }
    },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Origin Bell Tone"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_strike": {
-   "text_sha256": "b9dbb165e30977f4cc41df7e5758a46c589fbb566c8b2fb51d880872d2b7815f",
-   "modifier": null,
+   "text_sha256": "a3ecf70b92952a5d2a5195c2f5048d64c030778bd47301378eb4429bdefbe40b",
    "effects": [
     {
      "type": "extra_damage",
      "applies_to": "target",
-     "formula": "pb+key",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 8
+     },
      "inherit_damage_type": true,
      "on_hit_bonus": null
     },
@@ -43,7 +116,7 @@
      "applies_to": "target",
      "duration": "until_start_of_your_next_turn",
      "condition_data": {
-      "label": "Sacred-Dao Strike: cannot move, topple or hold the one who struck it",
+      "label": "Sacred-Dao Strike",
       "rule": {
        "cannot_on_you": [
         "forced_movement",
@@ -56,20 +129,22 @@
      }
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You hit a hostile creature with a Foundation-aligned close/body-bound or Dao-authority attack or technique.",
+    "trigger": "You hit a hostile creature.",
     "trigger_reading": {
-     "kind": "own_hit"
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
     }
    },
    "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Same as triggering attack or technique"
+    "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
@@ -80,227 +155,65 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "One hostile creature you hit"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
-   "text_sha256": "c70cd4919d2c6d4954a2e4da56e97cb3516ed596a8d82528f2856dad550f4094",
-   "modifier": null,
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge": {
+   "text_sha256": "1e4c9359e9cb08d76d69deb29968ad1326bdd865b76fd8ff1543404aaa44be26",
    "effects": [
     {
-     "type": "damage_modifier",
+     "type": "end_effect",
      "applies_to": "self",
-     "formula": "2*pb+key"
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You take hostile damage or fail an eligible Strength or Constitution check or saving throw.",
-    "trigger_reading": {
-     "kind": "damaged",
-     "where": {
-      "by": "enemy"
-     }
-    }
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Origin Bell Tone"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
-   "text_sha256": "d3e435ef52ca0ae0fd6ef6410a007e23c384422ab35c1f27490e288470d5fab0",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while this Foundation is installed."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
-   "text_sha256": "dc0535eb42bb72afe725b78be3143b67a3ffa2d823d259e1df73ad93444aa3aa",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "This Foundation is Refined."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "text:refined stage only; no resource generated.",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
-   "text_sha256": "a4ace5cc901683919bc904b8d0bdad9cbdfe95bc37ad319499899992083b35f9",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You spend Origin Bell Tone on No-Beginning Guard, Sacred-Dao Strike, or Origin Bell Surge."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard",
-      "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_strike"
+     "conditions": [
+      "grappled",
+      "restrained"
      ],
-     "plus": "pb"
+     "select": "any",
+     "count": "all"
     },
     {
-     "of": [
-      "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge"
-     ],
-     "set": {
-      "options": [
-       {
-        "label": "Advantage on your next attack",
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "self",
-          "formula": "2*pb+key+pb"
-         },
-         {
-          "type": "advantage",
-          "applies_to": "self",
-          "duration": "until_end_of_turn",
-          "on": "advantage on your next attack",
-          "roll_target": {
-           "kind": "attack",
-           "next": true
-          }
-         }
-        ]
-       },
-       {
-        "label": "Advantage on your next Strength or Constitution save",
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "self",
-          "formula": "2*pb+key+pb"
-         },
-         {
-          "type": "advantage",
-          "applies_to": "self",
-          "duration": "until_end_of_turn",
-          "on": "advantage on your next strength or constitution save",
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "abilities": [
-            "STR",
-            "CON"
-           ],
-           "against": [
-            "forced_movement",
-            "prone",
-            "grappled",
-            "restrained",
-            "body_suppression",
-            "formation",
-            "gravity",
-            "fate",
-            "spatial"
-           ]
-          }
-         }
-        ]
-       }
-      ]
-     }
+     "type": "stand_up",
+     "applies_to": "self"
+    },
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "no_oa": true,
+     "label": "Origin Bell Surge"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "2*pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "duration": "until_end_of_your_next_turn"
     }
-   ]
-  },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge": {
-   "text_sha256": "3099b21076658b6a3f2b8d513e1c9b6ff69f72fc3da3767a233fe17044ac94d7",
+   ],
+   "options": [],
    "modifier": null,
-   "effects": [],
+   "activation": {
+    "economy": "bonus_action"
+   },
    "range": {
     "kind": "self",
     "feet": 0
    },
-   "target": {
-    "text": "Self"
-   },
    "area": null,
-   "duration": {
-    "kind": "until_end_of_turn"
-   },
    "cost": [
     [
      {
@@ -309,75 +222,101 @@
      }
     ]
    ],
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": "You spend the stored Tone to align body and Dao before acting.",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
    "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
+   "text_sha256": "8eebc2ec769cd5c1066ddf75e0f717ddfb26a0b1d49598a8d4bdd329ee69c54e",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
+   "text_sha256": "35ad084b16e8c4494b116685ad7438dba9faf73b0939bf6646e103ea56a1ffb2",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
-   "options": [
+   "upgrades": [
     {
-     "label": "Advantage on your next attack",
-     "effects": [
+     "of": [
+      "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge"
+     ],
+     "first": [
       {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "2*pb+key"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "duration": "until_end_of_turn",
-       "on": "advantage on your next attack",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
-       }
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next Strength or Constitution save",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "2*pb+key"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "duration": "until_end_of_turn",
-       "on": "advantage on your next strength or constitution save",
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "abilities": [
-         "STR",
-         "CON"
-        ],
-        "against": [
-         "forced_movement",
-         "prone",
-         "grappled",
-         "restrained",
-         "body_suppression",
-         "formation",
-         "gravity",
-         "fate",
-         "spatial"
-        ]
-       }
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": "any",
+       "range_ft": 15,
+       "choose": false,
+       "sight": false,
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "grappled",
+          "restrained"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     }
    ]
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.perfected_no_beginning_origin_court": {
-   "text_sha256": "0e0aef778047b078fe8b74fefc8981addc3a677bb957aaacfaae5d9e58d4d146",
-   "modifier": null,
+   "text_sha256": "51eeb7dc6dc95a5f8ee43431f4a98d8d03a7201a6d1701dd80b673ab1fb7d287",
    "effects": [
     {
      "type": "temp_hp",
@@ -385,38 +324,24 @@
      "formula": "cl+key"
     },
     {
-     "type": "stance",
+     "type": "state",
      "name": "No-Beginning Origin Court",
-     "hit_riders": [
+     "label": "No-Beginning Origin Court",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "No-Beginning Origin Court",
+     "effects": [
       {
-       "attack_kinds": [
-        "other"
-       ],
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "inherit_damage_type": true,
-         "on_hit_bonus": null
-        }
-       ]
-      },
-      {
-       "attack_kinds": [
-        "unarmed",
-        "weapon"
-       ],
-       "melee_only": true,
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "inherit_damage_type": true,
-         "on_hit_bonus": null
-        }
-       ]
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.origin_bell_tone",
+       "resource_expires": "end_of_next_turn"
       }
      ]
     },
@@ -449,40 +374,65 @@
          ]
         }
        },
-       "reading": "Advantage on Strength and Constitution saving throws against forced movement, Prone, Grappled, Restrained, body suppression, formation, gravity, fate and spatial pressure."
+       "reading": "Allies within 40 feet of you share your Frame's Advantage on saves."
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 20
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
    "range": {
     "kind": "self",
     "feet": 0
    },
-   "target": {
-    "text": "Self"
-   },
    "area": {
     "shape": "emanation",
-    "size_ft": 30,
+    "size_ft": 40,
     "centered_on_self": true
    },
-   "duration": {
-    "kind": "one_minute"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Once per long rest"
-     }
-    ]
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
+   "cost": [],
    "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   }
  }

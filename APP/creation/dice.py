@@ -124,9 +124,6 @@ class Dice:
         """Whether an art is one of the character's first Aspect."""
         return option["group"] == walk.menus.names.get(walk.choices.get("aspect", [""])[0])
 
-    def _foundation_stage(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        return 0.01 if option["id"] == "Unstable" else 1.0  # an unstable Foundation gives none of its features
-
     def _pick(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 100.0 if option["id"].upper() in {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]} else 1.0
 

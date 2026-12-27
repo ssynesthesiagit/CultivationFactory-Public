@@ -15,8 +15,7 @@ from combat.resource_labels import resource_name
 from combat.table_levelup import source
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin_cc, highest_path, item_definition, kit_places
-from non_aspect_authority.foundation_features import expression_choice
-from non_aspect_authority.foundation_mechanics import initial_foundation_options, stage_at, verified_foundation_records
+from non_aspect_authority.foundation_mechanics import verified_foundation_records
 from proficiency_bonus import ability_cap, proficiency_bonus
 from stage2.ability_changes import ability_change_rule, published_path_records
 
@@ -262,8 +261,7 @@ class Walk:
                 continue
             key = row["feature_id"]
             options = [{"id": option["id"], "name": option.get("name") or option["id"]} for option in row["options"]]
-            told = self.choices["foundation"][0] if key.endswith(".refined_expression") else row["pool"].split("#")[0]
-            picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"], told=told)
+            picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"], told=row["pool"].split("#")[0])
             if picked:
                 self.built[key] = {"choice": picked[0]}
 
@@ -271,17 +269,9 @@ class Walk:
         paths = self.have["paths"]
         if not self.founded:
             self.founded = True
-            method_id = (self.choices.get("method") or [""])[0]
             records = verified_foundation_records()
-            verdicts = {key: table_foundation.status(record, paths, method_id, self.rules.authority) for key, record in records.items()}
-            picked = self.slot("path", "foundation", "Foundation", self.menus.foundations(), level=cl, why=lambda key: None if verdicts[key]["legal"] else sentence(verdicts[key]["reasons"]))
-            if picked:
-                stages = initial_foundation_options(records[picked[0]], paths)["stage_options"]
-                self.one_or_ask("path", "foundation_stage", "Foundation quality", [{"id": stage, "name": stage} for stage in stages], level=cl)
-        if self.choices.get("foundation_stage") and stage_at(self.choices["foundation_stage"][0], cl) in ("Refined", "Perfected"):
-            key = expression_choice(self.choices["foundation"][0])
-            if key in feature_choices.contracts() and key not in self.built and f"pick:{key}" not in self.missing:
-                self.pick_feature("path", {"canonical_id": key, "display_name": "Refined expression of the Foundation"}, cl)
+            verdicts = {key: table_foundation.status(record, paths) for key, record in records.items()}
+            self.slot("path", "foundation", "Foundation", self.menus.foundations(), level=cl, why=lambda key: None if verdicts[key]["legal"] else sentence(verdicts[key]["reasons"]))
 
     def advance(self, cl: int) -> None:
         sheet = self.insight_sheet()

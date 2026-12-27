@@ -30,7 +30,6 @@ PURPOSE = {
     "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14, 18, 23 and 33.",
     "scar": "The mark the void leaves on you.",
     "foundation": "What your power stands on from now on.",
-    "foundation_stage": "How well the Foundation was laid.",
     "rise": "Raise one score by 2, two scores by 1, or take one of the Insights that have come to you on the way. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
     "training": "Up to three more arts, if you trained for them: talents of your Aspects, and the Aspects and arts that stand open in your journal.",
@@ -100,7 +99,7 @@ class Climb(Walk):
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
         self.waiting = (self.now["saved"]["levels"] or [{}])[-1].get("waiting", 0)
         if self.founded:
-            self.choices.update(foundation=[foundation["foundation_id"]], foundation_stage=[foundation["stage"]])
+            self.choices.update(foundation=[foundation["foundation_id"]])
         self.given = dict(self.choices)
 
     # ------------------------------------------------------------------ what lies open

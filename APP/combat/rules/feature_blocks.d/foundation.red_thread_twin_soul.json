@@ -1,0 +1,44 @@
+{
+ "features": {
+  "foundation.red_thread_twin_soul.room_for_two": {
+   "block": "already_applied"
+  },
+  "foundation.red_thread_twin_soul.shared_warmth": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "COLD"
+     ]
+    }
+   ]
+  },
+  "foundation.red_thread_twin_soul.generate_answering_tug": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "The Second Homecoming"
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "team",
+     "within_ft": 30
+    }
+   ]
+  }
+ }
+}

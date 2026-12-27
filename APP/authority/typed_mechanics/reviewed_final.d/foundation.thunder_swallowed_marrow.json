@@ -1,0 +1,401 @@
+{
+ "mechanics": {
+  "foundation.thunder_swallowed_marrow.knuckle_flash": {
+   "text_sha256": "d94a216818c3248ba13b76afd347507f561c73cb2e3fd5d7f78841f948fa29c9",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "lightning"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy",
+      "scoped": true
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Caught Bolt"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.thunder_swallowed_marrow.back_along_the_iron": {
+   "text_sha256": "d5cfabc944b834b5e1b53e8c34151a4ba48671b260660557cc6535279528b4d9",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "damage_types": [
+      "lightning"
+     ],
+     "only_if_zero": true
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature within 30 feet damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy",
+      "by_within_ft": 30
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Caught Bolt"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.thunder_swallowed_marrow.draw_the_nail": {
+   "text_sha256": "6cd97e4aa157956012ef0b968227535a22141d6e9dd4d469e77dba0216891803",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 25
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Caught Bolt"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "text": "One hostile creature you can see"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.thunder_swallowed_marrow.refined_a_longer_spark": {
+   "text_sha256": "2a55346265896c73b1c3b695d8eae7e33491a9d9361989ab9960aaa6733c515a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.thunder_swallowed_marrow.knuckle_flash"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 10,
+       "range_from_user": false,
+       "within_ft_of_first": 10,
+       "exclude_first": true,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "lightning"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.thunder_swallowed_marrow.refined_crooked_nail": {
+   "text_sha256": "0049c771340fff3abce2fe62e3f924bd2ea3b020839afb71e33a87d66363aa51",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.thunder_swallowed_marrow.draw_the_nail"
+     ],
+     "rows": {
+      "save": {
+       "on_fail": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "foundation.thunder_swallowed_marrow.perfected_every_rib_a_lightning_rod": {
+   "text_sha256": "ccc9161a4a5f1fcadd96132eb446a39851ca404dfcc9a7b462cb7234738cbe4b",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "every_rib_a_lightning_rod",
+     "label": "Every Rib a Lightning Rod",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "lightning"
+           ]
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.thunder_swallowed_marrow.storm_in_the_shin": {
+   "text_sha256": "40de12bed46d441703f47ae77417d114be2002796f6711e0d32e25381898b7fb",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.thunder_swallowed_marrow.generate_caught_bolt": {
+   "text_sha256": "77e7220bc9b7eb6c089eeb9242756d984231ce19b31203e2a9274174831411dc",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "features": {
+  "foundation.echo_bell_skull.bronze_lip": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "THUNDER"
+     ]
+    }
+   ]
+  },
+  "foundation.echo_bell_skull.generate_kept_note": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "technique_used",
+     "by": "enemy",
+     "by_within_ft": 30,
+     "voice": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "the_bell_without_a_tower"
+    }
+   ]
+  }
+ }
+}

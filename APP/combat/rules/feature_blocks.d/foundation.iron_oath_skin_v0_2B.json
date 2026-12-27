@@ -1,5 +1,16 @@
 {
  "features": {
+  "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PIERCING"
+     ]
+    }
+   ]
+  },
   "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
    "block": "generate",
    "resource": "foundation",
@@ -10,6 +21,18 @@
      "on": "self",
      "by": "enemy",
      "self": "beside_ally"
+    },
+    {
+     "event": "damaged",
+     "on": "ally",
+     "by": "enemy",
+     "subject": "marked Iron Ward",
+     "within_ft": 30
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Iron Oath Boundary"
     }
    ]
   },
@@ -32,28 +55,43 @@
       {
        "guarding_iron": 1
       }
-     ]
-    }
-   ]
-  },
-  "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
-   "block": "already_applied"
-  },
-  "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
-   "block": "d20_rewrite",
-   "rules": [
-    {
-     "name": "Iron Oath Boundary",
-     "while": "Iron Oath Boundary",
-     "against": [
-      "forced_movement",
-      "frightened",
-      "charmed",
-      "dominated",
-      "disarmed"
      ],
-     "op": "better",
-     "limit": "round"
+     "then": {
+      "success": [
+       {
+        "type": "stand_up",
+        "applies_to": "self"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Stand-Fast Witness",
+     "rolls": [
+      "save",
+      "check",
+      "attack"
+     ],
+     "who": "ally",
+     "range_ft": 30,
+     "roller": "marked Iron Ward",
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "guarding_iron": 1
+      }
+     ],
+     "then": {
+      "success": [
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ]
+     }
     }
    ]
   }

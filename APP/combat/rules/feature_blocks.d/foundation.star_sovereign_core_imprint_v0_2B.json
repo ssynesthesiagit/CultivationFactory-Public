@@ -1,14 +1,48 @@
 {
  "features": {
+  "foundation.star_sovereign_core_imprint_v0_2B.old_light_core_reserve": {
+   "block": "resistance",
+   "damage_types": [
+    "cold"
+   ],
+   "also": [
+    {
+     "block": "mark_caps",
+     "caps": {
+      "Star Mark": 1
+     }
+    }
+   ]
+  },
   "foundation.star_sovereign_core_imprint_v0_2B.generate_old_light": {
    "block": "generate",
    "resource": "foundation",
    "refresh": true,
+   "scope": {
+    "weapon": true
+   },
    "on": [
     {
      "event": "technique_paid",
      "by": "self",
      "scoped": true
+    },
+    {
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "Star-Sovereign Core State"
     }
    ]
   },
@@ -27,6 +61,25 @@
      "bonus": [
       "pb"
      ],
+     "costs": [
+      {
+       "old_light": 1
+      }
+     ]
+    },
+    {
+     "name": "Omen Witness",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "range_ft": 60,
+     "see": true,
+     "roller": "marked Star Mark",
+     "spend_mark": "Star Mark",
+     "op": "set",
+     "value": 1,
+     "reaction": true,
      "costs": [
       {
        "old_light": 1

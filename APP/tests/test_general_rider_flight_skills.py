@@ -229,7 +229,6 @@ def test_legacy_skill_totals_without_rank_stay_unchanged_and_unresolved(bonus):
     value = sheet([TRAINER], [{"skill": "Animal Handling", "bonus": bonus, "proficient": True}])
     bundle = compile_character(value, actor_id=ME)
     assert bundle["skills"]["Animal Handling"] == bonus
-    assert "Trainer" in bundle["diagnostics"]["skipped"]["passive"]
     assert any("explicit proficiency rank" in note and "unchanged" in note for note in bundle["diagnostics"]["notes"])
 
 

@@ -1,81 +1,105 @@
 {
  "mechanics": {
-  "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard": {
-   "text_sha256": "b125bd05365f927a6409070acfdf62fbb0a4625517bfb77c59d94b912daad9f5",
+  "foundation.dream_mirror_soul_anchor_v0_2B.mirror_root_reserve": {
+   "text_sha256": "5819d6dc1a5b4eeb68feb3e734095e04d6c20e3e1f413f00906dab6bcf0d0bad",
+   "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You take damage.",
-    "classification": {
-     "kinds": [
-      "damaged"
-     ]
-    }
+    "economy": "passive"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Mirror Trace"
-     }
-    ]
-   ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb+key",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2102"
-    }
-   ],
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
+   "text_sha256": "5a8db592cd15da97bc7956bdd68a236990570733130edc10e849954cc8d9b0c5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.reflection_cut": {
-   "text_sha256": "6fc7a2fc866e077dd2b568b03ca144cb5a87a5d9fd35c974da14ad10d94c9f35",
+   "text_sha256": "f3ce6b7acc496a8c3eb050673126967d5fe06f7c83df50c51ff3c8359115ebf6",
    "effects": [
     {
      "type": "extra_damage",
+     "on_hit_bonus": null,
      "applies_to": "target",
-     "formula": "pb",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
      "damage_types": [
       "psychic",
       "force"
-     ]
+     ],
+     "owner_chooses_type": true
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     },
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
     }
    ],
+   "options": [],
    "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "that later hit or damaging effect",
+    "trigger": "You hit a hostile creature or it fails a save against you.",
     "trigger_reading": [
      {
-      "kind": "own_hit"
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy"
+      }
      },
      {
       "kind": "creature_save_failed",
       "where": {
-       "by": "self"
+       "by": "self",
+       "on": "enemy"
       }
      }
     ]
    },
    "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "that later hit or damaging effect"
+    "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
@@ -86,76 +110,147 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "that later hit or damaging effect"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.dream_mirror_soul_anchor_v0_2B.generate_mirror_trace": {
-   "text_sha256": "a2d76af1c629530f1df82673df341891180080403593a678d63b26ba318c81d3",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null,
-    "trigger_events": null,
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": "round",
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    },
-    "trigger_reading": null
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.dream_mirror_soul_anchor_v0_2B.mirror_step_reflex": {
-   "text_sha256": "cb636774f35b0387bd39a6a5b0c813a5b155bc1f41a5d6c954f51b697a7bac54",
-   "effects": [],
+  "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard": {
+   "text_sha256": "0136b8977947868982aed7b3dd7d973144f168680afdd8a5ca620a992c7cbd36",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
+    }
+   ],
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you spend Mirror Trace on False-Image Guard."
+    "economy": "reaction",
+    "trigger": "You take damage.",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
-   "cost": null,
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace"
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness": {
+   "text_sha256": "c4ab56d4872dfc108c857b377fd87301ff3390898ad3ff6d6b2a306c6a00917a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
    },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Mirror Trace"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.truth_behind_the_mask": {
+   "text_sha256": "ecc7c7543058602b7335b29743b9b05d1c9290cee71d0bfcf715b3bb5b292470",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
+     ],
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.dream_mirror_soul_anchor_v0_2B.mirror_step_reflex": {
+   "text_sha256": "10532b36cd0c781d9523b416965f1ca60b331571a94059ce82d45ba3dacc085d",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -164,26 +259,24 @@
      ],
      "effects": [
       {
-       "type": "movement",
+       "type": "rider_step",
        "applies_to": "self",
-       "distance_ft": 10,
-       "no_opportunity_attacks": true,
-       "formula": "none",
-       "flat": 0
+       "distance_ft": 15,
+       "no_oa": true,
+       "label": "Mirror-Step Reflex"
       }
      ]
     }
    ]
   },
   "foundation.dream_mirror_soul_anchor_v0_2B.dream_mirror_domain": {
-   "text_sha256": "f503635065b2fe1779edfaa40c180006bf182349d74b1e4a76e2abf6579b0a06",
-   "area": {
-    "shape": "emanation",
-    "size_ft": 30,
-    "centered_on_self": true,
-    "follows_owner": true
-   },
+   "text_sha256": "d35a33945776f8fe4e69b10dbe924f420d5ad13cd76fc71372583f675d3202e5",
    "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
     {
      "type": "state",
      "name": "Dream-Mirror Domain",
@@ -197,151 +290,60 @@
      "follows_owner": true,
      "duration": "one_minute",
      "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "ally",
+     "within_ft": 30,
+     "while": "Dream-Mirror Domain",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "invisible",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "button": true
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Mirror Trace + 2 CP"
-     }
-    ]
-   ],
-   "use_limit": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
    "duration": {
     "kind": "minutes",
     "amount": 1,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.dream_mirror_soul_anchor_v0_2B.reflection_cut"
-     ],
-     "effects": [
-      {
-       "type": "if_state",
-       "applies_to": "self",
-       "names": [
-        "Dream-Mirror Domain"
-       ],
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "inherit_damage_type": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "of": [
-      "foundation.dream_mirror_soul_anchor_v0_2B.false_image_guard"
-     ],
-     "effects": [
-      {
-       "type": "if_state",
-       "applies_to": "self",
-       "names": [
-        "Dream-Mirror Domain"
-       ],
-       "effects": [
-        {
-         "type": "damage_modifier",
-         "applies_to": "self",
-         "formula": "pb"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "of": [
-      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
-     ],
-     "rewrite": {
-      "plus": {
-       "Dream-Mirror Domain": [
-        "pb"
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "foundation.dream_mirror_soul_anchor_v0_2B.truth_behind_the_mask": {
-   "text_sha256": "76ddcbdc3d1b8fbcb6ba350f527ee1b4c24269a6a26a1d67b3c332f2a0fd4deb",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
-   "area": null,
-   "cost": null,
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "modifier": null,
-   "upgrades": [
-    {
-     "of": [
-      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
-     ],
-     "plus": "pb"
-    }
-   ]
-  },
-  "foundation.dream_mirror_soul_anchor_v0_2B.stable_true_name": {
-   "text_sha256": "31c523e2962bb486e3996303241f273bf53c94252d412372cad8546819e7fa07",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
-   "area": null,
-   "cost": null,
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "modifier": null,
-   "upgrades": [
-    {
-     "of": [
-      "foundation.dream_mirror_soul_anchor_v0_2B.true_name_witness"
-     ],
-     "plus": "pb"
-    }
-   ]
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

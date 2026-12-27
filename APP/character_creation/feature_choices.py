@@ -102,7 +102,8 @@ def pool(feature_id):
 def _taken(built):
     out = {}
     for feature_id, value in (built or {}).items():
-        out.setdefault(pool(feature_id), set()).update([value["choice"], *value["choice"].split("+")])
+        if feature_id in contracts():  # a choice the rules no longer ask for is none
+            out.setdefault(pool(feature_id), set()).update([value["choice"], *value["choice"].split("+")])
     return out
 
 
@@ -122,17 +123,9 @@ def menu(features, existing=None):
 
 
 def owed(sheet):
-    """The owned features that take a build pick and have none recorded: Path features, Insights, talents, and from Core Formation
-    the one Refined expression of a Foundation that has the player choose it."""
-    from non_aspect_authority.foundation_features import expression_choice
-    from non_aspect_authority.foundation_mechanics import stage_at
-
+    """The owned features that take a build pick and have none recorded: Path features, Insights and talents."""
     paths = sheet.get("path_and_subpath") or {}
-    foundation = sheet.get("foundation") or {}
-    cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
     owned = list(paths.get("path_feature_record_ids") or [])
-    if stage_at(foundation.get("stage"), cl) in ("Refined", "Perfected"):
-        owned.append(expression_choice(foundation.get("foundation_id")))
     block = sheet.get("aspects_and_talents") or {}
     owned += block.get("cultivation_insight_record_ids") or []
     # "<talent>#<part>" is the choice of one part of a talent.

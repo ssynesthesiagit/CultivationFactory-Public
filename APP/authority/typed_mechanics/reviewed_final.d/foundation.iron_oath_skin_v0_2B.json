@@ -1,46 +1,69 @@
 {
  "mechanics": {
-  "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
-   "text_sha256": "4106e91c6aacdf22dc10c66c92c18c27bbc00fd0255fadbde57e9a3070547218",
+  "foundation.iron_oath_skin_v0_2B.declare_protected_subject": {
+   "text_sha256": "9064e3a6dd800761344192f92dfb86016e28bdb7255419453959c94ddee1b7cd",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "exclude_self": true,
+     "sight": false,
+     "requires_perception": true,
+     "count": 1,
+     "range_ft": 30,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Iron Ward",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
    "modifier": null,
-   "effects": [],
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Once per round, after a hostile attack or technique damages you while you are defending a declared protected subject and you remain conscious."
+    "button": true
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
+   "area": null,
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": "once_per_turn",
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.iron_oath_skin_v0_2B.iron_oath_guard": {
-   "text_sha256": "0fb36afdddbfb30681dad6783ae0dcf14e4d5f1f01c8f928c44e04261ae9bdc3",
-   "modifier": null,
+   "text_sha256": "0ed8bfa7353ac7ec1322244b752da1e6399dda519d053def3c882296184e4733",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "ally",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You or an ally within 5 feet of you takes damage while defending a declared protected subject.",
+    "trigger": "You or an ally within 5 feet of you takes damage.",
     "trigger_reading": {
      "kind": "ally_damaged",
      "includes_self": true,
@@ -51,6 +74,7 @@
     "kind": "feet",
     "feet": 5
    },
+   "area": null,
    "cost": [
     [
      {
@@ -61,141 +85,106 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "declared protected subject"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
-   "text_sha256": "a81f3ebdfba7d40cf65ade7237dfdaa79367142f9f1537bf5791c1e6b4b2fc8b",
+  "foundation.iron_oath_skin_v0_2B.oath_mark_strike": {
+   "text_sha256": "1ba55279e98dde688e8bc9cda8add14f2574fe0187bbee0e3823500600c601b5",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "damage_types": [
+      "force"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "direction": "away",
+     "distance_ft": 10
+    }
+   ],
+   "options": [],
    "modifier": null,
-   "effects": [],
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type"
+    "trigger": "You hit an enemy or it fails a save against you after harming your side.",
+    "trigger_reading": [
+     {
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy",
+       "subject": "hurt_team"
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "subject": "hurt_team"
+      }
+     }
+    ]
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Guarding Iron"
+      "text": "1 Guarding Iron"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.iron_oath_skin_v0_2B.oath_skin_mantle": {
-   "text_sha256": "c1109d49acf94381bc6d6c539c52061407c85fc12ef9d021239b746532ead4f9",
-   "modifier": null,
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "on": "self",
-     "by": "enemy",
-     "self": "beside_ally",
-     "limit": "once_per_round",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "pb"
-      }
-     ]
-    }
-   ],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you generate Guarding Iron while defending a declared protected subject."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.iron_oath_skin_v0_2B.declare_protected_subject": {
-   "text_sha256": "f76e58e37463716a24066624e1c9f1fe6b1b16b6616f8a46ac90ed9a455b3bb4",
-   "modifier": null,
-   "activation": {
-    "economy": "no_action",
-    "trigger": "When your protected duty appears."
-   },
-   "cost": [],
-   "use_limit": null,
-   "effects": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "target": {
-    "text": "Self"
-   },
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.iron_oath_skin_v0_2B.iron_interposition": {
-   "text_sha256": "051f28709b5c952aef354893e57f2a5aebb0c07dabe3663f7b5a5fc5f7cfd60d",
-   "effects": [],
-   "options": null,
-   "modifier": null,
-   "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "area": null,
-   "cost": null,
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
    "after": null,
    "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.iron_oath_skin_v0_2B.iron_interposition": {
+   "text_sha256": "5d4bee4e4cd8da91eb88bbc7f00b1a591673f3c13b2317fa9f118997bf5e8461",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -205,107 +194,67 @@
      "plus": "pb",
      "effects": [
       {
-       "type": "rider_step",
+       "type": "movement",
        "applies_to": "self",
        "distance_ft": 5,
-       "label": "Iron Interposition"
+       "no_opportunity_attacks": true,
+       "optional": true
       }
      ]
     }
    ]
   },
   "foundation.iron_oath_skin_v0_2B.scar_ledger_defense": {
-   "text_sha256": "1ad1edd9ba20bcff21e2b490b86c81ff956a6cf33057f60bcb08ac2abee5bdfd",
+   "text_sha256": "2c26fab8873115b2b60d28124fb0b09ab834260116bcc762c74fd4f2b8a64a9f",
    "effects": [],
-   "options": null,
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
    "area": null,
-   "cost": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
    "after": null,
    "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "foundation.iron_oath_skin_v0_2B.stand_fast_witness"
      ],
-     "plus": "pb"
+     "plus": "pb",
+     "rewrite": {
+      "then": {
+       "always": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     }
     }
    ]
   },
-  "foundation.iron_oath_skin_v0_2B.oath_mark_strike": {
-   "text_sha256": "66527b7b18480df8e4bf361b463d24d71bb7eba40b36fe70466a5c573a8f0043",
+  "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
+   "text_sha256": "49ed9e7a71d949da89978d370efc243b3d3ce865d14d8524088cd44fbb36a762",
    "effects": [
     {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "formula": "pb",
-     "inherit_damage_type": true
-    }
-   ],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
-    "trigger_reading": [
-     {
-      "kind": "own_hit",
-      "where": {
-       "subject": "hurt_team"
-      }
-     },
-     {
-      "kind": "creature_save_failed",
-      "where": {
-       "by": "self",
-       "subject": "hurt_team"
-      }
-     }
-    ]
-   },
-   "range": null,
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Guarding Iron"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "free": true
-  },
-  "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
-   "text_sha256": "9c1a530165a2a35e8bb38e2486a7017b21c17210f90fb065d6fde87e2cee6dd1",
-   "effects": [
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
     {
      "type": "state",
      "name": "Iron Oath Boundary",
@@ -318,79 +267,146 @@
      "applies_to": "creatures_in_area",
      "follows_owner": true,
      "duration": "one_minute",
-     "triggers": []
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "ally",
-     "formula": "pb",
-     "distance_ft": 15
+     "inside": [
+      {
+       "id": "iron_oath_boundary",
+       "who": "ally",
+       "name": "Iron Oath Boundary",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement",
+          "frightened",
+          "charmed"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       }
+      }
+     ],
+     "triggers": [
+      {
+       "name": "Iron Oath Boundary",
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "bonus_action"
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": {
     "shape": "emanation",
-    "size_ft": 15,
+    "size_ft": 20,
     "centered_on_self": true,
     "follows_owner": true
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Guarding Iron + 2 CP"
-     }
-    ]
-   ],
-   "use_limit": "once_per_combat",
+   "cost": [],
+   "use_limit": "once_per_long_rest",
    "duration": {
     "kind": "minutes",
     "amount": 1,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.iron_oath_skin_v0_2B.iron_oath_guard"
-     ],
-     "effects": [
-      {
-       "type": "if_state",
-       "applies_to": "self",
-       "names": [
-        "Iron Oath Boundary"
-       ],
-       "effects": [
-        {
-         "type": "damage_modifier",
-         "applies_to": "self",
-         "formula": "pb"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "of": [
-      "foundation.iron_oath_skin_v0_2B.stand_fast_witness"
-     ],
-     "rewrite": {
-      "plus": {
-       "Iron Oath Boundary": [
-        "pb"
-       ]
-      }
-     }
-    }
-   ]
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
+   "text_sha256": "06d4903400583641f45abab16249211e6746609b2b0288243d159552bca6d68a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
+   "text_sha256": "6e2957694fec87cbb781bebd840954ac2b0af4ed4aed8f771638d25fd36f47b5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
+   "text_sha256": "8087a557b7f12763f87048de9fa1b7c9e676355bff357b4517c2060079bf81e8",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

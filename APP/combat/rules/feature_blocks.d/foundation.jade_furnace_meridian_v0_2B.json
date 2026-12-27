@@ -1,5 +1,20 @@
 {
  "features": {
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
+   "block": "foundations3_vessel",
+   "abilities": [
+    "CON"
+   ],
+   "against": [
+    "fire",
+    "poisoned",
+    "poison",
+    "miasma",
+    "furnace_backlash",
+    "contaminated_qi",
+    "technique_residue"
+   ]
+  },
   "foundation.jade_furnace_meridian_v0_2B.generate_furnace_heat": {
    "block": "generate",
    "resource": "foundation",
@@ -8,6 +23,11 @@
      "event": "technique_paid",
      "by": "self",
      "scoped": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "jade_furnace_meridian_cycle"
     }
    ]
   },
@@ -32,20 +52,6 @@
      ],
      "reaction": true
     }
-   ]
-  },
-  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
-   "block": "foundations3_vessel",
-   "abilities": [
-    "CON"
-   ],
-   "against": [
-    "poisoned",
-    "poison",
-    "miasma",
-    "furnace_backlash",
-    "contaminated_qi",
-    "technique_residue"
    ]
   }
  }

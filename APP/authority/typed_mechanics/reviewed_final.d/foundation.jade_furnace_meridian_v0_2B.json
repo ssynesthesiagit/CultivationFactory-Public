@@ -1,54 +1,62 @@
 {
  "mechanics": {
-  "foundation.jade_furnace_meridian_v0_2B.generate_furnace_heat": {
-   "text_sha256": "5aa9ab93f3ee8f8aa1f86cf9f3820fccf4aceb8ea8e3ffc7637dd07fe345e388",
-   "modifier": null,
+  "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure": {
+   "text_sha256": "d46389f6511c598cabe58c0edf7a3bedb8d350a7a7df0b25700035d7ce38b5cc",
    "effects": [
     {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:434",
-     "origin": "model_v2"
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "scoped": true,
+     "least": 2,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "evidence": "cp"
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you pay CP for a Foundation-aligned technique, refinement, talisman, formation, medicine, purification, or body-as-cauldron method with final CP cost 1 or higher, and that event resolves."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self resource"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard": {
-   "text_sha256": "4c35b3f77de4bc1b225ee2673a81377083bfbd07b72882bf5200246fbc194a4f",
-   "modifier": null,
+   "text_sha256": "18d3002325838af8168a5c68144a0e4e33e7ac0b984684fd131697814aada821",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier"
     },
     {
      "type": "damage_modifier",
@@ -59,19 +67,20 @@
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "the triggering damage, or an eligible Constitution save",
+    "trigger": "You take damage or fail a Constitution save.",
     "trigger_reading": {
      "kind": "damaged"
     }
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
+   "area": null,
    "cost": [
     [
      {
@@ -82,148 +91,122 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
    "target": {
     "text": "Self"
    },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
-   "text_sha256": "5a67264014b82a966fd18c58177bbe4fdb4b9aa60ec729b8ad902f20164fd770",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while the Foundation is available."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.jade_furnace_meridian_v0_2B.refined_clean_residue_circulation": {
-   "text_sha256": "ee34e9e59e403470b674c52f6d8843f7ddd5c805447410472f65a5a1e3a51d47",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you spend Furnace Heat on any base spend."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release": {
+   "text_sha256": "123de0bffef5dc002643ddeb16ef3e4d799be2d62db7c9ec12eb6bcd05299ca7",
+   "effects": [
     {
-     "of": [
-      "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard"
+     "type": "on_event",
+     "event": "support",
+     "by": "self",
+     "scoped": true,
+     "paid": true,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
+      }
      ],
      "effects": [
       {
-       "type": "advantage",
+       "type": "add_support",
        "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [
-         "poisoned",
-         "poison",
-         "miasma",
-         "furnace_backlash",
-         "contaminated_qi",
-         "technique_residue"
-        ],
-        "abilities": [
-         "CON"
-        ]
-       },
-       "duration": "until_end_of_your_next_turn",
-       "on": "saving throws against poisoned, poison, miasma, furnace_backlash, contaminated_qi, technique_residue"
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
+     "paid": true,
+     "costs": [
+      {
+       "resource_id": "resource:foundation.furnace_heat",
+       "amount": 1
       }
      ],
-     "rewrite": {
-      "then": {
-       "always": [
-        {
-         "type": "advantage",
-         "applies_to": "self",
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "against": [
-           "poisoned",
-           "poison",
-           "miasma",
-           "furnace_backlash",
-           "contaminated_qi",
-           "technique_residue"
-          ],
-          "abilities": [
-           "CON"
-          ]
-         },
-         "duration": "until_end_of_your_next_turn",
-         "on": "saving throws against poisoned, poison, miasma, furnace_backlash, contaminated_qi, technique_residue"
-        }
-       ]
+     "effects": [
+      {
+       "type": "extra_damage",
+       "on_hit_bonus": null,
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       },
+       "inherit_damage_type": true
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "amount": -10,
+       "duration": "until_start_of_your_next_turn"
       }
-     }
+     ]
     }
-   ]
-  },
-  "foundation.jade_furnace_meridian_v0_2B.refined_jade_furnace_core": {
-   "text_sha256": "68623653a41f52da98ba52c2236dc4bc29e1696b181ea6d294a159d9a222a3bc",
+   ],
+   "options": [],
    "modifier": null,
-   "effects": [],
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active after the Foundation is Refined."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "special",
+    "text": "Technique range"
    },
+   "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
    "target": {
-    "text": "Self"
+    "text": "One affected target or value"
    },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.refined_jade_furnace_core": {
+   "text_sha256": "fdabe5c1263e645383ac954af974c6c150f6fab07696fada02f83cf0dca76618",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -279,126 +262,85 @@
     }
    ]
   },
-  "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure": {
-   "text_sha256": "22a0acdc7f6111c1771df5abd297b4046b24aa2b549ad4031f053ea055bff58a",
+  "foundation.jade_furnace_meridian_v0_2B.refined_clean_residue_circulation": {
+   "text_sha256": "f79f3098aff12891e2d5d097c085188d8e853298d52ea5d8143a231d07128a23",
+   "effects": [],
+   "options": [],
    "modifier": null,
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "technique_paid",
-     "by": "self",
-     "scoped": true,
-     "least": 2,
-     "costs": [
-      {
-       "resource_id": "resource:foundation.furnace_heat",
-       "amount": 1
-      }
-     ],
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "evidence": "cp"
-      }
-     ]
-    }
-   ],
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "One qualifying CP expenditure"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release": {
-   "text_sha256": "40dc726c78e1c091214e470033d49ab3b055f41aba5a92d98361bbe4364d34ea",
-   "modifier": null,
-   "effects": [
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
     {
-     "type": "on_event",
-     "event": "support",
-     "by": "self",
-     "scoped": true,
-     "paid": true,
-     "costs": [
-      {
-       "resource_id": "resource:foundation.furnace_heat",
-       "amount": 1
-      }
+     "of": [
+      "foundation.jade_furnace_meridian_v0_2B.banked_furnace_expenditure",
+      "foundation.jade_furnace_meridian_v0_2B.jade_furnace_release"
      ],
-     "effects": [
+     "to_events": [
       {
-       "type": "add_support",
+       "type": "remove_condition",
        "applies_to": "self",
-       "formula": "pb+key"
+       "condition": "poisoned"
+      },
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
       }
      ]
     },
     {
-     "type": "on_event",
-     "event": "damaged",
-     "by": "self",
-     "on": "enemy",
-     "scoped": true,
-     "paid": true,
-     "costs": [
-      {
-       "resource_id": "resource:foundation.furnace_heat",
-       "amount": 1
-      }
+     "of": [
+      "foundation.jade_furnace_meridian_v0_2B.furnace_vent_guard"
      ],
      "effects": [
       {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb+key",
-       "inherit_damage_type": true
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "poisoned"
+      },
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
       }
-     ]
+     ],
+     "rewrite": {
+      "then": {
+       "always": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "poisoned"
+        },
+        {
+         "type": "healing",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     }
     }
-   ],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Technique range"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "One affected target or value"
-   },
-   "automation_coverage": "FULL"
+   ]
   },
   "foundation.jade_furnace_meridian_v0_2B.perfected_jade_furnace_meridian_cycle": {
-   "text_sha256": "c50a2a696d55b0dfc2de5109aa831e68cf4391665d3581d1b9124d121a3cde68",
-   "modifier": null,
+   "text_sha256": "3f65f2a2a98f4edcf7c7a9a02a03421fb53e5baeb2a6e79243891728ce0e846d",
    "effects": [
     {
      "type": "temp_hp",
@@ -407,7 +349,7 @@
     },
     {
      "type": "state",
-     "name": "Jade Furnace Meridian Cycle",
+     "name": "jade_furnace_meridian_cycle",
      "label": "Jade Furnace Meridian Cycle",
      "applies_to": "self",
      "duration": "one_minute"
@@ -415,11 +357,11 @@
     {
      "type": "on_event",
      "event": "technique_paid",
-     "while": "Jade Furnace Meridian Cycle",
+     "while": "jade_furnace_meridian_cycle",
      "by": "self",
      "scoped": true,
      "own_turn": true,
-     "least": 2,
+     "least": 4,
      "limit": "once_per_turn",
      "effects": [
       {
@@ -429,34 +371,123 @@
        "evidence": "cp"
       }
      ]
+    },
+    {
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "fire"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "poisoned",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
    "range": {
     "kind": "self",
     "feet": 0
    },
-   "target": {
-    "text": "Self"
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.jade_furnace_meridian_frame": {
+   "text_sha256": "2c6a5fd59b305f22092c8ea7ccf8adeadecc0ed1c4f1cebc121ec909c1907311",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
    },
    "area": null,
+   "cost": [],
+   "use_limit": null,
    "duration": {
-    "kind": "one_minute"
+    "kind": "instant"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Once per long rest"
-     }
-    ]
-   ],
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.jade_furnace_meridian_v0_2B.generate_furnace_heat": {
+   "text_sha256": "40ac644a1c202162e188f239d35a59851661b52964110724874fb1be9a11415e",
+   "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "action",
-    "trigger": "On your turn after the Foundation is Perfected.",
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
-   "use_limit": "once_per_long_rest",
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   }
  }

@@ -243,7 +243,7 @@ def _gather_sources() -> list[dict]:
     if {row["id"] for row in rows} & {row["id"] for row in additions}:
         raise ValueError("Owner-authored Subpath feature collides with a sealed mechanic")
     rows.extend(additions)
-    # Foundation features: the 30 playable Foundations' printed features,
+    # Foundation features: the playable Foundations' printed features,
     # by stage (non_aspect_authority/foundation_features.py reads the same verified catalog
     # records foundation_mechanics.py uses for initial/passive mechanics).
     from non_aspect_authority import foundation_features as ff
@@ -262,6 +262,14 @@ def _gather_sources() -> list[dict]:
                      "text": text, "aspect_id": None, "foundation_id": foundation_id, "stage": feature["stage"],
                      "source": {"path": provenance["path"], "line": provenance["line"],
                                 "file_sha256": provenance["file_sha256"], "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
+    from non_aspect_authority.book import methods
+
+    for method in methods().values():
+        for feature in method["features"]:
+            text = f"#### {feature['name']}\n\n{feature['text']}\n"
+            rows.append({"id": feature["id"], "name": feature["name"], "kind": "method_feature", "text": text, "aspect_id": None, "bible": True,
+                         "source": {"path": method["source"]["path"], "line": feature["line"], "end_line": feature["line"], "file_sha256": method["source"]["source_hash"],
+                                    "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
     return rows
 
 

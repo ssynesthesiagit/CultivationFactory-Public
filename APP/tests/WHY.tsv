@@ -10,7 +10,6 @@ APP/tests/test_a2_magma.py	Slag Grasp choice and Molten Ground begin-turn trigge
 APP/tests/test_a2_qi_subpaths_2_service.py	Explosive Pill formulas damage each creature and reload	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8317
 APP/tests/test_a2_qi_subpaths_3.py	Off-turn modifier lasts until reactor next turn start	APP/combat/effect_endings.py:token
 APP/tests/test_a2_qi_subpaths_four.py	Living Flame and Great Character scaling, saves and reminders	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9899
-APP/tests/test_a2_r11_foundations.py	Dragon-Wind, Dream-Mirror and Heaven-Tyrant foundation reactions	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:791
 APP/tests/test_a2r14_water_residual_contracts.py	Failed saves suffer Drowning Pressure; Abyssal row branches	APP/authority/bible/02_aspects_of_the_dao/79_water.md:106
 APP/tests/test_a2r_bone_general.py	Bone General reserves a slot and steps servants only with the insight	APP/authority/bible/02_aspects_of_the_dao/16_death.md:109
 APP/tests/test_a2_scoundrel_service.py	Wrong Place capped by proficiency; AI excludes allies	APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:102
@@ -107,9 +106,6 @@ APP/tests/test_forced_movement_reactions.py	Reactions shorten pushes and answer 
 APP/tests/test_forged_expiry.py	Forged augments expire; resistance ignore stays temporary	APP/combat/forged.py:mechanic_for
 APP/tests/test_forge_secondary_fit.py	Forge secondary effects fit base form only	APP/combat/forged.py:secondary_fit
 APP/tests/test_forge_source_contract.py	Forged designs save, reload and compile by identity	APP/combat/table_advance.py:forge_request
-APP/tests/test_foundation_initial_mechanics.py	Foundations start empty with explicit printed stage	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_state
-APP/tests/test_foundation_passive_mechanics.py	Foundation passives use printed formulas and conditions	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
-APP/tests/test_foundation_stages.py	Foundation stages grant cumulative printed features	APP/non_aspect_authority/foundation_features.py:features_for_stage
 APP/tests/test_friendly_fire_area_table.py	Area recipients follow printed friendly-fire scopes	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:61
 APP/tests/test_general_rider_flight_skills.py	Flight shares movement and expires by source; expertise replaces only the proficiency component in checks and sheet projections	APP/authority/Tianxia_Typed_Mechanics_Authority_R1.json
 APP/tests/test_gravity_canvas.py	Gravity areas trigger at turn start; speed becomes ten	APP/combat/typed_executor.py:block_speed
@@ -167,7 +163,6 @@ APP/tests/test_match_lock_wait.py	Busy match lock is waited for, not refused	APP
 APP/tests/test_menu_rank.py	Menu ranks by tactical tier before embedding fit	APP/combat/menu_rank.py:rank_menu
 APP/tests/test_menuspeed6_queries.py	Cached and fresh menu options match without recompute	APP/combat/read_queries.py:candidate_pass
 APP/tests/test_menu_variant_reachable.py	Every legal option stays reachable in menus	APP/agent_seats/menu_pages.py:slot_candidate_keys
-APP/tests/test_method_foundation_descriptor.py	Foundation rows match printed gate and CP cost	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_method_mechanics_authority.py	Every Method uses one causal resource calculation	APP/non_aspect_authority/method_mechanics.py:compile_method_mechanics
 APP/tests/test_mgr_t14_garden_sum.py	Garden activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_mgr_t14_heartfire_mandala_sum.py	Mandala activation grants signed temp HP once	APP/combat/factory_compiler.py:compile_character
@@ -177,7 +172,7 @@ APP/tests/test_mgr_t14_lunar_palace_sum.py	Moon Palace activation grants signed 
 APP/tests/test_mgr_t14_signed_incoming_damage.py	Damage-taken bonus adds to hit, not dropped	APP/combat/typed_reactions.py:defend
 APP/tests/test_mgr_t14_sound_base.py	Dampen Sound zones quiet hearing checks and thunder	APP/combat/typed_executor.py:_sound_dampening_mode
 APP/tests/test_mgr_t14_sword_in_hand.py	Sword in Hand replaces attack with wielded sword strike	APP/combat/factory_compiler.py:compile_character
-APP/tests/test_mgr_t15_close_moon_mirror_soul_vessel.py	Moon-Mirror soul vessel HP and alignment provenance	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
+APP/tests/test_mgr_t15_close_moon_mirror_soul_vessel.py	Moon-Mirror Soul Vessel adds one proficiency bonus of maximum HP, not one per level	APP/non_aspect_authority/foundation_mechanics.py:resolve_initial_foundation_mechanics
 APP/tests/test_mgr_t15_ferry_effective_level.py	Suppressed subpath features need effective level reached	APP/combat/subpath_acquisition.py:acquired_features
 APP/tests/test_mgr_t15_next_attack_spend.py	Next-attack Advantage grant spent by next roll only	APP/combat/gate2_engine.py:_resolve_attack_spec
 APP/tests/test_mgr_t15_subject_physical_routes.py	Forced movement counts physical squares, not terrain cost	APP/combat/granted_movement.py:routes
@@ -196,7 +191,6 @@ APP/tests/test_mod_formula_regression.py	Only key-ability modifier phrases type 
 APP/tests/test_mounts.py	Mounted rider and mount movement, saves and options	APP/combat/mounts.py:mount_of
 APP/tests/test_movereject1_maps.py	Seeded arena menus match preview routes	APP/combat/tabletop_service.py:state
 APP/tests/test_movereject1_table.py	Movement quotes survive table commits and cold reloads	APP/combat/tabletop_service.py:act
-APP/tests/test_mud_lotus_refined_recovery.py	Ally boons grant ally; Heartfire Surge choice kind sticks	APP/combat/typed_executor.py:block_save
 APP/tests/test_named_pool_structured_link.py	Structured resource references compile named pools	APP/combat/factory_compiler.py:_named_pools
 APP/tests/test_named_resources.py	Named Aspect, path and foundation pools placed and paid	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_notes1_character_notes.py	Character notes add, edit, delete and persist per character	APP/combat/tabletop_service.py:add_note
@@ -481,8 +475,7 @@ APP/tests/zone_condition_text.test.mjs	zone reader names every condition in plai
 APP/tests/zonehover.test.mjs	area hover tells the placed size and the effects	zones.js:zoneLook,zoneTooltip
 APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
 APP/tests/test_old_data.py	every sentence in the shipped data and every number typed in an ability is printed in the Bible or listed with a reason	APP/tests/printed_prose_allowlist.json
-APP/tests/test_foundation_powers.py	each Foundation's pool fills the printed ways and each power that spends it gives the printed numbers in a real fight	APP/combat/pressure.py; typed_reactions.py; reviewed_final.d/foundation.*.json
-APP/tests/test_foundation_states.py	Each one-minute Perfected Foundation state adds its printed amounts while it lasts	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:183
+APP/tests/test_foundations.py	A Foundation or Circulation in the book that a fight does not have, never fills or spends its pool, gives other numbers than printed, or breaks down when used	APP/authority/typed_mechanics/reviewed_final.d; APP/combat/rules/feature_blocks.d; APP/non_aspect_authority/foundation_mechanics.py; APP/combat/typed_reactions.py
 APP/tests/test_hit_rider_powers.py	powers that add damage, a condition or a choice to a hit do so in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d/powers.json
 APP/tests/test_guard_powers.py	powers that answer an attack or an ally in danger change the damage or outcome by the printed amount	APP/combat/typed_reactions.py; reviewed_final.d
 APP/tests/test_hit_rider_powers_2.py	the second table of powers that ride on a hit, a kill, a save or a spent mark does what the Bible prints in a real fight	APP/combat/typed_reactions.py; reviewed_final.d; feature_blocks.d
@@ -541,7 +534,6 @@ APP/tests/test_powers_vb_wards.py	needles, threads, shields, guardians, puppets 
 APP/tests/test_powers_xb_insights.py	Insights add saves, choices, reactions and paid dice as printed, one test per shared rule	APP/combat/d20_rewrite.py; APP/combat/effect_choose_from.py; APP/combat/typed_reactions.py; APP/combat/attack_modes.py
 APP/tests/test_powers_xa_insights.py	Insights answer pushes, payments and chosen parts as printed, one test per shared rule	APP/combat/typed_executor.py; APP/combat/paid_relocation.py; APP/combat/event_filters.py; APP/character_creation/feature_choices.py
 APP/tests/test_powers_we_shared.py	Walls, blessings, array pulses, changed shapes, Sources and paid add-ons act as printed, one test per shared rule	APP/combat/objects.py; APP/combat/blessings.py; APP/combat/effect_choose_from.py; APP/combat/terrain_materials.py
-APP/tests/test_powers_xc_foundations.py	Foundations add to support, answer events and read states as printed, one test per shared rule	APP/combat/typed_reactions.py; APP/combat/event_filters.py; APP/combat/typed_executor.py; APP/combat/save_adjustments.py
 APP/tests/test_powers_wb_paths.py	Qi Path powers count marks, fill named pools, call their creatures and move at Initiative as printed, one test per shared rule	APP/combat/typed_executor.py; APP/combat/typed_reactions.py; APP/combat/summons.py; APP/combat/penalty_instances.py
 APP/tests/test_powers_yj.py	Path features and Insights answer a set number of times, read pools and marks, and place things that can be broken, one test per shared rule	APP/combat/typed_reactions.py; APP/combat/event_filters.py; APP/combat/mark_limits.py; APP/combat/effect_cover.py; APP/combat/zones.py
 APP/tests/test_powers_wa_paths.py	Curses raise prices, blows wait for marks, forms raise a mark's limit, stones ring a target, and a bloodline gives only its own answers, one test per shared rule	APP/combat/cost_reductions.py; APP/combat/event_filters.py; APP/combat/mark_limits.py; APP/character_creation/feature_choices.py

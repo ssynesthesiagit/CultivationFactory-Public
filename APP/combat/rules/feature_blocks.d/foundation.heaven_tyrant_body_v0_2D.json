@@ -105,26 +105,6 @@
      ]
     }
    ]
-  },
-  "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
-   "block": "foundations3_vessel",
-   "checks": true,
-   "abilities": [
-    "STR",
-    "CON"
-   ],
-   "against": [
-    "pinned",
-    "slowed",
-    "bound",
-    "bound_limb",
-    "bound_footwork",
-    "bound_balance",
-    "held",
-    "held_fast",
-    "burdened",
-    "sky_pinned"
-   ]
   }
  }
 }

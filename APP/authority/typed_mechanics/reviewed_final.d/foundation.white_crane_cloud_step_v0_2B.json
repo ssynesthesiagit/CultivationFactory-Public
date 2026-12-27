@@ -1,179 +1,55 @@
 {
  "mechanics": {
-  "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
-   "text_sha256": "0950afb7df59341203864785e90c6de3685864428866fba1d3b1b15243271496",
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "formula": "pb+key"
-    },
-    {
-     "type": "stand_up",
-     "applies_to": "self"
-    }
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "On your turn while conscious."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Crane Breath"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.white_crane_cloud_step_v0_2B.perfected_cloud_crane_crossing": {
-   "text_sha256": "7584efe36b6d7d720f49f6e18f76194e837252c1afb57a3c9f877812c45fbf04",
-   "effects": [
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "formula": "cl+key"
-    },
-    {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": 10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
-    },
-    {
-     "type": "state",
-     "name": "Cloud-Crane Crossing",
-     "label": "Cloud-Crane Crossing",
-     "applies_to": "self",
-     "duration": "one_minute"
-    },
-    {
-     "type": "on_event",
-     "event": "moved",
-     "by": "self",
-     "own_turn": true,
-     "walked_ft": 10,
-     "limit": "once_per_turn",
-     "while": "Cloud-Crane Crossing",
-     "effects": [
-      {
-       "type": "disadvantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "opportunity_attack",
-        "side": "target"
-       },
-       "on": "Opportunity Attacks against you",
-       "expires_on": "END_OF_CURRENT_TURN"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "on": "enemy",
-     "once_group": "cloud_crane_hit",
-     "by": "self",
-     "own_turn": true,
-     "walked_ft": 10,
-     "limit": "once_per_turn",
-     "while": "Cloud-Crane Crossing",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "inherit_damage_type": true
-      }
-     ]
-    }
-   ],
+  "foundation.white_crane_cloud_step_v0_2B.cloud_step_crane_vessel": {
+   "text_sha256": "4afa5dc61a37edc9e7d7396e174242f6ab7447ebf12e4713914ac5a9a0a8d46d",
+   "effects": [],
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Once per long rest"
-     }
-    ]
-   ],
-   "use_limit": "once_per_long_rest",
-   "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
-   "text_sha256": "bd4405f133543f775c0b5735e645ac8770f74ed091c118227c73dcbcf29bc8ad",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.white_crane_cloud_step_v0_2B.light_body_recovery",
-      "foundation.white_crane_cloud_step_v0_2B.cloud_step_deflection",
-      "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut"
-     ],
-     "plus": "pb"
-    }
-   ]
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.white_crane_cloud_step_v0_2B.generate_crane_breath": {
+   "text_sha256": "a7ffa775e345f3ef59c245488175bb31395129fbf6ffddcde377eb61123bd488",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "foundation.white_crane_cloud_step_v0_2B.cloud_step_deflection": {
-   "text_sha256": "f243bb6c88ff8388f02641c7b544cc73ea53027d7d0d1c9855a8d322135ed990",
+   "text_sha256": "58a2d583ee742a2b4cf7a67e6d79149b0169e98199ab8bc9fc22c0b9a9b43061",
    "effects": [
     {
      "type": "ac_bonus",
@@ -190,14 +66,15 @@
      "only_if_miss": true
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "An attack hits you.",
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "A hostile attack hits you.",
     "trigger_reading": {
      "kind": "hit",
      "where": {
+      "by": "enemy",
       "self": [
        "not grappled",
        "not restrained",
@@ -207,7 +84,10 @@
      }
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
    "area": null,
    "cost": [
     [
@@ -219,43 +99,53 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut": {
-   "text_sha256": "18c8cb6b5915acb20bbfe216d58ad92211a03230ea72d1672709fe62337467b3",
+   "text_sha256": "dc3b1dd42d2fd6391cfdb91e543c63e23e0240a8df4fb24b61d1144447a30d4c",
    "effects": [
     {
      "type": "extra_damage",
      "applies_to": "target",
-     "formula": "pb+key",
-     "inherit_damage_type": true
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "inherit_damage_type": true,
+     "on_hit_bonus": null
     },
     {
-     "type": "movement",
+     "type": "rider_step",
      "applies_to": "self",
-     "mode": "move",
      "distance_ft": 5,
-     "no_opportunity_attacks": true
+     "no_oa": true,
+     "label": "Crane-Wing Cut"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "You hit a hostile creature after walking at least 10 feet on your turn.",
     "trigger_reading": {
      "kind": "own_hit",
      "where": {
+      "on": "enemy",
+      "own_turn": true,
       "walked_ft": 10
      }
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -267,13 +157,245 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
+  },
+  "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
+   "text_sha256": "a049c75cac668caef2a754a0e0c25390afba6338f4f0780205ea5fc887abd277",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "pb+key"
+    },
+    {
+     "type": "stand_up",
+     "applies_to": "self"
+    },
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 20,
+     "no_oa": true,
+     "label": "Light-Body Recovery"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "exclude_self": true,
+     "range_ft": 20,
+     "count": 1,
+     "sight": false,
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 20,
+       "beside_user": true,
+       "unwilling": false,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Crane Breath"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.white_crane_cloud_step_v0_2B.refined_open_cloud_knees": {
+   "text_sha256": "fc731d2db322156ecf5bad05eb893356605e4664e62621a7c9874868dcf05d8b",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
+   "text_sha256": "ea544c1a27b2e4584c23f5a0aafcf460ca0be70771cbc581aec8f24246e4f8f1",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut"
+     ],
+     "plus": "pb"
+    },
+    {
+     "of": [
+      "foundation.white_crane_cloud_step_v0_2B.light_body_recovery"
+     ],
+     "rows": {
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb+key"
+        },
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "foundation.white_crane_cloud_step_v0_2B.perfected_cloud_crane_crossing": {
+   "text_sha256": "ed1fabceb90dbf8cabf6a127c8bc2cc84766133d0f889b87092f75b80097d8e3",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "cloud_crane_crossing",
+     "label": "Cloud-Crane Crossing",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "cloud_crane_crossing",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.crane_breath",
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "on": "team",
+     "within_ft": 20,
+     "while": "cloud_crane_crossing",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       }
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": 10,
+       "expires_on": "END_OF_CURRENT_TURN"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "side": "target"
+       },
+       "on": "Opportunity Attacks against the creature",
+       "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

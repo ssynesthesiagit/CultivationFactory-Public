@@ -1,7 +1,214 @@
 {
  "mechanics": {
+  "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
+   "text_sha256": "7b27124dc7e31d543a7c11adfd99c10deab95226018bd0040e6d2bc9fb185ced",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key_ability_modifier",
+     "hostile_source_only": true
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "only_damage_types": [
+      "NECROTIC",
+      "POISON"
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A hostile creature damages you.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by": "enemy"
+     }
+    }
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": {
+    "text": "Self"
+   },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
+   "text_sha256": "349d0cb8d5f317d10d5f917e9c0a1eebb5592f35ae7d09a4573c08a435cf699c",
+   "effects": [],
+   "options": [
+    {
+     "label": "Push 10 feet",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 8
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away"
+      }
+     ]
+    },
+    {
+     "label": "No Reactions against you",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 8
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "deny_reactions_against",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "label": "Brace",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 8
+       },
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "on": "the next save against being moved, seized or knocked Prone",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "forced_movement",
+         "prone",
+         "grappled",
+         "restrained"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy",
+      "scoped": true,
+      "melee": true,
+      "within_ft": 5
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
+   "text_sha256": "98b00b8528a0fdca4bef754d864403e1a8ef3d161542afd74dd240ca0de43266",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You fail a Strength or Constitution check or save."
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Golden Sea Pulse"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
   "foundation.ancient_desolate_sacred_body_v0_2C.refined_golden_blood_root": {
-   "text_sha256": "2a403576131f3336703fedfcf093f742c740118efc56b74878ad84d991172346",
+   "text_sha256": "336473e6389888fe89dbde77f761982a5ee2a4073afbf2c1dd3ae2325f68758f",
    "effects": [
     {
      "type": "on_event",
@@ -23,239 +230,82 @@
         "next": true
        },
        "duration": "until_start_of_your_next_turn",
-       "on": "its next saving throw"
+       "on": "your next saving throw"
       }
      ]
     }
    ],
-   "options": null,
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": "This rider applies when this Foundation is Refined.",
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": {
-    "text": "Self"
-   },
-   "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
-   "text_sha256": "18756e511f987b89e414c5e7bfa4d0f03d2b47fecb2b0827cfcc252ea8504d8c",
-   "effects": [
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "2*pb+key",
-     "hostile_source_only": true
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb",
-     "only_damage_types": [
-      "NECROTIC",
-      "POISON"
-     ]
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "You take hostile damage.",
-    "trigger_reading": {
-     "kind": "damaged"
-    }
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Golden Sea Pulse"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
-   "text_sha256": "d1a4b3c3f9b81c85abb48c28a1da0cb12868c4d6250305891929ddb9f8604c8e",
-   "effects": [
-    {
-     "roll_target": {
-      "kind": "save"
-     },
-     "type": "attack_modifier",
-     "applies_to": "self",
-     "formula": "pb+key",
-     "on": "fail a Strength or Constitution saving throw",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:88"
-    }
-   ],
-   "activation": {
-    "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "when you would fail an eligible Strength or Constitution ability check or saving throw against forced movement, being knocked Prone, being Grappled, being Restrained, hostile body suppression, curse-pressure, possession-pressure, poison-pressure, exhaustion-pressure, or a similar effect that tries to seize or collapse your body"
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Golden Sea Pulse"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
-   "text_sha256": "b3b2059c1bd3b9b3ed096659710ac0c997530f008bf60a1605c1dfc03210379e",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "after you hit with a qualifying close-range or body-bound Saint-Body expression",
-    "trigger_reading": {
-     "kind": "own_hit",
-     "where": {
-      "scoped": true,
-      "melee": true,
-      "within_ft": 5
-     }
-    }
-   },
-   "range": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Golden Sea Pulse"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "free": true,
-   "options": [
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.refined_pressure_becomes_method": {
+   "text_sha256": "13accce1a63d3b2b9047a6f18d3701dcc1642ba6f21b4a0e84801290737796b2",
+   "effects": [
     {
-     "label": "Push 5 feet",
+     "type": "on_event",
+     "event": "pool_gained",
+     "by": "self",
+     "pool": "resource:foundation.golden_sea_pulse",
+     "gained_by": [
+      "creature_save_failed",
+      "creature_save_succeeded"
+     ],
      "effects": [
       {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb+key",
-       "inherit_damage_type": true
+       "type": "stand_up",
+       "applies_to": "self"
       },
       {
-       "type": "if_size_at_most",
-       "larger": 1,
-       "effects": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "direction": "away"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "No Reactions against you",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb+key",
-       "inherit_damage_type": true
-      },
-      {
-       "type": "deny_reactions_against",
-       "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next save against being moved, seized or knocked Prone",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb+key",
-       "inherit_damage_type": true
-      },
-      {
-       "type": "advantage",
+       "type": "rider_step",
        "applies_to": "self",
-       "duration": "until_start_of_your_next_turn",
-       "on": "the next save against being moved, seized or knocked Prone",
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [
-         "forced_movement",
-         "prone",
-         "grappled",
-         "restrained"
-        ]
-       }
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Pressure Becomes Method"
       }
      ]
     }
-   ]
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.perfected_sacred_body_wake": {
-   "text_sha256": "9f06ab2a5fb2a2b4448471e75c5fa2ac7ec649c88116de671d357eb7bc838d25",
+   "text_sha256": "5e386fb9f8740671b2a91d9714bc2903b0d2990ed200f9868e8527067aec4148",
    "effects": [
     {
      "type": "temp_hp",
@@ -263,31 +313,25 @@
      "formula": "cl+key"
     },
     {
+     "type": "state",
+     "applies_to": "self",
+     "name": "sacred_body_wake",
+     "label": "Sacred Body Wake",
+     "duration": "one_minute"
+    },
+    {
      "type": "advantage",
      "applies_to": "self",
      "roll_target": {
       "kind": "save",
       "next": false,
-      "against": [
-       "forced_movement",
-       "prone",
-       "grappled",
-       "restrained",
-       "poisoned",
-       "exhaustion",
-       "paralyzed",
-       "stunned",
-       "incapacitated",
-       "possessed",
-       "cursed"
-      ],
       "abilities": [
        "STR",
        "CON"
       ]
      },
      "duration": "one_minute",
-     "on": "saving throws against forced_movement, prone, grappled, restrained, poisoned, exhaustion, paralyzed, stunned, incapacitated, possessed, cursed"
+     "on": "Strength and Constitution saves"
     },
     {
      "type": "stance",
@@ -313,57 +357,121 @@
      ]
     },
     {
-     "type": "ends_if_incapacitated",
-     "applies_to": "self",
-     "duration": "one_minute"
-    },
-    {
-     "type": "check_against",
-     "applies_to": "self",
-     "abilities": [
-      "STR",
-      "CON"
-     ],
-     "against": [
-      "forced_movement",
-      "prone",
-      "grappled",
-      "restrained",
-      "poisoned",
-      "exhaustion",
-      "paralyzed",
-      "stunned",
-      "incapacitated",
-      "possessed",
-      "cursed"
-     ],
-     "mode": "ADVANTAGE",
-     "duration": "one_minute"
+     "type": "zone",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "bonus_action"
    },
-   "range": null,
-   "area": null,
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Golden Sea Pulse"
-     }
-    ]
-   ],
-   "use_limit": null,
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
    "duration": {
-    "kind": "instant",
-    "amount": null,
+    "kind": "minutes",
+    "amount": 1,
     "concentration": false
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
+   "text_sha256": "76977b075ed0371a2e2693c5db0b41d5a02e8a70b28470844c09f3d59a599204",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.ancient_desolate_sacred_body_v0_2C.generate_golden_sea_pulse": {
+   "text_sha256": "f077d1bef21a0ffb79e2bf677dfe581332fab4d89cacd5d328c8952fdf0574c5",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   }
  }

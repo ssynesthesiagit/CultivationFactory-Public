@@ -1,0 +1,218 @@
+{
+ "mechanics": {
+  "method.107.circulation_call_the_advance": {
+   "text_sha256": "ff36b476cdabdfe868a0ea9758179ce0676e8fe9bd5842e5adf7ea7578a574fd",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.stamina",
+     "limit": "once_per_round",
+     "once_group": "siege_advance",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Call the Advance"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "once_group": "siege_call",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "requires_perception": true,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "hits": {
+      "least": 3,
+      "anyone": true
+     },
+     "limit": "once_per_round",
+     "once_group": "siege_third",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.107.great_circulation_bring_down_the_gate": {
+   "text_sha256": "506a4f2c6126392948725939d9e0cbd24ae41709e4fdca37c311486ddb113ea3",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.107.circulation_call_the_advance"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.stamina",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "siege_left",
+         "label": "Left Foot",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "paid",
+       "by": "self",
+       "own_turn": true,
+       "spent": "resource:core.qi",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "siege_right",
+         "label": "Right Foot",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "condition_gained",
+       "by": "self",
+       "on": "enemy",
+       "condition": "prone",
+       "answers_own": true,
+       "of": [
+        "method.107.circulation_call_the_advance"
+       ],
+       "limit": "once_per_round",
+       "once_group": "siege_gate",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "choose": false,
+         "range_ft": 10,
+         "range_from_user": false,
+         "within_ft_of_first": 10,
+         "exclude_first": true,
+         "sight": false,
+         "effects": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "states": [
+            "2 of siege_left|siege_right"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count_formula": "pb",
+              "sides": 6
+             },
+             "damage_types": [
+              "thunder"
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "formula": "pb",
+             "damage_types": [
+              "thunder"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

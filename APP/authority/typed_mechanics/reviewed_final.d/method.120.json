@@ -1,0 +1,132 @@
+{
+ "mechanics": {
+  "method.120.circulation_the_wick_is_yours": {
+   "text_sha256": "76c825620a0766875be7bb956300cba025fa8bc63f13529cb6de7983ade5d13a",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "once_group": "candle_soul_qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "formula": "pb"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.resonance",
+     "once_group": "candle_soul_resonance",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "formula": "pb"
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "3*pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.120.great_circulation_light_both_ends": {
+   "text_sha256": "470daa1a421dfa04ebc79cabde17ca422315ac74d1a5bdd950c55504518402fa",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.120.circulation_the_wick_is_yours"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "healing": {
+       "formula": "4*pb"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

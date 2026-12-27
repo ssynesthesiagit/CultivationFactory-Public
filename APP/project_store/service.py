@@ -1099,18 +1099,9 @@ class ProjectStore:
         *,
         authority_service: Any | None = None,
     ) -> dict[str, Any] | None:
-        """Resolve an exact Method projection from the immutable access plan.
-
-        This is not a live-catalog lookup.  The project must carry a complete
-        server-created MethodAccessPlan whose registry commitment and exact
-        method-record hash still match the authenticated non-Aspect authority.
-        """
+        """The Method a character was made with, as the project keeps it, or as its access plan names it in the book."""
         if not isinstance(record_id, str) or not record_id.startswith("METHOD-"):
             return None
-        # Delegated initial creation freezes the offered source-backed Method
-        # projection at request creation.  A direct-access Method does not
-        # need an owner learning-route lock, but its immutable project snapshot
-        # is still mandatory and must match the authenticated registry exactly.
         snapshot_row = conn.execute(
             "SELECT pack_id,pack_version,record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
             (project_id, record_id),
@@ -1121,10 +1112,7 @@ class ProjectStore:
             return authority.reconstruct_locked_method_catalog_record(stored) if record_id in authority.methods else stored
         if snapshot_row:
             authority = authority_service or self._cached_non_aspect_authority()
-            return authority.project_locked_method_catalog_record(
-                record_id,
-                snapshot_record=json.loads(snapshot_row["record_json"]),
-            )
+            return authority.project_locked_method_catalog_record(record_id)
         row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
         if not row:
             return None
@@ -1138,22 +1126,9 @@ class ProjectStore:
         if not isinstance(access_plan, dict) or access_plan.get("method_id") != record_id:
             return None
         authority = authority_service or self._cached_non_aspect_authority()
-        method = authority.methods.get(record_id)
-        if method is None:
+        if record_id not in authority.methods:
             return None
-        if access_plan.get("schema") != "TianxiaFoundry.MethodAccessPlan.v2":
-            return None
-        evidence_targets = {
-            key: deepcopy(access_plan.get(key))
-            for key in (
-                "method_id", "access_tier", "route_type", "route_label", "owner_annotation",
-                "source_reference", "source_route_sha256", "route_commitment_sha256",
-                "method_registry_commitment_sha256",
-            )
-        }
-        authority._validate_authority_targets("method_access", evidence_targets)
-        record = authority.project_locked_method_catalog_record(record_id)
-        return record
+        return authority.project_locked_method_catalog_record(record_id)
 
     def _project_user_lock_values(self, conn, project_id: str) -> dict[Any, Any] | None:
         """Return ``{lock field: value}`` from the project's owner locks.

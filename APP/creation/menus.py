@@ -64,9 +64,11 @@ PATH_LINES = {
 
 def line(text: str, limit: int = 170) -> str:
     """The first sentence of a printed text."""
-    text = plain_text(text)
-    first = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
-    return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + "…"
+    return clip(re.split(r"(?<=[.!?])\s", plain_text(text), maxsplit=1)[0], limit)
+
+
+def clip(text: str, limit: int = 170) -> str:
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
 def pool_words(text: str) -> str:
@@ -188,7 +190,8 @@ class Menus:
             taught = [COMPACT_TO_CANONICAL[grant["path_id"]] for grant in row["explicit_ap_grants"] if grant["grants_attainment_points"]]
             shapes = row["per_path_resource_profiles"]
             words = ". ".join((f"{shape['resource_name']}: " if len(shapes) > 1 else "") + pool_words(line(shape["source_text"])) for shape in shapes)
-            self.methods.append({"id": key, "name": row["name"], "line": f"{words}. {plain(row['acquisition']['access_tier'])}.", "paths": taught,
+            turns = "".join(f"{each['name']}: {clip(plain_text(each['text']))} " for each in row["features"][:1])
+            self.methods.append({"id": key, "name": row["name"], "line": f"{turns}{words}. {plain(row['acquisition']['access_tier'])}.", "paths": taught,
                                  "narrow": any(shape["delta_proficiency_bonus_units"] < 0 for shape in shapes)})
         self.aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
@@ -327,7 +330,7 @@ class Menus:
 
     @lru_cache(maxsize=1)
     def foundations(self) -> list[dict[str, Any]]:
-        return [{"id": key, "name": row["display_name"], "line": line(fm.foundation_summary(row)), "group": row.get("grade") or ""} for key, row in fm.verified_foundation_records().items()]
+        return [{"id": key, "name": row["display_name"], "line": fm.foundation_in_short(row), "group": row.get("grade") or ""} for key, row in fm.verified_foundation_records().items()]
 
 
     def text(self, record_id: str) -> dict[str, str]:
@@ -346,7 +349,7 @@ class Menus:
             return {"name": self.names[record_id], "text": "\n\n".join(["It teaches you at once:", *(f"### {each['name']}\n{each['text']}" for each in taught)])}
         if record_id in self.rules.authority.methods:
             method = self.rules.authority.methods[record_id]
-            return {"name": method["name"], "text": method["source_text"]["description"]}
+            return {"name": method["name"], "text": method["text"]}
         if record_id in self.insights:
             return {"name": self.names[record_id], "text": insight_text(self.insights[record_id]["record"])}
         if record_id in self.treasures:

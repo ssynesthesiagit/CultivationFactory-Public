@@ -1,0 +1,124 @@
+{
+ "mechanics": {
+  "method.130.circulation_sound_the_plate": {
+   "text_sha256": "77d3ea3765df1bb860f1afa1e04b26d74dc1270f8e8fb80ba72f4ec0d559c090",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "unarmed"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -2,
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "marked Anvil Mark"
+       ],
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "thunder"
+         ],
+         "on_hit_bonus": null
+        }
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Anvil Mark",
+       "applies_to": "target",
+       "limit": "1",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.130.great_circulation_the_low_note": {
+   "text_sha256": "acfe628f802e89749294bc3dd846fcec7668da831277459454bbc8750b616b71",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.130.circulation_sound_the_plate"
+     ],
+     "rows": {
+      "extra_damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "if_target_state": {
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

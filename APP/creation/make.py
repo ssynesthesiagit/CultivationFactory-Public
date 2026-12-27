@@ -144,10 +144,7 @@ def proficiencies(rules: Rules, project: dict[str, Any], choices: dict[str, list
 
 def learn_method(rules: Rules, project_id: str, plan: dict[str, Any]) -> str:
     """Record how the character came to its Method, and return the evidence's id."""
-    targets = {key: plan[key] for key in (
-        "method_id", "access_tier", "route_type", "route_label", "owner_annotation", "source_reference",
-        "source_route_sha256", "route_commitment_sha256", "method_registry_commitment_sha256",
-    )}
+    targets = {key: value for key, value in plan.items() if key != "schema"}
     return rules.authority.commit_authority_event(
         project_id, "method_access", targets, idempotency_key=f"creation:{project_id}:method",
     )["evidence_id"]

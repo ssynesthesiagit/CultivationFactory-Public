@@ -1,135 +1,124 @@
 {
  "mechanics": {
-  "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
-   "text_sha256": "0137c18b46f5116d34755cd9bb00ff1c445344bea8828ea99bd012d549356a18",
-   "effects": [
-    {
-     "type": "state",
-     "name": "Star-Sovereign Core State",
-     "label": "Star-Sovereign Core State",
-     "applies_to": "self",
-     "duration": "one_minute"
-    }
-   ],
+  "foundation.star_sovereign_core_imprint_v0_2B.old_light_core_reserve": {
+   "text_sha256": "98c5a8b1410a0e7bc70ee74a09ef577610e2525221242629672a7e8480d78fba",
+   "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "bonus_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": null
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Old Light + 2 CP"
-     }
-    ]
-   ],
+   "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.generate_old_light": {
+   "text_sha256": "84a0be88dfbcbefaef845bd8689753101bced41a8535cf18d3c4b310e020169c",
+   "effects": [
     {
-     "of": [
-      "foundation.star_sovereign_core_imprint_v0_2B.sovereign_ray"
+     "type": "on_event",
+     "event": [
+      "own_hit",
+      "creature_save_failed"
      ],
+     "by": "self",
+     "on": "enemy",
+     "scoped": true,
      "effects": [
       {
-       "type": "if_state",
-       "applies_to": "self",
-       "names": [
-        "Star-Sovereign Core State"
-       ],
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "inherit_damage_type": true
-        }
-       ]
+       "type": "mark",
+       "mark": "Star Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
      ]
-    },
-    {
-     "of": [
-      "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard"
-     ],
-     "effects": [
-      {
-       "type": "if_state",
-       "applies_to": "self",
-       "names": [
-        "Star-Sovereign Core State"
-       ],
-       "effects": [
-        {
-         "type": "damage_modifier",
-         "applies_to": "self",
-         "formula": "pb"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "of": [
-      "foundation.star_sovereign_core_imprint_v0_2B.omen_witness"
-     ],
-     "rewrite": {
-      "plus": {
-       "Star-Sovereign Core State": [
-        "pb"
-       ]
-      }
-     }
     }
-   ]
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "foundation.star_sovereign_core_imprint_v0_2B.sovereign_ray": {
-   "text_sha256": "c73b04ac6bf62fff2242fa2cbb45956081d0bcbae920331a7baca31fd1c7a33b",
+   "text_sha256": "41de9bba934c7241da5c69d7cb77ee3f1c249c59dbf9dcd026418158a1962df6",
    "effects": [
     {
      "type": "extra_damage",
+     "on_hit_bonus": null,
      "applies_to": "target",
-     "formula": "pb",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 8
+     },
      "damage_types": [
       "radiant",
       "cold",
       "force",
       "psychic"
-     ]
+     ],
+     "owner_chooses_type": true
+    },
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "cannot_teleport",
+     "duration": "until_start_of_your_next_turn"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature or it fails a save against you.",
     "trigger_reading": [
      {
-      "kind": "own_hit"
+      "kind": "own_hit",
+      "where": {
+       "on": "enemy"
+      }
      },
      {
       "kind": "creature_save_failed",
       "where": {
-       "by": "self"
+       "by": "self",
+       "on": "enemy"
       }
      }
     ]
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -141,33 +130,41 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
   "foundation.star_sovereign_core_imprint_v0_2B.distant_core_guard": {
-   "text_sha256": "6f98c4e8dd61800b0ef5e0019e79952f266926940875108950679076866e93c7",
+   "text_sha256": "618949bc2c0b5d88085f37f50ee3ec04b2171939d949af31512a12ad692922ef",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred",
+    "trigger": "You take damage.",
     "trigger_reading": {
      "kind": "damaged"
     }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -179,49 +176,91 @@
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.omen_witness": {
+   "text_sha256": "ea87f23d6d3bf09c301e9b04d3cecaffc238a8aa5266a446cd74d2575c951a14",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Old Light"
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.star_sovereign_core_imprint_v0_2B.delayed_starlight": {
-   "text_sha256": "732b2498cc57871c5a0be6c19e87ff257a37a443e31c8093aa8385198bde1f18",
+   "text_sha256": "1b7219902c7c401b0ece60d97ab44e75e940f1c18f512c46cc21bfd0495602b2",
    "effects": [
     {
      "type": "on_event",
-     "event": "turn_end",
+     "event": "turn_start",
      "by": "self",
-     "self": "outdoors",
      "while": "Delayed Starlight",
      "effects": [
       {
        "type": "temp_hp",
        "applies_to": "self",
-       "formula": "pb"
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.delayed_starlight"
       }
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
-   "cost": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
-   "modifier": null,
    "upgrades": [
     {
      "of": [
@@ -241,26 +280,28 @@
    ]
   },
   "foundation.star_sovereign_core_imprint_v0_2B.omen_core": {
-   "text_sha256": "c564b1f910f1cb108b98baa7ee361b95a293b7ae19d56b1a55accf375663b9eb",
+   "text_sha256": "53e8bca0d868f328d56cbb1985fdad7bfe427471811b784155f2209d519207f4",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
-   "cost": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
-   "modifier": null,
    "upgrades": [
     {
      "of": [
@@ -269,6 +310,105 @@
      "plus": "pb"
     }
    ]
+  },
+  "foundation.star_sovereign_core_imprint_v0_2B.star_sovereign_core_state": {
+   "text_sha256": "bc8d3becf1aa3cd2c6bdcd38121c1e85eb021e5caec544531d096f08cd23c277",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Star-Sovereign Core State",
+     "label": "Star-Sovereign Core State",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "star mark"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "enemy",
+     "within_ft": 40,
+     "while": "Star-Sovereign Core State",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "cold"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        },
+        {
+         "type": "state",
+         "applies_to": "target",
+         "name": "weight_of_old_light",
+         "label": "Weight of Old Light",
+         "duration": "this_turn",
+         "rule": {
+          "speed_halved": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "button": true
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

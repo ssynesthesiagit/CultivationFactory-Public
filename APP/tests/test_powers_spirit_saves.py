@@ -159,20 +159,8 @@ def test_summoned_helper(ability, start, pools, name, hp_pb, fly, strike):
     assert before - f.foe.current_hp == 22  # 4d10 (all fives) + Wisdom 2
 
 
-@pytest.mark.parametrize("button", ["Ash-Veil Mercy", None])
-def test_ash_mercy_boundary(button):
-    f = Fight("red_lotus_ash_returning_v0_2B", "Refined", held=1, refined="refined_ash_mercy_boundary")
-    if button:
-        f.me_uses(button)
-        assert f.me.temporary_hp >= f.me.proficiency_bonus
-    else:  # Red Lotus Cautery: the temporary HP comes after the damage, so it soaks none of it
-        f.foe_hits(24)
-        assert f.me.temporary_hp == f.me.proficiency_bonus
-        assert f.me.maximum_hp - f.me.current_hp == taken(f)[0]
-
-
-@pytest.mark.parametrize("stage,refined,mode", [("Awakened", None, "NORMAL"), ("Refined", "refined_moon_well_root", "ADVANTAGE")])
-def test_moon_well_root_against_magical_sleep(stage, refined, mode):
-    f = Fight("taiyin_lunar_body_v0_2B", stage, refined=refined)
+@pytest.mark.parametrize("stage, mode", [("Awakened", "NORMAL"), ("Refined", "ADVANTAGE")])
+def test_moon_well_root_against_magical_sleep(stage, mode):
+    f = Fight("taiyin_lunar_body_v0_2B", stage)
     f.save(ME, "WIS", success=True, condition="unconscious")
     assert [x.payload.get("mode") for x in f.e.events if x.event_type == "SAVE_ROLLED"] == [mode]

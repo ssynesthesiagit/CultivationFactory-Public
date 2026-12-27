@@ -1,5 +1,16 @@
 {
  "features": {
+  "foundation.true_blackblood_physique_v0_2C.deep_yin_vessel": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PIERCING"
+     ]
+    }
+   ]
+  },
   "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
    "block": "generate",
    "resource": "foundation",
@@ -18,13 +29,19 @@
    "rules": [
     {
      "name": "Blackblood Refusal",
+     "rolls": [
+      "save"
+     ],
      "abilities": [
       "CON"
      ],
+     "other": "enemy",
      "op": "bonus",
      "bonus": [
-      "pb"
+      "pb",
+      "key_mod"
      ],
+     "heal_instead": true,
      "costs": [
       {
        "blackblood_pressure": 1

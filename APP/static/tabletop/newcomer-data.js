@@ -25,6 +25,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL33 — The Ancestor Has Many Heirs\nDuring True Ancestor Manifestation, each willing ally inside your Ancestral Aura gains your Foundational Lineage Gift. Once per round one such ally may spend 2 of your Ancestral Resonance with your consent to use your Bloodline Art from its own space. It supplies the action or Reaction and uses your modifiers, affinity and save DC. You gain Core-Fusion Response."
     }
   ],
+  "Answering Tug": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Answering Tug",
+      "text": "- Name: Answering Tug\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a technique of this Foundation, or a hostile creature damages you or an ally within 30 feet of you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - My Hands\n - Your Watch\n - Take My Place"
+    }
+  ],
   "Anvil Fracture": [
     {
       "source": "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.earthshaking_blow",
@@ -54,6 +61,20 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.cremation_cinder_heart.feature.ash_sentence",
       "name": "Ash Sentence",
       "text": "CL6 — Ash Sentence\nTrigger: Your Cremation Fire damages a creature.\nCost: 2 Qi\nLimit: Once per turn\nSaving Throw: Constitution\nMark the target with an Ash Sentence for 1 minute.\nFailed Save\nThe target is Cremation-Sealed.\nWhile Cremation-Sealed:\n- Healing it receives is reduced by your Proficiency Bonus.\n- It cannot gain Temporary Hit Points.\n- When it spends Cultivation Points, it takes Cremation Fire damage equal to the number spent.\n- It repeats the Constitution saving throw at the end of each turn, ending the Sentence on a success.\nSuccessful Save\nUntil the start of your next turn:\n- Healing it receives is reduced by your Proficiency Bonus.\n- It cannot gain Temporary Hit Points.\nA creature can bear one Ash Sentence from you. Reapplying it refreshes the duration.\nFuneral Flame\nWhen a creature bearing your Ash Sentence is reduced to 0 Hit Points:\n- Gain one Ash Charge, subject to your normal limit.\n- Its body and spirit trace begin to cremate.\n- Until the end of your next turn, an effect attempting to heal it from 0 Hit Points, revive it, capture its soul, possess its body, or convert it into an undead or asset must succeed on a Cultivation Check against your Cultivation Save DC.\nOn failure, the attempt is wasted only if its cost is ordinary and recoverable. Permanent sacrifices, irreplaceable materials, and story-limited charges are not spent on a failed pre-resolution check unless their Source Rule says otherwise."
+    }
+  ],
+  "Banked Frost": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Banked Frost",
+      "text": "- Name: Banked Frost\n- Maximum: 1\n- Starting: 0\n- Gain: After you place a mark on a hostile creature or spend CP on a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Numb the Fingers\n - Ice Under Silk\n - Lock the Ford"
+    }
+  ],
+  "Banked Smoke": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Banked Smoke",
+      "text": "- Name: Banked Smoke\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile attack misses you or you hit a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Down the Wrong Pipe\n - Out the Back"
     }
   ],
   "Bastion Section": [
@@ -111,7 +132,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Bitter Heartfire",
-      "text": "- Name: Bitter Heartfire\n- Maximum: 1\n- Starting: 0\n- Gain: After you miss a hostile creature with an attack or Foundation-aligned technique, after a hostile creature succeeds on a saving throw against your Foundation-aligned technique, or after you fail a saving throw or ability check against a hostile effect and remain conscious.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Avoid giving clean hostile failure, pressure with attrition, or tempt self-sabotage that does not generate Heartfire.\n- Spends:\n - Bitter Return Strike\n - Refuse the Bitter Lesson\n - Heartfire Surge\n - Refined: Nine Coals Remember\n - Refined: Pain Becomes Method"
+      "text": "- Name: Bitter Heartfire\n- Maximum: 1\n- Starting: 0\n- Gain: You miss a hostile creature, a hostile creature succeeds on a save against a technique of this Foundation, or you fail a save or check against a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Bitter Return Strike\n - Refuse the Bitter Lesson\n - Heartfire Surge"
     }
   ],
   "Black Vein Strain": [
@@ -142,7 +163,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Blackblood Pressure",
-      "text": "- Name: Blackblood Pressure\n- Maximum: 1\n- Starting: 0\n- Gain: After you take damage from a hostile attack or technique while Bloodied and remain conscious, once per round.\n- Timing: After Trigger Resolves\n- Frequency: Once per round. Requires actual damage from a hostile attack or technique, you are Bloodied after the damage resolves, and you remain conscious.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Keep the cultivator above Bloodied before committing, disable or control instead of damaging, burst through the held Pressure window, or suppress the Foundation.\n- Spends:\n - Blackblood Guard\n - Blackblood Refusal\n - Blackblood Return"
+      "text": "- Name: Blackblood Pressure\n- Maximum: 1\n- Starting: 0\n- Gain: A hostile creature damages you and you are conscious and Bloodied after the damage.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Blackblood Guard\n - Blackblood Refusal\n - Blackblood Return"
     }
   ],
   "Blood Thread": [
@@ -224,6 +245,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "Combat, Stance & Response Talents\n- Load-Bearing Back (Body): Double carrying capacity; Reaction to reduce an adjacent ally's forced movement by 15 feet (and place a Burden Mark on the source if rooted)."
     }
   ],
+  "Buried Heat": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Buried Heat",
+      "text": "- Name: Buried Heat\n- Maximum: 1\n- Starting: 0\n- Gain: After you damage a hostile creature with a technique of this Foundation before walking on your turn, or end your turn without walking.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Pour the Edge\n - Slag Coat\n - Open the Seam"
+    }
+  ],
   "CP": [
     {
       "source": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md",
@@ -254,6 +282,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.tribulation_vessel.feature.gather_calamity",
       "name": "Gather Calamity",
       "text": "CL3 — Gather Calamity\nAfter a Qualifying Calamity resolves, gain one Calamity Charge of the appropriate type.\nSpend Calamity\nOnce per turn, when you activate a Qi-powered feature or make a Cultivation Attack, spend one Charge to choose one benefit:\n- Add 1d8 damage of a type associated with the Charge to one damage roll.\n- Gain Temporary Hit Points equal to twice your Proficiency Bonus.\n- Move 10 feet without provoking Opportunity Attacks.\n- Increase one push, pull, lift, or forced movement by 10 feet.\n- Move your Domain Armament 20 feet.\n- Add your Proficiency Bonus to one Cultivation Check made as part of the activation.\nThe Charge is spent even if the attack misses or the target succeeds unless the feature never legally activates.\nCalamity Sense\nWhen you perceive an active hazard, hostile field, tribulation residue, damaged Formation, unstable artifact, or environmental catastrophe within 60 feet, you learn:\n- Its broad Calamity Type.\n- Whether it is stable, growing, collapsing, or about to discharge.\n- Its Source CL.\n- Whether surviving it could create a Calamity Charge.\nCalamity Sense does not reveal exact damage or hidden triggers unless another feature permits it."
+    }
+  ],
+  "Caught Bolt": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Caught Bolt",
+      "text": "- Name: Caught Bolt\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you, or you deal Lightning or Thunder damage to a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Knuckle Flash\n - Back Along the Iron\n - Draw the Nail"
     }
   ],
   "Celestial Mark": [],
@@ -309,14 +344,21 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Claim": [
     {
+      "source": "foundation.arsenal_spine.refined_claim_the_rack",
+      "name": "Refined: Claim the Rack",
+      "text": "Features\n - Refined: Claim the Rack: When you use Leave the Weapon, you may then move up to 15 feet without provoking Opportunity Attacks."
+    },
+    {
       "source": "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
       "name": "Sow Living Claim",
       "text": "Sow Living Claim & Feed the Root\n- Sow Living Claim (Bonus Action, Touch or 30 ft, 0 CP): Sprout 1 Living Claim in any legal Living Medium (1 min)."
-    },
+    }
+  ],
+  "Clean Notch": [
     {
-      "source": "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#pill_hall_supply_chain_medicine_mountain_claim",
-      "name": "Pill-Hall Supply Chain & Medicine Mountain Claim",
-      "text": "Vaults, Catalogues & Sect Supply\n- Pill-Hall Supply Chain & Medicine Mountain Claim (Medicine Mountain Map): Automate steady Common/Uncommon sect supply (Supply Chain) and register formal harvesting territories with poaching alerts (Mountain Claim)."
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Clean Notch",
+      "text": "- Name: Clean Notch\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a melee attack of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Into the Notch\n - Take the Weight"
     }
   ],
   "Contagion Token": [
@@ -338,9 +380,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Profane Breakthrough Pressure: Add +PB to a Breakthrough or cultivation meditation check, then gain 1 Corruption (2 if it still fails)."
     },
     {
-      "source": "tianxia.talent.radiance.foundation_exorcism_dawn_arts#unhidden_stain_sight",
-      "name": "Unhidden Stain Sight",
-      "text": "Foundation Exorcism & Dawn Arts\n- Unhidden Stain Sight (Revelation, Passive): Permanent 60-ft Darkvision (piercing ordinary magical Darkness up to 30 ft) and automatic awareness of demonic corruption, curses, and necrotic stains in sight."
+      "source": "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame",
+      "name": "Devouring Womb Frame",
+      "text": "Features\n - Devouring Womb Frame: Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against a hostile creature's drain, origin theft, possession and source corruption."
     }
   ],
   "Course": [
@@ -371,7 +413,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Crane Breath",
-      "text": "- Name: Crane Breath\n- Maximum: 1\n- Starting: 0\n- Gain: After you move at least 15 feet on your turn without teleporting or forced movement, after a hostile attack misses you after you moved on your last turn, or after you succeed on a Dexterity/Acrobatics check or save to avoid falling, Prone, Grappled, Restrained, or forced movement.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Pin, restrain, knock prone, use save-based effects, deny open lanes, or force the cultivator to choose between movement and objective.\n- Spends:\n - Light-Body Recovery\n - Refined: Open-Cloud Knees\n - Refined: Wings Remember Ground"
+      "text": "- Name: Crane Breath\n- Maximum: 1\n- Starting: 0\n- Gain: You walk at least 15 feet on your turn, a hostile creature misses you after you have walked at least 5 feet since your last turn began, or you succeed on a Dexterity save against falling, Prone, Grappled, Restrained or forced movement.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Cloud-Step Deflection\n - Crane-Wing Cut\n - Light-Body Recovery"
     }
   ],
   "Credence": [
@@ -514,7 +556,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Devoured Origin Spark",
-      "text": "- Name: Devoured Origin Spark\n- Maximum: 1\n- Starting: 0\n- Gain: After a meaningful hostile creature loses Hit Points from your legal devouring, drain, Hunger, Blood, Death, Void, Unmaking, Daemon, Life self-rebuilding, or Qiweaving stabilization technique; or after you resist a hostile drain, origin theft, possession, or source-corruption effect.\n- Timing: After trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: No friendly, self-inflicted, staged, training, harmless-creature, or repeated non-threat generation.\n- Spends:\n - Origin-Seizing Blow\n - Devouring Return\n - Shedding-Husk Surge\n - Refined: Black-Womb Refinement"
+      "text": "- Name: Devoured Origin Spark\n- Maximum: 1\n- Starting: 0\n- Gain: After you damage a hostile creature with a technique of this Foundation or succeed on a save against an enemy's drain, origin theft, possession or source corruption.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Origin-Seizing Blow\n - Devouring Return\n - Shedding-Husk Surge"
     }
   ],
   "Dose Mark": [
@@ -533,7 +575,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Dragon-Wind Momentum",
-      "text": "- Name: Dragon-Wind Momentum\n- Maximum: 1\n- Starting: 0\n- Gain: After you move at least 20 ft with movement you control before hitting a creature with an attack or technique.\n- Timing: After Trigger Resolves\n- Frequency: Once per round. Requires at least 20 ft of controlled movement before the hit. The generated Momentum is available only after the hit resolves and cannot be spent on that hit.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny controlled movement, impose restraint or difficult terrain, force enclosed fighting, block reach or line, punish movement before the hit, or prevent the qualifying hit.\n- Spends:\n - Momentum Drive\n - Momentum Guard\n - Momentum Step\n - Sky-Marrow Conversion\n - Sovereign Momentum"
+      "text": "- Name: Dragon-Wind Momentum\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature having walked at least 20 feet since the start of your most recent turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Momentum Drive\n - Momentum Guard\n - Momentum Step"
     }
   ],
   "Dread": [
@@ -607,14 +649,21 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Edict Seal",
-      "text": "- Name: Edict Seal\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature fails a saving throw against your visible Foundation-aligned command, seal, talisman, formation, karma, fate, protection, or authority technique, or after you maintain perceptible authority through a hostile attempt to silence, shame, frighten, charm, or suppress your command.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Silence, restrain gestures, hide the seal, deny witnesses, break concentration, or attack legitimacy.\n- Spends:\n - Refined: Edict Bites Deeper"
+      "text": "- Name: Edict Seal\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature fails a save against a technique of this Foundation, or you succeed on a save against being Charmed, Frightened or silenced by a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Seal of Final Authority\n - Golden Writ Rebuke\n - Golden Seal Bearing"
     }
   ],
   "Empty Bowl Mark": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Empty Bowl Mark",
-      "text": "- Name: Empty Bowl Mark\n- Maximum: 1\n- Starting: 0\n- Gain: Qualifying need-answering event or qualifying resistance succeeds.\n- Timing: After qualifying event resolves\n- Frequency: Once per round; maximum 1 Empty Bowl Mark; expires at the end of your next turn.\n- Expiry: End of your next turn.\n- Same Event: A Mark cannot be spent on the same event that generated it.\n- Anti Farming: Trivial scenes, artificial hunger farming, exploitative feeding, forbidden consumption, false charity, or no-risk resource cycling do not generate a Mark.\n- Spends:\n - Anchor Answers Need — Self\n - Anchor Answers Need — Ally\n - Share the Bowl\n - Famine Saint Intercession\n - Resist the Shortcut\n - Empty Bowl Domain\n - Domain Shelter Intercession"
+      "text": "- Name: Empty Bowl Mark\n- Maximum: 1\n- Starting: 0\n- Gain: After a technique of this Foundation restores Hit Points or grants temporary Hit Points, after you reduce damage, or after you save against fear, hunger, deprivation or devouring.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Hunger Answers Hunger\n - Anchor Answers Need — Self\n - Anchor Answers Need — Ally\n - Share the Bowl\n - Famine Saint Intercession\n - Domain Shelter Intercession"
+    }
+  ],
+  "Empty Mile": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Empty Mile",
+      "text": "- Name: Empty Mile\n- Maximum: 1\n- Starting: 0\n- Gain: After you teleport without spending an Empty Mile, succeed on a save against a hostile creature, or spend CP on a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Nail the Horizon\n - Through the Middle\n - Lost in Transit"
     }
   ],
   "Erosion Mark": [],
@@ -721,6 +770,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL33 — Four Rooms, One Key\nWhen you open the Palace of the Final Riddle, raise a free Puzzle Wall beside each Clue Node. The walls share the Palace’s duration and Concentration. Solving a Final Riddle opens a permanent 5-foot passage of the solver’s choice in the matching wall. When a Node falls or is solved, its wall vanishes. You may teleport each willing ally adjacent to that Node to an open space beside any active Node."
     }
   ],
+  "First Water": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "First Water",
+      "text": "- Name: First Water\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend Stamina, Qi or Resonance on an ability, or restore Hit Points to an ally. Healing from Cup Both Hands counts. Cross the Channels cannot refill the well.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Break the Crust\n - Cup Both Hands\n - Cross the Channels"
+    }
+  ],
   "Flash-Drawn Talisman": [],
   "Forge Mark": [
     {
@@ -769,19 +825,19 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Funeral Ash",
-      "text": "- Name: Funeral Ash\n- Maximum: 1\n- Starting: 0\n- Gain: After you damage a hostile creature below its Hit Point maximum with a Foundation-aligned method; after you survive hostile fire, poison, disease, necrotic, blood-loss, or attrition damage while below your Hit Point maximum; or after a meaningful enemy defeat/mercy/cautery event resolves under real danger.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Anti Farming: Keep targets at full HP, heal wounded targets, deny meaningful attrition, force the cultivator into mercy choices, or let Funeral Ash expire.\n- Spends:\n - Ash-Returning Strike\n - Red Lotus Cautery\n - Ash-Veil Mercy\n - Refined: Red Lotus Heart-Ash\n - Refined: Ash Mercy Boundary"
+      "text": "- Name: Funeral Ash\n- Maximum: 1\n- Starting: 0\n- Gain: After you deal damage with a technique of this Foundation that leaves a hostile creature below its maximum Hit Points, a hostile creature deals Fire, Poison or Necrotic damage to you, or a hostile creature drops to 0 Hit Points.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Ash-Returning Strike\n - Red Lotus Cautery\n - Ash-Veil Mercy"
     }
   ],
   "Furnace Heat": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Furnace Heat",
-      "text": "- Name: Furnace Heat\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a Foundation-aligned technique, refinement, talisman, formation, medicine, purification, or body-as-cauldron method with final CP cost 1 or higher, and that event resolves.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Anti Farming: Force the cultivator to stop spending CP, bait wasteful spending, suppress the furnace, or let Heat expire.\n- Spends:\n - Banked Furnace Expenditure\n - Furnace Vent Guard\n - Jade Furnace Release\n - Refined: Jade Furnace Core\n - Refined: Clean Residue Circulation\n - Perfected: Jade Furnace Meridian Cycle"
+      "text": "- Name: Furnace Heat\n- Maximum: 1\n- Starting: 0\n- Gain: After you resolve a technique of this Foundation you paid at least 1 CP for.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Banked Furnace Expenditure\n - Furnace Vent Guard\n - Jade Furnace Release"
     },
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Furnace Heat",
-      "text": "- Name: Furnace Heat\n- Maximum: 1\n- Starting: 0\n- Gain: After qualifying body-furnace event resolves\n- Timing: After qualifying body-furnace event resolves\n- Frequency: Once per round; max 1; expires end of next turn; cannot be spent on the same event that generated it.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny compatible body-furnace techniques, force Cooling Debt, suppress the Foundation through Furnace Overheat, or end the scene before Furnace Heat is spent.\n- Spends:\n - Banked Coals\n - Furnace Guard\n - Venting Strike\n - Medicine Furnace\n - Battle Furnace\n - Alchemy Heart\n - Hunger Furnace\n - Heart-Cauldron Body"
+      "text": "- Name: Furnace Heat\n- Maximum: 1\n- Starting: 0\n- Gain: Spend CP on a technique of this Foundation, take damage from your own technique of this Foundation, or take fire damage from a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Banked Coals\n - Furnace Guard\n - Venting Strike"
     }
   ],
   "Gale Momentum": [
@@ -800,19 +856,19 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Glass Reflection",
-      "text": "- Name: Glass Reflection\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after a qualifying illusion, charm, fear, deception, gaze, beauty-pressure, emotional-manipulation, radiant/glass-reflection, or falsehood-based psychic save/check resolves in your favor, or after you spend CP on a Fixed Glass Heart Scope technique/effect.\n- Timing: After qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Short-lived Glass Heart clarity resource. It cannot be generated from staged deceptions, harmless performances, friendly training illusions, repeated non-threatening prompts, self-inflicted drama, farmed social checks, or deceptions arranged by the cultivator to trigger the Foundation.\n- Spends:\n - Shatter-Guard\n - Clear-Heart Rebuke\n - Transparent Witness\n - Perfected — Glass Heart Refraction"
+      "text": "- Name: Glass Reflection\n- Maximum: 1\n- Starting: 0\n- Gain: Spend CP on a technique of this Foundation, succeed on a save against illusion, charm or fear, or take psychic or radiant damage from a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Shatter-Guard\n - Clear-Heart Rebuke\n - Transparent Witness"
     }
   ],
   "Glaze": [
     {
+      "source": "foundation.cracked_jade_vessel.refined_glaze_the_break",
+      "name": "Refined: Glaze the Break",
+      "text": "Features\n - Refined: Glaze the Break: After resolving Tip the Vessel, regain Hit Points equal to your Proficiency Bonus."
+    },
+    {
       "source": "tianxia.subpath.qi.kiln_cultivator.feature.glazed_reinforcement",
       "name": "Glazed Reinforcement",
       "text": "CL6 — Glazed Reinforcement\nLearn one additional Formula. After preparing Vessels, apply one Glaze to up to two. At CL14, glaze up to three. A vessel bears one Glaze.\n- Jade Glaze: Healing or Temporary Hit Points increase by PB.\n- Iron Glaze: Either AC +4 and HP become CL, or an activation granting Resistance, reduction, or THP also grants +1 AC until your next turn.\n- Ember Glaze: If it deals damage, add 1d6 Fire to one damage roll.\n- Frost Glaze: One damaged creature’s Speed is reduced by 10 feet until your next turn, once per activation.\n- Spirit Glaze: Range +30 feet or radius +5 feet.\n- Cracked Glaze: An Action activation becomes a Bonus Action; afterward you take 1d6 irreducible Force damage. Does not alter Reactions."
-    },
-    {
-      "source": "tianxia.subpath.qi.kiln_cultivator.feature.fired_twice",
-      "name": "Fired Twice",
-      "text": "CL23 — Fired Twice\nWhen you spend a glazed Vessel on Emergency Vessel, you may also activate its Formula with its Glaze for free. The protected creature serves as the origin. If the Formula requires a trigger, the same event must qualify for both uses."
     }
   ],
   "Glazed Vessel": [
@@ -840,7 +896,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Golden Sea Pulse",
-      "text": "- Name: Golden Sea Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After a real hostile pressure event resolves while you remain conscious: you take hostile damage; you make an eligible Saint-Body Frame resistance roll; you win a hostile physical contest; or you hit a hostile creature within 5 feet with a body-bound/martial Saint-Body expression after that creature damaged, moved, restrained, suppressed, cursed, possessed, poisoned, grappled, or seriously threatened you since the start of your last turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it. Legendary flexibility broadens eligible pressure events, not the resource cap.\n- Anti Farming: Deny real hostile pressure, attack from outside the sacred-body range, avoid body-seizing contests, use effects outside Strength/Constitution body pressure, or wait for the Pulse to expire.\n- Spends:\n - Golden Sea Guard\n - Saint-Body Rebuke\n - Refuse Heaven-Lock\n - Refined: Golden Blood Root\n - Refined: Pressure Becomes Method\n - Perfected: Sacred Body Wake"
+      "text": "- Name: Golden Sea Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you, you make a Strength or Constitution save against one, or you hit one within 5 feet with a technique of this Foundation after it damaged, moved or imposed a condition on you since the start of your previous turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Golden Sea Guard\n - Saint-Body Rebuke\n - Refuse Heaven-Lock"
     }
   ],
   "Grace Imprint": [
@@ -909,7 +965,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Guarding Iron",
-      "text": "- Name: Guarding Iron\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after a hostile attack or technique damages you while you are defending a declared protected subject and you remain conscious.\n- Timing: After Trigger Resolves\n- Frequency: Once per round; maximum 1 Guarding Iron.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Avoid attacking the oath bearer in protected context, separate them from the subject, suppress Guarding Iron through Broken Guard, or exploit oath conflict.\n- Spends:\n - Iron Oath Guard\n - Oath-Mark Strike\n - Stand-Fast Witness\n - Oath-Skin Mantle\n - Iron Oath Boundary"
+      "text": "- Name: Guarding Iron\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you while an ally is within 30 feet of you, or damages your protected subject within 30 feet of you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Iron Oath Guard\n - Oath-Mark Strike\n - Stand-Fast Witness"
     }
   ],
   "Harmony": [
@@ -936,14 +992,21 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Heavenly Integrity",
-      "text": "- Name: Heavenly Integrity\n- Maximum: 1\n- Starting: 0\n- Gain: After you take damage from a hostile attack or technique and remain conscious, once per round.\n- Timing: After Trigger Resolves\n- Frequency: Once per round. Requires actual damage from a hostile attack or technique and you must remain conscious after the damage resolves.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Avoid damaging the cultivator before disabling them, use control instead of damage, suppress the Foundation, exhaust their held Integrity with small attacks, or force them to spend Integrity defensively before their turn.\n- Spends:\n - Integrity Guard\n - Integrity Rejection\n - Integrity Strike\n - Jade-Gold Guard\n - Heaven-Rejecting Marrow\n - Orthodox Answering Strike\n - Heaven-Recognized Vessel"
+      "text": "- Name: Heavenly Integrity\n- Maximum: 1\n- Starting: 0\n- Gain: A hostile creature damages you and you remain conscious.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Integrity Guard\n - Integrity Rejection\n - Integrity Strike"
+    }
+  ],
+  "Held Breath": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Held Breath",
+      "text": "- Name: Held Breath\n- Maximum: 1\n- Starting: 0\n- Gain: At the end of your turn if you moved less than 5 feet that turn. Forced movement and teleportation do not count.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Stitch the Hem\n - Read the String\n - Narrow the World"
     }
   ],
   "Impurity": [
     {
       "source": "foundation.true_blackblood_physique_v0_2C.perfected_self_owned_impurity",
       "name": "Perfected: Self-Owned Impurity",
-      "text": "Features\n - Perfected: Self-Owned Impurity: Perfected evolution: increase that conversion’s numeric benefit by PB. This stacks with the base conversion and with your selected Refined expression."
+      "text": "Features\n - Perfected: Self-Owned Impurity: Black veins spread from your feet through the ground and beat in time with your heart. Once per long rest, as a Bonus Action, gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. For 1 minute, gain 1 Blackblood Pressure at the start of each of your turns, maximum 1, even when you are not Bloodied. Each hostile creature starting its turn within 20 feet of you makes a Constitution save against your technique save DC. On a failure it takes one d6 of Necrotic damage per point of your Proficiency Bonus and cannot regain Hit Points until the start of its next turn."
     },
     {
       "source": "tianxia.talent.hunger.marrow_furnace_pulse_mantle",
@@ -1003,19 +1066,33 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "foundation.heavenly_body_v0_2F.generate_heavenly_integrity",
       "name": "Generate Heavenly Integrity",
-      "text": "Features\n - Generate Heavenly Integrity: After the triggering damage resolves, gain 1 Heavenly Integrity, maximum 1. It fades at the end of your next turn. If already held, refresh expiration instead of stacking. Cannot be spent on the same damage event that generated it."
+      "text": "Features\n - Generate Heavenly Integrity: Gain 1 Heavenly Integrity or refresh the point you hold."
     },
     {
-      "source": "foundation.heavenly_body_v0_2F.integrity_strike",
-      "name": "Integrity Strike",
-      "text": "Features\n - Integrity Strike: Base: spend 1 pre-existing Heavenly Integrity to add PB damage to a hit. Evolution: Orthodox Answering Strike, if selected, adds +PB more when the target damaged you since the end of your last turn; Heaven-Recognized Vessel at Perfected adds +PB once/round to the same Strike spend. These stack; with both evolutions against a qualifying target, Strike adds 3×PB damage. No second resource cost or same-event exception."
+      "source": "foundation.heavenly_body_v0_2F.integrity_guard",
+      "name": "Integrity Guard",
+      "text": "Features\n - Integrity Guard: Reaction, when a hostile creature damages you: spend 1 Heavenly Integrity. Roll one d6 per point of your Proficiency Bonus. Reduce the damage by the total + your Path key ability modifier."
+    }
+  ],
+  "Jade Bead": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Jade Bead",
+      "text": "- Name: Jade Bead\n- Maximum: 1\n- Starting: 0\n- Gain: After you use a technique of this Foundation with a listed cost of at least 2 CP, or after a hostile creature damages you and you are Bloodied.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tip the Vessel\n - Splinter Through"
+    }
+  ],
+  "Joint Seal": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Joint Seal",
+      "text": "- Name: Joint Seal\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend Stamina, Qi or Resonance on an ability, or a hostile creature fails a save against a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Deliver Judgement\n - Adjourn the Blow\n - Writ of Release"
     }
   ],
   "Karmic Due": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Karmic Due",
-      "text": "- Name: Karmic Due\n- Maximum: 1\n- Starting: 0\n- Gain: After Trigger Resolves\n- Timing: After Trigger Resolves\n- Frequency: Once per round; max 1 Karmic Due; expires end of next turn.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Avoid creating debts through damage, attack from outside the cultivator's sight/answering range, suppress Karmic Due with Unpaid Debt/Tangled Knot, or prevent the answering hit/save failure.\n- Spends:\n - Knot Judgment\n - Red Cord Guard\n - Ledger Witness\n - Perfected: Court of Consequence"
+      "text": "- Name: Karmic Due\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature or it fails a save against your technique, if it damaged you or an ally since the end of your last turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Knot Judgment\n - Red Cord Guard\n - Ledger Witness"
     }
   ],
   "Karmic Imprint": [
@@ -1028,6 +1105,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.karma_thread_cultivator.feature.return_the_deed",
       "name": "Return the Deed",
       "text": "CL6 — Return the Deed\nReaction\nTrigger: A creature with your Karmic Imprint deals damage, restores Hit Points, grants Temporary Hit Points, moves another creature, imposes a condition, or pays Cultivation Points for another creature.\nCost: 2 Qi and 1 matching Burden or Merit Mark\nLimit: Once per round\nChoose one return matching the event.\nReturn Harm\nSpend 1 Burden from the source.\nAfter the triggering damage resolves, the source makes a Charisma saving throw.\nFailed Save:\n- It takes damage equal to half the triggering damage, up to 4d8 + your Qi Cultivation key ability modifier.\n- Use one damage type from the triggering event.\nSuccessful Save:\n- It takes damage equal to your Proficiency Bonus.\nReturn Harm does not reduce the original damage.\nReturn Aid\nSpend 1 Merit from the source.\nChoose the source or one creature within 30 feet of it.\nThat creature receives healing or Temporary Hit Points equal to half the triggering amount, up to:\n4d8 + your Qi Cultivation key ability modifier\nHealing cannot exceed maximum Hit Points.\nReturn Movement\nSpend 1 Burden or Merit from the source.\n- Burden: move the source back toward its starting position by up to half the triggering forced movement or teleportation distance. It makes a Strength or Charisma saving throw, appropriate to the movement, to resist.\n- Merit: move one willing creature within 30 feet by up to half the triggering distance without provoking Opportunity Attacks.\nReturn Condition\nSpend 1 Burden from the source.\nThe source makes a Charisma saving throw.\nOn failure, it suffers the triggering condition until the start of its next turn, provided the condition can legally affect it.\nThis cannot return death, permanent transformation, complete cultivation erasure, or a Secret condition without a successful Cultivation Check against the original effect’s save DC.\nReturn Expenditure\nSpend 1 Merit from the paying creature.\nIt regains 1 Cultivation Point after the triggering effect resolves.\nA Cultivation Point expenditure cannot refund itself more than once."
+    }
+  ],
+  "Kept Note": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Kept Note",
+      "text": "- Name: Kept Note\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend CP on a technique of this Foundation, hit a hostile creature with one, or a hostile creature within 30 feet declares a technique with a Verbal component.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Break the Measure\n - Swallow the Clapper\n - Knock Twice"
     }
   ],
   "Kindled Mark": [
@@ -1073,18 +1157,46 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Living Character\nAction\nRange: 30 feet\nCost: 1 Qi\nWrite one Living Character.\nAt CL11, damage and healing from Living Character increase by one die.\nAt CL17, they increase by another die.\nCharacter of Flame\nTarget: One creature\nSaving Throw: Dexterity\nFailed Save:\n- 2d6 Fire damage.\n- Cannot take Reactions until the start of its next turn.\nSuccessful Save:\n- Half damage.\n- Retains its Reactions.\nDamage becomes:\n- 3d6 at CL11.\n- 4d6 at CL17.\nCharacter of Push\nTarget: One creature\nSaving Throw: Strength\nFailed Save: Push or pull the target 10 feet.\nSuccessful Save: Push or pull it 5 feet.\nThe target must end in a legal space.\nAt CL11, failed-save movement becomes 15 feet.\nAt CL17, it becomes 20 feet.\nCharacter of Mend\nTarget: One willing creature\nThe target regains:\n- 1d8 + your Qi Cultivation key ability modifier Hit Points.\n- 2d8 + modifier at CL11.\n- 3d8 + modifier at CL17.\nA creature can receive Character of Mend once per turn.\nCharacter of Mend cannot repair a destroyed body, restore maximum Hit Points, or remove a condition.\nCharacter of Shield\nTarget: One willing creature\nThe target gains +1 AC until the start of your next turn.\nAt CL11, it also gains Temporary Hit Points equal to your Proficiency Bonus.\nAt CL17, the AC bonus becomes +2.\nA creature cannot benefit from multiple Characters of Shield simultaneously.\nCharacter of Light\nChoose one:\n- One willing creature.\n- One unattended object.\n- One unoccupied point.\nThe target sheds:\n- Bright Light for 20 feet.\n- Dim Light for another 20 feet.\nThe Light lasts 1 hour.\nInside the Bright Light:\n- Ordinary darkness is illuminated.\n- Invisible spirits leave visible traces when their Source CL is lower than yours.\n- Visual Illusions whose Source CL is lower than yours visibly flicker.\nAgainst a concealed effect whose Source CL equals or exceeds yours, make a Cultivation Check against its save DC.\nOn failure, you know concealment exists but do not learn its exact location or nature.\nYou may maintain a number of Light Characters equal to your Proficiency Bonus."
     }
   ],
+  "Loose Change": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Loose Change",
+      "text": "- Name: Loose Change\n- Maximum: 1\n- Starting: 0\n- Gain: After you miss a hostile creature with an attack of this Foundation, or a hostile creature succeeds on a saving throw against a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Catch This\n - Bow to the House\n - Wrong Pocket"
+    }
+  ],
+  "Loose Measure": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Loose Measure",
+      "text": "- Name: Loose Measure\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature misses you with an attack, moves you by force, or fails a save against a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Pass the Jug\n - Keep My Seat"
+    }
+  ],
+  "Loose Sand": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Loose Sand",
+      "text": "- Name: Loose Sand\n- Maximum: 1\n- Starting: 0\n- Gain: After you walk at least 15 feet on your turn or take damage from a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Fill the Shoes\n - Give at the Ribs\n - Leave a Hollow"
+    }
+  ],
+  "Loose Weight": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Loose Weight",
+      "text": "- Name: Loose Weight\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a technique of this Foundation, after you force a hostile creature to move, or after a hostile creature within 5 feet misses you with an attack.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Shorten the Fall\n - Take the Load\n - Trade Footing"
+    }
+  ],
   "Lotus Dew": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Lotus Dew",
-      "text": "- Name: Lotus Dew\n- Maximum: 1\n- Starting: 0\n- Gain: You are conscious, have no Lotus Dew, and a real qualifying recovery, treatment, living-water, or contamination-resistance event resolves.\n- Timing: After qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Short-lived Mud Lotus recovery resource. It cannot be generated from friendly, staged, self-inflicted, harmless, training, repeated non-threatening, farmed, or corruption-preserving events.\n- Spends:\n - Mud-Lotus Guard\n - Lotus-Root Recovery\n - Humble Medicine Witness\n - Refined — Lotus Recovery"
+      "text": "- Name: Lotus Dew\n- Maximum: 1\n- Starting: 0\n- Gain: Spend CP on a technique of this Foundation, or have either of these happen to you or an ally within 30 feet of you: regain Hit Points or succeed on a save against poison or disease.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Mud-Lotus Guard\n - Lotus-Root Recovery\n - Humble Medicine Witness"
     }
   ],
   "Lunar Yin Dew": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Lunar Yin Dew",
-      "text": "- Name: Lunar Yin Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After you reduce hostile damage with a qualifying Yin/Ice/Water/Darkness/Life/Protection/Qiweaving method, restore or stabilize another creature through cold preservation or moonlit recovery, succeed on an eligible save against cold, life-drain, corpse-qi, fear-through-cold, or hostile stillness, or hit a hostile creature with a qualifying lunar/cold/stilling technique.\n- Timing: After qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Short-lived Taiyin preservation resource. It cannot be generated from friendly, staged, self-inflicted, harmless, training, or repeated non-threatening events.\n- Spends:\n - Moon-Cold Guard\n - Taiyin Stilling Touch\n - Preserving Moon Breath\n - Refined — Dew Returns to Source"
+      "text": "- Name: Lunar Yin Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After a technique of this Foundation reduces damage as a creature takes it, restores Hit Points to another creature or hits a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Moon-Cold Guard\n - Taiyin Stilling Touch\n - Preserving Moon Breath"
     }
   ],
   "Mandate": [
@@ -1101,14 +1213,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Marked Star": [
     {
-      "source": "foundation.seven_star_sword_heart_v0_2B.sword_heart_line",
-      "name": "Sword-Heart Line",
-      "text": "Features\n - Sword-Heart Line: Spend 1 Star Intent after hitting your Marked Star. Add your Proficiency Bonus + your Path key ability modifier to the damage. Until the start of your next turn, the target cannot take Reactions against you unless a higher-authority feature overrides this Foundation."
+      "source": "foundation.seven_star_sword_heart_v0_2B.refined_no_blind_tunnel",
+      "name": "Refined: No Blind Tunnel",
+      "text": "Features\n - Refined: No Blind Tunnel: When your Marked Star drops to 0 Hit Points, you may immediately mark another hostile creature within 60 feet you can see."
     },
     {
-      "source": "foundation.seven_star_sword_heart_v0_2B.seven_star_correction",
-      "name": "Seven-Star Correction",
-      "text": "Features\n - Seven-Star Correction: Spend 1 Star Intent after you miss your Marked Star with a qualifying attack roll. Add your Proficiency Bonus + your Path key ability modifier to the attack roll. If this changes the miss into a hit, the hit deals additional damage equal to your Proficiency Bonus."
+      "source": "foundation.seven_star_sword_heart_v0_2B.seven_star_sword_heart_vessel",
+      "name": "Seven-Star Sword-Heart Vessel",
+      "text": "Features\n - Seven-Star Sword-Heart Vessel: Your maximum Hit Points increase by your Proficiency Bonus. Your Marked Star's speed is reduced by 5 feet while it bears your mark."
     }
   ],
   "Martial Focus": [
@@ -1200,14 +1312,14 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Mirror Stillness",
-      "text": "- Name: Mirror Stillness\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile attack against you or an ally within 30 feet misses, after you or an ally within 30 feet succeeds on a saving throw against a hostile effect you can perceive, or after you correctly identify the true hostile source behind a decoy, illusion, dream, or curse under real pressure.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Stop making visible attacks, use area pressure, split threats, or force the cultivator to act first.\n- Spends:\n - Still-Water Reflection\n - Reflected Opening\n - Still Lake Breath\n - Refined: Truth Beneath Reflection"
+      "text": "- Name: Mirror Stillness\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile attack misses you or an ally within 30 feet, or after you or an ally within 30 feet succeeds on a save against a hostile effect.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Still-Water Reflection\n - Reflected Opening\n - Still Lake Breath"
     }
   ],
   "Mirror Trace": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Mirror Trace",
-      "text": "- Name: Mirror Trace\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after a hostile creature misses you with an attack or fails a saving throw against your Fixed Dream-Mirror Scope technique/effect.\n- Timing: After Trigger Resolves\n- Frequency: Once per round; maximum 1 Mirror Trace.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Avoid targeting the anchor directly, use effects outside the Fixed Dream-Mirror Scope, attack allies instead, or suppress Mirror Trace generation through Mirror Split or False Face Strain.\n- Spends:\n - Reflection Cut\n - False-Image Guard\n - True-Name Witness\n - Dream-Mirror Domain"
+      "text": "- Name: Mirror Trace\n- Maximum: 1\n- Starting: 0\n- Gain: A hostile creature misses you with an attack or fails a save against a technique of this Foundation you used.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Reflection Cut\n - False-Image Guard\n - True-Name Witness"
     }
   ],
   "Molt Debt": [
@@ -1224,14 +1336,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Momentum": [
     {
-      "source": "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
-      "name": "Staggering Shove & Borrowed Momentum",
-      "text": "Rhythm Talents\n- Staggering Shove & Borrowed Momentum: Off-Rhythm foes have Disadvantage vs your Shove (Staggering Shove); hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely (Borrowed Momentum)."
+      "source": "foundation.dragon_wind_vessel_v0_2E.generate_dragon_wind_momentum",
+      "name": "Generate Dragon-Wind Momentum",
+      "text": "Features\n - Generate Dragon-Wind Momentum: Once per round after the triggering hit, gain 1 Dragon-Wind Momentum or refresh the one you hold."
     },
     {
-      "source": "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
-      "name": "Borrowed Momentum",
-      "text": "Rhythm Talents\n- Staggering Shove & Borrowed Momentum: Off-Rhythm foes have Disadvantage vs your Shove (Staggering Shove); hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely (Borrowed Momentum)."
+      "source": "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum",
+      "name": "Refined: Tyrant Momentum",
+      "text": "Features\n - Refined: Tyrant Momentum: Add your Proficiency Bonus to Crush damage, Shoulder-Gate damage reduction and Blood Surge temporary Hit Points."
     }
   ],
   "Momentum Mark": [
@@ -1262,7 +1374,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Moon-Sea Radiance",
-      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After one of these events resolves while you are conscious: you spend CP on an eligible visible manifestation, aura, barrier, pressure, Radiance, Water, Protection, Force, Stars, Qiweaving, or Spirit Companions effect; a hostile creature fails a saving throw or ability check against your eligible visible manifestation or pressure effect; or you reduce damage to yourself or an ally with an eligible visible protection, barrier, sea-moon, or court-presence effect.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it. Harmless display, self-only hidden sustain, and fake manifestation loops do not generate Moon-Sea Radiance.\n- Anti Farming: Deny visibility, break the manifestation, avoid contesting the field, force self-only play, or make the effect harmless/rehearsed rather than hostile or meaningful.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Sea-Risen Bearing\n - Refined: Court Moon Witness\n - Perfected: Sea-Risen Moon Court"
+      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Sea-Risen Bearing"
     }
   ],
   "Nightmare Essence": [
@@ -1317,7 +1429,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Old Light",
-      "text": "- Name: Old Light\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after you spend Path resource on a Fixed Star-Sovereign Scope technique/effect that affects a creature, point, omen, mark, or trace.\n- Timing: After Trigger Resolves\n- Frequency: Once per round; maximum 1 Old Light; one Star Mark by default.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny Path resource expenditure, prevent the effect from involving a legal Fixed Star-Sovereign Scope target/trace, suppress Old Light generation through Distant Core Strain, or sever/conceal the mark.\n- Spends:\n - Sovereign Ray\n - Distant Core Guard\n - Omen Witness\n - Memory of Distance\n - Star-Sovereign Core State"
+      "text": "- Name: Old Light\n- Maximum: 1\n- Starting: 0\n- Gain: Spend CP on a technique of this Foundation, hit a hostile creature with one or have a hostile creature fail a save against one.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sovereign Ray\n - Distant Core Guard\n - Omen Witness"
     }
   ],
   "Omen Die": [
@@ -1336,7 +1448,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Origin Bell Tone",
-      "text": "- Name: Origin Bell Tone\n- Maximum: 1\n- Starting: 0\n- Gain: After you withstand eligible hostile body-control, suppression, authority, formation, gravity, fate, or spatial pressure, or after you hit a hostile creature with a Foundation-aligned close/body-bound or Dao-authority method.\n- Timing: After trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: No friendly, staged, harmless, repeated non-threat, or training generation.\n- Spends:\n - No-Beginning Guard\n - Sacred-Dao Strike\n - Origin Bell Surge\n - Refined — Origin Bell Resonance"
+      "text": "- Name: Origin Bell Tone\n- Maximum: 1\n- Starting: 0\n- Gain: You hit a hostile creature with a technique of this Foundation or succeed on a save against one of the hostile effects listed in Sacred-Dao Embryo Frame.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - No-Beginning Guard\n - Sacred-Dao Strike\n - Origin Bell Surge"
     }
   ],
   "Overflow Calamity": [
@@ -1362,7 +1474,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Pack Echo",
-      "text": "- Name: Pack Echo\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after you hit a hostile creature with a Fixed Beast-Echo Scope attack or technique while an ally or bonded companion is within 30 ft of you or the target; or after you hit a hostile beast-aspected, predator-aspected, monstrosity, spirit beast, or demon beast.\n- Timing: After Qualifying Hit Resolves\n- Frequency: Once per round; max 1; expires end of next turn; same-event spend locked.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny pack positioning, prevent qualifying hits, isolate the cultivator, use non-beast routes, suppress Beast-Echo Marrow, or force the Echo to expire.\n- Spends:\n - Pack-Marrow Strike\n - Marrow Pack Guard\n - Beast-Sense Witness\n - Predator Answer\n - Beast-Echo Marrow State"
+      "text": "- Name: Pack Echo\n- Maximum: 1\n- Starting: 0\n- Gain: Hit a hostile creature with a technique of this Foundation while an ally is within 30 feet of you or the target. Any hit on a hostile beast, monstrosity, spirit beast or demon beast also counts.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Pack-Marrow Strike\n - Marrow Pack Guard\n - Beast-Sense Witness"
     }
   ],
   "Pattern": [
@@ -1427,6 +1539,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "Cultivation Points: Qi (Qi CL × Key Mod, minimum 2 × Qi CL)\nRecovery: Short Rest: Qi equal to Qi CL (1/Long Rest) · Long Rest: Half max Qi · Full Cultivation Session: Full (1/Long Rest)"
     }
   ],
+  "Quick Beat": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Quick Beat",
+      "text": "- Name: Quick Beat\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature on your turn with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Knock Through\n - Catch the Return\n - Steal the Interval"
+    }
+  ],
   "Quicksilver Mass": [
     {
       "source": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.thousandfold_quicksilver_court",
@@ -1462,7 +1581,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Reed Flex",
-      "text": "- Name: Reed Flex\n- Maximum: 1\n- Starting: 0\n- Gain: Once per round, after a hostile attack misses you while you have moved at least 10 feet since the start of your last turn.\n- Timing: After Trigger Resolves\n- Frequency: Once per round. Requires hostile attack miss and 10 feet of movement since the start of your last turn.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny movement, use saving throw/control effects instead of attack rolls, attack before the cultivator moves, or suppress the Foundation.\n- Spends:\n - Reed Slip\n - Bend-Without-Breaking Guard\n - Reed Recovery\n - Refined: Wire Tendons"
+      "text": "- Name: Reed Flex\n- Maximum: 1\n- Starting: 0\n- Gain: A hostile creature misses you with an attack after you have walked at least 10 feet since the start of your last turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Reed Slip\n - Bend-Without-Breaking Guard\n - Reed Recovery"
     }
   ],
   "Reflection Trace": [
@@ -1479,21 +1598,21 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Remnant": [
     {
-      "source": "foundation.ash_born_remnant_core_v0_2B.refined_smothering_remnant",
-      "name": "Refined — Smothering Remnant",
-      "text": "Features\n - Refined — Smothering Remnant: When you spend Remnant Cinder on Ash-Remnant Strike, the damaged target cannot regain Hit Points until the start of your next turn. If the target is a remnant, undead, regeneration effect, ruin-fed creature, or creature currently feeding from destruction, also reduce one recovery, regeneration, or CP recovery event before then by your Proficiency Bonus. This is a secondary effect, not a second action or second Cinder spend."
+      "source": "foundation.ash_born_remnant_core_v0_2B.generate_remnant_cinder",
+      "name": "Generate Remnant Cinder",
+      "text": "Features\n - Generate Remnant Cinder: After a listed event, gain 1 Remnant Cinder if you have none."
     },
     {
-      "source": "foundation.ash_born_remnant_core_v0_2B.ash_remnant_strike",
-      "name": "Ash-Remnant Strike",
-      "text": "Features\n - Ash-Remnant Strike: After you damage a hostile creature with a Foundation-aligned Ash, Death, Fire, Karma, Fate, Darkness, Radiance, Protection, Dreams, Ink, Hunger, Alchemy, funeral, survivor, remnant, or aftermath technique, spend 1 Remnant Cinder to add fire, necrotic, radiant, psychic, or force damage equal to your Proficiency Bonus + your Path key ability modifier. This is not a separate attack and cannot spend Cinder generated by that same hit or effect."
+      "source": "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve",
+      "name": "Remnant Core Reserve",
+      "text": "Features\n - Remnant Core Reserve: Your maximum CP increases by your Proficiency Bonus. You have Advantage on saves against fear and possession."
     }
   ],
   "Remnant Cinder": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Remnant Cinder",
-      "text": "- Name: Remnant Cinder\n- Maximum: 1\n- Starting: 0\n- Gain: After a real qualifying Ash-Born event resolves.\n- Timing: After qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Short-lived Ash-Born aftermath resource. It cannot be generated from friendly, staged, self-inflicted, harmless, training, trivial-object, repeated non-threatening, innocent-harming, or farmed destruction.\n- Spends:\n - Last Cinder Guard\n - Ash-Remnant Strike\n - Survivor Cinder Breath\n - Refined — Smothering Remnant\n - Refined — Last Cinder Refusal\n - Perfected — True Ash Remnant Sovereignty"
+      "text": "- Name: Remnant Cinder\n- Maximum: 1\n- Starting: 0\n- Gain: When you spend CP on a technique of this Foundation, a hostile creature within 60 feet of you falls to 0 Hit Points, or you succeed on a save against fear or possession.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Last Cinder Guard\n - Ash-Remnant Strike\n - Survivor Cinder Breath"
     }
   ],
   "Resonance": [
@@ -1623,7 +1742,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Severance Edge",
-      "text": "- Name: Severance Edge\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit with a weapon attack or cutting technique, once per round.\n- Timing: After Trigger Resolves\n- Frequency: Once per round. Requires an actual hit with a weapon attack or cutting technique.\n- Expiry: End of your next turn; refreshed, not stacked, if generated again while already held.\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Deny clean hits, force ranged/control exchanges, bait the Edge before the real threat, or suppress the Foundation.\n- Spends:\n - Sword-Bone Cut\n - Sheath-Bone Guard\n - Severing Clarity"
+      "text": "- Name: Severance Edge\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with an attack of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sword-Bone Cut\n - Sheath-Bone Guard\n - Severing Clarity"
     }
   ],
   "Severance Mark": [
@@ -1719,6 +1838,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Wick of the Self\nWhile your Soul Candle is within 60 feet, you gain Wicksight:\n- You know when a creature you can spiritually perceive within 60 feet is possessed, dream-haunted, Resonance Marked, Frightened, Charmed, at 0 Hit Points, or sustaining a Concentration effect.\n- You know whether a visible creature’s soul-flame is stable, faltering, divided, borrowed, concealed, or externally sustained.\n- You do not automatically learn the source’s identity, exact feature text, secret weakness, remaining resources, or protected information.\nCandle Marking Rite\nBonus Action\nRange: 60 feet from you or your Soul Candle\nCost: 1 Resonance\nChoose one creature you can spiritually perceive. It makes a Wisdom saving throw. A willing creature may fail automatically.\nFailed Save: Place one Soul-Wick Mark on the target. You learn one current sustaining category: bodily vitality, active defense, courage, Concentration, possession, oath, external blessing, spiritual companion bond, or the next applicable Sustaining Category in this Tradition's Execution Notes.\nSuccessful Save: The target is not marked, but you learn whether its Source CL is lower than, equal to, or higher than yours and whether a stronger effect is concealing its soul-flame.\nIf the target is Bloodied, has failed an Intelligence, Wisdom, or Charisma saving throw since the end of your last turn, has lost Concentration, or has had a supernatural defense suppressed during the scene, it makes this save with Disadvantage."
     }
   ],
+  "Spare Outline": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Spare Outline",
+      "text": "- Name: Spare Outline\n- Maximum: 1\n- Starting: 0\n- Gain: After you teleport, a hostile attack misses you, or a hostile creature fails a save against a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Cut the Wick\n - Fold Flat\n - Take My Place"
+    }
+  ],
   "Spear Intent": [
     {
       "source": "tianxia.talent.spear.pursuit_spear_1_turn_after_moving_10_ft_toward_a_foe_and_hitting",
@@ -1754,14 +1880,14 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Spirit-Source Dew",
-      "text": "- Name: Spirit-Source Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After an outward support event resolves while you remain conscious: you restore Hit Points to another creature; grant temporary Hit Points to another creature; reduce damage to another creature; help another creature maintain Concentration or technique rhythm; reduce or diagnose hostile drain/backlash on another creature; or a hostile drain, curse, fear, spirit-pressure, or exhaustion-pressure effect targeting you or an ally within 30 feet fails against an eligible support/protection effect you created.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it. Self-only sustain does not generate Spirit-Source Dew.\n- Anti Farming: Attack when the cultivator has no ally-facing support target, force self-only survival, interrupt line of effect, or wait for Dew to expire.\n- Spends:\n - Returning Source Guard\n - Feed the Living Circuit\n - Gentle Source Pulse\n - Refined: Open Source Channels\n - Perfected: Origin-Spirit Returning Field"
+      "text": "- Name: Spirit-Source Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After you restore Hit Points to another creature, give another creature temporary Hit Points or reduce damage to another creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Returning Source Guard\n - Feed the Living Circuit\n - Gentle Source Pulse"
     }
   ],
   "Spring Dew": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Spring Dew",
-      "text": "- Name: Spring Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After you restore Hit Points to a creature other than yourself, grant temporary Hit Points to a creature other than yourself, reduce damage for a creature other than yourself, or succeed on a meaningful treatment/stabilization against hostile poison, disease, rot, withering, anti-healing, or spiritual depletion.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Prevent outward support, isolate targets, use anti-healing, or force the cultivator into self-only survival.\n- Spends:\n - Returning-Spring Guard\n - Verdant Mercy Bloom\n - Spring Renewal Pulse\n - Refined: Dew Returns Outward\n - Perfected: Returning-Spring Grove"
+      "text": "- Name: Spring Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After you restore another creature's Hit Points, grant it temporary Hit Points or reduce damage as it takes it, except by spending Spring Dew.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Returning-Spring Guard\n - Verdant Mercy Bloom\n - Spring Renewal Pulse"
     }
   ],
   "Stamina": [
@@ -1775,19 +1901,19 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Star Intent",
-      "text": "- Name: Star Intent\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit your Marked Star with a qualifying attack or Foundation-aligned technique, miss your Marked Star with a real hostile attack roll, or your Marked Star succeeds on a saving throw against your qualifying Foundation-aligned technique.\n- Timing: After the qualifying trigger resolves\n- Frequency: Once per round\n- Expiry: End of your next turn\n- Same Event: Cannot be spent on the event that generated it.\n- Anti Farming: Break line of sight, force target swaps, use decoys, or pressure the cultivator with multiple urgent enemies.\n- Spends:\n - Seven-Star Correction\n - Sword-Heart Line\n - Star-Refusal Guard\n - Refined: Seven-Star Alignment"
+      "text": "- Name: Star Intent\n- Maximum: 1\n- Starting: 0\n- Gain: Hit or miss your Marked Star with an attack, or have your Marked Star succeed on a save against you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Seven-Star Correction\n - Sword-Heart Line\n - Star-Refusal Guard"
     }
   ],
   "Star Mark": [
     {
-      "source": "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.pin_the_far_rank",
-      "name": "Pin the Far Rank",
-      "text": "CL23 — Pin the Far Rank\nWhile Braced, you may use Sky-Nailing Arrow on one creature that fails against Fortress-Piercing Shot. If it bears your Star Mark, you may carry it along the line to the first surviving barrier behind it, up to 60 feet, on a failed Sky Nail save. Apply Nail to the Earth there even if it was flying."
-    },
-    {
       "source": "foundation.star_sovereign_core_imprint_v0_2B.generate_old_light",
       "name": "Generate Old Light",
-      "text": "Features\n - Generate Old Light: After the triggering effect resolves, gain 1 Old Light, maximum 1, and create or refresh one Star Mark on a creature, point, omen, or trace involved in that effect. Old Light fades at the end of your next turn. If already held, refresh expiration instead of stacking. Cannot be spent on the same event that generated it."
+      "text": "Features\n - Generate Old Light: Gain 1 Old Light on a trigger above. Each hostile creature you hit with a technique of this Foundation or that fails a save against one bears your Star Mark until the end of your next turn. Only the newest mark remains."
+    },
+    {
+      "source": "foundation.star_sovereign_core_imprint_v0_2B.omen_witness",
+      "name": "Omen Witness",
+      "text": "Features\n - Omen Witness: When you miss an attack or fail a check or save, spend 1 Old Light to add your Proficiency Bonus to your roll. Alternatively, as a Reaction when a hostile creature you can see within 60 feet bearing your Star Mark hits, spend 1 Old Light and erase its mark to turn its attack die into a 1."
     }
   ],
   "Stellar Mark": [
@@ -1886,6 +2012,20 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_intent",
       "name": "Sword Intent",
       "text": "CL6 — Sword Intent\nTrigger: You hit a creature with a Seed-Sword Attack, Sword Domain Armament Attack, weapon attack using your bound Seed Sword, Qi-powered sword technique, or weapon-delivered technique delivered through a qualifying sword.\nCost: 1 Qi\nLimit: Once per turn\nSaving Throw: Wisdom\nChoose one Intent. The visible mark lasts until the start of your next turn.\nDread Intent\n- Failed Save: Frightened of you until the start of your next turn.\n- Successful Save: Cannot take Reactions until the start of its next turn.\nA creature immune to Frightened automatically succeeds.\nSevering Intent\n- Failed Save: No Reactions and Disadvantage on its next Concentration saving throw before the start of its next turn.\n- Successful Save: No Reactions until the start of its next turn.\nArresting Intent\n- Failed Save: Speed reduced by 15 feet until the start of your next turn.\n- Successful Save: Speed reduced by 5 feet.\nDisplacing Intent\n- Failed Save: Push or pull up to 10 feet.\n- Successful Save: Push or pull 5 feet.\nExposing Intent\n- Failed Save: Cannot benefit from Invisible or ordinary visual concealment against you, and the next sword attack against it before your next turn gains Advantage.\n- Successful Save: Cannot benefit from Invisible against you until your next turn.\nA creature can bear one Sword Intent from you. Applying another replaces it."
+    }
+  ],
+  "Taut Line": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Taut Line",
+      "text": "- Name: Taut Line\n- Maximum: 1\n- Starting: 0\n- Gain: After you create an area with a technique of this Foundation, a hostile creature fails a save against such a technique, or one of your traps goes off on a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Draw the Peg\n - Catch the Hem\n - Leave a Loop"
+    }
+  ],
+  "Taut Silk": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Taut Silk",
+      "text": "- Name: Taut Silk\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a technique of this Foundation or spend CP on one, or after an ally within 30 feet of you hits a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Draw the Knot\n - Catch the Sleeve\n - Up by the Collar"
     }
   ],
   "Tempering Form": [],
@@ -2048,11 +2188,25 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL6 — Heaven-Punishing Reprisal\nReaction\nTrigger: A creature within 90 feet damages you, forces you to fail a saving throw, or spends Cultivation Points while bearing your Thunder Seal.\nCost: 2 Qi or 1 Tribulation Spark\nLimit: Once per round\nCall a punishment bolt against the source.\nIt makes a Dexterity saving throw.\nFailed Save:\n- 4d8 Lightning or Thunder damage.\n- Gain one additional Thunder Seal.\n- It cannot take Reactions until the start of its next turn.\nSuccessful Save:\n- Half damage.\n- It gains no additional Seal.\nAt CL17, damage becomes 6d8.\nSeal Escalation\nA creature suffers additional consequences based on the number of your Thunder Seals it bears:\n- Two Seals: Speed reduced by 10 feet.\n- Three Seals: It cannot regain Cultivation Points.\n- Four Seals: Its Cultivation Point costs increase by 1.\n- Five or more Seals: At the start of its turn, it makes a Constitution saving throw. On failure, one active Path, Subpath, Aspect, Method, Foundation-active, Golden Core, Nascent Soul, Domain Armament, or cultivated-item system you can perceive is suppressed until the start of its next turn.\nWhen choosing the suppressed system, state it explicitly.\nA creature at least 6 CL lower than you receives no automatic save against the five-seal suppression. A creature of higher Source CL gains Advantage."
     }
   ],
+  "True Point": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "True Point",
+      "text": "- Name: True Point\n- Maximum: 1\n- Starting: 0\n- Gain: After you place a mark on a hostile creature or hit one with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Close the Stitch\n - Turn the Point\n - Touch the Thought"
+    }
+  ],
+  "Turning Tide": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Turning Tide",
+      "text": "- Name: Turning Tide\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend Stamina or Qi, or hit a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Flood Stroke\n - Give With the Ebb\n - Change Banks"
+    }
+  ],
   "Tyrant Form Pulse": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Tyrant Form Pulse",
-      "text": "- Name: Tyrant Form Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After one of these events resolves while you are conscious: you hit a hostile creature within your reach with a close-range body-bound or martial attack; you take hostile damage from a creature within 10 feet; or you succeed on a Strength or Constitution save/check/contest against hostile forced movement, Prone, Grappled, Restrained, or body-suppression pressure.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it. Friendly, voluntary, staged, harmless, purely social, or no-risk events do not generate Tyrant Form Pulse.\n- Anti Farming: Deny close contact, use range, force nonphysical saves, or bait the cultivator into spending the pulse before creating another trigger.\n- Spends:\n - Tyrant Form Crush\n - Imperial Shoulder-Gate\n - Tyrant Blood Surge\n - Refined: Tyrant Momentum"
+      "text": "- Name: Tyrant Form Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a melee technique of this Foundation, take damage from an enemy within 10 feet, or succeed on a Strength or Constitution save against an enemy forcing you to move, knocking you Prone, Grappling or Restraining you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tyrant Form Crush\n - Imperial Shoulder-Gate\n - Tyrant Blood Surge"
     }
   ],
   "Unwritten Trace": [
@@ -2146,6 +2300,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Stillness Has Teeth (1 CP when spending Waning Mark): Deal PB + key mod Cold or Necrotic chill-snap (+1d8 at CL 11)."
     }
   ],
+  "Warm Drop": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Warm Drop",
+      "text": "- Name: Warm Drop\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you or you deal Fire damage to a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Leave a Print\n - Melt Round the Edge\n - Cast in Your Place"
+    }
+  ],
   "Wax Seal": [
     {
       "source": "tianxia.tradition.spirit.candlemaker.feature.feed_the_wick",
@@ -2163,6 +2324,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.witness_note",
       "name": "Witness Note",
       "text": "CL3 — Witness Note\nWhen you use Spiritual Sense, Soul Gaze, or another legal diagnostic procedure on a creature or effect, you may spend 1 Resonance to place a Witness Note on one observed subject.\nChoose one Notation:\nFace Notation\nOrdinary invisibility, mundane disguise, and ordinary illusion cannot prevent you from identifying the subject as the same spiritual presence while it remains within 60 feet. This does not reveal a new body behind total cover or defeat higher-authority transformation automatically.\nVoice Notation\nWhile the subject is within 60 feet and you can hear it, you know when it knowingly contradicts a statement it made while bearing the Note. You do not automatically learn which statement was false or the complete truth.\nWound Notation\nYou know when the subject gains or loses Hit Points, Temporary Hit Points, a possession effect, a spiritual contamination, or a Resonance Mark while within 60 feet.\nThreshold Notation\nPlace the Note on a doorway, boundary, object, corpse, shrine, or 5-foot space. You know when a spiritually perceptible creature crosses, possesses, activates, removes, or meaningfully alters the subject while you are within 300 feet on the same plane.\nChorus Recognition\nOnce per turn when a hostile creature bearing your Witness Note becomes Resonance Marked by you, you may impose Revealed Disturbance as its ordinary Spiritual Pressure effect without additional cost."
+    }
+  ],
+  "Woken Edge": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Woken Edge",
+      "text": "- Name: Woken Edge\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a weapon or spend CP on a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Old Steel\n - Crossed Guards\n - Leave the Weapon"
     }
   ],
   "CL": [

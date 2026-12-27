@@ -1,0 +1,97 @@
+{
+ "features": {
+  "foundation.laughing_fools_luck.penny_whistle": {
+   "block": "already_applied"
+  },
+  "foundation.laughing_fools_luck.thick_skin_for_jokes": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "PSYCHIC"
+     ]
+    }
+   ]
+  },
+  "foundation.laughing_fools_luck.generate_loose_change": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "missed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    }
+   ]
+  },
+  "foundation.laughing_fools_luck.catch_this": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Catch This",
+     "who": "ally",
+     "rolls": [
+      "attack",
+      "save"
+     ],
+     "range_ft": 30,
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true,
+     "costs": [
+      {
+       "loose_change": 1
+      }
+     ]
+    }
+   ]
+  },
+  "foundation.laughing_fools_luck.bow_to_the_house": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Bow to the House",
+     "who": "enemy",
+     "rolls": [
+      "attack"
+     ],
+     "range_ft": 30,
+     "see": true,
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "reaction": true,
+     "costs": [
+      {
+       "loose_change": 1
+      }
+     ],
+     "then": {
+      "failure": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

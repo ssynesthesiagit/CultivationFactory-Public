@@ -1,200 +1,160 @@
 {
  "mechanics": {
-  "foundation.sword_bones_v0_2B.generate_severance_edge": {
-   "text_sha256": "ae50b7030c1f30b141986893d098d4820fceb562aee63b4404bcbb386ff48d7c",
-   "effects": [],
+  "foundation.sword_bones_v0_2B.sword_bone_cut": {
+   "text_sha256": "54971f531c5d80aa9c712079e914b284b99db16111bd4befa16be2b6a637b0d5",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "inherit_damage_type": true,
+     "on_hit_bonus": null
+    },
+    {
+     "type": "deny_reactions_against",
+     "applies_to": "target",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
+    }
+   ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you hit with a weapon attack or cutting technique, once per round."
+    "trigger": "You hit a hostile creature.",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
+    }
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
-   "cost": [],
-   "use_limit": "once_per_round",
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Severance Edge"
+     }
+    ]
+   ],
+   "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
   },
   "foundation.sword_bones_v0_2B.sheath_bone_guard": {
-   "text_sha256": "081901804851d0feac6c3466292bbdf2ee8ea683c955e5420af742c721d2e999",
+   "text_sha256": "062968f07d78cb0634019a4d1142b024557481da5dddfc6fb52ff6d4778115ab",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
     "trigger": "You take damage.",
     "trigger_reading": {
      "kind": "damaged"
     }
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
+   "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Severance Edge"
+      "text": "1 Severance Edge"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.sword_bones_v0_2B.severing_clarity": {
-   "text_sha256": "6e432087cd8936b33fa02b83abc8b31cd593ac84c8232042264c46aa7b025998",
+   "text_sha256": "b72aec5944cd881906824f66f06a3711943cb2fc28cacc4d3c57e32778c22713",
    "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Spend 1 Severance Edge"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
-   "text_sha256": "90b068f75f8764699befeec95295ba53ed97735fa5bab3a07e3066687995dfff",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "When you spend Severance Edge on a legal conversion."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.sword_bones_v0_2B.sword_bone_cut",
-      "foundation.sword_bones_v0_2B.sheath_bone_guard",
-      "foundation.sword_bones_v0_2B.severing_clarity"
-     ],
-     "plus": "pb"
-    }
-   ]
-  },
-  "foundation.sword_bones_v0_2B.sword_bone_cut": {
-   "text_sha256": "6fec96a3551e887ca6cba322c246825afda185da36ddafb4ecb595aea58a035b",
-   "effects": [
-    {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "formula": "pb",
-     "inherit_damage_type": true
-    }
-   ],
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After you hit with an attack or technique and already have Severance Edge.",
-    "trigger_reading": {
-     "kind": "own_hit"
-    }
+    "economy": "no_action"
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
+   "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Severance Edge"
+      "text": "1 Severance Edge"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL",
-   "free": true
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "foundation.sword_bones_v0_2B.refined_tempered_severance": {
-   "text_sha256": "dd6ab18c14584e99d41c51694c6679dc1d6c81aae594573df9cc913fb1bcd463",
+   "text_sha256": "bdbf2f96dff9d7ece44db7e23986c0b9b22943fc5c5065379392a2fec76f4c45",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -206,24 +166,27 @@
    ]
   },
   "foundation.sword_bones_v0_2B.refined_bone_sheath_guard": {
-   "text_sha256": "0b9cc0c8c58fa587d10f20cd515428763b2309cade797aa02156125be010dded",
+   "text_sha256": "f108723d8eef56af39b05919609bb2c3f0fa3684afd03d563050c011e805cbf4",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -235,33 +198,197 @@
    ]
   },
   "foundation.sword_bones_v0_2B.refined_marrow_decision": {
-   "text_sha256": "7089586c60f32ab5a3def4a1e5c9604cccd47c7f87ced260c381524cd7990565",
+   "text_sha256": "440bc9d654fe01062919d234e89daf7ceb5d191427692295f76d787e6d3de430",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "foundation.sword_bones_v0_2B.severing_clarity"
      ],
-     "plus": "pb"
+     "plus": "pb",
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_oa": true
+        }
+       ]
+      }
+     }
     }
    ]
+  },
+  "foundation.sword_bones_v0_2B.perfected_bone_deep_severance": {
+   "text_sha256": "fe9f4ec27ec7060dfff6ac559bef3ff3ecc245b0fd2781f293c5a36d4e912f83",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Bone-Deep Severance",
+     "label": "Bone-Deep Severance",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "Bone-Deep Severance",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:foundation.severance_edge",
+       "resource_expires": "end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "DEX",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "slashing"
+           ]
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "amount": -10,
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.sword_bone_frame": {
+   "text_sha256": "7e93e61ccf238d09f1fd36daf0fa64716f721b4ab0f699e7b84a482cd1cd89a4",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.sword_bones_v0_2B.generate_severance_edge": {
+   "text_sha256": "a33099e10a99adeae9d45b4ad5e098c5d4838018a614d559a121495152132cd1",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

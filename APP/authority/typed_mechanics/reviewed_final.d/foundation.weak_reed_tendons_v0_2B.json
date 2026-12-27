@@ -1,300 +1,338 @@
 {
  "mechanics": {
-  "foundation.weak_reed_tendons_v0_2B.reed_slip": {
-   "text_sha256": "c435d30ac74603f925bc21105793f7df373dd21a9d68a6cb88118f9c760a38e4",
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 5,
-     "no_opportunity_attacks": true
-    }
-   ],
+  "foundation.weak_reed_tendons_v0_2B.reed_sway_frame": {
+   "text_sha256": "7b8d7f4ee2723c2a5f1ba7ddb1a275260889c5ca3c40872648d9389d2197e13c",
+   "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "button": true,
-    "trigger": null
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
+   "text_sha256": "a6ddd0ae77591187a7557d6c87c8a468312f990bd437911171a8eb56d08d85bb",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "A hostile creature misses you with an attack after you have walked at least 10 feet since the start of your last turn."
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_round",
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.weak_reed_tendons_v0_2B.reed_slip": {
+   "text_sha256": "0ad94c09ebbfabfd80b83634785a6a7d46e421ab325ff35ccdd4cc48d987f23c",
+   "effects": [
+    {
+     "type": "extra_damage",
+     "on_hit_bonus": null,
+     "applies_to": "target",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 4
+     },
+     "inherit_damage_type": true
+    },
+    {
+     "type": "move_without_provoking",
+     "applies_to": "target",
+     "distance_ft": 20,
+     "through_target": true,
+     "optional": true
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a hostile creature.",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "on": "enemy"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Reed Flex"
+      "text": "1 Reed Flex"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
-   "text_sha256": "02a7da27806bafb1d9887d38c6d9cd67e259202692063e974019634946a1c5e0",
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Once per round, after a hostile attack misses you while you have moved at least 10 feet since the start of your last turn."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "free": true
   },
   "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard": {
-   "text_sha256": "8575d9dd2f56d2882b4405580768c7dbbd25fed7553e64d987eb4b03da2e1e3b",
+   "text_sha256": "0e119a6542c1cfcdbf1fffa9c0b13629fa877bc0e8ebf8262caf8e58d1516215",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "formula": "pb"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 4
+     },
+     "formula": "key"
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
     "trigger": "You take damage.",
     "trigger_reading": {
      "kind": "damaged"
     }
    },
    "range": {
-    "feet": 0,
-    "kind": "self"
+    "kind": "self",
+    "feet": 0
    },
+   "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Reed Flex"
+      "text": "1 Reed Flex"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.weak_reed_tendons_v0_2B.reed_sway_frame": {
-   "text_sha256": "a62ca2aaddbe0c1b9e742302803a8b52b9553c7d0cde3608220825a2399224c0",
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while the Foundation is available."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
-   "text_sha256": "066be1857d986640d24f5311e61ae75d21df4ad8d831094ff89fff98b3d335ae",
+   "text_sha256": "f14f7ef0798d74b05dc32399fdf8ce653c1f486f13d481a035ff873ca72db861",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type"
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "Spend 1 Reed Flex"
-     }
-    ]
-   ],
-   "use_limit": null,
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.weak_reed_tendons_v0_2B.refined_wire_tendons": {
-   "text_sha256": "a4f315c65ed0df8cb9f117659be468ff9fc3b94f69a40d556597b2ac7a5c868a",
-   "effects": [
-    {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "formula": "pb",
-     "inherit_damage_type": true
-    }
-   ],
-   "activation": {
-    "economy": "no_action",
-    "trigger": "After you hit.",
-    "requirement": null,
-    "source": "inferred",
-    "trigger_reading": {
-     "kind": "own_hit"
-    }
-   },
-   "range": null,
    "area": null,
    "cost": [
     [
      {
       "resource": "text",
-      "text": "Spend 1 Reed Flex"
+      "text": "1 Reed Flex"
      }
     ]
    ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
-   "automation_coverage": "FULL",
-   "free": true
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
-  "foundation.weak_reed_tendons_v0_2B.refined_verdant_sinews": {
-   "text_sha256": "c3dd6b859a5b8fbd81192a283c7a3a49f971414b18de8243dd560aa276a2e9f2",
+  "foundation.weak_reed_tendons_v0_2B.refined_river_reed_flexibility": {
+   "text_sha256": "ff540728e9f18b3373507247beff462ed2e7363b0ed8b0fc0021cccad5691147",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
+      "foundation.weak_reed_tendons_v0_2B.reed_recovery",
       "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard"
      ],
      "plus": "pb"
     }
    ]
   },
-  "foundation.weak_reed_tendons_v0_2B.refined_river_reed_flexibility": {
-   "text_sha256": "28b6862dee13569dc3b6de1004eba5b64f4ee951c31a2957366c079feb52eed8",
+  "foundation.weak_reed_tendons_v0_2B.refined_wire_tendons": {
+   "text_sha256": "5ace4ab1ee0e7b4ddf33785b9de6491fa8d2f7a6a12a19b897898e5b31ed0156",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
+    "economy": "passive"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
-    {
-     "of": [
-      "foundation.weak_reed_tendons_v0_2B.reed_recovery"
-     ],
-     "plus": "pb"
-    }
-   ]
-  },
-  "foundation.weak_reed_tendons_v0_2B.perfected_unbroken_reed": {
-   "text_sha256": "6c0048df244df3400fc009936d04dcfb1622a757f1ae6f9c941a6d7d15b5aba4",
-   "effects": [],
-   "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "inferred"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard",
-      "foundation.weak_reed_tendons_v0_2B.reed_recovery",
-      "foundation.weak_reed_tendons_v0_2B.refined_wire_tendons"
-     ],
-     "plus": "pb"
-    },
     {
      "of": [
       "foundation.weak_reed_tendons_v0_2B.reed_slip"
      ],
-     "plus_ft": 5
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ]
     }
    ]
+  },
+  "foundation.weak_reed_tendons_v0_2B.perfected_unbroken_reed": {
+   "text_sha256": "b82092e62e0eddbebcd09abc48c46184899662da058dd14c2af6f3375aafa21d",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "cl+key"
+    },
+    {
+     "type": "state",
+     "name": "Unbroken Reed",
+     "label": "Unbroken Reed",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
+     "duration": "one_minute",
+     "triggers": []
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "ally",
+     "within_ft": 15,
+     "while": "Unbroken Reed",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "conditions": [
+        "grappled",
+        "restrained"
+       ],
+       "count": "all"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action",
+    "button": true
+   },
+   "range": {
+    "kind": "self",
+    "feet": 0
+   },
+   "area": {
+    "shape": "emanation",
+    "size_ft": 15,
+    "centered_on_self": true,
+    "follows_owner": true
+   },
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   }
  }
 }

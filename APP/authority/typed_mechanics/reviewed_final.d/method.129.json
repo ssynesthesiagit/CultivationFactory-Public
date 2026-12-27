@@ -1,0 +1,144 @@
+{
+ "mechanics": {
+  "method.129.circulation_shift_the_load": {
+   "text_sha256": "99ae1759fdec4a404d85cb0519bafc4bdada4794fa2b0c0534631d6bf8082920",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "with": [
+      "thrown"
+     ],
+     "melee": false,
+     "limit": "once_per_round",
+     "once_group": "shift_the_load",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Shift the Load"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "weapon"
+     ],
+     "self": "shielded",
+     "limit": "once_per_round",
+     "once_group": "shift_the_load",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Shift the Load"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_acted",
+     "by": "self",
+     "item": true,
+     "limit": "once_per_round",
+     "once_group": "shift_the_load",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true,
+       "label": "Shift the Load"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.129.great_circulation_room_on_the_pole": {
+   "text_sha256": "0537a51c0ad332bd3588d940f848da861ab3773f643857c4a2ce26c007e1d58a",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.129.circulation_shift_the_load"
+     ],
+     "to_events": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "exclude_self": true,
+       "range_ft": 5,
+       "sight": false,
+       "effects": [
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "formula": "key"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

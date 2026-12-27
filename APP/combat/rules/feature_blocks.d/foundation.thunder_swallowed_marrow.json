@@ -1,0 +1,44 @@
+{
+ "features": {
+  "foundation.thunder_swallowed_marrow.storm_in_the_shin": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "LIGHTNING"
+     ]
+    }
+   ]
+  },
+  "foundation.thunder_swallowed_marrow.generate_caught_bolt": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self"
+    },
+    {
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "lightning",
+      "thunder"
+     ],
+     "scoped": true
+    },
+    {
+     "event": "turn_start",
+     "by": "self",
+     "self": "every_rib_a_lightning_rod"
+    }
+   ]
+  }
+ }
+}

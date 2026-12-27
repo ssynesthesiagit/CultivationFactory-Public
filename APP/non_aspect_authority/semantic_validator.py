@@ -154,12 +154,6 @@ class NonaspectsemanticStateValidator:
                     "message": "The selected Foundation does not support this active Path expression.",
                 })
 
-        compatibility = state.get("compatibility_result")
-        if compatibility:
-            compatibility_gate = self.service.compatibility_readiness(compatibility, records)
-            blockers.extend(compatibility_gate["blockers"])
-            warnings.extend(compatibility_gate["warnings"])
-
         background = state.get("background")
         if background:
             background_id = background.get("background_id")

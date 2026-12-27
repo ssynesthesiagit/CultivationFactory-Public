@@ -1,73 +1,48 @@
 {
  "mechanics": {
-  "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
-   "text_sha256": "007dca5b0b5d80c96689c85e8bf473af02afbc26c902d53d1f315ac3e0692188",
-   "modifier": null,
-   "effects": [],
-   "activation": {
-    "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "After a meaningful hostile creature loses Hit Points from your legal devouring, drain, Hunger, Blood, Death, Void, Unmaking, Daemonic Cultivation, Life self-rebuilding, or Qiweaving stabilization technique; or after you resist a hostile drain, origin theft, possession, or source-corruption effect."
-   },
-   "range": {
-    "feet": 0,
-    "kind": "self"
-   },
-   "cost": [],
-   "use_limit": "once_per_round",
-   "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
-   },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
   "foundation.heaven_devouring_shedding_womb_v0_2B.origin_seizing_blow": {
-   "text_sha256": "116e394c68882a06fcfcfe539ccb8f03823edefe3e0eee4fab8ed8d918cf0ffa",
-   "modifier": null,
+   "text_sha256": "bb345a065143c2c0f84e3a2e7b3f40d50b8d504205a3595d1417c0b39f259a19",
    "effects": [
     {
      "type": "extra_damage",
      "applies_to": "target",
-     "formula": "pb+key",
+     "dice": {
+      "count_formula": "pb",
+      "sides": 8
+     },
      "inherit_damage_type": true,
      "on_hit_bonus": null
     },
     {
      "type": "if_target_state",
+     "states": [
+      "below_half"
+     ],
      "effects": [
       {
        "type": "temp_hp",
        "applies_to": "self",
        "formula": "pb"
       }
-     ],
-     "states": [
-      "below_half"
      ]
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "no_action",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "after the hit resolves",
     "trigger_reading": {
      "kind": "own_hit",
      "where": {
-      "scoped": true
+      "scoped": true,
+      "on": "enemy"
      }
     }
    },
    "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "the hit"
+    "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
@@ -78,24 +53,27 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Triggering hostile creature"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "free": true
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_return": {
-   "text_sha256": "f01db839e98c7ed0bdfd7cd9c3c5a0fc3c1f74f035cfc99b9da9203d0ade25c1",
-   "modifier": null,
+   "text_sha256": "8623cef6acf42ea3b6329a940a2bfd7f74707d7983a8fc6b816814c2a743896e",
    "effects": [
     {
      "type": "damage_modifier",
      "applies_to": "self",
-     "formula": "pb+key"
+     "dice": {
+      "count_formula": "pb",
+      "sides": 6
+     },
+     "formula": "key"
     },
     {
      "type": "damage_modifier",
@@ -106,11 +84,11 @@
      }
     }
    ],
+   "options": [],
+   "modifier": null,
    "activation": {
     "economy": "reaction",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "the triggering hostile damage, drain value, origin-theft pressure, or anti-healing/source-corruption pressure",
+    "trigger": "a hostile creature damages you",
     "trigger_reading": {
      "kind": "damaged",
      "where": {
@@ -122,6 +100,7 @@
     "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [
     [
      {
@@ -132,65 +111,90 @@
    ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
    "target": {
     "text": "Self"
    },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
-   "text_sha256": "c057648eee5ad5c465ce2a8ba0f7831aba15d58f4e24151ded0a797a6360f927",
+  "foundation.heaven_devouring_shedding_womb_v0_2B.shedding_husk_surge": {
+   "text_sha256": "0525bc797723dd967e8c6809206c1ad90f5171d250436e1a21c764fbb72e132e",
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained",
+      "poisoned",
+      "frightened"
+     ],
+     "count": "all"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "2*pb+key"
+    }
+   ],
+   "options": [],
    "modifier": null,
-   "effects": [],
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "Always active while this Foundation is installed."
+    "economy": "bonus_action"
    },
    "range": {
     "feet": 0,
     "kind": "self"
    },
-   "cost": [],
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "text",
+      "text": "1 Devoured Origin Spark"
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
    "target": {
     "text": "Self"
    },
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.refined_black_womb_refinement": {
-   "text_sha256": "84933b54bb458985e45a130a1afd0f3465aacd4d0936533a2c2a1306bc815df2",
-   "modifier": null,
+   "text_sha256": "969bd3408d029451161b5d5da2ab8a16d89666b4191ea1dd461b891d5ca654ee",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "The Foundation is Refined."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
    "upgrades": [
     {
@@ -203,163 +207,49 @@
    ]
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.refined_imperishable_husk": {
-   "text_sha256": "863d24db83fef7dcafe2d9a3076fc8c2088a19a81214dda297659fa442e620fd",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Shedding-Husk Surge"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "resistance",
-      "applies_to": "self",
-      "damage_types": [
-       "necrotic",
-       "poison"
-      ],
-      "duration": "until_start_of_next_turn"
-     }
-    ]
-   },
+   "text_sha256": "be5f1ff767b30413f5b7af59236c5f0d7456a1bd17ac47d358b5b7d8810694eb",
    "effects": [],
+   "options": [],
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "requirement": null,
-    "source": "printed_action_type",
-    "trigger": "The Foundation is Refined and you use Shedding-Husk Surge."
+    "economy": "passive"
    },
    "range": {
-    "feet": 0,
     "kind": "self"
    },
+   "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "amount": null,
-    "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "Self"
-   },
-   "automation_coverage": "FULL"
-  },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.shedding_husk_surge": {
-   "text_sha256": "c62a1ef96ee2df36e52f1e9526aa14d5f3500a27cab83bb5ef0dba59ad5661f0",
-   "modifier": null,
-   "effects": [],
-   "range": {
-    "kind": "self",
-    "feet": 0
-   },
-   "target": {
-    "text": "Self"
-   },
-   "area": null,
-   "duration": {
-    "kind": "until_end_of_your_next_turn"
-   },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "1 Devoured Origin Spark"
-     }
-    ]
-   ],
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": "You have Devoured Origin Spark available on your turn.",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
-   "use_limit": null,
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL",
-   "options": [
+   "upgrades": [
     {
-     "label": "Advantage on your next saving throw",
+     "of": [
+      "foundation.heaven_devouring_shedding_womb_v0_2B.shedding_husk_surge"
+     ],
      "effects": [
       {
-       "type": "temp_hp",
+       "type": "resistance",
        "applies_to": "self",
-       "formula": "2*pb+key"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "duration": "until_end_of_your_next_turn",
-       "on": "the next save against that pressure",
-       "roll_target": {
-        "kind": "save",
-        "next": true,
-        "against": [
-         "poisoned",
-         "frightened",
-         "grappled",
-         "restrained",
-         "possession",
-         "drain",
-         "body_suppression",
-         "source_suppression"
-        ],
-        "abilities": [
-         "STR",
-         "DEX",
-         "CON",
-         "INT",
-         "WIS",
-         "CHA"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Advantage on your next ability check",
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "2*pb+key"
-      },
-      {
-       "type": "check_against",
-       "applies_to": "self",
-       "abilities": [
-        "STR",
-        "DEX",
-        "CON",
-        "INT",
-        "WIS",
-        "CHA"
+       "damage_types": [
+        "necrotic",
+        "poison"
        ],
-       "against": [
-        "poisoned",
-        "frightened",
-        "grappled",
-        "restrained",
-        "possession",
-        "drain",
-        "body_suppression",
-        "source_suppression"
-       ],
-       "mode": "ADVANTAGE",
-       "duration": "until_end_of_your_next_turn"
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }
    ]
   },
   "foundation.heaven_devouring_shedding_womb_v0_2B.perfected_imperishable_heaven_womb": {
-   "text_sha256": "ab2aabcdb7acd395832436e6f69998c8f6f206274e582b93cfe6cf2cefadec91",
-   "modifier": null,
+   "text_sha256": "cfe5aee70e25393363598a08dc87c26bc2c4958e8a10f1390e818fbfefb3b7c6",
    "effects": [
     {
      "type": "temp_hp",
@@ -367,86 +257,83 @@
      "formula": "cl+key"
     },
     {
-     "type": "stance",
+     "type": "state",
      "name": "Imperishable Heaven Womb",
-     "hit_riders": [
+     "label": "Imperishable Heaven Womb",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "Imperishable Heaven Womb",
+     "effects": [
       {
-       "attack_kinds": [
-        "other"
-       ],
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "formula": "pb",
-         "inherit_damage_type": true,
-         "on_hit_bonus": null
-        }
-       ]
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:foundation.devoured_origin_spark",
+       "flat": 1,
+       "resource_expires": "end_of_next_turn"
       }
      ]
     },
     {
-     "type": "advantage",
-     "applies_to": "self",
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "follows_owner": true,
      "duration": "one_minute",
-     "on": "saves against drain, poison, necrotic source-corruption, possession pressure and body or source suppression",
-     "roll_target": {
-      "kind": "save",
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON",
-       "INT",
-       "WIS",
-       "CHA"
-      ],
-      "against": [
-       "drain",
-       "poison",
-       "source_corruption",
-       "possession",
-       "body_suppression",
-       "source_suppression",
-       "poisoned",
-       "damage:poison"
-      ]
-     }
-    },
-    {
-     "type": "check_against",
-     "applies_to": "self",
-     "abilities": [
-      "STR",
-      "DEX",
-      "CON",
-      "INT",
-      "WIS",
-      "CHA"
-     ],
-     "against": [
-      "drain",
-      "poison",
-      "poisoned",
-      "source_corruption",
-      "possession",
-      "body_suppression",
-      "source_suppression"
-     ],
-     "mode": "ADVANTAGE",
-     "duration": "one_minute"
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           },
+           "damage_types": [
+            "necrotic"
+           ]
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "bonus_action"
+   },
    "range": {
     "kind": "self",
     "feet": 0
    },
-   "target": {
-    "text": "Self"
-   },
-   "area": null,
-   "duration": {
-    "kind": "one_minute"
+   "area": {
+    "shape": "emanation",
+    "size_ft": 40,
+    "centered_on_self": true,
+    "follows_owner": true
    },
    "cost": [
     [
@@ -456,13 +343,65 @@
      }
     ]
    ],
-   "activation": {
-    "economy": "bonus_action",
-    "trigger": "You are Perfected and have not used this feature since your last long rest.",
-    "requirement": null,
-    "source": "printed_action_type"
-   },
    "use_limit": "once_per_long_rest",
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
+   "text_sha256": "3670caa3d013f5b9f163f95b502b63313de462fd1e2f9e991d7ac2f8bfdcf005",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
+   "text_sha256": "9eefda79321c30e5f1710e3b9d8a8f8cf9445946b1c5aa46f343883ba4b39d65",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
    "automation_coverage": "FULL"
   }
  }

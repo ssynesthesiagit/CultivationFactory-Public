@@ -53,6 +53,7 @@ from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
 from .action_variants import choice, cost_delta, variant, variant_name
 from factory_authoring.typed_mechanics import dice_for_cl
+from non_aspect_authority import method_mechanics
 
 APP = Path(__file__).resolve().parents[1]
 TYPED_AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
@@ -1361,8 +1362,8 @@ def _insight_boundaries(boundaries: dict[str, dict[str, Any]], applied: dict[str
     does by itself for it (an always-on benefit, a reaction, a button, a change to
     another ability). An Insight with nothing left for the Game Master and at
     least one such grant is fully automated; one that still carries printed manual
-    clauses is partial; one that produced nothing is reported as not applied rather
-    than claimed as automatic.
+    clauses is partial; one with nothing to run in a fight is part of the character;
+    one that produced nothing is reported as not applied rather than claimed as automatic.
 
     An Insight the exact-source gate rejected keeps the reason it was rejected in
     its own sentence, so a player whose working Insight suddenly stopped can see
@@ -1393,10 +1394,11 @@ def _insight_boundaries(boundaries: dict[str, dict[str, Any]], applied: dict[str
             row["status"] = "partial"
             row["explanation"] = (f"{label} has been checked, but the fight table does not run any part of "
                                   "it. Your Game Master decides: " + " ".join(remaining))
-        else:
+        elif remaining:
             row["status"] = "manual"
-            row["explanation"] = (f"{label} is not run by the fight table. Your Game Master decides: "
-                                  + " ".join(remaining or ["Read this Insight in its printed rules."]))
+            row["explanation"] = f"{label} is not run by the fight table. Your Game Master decides: " + " ".join(remaining)
+        else:
+            row["status"] = "build"
         rows.append({field: row[field] for field in _BOUNDARY_FIELDS})
     return rows
 
@@ -1405,9 +1407,9 @@ def _foundation_feature_ids(owner_sheet: dict[str, Any]) -> list[str]:
     """The character's Foundation contributes its stage's printed features (cumulative),
     owner 2026-09-25 -- on top of the numeric passives already folded into the sheet's
     own statistics at creation (non_aspect_authority/foundation_mechanics.py)."""
-    from non_aspect_authority.foundation_features import owned_features
+    from non_aspect_authority.foundation_features import working_features
 
-    return [row["id"] for row in owned_features(owner_sheet)]
+    return [row["id"] for row in working_features(owner_sheet)]
 
 
 _AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing", "add_support", "repair")
@@ -2689,6 +2691,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
     ids = [key for key in ids if key not in subpath_levels or key in subpath_grants]
     ids += _foundation_feature_ids(owner_sheet)
+    ids += [row["id"] for row in method_mechanics.owned_features(owner_sheet)]
     ids += _origin_insight_ids(owner_sheet)
     # A Cultivation Insight the character chose at CL4/CL8/CL12/CL16/CL19 is a
     # record the character owns, so an Insight with a typed combat effect fights
@@ -3990,10 +3993,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     hp_maximum = _require_maximum_hp(stats)
     hp_bonus = hp_maximum - _require_maximum_hp(base_sheet["ability_scores_and_statistics"]) if enhanced else 0
     initial_hp = (_json(stats.get("hit_points")) or {}).get("build_state_current") if hp_bonus else None
-    from non_aspect_authority.foundation_features import raised_hp
-    refined_hp = raised_hp(owner_sheet, pb)
-    hp_maximum += refined_hp
-    initial_hp = None if initial_hp is None else initial_hp + refined_hp
     initiative = _json(stats.get("initiative")) or {}
     template = ActorTemplate(
         entity_id=actor_id, display_name=str(identity.get("name") or identity.get("display_name") or "Factory character"),
@@ -5372,10 +5371,15 @@ def _sorted_skipped(skipped: dict[str, list[str]], actions: list[ActionDefinitio
     "build" -- its result is already in the build; a ritual, and a complete treasure that does nothing in a fight, is
     "outside" fights."""
     shaped = {str(shape.get("name")) for row in actions for shape in ((((row.parameters or {}).get("typed") or {}).get("zone_spec") or {}).get("shapes") or {}).values()
-              if shape.get("triggers") or shape.get("inside") or shape.get("move_through")}
+              if shape.get("triggers") or shape.get("inside") or shape.get("move_through") or shape.get("difficult")}
     shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics
                and re.search(r"immune to negative effects (?:created by|of) your", _rules_text().get(mid) or "", re.I)}
     shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics and mid in HANDLED_IN_CODE}
+    # What it says is part of the abilities it adds to, or already in the character's numbers and choices.
+    told = {str(row.get("name")) for row in map(mechanics.get, owned) if row and (row.get("upgrades") or row.get("coverage") == "FULL")
+               and not (row.get("effects") or row.get("options"))}
+    # One of the choices another ability offers (Cushion the Blow, of Counterpressure).
+    told |= {str(option.get("label")) for row in map(mechanics.get, owned) if row for option in row.get("options") or []}
     # A weapon's material or enchantment has no button or modifier of its own: it is in the weapon's attack.
     shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics
                and (mechanics[mid].get("weapon_hits") or mechanics[mid].get("item_profile"))}
@@ -5407,7 +5411,7 @@ def _sorted_skipped(skipped: dict[str, list[str]], actions: list[ActionDefinitio
                 continue
             if status in sorted_out:
                 sorted_out[status].append(name)
-            else:
+            elif name not in told:
                 kept.append(name)
         out[kind] = kept
     return {**out, **sorted_out}

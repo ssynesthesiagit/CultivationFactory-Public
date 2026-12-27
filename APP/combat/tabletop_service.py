@@ -2560,7 +2560,7 @@ class TabletopService:
 
         library = sheet_library(overlay_constructed_art_display(_sheet), presented, automated,
                                 {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"],
-                                bundle["realm_gifts"])
+                                bundle["realm_gifts"], skipped)
         from factory_authoring.record_display import record_display
 
         typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]
@@ -2882,6 +2882,14 @@ class TabletopService:
                          "at": table_advance.now(), **({"feature_choices": answers} if answers else {})})
             self.buttons.save_advancement(project_id, saved)
         return self.advancement(project_id)
+
+    @serialized_write
+    def strain_foundation(self, project_id: str, strained: bool) -> None:
+        """A harm to the Foundation silences its powers in fights; the repair gives them back."""
+        from . import table_advance
+
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        self.buttons.save_advancement(project_id, {**saved, "foundation_status": "strained" if strained else ""})
 
     def _require_method_downtime(self, project_id: str) -> None:
         """An unfinished fight containing this character blocks Method changes."""

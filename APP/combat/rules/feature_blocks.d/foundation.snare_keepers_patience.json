@@ -1,0 +1,46 @@
+{
+ "features": {
+  "foundation.snare_keepers_patience.patient_soles": {
+   "block": "already_applied"
+  },
+  "foundation.snare_keepers_patience.know_the_gaps": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "ignore_difficult",
+     "magical": true
+    }
+   ]
+  },
+  "foundation.snare_keepers_patience.generate_taut_line": {
+   "block": "generate",
+   "resource": "foundation",
+   "scope": {
+    "weapon": true
+   },
+   "on": [
+    {
+     "event": "turn_start",
+     "by": "self",
+     "while": "The Long Rabbit Fence"
+    },
+    {
+     "event": "area_made",
+     "by": "self",
+     "scoped": true
+    },
+    {
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "scoped": true
+    },
+    {
+     "event": "trap_triggered",
+     "by": "self",
+     "on": "enemy"
+    }
+   ]
+  }
+ }
+}
