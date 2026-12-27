@@ -26,6 +26,7 @@
 .design-word { display: grid; gap: var(--space-1); align-content: start; }
 .design-word > span { color: var(--cf-muted); font-size: var(--text-xs); }
 .design-word .input { width: 100%; }
+.design-word textarea { field-sizing: content; }
 .design-word:first-child { grid-column: 1 / -1; }
 .design-word:first-child .input { font: 600 var(--text-xl)/1.2 var(--cf-font-display); }
 .piece-group { border-top: 1px solid var(--cf-line); }

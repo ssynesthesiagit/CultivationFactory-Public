@@ -27,16 +27,18 @@ LINES = f"""SKETCH {{n}} | the sketch for technique {{n}}
 CHANGE {{n}} | what is different about it
 {SAID}
 NAME {{n}} | two to five words as this person would call it: from what is seen, or a dry joke, or a line people know. No name of an art, no number, no two names built alike"""
-ANEW = f"""A technique of this character has just been changed. It is still called {{name}}, and this was said of it before:
-- What it is for: {{idea}}
-- What is seen: {{picture}}
+ANEW = """A technique of this character has just been changed. It is called {name}, and this was said of it before:
+- What it is for: {idea}
+- What is seen: {picture}
 
-THE SKETCH, as it is now, made of {{made_of}}:
-{{lines}}
+THE SKETCH, as it is now, made of {made_of}:
+{lines}
+Said plainly, it is this now: {plain}
 
-Say both once more about the same person, in the same voice and out of the same image, so that they fit the sketch as it is now. What was true only before the change goes. Use plain words, without words from the game and without numbers.
+Say both once more about the same person, in the same voice and out of the same image, so that they fit the sketch as it is now. Whoever knew it before has to hear what is new in it, and what was true only before the change goes. Use plain words of your own, without words from the game and without numbers.
 Answer with these lines:
-{SAID}"""
+WHY 1 | in one sentence of at most 20 words, what they made it for and which trick of their trade or their past is in it. Claim no effect that the sketch does not name
+SEEN 1 | in two or three short sentences, together at most 40 words: the gesture itself, what it looks or sounds like, and what becomes of whoever it touches. Each thing that is said plainly above has its place in them"""
 
 
 SYSTEM = """You make the techniques of a character in Tianxia, a tabletop game of cultivators in an ancient, half-imaginary China. Each technique is one idea out of this one life; two of the same person do different jobs."""

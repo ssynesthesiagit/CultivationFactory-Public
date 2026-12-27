@@ -6,6 +6,8 @@ import {h, icon, put} from "./dom.js";
 const WORDS = {name: ["Name", 1], idea: ["What it is for", 2], picture: ["What is seen", 2]};
 /** The design without what the server says about it. */
 const bare = ({own, why_not, lines, use, cost, made_of, ...design}) => design;
+/** What it is made of, to compare. */
+const pieces = design => JSON.stringify({...bare(design), name: "", idea: "", picture: ""});
 /** What it is for and what is seen follow every change of a piece; a name somebody gave and what the player has `typed` on this bench stay. */
 const changed = (shown, typed, part) => ({...bare(shown), ...Object.fromEntries(Object.keys(WORDS).filter(key => !typed.has(key) && (key !== "name" || shown.name === shown.own.name)).map(key => [key, ""])), ...part});
 
@@ -60,17 +62,18 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
   function keep(designs, note, name) { made = designs; offers = bench = null; asked++; put(said, ""); node.classList.remove("is-asking"); draw(); save(made.map(bare), note, name); node.focus({preventScroll: true}); }
   const take = (shown, at) => keep(at < 0 ? [...made, shown] : made.map((old, i) => i === at ? shown : old), at < 0 ? "made" : "changed", shown.name);
 
-  /** The bench is done. Where somebody had written better words than the server's, the AI writes them anew for what it does now; while it cannot, the server's stay. */
+  /** The bench is done. What the player did not type stays as it was while the pieces are the same. For other pieces the AI says it anew; while it cannot, the server's words stay. */
   async function finish() {
     const {at, before, typed} = bench, design = {...bench.design, ...Object.fromEntries(Object.keys(WORDS).map(key => [key, bench.design[key].trim() || bench.design.own[key]]))};
-    const lost = ["idea", "picture"].filter(key => !typed.has(key) && design[key] === design.own[key] && before[key] !== before.own[key]);
-    if (lost.length) {
+    const open = ["idea", "picture"].filter(key => !typed.has(key));
+    if (pieces(design) === pieces(before)) for (const key of open) design[key] = before[key];
+    else if (open.length) {
       const mine = ++asked;
       node.classList.add("is-asking");
       put(said, "Saying it anew …");
       const words = await api("/api/creation/reword", {body: {design, before: {idea: before.idea, picture: before.picture}}}).catch(() => ({}));
       if (mine !== asked) return;
-      for (const key of lost) design[key] = words[key] || design[key];
+      for (const key of open) design[key] = words[key] || design[key];
     }
     take(design, at);
   }

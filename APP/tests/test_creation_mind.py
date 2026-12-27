@@ -10,6 +10,7 @@ from combat import table_advance
 from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
 from creation.dice import Dice
+from creation.forging import LISTS
 from creation.immortal import Workshop
 from creation.leveling import Leveling
 from story.body import Bodies
@@ -91,6 +92,21 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         mind.imagine(rules, draft, heard.append, deepseek)
 
 
+def test_whatever_is_put_into_a_technique_or_taken_out_shows_in_its_words(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    smith = core.smith(rules, core.fill(rules, {"id": "x", "level": 15, "power": "heroic", "choices": {"path": ["tianxia.path.qi_cultivation"]}}, seed=1))
+    words = lambda design: [smith.named(smith.fitted({**design, "idea": "", "picture": ""}))[key] for key in ("idea", "picture")]
+    tried = set()
+    for design in smith.compose(4, random.Random(1)):
+        for group in smith.groups(design):
+            for row in group["rows"]:
+                if group["key"] in LISTS and (row["id"], design["job"]) not in tried and not row["why_not"]:
+                    tried.add((row["id"], design["job"]))
+                    others = [key for key in design[group["key"]] if key != row["id"]]
+                    assert words({**design, group["key"]: others if row["chosen"] else [*others, row["id"]]}) != words(design), row["name"]
+    assert len(tried) > 40
+
+
 def test_silver_buys_what_it_can_pay_for(catalog_environment):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     draft = core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {}}, seed=1)
@@ -165,8 +181,8 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     told = leveling.suggest(made, 5, asked["choices"], "talent:5")
     assert set(told["picks"]) <= {option["id"] for option in step["options"]} and told["why"]
     # A changed technique is said anew; without the AI the page keeps the words of the rules.
-    changed = {"name": "Old Oar", "made_of": ["Strike"], "lines": ["It hurts."]}, {"idea": "It held.", "picture": "A rope."}
-    assert advice.said_anew(*changed, state.creation.writer()) == {"idea": "A plain sentence.", "picture": "A plain sentence."}
+    changed = {"name": "Old Oar", "made_of": ["Strike"], "own": {"idea": "A blow laced with fog.", "picture": "Fog follows."}, "lines": ["It hurts."]}, {"idea": "It held.", "picture": "A rope."}
+    assert advice.said_anew(*changed, state.creation.writer()) == {"idea": "A plain sentence.", "picture": "A plain sentence. And one more."}
     monkeypatch.setattr(advice, "state", lambda model: "busy")
     assert not advice.said_anew(*changed, state.creation.writer())
     assert leveling.suggest(made, 5, asked["choices"], "talent:5") == {"picks": step["best"], "why": "", "ai": "busy"}
