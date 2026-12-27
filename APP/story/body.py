@@ -375,9 +375,9 @@ class Bodies:
     def actor(self, one: dict) -> str:
         return arena.actor(one)
 
-    def match(self, sides: list[list[dict]], ground: dict, caught: list[int]) -> str:
+    def match(self, sides: list[list[dict]], ground: dict, how: dict) -> str:
         """Both sides on the board, for the player to fight there."""
-        return arena.begin(self.state.combat, sides, ground, caught, True)
+        return arena.begin(self.state.combat, sides, ground, how, True)
 
     def over(self, match: str) -> bool:
         return arena.over(self.state.combat, match)
@@ -386,6 +386,6 @@ class Bodies:
         """What is left of a fight on the board is played out."""
         return arena.play(self.state.combat, self.table, sides, match)
 
-    def fight(self, sides: list[list[dict]], ground: dict, caught: list[int]) -> Future:
+    def fight(self, sides: list[list[dict]], ground: dict, how: dict) -> Future:
         """A fight that nobody plays by hand."""
-        return self.arena.fight(sides, ground, caught)
+        return self.arena.fight(sides, ground, how)

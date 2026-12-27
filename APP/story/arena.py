@@ -22,6 +22,7 @@ from . import arts, fight, mortal
 MEMORY = "/dev/shm"
 READS = ("character_sheets", "tabletop_buttons", "owner_items")  # what the board knows of its fighters
 AT_ONCE = 4
+TEAMS = ("team:factory", "team:opponents")  # what the board calls the two sides
 
 
 def actor(one: dict) -> str:
@@ -38,26 +39,28 @@ def over(combat: CombatService, match: str) -> bool:
     return json.loads((combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
 
 
-def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: list[int], by_hand: bool = False) -> str:
-    """Both sides on the board, a player's character as hurt and as spent as they are, and whoever is ``caught`` surprised. The fight keeps the map, which is on no list of maps."""
-    ours, foes = sides
-    played = [one for one in (*ours, *foes) if one["kind"] == "player"]
+def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dict, by_hand: bool = False) -> str:
+    """Both sides on the board, and whoever stands by, a player's character as hurt and as spent as they are. ``how``: whoever is "caught" is surprised, and "turns" says who changes sides on the way (fight.torn).
+    The fight keeps the map, which is on no list of maps."""
+    ours, foes, *aside = sides
+    everybody = {one["id"]: one for one in sum(sides, [])}
+    played = [one for one in everybody.values() if one["kind"] == "player"]
     maps = combat.tabletop_maps
     land = maps.save(make_map(ground["plan"], ground["seed"]))["map_id"]
     try:
         match = combat.create_factory_match(
-            project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
-            computer_skill={actor(one): skill(one) for one in (*ours, *foes)})["match_id"]
+            project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
+            turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()})["match_id"]
     finally:
         maps.delete(land)
-    combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in (*ours, *foes)})
+    combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in everybody.values()})
     return match
 
 
 def play(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
     """Have the game play what is left of a fight, and say how it went. Nobody watches, so nothing is drawn."""
-    everybody = [*sides[0], *sides[1]]
+    everybody = sum(sides, [])
     if not over(combat, match):
         for one in everybody:
             if one["kind"] == "player":
@@ -66,24 +69,27 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
         combat.local_step(match, include_match=False)
     end, pages = combat.final_summary(match), combat.controller.remember(combat._load_session(match).engine)
     rows, winner = {row["entity_id"]: row for row in end["actors"]}, end["terminal_result"].get("winning_team_id")
+    up = {rows[actor(one)]["team_id"] for one in everybody if rows[actor(one)]["final_hp"]["current"] > 0} & {*TEAMS}
+    if not winner and len(up) == 1:  # the last of the others has come over to them
+        (winner,) = up
 
     def left(one: dict) -> dict:
         row = rows[actor(one)]
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
-        return {"hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
+        return {"on": TEAMS.index(row["team_id"]) if row["team_id"] in TEAMS else None, "hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
-    return {"won": next((number for number, side in enumerate(sides) if rows[actor(side[0])]["team_id"] == winner), None), "rounds": end["rounds"],
+    return {"won": TEAMS.index(winner) if winner else None, "rounds": end["rounds"],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
 
 
-def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict, caught: list[int]) -> dict:
+def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict, how: dict) -> dict:
     os.nice(10)  # whoever plays on the board goes first
     with TemporaryDirectory(prefix="story-", dir=MEMORY) as folder:
         for name in READS:
             (Path(folder) / name).symlink_to(data / name)
         combat = CombatService(root, Path(folder))
         try:
-            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground, caught))
+            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground, how))
         except CombatServiceError as error:  # this class cannot be sent from one process to another, and the attempt would end the whole pool
             raise RuntimeError(str(error)) from error
 
@@ -93,5 +99,5 @@ class Arena:
         self.folders = combat.source_root, combat.userdata_root
         self.pool = ProcessPoolExecutor(AT_ONCE, mp_context=get_context("forkserver"), max_tasks_per_child=1)
 
-    def fight(self, sides: list[list[dict]], ground: dict, caught: list[int]) -> Future:
-        return self.pool.submit(_alone, *self.folders, sides, ground, caught)
+    def fight(self, sides: list[list[dict]], ground: dict, how: dict) -> Future:
+        return self.pool.submit(_alone, *self.folders, sides, ground, how)
