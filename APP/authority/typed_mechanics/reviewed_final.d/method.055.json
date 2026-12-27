@@ -1,0 +1,145 @@
+{
+ "mechanics": {
+  "method.055.circulation_tie_the_ankles": {
+   "text_sha256": "2e7307e0321e6279c067ca0143f5d87544be233b7b8c1a723388e9565be49928",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Red String",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": 10,
+     "limit": "once_per_round",
+     "once_group": "red_ankles",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 0,
+       "sight": false,
+       "bearing_mark": "Red String",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "toward",
+         "distance_ft": 10
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.055.great_circulation_lift_the_knees": {
+   "text_sha256": "bad8b36972331dbefd98076873a77e9f58b0a314981eea63f7b41d40ac552aac",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.055.circulation_tie_the_ankles"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "moved",
+       "by": "self",
+       "own_turn": true,
+       "walked_ft": 20,
+       "limit": "once_per_round",
+       "once_group": "red_knees",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 0,
+         "sight": false,
+         "bearing_mark": "Red String",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 10
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

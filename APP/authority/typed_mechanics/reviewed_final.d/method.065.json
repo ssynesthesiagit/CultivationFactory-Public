@@ -1,0 +1,103 @@
+{
+ "mechanics": {
+  "method.065.circulation_split_the_dart": {
+   "text_sha256": "138042b9d2cf2c3b07f40072d45804255b3a170c19144fc4d3f921e7779b47c0",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "ranged"
+     ],
+     "subject": "not within 10",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "exclude_first": true,
+       "range_from_user": false,
+       "range_ft": 5,
+       "within_ft_of_first": 5,
+       "sight": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.065.great_circulation_open_the_fan": {
+   "text_sha256": "ffce244bbc50d9d91c1f64aeae90be1329433d5a7e27db622c02e30313f86701",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.065.circulation_split_the_dart"
+     ],
+     "rows": {
+      "extra_targets": {
+       "count": 2,
+       "range_ft": 10,
+       "within_ft_of_first": 10
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -934,12 +934,12 @@ def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str) -> 
 
 def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
-    intent = ctx.intent or getattr(engine, '_active_intent', None)
     if row.get('after_attack'):
         ctx.damage_cache.setdefault('_rider_pending_steps', []).append((ctx.target.entity_id if ctx.target else None, row))
         return
-    if not actor.active or intent is None:
+    if not actor.active:
         return
+    intent = ctx.intent or moving_intent(engine, actor, ctx.source)
     cl = int(ctx.numbers.get('cl') or 1)
     from .typed_executor import movement_distance_ft
 

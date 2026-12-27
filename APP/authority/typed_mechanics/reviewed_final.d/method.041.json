@@ -1,0 +1,116 @@
+{
+ "mechanics": {
+  "method.041.circulation_catch_the_coin": {
+   "text_sha256": "a98aa44ea54ec2e63b987d42866121f2a5dad38450c0a847f4db91249fc5f8eb",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_nat",
+     "on": "self",
+     "natural": "even",
+     "limit": "once_per_round",
+     "once_group": "fallen_coin",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_nat",
+     "on": "self",
+     "natural": "odd",
+     "limit": "once_per_round",
+     "once_group": "fallen_coin",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.041.great_circulation_double_the_wager": {
+   "text_sha256": "bcb5d2656ff6dd1cbbc03d79c2cc4ac9ae910873ede24c30885b60bb9ce61f43",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.041.circulation_catch_the_coin"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "healing": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "mechanics": {
+  "method.084.circulation_turn_the_disc": {
+   "text_sha256": "3725e74b3053f84d6e7e237f262d0a319dd2dde6c64b338949154bad2cb05ae4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": [
+      "resource:core.qi",
+      "resource:core.resonance"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "clear_disc",
+       "label": "Clear Disc",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "while": "clear_disc",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "$triggering_type"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 30,
+       "requires_perception": true,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "$triggering_type"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.084.great_circulation_meet_your_own_eyes": {
+   "text_sha256": "413f66d7cfc96b6199a6cb5165a0b11cdfd9b261eacc0b635c795441ccbc83ce",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.084.circulation_turn_the_disc"
+     ],
+     "rows": {
+      "extra_targets": {
+       "exclude_first": false
+      },
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "mechanics": {
+  "method.097.circulation_draw_the_thread": {
+   "text_sha256": "febeba50b5a7e066260bd0357ce034c232ebe7db538e42084a8cdab45ead6cba",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "weapon"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 0,
+       "sight": false,
+       "behind_first": {
+        "shape": "line",
+        "size_ft": 15,
+        "width_ft": 5
+       },
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.097.great_circulation_split_the_hanging_silk": {
+   "text_sha256": "a5127d492dfa171783174d3616d0f37e66fbcbd2982d6a4a449c3b6e59ce0eb7",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.097.circulation_draw_the_thread"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "count": "any",
+       "choose": false,
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

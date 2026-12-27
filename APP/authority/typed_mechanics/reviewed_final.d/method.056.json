@@ -1,0 +1,128 @@
+{
+ "mechanics": {
+  "method.056.circulation_bare_the_brow": {
+   "text_sha256": "a4ecf6171920ad5faa9a553381cd32ea30719c604f1c16f19557e62e82db5171",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "dawn_crown",
+       "label": "Dawn Crown",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "by": "enemy",
+     "by_within_ft": 30,
+     "to": "actor",
+     "while": "dawn_crown",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.056.great_circulation_sun_in_the_sights": {
+   "text_sha256": "22ab400806b1d8125e8837e928a9091babf0a3e48044b0fee3813e35079cfff8",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.056.circulation_bare_the_brow"
+     ],
+     "rows": {
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     },
+     "first": [
+      {
+       "type": "on_event",
+       "event": "hit",
+       "on": "self",
+       "by": "enemy",
+       "by_within_ft": 30,
+       "to": "actor",
+       "while": "dawn_crown",
+       "limit": "once_per_round",
+       "once_group": "dawn_glare",
+       "effects": [
+        {
+         "type": "next_d20_mode",
+         "applies_to": "target",
+         "mode": "DISADVANTAGE",
+         "kinds": [
+          "attack"
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

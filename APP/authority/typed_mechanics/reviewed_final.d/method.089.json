@@ -1,0 +1,149 @@
+{
+ "mechanics": {
+  "method.089.circulation_keep_one_face": {
+   "text_sha256": "4e48abf33a78de38632894a5de42ca2e800cad1cf6e3e0fbb9e3fef67103cb1c",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "one_face",
+     "effects": [
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "The One",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "subject": "not marked The One",
+     "effects": [
+      {
+       "type": "state",
+       "name": "divided_gaze",
+       "label": "Divided Gaze",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "unless": "divided_gaze",
+     "limit": "once_per_round",
+     "once_group": "one_breath",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 60,
+       "count": "any",
+       "choose": false,
+       "sight": false,
+       "bearing_mark": "The One",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.089.great_circulation_shut_the_other_eye": {
+   "text_sha256": "903c9ac010c7733d9d28874d2c2f71fec76a8db558a375b6bf69e2aac32dd561",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.089.circulation_keep_one_face"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "extra_targets": {
+       "effects": [
+        {
+         "type": "next_d20_mode",
+         "applies_to": "target",
+         "mode": "DISADVANTAGE",
+         "kinds": [
+          "save"
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

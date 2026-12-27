@@ -1,0 +1,147 @@
+{
+ "mechanics": {
+  "method.028.circulation_find_the_pinhole": {
+   "text_sha256": "62de8fcc150cfd5756c18f2473bb80a1ced9d42d8f62dd4219fdfb5e289f3fb0",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "cost_least": 2,
+     "limit": "once_per_round",
+     "once_group": "needle_eye",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "bent_needle",
+       "label": "Bent Needle",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.qi",
+     "cost_least": 1,
+     "unless": "bent_needle",
+     "limit": "once_per_round",
+     "once_group": "needle_eye",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "fine_needle",
+       "label": "Threaded Needle",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "fine_needle",
+     "limit": "once_per_round",
+     "once_group": "needle_point",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.fine_needle",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.028.great_circulation_stop_the_pulse": {
+   "text_sha256": "45067ec7b70dd996ea92467725d9bbcf850a32bd13049444385c49a2d80a9ace",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.028.circulation_find_the_pinhole"
+     ],
+     "to_events": [
+      {
+       "type": "if_state",
+       "target_states": [
+        "enemy"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         },
+         "damage_types": [
+          "piercing"
+         ]
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "none",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

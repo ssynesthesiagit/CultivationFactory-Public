@@ -1,0 +1,188 @@
+{
+ "mechanics": {
+  "method.050.circulation_set_the_buds": {
+   "text_sha256": "2530b47be4f5a9cc4bf01692cff7e023163582985a8d0c6a08b6aa64074ba07b",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "enemy",
+     "on": "ally",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "blossom_bud",
+       "label": "Bud",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:core.qi",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "if_state",
+       "states": [
+        "friends 2 15 blossom_bud"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": 1,
+         "range_ft": 15,
+         "sight": false,
+         "requires_state": [
+          "blossom_bud"
+         ],
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           },
+           "formula": "key"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "state.blossom_bud"
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": 1,
+         "choose": false,
+         "range_ft": 15,
+         "sight": false,
+         "requires_state": [
+          "blossom_bud"
+         ],
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           },
+           "formula": "key"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "state.blossom_bud"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": "any",
+       "choose": false,
+       "range_ft": 15,
+       "sight": false,
+       "requires_state": [
+        "blossom_bud"
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "pb"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.blossom_bud"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.050.great_circulation_a_hill_in_flower": {
+   "text_sha256": "e6d1f3b8e59628a1248a80ced82f31e8b6910d614ea99a6645ca5d65e388bae7",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.050.circulation_set_the_buds"
+     ],
+     "drop": [
+      "if_state"
+     ],
+     "rows": {
+      "extra_targets": {
+       "range_ft": 30
+      },
+      "healing": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

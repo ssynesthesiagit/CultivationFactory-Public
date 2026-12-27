@@ -35,7 +35,7 @@ A **Cultivation Method** is the breathing scripture, meridian circuit, or medita
   1. **Resource Shape:** Modifies maximum CP, recovery rate, or circulation efficiency.
   2. **Breakthrough Shape:** Grants bonuses, rerolls, stability, or failure protection on compatible breakthroughs—or penalties on incompatible ones.
   3. **Foundation Shape:** Determines which Foundations align smoothly with the Method and whether transitioning into Foundation Realm carries synergy or friction.
-- **Circulation:** Some Methods also teach a **Circulation**, a rhythm that works in every fight, and a **Great Circulation** from CL 10.
+- **Circulation:** Every Method also teaches a **Circulation**, a rhythm that works in every fight, and a **Great Circulation** from CL 10.
 - **No Automatic Extra Grants:** Methods do not automatically grant Aspects, talents, or Foundations unless a special scripture explicitly says so.
 
 ### Changing Your Primary Method

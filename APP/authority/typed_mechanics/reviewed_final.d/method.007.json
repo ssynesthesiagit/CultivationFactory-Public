@@ -1,0 +1,123 @@
+{
+ "mechanics": {
+  "method.007.circulation_work_the_bar": {
+   "text_sha256": "28c820593ba397aa3b97e568535af410eba3bcd0367b638aa179856c1a20c104",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "enemy",
+     "on": "self",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "iron_temper",
+       "label": "Temper",
+       "holds": "pb",
+       "most": "pb",
+       "duration": "one_minute"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "iron_temper",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "iron_temper"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "held_in_iron_temper",
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.iron_temper"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.007.great_circulation_fold_the_iron": {
+   "text_sha256": "aa878d39d867488a325a68a1966cc0ad0f8ec94ca7e9c8278c641f0ba4efacd0",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.007.circulation_work_the_bar"
+     ],
+     "rows": {
+      "state": {
+       "most": "3*pb"
+      },
+      "if_state": {
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

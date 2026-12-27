@@ -80,7 +80,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   answered_with   the owner answered this attack with one of these abilities, or one that "stands_for" it
   hits            {"least": 2, "of": [...]}: the owner has hit this creature that often this turn, with these abilities; {"foes": 2}: it has damaged that many creatures this turn;
                   "anyone": true: whoever they hit; "weapons": 2: with that many different weapons (see other_weapon)
-  natural         the die showed one of these ([1], [20])
+  natural         the die showed one of these ([1], [20]), an "even" or an "odd" number
   pushed, blocked true: a push (not a pull); a push or pull that something solid stopped
   spent           what the activation this belongs to has cost whoever did it: a resource id, or any of several
   support         "support" only: "healing", "temp_hp" or "damage_reduction"
@@ -200,6 +200,11 @@ WEAPON_ATTACKS = {"weapon", "weapon_ranged", "unarmed"}
 BUFFS = {"ac_bonus", "speed", "resistance", "immunity", "damage_modifier", "damage_reduction", "advantage", "save_bonus", "roll_modifier",
          "general_flight", "temp_hp", "state", "extra_damage"}
 DEFENSES = {"ac_bonus", "resistance", "immunity", "damage_reduction", "temp_hp", "save_bonus"}
+
+
+def shows(die: int, wanted: Any) -> bool:
+    """Whether the number on the die is one of these, or an "even" or "odd" one."""
+    return die % 2 == ("even", "odd").index(wanted) if isinstance(wanted, str) else die in wanted
 
 
 def widest(engine: Any, owner: Any, line: dict[str, Any], limit: str) -> int:
@@ -1784,7 +1789,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("again") and not event.get("again"):  # a mark it already bore is placed anew
         return False
-    if line.get("natural") and event.get("natural") not in line["natural"]:
+    if line.get("natural") and not shows(event.get("natural"), line["natural"]):
         return False
     if line.get("least") and int(event.get("amount") or 0) < (line["numbers"]["pb"] if line["least"] == "pb" else
                                                               (subject.current_hp + 1) // 2 if line["least"] == "half_hp" else line["least"]):

@@ -1,0 +1,19 @@
+{
+ "features": {
+  "method.061.great_circulation_thread_the_shutter": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 5,
+     "where": {
+      "own_turn": true,
+      "self": "unmoved",
+      "melee": false
+     }
+    }
+   ]
+  }
+ }
+}

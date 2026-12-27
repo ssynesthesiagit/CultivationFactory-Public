@@ -1,0 +1,241 @@
+{
+ "mechanics": {
+  "method.094.circulation_turn_the_almanac": {
+   "text_sha256": "5622356388004aac488e3683f78308f95dd98dcb131a155177f04acb7035f837",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "calendar_autumn"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "range_ft": 10,
+         "count": "any",
+         "choose": false,
+         "sight": false,
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.calendar_autumn"
+        },
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "calendar_winter",
+         "label": "Winter",
+         "duration": "until_removed"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "calendar_summer"
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "range_ft": 10,
+           "count": "any",
+           "choose": false,
+           "sight": false,
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "direction": "toward",
+             "distance_ft": 5
+            }
+           ]
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.calendar_summer"
+          },
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "calendar_autumn",
+           "label": "Autumn",
+           "duration": "until_removed"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "calendar_spring"
+           ],
+           "effects": [
+            {
+             "type": "extra_targets",
+             "who": "hostile",
+             "range_ft": 10,
+             "count": "any",
+             "choose": false,
+             "sight": false,
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "formula": "pb",
+               "damage_types": [
+                "fire"
+               ]
+              }
+             ]
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.calendar_spring"
+            },
+            {
+             "type": "state",
+             "applies_to": "self",
+             "name": "calendar_summer",
+             "label": "Summer",
+             "duration": "until_removed"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "extra_targets",
+             "who": "ally",
+             "range_ft": 10,
+             "count": "any",
+             "choose": false,
+             "sight": false,
+             "effects": [
+              {
+               "type": "healing",
+               "applies_to": "target",
+               "dice": {
+                "count_formula": "pb",
+                "sides": 4
+               }
+              }
+             ]
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.calendar_winter"
+            },
+            {
+             "type": "state",
+             "applies_to": "self",
+             "name": "calendar_spring",
+             "label": "Spring",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.094.great_circulation_a_year_across_the_valley": {
+   "text_sha256": "45b4193483e411a55d79207b7663c94eec94098e23f97b182a62721d8fc8f8c3",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.094.circulation_turn_the_almanac"
+     ],
+     "rows": {
+      "extra_targets": {
+       "range_ft": 20
+      },
+      "healing": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "damage": {
+       "formula": null,
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      },
+      "forced_movement": {
+       "distance_ft": 10
+      },
+      "speed": {
+       "flat": -20
+      }
+     }
+    }
+   ]
+  }
+ }
+}

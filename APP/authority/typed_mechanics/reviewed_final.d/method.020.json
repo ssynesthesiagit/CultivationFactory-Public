@@ -1,0 +1,122 @@
+{
+ "mechanics": {
+  "method.020.circulation_seat_the_clapper": {
+   "text_sha256": "e38b548d06322ea05d8299b1665d2bc9f59b9a161eee0ee01e94e4ead4d22d26",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "formula": "key"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.020.great_circulation_sound_the_hour": {
+   "text_sha256": "0d528c73a7b60249a20f8cda1aa4279b23b1473f5c9fc6e1bc7511ced8eb53ab",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "bell_note",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 10,
+       "count": "any",
+       "choose": false,
+       "sight": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count_formula": "pb",
+          "sides": 4
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.bell_note"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.020.circulation_seat_the_clapper"
+     ],
+     "to_events": [
+      {
+       "type": "state",
+       "name": "bell_note",
+       "label": "Bell Note",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

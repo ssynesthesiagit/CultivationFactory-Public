@@ -1,0 +1,95 @@
+{
+ "mechanics": {
+  "method.057.circulation_cut_the_purse": {
+   "text_sha256": "5b0ec3b2e787724ede1a418f835526692ca952a17d40c0c934f3472830d466cc",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "subject": "near_ally",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.057.great_circulation_pocket_the_odds": {
+   "text_sha256": "130aef0b4e82429a71d5fd6449e8f9401d27cb70421fce84ea65071f6c50d220",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.057.circulation_cut_the_purse"
+     ],
+     "to_events": [
+      {
+       "type": "next_d20_mode",
+       "applies_to": "target",
+       "mode": "DISADVANTAGE",
+       "kinds": [
+        "attack"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "next_d20_mode",
+       "applies_to": "self",
+       "mode": "ADVANTAGE",
+       "kinds": [
+        "attack"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

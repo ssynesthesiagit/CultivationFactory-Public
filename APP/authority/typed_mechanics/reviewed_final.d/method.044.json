@@ -1,0 +1,97 @@
+{
+ "mechanics": {
+  "method.044.circulation_frost_under_the_sleeve": {
+   "text_sha256": "d58e6690af7566ea875987db4d83a851ea1a4f2309850ce13d91d97045f3fed4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "entered_reach",
+     "by": "enemy",
+     "on": "self",
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "damage_types": [
+        "cold"
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.044.great_circulation_white_on_the_lashes": {
+   "text_sha256": "3b3cb843ddbb0d62197e6593ebcb761694cd7820ad0397415d12d48111b164df",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.044.circulation_frost_under_the_sleeve"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     },
+     "to_events": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "blinded",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

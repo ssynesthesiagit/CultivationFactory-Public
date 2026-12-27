@@ -1,0 +1,95 @@
+{
+ "mechanics": {
+  "method.061.circulation_empty_the_lungs": {
+   "text_sha256": "f8b8e5abf20c8938dfc3d12ad79f01ac712cde55b35b6ccd6747dc3d2d987dbd",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "of": [
+      "ranged"
+     ],
+     "self": "unmoved",
+     "subject": "not within 15",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "piercing"
+       ],
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       },
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.061.great_circulation_thread_the_shutter": {
+   "text_sha256": "5dd3c853aaca5fda178ee15ff0730c2a21030018cc196fae68360bb1f8883d80",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.061.circulation_empty_the_lungs"
+     ],
+     "rows": {
+      "extra_damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "mechanics": {
+  "method.005.circulation_float_the_moon": {
+   "text_sha256": "e39fae1458967f05b3da99a1e716dde54f8df02b52b4172c69f78c9081177564",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "own_turn": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "moon_ripple",
+       "label": "Ripple",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "unless": "moon_ripple",
+     "limit": "once_per_round",
+     "once_group": "float_moon",
+     "effects": [
+      {
+       "type": "state",
+       "name": "clear_moon",
+       "label": "Clear Moon",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "on": "self",
+     "by": "enemy",
+     "to": "actor",
+     "while": "clear_moon",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.clear_moon"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count_formula": "pb",
+        "sides": 4
+       }
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.005.great_circulation_drown_the_face": {
+   "text_sha256": "a8dd8258260929f59462ade83d44847bb124fb78f64f5cb645f5297c3432d08c",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.005.circulation_float_the_moon"
+     ],
+     "rows": {
+      "damage": {
+       "dice": {
+        "count_formula": "pb",
+        "sides": 6
+       }
+      }
+     },
+     "before_events": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "clear_moon"
+       ],
+       "effects": [
+        {
+         "type": "next_d20_mode",
+         "applies_to": "target",
+         "mode": "DISADVANTAGE",
+         "kinds": [
+          "attack"
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

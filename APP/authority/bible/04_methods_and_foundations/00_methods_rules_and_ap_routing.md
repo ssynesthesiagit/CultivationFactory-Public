@@ -49,7 +49,7 @@ Every specialized Method modifies cultivation across three clear pillars:
 
 ## 5. Circulation and Great Circulation
 
-Some Methods print a **Circulation** after their three shapes: the way their breath runs in a fight.
+Every Method prints a **Circulation** after its three shapes: the way their breath runs in a fight.
 
 - **Circulation:** Yours from the day the Method becomes your Primary Method.
 - **Great Circulation:** Added to it at Core Formation (CL 10).

@@ -1,0 +1,169 @@
+{
+ "mechanics": {
+  "method.036.circulation_leave_a_rest": {
+   "text_sha256": "5caa31c72528908564104e8f546693a2b79944f2078b6c6c54121b75daab1ab2",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "unless": "string_sounded",
+     "effects": [
+      {
+       "type": "state",
+       "name": "string_rest",
+       "label": "Rest",
+       "applies_to": "self",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "own_turn": true,
+     "spent": "resource:core.resonance",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "state",
+       "name": "string_sounded",
+       "label": "Note sounded",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "string_rest"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "any",
+         "choose": false,
+         "range_ft": 30,
+         "sight": false,
+         "may_include_first": true,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           },
+           "formula": "key"
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": 1,
+         "range_ft": 30,
+         "sight": false,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "dice": {
+            "count_formula": "pb",
+            "sides": 4
+           },
+           "formula": "key"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
+  },
+  "method.036.great_circulation_sound_the_bridge": {
+   "text_sha256": "55c1cfaeeb3f2aa8eb8b503192e4a90259faefe264bcc5f22ffb3c916d86aee4",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "method.036.circulation_leave_a_rest"
+     ],
+     "rows": {
+      "if_state": {
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "choose": false,
+         "range_ft": 15,
+         "sight": false,
+         "may_include_first": true,
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "thunder"
+           ],
+           "dice": {
+            "count_formula": "pb",
+            "sides": 6
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
