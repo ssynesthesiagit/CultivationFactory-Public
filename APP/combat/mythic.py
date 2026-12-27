@@ -59,9 +59,9 @@ def damage_types(aspect: str) -> list[str]:
 
 def daos(sheet: dict[str, Any], mechanics: dict[str, Any], cl: int) -> dict[str, tuple[str, ...]]:
     """The gifts each Aspect brings, the leading one first: all of the realm for it, one realm less for an Aspect with a quarter of
-    the talents, the Mark alone for one with a tenth."""
+    the talents, the Mark alone for one with a tenth. A creature has the practice of its body instead of talents."""
     learned = dict.fromkeys((sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or [])
-    weight = Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id")).most_common()
+    weight = (+Counter(sheet["nature"]) if "nature" in sheet else Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id"))).most_common()
     total, reached = sum(count for _, count in weight), realm(cl)
     return {aspect: GIFTS[:1 + (reached if place == 0 else reached - 1 if 4 * count >= total else 0)]
             for place, (aspect, count) in enumerate(weight) if place == 0 or 10 * count >= total} if reached else {}
