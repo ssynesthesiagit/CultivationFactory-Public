@@ -37,6 +37,13 @@ def test_a_core_and_a_practice_come_with_their_pools_and_buttons(build):
         assert sheet["creature"]["cultivation"]["maximum"] in {row["maximum"] for row in bundle["actor_template"]["resources"] if row["resource_id"].startswith("resource:core.")}
 
 
+def test_a_dragon_fights_with_the_realm_gifts_of_its_page():
+    """From Cultivation Level 21 on its page promises the gifts of the Mythic Realms: the fight must hold every one of them."""
+    sheet = creatures.sheet({"animal": "underworld_dragon", "adult": True, "core": "base", "seed": 3, "cl": 40})
+    held = {row["display_name"].rpartition(": ")[2] for row in compile_character(sheet, actor_id="actor:factory.dragon")["realm_gifts"]}
+    assert held >= set(sheet["creature"]["cultivation"]["mythic"]["gifts"])
+
+
 def test_a_huge_beast_fills_its_squares_and_bites(tmp_path):
     _install(tmp_path, "5f1c2d3e", SHEET)
     combat = CombatService(ROOT, tmp_path)
