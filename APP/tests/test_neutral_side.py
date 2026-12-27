@@ -5,9 +5,9 @@ import json
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
 from combat.relation_models import NEUTRAL_TEAM, RelationChange
-from combat.relations import command_candidate
+from combat.relations import command_candidate, turn_sides
 from tests.foundation_fight import Fight
-from tests.h1_support import ALLY, FOE, ROOT, duel, give, sheet, use
+from tests.h1_support import ALLY, FOE, ME, ROOT, duel, give, sheet, use
 from tests.tabletop_support import ALLY as FRIEND, LEFT, PROJECTS, RIGHT
 
 CLAP, STOMP = "TAL_BRUTE_THUNDEROUS_CLAP", "TAL_BRUTE_EARTHQUAKE_STOMP"  # "enemies only", "all creatures other than you"
@@ -80,3 +80,20 @@ def test_a_friend_goes_over_when_the_hero_is_down_to_half_and_only_once(tmp_path
     assert side_as_a_turn_begins() == "team:opponents"
     take_side(engine, FRIEND, "team:factory")
     assert side_as_a_turn_begins() == "team:factory"
+
+
+def test_two_go_over_at_the_same_moment_and_nobody_who_is_down():
+    """Catches: the fight that was over, or stopped for good, as the first of the two left a side with nobody standing; a dying friend who joins the enemy."""
+    engine = duel([], ally_mids=[])
+    me, ally, foe = (engine.state.actors[i] for i in (ME, ALLY, FOE))
+    me.team_id = ally.team_id = "team:factory"
+    foe.team_id = "team:opponents"
+    engine.state.turns = {ALLY: {"team": "team:opponents", "when": ME}, FOE: {"team": "team:factory", "when": ME}}
+    me.current_hp, me.active = 0, False
+    ally.life_state = "DYING"
+    foe.life_state = "STABLE"
+    turn_sides(engine)
+    assert (ally.team_id, foe.team_id) == ("team:factory", "team:opponents")
+    ally.life_state = foe.life_state = None
+    turn_sides(engine)
+    assert (ally.team_id, foe.team_id, engine.state.terminal_result) == ("team:opponents", "team:factory", None)
