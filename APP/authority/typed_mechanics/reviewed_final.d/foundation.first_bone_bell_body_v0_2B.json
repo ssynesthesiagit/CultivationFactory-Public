@@ -1,7 +1,7 @@
 {
  "mechanics": {
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_embryo_frame": {
-   "text_sha256": "3fc1ecd968f2ea39f85dac956154feaf8bc32f48329b7f7d0d2f535bf0b39557",
+  "foundation.first_bone_bell_body_v0_2B.bell_bone_frame": {
+   "text_sha256": "02e99de66d539ff46c3221e80548489ce5e49f8dce28b052928ea58a08bfa22b",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -24,8 +24,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.generate_origin_bell_tone": {
-   "text_sha256": "fa1cbff0ab280a3455336014180e5c50a4db5bb9c5f1b76779d5a7da88188a09",
+  "foundation.first_bone_bell_body_v0_2B.generate_bone_bell_tone": {
+   "text_sha256": "6d01b1ae9ea1bc4257d9deba1c6a2c052e8fe006b1f7105002efe32b847550f5",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -48,8 +48,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
-   "text_sha256": "776eea1883914fbbd5fff75e19da3ffb8840d828b773a8577d2d135f4b9be5ca",
+  "foundation.first_bone_bell_body_v0_2B.unbowed_guard": {
+   "text_sha256": "36b007ef67ab3db14ca35928d942060c57429838180e7161d5bdc4fb507027b9",
    "effects": [
     {
      "type": "damage_modifier",
@@ -82,7 +82,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Origin Bell Tone"
+      "text": "1 Bone Bell Tone"
      }
     ]
    ],
@@ -97,8 +97,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.sacred_dao_strike": {
-   "text_sha256": "a3ecf70b92952a5d2a5195c2f5048d64c030778bd47301378eb4429bdefbe40b",
+  "foundation.first_bone_bell_body_v0_2B.bell_bone_strike": {
+   "text_sha256": "f49224458023f227b7297676b617933a50db3792ed9ab5a3d609beb0e43198d4",
    "effects": [
     {
      "type": "extra_damage",
@@ -112,11 +112,11 @@
     },
     {
      "type": "condition",
-     "condition": "sacred_dao_strike",
+     "condition": "bell_bone_strike",
      "applies_to": "target",
      "duration": "until_start_of_your_next_turn",
      "condition_data": {
-      "label": "Sacred-Dao Strike",
+      "label": "Bell-Bone Strike",
       "rule": {
        "cannot_on_you": [
         "forced_movement",
@@ -149,7 +149,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Origin Bell Tone"
+      "text": "1 Bone Bell Tone"
      }
     ]
    ],
@@ -165,8 +165,8 @@
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge": {
-   "text_sha256": "1e4c9359e9cb08d76d69deb29968ad1326bdd865b76fd8ff1543404aaa44be26",
+  "foundation.first_bone_bell_body_v0_2B.bone_bell_surge": {
+   "text_sha256": "e012e1dcf92bd9864604cc6909280837468ca5649b59c4d1a0b9b324dedf640c",
    "effects": [
     {
      "type": "end_effect",
@@ -187,7 +187,7 @@
      "applies_to": "self",
      "distance_ft": 15,
      "no_oa": true,
-     "label": "Origin Bell Surge"
+     "label": "Bone Bell Surge"
     },
     {
      "type": "temp_hp",
@@ -218,7 +218,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Origin Bell Tone"
+      "text": "1 Bone Bell Tone"
      }
     ]
    ],
@@ -233,8 +233,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_body_dao_root": {
-   "text_sha256": "8eebc2ec769cd5c1066ddf75e0f717ddfb26a0b1d49598a8d4bdd329ee69c54e",
+  "foundation.first_bone_bell_body_v0_2B.refined_first_bone_root": {
+   "text_sha256": "f4cc8bf3c4219970b66400813a6d1781f7f87efe9f7f0e0736a2adcb1a19c8b2",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -257,8 +257,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
-   "text_sha256": "35ad084b16e8c4494b116685ad7438dba9faf73b0939bf6646e103ea56a1ffb2",
+  "foundation.first_bone_bell_body_v0_2B.refined_bone_bell_resonance": {
+   "text_sha256": "027a6bae77d688046e8caeeeabd37d7b9fe09eb626a69dd3319015388b82f907",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -283,7 +283,7 @@
    "upgrades": [
     {
      "of": [
-      "foundation.innate_sacred_body_dao_embryo_v0_2B.origin_bell_surge"
+      "foundation.first_bone_bell_body_v0_2B.bone_bell_surge"
      ],
      "first": [
       {
@@ -315,8 +315,8 @@
     }
    ]
   },
-  "foundation.innate_sacred_body_dao_embryo_v0_2B.perfected_no_beginning_origin_court": {
-   "text_sha256": "51eeb7dc6dc95a5f8ee43431f4a98d8d03a7201a6d1701dd80b673ab1fb7d287",
+  "foundation.first_bone_bell_body_v0_2B.perfected_court_under_the_bell": {
+   "text_sha256": "75f688b61ff163e370d5aabf5fbd3dc8ca2075de180b42b28dba81e599e61635",
    "effects": [
     {
      "type": "temp_hp",
@@ -325,8 +325,8 @@
     },
     {
      "type": "state",
-     "name": "No-Beginning Origin Court",
-     "label": "No-Beginning Origin Court",
+     "name": "Court Under the Bell",
+     "label": "Court Under the Bell",
      "applies_to": "self",
      "duration": "one_minute"
     },
@@ -334,13 +334,13 @@
      "type": "on_event",
      "event": "turn_start",
      "by": "self",
-     "while": "No-Beginning Origin Court",
+     "while": "Court Under the Bell",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
        "flat": 1,
-       "resource_id": "resource:foundation.origin_bell_tone",
+       "resource_id": "resource:foundation.bone_bell_tone",
        "resource_expires": "end_of_next_turn"
       }
      ]
@@ -353,7 +353,7 @@
       {
        "id": "origin_court",
        "who": "ally",
-       "name": "No-Beginning Origin Court",
+       "name": "Court Under the Bell",
        "rule": {
         "save_against": {
          "mode": "ADVANTAGE",

@@ -7150,12 +7150,12 @@ def _probe_sdmerge42_formula_multiplier_rows(tmp_path, monkeypatch):
     from combat.typed_amounts import formula_value, text_formula
 
     rows = [
-        ("foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge",
-         "04_methods_and_foundations/02_foundations_rules_and_catalog.md", "**Tyrant Blood Surge:**", "2*pb+key"),
+        ("foundation.nine_red_gates_body_v0_2D.red_gate_surge",
+         "04_methods_and_foundations/02_foundations_rules_and_catalog.md", "**Red Gate Surge:**", "2*pb+key"),
         ("foundation.golden_mandate_seal_v0_2B.golden_seal_bearing",
          "04_methods_and_foundations/02_foundations_rules_and_catalog.md", "**Golden Seal Bearing:**", "pb+key"),
-        ("foundation.heaven_tyrant_body_v0_2D.perfected_heaven_tyrant_blood_declaration",
-         "04_methods_and_foundations/02_foundations_rules_and_catalog.md", "**Perfected: Heaven Tyrant Blood Declaration:**", "cl+key"),
+        ("foundation.nine_red_gates_body_v0_2D.perfected_nine_gates_slam_shut",
+         "04_methods_and_foundations/02_foundations_rules_and_catalog.md", "**Perfected: Nine Gates Slam Shut:**", "cl+key"),
         ("tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger",
          "02_aspects_of_the_dao/14_daemonic_cultivation.md", "### Heaven-Spiting Recovery", "2*pb"),
     ]

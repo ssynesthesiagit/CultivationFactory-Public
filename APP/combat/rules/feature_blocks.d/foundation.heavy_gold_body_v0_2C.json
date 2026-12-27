@@ -1,10 +1,10 @@
 {
  "features": {
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
+  "foundation.heavy_gold_body_v0_2C.heavy_gold_frame": {
    "block": "d20_rewrite",
    "rules": [
     {
-     "name": "Saint-Body Frame",
+     "name": "Heavy-Gold Frame",
      "rolls": [
       "save",
       "check"
@@ -21,7 +21,7 @@
     }
    ]
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.generate_golden_sea_pulse": {
+  "foundation.heavy_gold_body_v0_2C.generate_heavy_gold_pulse": {
    "block": "generate",
    "resource": "foundation",
    "scope": {
@@ -62,11 +62,11 @@
     {
      "event": "turn_start",
      "by": "self",
-     "self": "sacred_body_wake"
+     "self": "keel_deep_wake"
     }
    ]
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
+  "foundation.heavy_gold_body_v0_2C.refuse_heaven_lock": {
    "block": "d20_rewrite",
    "rules": [
     {
@@ -86,7 +86,7 @@
      ],
      "costs": [
       {
-       "golden_sea_pulse": 1
+       "heavy_gold_pulse": 1
       }
      ],
      "reaction": true,

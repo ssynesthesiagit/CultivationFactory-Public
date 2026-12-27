@@ -1,6 +1,6 @@
 {
  "features": {
-  "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
+  "foundation.black_seam_second_skin_v0_2B.generate_stolen_spark": {
    "block": "generate",
    "resource": "foundation",
    "scope": {
@@ -26,7 +26,7 @@
     }
    ]
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
+  "foundation.black_seam_second_skin_v0_2B.second_skin_frame": {
    "block": "foundations3_vessel",
    "abilities": [],
    "against": [

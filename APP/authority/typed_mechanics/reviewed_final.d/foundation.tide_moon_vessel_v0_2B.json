@@ -1,7 +1,7 @@
 {
  "mechanics": {
-  "foundation.divine_king_body_v0_2B.divine_king_sea_moon_vessel": {
-   "text_sha256": "b279c3271400104da8c3953718c345141f3d1ec968c97fbcadb0949cf71f5c1c",
+  "foundation.tide_moon_vessel_v0_2B.tide_moon_frame": {
+   "text_sha256": "9ecc51b4b4b4c483648ed10567bb56d28ab996d511c925e81725d411895cab4d",
    "effects": [
     {
      "type": "on_event",
@@ -9,7 +9,7 @@
      "by": "self",
      "on": "team",
      "scoped": true,
-     "once_group": "sea_moon_vessel",
+     "once_group": "tide_moon_frame",
      "limit": "once_per_round",
      "effects": [
       {
@@ -25,7 +25,7 @@
      "by": "self",
      "on": "enemy",
      "scoped": true,
-     "once_group": "sea_moon_vessel",
+     "once_group": "tide_moon_frame",
      "limit": "once_per_round",
      "effects": [
       {
@@ -59,8 +59,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.divine_king_body_v0_2B.sea_moon_interposition": {
-   "text_sha256": "e19a3a76b2066a3e03f73eaae843538d502d787c2a5962c351f7536b24ff945f",
+  "foundation.tide_moon_vessel_v0_2B.tide_moon_interposition": {
+   "text_sha256": "3b2b6dd4d9dd9402fae22afb2f352269596e9e61cda9d74ce067b48f871ac7a4",
    "effects": [
     {
      "type": "damage_modifier",
@@ -117,7 +117,7 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.divine_king_body_v0_2B.moon_disc_descent": {
+  "foundation.tide_moon_vessel_v0_2B.moon_disc_descent": {
    "text_sha256": "1cb6ef3db3b63ee41360053e0c5c56b31840a9086f9e500d902334e689def382",
    "effects": [
     {
@@ -185,8 +185,8 @@
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.divine_king_body_v0_2B.sea_risen_bearing": {
-   "text_sha256": "b1385fa0abb3d56e2630ff6cd30e8058c104ab90732910aee491291e90a5dbe2",
+  "foundation.tide_moon_vessel_v0_2B.deep_water_bearing": {
+   "text_sha256": "6a1fc6dc62c7dde1fd140037610dc3bf0917bde5302553180ee8edf1ac3dbe16",
    "effects": [
     {
      "type": "temp_hp",
@@ -250,8 +250,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.divine_king_body_v0_2B.refined_moon_above_the_sea": {
-   "text_sha256": "a86d55cc21d900c78951c735b3e4a19a0f1ef9a46c5537c0bcaae92d9dfcc90b",
+  "foundation.tide_moon_vessel_v0_2B.refined_high_moon": {
+   "text_sha256": "3e0b6e1d192be400d3f82c31548e7f0cfcad18f4089d0589006400ef42efc437",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -276,7 +276,7 @@
    "upgrades": [
     {
      "of": [
-      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
+      "foundation.tide_moon_vessel_v0_2B.tide_moon_interposition"
      ],
      "set": {
       "activation": {
@@ -296,8 +296,8 @@
     }
    ]
   },
-  "foundation.divine_king_body_v0_2B.refined_court_moon_witness": {
-   "text_sha256": "3f69c709a51e437c7dac4f028177941db8bcf70d3f9a4cbf9fcf340c1c70f3d2",
+  "foundation.tide_moon_vessel_v0_2B.refined_court_moon_witness": {
+   "text_sha256": "b56e27011975b44f9ccec0ee442e404d6071fc58e40ea6c6e5aed630462ee66d",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -322,7 +322,7 @@
    "upgrades": [
     {
      "of": [
-      "foundation.divine_king_body_v0_2B.sea_moon_interposition"
+      "foundation.tide_moon_vessel_v0_2B.tide_moon_interposition"
      ],
      "effects": [
       {
@@ -335,7 +335,7 @@
     },
     {
      "of": [
-      "foundation.divine_king_body_v0_2B.moon_disc_descent"
+      "foundation.tide_moon_vessel_v0_2B.moon_disc_descent"
      ],
      "effects": [
       {
@@ -347,8 +347,8 @@
     }
    ]
   },
-  "foundation.divine_king_body_v0_2B.perfected_sea_risen_moon_court": {
-   "text_sha256": "dd1e0693e75fb7d4c187b4a3ba2ef192d02d7373b15bd25f528cb316da9c6eca",
+  "foundation.tide_moon_vessel_v0_2B.perfected_white_road_court": {
+   "text_sha256": "8decfc1204136a4266e846057026db84af33d7de562df016eaafd3c4d150ec70",
    "effects": [
     {
      "type": "temp_hp",
@@ -357,15 +357,15 @@
     },
     {
      "type": "state",
-     "name": "sea_risen_moon_court",
-     "label": "Sea-Risen Moon Court",
+     "name": "white_road_court",
+     "label": "White-Road Court",
      "applies_to": "self",
      "duration": "one_minute"
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "while": "sea_risen_moon_court",
+     "while": "white_road_court",
      "by": "self",
      "on": "enemy",
      "scoped": true,
@@ -451,7 +451,7 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance": {
+  "foundation.tide_moon_vessel_v0_2B.generate_moon_sea_radiance": {
    "text_sha256": "f8d512942305629b9b5a2ca8e1edf72fee43c57241c7fb44767234f405bc26e8",
    "effects": [],
    "options": [],

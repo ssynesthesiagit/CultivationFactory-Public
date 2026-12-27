@@ -1,7 +1,7 @@
 {
  "mechanics": {
-  "foundation.heaven_tyrant_body_v0_2D.tyrant_form_crush": {
-   "text_sha256": "df128aec41301c154454624bae34a853e78c1b7fae6cc484757e303c4d1932f3",
+  "foundation.black_seam_second_skin_v0_2B.spark_seizing_blow": {
+   "text_sha256": "8d2fae2f7266b6830f65590ee2354b04cc0b203d9b3e14432517db484f36e840",
    "effects": [
     {
      "type": "extra_damage",
@@ -14,21 +14,17 @@
      "on_hit_bonus": null
     },
     {
-     "type": "condition",
-     "condition": "tyrant_form_crush",
-     "applies_to": "target",
-     "duration": "until_start_of_your_next_turn",
-     "condition_data": {
-      "label": "Tyrant Form Crush",
-      "rule": {
-       "cannot_on_you": [
-        "forced_movement",
-        "prone",
-        "grappled",
-        "restrained"
-       ]
+     "type": "if_target_state",
+     "states": [
+      "below_half"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
       }
-     }
+     ]
     }
    ],
    "options": [],
@@ -38,8 +34,8 @@
     "trigger_reading": {
      "kind": "own_hit",
      "where": {
-      "on": "enemy",
-      "melee": true
+      "scoped": true,
+      "on": "enemy"
      }
     }
    },
@@ -51,7 +47,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Tyrant Form Pulse"
+      "text": "1 Stolen Spark"
      }
     ]
    ],
@@ -67,8 +63,8 @@
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {
-   "text_sha256": "ae4a48c6968185bae3b281a342cfafbd579ec38bcd88e956e49d0176d0e63aa2",
+  "foundation.black_seam_second_skin_v0_2B.devouring_return": {
+   "text_sha256": "a4274ac8623ecfc94cc4b83b9c89d42ceaa078d12a626026be151b9b6f788dbe",
    "effects": [
     {
      "type": "damage_modifier",
@@ -78,18 +74,25 @@
       "sides": 6
      },
      "formula": "key"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "formula": "pb",
+     "protected_if": {
+      "source": "wounded"
+     }
     }
    ],
    "options": [],
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "an enemy within 10 feet damages you",
+    "trigger": "a hostile creature damages you",
     "trigger_reading": {
      "kind": "damaged",
      "where": {
-      "by": "enemy",
-      "by_within_ft": 10
+      "by": "enemy"
      }
     }
    },
@@ -102,7 +105,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Tyrant Form Pulse"
+      "text": "1 Stolen Spark"
      }
     ]
    ],
@@ -119,39 +122,24 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge": {
-   "text_sha256": "4a74fe3255c132a01459b527697e5119a557048c105f50c306bc9a0b7291fe40",
+  "foundation.black_seam_second_skin_v0_2B.shedding_husk_surge": {
+   "text_sha256": "6ae4ee884d6e902784923d9da54a228944b39c9a19bf861551b0393af69781a8",
    "effects": [
     {
-     "type": "extra_targets",
-     "who": "hostile",
-     "range_ft": 10,
-     "count": "any",
-     "choose": false,
-     "sight": false,
-     "effects": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "distance_ft": 10,
-       "direction": "away"
-      }
-     ]
+     "type": "remove_condition",
+     "applies_to": "self",
+     "conditions": [
+      "grappled",
+      "restrained",
+      "poisoned",
+      "frightened"
+     ],
+     "count": "all"
     },
     {
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "2*pb+key"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "duration": "until_end_of_turn",
-     "on": "the next attack",
-     "roll_target": {
-      "kind": "attack",
-      "next": true
-     }
     }
    ],
    "options": [],
@@ -168,7 +156,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Tyrant Form Pulse"
+      "text": "1 Stolen Spark"
      }
     ]
    ],
@@ -185,8 +173,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_tyrant_body_v0_2D.refined_nine_form_blood": {
-   "text_sha256": "6c47ca6dc9ff0f96e748498056431a70a0d3285f3d737bab764b756581d7083d",
+  "foundation.black_seam_second_skin_v0_2B.refined_black_seam_refinement": {
+   "text_sha256": "5782e8ffefa263d2f08b84f87939b7c3b4a4aecacc10ce13c74bc4370d800c52",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -211,67 +199,57 @@
    "upgrades": [
     {
      "of": [
-      "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge"
+      "foundation.black_seam_second_skin_v0_2B.spark_seizing_blow",
+      "foundation.black_seam_second_skin_v0_2B.devouring_return"
      ],
-     "first": [
+     "plus": "pb"
+    }
+   ]
+  },
+  "foundation.black_seam_second_skin_v0_2B.refined_imperishable_husk": {
+   "text_sha256": "be5f1ff767b30413f5b7af59236c5f0d7456a1bd17ac47d358b5b7d8810694eb",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.black_seam_second_skin_v0_2B.shedding_husk_surge"
+     ],
+     "effects": [
       {
-       "type": "remove_condition",
+       "type": "resistance",
        "applies_to": "self",
-       "conditions": [
-        "grappled",
-        "restrained"
+       "damage_types": [
+        "necrotic",
+        "poison"
        ],
-       "count": "all"
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }
    ]
   },
-  "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum": {
-   "text_sha256": "105755b5bc21539f280e839ce8f4aa03998c123f0233233a94547dae670baaa6",
-   "effects": [],
-   "options": [],
-   "modifier": null,
-   "activation": {
-    "economy": "passive"
-   },
-   "range": {
-    "kind": "self"
-   },
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
-   "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.heaven_tyrant_body_v0_2D.tyrant_form_crush",
-      "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_surge"
-     ],
-     "plus": "pb"
-    },
-    {
-     "of": [
-      "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate"
-     ],
-     "rows": {
-      "damage_modifier": {
-       "formula": "key+pb"
-      }
-     }
-    }
-   ]
-  },
-  "foundation.heaven_tyrant_body_v0_2D.perfected_heaven_tyrant_blood_declaration": {
-   "text_sha256": "c72410aaae5be25159ae5a8a3b66c9abf53fb8af20cad7db768587118bd8de1a",
+  "foundation.black_seam_second_skin_v0_2B.perfected_skin_across_the_sky": {
+   "text_sha256": "a463c527f60a3c601def8a9f803fc76751b04c938e2769373d494e29b5e1f843",
    "effects": [
     {
      "type": "temp_hp",
@@ -280,8 +258,8 @@
     },
     {
      "type": "state",
-     "name": "Heaven Tyrant Blood",
-     "label": "Heaven Tyrant Blood",
+     "name": "Skin Across the Sky",
+     "label": "Skin Across the Sky",
      "applies_to": "self",
      "duration": "one_minute"
     },
@@ -289,12 +267,12 @@
      "type": "on_event",
      "event": "own_turn_start",
      "by": "self",
-     "while": "Heaven Tyrant Blood",
+     "while": "Skin Across the Sky",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "resource_id": "resource:foundation.tyrant_form_pulse",
+       "resource_id": "resource:foundation.stolen_spark",
        "flat": 1,
        "resource_expires": "end_of_next_turn"
       }
@@ -315,14 +293,9 @@
         {
          "type": "save",
          "applies_to": "target",
-         "ability": "str",
+         "ability": "con",
          "dc": "technique_save_dc",
          "on_fail": [
-          {
-           "type": "condition",
-           "condition": "prone",
-           "applies_to": "target"
-          },
           {
            "type": "damage",
            "applies_to": "target",
@@ -331,8 +304,14 @@
             "sides": 6
            },
            "damage_types": [
-            "bludgeoning"
+            "necrotic"
            ]
+          },
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "none",
+           "expires_on": "END_OF_CURRENT_TURN"
           }
          ]
         }
@@ -377,8 +356,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_frame": {
-   "text_sha256": "2a90543054fdbcd6d9e343131a74fb7b266849c62fdd45d92eb676e509c6eecb",
+  "foundation.black_seam_second_skin_v0_2B.second_skin_frame": {
+   "text_sha256": "40cfd1cb91659245df359068f564fe8204cbbc5038686c043d68734a8c9c6dc3",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -401,8 +380,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_tyrant_body_v0_2D.generate_tyrant_form_pulse": {
-   "text_sha256": "37887be40e040602acaa785accd2d6f93f7879e652959f09f60e37ce7ef851aa",
+  "foundation.black_seam_second_skin_v0_2B.generate_stolen_spark": {
+   "text_sha256": "036409652ce290dbdb3ca6960887090c8c34c8a7d92635d3f67dd84af348a63c",
    "effects": [],
    "options": [],
    "modifier": null,

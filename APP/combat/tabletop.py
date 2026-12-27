@@ -2150,7 +2150,7 @@ def engine_button_layout(row: dict[str, Any], *, fallback_text: str = "") -> dic
 
 
 def _toggle_description(name: str, bundle: dict[str, Any], *, owned_ids: frozenset[str] | None = None) -> str:
-    """A plug-in's choice button ("Hidden Strike: Sever Awareness", "Saint-Body Rebuke: Push 5 ft") has no rules text of its
+    """A plug-in's choice button ("Hidden Strike: Sever Awareness", "Heavy-Gold Rebuke: Push 5 ft") has no rules text of its
     own: show its feature's, and which option this button picks."""
     key = _toggle_owner(name, bundle, owned_ids=owned_ids)
     from factory_authoring.record_display import record_display

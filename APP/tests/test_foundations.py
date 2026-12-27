@@ -57,12 +57,12 @@ GUARD, BLOW = "guard", "blow"
 
 @pytest.mark.parametrize("fid, stage, act, kind, points", [
     ("sword_bones_v0_2B", "Awakened", GUARD, "FIRE", 14), ("sword_bones_v0_2B", "Refined", GUARD, "FIRE", 18),
-    ("ancient_desolate_sacred_body_v0_2C", "Awakened", GUARD, "FIRE", 14), ("ancient_desolate_sacred_body_v0_2C", "Awakened", GUARD, "NECROTIC", 18),
-    ("heaven_tyrant_body_v0_2D", "Awakened", GUARD, "FIRE", 14), ("ash_born_remnant_core_v0_2B", "Awakened", GUARD, "FIRE", 18),
-    ("heaven_devouring_shedding_womb_v0_2B", "Awakened", GUARD, "FIRE", 14),
+    ("heavy_gold_body_v0_2C", "Awakened", GUARD, "FIRE", 14), ("heavy_gold_body_v0_2C", "Awakened", GUARD, "NECROTIC", 18),
+    ("nine_red_gates_body_v0_2D", "Awakened", GUARD, "FIRE", 14), ("ash_born_remnant_core_v0_2B", "Awakened", GUARD, "FIRE", 18),
+    ("black_seam_second_skin_v0_2B", "Awakened", GUARD, "FIRE", 14),
     ("sword_bones_v0_2B", "Awakened", BLOW, None, 12), ("sword_bones_v0_2B", "Refined", BLOW, None, 16),
-    ("ancient_desolate_sacred_body_v0_2C", "Awakened", BLOW, None, 12), ("heaven_tyrant_body_v0_2D", "Awakened", BLOW, None, 12),
-    ("heaven_devouring_shedding_womb_v0_2B", "Awakened", BLOW, None, 12), ("ash_born_remnant_core_v0_2B", "Awakened", BLOW, None, 12)])
+    ("heavy_gold_body_v0_2C", "Awakened", BLOW, None, 12), ("nine_red_gates_body_v0_2D", "Awakened", BLOW, None, 12),
+    ("black_seam_second_skin_v0_2B", "Awakened", BLOW, None, 12), ("ash_born_remnant_core_v0_2B", "Awakened", BLOW, None, 12)])
 def test_a_point_buys_the_printed_dice(fid, stage, act, kind, points):
     """A guard takes one die per point of PB (4 here) + the key ability (2) off the damage; a blow adds one die per point of PB. Every such die rolls 3."""
     taken = []

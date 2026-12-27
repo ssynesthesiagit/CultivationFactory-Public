@@ -209,6 +209,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Gentle Offering Method: Giving a genuine Offering during a Short Rest reduces Bond Strain by 1 (-2 once per Long Rest for a deeply meaningful Offering)."
     }
   ],
+  "Bone Bell Tone": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Bone Bell Tone",
+      "text": "- Name: Bone Bell Tone\n- Maximum: 1\n- Starting: 0\n- Gain: You hit a hostile creature with a technique of this Foundation or succeed on a save against one of the hostile effects listed in Bell-Bone Frame.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Unbowed Guard\n - Bell-Bone Strike\n - Bone Bell Surge"
+    }
+  ],
   "Breach Mark": [
     {
       "source": "tianxia.subpath.qi.oath_ledger_cultivator.feature.the_beneficiary_collects",
@@ -380,9 +387,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Profane Breakthrough Pressure: Add +PB to a Breakthrough or cultivation meditation check, then gain 1 Corruption (2 if it still fails)."
     },
     {
-      "source": "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame",
-      "name": "Devouring Womb Frame",
-      "text": "Features\n - Devouring Womb Frame: Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against a hostile creature's drain, origin theft, possession and source corruption."
+      "source": "foundation.black_seam_second_skin_v0_2B.second_skin_frame",
+      "name": "Second-Skin Frame",
+      "text": "Features\n - Second-Skin Frame: Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against a hostile creature's drain, origin theft, possession and source corruption."
     }
   ],
   "Course": [
@@ -550,13 +557,6 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.talent.daemonic_cultivation.demon_skin_reinforcement_mutant_seed",
       "name": "Demon-Skin Reinforcement",
       "text": "Demon-Skin Reinforcement (Mutant, Seed)\nReaction\nTrigger: You take damage while Demon Seed is active\nCost: 1 CP / Stamina / Essence\nReduce triggering damage by 1d10 + key mod (2d10 Foundation, 3d10 Core, 4d10 Nascent). Reducing damage to 0 grants 1 Devoured Essence."
-    }
-  ],
-  "Devoured Origin Spark": [
-    {
-      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
-      "name": "Devoured Origin Spark",
-      "text": "- Name: Devoured Origin Spark\n- Maximum: 1\n- Starting: 0\n- Gain: After you damage a hostile creature with a technique of this Foundation or succeed on a save against an enemy's drain, origin theft, possession or source corruption.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Origin-Seizing Blow\n - Devouring Return\n - Shedding-Husk Surge"
     }
   ],
   "Dose Mark": [
@@ -892,13 +892,6 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Place Stone\nBonus Action\nRange: 60 feet\nCost: 1 Qi\nDuration: 1 hour\nPlace one Black or White Go Stone in an unoccupied space on a stable surface.\nYou may maintain a number of Go Stones equal to your Proficiency Bonus.\nCreating another beyond this maximum removes one Stone of your choice.\nGo Stone Statistics\n- Size: Tiny\n- AC: 14\n- Hit Points: 2 × your Qi Cultivation CL\n- Resistance: Bludgeoning, Piercing, and Slashing\n- Immunity: Poison and Psychic damage\n- Source CL: Your CL\nA Stone:\n- Occupies no space.\n- Does not provide Cover.\n- Cannot be moved by ordinary wind or incidental contact.\n- May be picked up by a creature using an Action after succeeding on a Strength check against your Cultivation Save DC.\n- Is destroyed if carried more than 60 feet from every other Stone you control.\nBlack Stone Pressure\nA hostile creature treats spaces within 5 feet of a Black Stone as difficult terrain.\nThe first time during each turn that a hostile creature crosses a Board Line connected to a Black Stone, reduce its remaining Speed by 5 feet.\nA creature can suffer this reduction once per turn.\nWhite Stone Opening\nAn ally within 5 feet of a White Stone gains +1 AC against Opportunity Attacks.\nThe first time during each turn that an ally crosses a Board Line connected to a White Stone, it may move 5 feet without provoking Opportunity Attacks.\nA creature can receive this movement once per turn.\nRead the Board\nWhile at least two Stones remain active, you know:\n- The location of every Stone.\n- Whether a creature is standing within 5 feet of one.\n- Whether a Board Line has been crossed.\n- Whether one of your closed boundaries has been entered or exited.\nRead the Board does not identify a concealed creature unless another sense could perceive it."
     }
   ],
-  "Golden Sea Pulse": [
-    {
-      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
-      "name": "Golden Sea Pulse",
-      "text": "- Name: Golden Sea Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you, you make a Strength or Constitution save against one, or you hit one within 5 feet with a technique of this Foundation after it damaged, moved or imposed a condition on you since the start of your previous turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Golden Sea Guard\n - Saint-Body Rebuke\n - Refuse Heaven-Lock"
-    }
-  ],
   "Grace Imprint": [
     {
       "source": "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace",
@@ -993,6 +986,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Heavenly Integrity",
       "text": "- Name: Heavenly Integrity\n- Maximum: 1\n- Starting: 0\n- Gain: A hostile creature damages you and you remain conscious.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Integrity Guard\n - Integrity Rejection\n - Integrity Strike"
+    }
+  ],
+  "Heavy-Gold Pulse": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Heavy-Gold Pulse",
+      "text": "- Name: Heavy-Gold Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After a hostile creature damages you, you make a Strength or Constitution save against one, or you hit one within 5 feet with a technique of this Foundation after it damaged, moved or imposed a condition on you since the start of your previous turn.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Heavy-Gold Guard\n - Heavy-Gold Rebuke\n - Refuse Heaven-Lock"
     }
   ],
   "Held Breath": [
@@ -1341,9 +1341,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Features\n - Generate Dragon-Wind Momentum: Once per round after the triggering hit, gain 1 Dragon-Wind Momentum or refresh the one you hold."
     },
     {
-      "source": "foundation.heaven_tyrant_body_v0_2D.refined_tyrant_momentum",
-      "name": "Refined: Tyrant Momentum",
-      "text": "Features\n - Refined: Tyrant Momentum: Add your Proficiency Bonus to Crush damage, Shoulder-Gate damage reduction and Blood Surge temporary Hit Points."
+      "source": "foundation.nine_red_gates_body_v0_2D.refined_gate_momentum",
+      "name": "Refined: Gate Momentum",
+      "text": "Features\n - Refined: Gate Momentum: Add your Proficiency Bonus to Crush damage, Shoulder-Gate damage reduction and Surge temporary Hit Points."
     }
   ],
   "Momentum Mark": [
@@ -1374,7 +1374,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Moon-Sea Radiance",
-      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Sea-Risen Bearing"
+      "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sea-Moon Interposition\n - Moon-Disc Descent\n - Deep-Water Bearing"
     }
   ],
   "Nightmare Essence": [
@@ -1442,13 +1442,6 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.tradition.spirit.fate_reader.feature.stake_the_ending",
       "name": "Stake the Ending",
       "text": "CL33 — Stake the Ending\nWhen you create a Borrowed Ending, you may move your Omen die into its token. While the token lasts, the bearer may invoke that die on its own attack roll or saving throw for free without a Reaction, even if you become Fate-Tangled. If the replacement turns failure into success, the bearer immediately regains 30d10 Hit Points. An unused die expires with the token."
-    }
-  ],
-  "Origin Bell Tone": [
-    {
-      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
-      "name": "Origin Bell Tone",
-      "text": "- Name: Origin Bell Tone\n- Maximum: 1\n- Starting: 0\n- Gain: You hit a hostile creature with a technique of this Foundation or succeed on a save against one of the hostile effects listed in Sacred-Dao Embryo Frame.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - No-Beginning Guard\n - Sacred-Dao Strike\n - Origin Bell Surge"
     }
   ],
   "Overflow Calamity": [
@@ -1575,6 +1568,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.body.phoenix_rebirth_body.feature.flame_wing_rush",
       "name": "Flame-Wing Rush",
       "text": "CL10 - Flame-Wing Rush\nWhenever you spend a Rebirth Ember through Cinder Blood, move up to half your Speed without provoking.\nUntil the end of the turn, the first unarmed strike you hit with deals an additional 2d8 Fire or Radiant damage.\nMoving through open flame or burning terrain during this movement does not damage you or count as difficult terrain."
+    }
+  ],
+  "Red Gate Pulse": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Red Gate Pulse",
+      "text": "- Name: Red Gate Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a melee technique of this Foundation, take damage from an enemy within 10 feet, or succeed on a Strength or Constitution save against an enemy forcing you to move, knocking you Prone, Grappling or Restraining you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Red Gate Crush\n - Shoulder-Gate\n - Red Gate Surge"
     }
   ],
   "Reed Flex": [
@@ -1952,6 +1952,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 — Steal the Surface Heart\nAction\nRange: 30 feet\nCost: 2 Qi\nSaving Throw: Wisdom\nChoose one Heart Sentiment currently present in the target.\nYou must know or reasonably perceive the emotion through:\n- Speech or conduct.\n- Insight.\n- Qi Sensing or emotional perception.\n- A prior Emotional Pulse.\n- A Heart Anchor or Source Rule revealing it.\nFailed Save\nSteal the selected Sentiment until the end of the scene.\nThe target loses the immediate benefits and compulsions of that emotion.\nExamples:\n- Stolen Fear ends Frightened from a Source CL no higher than yours but also removes ordinary caution toward the feared source.\n- Stolen Courage imposes Disadvantage on the first save against Frightened each round.\n- Stolen Rage ends a Rage feature whose Source CL is lower than yours and prevents emotional escalation while stolen.\n- Stolen Loyalty prevents the target from receiving bonuses requiring loyalty to the named person or group.\n- Stolen Calm imposes Disadvantage on Concentration saves.\n- Stolen Attachment prevents the target from receiving emotional support from the named attachment.\nStore the Sentiment.\nSuccessful Save\nThe target retains the Sentiment.\nYou learn:\n- Whether the selected emotion is present.\n- Its broad strength: faint, ordinary, strong, or defining.\nUse a Stolen Sentiment\nBonus Action\nSpend one stored Sentiment to choose one:\n- Implant it in a willing creature for the scene.\n- Gain Advantage on one attack roll, saving throw, or Cultivation Check directly supported by the emotion.\n- Add your Proficiency Bonus to one Emotional Pulse save DC against the original creature.\n- Grant Temporary Hit Points equal to twice your Proficiency Bonus to a creature receiving Courage, Loyalty, Love, Joy, or Calm.\n- Force one creature receiving Fear, Shame, Grief, Rage, or Hatred to make a Wisdom save; on failure, it suffers the matching Emotional Pulse failed-save result until the start of your next turn.\nThe Sentiment disappears after use."
     }
   ],
+  "Stolen Spark": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Stolen Spark",
+      "text": "- Name: Stolen Spark\n- Maximum: 1\n- Starting: 0\n- Gain: After you damage a hostile creature with a technique of this Foundation or succeed on a save against an enemy's drain, origin theft, possession or source corruption.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Spark-Seizing Blow\n - Devouring Return\n - Shedding-Husk Surge"
+    }
+  ],
   "Stored Glimpse": [
     {
       "source": "tianxia.subpath.qi.divination_cultivator.feature.stored_glimpse",
@@ -2200,13 +2207,6 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Turning Tide",
       "text": "- Name: Turning Tide\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend Stamina or Qi, or hit a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Flood Stroke\n - Give With the Ebb\n - Change Banks"
-    }
-  ],
-  "Tyrant Form Pulse": [
-    {
-      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
-      "name": "Tyrant Form Pulse",
-      "text": "- Name: Tyrant Form Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a melee technique of this Foundation, take damage from an enemy within 10 feet, or succeed on a Strength or Constitution save against an enemy forcing you to move, knocking you Prone, Grappling or Restraining you.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tyrant Form Crush\n - Imperial Shoulder-Gate\n - Tyrant Blood Surge"
     }
   ],
   "Unwritten Trace": [

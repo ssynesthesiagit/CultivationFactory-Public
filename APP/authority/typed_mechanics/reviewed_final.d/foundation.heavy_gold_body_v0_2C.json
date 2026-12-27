@@ -1,7 +1,7 @@
 {
  "mechanics": {
-  "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard": {
-   "text_sha256": "7b27124dc7e31d543a7c11adfd99c10deab95226018bd0040e6d2bc9fb185ced",
+  "foundation.heavy_gold_body_v0_2C.heavy_gold_guard": {
+   "text_sha256": "8c732116b139e127af1b18f714f647360d9b2c3beaabfecb84ba74e17fea1c3b",
    "effects": [
     {
      "type": "damage_modifier",
@@ -44,7 +44,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Golden Sea Pulse"
+      "text": "1 Heavy-Gold Pulse"
      }
     ]
    ],
@@ -61,8 +61,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_rebuke": {
-   "text_sha256": "349d0cb8d5f317d10d5f917e9c0a1eebb5592f35ae7d09a4573c08a435cf699c",
+  "foundation.heavy_gold_body_v0_2C.heavy_gold_rebuke": {
+   "text_sha256": "72c96bba072b9cad0a08b0fa3a72f694ceab3273601c983289783ae4c6bdebcb",
    "effects": [],
    "options": [
     {
@@ -159,7 +159,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Golden Sea Pulse"
+      "text": "1 Heavy-Gold Pulse"
      }
     ]
    ],
@@ -175,8 +175,8 @@
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
-   "text_sha256": "98b00b8528a0fdca4bef754d864403e1a8ef3d161542afd74dd240ca0de43266",
+  "foundation.heavy_gold_body_v0_2C.refuse_heaven_lock": {
+   "text_sha256": "6d45ab761ac513ea4f5b530c89ba3b61cb6c470472779d93aada1c3debb23267",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -192,7 +192,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Golden Sea Pulse"
+      "text": "1 Heavy-Gold Pulse"
      }
     ]
    ],
@@ -207,15 +207,15 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.refined_golden_blood_root": {
-   "text_sha256": "336473e6389888fe89dbde77f761982a5ee2a4073afbf2c1dd3ae2325f68758f",
+  "foundation.heavy_gold_body_v0_2C.refined_bright_blood_root": {
+   "text_sha256": "1a188284a52b2f0214190c06694d68726c3c220c8f1a5b1875a8485d94ea0f81",
    "effects": [
     {
      "type": "on_event",
      "event": "damage_reduced",
      "by": "self",
      "of": [
-      "foundation.ancient_desolate_sacred_body_v0_2C.golden_sea_guard"
+      "foundation.heavy_gold_body_v0_2C.heavy_gold_guard"
      ],
      "types": [
       "necrotic",
@@ -256,14 +256,14 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.refined_pressure_becomes_method": {
-   "text_sha256": "13accce1a63d3b2b9047a6f18d3701dcc1642ba6f21b4a0e84801290737796b2",
+  "foundation.heavy_gold_body_v0_2C.refined_pressure_becomes_method": {
+   "text_sha256": "ba2078a055e7e765160fbb13f040af2346fd8b7424afc2fcfcbed41dd59ef350",
    "effects": [
     {
      "type": "on_event",
      "event": "pool_gained",
      "by": "self",
-     "pool": "resource:foundation.golden_sea_pulse",
+     "pool": "resource:foundation.heavy_gold_pulse",
      "gained_by": [
       "creature_save_failed",
       "creature_save_succeeded"
@@ -304,8 +304,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.perfected_sacred_body_wake": {
-   "text_sha256": "5e386fb9f8740671b2a91d9714bc2903b0d2990ed200f9868e8527067aec4148",
+  "foundation.heavy_gold_body_v0_2C.perfected_keel_deep_wake": {
+   "text_sha256": "12f401f9a883974683238fb023a5afbd8e210d53655c4d8c8c49924bf337c8c5",
    "effects": [
     {
      "type": "temp_hp",
@@ -315,8 +315,8 @@
     {
      "type": "state",
      "applies_to": "self",
-     "name": "sacred_body_wake",
-     "label": "Sacred Body Wake",
+     "name": "keel_deep_wake",
+     "label": "Keel-Deep Wake",
      "duration": "one_minute"
     },
     {
@@ -335,7 +335,7 @@
     },
     {
      "type": "stance",
-     "name": "Sacred Body Wake",
+     "name": "Keel-Deep Wake",
      "rounds": 10,
      "hit_riders": [
       {
@@ -426,8 +426,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
-   "text_sha256": "76977b075ed0371a2e2693c5db0b41d5a02e8a70b28470844c09f3d59a599204",
+  "foundation.heavy_gold_body_v0_2C.heavy_gold_frame": {
+   "text_sha256": "d183b84d630824d3f8596757d0549016a467331b61815007413182a3e847dc4e",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -450,8 +450,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.ancient_desolate_sacred_body_v0_2C.generate_golden_sea_pulse": {
-   "text_sha256": "f077d1bef21a0ffb79e2bf677dfe581332fab4d89cacd5d328c8952fdf0574c5",
+  "foundation.heavy_gold_body_v0_2C.generate_heavy_gold_pulse": {
+   "text_sha256": "fee9dd7797431588a4cac062f0035f432ade5ca0edc0b7440a680214f861923c",
    "effects": [],
    "options": [],
    "modifier": null,

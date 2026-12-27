@@ -5342,7 +5342,7 @@ def block_prevent_condition(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_deny_reactions_against(ctx: Context, effect: dict[str, Any]) -> None:
-    """"Cannot take Reactions against you until the start of your next turn" (Sting, Saint-Body Rebuke)."""
+    """"Cannot take Reactions against you until the start of your next turn" (Sting, Heavy-Gold Rebuke)."""
     from . import unmaking
 
     for subject in effect_subjects(ctx, effect, harmful=True):
