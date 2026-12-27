@@ -21,10 +21,10 @@ SCOPES = {1: "SINGLE_PATH", 2: "DUAL_PATH", 3: "TRIPLE_ORTHODOX_PATH"}
 
 # The first thirty Foundations were saved into characters under these ids; a later one is called by its name alone.
 FIRST_FOUNDATIONS = (
-    "ancient_desolate_sacred_body_v0_2C", "origin_spirit_body_v0_2B", "red_lotus_ash_returning_v0_2B", "divine_king_body_v0_2B",
-    "jade_furnace_meridian_v0_2B", "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR", "moon_mirror_still_water_v0_2B", "heaven_tyrant_body_v0_2D",
-    "dragon_wind_vessel_v0_2E", "heaven_devouring_shedding_womb_v0_2B", "nine_bitter_heartfire_v0_2B", "heavenly_body_v0_2F",
-    "innate_sacred_body_dao_embryo_v0_2B", "white_crane_cloud_step_v0_2B", "true_blackblood_physique_v0_2C", "golden_mandate_seal_v0_2B",
+    "heavy_gold_body_v0_2C", "origin_spirit_body_v0_2B", "red_lotus_ash_returning_v0_2B", "tide_moon_vessel_v0_2B",
+    "jade_furnace_meridian_v0_2B", "FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR", "moon_mirror_still_water_v0_2B", "nine_red_gates_body_v0_2D",
+    "dragon_wind_vessel_v0_2E", "black_seam_second_skin_v0_2B", "nine_bitter_heartfire_v0_2B", "heavenly_body_v0_2F",
+    "first_bone_bell_body_v0_2B", "white_crane_cloud_step_v0_2B", "true_blackblood_physique_v0_2C", "golden_mandate_seal_v0_2B",
     "sword_bones_v0_2B", "taiyin_lunar_body_v0_2B", "karma_knot_root_v0_2B", "verdant_returning_spring_v0_2B",
     "seven_star_sword_heart_v0_2B", "weak_reed_tendons_v0_2B", "furnace_heart_record_v0_2B", "dream_mirror_soul_anchor_v0_2B",
     "star_sovereign_core_imprint_v0_2B", "iron_oath_skin_v0_2B", "beast_echo_marrow_v0_2A", "ash_born_remnant_core_v0_2B",

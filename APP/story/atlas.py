@@ -47,7 +47,7 @@ def seats(key: str) -> dict[str, dict]:
     about, clerk = (next(row for row in land[kind] if row["name"] == name) for kind, name in (("places", sheet["town"]), ("people", land["standing"]["sectless"]["clerk"])))
     home = {"title": sheet["town"], "level": 1, "by": sheet["by"], "keeper": f"{clerk['name']} | {clerk['about']} | {clerk['hidden']}", "about": about["about"], "lines": land["corners"][:3], "gate": "", "at": sheet["home"]}
     for house, town in ((land, home),
-                        *((mortal.region(each), *_read(houses.page(each)["Town"]).values()) for each in houses.every(key))):
+                        *((mortal.region(each), *_read(houses.seat(each)).values()) for each in houses.every(key))):
         out[town["title"]] = town | {key: house[key] for key in ("house", "sect", "order", "size", "known")}
     return out
 
@@ -73,7 +73,7 @@ def towns(region: str) -> dict[str, dict]:
 def cities(house: str) -> dict[str, dict]:
     """Every town of a land but the one at the foot of this house."""
     land = house.partition("/")[0]
-    return read(land, "cities") | {title: town for title, town in seats(land).items() if town["house"] != house}
+    return {title: town for title, town in (read(land, "cities") | seats(land)).items() if town.get("house") != house}
 
 
 @lru_cache(maxsize=None)

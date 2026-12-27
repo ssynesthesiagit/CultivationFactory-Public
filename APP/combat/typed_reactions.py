@@ -2671,7 +2671,7 @@ def reaction_permitted_against(engine: Any, reactor: Any, other: Any | None) -> 
     """
 
     if unmaking.reactions_denied_against(reactor, other):
-        return False  # "cannot take Reactions against you" (Sting, Saint-Body Rebuke)
+        return False  # "cannot take Reactions against you" (Sting, Heavy-Gold Rebuke)
     from .action_legality import dazed_no_reaction
 
     return dazed_no_reaction(engine, reactor, other) is not False

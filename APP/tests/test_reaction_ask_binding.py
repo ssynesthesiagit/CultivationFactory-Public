@@ -129,7 +129,7 @@ def test_a_decline_uses_nothing_and_old_answers_do_not_carry_to_the_next_attack(
     assert set(records.values()) == {("controller:manual.adapter", "DECLINE")}
     assert not any(e.event_type == "REACTION_RESOLVED" and e.actor_id == ME for e in engine.events)
     assert me.resources["resource:core.stamina"] == stamina and me.reaction_available
-    # A passive resource gain (Golden Sea Pulse from the hostile damage) is no reaction and raises no prompt.
+    # A passive resource gain (Heavy-Gold Pulse from the hostile damage) is no reaction and raises no prompt.
     assert me.resources[PULSE] == 1
     # The next attack is its own question: the answers given for the last one are not reused.
     _foe_turn(engine)

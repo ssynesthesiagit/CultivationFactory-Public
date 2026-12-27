@@ -120,7 +120,7 @@ class Table:
                 roads.settle(world, land["house"])
             cities = atlas.read(land["key"], "cities")
             spot = mortal.chance.choice([*mortal.outside(land) * bool(way), *cities]) if life["start"] in ("road", "town") else land["start"]  # whoever is free to go anywhere may be anywhere
-            start = roads.there(world, land["key"], cities[spot]) if spot in cities else world.named(spot, "place")
+            start = roads.there(world, land["key"], atlas.called(land["key"], spot)) if spot in cities else world.named(spot, "place")
             party = world.thing(party_id) if party_id else None
             if not party:
                 party_id = world.add("party", life["name"], place=start["id"], region=life["region"], data={"last": world.now})

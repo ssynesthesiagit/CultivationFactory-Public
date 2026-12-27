@@ -13,7 +13,7 @@ from tests.worker2_support import OWNER, FOE, fixture, candidate, settle, reload
 
 L = "TAL_LIGHTNING_"
 DOWNBURST = "tianxia.talent.air.downburst_seal_storm"
-GEN = "foundation.divine_king_body_v0_2B.generate_moon_sea_radiance"
+GEN = "foundation.tide_moon_vessel_v0_2B.generate_moon_sea_radiance"
 RADIANCE = "resource:foundation.moon_sea_radiance"
 
 
@@ -64,8 +64,8 @@ def test_forged_downburst_keeps_its_source_save_and_damage(tmp_path, dc, prone):
 def test_moon_sea_gain_expires_at_end_of_next_owner_turn(tmp_path):
     # "Gain 1 Moon-Sea Radiance. Maximum 1." "It expires at the end of your
     # next turn." HUNT212 F7 gained at 188 and wrongly remained after 225/554.
-    foundation = {"foundation_id": "divine_king_body_v0_2B", "stage": "Awakened",
-        "resource": {"name": "Moon-Sea Radiance", "resource_id": "foundation.resource.divine_king_body_v0_2B",
+    foundation = {"foundation_id": "tide_moon_vessel_v0_2B", "stage": "Awakened",
+        "resource": {"name": "Moon-Sea Radiance", "resource_id": "foundation.resource.tide_moon_vessel_v0_2B",
                      "maximum": 1, "current": 0}}
     # The visible pressure save provides the native own_save_failed producer.
     doc = sheet([GEN, "tianxia.talent.force.compression_field_pressure_pin_force_wall"], cl=17, dc=100, foundation=foundation)

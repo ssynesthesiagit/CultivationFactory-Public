@@ -110,7 +110,7 @@ class Sheets:
 
     FORMS = [{"id": name, "name": name, "grade": grade, "stage": "Awakened", "about": "It is calm.", "saying": "", "does": [{"name": "Iron Answer", "text": "It holds.", "about": "It holds."}],
               "strain": {"name": "Rusted Oath", "feels": "It flakes."}, "mends": ["Oil. Rub it in."]} for name, grade in
-             (("Heaven Tyrant Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
+             (("Nine Red Gates Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
 
     def ahead(self, one, path):
         known = [*one["body"]["arts"], *(row["id"] for row in one["body"]["versions"])]
@@ -1670,7 +1670,7 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
     mine.update(level=4, open=[art])
     with world.saving():
         world.change(who["player"], data=kept | {"open": 0})
-    assert [form["name"] for form in play.game.view(who["party"], who["player"])["standing"]["ripe"]["foundations"]] == ["Heaven Tyrant Body", "Iron Oath Skin", "Weak Reed Tendons"]  # a great one, for whoever Heaven could not shake
+    assert [form["name"] for form in play.game.view(who["party"], who["player"])["standing"]["ripe"]["foundations"]] == ["Nine Red Gates Body", "Iron Oath Skin", "Weak Reed Tendons"]  # a great one, for whoever Heaven could not shake
     seen = does("settle", f"{art}= |  |  |  | Iron Oath Skin |  |  | ")
     assert seen["arts"]["foundation"]["name"] == "Iron Oath Skin" and not seen["scars"]["marks"]
     mine.update(level=20, open=[art])  # far above it the Way that leads them takes form in them, and the Foundation stays what it is

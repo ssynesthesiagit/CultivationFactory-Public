@@ -122,9 +122,9 @@ def test_separate_path_pools_and_dormant_paths_remain_separate(tmp_path):
 
 def test_historical_path_without_future_ap_route_is_not_an_incompatibility(tmp_path):
     from non_aspect_authority.foundation_mechanics import verified_foundation_records
-    # Sacred Body supports Body; switching to a Qi-only Method cannot erase
+    # Heavy-Gold Body supports Body; switching to a Qi-only Method cannot erase
     # Body attainment or turn lack of future Body AP into a new incompatibility.
-    fid = "ancient_desolate_sacred_body_v0_2C"
+    fid = "heavy_gold_body_v0_2C"
     record = verified_foundation_records()[fid]
     s = start(tmp_path, foundation={"record_id": fid, "display_name": record["display_name"], "stage": "Awakened"})
     pv = s.change_method(PID, payload("METHOD-003"))

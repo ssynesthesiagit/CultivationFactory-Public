@@ -15,8 +15,6 @@ Foe: Ketu-Market of Red Dust | The city sent quarrymen to wreck the auction when
 Friend: Renuvasin | The Sweeper Wards sent men to clear the roofs after the white storm. Their families still get free lime for the Wind Towers.
 
 ## Vrishchika Watch
-Rule: The Brood of the Pan | Speaking scorpion clan | Fort Mother Neravi | 11 | Neravi brought every scorpion out of the barracks in one file and offered the garrison terms. Her brood have held the fort ever since. Its cultivators captain the patrols and hear poisoning cases. Mortal gaolers feed the prisoners and take particular care to return each occupied drill bowl to the right house.
-Wants: Neravi knows Ratti pours antidote into the public well. It keeps the recruits alive through drill and leaves too little for the patrols. She pays Ratti's brother for the empty jars as proof of what he sells. At the next muster she will demand his recipe in settlement of the garrison's bill for burials.
 Lives: Fort families breed scorpions whose shadows a patrol can distinguish on bare stone. Remedy sellers buy the venom and the watch pays for each day's use of a live specimen.
 Under: The Heel Tappers | Men with brass caps on their walking sticks slip a scorpion into a traveller's discarded shoe after inspection. They take a silver to draw it out again. | Dhavuli, a retired scout, runs the business for the proprietor of the remedy lane's largest shop. A customer who declines the service generally comes to the shop on somebody's back.
 Foe: Renuvasin | A patrol burnt a double millet hedge to drive out a nest. The farmers impounded its pack oxen and the fort has stopped their grain carts.
@@ -39,8 +37,6 @@ Foe: Vrishchika Watch | The fort burnt a hedge hunting scorpions. Farmers took t
 Friend: Sudarshana | Sweeper families who cleared the white city after the great storm still receive a cart of tower lime each year.
 
 ## Jalasreni
-Rule: The Seven Water Mothers | Well keeper council | First Mother Tembara | 12 | Tembara settled the bucket riots by marrying her six sisters into the other keeper families. The seven cultivators try water thefts and command the gate guard in turn. Mortal potters seal each wedding jar at the permitted depth. A bride can see her new rank by how much of the handle stays dry.
-Wants: Tembara's sons built the baths over the channel that fed the seventh well. She pays Trisha to keep carrying first well water there after dark. The carriers have asked to lift the bath floor. Before they do she will buy the baths for the city and empty them into the seventh shaft in public.
 Lives: Wedding potters make jars with swollen bellies just below the permitted water line. A good potter can put a row of onions within reach of a family drawing by the neck.
 Under: The Borrowed Grandmothers | Old women in pairs with matching nose rings teach newcomers a poor family's well song and sell them its grandmother's name. When the water slows the surviving relations go thirsty. | Kelumi, a retired birth-reader, picks the families for the Ninth Bucket. The bath owners pay her to put the excess water drawn for their baths against the names those newcomers borrow.
 Foe: Patalakupa | When the seventh well failed, Patalakupa promised a noon bucket daily in exchange for hemp. The hemp arrived. After six empty carts Jalasreni seized the rope merchants' lodging house.
@@ -87,8 +83,6 @@ Foe: Ashvaloka | A strange bird sent the carts off early and three sworn riders 
 Friend: Kukkutagrama | The wall breeders supply birds taught to ignore a stuffed thief on a ladder. In return the post carries their grain free.
 
 ## Tasila
-Rule: The College of Retired Chairs | Council of dead tutors | Rector Kanori | 17 | Kanori died holding up the roof of the examination hall until the last pupil got out. All seven colleges agreed to accept her judgement thereafter. The dead cultivators hear appeals and command the mountain guard through speaking tubes. Mortal registrars collect examination fees and put an ear to the brass for the result.
-Wants: Kanori signed the order striking Bhanga off for saying the halls taught a dangerous breath. She has paid a librarian to let sick pupils sleep beside the book that corrects it. Once they recover she will offer Bhanga her own chair in exchange for dropping the families' claims against the seven colleges.
 Lives: Foreign lecturers buy sealed translations of their own lessons. The interpreters rent rooms by the hour to visitors who need somebody to tell them what they have taught.
 Under: The Warm Sheets | Porters with copper bed numbers sewn to their cuffs sell the same clinic bed to two patients. The poorer one walks the Correction Lanes until the richer one wakes. | Sondalu, steward of the hot water boys, takes the second fee for the dean of medicine. The dean counts occupied beds when he reports how many pupils his lessons have injured. Two patients to a bed halves the figure.
 Foe: Kundavana | The colleges sold thirty guide licences on the strength of one lesson. After the wood sent all thirty back the colleges seized the hermits' boat against claims for refunds.
@@ -119,16 +113,12 @@ Foe: Lohagrama | Taihwa counted the smiths as city folk and demanded troops to g
 Friend: Nandipura | The drovers hauled the mirror frames out of the ford after the flood. Their empty grain carts cross ahead of paying traffic.
 
 ## The Iron Kinnara War Monastery
-Rule: The Order of the Bare Knee | Monastic brotherhood | Abbot Jinu | 14 | Jinu brought a retreating army back up the spear stair to fetch its wounded. The brothers elected him before the last litter came through. Cultivators of the order judge the great bouts and hold the pass. Mortal cooks collect escort fees in grain and issue cushions to witnesses before they kneel.
-Wants: The elders sell kings the power to punish oath breakers that comes from the captive war god beneath the yard. Jinu is paying the carters to bring back enough valley stone to rebuild the pillars. He will prise up the first pillar, free the god on his word to spare the brothers and help him collect his share from the elders.
 Lives: Pack masters pay the brothers to swear safe passage with a knee against iron. Porters earn a second wage carrying home false witnesses whose bones cut them when they bend.
 Under: The Rust Eaters | Wrestlers with rust rubbed into their gums sell a place beside the judges during storms. A bettor who pays hears tomorrow's verdict. Half the yard has pawned its winter clothes. | Hirukka, keeper of the wrestling sand, teaches men to copy a judge's voice from behind the cliff. The senior bout judge pays him to make a fixed result sound like a promise nobody can escape.
 Foe: Sindurapura | A judge there cut a novice loose from his father. The father had pledged his son's service against a pass debt. The brothers now demand the father's own attendance.
 Friend: Tasila | The college surgeons taught the infirmary how to mend the injuries of false witnesses. Pilgrims from the colleges get a free escort.
 
 ## Suryapatha Spire
-Rule: The Kindred of the Upper Cistern | dead queens | High Queen Atapini | 15 | Atapini gave the nine towers her private reservoir during the siege. The carriers swore to bring her water even after death. At noon her daughters rise from their funeral jars to judge petitions and command the stair guard. Mortal turnkeys let the liars out when the sun leaves the spear.
-Wants: Atapini promised the carriers a floor of their own above the last inhabited landing. She had it sealed when her living grandson took refuge there from his creditors. She pays the masons to keep Spear Aunt Arka off the roof. Tomorrow she will offer the carriers the prison instead, with the cells knocked through.
 Lives: Stair masons hire out by the shadow. They can show a householder where his tower will split years before the crack appears and charge him now for the props.
 Under: The Little Shoulders | They rent a wet head pad and an empty pot to anyone who wants first word with a judge. A real carrier can spend half her morning waiting behind them. | Ravuka, who lets out the pads, keeps house for the queen's grandson. For a copper he sends each creditor up every stair except the one the young man takes down to dinner.
 Foe: Sindurapura | A widower had his bond to his dead mother cut in the Severance Yard. She was owed a daily jar of water. The queens have impounded the visiting judges' litters.
@@ -167,8 +157,6 @@ Foe: Ashmaka | Ashmaka supplied the soldiers missing from the last treaty levy. 
 Friend: Chandrapura | After the furnace roof fell the well keepers treated every burn on credit. The smiths are paying in bucket hoops.
 
 ## Sindurapura
-Rule: The Daughters of the Blunt Knife | judicial sisterhood | First Judge Ullavi | 14 | Ullavi cut the city's bond to a king who had pledged it for his brother's debts. The women of the court elected her for life. Her senior judges command the red road guard and hear appeals from the Severance Yard. Mortal widowers spread a clean cloth under each claimant's feet.
-Wants: Ullavi's mother pledged the family house to a servant in return for nursing her. Ullavi paid for the deed that cuts the servant loose from the household. Judge Kumkuma let the servant's daughter have the house anyway. Ullavi will ask the visiting judges to say that the cut took effect before the nursing began.
 Lives: Widowers make a second living remembering weddings. Brokers hire them in sets of three by the year so a woman can prove her marriage even after her husband's family moves away.
 Under: The Red Heels | They dust the court cloth with vermilion through holes in their sandals. An honest claimant walks away with a liar's soles unless she pays them for a fresh cloth. | Manjuri, who washes the judges' robes, runs the trade for the dowry brokers. They give her the names of wives about to deny a husband's right to draw on their deposits.
 Foe: Suryapatha Spire | The Yard released a widower from carrying water to his dead mother. The queens seized the judges' litters. The court now offers free cuts to every carrier from the Spire.
@@ -231,8 +219,6 @@ Foe: Shraddhapura | After twelve families paid towards the wrong fathers the fer
 Friend: Matrika-Nagara | The schools give retired beggars free reading lessons. Their pupils have beds beside the tank whenever they come on pilgrimage.
 
 ## Deepa-Sreni
-Rule: The Brood of the Clear Wing | speaking moths | Night Warden Allari | 11 | Allari led a cloud of moths into the false lights that drew boats off the towpath. The boatmen gave her brood the night watch and the right to judge wrecks. Mortal lamp clerks count wicks for them. A shopkeeper who wants to shut early must get his light struck off the list.
-Wants: Allari can read the writing on the wings of the moths sold to the schools. Each carries the address of a private lamp burning at public expense. She has paid the schoolmasters to keep the wings intact. She will show Lamp Registrar Puli his mother's address and ask for the oil merchants' entire list of cellar lights.
 Lives: Shops pay for a place on the town list so their lamps will stand rain. Glass cleaners sell the last clear hour before dawn to pupils who have examinations that morning.
 Under: The Sesame Widows | They wear mourning for an oil merchant who still serves behind the counter. They sell fish oil under his sesame seal and count on a buyer's reluctance to trouble a bereaved family. | Tippan, the merchant himself, keeps the sesame underground for the feast. He owes the Lodge of the Sun twice the present price per jar and has pledged the glass cleaners' wages against the difference.
 Foe: Tumbapura | A consignment of lamp oil arrived in gourds that drank half the contents. The wardens want the missing oil. The frame owners have sent a man to weigh the empty bottles.
@@ -247,8 +233,6 @@ Foe: Palashapura | The trustees dammed the temple feeder after black dye came do
 Friend: Karunapura | The healers closed the bank workers' wounds on credit. They strike off one debt for every cart of hospital linen the washers send back clean.
 
 ## Matrika-Nagara
-Rule: The House of the Blank Arch | sign painters' dynasty | Arch Mistress Kanavi | 15 | At twenty Kanavi shut the gates against an army with one word written across both leaves. The schools gave her family the arch. Her aunts command the spelling watch and judge disputes over copies. Mortal readers go from door to door each evening telling tenants what their landlords have added during the day.
-Wants: Kanavi asked the copyists for a night of free work to change the names on a royal marriage grant. The Matchmakers paid her to substitute the bride's younger sister before the two largest river fleets pass to one heir. With the copyists on strike she will take the grant to Signwriter Ekakshara and ask him to write over the original.
 Lives: Foreign courts pay the archive to make a second copy that will survive a knife. At the side door brokers charge by the letter for getting an error into that copy first.
 Under: The Afternoon Names | They hire a name for an afternoon in court and lend it out again before supper. A man can come home owing maintenance to two families. Both receipts bear a split thumbprint. | Pallun, the literacy broker in Ink Court, takes the prints from the backs of his certificates. He supplies the Soft Hands with names whose owners cannot read the summons to contest a former life.
 Foe: Varanasi | A missing word in the archive restored a ferryman's marriage after his death. The registry seized his widow's ferry. The schools refuse to kill a man for a copying error.
@@ -295,16 +279,12 @@ Foe: Suryanagara | A smith swore at a wheel furnace to serve the hill for as lon
 Friend: Matrika-Nagara | Its signwriters sealed the hill stores against the last fire. Each now has a free turn at firing letter tiles.
 
 ## Vaishali
-Rule: The House of Running Testimony | Elected otter bench | First Speaker Talavri | 15 | Talavri won her house the right to swear in running water and brought six hundred boatmen to the vote that put it in office. Its cultivators chair the ring and command the lock guard until the next vote. Mortal counters sort the coloured sticks on mats where the whole ring can see.
-Wants: Ambika's grandmother swore that six houses had paid for the locks. The boatmen paid. Talavri has bought the last surviving digger's debt to keep him out of the salt pits. She will have him testify in the current while the six houses are asking the ring to renew their toll.
 Lives: Enemies hire three recognised witnesses here to bind a peace. Tea houses rent the two parties opposite ends of one bench and keep the middle for interpreters paid by the interruption.
 Under: The Borrowed Throats | They steal the sound of a petitioner saying his name outside the south gate. Inside, a man with a reed against his teeth uses it to pledge the petitioner's house for a loan. | Muddali, a former interpreter, buys the voices from the Soft Hands. The insurers at Ferry South pay him to make the Outer Petition's elected witnesses debtors before they can claim seats.
 Foe: Karpasapura | The wheel owners swore to supply a thousand arms of cotton for the lock crews. They chose the shortest seller in town. The crews have detained the next cotton boat.
 Friend: Ghatika | The otters raised Velluri in their own holt. His court accepts their testimony even when the witness has to stay submerged.
 
 ## Vajragrama
-Rule: The Broad Foot Elders | Quarry elephants | Elder Kiruvai | 13 | Kiruvai stood under a slipping face until the last cutter came out. The quarry families gave her herd the right to allot the hill. Its cultivators judge boundary claims and guard the weighing floor. The eldest elephant touches the rock with her trunk. Mortal clerks paint the family mark where she points.
-Wants: Hira's stone bears the weight of a city by day and sheds it at night. Kiruvai thinks it carries the five hills of Rajagriha. She has paid Hira to leave the face unmarked. She will offer to leave the stone intact if the abbot sends her niece home.
 Lives: A block remembers its greatest burden. The weighing floor pays listeners to sort out stones that sing under a gate from those quiet enough for the bed of a mill.
 Under: The Second Mallets | They strike a block once and leave a white flower in the crack. The next man near it takes the answering blow unless he pays them to catch it on a shield. | Pelavan, a shield maker, serves the elder of the sledge owners. She sets him on families who drag their own stone downhill and escape the charge for a return journey.
 Foe: Rajagriha | Kiruvai sent her niece to study under a truce sworn for three harvests. Four have passed. The elders have stopped all deliveries of gate stones until she comes home.
@@ -343,16 +323,12 @@ Foe: Shilpakuta | A smith promised the hill his labour until his iron cooled. Hi
 Friend: Vamsapura | Tapati paid for a new bamboo landing after the old one burnt. The cutters send poles for the awnings at cost.
 
 ## Karpasapura
-Rule: The Veiled Spindles | Wheel owners' sisterhood | Noon Judge Kuppari | 10 | Kuppari won nine hundred women a share in the seed floors as compensation for the loss of their voices. The wheel owners elected her for life. Their cultivators hold the noon court and keep the fire watch. Mortal clerks read each complaint aloud until the woman who brought it nods.
-Wants: Pattu's coloured bushes could put every dyer on the canal out of work. Kuppari owes the Pattern Houses three harvests of white lint. She has paid the sweepers to separate seed by the day's sales and will plant a field behind the court on the day only mourning white is sold.
 Lives: The seed comes clean out of the lint on these floors. Rollers pay rent by the basket of seed and short sellers hire out their forearms to cloth dealers by the hour.
 Under: The Long Cuffs | They sew seed into the hems of work coats and wait outside court to offer bail. A roller caught carrying seed owes them a whole picking season for the loan. | Nilavu, a coat mender, takes her orders from the largest grower's widow. She needs hands to pick a crop already sold to the Lodge of the Sun and has spent the advance.
 Foe: Vaishali | Kuppari supplied a thousand arms of lock cloth measured on her smallest seller. Vaishali detained the next boat. The wheel owners demand that the lock crews produce their own agreed arm.
 Friend: Kanchipura | The Pattern Houses advanced the silver for Kuppari's first seed floor and take their interest in undyed lint.
 
 ## Rajagriha
-Rule: The Five Granary Abbots | Military monastic chapter | Abbot-Captain Dridhamati | 17 | Dridhamati defeated all five abbots in open debate and took them as pupils. Their chapter now commands the hill garrisons and hears military appeals under him. Mortal brothers weigh out grain and count the neighbours' heirs at bedtime. A family sending up bedding must embroider the student's hill on every sheet.
-Wants: One hostage escaped and two substitutes arrived wearing his hill mark. The Matchmakers paid the stable guide to admit both cousins so neither branch of the runaway's family could march while looking for him. Dridhamati will put the cousins on opposite roofs at debate time and watch which visiting captains salute them.
 Lives: Each hill takes toll from a different road. Monastery lenders can choose a debate day and sell the choice to grain dealers who need the roads clear of village buyers.
 Under: The Borrowed Grandfathers | For ten silver pieces they teach a recruit the childhood memories of an officer's grandson. Each carries an arrowhead drilled twice. A genuine grandson can find his bed at school already occupied. | Kattari, a veteran from the Lower Steps, gets the memories from the young abbot who proposed opening the school. The money buys roof tiles for the families who mend the walls.
 Foe: Vajragrama | The herd wants Kiruvai's niece home after four harvests. The chapter claims the first crop failed and insists on three full harvests. Two hill gates await their stones.
@@ -415,8 +391,6 @@ Foe: Jalabandha | The lock families dammed the mule spring to fill their highest
 Friend: Rajagriha | Dhurali's nephew studies under guard on the five hills in pledge for the grain the monasteries sent after the fire.
 
 ## Ghantapura
-Rule: The Pit Listeners | Long-eared bat clan | Prince Saravan | 12 | Saravan heard the miners strike water and led four hundred out before the pits filled. The founders elected him for life. His cultivators hold the north gate and try cases of faulty casting by ear. Mortal pit clerks collect the silence fee that pays a man to walk the dogs beyond earshot.
-Wants: Saravan heard his father's voice in the buried bell that answers both of Mani's alarms. His father was buried with the right to appoint the next prince. Saravan pays Mani to keep both bells ringing in turns while miners dig towards the third. He means to ask for a successor before the pit floods again.
 Lives: Pit singers sell the first note that the local clay will keep in a bell mould. A singer who can give the alarm of a particular gate eats at the garrison's expense.
 Under: The Wool Chewers | They pack a neighbour's ox bell with wet wool and lead the beast away. The owner can buy it back at the stray pen for half a season's plough hire. | Beluri, keeper of the stray pen, supplies teams to the bronze merchants whenever the price of haulage rises. They pay her by the mile and return the oxen before market day.
 Foe: Pratishthana | A Pratishthana inspector struck his brass weight over an open mould. The temple bell now gives the note of a small coin. Both cities have arrested the other's inspectors.
@@ -439,8 +413,6 @@ Foe: Vamsapura | Bamboo gauges from Vamsapura doubled the temple share of each p
 Friend: Kshetrapala Watch | The wardens give the royal herd winter stubble in return for a pot of curd at every sickbed on their rounds.
 
 ## White Yaksha Court
-Rule: The First Cup Household | Yaksha hosts | Lord of the Doorstep Shvetaka | 16 | Shvetaka received both armies at tea on the white avenue and kept them as guests until the rains ended the war. Both generals yielded him the palace. His cultivators judge challenges and defend the doors. Mortal stewards inspect the beds at dawn and send the best one in each house to the guest room.
-Wants: The guest of nineteen years is one of the two generals. He still draws pay for eighty dead officers and uses it to hire men to take back the palace. Shvetaka has paid the cook to invite all eighty widows to tea. Once they are guests the general must hear their claims before he draws another copper.
 Lives: Duel surgeons earn a fee for leaving a scratch visible until the first cup is poured. Bed carriers do better taking carved bedsteads out of town ahead of a visiting prince.
 Under: The Cold Saucers | They set a used cup outside a poor visitor's door before he has tasted tea. A host sees the wet ring and sends him away hungry on the grounds that he has eaten elsewhere. | Kesariyan, steward of the white avenue, takes a dinner fee from each household he spares. The palace treasurer pays him a second fee to keep the poor away from the generals' tables.
 Foe: Indrajal | A guest challenged here before tea sent his reflection to take the cut. Indrajal upheld the scar. The Court has since turned every mirror to the wall before a duel.
@@ -463,8 +435,6 @@ Foe: Ghantapura | The inspector admits striking his weight above the mould. He s
 Friend: Vardhana Gate | The forty courts accept the Standard Court's grain seals without opening a sack. In return the regents send a judge for every disputed seal.
 
 ## Kshetrapala Watch
-Rule: The Borrowed Coats | Shrine wardens | Field Warden Kaveri | 11 | Kaveri walked the entire boundary in one night and brought back the faces of forty farmers taken by the field spirits. Their families gave her the shrine keys. Her cultivators settle rents and guard the pegs. Mortal coat menders sew a tenant's name inside each collar before the spirit chooses a face.
-Wants: Kaveri buried last year's rent under the shrine because the stone demanded her husband's face along with the grain. Now every straw man on her land looks towards the money. She has paid the widow who recognised her own husband in the millet to bring suit. Kaveri will claim rent from every spirit wearing a married face.
 Lives: Straw workers take a fee at each boundary for making a body the stone will accept. Widows let out well worn coats by the harvest and insist on getting the buttons back.
 Under: The Crow Feeders | They scatter millet along a disputed line and wait with a spare peg under one arm. When the birds settle they charge both farmers to find the peg that must have moved. | Kudava, a retired shrine porter, pays the grain merchants for sweepings. He works for the shrine seamstresses, who spend the takings buying back their tenants' coats from the rent collectors.
 Foe: Nandigrama | Cattle knocked out six pegs and the birds ate both sides of each boundary. The wardens kept sixty cows in payment. Shrine carts now travel round the long way.
@@ -487,8 +457,6 @@ Foe: Kalingapura | When the harbour shut its land gates in the dry season, twelv
 Friend: Pratishthana | Sacks bearing the Standard Court's seal pass unopened because the regents have sworn to send a judge whenever a seal is challenged.
 
 ## Kalingapura
-Rule: The Two Mantles | Caravan and ship captains | Lord Sempan | 16 | Sempan brought the grain fleet over the drowned caravan road and won election from both sets of captains. His caravan cultivators command in the dry season and his seagoing cultivators judge the port in the wet. Mortal clerks change carters' tallies for ship tokens on the ramp when Storm-Clerk Varuni calls the first rain.
-Wants: The ship captains have paid Sempan to count the closing of the land gates as the start of their term. Varuni's leeches still say dry weather. He will give the migrant divers the seats they earned saving the warehouses if they swear they felt the first rain under water before the gates fell.
 Lives: Storm Customs insures cloth going east on the strength of a dry bale brought back through the wet season. Platform divers earn a share of the premium for tying the warehouses down.
 Under: The High Step Choir | They sing the names of salvaged bales from the top customs step and leave out any merchant who has refused their fee. His cloth goes to auction for want of a claimant. | Ruvani, widow of a drain keeper, leads the singers for the tunnel families. They are buying up the cargo of the judges who have refused to let their heirs inherit the keys.
 Foe: Vardhana Gate | Twelve cartloads of salt dissolved outside the shut land gates. Vardhana Gate holds the port's tax convoy. The caravan captains refuse to pay for a closing they never ordered.
@@ -559,8 +527,6 @@ Foe: Nagapora | When the reservoir fell, Nagapora cut a feeder across the sesame
 Friend: Annakuta | The hearth cooks taught the potters to seal food against famine and receive the first pressing for their rice each harvest.
 
 ## Nagapora
-Rule: The Drought Bridal House | serpent and human kin | Coil-Judge Neermozhi | 14 | The marriage that ended a hundred dry years gave the reservoir serpents half the court. Neermozhi has held the other half in widowhood for a hundred and forty years. Her kin's cultivators judge water debts and command the canals. Mortal attendants lower each petition in a jar for the submerged judges.
-Wants: Neermozhi's right to sit ends when the tank runs dry. The Matchmakers paid the Ninth Bucket to turn its springs towards Tilapura so that a new marriage would have to be made. Neermozhi has hired turtle divers to fetch the last water in sealed jars. She will sit in one if necessary.
 Lives: Venom doctors sell couples a drop in which to preserve a rain wedding through the dry season. The families who keep the drops charge again whenever a spouse contests the marriage.
 Under: The Round Door Men | They carry a hoop big enough to fit a well mouth. For a fee they tip a debtor's cistern water into the river where he has already washed the debt away. | Anjuri, a retired rain priestess, directs the gang from a bath chair. The inland grain factors pay her to empty the cisterns before the boatmen can collect their freight money.
 Foe: Tilapura | Canal guards cut a feeder through the sesame banks to refill the falling reservoir. After two fields went with the water the growers stopped the channel with broken jars. Guards now camp on both banks.
@@ -575,16 +541,12 @@ Foe: Nishachara Ford | A lost oil train crossed the Shadow Piers a year late. Th
 Friend: Shonitakund | The Red Clinics once saved the whole cellar brood from poisoned meat. They still draw rubbing oil free for wounded soldiers.
 
 ## Nishachara Ford
-Rule: The Further Bank Company | shadows of drowned guards | Captain Irulveni | 13 | Irulveni brought three hundred travellers across on her own shadow when the piers broke. The survivors swore her company into office. Its cultivators hear toll suits and command the night crossing. Mortal clerks count passengers twice by lantern light. Patrol Mistress Kala takes out a search party for every difference of one.
-Wants: Kala saw the missing oil caravan travelling on her men's shadows. The company needs those shadows back before the guards take daylight work and leave the crossing bare. Irulveni has paid the innkeepers to find the original toll in their hidden accounts. She will refund it to the drivers on the far bank to draw them off her men.
 Lives: Escorts earn double a daylight wage walking each passenger's shadow between the piers. The Courier Rooms charge separately for putting a letter to bed where no light can reach it.
 Under: The Bed Cord | They run a knotted cord between adjoining rooms and pull letters under the partitions. A merchant who recognises his own seal on the breakfast tray pays to have it left whole. | Pottiri, mistress of the linen cupboard, sells the opened letters to the school that once shut the gate. Its masters need the names of bereaved families before the compensation hearing so they can settle cheaply.
 Foe: Tailapura | The oil caravan came back after a year on the guards' shadows. The company charged for the extra year of escort. The pier lamps have burnt dry since Tailapura refused delivery.
 Friend: Uttarmath | When the gate shut for three nights Uttarmath sent bearers. Its travelling teachers can still claim a dark room free of charge.
 
 ## Black Banyan Ward
-Rule: School of the Supper Bowl | human monastic school | Abbot Orruvan | 16 | Orruvan kept the gate open while the last of a routed army crawled in under his arm. The families gave his school the keys that evening. Its cultivators guard the roots and judge petitions to leave. Mortal stewards issue mats against the thumb marks that Keeper Vata takes in the hunger book.
-Wants: When the supper bowl comes back light the school feeds the wall memories taken from residents through their thumb marks. Vata has nearly lost his own name. Orruvan pays the collectors to ask arriving soldiers for one battle apiece. He will spend those memories to let the oldest residents keep the way home.
 Lives: Other cities pay the school to take their fugitives for life. Mat makers earn a steady wage lifting sleeping places clear of the banyan roots and laying them again each morning.
 Under: The Home Sellers | They wait outside with a bowl painted white inside. A fugitive tells them the road home and later has to buy the directions back by the turning. | Muttaran, a former bowl collector, keeps the directions in marching songs. The caravan master of Rakshasa Bazaar buys the verses to find the relatives of clients who escaped his protection.
 Foe: Rakshasa Bazaar | A family under market protection put their thumbs in the hunger book. The ward refused to surrender them. Bazaar escorts now turn back every cartload of bedding on the western road.
@@ -607,8 +569,6 @@ Foe: Shonitakund | The Red Clinics took blood from six visiting teachers in retu
 Friend: Nishachara Ford | The college lent bearers when the Night Gate shut. Teachers on exchange have a standing right to a windowless room at the ford.
 
 ## Rakshasa Bazaar
-Rule: House of the Red Portion | flesh-eating spirits | Master Marukkar | 17 | Marukkar settled a feud of seven lifetimes by taking the injuries of both families on himself. Both gave him their seats at the Measured Feast. His cultivators judge claims alongside Price Judge Rakta and command the exile escorts. Mortal clerks hire out names and read the charges against each before taking payment.
-Wants: Marukkar wants a seat on the next city's bench. To stop him the Matchmakers gave the court keys to the girl Rakta twice ransomed. She has found the receipts for the warmth Marukkar took from refugees. He will offer Rakta both ransoms back to buy the receipts before the electors see them.
 Lives: Red Canopy brokers sell the right to collect damages before a blow falls. The paving stones remember the witnesses, who earn a sitting fee whenever the buyer calls in his purchase.
 Under: The Second Guests | They turn up at supper wearing the hired names of absent kin. A house that feeds one finds it has taken on the protection of a whole caravan. | Kavurri, a discharged escort, chooses the names from the keeper's returns. The western caravan master pays her in liver to find new patrons for the drivers his last patron abandoned at the ward.
 Foe: Black Banyan Ward | A client family escaped to the ward and claimed sanctuary by thumb mark. When the school refused to give them back the escorts stopped the bedding carts on the western road.
@@ -623,8 +583,6 @@ Foe: Uttarmath | Six teachers paid for clinic beds in blood. Their college detai
 Friend: Tailapura | The clinics saved the vault civets after a poisoned meal. Tailapura supplies free rubbing oil for every soldier admitted since.
 
 ## Kapalika Hold
-Rule: Skull-Lamp Covenant of the Foremost Litter | human funeral order | Keeper of the Skull Lamps Malini | 9 | Malini carried the first plague litter through a cordon of spears and won the Covenant the fort in payment for clearing the camp. Its cultivators command the stockade and try claims in Lamp Court. Mortal ash clerks count breaths at the gate. A living passenger goes down as a return fare.
-Wants: Malini has twice burnt the remains of a man who still writes for his ash. She paid a clerk to trace the letters to the stockade. The gaoler has sold the man's body twice and substituted unclaimed dead. Malini will walk ahead of the striking bearers into his quarters with the man's burning lamp.
 Lives: Cities that bar the bearers at their gates hire them to clear battlefields. Kiln families burn bone for charms and sell the finest ash by the pinch to fever doctors.
 Under: The Cold Wicks | They pinch out skull lamps with damp tongs before the heirs arrive. A widow must pay for a second hearing to prove she ever had the right to bury her husband. | Ambaruk, the stockade gaoler's brother, lends out the tongs. He works for the senior kiln buyer, who can claim any body left without a burning lamp at the close of court.
 Foe: Pishachipura | Six men on the night rolls arrived under a corpse cover. The bakers stopped the stockade bread until the lamps prove death. The Covenant demands a night registrar attend the lighting.
@@ -679,8 +637,6 @@ Foe: Aushadhavana | A buyer accepted fever bark here at noon, when the island sl
 Friend: Hastinapura Minor | The yard elephants once dragged the night boats clear of a falling bank. Their drivers still sleep free here by day.
 
 ## Vanara-Kosha
-Rule: The Forked Tail Treasury | chartered monkey troop | Fruit Warden Kapi | 14 | Kapi recovered the dowries of eleven troops from one hollow fig and let the brides count first. Their votes gave him the Rope Courts. His monkey cultivators command the bridges and judge from the ropes. Mortal bead clerks below count fruit and pay thieves sent up to test the count.
-Wants: The walking treasury tree holds the wages of Kosal's elephants. Kapi lent campaign provisions to the king and kept the gold against repayment. He pays runners to follow the tree at a distance. He will offer it his own seat in the Rope Courts if it comes home with the gold.
 Lives: A merchant can insure a load of fruit from stall to vault. The bridge keepers earn a seed in every hundred for naming the very plank where a basket got lighter.
 Under: The Level Feet | They stretch a second rope under a paying plaintiff's heels to steady him in court. Look for fresh resin on both ankles. A poor defendant usually falls first. | Sembari, a Falling School tutor, ties the lower rope herself. The merchants of the Lower Exchange pay her to keep their petitioners upright until the court grants them a stair.
 Foe: Kosal | The king borrowed fruit for a campaign and pledged his elephants' wages. The elephants say he never asked them. They have stopped carrying treasury goods until their gold comes back.
@@ -695,32 +651,24 @@ Foe: Saptakunda | Bath pilgrims cut a path through the flood stores to avoid pay
 Friend: Vanara-Kosha | Each wet season the groves take in young monkeys whose elders carry the next planting's fruit above the flood.
 
 ## Talapur
-Rule: The Standing Cup | palm spirit family | First Judge Uppalan | 11 | Uppalan stood through the hearing that freed the tappers from hereditary debt. The tavern gave his family the bench for as long as one of them remains standing. His spirit cultivators judge contracts and keep the gate. Mortal pot boys measure the judges' wine in full view of the parties.
-Wants: The palm that refused Bommi is Uppalan's mother. She wants a share of every pot drawn since the court acknowledged her right to refuse. Uppalan has paid Bommi to take her case first. He will offer the tappers their arrears of wages out of the tavern's share if they testify to the quantities.
 Lives: Tappers shout the morning price along the palm tops. Tavern keepers sell a pot with a seat for the evening hearing included. A stool near the judge costs another pot.
 Under: The Sweet Bench | Men carrying split ladles change a judge's strong wine for fresh sap. A litigant who wants another judge must buy enough strong wine to put the whole bench down. | Vallithi, widow of a tavern steward, keeps the sap cool in the well. The grain dealers pay her to keep their own judge standing whenever the salt workers ask for their grain.
 Foe: Lavanasetu | Grain dealers sent wine to the salt pans in settlement of a grain debt. A shift slept through its relief and the causeway is now closed to wine carts.
 Friend: Kadalivana | The late chief married a tapper's daughter. Her people still send empty wine jars for the groves' flood stores.
 
 ## Kosal
-Rule: The White Blaze Line | royal cattle clan | King Udayan of Ninety Rooms | 13 | Udayan held the breached dyke on his shoulders while twenty-two elephants brought stone. They acclaimed him king and retain the right to shake their heads at any measure. Royal cultivators command the levy and try cattle theft. Mortal herdsmen bring each disputed cow before the royal stool on its own.
-Wants: The oldest war elephant holds the rival court in a roofless room. Udayan has been paying her the milk dues to hear claims against him there before the other Umbrella Kings learn how he pledged the herd's wages. His next letter will ask his daughter to sell her dowry cattle and redeem the gold.
 Lives: Cowherds hire out cattle trained to walk the crown of a narrow dyke without breaking its edges. The palace takes the first morning's milk for every mile of dyke it maintains.
 Under: The Far Bank Choir | Rustlers call numbers across the drains until a cow walks in. Their long hooked poles have padded ends. A farmer pays a calf to have the cow fished out. | Neduvan, a former palace herdsman, calls the count from memory. The royal dairyman pays him for every unclaimed cow he can bring back past the stool with a white blaze painted on its forehead.
 Foe: Vanara-Kosha | Udayan pledged the elephants' pay for campaign fruit without asking the herd. The monkeys hold the gold and the elephants will carry nothing for the treasury.
 Friend: Saptakunda | The well houses bathe the royal herd after each campaign. Udayan keeps their pilgrim road above water at his own expense.
 
 ## Saptasetu
-Rule: The Hanging Plumb Line | hereditary bridge wardens | Bridge-Mother Setulakshmi | 14 | Setulakshmi raised the Underpier Wards with every family still at supper when the sixth bridge rose through their floors. The wards renewed her family's charter that night. Its cultivators hold the crossings and hear the river's suits. Mortal toll clerks ask even a diver which bank he means to come back to.
-Wants: Her forebears removed the seventh bridge with the toll farmers tied to its piers. The farmers had sworn to collect for as long as they stood there. Setulakshmi has paid the Missing Span Office to turn the diver away. She will send him down privately to cut their bonds before the farmers can claim nine generations of dues.
 Lives: Underpier rope makers fit a street with slings and charge by the hearth to haul it above the rains. The last house up gets a good deal of washing.
 Under: The Coiled Queue | Men with dry feet and wet coils of rope take places in the pilgrims' queue and sell them at the first arch. A diver can lose a tide waiting behind them. | Karunthi, who lets stalls at First Bridge Market, splits the takings with the priests. They owe the stone merchants for two new footings and have already spent the divers' pay.
 Foe: Ananta Shell Mandala | Three divers came up crippled when the shell sect opened a treatment gate towards their village. Saptasetu has stopped all temple chairs at the first bridge pending compensation.
 Friend: Setubandha | The mason families owe the Bridge-Mother a winter's grain and send their best swimmers whenever a pier shifts.
 
 ## Ananta Shell Mandala
-Rule: The Order of the Guarded Mouth | serpent physician sect | Preceptor Senkodu | 15 | Senkodu shut the fever out of every house in the inner ring by setting a sentry at each sleeper's lips. The council gave his order the gates. Serpent cultivators judge claims on another's strength and hold the walls. Mortal clerks mark the donor's name on the patient's carrying pole.
-Wants: Senkodu has secretly read Veni's six counts of villagers sickened by his cures. The villages nearest the divers' homes have no strength left to take another cramp. He pays the chair men to report each time the doors turn south. At the next turn he will send the next patient's pain into the cast skin of the great sleeping serpent.
 Lives: Bearers sell a circuit of the shell walls by the ailment. They earn a second fare carrying home the villager who takes on the patient's bad leg at the outer gate.
 Under: The Tall Brothers | Licence hawkers measure customers against a notched stick and sell them a finger's height borrowed from a stranger. The stranger wakes up with a hem trailing in the dirt. | Velunni, the council's robe cutter, keeps the true measurements. She gives Veni the names of every shortened donor so the midwife can put a living witness beside each village count.
 Foe: Saptasetu | A gate opened towards a village of bridge divers and three men lost the use of their legs. The bridge wardens demand lifelong keep before temple chairs may cross again.
@@ -735,8 +683,6 @@ Foe: Manalur | A Manalur buyer took a cargo of rope before noon and denied agree
 Friend: Nalikera Shell | The midwives nursed the harbour flock through a season of broken wings. The quay supplies free cord for their litters.
 
 ## Manalur
-Rule: The Sand Tongues | interpreters of gods | First Listener Iravatti | 12 | At nineteen Iravatti heard the sea god give the hour of a wave and cleared the shore before it struck. The ward elders handed her the gong. Her cultivators judge disputes after noon and guard the wall. Mortal sand keepers smooth the name boards between arrivals with the flats of their hands.
-Wants: Ezhil's list names every family that promised the sea god a strip of shore in return for warning of the wave. Iravatti's mother built the fish market there. Iravatti pays the gong striker to strike at the first lawful instant. She will move the stalls inland before the god gets to the rents owing.
 Lives: Merchants pay finger speakers to conduct a morning auction without a sound. A bidder hires both hands of his interpreter by the hour and may save money by dispensing with the left.
 Under: The Broom Court | Sweepers erase a visitor's traced name and enter a debtor's in its place. They carry little square brooms. A stranger can spend all morning working off somebody else's fish bill. | Ponnavan, the market rent collector, supplies the names. He wants the stalls clear before the move inland and uses the free labour to carry his own stock of salted fish uphill.
 Foe: Nalikera Port | A buyer denied that his raised hand accepted the price of a rope cargo. Port crews now wait for three voices and charge the buyer for half a day's idleness.
@@ -799,8 +745,6 @@ Foe: Ikshuvana | Karumbu sold the confectioners a crop and then promised it to s
 Friend: Garudanest | The boilers sheltered the Wind-Warden's mother during a siege. A boiler going up for treatment can take the whole household free.
 
 ## Vetragrama
-Rule: The Crutch Company | Retired militia officers | First Crook Jalaveni | 11 | At eighty Jalaveni broke the stilts under a whole company of night walkers and brought home every sentry. The wards gave her veterans the gate. Their cultivators command the ditch companies and hear injuries in the Discipline Courts. Mortal elders announce cutting day and issue a free stick on surrender of two worn soles.
-Wants: Jalaveni sold the next cutting to the school to buy pensions for her company. The free sticks will run out tomorrow. She has paid Nellu to collect the school order on the grounds that one stick attacked the master. She means to have the whole consignment sentenced to public service.
 Lives: Kiln hands hang stones from hot cane cut on a single appointed day. Pilgrims pay by the weight the stick will bear, after trying it on the fattest man at the stalls.
 Under: The Second Limp | Two little notches under the crook mean the seller has hired a man to fall at the next kerb. He takes the customer's arm and goes away with his purse. | Narukel, who hires out the fallers, works for the school bursar. He returns the purses of old people sitting in the gate if they will go home and let the school carts through.
 Foe: Padmavati | A widow kept in the marsh for treatment has drawn a militia pension for twenty years since her death. Padmavati refuses to surrender her body. The company has seized two hospital punts.
@@ -815,8 +759,6 @@ Foe: Garudanest | A murderer lied under a canopy that hid the shadow on his face
 Friend: Churnapatha | The millers ground meal free for the troop during the reed blight. Every public hopper now gets a new hood before the rains.
 
 ## Padmavati
-Rule: The Broad Keel | River turtle families | First Pilot Tiruman | 14 | Tiruman took the fever wards out on his back when the lotus channels closed. The Boat Families swore to follow his wake. Turtle cultivators judge water rights and command the hospital fleet. Mortal clerks tie a dated cord on each patient's wrist and add a knot for every year the family asks to keep the bed.
-Wants: Tiruman promised the hospital beds to the villages that dug the channels. His daughters now rent half of them to rich families keeping their dead. He paid the Boat Families to strand the boat carrying the public vows. He will send Paper-Mother Kamala inland before the water falls and she can read the marsh's copy.
 Lives: In water where flesh never spoils, healers rent a patient another season to wait for a cure. Boatmen who bring in patients take reed paper back to the courts of forty cities.
 Under: The High Water Men | At night they move the flood marks up a finger on the channel posts. A householder pays for another foot of pond water by harvest. Look for fresh cuts below the mud line. | Kalindri, a canal surveyor, uses the extra dues to hire boats for the forest doctors. They intend to empty the Green Hostels before the flies hatch, with or without the First Pilot's leave.
 Foe: Vetragrama | A militia widow died here twenty years ago. Her sons still draw her pension and pay for her bed. Vetragrama has taken two hospital punts against delivery of the body.
@@ -847,8 +789,6 @@ Foe: Kushapura | A reed deck gave way under a boatload of splitters. Kushapura s
 Friend: Padmavati | Two ponds were surrendered to the fever hostels in exchange for a sworn promise to take the splitters' families off first in floods.
 
 ## Annakuta
-Rule: The Banked Coals | Kitchen priestesses | Lady of Embers Vennali | 13 | At twenty Vennali opened the kings' famine jars on her own authority and fed both armies until they went home. Every wood village sent her a coal from its hearth. Her cultivators guard the stores and hear appeals at the Ration Steps. Mortal cooks turn each bowl upside down to see that nobody brings a private measure.
-Wants: Vennali struck a village off the royal lists when its woodmen refused the levy. She pays Malu to feed them out of the allowance for burnt rice. The new clerk wants the ashes. Vennali will invite the kings to watch him weigh what remains of his desk and admit whose orders the cooks obeyed.
 Lives: Potter Smoke earns its living making lids to take the Great Hearths' seal. A jar closed here keeps rice safe through a famine, and a load of sticks buys supper for the bearer.
 Under: The Bow Roots | They sprout rice under a sealed lid and tie the roots into a bow. The terrified owner sells the whole jar for chicken feed. By evening the grain is on the Ration Steps. | Taviru, a potter dismissed for selling cracked lids, leads the gang for the wood village elders. They give the grain away to anyone turned back by the new clerk and charge the kings for storage.
 Foe: Amaravati | A royal gardener claimed every jar with a shoot in it under a bequest of living plants. The cooks boiled his first consignment on the road. Both cities now escort the jars.
@@ -887,8 +827,6 @@ Foe: Lohapattana | A named sword inherited the best pit from a potter who died i
 Friend: Dhanyapura | The grain city sent Kanduri's eldest daughter to sleep under the granary each winter until the flood year's jar bill is paid.
 
 ## Amaravati
-Rule: The Grafted Bench | Gardeners and tree spirits | Gardener-Judge Tulasi | 15 | Tulasi walked alone into the spreading wood and agreed a boundary that has held through eighteen flowering seasons. The Garden Courts gave her the pruning knife. Human cultivators guard the long life fruit while their tree kin judge inheritance. Mortal clerks tie a copper name tag to every new shoot and enter its heir.
-Wants: Somebody cuts the hedges of the three lost wards from inside. Tulasi pays forest gatherers to breathe on the sick trees along that boundary. Each tree points its leaves towards the nearest living kinsman of whoever touches it. She will bring the heirs to the hedge and cut where the leaves point inwards.
 Lives: Healers pay gardeners to introduce them by name to herbs that work only for the person who asked. A flower extinct elsewhere earns its keeper a viewing fee before it even opens.
 Under: The Spare Heirs | A stranger with a coil of copper wire offers to stand heir to a traveller's cutting at the sluice. He then reports the plant dead and sells its offspring before the traveller returns. | Dharuvi, clerk of the viewing garden, runs the trade for a tree judge whose last seedling went abroad in a pilgrim's shoe. The judge buys every foreign cutting with the right leaves in hope of getting it back.
 Foe: Annakuta | A gardener inherited all living plants in a royal store and claimed the sprouting rice jars. The cooks boiled his first shipment on the road. His next convoy goes under armed guard.
@@ -967,24 +905,18 @@ Foe: Mahanadi Watch | The Watch seized a pilgrim ferry after crocodiles sank its
 Friend: Kanavur | The steeple keepers rang all night when the second well flooded the hostels. Their families may bathe first on any day they like.
 
 ## Kanavur
-Rule: House of the Bell Mouth | Human steeple keepers | Bell Lord Thirumuttu | 12 | At twenty Thirumuttu caught the falling temple bell eleven storeys down and held it while the roof guilds swore him in. His cultivators guard the cellar doors and judge rights of descent through other people's floors. Mortal guides tie newcomers to the rails. A guide answers in coin for every pack that falls.
-Wants: Thirumuttu's daughter is writing to the heir of the city below. Their marriage would give the roof poor a way down to its wells. The Matchmakers pay Roof-Porter Chinna to carry the letters and leave out every mention of water. They want two heirs married before either council can demand a share of the wells.
 Lives: Water carriers sell a potful at the cellar door and charge by the storey to bring it up. The richest own both ends of a rope through the temple stair.
 Under: The Friendly Knot | Their guides tie newcomers to a shop rail with a knot that tightens under strain. The shopkeeper cuts them loose with their first purchase. Each guide wears a bone toggle. | Kalaveni, mistress of the water porters, gets a copper for every stranger delivered to a water shop. She pays the cellar watch to turn away anyone carrying an empty pot down.
 Foe: Kosal | A palace elephant pulled up a roof rail to free a visiting prince. Kosal sent the rail back without the six packs tied to it. The guilds hold the royal litter.
 Friend: Parnashala | Its roofers covered the open stair after the bell fell. Their families have had the rain rights ever since.
 
 ## Parnashala
-Rule: The First Dry Mat | Human roof guild | Roof Mother Ilai | 10 | Ilai kept the whole marsh under one roof for the forty days of high water. The post families put her first among them. Guild cultivators allot dry ground and command the flood boats. Mortal counters sleep under each new roof before paying the thatchers. A wet counter costs the gang a mat's wages.
-Wants: Ilai has found the thing asleep between the two roofs. It is a marsh bird big enough to carry off the shed, and it has laid an egg. She paid the merchant to fill the shed with bales to keep pilgrims out. She will float the egg out on a mat before her roofers reach the last knot.
 Lives: A leaf folded round a marked post here will shed water even when brown. Boatmen buy whole roofs rolled round a pole and pay extra for the roofer to come and unfold them.
 Under: The Little Eaves | They cut a hand's breadth off each family roof and stitch the strips into shelters for sale. A sleeper wakes with one wet foot. The new seams run across the grain. | Puvalli, a boat widow, leads the cutters. The post families pay her to put strangers up on the cheap so that none can claim a permanent place by tying the first leaf.
 Foe: Velipalai | A bath court awarded the highest shed to a merchant for unpaid freight. The roofers deny that anyone can own the travellers' roof and have begun taking it apart.
 Friend: Kanavur | The roofers covered its temple stair for the rain rights. In flood years the porters come down with full pots of clean water.
 
 ## Karkataka Ford
-Rule: The Sideways Company | Crab spirit clan | Ford Captain Marudanai | 10 | Marudanai and his brothers carried the shrine across a breach in the bank on their shells. The ferrymen granted them the ford. Crab cultivators hold the flood gate and settle salvage claims. Mortal pole boys read the depth off the idol for Ferry Aunt Paddu. The fare doubles when the navel goes under.
-Wants: Marudanai has been carrying the shrine after Paddu each time she moves the landing. His brothers hold the ground round it by a grant of twelve paces from the idol's smile. He will pay her to try once more beside the brick houses while their owners are away demanding a safer bank.
 Lives: The crossing keeps a street of bonesetters in rice. Their stout sandals go out against a deposit of two crabs, which the ferry boys catch and rent out by the tide.
 Under: The Dipper Men | They keep a trained crab in the washing pot to hold a traveller's ring finger while they ease off his ring. They offer to help with a spoon already in hand. | Uppavi, the bonesetter's assistant, trains the crabs. The brick owners pay her to pick out the captain's surveyors and keep their seal rings until the tide covers the boundary marks.
 Foe: Setubandha | Bridge families sent traffic down to the ford during repairs, then demanded half the fares for finding the passengers. The captain has taken their measuring boat in payment for landing it.
@@ -1007,8 +939,6 @@ Foe: Parnashala | The roofers began untying a shed awarded to a merchant for fre
 Friend: Kosal | The palace lent the great copper tub for the succession hearing. Its elephants still have the first bath after the court rises.
 
 ## Ilanji
-Rule: The Crumb Parliament | Speaking crows | Oven Speaker Sembuli | 11 | Sembuli's flock brought seed grain over the siege lines in their crops. The bakers gave them the temple steps and a hearing at every oven. Crow cultivators judge disputes over first use of an opinion and guard the grain lofts. Mortal tasters sit beside Baker Thangam and call out the size of the loaf.
-Wants: All three hundred opinions in Thangam's jar say the pepper buyer expected from the Lodge of the Sun never pays his debts. Sembuli paid strangers to bring them in. Tomorrow her flock will offer the growers half price in ready copper. She has already agreed to deliver the harvest to the Lodge at the full price.
 Lives: Bakers sell the day's fresh opinions to pepper merchants by the jar. A merchant can find out what the pickers think of his price before he takes a cart into the gardens.
 Under: The Second Crust | They sell hungry strangers an opinion with one word changed. The crow on the oven knows it by the third word. The sellers have flour on only one sleeve. | Kodimaran, a flour porter, employs the sellers for the pepper pickers. They pay him to put a high price for picking into the mouths of everyone in the bread queue.
 Foe: Manalur | Ilanji bakers opened a stall there and took opinions before the noon gong. The gods claimed the morning's receipts. The bakers have impounded the gong for unpaid bread.
@@ -1023,8 +953,6 @@ Foe: Tamraparna | A storm priest claimed a third of the harbour for shelter give
 Friend: Ilanji | The bakers repay the siege loan in bread for visiting scholars. The island takes their word for the number fed.
 
 ## Tamraparna
-Rule: The Green Haired Pilots | Island storm priesthood | Seal Mother Kadumalli | 14 | Kadumalli took forty ships through the reefs with a single dip of her seal. The island houses gave her priesthood command of the passage. Its cultivators judge shelter debts and escort seal boats. Mortal clerks under Storm Clerk Nima take a shore name from each passenger. Married couples often give each other's names.
-Wants: Nima's grandfather pledged his descendants to pay for shelter for the whole fleet. Kadumalli concealed his name until the deep passage grew hot. Nima can clear the debt by calling in the debt of the pledge scholars at Muktadwipa. Kadumalli will send her to bargain for divers to sound the passage before another pilot tries it.
 Lives: Pilots charge for each dip of a copper seal. A refusal from the beast keeps a ship at anchor alongside the island kitchens, which sell hot rice by the boatload.
 Under: The Wide Margin | They add a dead relation to a copy of the shelter list and offer to find a bride who will take the debt. Their leaves have two sets of string holes. | Vayilan, the old list seller's son, sells the introductions to captains who need a shore family. His mother takes a fee from the island houses for every debt brought back into a living family.
 Foe: Muktadwipa | The pledge scholars seized a seal boat when the priesthood claimed their harbour shares for ancestral shelter. The pilots now charge island ships for the return journey in advance.

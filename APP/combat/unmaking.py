@@ -1,6 +1,6 @@
 """The Way of Unmaking's runtime: Black
 Vein Strain and what it costs, Overdraw, Black Trace's Mark, and "cannot take Reactions
-against you" (Sting, Saint-Body Rebuke).
+against you" (Sting, Heavy-Gold Rebuke).
 
 mind wave-2 additions (owned characters other than Tabik Damu who also have Unmaking): Bitter Release (bigger Overdraw
 damage against an already-hurting target), Wound That Refuses (a

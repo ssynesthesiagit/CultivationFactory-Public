@@ -21,19 +21,19 @@ A **Foundation** is the innate spiritual vessel, sacred physique, bloodline impr
 
 | # | Foundation | Grade | Primary Path | Secondary Fit | Typical Role |
 |---:|---|---|---|---|---|
-| 1 | **Ancient Desolate Sacred Body** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Defender / Controller |
+| 1 | **Heavy-Gold Body** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Defender / Controller |
 | 2 | **Origin-Spirit Body** | Rare | Qi Cultivation | Spirit Awakening | Support / Defender / Recovery |
 | 3 | **Red Lotus Ash-Returning** | Major | Qi Cultivation | Body Refining, Spirit Awakening | Striker |
-| 4 | **Divine King Body** | Rare | Qi Cultivation | Spirit Awakening, Body Refining | Defender / Support / Striker |
+| 4 | **Tide-Moon Vessel** | Rare | Qi Cultivation | Spirit Awakening, Body Refining | Defender / Support / Striker |
 | 5 | **Jade Furnace Meridian** | Major | Qi Cultivation | Spirit Awakening, Body Refining through body-as-cauldron methods | Hybrid |
 | 6 | **Empty Bowl Soul Anchor** | Major | Spirit Awakening | Qi Cultivation through Hunger, Life, Karma, Alchemy, Death, Dreams, or Daemon | Controller / Defender / Support |
 | 7 | **Moon-Mirror Still-Water** | Major | Spirit Awakening | Qi Cultivation, Body Refining through still-water breath or defensive manuals | Defender / Support |
-| 8 | **Heaven Tyrant Body** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Striker / Defender / Controller |
+| 8 | **Nine Red Gates Body** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Striker / Defender / Controller |
 | 9 | **Dragon-Wind Vessel** | Legendary | Qi Cultivation | Body Refining, Spirit Awakening | Mobility / Striker / Defender |
-| 10 | **Heaven-Devouring Shedding-Womb** | Forbidden | Qi Cultivation | Body Refining, Spirit Awakening | Hybrid |
+| 10 | **Black-Seam Second Skin** | Forbidden | Qi Cultivation | Body Refining, Spirit Awakening | Hybrid |
 | 11 | **Nine-Bitter Heartfire** | Major | Spirit Awakening | Qi Cultivation, Body Refining | Hybrid |
 | 12 | **Heavenly Body** | Legendary | Body Refining or Qi Cultivation | Radiance, Yang, Protection, Guardian, Weather, Sword, Life | Striker / Defender |
-| 13 | **Innate Sacred Body Dao Embryo** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Controller / Striker / Mobility |
+| 13 | **First-Bone Bell Body** | Legendary | Body Refining | Qi Cultivation, Spirit Awakening | Controller / Striker / Mobility |
 | 14 | **White Crane Cloud-Step** | Major | Body Refining | Qi Cultivation through Air/lightness methods, Spirit Awakening through crane-spirit or cloud-step resonance | Mobility |
 | 15 | **True Blackblood Physique** | Major | Body Refining or Qi Cultivation | Blood, Yin, Darkness, Poison, Life, Hunger, Daemon | Striker / Defender |
 | 16 | **Golden Mandate Seal** | Rare | Qi Cultivation | Spirit Awakening through vow, court, and authority resonance, Body Refining through banner-bearing or command-body lineages | Controller |
@@ -78,7 +78,7 @@ A **Foundation** is the innate spiritual vessel, sacred physique, bloodline impr
 
 ---
 
-## 1. Ancient Desolate Sacred Body
+## 1. Heavy-Gold Body
 **Grade:** Legendary · **Primary Path:** Body Refining · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Defender / Controller · **Default Stage:** Awakened
 
 > *There was room behind me for the whole cart. Ask the mule.*
@@ -90,7 +90,7 @@ Between the skin and the bones lies a sea of heavy gold. A blow sends a wave rou
 - **Warning / Cost:** Heaven rejects a completed body. Storms gather where you train, and every breakthrough is answered harder.
 
 ### Resource
-- **Name:** Golden Sea Pulse
+- **Name:** Heavy-Gold Pulse
 - **Maximum:** 1
 - **Starting:** 0
 - **Gain:** After a hostile creature damages you, you make a Strength or Constitution save against one, or you hit one within 5 feet with a technique of this Foundation after it damaged, moved or imposed a condition on you since the start of your previous turn.
@@ -99,22 +99,22 @@ Between the skin and the bones lies a sea of heavy gold. A blow sends a wave rou
 - **Expiry:** end of your next turn
 - **Same Event:** Cannot be spent on the same event that generated it.
 - **Spends:**
-  - Golden Sea Guard
-  - Saint-Body Rebuke
+  - Heavy-Gold Guard
+  - Heavy-Gold Rebuke
   - Refuse Heaven-Lock
 
 ### Features
 - **Awakened:**
-  - **Saint-Body Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. Once per round, add your Proficiency Bonus to a failed Strength or Constitution check or save.
-  - **Generate Golden Sea Pulse:** After a trigger, gain 1 Golden Sea Pulse if you have none.
-  - **Golden Sea Guard:** *Reaction*, when a hostile creature damages you: spend 1 Golden Sea Pulse. Reduce the damage by PB d6 + your Path key ability modifier. Reduce Poison or Necrotic damage by another PB.
-  - **Saint-Body Rebuke:** When you hit a hostile creature within 5 feet with a melee technique of this Foundation, spend 1 Golden Sea Pulse. Deal PB d8 extra damage of the hit's type. Choose one: push it 10 feet away; deny it Reactions against you until your next turn starts; or gain Advantage on your next save against forced movement, Prone, Grappled or Restrained before then.
-  - **Refuse Heaven-Lock:** *Reaction*, when you fail a Strength or Constitution check or save: spend 1 Golden Sea Pulse. Add your Proficiency Bonus + your Path key ability modifier to the roll. If you succeed, end Grappled, Restrained and Prone on yourself.
+  - **Heavy-Gold Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. Once per round, add your Proficiency Bonus to a failed Strength or Constitution check or save.
+  - **Generate Heavy-Gold Pulse:** After a trigger, gain 1 Heavy-Gold Pulse if you have none.
+  - **Heavy-Gold Guard:** *Reaction*, when a hostile creature damages you: spend 1 Heavy-Gold Pulse. Reduce the damage by PB d6 + your Path key ability modifier. Reduce Poison or Necrotic damage by another PB.
+  - **Heavy-Gold Rebuke:** When you hit a hostile creature within 5 feet with a melee technique of this Foundation, spend 1 Heavy-Gold Pulse. Deal PB d8 extra damage of the hit's type. Choose one: push it 10 feet away; deny it Reactions against you until your next turn starts; or gain Advantage on your next save against forced movement, Prone, Grappled or Restrained before then.
+  - **Refuse Heaven-Lock:** *Reaction*, when you fail a Strength or Constitution check or save: spend 1 Heavy-Gold Pulse. Add your Proficiency Bonus + your Path key ability modifier to the roll. If you succeed, end Grappled, Restrained and Prone on yourself.
 - **Refined:**
-  - **Refined: Golden Blood Root:** Your maximum Hit Points increase by your Proficiency Bonus. When Golden Sea Guard reduces Poison or Necrotic damage, gain Advantage on your next save before your next turn starts.
-  - **Refined: Pressure Becomes Method:** When a save gives you Golden Sea Pulse, stand if Prone and move up to 10 feet without provoking Opportunity Attacks.
+  - **Refined: Bright Blood Root:** Your maximum Hit Points increase by your Proficiency Bonus. When Heavy-Gold Guard reduces Poison or Necrotic damage, gain Advantage on your next save before your next turn starts.
+  - **Refined: Pressure Becomes Method:** When a save gives you Heavy-Gold Pulse, stand if Prone and move up to 10 feet without provoking Opportunity Attacks.
 - **Perfected:**
-  - **Perfected: Sacred Body Wake:** A gold sea rises to your shoulders and ships' keels pass overhead. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. Gain 1 Golden Sea Pulse at the start of each of your turns, maximum 1. You have Advantage on Strength and Constitution saves. Your first weapon or unarmed hit on each turn deals PB extra damage. Hostile creatures starting their turns in your 40-foot Emanation make a Strength save against your technique save DC. On a failure, each takes PB d6 Radiant damage and is pushed 10 feet away from you.
+  - **Perfected: Keel-Deep Wake:** A gold sea rises to your shoulders and ships' keels pass overhead. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. Gain 1 Heavy-Gold Pulse at the start of each of your turns, maximum 1. You have Advantage on Strength and Constitution saves. Your first weapon or unarmed hit on each turn deals PB extra damage. Hostile creatures starting their turns in your 40-foot Emanation make a Strength save against your technique save DC. On a failure, each takes PB d6 Radiant damage and is pushed 10 feet away from you.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -137,24 +137,24 @@ Between the skin and the bones lies a sea of heavy gold. A blow sends a wave rou
 - **Hidden Injuries:**
   - **Lead in the Gold:** A shove leaves a hot weight low in the belly. Refuse Heaven-Lock fails until mended.
 - **Strains:**
-  - **Golden Sea Overpressure:** Gold seeps through your knuckles. The Foundation falls silent until mended.
+  - **Heavy-Gold Overpressure:** Gold seeps through your knuckles. The Foundation falls silent until mended.
 - **Deviations:**
-  - **Sacred-Body Pride:** You volunteer to bear other people's losses without asking.
+  - **Gate-Holder Pride:** You volunteer to bear other people's losses without asking.
   - **Heaven-Rejection Defiance:** You oppose even the orders you gave yesterday.
 
 ### Repair Practices
-- **Repair: Golden Sea Unsealing Breath:** Breathe warmth around the weight under a teacher's palm.
+- **Repair: Heavy-Gold Unsealing Breath:** Breathe warmth around the weight under a teacher's palm.
 - **Repair: Curse-Washing Marrow Bath:** Soak in bitter herbs until the gold washes out.
 - **Repair: Humility Weight Stance:** Carry a mason's hod where she directs.
 
 ### Foundation Challenges
 - **Challenge: Break Heaven Pressure Without Pride:** Hold the gate, then duck on command.
-- **Challenge: Cross the Golden Bitter Sea:** Ford the salt flats carrying fresh water.
+- **Challenge: Carry Sweet Water:** Ford the salt flats carrying fresh water.
 - **Challenge: Protect Without Dominating:** Guard a witness on her chosen route.
 
 ### Lineage Hooks
-- **Lineage: Ancient Saint-Body Record:** Porter Bo held a gate through a siege. His shoulders grew square as lintels.
-- **Lineage: Golden Sea Body Scripture:** The fortress wants another gate. Its recruiters measure shoulders.
+- **Lineage: Gate-Holder Record:** Porter Bo held a gate through a siege. His shoulders grew square as lintels.
+- **Lineage: Heavy-Gold Scripture:** The fortress wants another gate. Its recruiters measure shoulders.
 
 ---
 
@@ -313,7 +313,7 @@ The last heat of a dying fire runs up your meridians and opens in the palms. As 
 
 ---
 
-## 4. Divine King Body
+## 4. Tide-Moon Vessel
 **Grade:** Rare · **Primary Path:** Qi Cultivation · **Secondary Fit:** Spirit Awakening, Body Refining · **Role:** Defender / Support / Striker · **Default Stage:** Awakened
 
 > *Roll your trousers up. We're holding court.*
@@ -334,22 +334,22 @@ Your inner sea has a moon of its own. Raise your chin and it climbs your throat,
 - **Expiry:** end of your next turn
 - **Same Event:** Cannot be spent on the same event that generated it.
 - **Spends:**
-  - Sea-Moon Interposition
+  - Tide-Moon Interposition
   - Moon-Disc Descent
-  - Sea-Risen Bearing
+  - Deep-Water Bearing
 
 ### Features
 - **Awakened:**
-  - **Divine King Sea-Moon Vessel:** Your maximum Hit Points increase by your Proficiency Bonus. Once per round, add PB to one amount of damage a technique of this Foundation deals to an enemy or to the healing, temporary Hit Points or damage reduction it gives you or an ally.
+  - **Tide-Moon Frame:** Your maximum Hit Points increase by your Proficiency Bonus. Once per round, add PB to one amount of damage a technique of this Foundation deals to an enemy or to the healing, temporary Hit Points or damage reduction it gives you or an ally.
   - **Generate Moon-Sea Radiance:** After a trigger, gain 1 Moon-Sea Radiance if you have none.
-  - **Sea-Moon Interposition:** *Reaction*, when you or an ally within 30 feet takes damage: spend 1 Moon-Sea Radiance. Reduce it by PB d6 + your Path key ability modifier, plus another PB if the source is inside one of your areas.
+  - **Tide-Moon Interposition:** *Reaction*, when you or an ally within 30 feet takes damage: spend 1 Moon-Sea Radiance. Reduce it by PB d6 + your Path key ability modifier, plus another PB if the source is inside one of your areas.
   - **Moon-Disc Descent:** When you hit a hostile creature or it fails a save against you, spend 1 Moon-Sea Radiance. Deal PB d6 extra Radiant, Force or Bludgeoning damage and reduce its Speed by 10 feet until the start of your next turn.
-  - **Sea-Risen Bearing:** *Bonus Action*, spend 1 Moon-Sea Radiance. Gain temporary Hit Points equal to PB + your Path key ability modifier. Until your next turn starts, a 10-foot Emanation of deep water follows you. A hostile creature entering it or starting its turn there has Speed 0 until the end of that turn.
+  - **Deep-Water Bearing:** *Bonus Action*, spend 1 Moon-Sea Radiance. Gain temporary Hit Points equal to PB + your Path key ability modifier. Until your next turn starts, a 10-foot Emanation of deep water follows you. A hostile creature entering it or starting its turn there has Speed 0 until the end of that turn.
 - **Refined:**
-  - **Refined: Moon Above the Sea:** Your maximum Hit Points increase by your Proficiency Bonus. Sea-Moon Interposition reaches 60 feet.
-  - **Refined: Court Moon Witness:** The creature protected by Sea-Moon Interposition can move up to 10 feet without provoking Opportunity Attacks. Moon-Disc Descent also denies the target Reactions until your next turn starts.
+  - **Refined: High Moon:** Your maximum Hit Points increase by your Proficiency Bonus. Tide-Moon Interposition reaches 60 feet.
+  - **Refined: Court Moon Witness:** The creature protected by Tide-Moon Interposition can move up to 10 feet without provoking Opportunity Attacks. Moon-Disc Descent also denies the target Reactions until your next turn starts.
 - **Perfected:**
-  - **Perfected: Sea-Risen Moon Court:** The moon comes clear of your head and a white road runs across the water to every friend. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. Gain 1 Moon-Sea Radiance at the start of each of your turns, maximum 1. Your first hit on each of your turns with a technique of this Foundation deals PB extra damage. Hostile creatures starting their turns in your 30-foot Emanation make a Wisdom save against your technique save DC. On a failure, they take PB d6 Radiant damage and are Blinded until the end of that turn.
+  - **Perfected: White-Road Court:** The moon comes clear of your head and a white road runs across the water to every friend. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. Gain 1 Moon-Sea Radiance at the start of each of your turns, maximum 1. Your first hit on each of your turns with a technique of this Foundation deals PB extra damage. Hostile creatures starting their turns in your 30-foot Emanation make a Wisdom save against your technique save DC. On a failure, they take PB d6 Radiant damage and are Blinded until the end of that turn.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -365,16 +365,16 @@ Your inner sea has a moon of its own. Raise your chin and it climbs your throat,
 - **Burdens:**
   - **The Moon Must Be Seen:** Mourners can find you in a crowd.
 - **Hidden Injuries:**
-  - **Drowned Moon:** Salt laps at your teeth. Sea-Moon Interposition fails until mended.
+  - **Drowned Moon:** Salt laps at your teeth. Tide-Moon Interposition fails until mended.
 - **Strains:**
   - **Moon-Pride Tide Strain:** You cough up brine. The Foundation falls silent until mended.
 - **Deviations:**
-  - **Lonely Moon King Deviation:** You eat alone on a dais.
+  - **Lonely Moon Deviation:** You eat alone on a dais.
   - **Reflected Majesty Deviation:** You watch yourself bow in windows.
 
 ### Repair Practices
 - **Repair: Still the Moon-Sea:** Breathe over a basin until a shout leaves the moon round.
-- **Repair: Reanchor the Divine Bearing:** Practise under a lintel with a short teacher.
+- **Repair: Reanchor the Bearing:** Practise under a lintel with a short teacher.
 - **Repair: Wash Out False Reflection:** Scrub the audience hall after everyone leaves.
 
 ### Foundation Challenges
@@ -383,8 +383,8 @@ Your inner sea has a moon of its own. Raise your chin and it climbs your throat,
 - **Challenge: Let the Moon Set:** Give up the light before the bearers buckle.
 
 ### Lineage Hooks
-- **Lineage: Divine King Body Record:** Boatwoman Lin lit a strait for thirty years. Barnacles grew behind her ears.
-- **Lineage: Sea-Moon Manifestation Teacher Diagnosis:** The pilots' guild wants her successor drowned before the tolls fall again.
+- **Lineage: Strait-Light Record:** Boatwoman Lin lit a strait for thirty years. Barnacles grew behind her ears.
+- **Lineage: Tide-Moon Teacher Diagnosis:** The pilots' guild wants her successor drowned before the tolls fall again.
 
 ---
 
@@ -631,7 +631,7 @@ Your spirit holds an image of the world the way a pond holds the moon. The first
 
 ---
 
-## 8. Heaven Tyrant Body
+## 8. Nine Red Gates Body
 **Grade:** Legendary · **Primary Path:** Body Refining · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Striker / Defender / Controller · **Default Stage:** Awakened
 
 > *I took the gate off its hinges. You can ask the gate how much good that did me when the arrows came.*
@@ -643,7 +643,7 @@ Your blood runs hard against anything that presses on you. A wrestler can feel i
 - **Warning / Cost:** Dominion must be proved. This body advances only against somebody worth the trouble.
 
 ### Resource
-- **Name:** Tyrant Form Pulse
+- **Name:** Red Gate Pulse
 - **Maximum:** 1
 - **Starting:** 0
 - **Gain:** After you hit a hostile creature with a melee technique of this Foundation, take damage from an enemy within 10 feet, or succeed on a Strength or Constitution save against an enemy forcing you to move, knocking you Prone, Grappling or Restraining you.
@@ -652,22 +652,22 @@ Your blood runs hard against anything that presses on you. A wrestler can feel i
 - **Expiry:** end of your next turn
 - **Same Event:** Cannot be spent on the same event that generated it.
 - **Spends:**
-  - Tyrant Form Crush
-  - Imperial Shoulder-Gate
-  - Tyrant Blood Surge
+  - Red Gate Crush
+  - Shoulder-Gate
+  - Red Gate Surge
 
 ### Features
 - **Awakened:**
-  - **Tyrant-Blood Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. Your melee weapon attacks and unarmed strikes ignore Resistance to Bludgeoning, Piercing and Slashing damage. Against hostile creatures, you have Advantage on Strength and Constitution checks and saves against forced movement, Prone, Grappled and Restrained.
-  - **Generate Tyrant Form Pulse:** Once per round after a listed trigger, gain 1 Tyrant Form Pulse if you have none.
-  - **Tyrant Form Crush:** When you hit an enemy in melee, spend 1 Tyrant Form Pulse. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. Unless it is of a higher Realm, until the start of your next turn the target cannot move you by force, knock you Prone, Grapple or Restrain you.
-  - **Imperial Shoulder-Gate:** *Reaction*, when an enemy within 10 feet damages you: spend 1 Tyrant Form Pulse. Reduce the damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. Instead, when you fail a Strength or Constitution check or save against forced movement, Prone, Grappled or Restrained, use this Reaction and spend the Pulse to add twice your Proficiency Bonus + your Path key ability modifier to the roll.
-  - **Tyrant Blood Surge:** *Bonus Action*, spend 1 Tyrant Form Pulse. Push every enemy within 10 feet of you 10 feet away. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier and Advantage on your next attack roll this turn.
+  - **Red Gate Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. Your melee weapon attacks and unarmed strikes ignore Resistance to Bludgeoning, Piercing and Slashing damage. Against hostile creatures, you have Advantage on Strength and Constitution checks and saves against forced movement, Prone, Grappled and Restrained.
+  - **Generate Red Gate Pulse:** Once per round after a listed trigger, gain 1 Red Gate Pulse if you have none.
+  - **Red Gate Crush:** When you hit an enemy in melee, spend 1 Red Gate Pulse. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. Unless it is of a higher Realm, until the start of your next turn the target cannot move you by force, knock you Prone, Grapple or Restrain you.
+  - **Shoulder-Gate:** *Reaction*, when an enemy within 10 feet damages you: spend 1 Red Gate Pulse. Reduce the damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. Instead, when you fail a Strength or Constitution check or save against forced movement, Prone, Grappled or Restrained, use this Reaction and spend the Pulse to add twice your Proficiency Bonus + your Path key ability modifier to the roll.
+  - **Red Gate Surge:** *Bonus Action*, spend 1 Red Gate Pulse. Push every enemy within 10 feet of you 10 feet away. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier and Advantage on your next attack roll this turn.
 - **Refined:**
-  - **Refined: Nine-Form Blood:** Your maximum Hit Points increase by your Proficiency Bonus again. Tyrant Blood Surge first ends Grappled and Restrained on you.
-  - **Refined: Tyrant Momentum:** Add your Proficiency Bonus to Crush damage, Shoulder-Gate damage reduction and Blood Surge temporary Hit Points.
+  - **Refined: Hard Blood:** Your maximum Hit Points increase by your Proficiency Bonus again. Red Gate Surge first ends Grappled and Restrained on you.
+  - **Refined: Gate Momentum:** Add your Proficiency Bonus to Crush damage, Shoulder-Gate damage reduction and Surge temporary Hit Points.
 - **Perfected:**
-  - **Perfected: Heaven Tyrant Blood Declaration:** Nine red gates rise behind you and slam shut together at every heartbeat. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. At the start of each of your turns gain 1 Tyrant Form Pulse, maximum 1. Each enemy starting its turn within 40 feet of you makes a Strength save against your technique save DC. On a failure it falls Prone and takes one d6 of Bludgeoning damage per point of your Proficiency Bonus.
+  - **Perfected: Nine Gates Slam Shut:** Nine red gates rise behind you and slam shut together at every heartbeat. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. At the start of each of your turns gain 1 Red Gate Pulse, maximum 1. Each enemy starting its turn within 40 feet of you makes a Strength save against your technique save DC. On a failure it falls Prone and takes one d6 of Bludgeoning damage per point of your Proficiency Bonus.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -686,9 +686,9 @@ Your blood runs hard against anything that presses on you. A wrestler can feel i
 - **Burdens:**
   - **Dominion Must Be Proved:** You need a witness even to a defeat.
 - **Hidden Injuries:**
-  - **Overbearing Blood Recoil:** A red bar folds inward. Imperial Shoulder-Gate fails until mended.
+  - **Overbearing Blood Recoil:** A red bar folds inward. Shoulder-Gate fails until mended.
 - **Strains:**
-  - **Tyrant Overpressure:** Your pulse shakes the floor. Your Foundation falls silent until mended.
+  - **Red Gate Overpressure:** Your pulse shakes the floor. Your Foundation falls silent until mended.
 - **Deviations:**
   - **Domination Hunger:** You mistake silence for consent.
   - **Rival-Hatred Deviation:** You would lose a war to win a bout.
@@ -696,16 +696,16 @@ Your blood runs hard against anything that presses on you. A wrestler can feel i
 ### Repair Practices
 - **Repair: Rival-Blood Cooling:** Let a rival press bitter ice against the folded bar.
 - **Repair: Open-Hand Victory:** Give the purse to the loser and accept their verdict.
-- **Repair: Nine-Form Breath Rebalancing:** Carry nine brimming cups upstairs without spilling.
+- **Repair: Nine-Cup Rebalancing:** Carry nine brimming cups upstairs without spilling.
 
 ### Foundation Challenges
 - **Challenge: Worthy Rival Trial:** Learn a throw from your conqueror.
 - **Challenge: No Throne Without Restraint:** Yield the chair after winning it.
-- **Challenge: Break the False Tyrant:** Save the hostage before pursuing the chief.
+- **Challenge: Break the False Chief:** Save the hostage before pursuing the chief.
 
 ### Lineage Hooks
-- **Lineage: Cangtian Tyrant Body Record:** A champion dictated it through broken teeth.
-- **Lineage: Tyrant-Blood Teacher Diagnosis:** His physician sells the names of likely rivals.
+- **Lineage: Broken-Teeth Record:** A champion dictated it through broken teeth.
+- **Lineage: Hard-Blood Diagnosis:** His physician sells the names of likely rivals.
 
 ---
 
@@ -789,7 +789,7 @@ Your marrow is full of wind. It takes the long way out, down the spine and throu
 
 ---
 
-## 10. Heaven-Devouring Shedding-Womb
+## 10. Black-Seam Second Skin
 **Grade:** Forbidden · **Primary Path:** Qi Cultivation · **Secondary Fit:** Body Refining, Spirit Awakening · **Role:** Hybrid · **Default Stage:** Awakened
 
 > *If I come out of it with his voice, make me sing. He never could.*
@@ -801,7 +801,7 @@ A second skin grows under your own. It takes its substance from the people you h
 - **Warning / Cost:** What you took still has a name. Advancing asks you to prove that the stolen origin has not replaced your own.
 
 ### Resource
-- **Name:** Devoured Origin Spark
+- **Name:** Stolen Spark
 - **Maximum:** 1
 - **Starting:** 0
 - **Gain:** After you damage a hostile creature with a technique of this Foundation or succeed on a save against an enemy's drain, origin theft, possession or source corruption.
@@ -810,22 +810,22 @@ A second skin grows under your own. It takes its substance from the people you h
 - **Expiry:** end of your next turn
 - **Same Event:** Cannot be spent on the same event that generated it.
 - **Spends:**
-  - Origin-Seizing Blow
+  - Spark-Seizing Blow
   - Devouring Return
   - Shedding-Husk Surge
 
 ### Features
 - **Awakened:**
-  - **Devouring Womb Frame:** Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against a hostile creature's drain, origin theft, possession and source corruption.
-  - **Generate Devoured Origin Spark:** Once per round after either trigger, gain 1 Devoured Origin Spark if you have none.
-  - **Origin-Seizing Blow:** When you hit a hostile creature with a technique of this Foundation, spend 1 Devoured Origin Spark. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. If the target is now below half its maximum Hit Points, you gain temporary Hit Points equal to your Proficiency Bonus.
-  - **Devouring Return:** *Reaction*, when a hostile creature damages you: spend 1 Devoured Origin Spark. Reduce that damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. If the attacker is below its maximum Hit Points, add your Proficiency Bonus to the reduction.
-  - **Shedding-Husk Surge:** *Bonus Action*, spend 1 Devoured Origin Spark. Leave Grappled, Restrained, Poisoned and Frightened behind in the old skin, ending all four conditions on yourself. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier.
+  - **Second-Skin Frame:** Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against a hostile creature's drain, origin theft, possession and source corruption.
+  - **Generate Stolen Spark:** Once per round after either trigger, gain 1 Stolen Spark if you have none.
+  - **Spark-Seizing Blow:** When you hit a hostile creature with a technique of this Foundation, spend 1 Stolen Spark. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. If the target is now below half its maximum Hit Points, you gain temporary Hit Points equal to your Proficiency Bonus.
+  - **Devouring Return:** *Reaction*, when a hostile creature damages you: spend 1 Stolen Spark. Reduce that damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. If the attacker is below its maximum Hit Points, add your Proficiency Bonus to the reduction.
+  - **Shedding-Husk Surge:** *Bonus Action*, spend 1 Stolen Spark. Leave Grappled, Restrained, Poisoned and Frightened behind in the old skin, ending all four conditions on yourself. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier.
 - **Refined:**
-  - **Refined: Black-Womb Refinement:** Your maximum Hit Points increase by your Proficiency Bonus again. Add your Proficiency Bonus to the damage of Origin-Seizing Blow and the reduction from Devouring Return.
+  - **Refined: Black-Seam Refinement:** Your maximum Hit Points increase by your Proficiency Bonus again. Add your Proficiency Bonus to the damage of Spark-Seizing Blow and the reduction from Devouring Return.
   - **Refined: Imperishable Husk:** Shedding-Husk Surge also gives you Resistance to Necrotic and Poison damage until the start of your next turn.
 - **Perfected:**
-  - **Perfected: Imperishable Heaven Womb:** A black skin stretches across the sky and every face below presses out through it. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. At the start of each of your turns gain 1 Devoured Origin Spark, maximum 1. Each hostile creature starting its turn within 40 feet of you makes a Constitution save against your technique save DC. On a failure it takes one d6 of Necrotic damage per point of your Proficiency Bonus and cannot regain Hit Points this turn.
+  - **Perfected: Skin Across the Sky:** A black skin stretches across the sky and every face below presses out through it. Once per long rest, as a Bonus Action, raise this Phenomenon for 1 minute. Gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. At the start of each of your turns gain 1 Stolen Spark, maximum 1. Each hostile creature starting its turn within 40 feet of you makes a Constitution save against your technique save DC. On a failure it takes one d6 of Necrotic damage per point of your Proficiency Bonus and cannot regain Hit Points this turn.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -845,7 +845,7 @@ A second skin grows under your own. It takes its substance from the people you h
 - **Hidden Injuries:**
   - **Hollow Origin Scar:** The seam seals over. Shedding-Husk Surge fails until mended.
 - **Strains:**
-  - **Black-Womb Strain:** The cast skin stands up. Your Foundation falls silent until mended.
+  - **Black-Seam Strain:** The cast skin stands up. Your Foundation falls silent until mended.
 - **Deviations:**
   - **Origin Hunger:** You value opponents by the pound.
   - **Borrowed-Face Divinity:** You prefer the faces of the dead.
@@ -861,8 +861,8 @@ A second skin grows under your own. It takes its substance from the people you h
 - **Challenge: Shed Without Stealing a Face:** Let your oldest friend judge the likeness.
 
 ### Lineage Hooks
-- **Lineage: Heaven-Devouring Fragment:** A magistrate shed so often his dogs killed him.
-- **Lineage: Imperishable Heaven Method Diagnosis:** His widow breeds the dogs for temple work.
+- **Lineage: Black-Seam Fragment:** A magistrate shed so often his dogs killed him.
+- **Lineage: Temple-Dog Diagnosis:** His widow breeds the dogs for temple work.
 
 ---
 
@@ -1019,7 +1019,7 @@ There is a pattern in your marrow for every part of you, down to the little toot
 
 ---
 
-## 13. Innate Sacred Body Dao Embryo
+## 13. First-Bone Bell Body
 **Grade:** Legendary · **Primary Path:** Body Refining · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Controller / Striker / Mobility · **Default Stage:** Awakened
 
 > *Ask my knees. They were here before the magistrate.*
@@ -1031,31 +1031,31 @@ When your first bone formed, a little of the Dao set with it. In the lower danti
 - **Warning / Cost:** You stand where another would dodge. Gates, sects and tribulations all take note when you advance.
 
 ### Resource
-- **Name:** Origin Bell Tone
+- **Name:** Bone Bell Tone
 - **Maximum:** 1
 - **Starting:** 0
-- **Gain:** You hit a hostile creature with a technique of this Foundation or succeed on a save against one of the hostile effects listed in Sacred-Dao Embryo Frame.
+- **Gain:** You hit a hostile creature with a technique of this Foundation or succeed on a save against one of the hostile effects listed in Bell-Bone Frame.
 - **Timing:** after the trigger resolves
 - **Frequency:** once per round
 - **Expiry:** end of your next turn
 - **Same Event:** Cannot be spent on the same event that generated it.
 - **Spends:**
-  - No-Beginning Guard
-  - Sacred-Dao Strike
-  - Origin Bell Surge
+  - Unbowed Guard
+  - Bell-Bone Strike
+  - Bone Bell Surge
 
 ### Features
 - **Awakened:**
-  - **Sacred-Dao Embryo Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. You have Advantage on Strength and Constitution checks and saves against hostile forced movement, Prone, Grappled, Restrained, bodily suppression, formations, gravity, fate and spatial effects.
-  - **Generate Origin Bell Tone:** If empty, gain 1 Origin Bell Tone.
-  - **No-Beginning Guard:** *Reaction*, spend 1 Origin Bell Tone. When a hostile creature damages you, reduce the damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. Alternatively, when you fail a check or save covered by your Frame, add twice your Proficiency Bonus + your Path key ability modifier to the roll.
-  - **Sacred-Dao Strike:** *No Action*, when you hit a hostile creature: spend 1 Origin Bell Tone. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. Until the start of your next turn the target cannot forcibly move, teleport, grapple, restrain or knock you Prone.
-  - **Origin Bell Surge:** *Bonus Action*, spend 1 Origin Bell Tone. End Grappled and Restrained on yourself, stand from Prone without spending movement and move up to 15 feet without provoking Opportunity Attacks. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier and Advantage on your next attack before the end of your next turn.
+  - **Bell-Bone Frame:** Your maximum Hit Points increase by twice your Proficiency Bonus. You have Advantage on Strength and Constitution checks and saves against hostile forced movement, Prone, Grappled, Restrained, bodily suppression, formations, gravity, fate and spatial effects.
+  - **Generate Bone Bell Tone:** If empty, gain 1 Bone Bell Tone.
+  - **Unbowed Guard:** *Reaction*, spend 1 Bone Bell Tone. When a hostile creature damages you, reduce the damage by one d6 per point of your Proficiency Bonus + your Path key ability modifier. Alternatively, when you fail a check or save covered by your Frame, add twice your Proficiency Bonus + your Path key ability modifier to the roll.
+  - **Bell-Bone Strike:** *No Action*, when you hit a hostile creature: spend 1 Bone Bell Tone. Deal one extra d8 of the hit's damage type per point of your Proficiency Bonus. Until the start of your next turn the target cannot forcibly move, teleport, grapple, restrain or knock you Prone.
+  - **Bone Bell Surge:** *Bonus Action*, spend 1 Bone Bell Tone. End Grappled and Restrained on yourself, stand from Prone without spending movement and move up to 15 feet without provoking Opportunity Attacks. Gain temporary Hit Points equal to twice your Proficiency Bonus + your Path key ability modifier and Advantage on your next attack before the end of your next turn.
 - **Refined:**
-  - **Refined: Body-Dao Root:** Your maximum Hit Points increase by your Proficiency Bonus again. You have Advantage on Concentration saves.
-  - **Refined: Origin Bell Resonance:** Origin Bell Surge also ends Grappled and Restrained on every ally within 15 feet of where you started and lets each stand from Prone without spending movement.
+  - **Refined: First-Bone Root:** Your maximum Hit Points increase by your Proficiency Bonus again. You have Advantage on Concentration saves.
+  - **Refined: Bone Bell Resonance:** Bone Bell Surge also ends Grappled and Restrained on every ally within 15 feet of where you started and lets each stand from Prone without spending movement.
 - **Perfected:**
-  - **Perfected: No-Beginning Origin Court:** A bronze bell large enough to house a court drops over the field. Once per long rest, as a Bonus Action, gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. For 1 minute, gain 1 Origin Bell Tone at the start of each of your turns, maximum 1. Allies within 40 feet of you share your Frame's Advantage on saves. Each hostile creature starting its turn there makes a Strength save against your technique save DC. On a failure, push it 20 feet away from you and knock it Prone.
+  - **Perfected: Court Under the Bell:** A bronze bell large enough to house a court drops over the field. Once per long rest, as a Bonus Action, gain temporary Hit Points equal to your Cultivation Level + your Path key ability modifier. For 1 minute, gain 1 Bone Bell Tone at the start of each of your turns, maximum 1. Allies within 40 feet of you share your Frame's Advantage on saves. Each hostile creature starting its turn there makes a Strength save against your technique save DC. On a failure, push it 20 feet away from you and knock it Prone.
 
 ### Compatibility
 - **Legal Aspects:**
@@ -1080,7 +1080,7 @@ When your first bone formed, a little of the Dao set with it. In the lower danti
 - **Strains:**
   - **Heaven-Pressed Meridian Strain:** The bell rings under a shirt's weight, then the Foundation falls silent until repaired.
 - **Deviations:**
-  - **No-Beginning Pride:** You mistake seniority for wisdom.
+  - **First-Bone Pride:** You mistake seniority for wisdom.
   - **Body-Dao Split:** Your mouth asks permission while your hands take.
 
 ### Repair Practices
@@ -1094,8 +1094,8 @@ When your first bone formed, a little of the Dao set with it. In the lower danti
 - **Challenge: Accept a Later Beginning:** Take directions from the chimney sweep who found you stuck.
 
 ### Lineage Hooks
-- **Lineage: No-Beginning Bell Fragment:** A prisoner rang the governor’s walls down at his own execution. His jailers hunt the bronze shard that answers your pulse.
-- **Lineage: Sacred Body Dao Embryo Treatise:** His cellmate wrote the first chapter. Her pupils want your account of the escape.
+- **Lineage: Old Bell Fragment:** A prisoner rang the governor’s walls down at his own execution. His jailers hunt the bronze shard that answers your pulse.
+- **Lineage: First-Bone Treatise:** His cellmate wrote the first chapter. Her pupils want your account of the escape.
 
 ---
 

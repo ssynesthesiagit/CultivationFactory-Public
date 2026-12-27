@@ -1,6 +1,6 @@
 {
  "features": {
-  "foundation.heaven_tyrant_body_v0_2D.generate_tyrant_form_pulse": {
+  "foundation.nine_red_gates_body_v0_2D.generate_red_gate_pulse": {
    "block": "generate",
    "resource": "foundation",
    "scope": {
@@ -37,12 +37,12 @@
     }
    ]
   },
-  "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {
+  "foundation.nine_red_gates_body_v0_2D.shoulder_gate": {
    "block": "d20_rewrite",
    "keeps_compiling": true,
    "rules": [
     {
-     "name": "Imperial Shoulder-Gate",
+     "name": "Shoulder-Gate",
      "rolls": [
       "save",
       "check"
@@ -65,14 +65,14 @@
      ],
      "costs": [
       {
-       "tyrant_form_pulse": 1
+       "red_gate_pulse": 1
       }
      ],
      "reaction": true
     }
    ]
   },
-  "foundation.heaven_tyrant_body_v0_2D.tyrant_blood_frame": {
+  "foundation.nine_red_gates_body_v0_2D.red_gate_frame": {
    "block": "foundations3_vessel",
    "checks": true,
    "abilities": [

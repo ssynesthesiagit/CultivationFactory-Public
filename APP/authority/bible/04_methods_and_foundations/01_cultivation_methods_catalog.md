@@ -1206,7 +1206,7 @@ At closing time the woman who keeps the wine shop hangs a full gourd from the li
 - **Breakthrough Shape:** Per-Path Typed
   - **Body Refining Breakthrough Shape:** Harsh — +PB to compatible Athletics, Barrage, or Berserker breakthrough checks; −PB to incompatible stillness or concealment breakthrough checks
   - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Destruction, Force, or Sound breakthrough checks; −PB to incompatible delicate or silent projection breakthrough checks
-- **Foundation Shape:** Focused — Hundred-Hand Pulse, Heaven Tyrant Body, Thunder-Swallowed Marrow, Ancient Desolate Sacred Body; strained with foundations that need a long pause between blows.
+- **Foundation Shape:** Focused — Hundred-Hand Pulse, Nine Red Gates Body, Thunder-Swallowed Marrow, Heavy-Gold Body; strained with foundations that need a long pause between blows.
 - **Circulation: Call the Advance:** Once per round on your turn, after you spend Stamina, move up to 10 feet without provoking Opportunity Attacks. Once per round on your turn, after you spend Qi, one hostile creature within 30 feet you can see takes Thunder damage equal to your Proficiency Bonus. Once per round, when you land your third damaging attack against a hostile creature on your turn, knock it Prone. The first two blows may land on different creatures.
 - **Great Circulation: Bring Down the Gate:** When Call the Advance knocks a creature Prone, the third beat passes through it. If you have spent both Stamina and Qi this turn, each other hostile creature within 10 feet of it takes PB d6 Thunder damage. Otherwise, each takes Thunder damage equal to your Proficiency Bonus. This happens once per round.
 
@@ -1281,7 +1281,7 @@ At midnight lie on the cold slab with a saucer of lamp oil on your breastbone. D
 - **Breakthrough Shape:** Per-Path Typed
   - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Wrestling, Iron Fist or Pressure Points breakthrough checks
   - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible Dreams or shared meditation breakthrough checks; −PB to incompatible restless wandering breakthrough checks
-- **Foundation Shape:** Focused — Dream-Mirror Soul Anchor, Heaven Tyrant Body, Weak Reed Tendons, Needle-Point Nerves, Spilled-Wine Meridians; strained with Foundations that shed the body at the first touch.
+- **Foundation Shape:** Focused — Dream-Mirror Soul Anchor, Nine Red Gates Body, Weak Reed Tendons, Needle-Point Nerves, Spilled-Wine Meridians; strained with Foundations that shed the body at the first touch.
 - **Circulation: Fold the Pillow:** The first time each round you spend Stamina, you may move up to 10 feet without provoking Opportunity Attacks. The first time each round you spend Resonance, choose one hostile creature within 5 feet of you. Until the start of your next turn it has Disadvantage on its next attack roll. If you are grappling it, it also cannot take Reactions for that duration.
 - **Great Circulation: The Fall That Never Ends:** From level 10, the first hostile creature each round that starts its turn Grappled by you dreams it has been falling all night. It takes 1d6 psychic damage per point of your Proficiency Bonus and falls Prone. You keep your grip.
 
@@ -1477,7 +1477,7 @@ The night physician hands you a needle and lies down on the empty bed beside the
   - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks
   - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
   - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
-- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.
+- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Heavy-Gold Body, Heavenly Body, or Ash-Born Remnant Core.
 
 Three courts sit in one body, the flesh, the breath and the spirit, and every morning all three are heard. Begin before light, with a stone on your neck, a candle before your mouth and a name to hold in your mind, and let none of them slip until the sun is up. Most who take this up look old at thirty. The few who are left fill three seats at once.
 

@@ -6,28 +6,28 @@ than the public export's deliberately scrambled catalog prose.
 import pytest
 from non_aspect_authority import foundation_mechanics as fm
 
-GOLDEN = 'ancient_desolate_sacred_body_v0_2C'
-TYRANT = 'heaven_tyrant_body_v0_2D'
-WOMB = 'heaven_devouring_shedding_womb_v0_2B'
+GOLDEN = 'heavy_gold_body_v0_2C'
+TYRANT = 'nine_red_gates_body_v0_2D'
+WOMB = 'black_seam_second_skin_v0_2B'
 
 FEATURES = {
     GOLDEN: [
-        ('Saint-Body Frame', 'Awakened'), ('Generate Golden Sea Pulse', 'Awakened'),
-        ('Golden Sea Guard', 'Awakened'), ('Saint-Body Rebuke', 'Awakened'),
-        ('Refuse Heaven-Lock', 'Awakened'), ('Refined: Golden Blood Root', 'Refined'),
-        ('Refined: Pressure Becomes Method', 'Refined'), ('Perfected: Sacred Body Wake', 'Perfected'),
+        ('Heavy-Gold Frame', 'Awakened'), ('Generate Heavy-Gold Pulse', 'Awakened'),
+        ('Heavy-Gold Guard', 'Awakened'), ('Heavy-Gold Rebuke', 'Awakened'),
+        ('Refuse Heaven-Lock', 'Awakened'), ('Refined: Bright Blood Root', 'Refined'),
+        ('Refined: Pressure Becomes Method', 'Refined'), ('Perfected: Keel-Deep Wake', 'Perfected'),
     ],
     TYRANT: [
-        ('Tyrant-Blood Frame', 'Awakened'), ('Generate Tyrant Form Pulse', 'Awakened'),
-        ('Tyrant Blood Surge', 'Awakened'), ('Imperial Shoulder-Gate', 'Awakened'),
-        ('Tyrant Form Crush', 'Awakened'), ('Refined: Nine-Form Blood', 'Refined'),
-        ('Refined: Tyrant Momentum', 'Refined'), ('Perfected: Heaven Tyrant Blood Declaration', 'Perfected'),
+        ('Red Gate Frame', 'Awakened'), ('Generate Red Gate Pulse', 'Awakened'),
+        ('Red Gate Surge', 'Awakened'), ('Shoulder-Gate', 'Awakened'),
+        ('Red Gate Crush', 'Awakened'), ('Refined: Hard Blood', 'Refined'),
+        ('Refined: Gate Momentum', 'Refined'), ('Perfected: Nine Gates Slam Shut', 'Perfected'),
     ],
     WOMB: [
-        ('Devouring Womb Frame', 'Awakened'), ('Generate Devoured Origin Spark', 'Awakened'),
-        ('Devouring Return', 'Awakened'), ('Origin-Seizing Blow', 'Awakened'),
-        ('Shedding-Husk Surge', 'Awakened'), ('Refined: Black-Womb Refinement', 'Refined'),
-        ('Refined: Imperishable Husk', 'Refined'), ('Perfected: Imperishable Heaven Womb', 'Perfected'),
+        ('Second-Skin Frame', 'Awakened'), ('Generate Stolen Spark', 'Awakened'),
+        ('Devouring Return', 'Awakened'), ('Spark-Seizing Blow', 'Awakened'),
+        ('Shedding-Husk Surge', 'Awakened'), ('Refined: Black-Seam Refinement', 'Refined'),
+        ('Refined: Imperishable Husk', 'Refined'), ('Perfected: Skin Across the Sky', 'Perfected'),
     ],
 }
 
@@ -39,7 +39,7 @@ def synthetic_foundations(monkeypatch):
         blocks = []
         for name, stage in names:
             effect = ('Your maximum Hit Points increase by twice your Proficiency Bonus.'
-                      if identity == GOLDEN and name == 'Saint-Body Frame' else 'Synthetic fixture.')
+                      if identity == GOLDEN and name == 'Heavy-Gold Frame' else 'Synthetic fixture.')
             blocks.append(f'#### {name}\n**Type:** Passive\n**Available At:** {stage}\n**Effect:** {effect}\n')
         records[identity] = {
             'foundation_id': identity, 'stage': 'Awakened', 'foundation_resource': 'Fixture Pulse 0/1',

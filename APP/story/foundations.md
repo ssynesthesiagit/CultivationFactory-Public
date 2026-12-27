@@ -14,9 +14,9 @@ along. What else may be the matter with a proof stands here, for all of them ali
 - It would go twice as easily if {name} let somebody else pay for it, and that person has already offered, without understanding what it means.
 - An old hand here knows a trick that spares {name} the pain. It works, and nothing will have been proved by it.
 
-## Ancient Desolate Sacred Body
+## Heavy-Gold Body
 Sign: A porter backing out of a shop puts the end of his pole into {name}'s ribs. A gold ripple runs all the way round their back and meets itself under the pole with a noise like a wave breaking.
-Named: The bonesetter puts his ear to the bruise. "Ancient Desolate Sacred Body, and there goes my fee."
+Named: The bonesetter puts his ear to the bruise. "Heavy-Gold Body, and there goes my fee."
 Proof: Make room for the ram | The Timber Stockade | 5 | At a timber stockade {name} and {mate} have to get the bar out of its sockets under the blows of a ram. It takes all the strength in their back to keep the gate up between blows. They can let it fly inwards while the men outside have their heads down for the rush or hold for one more stroke while a lame watchman crawls clear of the sweep. The bar has already gone through one man's chest.
 Proof: Stand behind the washerwoman | The Bleaching Ground | 4 | {name} and {mate} go to the bleaching ground to keep a washerwoman alive while she shows where the bodies went. The men who put them there are slinging stones from the bank. She insists on walking the whole length of the ditch in full view of the witnesses, though {name} could have her over a shoulder and safe behind the vats in a breath.
 Storm: Heaven lays a thumb on the warm gold under each rib till the blood there sets hard. At the first place that softens it drives the whole weight of the sea in through a hole the size of a tick bite.
@@ -38,9 +38,9 @@ Proof: Take the heat off the stump | The Sawpit | 4 | At a sawpit {mate} holds a
 Storm: Heaven draws the ash of every wound {name} has closed into their lungs. The last coal opens like a flower against the heart and burns hottest where somebody lived.
 Crack: Funeral Cough | At the smell of mourning incense a hot grit gathers behind the breastbone. A healing draught taken then goes down like a branding iron and comes up black. | Wash the ash from the mouth between verses of a lament and breathe out slowly through wet linen till it comes away clean.
 
-## Divine King Body
+## Tide-Moon Vessel
 Sign: When {name} bends to help somebody up, a white disc rises through the dark of their throat. By the time it reaches the chin everybody nearby has wet hems and a pain in the knees.
-Named: A tailor kneels to measure the wet. "Divine King Body, by the tide mark."
+Named: A tailor kneels to measure the wet. "Tide-Moon Vessel, by the tide mark."
 Proof: Light the way out | The Shadow Puppet Theatre | 3 | {name} and {mate} go into a crowded puppet theatre where the lamp oil has caught behind the screen. They must show the way out by the moon in {name}'s throat. Held high it shines through the smoke to the cheap seats and presses the people in front down on their faces. Held low it leaves the back rows calling out for directions as the smoke takes their voices.
 Proof: Let the moon go down | The Dark Cutting | 7 | {name} and {mate} are to see a litter of wounded men through a cutting haunted by things that hunt in the dark. The moon over the litter keeps them well back. At the steep end the bearers begin to spit blood under its weight and {name} must choose how soon to let it set. Something has been walking beside the litter trying the straps with its teeth.
 Storm: Heaven puts a rising tide in {name}'s throat and the moon goes under a little at a time. When only the rim shows, the sky brings it down edgeways across the shoulders like a yoke.
@@ -70,9 +70,9 @@ Proof: Find the biting comb | The Comb Seller's Stall | 4 | At a comb seller's s
 Storm: Heaven fills the whites of their eyes with little pictures of the ways the next blow might fall. The last picture shows the danger past and a cold point comes straight through it.
 Crack: The Late Hand | At the sight of a raised weapon a cool film slips over the eyes. The hand goes up to ward the blow as soon as it has landed. | Beside a still pool name the moment a hand was needed and practise moving on that breath while the water stays smooth.
 
-## Heaven Tyrant Body
+## Nine Red Gates Body
 Sign: Somebody grips {name} by the arm to pull them out of a rut. The muscles bunch round the fingers like a fist and the helper has to ask to be let go.
-Named: A wrestling master feels along the marks. "Heaven Tyrant Body, even in the bits you can't close on purpose."
+Named: A wrestling master feels along the marks. "Nine Red Gates Body, even in the bits you can't close on purpose."
 Proof: Turn the mill beast | The Treadwheel | 6 | {name} and {mate} go down to the treadwheel where a blind mill beast has got a man pinned against the axle. Every shove makes it shove harder and the next spoke round will take the man's head off. To turn it {name} can put a shoulder under its jaw and go round backwards with it or break the foreleg that earns the miller's bread.
 Proof: Open the winning hand | The Hiring Ground | 4 | At the hiring ground {name} must wrestle the gang boss for the right of the porters to take their own pay, with {mate} holding the purse. A man caught flat under him smothers in a little while. Once his shoulders touch dust the porters want his neck broken and he has both hands free to seize them again if they let go.
 Storm: Heaven takes hold of {name} inside the joints and pulls against every muscle they tighten. At the height of the struggle it lets go and their own strength drives the shoulder bones together across the chest.
@@ -86,9 +86,9 @@ Proof: Come down on the hide | The Roofers' Scaffold | 3 | {mate} goes to the fo
 Storm: Heaven closes the wind passages in the shins while the rest of the body is still gathering speed. With the last step a dragon's length of wind rams itself into the stopped ends.
 Crack: Scoured Marrow | Running into a headwind feels like sand scouring the inside of the long bones. The wind drops away at the jump and they come down short. | A teacher walks them into the wind with a hand on their back, matching each footfall to the breath until the grating stops.
 
-## Heaven-Devouring Shedding-Womb
+## Black-Seam Second Skin
 Sign: While {name} washes, a skin as thin as the skin on hot milk slips off their face. For one breath the face underneath belongs to the last person who bled on them.
-Named: An undertaker fishes the face out by one ear. "Heaven-Devouring Shedding-Womb is forbidden, and the family can have you hunted down for what you took."
+Named: An undertaker fishes the face out by one ear. "Black-Seam Second Skin is forbidden, and the family can have you hunted down for what you took."
 Proof: Leave the pensioner his years | The Old Soldiers' Refuge | 5 | In a refuge for old soldiers {name} and {mate} must outlast a fever spirit that lives by drinking the sick dry. Each time it fastens on {name} they can draw fresh strength through the hand of the sleeping man beside them. He would die quietly and the spirit would go away full. To leave him his years they must bear the thirst till it comes off them of its own accord, by which time their blood may be too thick to move.
 Proof: Peel away the borrowed face | The Mask Maker's Workshop | 7 | {name} and {mate} go to a maker of death masks to shed a damaged skin that has begun to shrink about the throat. Under the wet clay the flesh will set to any face in the shop and the maker has a handsome one ready. To come out with their own they must strip the clay away while the flesh is still soft enough to close over the mouth. The last customer took the easy face and was hanged for what its owner had done.
 Storm: Heaven strips away every scrap of strength that once belonged to somebody else. Then the empty skin sits up and puts both thumbs into the soft place where their own life began.
@@ -110,9 +110,9 @@ Proof: Take the corpse doctor's stitch | The Bone Picker's Hut | 3 | In a bone p
 Storm: Heaven brings every speck of dirt in the blood to the surface in a fine black sweat. At the end the pale fire turns on the red blood itself and starts to drive it out as well.
 Crack: Too Clean a Wound | A clean dressing stings as badly as a dirty one. The lips of the wound turn out and shed the medicine laid between them. | A physician tries the dressing on sound skin and teaches the body to let the medicine through where it draws back from the poison.
 
-## Innate Sacred Body Dao Embryo
+## First-Bone Bell Body
 Sign: When the crier orders everybody to kneel, a bell sounds very far down in {name}'s belly. The sound reaches their knees before the order does and everybody else is on the ground by then.
-Named: A bell founder holds a thread against their coat and watches it dance. "Innate Sacred Body Dao Embryo, and you could cast bronze for a lifetime and never get that note."
+Named: A bell founder holds a thread against their coat and watches it dance. "First-Bone Bell Body, and you could cast bronze for a lifetime and never get that note."
 Proof: Walk the furrow backwards | The Disputed Furrow | 5 | In a field under a disputed boundary spell {name} and {mate} have to get a plough home. The spell drags the body towards one boundary stone while the bell in the belly answers the other. They can let the plough go and see it tear through the cottages downhill or take the strain walking backwards between the two pulls. A pair of oxen has come apart at the yoke.
 Proof: Take the sweep's directions | The Robber's Chimney | 4 | {name} and {mate} get stuck in a robber's chimney that grows narrower every time the bell inside them answers the ward on the bricks. The sweep who sold them the way in offers to talk them out one breath at a time if they drop the bag of stolen silver down to him first. They can keep it for the families below and try to sound their own way out before the bricks squeeze the breath out of them.
 Storm: Heaven strikes the bell where the body first took shape and sets the bones ringing a little out of tune with it. A last stroke falls into the gap between the notes and tries to prise flesh and Dao apart.

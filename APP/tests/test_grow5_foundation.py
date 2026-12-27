@@ -7,7 +7,7 @@ from app.core import FoundryError
 from combat import table_levelup as lu
 from tests.grow5_support import PID, QI, TALENTS, service, gain, _reach, baseline, install
 
-SACRED = {"id": "ancient_desolate_sacred_body_v0_2C", "stage": "Awakened"}
+SACRED = {"id": "heavy_gold_body_v0_2C", "stage": "Awakened"}
 
 
 def test_flat_hp_tracks_pb_without_stacking(tmp_path):

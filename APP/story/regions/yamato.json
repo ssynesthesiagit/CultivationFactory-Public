@@ -13,7 +13,7 @@
     "painted": [],
     "lost": {"Hibara That Burns": "yamato", "The Lake on Every Map": "world"},
     "sheet": {"name": "Painted Map of Yamato", "value_gt": 40, "text": "The islands on a scroll as long as an arm, with every clan's crest where its castle stands. Three crests have been scraped off, and one can feel with a fingertip where they were."},
-    "none": "Kettle Jinbei in the Furnace Market sells painted ones, dear, and lets nobody look before he has paid. The clans keep theirs under lock. A courier with one in his sleeve went through Hibara That Burns, because it was shorter.",
+    "none": "Kettle Jinbei in the Furnace Market of Sabiura sells painted ones, dear, and lets nobody look before he has paid. The clans keep theirs under lock. A courier with one in his sleeve went through Hibara That Burns, because it was shorter.",
     "by": "along the coast by boat, and over the passes with a packhorse",
     "works": "they carried other people's loads over the passes and bailed the boats in between"
   },
@@ -196,15 +196,15 @@
     "the sea came into the low street in the night, and {name} was found under a boat. The divers have laid the body out on a door and are arguing about whose door it is.",
     "{name} sat too long over a vent on the mountain to feel its breath, as the old soldiers advise. Two ash sweepers carried the body down and would like something for the trouble.",
     "{name} ate the liver of a fish that everybody told them to leave alone. The cook has bowed to the body four times and is beginning a fifth.",
-    "a wager was made in the Straw Yard that {name} could take three blows of a wooden sword on the head. It was two. The one who struck is being given tea.",
+    "a wager was made among day fighters that {name} could take three blows of a wooden sword on the head. It was two. The one who struck is being given tea.",
     "{name} bought black drops from a man on the pier, which were to make the skin hard. The skin is very hard. Somebody is trying to bend the arms so that the body will fit the mat.",
     "{name} lay down in the ash to rest a moment, on the way back from the baths. By the time anybody wondered about the shape, it was morning.",
     "{name} owed eleven notches and had no more to pay with than a coat. The man who came for the coat is still holding it, and says that he only pushed.",
-    "a roof gave way in the Ashfall Quarter, and {name} went through it into somebody's kitchen, sixty years down. They got the body up with a rope. In the kitchen the fire was lit.",
+    "the ash gave way, and {name} went through a roof into somebody's kitchen, sixty years down. They got the body up with a rope. In the kitchen the fire was lit.",
     "{name} practised breath holding in the bath, on a bet with nobody. The bath mistress has turned the body over and is slapping its back out of duty.",
     "a sword was drawn at supper to show the pattern of the steel, and {name} leaned over to see it better. The owner is wiping the blade and cannot stop apologising to it.",
     "{name} died of a cough that had been getting better. The keeper has already folded the blanket for the next one, and has now stopped folding.",
-    "{name} tied their hair to the rope of the drowned bell, slipped off the boards at high water, and the knot held. The keeper of the shrine has cut the hair and says that something let go only a moment ago."
+    "{name} tied their hair to the rope of a drowned bell, slipped off the boards at high water, and the knot held. The keeper of the shrine has cut the hair and says that something let go only a moment ago."
   ],
   "corners": [
     "Salt Fish Steps: a stair between two smoke houses, slick with scales, where everything one wears takes on the smell",

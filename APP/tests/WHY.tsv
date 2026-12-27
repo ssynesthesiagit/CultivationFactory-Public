@@ -219,7 +219,7 @@ APP/tests/test_powering_path.py	Generic CP paid from chosen or own Path pool	own
 APP/tests/test_pr66run1_reaction_dice.py	Accepted reaction rolls full dice terms, reloads smaller	APP/combat/typed_reactions.py:_generic_amount
 APP/tests/test_prefight.py	Pre-fight buffs paid and cast at match creation	APP/combat/gate5_service.py:_with_prefight
 APP/tests/test_prereq_rider_admission.py	CL prerequisites enforced in data, not left riders	APP/combat/technique_interception.py:min_cl_ready
-APP/tests/test_pressure.py	Golden Sea Pulse generates under hostile pressure, expires	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:85
+APP/tests/test_pressure.py	Heavy-Gold Pulse generates under hostile pressure, expires	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:85
 APP/tests/test_printed_headers_and_augment_labels.py	Fight text shows readable costs, clears augments plainly	APP/combat/display_text.py:printed_headers
 APP/tests/test_proficiency_bonus_bible.py	Proficiency Bonus matches printed Bible table CL0-40	APP/authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md:35
 APP/tests/test_project_deletion_queue.py	Queued project deletion hides, deletes at startup, restores	APP/project_store/deletion_queue.py:process_at_startup

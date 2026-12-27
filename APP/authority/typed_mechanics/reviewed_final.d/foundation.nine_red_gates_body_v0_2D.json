@@ -1,7 +1,7 @@
 {
  "mechanics": {
-  "foundation.heaven_devouring_shedding_womb_v0_2B.origin_seizing_blow": {
-   "text_sha256": "bb345a065143c2c0f84e3a2e7b3f40d50b8d504205a3595d1417c0b39f259a19",
+  "foundation.nine_red_gates_body_v0_2D.red_gate_crush": {
+   "text_sha256": "314d3eedae94918d3763ca497b0e5381ca9307e639e313128d8e17eb57a2fb46",
    "effects": [
     {
      "type": "extra_damage",
@@ -14,17 +14,21 @@
      "on_hit_bonus": null
     },
     {
-     "type": "if_target_state",
-     "states": [
-      "below_half"
-     ],
-     "effects": [
-      {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "pb"
+     "type": "condition",
+     "condition": "red_gate_crush",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Red Gate Crush",
+      "rule": {
+       "cannot_on_you": [
+        "forced_movement",
+        "prone",
+        "grappled",
+        "restrained"
+       ]
       }
-     ]
+     }
     }
    ],
    "options": [],
@@ -34,8 +38,8 @@
     "trigger_reading": {
      "kind": "own_hit",
      "where": {
-      "scoped": true,
-      "on": "enemy"
+      "on": "enemy",
+      "melee": true
      }
     }
    },
@@ -47,7 +51,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Devoured Origin Spark"
+      "text": "1 Red Gate Pulse"
      }
     ]
    ],
@@ -63,8 +67,8 @@
    "automation_coverage": "FULL",
    "free": true
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_return": {
-   "text_sha256": "8623cef6acf42ea3b6329a940a2bfd7f74707d7983a8fc6b816814c2a743896e",
+  "foundation.nine_red_gates_body_v0_2D.shoulder_gate": {
+   "text_sha256": "b6ad24d61232eb97ccd5b0ee4aaaa5ac53cdc2d5da3841bc6e5af1c54e439c5c",
    "effects": [
     {
      "type": "damage_modifier",
@@ -74,25 +78,18 @@
       "sides": 6
      },
      "formula": "key"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self",
-     "formula": "pb",
-     "protected_if": {
-      "source": "wounded"
-     }
     }
    ],
    "options": [],
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "a hostile creature damages you",
+    "trigger": "an enemy within 10 feet damages you",
     "trigger_reading": {
      "kind": "damaged",
      "where": {
-      "by": "enemy"
+      "by": "enemy",
+      "by_within_ft": 10
      }
     }
    },
@@ -105,7 +102,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Devoured Origin Spark"
+      "text": "1 Red Gate Pulse"
      }
     ]
    ],
@@ -122,24 +119,39 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.shedding_husk_surge": {
-   "text_sha256": "0525bc797723dd967e8c6809206c1ad90f5171d250436e1a21c764fbb72e132e",
+  "foundation.nine_red_gates_body_v0_2D.red_gate_surge": {
+   "text_sha256": "c866148abe8f2ab193a26763fea16dc6181b044b4d3b994bb19a0f0b34012635",
    "effects": [
     {
-     "type": "remove_condition",
-     "applies_to": "self",
-     "conditions": [
-      "grappled",
-      "restrained",
-      "poisoned",
-      "frightened"
-     ],
-     "count": "all"
+     "type": "extra_targets",
+     "who": "hostile",
+     "range_ft": 10,
+     "count": "any",
+     "choose": false,
+     "sight": false,
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away"
+      }
+     ]
     },
     {
      "type": "temp_hp",
      "applies_to": "self",
      "formula": "2*pb+key"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "on": "the next attack",
+     "roll_target": {
+      "kind": "attack",
+      "next": true
+     }
     }
    ],
    "options": [],
@@ -156,7 +168,7 @@
     [
      {
       "resource": "text",
-      "text": "1 Devoured Origin Spark"
+      "text": "1 Red Gate Pulse"
      }
     ]
    ],
@@ -173,8 +185,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.refined_black_womb_refinement": {
-   "text_sha256": "969bd3408d029451161b5d5da2ab8a16d89666b4191ea1dd461b891d5ca654ee",
+  "foundation.nine_red_gates_body_v0_2D.refined_hard_blood": {
+   "text_sha256": "3649269c84227839be0131764000f11b4e067ae843da0298478030fe0e47b240",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -199,57 +211,67 @@
    "upgrades": [
     {
      "of": [
-      "foundation.heaven_devouring_shedding_womb_v0_2B.origin_seizing_blow",
-      "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_return"
+      "foundation.nine_red_gates_body_v0_2D.red_gate_surge"
      ],
-     "plus": "pb"
-    }
-   ]
-  },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.refined_imperishable_husk": {
-   "text_sha256": "be5f1ff767b30413f5b7af59236c5f0d7456a1bd17ac47d358b5b7d8810694eb",
-   "effects": [],
-   "options": [],
-   "modifier": null,
-   "activation": {
-    "economy": "passive"
-   },
-   "range": {
-    "kind": "self"
-   },
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant"
-   },
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
-   "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "foundation.heaven_devouring_shedding_womb_v0_2B.shedding_husk_surge"
-     ],
-     "effects": [
+     "first": [
       {
-       "type": "resistance",
+       "type": "remove_condition",
        "applies_to": "self",
-       "damage_types": [
-        "necrotic",
-        "poison"
+       "conditions": [
+        "grappled",
+        "restrained"
        ],
-       "duration": "until_start_of_your_next_turn"
+       "count": "all"
       }
      ]
     }
    ]
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.perfected_imperishable_heaven_womb": {
-   "text_sha256": "cfe5aee70e25393363598a08dc87c26bc2c4958e8a10f1390e818fbfefb3b7c6",
+  "foundation.nine_red_gates_body_v0_2D.refined_gate_momentum": {
+   "text_sha256": "44e588ab25ecd46dc7b83ea0b8556c4299dc35cae69c187ab543561824e180fc",
+   "effects": [],
+   "options": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant"
+   },
+   "target": null,
+   "after": null,
+   "min_cp_cost": null,
+   "min_cl": null,
+   "weapon_delivery": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "foundation.nine_red_gates_body_v0_2D.red_gate_crush",
+      "foundation.nine_red_gates_body_v0_2D.red_gate_surge"
+     ],
+     "plus": "pb"
+    },
+    {
+     "of": [
+      "foundation.nine_red_gates_body_v0_2D.shoulder_gate"
+     ],
+     "rows": {
+      "damage_modifier": {
+       "formula": "key+pb"
+      }
+     }
+    }
+   ]
+  },
+  "foundation.nine_red_gates_body_v0_2D.perfected_nine_gates_slam_shut": {
+   "text_sha256": "1ea2dd448814079fef47b14d35af6f12c1ac8feced5fefb94b13c97b117e62d7",
    "effects": [
     {
      "type": "temp_hp",
@@ -258,8 +280,8 @@
     },
     {
      "type": "state",
-     "name": "Imperishable Heaven Womb",
-     "label": "Imperishable Heaven Womb",
+     "name": "Nine Gates",
+     "label": "Nine Gates",
      "applies_to": "self",
      "duration": "one_minute"
     },
@@ -267,12 +289,12 @@
      "type": "on_event",
      "event": "own_turn_start",
      "by": "self",
-     "while": "Imperishable Heaven Womb",
+     "while": "Nine Gates",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "resource_id": "resource:foundation.devoured_origin_spark",
+       "resource_id": "resource:foundation.red_gate_pulse",
        "flat": 1,
        "resource_expires": "end_of_next_turn"
       }
@@ -293,9 +315,14 @@
         {
          "type": "save",
          "applies_to": "target",
-         "ability": "con",
+         "ability": "str",
          "dc": "technique_save_dc",
          "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          },
           {
            "type": "damage",
            "applies_to": "target",
@@ -304,14 +331,8 @@
             "sides": 6
            },
            "damage_types": [
-            "necrotic"
+            "bludgeoning"
            ]
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "amount": "none",
-           "expires_on": "END_OF_CURRENT_TURN"
           }
          ]
         }
@@ -356,8 +377,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.devouring_womb_frame": {
-   "text_sha256": "3670caa3d013f5b9f163f95b502b63313de462fd1e2f9e991d7ac2f8bfdcf005",
+  "foundation.nine_red_gates_body_v0_2D.red_gate_frame": {
+   "text_sha256": "87d3c66a9572af8d6cc435c153a166e356c1b43ac443f54204db0c5719d61d21",
    "effects": [],
    "options": [],
    "modifier": null,
@@ -380,8 +401,8 @@
    "weapon_delivery": null,
    "automation_coverage": "FULL"
   },
-  "foundation.heaven_devouring_shedding_womb_v0_2B.generate_devoured_origin_spark": {
-   "text_sha256": "9eefda79321c30e5f1710e3b9d8a8f8cf9445946b1c5aa46f343883ba4b39d65",
+  "foundation.nine_red_gates_body_v0_2D.generate_red_gate_pulse": {
+   "text_sha256": "103838cb387ad9d081ac0ef789882f077d835ab378d3a18d0d4fec61e7df1d78",
    "effects": [],
    "options": [],
    "modifier": null,

@@ -13,7 +13,7 @@
     "painted": ["Rakshasa Bazaar", "Saptasetu", "Nagapora", "Garudanest", "Varanasi", "Kalingapura", "Taihwa", "Pratishthana", "Vaishali", "Rajagriha", "Ujjaya", "Tasila", "Kundavana", "Pushpusti", "Sudarshana", "Kushasthala", "Dantapura", "Nandigrama", "Kanchanagrri", "Tamralaya", "Lohapattana", "Patalakosha", "Sindhuvara", "Ratradwipa"],
     "lost": {"Kingdom of the Monkeys": "jambudvipa", "The Library That Is Burning": "world"},
     "sheet": {"name": "Painted Map of Jambudvipa", "value_gt": 40, "text": "The land with its cities, on cotton stiff with paint. Round each wall runs one line in the colour of that city's law, and the map maker has written beside it what one must not do there."},
-    "none": "God-Dealer Potti in Banyan Market sells painted ones, dear, with a god thrown in. A map maker went to the Kingdom of the Monkeys to put it on his, and the monkeys have it now.",
+    "none": "God-Dealer Potti in Banyan Market at Navadvara sells painted ones, dear, with a god thrown in. A map maker went to the Kingdom of the Monkeys to put it on his, and the monkeys have it now.",
     "by": "by river boat and ox cart, from pilgrims' inn to pilgrims' inn",
     "gate": "20 | 1 | one for each of its nine gates, and they are not on speaking terms | Whoever has broken their word today puts it right aloud, under the arch, before they pass. The fourth gate is shut at dusk already, and people do not care to say why. | It calls from the fields in voices that one knows, and asks to be let in because it is cold. In the morning neat footprints stand before the gates in a queue.",
     "works": "they rowed, carried a rich pilgrim's bed after him and washed pots in every inn on the way"
@@ -239,17 +239,17 @@
   ],
   "wakings": [
     "{name} went into the river to wash before sunrise and was found against the steps by the barbers, who have finished the shave they had begun on somebody else and are now looking for a relative.",
-    "a wager was made at the Dice Porch, for a life, and everybody had thought that the next one was meant. {name} is lying across two benches, and the witnesses are disputing the wording.",
+    "a wager was made over dice, for a life, and everybody had thought that the next one was meant. {name} is lying across two benches, and the witnesses are disputing the wording.",
     "{name} ate from the plate that had been set out for a dead uncle. A crow is sitting on the body's chest, and is being asked for its view.",
     "a coconut fell on {name}, out of a palm that belongs to a judge. The judge's man has brought a garland and a paper to sign.",
-    "{name} drank a dream out of a stoppered jar behind Banyan Market, and it was one in which somebody drowns. There is water on the floor. The seller is wringing out his hat.",
-    "an elephant at the quay stepped back, and {name} was behind her. She has not moved since then, and is holding a fan over the body with her trunk.",
-    "{name} lay down in the Pilgrims' Shed with a small cough. In the morning Grandmother Ponni hit the bed frame with the ladle, as she does, and then stopped hitting it.",
+    "{name} drank a dream out of a stoppered jar behind the market, and it was one in which somebody drowns. There is water on the floor. The seller is wringing out his hat.",
+    "an elephant in the lane stepped back, and {name} was behind her. She has not moved since then, and is holding a fan over the body with her trunk.",
+    "{name} lay down in a pilgrims' shed with a small cough. In the morning the old woman who keeps it hit the bed frame with the ladle, as she does, and then stopped hitting it.",
     "{name} tried to hold a breath from one meal to the next, as the wrestlers do. The wrestlers are sitting around the body in a ring and are proud of the attempt.",
-    "somebody whispered a former life into {name}'s ear at the Birth Office, and the heart stopped at once. The clerk is writing down the hour, and asks whether it is with one l or with two.",
+    "somebody whispered a former life into {name}'s ear at the birth office, and the heart stopped at once. The clerk is writing down the hour, and asks whether it is with one l or with two.",
     "{name} slept outside the wall for one night, on the bank, because of a girl's laughter. Whatever had laughed left the body on a bare doorstep, folded.",
     "a monkey with a licence threw a roof tile at a colleague, and it was {name} whom it met. A small crowd is telling the monkey what its next life will be like.",
-    "{name} climbed one of the dismissed gods to put a garland on it, and it bowed. The keeper of the yard has set it upright again and is scolding it."
+    "{name} climbed a god that its temple had dismissed, to put a garland on it, and it bowed. The keeper of the yard has set it upright again and is scolding it."
   ],
   "corners": [
     "The Street of Left Sandals: one cobbler beside the other, and each of them makes only the one foot and is not on speaking terms with those across the way",

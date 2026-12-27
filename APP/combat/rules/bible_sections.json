@@ -51,924 +51,924 @@
     "59": {
       "line_start": 59,
       "line_end": 66,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "a532da2ae5d026f74d1cc46bc7df5b5b795c64e11dc4ba0ab6a86ce840f983d0",
       "text": "### METHOD-001 — Outer Gate Root Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Open Sect Basic (available at start without special access)\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Baseline — no modifier\n- **Foundation Shape:** Open — no specific Foundation theme\n\nThe Outer Gate Root Method is the basic cultivation practice taught to new disciples."
     },
     "68": {
       "line_start": 68,
       "line_end": 75,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "57c2e329e99d6a9596582e9cdadfdac280c16f36726e3247bc5678c6b12bb41c",
       "text": "### METHOD-003 — River-Vein Returning Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible water, healing, recovery, or flow-based breakthrough checks\n- **Foundation Shape:** Compatible — River, Water, Healing, Qi, Meridians\n\nThe River-Vein Returning Method teaches circulation as a returning current."
     },
     "77": {
       "line_start": 77,
       "line_end": 84,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "894a429fa12e9ef28c9e455f7d69e68e50b3625cece6148bb93e49e8604db358",
       "text": "### METHOD-008 — Clear Spring Pulse Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Corrective (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Corrective — +PB to breakthrough checks made to repair deviation, hidden injury, unstable Foundation, or wrong-route circulation issues\n- **Foundation Shape:** Corrective — Healing, Water, Meridians, Recovery, Foundation Repair\n\nThe Clear Spring Pulse Method teaches the cultivator to find impurities by listening to the pulse of circulation."
     },
     "86": {
       "line_start": 86,
       "line_end": 93,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "29ca7c32854e82249752c1d0df77bba580ba8284046e28879f9e1e9d304af820",
       "text": "### METHOD-010 — Jade Talisman Counting Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible talisman, formation, calculation, scripture, or ritual-precision breakthroughs\n- **Foundation Shape:** Compatible — Talismans, Formations, Scripture, Precision, Qi\n\nThe Jade Talisman Counting Method trains the cultivator to count breath, stroke, angle, and timing until power can be written without waste."
     },
     "95": {
       "line_start": 95,
       "line_end": 102,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "0365e0a70c45cfd2d015ea4e8c86194b563b1f8712665e350fd40d837f534891",
       "text": "### METHOD-012 — Bitter Root Medicine Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Corrective (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Corrective — +PB to breakthrough checks made to repair poison, disease, toxin, or medicinal-route injury\n- **Foundation Shape:** Corrective — Healing, Poison, Disease, Body, Recovery\n\nThe Bitter Root Medicine Method teaches that medicine and poison are separated by measure, timing, and constitution."
     },
     "104": {
       "line_start": 104,
       "line_end": 111,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "473fc2d88f5800cbeee6f89b0f3116684d39a3dc70ccc2fe18c7188fb51ba31e",
       "text": "### METHOD-015 — Black Sand Burial Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible sand, earth, shadow, burial, or resilience breakthroughs; –PB to incompatible river, open sky, or radiance breakthroughs\n- **Foundation Shape:** Compatible — Sand, Earth, Shadow, Tomb, Resilience\n\nThe Black Sand Burial Method teaches the cultivator to hide breath like a body beneath dunes."
     },
     "113": {
       "line_start": 113,
       "line_end": 120,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1c3cc2265ee663b2a7384fd5ded36f0d735b0686e8071225f4426edacc6fe7a9",
       "text": "### METHOD-017 — Verdant Root Renewal Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible wood, healing, growth, root, or recovery breakthroughs\n- **Foundation Shape:** Compatible — Wood, Healing, Body, Qi, Root, Renewal\n\nThe Verdant Root Renewal Method teaches the cultivator to grow like a root system: slow, interwoven, and difficult to destroy completely."
     },
     "122": {
       "line_start": 122,
       "line_end": 129,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e2d0dab5730b9bd1ac7675c400f6a9734584a146e097fdb04cd6166c96c20096",
       "text": "### METHOD-019 — Seven-Star Formation Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible formation, star, geometry, ritual-order, or calculation breakthroughs\n- **Foundation Shape:** Focused — Formations, Stars, Scripture, Precision, Qi\n\nThe Seven-Star Formation Method trains breath and thought through repeated spatial patterning."
     },
     "131": {
       "line_start": 131,
       "line_end": 138,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "46f5d0ac179add728eb9357394152b3c11bd1adcbf82ee4964e86414301a2ec4",
       "text": "### METHOD-023 — Lotus Mercy Pulse Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Corrective (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Corrective — +PB to breakthrough checks made to repair healing-route deviation, unstable Foundation, hidden injury, or unstable life-force circulation\n- **Foundation Shape:** Corrective — Healing, Life, Lotus, Spirit, Recovery\n\nThe Lotus Mercy Pulse Method teaches the cultivator to listen before correcting."
     },
     "140": {
       "line_start": 140,
       "line_end": 147,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "6b466987a56cfd4359d6d3a98bb9fad039fbd0bb12971a83635ae2eea700a9da",
       "text": "### METHOD-024 — Candle-Wax Severance Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible wax, flame, destruction, severance, or vow-ending breakthroughs; –PB to incompatible renewal, healing, or gentle-growth breakthroughs\n- **Foundation Shape:** Focused — Wax, Fire, Destruction, Ritual, Severance\n\nThe Candle-Wax Severance Method teaches that some routes must be melted, cut, and sealed before a new shape can hold."
     },
     "149": {
       "line_start": 149,
       "line_end": 156,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d817f0ca917e7efa31c752401d411cb4f525a09a90d8740ef4cf3297d514aec6",
       "text": "### METHOD-028 — Silent Needle Meridian Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Corrective (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Corrective — +PB to breakthrough checks made to repair meridian injury, hidden injury, poison-route deviation, or precision-circulation failure\n- **Foundation Shape:** Corrective — Meridians, Medicine, Poison, Precision, Healing\n\nThe Silent Needle Meridian Method teaches that the smallest route may decide the whole body."
     },
     "158": {
       "line_start": 158,
       "line_end": 165,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "2fd5cfa421500aa91a00751283e90a86fbb0b7d5a35af2564b0a9e2a0b539266",
       "text": "### METHOD-032 — Hollow Gourd Storage Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible storage, containment, alchemy, preservation, or careful-circulation breakthroughs; –PB to incompatible explosive, reckless, or overburning breakthroughs\n- **Foundation Shape:** Compatible — Storage, Alchemy, Qi, Travel, Preservation\n\nThe Hollow Gourd Storage Method teaches the cultivator to preserve what others waste."
     },
     "167": {
       "line_start": 167,
       "line_end": 174,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "92bfa6dcdb28b33c328e8c9288ca48fb65151b10c94f5520bf3f51adf594665d",
       "text": "### METHOD-034 — Ruin-Seal Destruction Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Severe — +2 × PB to compatible destruction, unmaking, ruin, siege, or anti-barrier breakthroughs; –2 × PB to incompatible healing, preservation, or gentle-growth breakthroughs\n- **Foundation Shape:** Focused — Destruction, Unmaking, Force, Fire, Earth\n\nThe Ruin-Seal Destruction Method trains the cultivator to study how structures fail."
     },
     "176": {
       "line_start": 176,
       "line_end": 183,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9fed62b0d14f02f2b4c0a674b260839266eb77407bd5c33a5401045eed9a30cf",
       "text": "### METHOD-039 — Clear Thread Qiweaving Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible qiweaving, thread, talisman, formation, scripture, or technique-shaping breakthroughs\n- **Foundation Shape:** Compatible — Qiweaving, Thread, Talismans, Formations, Qi\n\nThe Clear Thread Qiweaving Method teaches the cultivator to handle qi like a line that must not knot."
     },
     "185": {
       "line_start": 185,
       "line_end": 192,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "4f74a817f6c7c3170d557e0e9e6b3ebca4b8545096b3acd912ee8a0ee1ba9335",
       "text": "### METHOD-044 — Hidden Snow Yin Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible yin, ice, moon, preservation, hidden vitality, or stillness breakthroughs; –PB to incompatible yang, fire, thunder, or exuberant life breakthroughs\n- **Foundation Shape:** Focused — Yin, Ice, Moon, Shadow, Spirit\n\nThe Hidden Snow Yin Method teaches the cultivator to keep life quiet."
     },
     "194": {
       "line_start": 194,
       "line_end": 201,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "49783bac5e7aa74e6b5b4e2bbe044bfee2aaaefa520f1ce9508fe142095a00ac",
       "text": "### METHOD-048 — Ten Thousand Names Sect Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible sect stewardship, oath, record, name, institution, or lineage-management breakthroughs\n- **Foundation Shape:** Compatible — Sect Stewardship, Karma, Fate, Talismans, Formations\n\nThe Ten Thousand Names Sect Method teaches that a sect is also a body: names are bones, duties are meridians, and records are circulation."
     },
     "203": {
       "line_start": 203,
       "line_end": 210,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "3f6230eb67300bb37380cab2690393eae16e2be6c022337f0cce0f9a97edca7b",
       "text": "### METHOD-049 — Plague-Seed Disease Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible disease, poison, medicine, corruption, survival, or impurity breakthroughs; –PB to incompatible purity, radiance, lotus, or life or purification breakthroughs\n- **Foundation Shape:** Focused — Disease, Poison, Medicine, Body, Spirit\n\nThe Plague-Seed Disease Method teaches the cultivator to study sickness as a route with roots, seeds, carriers, and seasons."
     },
     "212": {
       "line_start": 212,
       "line_end": 219,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d6710b52107df8fdb27e9c67843b3b443e8eb46807fd3fea731a2bf5066150a0",
       "text": "### METHOD-050 — Hundred Blossom Renewal Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible flower, beauty, life, verdant, healing, or renewal breakthroughs\n- **Foundation Shape:** Compatible — Flowers, Beauty, Life, Verdant Growth, Healing\n\nThe Hundred Blossom Renewal Method teaches the cultivator to advance by seasons rather than force."
     },
     "221": {
       "line_start": 221,
       "line_end": 228,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9673764708904f44bbabf47b0905a9de8568df42b60bc87c02d55ccd7cecd537",
       "text": "### METHOD-053 — Jade-Current Imbuement Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible imbuement, weapon-channel, talisman, blacksmith, qiweaving, or vessel breakthroughs\n- **Foundation Shape:** Compatible — Imbuement, Weapons, Blacksmith, Talismans, Qi\n\nThe Jade-Current Imbuement Method teaches the cultivator to move power into vessels without spilling identity."
     },
     "230": {
       "line_start": 230,
       "line_end": 237,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "c6164b78948d604453970b9a64d2b8913d4487e9073e06dc3a1557055db755bb",
       "text": "### METHOD-054 — Molten Core Magma Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Severe — +2 × PB to compatible magma, fire, earth, furnace, pressure, or molten-core breakthroughs; –2 × PB to incompatible water, ice, stillness, or spirit breakthroughs\n- **Foundation Shape:** Focused — Magma, Fire, Earth, Metal, Furnace\n\nThe Molten Core Magma Method teaches the cultivator to endure transformation before releasing it."
     },
     "239": {
       "line_start": 239,
       "line_end": 246,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "742219be4836f233866233a10759421d94bffc55f746f4ac28ad12872a2912b0",
       "text": "### METHOD-056 — Dawn-Crown Radiance Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible radiance, purification, dawn, courage, protection, or yang breakthroughs; –PB to incompatible shadow, disease, grave, or hidden path breakthroughs\n- **Foundation Shape:** Focused — Radiance, Yang, Fire, Life, Protection\n\nThe Dawn-Crown Radiance Method teaches the cultivator to refine power by making it visible."
     },
     "248": {
       "line_start": 248,
       "line_end": 255,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b3408374099cfd66aa8fa73ad6ef5f2bc4db825b4fc17ab46f0ef9cb87aacf58",
       "text": "### METHOD-062 — Folded Door Space Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Severe — +2 × PB to compatible space, threshold, storage, boundary, or distance-law breakthroughs; –2 × PB to incompatible rooted, oath-fixed, or rooted body breakthroughs\n- **Foundation Shape:** Focused — Space, Void, Storage, Formations, Threshold\n\nThe Folded Door Space Method teaches the cultivator to notice where distance has seams."
     },
     "257": {
       "line_start": 257,
       "line_end": 264,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "0da9d61ee23312153d8fae8da4751e69c0c7d202ffc3c4ababd0e7fd5004bc14",
       "text": "### METHOD-064 — Hidden Snare Trap Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible trap, hunting, preparation, formation, snare, or terrain-reading breakthroughs\n- **Foundation Shape:** Compatible — Trap, Formations, Scoundrel, Hunting, Terrain\n\nThe Hidden Snare Trap Method teaches the cultivator to prepare the battlefield before power is visible."
     },
     "266": {
       "line_start": 266,
       "line_end": 273,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9dfa88c1446b8a60c0cb2f1253d8b6ed9ff340789b23995b7026724f896da960",
       "text": "### METHOD-072 — Frozen Lake Ice Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible ice, water, yin, preservation, stillness, or cold-breath breakthroughs\n- **Foundation Shape:** Focused — Ice, Water, Yin, Stillness, Spirit\n\nThe Frozen Lake Ice Method teaches the cultivator to let motion disappear beneath a calm surface."
     },
     "275": {
       "line_start": 275,
       "line_end": 282,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "26e2444a29d28ec50c08aa549a2db507c6701278e1e9fac166ceb0fc55bda513",
       "text": "### METHOD-076 — Deep Tide Returning Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible water, river, tide, rain, healing, or adaptation breakthroughs\n- **Foundation Shape:** Compatible — Water, Flowing River, Weather, Healing, Spirit\n\nThe Deep Tide Returning Method teaches the cultivator that retreat and return are the same motion seen at different times."
     },
     "284": {
       "line_start": 284,
       "line_end": 291,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "c7c92d3f18d814453549738d4f491fd798839f5d1f78f24d6c88883702cee6b8",
       "text": "### METHOD-077 — Brass Cauldron Refinement Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible alchemy, cauldron, medicine, poison, pill, or refinement breakthroughs\n- **Foundation Shape:** Focused — Alchemy, Fire, Medicine, Poison, Healing\n\nThe Brass Cauldron Refinement Method teaches the cultivator to think like a furnace before touching one."
     },
     "293": {
       "line_start": 293,
       "line_end": 300,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1e66f1b614ed3e7659c661ce1780ba6b7c8ed539465015cb943bbbc7b7a4dc7d",
       "text": "### METHOD-079 — Cloud Herd Weather Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible weather, cloud, rain, wind, lightning, or seasonal breakthroughs; –PB to incompatible cave, stillness, cave, or earth breakthroughs\n- **Foundation Shape:** Compatible — Weather, Water, Air, Lightning, Harvesting and Gathering\n\nThe Cloud Herd Weather Method teaches the cultivator to guide changing pressure rather than command it crudely."
     },
     "302": {
       "line_start": 302,
       "line_end": 311,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9331b13eab0df2ac591ee12a70011e0705f23d360923b6e9062b6ce3131b83a6",
       "text": "### METHOD-086 — Broken Bridge Returning Method\n**Granted Path(s):** Qi Cultivation (min Complete diagnosis milestone before first Qi AP; complete correction milestone before Realm entry.) · **Routing:** Transitional (milestone locked) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Correction Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization\n- **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.\n\nFor somebody whose qi has gone wrong. Walk the old road of your breath backwards, a finger's breadth a day, and stop wherever it hurts. There the channel is bound up, as a broken bridge is with rope, and when it bears you go on. What you have learned stays with you. From here on everything you gather flows into your qi."
     },
     "313": {
       "line_start": 313,
       "line_end": 320,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9df1378ae91c1bd745c66bcb7f2cdafc0ba3f55be289d4278852ad42b09bd691",
       "text": "### METHOD-088 — Three Treasures Returning-to-Source Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Rare Internal Alchemy Lineage\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible Source, Qiweaving, Life, Yin, Yang, or staged-refinement breakthroughs\n- **Foundation Shape:** Focused — Source, Qiweaving, Life, Yin, Yang\n\nThe Three Treasures Returning-to-Source Method treats essence, breath, and spirit as successive phases of one Qi Cultivation discipline."
     },
     "322": {
       "line_start": 322,
       "line_end": 329,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b8b24a51c6f8d57e17abc6ab1b6a0179bfc9b599636f37f9e62f2d3527df841e",
       "text": "### METHOD-089 — Guarding the One Primordial Breath Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Restricted Quietist Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible Source, Qiweaving, Protection, stillness, unity, or centered-circulation breakthroughs\n- **Foundation Shape:** Focused — Source, Qiweaving, Protection, Stillness\n\nThe Guarding the One Primordial Breath Method gathers attention and circulation around a single unbroken center."
     },
     "331": {
       "line_start": 331,
       "line_end": 338,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8fc2f750ebefa3beb2ae77c54da3d0bedbcb214d11770a7b1cb42a8abe8eb54f",
       "text": "### METHOD-090 — Embryonic Breath Cinnabar Field Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Rare Secluded Breath Lineage\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible Qiweaving, Life, Water, Yin, Source, containment, or inward-breath breakthroughs; −PB to incompatible reckless-output breakthroughs\n- **Foundation Shape:** Focused — Qiweaving, Life, Water, Yin, Source\n\nThe Embryonic Breath Cinnabar Field Method imagines the lower inner field as a sealed cradle in which Qi is nourished before release."
     },
     "340": {
       "line_start": 340,
       "line_end": 347,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "ed41db9fa1b92c6ee744f19de727a3dd6898e02f28daf3d9d8ece64355f2e569",
       "text": "### METHOD-092 — Kan-Li Reversal Furnace Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Restricted Internal Alchemy Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take −PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Severe — +2 × PB to compatible Fire, Water, Yin, Yang, Alchemy, Qiweaving, reversal, or furnace breakthroughs; −2 × PB to incompatible one-sided elemental breakthroughs\n- **Foundation Shape:** Transformative — Fire, Water, Yin, Yang, Alchemy, Qiweaving\n\nThe Kan-Li Reversal Furnace Method circulates water and fire through a deliberately reversed inner order so each tempers the excess of the other."
     },
     "349": {
       "line_start": 349,
       "line_end": 356,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "97a24ec78b67a89f1c779271acd01115ea4856abb1da3a0d8495a2396744f4d6",
       "text": "### METHOD-093 — Five Breaths Guiding-and-Expelling Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Physician or Breath Teacher\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Corrective — +PB to relevant repair or correction breakthrough checks involving circulation, Disease, Poison, Life, Water, Air, or Qiweaving\n- **Foundation Shape:** Corrective — Air, Water, Life, Disease, Poison, Qiweaving\n\nThe Five Breaths Guiding-and-Expelling Method diagnoses circulation by the quality, direction, and seasonal character of five symbolic breaths."
     },
     "358": {
       "line_start": 358,
       "line_end": 365,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "c3b3f3daa70418e0422234f8b505c1a4fc3a469a1bf419a07d833db15c5739f1",
       "text": "### METHOD-094 — Four Seasons Meridian Calendar Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Calendar or Observatory Lineage\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible Weather, Stars, Verdant Growth, Life, Water, Fire, season, or cyclical-refinement breakthroughs\n- **Foundation Shape:** Compatible — Weather, Stars, Verdant Growth, Life, Water, Fire\n\nThe Four Seasons Meridian Calendar Method changes circulation emphasis with spring growth, summer expansion, autumn contraction, and winter storage."
     },
     "367": {
       "line_start": 367,
       "line_end": 374,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d3b2055fbcab85adf691ec7409c6091c42fceac3e0896b5ae6f6434fbc5e2e4f",
       "text": "### METHOD-095 — Earth-Pulse Geomantic Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Restricted Geomancer or Sect Architecture Lineage\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible Earth, Formations, Space, Stars, Water, terrain, or geomantic breakthroughs\n- **Foundation Shape:** Focused — Earth, Formations, Space, Stars, Water\n\nThe Earth-Pulse Geomantic Method reads terrain as a circulation body: ridges are bones, watercourses are vessels, and constructed arrays are deliberate acupuncture."
     },
     "376": {
       "line_start": 376,
       "line_end": 383,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "0c4b1a2b548ee087ee69a7443fff37d969d5245c8d3befb18f97ed5fe52357a8",
       "text": "### METHOD-096 — Thunder Register Exorcist Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Restricted Ritual Register Lineage\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Harsh — +PB to compatible Talismans, Lightning, Radiance, Protection, Qiweaving, register, or exorcism breakthroughs; −PB to incompatible anonymous or improvised spirit coercion\n- **Foundation Shape:** Focused — Talismans, Lightning, Radiance, Protection, Qiweaving\n\nThe Thunder Register Exorcist Method refines Qi through written registers, ritual names, and thunder-marked commands used to confront hostile spirits and corrupt influences."
     },
     "385": {
       "line_start": 385,
       "line_end": 392,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8894d209ae26078b199cba8dd7dca46851b4236698898f62cf6b80edffe33e6f",
       "text": "### METHOD-097 — Sword-Heart Breath-Thread Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Rare Sword Sect Inner Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible Sword, Qiweaving, Air, Force, Piercing Needle, sword-intent, or breath-thread breakthroughs; −PB to incompatible brute-force weapon breakthroughs\n- **Foundation Shape:** Focused — Sword, Qiweaving, Air, Force, The Piercing Needle\n\nThe Sword-Heart Breath-Thread Method condenses Qi into a continuous line linking breath, intent, weapon, and target."
     },
     "394": {
       "line_start": 394,
       "line_end": 401,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8b082328580d7485f69e4888b85780d96bf8eca4e774e16ff18784706ea2b202",
       "text": "### METHOD-098 — Golden Elixir Nine-Refinement Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sovereign Internal Alchemy Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Severe — +2 × PB to compatible Alchemy, Source, Life, Fire, Water, Yin, Yang, or repeated-refinement breakthroughs; −2 × PB to incompatible rushed or externally substituted breakthroughs\n- **Foundation Shape:** Transformative — Alchemy, Source, Life, Fire, Water, Yin, Yang\n\nThe Golden Elixir Nine-Refinement Method repeatedly condenses, dissolves, and recombines the cultivator’s inner current until a stable elixir-pattern emerges."
     },
     "403": {
       "line_start": 403,
       "line_end": 410,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "08ec6b3264c4b0c870c72a0fb53d0fcfe588223fcc4033d0d1038693c0ce283b",
       "text": "### METHOD-099 — Ninefold Cloud-Sea Circulation Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Major Orthodox Sect Method\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible Air, Water, Weather, Qiweaving, cloud-sea, or broad-circulation breakthroughs; −PB to incompatible narrow-channel precision breakthroughs\n- **Foundation Shape:** Compatible — Air, Water, Weather, Qiweaving\n\nThe Ninefold Cloud-Sea Circulation Method builds nine broad circulation basins that feed one another like cloud banks over an inland sea."
     },
     "412": {
       "line_start": 412,
       "line_end": 419,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "2a63e7428b2be449f39eec15e1b57027572bfd9a37d5760226a32b4e8e24a3ed",
       "text": "### METHOD-100 — Azure Wood Spring-Rising Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common Forest or Village Lineage\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible Verdant Growth, Life, Harvesting, Water, spring, wood-qi, or renewal breakthroughs\n- **Foundation Shape:** Compatible — Verdant Growth, Life, Harvesting Gathering, Water\n\nThe Azure Wood Spring-Rising Method draws Qi upward through a root-and-shoot circulation pattern."
     },
     "421": {
       "line_start": 421,
       "line_end": 428,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "36ecdd76420649751d3e7c9543b6bd1344672d999ca773bca3d7b0adc8b5757d",
       "text": "### METHOD-101 — White Metal Lung-Circuit Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Breath or Metal-Qi Lineage\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible Metal, Air, Sound, Protection, breath-circuit, contraction, or autumn breakthroughs; −PB to incompatible uncontrolled expansion breakthroughs\n- **Foundation Shape:** Focused — Metal, Air, Sound, Protection\n\nThe White Metal Lung-Circuit Method refines Qi through measured intake, contraction, resonance, and release."
     },
     "430": {
       "line_start": 430,
       "line_end": 437,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "a443eb3712ebdb2dc36b9f2aab5c915c2216bfea5b52df4bfee11894d30356e5",
       "text": "### METHOD-102 — Yellow Court Centering Method\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Orthodox Inner Court Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible Earth, Formations, Protection, Qiweaving, Source, centering, or harmonization breakthroughs\n- **Foundation Shape:** Focused — Earth, Formations, Protection, Qiweaving, Source\n\nThe Yellow Court Centering Method establishes a stable inner center from which other currents can be measured without being merged."
     },
     "439": {
       "line_start": 439,
       "line_end": 448,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "bfb02372cd0da2050a8c7cee3538a8b4bd499fb85bf440ee08dc28f8b98ad119",
       "text": "### METHOD-131 — Magma-Vein Patience\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible Magma, Earth, Gravity, or banked Fire breakthrough checks\n- **Foundation Shape:** Focused — Rift-Furnace Blood, Jade Furnace Meridian, Falling-Star Weight, Furnace Heart Record; strained with cores that have to vent between breaths.\n- **Circulation: Leave the Flue Shut:** End your turn with at least 1 Qi left and without having spent Qi on that turn. The first time you damage a hostile creature on your next turn, it takes PB d4 additional Fire damage. This works once per round. You can spend Qi on the blow that lets the heat out.\n- **Great Circulation: A Crust Thin as Paper:** Leave the Flue Shut now deals PB d6 instead of PB d4. The creature struck bears a Crust Mark until the start of your next turn. Once per round, when a hostile creature with your Crust Mark moves willingly, the crust breaks and it takes PB d4 Fire damage.\n\nIn the last hour before dawn the bathhouse keeper hands you a clay pipe with the far end stopped. Breathe into it until the plug softens. If it comes out, you get the cold bath. The old keepers have spent thirty winters drawing hot water from the same bare hillside and still leave a little heat in it for the morning."
     },
     "450": {
       "line_start": 450,
       "line_end": 459,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "719288264e7a49c7db573bffc3e5a7a3bb86405a42e5eba44ebfe444d7443879",
       "text": "### METHOD-132 — Household Hearth Stewardship\n**Granted Path(s):** Qi Cultivation · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible banked fire, shelter, or guardianship breakthrough checks\n- **Foundation Shape:** Focused — Jade Furnace Meridian, Iron Oath Skin, Origin-Spirit Body, Candle-Flesh Body; strained with practices that feed a fire by burning through the household stores.\n- **Circulation: First Bowl of the Day:** When you roll Initiative, a hearth opens in a 15-foot radius around you. It stays there for 1 minute, even if you leave. Each round, the first member of your side to start a turn in the hearth, including you, gains temporary Hit Points equal to one d4 per point of your Proficiency Bonus + your Path key ability modifier.\n- **Great Circulation: Hot Coals for the Uninvited:** Once per round, when a hostile creature within 30 feet of you damages you or an ally standing in your hearth, the coals leap out at the attacker. It takes Fire damage equal to one d6 per point of your Proficiency Bonus. You need not be in the hearth yourself.\n\nThe kitchen steward hands you the last coal at night in a scoop of ash. Hold it between your palms until dawn, feeding it a breath at a time. If it dies, you have to knock on a neighbour's door before breakfast. An old steward can walk into a strange house in the dark and tell how many mouths it feeds by the warmth of the stove."
     },
     "503": {
       "line_start": 503,
       "line_end": 510,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "126aca08c473e96d2293cdbca3347534ec109d50889339438839acb629a614c9",
       "text": "### METHOD-002 — Ash-Breath Furnace Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible fire, ash, forge, furnace, or body-tempering breakthrough checks; –PB to incompatible water, ice, dream, or spirit, dream, or stillness breakthrough checks\n- **Foundation Shape:** Focused — Fire, Ash, Metal, Earth, Furnace, Body Tempering\n\nThe Ash-Breath Furnace Method teaches a cultivator to breathe through heat, smoke, pressure, and exhaustion."
     },
     "512": {
       "line_start": 512,
       "line_end": 519,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b5ee5c691abbc30340465c39ac20300ce0a4ad2586ff8737b5cc478a8edfb436",
       "text": "### METHOD-004 — Mountain Root Stillness Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible earth, mountain, resilience, stillness, or defensive breakthroughs\n- **Foundation Shape:** Focused — Earth, Mountain, Body, Stillness, Defense\n\nThe Mountain Root Stillness Method teaches the cultivator to become difficult to move in body, mind, and route."
     },
     "521": {
       "line_start": 521,
       "line_end": 528,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e718fa797cc64ea233fd176034afd617604b8c3f3d0c4e994f8431cf5f07c495",
       "text": "### METHOD-006 — Thousand Step Wind Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible wind, air, movement, or light-body breakthroughs; –PB to incompatible rooted, heavy, or sealed-route breakthroughs\n- **Foundation Shape:** Compatible — Wind, Air, Movement, Body, Travel\n\nThe Thousand Step Wind Method teaches the cultivator to let breath and step move together."
     },
     "530": {
       "line_start": 530,
       "line_end": 537,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "ff01b923152ed9f83f9a1f1fd70800132f67332f1a26aa256adbdc03451ea1ad",
       "text": "### METHOD-007 — Iron Meridian Hammer Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible metal, impact, armor, weapon, or body-tempering breakthroughs; –PB to spirit, dream, or water breakthroughs\n- **Foundation Shape:** Focused — Metal, Body, Armor, Weapon, Resilience\n\nThe Iron Meridian Hammer Method treats the meridians as metal to be forged by impact."
     },
     "539": {
       "line_start": 539,
       "line_end": 546,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8c6517f17d37bd26c6631d4ff1f6801bf2f398b74eaecd69d64b4ec78800857e",
       "text": "### METHOD-013 — Thunder Drum Marrow Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Severe — +2 × PB to compatible thunder, storm, marrow, rhythm, or battlefield breakthroughs; –2 × PB to incompatible stillness, dream, spirit or stillness breakthroughs\n- **Foundation Shape:** Focused — Thunder, Storm, Body, Marrow, Battlefield\n\nThe Thunder Drum Marrow Method pounds breath and pulse into one rhythm."
     },
     "548": {
       "line_start": 548,
       "line_end": 555,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8a97f366468f2a438151befebe091bc813040e8165b07975ac076e6819f9adb2",
       "text": "### METHOD-014 — White Crane Cloud Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible wind, air, poise, balance, or light-body breakthroughs\n- **Foundation Shape:** Compatible — Wind, Air, Body, Movement, Poise\n\nThe White Crane Cloud Method teaches lift without panic."
     },
     "557": {
       "line_start": 557,
       "line_end": 564,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "85bb93a0b01b99880b3fa739db8c1b265d32d37ca085c287939b7f509e252a63",
       "text": "### METHOD-018 — Scarlet Vessel Blood Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible blood, wound, vessel, vitality, or body-pressure breakthroughs; –PB to incompatible stillness, spirit, dream, or stillness breakthroughs\n- **Foundation Shape:** Focused — Blood, Body, Vitality, Scars, Lineage\n\nThe Scarlet Vessel Blood Method teaches that blood is not merely life but a route."
     },
     "566": {
       "line_start": 566,
       "line_end": 573,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "51d128a2ca9460f6037534b305230cba6d388ca12d5908c273cc248226075f9d",
       "text": "### METHOD-020 — Golden Bell Marrow Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible protection, body, bell, metal, guarding, or marrow breakthroughs\n- **Foundation Shape:** Focused — Body, Protection, Metal, Sound, Stillness\n\nThe Golden Bell Marrow Method teaches the cultivator to settle breath into the bones until impact rings through the body rather than scattering it."
     },
     "575": {
       "line_start": 575,
       "line_end": 582,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9ae45971400d66de22c12a0b13c7ce3ec83a1d8bdebb95019645374523122d1b",
       "text": "### METHOD-022 — Storm-Lance Sky Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Severe — +2 × PB to compatible storm, lightning, spear, riding, or open sky breakthroughs; –2 × PB to incompatible cave, water, stillness, or scripture breakthroughs\n- **Foundation Shape:** Focused — Storm, Lightning, Spear, Riding, Open Sky\n\nThe Storm-Lance Sky Method teaches breath through charge, wind, and thunder."
     },
     "584": {
       "line_start": 584,
       "line_end": 591,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "814e014b7a758cbe05a3631765ee2cc7da5d1e955b2253b1229f687ad14c7541",
       "text": "### METHOD-027 — Monkey Mind Unbound Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible monkey, movement, trickery, improvisation, or sudden-insight breakthroughs; –PB to incompatible rigid-scripture, sealed-stance, or formal-court breakthroughs\n- **Foundation Shape:** Compatible — Movement, Monkey, Body, Trickery, Forest\n\nThe Monkey Mind Unbound Method teaches the cultivator to stop gripping the route too tightly."
     },
     "593": {
       "line_start": 593,
       "line_end": 600,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e7454eb76f255a13d282d964382c74a380d189c0eb84f1982fa97ea409228481",
       "text": "### METHOD-029 — Red Banner War Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible war, banner, command, morale, or battlefield breakthroughs; –PB to incompatible solitude, hermit, dream, or healing breakthroughs\n- **Foundation Shape:** Compatible — War, Banner, Command, Body, Spirit\n\nThe Red Banner War Method teaches cultivation through command pressure and shared rhythm."
     },
     "602": {
       "line_start": 602,
       "line_end": 609,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "94064d65df0491fbb3bef8694627ae84f8cd1d6a764207238a79c9648a534543",
       "text": "### METHOD-031 — Azure Scale Dragon-Wind Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible air, water, weather, dragon-wind, breath, or body-quality breakthroughs\n- **Foundation Shape:** Focused — Air, Water, Weather, Body, Dragon-Wind\n\nThe Azure Scale Dragon-Wind Method teaches the cultivator to breathe as if the body were a weather front."
     },
     "611": {
       "line_start": 611,
       "line_end": 618,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "a50184efbdbdcb702e8313acc0adf845e7ccbced738c969a3e48c8377b6a6b83",
       "text": "### METHOD-035 — Twin Moon Blades Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible dual wielding, saber, sword, paired-weapon, or moon-rhythm breakthroughs\n- **Foundation Shape:** Compatible — Dual Wielding, Sabers, Sword, Weapons, Body\n\nThe Twin Moon Blades Method teaches the cultivator to breathe in pairs: one hand opens, the other closes; one blade threatens, the other answers."
     },
     "620": {
       "line_start": 620,
       "line_end": 627,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1c9607990e4d325e313ad98f46484ea5d569aff9a6ad6975a8f80465ce614377",
       "text": "### METHOD-038 — Hundred Weapons Index Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible weapons, arsenal, imbuement, blacksmith, metal, or adaptive-weapon breakthroughs\n- **Foundation Shape:** Compatible — Weapons, Imbuement, Blacksmith, Metal, Body\n\nThe Hundred Weapons Index Method teaches the cultivator to classify tools before loving any single one."
     },
     "629": {
       "line_start": 629,
       "line_end": 636,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "72e2331298b6e45249e3ab27d66ce4822ffb9425df685318143d52be915aebf5",
       "text": "### METHOD-043 — Sun-Marrow Yang Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible yang, radiance, fire, life, blood, or vital-heat breakthroughs; –PB to incompatible yin, death, cold-preservation, or void breakthroughs\n- **Foundation Shape:** Focused — Yang, Radiance, Fire, Life, Body\n\nThe Sun-Marrow Yang Method teaches the cultivator to refine warmth through blood, marrow, breath, and will."
     },
     "638": {
       "line_start": 638,
       "line_end": 645,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "de1ac42179087be94a7fffbfbd056b65fa5ea96f9d51132e2d672be6dd8ba6b8",
       "text": "### METHOD-045 — White Tiger Metal-Bone Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible metal, weapon, edge, armor, bone, or White Tiger breakthroughs; –PB to incompatible soft-water, dream, flower, or gentle-healing breakthroughs\n- **Foundation Shape:** Focused — Metal, Weapons, Body, Protection, Axes\n\nThe White Tiger Metal-Bone Method teaches the cultivator to refine bone, breath, and weapon intent as one hard route."
     },
     "647": {
       "line_start": 647,
       "line_end": 654,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "ff1230801246846a94a5296fad692bdb3e2eb4d16a2ea71677e79ba910cca9fc",
       "text": "### METHOD-046 — Daemonic Marrow Gate Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Overdrawn Reservoir — increase max Path resource by 3 × PB; take –2 × PB on incompatible breakthrough checks or correction checks tied to the Method\n- **Breakthrough Shape:** Severe — +2 × PB to compatible daemonic, mutation, marrow, hunger, blood, or forbidden body breakthroughs; –2 × PB to orthodox healing, purification, or clean-spirit breakthroughs\n- **Foundation Shape:** Transformative — Daemonic Cultivation, Blood, Hunger, Beastmastery, Body\n\nThe Daemonic Marrow Gate Method forces the cultivator to treat monstrous pressure as a route rather than an accident."
     },
     "656": {
       "line_start": 656,
       "line_end": 663,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "98bf61655736c17190d6a69e75597d281462520e0d1f90fbb185f6c4fd0dadd7",
       "text": "### METHOD-051 — Falling Mountain Gravity Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Severe — +2 × PB to compatible gravity, earth, mountain, burden, pressure, or anchoring breakthroughs; –2 × PB to incompatible wind, light-body, flight, or free-motion breakthroughs\n- **Foundation Shape:** Focused — Gravity, Earth, Mountain, Force, Body\n\nThe Falling Mountain Gravity Method teaches that weight is not weakness."
     },
     "665": {
       "line_start": 665,
       "line_end": 672,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9d8a594d1b80bee5c058b8519c8f790a9063490ffc054957927dac99f0b57e2c",
       "text": "### METHOD-052 — Lion Gate Guardian Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible guardian, protection, shield, vow, escort, or gate breakthroughs\n- **Foundation Shape:** Focused — Guardian, Protection, Shield, Body, Vow\n\nThe Lion Gate Guardian Method teaches the cultivator to define the self by what cannot be crossed."
     },
     "674": {
       "line_start": 674,
       "line_end": 681,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "6be98196d4e133e1e379ffdc8cba0988d4fa683e4b0868ee3faf384abf212b52",
       "text": "### METHOD-057 — Knife-Smile Scoundrel Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Failure-Gated — can qualify for printed options requiring betrayal, lost duel, public humiliation, dirty victory, or underworld debt\n- **Foundation Shape:** Transformative — Scoundrel, Jester, Trap, Poison, Body\n\nThe Knife-Smile Scoundrel Method teaches the cultivator to survive where honor is expensive."
     },
     "683": {
       "line_start": 683,
       "line_end": 690,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "981a82926639e565eb48adf513dde5411a79972f71f271b8186a2aef44ebe5b3",
       "text": "### METHOD-058 — Iron Clinch Wrestling Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible wrestling, brute, athletics, clinch, pressure, or body-control breakthroughs\n- **Foundation Shape:** Focused — Wrestling, Brute, Athletics, Body, Pressure\n\nThe Iron Clinch Wrestling Method teaches the cultivator to know another body through contact."
     },
     "692": {
       "line_start": 692,
       "line_end": 699,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "292103c7b2498c009b24a39a322e32af0cf283bde8d22f57df306f15dae6ad96",
       "text": "### METHOD-059 — Turtle-Shell Shield Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible shield, protection, guardian, shell, stance, or guarded breakthrough checks\n- **Foundation Shape:** Focused — Shield, Protection, Guardian, Body, Earth\n\nThe Turtle-Shell Shield Method teaches the cultivator to advance while protected."
     },
     "701": {
       "line_start": 701,
       "line_end": 708,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5b01a38a08e893fc9719f41abe2119eb805d8bf1c4f087e8346a56112778d1dd",
       "text": "### METHOD-061 — Long Eye Sniper Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible sniper, aim, stillness, air, distance, or killing-line breakthroughs; –PB to incompatible frenzy, crowd-rhythm, or wild motion breakthroughs\n- **Foundation Shape:** Focused — Sniper, Barrage, Air, Space, Stillness\n\nThe Long Eye Sniper Method teaches the cultivator to spend breath before the shot exists."
     },
     "710": {
       "line_start": 710,
       "line_end": 717,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8f4f08d9c5e0555f3fe0e7130e32fc8a6bc1f864576d6d9111889629f834cb4b",
       "text": "### METHOD-065 — Thousand Dart Barrage Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible barrage, volley, projectile, breath-timing, or flying-weapon breakthroughs\n- **Foundation Shape:** Compatible — Barrage, Weapons, Sniper, Air, Metal\n\nThe Thousand Dart Barrage Method trains the cultivator to divide one breath into many releases."
     },
     "719": {
       "line_start": 719,
       "line_end": 726,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "6e87f97ecfc3f95c23a42608028c45dcf285071b0588d92ccac27be813148232",
       "text": "### METHOD-066 — Stone Ox Brute Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible brute, earth, body, collision, weight, or raw-strength breakthroughs; –PB to incompatible dream, illusion, spirit, perception, or precision breakthroughs\n- **Foundation Shape:** Focused — Brute, Earth, Body, Guardian, Wrestling\n\nThe Stone Ox Brute Method teaches the cultivator to become the thing that refuses to yield."
     },
     "728": {
       "line_start": 728,
       "line_end": 735,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "412070667b5abc30f290f2799f53e7da124b1762e76e24bd1fc84ae6428879aa",
       "text": "### METHOD-067 — Iron Chain Binding Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Stable — +PB to compatible chains, binding, restraint, capture, metal, or control breakthroughs\n- **Foundation Shape:** Compatible — Chains, Weapons, Metal, Retribution, Trap\n\nThe Iron Chain Binding Method teaches the cultivator to value closure over impact."
     },
     "737": {
       "line_start": 737,
       "line_end": 744,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "f10b1878828248d4fdcac7d9d32bf08547fe626a213984d177a8f9c9c1086bdf",
       "text": "### METHOD-069 — Wine-Sway Drunken Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible drunken style, imbalance, loose-body, trickery, or flowing-rhythm breakthroughs; –PB to incompatible stillness, scripture, or guarded-posture breakthroughs\n- **Foundation Shape:** Compatible — Drunken Style, Jester, Flowing River, Monkey Style, Body\n\nThe Wine-Sway Drunken Method teaches the cultivator to release the need for a straight line."
     },
     "746": {
       "line_start": 746,
       "line_end": 753,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "44308f2c1f2878f34914dfd914353d0d18c6ec9369fecba160fdec8d9800a7cc",
       "text": "### METHOD-070 — Invisible Palm Force Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible force, pressure, impact, palm, barrier, or invisible-control breakthroughs; –PB to incompatible gentle-healing, flower, or dream breakthroughs\n- **Foundation Shape:** Focused — Force, Brute, Protection, Air, Space\n\nThe Invisible Palm Force Method teaches the cultivator to refine contact before contact is seen."
     },
     "755": {
       "line_start": 755,
       "line_end": 762,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "76c6a41403c1cc97a3d9faed1f38e193e8e2bac5d86f29b1cc33da65dba15a7b",
       "text": "### METHOD-073 — Meridian Bell Pressure Method\n**Granted Path(s):** Body Refining · **Routing:** Corrective (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Corrective — +PB to breakthrough checks made to repair meridian injury, pressure-route deviation, contact-timing failure, or unstable body-control issues\n- **Foundation Shape:** Corrective — Pressure Points, Medicine, Sound, Body, Meridians\n\nThe Meridian Bell Pressure Method teaches that each point rings differently when touched at the correct time."
     },
     "764": {
       "line_start": 764,
       "line_end": 771,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "945895fbbcbb871f35e3c371bd22987dc57441d87740537f1dfa93f1234581cf",
       "text": "### METHOD-075 — Silver Needle Killing Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible needle, precision, weak-point, poison, medicine, or shadow breakthroughs; –PB to incompatible brute-force, broad-area, or loud-battlefield breakthroughs\n- **Foundation Shape:** Focused — The Piercing Needle, Pressure Points, Poison, Medicine, Shadow\n\nThe Silver Needle Killing Method teaches the cultivator that a small opening may matter more than a great blow."
     },
     "773": {
       "line_start": 773,
       "line_end": 780,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d0897572eab8fe2688e8a91b4e9edf250d2282da0129200967e10b8bf2538c34",
       "text": "### METHOD-078 — Black Anvil Tempering Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible blacksmith, metal, forge, armor, weapon, or tempering breakthroughs; –PB to incompatible dream, flower, or spirit breakthroughs\n- **Foundation Shape:** Focused — Blacksmith, Metal, Fire, Earth, Weapons\n\nThe Black Anvil Tempering Method teaches that a cultivator and a blade both fail when heat, pressure, and timing are wrong."
     },
     "782": {
       "line_start": 782,
       "line_end": 789,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "ca104b441532f8e4353d2a212ac6da50ee176ce82c57bdf2d37c223ea99da82b",
       "text": "### METHOD-080 — Red Furnace Berserker Method\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Overdrawn Reservoir — increase max Path resource by 3 × PB; take –2 × PB on incompatible breakthrough checks or correction checks tied to the Method\n- **Breakthrough Shape:** Severe — +2 × PB to compatible berserker, fire, blood, brute, battle-heat, or refusal breakthroughs; –2 × PB to stillness, preservation, quiet-spirit, or mercy breakthroughs\n- **Foundation Shape:** Transformative — Berserker, Fire, Blood, Body, Brute\n\nThe Red Furnace Berserker Method teaches the cultivator to survive the moment when restraint burns away."
     },
     "791": {
       "line_start": 791,
       "line_end": 800,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b205877fa0beb1effb368fab7badf54e474eafd115fdcba968f74839a33662c5",
       "text": "### METHOD-129 — Hundred-Tool Carry Discipline\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible Armaments, Weapons, Shield, smithing, or burden-bearing breakthrough checks\n- **Foundation Shape:** Focused — Arsenal Spine, Iron Oath Skin, Woodcutter's Shoulders, Falling-Star Weight; strained with foundations that require empty hands.\n- **Circulation: Shift the Load:** Once per round, move up to 10 feet without provoking Opportunity Attacks after any of the following: you hit a hostile creature with a thrown weapon at range, you hit a hostile creature with a weapon while wielding a shield, or you use a consumable as an Action or Bonus Action.\n- **Great Circulation: Room on the Pole:** After you Shift the Load, choose one ally other than yourself within 5 feet of where you finish. The ally stands up if Prone without spending movement and gains temporary Hit Points equal to one d4 per point of your Proficiency Bonus + your Path key ability modifier. This works even if you moved 0 feet.\n\nThe roofers teach it for the price of carrying their ladders to work. Balance a ladder on one shoulder and breathe out through the soles of your feet each time the load comes down. By the third alley you should be able to turn a corner without taking the sign off a shop. A roofer worth the name can tell by the swing of the back end when a child has climbed aboard."
     },
     "802": {
       "line_start": 802,
       "line_end": 811,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "bd8506e26c3af92db8ad3e8e23b27fdeab1f80c5e41a0d12506558ecb13b6b5f",
       "text": "### METHOD-130 — Knuckle-and-Anvil Refrain\n**Granted Path(s):** Body Refining · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible tempering, pressure points, or iron fist breakthrough checks\n- **Foundation Shape:** Focused — Woodcutter's Shoulders, Thunder-Swallowed Marrow, Needle-Point Nerves, Hundred-Hand Pulse; strained with Foundations that break the rhythm of contact.\n- **Circulation: Sound the Plate:** Once per round, on your first hit against a hostile creature with an unarmed strike, reduce its AC by 2 until the start of your next turn. If it already bears your Anvil Mark, the hit also deals one extra d4 of Thunder damage per point of your Proficiency Bonus. Then place or renew your Anvil Mark on it for 1 minute. Marking another creature removes the old mark.\n- **Great Circulation: The Low Note:** When Sound the Plate strikes a creature already bearing your Anvil Mark, roll d6s instead of d4s for the Thunder damage. The note travels down through the hips into the feet. Until the start of your next turn the creature cannot take Reactions, leaving the way past it open to your companions.\n\nA maker of temple bells lays a thin plate of bronze on an anvil and chalks a circle on it the size of a bean. At first light, tap the circle with the middle knuckle, listening for the note to fall as the metal spreads. Stop when the ache reaches your elbow. The bell maker is sent for whenever a bridge is in doubt, and knocks once on the first rivet."
     },
     "843": {
       "line_start": 843,
       "line_end": 850,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "91a02d8ab2701a540ebee6552802bd725f7bb785ec450d620006ef12c51a7649",
       "text": "### METHOD-005 — Moon-Mirror Quiet Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible yin, dream, illusion, reflection, or stillness breakthroughs\n- **Foundation Shape:** Focused — Yin, Dream, Spirit, Stillness, Reflection\n\nThe Moon-Mirror Quiet Method teaches the cultivator to become a still surface."
     },
     "852": {
       "line_start": 852,
       "line_end": 859,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8044b32326a7366f3920ca6560ffab9c96a75a5eb51c0122ca3e687b0cb2d775",
       "text": "### METHOD-009 — Ghost-Lamp Spirit Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible spirit, shadow, ghost, dream, or night breakthroughs; –PB to incompatible radiance, furnace, or heavy body-tempering breakthroughs\n- **Foundation Shape:** Compatible — Spirit, Shadow, Dream, Soul, Grave, Night\n\nThe Ghost-Lamp Spirit Method teaches the cultivator to keep a small inner flame steady while walking near death, memory, and spirit pressure."
     },
     "861": {
       "line_start": 861,
       "line_end": 868,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "38f355935599ce6768e5eb0273dd40aef6b7d38c0aaff372fef480d39e34b79a",
       "text": "### METHOD-011 — Beast-Breath Companion Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible beast, companion, mount, instinct, or wilderness breakthroughs\n- **Foundation Shape:** Compatible — Beast, Spirit Contact, Body, Wilderness, Companion\n\nThe Beast-Breath Companion Method teaches the cultivator to match breath with another living rhythm."
     },
     "870": {
       "line_start": 870,
       "line_end": 877,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e51adc14d495e768bf4681835dad291312d349661f98e0b398718596f2d88a90",
       "text": "### METHOD-016 — Ink-Wash Perception Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible ink, illusion, dream, perception, memory, or image-based breakthroughs\n- **Foundation Shape:** Compatible — Spirit, Ink, Illusion, Dream, Perception\n\nThe Ink-Wash Perception Method teaches the cultivator to observe before acting."
     },
     "879": {
       "line_start": 879,
       "line_end": 886,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9f88189ffd2826d4b29f57859c49fc498427c54272bf2f092f208b7f8124bed4",
       "text": "### METHOD-021 — Dark Well Sinking Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Harsh — +PB to compatible dark, shadow, depth, cave, or hidden route breakthroughs; –PB to incompatible radiance, open sky, or thunder breakthroughs\n- **Foundation Shape:** Compatible — Dark, Shadow, Depth, Spirit, Concealment\n\nThe Dark Well Sinking Method teaches the cultivator to let breath descend until thought becomes quiet and power settles below ordinary perception."
     },
     "888": {
       "line_start": 888,
       "line_end": 895,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e1a55726114ba6a4acba5c508e383e1d7cdc67eea0bc87942ecf524bdd0801c0",
       "text": "### METHOD-025 — Glass Heart Reflection Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible glass, reflection, perception, truth, or illusion-breakthrough checks\n- **Foundation Shape:** Focused — Glass, Heart, Perception, Illusion, Spirit\n\nThe Glass Heart Reflection Method trains the cultivator to see distortion without immediately correcting it."
     },
     "897": {
       "line_start": 897,
       "line_end": 904,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "735199c182fef7391a659c38f51e95d1336fd3e237afdc8c4b97690e066a7bfd",
       "text": "### METHOD-026 — White Bone Scripture Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible death, bone, grave, scripture, or mortality breakthroughs; –PB to incompatible vitality, life, healing, or growth breakthroughs\n- **Foundation Shape:** Compatible — Death, Bone, Spirit, Grave, Scripture\n\nThe White Bone Scripture Method teaches the cultivator to study what remains after warmth leaves."
     },
     "906": {
       "line_start": 906,
       "line_end": 913,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "ac44cd0f516a5fa6e216eaafc7f33b3dca4ef6afdb366da00125edd0cf590a7f",
       "text": "### METHOD-030 — Nine Bitter Heartfire Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Failure-Gated — can qualify for printed options requiring prior failure, scar, hidden injury, deviation, or unresolved lesson\n- **Foundation Shape:** Transformative — Heartfire, Scars, Survival, Body, Spirit\n\nThe Nine Bitter Heartfire Method teaches that some fires only appear after humiliation, loss, and refusal to collapse."
     },
     "915": {
       "line_start": 915,
       "line_end": 922,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "dc522546424023f9f1f659d690fe7548cba34c67d3f3e393abff77e4c8708e57",
       "text": "### METHOD-033 — Mirror-Beauty Face Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible beauty, illusion, flower, presence, or heart-reflection breakthroughs\n- **Foundation Shape:** Focused — Beauty, Illusion, Flowers, Spirit, Heart\n\nThe Mirror-Beauty Face Method teaches the cultivator to refine expression, breath, posture, gaze, and self-image until presence itself becomes a polished surface."
     },
     "924": {
       "line_start": 924,
       "line_end": 931,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "51358efea0dd0b9c7f403117a9c984bf82e4e0a593767ec7fa09bc93fa5a8058",
       "text": "### METHOD-036 — Seven-String Heartsong Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible music, sound, spirit, dream, memory, or heart-resonance breakthroughs\n- **Foundation Shape:** Focused — Music, Sound, Spirit, Dream, Heart\n\nThe Seven-String Heartsong Method trains breath through tone and silence."
     },
     "933": {
       "line_start": 933,
       "line_end": 940,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5bcdd2cace9729f9d35a45efd001b0f8cb44e4c439cd387aa3784105c9e63828",
       "text": "### METHOD-037 — Iron Ledger Retribution Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Harsh — +PB to compatible retribution, karma, oath, debt, punishment, or consequence breakthroughs; –PB to incompatible mercy, forgetfulness, or self-erasure breakthroughs\n- **Foundation Shape:** Focused — Retribution, Karma, Fate, Spirit, Sect Stewardship\n\nThe Iron Ledger Retribution Method teaches that every act leaves a weight."
     },
     "942": {
       "line_start": 942,
       "line_end": 949,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1188b1d57a0ffce70b6bf1f346bea3f9b6cff68f78f8e1f5e47ec8d5bc70d72a",
       "text": "### METHOD-040 — North Star Mandate Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Severe — +2 × PB to compatible stars, fate, mandate, omen, or celestial-order breakthroughs; –2 × PB to incompatible void, self-erasure, or anti-destiny breakthroughs\n- **Foundation Shape:** Focused — Stars, Fate, Karma, Radiance, Spirit\n\nThe North Star Mandate Method teaches the cultivator to align breath with omen and hierarchy."
     },
     "951": {
       "line_start": 951,
       "line_end": 958,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "7773d5397c99d742447547d632cc536d50c98a648c554ebcde0f74bea339f75a",
       "text": "### METHOD-041 — Fallen Coin Fate Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks\n- **Breakthrough Shape:** Failure-Gated — can qualify for printed options requiring prior bad luck, failed omen, karmic debt, lost wager, or reversal lesson\n- **Foundation Shape:** Transformative — Fate, Karma, Jester, Spirit, Dreams\n\nThe Fallen Coin Fate Method teaches that a thrown coin is not random once Heaven has noticed the hand."
     },
     "960": {
       "line_start": 960,
       "line_end": 967,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "0038564d693260011ee3b7aa7ad2a6343aaa408814c993ffb7bb7259a7226543",
       "text": "### METHOD-042 — Empty Bowl Void Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB\n- **Breakthrough Shape:** Harsh — +PB to compatible void, hunger, emptiness, fasting, space, or absence breakthroughs; –PB to incompatible abundance, growth, beauty, or social-presence breakthroughs\n- **Foundation Shape:** Focused — Void, Hunger, Space, Stillness, Spirit\n\nThe Empty Bowl Void Method teaches the cultivator to cultivate what is missing."
     },
     "969": {
       "line_start": 969,
       "line_end": 976,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "4b4760683b809e76dd11e9b43b49848980797d6e8ded3203e669e31c2c0629e0",
       "text": "### METHOD-047 — Laughing Mask Jester Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Failure-Gated — can qualify for printed options requiring humiliation, social reversal, broken prophecy, failed performance, or exposed falsehood\n- **Foundation Shape:** Transformative — Jester, Illusion, Fate, Spirit, Beauty\n\nThe Laughing Mask Jester Method teaches that shame, absurdity, and reversal can open a route solemn discipline cannot see."
     },
     "978": {
       "line_start": 978,
       "line_end": 985,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1bc602384c0ee4c104838275fe825cc133c29e4f6a71c608ced218f81d66c8ab",
       "text": "### METHOD-055 — Red Thread Puppet Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible puppetry, thread, doll, sympathy, soul-vessel, or control breakthroughs\n- **Foundation Shape:** Focused — Puppetry, Thread, Spirit, Talismans, Vessel\n\nThe Red Thread Puppet Method teaches the cultivator to understand distance through connection."
     },
     "987": {
       "line_start": 987,
       "line_end": 994,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "480ba0e95828e55081ed8a2640f52882961134caeae7b41dc1fb6e234f7164c0",
       "text": "### METHOD-060 — Incense Veil Smoke Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Harsh — +PB to compatible smoke, incense, shadow, dream, ash, or obscured-identity breakthroughs; –PB to incompatible radiance, open-sky, or revelation breakthroughs\n- **Foundation Shape:** Compatible — Smoke, Shadow, Dreams, Ash, Spirit\n\nThe Incense Veil Smoke Method teaches the cultivator to let breath become atmosphere."
     },
     "996": {
       "line_start": 996,
       "line_end": 1003,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "a415c54cff13746df5b78f8900a9fd83cf031f4487cc793c981202dcd6b9c08b",
       "text": "### METHOD-063 — Silk Knot Thread Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible thread, knot, binding, fate-line, talisman, or connection breakthroughs\n- **Foundation Shape:** Compatible — Thread, Fate, Puppetry, Talismans, Spirit\n\nThe Silk Knot Thread Method teaches the cultivator that connection is stronger when tied deliberately."
     },
     "1005": {
       "line_start": 1005,
       "line_end": 1012,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "2b4abbb9a9cee70e726105a88335ddc51425d9a81a29b62a76680f2b58f2401b",
       "text": "### METHOD-068 — Last Breath Death Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible death, grave, ghost, mortality, last-breath, or spirit-transition breakthroughs\n- **Foundation Shape:** Focused — Death, Spirit, Grave, Bone, Ghosts\n\nThe Last Breath Death Method teaches the cultivator to study the boundary where breath stops and meaning remains."
     },
     "1014": {
       "line_start": 1014,
       "line_end": 1021,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "8231b0dc7e896ccf0a563bfe5bf272085a7f720c4a8e707ad2f468e0329219f0",
       "text": "### METHOD-071 — Hidden Eye Lantern Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Stable — +PB to compatible hidden-eye, revelation, secret-sight, omen, shadow, or spirit-perception breakthroughs\n- **Foundation Shape:** Compatible — The Hidden Eye, Radiance, Shadow, Fate, Spirit\n\nThe Hidden Eye Lantern Method teaches the cultivator to carry a small inner light behind ordinary sight."
     },
     "1023": {
       "line_start": 1023,
       "line_end": 1030,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "985399427cc769d1993880194e2aaad0f6d5851a9776da842caf5135b07b7f3e",
       "text": "### METHOD-074 — Shrine Nest Companion Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Stable — +PB to compatible spirit companion, shrine, bond, ancestor, beast-spirit, or offering breakthroughs\n- **Foundation Shape:** Compatible — Spirit Companions, Beastmastery, Spirit, Karma, Protection\n\nThe Shrine Nest Companion Method teaches the cultivator to make room inside the route for another presence."
     },
     "1032": {
       "line_start": 1032,
       "line_end": 1039,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "c74e421c2103def510fdfb72a4bb821a3c7ffc7c898f841898e706bb49cea6ca",
       "text": "### METHOD-091 — Sitting-in-Forgetfulness Clear Emptiness Method\n**Granted Path(s):** Spirit Awakening · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Rare Contemplative Transmission\n\n- **Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible Void, Dreams, Hidden Eye, Karma, stillness, or non-attachment breakthroughs\n- **Foundation Shape:** Focused — Void, Dreams, Hidden Eye, Karma, Stillness\n\nThe Sitting-in-Forgetfulness Clear Emptiness Method trains the awakened spirit to release fixed images, ambitions, and false self-narratives."
     },
     "1075": {
       "line_start": 1075,
       "line_end": 1086,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "2a578f75c967ff7b673c0ce89b390b330fafc231dce7747771e700bb4cd63000",
       "text": "### METHOD-081 — Outer Court Twin-Current Primer\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Open Sect Multi-Path Primer\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Baseline — no modifier; compatible themes: safe stance and breath-body coordination\n  - **Qi Cultivation Breakthrough Shape:** Baseline — no modifier; compatible themes: safe circulation and basic qi refinement\n- **Foundation Shape:** Open — supports basic Body and Qi expressions without focusing either.\n\nCopied out for every novice who cannot decide. The morning belongs to the body: forty slow squats with a full bucket in each hand. The evening belongs to the breath: sit down where the buckets stand and follow the air into your belly until the water in them lies still. It goes slowly, and in three hundred years the worst it has done to anybody is a strained back."
     },
     "1088": {
       "line_start": 1088,
       "line_end": 1099,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "7103e4bdabbe0795f23d4cd8538b32b2aa6973aa5fcabcf097141591d28508e4",
       "text": "### METHOD-082 — Iron Furnace Meridian Concordance\n**Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Qi Cultivation.), Qi Cultivation (min Equal cumulative AP in Body Refining and Qi Cultivation.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Sect or Smith Lineage\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible forge-body, marrow, or pressure-bearing breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, metal, furnace, or qi circulation breakthrough checks; −PB to incompatible Ice or Dreams breakthrough checks\n- **Foundation Shape:** Focused — furnace, metal, body-as-cauldron, Jade Furnace Meridian, Furnace Heart Record, Sword Bones.\n\nA smith's scripture, written on the back of an order book. Lay both palms on the warm side of the furnace and breathe in step with the bellows. The heat goes into the bones and stays there, and a thread of it runs on through the channels. The apprentices have thick arms after the first year. Their qi comes thin and very hot."
     },
     "1101": {
       "line_start": 1101,
       "line_end": 1112,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "a5f3229119b84feb3007c8e7736468205393d0bf6687e025d78ce436c3de7dff",
       "text": "### METHOD-083 — Ancestor-Bone Lantern Covenant\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Restricted Clan Covenant\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible bone, oath, guardian, or ancestral duty breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible ancestor spirits, ghosts, memory, or lantern rites breakthrough checks; −PB to incompatible Unmaking breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Empty Bowl Soul Anchor, Dream-Mirror Soul Anchor; strained with foundations that reject ancestor contact.\n\nOn the night of the covenant the eldest lights a lantern before the bones of the family, and the young one holds up the roof beam until it has burned down. From then on the dead of the house look in on whoever practises. They bring something every time, and they ask what has been done today. A clan gives this to its own and writes down to whom."
     },
     "1114": {
       "line_start": 1114,
       "line_end": 1125,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "fed928b0f9aa9558ba4692c6b2685c4d614db04fc16571e050751ad87aa0ed92",
       "text": "### METHOD-084 — Jade Mirror Soul-Root Scripture\n**Granted Path(s):** Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Scripture and Mirror Trial\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible clean circulation, water, glass, or reflection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible dream, illusion, truth, or self-reflection breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Glass Heart Meridian.\n\nAt the hour when the lamps go out, sit before a polished disc of jade and tell it one true thing about the day. The breath that clouds it is your qi, and the face that comes back when it clears is your spirit. They take every step together. For somebody who has lied the disc stays dull until they have put it right."
     },
     "1127": {
       "line_start": 1127,
       "line_end": 1138,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "1f1c3715d6c7103c4e7b645a0b2301b8bdf390d7fed4dafccfe0422885d57677",
       "text": "### METHOD-087 — Wandering Reed-and-Lantern Method\n**Granted Path(s):** Body Refining (min At least 1 AP to each Path per Realm.), Spirit Awakening (min At least 1 AP to each Path per Realm.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common Wandering Teacher with Oath\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible light body, survival, or guarded travel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Corrective — +PB to breakthrough checks for haunting, grief, night watch, or spirit contact\n- **Foundation Shape:** Compatible — Weak Reed Tendons, Iron Oath Skin, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor.\n\nPedlars and night watchmen hand it on. By day walk lightly, with the pack high on your shoulders, and give way to the wind as a reed does. At night hang a lantern over the place where you sleep and greet whatever comes to look at it. After a year your feet find the road in the dark. The lantern stays small, and it burns until morning."
     },
     "1140": {
       "line_start": 1140,
       "line_end": 1153,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d0d11eef435421434df774f6152b1777ae66cbcb592ffcceab95eda387a47258",
       "text": "### METHOD-103 — Marrow-Fire Reversal Canon\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible marrow, Water, or quenching breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Fire, Alchemy, or Magma breakthrough checks; −PB to incompatible uncontrolled combustion breakthrough checks\n- **Foundation Shape:** Focused — Twin-Tide Heart, Jade Furnace Meridian, Rift-Furnace Blood, Furnace Heart Record; strained with vessels that vent heat as soon as it gathers.\n- **Circulation: Turn the Furnace:** On your turn, the first time you spend Stamina, gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. If you already spent Qi this turn, instead regain Hit Points equal to PB d4 + your Path key ability modifier. The first time you spend Qi on your turn, one hostile creature within 15 feet you can see takes Fire damage equal to your Proficiency Bonus, or PB d4 if you already spent Stamina this turn. Each half works once per round.\n- **Great Circulation: Walk on Steam:** After either half of Turn the Furnace resolves, you may move up to 5 feet without provoking Opportunity Attacks. When you complete the second half on the same turn, that move can be up to 15 feet instead. You can take the first step to bring someone within reach of the fire.\n\nAt dawn sit with a cold tile on the crown and a live coal in a dish between the feet. Draw the cold up from the soles and send the heat down from the teeth. The first month hurts behind the eyes. The women who test glazes teach this for the price of a winter's wood. The old ones can tell by the taste of their spit which shelf in the kiln is running hot."
     },
     "1155": {
       "line_start": 1155,
       "line_end": 1168,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5dd03ed7ea171463cffc5fc09f63346a524969033017afd6c7959df258ac98ea",
       "text": "### METHOD-104 — Bell-and-Furnace Breath\n**Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Qi Cultivation.), Qi Cultivation (min Equal cumulative AP in Body Refining and Qi Cultivation.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Iron Fist, Shield, or skin tempering breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible Sound, Metal, or closed breath breakthrough checks\n- **Foundation Shape:** Focused — Iron Oath Skin, Echo-Bell Skull, Thunder-Swallowed Marrow, Sword Bones; strained with vessels that must leak or shed their outer skin.\n- **Circulation: Close the Shirt:** Once per round, if you end your turn with at least 2 Qi left, gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. Spending Stamina sets your skin ringing until the start of your next turn. Once per round while it rings, when a hostile creature within 15 feet damages you, push it 10 feet away from you. If you still have at least 2 Qi, it also loses its Reactions until the start of your next turn.\n- **Great Circulation: Shelter Under the Bell:** Once per round, when Close the Shirt gives you temporary Hit Points while your skin rings, choose up to two allies within 10 feet of you. Each gains temporary Hit Points equal to PB d4 + your Path key ability modifier. For a moment they hear your breathing as loudly as their own.\n\nThe gate guards practise in the hour before the city opens. A pupil breathes out against closed lips while the captain goes over the ribs with a little felt hammer. A dull place earns a chalk cross and another morning in the yard. The captain can sleep through a siege but wakes the instant a moth settles on the shirt."
     },
     "1170": {
       "line_start": 1170,
       "line_end": 1183,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "dd3449f9697524cd435d8b36ca5993db74da3ec8f1049f8266d77bf6e7a18715",
       "text": "### METHOD-105 — Nine-Step Dipper Walk\n**Granted Path(s):** Body Refining (min For every 2 AP to Qi Cultivation, at least 1 AP to Body Refining.), Qi Cultivation (min For every 2 AP to Qi Cultivation, at least 1 AP to Body Refining.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Sect Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible footwork, balance, or lightness breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible stars, fate, or formation breakthrough checks; −PB to incompatible root-binding breakthrough checks\n- **Foundation Shape:** Focused — White Crane Cloud-Step, Dragon-Wind Vessel, Seven-Star Sword-Heart, Star-Sovereign Core Imprint; strained with foundations that demand planted feet.\n- **Circulation: Handle and Bowl:** On your turn, light the Handle by spending Stamina and walking at least 15 feet, in either order. Gain 15 feet of movement this turn. Your next 15 feet of movement provoke no Opportunity Attacks. Light the Bowl by spending Qi and walking at least 30 feet, in either order. Pull one hostile creature you can see within 30 feet of you 10 feet toward you. Count the same walk for both. Each lights once per round.\n- **Great Circulation: Turn the Pole:** At level 10, once per round when you have lit both Handle and Bowl and walked at least 45 feet on the same turn, you may exchange places with one ally you can see within 60 feet of you. That ally gains temporary Hit Points equal to a d6 per point of your Proficiency Bonus. A bright point hangs over each of the two places for a moment.\n\nBefore dawn the keeper of the north stair puts seven saucers of lamp oil on the paving and points out the two stars that cannot be seen. You carry those two in your hands. Take nine long steps, turning the hips until the tendons under the knees ache, and set both saucers down without disturbing the reflections. A keeper who has done this long enough can lay out the whole stair in a strange courtyard on a cloudy night."
     },
     "1185": {
       "line_start": 1185,
       "line_end": 1198,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "d13f6c61c857840781650b12926e3e576f6b89fd54a4d6d699fbbce057335771",
       "text": "### METHOD-106 — Wine-Gate Stagger Sutra\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible balance, falling, or loose joint breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fermentation, misdirection, or shifting currents breakthrough checks; −PB to incompatible fixed stance breakthrough checks\n- **Foundation Shape:** Focused — Spilled-Wine Meridians, Laughing Fool's Luck, Weak Reed Tendons, Smoke-Lunged Wanderer; strained with Foundations that lock the knees or fix the gaze.\n- **Circulation: The Door Gives First:** Once per round, after you spend Stamina, you may move up to 10 feet without provoking Opportunity Attacks. Once per round, after you spend Qi, choose a hostile creature within 15 feet of you. It sees two ways past you and takes the wrong one: it has Disadvantage on its next attack roll before the start of your next turn.\n- **Great Circulation: Out Through the Other Door:** Once per round, when you miss a hostile creature within 15 feet of you with an attack or it misses you with one, you may push it 10 feet away from you and follow it or slip away. Move up to 10 feet without provoking Opportunity Attacks. The two movements together cost no action.\n\nAt closing time the woman who keeps the wine shop hangs a full gourd from the lintel. Walk through without ducking and let the gourd knock your head aside. The trick is to empty the belly of breath before the neck knows what is coming. Old hands go sideways through every door for the rest of their lives, even when somebody has taken it off its hinges."
     },
     "1200": {
       "line_start": 1200,
       "line_end": 1213,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
-      "section_sha256": "59bfdd1511eac346d03f090af548206471ccf08a6351ad45c5593d30209e7f6f",
-      "text": "### METHOD-107 — Siege-Drum Blood Cycle\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation.), Qi Cultivation (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Harsh — +PB to compatible Athletics, Barrage, or Berserker breakthrough checks; −PB to incompatible stillness or concealment breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Destruction, Force, or Sound breakthrough checks; −PB to incompatible delicate or silent projection breakthrough checks\n- **Foundation Shape:** Focused — Hundred-Hand Pulse, Heaven Tyrant Body, Thunder-Swallowed Marrow, Ancient Desolate Sacred Body; strained with foundations that need a long pause between blows.\n- **Circulation: Call the Advance:** Once per round on your turn, after you spend Stamina, move up to 10 feet without provoking Opportunity Attacks. Once per round on your turn, after you spend Qi, one hostile creature within 30 feet you can see takes Thunder damage equal to your Proficiency Bonus. Once per round, when you land your third damaging attack against a hostile creature on your turn, knock it Prone. The first two blows may land on different creatures.\n- **Great Circulation: Bring Down the Gate:** When Call the Advance knocks a creature Prone, the third beat passes through it. If you have spent both Stamina and Qi this turn, each other hostile creature within 10 feet of it takes PB d6 Thunder damage. Otherwise, each takes Thunder damage equal to your Proficiency Bonus. This happens once per round.\n\nAt first light the sappers carry a log up the earthworks. They plant the left foot, plant the right and let the blood strike the breastbone in place of a third step. The drum master walks behind them with a cup of water on the log. A sapper with grey in the beard knows by the shake in a stair which men coming up it have gone hungry."
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
+      "section_sha256": "566d817ea7e67f37a11562c2bf349ef75136037424f34a983a1840281ad061b0",
+      "text": "### METHOD-107 — Siege-Drum Blood Cycle\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation.), Qi Cultivation (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Harsh — +PB to compatible Athletics, Barrage, or Berserker breakthrough checks; −PB to incompatible stillness or concealment breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Destruction, Force, or Sound breakthrough checks; −PB to incompatible delicate or silent projection breakthrough checks\n- **Foundation Shape:** Focused — Hundred-Hand Pulse, Nine Red Gates Body, Thunder-Swallowed Marrow, Heavy-Gold Body; strained with foundations that need a long pause between blows.\n- **Circulation: Call the Advance:** Once per round on your turn, after you spend Stamina, move up to 10 feet without provoking Opportunity Attacks. Once per round on your turn, after you spend Qi, one hostile creature within 30 feet you can see takes Thunder damage equal to your Proficiency Bonus. Once per round, when you land your third damaging attack against a hostile creature on your turn, knock it Prone. The first two blows may land on different creatures.\n- **Great Circulation: Bring Down the Gate:** When Call the Advance knocks a creature Prone, the third beat passes through it. If you have spent both Stamina and Qi this turn, each other hostile creature within 10 feet of it takes PB d6 Thunder damage. Otherwise, each takes Thunder damage equal to your Proficiency Bonus. This happens once per round.\n\nAt first light the sappers carry a log up the earthworks. They plant the left foot, plant the right and let the blood strike the breastbone in place of a third step. The drum master walks behind them with a cup of water on the log. A sapper with grey in the beard knows by the shake in a stair which men coming up it have gone hungry."
     },
     "1215": {
       "line_start": 1215,
       "line_end": 1228,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "c4e92c4fa68402c10f262f486c3ecc8f683ed5c5a1a55f9e238cf85862a96fb9",
       "text": "### METHOD-108 — Grave-Loam Renewal\n**Granted Path(s):** Body Refining (min Paths remain within one attainment step; both must clear each Realm boundary.), Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible endurance, burial, or rooted stance breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible soil, decay, or spring growth breakthrough checks\n- **Foundation Shape:** Focused — Mud Lotus Dantian, Dune-Walker Veins, Verdant Returning-Spring, Red Lotus Ash-Returning; strained with practices that burn the ground clean of roots.\n- **Circulation: Tread and Water:** The first time each round you spend Stamina, gain temporary Hit Points equal to your Proficiency Bonus and plant a seed in your heels until the start of your next turn. The first time each round you spend Qi, regain Hit Points equal to your Proficiency Bonus. If the seed is planted and you have not walked since the start of your most recent turn, roll one d4 per point of your Proficiency Bonus and regain that many additional Hit Points.\n- **Great Circulation: A Spring for Every Grave:** Once per round, when a hostile creature within 20 feet of you drops to 0 Hit Points, flowers open in its tracks. Choose yourself or one ally within 20 feet of you. Roll one d6 per point of your Proficiency Bonus. The chosen creature regains that many Hit Points.\n\nThe keepers of the common graves teach this for a morning's weeding. At first light stand barefoot on the soil you turned yesterday, a bean in each fist, and breathe down through your heels until the ache goes out of your back. Plant the beans where you stood. Sooner or later you can tell how deep a body lies by the taste of the beans."
     },
     "1230": {
       "line_start": 1230,
       "line_end": 1243,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b54a6ba1cd385e763fdb256d9e7bd851c1d4eba180eb4c6c79f44261d61010a2",
       "text": "### METHOD-109 — Arsenal Meridian Rotation\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible weapon handling, paired grips, or footwork breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible Imbuement, Metal, or changing Aspects breakthrough checks\n- **Foundation Shape:** Focused — Arsenal Spine, Twin-Tide Heart, Sword Bones, Hundred-Hand Pulse; strained with foundations that bind the hands to a single weapon.\n- **Circulation: Turn the Rack:** Each of these turns the rack once per round. Change weapons between hits and hit a hostile creature: regain 1 Martial Focus. Unarmed strikes count. Pay Stamina to change Aspects: move up to 10 feet without provoking Opportunity Attacks. Pay Qi to change Aspects: gain Advantage on your next attack roll before the end of your next turn. A change means using an Aspect technique with a CP cost from a different Aspect than the last such technique you used.\n- **Great Circulation: The Empty Hook:** The first time you turn the rack, the tool you put away keeps swinging. If you turn it again before the start of your next turn, choose one hostile creature you can see within 15 feet of you. It takes one d6 of Force damage per point of your Proficiency Bonus. The swing ends on that strike or at the start of your next turn. A third turn of the rack starts a fresh swing.\n\nThe armoury master hangs eighteen weapons in a circle, one hook just out of reach. At dawn you work round it with both hands full, passing the breath through the empty hook as you change grips. A pupil who has to breathe twice between the axe and the spear goes back to carrying water. At table the master turns every bowl round in his hands before he sets it down."
     },
     "1245": {
       "line_start": 1245,
       "line_end": 1258,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "808a40fd3fa5da067952f3836e7a6094272b3b8f29905cfe8b718050d1b8e46b",
       "text": "### METHOD-110 — Two-Breath Beast Covenant\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Restricted Clan Covenant\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible beast forms, pursuit, or guarding breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible spirit companions, shared breath, or hunger breakthrough checks; −PB to incompatible spirit enslavement breakthrough checks\n- **Foundation Shape:** Focused — Beast-Echo Marrow, Iron Oath Skin, Red-Thread Twin Soul, Hundred-Thread Fingers; strained with foundations that feed on a bound companion.\n- **Circulation: One Pair of Lungs:** Once per round when you spend Stamina, lose 1 Hit Point and give your Outbreath to one visible ally within 30 feet. It gains a d4 of temporary Hit Points per point of your Proficiency Bonus. Once per round when you spend Resonance, take the Inbreath and move up to 10 feet without provoking Opportunity Attacks. Both breaths last until your next turn starts. Once per round while both last, an enemy hit by that ally loses Reactions until then.\n- **Great Circulation: Hunt Between Heartbeats:** At level 10, once per round while you hold the Inbreath, when an ally carrying your Outbreath hits a hostile creature, your teeth close on the same place as its blow. The creature takes a d6 of piercing damage per point of your Proficiency Bonus and falls Prone.\n\nThe clan's kennel keeper gives you a reed cut lengthwise and a place beside a sleeping hound. At the first watch you balance the reed across both noses, breathing in as the hound breathes out. If the reed rolls, the dog wakes and you start again. The keeper still wakes at night to turn over when the old dog gets stiff, though it has lain under the plum tree these nine winters."
     },
     "1260": {
       "line_start": 1260,
       "line_end": 1273,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "9d76d3dde5c1ac837bf31463390e028c5958389a45c918701998d57e2da873f8",
       "text": "### METHOD-111 — Corpse-Lantern Vigil\n**Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Spirit Awakening.), Spirit Awakening (min Equal cumulative AP in Body Refining and Spirit Awakening.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible cold, stillness or suspended breath breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible Death, Darkness or guiding lights breakthrough checks; −2 × PB to incompatible resurrection breakthrough checks\n- **Foundation Shape:** Focused — Empty Bowl Soul Anchor, Taiyin Lunar Body, Ash-Born Remnant Core, Winter-Locked Channels; strained with Foundations that burn away the last traces of the dead.\n- **Circulation: Cut the Wick:** The first time each round you spend Stamina, lose Hit Points equal to your Proficiency Bonus, then gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. The first time each round you spend Resonance, choose one hostile creature you can see within 30 feet of you. It takes radiant damage equal to your Proficiency Bonus. If you are Bloodied, double this damage.\n- **Great Circulation: A Lamp at Every Door:** From level 10, the first time each round another creature within 30 feet of you drops to 0 Hit Points, a white lantern marks a 5-foot radius around the spot where it fell for 1 minute. The first time you or an ally enters the circle, the entrant regains 1d6 Hit Points per point of your Proficiency Bonus and the lantern is spent. Someone already inside must leave and come back.\n\nAt midnight lie on the cold slab with a saucer of lamp oil on your breastbone. Draw the warmth out of your limbs until only the space behind the wick is warm. The women who wash the dead teach this vigil in pairs, one to mind the flame and one to notice if the pupil has stopped breathing altogether. The eldest of them walk through a dark house by the light of the places where people died."
     },
     "1275": {
       "line_start": 1275,
       "line_end": 1288,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
-      "section_sha256": "d5713721346774bbd869cb5d1bc7ba683a4de7d79ead65b1cac7a0c4a9b1d718",
-      "text": "### METHOD-112 — Wrestler-Monk's Iron Dream\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Wrestling, Iron Fist or Pressure Points breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible Dreams or shared meditation breakthrough checks; −PB to incompatible restless wandering breakthrough checks\n- **Foundation Shape:** Focused — Dream-Mirror Soul Anchor, Heaven Tyrant Body, Weak Reed Tendons, Needle-Point Nerves, Spilled-Wine Meridians; strained with Foundations that shed the body at the first touch.\n- **Circulation: Fold the Pillow:** The first time each round you spend Stamina, you may move up to 10 feet without provoking Opportunity Attacks. The first time each round you spend Resonance, choose one hostile creature within 5 feet of you. Until the start of your next turn it has Disadvantage on its next attack roll. If you are grappling it, it also cannot take Reactions for that duration.\n- **Great Circulation: The Fall That Never Ends:** From level 10, the first hostile creature each round that starts its turn Grappled by you dreams it has been falling all night. It takes 1d6 psychic damage per point of your Proficiency Bonus and falls Prone. You keep your grip.\n\nAt the evening bell the monks pair off and kneel, each with an arm round the other's waist. Hold your partner until you can feel the little jerk of the legs that comes just before sleep. The teacher goes down the line slipping a finger under each grip and waking the man who squeezes hardest. The teacher has been seen to put a crying child to sleep on one shoulder in the middle of a wrestling meet."
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
+      "section_sha256": "8ef9fcdd700dea49dcef9c2c8495b8dfbe33004d6cc752eece316a59cea48042",
+      "text": "### METHOD-112 — Wrestler-Monk's Iron Dream\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Wrestling, Iron Fist or Pressure Points breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible Dreams or shared meditation breakthrough checks; −PB to incompatible restless wandering breakthrough checks\n- **Foundation Shape:** Focused — Dream-Mirror Soul Anchor, Nine Red Gates Body, Weak Reed Tendons, Needle-Point Nerves, Spilled-Wine Meridians; strained with Foundations that shed the body at the first touch.\n- **Circulation: Fold the Pillow:** The first time each round you spend Stamina, you may move up to 10 feet without provoking Opportunity Attacks. The first time each round you spend Resonance, choose one hostile creature within 5 feet of you. Until the start of your next turn it has Disadvantage on its next attack roll. If you are grappling it, it also cannot take Reactions for that duration.\n- **Great Circulation: The Fall That Never Ends:** From level 10, the first hostile creature each round that starts its turn Grappled by you dreams it has been falling all night. It takes 1d6 psychic damage per point of your Proficiency Bonus and falls Prone. You keep your grip.\n\nAt the evening bell the monks pair off and kneel, each with an arm round the other's waist. Hold your partner until you can feel the little jerk of the legs that comes just before sleep. The teacher goes down the line slipping a finger under each grip and waking the man who squeezes hardest. The teacher has been seen to put a crying child to sleep on one shoulder in the middle of a wrestling meet."
     },
     "1290": {
       "line_start": 1290,
       "line_end": 1303,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "3ba380a02a4fbcc66318a8d92418ef1a9f78e30945ecd6ac316568c31a34c992",
       "text": "### METHOD-113 — Drumskin Soul Cadence\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible pulse, endurance, or marching breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible rhythm, courage, or shared purpose breakthrough checks\n- **Foundation Shape:** Focused — Echo-Bell Skull, Red-Thread Twin Soul, Iron Oath Skin, Hundred-Hand Pulse, Three-Courts Concord; strained with Foundations that drown out other hearts.\n- **Circulation: Heel and Hand:** Your first Stamina payment each round sounds the low beat. One ally within 30 feet of you may immediately move up to 10 feet without provoking Opportunity Attacks. Your first Resonance payment each round sounds the high beat. One ally within 30 feet of you gains Advantage on its next attack roll before the start of your next turn. You can give both beats to the same ally.\n- **Great Circulation: Carry the Tired:** Each beat also gives its recipient temporary Hit Points equal to one d4 per point of your Proficiency Bonus + your Path key ability modifier. A Prone recipient stands up after the beat without spending movement if its Speed is above 0 and it can stand. A drummer can bring two people back to their feet in a round.\n\nThe ferrymen teach this on the towpath, with a wet drumskin stretched between two walkers. Breathe down into the soles and lift your foot when you feel the other walker's heart through the hide. Expect to lose the skin on both heels. A good drummer can go to sleep at the head of a column and wake at the first limp in the rear."
     },
     "1305": {
       "line_start": 1305,
       "line_end": 1318,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5a137d8c413642c6acd9cb2d264147079b552f77bdffd51b534ff0600a568aab",
       "text": "### METHOD-114 — Mask-and-Muscle Theatre\n**Granted Path(s):** Body Refining (min Equal cumulative AP in Body Refining and Spirit Awakening.), Spirit Awakening (min Equal cumulative AP in Body Refining and Spirit Awakening.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Troupe Lineage\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible footwork, imitation, or balance breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible borrowed faces, stage fright, or illusion breakthrough checks; −PB to incompatible solitude or self-erasure breakthrough checks\n- **Foundation Shape:** Focused — Hundred-Thread Fingers, Laughing Fool's Luck, Glass Heart Meridian, Spilled-Wine Meridians; strained with bodies that stiffen under scrutiny.\n- **Circulation: The Thief and the Constable:** The first time each round you spend Stamina, put on the Thief and move up to 10 feet without provoking Opportunity Attacks. The first time each round you spend Resonance, put on the Constable. Choose one hostile creature within 15 feet of you. It has Disadvantage on its next attack roll before the start of your next turn. You wear each mask until the start of your next turn, one over the other if you have both.\n- **Great Circulation: Arrest the Wrong Man:** Once per round at the end of your turn, if you wear both masks, you may point to one hostile creature within 15 feet of you. It makes a Wisdom save against your technique save DC. On a failure you exchange places with it. The audience generally sees the trick coming. The man in the front row seldom does.\n\nBefore the evening show the wardrobe mistress ties your knees together and has you play both parts of a chase. On the inbreath you steal the purse. On the outbreath you feel the loss of it down to the last copper. Old players can still do both parts up a ladder, but it takes them a little while afterwards to recognise their own clothes."
     },
     "1320": {
       "line_start": 1320,
       "line_end": 1333,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "84b127eb374892a5adb8fd7abc157dca18d3de709a966fcdd1ab89dc30367206",
       "text": "### METHOD-115 — Blood-Oath Shackle Canon\n**Granted Path(s):** Body Refining (min For every 2 AP to Spirit Awakening, at least 1 AP to Body Refining.), Spirit Awakening (min For every 2 AP to Spirit Awakening, at least 1 AP to Body Refining.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Harsh — +PB to compatible Chains or Blood breakthrough checks; −PB to incompatible freedom of movement breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible Karma, daemonic bargains or binding vows breakthrough checks; −2 × PB to incompatible release or forgiveness breakthrough checks\n- **Foundation Shape:** Focused — Karma Knot Root, True Blackblood Physique, Iron Oath Skin, Hundred-Thread Fingers; strained with Foundations that let a debt pass to a substitute.\n- **Circulation: Bite the Rivet:** The first time each round you spend Resonance on your turn, lose 1 Hit Point and mark one hostile creature you can see within 30 feet with a Blood Shackle until the start of your next turn. The first time each round it damages you, it takes 1d4 necrotic damage per point of your Proficiency Bonus. The first time each round you spend Stamina, pull one hostile creature you can see within 30 feet of you 10 feet toward you.\n- **Great Circulation: The Chain Comes Home:** From level 10, the first time each round a hostile creature bearing your Blood Shackle moves of its own accord, the other end jerks tight. Pull it 15 feet toward you and deal it 1d6 piercing damage per point of your Proficiency Bonus. The shackle holds no matter how far it went.\n\nHold a short chain between your hands at daybreak and name a debt you still owe. With each breath let out one link until the last takes the skin off your palms. The prison ferrymen teach the return stroke only after a pupil has gone into the river chained to a man who cannot swim. They themselves wake some mornings with the imprint of a second set of wrists inside their own."
     },
     "1335": {
       "line_start": 1335,
       "line_end": 1348,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "684dc1c6ce87a1394300f9ac3a0d2dd93d253f3d6d770e6f791668c46c7915a9",
       "text": "### METHOD-116 — Wound-Remembering Scripture\n**Granted Path(s):** Body Refining (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Specialist Teacher or Recovery Arc\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Glass, Retribution or scar tissue breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible Life, Unmaking or remembered pain breakthrough checks; −PB to incompatible erasure of memory breakthrough checks\n- **Foundation Shape:** Focused — Cracked-Jade Vessel, Glass Heart Meridian, Candle-Flesh Body, Ash-Born Remnant Core; strained with Foundations that heal without a trace.\n- **Circulation: Read Both Ways:** Record the damage you take from hostile creatures in one scar, up to twice your Proficiency Bonus. It fades at the end of your next turn after the last wound. Once per round after spending Stamina, you may deal the scar's value in slashing damage to one hostile creature you can see within 15 feet of you. Once per round after spending Resonance, you may regain Hit Points equal to the scar's value, erasing it. Spend Stamina first to get both.\n- **Great Circulation: Leave the Last Stitch Out:** From level 10, the scar holds up to three times your Proficiency Bonus. A hostile creature you cut with Read Both Ways cannot regain Hit Points until the start of your next turn, even if you have already read the scar shut by then.\n\nAt sunrise trace the oldest scar you have with the blunt end of a writing brush. On the inward stroke recite what closed it, on the outward stroke what made it. The surgeon who teaches this scripture will lend you a mirror but will never supply a missing word. In thirty years the lines have usually run together, and an old hand can read the whole of a war down one shin."
     },
     "1350": {
       "line_start": 1350,
       "line_end": 1363,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "2353cb94affdbea9554f30fabc859dfd322bc78b8fcfe77e3ac27d619411e5c8",
       "text": "### METHOD-117 — Smoke-Script Breathing\n**Granted Path(s):** Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible smoke, wind, or brushwork breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible spoken seals, names, or intent breakthrough checks\n- **Foundation Shape:** Focused — Smoke-Lunged Wanderer, Echo-Bell Skull, Glass Heart Meridian, Dream-Mirror Soul Anchor; strained with practices that require a sealed mouth.\n- **Circulation: Write and Read:** The first time each round you spend Qi, mark one hostile creature within 60 feet with a Smoke Word and reduce its Speed by 10 feet, both until the start of your next turn. The first time each round you spend Resonance, choose one hostile creature within 60 feet. It takes Thunder damage equal to one d4 per point of your Proficiency Bonus. If it bears your Smoke Word, the word shouts and pushes it 10 feet away from you.\n- **Great Circulation: The Last Word in the Room:** The Thunder damage from Write and Read increases to one d6 per point of your Proficiency Bonus. When your Smoke Word shouts, the breath comes out of the creature's own mouth. It is also Silenced until the start of your next turn.\n\nAt dusk a street scribe puts a stick of incense in your brush hand. Write the word for wind in the smoke with a single breath and say it before the first stroke comes apart. Beginners get through a bundle a night. The scribe eats alone, because the steam off the rice spells out whatever the scribe was about to say."
     },
     "1365": {
       "line_start": 1365,
       "line_end": 1378,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5a5b69bad93643ef036b47084a3636fd8114410dedc5a24099919be742e7ac99",
       "text": "### METHOD-118 — Falling-Star Listening Method\n**Granted Path(s):** Qi Cultivation (min For every 2 AP to Qi Cultivation, at least 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Qi Cultivation, at least 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Observatory Lineage\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Gravity, Stars, or orbital motion breakthrough checks; −PB to incompatible weightlessness breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible Fate, the Void, or hearing omens breakthrough checks\n- **Foundation Shape:** Focused — Falling-Star Weight, Star-Sovereign Core Imprint, Hollow Sky Vessel, Echo-Bell Skull; strained with foundations that drown out distant sounds.\n- **Circulation: Hear the Landing:** Each payment works once per round. After spending Qi, set your one white spark on a visible unoccupied square within 60 feet. At the start of your next turn it strikes each enemy within 5 feet for one d4 of Force damage per point of your Proficiency Bonus, then vanishes. After spending Resonance, choose a visible enemy within 60 feet. Reduce its Speed by 10 feet until the start of your next turn and pull it 10 feet towards your spark if present.\n- **Great Circulation: The Ground Goes First:** The star draws the ground up to meet it. Just before the spark strikes, pull each hostile creature within 15 feet of it up to 10 feet towards its square. Measure the strike from where the creatures land. Roll d6s instead of d4s for the damage.\n\nAt dusk the keeper of the western dome gives you a brass bowl and a fistful of millet. Sit below the open shutter with the rim pressed to your ear and tip a grain out each time you hear a star fall. The keeper checks your heap against the night's tally before breakfast. It is said of her that she once heard a roof tile coming loose three streets off and got there in time to catch it."
     },
     "1380": {
       "line_start": 1380,
       "line_end": 1393,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "eb22385dcc21dafb343458123748304bfcbae36d20dbb296ab75c885f58c568b",
       "text": "### METHOD-119 — Snow-Mirror Small Circuit\n**Granted Path(s):** Qi Cultivation (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.), Spirit Awakening (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible Ice, Water, or closed circulation breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible Glass, Dreams, or reflection breakthrough checks; −PB to incompatible emotional release breakthrough checks\n- **Foundation Shape:** Focused — Winter-Locked Channels, Glass Heart Meridian, Moon-Mirror Still-Water, Dream-Mirror Soul Anchor, Taiyin Lunar Body; strained with foundations that vent heat on contact.\n- **Circulation: Faces Under Ice:** A hostile creature that damages you bears your Snow Face mark until the end of your next turn. While a hostile creature bearing your mark is within 30 feet of you, each of these works once per round. After spending Qi, gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. After spending Resonance, choose one such creature within 30 feet. It takes one d4 of Cold damage per point of your Proficiency Bonus.\n- **Great Circulation: The Pond Clears:** When you spend Resonance to send the cold back, every hostile creature bearing your Snow Face mark within 30 feet of you takes the damage instead of just one. Roll d6s instead of d4s. The ice holds their faces for the usual duration.\n\nBefore sunrise the mirror grinders sit with their backs to a bank of snow and a warm copper disc in each lap. Take the sting up the spine with the breath, touch tongue to palate and bring it down the front into the copper. If the rim frosts before the middle, the breath took a shortcut through the teeth. The old grinders can tell who came to the door in their sleep by the face left in the disc."
     },
     "1395": {
       "line_start": 1395,
       "line_end": 1408,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "b983c37c412fe0594b42ae3f871ac8112e5b1b91eaa6c6cd71e75a0adb183195",
       "text": "### METHOD-120 — Candle-Soul Transference\n**Granted Path(s):** Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible fire, wax, or imbuement breakthrough checks; −PB to incompatible cold storage breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible lending life or tending the dying breakthrough checks; −2 × PB to incompatible soul preservation breakthrough checks\n- **Foundation Shape:** Focused — Candle-Flesh Body, Red Lotus Ash-Returning, Origin-Spirit Body, Ash-Born Remnant Core; strained with Foundations that seal the life breath inside the body.\n- **Circulation: The Wick Is Yours:** The first time each round you spend Qi, lose Hit Points equal to your Proficiency Bonus, then deal one d4 of Fire damage per point of your Proficiency Bonus to one hostile creature within 30 feet of you. The first time each round you spend Resonance, lose the same number of Hit Points, then restore three times that many Hit Points to one ally within 30 feet of you. You pay even if nobody is in reach. This can drop you to 0 Hit Points.\n- **Great Circulation: Light Both Ends:** Roll d6s instead of d4s for the Fire damage of The Wick Is Yours. The ally at the other end now regains four times your Proficiency Bonus in Hit Points. Both ends still burn down at the old rate, and you still cannot tend yourself.\n\nThe women who keep the fever boats teach this behind a closed hatch. At dusk light a second candle from the first, pinch the first out with wet fingers and weigh it against its unlit twin. A pupil must be able to feel the difference in the pit of the stomach. In the oldest of them the flame shows through the ribs. There are never more than two or three that old."
     },
     "1410": {
       "line_start": 1410,
       "line_end": 1423,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "65254ee47dc9f4181e3ee47f02a4e2d61d9ec75ce1ab0ea6cce8362080dba387",
       "text": "### METHOD-121 — Hungry Moon Tide Canon\n**Granted Path(s):** Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible tides, water, or lunar darkness breakthrough checks; −PB to incompatible solar fire breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible hunger, Yin, or relinquishment breakthrough checks; −2 × PB to incompatible perpetual growth breakthrough checks\n- **Foundation Shape:** Focused — Taiyin Lunar Body, Moon-Mirror Still-Water, Empty Bowl Soul Anchor, Twin-Tide Heart; strained with foundations that cannot endure an empty channel.\n- **Circulation: Mouth of the Moon:** Begin Full. Switch between Full and New at the end of your turn. Once per round when you spend Qi, lose 1 Hit Point and pull one visible enemy within 30 feet 10 feet toward you. Once per round when you spend Resonance, one visible ally within 30 feet gains temporary Hit Points equal to your Proficiency Bonus. Roll a d4 per point of your Proficiency Bonus for extra temporary Hit Points under Full or necrotic damage on the pull under New.\n- **Great Circulation: The Sea Walks Inland:** At level 10, once per round at the end of your turn, if you spent both Qi and Resonance this turn, the tide reaches 15 feet around you before the moon changes. Under Full, each ally there regains a d6 of Hit Points per point of your Proficiency Bonus. Under New, each hostile creature there makes a Constitution save against your technique save DC, taking a d6 of cold damage per point of your Proficiency Bonus on a failure or half on a success.\n\nAt low tide the salt gatherers set a black bowl in the sand. Breathe out until the moon in the bowl breaks up, then draw the pieces together on one long breath that hurts behind the eyes. The woman who teaches it keeps the children well back from the water. The tide comes in on time everywhere on that coast except at her door."
     },
     "1425": {
       "line_start": 1425,
       "line_end": 1438,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "79f40a0eeb1b425a7f37cd709c4e18ebfba6811ae95bff512ae6c418f0f2af7c",
       "text": "### METHOD-122 — Breath Between Words\n**Granted Path(s):** Qi Cultivation (min For every 2 AP to Spirit Awakening, at least 1 AP to Qi Cultivation.), Spirit Awakening (min For every 2 AP to Spirit Awakening, at least 1 AP to Qi Cultivation.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Restricted Quietist Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Unmaking, Destruction, or broken pattern breakthrough checks; −PB to incompatible sustained projection breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible Sound, the Void, or stillness breakthrough checks\n- **Foundation Shape:** Focused — Echo-Bell Skull, Hollow Sky Vessel, Long-Breath Stillness, Empty Bowl Soul Anchor; strained with foundations that require a continuous chant.\n- **Circulation: Borrow the Pause:** Your lungs never quite fill. You have Disadvantage on Constitution saves. Spending Qi or Resonance opens that half of your breath until the start of your next turn. Once per round, when a hostile creature within 30 feet of you uses a technique while either half is open, apply each open half. Qi deals one d4 of Thunder damage per point of your Proficiency Bonus to the user. Resonance denies it Reactions until the start of your next turn.\n- **Great Circulation: No Second Verse:** Once per round, when a hostile creature within 30 feet of you uses a technique while both halves of your breath are open, take the next breath out of that technique. This use goes through, but the creature cannot use the same technique again until the end of its next turn.\n\nThe scripture consists of little hooks in the margins of a book of public notices. The quietists send a reader to the market steps at noon to read the notices aloud. You must get a full breath in at every hook without drawing air while the reader speaks. A finished quietist can sit through a family quarrel without once breathing at the same time as either party."
     },
     "1440": {
       "line_start": 1440,
       "line_end": 1453,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "263c20dd054df3e513a4962c83713012def06e2a53837b5f04b7e90f8d3295de",
       "text": "### METHOD-123 — Golden-Needle Dream Surgery\n**Granted Path(s):** Qi Cultivation (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.), Spirit Awakening (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.) · **Routing:** Integrated (equal split) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Specialist Physician Lineage\n\n- **Resource Shape:** Per-Path Typed\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible fine control, medicine, or meridian repair breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible dream entry, pain, or awakening breakthrough checks; −PB to incompatible possession or memory destruction breakthrough checks\n- **Foundation Shape:** Focused — Origin-Spirit Body, Needle-Point Nerves, Hundred-Thread Fingers, Dream-Mirror Soul Anchor; strained with practices that deaden the senses.\n- **Circulation: Thread the Sleeper:** Each of these happens once per round. Spending Resonance threads your needle until the start of your next turn and ends Frightened or Poisoned on yourself or one ally within 30 feet. Spending Qi restores Hit Points equal to your Proficiency Bonus + your Path key ability modifier to yourself or one ally within 30 feet. While threaded, healing an ally deals one d4 of Psychic damage per point of your Proficiency Bonus to one enemy within 30 feet of you.\n- **Great Circulation: Wake in Another Bed:** Once per long rest, as a Bonus Action, choose one hostile creature you can see within 30 feet. Transfer to it one condition inflicted by a hostile creature, other than a mark, from another creature anywhere on the field, keeping the time left. Instead you may choose another wounded creature's largest single loss of Hit Points this fight. That creature regains that many Hit Points and your target takes the same amount and type of damage.\n\nThe night physician hands you a needle and lies down on the empty bed beside the patient. On each outbreath follow the physician into the patient's dream and draw a little of the hurt out through the eye of the needle. Keep a pear on the sill to put it in. By morning the physician can tell from the smell of the fruit which patients will be up for breakfast."
     },
     "1469": {
       "line_start": 1469,
       "line_end": 1482,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
-      "section_sha256": "106dc20f163064edefa8d9eb91b1fb8709a11846c10ba101228d45cddb1bf19d",
-      "text": "### METHOD-085 — Three Courts Heavenly Burden Canon\n**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Ancient Desolate Sacred Body, Heavenly Body, or Ash-Born Remnant Core.\n\nThree courts sit in one body, the flesh, the breath and the spirit, and every morning all three are heard. Begin before light, with a stone on your neck, a candle before your mouth and a name to hold in your mind, and let none of them slip until the sun is up. Most who take this up look old at thirty. The few who are left fill three seats at once."
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
+      "section_sha256": "fe2d75f9f87f0d13f50b8d5b53dd6c67ec00cbdda9d6e20ef15dbf8cc34919f6",
+      "text": "### METHOD-085 — Three Courts Heavenly Burden Canon\n**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Qi Cultivation Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n  - **Spirit Awakening Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Severe — +2 × PB to compatible body integrity or burden-bearing breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks\n- **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Heavy-Gold Body, Heavenly Body, or Ash-Born Remnant Core.\n\nThree courts sit in one body, the flesh, the breath and the spirit, and every morning all three are heard. Begin before light, with a stone on your neck, a candle before your mouth and a name to hold in your mind, and let none of them slip until the sun is up. Most who take this up look old at thirty. The few who are left fill three seats at once."
     },
     "1484": {
       "line_start": 1484,
       "line_end": 1499,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "e951fc8dde7cecf048196afa7089661480d7906922b23442be77b98eb139717f",
       "text": "### METHOD-124 — Three Treasures Returning Canon\n**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible essence, marrow, or renewal breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible inner alchemy, source, or interwoven channels breakthrough checks; −PB to incompatible external furnaces breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible spirit refinement or return to emptiness breakthrough checks; −2 × PB to incompatible possession breakthrough checks\n- **Foundation Shape:** Focused — Wellspring Root, Three-Courts Concord, Jade Furnace Meridian, Cracked-Jade Vessel; strained with foundations that seal one Path away from the others.\n- **Circulation: Refine the Three Treasures:** The first time each round you spend Stamina, regain 1 Qi. The first time each round you spend Qi, regain 1 Resonance. The first time each round you spend Resonance, lose 1 Hit Point and gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. Each return comes after the ability you paid for resolves.\n- **Great Circulation: The Vessel Is Empty:** At level 10, the first time each round you spend Resonance, you also regain 1 Stamina. Once per round, as soon as you have spent Stamina, Qi and Resonance on your turn, your flesh turns to clear vapour around the bones. You have Resistance to bludgeoning, piercing and slashing damage until the start of your next turn.\n\nThe palace still keeps three rooms for making one pill. Grind the root in the first, carry the steam in your lungs through the second and sit in the empty third until the pain under your ribs passes. The old dispenser weighs you on the way in and again on the way out. She herself weighs exactly what she did the morning she first came, down to the weight of a missing tooth."
     },
     "1501": {
       "line_start": 1501,
       "line_end": 1516,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "5569337457a808738e960d37ef88a3e60cd98b30238964c7225bdb62054eaed8",
       "text": "### METHOD-125 — Five-Storm Court Rotation\n**Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 5× three-orthodox advancement · **Access:** Rare Sect Inheritance\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible organ tempering, Air, or Force breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Lightning, Ice, or Weather breakthrough checks; −PB to incompatible single-element seclusion breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Stable — +PB to compatible inner court, thunder, or spirit command breakthrough checks\n- **Foundation Shape:** Focused — Thunder-Swallowed Marrow, Three-Courts Concord, Wellspring Root, Echo-Bell Skull, Winter-Locked Channels; strained with vessels that give one organ sole command.\n- **Circulation: Who Holds the Seal:** Once per round at the end of your turn, choose one hostile creature within 30 feet you can see. Which of Stamina, Qi and Resonance did you spend this turn? Stamina alone: push it 10 feet away. Qi alone: PB d4 Lightning damage. Resonance alone: it cannot take Reactions until your next turn starts. Any two: PB d4 Cold damage and −10 feet of Speed until your next turn starts. All three: PB d6 Force damage and Prone. None: nothing.\n- **Great Circulation: A Writ in Duplicate:** When you resolve Who Holds the Seal, you may choose a second hostile creature within 30 feet you can see. Both suffer the same storm. For the wind, push each directly away from you, even if that sends them in opposite directions.\n\nAt noon the novice sets five cups in a circle and carries a single breath round them. The liver calls wind, the heart lightning, the lungs a hush, the kidneys hail and the spleen the weight that flattens a field of millet. The rain assessors teach it to the child who can knock over the right cup without wetting the account books. Senior assessors feel a change of government in the small of the back, and take their leave that week."
     },
     "1518": {
       "line_start": 1518,
       "line_end": 1533,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "feb2c69ebdcda5009ed1e04e26c6fae073be0c7b2180d579cc9f78f39245ee58",
       "text": "### METHOD-126 — Beggar-King's Borrowed Heaven\n**Granted Path(s):** Body Refining (min Paths remain within one attainment step; all three must clear each Realm boundary.), Qi Cultivation (min Paths remain within one attainment step; all three must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; all three must clear each Realm boundary.) · **Routing:** Integrated (milestone locked) · **AP Cost:** 5× three-orthodox advancement · **Access:** Common or Wandering Access\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible hunger, cold, or long road breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Stable — +PB to compatible borrowed strength or open channel breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Harsh — +PB to compatible generosity, luck, or hospitality breakthrough checks; −PB to incompatible dominion or hoarding breakthrough checks\n- **Foundation Shape:** Focused — Empty Bowl Soul Anchor, Cracked-Jade Vessel, Wellspring Root, Laughing Fool's Luck, Three-Courts Concord; strained with Foundations that take by force.\n- **Circulation: Two Coins in the Bowl:** When another creature within 30 feet of you spends Stamina, Qi or Resonance, you regain 1 point of the same resource. Take only the first two such payments each round, friend or enemy. Count each kind spent separately, even if a single payment uses two kinds. A coin that falls into a full pool is lost.\n- **Great Circulation: Spend It Before Supper:** The first time each round you spend Stamina, you may move up to 10 feet without provoking Opportunity Attacks. The first time each round you spend Qi, one hostile creature within 30 feet of you cannot take Reactions until the start of your next turn. The first time each round you spend Resonance, one ally within 30 feet of you gains temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier. You need not have borrowed the points you spend.\n\nAt the grain market an old man in a good hat lends you an empty bowl. Sit with it on your belly and breathe so shallowly that a copper dropped in it makes no sound. Give the day's takings away by supper, hat included if you have one. Do this long enough and you may sit in the best seat at any table in town. The old man prefers the step, where he can see who goes by hungry."
     },
     "1535": {
       "line_start": 1535,
       "line_end": 1550,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "cd398f629c7d5b6459a415ec18fe04e1f0da7609930a608e50c6470789bfa495",
       "text": "### METHOD-127 — Unburied General's Rank Canon\n**Granted Path(s):** Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.), Qi Cultivation (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.) · **Routing:** Integrated (primary with secondary minimum) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Restricted\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Deep Reservoir — increase max Path resource by PB\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Neutral — no modifier\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible Weapons, marching or shield drill breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Harsh — +PB to compatible Formations or battle standards breakthrough checks; −PB to incompatible lone combat breakthrough checks\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible Death, Warleader or service to the fallen breakthrough checks; −2 × PB to incompatible banishment breakthrough checks\n- **Foundation Shape:** Focused — Three-Courts Concord, Golden Mandate Seal, Iron Oath Skin, Arsenal Spine, Red-Thread Twin Soul; strained with Foundations that feed on the souls of the fallen.\n- **Circulation: Call the Roll:** Each Path calls its rank on your first payment from it each round. Lose 1 Hit Point per call. Choose yourself or one ally within 30 feet. Stamina calls the vanguard: the chosen creature may move up to 5 feet without provoking Opportunity Attacks. Qi calls the centre: it gains temporary Hit Points equal to your Proficiency Bonus. Resonance calls the rear archers: it has Advantage on its next attack roll before the start of your next turn. All three can help the same creature.\n- **Great Circulation: No Empty Files:** From level 10, each time you Call the Roll, choose up to two different creatures instead of one, from yourself and allies within 60 feet of you. Both get the benefit of the rank you called. Afterwards the dead lift each chosen creature that is Prone to its feet without costing it movement.\n\nOn the morning after a battle walk the field with a fistful of tally sticks. For each man still lying out, put a stick into the ground, call his rank and breathe in the answer. The last surviving file clerk teaches the order of the calls and leaves before anyone answers him by name. When a master of this canon halts on a road, it takes a full minute for the sound of marching to stop."
     },
     "1552": {
       "line_start": 1552,
       "line_end": 1567,
-      "source_file_sha256": "c30c58927da8c5bf47b00121ddf436facb4120216dd1922b38ecf403a35d327e",
+      "source_file_sha256": "7a4f5b4b06dd31acd2c9f7460333008effce73a53fd8ade20b77d1c3602cdc31",
       "section_sha256": "6bb638ed8a074552d5861f214758881c4097859de017b538c4101ff28080c9e6",
       "text": "### METHOD-128 — Sitting-and-Forgetting Canon\n**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Restricted Quietist Scripture\n\n- **Resource Shape:** Per-Path Typed\n  - **Body Refining Resource Shape:** Neutral — no modifier\n  - **Qi Cultivation Resource Shape:** Neutral — no modifier\n  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase max Path resource by PB\n- **Breakthrough Shape:** Per-Path Typed\n  - **Body Refining Breakthrough Shape:** Stable — +PB to compatible stillness, posture, or suspended breath breakthrough checks\n  - **Qi Cultivation Breakthrough Shape:** Baseline — no modifier; compatible themes: air, void, or empty channels\n  - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible dreams, inward sight, or forgetting breakthrough checks; −2 × PB to incompatible spirit domination breakthrough checks\n- **Foundation Shape:** Focused — Empty Bowl Soul Anchor, Hollow Sky Vessel, Long-Breath Stillness, Dream-Mirror Soul Anchor; strained with foundations that require constant motion.\n- **Circulation: Put Down the Limbs:** Walk 5 feet or more on your turn and you lose Reactions until the start of your next turn. Once per round, if you end your turn without walking, apply each benefit you earned this turn. Spent Stamina: gain temporary Hit Points equal to your Proficiency Bonus. Spent Qi: one visible enemy within 30 feet has Disadvantage on its next attack roll. Spent Resonance: you have Advantage on your next save. Both roll effects expire at the start of your next turn.\n- **Great Circulation: Nobody on the Mat:** At level 10, once per round when you finish your turn without walking and have spent from at least two of your three Path pools that turn, you become Invisible until the start of your next turn. If you spent from all three, you may also teleport up to 30 feet to an unoccupied space you can see. The hollow in the mat stays where it was.\n\nA potter who lives above the ferry teaches this scripture on market mornings. Sit on a rush mat with a lump of clay in either hand and let the names of things go by with the carts. First you forget the ache in your fingers, then which hand holds the heavier lump, then the hands. The potter still comes down to help unload the ferry. Nobody thinks to charge her for the crossing."
     }
