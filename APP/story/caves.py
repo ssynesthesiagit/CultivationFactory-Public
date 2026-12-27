@@ -1,64 +1,83 @@
-"""The caves of a mountain sect: each has one who holds it, for as long as nobody takes it from them.
+"""The good rooms of a house: each has one who holds it, for as long as nobody takes it from them.
 
-A cave breathes. Its wind comes out of the depth of the mountain, and whoever sleeps in it comes on by that, more in a deep cave than in a
-shallow one. Something else lives in each as well, and lets the room under a rule of its own. Whoever wants a cave sticks their spade into the
-ground before its mouth, and then there is one bout with whoever holds it, who is as strong as they are, whoever comes. In the same way others
-come for the character's own. After a bout nobody may set a spade there for a season. Which caves there are stands in the land's file,
-``regions/*_caves.md``; a land without one has none. The bouts are fought like any other (fight.py).
+On a mountain that breathes they are caves, elsewhere belfries, kite lofts or the suites of a bank. Whoever sleeps in one comes on by that,
+more in a deep one than in a shallow one, and lives under its rule. How one asks for a room is the custom of the house: a bout, one roll
+against whoever holds it, or merit laid down for a season. In the same way others come for the character's own. When it is settled nobody may
+ask for that room for a season. Which rooms there are stands in the land's file, ``regions/*_caves.md``, and for the other houses on their own
+page (houses.py). The bouts are fought like any other (fight.py).
 """
 from __future__ import annotations
 
 from functools import lru_cache
 import re
 
-from . import days, great, mortal, roads, standing
+from . import days, great, houses, mortal, roads, standing
 from .world import DAY
 
-WARMTH = 20  # attainment points for a night in a cave, times its level
-COMES = 1 / 8  # how likely it is on a night that somebody has set a spade before the character's cave
-PAGE = """THE CAVES of the {sect}, and who holds them: {names}. Whoever wants one sets their spade before its mouth and fights its holder for it, once in a season. Nobody comes by a cave in any other way. {own}"""
+WARMTH = 20  # attainment points for a night in such a room, times its level
+COMES = 1 / 8  # how likely it is on a night that somebody asks for the character's room
+HARD = 11  # what the roll for a room is against, and the level of whoever stands against the character on top of it
+PRICE = 60  # merit for a room where merit decides, times its level
+PAGE = """THE GOOD ROOMS of the {sect} are {are}, and who holds them: {names}. {custom} Nobody comes by one in any other way, and for each only once in a season. {own}"""
 NONE = "{name} has none, and sleeps where all the new ones sleep, in {mat}."
-OWN = "{name} holds {cave}: {about} In it lives {lives}"
-GOES = """({name} has stuck their spade into the ground before {cave} and asks for it, as the custom is. {about} {foe} ({known}) has held it until now, and comes out. {lives} Whoever is left standing in one bout has the cave.
-Tell how {name} comes there, what the breath of the mouth is like up close, how {foe} looks at the spade and then at {name}, and who else has stopped to watch. No blow falls yet.)"""
-STANDS = "({foe} stands before {cave} and waits for {name}, with the spade stuck in the ground between them. Nobody strikes in this passage; the bout begins when {name} steps in.)"
-WINS = " With that {cave} belongs to {name}. {foe} carries their things out past them, a load at a time. Then {name} goes in for the first time. {about} In it lives {lives} It shows itself now, looks the new one over, and says the rule."
-LOSES = " With that {cave} stays with {foe}, who pulls the spade out of the ground and hands it back to {name}, handle first. {name} may ask again when a season has gone by."
-KEEPS = " With that {name} keeps {cave}. {foe} takes the spade out of the ground and goes. Nobody may set another one there for a season."
-LOST = " With that {cave} belongs to {foe}, who begins to carry things in. {name} takes theirs out, and has only a place in {mat} again."
-SLEPT = " They have slept in their own cave, {cave}. {about} In it lives {lives}"
-CALLED = "This passage begins with a knock on stone. Before {cave} a spade is stuck in the ground, and beside it stands {foe} ({known}), who wants the cave and says so, politely or not. By custom it is settled now, in one bout, and whoever walks off has lost it. Tell how {name} comes out to them. No blow falls yet."
+OWN = "{name} holds {room}: {about} {lives}"
+ASKS = "({name} asks for {room}, one of {are} of the {sect}, which {foe} ({known}) has held until now. {about} {lives} The custom: {custom}"
+BOUT = "\nTell how {name} does what the custom asks for, what one notices of the room from outside, how {foe} takes it, and who else has stopped to watch. No blow falls yet.)"
+ROLLED = "\nThis is settled within this passage. {roll}. Tell how the two of them settle it by the custom, step by step, with whoever has come to watch.{end})"
+PAID = "\n{name} has laid down {price} merit, which is more than {foe} gives. Tell how that is counted and written down, and what {foe} makes of it.{end})"
+STANDS = "({foe} waits for {name} at {room}, for the bout that the custom asks for. Nobody strikes in this passage; the bout begins when {name} steps in.)"
+WINS = " With that {room} belongs to {name}. {foe} carries their things out past them, a load at a time. Then {name} goes in for the first time. {about} {lives} They meet that rule, or whoever lives by it, within the first minute."
+LOSES = " With that {room} stays with {foe}. {name} may ask for it again when a season has gone by."
+KEEPS = " With that {name} keeps {room}, and {foe} goes. Nobody may ask for it again for a season."
+LOST = " With that {room} belongs to {foe}, who begins to carry things in. {name} takes theirs out, and has only a place in {mat} again."
+SLEPT = " They have slept in their own room, {room}. {about} {lives}"
+CALLED = "This passage begins with somebody before the door of {room}. It is {foe} ({known}), who wants the room and says so, politely or not. The custom: {custom} "
+COMES_OUT = "Tell how {name} comes out to them. No blow falls yet."
+OUTBID = "{foe} has laid down more merit for it than {name} did."
 
 
-@lru_cache(maxsize=8)
-def every(region: str) -> dict[str, dict]:
-    file = mortal.REGIONS / f"{region}_caves.md"
+@lru_cache(maxsize=None)
+def _file(house: str) -> str:
+    if "/" in house:
+        return houses.page(house)["Rooms"]
+    file = mortal.REGIONS / f"{house}_caves.md"
+    return file.read_text(encoding="utf-8") if file.exists() else ""
+
+
+@lru_cache(maxsize=None)
+def ways(house: str) -> dict[str, str]:
+    """What the rooms of a house are, and how one asks for one: ``how`` is a bout, merit, or what is rolled."""
+    said = houses.said(_file(house))
+    return {"are": said["is"], "custom": said["custom"], "how": said["contest"].split(",")[0]} if said else {}
+
+
+@lru_cache(maxsize=None)
+def every(house: str) -> dict[str, dict]:
     keys = ("title", "level", "dao", "keeper", "holder", "about", "lives")
-    found = re.findall(r"^## (.+)\n(\d+) \| (.+)\n((.+?) \| .+)\n(.+)\nIn it lives (.+)", file.read_text(encoding="utf-8"), re.M) if file.exists() else []
-    return {row[0]: dict(zip(keys, row)) | {"level": int(row[1])} for row in found}
+    return {row[0]: dict(zip(keys, row)) | {"level": int(row[1])} for row in re.findall(r"^## (.+)\n(\d+) \| (.+)\n((.+?) \| .+)\n(.+)\n(.+)", _file(house), re.M)}
 
 
 def _taken(world) -> dict[str, dict]:
-    """The caves that have been fought over: who has each now, and since which day."""
+    """The rooms that have changed hands: who has each now, and since which day."""
     return world.setting("caves", {})
 
 
 def held(world, one: dict) -> str:
-    """The cave that this character holds."""
+    """The room that this character holds."""
     return next((title for title, row in _taken(world).items() if row["who"] == one["id"]), "")
 
 
-def _holder(scene, cave: dict) -> dict:
-    """Whoever has the cave. The first of them have been there all along, and nobody leaves the cave of a dead one empty."""
-    world, own = scene.world, {"level": cave["level"], "dao": cave["dao"]}
-    place = roads.kept(world, scene.land["key"], cave["title"], cave["about"], cave["keeper"], own)
+def _holder(scene, room: dict) -> dict:
+    """Whoever has the room. The first of them have been there all along, and nobody leaves the room of a dead one empty."""
+    world, own = scene.world, {"level": room["level"], "dao": room["dao"]}
+    place = roads.kept(world, scene.land["key"], room["title"], room["about"], room["keeper"], own)
     if not place["place"]:
         world.change(place["id"], place=world.named(scene.land["sect"], "place")["id"])
-    who = world.thing(_taken(world).get(cave["title"], {"who": place["data"]["keeper"]})["who"])
+    who = world.thing(_taken(world).get(room["title"], {"who": place["data"]["keeper"]})["who"])
     if who["state"]:
-        who = _comer(scene, cave["level"])
+        who = _comer(scene, room["level"])
         world.change(who["id"], data=own | who["data"], place=place["id"])
-        _passes(world, cave["title"], who)
+        _passes(world, room["title"], who)
     return who
 
 
@@ -71,134 +90,161 @@ def _passes(world, title: str, who: dict) -> None:
 
 
 def _rest(world, title: str) -> int:
-    """How many days nobody may set a spade there."""
+    """How many days nobody may ask for it."""
     return max(0, _taken(world)[title]["since"] + days.SEASON - world.now // DAY) if title in _taken(world) else 0
 
 
-def _shut(scene, cave: dict) -> str:
-    """Why the character cannot ask for this cave, if so."""
+def _shut(scene, room: dict) -> str:
+    """Why the character cannot ask for this room, if so."""
     world, one = scene.world, scene.actor
-    asked = one["data"].get("asked", {}).get(cave["title"], -days.SEASON) + days.SEASON - world.now // DAY
-    who = _taken(world).get(cave["title"], {}).get("who")
+    asked = one["data"].get("asked", {}).get(room["title"], -days.SEASON) + days.SEASON - world.now // DAY
+    who = _taken(world).get(room["title"], {}).get("who")
     if who and world.thing(who)["kind"] == "player" and not world.thing(who)["state"]:
         return "It is yours." if who == one["id"] else f"{world.thing(who)['name']} holds it."
     if held(world, one):
-        return "Nobody holds two caves."
-    if (left := max(asked, _rest(world, cave["title"]))) > 0:
-        return f"Nobody may set a spade there for another {left} day{'s' * (left > 1)}."
-    if mortal.realm(cave["level"]) > mortal.realm(one["body"]["level"]):
-        return "Whoever holds it is a whole realm above you, and would step over your spade."
+        return "Nobody holds two of them."
+    if (left := max(asked, _rest(world, room["title"]))) > 0:
+        return f"Nobody may ask for it for another {left} day{'s' * (left > 1)}."
+    if mortal.realm(room["level"]) > mortal.realm(one["body"]["level"]):
+        return "Whoever holds it is a whole realm above you, and would not get up for you."
+    if ways(scene.land["house"])["how"] == "merit" and standing.has(scene) < PRICE * room["level"]:
+        return f"It takes {PRICE * room['level']} merit."
     return great.FIRST if great.waits(scene) else ""
 
 
 def _open(scene) -> dict[str, dict]:
-    """The caves, for whoever belongs to the sect and is there."""
-    return every(scene.land["key"]) if scene.rank == "disciple" and standing.home(scene) else {}
+    """The rooms, for whoever belongs to the house and is there."""
+    return every(scene.land["house"]) if scene.rank == "disciple" and standing.home(scene) else {}
 
 
-def _words(scene, title: str) -> dict:
-    return every(scene.land["key"])[title] | {"name": scene.actor["name"], "cave": title, "mat": standing.of(scene)["mat"]}
+def _words(scene, title: str, foe: dict | None = None) -> dict:
+    return ways(scene.land["house"]) | every(scene.land["house"])[title] | {"name": scene.actor["name"], "room": title, "mat": standing.of(scene)["mat"], "sect": scene.land["sect"]} | (
+        {"foe": foe["name"], "known": foe["about"].rstrip(".")} if foe else {})
 
 
 def _faces(scene, title: str, place: int, foe: dict, mine: bool) -> None:
     scene.actor["data"]["cave"] = {"event": title, "at": place, "until": scene.world.now + DAY, "mine": mine}
     scene.party["data"]["fight"] = {"who": scene.actor["id"], "sides": [[scene.actor["id"]], [foe["id"]]], "bout": True}
-    scene.world.learns(scene.ids, foe["id"])
 
 
-def goes(scene, marks: list[dict], title: str) -> str:
-    """The character sets their spade before the mouth and asks for the cave."""
-    world, foe = scene.world, _holder(scene, every(scene.land["key"])[title])
+def _roll(scene, title: str, level: int) -> dict:
+    return mortal.staked(mortal.check(scene.actor, ways(scene.land["house"])["how"], HARD + level), f"who has {title}")
+
+
+def goes(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
+    """The character asks for a room, as the custom of the house is."""
+    world, room, how, roll = scene.world, every(scene.land["house"])[title], ways(scene.land["house"])["how"], None
+    foe = _holder(scene, room)
     scene.on_go(marks, title)
     world.change(foe["id"], place=scene.place["id"])
-    _faces(scene, title, scene.place["id"], foe, False)
-    return GOES.format(**_words(scene, title) | {"foe": foe["name"], "known": foe["about"].rstrip(".")})
+    world.learns(scene.ids, foe["id"])
+    words = _words(scene, title, foe)
+    if how == "bout":
+        _faces(scene, title, scene.place["id"], foe, False)
+        return None, (ASKS + BOUT).format(**words)
+    if how == "merit":
+        standing.pay(scene, marks, -PRICE * room["level"], title)
+        return None, (ASKS + PAID).format(**words, price=PRICE * room["level"], end=_settled(scene, marks, title, scene.place["id"], False, foe, True))
+    roll = _roll(scene, title, room["level"])
+    return roll, (ASKS + ROLLED).format(**words, roll=roll["text"], end=_settled(scene, marks, title, scene.place["id"], False, foe, roll["passed"]))
 
 
 def fought(scene, marks: list[dict], foe: dict, won: bool) -> str:
-    """After the bout: whose the cave is now."""
-    world, one, now = scene.world, scene.actor, scene.actor["data"].pop("cave")
-    title, words = now["event"], _words(scene, now["event"]) | {"foe": foe["name"]}
-    if now["mine"]:
+    """After the bout."""
+    now = scene.actor["data"].pop("cave")
+    return _settled(scene, marks, now["event"], now["at"], now["mine"], foe, won)
+
+
+def _settled(scene, marks: list[dict], title: str, place: int, mine: bool, foe: dict, won: bool) -> str:
+    """Whose the room is now."""
+    world, one, words = scene.world, scene.actor, _words(scene, title, foe)
+    if mine:
         if won:
             _passes(world, title, one)
         else:
-            marks.append(_lost(scene, now, foe))
+            marks.append(_lost(scene, title, place, foe))
         return (KEEPS if won else LOST).format(**words)
     if not won:
         one["data"]["asked"] = one["data"].get("asked", {}) | {title: world.now // DAY}
         return LOSES.format(**words)
     _passes(world, title, one)
     marks.append({"type": "got", "text": f"{title} is yours"})
-    world.happened(f"{one['name']} took {title} from {foe['name']}.", place=now["at"], region=scene.land["key"], reach="town", about=(*scene.ids, foe["id"]))
-    great.envies(scene, foe, f"cave called {title}")
+    world.happened(f"{one['name']} took {title} from {foe['name']}.", place=place, region=scene.land["key"], reach="town", about=(*scene.ids, foe["id"]))
+    great.envies(scene, foe, f"room called {title}")
     return WINS.format(**words)
 
 
-def _lost(scene, now: dict, foe: dict) -> dict:
-    """The character's own cave is somebody else's."""
-    title = now["event"]
+def _lost(scene, title: str, place: int, foe: dict) -> dict:
+    """The character's own room is somebody else's."""
     _passes(scene.world, title, foe)
-    scene.world.happened(f"{foe['name']} took {title} from {scene.actor['name']}.", place=now["at"], region=scene.land["key"], reach="town", about=(*scene.ids, foe["id"]))
+    scene.world.happened(f"{foe['name']} took {title} from {scene.actor['name']}.", place=place, region=scene.land["key"], reach="town", about=(*scene.ids, foe["id"]))
     return {"type": "gone", "text": f"{title} belongs to {foe['name']} now"}
 
 
 def leaves(scene) -> dict:
-    """Whoever walks off from a spade has lost."""
+    """Whoever walks off from a bout for a room has lost."""
     one, now = scene.actor, scene.actor["data"].pop("cave")
     foe = scene.world.thing(scene.party["data"].pop("fight")["sides"][1][0])
     if now["mine"]:
-        return _lost(scene, now, foe)
+        return _lost(scene, now["event"], now["at"], foe)
     one["data"]["asked"] = one["data"].get("asked", {}) | {now["event"]: scene.world.now // DAY}
     return {"type": "gone", "text": f"{foe['name']} keeps {now['event']}"}
 
 
 def slept(scene, marks: list[dict]) -> str:
-    """A night in one's own cave, for whoever has one and is near it."""
+    """A night in one's own room, for whoever has one and is near it."""
     if not (title := held(scene.world, scene.actor)) or not _open(scene):
         return ""
     scene.on_go(marks, title)
-    marks += standing.gain(scene.actor, WARMTH * every(scene.land["key"])[title]["level"])
+    marks += standing.gain(scene.actor, WARMTH * every(scene.land["house"])[title]["level"])
     return SLEPT.format(**_words(scene, title))
 
 
-def called(scene) -> str:
-    """Now and then somebody else wants the cave that the character has woken in."""
+def called(scene, marks: list[dict]) -> tuple[dict | None, str]:
+    """Now and then somebody else wants the room that the character has woken in."""
     title = held(scene.world, scene.actor)
     if scene.place["name"] != title or great.busy(scene) or great.waits(scene) or _rest(scene.world, title) or mortal.chance.random() >= COMES:
-        return ""
-    foe = _comer(scene, max(1, every(scene.land["key"])[title]["level"] + mortal.chance.choice((-1, 0, 0, 1))))
-    _faces(scene, title, scene.place["id"], foe, True)
-    return CALLED.format(**_words(scene, title) | {"foe": foe["name"], "known": foe["about"].rstrip(".")})
+        return None, ""
+    how, level = ways(scene.land["house"])["how"], max(1, every(scene.land["house"])[title]["level"] + mortal.chance.choice((-1, 0, 0, 1)))
+    foe = _comer(scene, level)
+    scene.world.learns(scene.ids, foe["id"])
+    words = _words(scene, title, foe)
+    if how == "bout":
+        _faces(scene, title, scene.place["id"], foe, True)
+        return None, (CALLED + COMES_OUT).format(**words)
+    roll = _roll(scene, title, level) if how != "merit" else None
+    return roll, (CALLED + (f"{roll['text']}." if roll else OUTBID)).format(**words) + _settled(scene, marks, title, scene.place["id"], True, foe, bool(roll and roll["passed"]))
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may ask for."""
-    return {} if great.busy(scene) else {title: ("cave", title, "to set a spade before it and fight for it") for title, cave in _open(scene).items() if roads.called(title, words) and not _shut(scene, cave)}
+    return {} if great.busy(scene) else {title: ("cave", title, "to ask for it, so that it becomes theirs to live in") for title, room in _open(scene).items() if roads.called(title, words) and not _shut(scene, room)}
 
 
 def now(scene, one: dict) -> str:
     """What the game master has to know while the player does something else there."""
     (foe,) = scene.party["data"]["fight"]["sides"][1]
-    return STANDS.format(name=one["name"], cave=one["data"]["cave"]["event"], foe=scene.world.thing(foe)["name"])
+    return STANDS.format(name=one["name"], room=one["data"]["cave"]["event"], foe=scene.world.thing(foe)["name"])
 
 
 def page(scene) -> str:
-    """The caves and who holds them, for the game master."""
-    if not (caves := view(scene)):
+    """The rooms and who holds them, for the game master."""
+    if not (rooms := view(scene)["rooms"]):
         return ""
-    title, name = held(scene.world, scene.actor), scene.actor["name"]
-    return PAGE.format(sect=scene.land["sect"], names=", ".join(f"{one['title']} ({one['holder']}, {one['rung']})" for one in caves),
+    title, name, way = held(scene.world, scene.actor), scene.actor["name"], ways(scene.land["house"])
+    return PAGE.format(sect=scene.land["sect"], are=way["are"], custom=way["custom"], names=", ".join(f"{one['title']} ({one['holder']}, {one['rung']})" for one in rooms),
                        own=OWN.format(**_words(scene, title)) if title else NONE.format(name=name, mat=standing.of(scene)["mat"]))
 
 
 def known(world, one: dict) -> list[str]:
-    return [f"holds the cave called {title}"] if (title := held(world, one)) else []
+    return [f"lives in a good room of their own, {title}"] if (title := held(world, one)) else []
 
 
-def view(scene) -> list[dict]:
-    """For the page of the sect."""
-    world, taken, own = scene.world, _taken(scene.world), held(scene.world, scene.actor)
-    who = lambda cave: world.thing(taken[cave["title"]]["who"]) if cave["title"] in taken else {"name": cave["holder"]}
-    return [{key: cave[key] for key in ("title", "level", "about")} | {"holder": who(cave)["name"], "rung": mortal.rung(cave["level"]), "gives": WARMTH * cave["level"], "mine": cave["title"] == own, "lives": cave["lives"] if cave["title"] == own else "",
-             "shut": _shut(scene, cave)} for cave in _open(scene).values()]
+def view(scene) -> dict:
+    """For the page of the house."""
+    world, taken, own, way, rooms = scene.world, _taken(scene.world), held(scene.world, scene.actor), ways(scene.land["house"]), _open(scene)
+    who = lambda room: world.thing(taken[room["title"]]["who"]) if room["title"] in taken else {"name": room["holder"]}
+    by = lambda level: {"bout": "a bout", "merit": f"{PRICE * level} merit"}.get(way["how"], f"{mortal.ABILITIES.get(way['how'], way['how'])} against {HARD + level}")
+    return (way if rooms else {}) | {"rooms": [{key: room[key] for key in ("title", "level", "about")} | {
+        "holder": who(room)["name"], "rung": mortal.rung(room["level"]), "gives": WARMTH * room["level"], "mine": room["title"] == own, "lives": room["lives"] if room["title"] == own else "",
+        "by": by(room["level"]), "shut": _shut(scene, room)} for room in rooms.values()]}

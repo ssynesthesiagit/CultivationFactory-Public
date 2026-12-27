@@ -36,23 +36,23 @@ def drawn(world, region: str, background: str | None = None) -> dict:
 
 
 def _comes(life: dict) -> str:
-    land = mortal.region(life["region"])
+    land = mortal.region(life["sect"])
     return {"trial": f"comes to take the trial of the {land['sect']}", "town": f"has no power of any kind, wants no {land['order']} over them, and asks from town to town how a body is woken without one",
             "road": f"belongs to no {land['order']}, came by a little power on the road some months ago, and wanders"}[life["start"]]
 
 
 def _filled(model: dict, life: dict, text: str, world) -> dict:
     """The drawn life as the player's words want it. Another trade brings its own training and gear."""
-    land, trades = mortal.region(life["region"]), [row["name"] for row in mortal.backgrounds()]
+    land, trades = mortal.region(life["sect"]), [row["name"] for row in mortal.backgrounds()]
     question = FORM.format(comes=_comes(life), text=text, trades=", ".join(trades), reason=life["reason"])
     answer = models.ask(model, CLERK, [question], heat=0.3, shape=SHAPE.replace("{trades}", " | ".join(f'"{trade}"' for trade in trades)))
     said = {tag.strip(): value.strip(' "') for tag, _, value in (line.partition("|") for line in answer.splitlines()) if value.strip() != "none"}
     if said.get("TRADE", life["background"]) != life["background"]:
-        life = {**drawn(world, life["region"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
+        life = {**drawn(world, life["sect"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
     if "FAMILY" in said:  # a home or a reason that tells of a family of its own gives way to theirs
-        fits = mortal.births(life["region"], life["background"])
+        fits = mortal.births(life["sect"], life["background"])
         life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name],
                 **{key: mortal.plain(fits[key]) for key in ("home", "reason") if any(told and one == life[key] for one, *told in fits[key])}}
     return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"])}
@@ -62,7 +62,7 @@ def written(model: dict, life: dict, text: str, world) -> dict:
     """The life with ``who`` written out."""
     if text:
         life = _filled(model, life, text, world)
-    land, woman, odd = mortal.region(life["region"]), life["lean"] == "f", life["keepsake"]
+    land, woman, odd = mortal.region(life["sect"]), life["lean"] == "f", life["keepsake"]
     question = WHO.format(comes=_comes(life), name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"] + f" {life['against']}" * (life["start"] == "town"), kin=life["kin"],
                           carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
     return {**life, "who": models.ask(model, gm.system(land), [question], heat=0.8, shape='root ::= one (" " one)+' + gm.ONE).strip()}

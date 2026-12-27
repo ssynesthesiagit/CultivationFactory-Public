@@ -1,0 +1,289 @@
+# House
+name: Running Post
+order: post
+size: middling
+line: The Emperor's riders might open your letter and read it. For a copper these runners carry it on foot and deliver it still sealed.
+creed: A letter sent by the Emperor's post risks being read on the road. For a copper we carry it unopened, however many times it changes hands. Once the paste is dry the letter has business of its own, even if the writer dies. Our runners learn to cover a mile on one breath, pass a bag without breaking stride and beat a horse to the next gate.
+law: Nobody opens a letter, and nobody asks.
+trial: Carry a sealed letter over the hills and back in a day and a night. Beat nineteen other runners to the slot for a red vest, a sleeping shelf and the first bag out to the marsh.
+host: a square man with a small head and immense bare calves
+wears: a short red vest over a linen shirt, with a flat oilskin wallet against the skin
+gives: a twist of salt and they licked it out of the paper
+enters: puts their wet footprint on the waybill for the next bag out and gives them a start of ten breaths
+pill: 20
+reading: 10
+chamber: 15
+pay: 10 24 55
+wants: books
+
+# Town
+## Change of Shoes
+3 | 72 47.5 | by cart out of Luoyan across the reed beds to the first rise
+Granny Last | A shoemaker of 89 with a wooden foot in her lap. She gives new arrivals a little push from behind to see which foot they put out. | She keeps the wooden mould for the shoes of the runner who carried her father's pardon. He arrived a day late. She found a coin hidden in the heel and wants to know who paid him to rest.
+Where the hills begin west of Luoyan two rows of cobblers face one another across a strip of hard yellow earth. There is a goose pond at the low end, for coming downhill too fast.
+- A pair of new hemp shoes buys six meals and a bed, and the innkeeper gives change in laces.
+- The Imperial riders come across the marsh to race the foot post and insist on starting at the top of the hill.
+- People with bad news to send set out with it themselves and give it to a runner at the first bend.
+
+# Places
+- house | Running Post | A long red wall runs straight up the hill and down the next with gates through it at every turn of the path. There is a little worn place at elbow height on the inside of each turn.
+- start | The Goose Bath | Each sleeping board comes with a tub of hot water for the feet. A goose goes from tub to tub eating what floats up and occasionally finding a copper.
+- gate | The Starting Comb | Nineteen boards set on edge divide the street into lanes. Twenty letters stand in the teeth of a split cane at the far end, each in a stiff coat of blue paper.
+- market | Pairs and Singles | Heaps of shoes like heaps of melons lie on the ground. A little further on there are stools for people who can write and a long bench for people who keep changing their minds.
+- hall | The Sorting Walk | Runners snatch their bags from nine holes along the covered walk, one for each province. Inspector Stint hears cases at the end, beside a much smaller hole for complaints.
+- mat | The Pigeon Holes | Shelves two deep run up the wall, each with a straw pad and a recess at the foot for a bag. The ones at the bottom have little doors against the draught of passing legs.
+- books | The Book of Roads | All the pages stand upright on posts along a roofed mile of track. A reader can get through the early history of the Empire in the time it takes to boil a goose egg.
+- chamber | The Short Cut | Two doors stand a yard apart in a hollow hill. For fifteen merit a runner can spend a whole night running between them against a hot wind. At dawn their legs feel light as straw.
+- ring | The Passing Bay | An oval track narrows to a single paving stone between two high banks. Customers stand on the banks to see which of two runners with an equal claim to the stone will get home.
+- yards | The Switchback | A twisting path runs up the outside of the wall, paved on the steepest stretches with the smooth soles of old shoes. A handrail has been provided for people climbing up to watch.
+- kitchen | The Long Lunch | A serving hatch a hundred paces long begins with a ball of rice and ends with a mouthful of tea. In between a cook with a fork offers slices of cold goose on the run.
+- more | The Dead Letter Office | Here the Post stores letters to the dead and the missing. One letter is alive. It kicks against the bottom drawer at night and bites chunks out of the other letters when bored.
+- more | The Inward Slot | The return road ends at a bronze slot behind the Starting Comb. It shuts on the first clean letter stamped at the high saddle. Nineteen other runners get to keep theirs.
+
+# People
+- host | Postmaster Zhai Gu | The Starting Comb | Fifty-two, built like a paving block with a little head on top. He gives directions in breaths, allowing two for a gate. | Eleven orders to close the Post have come addressed to his predecessor. He keeps sending them on to the old man's unmarked grave. The next rider has orders to bring back a receipt.
+- clerk | Red Heel Mo | The Sorting Walk | A brisk woman of 33 with a scarlet birthmark above her shoe. She can read an address on a bag going past at a gallop. | A farewell letter from home made her brother beg for his life on the scaffold. She delays family letters on execution days to spare other prisoners that pain. A mother has caught her doing it and wants her dismissed.
+- judge | Inspector Stint | The Sorting Walk | A neat, sour little man of 69 in the padded trousers of a retired rider. He says 'Next' in place of goodbye. | He won a mare from a woman in a race for the Imperial bag nine years ago. He has learnt that the judges took money to shorten his road. He wants to find her and return the mare and her foal.
+- inn | Yu Spoons | The Goose Bath | Thirty-seven, a plump woman always tasting the water in the tubs with a long spoon and adding salt to some of them. | She sells mud from the forbidden short road to riders who rub it on a rival's shoes. The track hounds pick out the smell at the finish and the judges turn the runner away.
+- mate | Gan Go Easy | The Pigeon Holes | A boy of 18 with two rows of white teeth and a way of clipping the end off even the shortest word. | He wants a friend to take his bag at the hill so he can run empty against an Imperial horse. His father has promised to let him stay here if he wins.
+- mate | Pan Yuefen | The Pigeon Holes | A former coffin bearer of 29 who walks with her head to one side. She is a quarter of an inch shorter on the left. | She wants the dead letter round. She carried half the coffins up the hill and knows which families paid for empty burials to help a debtor disappear.
+- mate | Little E Qiu | The Long Lunch | A skinny man of 44 with shins like old bamboo. He can eat a whole boiled egg at a turn without taking it out of the shell. | Imperial riders demand a hundred left shoes to return a stolen bag. He has collected ninety-nine. He wants help persuading the cobblers to part with the last one before the riders open his mother's letter.
+- master | Sister Bend Shou | The Switchback | A large woman of 58 with thick white hair cut square across the chin. Her whole body inclines inwards at a corner, even sitting down. | She once led a river out of its bed to wash away a toll house. It follows the road a little farther every year. She needs a pupil fast enough to lure it back before it reaches the village.
+- master | Hou Over the Gate | The Passing Bay | A long-legged acrobat of 26 with a patch of brown fur on each elbow. He talks into his armpit when he's feeling shy. | The fur spreads a little each time he overtakes a horse. He has promised to beat the imperial relay to Luoyan and hopes to find a pupil to run the last few yards.
+
+# Ranks
+## Short Haul
+a red vest with a low pocket and one pair of hemp shoes, issued separately
+They do the village and marsh rounds. The first shoe is free and the second comes out of the first ten merit. Whoever wears out both in a day has the right to show the soles to the cook for more goose.
+Red Heel Mo slips a letter into {name}'s wallet and points downhill. The cobbler at the bottom opens it and reads aloud. "Fit the bearer for one shoe." He looks up. "Left or right?"
+
+## Hill Runner
+a red vest edged in black and a strip of raw silk wound close above each ankle
+A Hill Runner can take a bag past a closed toll and leave the bill in the slit under the gate. They answer for the short hauls on their road, and fetch the late ones in on their backs.
+At the top of the Switchback {name} finds a young runner asleep over a full bag. Zhai Gu ties the black edge on their vest and leaves them to bring both home before supper.
+
+## Through Post
+a white coat with red lining, a double wallet and a brush short enough to keep in the cheek
+A Through Post carries a letter from the writer to the reader without changing hands. Both armies honour the red lining of the coat on a battlefield. If the runner dies on the way their family must repay twice the postage.
+A writer seals a letter addressed to himself and moves two paces down the bench. The whole Post stands as {name} crosses that distance in a white coat and makes their first delivery.
+
+# Masters
+## Postmaster Zhai Gu
+The Starting Comb | Way of Air | 12
+He sends the pupil off with a mouthful of his breath. At the end of a mile they have to blow it back into his hand. He can taste how many words they wasted on the road.
+Takes: A runner who has put a letter through a shutting gate on the wind of their own arrival.
+Says: "In. Hold. Go."
+Forbids: Calling for room on a public road.
+Leaves: He lets the breath out between his fingers. For a mile downhill every door swings shut in their face.
+
+## Sister Bend Shou
+The Switchback | Way of the Flowing River | 11
+She pours a basin of water down the road. At first the pupil need only catch up enough to wet a heel. Later they must get ahead of the stream and catch it all in the basin.
+Takes: Somebody who fell on a turn and came out of the next one on their feet with the bag dry.
+Says: "Inside ankle, dear. Keep the other for the way back."
+Forbids: Passing a stopped drain on a downhill stretch.
+Leaves: She empties their washing water into the road and sends their clothes along after it, neatly folded.
+
+## Hou Over the Gate
+The Passing Bay | Way of the Monkey | 7
+At the narrowest point he jumps on the pupil's back. Before the next turn they must get off the ground and onto his. He shows them how to turn a grab at a sleeve into a vault.
+Takes: A runner who has crossed a crowded bridge over the heads of a procession and left every hat on.
+Says: "Keep your weight off my ear. You have the whole of my shoulder."
+Forbids: Getting past a lame person on the side of the stick.
+Leaves: He jumps down at the next milestone and waves till the dust settles. The pupil's wallet is in his hand.
+
+# Tests
+## One pace between bags
+The Sorting Walk | 5 | 2
+To earn the black edging, take nine bags at speed from nine runners arriving from the marsh. Pass each to the right relay without breaking stride. Carry a dropped bag back to Luoyan yourself.
+- A runner is falling as he arrives. Both his hands are through the straps and somebody will have to go down with him.
+- The last two runners are escaped prisoners still chained together. The gaoler will seize them and both bags when he catches up.
+- Rain has washed the province off a bag. The runner knows the village name and two relays claim to serve it.
+- A rider puts in a tenth bag and rings his road bell. By Imperial law every other letter must come to rest till his has passed.
+
+## A house on the move
+The Inward Slot | 8 | 3
+To earn the white coat, deliver a letter in person to the woman travelling in a curtained chair with eight fresh bearers. Get her signed receipt through the Inward Slot before the chair completes the course.
+- She drops a receipt at every bend to shake off her creditors. Only the one with a thumbprint pressed into red wax will count.
+- The passenger is hiding among the bearers. Her maid rides in the chair to draw the fire of archers waiting on the ridge.
+- The bearers have orders to take a steep short cut if a red vest draws level. The last man on the poles has a broken shoe.
+- The passenger is a judge hearing an appeal. She must deliver her verdict as soon as the letter arrives. The condemned man's wife is blocking the road.
+
+# Turns
+## Turn the shoes
+The Pigeon Holes | 3 | Sleight of Hand
+Turn the loose hemp on yesterday's shoes in towards the arch and work the ends back under the worn places at the heel.
+- Gan Go Easy gets all the way to the marsh and back without stopping to tie a lace. He leaves his spare pair on {name}'s shelf.
+- A row of little knots comes out on the inside. By dinner the whole marsh round goes by on tiptoe.
+
+## Shorten the history
+The Book of Roads | 4 | History
+Space the stories of the short reigns along the reading track so a runner can finish each one before meeting the next emperor.
+- An empress gets six paces of her own after a hundred years on the last line of her husband's reign. A reader leaves flowers at her post.
+- Two posts stand so close that the class gives the wrong emperor credit for building the marsh road. The examiner takes {name} back at a walk.
+
+## Feed the last relay
+The Long Lunch | 2 | Perception
+Pick out the runners with both hands full as they come up to the hatch and put the rice straight into the mouth.
+- One of them gets a whole hot yolk inside the rice. He goes by again with his hands behind his back.
+- A ball of rice goes clean through a gap in the line into the mouth of an inspector dictating a complaint about the speed.
+
+## Dry the goose post
+The Dead Letter Office | 3 | Animal Handling
+Persuade the geese that have come down with wet letters on their legs to stand by the stove till the ink sets.
+- An old gander allows {name} to sit down beside him and tucks a warm wing over each of their knees.
+- A goose eats the address off a letter. Two families have been waiting all winter for news from the same regiment.
+
+# Called to account
+## Return by Hand | Inspector Stint | he
+Both parties write their accounts on open sheets and start at opposite ends of the Sorting Walk. They meet at Stint's stool, exchange shoes and walk the rest of the distance while he reads. He asks each where the other's shoe hurts before he announces his judgement.
+- fine: He charges the offender twenty-five merit for sending a fresh runner the whole distance at once.
+- pain: Six strokes with a wet stirrup leather across the back of the thighs, one at each of the first six holes.
+- work: For five days they go after all the loose shoes on the marsh road and match them to the feet on the shelves.
+- shame: They carry a letter to themselves down the serving hatch at a walk while the cooks call out every mouthful they miss.
+- out: Stint cuts the soles off both shoes and stamps the prints on every stage door. Nobody on the road may ever hire the runner again.
+
+# Asks
+## A little more road
+The Short Cut | 5 | 2
+Inside the Short Cut the road stretches by one pace for each step taken backwards at the door. {master} asks {name} to add fifty paces tonight so a pupil with a damaged knee can practise on level ground before racing downhill.
+- Every added pace comes off the road outside. A rider on a lame horse will reach a broken bridge before the carpenters can mend it.
+- The pupil has stolen a bag and wants to escape through the hill. He offers half the postage to shorten the passage instead.
+- Another pupil has fallen inside and is crawling towards the door. He begs {name} to wait until he gets out.
+
+## The first shoe home
+Pairs and Singles | 3 | 1
+The builders swear they paved the new road to Luoyan with smooth stone. {master} wants {name} to buy the first worn shoe for the price of a pair before the cobblers shake the sharp grit out of its seams.
+- The runner stepped on the wet seal of a private door while visiting a married lover. He will sell the upper but wants to burn the sole.
+- A rider has brought in a horseshoe worn smooth on the same stretch. He claims the reward and has the road magistrate with him.
+- The builder's men have taken the runner's wife away. He will swear the road is smooth until she comes home.
+
+## Post a meal
+The Long Lunch | 4 | 1
+A runner carried a letter through a siege for {master} and was promised a carp dinner. {master} wants {name} to serve it in bites along the hatch at dusk. If she stops to eat she misses the last ferry home.
+- The cook refuses to bone the fish until somebody carries his letter to the kitchen at the palace. The next bag is already full.
+- The runner comes in mourning white and may eat only rice. The cook has borrowed the price of the carp and fears he will have to give it back.
+- She wants the meal sent to her brother instead. He carried the letter through the worst of the fighting and lost his post for leaving his gate.
+
+# Duties
+## Settle the odd shoes
+Pairs and Singles | 3 | 1
+The last relay drew its wages in left shoes. Buy enough rights to send them out before the shadow of the hill touches the stalls. Take the office pair to measure by.
+- The office pair has two lefts too. The shoemaker who supplied them offers to fit the relay free if the inspector never sees the pair.
+- All the rights have gone into a funeral train. The chief mourner will let them go if the relay walks a mile at the head.
+- A merchant has bought every right shoe to ransom a bag from the Imperial riders. He needs the relay to carry them to the exchange.
+
+## Collect the goose replies
+Change of Shoes | 4 | 1
+The post geese have landed in the pond with replies to last spring's letters. Match the tubes on their legs to the senders on the outward list before the birds fly north at dusk.
+- Six tubes belong to a dead man. His widow and his partner have each brought half the outward list, torn lengthwise.
+- One goose wears a soldier's wedding ring on its leg. His wife wants the ring now and his captain wants it left there as evidence of desertion.
+- A gander will let only his old keeper come near. The man is in prison for reading the letters and wants a day outside in exchange.
+
+## Run beside the red flag
+The Switchback | 6 | 2
+An Imperial courier has claimed the foot road for a fast bag. Keep level with his stirrup and call the turns. Every hoofprint off the path costs the Post a pair of shoes.
+- The rider is asleep. His horse knows the road to its former stable and starts to turn at the sound of the groom calling.
+- At the first turn a second flag comes up the hill. The law gives both riders the whole width of the road.
+- The horse has thrown a shoe. The rider will press on over sharp stone unless somebody brings a farrier up the foot road at a run.
+
+## Bring in the late bag
+The Pigeon Holes | 7 | 2
+A runner has been missing for two nights with the last letters out of the marsh before the floods. Follow his tracks from the Pigeon Holes and bring him and the bag home before the road goes under.
+- He broke both knees in a fall and sent his dog ahead with the bag. The dog swims well. He cannot swim at all.
+- He has set up a rival post on the far side of the hill. Ten customers have paid him in shoes and he has spent every pair on food.
+- He is taking dictation through the gaol bars from a man with seven hundred creditors and a morning execution. He refuses to leave before the last apology.
+
+## Carry the letter that kicks
+The Dead Letter Office | 8 | 3
+The only living letter in the office needs its yearly run or it will chew through the letters that families keep here for the dead. Carry it against the skin over the course and bring it back tired, with its seal whole.
+- Overnight it has grown an address to whoever opens it. An Imperial rider claims that makes it his and reaches for the flap.
+- It kicks hardest over a fresh grave. The widow recognises the rhythm her husband knocked on their door and insists on taking it home.
+- A thief offers to take the biting letter off the runner's hands. He wants it loose in the office that holds the orders for his arrest.
+
+# Trial
+is: a day and a night over the hills with a letter in a race of twenty for the one opening in the Inward Slot
+words: race\w*|run\w*|letters?|carry\w*|post\w*|start\w*|comb
+begins: {name} puts a shoulder to a board of the Starting Comb and feels nineteen other shoulders settle against the wood.
+dice: BODY
+end: the bronze lip snaps shut on the winning letter and {host}, runs beside the winner until they can stop
+## Out of the Comb | morning
+Each lane has room for one foot in front of the other. Goose grease on the boards catches at the sleeve. Just beyond the blue letters twenty white stones go in a line straight up the hill.
+Each of the twenty takes a blue letter over the high saddle and back before dawn. The first clean letter through the Inward Slot with the saddle stamp and the seal intact wins the only post. Nobody may ask what a letter says. A question costs the runner their breath for the next mile. A broken seal costs them the race.
+- The man on {name}'s right has got his great toe through a crack in the board. He presses a new shoe into the gap above it. One stamp on the board would open the crack. One foot out of lane before the start would put {name} at the back of the Comb for twenty breaths.
+- The clerk setting out the letters has put them too high for the shortest runners. She offers to lower the cane for {name} if they carry a second letter to the first stone. It is marked STOLEN in red. An Imperial rider is comparing every bag he sees with a list of missing letters.
++ The old address under the fresh one on {name}'s letter is where somebody waited in vain for a reply they promised to send. A clerk offers to take a message there today if {name} gives him one shoe for postage. The first stretch out of the Comb is paved with sharp flint.
+## The High Saddle | evening
+The last sun lies along a ridge worn down to the width of a shoulder. On one side the marsh is full of white wings. On the other the returning runners have cut steps in the clay with their heels.
+Press the back of the letter against the red pad on the turning post. The stripe proves the runner climbed the hill. The path is too narrow for two abreast. Anyone who misses the stamp must turn back against the oncoming runners. A hand on the rail is allowed. A hand on another runner's wallet means expulsion.
+- A runner has caught his coat on an iron hook driven through the post. The hook has gone through his wallet too. He offers {name} the inside turn if they lift him by the belt. The next six runners are almost on him and the inspector is watching for any hand that touches another runner's wallet.
+- The leader has knocked the red pad loose and gone down the other side with it stuck to her letter. She holds it out to {name} at the bend below. The rest shout for it to be thrown back. If it goes over the edge the nearest spare hangs in a shed a mile along the ridge.
++ A runner calls out the name of the person who once sent {name} running for help. They remember arriving too late. The same person has fallen on the far side of the ridge today. This runner will fetch a litter if {name} goes back to sit with them. The leaders have already disappeared downhill.
+## The Return Mile | midnight
+The road doubles back on itself so often that the same lamp comes past on the left seven times. The hollows behind the knees are full of hot grit. Far below, a goose complains about an early arrival.
+Put the stamped letter through the bronze slot behind the Starting Comb before first light. The first accepted letter shuts the slot for the rest of the race. It spits out a muddy letter and stays open. Carry it all the way. Throw it ahead and the judges give the place to the next runner.
+- A runner beside {name} slips on wet clay and starts to slide towards the drop. He catches their ankle and holds up his free hand. One of {name}'s hands is locked round the rail and the other holds the clean letter. The road below is ankle deep in mud.
+- A boy at the last lamp holds up a bronze slot and calls to {name} that the road below has flooded and the finish has moved. The runner ahead has put her stamped letter through. The lip is still open. She has stopped to demand her letter back and the boy is edging towards an Imperial horse.
++ The runner level with {name} uses the greeting of the household that took them in when they had nowhere to go. Somebody there paid him to find out whether {name} is well. He has news of the family and enough breath to tell it once. He asks them to slow to a walk for the next bend. Two runners are gaining.
+
+# Bouts
+name: Right of Way
+hour: 11
+host: Hou Over the Gate
+comer: a narrow rider with a red pennon stuck in the back of the belt and the bandy walk of the post road
+about: Two runners start at opposite ends of the track. Hou throws a wallet onto the single stone where the banks close in. The first to carry it past the other fighter and out of the narrow passage wins. Each time they both go round empty handed he throws down another wallet.
+between: Two fresh runners take them under the arms and walk the blood back round the body at a falling pace, and an hour later they are whole again
+
+# Sale
+name: Loose in the Bag
+hour: 13
+about: What works loose from the inner seams of the bags goes up for sale when the linings are changed. Letters go back to the office. Each lot starts at one merit. Put a shoe in the road to raise the price by one. A runner kicks the losing bids back.
+
+# Rooms
+is: the stage houses along the race course
+custom: Put a pair of shoes heel out on the step. At the next change both runners go off round the course with a bolster on the back. Whoever gets theirs under the quilt first sleeps on it.
+contest: Athletics
+## The Warm Brick
+1 | Way of the Flowing River
+Su Bitao | A cheerful old laundress of 63 with an enormous pair of tongs over her shoulder. | She found a sealed letter stitched inside a shoe. She recognises the address of the man who left her at the altar and keeps finding reasons to wash that pair again.
+Just above the goose pond a bed of bricks takes its heat from the water in which the runners wash. The current kneads the sleeper's calves through the bricks until they can face the climb again.
+Its rule: A runner with a stone in their shoe has first claim on the warm bed while the lodger picks the grit out of the sole.
+## The Flying Step
+3 | Way of the Monkey
+Baozi Que | A dapper man of 25 with exceptionally clean shoes and a little mud in each ear. | He uses the chimney to avoid waking his mother. He has given her his bed and practises his vaults on the roof until morning.
+A cabin on the steepest turn has a springy board in front of the door. The push of every runner going uphill travels up the bedposts and into the elbows of the sleeper, who wakes able to vault a wall.
+Its rule: Meet every runner who calls for help by jumping down from the roof. The springboard at the door must stay clear for the next relay.
+## The Hollow Milestone
+5 | Way of Air
+Deacon Rui Long Lung | A woman of 47 in a very tight waistcoat who laughs for a long time on one breath. | She has been sending a breath down the hill to help her husband win races. A rival has heard her laugh in the wind and wants the same favour.
+A door in the figure for ten opens into the milestone on the saddle. A slit catches every breath the runners spend on the climb. The lodger learns to store that wind in their lungs for the return mile.
+Its rule: Before dawn blow a steady wind down the marsh road to help the first relay. Stop when the geese turn their heads uphill.
+## The House a Stride Ahead
+8 | Way of the Flowing River
+Old Ox Jianwu | A broad man of 72 with a blue scar right round his skull and his bedding in a roll under his arm. | For three years he has wanted to retire. He slows down for every challenger, but nobody else has spotted where the house stops. Tonight he means to leave a lamp there.
+On the descent this house stays a stride ahead of the leading runner. Once a night it stops for the change of bags. The lodger sleeps in a bed that runs a hundred miles and wakes with the strength of the journey.
+Its rule: Set the key on the step when the house stops for the relay. Miss the stop and the next runner has to spend the night outside.
+
+# The first evening
+## An Imperial rider sits at the foot of {name}'s board at the Goose Bath. His captain has ordered him to bring in the fastest candidate before the race tomorrow. He offers a season's shoes for a name before the tubs go cold. The captain can claim any runner as a guide for the first hill. Whoever goes with him risks losing the only place in the Post. Yu Spoons is coming down the row to empty the tubs.
+- His captain wants the best runner for the Imperial service. The rider must bring back a name tonight. He will offer the recruit a horse and a wage large enough to keep a family.
+- The captain has found the same forbidden mud on every candidate's shoes. He wants a runner fast enough to follow Yu and catch her selling it to his own riders before the judges send all twenty home.
+## A goose climbs out of {name}'s tub at the Goose Bath and drops a blue letter on their board. The red stripe shows it has already been to the high saddle. A woman in the next bed offers to split a magistrate's reward if {name} swears the goose is hers. Outside the magistrate calls for the bird's owner. The woman asks to hide the letter under {name}'s pillow. Possession of a stamped letter before the race costs a candidate their place.
+- The magistrate paid her to train geese to carry his son's letters over the saddle. He wants the bird back before the judges see the stripe. He will pay for silence.
+- The magistrate wants the goose that brought a pardon over the saddle last winter. The woman stole the bird from Granny Last and fears the shoemaker will recognise the blue paper she used to wrap its injured foot.
+
+# The sect
+## Halfway along the Long Lunch {who} presses a rice ball into {name}'s hand. Inside is a letter from the marsh. Imperial guards at the tea hatch have orders to seize every bag from there. Will {name} carry it past them in a mouthful of rice? In return {who} will run their round for five mornings. A guard has already dragged one runner off to gaol and the cook is calling for the next mouth.
+- The letter dismisses the captain at the hatch. His deputy will release the prisoners as soon as he receives it. The captain knows what is coming and has ordered the cook to stop serving rice.
+- The letter is alive. It has bitten through three bags and {who} needs to get it back to the Dead Letter Office before it starts on the prison post. The cook has heard it scratching.
+## A hand reaches through the complaints hole and catches {name} by the vest. It belongs to {who}. Six families on the marsh road lost letters this week. Each found the same print under the window, a left shoe with a split heel. {who} wants to mend {name}'s split heel before Stint comes to compare the soles. They offer the repair for nothing. Stint is already calling for the first runner and will treat any fresh stitching as an admission.
+- The cobbler used one damaged mould for the whole relay. His daughter offered {who} a pair of shoes for every heel they mend before Stint can charge him for replacing the lot.
+- The thief wore {name}'s shoes while they slept. {who} saw him take them and wants the needle to pick out a scrap of his trouser cloth caught in the split. They will name him if it matches.
+## On the return mile {who} runs level with {name} on the far side of the wall. They need both hands to climb the next gate and beg {name} to catch a bag as they throw it over. It belongs to a Through Post. A Short Haul touching one owes the sender a year's wages. They offer the wages in advance and their next free week besides. An Imperial rider draws level as the bag rises above the wall.
+- The rider has a sword levelled at the gate. He wants a list of deserters whose families he can arrest. The sender will waive the fine if {name} gets the bag to the judge.
+- The Through Post has fallen under a horse. He told {who} to save the bag with his last breath. He left no money. They will sell their place on the road to pay {name}.
+
+# Corners
+- At the first bend a woman sits with a wet sponge on a stick to clean the mouths of the returning post.
+- A booth over the goose pond sells the right to stand dry and watch one's creditors come downhill.
+- The cobbler at the low end has a row of wooden toes outside, each with its own little nail of tin.

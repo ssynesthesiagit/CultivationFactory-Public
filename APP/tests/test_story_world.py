@@ -19,7 +19,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, fight, folds, forming, fresh, gm, great, ground, halls, heights, hidden, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, routes, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, realm, roads, roots, routes, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -812,7 +812,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
     assert shown  # something that is secretly true has shown itself in 18 days
     monkeypatch.setattr(mind, "pick", lambda *_: 1)
     one, other = [one for one in days.people(world, land) if mind.level(one) and one["place"] and not days.needed(world, land, one)][:2]
-    for won, falls in ((None, {}), (0, {other["name"]}), (1, {one["name"]})):  # with qi one can defend oneself in the night, and it is fought out
+    for won, falls in ((None, {}), (0, {other["name"]}), (1, {one["name"]}), (0, {one["name"]})):  # with qi one can defend oneself in the night, it is fought out, and nobody who is dead comes
         world.bodies.goes = {"won": won}
         with world.saving():
             world.change(other["id"], state="")
@@ -983,6 +983,11 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert world.thing(errand["mate"])["place"] == errand["from"]  # nobody is left waiting out there
 
 
+def every_house():
+    """By their keys, in every land its own and all the others."""
+    return [house for land in mortal.LANDS for house in (land, *houses.every(land))]
+
+
 def charts(world, who, land):
     with world.saving():
         world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "map", "land": land}), who["player"], land))
@@ -998,10 +1003,10 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
         assert all(0 < share < 100 for one in (*roads_.values(), *cities.values(), *halls.every(land).values()) for share in one["at"])
     who, world = disciple(play, merit=42, coin=1000)
     seen = play.game.view(who["party"], who["player"])
-    assert not seen["map"]["charted"] and {one["title"] for one in seen["cities"]} == {"Baizha", "Xiazhou"} and "has no map of the land" in play.asked[-2]
+    assert not seen["map"]["charted"] and {"Baizha", "Xiazhou"} < {one["title"] for one in seen["cities"]} and all(one["days"] <= atlas.NEAR or one["house"]["size"] in ("great", "vast") for one in seen["cities"]) and "has no map of the land" in play.asked[-2]
     seen = play.act(who, "It smells of glue.", "TIME | 1 minute", kind="buy", text=seen["standing"]["shelf"][0]["name"])
     assert seen["standing"]["merit"] == 2 and seen["map"]["charted"] and not seen["map"]["world_charted"] and "Map" not in seen["standing"]["shelf"][0]["name"]
-    assert (len(seen["cities"]), len(seen["roads"])) == (len(atlas.read("empire", "cities")) + 1, len(atlas.read("empire", "roads")))
+    assert (len(seen["cities"]), sum("plant" not in one for one in seen["roads"])) == (len(atlas.read("empire", "cities")) + 1 + len(houses.every("empire")), len(atlas.read("empire", "roads")))
 
     town, start = next(one for one in seen["cities"] if one["title"] == "Xiazhou"), world.now // 1440
     keeper = atlas.read("empire", "cities")["Xiazhou"]["keeper"].partition(" |")[0]
@@ -1011,7 +1016,7 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     assert "has never been here" in play.asked[-2] and world.named(keeper, "person")["place"] == seen["place"]["id"] and next(one for one in seen["cities"] if one["here"])["title"] == "Xiazhou"
     seen = play.act(who, "A lane.", "TIME | 1 minute\nGO | Rope Lane | tar and hemp")
     assert seen["place"]["in"] == "Xiazhou" and not gm.Scene(world, who["party"], who["player"]).out  # a town of its own, with corners of its own
-    far = min(seen["roads"], key=lambda one: one["days"])
+    far = min((one for one in seen["roads"] if "plant" not in one), key=lambda one: one["days"])
     monkeypatch.setattr(roads, "harm", lambda *_: "")
     start = world.now // 1440
     seen = play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=far["title"])
@@ -1096,7 +1101,7 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play)
-    assert {one["title"] for one in play.game.view(who["party"], who["player"])["roads"]} == {"The Reed Sea", "The Ninth Kiln"}  # of the others they have not heard yet
+    assert {one["title"] for one in play.game.view(who["party"], who["player"])["roads"] if "plant" not in one} == {"The Reed Sea", "The Ninth Kiln"}  # of the others they have not heard yet
     charts(world, who, "empire")
     far = {one["title"]: one for one in play.game.view(who["party"], who["player"])["roads"]}
     near, beyond = far["The Reed Sea"], far["The Nine Fallen Halls"]
@@ -1221,6 +1226,38 @@ def test_a_fold_opens_for_whoever_finds_out_how_and_has_a_law_and_a_clock_of_its
     left = find["data"]["treasure"]
     assert world.now == start + 360 + fold["hours"] * 60 and manuals.subject(left["teaches"], left["id"])["of"] == fold["way"]  # what a master has left there is of its own Way
     assert all(folds.new(scene)["title"] != title for _ in range(25))  # there is one of each in a world
+
+
+def test_a_plant_is_taken_from_where_it_grows_and_then_eaten_or_sold(play, monkeypatch):
+    who, world = disciple(play)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    grows = lambda gift: next(title for title, one in herbs.every(scene()).items() if one["gift"] == gift)
+    seen, level = play.game.view(who["party"], who["player"]), scene().actor["body"]["level"]
+    assert {one["level"] <= level + herbs.BEYOND for one in seen["roads"] if "plant" in one} == {True} and any("PLANTS that hold qi" in asked for asked in play.asked)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    title, since = grows("sits"), world.now
+    [far] = [one for one in seen["roads"] if one["title"] == title]
+    seen = play.act(who, "It comes out.", "TIME | 1 hour", kind="gather", text=title)
+    [found] = [one for one in seen["you"]["items"] if one.get("eat")]
+    assert (seen["place"]["name"], far["walk" if far["poor"] else "days"]) == (title, (world.now - since) // 1440) and found["name"] == far["plant"]["name"]
+    assert title not in [one["title"] for one in seen["roads"]]  # until it has grown again
+    had = seen["you"].get("attained", 0)
+    seen = play.act(who, "It is bitter.", "TIME | 1 hour", kind="eat", text=found["name"])
+    assert seen["you"]["attained"] == had + herbs.SITS * far["level"] and not [one for one in seen["you"]["items"] if one.get("eat")]
+
+    with world.saving():  # what closes wounds, and what a counter gives
+        one = (here := scene()).actor
+        one["data"]["hurt"] = 3
+        for gift in ("closes", "mends"):
+            here.hand([], world.thing(treasures.lay(world, herbs.lot(herbs.every(here)[grows(gift)]), here.place["id"], "empire")), one)
+        bag = {item["data"]["treasure"]["gift"]: name for name, item in herbs.mine(here).items()}
+        assert "Every wound" in herbs.eat(here, [], bag["closes"]) and not one["data"]["hurt"] and "nothing in this body" in herbs.eat(here, [], bag["mends"])
+    here, kind = scene(), standing.of(scene())
+    plain, sought = (next({"data": herbs.lot(one)["data"]} for title, one in atlas.plants("empire").items() if (title == herbs.wanted(here)["title"]) == sought) for sought in (False, True))
+    assert [standing._asked(here, one) * (2 - full) for one, full in ((plain, False), (sought, True))] == [treasures.price(plain), treasures.price(sought)]
+    monkeypatch.setitem(kind, "wants", ["plants"])
+    monkeypatch.setattr(standing, "of", lambda *_: kind)
+    assert standing._asked(here, plain) == treasures.price(plain)
 
 
 def test_a_beast_is_heard_of_read_from_its_trail_and_hunted_for_what_the_town_pays(play, monkeypatch):
@@ -1415,6 +1452,39 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     monkeypatch.setattr(standing, "HUNTED", 0.001)
     play.act(who, "A green cap.", "TIME | 5 minutes")
     assert "cultivates without papers. This passage brings" in play.asked[-2]
+
+
+def test_whoever_belongs_to_no_house_gets_into_one_at_its_gate(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(standing, "HUNTED", 9)  # and nobody asks for papers
+    monkeypatch.setattr(danger, "presses", lambda *_: None)  # or would use force
+    land, look = mortal.region("empire/bells"), lambda who: play.game.view(who["party"], who["player"])
+    goes = lambda who: play.act(who, "The way there.", "TIME | 1 hour", kind="travel", text=f"{land['map']['town']}, on foot")
+    mortal_, world = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, "empire"), "start": "town"})), play.game.world
+    assert not look(mortal_)["door"] and goes(mortal_)["door"]["trial"] == land["starts"]["trial"]
+    seen = play.act(mortal_, "A brush.", "TIME | 1 hour", kind="door", text="")
+    assert (seen["you"]["trial"], seen["you"]["sect"], seen["door"]) == ("waiting", "empire/bells", None) and land["law"] in play.asked[-2]
+    assert play.act(mortal_, "Ropes.", "TIME | 1 minute", kind="climb", text="")["place"]["name"] == land["gate"]
+
+    who, _ = disciple(play)
+    with world.saving():
+        world.change(who["player"], data={**{key: value for key, value in world.thing(who["player"])["data"].items() if key != "house"}, "trial": "sectless"})
+    seen, fights = goes(who), lambda: (play.act(who, "One is down.", "TIME | 1 minute", kind="fight", text=""), play.asked[-2])
+    assert seen["door"]["sect"] == land["sect"] and not seen["door"]["trial"] and not seen["door"]["shut"]
+    world.bodies.goes["won"] = 1
+    seen = play.act(who, "They let you in.", "TIME | 1 minute", kind="door", text="")
+    assert seen["place"]["name"] == land["standing"]["disciple"]["bouts"]["at"] and world.named(seen["fight"]["names"][1])["data"]["level"] == seen["you"]["level"] and not seen["door"]
+    seen, told = fights()
+    assert "stays outside" in told and seen["you"]["trial"] == "sectless" and "ask again in 30 days" in seen["door"]["shut"]
+    with world.saving():
+        world.set("clock", world.now + doors.AGAIN * 1440)
+    world.bodies.goes["won"] = 0
+    play.act(who, "They let you in.", "TIME | 1 minute", text=f"Ask the {land['sect']} to be taken in: I do that at the gate.")
+    seen, told = fights()
+    assert "is taken in" in told and (seen["you"]["trial"], seen["you"]["sect"], seen["sect"]["name"]) == ("disciple", "empire/bells", land["sect"]) and seen["place"]["name"] == land["standing"]["disciple"]["mat"]
+    seen = play.act(who, "The road.", "TIME | 1 minute", kind="quit", text="house")
+    assert f"what belongs to the {land['sect']}" in play.asked[-2] and "nobody is taken in twice" in seen["door"]["shut"]
 
 
 def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
@@ -2288,6 +2358,13 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert curio["name"] in has(seen) and curio["cost"]["text"] == mortal.coins(coin - seen["you"]["coin"]) != "0 CC"
     play.act(who, "Morning.", "TIME | 8 hours")
     assert [row["text"].split(" won")[0] for row in world.rows("SELECT text FROM event WHERE text LIKE '% won Low Water, %' AND at>?", world.now - 3 * 1440)] == [champion]
+    held = comes(play, who, "bouts")
+    sheets.goes = {"won": 0}
+    play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="")
+    for _ in range(2):
+        seen = play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
+    play.act(who, "Stairs.", "TIME | 1 minute\nGO | The Green Lamp", text="I go before the last bout.")
+    assert world.thing(world.named(held["prize"]["name"], "item")["holder"])["name"] == seen["fight"]["names"][1]  # who has won it that way
     comes(play, who, "bouts")
     sheets.goes = {"won": 1}
     seen = play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
@@ -2375,9 +2452,9 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(caves, "COMES", 1)
-    assert all(len(caves.every(land)) == 12 * (land == "ladder") and all(one["dao"] in dao.aspects() for one in caves.every(land).values()) for land in mortal.LANDS)
+    assert all(len(caves.every(house)) == (4 if "/" in house else 12 if house == "ladder" else 6) and all(one["dao"] in dao.every() for one in caves.every(house).values()) for house in every_house())
     who, world = disciple(play, land="ladder", attained=100)
-    cave = lambda seen, title: next(one for one in seen["caves"] if one["title"] == title)
+    cave = lambda seen, title: next(one for one in seen["caves"]["rooms"] if one["title"] == title)
     fights = lambda: (play.act(who, "It is over.", "TIME | 2 days", kind="fight", text=""), play.asked[-2])
     sleeps = lambda: (play.act(who, "Morning.", "TIME | 1 minute", kind="sleep", text=""), play.asked[-2])
 
@@ -2386,19 +2463,19 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     assert "a whole realm above" in cave(seen, "Under the Anvil")["shut"] and "The Low Cough (Bao Two-Blankets, " in play.asked[-2]
     assert seen["place"]["name"] == "The Low Cough" and seen["fight"]["names"][1] == "Bao Two-Blankets" and seen["fight"]["bout"]
     seen, told = fights()
-    assert not seen["fight"] and "handle first" in told and "Nobody may set a spade there" in cave(seen, "The Low Cough")["shut"] and "knock on stone" not in sleeps()[1]
+    assert not seen["fight"] and "stays with Bao Two-Blankets" in told and "Nobody may ask for it" in cave(seen, "The Low Cough")["shut"] and "before the door of" not in sleeps()[1]
     world.bodies.goes["won"] = 0
     play.act(who, "Mice.", "TIME | 1 hour", kind="cave", text="Kettle Hole")
     seen, told = fights()
-    assert cave(seen, "Kettle Hole")["mine"] and "the procession has the right of way" in told and cave(seen, "Under the Anvil")["shut"] == "Nobody holds two caves."
+    assert cave(seen, "Kettle Hole")["mine"] and "the procession has the right of way" in told and cave(seen, "Under the Anvil")["shut"] == "Nobody holds two of them."
     assert world.bond(world.named("Sister Peng Half-Full", "person")["id"], who["player"]) < 0
 
     before, (seen, told) = seen["standing"]["attained"], sleeps()
-    assert seen["place"]["name"] == "Kettle Hole" and seen["standing"]["attained"] == before + 2 * caves.WARMTH and "slept in their own cave" in told and not seen["fight"]  # for a season nobody may ask for it
+    assert seen["place"]["name"] == "Kettle Hole" and seen["standing"]["attained"] == before + 2 * caves.WARMTH and "slept in their own room" in told and not seen["fight"]  # for a season nobody may ask for it
     with world.saving():
         world.set("clock", world.now + days.SEASON * 1440)
     seen, told = sleeps()
-    assert "a knock on stone" in told and seen["fight"]["bout"] and cave(seen, "Kettle Hole")["mine"]
+    assert "before the door of Kettle Hole" in told and seen["fight"]["bout"] and cave(seen, "Kettle Hole")["mine"]
     seen, told = fights()
     assert cave(seen, "Kettle Hole")["mine"] and "keeps Kettle Hole" in told
     with world.saving():
@@ -2406,7 +2483,7 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     comer = sleeps()[0]["fight"]["names"][1]
     assert sleeps()[0]["fight"]["names"][1] == comer  # one at a time, and this one waits
     seen = play.act(who, "The day goes by.", "TIME | 1 day", text="I go down to the kitchen and stay there.")
-    assert not seen["fight"] and cave(seen, "Kettle Hole")["holder"] == comer and f"Kettle Hole belongs to {comer} now" in str(seen["lines"][-3:]) and "holds the cave" not in str(play.game.view(who["party"], who["player"])["you"])
+    assert not seen["fight"] and cave(seen, "Kettle Hole")["holder"] == comer and f"Kettle Hole belongs to {comer} now" in str(seen["lines"][-3:]) and "good room of their own" not in str(play.game.view(who["party"], who["player"])["you"])
 
     friend, _ = disciple(play, land="ladder", party=who["party"])  # of those who are together only one at a time has a bout before them
     waits, theirs, said = lambda: play.game.view(who["party"], who["player"])["fight"], lambda: play.game.view(friend["party"], friend["player"]), lambda seen: str(seen["lines"][-9:])
@@ -2425,13 +2502,40 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
         world.change(who["party"], data=data)
         world.set("caves", world.setting("caves") | {"The Window": {"who": friend["player"], "since": 0}})
     seen = play.act(friend, "Morning.", "TIME | 1 minute", kind="sleep", text="")
-    assert seen["place"]["name"] == "The Window" and "a knock on stone" not in play.asked[-2] and not seen["fight"] and f"{keeper} keeps The Low Cough" in said(seen)
+    assert seen["place"]["name"] == "The Window" and "before the door of" not in play.asked[-2] and not seen["fight"] and f"{keeper} keeps The Low Cough" in said(seen)
     seen = play.act(friend, "Morning again.", "TIME | 1 minute", kind="sleep", text="")
-    assert seen["fight"]["bout"] and "a knock on stone" in play.asked[-2] and cave(play.act(who, "Mist.", "TIME | 1 minute"), "The Cold Cupboard")["shut"] == great.FIRST
+    assert seen["fight"]["bout"] and "before the door of" in play.asked[-2] and cave(play.act(who, "Mist.", "TIME | 1 minute"), "The Cold Cupboard")["shut"] == great.FIRST
     play.act(friend, "The kitchen.", "TIME | 1 minute", kind="part")  # whoever goes their own way walks off from it
     friend["party"] = world.thing(friend["player"])["data"]["party"]
     assert friend["party"] != who["party"] and not waits() and f"The Window belongs to {seen['fight']['names'][1]} now" in said(play.game.view(who["party"], who["player"]))
     assert not play.act(friend, "The stair.", "TIME | 1 day")["fight"] and not play.act(who, "Mist.", "TIME | 1 day")["fight"]
+
+
+def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play, land="empire/bells", merit=60)
+    land, seen = mortal.region("empire/bells"), play.game.view(who["party"], who["player"])
+    kind, spots = land["standing"]["disciple"], {one["name"] for one in land["places"]}
+    assert (seen["sect"]["name"], seen["standing"]["clerk"], seen["standing"]["at"]) == (land["sect"], kind["clerk"], kind["at"])
+    assert {one["place"] for one in seen["standing"]["board"]} <= spots and {one["title"] for one in seen["caves"]["rooms"]} == {*caves.every("empire/bells")}
+    held = comes(play, who, "bouts")
+    assert held["name"] == kind["bouts"]["name"] and f"{great.counted(kind['bouts']['field'])} go in" in held["about"].lower()
+
+    held, feuds = comes(play, who, "war"), [one["event"] for one in war.wars("everywhere")]
+    this = war.breaks(world, land, world.now)
+    assert held["name"] == this["event"] and this["event"] in feuds and this["place"] in spots and "{" not in str([*this.values()])
+    assert play.act(who, "They come.", "TIME | 1 minute", kind="war", text="")["place"]["name"] == this["place"]
+    with world.saving():
+        world.set("clock", world.now + 3 * 1440)
+    play.act(who, "Rain.", "TIME | 1 minute")
+    with world.saving():  # and once more, with nobody there
+        world.set("clock", world.now + 30 * 1440)
+    play.act(who, "Rain.", "TIME | 1 minute")
+    news = [row["text"] for row in world.rows("SELECT text FROM event")]
+    assert sum(end in news for one in world.setting("war empire/bells").values() for end in one["ends"]) == 2
+    away = {one["name"] for one in play.game.view(who["party"], who["player"])["known"]}
+    assert mortal.region("empire")["standing"]["disciple"]["clerk"] not in away
 
 
 def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, monkeypatch):
@@ -2558,9 +2662,9 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
 
 def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):
     monkeypatch.setattr(mortal, "chance", random.Random(1))
-    assert all(kind.books and kind.rolls() for land in mortal.LANDS for kind in fresh.kinds(land).values())
+    assert all(kind.books and kind.rolls() for house in every_house() for kind in fresh.kinds(house).values())
     riddle = fresh.kinds("empire")["mystery"]
-    for part in (kind for land in mortal.LANDS for name, kind in fresh.kinds(land).items() if name.startswith("place at")):
+    for part in (kind for house in every_house() for name, kind in fresh.kinds(house).items() if name.startswith("place at")):
         assert all(part.reads({}, *next(fresh._blocks(part.shows(one))))["work"] == one["work"] for one in part.form)
     shown = riddle.shows(riddle.books[1])
     assert riddle.reads({}, *next(fresh._blocks(shown))) == riddle.books[1] and "| walks with a stick |" in shown

@@ -11,7 +11,6 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import lru_cache
 import json
-from math import cos, pi, sin
 from pathlib import Path
 import re
 
@@ -272,21 +271,9 @@ def _comes(world, land: dict, day: int, old: bool = False) -> None:
     place = roads.kept(world, key, title, about, f"{name} | {look[0].upper()}{look[1:]} | {does}{wants} What breaks it: {breaks}", {"level": level, "beast": build, "eats": eats})
     world.change(place["data"]["keeper"], place=None, about=_said(LIVES, look=f"{look[0].upper()}{look[1:]}", ground=title, town=town))  # nobody sees it who has not gone in after it
     world.set("beasts", world.setting("beasts", {}) | {title: {
-        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": _beside(key, at, [one["at"] for one in cities.values()], country), "hours": 12, "danger": 3, "who": "",
+        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": atlas.beside(key, at, dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
         "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kind["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants, "town": town, "at_town": _place(world, town, key) if town in cities else world.named(land["start"], "place")["place"],
         "until": day + _days(STAYS, old), "stirs": day, "deeds": 0, "told": _talk(build), "read": {}}})
-
-
-def _beside(region: str, at: list, cities: list, country: str) -> list:
-    """A spot some days outside the town, on the way to one of the next towns, where there is sure to be land, or out along the coast."""
-    dice, size, scale = mortal.chance, *(mortal.region(region)["map"][key] for key in ("size", "scale"))
-    far = lambda other: atlas.way(region, other, at)
-    other = dice.choice(sorted((one for one in cities if one != at), key=far)[:3])
-    part = min(1 / 2, dice.uniform(*OUTSIDE) / far(other)) * (-1 / 2 if country == "sea" else 1)
-    turn = dice.uniform(-pi / 8, pi / 8)
-    across, down = ((other[side] - at[side]) * size[side] * part for side in (0, 1))
-    spot = (at[0] + (across * cos(turn) - down * sin(turn)) / size[0], at[1] + (across * sin(turn) + down * cos(turn)) / size[1])
-    return [round(min(98, max(2, one)), 1) for one in spot]
 
 
 # What it does while nobody looks

@@ -1,7 +1,8 @@
 """Where everything in a land lies, how many days away it is, and who knows of it.
 
 The far places stand in ``regions/*_roads.md`` (roads.py), the cities in ``*_cities.md`` (crossing.py) and the schools in ``*_halls.md``
-(halls.py), each with its spot on the land's painted map in percent, from the left and from the top. How many days away one is follows
+(halls.py), each with its spot on the land's painted map in percent, from the left and from the top. A town that lives by a sect or a
+clan stands on the page of that house (houses.py), and is a city to everybody who does not belong there. How many days away one is follows
 from that, from where the character is, and from how they go: on foot, or with fresh horses and boats for whoever pays for them. The painted map has to be earned: it is a treasure that somebody sells, or that still lies
 where its owner has died. Whoever has none knows of what they have heard, and of what lies around the corner. What is in ``*_hidden.md``
 (hidden.py) is on no map, and has its spot from where somebody stumbled on it.
@@ -9,16 +10,18 @@ where its owner has died. Whoever has none knows of what they have heard, and of
 from __future__ import annotations
 
 from functools import lru_cache
-from math import dist
+from math import cos, dist, pi, sin
+from random import Random
 import re
 
-from . import mortal
+from . import houses, mortal
 from .world import listed, tale
 
 KM, ROAD = 8.05, 1.3  # so many kilometres is a pixel of the painting of all Tianxia, by the bar of miles on it, and so much longer than the line is the road
 FOOT, RIDE = 27, 97  # kilometres in a day: fifty li on foot, or six posts of thirty li with fresh horses, and as much by barge and ship
 FARE = 20  # copper cash for a day of riding
 TIANXIA = [1444, 1076]  # the size of that painting
+WILD = (130, 230)  # kilometres from a town to where a plant grows that people go out for
 NEAR = 4  # days of riding: that far around everybody knows the names
 OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
 WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
@@ -27,9 +30,54 @@ WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
 @lru_cache(maxsize=None)
 def read(region: str, kind: str) -> dict[str, dict]:
     """The "roads", the "cities" or the "hidden" places of a land."""
-    text = (mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8")
+    return _read((mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8"))
+
+
+def _read(text: str) -> dict[str, dict]:
     return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M), "gate": gate} | ({"at": [float(left), float(top)]} if left else {"teaches": teaches})
             for title, level, left, top, by, keeper, about, lines, teaches, gate in re.findall(r"^## (.+)\n(\d+) \| (?:([\d.]+) ([\d.]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?(?:Gate: (.+))?", text, re.M)}
+
+
+@lru_cache(maxsize=None)
+def seats(key: str) -> dict[str, dict]:
+    """The towns of a land that live by a house, its home town before all the others."""
+    land = mortal.region(key)
+    sheet, out = land["map"], {}
+    about, clerk = (next(row for row in land[kind] if row["name"] == name) for kind, name in (("places", sheet["town"]), ("people", land["standing"]["sectless"]["clerk"])))
+    home = {"title": sheet["town"], "level": 1, "by": sheet["by"], "keeper": f"{clerk['name']} | {clerk['about']} | {clerk['hidden']}", "about": about["about"], "lines": land["corners"][:3], "gate": "", "at": sheet["home"]}
+    for house, town in ((land, home),
+                        *((mortal.region(each), *_read(houses.page(each)["Town"]).values()) for each in houses.every(key))):
+        out[town["title"]] = town | {key: house[key] for key in ("house", "sect", "order", "size", "known")}
+    return out
+
+
+@lru_cache(maxsize=None)
+def cities(house: str) -> dict[str, dict]:
+    """Every town of a land but the one at the foot of this house."""
+    land = house.partition("/")[0]
+    return read(land, "cities") | {title: town for title, town in seats(land).items() if town["house"] != house}
+
+
+@lru_cache(maxsize=None)
+def plants(region: str) -> dict[str, dict]:
+    """The plants of a land that hold qi (herbs.py), each by the name of the ground that it grows on."""
+    text, towns, out = (mortal.REGIONS / f"{region}_plants.md").read_text(encoding="utf-8"), read(region, "cities"), {}
+    for name, level, town, gift, about, takes, gives in re.findall(r"^## (.+)\n(\d+) \| (.+) \| (\w+)\n(.+)\n(.+)\n(.+)", text, re.M):
+        title = f"Where {name} Grows"
+        out[title] = {"title": title, "plant": name, "level": int(level), "town": town, "gift": gift, "by": towns[town]["by"], "at": beside(region, towns[town]["at"], Random(name), WILD), "about": about, "takes": takes, "gives": gives}
+    return out
+
+
+def beside(region: str, at: list, dice, span: tuple[int, int], out: bool = False) -> list:
+    """A spot so many kilometres outside a town, on the way to one of the next towns, where there is sure to be land, or ``out`` along the coast."""
+    size, scale = (mortal.region(region)["map"][key] for key in ("size", "scale"))
+    far = lambda other: way(region, other, at)
+    other = dice.choice(sorted((one["at"] for one in read(region, "cities").values() if one["at"] != at), key=far)[:3])
+    part = min(1 / 2, dice.uniform(*span) / far(other)) * (-1 / 2 if out else 1)
+    turn = dice.uniform(-pi / 8, pi / 8)
+    across, down = ((other[side] - at[side]) * size[side] * part for side in (0, 1))
+    spot = (at[0] + (across * cos(turn) - down * sin(turn)) / size[0], at[1] + (across * sin(turn) + down * cos(turn)) / size[1])
+    return [round(min(98, max(2, one)), 1) for one in spot]
 
 
 def way(region: str, at: list, start: list | None = None) -> float:
@@ -60,15 +108,21 @@ def long(far: float) -> str:
     return "right here" if not far else f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
 
 
+def called(house: str, name: str) -> dict:
+    """The city of this name, seen from this house. The seat of another house is one with its town."""
+    return (every := cities(house)).get(name) or next((town for town in every.values() if town.get("sect") == name), {})
+
+
 def here(scene, kind: str = "cities") -> dict:
     """The city that they are in, if they are in one. The home town is none of them."""
-    return read(scene.land["key"], kind).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"], {})
+    name = scene.world.thing(scene.world.town(scene.place["id"]))["name"]
+    return called(scene.land["house"], name) if kind == "cities" else read(scene.land["key"], kind).get(name, {})
 
 
 def before(scene) -> dict:
     """The walled city before whose gate they are, outside (walls.py)."""
     name = scene.world.thing(scene.world.town(scene.place["id"]))["name"]
-    return read(scene.land["key"], "cities").get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
+    return cities(scene.land["house"]).get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
 
 
 def deep(most: int = 40) -> int:
@@ -82,10 +136,10 @@ def found(scene) -> dict[str, dict]:
 
 
 def where(scene) -> dict:
-    """The city, the far place, the place on no map or the ground of a beast (beasts.py) that they are at. Around the home town, and on the road there, they are as good as at home."""
+    """The city, the far place, the place on no map, the ground of a beast (beasts.py) or of a plant that they are at. Around the home town, and on the road there, they are as good as at home."""
     if there := here(scene) or before(scene) or here(scene, "roads"):
         return there
-    there = (found(scene) | scene.world.setting("beasts", {})).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
+    there = (found(scene) | scene.world.setting("beasts", {}) | plants(scene.land["key"])).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
     return there | {"by": scene.land["map"]["by"]} if there else {}
 
 
@@ -144,19 +198,28 @@ def lost(scene, title: str) -> str:
 
 
 def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
-    """Those of the places that the character knows of, with the days it takes to get there."""
+    """Those of the places that the character knows of, with the days it takes to get there. Of the largest houses everybody has heard."""
     charted, been, world = scene.land["key"] in maps(scene), scene.actor["data"].get("been", []), scene.world
     heard = "" if charted else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     rows = [one | told(scene, one, ways) for one in every.values()]
-    return [one for one in rows if charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)]
+    told_of = lambda one: any(re.search(rf"\b{re.escape(name.lower())}\b", heard) for name in (one["title"], one.get("sect", one["title"])))
+    return [one for one in rows if charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or one.get("size") in ("great", "vast") or told_of(one)]
 
 
 def pages(region: str) -> list[tuple[str, str]]:
     """The places as pages of the world book, for whoever asks about one."""
-    town = mortal.region(region)["map"]["town"]
-    far = lambda one: f"From {town} it is {long(way(region, one['at']))}, {one['by']}."
+    home = mortal.region(region)["map"]["town"]
+    far = lambda one: f"From {home} it is {long(way(region, one['at']))}, {one['by']}."
+
+    def seat(town: dict) -> str:
+        """What everybody knows of the house that a town lives by."""
+        if "house" not in town:
+            return ""
+        land = mortal.region(town["house"])
+        return f" It lives by the {land['sect']}, a {land['size']} {land['order']}. {land['known']} What is believed there: {land['creed']} The one law of the house: {land['law']}"
+
     return [(title, f"{one['about']} {far(one)}") for title, one in read(region, "roads").items()] + [
-        (title, f"{one['about']} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])} Secret: {one['keeper'].split(' | ')[2]}") for title, one in read(region, "cities").items()]
+        (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]
 
 
 def view(scene) -> dict:

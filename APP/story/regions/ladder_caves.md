@@ -1,6 +1,11 @@
-The caves in which one may live, from the shallowest to the deepest. Under each title: its level (whoever holds it at first is of the same,
-and the breath in it is worth as much) and the Dao of the one who has it now. Then that person: their name, what one sees of them, and what only
-the game master is told. Then what the cave is, and who has lived in it for longer, with the rule under which the room is let.
+The rooms in which one may live, from the shallowest to the deepest. First what they are, how one asks for one, and what decides it: a bout, merit,
+or a skill or an ability. Then under each title: its level (whoever holds it at first is of the same, and the breath in it is worth as much) and
+the Dao of the one who has it now. Then that person: their name, what one sees of them, and what only the game master is told. Then what the room
+is, and who has lived in it for longer, with the rule under which it is let.
+
+is: the caves
+custom: Whoever wants a cave knocks on the stone and sticks their spade into the ground before its mouth. Then there is one bout with whoever holds it, and whoever walks off has lost it.
+contest: bout
 
 ## The Low Cough
 1 | Way of the Brute

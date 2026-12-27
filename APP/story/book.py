@@ -12,10 +12,11 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from . import atlas, mortal
+from . import atlas, houses, mortal
 
 BOOK, REGIONS = Path(__file__).with_name("book"), Path(__file__).with_name("regions")
 COMMON = ("everywhere", "running")
+OWN = ("The first evening", "The sect")  # the matters that each house has for itself
 ANSWERS = re.compile(r"(?:^- [^\n]+\n?)+", re.M)
 
 
@@ -26,13 +27,18 @@ def books(region: str) -> tuple[str, ...]:
 
 def cases(file: Path) -> list[tuple[str, str, list[str]]]:
     """From a file of cases: the part each stands in, what it is about, and the four ways it can go."""
-    return [(part, case, re.findall(r"^- (.+)$", ways, re.M)) for part, text in re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", file.read_text(encoding="utf-8"), re.M | re.S)
-            for case, ways in re.findall(r"^## (.+)\n((?:- .+\n?)+)", text, re.M)]
+    return [(part, *case) for part, text in re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", file.read_text(encoding="utf-8"), re.M | re.S) for case in _cases(text)]
 
 
-@lru_cache(maxsize=8)
+def _cases(text: str) -> list[tuple[str, list[str]]]:
+    return [(case, re.findall(r"^- (.+)$", ways, re.M)) for case, ways in re.findall(r"^## (.+)\n((?:- .+\n?)+)", text, re.M)]
+
+
+@lru_cache(maxsize=None)
 def matters(key: str) -> list[tuple[str, str, list[str]]]:
-    """What people want of a character in this land, and everywhere: where it fits, the matter, and what may be behind it."""
+    """What people want of a character in this land, and everywhere: where it fits, the matter, and what may be behind it. A house has its own for the evening before its trial and for what goes on in its yards."""
+    if "/" in key:
+        return [(part, *case) for part in OWN for case in _cases(houses.page(key)[part])] + [row for row in matters(key.partition("/")[0]) if row[0] not in OWN]
     out = []
     for land in mortal.lands(key):
         own = cases(REGIONS / f"{land}_matters.md")
@@ -42,8 +48,8 @@ def matters(key: str) -> list[tuple[str, str, list[str]]]:
 
 @lru_cache(maxsize=None)
 def errands(region: str, kind: str) -> dict[str, dict]:
-    """The work that is given out in a land: its "duties", its "jobs", the "ways" to qi and the "openings". Those of a "town" are "jobs" too."""
-    return work((REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8"))
+    """The work that is given out in a land: its "duties", its "jobs", the "ways" to qi and the "openings". Those of a "town" are "jobs" too. A house has "duties" of its own."""
+    return work(houses.page(region)["Duties"] if "/" in region else (REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8"))
 
 
 def work(text: str) -> dict[str, dict]:
@@ -73,7 +79,7 @@ def mysteries() -> dict[str, list[list[str]]]:
             for file, title, text in _written() if (blocks := ANSWERS.findall(text))}
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def signs(region: str) -> dict[str, list[str]]:
     """The answers that show themselves in this land in time, and how."""
     return {answer: shown for file, _, text in _written() if file in (*COMMON, region) for line in re.findall(r"^- ([^\n]+)", text, re.M) for answer, *shown in [line.split(" > ")] if shown}

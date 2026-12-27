@@ -1,0 +1,289 @@
+# House
+name: Peach Toll
+order: sect
+size: small
+line: The monkeys take a peach off every traveller through the pass. They keep a few of the travellers to teach.
+creed: The first men up the pass cut steps. The monkeys were sitting at the top eating the men's dinner when they got there. They still get there first. A disciple watches where a monkey puts a foot and how little of a branch it takes to carry a whole family across a gorge. After a few years the steps make the knees ache.
+law: Nobody hands anything to anybody; whoever wants a thing takes it.
+trial: Wear a hat to the toll. Get it back from the monkeys by sundown and come in wearing it for a spotted jacket, a place on the sleeping branch and work among the fruit baskets.
+host: a stately grey monkey with a white moustache and a magistrate's boots
+wears: a spotted jacket with elbow patches, a pair of hooked sticks and their own hat
+gives: a peach from between his back teeth and they took it out themselves
+enters: turns his back on them and parts the hair at the nape of his neck for their first inspection
+pill: 20
+reading: 10
+chamber: 15
+pay: 8 22 45
+wants: plants
+
+# Town
+## Hatless
+2 | 46.5 77.5 | up the steps from Qianjie and along the branch road under the fruit trees
+Dame Pip | At 68 she still has all her teeth. She cracks peach stones with them and sells the kernels in little packets of six. | She plants a tree wherever a porter has fallen off the road. The branches now reach across the gap that killed her husband. She wants the elders to open a safer crossing there.
+The last level place on the pass above Qianjie has a row of shops against the rock and a row of much smaller shops in the branches overhead. The prices upstairs are in pears.
+- A traveller too poor to pay in fruit can stand on the weighing stone and make a monkey laugh, with a second attempt after dinner.
+- The hat makers fit false bottoms to their boxes so a traveller can hide a good hat under one the monkeys may safely steal.
+- On days when the mist lies low the mules refuse the upper road and the porters ride them under it, bent double and grinning.
+
+# Places
+- house | Peach Toll | Six enormous trees meet over the pass. Houses the size of hen coops sit in the forks. Through the open shutters one sees monkeys at their desks and human pupils hanging by their knees to watch.
+- start | The Last Hat | Guests sleep on their hats to keep them safe. The monkeys sleep next door with their tails through the partition. A blue ribbon on a tail means the guest has paid for breakfast.
+- gate | The Weighing Stone | Here travellers pay a peach or make a monkey laugh. Candidates stand in the same hollow and wait for one of the judges on the branch above to steal their hat.
+- market | The Upper Stalls | Steps cut into a dead trunk lead to booths with fruit in wicker cages. Pick your own and pay half. The dearest peaches hang over the longest drop.
+- hall | The Bough of Office | A hundred feet above the road three human elders and three monkeys sit behind a desk. Three Plums throws out the day's orders. Ink Bottom settles cases with the seal he wears on his seat.
+- mat | The Sleeping Branch | A fork filled with dry leaves can sleep a dozen people lying close together. In the small hours the leaf bed is turned over by the night beetles, who like the warm side too.
+- books | The Strip Library | The books are long strips of bark with toe holds cut beside the writing. To learn a climbing move put your feet in the cuts and follow the instructions above your nose.
+- chamber | The Ripe Hour | For fifteen merit spend a night sitting on a warm stone turning slowly inside a hollow peach of red clay. By morning even a sleeping pupil can keep their balance on a rolling branch.
+- ring | The Two Forks | Two branches reach across the pass almost to touch. On one there is just room for a pair of feet. On the other grows a single peach inside a bronze cage with a very simple latch.
+- yards | The Orchard of Mistakes | Trees grow sideways out of the cliff with big straw hats fixed to the ends of the branches. Under each hangs a basket to catch a pupil, if the pupil has made the usual mistake.
+- kitchen | The Picnic | Rice pots sit over fires of dry twigs in clay hearths. Everyone sits facing the valley with a bowl between their knees. A lost spoon has a long way to fall.
+- more | The Poor Relation | Under the roots of an overturned fig sits a large black ape in a fine robe. He keeps a stool ready for a pupil. From the road one can see how often he brushes it clean.
+- more | The Winter Pile | Winter fruit keeps dry under layers of bran. An elder probes the baskets with a stick for macaques who would like to spend the winter there too.
+
+# People
+- host | His Worship Old Cheeks | The Weighing Stone | A male monkey of 43, grey to the fingertips. He walks up and down in high black boots with the solemn tread of a man who has stolen them. | His appointment as magistrate of a county below Qianjie came with the boots. A man has taken his chair and sends winter pears for his silence. He wants a witness to go down and claim the court.
+- clerk | Elder Three Plums | The Bough of Office | A female monkey of 27 with a white patch over one eye. She peels a plum in one strip and wears the strip on her head while she works. | She throws the hardest duties to the best catchers. Her daughter has just joined and keeps dropping orders on purpose. Three Plums wants a pupil to find out what scares her.
+- judge | Elder Ink Bottom | The Bough of Office | A male monkey of 36 with a round black stain on his seat. He sits on a sheet of clean paper to open proceedings. | The black mark he leaves on a deed makes it law at every toll in the mountains. A prince has hidden a grant of the whole pass inside the judge's cushion.
+- inn | Lo Soft Brim | The Last Hat | A lanky man of 57 with an ear turned down under his cap. He takes his cap off when he wants to hear both sides. | He used to earn his dinner making the toll troop laugh. He has kept one joke in reserve for the day they come down to collect what he owes on the inn.
+- mate | Duck Egg Fei | The Sleeping Branch | A very handsome man of 20 who powders his face with rice flour. He smiles even in his sleep and wakes up furious. | A monkey earns a pear a turn imitating him. His family offered it his room and his place in the shop. He wants to get home before his mother teaches it where the silver is hidden.
+- mate | Gou Xinyi | The Picnic | A cook of 34 with a short left leg and a forefinger like the handle of a pan. She eats with both hands and saves the spoons. | She needs a peach that ripens from the stone out for a preserve that stops people ageing. Her buyer is ninety and has sent word that he is willing to take it half cooked.
+- mate | Button Maolu | The Sleeping Branch | A girl of 16 with a row of brass buttons down her nose on a string. She nods to make them knock together. | Her parents keep the lower toll for mules. She wants the upper road closed for one market day so her father can pay his debts and keep her brother at school.
+- master | Mistress Paired Ho | The Orchard of Mistakes | A very tall weaver of 51 with a narrow chest and a voice that carries across the gorge. She can throw her voice to either side of a listener. | Her guild forbids teaching outsiders to fight with weaving shuttles. She wants the pupil who taught her to beat her with a pair in public so the guild will believe she was the learner and take her back.
+- master | The Disconsolate Ape | The Poor Relation | A black ape of 80 who smooths the seat of the stool with one huge thumb. When somebody sits down he looks a little happier. | He once led a sect of solemn gentlemen. He told them to imitate him in everything. Twenty years ago they all became black apes. He wants one pupil to learn how to change back and show the rest.
+
+# Ranks
+## Windfall
+a spotted jacket patched at the elbows, two short crooks of pear wood and a hat that has been through a great deal
+They collect the fallen fruit before the beetles get to it. They may keep what has a bite out of it. For ten merit they can take a strip down from the library and work on the hard parts lying flat.
+Three Plums pays for the first day in advance. She throws eight little merit nuts into the leaves at {name}'s feet and turns the branch over. Half the class goes too. She looks underneath for hats still on heads.
+
+## Long Arm
+the spotted jacket with the sleeves let down past the knees and a black hook tucked up each cuff
+They may stop a litter on the upper road and reach inside for the toll. They pay for broken poles. A widow who makes a collector laugh can ride on their back all the way over the pass.
+Mistress Ho throws {name} a pair of sleeves. When they pull them on she fishes a purse out of each cuff. Both belong to passengers still waiting to see how the new Long Arm will collect.
+
+## Elder Cousin
+black wool over the spots, a long hatpin and bare feet for signing the roll with an inked toe
+Elder Cousins may speak before the six and challenge even an elder to a race for rank at the Two Forks. After each sitting they clean the six seats, including the brass hoops where the monkeys put their tails.
+His Worship writes {name} on the roll and leaves the ink by their feet. When they have put a toe print beside their name, the six make room on the branch for their first speech.
+
+# Masters
+## His Worship Old Cheeks
+The Weighing Stone | Way of the Monkey | 13
+He steals one of the pupil's crooks and climbs a tree. To get it back the pupil must come up under his branch and hook it away without shaking a single leaf. Then he takes both.
+Takes: Somebody who got up onto the judges' branch and sat down among them to watch their own trial.
+Says: "You've got hold of my tail. If you mean to pull, please get a better footing."
+Forbids: Giving a human being a better hold on a branch out of respect for age.
+Leaves: He comes round at dusk with a little troop and they perform the whole of the pupil's first lesson backwards.
+
+## Mistress Paired Ho
+The Orchard of Mistakes | Way of Twin Weapons | 10
+She hangs a hot cake out over the gorge. One hook holds the pupil on the tree and the other cuts the cake in half. Change hooks in mid swing and catch both halves before they fall.
+Takes: Somebody who has picked both pockets of a travelling swordsman while returning a bow.
+Says: "Keep one hook for the branch. I can always bake another cake."
+Forbids: Putting down both weapons to count money.
+Leaves: She weaves the two crooks into opposite ends of a very long piece of cloth and sells it by the foot.
+
+## The Disconsolate Ape
+The Poor Relation | Way of the Jester | 12
+He shows pupils how to make an opponent laugh in the middle of a fight. In a little bronze mirror they watch their own faces to learn the instant when laughter shuts the eyes and leaves an opening.
+Takes: Somebody who made him laugh and stayed till he had finished crying.
+Says: "Please sit down. The last pupil to make me laugh had to wait here a little while afterwards."
+Forbids: Doing an imitation of anybody who has paid the toll in full.
+Leaves: He takes out the stool after dark and gives a very fair account of the parting to an audience of black backs.
+
+# Tests
+## The peach in the litter
+The Upper Stalls | 4 | 2
+To earn the long sleeves, take one sound peach from a closed litter without stopping its four bearers or accepting a gift. The passenger has spent half his life learning to break a wrist with his fan.
+- The gentleman has put the peach on his head under his hat. He is the official come up to see about the hat tax.
+- The passenger has promised his bearers double wages if the peach reaches Qianjie. They turn the litter upside down at each bend to shake off climbers.
+- He offers the peach on a bare palm. Ink Bottom rides on the roof to see whether the pupil takes a gift and breaks the law.
+- He has sliced the only peach and spread it on his fan to dry. The last fruit stall is about to pass below the window.
+
+## The elder's place
+The Two Forks | 6 | 2
+Win the rank of Elder Cousin by racing one to the caged peach. Eat more than half before the six elders. Both runners start with the other's hat pulled down over the eyes.
+- The other hat has a live nest of paper wasps in the crown. A keeper on the ground wants it brought down entire.
+- The peach splits into equal halves when the cage opens. Ink Bottom insists on a winner before either runner may climb down.
+- The Cousin has broken a wrist. He will concede the race if he can take the first bite for his mother, who has never seen him lose.
+- The branch under the cage has split. It will hold one runner. The other is halfway across when the split reaches the trunk.
+
+# Turns
+## Pick the winter ears
+The Winter Pile | 3 | Investigation
+Look for the ears of macaques hiding in the bran and get them out before the winter fruit is stacked beyond reach.
+- A young macaque climbs out with a pair of earrings between its teeth. Dame Pip recognises them and pays {name} in kernels.
+- The top basket begins to scratch. Three more answer from the bottom and the elder orders the whole pile taken down.
+
+## Beat the blankets
+The Sleeping Branch | 2 | Performance
+Flap the sleeping cloths in the order of hawks taking off to frighten the biting beetles out of the bedding.
+- A real hawk joins on at the end. For the first time in weeks the branch keeps quite still till dawn.
+- The beetles take shelter inside {name}'s jacket. Two sleepers have to turn it inside out to shake the last ones loose.
+
+## Draw the toll faces
+The Bough of Office | 4 | Insight
+Draw the faces of the six after breakfast on fruit skins so the collectors know which elders are in a mood to accept a joke for the toll.
+- A porter copies Old Cheeks's pout so well that the judge laughs and lets him through with a mule and six bales.
+- Three Plums comes down to see who thinks she looks like that. She brings a mirror and two very hard pears.
+
+## Get the spoons back
+The Picnic | 2 | Acrobatics
+Swing along under the diners and catch the spoons before they fall on the heads of passing travellers.
+- Gou Xinyi finds her favourite spoon tucked into {name}'s collar and saves them the crisp rice from the bottom of the pot.
+- A spoon lands in a travelling monk's bowl. He sets it down at the far end of the pass for {name} to collect.
+
+# Called to account
+## Sitting on the Case | Elder Ink Bottom | he
+The complainant acts out the offence on the bough. The accused may make one change and play it again. Ink Bottom takes the part of the injured party in both, with considerable feeling. Two sheets lie on the desk, guilty and innocent. He stamps his choice by sitting on it.
+- fine: Three Plums throws twenty-five merit nuts out of the offender's basket to the first twenty-five hands that go up.
+- pain: Six flicks of a green switch behind the knees while the offender hangs from the desk by the elbows.
+- work: For five days they go through the whole troop for fleas, starting again at the left whenever somebody changes places.
+- shame: They wear the big false bottom at the Weighing Stone and make the customers laugh till a whole mule train has gone through free.
+- out: Ink Bottom sits on their hat. The flattened hat hangs in the Strip Library with the offence beneath it. Every collector learns the wearer's face and bars them from the pass for life.
+
+# Asks
+## The first of the crop
+The Poor Relation | 3 | 1
+The Disconsolate Ape's old pupils turned into apes by copying him. On the anniversary {master} wants {name} to set the first peach on his stool. If he eats it the troop will break their fast too.
+- He has sworn to fast until he can give the pupils their human faces back. His oldest pupil begs to be allowed to set an example for once.
+- The gardener sold the first peach for a sick man's supper. He will part with it for enough to buy the man a hot meal.
+- A former pupil keeps a knife under the stool. He wants to cut the peach into enough pieces for the troop but the master thinks he means revenge.
+
+## Borrow a seal for the day
+The Bough of Office | 5 | 2
+The judge seals papers by sitting on them. {master} needs {name} to get his black mark on a silk pass before noon so a party of penniless porters can use the lower road home.
+- The judge has just bathed. He refuses to sit in ink again until somebody agrees to scrub him clean before his wedding feast.
+- The silk bears a second message in pear juice. Warm it and the porters become liable for every toll the merchant who hired them owes.
+- A prince has hidden a deed in the cushion beneath the silk. One sitting will sign away the road to him.
+
+## Hear the price of a laugh
+The Last Hat | 4 | 1
+Lo Soft Brim can keep his inn if he makes his creditors laugh at supper. {master} asks {name} to help him revive the joke he used to play at the toll. Lo remembers only the ending.
+- The ending calls for a magistrate to fall through the floor in his robes. The room below is let to a quarrelsome magistrate.
+- The joke cost a collector his rank. He sits among the guests with a peach to challenge Lo to a race if he hears it again.
+- Old Cheeks remembers the beginning. He will act it out only if Lo settles the bill for the boots the last performance ruined.
+
+# Duties
+## Put the hats in order
+The Last Hat | 3 | 1
+The monkeys have shaken a season's stolen hats out of the trees. Arrange them by the height they fell from before the carts leave. Each traveller gets one attempt to reclaim a hat.
+- A bride has come for the travelling hat her father lost. The groom's people say the marriage contract was stitched into the brim.
+- The hat at the bottom is worth a house. The man who wore it owes the innkeeper rent and both have come to claim it.
+- A hat maker has brought a wooden head that fits every hat. He claims them all for his shop and offers the hands a share.
+
+## Set the price of plums
+The Upper Stalls | 4 | 1
+Three Plums has eaten a sour plum. Find the stall that sold it before she sets today's toll in costly pears instead and the porters have to spend a day's pay to get to work.
+- A cracked tooth makes every plum taste sour. The tooth man wants a peach in advance and the judge has eaten the last one.
+- All the sellers have dipped their plums in vinegar. The pear men have promised them a share of today's trade in writing.
+- A monkey has been biting into each plum and stuffing the hollow with sour peel. His mother keeps the last pear stall in the pass.
+
+## Meet the bearers halfway
+Hatless | 5 | 2
+A company of porters has stopped on the cliff road with a load of fruit for the Winter Pile. Get them moving again before the macaques above decide to take the toll by the basket.
+- The porters have counted the merit nuts thrown to the monkeys for the same journey. They want equal pay before they lift another pole.
+- A porter has fallen asleep standing up after three trips without a rest. His mates will carry him if somebody takes his load.
+- The road has fallen away between two bearers. One is sitting on his basket to hold the other up by the pole.
+
+## Return the lady's combs
+The Orchard of Mistakes | 6 | 2
+A lady who went under the orchard in a sedan has lost both ivory combs. Fetch them out of the hair of a pair of sisters who have just learnt the use of two hooks apiece.
+- The sisters are the lady's daughters and the combs are their wages for picking lice out of her hair for eleven years.
+- Each sister claims the combs as a prize for beating the other to a peach. The only witness is the monkey who ate it.
+- The sisters are macaques combing snakes out of cracks in the cliff. The snakes are dropping straight into the lady's waiting sedan.
+
+## Collect from the great troop
+The Poor Relation | 8 | 3
+A troop of black apes approaches the narrow ledge where their old master sits. Collect a peach from their leader to stop the procession before their combined weight tears the ledge out of the cliff.
+- Each ape copies the next one behind. The last is watching {name} and will copy even a leap into empty air.
+- Their only peach lies on a funeral stretcher. They promised to bury it with the first pupil to die in an ape's body.
+- The leader wants his old master to move into the trees with them. He will pay only when the empty stool comes down off the ledge.
+
+# Trial
+is: a day in the branches above the pass getting one's own hat back from a troop of monkeys with the right to collect a toll
+words: hats?|peach\w*|monkey\w*|toll|climb\w*|take it back|get it back|weigh\w*
+begins: {name} steps onto the Weighing Stone in a hat and a cool patch of air settles on the top of their head.
+dice: BODY
+end: the shadows of the trees reach the mule track, and {host}, comes along at the height of the brims to see whose ears stick out underneath
+## The First Branch | morning
+The hat goes up with a squeal of delight. A tail curls round the branch above the stone and the rest of its owner regards the shape of the head underneath from a distance of two inches.
+Climb onto the first branch without accepting a helping hand. Here even a hand offered to a climber counts as a gift. Take it and the judges send the candidate home. When the troop laughs the branch bends low enough to reach. Anybody who makes them laugh may take one thing from the stone free of toll.
+- A monkey with a bald pink scalp holds {name}'s hat between his feet. He offers both hands to pull them up. Another has put a knife against the crown. The branch is just beyond reach and the judges are watching for anyone who accepts help. A torn hat will take a week's wages to mend.
+- A porter beside {name} knows how to make the judges laugh. He wants to stand on their head to steal a magistrate's boot with his toes. If he succeeds the branch will bend within reach of both of them. His last partner is still sitting on the steps with a wet cloth round his neck.
++ A monkey copies the way {name} used to stand before somebody they feared at home, even to the curl of the toes. It points at them to finish the scene with the old bow. The troop is ready to laugh. The very person who used to demand that bow has stepped out of the queue to watch.
+## The Hat Tree | noon
+A hundred hats in a great green tree turn their brims to the light. Inside each one a little monkey fans itself with a leaf. The bark is slick with spat plum skins and the air smells of hot straw.
+Climb out along the limbs to find the right hat. Touch a wrong one and the monkey inside learns one of the climber's tricks for life. Two people can bend a limb low enough to see the linings. Set any bribe on the branch. A gift passed from hand to hand ends the trial.
+- A woman points out two hats alike in every stitch. She offers to climb on {name}'s shoulders and read the names inside. Hers is one of the two. A needle threaded in red sticks out of her sleeve and {name} can see that the name in the nearer hat has already been unpicked.
+- A monkey under the nearest brim has laid down a string of merit nuts long enough to buy a season of lessons. It wants {name} to touch the hat that covers it. The hat belongs to a porter. The monkey has been watching {name} climb and is copying the way they grip the bark.
++ Under {name}'s hat lies the purse they left with somebody at home to pay a debt when they went away. It is still full. The monkey has one nail under the seam. It points to another candidate's hat farther along the branch and offers to spare the purse if {name} knocks the hat down.
+## The Way Down | afternoon
+The troop is busy shelling peas over the road. Each empty pod hits a face. Far below, the judges are settling on the stone with the biggest hats at the back, and the mules have drawn up to watch.
+Reach the Weighing Stone before sundown wearing the same hat the monkeys took in the morning. Anyone on the way down may steal it again. Nobody may lift another candidate down by the hand. The judges send both home if they do. A branch bent low for somebody to take hold of is fair play.
+- A climber hangs by one ankle below {name}. His hat has caught on a twig and the string under his chin is choking him. He begs them to bite it through. The instant the string parts his hat will fall between the feet of six mules. He needs it to pass the trial.
+- An old monkey needs {name}'s hat to scoop peas into a pannier on a mule below. She promises half the winter fruit the porter will pay for the work. The pannier already holds six hats and the porter is about to leave. If she keeps this hat too, {name} goes home without a place.
++ The relative who once tried to buy {name} an apprenticeship calls out a price for their hat. It is the exact sum they lacked when the master turned them away. The relative lays the coins on the stone and promises another introduction. To take the money {name} must leave the hat and give up the Toll.
+
+# Bouts
+name: A Peach Between Cousins
+hour: 10
+host: Elder Three Plums
+comer: a climber from a higher pass in fur boots with a little hooked axe at either hip
+about: Two fighters grapple on the reaching branches until the elder opens the cage round the peach. Whoever eats the first mouthful wins. Spectators may join the scramble once the latch lifts. If one of them wins, the two fighters settle their rank by racing up from the ground for a second peach.
+between: They go into baskets of warm bran with a family of monkeys trained to pick the little chips of bone back into place, and an hour later they are whole again
+
+# Sale
+name: The Second Bite
+hour: 15
+about: The monkeys sell things they mistook for fruit, tooth marks and all. Each bidder throws a handful of merit nuts at Three Plums. Whoever gets most into her hands wins the lot. What she misses goes to the first Windfall to put a foot on it.
+
+# Rooms
+is: the crowns of the great trees
+custom: Scratch a ring in the bark below the crown. The tenant and challenger climb opposite sides of the trunk, each with a peach between their feet. The first to set a whole peach in the nest wins the room.
+contest: Acrobatics
+## The Low Apricot
+1 | Way of the Monkey
+Sturdy Na | A girl of 21 with bark rubbed deep into both knees and an old man's hat with a peacock feather. | She stole the magistrate's footstool to make a step into her bed. He holds court tomorrow. She needs a carpenter to make a copy before he notices.
+At the very top of the shortest tree a basket bed rests among a dozen suckers. They bend with the sleeper's weight and put an inch of their spring into the ankles every morning when they straighten up.
+Its rule: A young branch grows through the bed. Tuck it under the blanket on frosty nights or lose the only fruit within reach.
+## The Split Pear
+3 | Way of Twin Weapons
+Rafter Yuanzhu | A bald little carpenter of 33 carrying two sharp adzes in a case made for a flute. | He has been making the halves grow apart so that he can build a bridge and charge a private toll on the way to bed.
+Lightning split this pear into two crowns. A net hangs between them. Sleep with a hand against each trunk to learn two different rhythms from the rising sap and strike two blows at different speeds.
+Its rule: Keep the net level by matching the weight on either side. A guest who stays the night means hauling up stones for the opposite branch.
+## The Grinning Chestnut
+5 | Way of the Jester
+Wan Sunken Cheeks | A widow of 48 with a string of teeth round her neck, who looks grave when she tells a lie. | The teeth are her own. She lost them in a fall while making a crowd laugh. She wants Lo to teach her a joke she can tell sitting down.
+A wide cleft at the top lets out puffs of warm air with a smell of roast nuts. A body rocked in the cleft learns to catch the little shake that goes through a man before he laughs and turn it into a throw.
+Its rule: A dull story makes the cleft shut round the storyteller. The lodger must make the tree laugh before it will open again.
+## The Old Men's Fig
+8 | Way of the Monkey
+Cousin Du Yinbao | A very small man of 76 who wears a coat with two collars and fastens the upper one above his ears. | The old pupils on the ledge have asked him to teach them to walk like men again. He practises after dark because he can barely remember how himself.
+High above the ledge six great roots hang down from a crown of leaves. A person who sleeps hanging by the feet among them wakes with a hold in each toe strong enough to pull a tree out of rock.
+Its rule: When the ape below bows, bow lower from the roots. Keep bowing until he puts his stool away or he will wait there all night.
+
+# The first evening
+## At the Last Hat, Lo Soft Brim asks {name} to tie a blue breakfast ribbon on the tail sticking through the partition. It belongs to Ink Bottom, the judge. Lo offers the hat that won last year's trial in exchange. He says the judge wants breakfast but hates to be woken. His last visitor left with a bite through the ear. The judge will be off to hear a case in a moment and breakfast orders close when he goes.
+- The judge paid a year in advance for every guest to eat. Lo kept the money. He needs a witness to swear the judge bought just one breakfast. The cook will tell the truth if paid her wages.
+- A prince paid Lo to mark the judge in a crowd. His men will put a deed beneath the judge's seat. The black stamp he leaves on it will give the prince the pass.
+## At supper in the Last Hat a woman lays green bananas under {name}'s bench. She wants them to witness a race for a peach at first light. The winner gets a seat among the six elders. Without a witness she loses to the monkey opposite. The bananas will draw the monkeys away from {name}'s hat tomorrow, but the race begins at the same hour as the trial. The woman wants a promise before the lamps go out.
+- She lost her seat to this monkey. She has paid Lo to loosen the first rung on its side and wants a stranger to swear the fall was an accident.
+- She wants to lose in public. The winner must hear her father's claim against a merchant tomorrow and she has promised her father she will never judge her own family.
+
+# The sect
+## The elders will charge every Windfall for pears missing from the Winter Pile. {who} climbs into a basket and asks {name} to carry it to the top before dusk. From there they can watch the branch the thief climbs down. They offer to cover both shares of the loss if they catch nobody. Three Plums is coming with the pointed stick she uses to find monkeys hiding in the bran.
+- The thief is one of the black apes. He has been feeding a companion too old to climb. If {who} sees where he goes they will take him fruit tomorrow and pay the charge themselves.
+- The basket will put {who} within reach of a window in the office. They mean to steal the list of debts and burn it before their family loses its house.
+## On the Sleeping Branch {who} sets down a bowl of rice beside {name}. Their grandfather has lost the use of both hands and cannot take his own meal. The elders say anyone who hands him a bowl breaks the law. Will {name} help carry him up to the Picnic to show the six how he has to eat? They offer to pick fruit for both of them tomorrow. If nobody comes, he will leave the pass hungry tonight.
+- His hands work perfectly. He has been feeding his own meals to porters who cannot pay the toll. He will admit it in front of the six if the porters are allowed to stay.
+- The elders know about his hands. They mean to make him leave so they can rent his room to a prince. Three Plums will name the prince if {name} brings him to supper.
+## A straw hat with two black boots in it catches on a thorn below {name}. From a hanging strip of the library {who} asks them to swing out and hook it back. His Worship left his boots in their care and cannot go down to claim his court without them. They offer {name} ten merit for a day of reading. The strip is tearing under their weight and the thorn is beginning to bend.
+- One heel holds the original order appointing Old Cheeks magistrate. The man sitting in his chair paid {who} to lose it. They mean to keep the paper and return the boots.
+- Old Cheeks threw the boots away himself. He fears he has been a monkey too long to judge men fairly. He will ask {name} to come down and sit beside him at his first trial.
+
+# Corners
+- Behind the weighing stone a very old mule has learnt to juggle three pears with its lips.
+- A stall under a broad leaf sells the sound halves of fruit by the bite, with a discount for big teeth.
+- At the turn of the stair two monkeys hold a mirror over the road for people coming up in new hats.

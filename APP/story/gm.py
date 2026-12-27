@@ -11,7 +11,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, fight, forming, great, halls, heights, manuals, mind, mortal, mysteries, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
+from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, manuals, mind, mortal, mysteries, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
 from .world import COUNT, DAY, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -106,7 +106,7 @@ EVENT | one sentence with names: a deed people would talk about | how far word o
 HEARD | the number of the news someone mentioned"""
 
 LOOK = """{name} takes a good look around and thinks it over. Nothing new happens, nobody does or says anything new, and no time goes by. Tell {name}, who is "you", in plain words how things stand, 110 to 160 words, in two or three paragraphs: where you are with your body, and what is close enough to touch, to use or to fall from; who is here, and what each of them wants as far as anybody could tell; how it has come to this, in one sentence; and what you know about it from home, from your work and by what you are trained in, down to what it could bring you and what it could cost. A guess is told as a guess. Say nothing that they could not know, and give no advice."""
-LOOKS = re.compile(r"(i )?(take|have)?( a)?( good| long| quick| close| careful| proper)* ?look (around|about)( me| here)?|where am i|what (do|can) i (see|know)( here)?|what do i make of (this|it|all this)|(i )?think (it|this) over|take stock", re.I)
+LOOKS = re.compile(r"(i |let me )?(take|have)?( a)?( good| long| quick| close| careful| proper)* ?look (around|about)( me| here)?|where am i|what (do|can) i (see|know)( here)?|what do i make of (this|it|all this)|(i )?think (it|this) over|take stock", re.I)
 ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, say whose word it is where it is only somebody's word, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
@@ -258,7 +258,7 @@ def minutes(text: str, now: int) -> int:
     if count := re.search(r"(\d+(?:\.\d+)?)\s*(minute|hour|day|week)", text.lower()):
         return min(int(float(count[1]) * {"minute": 1, "hour": HOUR, "day": DAY, "week": 7 * DAY}[count[2]]), 60 * DAY)
     if hour := next((HOURS[word] for word in HOURS if "until " + word in text.lower()), None):
-        return (hour * HOUR - now % DAY) % DAY or DAY
+        return (hour * HOUR - now % DAY) % DAY or 10
     return 10
 
 
@@ -299,7 +299,6 @@ class Scene:
         self.living = [one for one in self.players if one["state"] != "dead"]
         self.actor = next((one for one in self.players if one["id"] == actor_id), (self.living or self.players)[0])
         self.place = world.thing(self.party["place"])
-        self.land = mortal.region(self.party["region"])
         self.lines = self._lines()
         self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
@@ -308,6 +307,12 @@ class Scene:
         self.given: set[int] = set()  # what the game itself has handed over since the passage, which knows nothing of it, for treasures.passed()
         self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
+
+    @property
+    def land(self) -> dict:
+        """The land they are in, as it is for whoever belongs to the house of the one who acts."""
+        house, here = self.actor["data"]["sect"], self.party["region"]
+        return mortal.region(house if house.partition("/")[0] == here else here)
 
     @property
     def rank(self) -> str:
@@ -510,7 +515,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), caves.page(self), manuals.page(self), stones.page(self), roads.page(self), beasts.page(self), halls.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), caves.page(self), manuals.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -603,7 +608,7 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
-        friend = next((one for one in self.living if one is not self.actor and ("sale" in self.party["data"] or {"errand", "ring", "war", "hall", "cave"} & one["data"].keys())), None)
+        friend = next((one for one in self.living if one is not self.actor and ("sale" in self.party["data"] or {"errand", *great.STEPS} & one["data"].keys())), None)
         return friend and f"{friend['name']} is in the middle of something here. The journey waits until that is over, or somebody goes on alone."
 
     @property

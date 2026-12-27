@@ -228,7 +228,7 @@ def _reveals(scene, item: dict, **now) -> str:
     data = {**item["data"], "treasure": spec, "known": True}
     if spec["state"] == "torn" and "leaves" not in data:
         here = atlas.here(scene).get("title")
-        cities = {title: one for title, one in atlas.read(scene.land["key"], "cities").items() if title != here}
+        cities = {title: one for title, one in atlas.cities(scene.land["house"]).items() if title != here}
         near = sorted((atlas.away(scene, one), one["title"]) for one in atlas.known(scene, cities) or cities.values())
         data["leaves"] = mortal.chance.choice(near[:5])[1]
     world.change(item["id"], about=about(data), data=data)

@@ -1,0 +1,66 @@
+"""The houses of a land: every sect and clan that has a seat of its own, besides the one whose town the land's own file tells of.
+
+Each has a page, ``regions/houses/<land>/<house>.md``, with everything that is its own: what it believes, its one law, its village, its
+trial, its duties, masters, rooms and bouts. ``mortal.region("<land>/<house>")`` is the land as whoever belongs to that house has it: the
+land's own record with the page laid over it. The parts that the land's own house has in files of their own (``*_sect.md``, ``*_trial.md``,
+``*_duties.md``, ``*_matters.md``) have the same form here, each under its title.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+import re
+
+FOLDER = Path(__file__).parent / "regions" / "houses"
+FIELD = {"small": 8, "middling": 16, "great": 32, "vast": 64}  # how many go in when a house of this size holds its bouts
+PRIMER = """This story plays at the {name}, a {size} {order}, whose seat is above {town}, {by}. {line} What is believed there: {creed} The one law of the house: {law} Its trial: {begins} The {first} of {there}, of whom everybody in the land has heard, are another house, days away, and have no say here."""
+INSIDE = ("hall", "mat", "books", "chamber", "ring", "yards", "kitchen", "more")  # the places that lie in the house itself; the others are in its village
+
+
+@lru_cache(maxsize=None)
+def every(land: str) -> tuple[str, ...]:
+    """The keys of the houses that a land has besides its own."""
+    return tuple(f"{land}/{file.stem}" for file in sorted((FOLDER / land).glob("*.md")))
+
+
+@lru_cache(maxsize=None)
+def page(key: str) -> dict[str, str]:
+    """A house's page."""
+    return parts(FOLDER / f"{key}.md")
+
+
+def parts(file: Path) -> dict[str, str]:
+    """What stands in a file under each of its titles."""
+    return dict(re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", file.read_text(encoding="utf-8"), re.M | re.S))
+
+
+def said(text: str) -> dict[str, str]:
+    """The lines of a part that say one thing each, as in ``law: Nobody sits down first.``"""
+    return dict(re.findall(r"^([a-z]+): (.+)$", text, re.M))
+
+
+def _rows(text: str) -> list[list[str]]:
+    return [line.split(" | ") for line in re.findall(r"^- (.+)$", text, re.M)]
+
+
+def over(land: dict, key: str) -> dict:
+    """The land's record with a house's page laid over it."""
+    has = page(key)
+    own, trial, bouts, sale = (said(has[title]) for title in ("House", "Trial", "Bouts", "Sale"))
+    town, _, at, by = re.match(r"## (.+)\n(\d+) \| ([\d.]+ [\d.]+) \| (.+)", has["Town"]).groups()
+    spots, people = _rows(has["Places"]), _rows(has["People"])
+    where, who = {role: name for role, name, _ in spots}, {role: name for role, name, *_ in people}
+    disciple = {
+        "is": f"an outer disciple of the {own['name']}, who has passed its trial and is no candidate any more: {own['wears']}", "wears": own["wears"], "gives": own["gives"], "enters": own["enters"],
+        "page": f"Disciples of the {own['name']}", "errands": "duties", "at": where["hall"], "clerk": who["clerk"], "books": where["books"], "chamber": where["chamber"], "mat": where["mat"],
+        "costs": {what: int(own[what]) for what in ("pill", "reading", "chamber")}, "pay": dict(enumerate(map(int, own["pay"].split()), 1)), "wants": own["wants"].split(),
+        "bouts": {**bouts, "field": FIELD[own["size"]], "at": where["ring"], "hour": int(bouts["hour"]), "healed": True}, "sale": {**sale, "at": where["hall"], "hour": int(sale["hour"]), "host": who["clerk"], "comer": bouts["comer"]}}
+    return land | {
+        "house": key, "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
+        "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by}, "starts": land["starts"] | {"trial": own["trial"]},
+        "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
+        "standing": land["standing"] | {"disciple": disciple, "refused": {"is": f"who took the trial of the {own['name']} and was turned away", "page": "Turned away", "errands": "ways", "at": where["start"]}},
+        "places": [{"name": town, "about": has["Town"].split("\n")[3]}] + [{"name": name, "about": about} | ({} if role == "house" else {"in": own["name"] if role in INSIDE else town}) for role, name, about in spots],
+        "people": [{"name": name, "at": place, "about": about, "hidden": hidden} for _, name, place, about, hidden in people],
+        "corners": re.findall(r"^- (.+)$", has["Corners"], re.M),
+        "primer": land["primer"][:4] + [PRIMER.format(**own, town=town, by=by, first=land["sect"], there=land["map"]["town"], begins=own["trial"])]}

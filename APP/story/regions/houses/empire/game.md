@@ -1,0 +1,275 @@
+# House
+name: Unfinished Game
+order: sect
+size: middling
+line: Stand on a square in the forest above Donglin. Put your left foot forward and a regiment goes over a hill.
+creed: Our founders played a game of war on a board, one commanding Black and the other White. Both died reaching for the same piece, a little wooden horse. The two sides have been playing that game ever since. We take the place of the pieces and learn to move in formation. One step here can turn a real army on a distant road. We have marched men to their deaths by accident, so we teach every player to look ahead.
+law: A piece once touched must be moved, and whoever says they will do a thing must do it.
+trial: Stand as a piece on the great board. Bargain with Black and White for a square you can hold until nightfall. Win a coat in your chosen colour, a mat and the dawn watch. Captured pieces spend a year away.
+host: a very broad old man with two neat partings in his hair
+wears: a sleeveless coat of black or white hemp and a flat wooden man on a thong
+gives: a wooden man cut down the middle, and they took the half in their colour
+enters: fits the other half into a slot in the board rail and turns its face towards the enemy
+pill: 35
+reading: 0
+chamber: 25
+pay: 10 22 45
+wants: books
+
+# Town
+## Black and White Inns
+2 | 60 48 | out of Donglin by the deer track between the clan woods, then up the middle of the chalk
+Madam Even Foot | A woman of 64 with one black boot and one white, she walks the chalk line at a tremendous pace scattering poultry on either side. | She shifts the line a finger's width at a time to get her mother's grave back on the side where her father goes to visit. She has moved the well twice.
+Two inns face each other across a chalk line in the oak woods half a day above Donglin. Their back rooms have grown into a village. A long covered walk goes up from each inn to the same enormous roof.
+- After rain both inns turn out with chalk and work towards one another from opposite ends of the street.
+- Black and White may marry across the chalk but may never speak of it, so the wedding guests always say they have been hunting.
+- Each autumn players who were captured and sent away for a year gather beyond the last oak to shout advice.
+
+# Places
+- house | Unfinished Game | An open hall the breadth of a parade ground under a roof of oak shingles. Down the middle runs a shallow river with its own little bridges. On either bank people stand about in squares.
+- start | The Joining Room | A room built out from both inns over the chalk. Two spits turn at the hearth, and one very long duck goes round a little faster at the neck than at the feet.
+- gate | The Choice of Walks | Two covered walks start a pace apart. Between them stands a small stool on which a candidate can get high enough to see the board and the backs of both armies.
+- market | The Year Out | At the end of their year in exile captured players sell what they made while away. There are excellent folding stools and a surprising number of very bad books on strategy.
+- hall | The Gallery of Fingers | Orders hang from two carved oak hands over the judge's seat. Between their fingers sits the wooden horse both founders touched on the day they died.
+- mat | The Long Hurdle | A hurdle of split oak runs down the middle of the sleeping shed. At night two rows of feet stick through the slats and in cold weather hook together in the middle.
+- books | The Openings | Every game played here lies open on a low desk at the place where the reader last gave up. There is a pot of tea at the longer ones and a privy at the longest.
+- chamber | The Interval | Under the square between the founders' fingers a narrow bunk swings from four lengths of gut. In the time it takes a piece to leave the wood and come down again one can draw a hundred breaths.
+- ring | The Ford | A broad patch of shallow water over black and white pebbles. The benches stand in the stream below it and in a close bout the front row get to their feet to keep their coats dry.
+- yards | The Practice Wood | Oaks grow in straight files up the slope. Disciples with long rakes comb out yesterday's footprints and lay down a fresh fall of leaves over whatever the other side has dug.
+- kitchen | The Two Stewpots | A partition divides the kitchen down to the last foot above the floor. Under it a single fire burns and two cooks play a vicious little game with the ends of the logs.
+- more | The Great Board | On some oak squares you can hear soldiers marching far away. Move a player on one of those squares and the soldiers on the distant road turn with them.
+- more | The Taken Gate | A low wicket opens out of the board rail into the forest. Pegs outside hold travelling cloaks of both colours. A year of weather has left some of them very much alike.
+
+# People
+- host | Captain Lou of Both Banks | The Choice of Walks | Seventy, a broad man parted twice by two different barbers. He takes a long breath before every verb and sometimes goes home on it. | He touched the founders' horse thirty years ago and owes it a move. Every square he has tried so far would send a real cavalry regiment into country without water.
+- clerk | Min Small Flag | The Gallery of Fingers | A brisk woman of 29, high on one hip, with a mouthful of coloured pins which she sorts with her tongue. | She gives married couples adjoining watches so they can meet at the change. One pair have begun trading battle plans and she fears she will be blamed.
+- judge | Dame Ke of the Next Move | The Gallery of Fingers | A woman of 81 with a great heap of white hair, who leans out over the rail to finish other people's sentences. | She once gave an order that sent six companies into the forest. Their families still come to her for news. She feeds them and pays scouts to keep searching.
+- inn | Peng Long Fork | The Joining Room | A lean widower of 54 who turns the duck with his wrists crossed and speaks very well of both his employers. | He married across the chalk and his wife's family disowned her. Since her death he has worked both their shifts to keep the room they shared.
+- mate | Zhai Moss | The Long Hurdle | A girl of 18 in Black with moss stains up her back, fond of lying under things to see how they stand. | She wants to crawl under the board and put a wedge under her brother's square. He has been holding a downhill stance for nine days.
+- mate | Bu Tall Hat | The Long Hurdle | A White of 27 with very short legs and a hat lined with horsehair to bring him up to the height of his file. | He wants to serve as a tower, a piece that stands on a platform and calls out the enemy's moves. He has already invited his father to watch.
+- mate | Little Uncle Rao | The Long Hurdle | A fussy Black of 43 with soft cheeks, a maker of fine sieves, who darns everybody's socks in order of seniority. | He wants a year out to care for his failing mother. Three times he has left his flank wide open and three times his proud nephews have saved him.
+- master | Marshal Pu Reed | The Great Board | A long woman of 48 with a broken nose and a green reed held level between her teeth when she inspects a line. | Through the soles of her feet she can feel a column circling the same hill each night. She needs help finding which move sent it there.
+- master | Shovel Uncle Ji | The Practice Wood | A cheerful fat man of 62 who wears a wreath of oak leaves and carries a spade sharpened on both edges. | For twelve autumns he has let a captured friend spend the last cold nights of his exile in a sheltered pit. This year his friend is bringing a wife.
+
+# Ranks
+## Foot
+a short sleeveless coat in the colour that took them and half a wooden man hung at the breast
+They rake the squares at dawn, stand in for a senior at meals and read as far into the night as their eyes will carry them. A Foot taken in the great game goes straight out for a year.
+Min Small Flag holds up the other half of {name}'s man. Eleven people in the same coat shuffle along the hurdle to make room. Across the slats somebody offers a foot by way of introduction.
+## Horse
+a coat split to the hip for the long step and a horsehair tuft on either shoulder
+A Horse can leap a friendly line and order a Foot into the square they left. When the board turns a real army off its road, the Horses must ride out to warn the men before they march into danger.
+Two ranks squat down with their hands over their heads. {name} takes the long step across them. Captain Lou combs the tufts forward and counts the heads again before he lets anybody stand.
+## Hand at the Rail
+a wide gown of one colour with a single finger of the other sewn into each glove
+A Hand at the Rail may order a player to move by touching their shoulder. If an order costs someone a year in exile, the Hand must walk the first ten miles beside them and explain why.
+Dame Ke puts {name}'s hand through a hole in the rail. Below it a whole file holds its breath. She scratches the back of their hand with a pin until one finger comes down.
+
+# Masters
+## Marshal Pu Reed
+The Great Board | Way of Formations | 13
+She puts a pupil at the ragged end of a file and lays the reed across their shoulders and the next pair. By the time it flowers they can turn the line through a door without brushing either post.
+Takes: Somebody who made room for a limping foot in a running column and brought the column in on time.
+Says: "You'll have twice as far to go on the outside. Start when I lift my foot."
+Forbids: Making the shortest marchers match the stride of the tallest.
+Leaves: She draws the file up round the place they used to stand and marches it away with the gap still in it.
+## Shovel Uncle Ji
+The Practice Wood | Way of Traps | 9
+He gives the pupil his spade and lies down in the leaves. They must get him into a hole by supper. He will get up for a mushroom if they can persuade a good one to grow there.
+Takes: Somebody who climbed out of a pit and went back in to smooth the marks off the sides.
+Says: "A little deeper at the head end, please. I snore."
+Forbids: Digging a hole one cannot climb out of in one's best clothes.
+Leaves: He fills in all their pits except the one on the way to the privy and lends them the spade till morning.
+## Captain Lou of Both Banks
+The Choice of Walks | Way of the Warleader | 14
+He sends a pupil up one walk with six hungry people and a duck on the other walk going the other way. At the board he wants six people willing to go back down again at a word.
+Takes: Somebody who brought a party home from a losing field and could still borrow a coat from any one of them.
+Says: "You brought them back hungry and they still want you to lead them. Come up here."
+Forbids: Telling a file it will be home for supper.
+Leaves: He tells each soldier they are free to go and leaves the pupil to count those who stay.
+
+# Tests
+## The long step home
+The Great Board | 5 | 2
+To earn the horsehair tufts, get six tired Feet across the river before the enemy takes the bridge. Promise each a safe square for the night before touching the first shoulder. A player caught on landing goes away for a year.
+- One Foot has sworn to sleep beside his wife across the river. She guards the square the enemy plan to take first.
+- The bridge now leads straight to the gate of exile. The carpenter can swing it round, but only with all six balancing on the planks.
+- A company of spearmen is crossing a real bridge the other way. Each step the six take drives the soldiers back towards their pursuers.
+- All six are asleep on their feet. One has promised in her sleep to hold the bridge against any who try to cross.
+## The founders' supper
+The Gallery of Fingers | 6 | 3
+To become a Hand at the Rail, play both colours in turn until supper. Two real armies follow their moves. Get both armies home without moving the founders' horse, or the soldiers will spend winter in the hills.
+- The cavalry are dying of thirst. The only ford is two squares away and the horse stands across the road to it.
+- Black's captain promised his wife in White that he would withdraw only at her command. She has just been taken off the board for a year.
+- White's road crosses a clan burial wood. Armed mourners will let the soldiers through if they leave their weapons behind.
+- Captain Lou stands on the last square Black needs. Clearing the road will send him away for a year and leave his pupils without a teacher.
+
+# Turns
+## Mend the middle of the street
+Black and White Inns | 2 | Investigation
+Find where the chalk ran before the geese got into the wet and carry it through the flock to the proper doorstep.
+- The geese have left chalk footprints all the way to the right doorstep. Madam Even Foot gives {name} a goose for the pot.
+- Three families come home on the wrong side. They insist on eating at {name}'s inn until the line is put right.
+## Set a table for the taken
+The Taken Gate | 3 | Survival
+Keep supper hot outside the gate for players sent into exile, and keep the deer off until the last move.
+- A great stag stands across the wind while {name} gets the fire going and takes a single roast chestnut off the board.
+- The deer carry the cloth into the trees. A newly captured Horse gives chase in the rain for the sake of his dinner.
+## Teach the turn in bed
+The Long Hurdle | 2 | Performance
+The mats are so close together that each row must turn in bed together, so practise giving the order without waking the other side.
+- Twenty heels go over together and a folded note comes through the slats for {name} with a precise drawing of tomorrow's opening.
+- Both rows turn inwards. By the time {name} gets the knees apart the whole shed is awake.
+## Lift yesterday's pits
+The Practice Wood | 4 | Perception
+Pick out the leaf covers of all the traps laid yesterday and stand them on edge to dry before the new files come through.
+- A perfect little oak has grown on a cover. Shovel Uncle Ji puts it in a pot with {name}'s place in the file painted underneath.
+- A scout is hiding under the last cover. He blows his horn and a whole rank of White rush out to take {name} prisoner.
+
+# Called to account
+## Play It Out | Dame Ke of the Next Move | she
+The accused stands where they made the promise. Each witness takes the place they occupied when they heard it. Dame Ke asks each in turn to repeat the exact words. If they agree, the accused must explain how they will keep the promise before the judge names the penalty for delay.
+- fine: Min Small Flag takes twenty-five merit from the offender's account and pays it to the person they disappointed.
+- pain: Six cuts with a split hurdle slat across the calves, three facing each way so both colours get a view.
+- work: For five days they carry a stool behind the oldest Foot on the board and sit down only when he stands.
+- shame: They follow the morning file on all fours with a life-sized wicker copy of the little horse on their back and give it a full account of every turn.
+- out: The judge fits the halves of their wooden man together and cuts it into a cloak peg. They leave through the Taken Gate for good.
+
+# Asks
+## A word in the wood
+The Practice Wood | 4 | 2
+A lost patrol still obeys a captain's last order to guard an oak. Before tomorrow's practice sends a hundred pupils into their spears, {master} asks {name} to find the tree and bring the patrol home.
+- The captain is alive. He refuses to relieve the men until the clan that owns the wood pays him to go.
+- The captain lies buried under the oak. His soldiers will leave if they can take his body, but his family forbid it.
+- The guards have families in the wood now. They fear a charge of desertion if they admit they could have come home.
+## The far end of the duck
+The Joining Room | 2 | 1
+The last three diners served the duck's neck were captured on the board and sent away for a year. Tonight {master} wants {name} to watch the carving and warn the next victim before play.
+- Peng Long Fork marks the strongest White player for Black to take. Tonight he sets the neck beside {name}'s bowl.
+- A married couple have paid Peng to serve them half each. They want a year together where they can speak of their marriage.
+- The last three took the neck to an old man outside the gate. He is a former captain who showed them how to lose on purpose.
+## The relief of the little horse
+The Gallery of Fingers | 5 | 3
+Water poured on the square under the founders' horse reaches a real cavalry regiment dying of thirst. Before dark {master} wants {name} to water the horses without touching the wooden piece. One touch commits them to moving the regiment.
+- The first horse drinks a saucer dry. A hundred more need water and the only supply near the gallery is the infirmary's.
+- A White officer has paid the guards to keep the square dry. His own men are trying to outrun the cavalry.
+- The horse is loose on its base. The carpenter must hold it steady while the water runs past, and he knows what touching it will cost.
+
+# Duties
+## Take the newlyweds round
+Black and White Inns | 3 | 1
+Black and White may marry but cannot speak of it. Lead both wedding parties past the village as hunters and bring them together under the walks before the bride's father can stop them.
+- The father has joined the hunt. He insists the bride come with him to beat the bushes for a stag.
+- Each lover has promised to cross the chalk first. Both families are ready to carry their favourite over by force.
+- A rejected suitor has brought the bride's father a written invitation. He will surrender it for a place at the feast.
+## Find a place for Grandfather
+The Openings | 2 | 1
+An old Foot has come back after his year to find his square occupied. Look up the move that took him and show him where he can put his stool before play begins.
+- His old square was given to the captain who sent him out. The captain has torn the page from the book and keeps it in his sleeve.
+- His grandson occupies the square. He promised his dying mother to keep the old man off the board for good.
+- The record shows the old man was never captured. He demands that the judge who sent him out spend a year away in his place.
+## Turn the column east
+The Great Board | 6 | 2
+At breakfast a practice move sent a company marching round the same oak. Turn the players east on the board before the soldiers miss their chance to reinforce the eastern forts tonight.
+- Going east will take the men across a flooded bridge. The bridge keeper begs for time to string a rope across it.
+- The sergeant begs for one more circuit. He has a deserter to pick up on the far side and the captain is counting heads.
+- A Black Foot has undertaken to face west till relieved. The relief is marching round the oak with the rest of the company.
+## Fetch the taken coats
+The Taken Gate | 5 | 2
+Bring the travelling cloaks in for mending before the afternoon game. Anyone captured must leave at once for a year. Keep enough dry cloaks at the gate to see them through tonight's storm.
+- Six returning players still need their cloaks until sunset. One has a fever and begs to come inside early.
+- The mender has taken the warm linings home for her bedridden father. She offers her own wedding silk to replace them.
+- The only dry cloth left is the awning over the wicket. A White Horse has sworn to keep the rain off a particular visitor.
+## Hold the ford open
+The Ford | 8 | 3
+Two armies follow the pieces on the board. Keep the ford clear of players until the last mule carrying wounded men has crossed the real river. One careless move here could start the battle again.
+- A mule has fallen midstream. The driver begs for a move that will send his company back to lift it.
+- A wounded captain has pledged to be the last man over. His opposite number made the same speech to the same surgeon.
+- Black's captain has promised to cross before dark. His son is among the wounded and he thinks he can reach him in time.
+
+# Trial
+is: a day as a piece on the great board, to be offered to Black and to White and still have a square under one's feet at nightfall
+words: board|piece\w*|black|white|square\w*|walks?|offer\w*
+begins: {name} climbs onto the stool between the walks and holds up an empty hand to each side.
+dice: WORD
+end: the last file sits down where it stands and {host}, comes over the bridge with a little wooden man and a splitting knife
+## The Stool Between the Walks | morning
+From the stool the river looks narrow enough to step across. Then a boat goes under the bridge with six people rowing. Two files come down the walks keeping exactly out of step with each other.
+Each captain must say what the candidate could do to earn a place. Get both offers before accepting either. A nod counts as agreement to the last words spoken. Every promise binds the speaker, and a candidate promised to both sides must stay on the stool until one releases them.
+- Black offers the last place in a file to the first person who promises to follow its captain. A man on crutches is making his way down the walk to claim it. The captain tells {name} that she will wait for him only if they agree to carry him through the river at noon.
+- The White speaker offers {name} a place beside her if they swear to keep pace on foot with her brother. He stands by the stool leaning on a stick. A stable boy tugs at {name}'s sleeve and points to the fine horse he has just saddled for the brother.
++ The White speaker repeats the promise {name} once made to someone they left behind at home. She wants to know whether it still binds them before she offers a place. Black will take them without an answer if they repeat that promise here and give the same right to Black's captain.
+## The Square in the River | noon
+A single square of oak stands up out of the current between the bridges. The grain is rough underfoot. On either bank a row of people have their coats rolled up to the waist and their arms out.
+Offer the piece to each side in turn. Each captain names a use for it and reaches out a hand. Whoever touches the piece has to move it, even a friend who reaches to steady it. The candidate can bargain over the landing square until the fingers close. A piece taken on landing goes out for a year in the clothes it stands in.
+- Black offers {name} a safe square beside the kitchen in return for kneeling in the current to let six people cross on their shoulders. The first carries a basket heavy enough to need two men to lift it. If either knee slips outside the square, White can take them both.
+- A White player offers {name} a place beside her and holds out a hand. With the other she is keeping a rival under water by his collar. If {name} takes her hand she must let him go to lift them. He comes up long enough to promise to take whoever lands on his square.
++ A Black Foot holds up a keepsake that {name} once lost crossing a river. He found it caught in his fishing net that morning and will give it back if they let him choose their landing square. He points to a thin strip of oak between two waiting White players.
+## The Last Whole File | nightfall
+The corners of the board go dark first. Lamps come out along the rail and every piece throws a long shadow into the next square. Somewhere under the planks a tired man is taking his boots off.
+Set the candidate down in the colour they chose. They must name their final square and persuade their file to get them there before the lamps go out. If they miss it or the other side takes them they leave for a year. If they hold it they join the sect.
+- The only gap in the line is behind a man asleep on his feet. He has to turn sideways to let {name} through. His neighbour offers to wake him for a promise to stand his watch tonight. The first lamp has gone out and the man opposite has begun to step into the gap.
+- A hand comes down from the gallery and touches the top of {name}'s head. The owner, quite out of sight, asks very civilly where they would like to go. One captain offers a safe square if {name} will push out the Foot on it. The other offers to let them stand together for as long as one can carry the other.
++ A player blocking the last safe square is the person {name} once watched leave home after a quarrel. They offer to step aside if {name} will say before both colours what started the quarrel. Otherwise they will keep the square and let the captains decide which of them spends a year away.
+
+# Bouts
+name: The Disputed Crossing
+hour: 16
+host: Marshal Pu Reed
+comer: a visitor in rolled trousers with a long pole and a dry pair of shoes tied up over one ear
+about: Each fighter names a pebble on the far bank and starts across the ford. The first to plant a foot on the chosen stone wins. The marshal marks both stones with her reed. A bout counts as practice, so the loser goes home by the bridge and keeps their place on the board.
+between: They lie with their heads upstream while a file on each bank draws the water gently through their ribs, and an hour later they are whole again
+
+# Sale
+name: What Came Back
+hour: 11
+about: Returning players sell the goods they made in their year away. Bid a number of watches in the seller's place and put down a counter for each. The highest bidder takes the goods. A spoken bid is a promise, so even those who lose must stand the watches they offered.
+
+# Rooms
+is: the corner rooms of the board house
+custom: Put a stool across the corner of the tenant's square and set out a board between your knees. The tenant has first move. Whoever takes the other's corner sleeps upstairs and the other folds the stools.
+contest: INT
+## The Near Left
+1 | Way of Formations
+Kou Button | A narrow lad of 19 with big round ears and his coat fastened tight under his chin. | He has been practising with a line of mice and can get them all the way to the cheese under the kitchen door.
+A little triangular room sits between the two walks. Each footfall comes up through a different board. Lying flat on the floor, the tenant learns to feel a whole file change direction before the first foot lands.
+Its rule: At dawn the tenant calls out the number coming up each walk. Every foot missed has to be washed by hand at the top.
+## The Far Left
+3 | Way of Traps
+Mushroom Aunt Xun | A woman of 56 with an immense basket on her back and a very small one at her belt. | She hides the best mushrooms for the two scouts who tell her where the other side dug its pits.
+The floor hangs on one oak peg over a great bed of leaves. The tenant learns to move the weight of a whole body from one toe to another in the time it takes the peg to creak.
+Its rule: The peg sticks through into the passage. Stand a coat rack in front of it before visitors arrive or the first guest will pull it out to hang a coat on.
+## The Near Right
+5 | Way of the Warleader
+Brother Half Pace Qiu | A man of 37 who walks with his hands behind him and looks round at every landing. | He led a retreat down these stairs that cost two friends their place on the board. He looks for them every morning. Their year is almost up.
+The room has a speaking hole looking down on each rank. A word said in bed comes out at the head of a file. The answering breath of a hundred people fills the lungs before the next order.
+Its rule: Stop the speaking holes with cloth before sleeping. Last spring a tenant dreaming of his vegetable patch had the whole house out digging before light.
+## The Far Right
+8 | Way of Formations
+Mistress Niu of the Bent Reed | A woman of 67, square in the shoulders, who always pours a second cup and lets it cool. | Her husband commands the other colour. The second cup tells him, across the board, that she can meet him after supper.
+Draw back both shutters and the rows of oak trees outside continue the ranks on the board. The tenant learns to extend an order beyond the last player until a thousand treetops bend together.
+Its rule: In autumn leave a clear way through the room for the last file of deer. The big one needs both shutters open and the bed against the wall.
+
+# The first evening
+## At supper in the Joining Room, Peng Long Fork asks {name} to turn the duck while he fetches his new cook from the other inn. They can have all the crisp skin if they promise to stay until she comes. Here a promise has to be kept. A woman in a black coat at the next table puts down her bowl and tells them the new cook was taken on the board this afternoon. She has a year to serve outside the village.
+- The woman wants the skin for her sick father. She saw the cook win her match and will withdraw the story if offered half.
+- Peng sent the cook into exile himself. He needs someone to work her shift for a year and will call the whole room to witness the promise.
+## At the foot of {name}'s bed an inn servant has a pair of fine shoes fit for tomorrow's slippery river crossing. He offers them in exchange for a bed on the floor tonight for his parents. They were captured in the game and their year away ends at dawn. The rain has soaked them through. Peng Long Fork is coming to count his guests. He turns out anyone who shelters an exile before the year is up.
+- Peng has already offered the couple his own room. Their son wants a witness to what happens when the judge discovers that Peng breaks the rule himself.
+- The parents came home early to see their dying daughter in the next room. Their son will give up his own place at the inn if Peng finds them.
+
+# The sect
+## On the first cold night at the Long Hurdle, {who} asks {name} to take a bowl of hot chestnuts to a mat on the other side. They promised the sleeper a hot supper every night for life. Black and White may marry but must never speak of it. The clerk has begun asking why the food goes to that mat. Carry it without giving either of them away and {who} will take the dawn watch. The chestnuts are cooling fast.
+- The clerk is the sleeper's mother. She wants the wedding date so she can arrange for the couple to have the night free each year.
+- The sleeper is the widow of a player who died following an order from {who}. They would sooner be suspected of a marriage than tell her who gave the order.
+## A practice move has turned a real column of soldiers down a road through the Practice Wood. {who} dug a pit across it this morning. They need {name} to hold up the column while they get a man out of the pit. They will take the blame for delaying the march and give {name} their best boots. The men at the front have orders to run through anyone who stands in their way.
+- The man in the pit stole the company's pay. He has promised {who} half the money to get him out before the captain sees him.
+- The prisoner is the last scout sent to find Dame Ke's six lost companies. He knows where they are and fears the officer who led them astray will kill him.
+## At the Taken Gate an old Foot has fallen asleep with one leg across the sill. {who} touched his shoulder to wake him. By the law of the game they must now move him. The square behind him belongs to {name}. Give it up before the last lamp goes out and {who} will hand over a pair of silver spurs. Refuse and the old man goes through the gate for a year. There is no other free square for {name}.
+- The Foot is pretending to sleep. He wants a year with his wife outside and will refuse to move back if {name} offers.
+- The spurs belong to the old man. He once rode at the head of White and will give {name} his horse as well to stay near his sick brother.
+
+# Corners
+- A little roof spans the chalk where the geese go to sleep, each with its bill tucked well over the line.
+- At the bend in the Black walk a knothole gives a splendid view of the White barber's mirror.
+- Behind the inns two washing lines cross high up in an oak and a pair of sleeves hang there tied together.

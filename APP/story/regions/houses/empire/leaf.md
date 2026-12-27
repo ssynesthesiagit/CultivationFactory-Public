@@ -1,0 +1,289 @@
+# House
+name: Bitter Leaf Terraces
+order: sect
+size: middling
+line: Two armies have been sitting down to tea here since spring. There is still a little warmth in the kettle.
+creed: Pour, wait, drink. Most of the trouble in the world comes of leaving out the second of these. A leaf takes its own time to open. So does a fist. Our pickers can keep a kettle warm through a winter. Sometimes that is how long it takes two enemies to hear each other out.
+law: As long as the water in the kettle is warm nobody lifts a hand against anybody.
+trial: Serve six guests who each want something other than tea. Get all six to drink willingly before the kettle cools. Earn a rush cape, a mat in the picking shed and the lowest part in the morning song.
+host: a spare grey man with a tea stain shaped like a bib
+wears: a rush cape over a short brown gown, with a picking basket and a porcelain tasting cup
+gives: a pale leaf folded in two and they tucked it behind an ear
+enters: waits for the leaf to open and sings their name down the slope in a very creditable bass
+pill: 20
+reading: 5
+chamber: 15
+pay: 12 18 35
+wants: plants
+
+# Town
+## Second Pouring
+3 | 20.5 84.5 | twelve days west from Qianjie along the tea road with a change of porters at the cloud line
+Broker Guo Sui | A woman of 49 in a faded riding coat who makes room for everybody on a very short bench. | She has hired out the same six men as an honour guard to both armies. The officers on either side have remarked on the fine appearance of the enemy.
+A narrow saddle twelve days west of Qianjie, a tea shop at either end and the pickers' cottages in between. On the slopes below, the tents of two armies show through the morning mist like patches of unmelted snow.
+- The east shop serves what the west shop has brewed once already and does the better trade.
+- The farrier pulls teeth for both armies during the talks and lets the men squeeze his hand as hard as they please.
+- At every wedding a pot of Plain Dealing, which gets the truth out of anybody, goes round after the papers are signed, beginning with the matchmaker.
+
+# Places
+- house | Bitter Leaf Terraces | Narrow green shelves rise in long curves over the saddle. Under the eaves of the highest roof hangs a black kettle big enough for a grown man to crawl into and scour.
+- start | The House of Long Talks | A steep thatched roof covers one long table. At night a row of mats goes down either side of it. Those engaged in talks send the dishes across on long poles.
+- gate | The Guest Stone | A slab across the spring in the village square bears six circles worn by wet cups. Candidates stand on the far bank to serve the six guests seated round it.
+- market | The Sample Steps | On the sheltered side of each step a dealer sits with a row of white saucers and a spitting pot. The steps get considerably steeper after a dozen tastings.
+- hall | The Hall of the Kettle | The spout of the great kettle comes through the window. The clerk hands out work beneath it. Beside her the judge feels the copper and flies two flags of truce while it stays warm.
+- mat | The Picking Shed | Sleeping mats lie between the empty baskets on a floor of split cane. From the terrace below comes the sound of the early pickers trying their voices out on the floorboards.
+- books | The Library of Wrappers | A tea brick sits in the middle of each book, wrapped in sheets of thin writing. Here the oldest treaties are kept. They flake at the corners and smell faintly of horses.
+- chamber | The Long Infusion | A cane chair hangs by four cords over a steaming well. Pupils learn to draw the warm vapour deep into their lungs and hold it there through a whole verse of the picking song.
+- ring | The Cold Saucer | At the top of the hill the wind chills a shallow stone bowl wide enough to fight in. The keeper on the rim holds the little kettle that decides when the fighting starts.
+- yards | The Listening Rows | Pickers sing their orders to the tea trees. At the right note the ripe tips drop into waiting baskets. A false note brings the branches down across the singers' shins.
+- kitchen | The Rice Crust | The pickers eat the brown crust off the pot with hot tea poured over it. At the end of the meal the two army cooks come in to argue over the scrapings.
+- more | The Pavilion of Returned Guests | Two doors face each other across a tea table. Prisoners brought in by one army leave by the other door with their own captain's cup to show they are free.
+- more | The Bride's Plot | A hundred bushes grow in pairs on a sunny bank. Their leaves make Plain Dealing, the wedding tea that makes it impossible to tell a lie.
+
+# People
+- host | Master Hou of the First Water | The Guest Stone | A spare grey man of 67. He has a bib of tea stains down his front and a beautiful unhurried way of missing his mouth. | His son serves in one camp and his daughter in the other. He sits them together at the Guest Stone each morning under borrowed names so they can eat breakfast as a family.
+- clerk | Sister Zhen Reed Pen | The Hall of the Kettle | Twenty-eight, wearing the deep blue apron of a picker in good voice. She sings the dullest duties in a range very few can reach. | A captain in each camp has asked to marry her. She sent each a different song in confidence. She will refuse whichever man lets the pickers learn his verse.
+- judge | Dame Bai of the Saucer | The Hall of the Kettle | A square woman of 72 with a fringe cut straight across. She dries her palms on her knees before feeling the copper. | For six weeks she has fed the kettle her own warmth to keep the peace. Her feet are cold to the ankles. She needs another hand on the copper before she loses the use of them.
+- inn | Host Lu Golden Crust | The House of Long Talks | A retired camp cook of 59 with a pitted face. He addresses even the poorest guest by the rank he thinks they might have attained. | He sold both generals the same harvest of flour and has fed their envoys out of it ever since. There are six buns left. He needs a loan before either army comes for its share.
+- mate | Suan Meizi | The Picking Shed | A sturdy young woman of 21, with plumes of white down on her arms from the buds. She takes criticism well in song. | She wants a new part in the morning chorus. Her low note means to strip a row bare and her father's small holding comes into earshot tomorrow.
+- mate | Gaojie of the Low Camp | The Picking Shed | A grey-haired man of 50 with very good teeth, who still makes an uncomfortable job of sitting cross-legged. | He exchanged an officer's pension for a look at a particular tea wrapper. He wants help reading what was agreed about the prisoners under his command twenty years ago.
+- mate | Pang Mumu | The Picking Shed | Seventeen, with enormous ears sticking out under a broad straw hat. He can tell the sex of a cricket by its footfall. | He wants help getting a cricket out of the kettle spout. It sings the very note that tells the flag bearers to lower the flags and let the armies fight.
+- master | Picker Sha Green Sleeves | The Listening Rows | A woman of 43, brown to the elbows, with a deep dimple in her chin. She can sing a buyer down across a valley. | Her sister grew a prize tea before she married. Sha claimed it as her own. Now every grower wants a cutting and her sister wants her name on the wrapper.
+- master | Cousin Wen of the Guest Room | The Pavilion of Returned Guests | A man of 54 with the light step of a very young dancer. He bows twice, once for himself and once for his guest. | For eighteen years he has kept a wounded envoy alive with warm tea while waiting for word of his captured son. The answer came last night. The son died on the march. Wen needs help telling his father.
+
+# Ranks
+## Low Voice
+a short brown gown, a rush rain cape and a white cup hung by the handle in a picking basket
+The lowest voices tell the trees when to drop their leaves. A beginner must sing every morning and clear the tables after prisoner exchanges. They may take home the third pouring of any pot to sell in the east shop.
+Sister Zhen gives {name} a note low enough to feel in the heels. A hundred heads dip on the terrace below. She waits till they have all straightened up again before she shows them how to stop.
+
+## Second Water
+a blue apron over brown cloth and a little strainer of beaten silver at the wrist
+They choose the row for the day's picking and may buy a brick at the grower's price. They take turns at the doors of the Pavilion. When two guests exchange cups they must be able to swear who left with which.
+A captain hands {name} his cup and points to a prisoner at the far door. "My son," he says. Both camps watch while {name} carries the proof of his freedom across the room.
+
+## Hand on the Copper
+a long coat of dark blue with a square of undyed linen over the right palm
+They decide when the kettle is cold enough for bouts and may give their own warmth to prolong a truce. They have first choice of vacant drying houses. At weddings they must answer the matchmaker's questions under truth tea.
+Dame Bai washes {name}'s right hand and dries it in her own lap. She lays it flat against the belly of the kettle. Far down the hill a man in each camp stands up with a flag.
+
+# Masters
+## Master Hou of the First Water
+The Guest Stone | Way of Water | 14
+He pours from a great height while the pupil holds a cup. Halfway down he calls for a pause. The pupil learns to take hold of the falling water by the narrow part and wait for the word.
+Takes: A server who caught a spill before the guests had to move their knees.
+Says: "That was my good coat once. You can practise on it now."
+Forbids: Hurrying the last drop out of a spout by shaking it.
+Leaves: He sends the water they have kept waiting down the back of their neck, still warm.
+
+## Picker Sha Green Sleeves
+The Listening Rows | Way of Verdant Growth | 10
+She gives the pupil a forked twig and takes the lower part in a duet. A bud should come on the first high note. She can hold the low one till a pupil is very red in the face.
+Takes: A picker who stopped a whole hillside of hands when one tree drew its leaves in.
+Says: "Give me the note you use when the water comes through your roof."
+Forbids: Singing an order for a second crop before the first is weighed.
+Leaves: She teaches the row to recognise the pupil's voice and put on a fine show of thorns.
+
+## Cousin Wen of the Guest Room
+The Pavilion of Returned Guests | Way of Life | 12
+He teaches a pupil to keep a dying leaf alive with the warmth of their palm. After a whole night he puts the stalk in water. A fresh bud means the pupil may sit with a patient.
+Takes: Somebody who stayed with a dying guest until his family could reach the hill to say goodbye.
+Says: "He heard his daughter come in. You gave him time enough for that."
+Forbids: Keeping somebody alive against their express wish.
+Leaves: He walks the pupil to the far door with a hand under their elbow and lets them feel his real age.
+
+# Tests
+## A picking without hands
+The Listening Rows | 5 | 2
+To earn the blue apron, lead six beginners in the song that makes tea trees drop their tips. Fill a basket without touching the tallest row and sing the last tip into the examiner's cup.
+- One singer learnt the words in the high camp. To the tall row his version means that somebody is coming up with a saw.
+- A flock of white birds takes the top part beautifully. For every tip they sing off they swallow the next one down.
+- The last tree holds a nest in its top fork. The mother bird attacks anyone singing high enough to shake the branch.
+- A rival buyer sings the note that closes the buds. He has bought tomorrow's harvest cheap and wants today's tips in it.
+
+## The cold handover
+The Pavilion of Returned Guests | 6 | 3
+To earn a Hand's coat, exchange two prisoners before the kettle cools and the guards can strike again. Each man must reach his own door carrying his captain's cup as proof that he goes free.
+- One man has been better fed in captivity than he ever was at home. His own cook has come with a dish to tempt him through.
+- The cups look alike until filled. Hot water reveals an order in blue on one cup to hang the bearer as soon as he steps outside.
+- The prisoners have become fast friends. Each insists on seeing the other safely through his door before turning his back on the guards.
+- A guard has brought a small kettle under his coat. He offers another hour of truce at the door in exchange for his father's captured sword.
+
+# Turns
+## Sort the white tips
+The Picking Shed | 3 | Nature
+Sort the unopened white buds out of the morning baskets before the heat in the heap makes them open and halves their price.
+- A baker buys the last handful for a wedding cake and gives {name} the warm ends he cut off to make it square.
+- A whole basket opens before the weighing. The pickers ask {name} to come along when they tell their landlord why the rent is short.
+
+## Catch the low part
+The Listening Rows | 4 | Performance
+Sing the order to change rows softly enough to let yesterday's bushes rest or they will waste their strength on a second crop.
+- A long green lane opens up before {name}. The pickers finish early enough to go down and see the horses watered.
+- A whole terrace puts out a second crop in a temper. The pickers hand {name} a basket and go down to dinner.
+
+## Mend the peace
+The Library of Wrappers | 2 | History
+Find the proper place for the loose corners of the treaty that put an end to the war over the stone bridge.
+- An allowance of dry socks for the bridge watch turns up among the tea crumbs. The watch send {name} the first pair.
+- A loose corner says the other army owns the bridge after dark. Both toll collectors come to claim last night's takings.
+
+## Skim the kettle
+The Hall of the Kettle | 3 | Athletics
+Walk the rim with a bamboo scoop and skim the water without splashing the judge's hand as she tests the heat of the copper.
+- The skin comes away in one round piece. The cook puts it over a pot of rice and the rice keeps hot till midnight.
+- A wave soaks the duty slips. Sister Zhen hangs {name}'s next five mornings out to dry.
+
+# Called to account
+## The Time It Took | Dame Bai of the Saucer | she
+She puts a pinch of leaf in while the charge is being read. The accused may begin to speak when the last leaf opens flat. Before that anybody else may say what they saw. Now and then she puts a very tightly rolled one in for the sake of a witness coming uphill.
+- fine: Sister Zhen takes twenty-five merit from the offender and pays the picker who lost a day coming up to give evidence.
+- pain: In the first cold hour a doubled switch of tea wood falls six times across the calves in the Cold Saucer.
+- work: For five days they take the spent leaves down the hill and bed each one in round the roots of its parent.
+- shame: Between verses they stand up in their basket and sing the order that ought to have been given, in the hearing of both camps.
+- out: Dame Bai breaks the handle off their cup. They walk down between the pickers for the last time while Sister Zhen strikes their name from the song.
+
+# Asks
+## Half an hour of green
+The Long Infusion | 3 | 1
+A buyer ordered a branch in full bloom for his daughter's wedding. It has wilted on the road. {master} asks {name} to revive it over the well for half an hour before the bride walks in empty-handed.
+- The keeper saved those flowers for his own daughter's wedding. He says the buyer took the wrong branch and will stop the chair until it comes back.
+- The bride begs for the bare stick. She and her sweetheart agreed that if she carried flowers he was to let the marriage go ahead.
+- The steam brings out the brand of a grower in the enemy camp. The bride's father has sworn to hang anyone who trades across the lines.
+
+## An honest answer over rice
+The Rice Crust | 4 | 1
+The two generals want truth tea for tonight's talks but there are only twice-used leaves left. {master} asks {name} to test a third pouring of Plain Dealing on a willing camp cook. Ask who really cooked yesterday's prize rice.
+- The cooks have been exchanging pots for years. Both armies have given their own cook a medal for the scorched bit at the bottom.
+- The cook nearest the pot asks for a cup to take home instead. His daughter is being asked to marry a man with a very good account of himself.
+- Both cooks will drink if the man who taught them drinks too. He has kept his recipe for crisp rice out of their hands for forty years.
+
+## The note above the top
+The Bride's Plot | 5 | 2
+Somebody sang the picking song above the Bride's Plot last night. A whole wedding harvest fell early. {master} asks {name} to recover the leaves before the bride's family demand their money back at dinner.
+- Two bushes have grown a hedge over the fallen leaves. They open only for the bride, who fled her father's house this morning.
+- A cricket has learnt the song. It brings down fresh tips at every chirp and the pickers want it caught alive to spare their voices.
+- A picker who lost her voice hired a singer to bring the leaves down. She hid them in her own basket to keep her place.
+
+# Duties
+## Find the other cup
+Second Pouring | 4 | 1
+Two envoys left the signing with each other's cups. Each must return the property named on his cup by the afternoon pouring or the truce ends. Swap them back before either man reads the bottom.
+- On one is a list of horses already eaten during the talks. The other side has a good many hungry mouths and will take meat instead.
+- Each envoy seized the other's farm. They swapped cups on purpose so each can fulfil the treaty by handing his own farm back to himself.
+- A potter has been selling copies since dawn. By noon half the village has a good claim to the same narrow stretch of river bank.
+
+## Stand the wedding pot
+The House of Long Talks | 3 | 1
+Serve the truth tea Plain Dealing at a wedding between the camps. Each family must finish speaking before the other drinks. Get both witnesses to share the final cup or neither camp will recognise the marriage.
+- The matchmaker has admitted taking two fees and begun a sentence long enough to last till dark. The bride wants to pour for her father now.
+- The witnesses disagree about the groom's name. One claims he saw the groom buried last winter and offers to lead the party to the grave.
+- The bride brought six horses in dowry. One came back from the high camp with blood on the saddle. She wants the missing rider's captain to drink first.
+
+## Cool the angry row
+The Listening Rows | 6 | 2
+The middle row has taken offence at the words of a new verse. Get the pickers out of the branches and sing the row down before it shakes the path off the hillside.
+- The words name a tree that has since been cut down. Its stump will take an apology from the person whose basket is woven from its twigs.
+- The trees want their favourite singer to stay another night. His wages fall due at sundown and the foreman keeps the pay of anyone absent.
+- Soldiers below the path are singing the order to shake the branches to cover their escape. Their captain begs for one more verse to get his men clear.
+
+## Keep the road warm
+The Hall of the Kettle | 5 | 2
+Beyond the bend the great kettle is out of sight and its truce ends. Carry a small hot kettle beside an envoy for the last half mile. If it cools before her horses arrive the men waiting there can kill her.
+- The envoy blows on the spout to cool the water. She has recognised the man who killed her husband and wants to draw her sword first.
+- A file of deserters follows close enough to feel the heat. At the bend the escort has got off the horses and strung bows.
+- The kettle leaks. The only house on the bend belongs to a family the envoy drove off their farm. They have boiling water and know her face.
+
+## Hold the last mouthful
+The Pavilion of Returned Guests | 9 | 3
+A general took a mortal wound on the way to sign the peace. Keep his last mouthful of tea warm with your hands at his throat. He can live to speak the terms only while the tea stays warm.
+- The general cannot speak above a breath. His son offers to repeat his words and leaves out the promise to release the prisoners.
+- The other general waits outside for a promise that the wounded man has given up his knife. The last time they met both men had two eyes.
+- He wants his last breath for a picking song that will bring the hillside down on the enemy camp. His own prisoners are still there.
+
+# Trial
+is: a sitting at the Guest Stone with six people who have come for six different things and a kettle cooling in the wind off the saddle
+words: tea|pour\w*|serv\w*|kettle|guests?|brew\w*
+begins: {name} takes the handle in a folded cloth and lifts the kettle off the little stove beside the Guest Stone.
+dice: WORD
+end: the last wet circle comes up on the stone and {host}, draws a seventh cup out of his sleeve
+## The Pouring | morning
+A woman with a spade sits by a man in a captain's coat. At the far end a matchmaker is counting the white hairs on the head of a very young groom. Two stools still stand empty.
+Serve four guests now and save water for two more. The woman needs a grave for her brother. The captain wants a deserter back. Both claim the fourth cup because whoever drinks from it settles disputes among the morning guests. The server owes a day's wages for each promise they cannot keep.
+- The woman tells {name} that red earth belongs to the village for graves. The captain wants this patch for a guard post. She begs {name} to dig under his stool before giving him the fourth cup. His boot covers the one spot where red clay shows through the grass.
+- The captain asks {name} to pour over a coat button. In hot water it points to the soldier who wore it last. He promises to let the woman have her grave if he catches his deserter. Across the table the groom covers the gap where a button is missing from his jacket.
++ On an empty stool lies the patched travelling coat {name} once lent to somebody who promised to come back. They know their own stitches. The captain wants the coat searched for a deserter's papers. The woman offers to hide it under her skirts if {name} will give her the fourth cup.
+## The Wait | noon
+The last two guests have arrived from opposite ends of the saddle, an old picker with white down on her sleeves and a barefoot ferryman. The first tips of leaf in the cups are beginning to uncurl.
+Fill the last two cups. Keep all six waiting until the leaves open. Plain Dealing makes a drinker answer truthfully once the leaves lie flat. The groom wants his freedom. The matchmaker earns a fee if he admits breaking his word. If anyone drinks early the server must start again with what water remains.
+- The groom begs {name} to let him drink early and swear he never agreed to the marriage. He did agree, but only because his father threatened to turn him out. The matchmaker has her brush ready to write down his answer. The last leaf is opening against the rim.
+- The matchmaker asks {name} to wait for the bridal chair before serving the groom. If the bride refuses to get in, the matchmaker will release him without a fee. At the bend the bride is arguing with the bearers. The ferryman has already lifted his cup to his mouth.
++ A verse from the terrace brings back the day {name} waited for somebody to come home and learnt they had chosen to stay away. The groom asks how long it took them to stop waiting. If they can tell him that much he will wait for his bride. Every face turns towards them.
+## The Drinking | afternoon
+A thin line of water on the stone runs from one wet circle to the next. The kettle has stopped singing. All along the saddle the men in the tents have got up and begun to fasten their belts.
+All six must drink willingly before the kettle cools. The picker wants her strip of river bank back. The ferryman needs it to land his boat and wants a paying passenger tonight. Each guest must keep the last promise they make before emptying their cup. A blow struck while the water is warm ends the trial in failure.
+- The ferryman will drink if {name} pays for a crossing tonight. He needs the fare to buy medicine for his wife. The picker says the soldiers on the far bank are pressing every passenger into service. She offers to pay the fare herself if he promises to move his landing.
+- The picker asks {name} to draw the edge of her land on the wet stone before she drinks. She needs room for a path to carry her tea down. The ferryman has set his cup where the path must end. He says his boat feeds two families and he will stay thirsty until his landing is safe.
++ The captain offers to drink first if {name} tells the table about the time somebody spoke in their defence when everyone else thought them guilty. He wants to know what became of that witness. The same person is sheltering his deserter now. The matchmaker has her brush ready to take down a name.
+
+# Bouts
+name: The Cold Hour
+hour: 15
+host: Dame Bai of the Saucer
+comer: A swordswoman from further up the tea road with a quilted scabbard and red fingers from feeling kettles
+about: The armies agree to spend one cold hour at dinner. Both flags drop when the great kettle cools. A small kettle on the rim protects the fighters until its keeper lifts her hand to signal cold water. Then each tries to throw the other out of the sloping stone bowl.
+between: The pickers wrap both fighters in the warm wet leaves from the morning pot and sing the buds open, and an hour later they are whole again
+
+# Sale
+name: The Third Pouring
+hour: 17
+about: Visitors leave valuables as a pledge to keep the peace. Guests who settle here give theirs to the house. At the last tea of the day bidders put merit tallies in equal cups. The clerk pours at the same rate into each. The fullest cup overflows first and wins the pledge.
+
+# Rooms
+is: the drying houses
+custom: Set a damp green twig on the sill. The tenant and the challenger sit down with a buyer from the Sample Steps. Each tells the clerk which of the teas he means to buy. The one who read him best takes the house.
+contest: Insight
+## The Bent Tray
+1 | Way of Verdant Growth
+Yu Xuelan | A bright-eyed picker of 22 with a battered straw hat always in her lap. | She has taught a shoot to grow through the hat and wants to see if it can follow her into the village before she gives up the room.
+Under a low paper roof stands a tray of tightly curled leaves. The tenant learns to open them by straightening a little with each breath. By sunrise a good pupil can unfold a whole tray at once.
+Its rule: Turn the tray at midnight so both sides dry evenly. The pickers deduct the price of any scorched leaves from the tenant's pay.
+## Smoke over the Ford
+3 | Way of Water
+Song Huandou | A sandy-haired man of 33 with a ferryman's long reach and great flat feet. | He ferries deserters under the mist after dark. His last passenger took the oar to stop him going back for the pursuing guards.
+A floor of alder hurdles hangs over a stream of warm mist. The boards rock with a slow current. A sleeper who keeps a cup level on the chest can turn the current at dawn with a breath.
+Its rule: When the mist rises above the pillow, put out the little landing plank so the night picker can reach the racks without falling into the stream.
+## The Second Spring Picking
+5 | Way of Life
+Mother Chai Five Aprons | A plump woman of 61 who has to go through several pockets to find what she began looking for. | Seventeen times she has used the racks to heal the same wound. She needs a surgeon to take out the arrowhead before the fresh skin closes again.
+The racks stand in pairs, a green leaf drying over a brown one. At dusk the colour passes into the lower leaf. Lie between the racks and an old wound grows fresh skin in a single night.
+Its rule: Eat a full meal before lying down. The new skin costs the body a day's strength and the stairs are steep in the morning.
+## The Hanging Harvest
+8 | Way of Water
+Deacon Ma Hollow Reed | A man of 76 with a long white moustache tied up out of his cup. | Each night he pours out a little rain from the year his wife left. He can see her in it walking back along the road.
+The highest drying house stands in a downpour held still between the rafters. A pupil learns to let one drop fall at a time until they can water a single bush in the middle of a dry row.
+Its rule: a drop released by accident must be followed all the way to the bottom terrace and an apology made to whoever it lands on.
+
+# The first evening
+## Host Lu slides a covered bowl to {name} at the inn. Under the lid are the last six buns from a harvest he sold to both armies. Both quartermasters have come to collect their flour tonight. If they find both army seals baked into the crusts they will have him gaoled for fraud. He offers {name} a pot of the first picking to slip the bowl past the officers and give the buns to the hungry men outside.
+- Lu has fed the families of prisoners all winter. The men outside are their fathers, newly released. They will name every family he kept alive if the officers take him.
+- Lu sold the flour a third time and hid the silver under the buns. His sons are waiting outside to ride away with it as soon as {name} brings it out.
+## At the House of Long Talks two enemy scouts have been taking turns to keep a kettle hot between their mats. While the water is warm neither may harm the other. One offers {name} the price of a new cape to tend it while he fetches a horse for them to escape on together. The other sleeps with a hand on his knife. There is ice floating in the kettle and the innkeeper is banking the fire for the night.
+- The sleeper put the ice in himself. He saw his companion taking money from the men hunting them and wants to be free to defend himself when they arrive.
+- Both men mean to desert. The captain from the high camp paid a servant to slip in the ice and is waiting outside to take both men by force.
+
+# The sect
+## At the end of the row {who} shows {name} a prisoner hidden in a tea basket. He is due to hang when the flags fall. One low note from {name} will tell the haulers to lower the full baskets to the weighing floor, where his wife waits with a cart. In return {who} offers the whole day's picking. Two guards are coming up the row. Whoever helps a prisoner escape takes his place in the camp gaol.
+- The prisoner is {who}'s brother. He took the blame when they sold army tea to pay for their mother's care. He will tell the guards the truth if his wife is arrested.
+- The prisoner's wife gave the guards his route in return for a pardon for their son. She will wave the cart through to the camp instead of the village.
+## After breakfast {who} asks {name} to sing the low part at a wedding while they go to the other camp to see a sick friend. It is an easy piece, six words, and the bride's family pays well for a long last note. Over tea the cook explains that the low singer promises to house the bride if her husband puts her out. Without a singer her family will call the wedding off. The other singers are at the door.
+- The groom has promised to put the bride out tonight so she can escape her father. He promised to cover her rent too, but has already spent the money.
+- The bride taught {who} to sing. They want to stop a forced marriage and will come back with her sweetheart from the other camp if {name} can delay the song.
+## At the great kettle {who} lays {name}'s hand on the barely warm copper. Dame Bai has spent six weeks keeping the armies at peace with the warmth of her own body. She can barely walk. If the two beginners give their warmth together she can rest till morning. In return {who} offers to take every night watch for a season. The cold can leave a hand useless for life. Downhill the flag bearers are waiting for orders.
+- Dame Bai has felt warmth returning to her feet and wants to lower the flags for an hour to save her hands. She knows both armies promised to eat during that hour.
+- {who} has a brother crossing the lines to come home tonight. They have already given all their warmth to the kettle. The whole cost will fall on {name}.
+
+# Corners
+- Beside the east shop a shallow trough holds the dregs of the best pots for the horses of important visitors.
+- A woman under the eaves darns pea-sized holes in rush capes with the red thread taken from treaty wrappers.
+- Above the saddle two sentries in different colours share the shade of a single enormous hat on a stick.

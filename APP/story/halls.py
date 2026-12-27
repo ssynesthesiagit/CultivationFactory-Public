@@ -28,7 +28,7 @@ TAKES = "({name} takes the signboard of {hall}: {board}. From now on they have i
 BACK = "({name} hands the signboard of {hall} back. {master} hangs it up again and says nothing for a while. Then they cut a notch into their own left arm: they owe {name} something from now on, and anybody can read it. {name} stays until the evening and is shown what no guest is shown: {lesson}. Show that closely, and how it feels in the body when it comes right for the first time. {way})"
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def every(region: str) -> dict[str, dict]:
     file = mortal.REGIONS / f"{region}_halls.md"
     keys = ("title", "level", "left", "top", "dao", "by", "keeper", "master", "looks", "pupil", "about", "board", "between", "lesson")

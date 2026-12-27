@@ -153,9 +153,9 @@ def _dashed(rows: list[str]) -> str:
     return "\n".join(f"- {row}" for row in rows)
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def kinds(key: str) -> dict[str, Kind]:
-    """Everything of which a land needs new ones, what is used up first at the top."""
+    """Everything of which a land needs new ones, what is used up first at the top, and of a house only what it does not share with its land."""
     land, out, chance = mortal.region(key), {}, mortal.chance
     about = {row["name"]: row["about"] for row in land["places"]}
     said = {"sect": land["sect"], "start": land["start"], "house": about[land["start"]].rstrip(".")}
@@ -262,8 +262,10 @@ def kinds(key: str) -> dict[str, Kind]:
     if "along" in land["trial"]:
         out[f"trial {land['trial']['along']['lot']}"] = goes_along()
     for part, (where, who) in MATTERS.items():
-        if any(row[0] == part for row in book.matters(key)) and (part != "In a stone" or "stones" in land):
+        if (part in book.OWN or "/" not in key) and any(row[0] == part for row in book.matters(key)) and (part != "In a stone" or "stones" in land):
             out[part] = matter(part, where, who)
+    if "/" in key:
+        return out | {"duties": errand("duties", ERRANDS["duties"])}
     out |= {"mystery": riddle(), "war": battle()}
     for kind, where in ERRANDS.items():
         out[kind] = errand(kind, where)
@@ -286,6 +288,7 @@ class Shelf:
 
     def take(self, key: str, kind: str):
         """One that has not happened in any world, as often out of the books as new. The last of the books are kept for when nothing new is there, and after that they begin again."""
+        key = key if kind in kinds(key) else key.partition("/")[0]
         with LOCK:
             now, books = self._read(), kinds(key)[kind].books
             waiting, left = now["waiting"].get(f"{key} {kind}", []), [one for one in books if name(one) not in now["told"]]
@@ -323,7 +326,7 @@ def made(key: str, kind: str, ask) -> Iterator:
     rolled = [this.rolls() for _ in range(MANY)]
     whole = [text for one in this.form or this.books if this.marks <= set(re.findall(r"\{(.*?)\}", text := this.shows(one)))]  # what the examples leave out, the writer leaves out
     shown = "\n\n".join(mortal.chance.sample(whole, min(3, len(whole))))
-    answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f"\n\nIn each of the {MANY} stands, letter for letter and with its brackets: {' and '.join('{' + mark + '}' for mark in sorted(this.marks))}. The game puts the names there." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
+    answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4 + ("/" in key)])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f"\n\nIn each of the {MANY} stands, letter for letter and with its brackets: {' and '.join('{' + mark + '}' for mark in sorted(this.marks))}. The game puts the names there." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
     for one, block in zip(rolled, _blocks(answer)):
         if new := this.reads(one, *block):
             yield new
