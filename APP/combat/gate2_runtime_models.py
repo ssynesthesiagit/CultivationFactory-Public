@@ -446,6 +446,7 @@ class ReactionDecision(StrictModel):
 
 
 class ActionIntent(StrictModel):
+    _shared_answers: set[tuple[str, str]] = set()
     # A lazy CELL placeholder's second-stage aim. The engine regenerates native
     # legality at this cell before paying; it is never execution authority.
     placement_destination: Position | None = Field(default=None, exclude_if=lambda value: value is None)

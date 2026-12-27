@@ -10771,91 +10771,96 @@
        "applies_to": "target"
       }
      ]
-    }
-   ],
-   "options": [
-    {
-     "label": "Keep it within you",
-     "effects": [
-      {
-       "type": "state",
-       "name": "chronicle_internal",
-       "applies_to": "self",
-       "duration": "special",
-       "label": "Chronicle kept within"
-      }
-     ]
     },
     {
-     "label": "Set it beside you",
-     "effects": [
+     "type": "choose_effects",
+     "name": "Living Chronicle",
+     "count": 1,
+     "options": [
       {
-       "type": "state",
-       "name": "chronicle_external",
-       "applies_to": "self",
-       "duration": "special",
-       "label": "Chronicle set beside you",
-       "lends_origin": {
-        "type": "origin_choice",
-        "mark": "Living Chronicle",
-        "reach_ft": 300,
-        "of": [
-         "tianxia.tradition.spirit.echo_scribe.feature.written_rebuke",
-         "tianxia.tradition.spirit.echo_scribe.feature.name_on_the_page"
-        ]
-       }
-      },
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "name": "Living Chronicle",
-       "mark": "Living Chronicle",
-       "distance_ft": 5,
-       "duration": "special",
-       "centered_on_self": true,
-       "area": {
-        "shape": "cube",
-        "size_ft": 5,
-        "centered_on_self": true
-       }
-      },
-      {
-       "type": "bound_object",
-       "name": "Living Chronicle",
-       "kind": "asset",
-       "material": "spirit",
-       "ac": "save_dc",
-       "hp": "8*pb",
-       "at": "zone",
-       "guards_zone": true,
-       "resist": [
-        "PSYCHIC"
-       ],
-       "on_destroyed": [
+       "label": "Keep it within you",
+       "effects": [
         {
-         "type": "end_effect",
+         "type": "state",
+         "name": "chronicle_internal",
          "applies_to": "self",
-         "conditions": [
-          "state.living_chronicle",
-          "state.chronicle_external"
-         ],
-         "select": "any",
-         "count": "all"
+         "duration": "special",
+         "label": "Chronicle kept within"
+        }
+       ]
+      },
+      {
+       "label": "Set it beside you",
+       "effects": [
+        {
+         "type": "state",
+         "name": "chronicle_external",
+         "applies_to": "self",
+         "duration": "special",
+         "label": "Chronicle set beside you",
+         "lends_origin": {
+          "type": "origin_choice",
+          "mark": "Living Chronicle",
+          "reach_ft": 300,
+          "of": [
+           "tianxia.tradition.spirit.echo_scribe.feature.written_rebuke",
+           "tianxia.tradition.spirit.echo_scribe.feature.name_on_the_page"
+          ]
+         }
         },
         {
-         "type": "extra_targets",
-         "count": "any",
-         "choose": false,
-         "who": "any",
-         "exclude_self": false,
-         "sight": false,
-         "range_ft": 600,
-         "bearing_mark": "Living Entry",
-         "effects": [
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "name": "Living Chronicle",
+         "mark": "Living Chronicle",
+         "distance_ft": 5,
+         "duration": "special",
+         "centered_on_self": true,
+         "area": {
+          "shape": "cube",
+          "size_ft": 5,
+          "centered_on_self": true
+         }
+        },
+        {
+         "type": "bound_object",
+         "name": "Living Chronicle",
+         "kind": "asset",
+         "material": "spirit",
+         "ac": "save_dc",
+         "hp": "8*pb",
+         "at": "zone",
+         "guards_zone": true,
+         "resist": [
+          "PSYCHIC"
+         ],
+         "on_destroyed": [
           {
-           "type": "spend_mark",
-           "mark": "Living Entry",
-           "applies_to": "target"
+           "type": "end_effect",
+           "applies_to": "self",
+           "conditions": [
+            "state.living_chronicle",
+            "state.chronicle_external"
+           ],
+           "select": "any",
+           "count": "all"
+          },
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "choose": false,
+           "who": "any",
+           "exclude_self": false,
+           "sight": false,
+           "range_ft": 600,
+           "bearing_mark": "Living Entry",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Living Entry",
+             "applies_to": "target"
+            }
+           ]
           }
          ]
         }
@@ -26413,14 +26418,15 @@
        "material": "spirit",
        "ac": "save_dc",
        "hp": "5*pb",
-       "at": "holder",
+       "at": "beside",
        "guards": [
         "far_sided"
        ],
        "immune": [
         "psychic",
         "poison"
-       ]
+       ],
+       "within_ft": 30
       }
      ],
      "on_success": [
@@ -39658,6 +39664,24 @@
              -99,
              10
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ],
@@ -39679,20 +39703,40 @@
              -99,
              1
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special",
-         "rule": {
-          "condition_immunities": [
-           "charmed"
-          ]
+         "duration": "until_end_of_scene",
+         "condition_data": {
+          "rule": {
+           "condition_immunities": [
+            "charmed"
+           ]
+          }
          }
         }
        ]
@@ -39723,6 +39767,24 @@
              -99,
              10
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ],
@@ -39744,20 +39806,40 @@
              -99,
              1
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special",
-         "rule": {
-          "condition_immunities": [
-           "frightened"
-          ]
+         "duration": "until_end_of_scene",
+         "condition_data": {
+          "rule": {
+           "condition_immunities": [
+            "frightened"
+           ]
+          }
          }
         }
        ]
@@ -39788,6 +39870,24 @@
              -99,
              10
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ],
@@ -39809,20 +39909,40 @@
              -99,
              1
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special",
-         "rule": {
-          "condition_immunities": [
-           "poisoned"
-          ]
+         "duration": "until_end_of_scene",
+         "condition_data": {
+          "rule": {
+           "condition_immunities": [
+            "poisoned"
+           ]
+          }
          }
         }
        ]
@@ -39854,6 +39974,24 @@
              -99,
              10
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ],
@@ -39876,20 +40014,40 @@
              -99,
              1
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special",
-         "rule": {
-          "condition_immunities": [
-           "possessed"
-          ]
+         "duration": "until_end_of_scene",
+         "condition_data": {
+          "rule": {
+           "condition_immunities": [
+            "possessed"
+           ]
+          }
          }
         }
        ]
@@ -39921,6 +40079,24 @@
              -99,
              10
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ],
@@ -39943,20 +40119,40 @@
              -99,
              1
             ]
+           ],
+           "to_maker": [
+            {
+             "type": "if_target_state",
+             "states": [
+              "within 60"
+             ],
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special",
-         "rule": {
-          "condition_immunities": [
-           "cursed"
-          ]
+         "duration": "until_end_of_scene",
+         "condition_data": {
+          "rule": {
+           "condition_immunities": [
+            "cursed"
+           ]
+          }
          }
         }
        ]
@@ -39982,33 +40178,34 @@
            -99,
            1
           ]
+         ],
+         "to_maker": [
+          {
+           "type": "if_target_state",
+           "states": [
+            "within 60"
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Resonance",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ]
+          }
          ]
         },
         {
-         "type": "state",
-         "name": "cast_off",
-         "label": "Cast-Off Self stands beside you",
+         "type": "condition",
+         "condition": "state.cast_off",
+         "condition_label": "Cast-Off Self",
          "applies_to": "self",
-         "duration": "special"
+         "duration": "until_end_of_scene"
         }
        ]
-      }
-     ]
-    },
-    {
-     "type": "extra_targets",
-     "who": "hostile",
-     "count": 1,
-     "range_ft": 60,
-     "choice_name": "The source of what you shed, if it is within 60 feet",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Resonance",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "applies_to": "target"
       }
      ]
     },
@@ -40042,7 +40239,8 @@
            "resource_id": "resource:named.molt_debt",
            "flat": 1
           }
-         ]
+         ],
+         "at": "beside"
         }
        ]
       },
@@ -40077,7 +40275,8 @@
            "resource_id": "resource:named.molt_debt",
            "flat": 1
           }
-         ]
+         ],
+         "at": "beside"
         }
        ]
       }
@@ -40090,9 +40289,12 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "needs": "hampered"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -40109,7 +40311,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
@@ -40527,7 +40731,8 @@
          },
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_wings"
       },
       {
        "label": "Thousand Eyes",
@@ -40546,7 +40751,8 @@
          "applies_to": "self",
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_eyes"
       },
       {
        "label": "Burning Name",
@@ -40567,7 +40773,8 @@
          ],
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_name"
       },
       {
        "label": "Crown of Unselfing",
@@ -40594,7 +40801,8 @@
          "on": "your saves",
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_crown"
       },
       {
        "label": "Mercyless Purity",
@@ -40606,7 +40814,8 @@
          "applies_to": "self",
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_purity"
       },
       {
        "label": "Swordless Judgment",
@@ -40618,7 +40827,8 @@
          "applies_to": "self",
          "duration": "special"
         }
-       ]
+       ],
+       "while": "not anatomy_judgment"
       }
      ]
     },
@@ -40888,131 +41098,14 @@
        "type": "choose_effects",
        "name": "The third Ascension Anatomy",
        "count": 1,
-       "options": [
-        {
-         "label": "Throne Wings",
-         "effects": [
-          {
-           "type": "general_flight",
-           "applies_to": "self",
-           "speed_ft": 60,
-           "hover": true,
-           "duration": {
-            "kind": "minutes",
-            "amount": 10
-           }
-          },
-          {
-           "type": "state",
-           "name": "anatomy_wings",
-           "label": "Throne Wings",
-           "applies_to": "self",
-           "duration": "special"
-          },
-          {
-           "type": "ongoing",
-           "applies_to": "self",
-           "condition": "throne_wings",
-           "condition_label": "Throne Wings",
-           "rule": {
-            "unprovoking": true
-           },
-           "duration": "special"
-          }
-         ]
-        },
-        {
-         "label": "Thousand Eyes",
-         "effects": [
-          {
-           "type": "state",
-           "name": "anatomy_eyes",
-           "label": "Thousand Eyes",
-           "applies_to": "self",
-           "duration": "special"
-          },
-          {
-           "type": "gain_sense",
-           "sense": "spiritual_sense",
-           "range_ft": 90,
-           "applies_to": "self",
-           "duration": "special"
-          }
-         ]
-        },
-        {
-         "label": "Burning Name",
-         "effects": [
-          {
-           "type": "state",
-           "name": "anatomy_name",
-           "label": "Burning Name",
-           "applies_to": "self",
-           "duration": "special"
-          },
-          {
-           "type": "resistance",
-           "applies_to": "self",
-           "damage_types": [
-            "radiant",
-            "psychic"
-           ],
-           "duration": "special"
-          }
-         ]
-        },
-        {
-         "label": "Crown of Unselfing",
-         "effects": [
-          {
-           "type": "state",
-           "name": "anatomy_crown",
-           "label": "Crown of Unselfing",
-           "applies_to": "self",
-           "duration": "special"
-          },
-          {
-           "type": "advantage",
-           "applies_to": "self",
-           "roll_target": {
-            "kind": "save",
-            "abilities": [
-             "INT",
-             "WIS",
-             "CHA"
-            ],
-            "next": false
-           },
-           "on": "your saves",
-           "duration": "special"
-          }
-         ]
-        },
-        {
-         "label": "Mercyless Purity",
-         "effects": [
-          {
-           "type": "state",
-           "name": "anatomy_purity",
-           "label": "Mercyless Purity",
-           "applies_to": "self",
-           "duration": "special"
-          }
-         ]
-        },
-        {
-         "label": "Swordless Judgment",
-         "effects": [
-          {
-           "type": "state",
-           "name": "anatomy_judgment",
-           "label": "Swordless Judgment",
-           "applies_to": "self",
-           "duration": "special"
-          }
-         ]
-        }
-       ]
+       "options": {
+        "part_of": "tianxia.tradition.spirit.seraphic_molter.feature.molt_the_mortal_name",
+        "part": [
+         "effects",
+         2,
+         "options"
+        ]
+       }
       }
      ]
     }
@@ -41090,7 +41183,8 @@
        "applies_to": "self",
        "guards": [
         "state.mortal_husk"
-       ]
+       ],
+       "at": "beside"
       }
      ]
     }

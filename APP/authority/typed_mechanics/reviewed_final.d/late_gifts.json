@@ -8388,7 +8388,53 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.artifact_cultivator.feature.artifact_surge"
+     ],
+     "rows": {
+      "choose_effects": {
+       "options": [
+        {
+         "label": "Exchange in Treasury",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "store"
+           ],
+           "slots_by_cl": [
+            [
+             18,
+             40,
+             5
+            ]
+           ],
+           "pounds_by_cl": [
+            [
+             18,
+             40,
+             500
+            ]
+           ]
+          },
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "retrieve"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.artifact_cultivator.feature.treasures_in_conjunction": {
    "text_sha256": "6acc6be7ee214d7d4d5b16c950434168499d9869defd2bee227c30a76cd028d9",
@@ -8901,7 +8947,65 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.execution_threshold"
+     ],
+     "mark": "Blood-Moon Mark",
+     "least": 3,
+     "optional": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Second Pulse",
+       "applies_to": "target",
+       "exclusive": true,
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "before_recovery",
+     "by": "any",
+     "on": "enemy",
+     "mark": "Second Pulse",
+     "limit": "once_per_scene",
+     "optional": true,
+     "costs": [
+      [
+       "resource:core.qi",
+       8
+      ]
+     ],
+     "effects": [
+      {
+       "type": "spend_mark",
+       "applies_to": "target",
+       "mark": "Second Pulse"
+      },
+      {
+       "part_of": "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.blood_moon_falls_on_the_condemned",
+       "part": [
+        "effects",
+        2,
+        "on_hit",
+        1,
+        "options",
+        3,
+        "effects",
+        1
+       ]
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.the_wound_signs_again": {
@@ -8989,8 +9093,61 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": []
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art"
+     ],
+     "spent": "resource:named.ancestral_resonance",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 60,
+       "count": 1,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "state",
+         "name": "borrowed_lineage",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "same_effects",
+         "of": "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening",
+         "option": "Foundational Lineage Gift",
+         "lend": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening"
+     ],
+     "lend": {
+      "lineage_gift": {
+       "lent_to": "borrowed_lineage"
+      },
+      "lineage_resonance": {
+       "lent_to": "borrowed_lineage",
+       "to_lender": {
+        "once": "round",
+        "once_group": "borrowed_resonance"
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.bloodline_cultivator.feature.the_ancestor_has_many_heirs": {
    "text_sha256": "bbe933500d67ff2447b0d90cedda44d9553344873b43fd15735768f30b3c0e88",
@@ -10239,7 +10396,24 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.cultivator_of_seals.feature.heaven_sealing_edict"
+     ],
+     "rows": {
+      "bound_object": {
+       "instead": {
+        "object": "Prison of Law"
+       }
+      },
+      "save": {
+       "admit": "Prison of Law"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.write_along_the_chain": {
    "text_sha256": "7044cdbf6ff61686231f83257a4113f37ddd44e7eb770301a7e8dcb3f0be8b36",
@@ -10622,7 +10796,45 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.divination_cultivator.feature.stored_glimpse"
+     ],
+     "rewrite": {
+      "then": {
+       "team": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "bearing_mark": "Fate's Thread",
+         "count": 1,
+         "choose": false,
+         "sight": false,
+         "range_ft": 0,
+         "effects": [
+          {
+           "type": "store_roll",
+           "applies_to": "target",
+           "on": "mark:Fate's Thread",
+           "label": "Opposite Glimpse",
+           "formula": "opposite_replacement",
+           "rolls": [
+            "attack",
+            "save"
+           ],
+           "when": "before",
+           "consume": "next",
+           "who": "enemy"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.divination_cultivator.feature.the_blow_that_never_landed": {
    "text_sha256": "d9be36c1cbee7d3035d5484a378529a744449656446a7638f33f481d43340f73",
@@ -11546,7 +11758,37 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "on": "ally",
+     "of": [
+      "tianxia.subpath.qi.empyreal_administrator.feature.empyreal_investiture#empyreal_layer"
+     ],
+     "to": "attacker",
+     "self": "can_react",
+     "limit": "once_per_round",
+     "optional": true,
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "cast_technique",
+         "name": "Judgment Saber",
+         "of": [
+          "tianxia.subpath.qi.empyreal_administrator.feature.empyreal_investiture#judgment_saber"
+         ],
+         "from": "protected",
+         "at": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.five_hands_of_one_body": {
@@ -14568,7 +14810,42 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "area": true,
+     "powered": true,
+     "while": "undying_prima_materia",
+     "self": "with 120 quicksilver_body",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Multiple Origins",
+       "ways": [
+        []
+       ],
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "on_summon",
+         "summon": "quicksilver_body",
+         "all": true,
+         "together": 3,
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_its_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.each_drop_remembers": {
@@ -14586,8 +14863,135 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": []
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "powered": true,
+     "self": "origin flight_pattern|origin swim_pattern",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "undying_prima_materia"
+       ],
+       "effects": [
+        {
+         "type": "paid_option",
+         "name": "Express Pattern",
+         "limit": "once_per_turn",
+         "ways": [
+          []
+         ],
+         "effects": [
+          {
+           "type": "if_state",
+           "states": [
+            "origin flight_pattern"
+           ],
+           "effects": [
+            {
+             "type": "state",
+             "name": "expressed_flight",
+             "label": "Express Pattern",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "fly_speed_ft": 60
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "state",
+             "name": "expressed_swim",
+             "label": "Express Pattern",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "swim_speed_ft": 60
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "paid_option",
+         "name": "Express Pattern",
+         "limit": "once_per_turn",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.qi",
+            "amount": 2
+           }
+          ],
+          [
+           {
+            "resource_id": "resource:named.quicksilver_mass",
+            "amount": 1
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.each_drop_remembers",
+           "option": "Express Pattern"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.divide_the_immortal_embryo",
+      "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.undying_prima_materia"
+     ],
+     "rows": {
+      "summon": {
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Living Treasury of Forms",
+         "count": 1,
+         "options": [
+          {
+           "label": "Fly Speed",
+           "effects": [
+            {
+             "type": "state",
+             "name": "flight_pattern",
+             "label": "Flight Pattern",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ]
+          },
+          {
+           "label": "Swim Speed",
+           "effects": [
+            {
+             "type": "state",
+             "name": "swim_pattern",
+             "label": "Swimming Pattern",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.keep_the_chant": {
    "text_sha256": "8c5073580232793a71ccc17643eb01a6fb84a6cf7510bb22e9f295ca31c4d3f7",
@@ -15462,8 +15866,91 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": []
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "any",
+     "technique": true,
+     "actor": "marked Reflected Original",
+     "effects": [
+      {
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "on_summon",
+         "summon": "true_doppelganger",
+         "effects": [
+          {
+           "type": "if_target_state",
+           "conditions": [
+            "echoed_pattern"
+           ],
+           "effects": [
+            {
+             "type": "paid_option",
+             "name": "Answer with Pattern",
+             "limit": "once_per_round",
+             "ways": [
+              [
+               {
+                "resource_id": "resource:core.qi",
+                "amount": 4
+               }
+              ]
+             ],
+             "effects": [
+              {
+               "type": "cast_technique",
+               "name": "Echoed Pattern",
+               "of": [
+                "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection+assault_pattern",
+                "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection+burst_pattern"
+               ],
+               "paid": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Reflected Original",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      },
+      {
+       "type": "on_summon",
+       "summon": "true_doppelganger",
+       "effects": [
+        {
+         "type": "state",
+         "name": "keeps_pattern",
+         "label": "The Double Keeps the Gesture",
+         "applies_to": "target",
+         "duration": "until_removed"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.hold_the_divide": {
    "text_sha256": "a1638ffae13f9c883b929888e0bf9804c34c375fb96317c7dd7ab1feec18c2bf",
@@ -15905,20 +16392,51 @@
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.the_ninth_art": {
    "text_sha256": "15499de7239840696d91eee44fdcefdfd5de530ff7eaf2d8536c25d806eef6c4",
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "transcendent_state",
+     "fourth_art"
+    ]
    },
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "range": null,
    "area": null,
    "target": null,
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": []
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "while": "transcendent_state",
+     "new_aspect": true,
+     "distinct_aspects": 4,
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "fourth_art",
+       "label": "Fourth Art",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "cast_technique",
+     "name": "The Ninth Art",
+     "of": [
+      "$pick"
+     ],
+     "again": true
+    }
+   ],
+   "options": [],
+   "pick_of": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis"
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.turn_the_page_midstroke": {
    "text_sha256": "1a9fe2c3add747a11547ae22f2d9f47227aac44047f47615331996e8e6754267",
@@ -15936,7 +16454,40 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "pick_of": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation"
+     ],
+     "by_label": {
+      "Recovered Pattern": {
+       "effects": [
+        {
+         "type": "prepare_technique",
+         "name": "Curriculum Technique",
+         "exchange": "$pick",
+         "realms": [
+          "base",
+          "Mortal"
+         ],
+         "economies": [
+          "ACTION",
+          "BONUS_ACTION"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "of": [
+      "$pick"
+     ],
+     "needs": "not curriculum_technique"
+    }
+   ]
   },
   "tianxia.subpath.qi.ninpo_adept.feature.leave_the_killer_behind": {
    "text_sha256": "fe1aaacf689e5220c0b0517c2c1fa59b449f59a64378a14462d963c6c160b619",
@@ -16665,7 +17216,26 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.painting_cultivator.feature.living_painting"
+     ],
+     "carries": [
+      "command_summons"
+     ],
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "living_painting",
+       "change_form": "Wet Paint"
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.subpath.qi.paper_cultivator.feature.a_dragon_in_the_crease": {
@@ -17031,7 +17601,25 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.puzzle_cultivator.feature.palace_of_the_final_riddle"
+     ],
+     "rows": {
+      "bound_object": {
+       "area_beside": {
+        "kind": "clue node",
+        "of": [
+         "tianxia.subpath.qi.puzzle_cultivator.feature.puzzle_wall"
+        ],
+        "within_ft": 5
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.raincaller_cultivator.feature.a_curtain_for_every_roof": {
    "text_sha256": "a006eaad447cbd27fd1fe2d520293a977ba0d3cbd626de342d5b8395e3c4cca6",
@@ -17445,7 +18033,19 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.samsara_wheel_cultivator.feature.wheel_turns_once"
+     ],
+     "rewrite": {
+      "menu": {
+       "before": "Switch Former-Life Mantles"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.three_lives_at_the_wheel": {
    "text_sha256": "aa5514d208e0fd12e97791a0a89a173fdcfbd16d9efba324986dd143abf20d39",
@@ -17463,7 +18063,50 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.samsara_wheel_cultivator.feature.karmic_return"
+     ],
+     "before_events": [
+      {
+       "type": "if_state",
+       "states": [
+        "2 of ten_thousand_lives_domain|noted_event_wheel"
+       ],
+       "effects": [
+        {
+         "type": "paid_option",
+         "name": "Three Lives at the Wheel",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:named.life_echo",
+            "amount": 2
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "state",
+           "name": "second_return",
+           "label": "Second result",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rows": {
+      "choose_effects": {
+       "more_while": "second_return"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.shugenja.feature.an_offering_of_ground": {
    "text_sha256": "98f406a5938ef22627eca09d397c48adc9232e7b7666246b67859b14dd2e1e9c",
@@ -17572,8 +18215,67 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
-   "options": []
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "sigil_triggered",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil#spark_sigil",
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil#ward_sigil",
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil#step_sigil",
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil+array_awakening#spark_sigil",
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil+array_awakening#ward_sigil",
+      "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil+array_awakening#step_sigil"
+     ],
+     "range_ft": 60,
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "choose": false,
+       "sight": false,
+       "range_ft": 0,
+       "requires_state": "breathing_sigil_spent",
+       "effects": [
+        {
+         "type": "paid_option",
+         "name": "The Second Stroke",
+         "ways": [
+          [
+           {
+            "resource_id": "resource:core.qi",
+            "amount": 3
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "state.breathing_sigil_spent"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.sigil_scribe.feature.breathing_sigil"
+     ],
+     "rows": {
+      "prepare_technique": {
+       "spent_state": "breathing_sigil_spent"
+      }
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.sigil_scribe.feature.write_the_last_line_first": {
    "text_sha256": "70c8311357cb4bb42603ad3cf61126ec60959a76b4a82330a6261819b4785252",
@@ -17590,7 +18292,41 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_free",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.sigil_scribe.feature.living_sigil+living_array"
+     ],
+     "while": "array_awakening",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "rig_trap",
+       "area_source": "tianxia.subpath.qi.sigil_scribe.feature.quick_sigil",
+       "within_ft": 60,
+       "then": [
+        {
+         "type": "if_state",
+         "states": [
+          "array_awakening"
+         ],
+         "effects": [
+          {
+           "type": "release_technique",
+           "technique": "$event:source_id",
+           "fixed": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "optional": true
+    }
+   ],
    "options": []
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.a_satellite_takes_the_crack": {
@@ -17826,7 +18562,169 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.sovereign_soul_contract"
+     ],
+     "by_label": {
+      "Contract Court": {
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": 1,
+         "range_from_user": false,
+         "requires_state": [
+          "inside Contract Court"
+         ],
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "state",
+           "name": "beneficiary",
+           "label": "Beneficiary",
+           "applies_to": "target",
+           "duration": "concentration"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Whenever the beneficiary takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "self": "contract_court",
+        "subject": [
+         "beneficiary",
+         "inside Contract Court"
+        ]
+       }
+      }
+     },
+     "name": "Spend four Claims",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "flat": 120
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Claim",
+       "count": 4,
+       "within_ft": 6000
+      }
+     ]
+    },
+    {
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Whenever the beneficiary takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "self": "contract_court",
+        "subject": [
+         "beneficiary",
+         "inside Contract Court"
+        ]
+       }
+      }
+     },
+     "name": "Spend three Claims",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "flat": 90
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Claim",
+       "count": 3,
+       "within_ft": 6000
+      }
+     ]
+    },
+    {
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Whenever the beneficiary takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "self": "contract_court",
+        "subject": [
+         "beneficiary",
+         "inside Contract Court"
+        ]
+       }
+      }
+     },
+     "name": "Spend two Claims",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "flat": 60
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Claim",
+       "count": 2,
+       "within_ft": 6000
+      }
+     ]
+    },
+    {
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Whenever the beneficiary takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "self": "contract_court",
+        "subject": [
+         "beneficiary",
+         "inside Contract Court"
+        ]
+       }
+      }
+     },
+     "name": "Spend one Claim",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "flat": 30
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Claim",
+       "within_ft": 6000
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.sound_cultivator.feature.a_requiem_in_two_parts": {
    "text_sha256": "f550627e34ab52c6ee4f0b36d3a8fe21858e8c71db1fafcab21fb103e6199e33",
@@ -19787,7 +20685,31 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.yin_yang_cultivator.feature.reversal"
+     ],
+     "rewrite": {
+      "for": {
+       "who": "ally",
+       "self": "ultimate_unity"
+      },
+      "option": {
+       "name": "The Other Half of the Wound",
+       "shared": true,
+       "roller": "inside Taiji Field",
+       "costs": [
+        {
+         "harmony": 3
+        }
+       ],
+       "heal_instead": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.the_old_guard_changes_hands": {
    "text_sha256": "98049d7c41a3e413b23ab9a238a751629b65ab8a1496bde3d3fc23411c79e236",
@@ -19928,7 +20850,19 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.black_current_walker.feature.turn_the_pursuer"
+     ],
+     "rows": {
+      "forced_movement": {
+       "trail_end": "Soulwake"
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.black_current_walker.feature.the_river_runs_uphill": {
    "text_sha256": "dfac820ee5bbc073ee8c39b1c66ed5781f539bcd1622b6578394b5b8ebac0c37",
@@ -20227,7 +21161,57 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.candlemaker.feature.candle_against_the_dark"
+     ],
+     "rewrite": {
+      "menu": {
+       "options": [
+        {
+         "label": "Feed the Wick",
+         "other": [
+          "not friend",
+          "marked Soul-Wick Mark"
+         ],
+         "effects": [
+          {
+           "type": "spend_mark",
+           "applies_to": "attacker",
+           "mark": "Soul-Wick Mark"
+          },
+          {
+           "type": "on_summon",
+           "summon": "soul_candle",
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "target",
+             "max_hp_divisor": 2
+            }
+           ]
+          },
+          {
+           "type": "state",
+           "applies_to": "target",
+           "name": "black_wax_seal",
+           "label": "Black-Wax Seal",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN",
+           "rule": {
+            "condition_immunities": [
+             "possessed"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.a_hymn_at_the_crossing": {
    "text_sha256": "370a8f9aaf74027404072b89b11bd2390e0e5672ba22918f23675a3dbf311b3c",
@@ -21051,7 +22035,20 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul"
+     ],
+     "rewrite": {
+      "for": {
+       "op": "advantage"
+      },
+      "shared": true
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.echo_scribe.feature.strike_the_repeated_line": {
    "text_sha256": "b8004e1cfbe0d366148dc0127468b7f06c944141478f329b5ffb5d0eb088e421",
@@ -21237,7 +22234,60 @@
    },
    "effects": [],
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.echo_step_disciple.feature.hundred_echoes_kill_one_moment"
+     ],
+     "by_label": {
+      "Moment of the Final Edge:": {
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Pursuit Mark",
+         "effects": [
+          {
+           "type": "paid_option",
+           "name": "Retrace the duel",
+           "ways": [
+            [
+             {
+              "resource_id": "resource:core.resonance",
+              "amount": 6
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "each_area",
+             "area": "Echo Position",
+             "count": 3,
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward_area",
+               "area": "here",
+               "distance_ft": 10
+              },
+              {
+               "type": "granted_weapon_attack",
+               "melee": true,
+               "at": "target",
+               "uses_up": "Echo Position"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.both_pans_full": {
    "text_sha256": "6e2c548f78d3e74578842dcc3ef9d773dbbe13b403aeee1c53dbf3740d66045f",
@@ -21458,7 +22508,49 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.exorcist.feature.purification_bell"
+     ],
+     "by_label": {
+      "Ring it over the area": {
+       "before": [
+        {
+         "type": "origin_choice",
+         "object": "Binding Seal Anchor",
+         "then": [
+          {
+           "type": "paid_option",
+           "name": "Break the Seal",
+           "ways": [
+            []
+           ],
+           "limit": "once_per_round",
+           "effects": [
+            {
+             "type": "object_damage",
+             "breaks": true
+            },
+            {
+             "type": "cast_technique",
+             "name": "Grand Exorcism",
+             "of": [
+              "tianxia.tradition.spirit.exorcist.feature.grand_exorcism"
+             ],
+             "from": "impact",
+             "paid": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.exorcist.feature.spare_the_vessel": {
    "text_sha256": "2f3d8af7a671bed278cf24b519437c3fe99ced2572fcf1030ee79812d2070387",
@@ -21569,7 +22661,73 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.fate_reader.feature.borrowed_ending"
+     ],
+     "to_answers": {
+      "*": [
+       {
+        "type": "if_state",
+        "states": [
+         "omen_held"
+        ],
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "Stake the Ending",
+          "ways": [
+           []
+          ],
+          "effects": [
+           {
+            "type": "spend_resource",
+            "applies_to": "self",
+            "resource_id": "resource:named.omen_die",
+            "down_to": 0,
+            "then": [
+             {
+              "type": "store_roll",
+              "applies_to": "ally",
+              "on": "state.borrowed_ending",
+              "label": "Staked Omen",
+              "chooser": "target",
+              "rolls": [
+               "attack",
+               "save"
+              ],
+              "when": "bad",
+              "then": {
+               "success": [
+                {
+                 "type": "healing",
+                 "applies_to": "self",
+                 "dice": {
+                  "count": 30,
+                  "sides": 10
+                 }
+                }
+               ]
+              },
+              "formula": "pool_spent"
+             }
+            ]
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.omen_held"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.grief_eater.feature.let_the_empty_chairs_speak": {
    "text_sha256": "0a929104af0e75fdd5ed480a730fdb2c0bf40a523d5f98218e4b21aac84f5d37",
@@ -22602,7 +23760,29 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.law_of_near_and_far.feature.world_without_between"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "near_door",
+       "label": "Near Door",
+       "applies_to": "allies_in_area",
+       "duration": "concentration",
+       "lends_origin": {
+        "type": "origin_choice",
+        "object": "Far-Side Anchor",
+        "holder": true,
+        "inside": "World Without Between"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.tradition.spirit.law_of_near_and_far.feature.the_reach_you_surrender": {
    "text_sha256": "43fcf32be64c6dbeb89859cb33d287fab1d645d4b81ac4bb403d1c8093123af1",
@@ -22671,7 +23851,34 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr"
+     ],
+     "rows": {
+      "redirect_damage_to_self": {
+       "shared": true,
+       "subject": "inside White Room Mercy",
+       "instead": [
+        {
+         "type": "mark",
+         "mark": "Mercy Scar",
+         "applies_to": "self",
+         "stacking": "PB",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ],
+       "requires": {
+        "self": "not marked pb Mercy Scar"
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.return_the_incision": {
    "text_sha256": "41957e7b535f92cdbdc2615421a82567099872a58155115aac639359ed547bfa",
@@ -23137,7 +24344,21 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.mushroom_dreamwalker.feature.hallucinogenic_bloom"
+     ],
+     "zone": {
+      "also_at": {
+       "mark": "Mycelial Node",
+       "near": "Fruiting Body of the Dream",
+       "within_ft": 120
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.where_the_third_spore_falls": {
    "text_sha256": "8081d6c8317ffab1145ef3d6813cabd41e2f6db661cba4cf8b882c45b583d95e",
@@ -23377,14 +24598,437 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+     ],
+     "by_label": {
+      "": {
+       "before": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.unfinished_word"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      },
+      "Challenge, 1 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Challenge",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "challenge"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 1,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Challenge, 2 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Challenge",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "challenge"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 2,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Challenge, 3 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Challenge",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "challenge"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 3,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Pursuit, 1 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Pursuit",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "pursuit"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 1,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Pursuit, 2 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Pursuit",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "pursuit"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 2,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Pursuit, 3 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Pursuit",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "pursuit"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 3,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Guard, 1 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Guard",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "guard"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 1,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Guard, 2 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Guard",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "guard"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 2,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Guard, 3 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Guard",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "guard"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 3,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Break, 1 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Break",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "break"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 1,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Break, 2 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Break",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "break"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 2,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "Break, 3 Credence": {
+       "effects": [
+        {
+         "type": "if_not_marked",
+         "mark": "Deed Kept",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "state",
+           "name": "unfinished_word",
+           "applies_to": "self",
+           "label": "Unfinished: Break",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "cost_cut": {
+             "sources": [
+              "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word"
+             ],
+             "named": [
+              "break"
+             ],
+             "pools": [
+              "resource:named.credence"
+             ],
+             "amount": 3,
+             "minimum": 0
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.leave_the_skin_standing": {
    "text_sha256": "2a3c64798ff51b9276d9244f6987d972e9194a50a86310dbae6449d31a0d0e1f",
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "source": "reviewed_final"
+    "economy": "reaction",
+    "trigger": "When an attack hits you",
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "self": "object 60 Cast-Off Self"
+     }
+    ]
    },
    "cost": [],
    "use_limit": null,
@@ -23394,7 +25038,47 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "negate_attack",
+     "on_success": [
+      {
+       "type": "object_damage",
+       "object": "Cast-Off Self",
+       "within_ft": 60,
+       "beside_ft": 5,
+       "hit": true,
+       "on_destroy": {
+        "who": "self",
+        "effects": [
+         {
+          "type": "if_state",
+          "states": [
+           "hampered"
+          ],
+          "effects": [
+           {
+            "type": "paid_option",
+            "name": "Burn Away",
+            "ways": [
+             []
+            ],
+            "effects": [
+             {
+              "type": "use_now",
+              "of": "tianxia.tradition.spirit.seraphic_molter.feature.burn_away_the_lesser_self",
+              "free": true
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.the_shape_that_climbs_out": {
@@ -23413,7 +25097,37 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.seraphic_molter.feature.molt_the_mortal_name"
+     ],
+     "rows": {
+      "bound_object": {
+       "absorb": {
+        "object": "Cast-Off Self",
+        "within_ft": 60,
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Ascension Anatomies",
+          "count": 1,
+          "options": {
+           "part_of": "tianxia.tradition.spirit.seraphic_molter.feature.molt_the_mortal_name",
+           "part": [
+            "effects",
+            2,
+            "options"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.the_scythe_has_two_edges": {
    "text_sha256": "9ace22ce20e243bcd5ce5f98c05cb64e48e2784bcad80fa9ab5069a7d55d222a",
@@ -24589,7 +26303,63 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.tradition.spirit.well_of_hours.feature.borrowed_second"
+     ],
+     "by_label": {
+      "Stand still": {
+       "effects": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "any",
+           "count": 1,
+           "requires_state": [
+            [
+             "inside The Well Has No Bottom",
+             "deferred_damage"
+            ]
+           ],
+           "sight": false,
+           "may_include_first": true,
+           "effects": [
+            {
+             "type": "clear_held_harm",
+             "applies_to": "target",
+             "formula": "60",
+             "on_clear": [
+              {
+               "part_of": "tianxia.tradition.spirit.well_of_hours.feature.the_well_has_no_bottom",
+               "part": [
+                "effects",
+                2,
+                "triggers",
+                0,
+                "effects",
+                0
+               ]
+              }
+             ]
+            }
+           ],
+           "range_from_user": false
+          }
+         ],
+         "states": [
+          "inside The Well Has No Bottom"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.hunt_of_the_four_courts": {
    "text_sha256": "317904f10d8dc9e6794c6084aa58ad31d3e14d374f25cd12863c4c374608fe8c",

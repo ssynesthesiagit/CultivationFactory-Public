@@ -685,6 +685,9 @@ def ready_starting_equipment(engine: Any) -> None:
 
 
 def change_grip(ctx: Any, row: dict[str, Any]) -> None:
+    ctx.actor.turn_flags["drawn"] = row["weapon"] if row["held"] else None
+    if not row["held"]:
+        ctx.actor.turn_flags["stowed"] = row["weapon"]
     set_weapon_readiness(ctx.engine, ctx.actor, row["weapon"], bool(row["held"]),
                          source=ctx.source, source_actor_id=ctx.actor.entity_id)
 

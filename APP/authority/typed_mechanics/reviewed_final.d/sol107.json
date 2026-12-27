@@ -1071,6 +1071,62 @@
       "amount": 1,
       "concentration": true
      }
+    },
+    {
+     "type": "on_summon",
+     "summon": "true_doppelganger",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Record Echoed Pattern",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Assault Pattern",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "echoed_pattern",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Assault Pattern",
+            "ability": "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection+assault_pattern"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Burst Pattern",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "echoed_pattern",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Burst Pattern",
+            "ability": "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection+burst_pattern"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "reflected_damage",
+     "label": "Reflected Damage",
+     "duration": "one_minute",
+     "rule": {
+      "deals": {
+       "pattern": "$triggering_type"
+      }
+     }
     }
    ],
    "activation": {
@@ -1112,7 +1168,131 @@
    },
    "target": {
     "text": "One unoccupied space within 10 feet of the triggering creature"
-   }
+   },
+   "while_active": [
+    {
+     "name": "Assault Pattern",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "true_doppelganger",
+       "only": true,
+       "holding": "echoed_pattern"
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [],
+         "types_from": "deals pattern"
+        }
+       ],
+       "on_miss": []
+      },
+      {
+       "type": "on_summon",
+       "summon": "true_doppelganger",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "not keeps_pattern",
+          "not inside Hall of Mirrors"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "echoed_pattern"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Burst Pattern",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "true_doppelganger",
+       "only": true,
+       "holding": "echoed_pattern"
+      },
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [],
+         "types_from": "deals pattern"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "on_summon",
+       "summon": "true_doppelganger",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "not keeps_pattern",
+          "not inside Hall of Mirrors"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "echoed_pattern"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle": {
    "text_sha256": "da3e266ba60b035fddf80de99c9c24ddb644a2b217c297a3dbcb70a27c450623",

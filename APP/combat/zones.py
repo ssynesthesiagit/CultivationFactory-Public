@@ -554,6 +554,7 @@ def _limited(engine: Any, actor: ActorState, source: str, spec: dict[str, Any]) 
 
 
 def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | None:
+    """An area with ``also_at`` can spread from a marked place to the others near a field, e.g. within 60 feet."""
     engine, actor = ctx.engine, ctx.actor
     zone_id = f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 1}"
     wall = spec.get("wall")
@@ -592,6 +593,15 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
         too_many = max(0, len(mine) + 1 - _most(ctx, spec))
         for old in _given_up(ctx, mine, too_many) if too_many and spec.get("replaces") == "choice" else mine[:too_many]:
             _give_up(engine, actor, old)
+    if spread := spec.get("also_at"):
+        from .action_geometry import mark_cells, record_for
+        from .save_context import pick
+        places = mark_cells(engine, actor, spread["mark"])
+        for field in owned(engine, actor, spread["near"])[:1]:
+            nodes = [p for p in places if p != center and engine.grid.distance_ft(field.center, p) <= spread["within_ft"]]
+            if nodes and record_for(engine, actor) and center in places and pick(engine, actor, "also_at", ctx.action.display_name, [spread["mark"]], subject=actor, preferred=[spread["mark"]]):
+                zone.affected_cells = tuple(dict.fromkeys((*zone.affected_cells, *(cell for p in nodes for cell in _cells(engine, p, spec)))))
+                zone.trigger_profile["shape"] = "painted"
     others = _other_areas(ctx, spec, zone) if spec.get("second_area") else []
     if wall and wall.get("ring") == "outside":  # a wall around the area: the ground within it is an area of its own
         others.append(prospective_zone(ctx, {**spec, "wall": None}, center, zone_id=f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 2}"))
@@ -1687,6 +1697,8 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
         from . import typed_executor
         typed_executor.run_effects(ctx, typed["effects"])
     if zone.trigger_profile.get("trap"):
+        if extra := zone.trigger_profile.pop("then", None):
+            typed_executor.run_effects(ctx, extra)
         traps.went_off(engine, zone, creature, owner, events_before)
     # Hungry Darkness limits the damage, not the save ("may take this damage only once per round"): a save that succeeds
     # deals none, so the creature may still take it on a later turn this round. Release the round's stamp unless damage

@@ -35,8 +35,8 @@ from rule_files import rule_json
 from .read_queries import shared_query
 from .on_hit_data import require_on_hit
 from .sheet_fields import published_total
-from . import damage_context, effect_cover
-from .action_geometry import point
+from . import damage_context, effect_cover, save_context, zones as areas
+from .action_geometry import point, record_for
 from .area_recipients import origin_shape_excludes_user, scoped_area, harmful_area_subject_allowed, harmful_effect_scope
 from .creature_types import kind_subject_allowed
 from .physiology import physiology_subject_allowed
@@ -620,8 +620,10 @@ class Context:
                         if event.event_type == "CHECK_ROLLED" and event.source_definition_id == self.source)
         if name == "excess":  # what the user's own reduction of the damage had left over
             return self.engine._typed_excess
-        if name in ("fallen_d20", "opposite_d20"):  # what the last d20 showed before anything replaced it, or 21 minus that
+        if name in ("fallen_d20", "opposite_d20", "opposite_replacement"):  # what the last d20 showed before anything replaced it, or 21 minus that
             told = next(event for event in reversed(self.engine.events) if event.event_type in ("D20_REWRITTEN", "ATTACK_ROLLED", "SAVE_ROLLED"))
+            if name == "opposite_replacement":
+                return 21 - (told.payload["result"]["total"] - told.payload["result"]["modifier"])
             fallen = (told.payload.get("original") or told.payload)["natural_result"]
             return fallen if name == "fallen_d20" else 21 - fallen
         if name == "half_dealt":  # half of what the attack in flight has dealt this creature
@@ -1892,6 +1894,9 @@ def _deal_in_chain(ctx: Context, subject: ActorState, amount: int, damage_type: 
                 amount += bonus
             # Reduce the combined amount once, preserving rounding and the shared cached roll.
             amount //= divisor
+            if ctx.origin_save and ctx.origin_save.get("heal_instead") and not ctx.failed_save:
+                ctx.engine._heal(subject, amount, ctx.source, ctx.origin_save["heal_instead"], notify_healed=True)
+                return
             provenance = ctx.attack_damage_context
             # Inherited hit metadata belongs only to its original packet.
             # A named bonus can replace the action (Demon Mark, Forms, etc.);
@@ -2691,7 +2696,7 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
 
         inner = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [subject], subject, ctx.damage_cache, failed,
                         area_harmful_scope=ctx.area_harmful_scope,
-                        origin_save={"ability": choice, "dc": dc,
+                        origin_save={"ability": choice, "dc": dc, "heal_instead": outcome_receipt.get("heal_instead"),
                                      **({"named": sorted("category:" + tag for tag in effect["save_categories"])}
                                         if effect.get("save_categories") else {})},
                         save_area=effect.get("applies_to") in {
@@ -4076,7 +4081,7 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
     """Place a named mark on the subject: a condition-like tag other reactions and
     effects key off (typed_reactions.bears_mark/``if_marked`` below). Re-marking the same creature with
     the same name refreshes it (the sealed engine's ``_apply_condition`` does not dedupe by id itself)
-    rather than stacking a duplicate instance.
+    rather than stacking a duplicate instance. ``by_stand_in``: a bearer who stands in for these marks owns them instead.
 
     ``effect["move_from"]`` (an actor id, or "first": the creature an extra_targets row measures from) makes this a *move* of the mark that actor already carries
     (The Ground Keeps Score: "you may move your Burden Mark ... to another creature you can see within 30
@@ -4093,6 +4098,9 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
     name = str(effect.get("mark") or "").strip()
     if not name:
         return
+    if effect.get("by_stand_in"):
+        ctx = replace(ctx, actor=next((ally for ally in ctx.engine.state.actors.values() for held in ally.conditions.values()
+                                      if held.source_actor_id == ctx.actor.entity_id and name in held.data.get("rule", {}).get("stands_in_for", ())), ctx.actor))
     if ctx.actor.summon:  # a clone's or attendant's hit places its owner's mark
         ctx = replace(ctx, actor=ctx.engine.state.actors[ctx.actor.summon["owner"]])
     owner = ctx.actor.entity_id
@@ -4220,10 +4228,10 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
-    """Remove a named mark the actor placed (spend or consume the mark). Tries the
+    """Remove a named mark the actor placed (spend or consume the mark). The spend event gives the amount (e.g. 3 marks). Tries the
     ability's own subject(s) first (the common "spend the mark on the target" shape); when none of
     them carry it (a self-triggered spend with no clear bearer), removes it from the first creature
-    that does, so a bad printed name never crashes the fight -- it simply finds nothing to spend."""
+    that does. "or_wall": a ring enclosing the bearer can pay instead (e.g. "2*cl" Hit Points)."""
     name = str(effect.get("mark") or "").strip()
     if not name:
         return
@@ -4248,6 +4256,16 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
         if held:
             from .concentration import end_recipient
 
+            if price := effect.get("or_wall"):
+                cost = ctx.formula(price["formula"])
+                for wall in areas.owned(ctx.engine, ctx.actor, price["name"]):
+                    inside = [a for a in ctx.engine.state.actors.values() if a.active and ctx.engine._distance_actor_to_cell(a, wall.center) < wall.trigger_profile["size_ft"]]
+                    left = effect_cover.hit_points_left(wall, wall.center)
+                    if subject in inside and left >= cost and save_context.pick(ctx.engine, ctx.actor, "or_wall", price["name"], [f"{cost} HP"], subject=subject):
+                        if left == cost:
+                            run_effects(replace(ctx, targets=inside, target=None), price["on_empty"])
+                            return areas.remove(ctx.engine, wall, "USED")
+                        return effect_cover.mend(ctx.engine, wall, -cost)
             end_recipient(ctx.engine, ctx.actor, held.source_definition_id, subject, "SACRIFICED", applied_sequence=held.applied_sequence)
         result = anywhere or spend_stacked(ctx, {**effect, "count": every} if every else effect, subject)  # a counted stacking mark spends its own count
         if result is False:
@@ -4260,7 +4278,7 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
         from .typed_reactions import on_event
 
         on_event(ctx.engine, {"kind": "spend_mark", "actor": ctx.actor, "subject": subject,
-                              "mark": name, "source_id": ctx.source})
+                              "mark": name, "amount": every or effect.get("count", 1), "source_id": ctx.source})
         if every and "per_unit" in effect:  # what spending them does, with its printed dice for each one ("+1d8 per Forge Mark spent")
             from .resource_costs import _scale
 
@@ -4364,8 +4382,9 @@ def block_if_not_marked(ctx: Context, effect: dict[str, Any]) -> None:
 
 def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
     """A push or a pull.  ``direction`` (factory_authoring/typed_structure.derive_forced_movement_directions reads it from the printed
-    words): "toward" / "away" the caster, "toward_mark" / "away_mark" the nearest of the caster's own ``mark`` (within ``mark_within_ft`` of the creature), "toward_start" where its turn began, "toward_area" the middle of the caster's own ``area``,
+    words): "toward" / "away" the caster, "toward_mark" / "away_mark" the nearest of the caster's own ``mark`` (within ``mark_within_ft`` of the creature), "toward_start" where its turn began, "toward_area" the middle of the caster's own ``area`` ("here": the active origin),
     "toward_center" / "away_center" the centre of the area the effect fills, "onward" / "away_ally" (_set_step), "aside" to the nearest free space out of its user's way, "up" and "down" straight up and down
+    "trail_end": choose either end of a trail (e.g. a path of ice) instead of the push.
     (Collapsing Gap, Cyclone Prison and Gate of the Inner Sea pull toward the centre of their area), none = away from the caster."""
     scaled_distance = by_cl(effect.get("distance_by_cl"), ctx.numbers, None)
     base_distance = int(scaled_distance) if scaled_distance is not None else \
@@ -4387,6 +4406,14 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
         if direction == "aside":
             _step_aside(ctx, subject, effect["heading"])
             continue
+        if effect.get("trail_end"):
+            from .movement_paths import to_nearest_space
+            ends = {f"{p.x},{p.y}": p for trail in areas.owned(ctx.engine, ctx.actor, effect["trail_end"]) if areas.actor_inside_zone(ctx.engine, subject, trail)
+                    for p in (trail.affected_cells[0], trail.affected_cells[-1])}
+            if ends and (chosen := save_context.pick(ctx.engine, ctx.actor, "trail_end", effect["trail_end"], list(ends), subject=subject, preferred=list(ends)[:1])):
+                end = ends[chosen[0]]
+                to_nearest_space(ctx.engine, subject, ctx.source, by=ctx.actor, near=end, avoid={(end.x, end.y)})
+                continue
         spot = None
         if direction in ("toward_mark", "away_mark"):
             from .action_geometry import mark_cells
@@ -4397,9 +4424,7 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
             if spot is None or "mark_within_ft" in effect and ctx.engine.grid.distance_ft(subject.position, spot) > effect["mark_within_ft"]:
                 continue
         if direction == "toward_area":
-            from . import zones
-
-            spot = next((zone.center for zone in zones.owned(ctx.engine, ctx.actor, effect["area"])), None)
+            spot = point(ctx.engine, ctx.actor) if effect["area"] == "here" else next((zone.center for zone in areas.owned(ctx.engine, ctx.actor, effect["area"])), None)
             if spot in (None, subject.position):
                 continue
         if direction == "toward_start":
@@ -5165,10 +5190,14 @@ def block_open_the_gate(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_clear_held_harm(ctx: Context, effect: dict[str, Any]) -> None:
-    """Half of the damage a Guardian has stored is gone, or as much as ``formula`` says."""
-    from .deferred_damage import reduce
+    """Half of the damage a Guardian has stored is gone, or as much as ``formula`` says.
+    ``on_clear`` (e.g. healing) follows when the subject has no more waiting damage."""
+    from .deferred_damage import _waiting, reduce
 
-    reduce(ctx.engine, ctx.actor, ctx.formula(effect["formula"]) if effect.get("formula") else ctx.formula("held_harm") // 2, ctx.source)
+    amount = ctx.formula(effect["formula"]) if effect.get("formula") else ctx.formula("held_harm") // 2
+    for subject in effect_subjects(ctx, effect, harmful=False):
+        if reduce(ctx.engine, subject, amount, ctx.source) and effect.get("on_clear") and not _waiting(subject):
+            run_effects(ctx.on_hit_context(subject), effect["on_clear"])
 
 
 NO_TEMP_HP = CONDITION_PREFIX + "no_temp_hp"
@@ -6330,7 +6359,7 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
     """One more Weapon Method on this hit at no cost: one of these ``kinds`` ("minor", "major") the weapon allows,
     or ``only`` those named; ``any_weapon``: whether or not its tags allow it; ``paid``: it is the turn's own method, and a major
     one expends Martial Focus; ``landed``: one more result of a save already failed; ``of_last``: what the weapon it struck with before this
-    one allows, without damage of its own, a major one for Martial Focus."""
+    one allows, without damage of its own, a major one for Martial Focus; ``of_stowed``: those of the weapon put away."""
     from .effect_choose_from import choose_from
     from .factory_compiler import _method_rider, _weapon_rules, weapon_item
 
@@ -6351,6 +6380,8 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
         strike = next(typed for event in reversed(ctx.engine.events) if event.event_type == "ATTACK_ROLLED" and event.actor_id == ctx.actor.entity_id
                       for typed in [_typed(ctx.engine, event.source_definition_id)] if typed.get("weapon") and weapon_item(typed) != weapon_item(strike))
         rules = {name: {**rule, "effects": [row for row in rule.get("effects") or () if row["type"] != "damage"]} for name, rule in rules.items() if isinstance(rule, dict)}
+    if effect.get("of_stowed"):
+        strike = _typed(ctx.engine, ctx.actor.turn_flags["stowed"])
     names = [name for name in (rules if effect.get("any_weapon") else strike.get("weapon_methods") or ()) if isinstance(rules[name], dict) and (focused or rules[name]["kind"] == "minor") and rules[name]["kind"] in effect["kinds"] and name in effect.get("only", rules)]
     if names:
         choose_from(ctx, {"type": "choose_effects", "name": effect["name"], "count": 1, "allow_decline": True, "options": [
@@ -7157,7 +7188,7 @@ def _turn_back(ctx: Context, technique: Context, seized: bool = False) -> None:
 def block_summon(ctx: Context, effect: dict[str, Any]) -> None:
     """Bring the summoner's creatures of ``group`` onto the map (combat/summons.py), beside it toward the nearest foe; with
     ``within_ft_of_target`` in a free space that close to the creature it answers; with ``where_it_was`` in the space it
-    last stood in, if it is gone. ``held_by``: the ability whose Concentration keeps it."""
+    last stood in, if gone. ``held_by``: what keeps Concentration. ``effects`` on each arrival, e.g. a choice of Speed."""
     from . import summons
 
     foes = [other for other in ctx.engine.state.actors.values() if other.active and other.team_id != ctx.actor.team_id]
@@ -7175,8 +7206,10 @@ def block_summon(ctx: Context, effect: dict[str, Any]) -> None:
 
         ctx.engine._start_concentration(ctx.actor, ctx.source)
         timed_copy(replace(ctx, typed={**ctx.typed, "duration": lasts}))
-    summons.summon(ctx.engine, ctx.actor, str(effect["group"]), ctx.source, near=near,
-                   destination=chosen, action=ctx.action if chosen is not None else None, beside=beside, duration=lasts, held_by=effect.get("held_by"))
+    for key in summons.summon(ctx.engine, ctx.actor, str(effect["group"]), ctx.source, near=near, destination=chosen,
+                              action=ctx.action if chosen is not None else None, beside=beside, duration=lasts, held_by=effect.get("held_by")):
+        if effect.get("effects"):
+            run_effects(ctx.on_hit_context(ctx.engine.state.actors[key]), effect["effects"])
 
 
 def block_command_summons(ctx: Context, effect: dict[str, Any]) -> None:
@@ -7487,6 +7520,7 @@ def _collect_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> No
 
 
 def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
+    """Resolve in order; before_recovery precedes a recovery such as regeneration."""
     from .paid_relocation import causal_scope, take_effect
 
     expire_marks(ctx.engine)
@@ -7518,6 +7552,10 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
             # A modifier limited to once per turn (or round) adds its effects the first time only; every
             # effect of one activation shares the gate (combat/factory_compiler.py sets modifier_once).
             gate = effect.get("modifier_once")
+            if effect.get(MARK) and effect["type"] == "healing":
+                from .typed_reactions import on_event
+                for subject in effect_subjects(ctx, effect, harmful=False):
+                    on_event(ctx.engine, {"kind": "before_recovery", "actor": ctx.actor, "subject": subject, "source_id": ctx.source})
             if _effect_refused(ctx, effect):
                 continue
             if gate:
@@ -7618,8 +7656,8 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
 
     ``typed`` supplies effects for unscoped/legacy bundles: harmful areas default
     to enemies and exclude their user unless explicitly included. Compiled area
-    metadata shares this policy with menu risk previews. Cones/lines emitted
-    by the user always exclude that user. Other geometry-only queries keep the
+    metadata shares this policy with menu risk previews. Cones/lines never
+    take in their user or the friend they start from; a foe whose space they start from is hit. Other geometry-only queries keep the
     full roster; explicit self effects use their separate path.
     ``actors`` is an explicit query-only roster used by AI placement estimates.
     Execution omits it and always resolves against the real fight roster.
@@ -7627,7 +7665,8 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
     if typed is not None:
         area = _scoped_area(engine, area, typed.get("effects"), typed)
     include_self = include_self or bool(area.get("include_self"))
-    exclude_origin_user = origin_shape_excludes_user(area)
+    emitter = engine.state.actors.get((record_for(engine, actor) or {}).get("id"))
+    emitters = {one.entity_id for one in (actor, emitter) if one and one.team_id == actor.team_id} if origin_shape_excludes_user(area) else ()
     origin = point(engine, actor)
     size = int(area.get("size_ft") or 0)
     shape = area.get("shape") or "sphere"
@@ -7646,8 +7685,8 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
 
     return [
         other for other in roster
-        if other.active and (other.entity_id != actor.entity_id or (not exclude_origin_user and
-            (include_self or (recipients == "all" and not area.get("exclude_self")))))
+        if other.active and other.entity_id not in emitters and (
+            other.entity_id != actor.entity_id or include_self or (recipients == "all" and not area.get("exclude_self")))
         and _area_recipient_matches(actor, other, recipients, include_self=include_self)
         and actor_in_area(engine, other, origin, aim, area)
         and (aim == origin or not _left_out(engine, actor, other))
@@ -7999,7 +8038,7 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
     from .recipient_choices import apply as choose_recipients
     choose_recipients(ctx)
     targets = ctx.targets
-    if (typed.get("weapon") is None or typed.get("delivered_by")) and not (missed_target_ids and not targets) and not action.source_definition_id.startswith("system:"):
+    if (typed.get("weapon") is None or typed.get("delivered_by")) and not (missed_target_ids and not targets) and (typed.get("prepared_by") or not action.source_definition_id.startswith("system:")):
         # Not a table action (Break free is no technique), nor a plain weapon/unarmed attack (those open ATTACK_DECLARED/ATTACK_MISSED windows of their own
         # via block_attack below): offer technique_targets/technique_used reactions first.
         if not activation_reactions(ctx):
@@ -8623,13 +8662,17 @@ def presence(engine, actor):
 
 
 def recipients(engine, actor, target, action):
+    """A cage the caster made can admit a direct effect ("admit": "Ward")."""
     if actor.entity_id != target.entity_id and (cut_off(engine, actor) or shut_off(target)):
         return False
     if absent(target) and action.owner_id != target.entity_id and not (actor is target and action.parameters.get("escape_option") == "self"):
         return False
     if actor.team_id != target.team_id and not (action.parameters.get("typed") or {}).get("area") \
             and any(rule.get("caged") for creature in (actor, target) for rule in condition_rules(creature)):
-        return False  # inside a cage or aiming into one: only an area crosses it
+        from .object_interaction import set_up
+        if not any(row.get("admit") and set_up(engine, actor, row["admit"], holder=target.entity_id)
+                   for row in (action.parameters.get("typed") or {}).get("effects") or ()):
+            return False
     return None
 
 

@@ -110,7 +110,7 @@ def _dice(text: str) -> tuple[DiceSpec, str]:
 
 def _treasure_row(treasure: dict[str, Any], key: str, inventory_key: str) -> dict[str, Any]:
     return {"item_id": treasure["chassis"]["item_id"], "name": treasure.get("name") or treasure["chassis"]["name"],
-            "damage": treasure["chassis"]["damage"], "properties": treasure["chassis"].get("properties") or "",
+            "damage": treasure["chassis"]["damage"], "properties": treasure["chassis"].get("properties") or "", "weapon_family": treasure["chassis"].get("weapon_family"),
             "refinement": int(treasure.get("refinement_bonus") or 0), "treasure": True, "key": key,
             "enchantments": list(treasure.get("enchantments") or []), "material": treasure.get("material"),
             "inventory_key": inventory_key}
@@ -126,7 +126,7 @@ def _catalog_weapon(item_id: Any) -> dict[str, Any] | None:
     if definition.get("category") != "weapon":
         return None
     return {"item_id": str(item_id), "name": definition.get("name") or str(item_id), "damage": definition.get("damage") or "",
-            "properties": definition.get("properties") or ""}
+            "properties": definition.get("properties") or "", "weapon_family": definition.get("weapon_family")}
 
 
 def _weapon_rows(kit: dict[str, Any], given: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
@@ -151,7 +151,7 @@ def _weapon_rows(kit: dict[str, Any], given: list[dict[str, Any]] | None = None)
         if row and all(existing["item_id"] != row["item_id"] or existing.get("treasure") or existing["key"] != key for existing in rows):
             rows.append({"item_id": row["item_id"], "name": item.get("combat_name") or row["name"], "damage": row["damage"],
                          "properties": row.get("properties") or "", "refinement": 0, "treasure": False, "key": key, "enchantments": [],
-                         "inventory_key": item.get("combat_item_key") or row["item_id"]})
+                         "weapon_family": row.get("weapon_family"), "inventory_key": item.get("combat_item_key") or row["item_id"]})
     return rows
 
 
@@ -1478,10 +1478,11 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
-    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do ("before_events" before that), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
+    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
-    starts at. An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
+    starts at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
+    An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
 
     changed: dict[str, Any] = {}
@@ -1589,10 +1590,12 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         if upgrade.get("answers"):
             record["answers"] = [*(record.get("answers") or []), *upgrade["answers"]]
         for answer in record.get("answers") or [] if upgrade.get("to_answers") else ():
-            answer["effects"] = [*answer["effects"], *(upgrade.get("to_answers") or {}).get(answer.get("name"), [])]
+            answer["effects"] = [*answer["effects"], *upgrade["to_answers"].get(answer.get("name"), []), *upgrade["to_answers"].get("*", [])]
         for row in record["effects"]:  # "when <that ability> grants ...": it rides its trigger, before or after what that does
             if row["type"] == "on_event":
                 row["effects"] = [*upgrade.get("before_events", ()), *row["effects"], *upgrade.get("to_events", ())]
+        for row in [*record["effects"], *(record.get("answers") or [])] if upgrade.get("lend") else ():
+            row.update(upgrade["lend"].get(row.get("group") or row.get("once_group"), {}))
         if upgrade.get("wall"):
             walls.append((target, upgrade["wall"]))
         if upgrade.get("checks"):
@@ -1618,14 +1621,14 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for part, words in {**{part: upgrade.get(part) or {} for part in ("zone", "attack", "shield_face")}, **(upgrade.get("rows") or {})}.items():
             # last: every button the others added makes the changed area, attack or Face too, as does each choice of a menu and what a zone
             # does. A list gets longer; a table by level is replaced; of two numbers "at_once" the greater counts.
-            for effect in list(_every_row([changed[target]["effects"], changed[target].get("options"), changed[target].get("while_active")])) if words else ():
+            for effect in list(_every_row([changed[target]["effects"], changed[target].get("options"), changed[target].get("while_active"), changed[target].get("answers")])) if words else ():
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
                                    for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
         for word, more in (upgrade.get("by_label") or {}).items():
-            for option in [*(changed[target].get("options") or []), *(option for row in changed[target]["effects"]
-                                                                    if row["type"] == "path_passive" for option in row.get("options") or [])]:
-                if word in option["label"]:
+            menus = [changed[target], *(_every_row([changed[target].get(part) for part in ("effects", "options")]) if word else ())]  # "": every button
+            for option in [*(option for part in ("answers", "while_active") if word for option in changed[target].get(part) or []), *(option for row in menus for option in row.get("options") or [])]:
+                if "effects" in option and word in (option.get("label") or option.get("name") or ""):
                     turns = [tick for row in _walk(option["effects"]) for tick in row.get("turn_start_effects") or []]
                     for save in [row for row in _walk([*option["effects"], *turns]) if row.get("type") == "save" and word in row.get("label", word)]:
                         for outcome in ("on_fail", "on_success"):
@@ -1773,6 +1776,7 @@ def _every_row(value: Any):
 def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     """The owned records with each {"type": "same_effects", "of": <id>} row filled in: all that the other ability does.
     ``option``: only what that choice or button of it does. ``fewer_dice``: with that many damage dice less, at least one ("reducing its damage by one die"),
+    ``lend``: give its grants to the target for this long ("until_end_of_turn").
     ``at_least`` {"count": 34, "sides": 10}: its greatest damage has at least these.
     A value {"part_of": <id>, "part": ["area", "size_ft"], "plus": 30} is that part of the other ability's record, and so much more."""
     def lessened(node: Any, by: int) -> Any:
@@ -1804,6 +1808,9 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                 rows = next(one["effects"] for one in _every_row([other.get("options"), other["effects"], other.get("while_active")])
                             if row["option"] in (one.get("label"), one.get("name")) and one.get("effects")) if "option" in row else other["effects"] or [{"type": "choose_effects", "name": other["name"], "count": 1, "options": [
                     {"label": option["label"], "effects": option["effects"]} for option in other["options"]]}]
+                for grant in _every_row(rows) if row.get("lend") else ():
+                    if grant.get("applies_to") == "self":
+                        grant.update(applies_to="target", duration=row["lend"])
                 filled += lessened(rows, row.get("fewer_dice", 0))
                 if row.get("at_least"):
                     at_least(filled, row["at_least"])
@@ -3734,7 +3741,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             called = summoning.get(f"{typed['option_of']}#{str(typed['option_label']).lower()}") or called
         if row.resolution_kind != "TYPED" or called is None:
             continue
-        typed = {**typed, "effects": [{"type": "summon", "group": called["group"]}, *(e for e in typed.get("effects") or [] if e.get("type") in ("state", "zone") or e.get("applies_to") == "self" and e.get("type") != "summon")], "area": None, "range_ft": None,
+        arrival = {"effects": e["effects"] for e in typed.get("effects") or [] if e.get("type") == "summon" and e.get("effects")}
+        typed = {**typed, "effects": [{"type": "summon", "group": called["group"], **arrival}, *(e for e in typed.get("effects") or [] if e.get("type") in ("state", "zone") or e.get("applies_to") == "self" and e.get("type") != "summon")], "area": None, "range_ft": None,
                  "duration": {**(typed.get("duration") or {"kind": "instant"}), "concentration": called["concentration"]}}
         value = creature_value.get(called["group"], 0)
         # Opt-in printed "choose an unoccupied space you can see": reuse the
@@ -4470,7 +4478,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # own vocabulary -- who the area rides, how long it lasts, where it is centred, who sees through
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
-                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area",
+                     "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
                      "centre_object", "shots", "shot_cover", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"

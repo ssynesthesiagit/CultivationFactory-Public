@@ -222,15 +222,15 @@ def _layer(ctx: Any, trap: dict[str, Any], own: str | None, place: str) -> None:
 
 
 def rig(ctx: Any, row: dict[str, Any]) -> None:
-    """The user's newest trap gets this trigger (``rig``), or the effect of one more trap (``layer``)."""
-    from .effect_kinds import republish
+    """The newest trap gets this trigger (``rig``), another trap (``layer``) or a follow-up (``then``, e.g. release_technique)."""
+    from .effect_kinds import own_areas, republish
 
-    mine = owned(ctx.engine, ctx.actor)
+    mine = own_areas(ctx.engine, ctx.actor, row) if row.get("area_source") else owned(ctx.engine, ctx.actor)
     if mine:
         if row.get("layer"):
             _layer(ctx, mine[-1].trigger_profile, mine[-1].trigger_profile.get("name"), mine[-1].zone_id)
         else:
-            mine[-1].trigger_profile["rig"] = row["rig"]
+            mine[-1].trigger_profile.update({"then": row["then"]} if row.get("then") else {"rig": row["rig"]})
         republish(ctx.engine, mine[-1], ctx.source)
 
 

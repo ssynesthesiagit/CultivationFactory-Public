@@ -3666,6 +3666,37 @@
          ]
         }
        ]
+      },
+      {
+       "type": "bound_object",
+       "name": "Prison of Law",
+       "kind": "anchor",
+       "at": "holder",
+       "ac": "save_dc",
+       "hp": "8*cl",
+       "immune": [
+        "poison",
+        "psychic"
+       ],
+       "resist": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "radiant",
+        "slashing",
+        "thunder"
+       ],
+       "outside": "resist",
+       "guards": [
+        "prison_of_law",
+        "prison_clause",
+        "system_sealed_*"
+       ]
       }
      ],
      "on_success": [

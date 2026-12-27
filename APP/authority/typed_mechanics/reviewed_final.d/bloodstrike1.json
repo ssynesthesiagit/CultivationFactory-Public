@@ -18,7 +18,14 @@
        ],
        "duration": "until_removed",
        "pick": "acid cold fire lightning poison radiant necrotic thunder"
-      },
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
       {
        "type": "choose_effects",
        "name": "Draconic Passage",
@@ -153,7 +160,8 @@
        },
        "pick": "demon_ancestry"
       }
-     ]
+     ],
+     "name": "Foundational Lineage Gift"
     },
     {
      "type": "on_event",
@@ -167,7 +175,8 @@
        "formula": "pb"
       }
      ],
-     "pick": "vermilion_phoenix"
+     "pick": "vermilion_phoenix",
+     "group": "lineage_gift"
     },
     {
      "type": "on_event",
@@ -211,7 +220,8 @@
        "allow_decline": true
       }
      ],
-     "pick": "kunpeng"
+     "pick": "kunpeng",
+     "group": "lineage_gift"
     },
     {
      "type": "on_event",
@@ -228,7 +238,8 @@
        "formula": "pb"
       }
      ],
-     "pick": "qilin"
+     "pick": "qilin",
+     "group": "lineage_gift"
     },
     {
      "type": "on_event",
@@ -249,7 +260,8 @@
        "formula": "pb"
       }
      ],
-     "pick": "demon_ancestry"
+     "pick": "demon_ancestry",
+     "group": "lineage_gift"
     },
     {
      "type": "on_event",
@@ -814,7 +826,8 @@
        "no_opportunity_attacks": true
       }
      ],
-     "pick": "nine_tailed_fox"
+     "pick": "nine_tailed_fox",
+     "group": "lineage_gift"
     },
     {
      "type": "on_event",
@@ -896,7 +909,8 @@
        "on": "the triggering attack roll"
       }
      ],
-     "pick": "nine_tailed_fox"
+     "pick": "nine_tailed_fox",
+     "group": "lineage_gift"
     },
     {
      "name": "Lineage Resistance",

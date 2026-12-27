@@ -6469,7 +6469,7 @@ def test_a_held_defense_row_is_a_reduction_row_on_its_bearer():
     pb = int(getattr(engine.state.actors[actor_id], "proficiency_bonus", 0) or 2)
     assert roll_modifiers.held_defenses(engine, bearer, "FIRE") == [
         {"kind": "reduction", "amount": pb, "damage_types": ["FIRE"], "once_per_round": True,
-         "feature_id": "action:typed.test"}]
+         "feature_id": "action:typed.test", "grantor": actor_id}]
 
 
 def test_a_damage_reduction_row_holds_a_standing_reduction_on_its_user():
@@ -6507,7 +6507,7 @@ def test_a_damage_reduction_row_holds_a_standing_reduction_on_its_user():
     assert held[0].data["label"] == "Incoming Fire damage reduced by 3"
     assert roll_modifiers.held_defenses(engine, actor, "FIRE") == [
         {"kind": "reduction", "amount": 3, "damage_types": ["FIRE"], "once_per_round": True,
-         "feature_id": "action:typed.test"}]
+         "feature_id": "action:typed.test", "grantor": actor.entity_id}]
     assert roll_modifiers.held_defenses(engine, actor, "COLD") == []
     found, expected = defended(engine, actor, foe, "fire")
     assert found["reduction_sources"].get("action:typed.test") == 3 and found["reduction"] >= 3
@@ -6523,7 +6523,7 @@ def test_a_damage_reduction_row_holds_a_standing_reduction_on_its_user():
     engine, actor, foe = run([row], "DAMAGE-REDUCTION-BEFORE")
     assert roll_modifiers.held_defenses(engine, actor, "COLD") == [
         {"kind": "reduction_before_resistance", "amount": 4, "damage_types": ["COLD"],
-         "once_per_round": True, "feature_id": "action:typed.test"}]
+         "once_per_round": True, "feature_id": "action:typed.test", "grantor": actor.entity_id}]
     found, expected = defended(engine, actor, foe, "cold")
     assert found["pre_reduction_sources"].get("action:typed.test") == 4 and found["pre_reduction"] >= 4
     assert "action:typed.test" in found["per_round"]

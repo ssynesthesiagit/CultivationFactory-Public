@@ -43,6 +43,8 @@ def cells(engine, actor):
 
 def distance(engine, actor, target):
     row = record_for(engine, actor)
+    if row and row.get('holder'):
+        return engine._distance_actor_to_cell(actor, point(engine, actor)) if row['holder'] == target.entity_id else 10 ** 6
     if row and row.get('stands_for'):  # what strikes the area strikes the creature it stands for, wherever that is
         from .event_filters import _in_state
 
@@ -144,6 +146,9 @@ def _lent(actor, action):
 def _lent_to(row, action, typed):
     from .event_filters import _names
 
+    if row.get('holder'):
+        from .typed_reactions import _source_attack_kinds
+        return bool(_source_attack_kinds(typed))
     if row.get('friendly') and action.target_kind == 'HOSTILE_ENTITY' or row.get('touch') and (action.range_ft or 0) > 5:
         return False
     if {*_names(typed), typed.get('option_of')} & set(row.get('of') or ()):
@@ -164,7 +169,8 @@ def origins(engine, actor, action):
     user's own that "area_source" made or that is called "area" (its centre; with "linked_ft" only one with another of them that near), which may first move "moves_ft" toward its target; "anywhere": any point of
     the area, so the one nearest the target; "another": only one that has made no attack this turn. "ground_ft": a point of the ground within that reach; with "natural",
     only of such ground of the map itself ("water"). "stands_for": a state; an attack on that area, measured from the user's own body, lands on the
-    creature in that state and on nobody else."""
+    creature in that state and on nobody else. "object": "Ward" starts there; "holder" aims at its prisoner through it while both are "inside" the area.
+    "holding" ("stored_art"): only a creature that holds this ability in that condition may serve as its origin."""
     from .typed_executor import condition_rules
 
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
@@ -172,6 +178,18 @@ def origins(engine, actor, action):
     out = []
     for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
+            continue
+        maker = engine.state.actors.get(row.get('by'), actor)
+        if row.get('object'):
+            from . import object_interaction, zones
+            for obj in object_interaction.set_up(engine, maker, row['object']):
+                place = {'id': obj.object_id, 'label': obj.component['name'], 'position': obj.position.model_dump()}
+                if row.get('holder'):
+                    held = engine.state.actors[object_interaction.bound(obj)['holder']]
+                    if not any(zones._inside(engine, held, zone) and obj.position in zone.affected_cells for zone in zones.owned(engine, maker, row['inside'])):
+                        continue
+                    place['holder'] = held.entity_id
+                out.append({**place, 'then': row['then']} if row.get('then') else place)
             continue
         if row.get('ground_ft'):
             out.extend(record for record in _ground_points(engine, actor, action, row['ground_ft'], row.get('natural')) if record not in out)
@@ -182,7 +200,6 @@ def origins(engine, actor, action):
             from .event_filters import arms_used
             from .gate2_engine import _areas_of, in_leash
 
-            maker = engine.state.actors.get(row.get('by'), actor)
             areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
             out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere'), row.get('stands_for')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
@@ -190,7 +207,9 @@ def origins(engine, actor, action):
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
-        out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out)
+        out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out and (
+            not row.get('holding') or any(held.condition_id == 'condition:typed.' + row['holding'] and held.data['ability'] == action.parameters['typed']['source']
+                                          for held in engine.state.actors[record['id']].conditions.values())))
     return out
 
 
@@ -216,13 +235,16 @@ def _ground_points(engine, actor, action, reach_ft, natural=None):
 
 
 def spend_lent(engine, actor, action, origin, intent):
-    """The state that lent this origin is used up: what follows from it, then the place and the state are gone."""
+    """An object origin runs its "then" effects (e.g. break it); a state that lent the origin is used up: what follows from it, then the place and the state are gone."""
     from .condition_requirements import remove_instance
+    from .typed_executor import Context, run_effects
 
+    if origin.get('then'):
+        cache = {'_object': engine.state.objects[origin['id']]}
+        run_effects(Context(engine, actor, action, intent, action.parameters['typed'], [actor], actor, cache), origin['then'])
+        return
     row = actor.conditions[origin['lent']].data['lends_origin']
     if row.get('uses_up'):
-        from .typed_executor import Context, run_effects
-
         source = actor.conditions[origin['lent']].source_definition_id
         typed = {**action.parameters['typed'], 'source': source, 'effects': row.get('then') or []}
         run_effects(Context(engine, actor, action, intent, typed, [actor], actor, {}), typed['effects'])

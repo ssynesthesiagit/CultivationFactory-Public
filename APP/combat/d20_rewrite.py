@@ -55,13 +55,15 @@ each printed option). Nothing here knows an ability by name. An entry says:
   resisted         on a friend's roll: whoever forced it makes the "unwilling" save, and its success leaves only this bonus;
                    on a foe's: its success leaves only these dice, [count, sides]
   counter          the save a foe of the owner's Cultivation Level or higher makes with its Reaction: its success halves the dice
+  menu             {"before": "Move"} offers that option early; "options" adds choices after the roll against "other".
   then             what follows: {"success" | "success_by_5" (that much over the DC) | "natural_20" | "failure" | "always" | "resisted": effect rows;
                    "success_against": [[causes], effect rows]: on a success, only if the roll was against one of these}; their target is
                    whoever rolled, and applies_to "attacker" is who forced the roll
 
 An upgrade (combat/factory_compiler.py upgraded) changes such an ability with "plus", which adds to the bonus, and with
 "rewrite": any field above, set anew; its "then" adds effect rows, and its "plus" {state: [amounts]} adds to the bonus
-while the owner is in that state.
+while the owner is in that state. "for" selects rules by their fields ({"op": "advantage"}); "option" offers a variant first.
+"shared": true on an upgrade pays once per activation. "heal_instead": true turns a successful save's damage into healing.
 
 Everything happens between the roll and its result, so whoever asked for the roll only ever sees the final one.
 """
@@ -91,9 +93,15 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
 
     changes = record.get("rewrite") or []
     made = []
-    for index, rule in enumerate(spec["rules"]):
+    options = [{**rule, **change["option"], "share_payment": change["option"].get("shared")}
+               for change in changes if "option" in change for rule in spec["rules"] if change["for"].items() <= rule.items()]
+    for index, rule in enumerate([*options, *spec["rules"]]):
         then = {name: list(effects) for name, effects in (rule.get("then") or {}).items()}
         for change in changes:
+            if "option" in change or change.get("for") and not change["for"].items() <= rule.items():
+                continue
+            if change.get("shared"):
+                rule = {**rule, "share_payment": True}
             rule = {**rule, **{name: value for name, value in change.items() if name not in ("then", "plus")}}
             for name, effects in (change.get("then") or {}).items():
                 then.setdefault(name, []).extend(effects)
@@ -179,10 +187,21 @@ def _kept(actor: Any, row: dict[str, Any], friend: bool) -> tuple[str, int] | No
 
 def store_roll(ctx: Any, row: dict[str, Any]) -> None:
     """"Roll a d20 and record the result": kept as a condition until a rule with this "stored" name uses it. ``most_by_cl`` at a
-    time; the least telling one makes room for a new one. ``formula``: this number in place of a new roll ("fallen_d20")."""
+    time; the least telling one makes room for a new one. ``formula``: this number in place of a new roll ("fallen_d20").
+    ``on`` ("state.blessing" or "mark:Seal"): attach the replacement to that condition for its bearer's roll."""
     from .typed_amounts import by_cl
+    from .typed_executor import effect_subjects, mark_condition_id
 
     engine, actor = ctx.engine, ctx.actor
+    if on := row.get("on"):
+        bearer, = effect_subjects(ctx, row, harmful=False)
+        name = mark_condition_id(on[5:], actor.entity_id) if on.startswith("mark:") else "condition:typed." + on
+        held = next(c for c in bearer.conditions.values() if c.condition_id == name and c.source_actor_id == actor.entity_id)
+        die = ctx.formula(row["formula"])
+        rule = {**row, "op": "set", "value": die, "name": f"{row['label']}: {die}"}
+        offer, = compile_rows({"rules": [rule]}, {"feature_id": ctx.source, "optional": True, "ask": True}, ctx.numbers, {})
+        engine._update_condition_data(bearer, held, {**held.data, "rewrite": offer}, ctx.source)
+        return
     most = by_cl(row["most_by_cl"], ctx.numbers, 1)
     names = [f"{_STORED}{row['name']}.{number}" for number in range(most)]
     held = {c.condition_id: c.data["stored_die"] for c in actor.conditions.values() if c.condition_id in names}
@@ -260,6 +279,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if not actor.active or actor.life_state in ("DYING", "STABLE"):
         return False
     if not event_filters._related(engine, actor, roller, row["who"]):
+        return False
+    if row.get("heal_instead") and not context["save_damage_at_stake"]:
         return False
     if row.get("abilities") and str(context["ability"] or "").upper()[:3] not in row["abilities"]:
         return False
@@ -354,7 +375,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
 def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any, open_rows: list) -> bool:
     """Whether a fixed change turns the outcome, alone or together with the others open as well: a paid one with those that cost
     nothing, a free one with every one its owner can pay for, so that the free one comes first and the paid one decides."""
-    if row["op"] not in ("bonus", "plain") and not row.get("value"):
+    if row["op"] not in ("bonus", "plain") and (not row.get("value") or row["when"] == "before"):
         return True
     changed, now = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll), context, roll), succeeded(engine, context, roll)
     if succeeded(engine, context, changed) is not now:
@@ -392,7 +413,7 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
     when its Reactions are set to Ask me."""
     from .typed_reactions import _consent
 
-    if not price and not row.get("reaction") and row.get("limit") in (None, "target_turn"):
+    if not price and not row.get("reaction") and not row.get("optional") and row.get("limit") in (None, "target_turn"):
         return True  # always there: "+2 AC against it"
     chooser = _user(engine, row, actor, roller)
     if (chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ())
@@ -427,12 +448,12 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
         return roll
     friend = engine.state.actors[roll.actor_id].team_id == actor.team_id
     if row["when"] == "before" and op in ("set", "succeed"):
-        die = _kept(actor, row, friend)[1] if row.get("stored") else 10
+        die = _kept(actor, row, friend)[1] if row.get("stored") else row.get("value", 10)
         roll = roll.model_copy(update={"natural_result": min(19, max(2, die)), "total": die + roll.modifier})
     if op == "succeed":
         short = context["ac" if context["kind"] == "attack" else "dc"] - roll.total
         return _shifted(roll, max(0, short) if friend else min(0, short - 1))
-    if op == "set" and not row.get("stored"):
+    if op == "set" and not row.get("stored") and row["when"] != "before":
         die = row.get("value") or (20 if friend else 1)
         if isinstance(die, str):
             die = actor.resources[pool_id(actor, die)]
@@ -457,7 +478,8 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
          price: list[tuple[str, int]]) -> Any:
     """Pay for the accepted option and return the roll it leaves."""
     from .history_feed import note
-    from .typed_reactions import _open, _run_generic_effects, _spend_once, roll_adjusted
+    from .effect_choose_from import picked_options
+    from .typed_reactions import _open, _run_generic_effects, _spend_once, generic_reaction_context, roll_adjusted
 
     source, user = row["feature_id"], _user(engine, row, actor, roller)
     with engine._response_consequence(actor, source, "d20 response"), activation(engine, actor, source):
@@ -505,9 +527,18 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
                 roller.reaction_available = False
                 if engine._roll_save(roller, row["counter"], row["numbers"]["save_dc"], source).total >= row["numbers"]["save_dc"]:
                     rolled //= 2
+        if before := (row.get("menu") or {}).get("before"):
+            menu = next(effect for effect in row["then"]["always"] if effect["type"] == "choose_effects")
+            early = {**menu, "allow_decline": True, "options": [option for option in menu["options"] if option["label"] == before]}
+            if picked := picked_options(generic_reaction_context(engine, actor, roller, row), early):
+                _run_generic_effects(engine, actor, roller, row, picked[0]["effects"])
+                row = {**row, "then": {**row["then"], "always": [effect for effect in row["then"]["always"] if effect is not menu]}}
         result = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll, rolled), context, roll)
+        if row.get("heal_instead") and succeeded(engine, context, result):
+            engine._d20_scopes[-1]["heal_instead"] = actor.entity_id
         if row.get("stored"):
             engine._remove_condition(actor, _kept(actor, row, roller.team_id == actor.team_id)[0], source)
+        engine._rewriting_d20 = row  # Keep the accepted offer through the event, even when its die is already spent.
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
             "operation": row["op"] if row["op"] in ("bonus", "penalty", "succeed", "set", "plain", "none") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],
@@ -525,8 +556,11 @@ def _rows(engine: Any) -> list[tuple[Any, dict[str, Any]]]:
 def rewrite(engine: Any, roll: Any) -> Any:
     """The final roll, after every ability that may change it has been used or passed on."""
     rows = [pair for pair in _rows(engine) if not pair[1].get("held_back")]
-    context = engine.d20_context(roll) if rows else None
     roller = engine.state.actors.get(roll.actor_id)
+    if roller:
+        rows.extend((roller if rule.get("chooser") == "target" else engine.state.actors[c.source_actor_id], {**rule, "held": c})
+                    for c in roller.conditions.values() if (rule := c.data.get("rewrite")))
+    context = engine.d20_context(roll) if rows else None
     if context is None or roller is None or roll.natural_result is None or context["auto_fail"]:
         return roll
     kinds = {context["kind"], "death_save" if roll.reason == "SAVE:death" else None}
@@ -538,12 +572,17 @@ def rewrite(engine: Any, roll: Any) -> Any:
             option = (actor.entity_id, row["feature_id"], row["name"])  # one printed option is asked once, however many entries spell it out
             if option in done or (rerolled and (row["op"] in _DICE or row["when"] == "good")):  # not the roll that made the debt
                 continue
+            if row.get("share_payment") and engine._active_intent and (actor.entity_id, row["feature_id"]) in engine._active_intent._shared_answers:
+                row = {**row, "reaction": False, "optional": True, "limit": None, "once": None, "ways": [{}], "then": {}}
             price = _price(actor, row)
             if price is None or not _qualifies(engine, actor, row, roller, context, roll) or not _matters(
                     engine, actor, row, roller, context, roll, [pair for pair in rows if (pair[0].entity_id, pair[1]["key"]) not in done]):
                 continue
             done.add(option)
-            if _accepts(engine, actor, row, roller, context, roll, price):
+            accepted = _accepts(engine, actor, row, roller, context, roll, price)
+            if (held := row.get("held")) and (accepted or row.get("consume") == "next"):
+                engine._update_condition_data(roller, held, {k: v for k, v in held.data.items() if k != "rewrite"}, row["feature_id"])
+            if accepted:
                 roll = _use(engine, actor, row, roller, context, roll, price)
                 rerolled = rerolled or row["op"] in _DICE
                 break  # the roll stands differently now: ask again from the start
@@ -552,16 +591,19 @@ def rewrite(engine: Any, roll: Any) -> Any:
 
 
 def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
-    """What the ability does once the roll has changed ("on a success, move 10 feet")."""
+    """What follows the changed roll ("team": an ally's or the user's; "opposite_replacement": 21 minus its new die)."""
     if event_type != "D20_REWRITTEN":
         return
+    from .event_filters import _in_state
     from .typed_reactions import _run_generic_effects
 
     payload = kwargs["payload"]
-    actor, row = next(pair for pair in _rows(engine)
-                      if pair[0].entity_id == payload["user_id"] and pair[1]["key"] == payload["rule"])
+    roller = engine.state.actors[payload["result"]["actor_id"]]
+    actor, row = engine.state.actors[payload["user_id"]], engine._rewriting_d20
     then = row.get("then") or {}
     effects = [*then.get("success" if payload["success"] else "failure", []), *then.get("always", [])]
+    if then.get("team") and actor.team_id == roller.team_id:
+        effects += then["team"]
     context = engine.d20_context() or {}
     if payload["success"] and then.get("success_by_5") and payload["result"]["total"] >= context["dc"] + 5:
         effects += then["success_by_5"]
@@ -571,9 +613,11 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     if payload["success"] and {*context.get("named", ()), *_origin(engine, context.get("source_id"))} & set(causes):
         effects += more
     if effects:
-        roller = engine.state.actors[payload["result"]["actor_id"]]
         source = engine.state.actors.get(context.get("source_actor_id"))
-        _run_generic_effects(engine, actor, source or roller, row, effects, recipient=None if roller is actor else roller,
+        if options := (row.get("menu") or {}).get("options"):
+            extra = [option for option in options if source and _in_state(engine, actor, source, option["other"])]
+            effects = [{**effect, "options": [*effect["options"], *extra]} if effect["type"] == "choose_effects" else effect for effect in effects]
+        _run_generic_effects(engine, actor, source or roller, row, effects, recipient=roller if roller is not actor or row.get("menu") else None,
                              attack_spec=context.get("spec"))
 
 
