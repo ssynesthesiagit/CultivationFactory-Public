@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, signs, standing, walls
+from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, sect, signs, standing, walls
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -82,6 +82,10 @@ BEHIND = "what is behind it comes out, by what somebody says or by what {name} g
 
 NEXT = """That matter is over and stays behind. The story goes on {when}: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
 HAND = """Then a new matter is at hand, and it cannot wait: {matter} Build it up for somebody who has never heard of any of it, in three paragraphs, 160 to 210 words together. First you tell outright who is there, what they are to each other and what has led up to this. Then what they do and say now. Last, what {name} can see of it for themselves: who wants what of them, what is in it for {name}, what it might cost, and why it has to be now. Nobody there recites terms or puts a choice into words. Stop before {name}, who is "you", answers.
+{record}"""
+AUDIENCE = """Then comes something that {name} will remember: since they have risen in the {sect}, whoever rules it wants to see them, for the first time. It happens like this, and you leave nothing of it out: {matter}
+What everybody there knows of {who}: {fame}
+Tell it for somebody who has never heard of any of it, in four paragraphs, 230 to 300 words together. First how {name} is sent for, what the others do when they hear it, and who {who} is: one deed of theirs that everybody knows, told outright. Then the way there, what {who} is doing, and what it is like to be looked at by them. Then the matter: {who} says outright and in plain words what has happened, what is to be decided and why, and what follows either way. All that {who} says above is said by {who} and by nobody else. Stop before {name}, who is "you", answers.
 {record}"""
 WANTS = "{matter} Let it be just as it stands there. If it does not go their way, {who} would sooner {how}. {whose}"
 REMEMBERS = """Write how {name}, who is "you", remembers that waking, out on the road and months later, and what they have learned to do with it since. 120 words at most, in two paragraphs. It is over and lies behind them; stop in the present, on the road."""
@@ -211,6 +215,15 @@ def whispered(scene) -> dict:
     return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}
 
 
+def audience(scene) -> tuple[str, dict, dict] | None:
+    """Whoever rules the house sends for somebody who has risen in it: as in ``_matter``."""
+    if not (ruler := sect.sent_for(scene)):
+        return None
+    head, name = scene.land["head"], scene.actor["name"]
+    return (AUDIENCE.format(name=name, sect=scene.land["sect"], who=head["name"], fame=head["fame"], matter=head["matter"].format(name=name), record=scene.person(ruler, True)), scene.world.thing(ruler["place"]),
+            {"behind": mortal.chance.choice(head["behind"]).format(name=name), "who": ruler["id"], "seen": True})
+
+
 def begins(scene, more: dict) -> list[dict]:
     """A new matter lies before the character: keep that it has been told, what is behind it, whether anybody has asked for them, and what lies between two people. Returns what the player should be told."""
     world = scene.world
@@ -220,6 +233,9 @@ def begins(scene, more: dict) -> list[dict]:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
     if "who" in more:  # they are there with it
         world.change(more["who"], place=scene.place["id"])
+    if "seen" in more:
+        sect.of(scene.actor)["seen"] = True
+        world.happened(f"{scene.land['head']['name']} has sent for {scene.actor['name']} and spoken with them.", place=scene.place["id"], region=scene.party["region"], reach="town", about=[scene.actor["id"], more["who"]])
     if "deal" in more:
         days.happens(world, more["deal"], world.now, scene.ids)
     return [forming.shows(scene.actor, more["form"])] if "form" in more else []
@@ -232,7 +248,7 @@ def onward(scene, told: str) -> dict:
     if walls.barred(scene):
         return {"left": 0, "leap": walls.dawn(scene)}
     (at, when), now = _when(scene), scene.world.now
-    text, place, more = hidden.corner(scene) or _matter(scene, told, at)
+    text, place, more = audience(scene) or hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
     ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + " " + signs.shape(scene, at)
@@ -363,7 +379,9 @@ def go(scene, leap: dict) -> list[dict]:
 
 def wakes(scene, marks: list[dict]) -> str:
     """What the morning brings to whoever has slept."""
-    text, _, more = _matter(scene, "", scene.world.now)
+    text, place, more = audience(scene) or _matter(scene, "", scene.world.now)
+    if "seen" in more:
+        scene.on_go(marks, place["name"])
     marks += begins(scene, more)
     return text
 

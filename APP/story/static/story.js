@@ -194,17 +194,24 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
   }
   settle();
   const chosen = houses.find(one => one.house === house), whose = one => `A ${one.size} ${one.order} at ${one.town}. It teaches ${new Intl.ListFormat("en").format(one.ways)}.`;
-  /** Every house of the land that takes new people, the largest first. */
+  /** Every house of the land that takes new people, the largest first: the sects and orders, or the great families. */
   const look = () => {
+    const kin = one => one.order === "clan", halves = [houses.filter(one => !kin(one)), houses.filter(kin)], list = el("ul", {}), which = el("div", { className: "act-row" });
+    const show = half => {
+      which.replaceChildren(...halves.map((all, at) => button(`${all.length} ${at ? "families" : "sects and orders"}`, () => show(at))));
+      which.children[half].ariaPressed = "true";
+      list.replaceChildren(...["vast", "great", "middling", "small"].flatMap(size => halves[half].filter(one => one.size === size)).map(one => el("li", {}, el("button", { type: "button", ariaPressed: String(one === chosen), onclick: () => { over.close(); anew({ spent, gate: one.house }); } },
+        el("strong", {}, one.sect), el("span", {}, one.known), el("span", { className: "muted" }, whose(one))))));
+      over.scrollTop = 0;
+    };
     const over = el("dialog", { className: "gates", ariaLabel: "The houses of this land" },
-      el("div", { className: "gates-head" }, el("h2", {}, `${houses.length} houses take new people`), button("Close", () => over.close(), "quiet")),
-      el("ul", {}, ["vast", "great", "middling", "small"].flatMap(size => houses.filter(one => one.size === size)).map(one => el("li", {}, el("button", { type: "button", ariaPressed: String(one === chosen), onclick: () => { over.close(); anew({ spent, gate: one.house }); } },
-        el("strong", {}, one.sect), el("span", {}, one.known), el("span", { className: "muted" }, whose(one)))))));
+      el("div", { className: "gates-head" }, el("h2", {}, `${houses.length} houses take new people`), button("Close", () => over.close(), "quiet"), which), list);
+    show(Number(kin(chosen)));
     over.addEventListener("close", () => over.remove());
     document.body.append(over); over.showModal();
   };
   const door = chosen && (start === "trial" || friend) && el("section", { className: "birth-gate" },
-    el("h2", {}, chosen.sect), el("p", { className: "muted" }, whose(chosen)), el("p", {}, chosen.known), el("p", {}, chosen.creed), el("p", {}, el("strong", {}, "The one law. "), chosen.law), el("p", {}, el("strong", {}, "The trial. "), chosen.trial),
+    el("h2", {}, chosen.sect), el("p", { className: "muted" }, whose(chosen)), el("p", {}, chosen.known), el("p", {}, chosen.creed), el("p", {}, el("strong", {}, `${chosen.head.name}, ${chosen.head.title}. `), chosen.head.fame), el("p", {}, el("strong", {}, "The one law. "), chosen.law), el("p", {}, el("strong", {}, "The trial. "), chosen.trial),
     !friend && houses.length > 1 && button(`Look at all ${houses.length} houses`, look));
   page.replaceChildren(el("section", { className: "birth" },
     el("div", { className: "birth-head" }, ...past ? [el("h1", {}, `You were ${past.name}`), el("p", {}, "You drank the bowl of forgetting and spilled all of it. Whoever is on this slip died tonight, and nobody has covered the face yet. You will remember everything and carry nothing. The 27 points in the six scores are yours to move.")]
@@ -449,7 +456,7 @@ function reading() {
     books.replaceChildren(el("legend", {}, alone ? "Three scriptures came down this road before you. You hear the first pages of one." : "The first pages of a scripture are read to you. Say which."),
       ...way().scriptures[path.chosen].map((one, at) => card("book", one.id, !at, one.name, el("span", {}, one.text.replace(`The ${one.name}`, "It").replace(/\b(the|a) cultivator\b/, "you")),
         el("span", { className: "muted" }, one.more ? `Room for ${2 * one.more} more ${PATHS[path.chosen].pool}, and it grows with your level.` : `Room for as much ${PATHS[path.chosen].pool} as anybody has.`))));
-    kit.replaceChildren(el("legend", {}, alone ? "This was kept for whoever came through. Take one." : "A new disciple is given one of these."),
+    kit.replaceChildren(el("legend", {}, alone ? "This was kept for whoever came through. Take one." : "Whoever is new there is given one of these."),
       ...Object.entries(kits[path.chosen]).map(([option, text], at) => card("kit", option, !at, at ? "Coin" : "Gear", el("span", {}, text))));
     arts();
   }
@@ -774,9 +781,9 @@ function standing() {
 /** The house that has taken the character in: what it owes them and they owe it, who teaches them, and what they have to answer for. */
 const ENDS = { fine: "a fine", work: "days of work that nobody wants to do", pain: "a beating", shame: "shame before everybody, and a rank lost", out: "the gate, for good" };
 function sect() {
-  const { name, order, size, creed, law, home, rank, wears, rights, stipend, month, next, turns, faults, called, master, masters, petition, eased, reads } = view.sect, idle = !document.querySelector("#composer").hidden && !view.you.storm && !view.standing?.errand, free = home && idle;
+  const { name, order, size, head, creed, law, home, rank, wears, rights, stipend, month, next, turns, faults, called, master, masters, petition, eased, reads } = view.sect, idle = !document.querySelector("#composer").hidden && !view.you.storm && !view.standing?.errand, free = home && idle;
   const small = text => el("p", { className: "muted" }, text), days = many => many === 1 ? "a day" : `${many} days`, task = one => [el("strong", {}, one.title), el("p", {}, one.about), small(`${one.place}, ${one.hours} hours. ${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`)];
-  return [el("header", {}, el("h2", {}, rank), small(`${name}, a ${size} ${order}. You wear ${wears}.`)), el("p", {}, rights),
+  return [el("header", {}, el("h2", {}, rank), small(`${name}, a ${size} ${order}. At its head: ${head}. You wear ${wears}.`)), el("p", {}, rights),
     el("section", { className: "group" }, el("h3", {}, "What is believed here"), el("p", {}, creed), el("p", {}, el("strong", {}, "The one law. "), law)),
     called ? el("section", { className: "group" }, el("h3", { className: "at-odds" }, `You are called before ${called.judge}`), el("p", {}, `Written down against you: ${faults.join("; ")}.`),
       el("p", {}, `You have ${days(called.days)} to come to ${the(called.at)}. It ends with ${ENDS[called.ends[0]]} if you own up, and as it stands with ${called.ends[0] === called.ends[1] ? "the same" : ENDS[called.ends[1]]}. Whoever stays away is judged without being heard.`),

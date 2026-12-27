@@ -52,6 +52,20 @@ At the very tip of the cape east of Hanwan a ship's burnt mast sticks up through
 - master | Boxer Feng Tanshi | The Puddle on the Pitch | A little man of 36 with long front teeth, who lets a small crab hang on to one knuckle until it tires. | He has held his ninth strike in his fist for six years. He promised to release it only in a bout with his teacher. The old man has lost the use of both legs.
 - master | Dame Ge Sea Fern | The Crow's Perch | Seventy-nine, thin as a peeled willow stick, with a fork of white hair over each ear. She speaks very softly indeed. | Her scars give the courses of every bolt that will fall on the cape in the coming year. She has learnt to change the smaller branches with a needle and a little pain.
 
+# Head
+## Pang Shulan
+The Shield of Hanwan | 22 | The Crow's Perch
+On a day when the sea comes over the wall, Pang Shulan walks up the wet tiles from the village with the men and women who have come to hire a sitter. It is easy to pick her out among them. Every fork of lightning on the cape bends towards her as she climbs. She wears the striped smock of a beginner, open at the neck where the black ferns meet. She is fifty and has been deaf since she was nineteen. When she turns to read a visitor's lips the great officers of the Hall step out of the way to give her a clear view.
+Her mother dried fish on the wall at Hanwan. In those days the Hall sold the first nine places on the ridge to merchants whose warehouses stood above the port. The fishermen took their chances. One evening Pang took all nine strikes on the wall whilst eight hundred boats came in through the storm. She lost her hearing that night. The crews carried her up to the Hall and stayed on the roof until the elders agreed to keep the harbour mouth clear for every boat. Sailors from the far end of the Empire know her by sight.
+Speaks: She asks for a speaker to stand where she can see their mouth and thanks them by name. She speaks in a firm, level voice. A frightened beginner may take her hand and spell out an answer in the palm. She asks a liar to face the person who will pay for the lie. She likes an argument and will fetch her own stool for a long one. She never lets an officer answer for a sailor.
+Wants: She wants the whole coast to have the same protection as the harbour. She means to bind every disciple who can hold a ninth strike to a stretch of shore for life. Her wife was the first to take a post and died on it last winter. Only Pang has read the last request she sent home, asking for a single night away to see her mother.
+- "Please turn the lamp towards your face. I have been waiting all day to hear your side."
+- "You counted the empty boats twice because you were afraid to tell me how few came back."
+- "I was very fond of your father. I still owe him for the coat they buried him in."
+# Audience
+## A barefoot officer comes along the nets and asks {name} to come up to the ridge. The older sitters unhook their feet and let them through. At the top of the pitch Pang Shulan is showing a farmer how to fasten a broken buckle with one hand. She gives him his belt and asks {name} to face her. "His mother has kept the harbour mouth clear for thirty years. Tonight she wants to go home to die. I need somebody to stand with her son in her place. He has never caught a bolt. You have. If you go you will have to take his share until he learns. You may come back as deaf as I am. I will pay you both the full fee and take your round myself. If you stay, his mother will serve until the last boat is home. He will wait with her. They have asked me to promise that she will see her own bed again. I cannot promise it."
+- The son has asked Pang to let him take his mother's post for life. She needs somebody who will bring him back if he begs to be released after the first strike.
+- His mother died at dawn holding the last storm off the boats. Pang has kept her standing with the charge in her hands and needs two people to take it before she can let her fall.
 # Ranks
 ## Roof Fry
 a blue and white striped smock with a slit up the back for the wind and a rod of thin copper

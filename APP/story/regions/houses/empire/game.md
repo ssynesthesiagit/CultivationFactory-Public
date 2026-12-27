@@ -51,6 +51,20 @@ Two inns face each other across a chalk line in the oak woods half a day above D
 - master | Marshal Pu Reed | The Great Board | A long woman of 48 with a broken nose and a green reed held level between her teeth when she inspects a line. | Through the soles of her feet she can feel a column circling the same hill each night. She needs help finding which move sent it there.
 - master | Shovel Uncle Ji | The Practice Wood | A cheerful fat man of 62 who wears a wreath of oak leaves and carries a spade sharpened on both edges. | For twelve autumns he has let a captured friend spend the last cold nights of his exile in a sheltered pit. This year his friend is bringing a wife.
 
+# Head
+## Cen Jingshu
+The First Hand | 18 | The Gallery of Fingers
+A man in a white summer gown comes down the steps among the spectators. At the sight of him the two captains step back from the rail. There is a sound of marching so loud that strangers look round for the army. It comes from under the feet of the person Cen Jingshu has chosen to address. One can feel through the boards how many men will have to walk if one gives an order here. The old man waits for the listener to get used to the weight of them. He has worn White for eighty years. Black elected him to his office.
+He used to carry stretchers for the army at Donglin. During the retreat from the eastern forts he saw a company turn and walk back into a fire each time a player on the hill repeated an opening. He climbed to the board and stood on the square himself. For nine days he held it while the wounded came down the road behind him. Then he made the players of both colours walk that road with the families looking for their dead. Since that march every general east of Donglin sends him the route of an army before it sets out.
+Speaks: Give him a clear carrying voice and time to hear the answer. He asks for distances in days on foot. To a frightened recruit he offers the chance to show him on the board. A general caught lying must bring the last man in the column to give his own account. He welcomes a correction and always names the person who made it. He never finishes another person's sentence, however long the pause. He knows precisely what a promise costs here.
+Wants: He wants the eastern roads closed to every army until its foot soldiers vote to march. He can do it by occupying the right squares with players pledged to stay for life. His wife took the first square. For twenty years he brought her meals and last winter she died there. Only he knows that in her last week she asked to be taken off and he refused.
+- "Please count the journey back as well. Most of them have homes."
+- "You knew your men would run. You took a horse."
+- "I heard what you promised her. I shall stay here until you get back."
+# Audience
+## A Foot in White comes running to fetch {name} from the practice ground. Both files break ranks to let them through. They go up the back stair to the gallery where Cen Jingshu is reading out a letter to a blind man. When he finishes, he folds the paper along its old creases and gives it back. "His daughter stands on the square that keeps the northern army out of our valley. She promised to stay until another player took her place. Her father is going home today and she wants to walk him there. You are the only player of her colour still free to move this turn. Will you take her place until she gets back? You will have your meals brought to you. You may have to stand there for the rest of your life. She is free to stay at home once you relieve her. If you refuse, I shall send her father home with a guide and she will keep her square." The old man holds out the letter for {name} to read.
+- The daughter has written that she will never return. Cen wants a volunteer who understands the whole cost and will translate the letter if asked.
+- The daughter plans to return with a company of volunteers to take turns on the square. Cen wants to know whether an ordinary player will trust her before he lets her recruit them.
 # Ranks
 ## Foot
 a short sleeveless coat in the colour that took them and half a wooden man hung at the breast

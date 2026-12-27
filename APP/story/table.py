@@ -812,7 +812,7 @@ class Table:
         else:
             host = land["host"].split(",")[0]
             came = f"{name} has passed. {land['host']}, gave them {belongs['gives']}"
-            then = f"Then {host} {belongs['enters']} and hands over what a new disciple gets: {given}. {name} stands in {belongs['mat']} in {belongs['wears']}, one of the new ones."
+            then = f"Then {host} {belongs['enters']} and hands over what everybody gets who is new there: {given}. {name} stands in {belongs['mat']} in {belongs['wears']}, one of the new ones."
             self.world.happened(f"{name} passed the trial of the {land['sect']} and was taken in.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
             scene.on_go(marks, belongs["mat"])
         for item in gear:

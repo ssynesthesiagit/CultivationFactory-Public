@@ -93,17 +93,18 @@ def kept(world, region: str, name: str, about: str, keeper: str, own: dict) -> d
 def settle(world, key: str) -> None:
     """The standing places, people and factions of a land or of one of its houses, as their file has them today. Whatever happened to them stays."""
     land = mortal.region(key)
-    masters = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in sect.texts(key)["masters"]}
-    rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in land["people"]] + [("faction", row, None) for row in land["factions"]]
+    masters, head = sect.texts(key)["masters"], land["head"]
+    own = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in masters} | {head["name"]: {"dao": masters[0]["way"], "level": head["level"], "rules": True}}
+    rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, None) for row in land["factions"]]
     with world.saving():
         for kind, row, where in rows:
             if not (found := _same(world, kind, land["key"], row["name"])):
                 world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", land["key"], where)["id"], region=land["key"],
-                          data=({"wares": row["wares"]} if "wares" in row else {}) | masters.get(row["name"], {}))
+                          data=({"wares": row["wares"]} if "wares" in row else {}) | own.get(row["name"], {}))
             elif found["about"] != row["about"]:
                 world.change(found["id"], about=row["about"])
-            if found and found["data"].get("dao") != masters.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
-                world.change(found["id"], data={**found["data"], **masters[row["name"]]})
+            if found and found["data"].get("dao") != own.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
+                world.change(found["id"], data={**found["data"], **own[row["name"]]})
 
 
 def there(world, region: str, road: dict) -> dict:

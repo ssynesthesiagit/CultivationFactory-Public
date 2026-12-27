@@ -63,7 +63,7 @@ EASIER = {"FITS": 4, "AGAINST": -4, "NEITHER": 0}
 @lru_cache(maxsize=None)
 def texts(key: str) -> dict:
     """What the file of a land says about its house, or a house's own page."""
-    parts = houses.page(key) if "/" in key else houses.parts(book.REGIONS / f"{key}_sect.md")
+    parts = houses.page(key)
     rows = lambda part: [(title, *text.strip().split("\n")) for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", parts[part], re.M | re.S)]
     said = lambda lines: {key: text for key, _, text in (line.removeprefix("- ").partition(": ") for line in lines)}
     masters, (court, how, *steps) = [], rows("Called to account")[0]
@@ -81,7 +81,7 @@ def texts(key: str) -> dict:
 
 def gates() -> list[dict]:
     """For the front page: the lands where one can be born, and in each the houses whose trial one can take, its own first."""
-    gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"],
+    gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"], "head": {key: land["head"][key] for key in ("name", "title", "fame")},
                          "ways": [each["way"].removeprefix("Way of ") for each in texts(land["house"])["masters"]]}
     return [{**{key: mortal.region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "starts")}, "houses": [gate(mortal.region(each)) for each in (land, *houses.every(land))]} for land in mortal.LANDS]
 
@@ -333,6 +333,13 @@ def raised(scene, name: str, done: bool) -> list[dict]:
     return [{"type": "got", "text": f"{one['name']} is {name} now: {STIPEND[has['court']]} merit a month, and more on the shelf"}]
 
 
+def sent_for(scene) -> dict | None:
+    """Whoever rules the house, if they still have to see the character: everybody who has risen in it is sent for, once."""
+    has = of(scene.actor)
+    ruler = scene.world.named(scene.land["head"]["name"], "person") if has and has["court"] and "seen" not in has and home(scene) else None
+    return ruler if ruler and not ruler["state"] else None
+
+
 # A master
 
 def _master(world, one: dict) -> dict | None:
@@ -536,7 +543,7 @@ def view(scene) -> dict | None:
     errand = lambda row: {key: row[key] for key in ("title", "place", "hours", "danger")} | {"about": row["about"].format(name=one["name"], mate="whoever comes along")}
     shown = lambda master: {key: master[key] for key in ("id", "name", "place", "way", "level", "takes")}
     weight, land = sum(weight for _, weight in has["faults"]), mortal.region(one["data"]["sect"])
-    return {**{key: land[key] for key in ("order", "size", "creed", "law")}, "name": land["sect"], "home": here, "rank": rank(one)["name"], "wears": rank(one)["wears"], "rights": rank(one)["rights"], "stipend": STIPEND[has["court"]],
+    return {**{key: land[key] for key in ("order", "size", "creed", "law")}, "name": land["sect"], "head": f"{land['head']['name']}, {land['head']['title']}", "home": here, "rank": rank(one)["name"], "wears": rank(one)["wears"], "rights": rank(one)["rights"], "stipend": STIPEND[has["court"]],
             "month": {"days": max(1, has["month"][0] - today), "done": has["month"][1], "owed": OWED},
             "next": has["court"] < len(RAISED) and {"name": _texts(one)["ranks"][has["court"] + 1]["name"], "lacks": lacks, "wait": max(0, has["tested"] - today), "test": next(map(errand, tests(scene).values()), None)},
             "turns": [{key: turn[key] for key in ("title", "about", "place", "hours", "skill")} | {"pays": _pays(turn)} for turn in roster(scene)] if here else [],

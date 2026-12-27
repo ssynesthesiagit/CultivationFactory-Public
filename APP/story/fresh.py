@@ -45,7 +45,7 @@ MATTERS = {
     "Anywhere": ("it may happen anywhere in this land, in a town as well as beside a road, so it names no place", WHO),
     PAST: ("something out of {{name}}'s own past has caught up with them. It has to be true of anybody, whatever home and family they come from, so leave open what cannot be known", WHO),
     "A town": ("it happens in a town of this land. It may be any of them, so the town has no name", WHO),
-    "The sect": ("it happens inside the {sect}, where {{name}} is one of the lowest disciples and has to work, bow and compete", WHO),
+    "The sect": ("it happens inside the {sect}, where {{name}} is one of the lowest and has to work, bow and compete", WHO),
     "The road": ("it happens on a road of this land, days away from any town", WHO),
     "Ashore": ("it is the first hour of {{name}} in this land. They come from another land, and do not know how anything is done here", WHO),
     "In a stone": ("{{name}} has bought a rough stone and had it sawn open in front of people, and this is what has come out of it, alive or as good as alive", WHO),
@@ -54,7 +54,7 @@ ERRAND = """An errand is a piece of work that somebody can take on for an evenin
 The first line is what is to be done, as an order of three to seven words. Below it stands what people say of it: one or two sentences, 45 words at most, what is to be done there and what is odd about it, so that one would like to know more. It names no pay.
 Then come three lines. Each is one thing that may be wrong with it, which nobody has been told, 15 to 35 words, and each would make it another story: something that is there, and what it wants of whoever has taken the work."""
 ERRANDS = {
-    "duties": "a duty of the {sect}, which its lowest disciples are given for merit",
+    "duties": "a duty of the {sect}, which its lowest are given for merit",
     "jobs": "a job for people with a little qi and no papers, paid in gold and never spoken of",
     "town": "a job in some town of this land for a stranger with a little qi. It may be any of the towns, so the town has no name",
     "openings": "something that opens or can be reached for a single day and then for nobody again, and everybody with qi and a rope is on the way there"}

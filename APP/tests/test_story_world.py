@@ -1798,6 +1798,23 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     seen = look()["sect"]
     assert (seen["rank"], seen["stipend"], look()["standing"]["costs"]["chamber"]["text"]) == ("Inner Disciple", 50, "15 merit") and any("Make good the difference" in asked for asked in play.asked[-4:])
 
+    # Whoever rules the house sends for somebody who has risen in it, once
+    puts(month=[today() + 30, 3], turns=[0, []])
+    play.act(who, *told)  # the word that they were called is still to come
+    head, calls = mortal.region("empire")["head"], []
+    with monkeypatch.context() as patch:
+        patch.setattr(pace, "left", LEFT)
+        for _ in range(2):
+            scene_is(play, who, 1)
+            seen = play.act(who, "That is settled.", "Somebody waits.", told[1])
+            calls.append((seen["place"]["name"] == head["at"], head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2]))
+    assert calls[0] == (True, True) and not calls[1][1] and world.thing(who["party"])["data"]["behind"]
+    with world.saving():  # and it can come with the morning
+        world.change(who["player"], data=data() | {"house": {key: kept for key, kept in data()["house"].items() if key != "seen"}})
+        world.change(who["party"], place=world.named("Disciples' Terrace", "place")["id"])
+    seen = play.act(who, *told, kind="sleep")
+    assert (seen["place"]["name"], data()["house"]["seen"]) == (head["at"], True) and head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2]
+
     # A master: whom they take, what they teach, ask and forbid, and how they leave
     kuang = world.named("Senior Sister Kuang", "person")["id"]
     with world.saving():
@@ -2519,6 +2536,7 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
     kind, spots = land["standing"]["disciple"], {one["name"] for one in land["places"]}
     assert (seen["sect"]["name"], seen["standing"]["clerk"], seen["standing"]["at"]) == (land["sect"], kind["clerk"], kind["at"])
     assert {one["place"] for one in seen["standing"]["board"]} <= spots and {one["title"] for one in seen["caves"]["rooms"]} == {*caves.every("empire/bells")}
+    assert all(land["head"]["at"] in {one["name"] for one in land["places"]} and len(land["head"]["behind"]) == 2 for land in map(mortal.region, every_house()))
     held = comes(play, who, "bouts")
     assert held["name"] == kind["bouts"]["name"] and f"{great.counted(kind['bouts']['field'])} go in" in held["about"].lower()
 

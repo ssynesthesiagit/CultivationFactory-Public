@@ -90,6 +90,8 @@ def begin(one: dict, embed, others: list[str]) -> None:
     near = net["raised.means"] @ np.array(meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)[0])
     own.update(background=str(net["raised"][near.argmax()]), age=aged(one["about"]), dao=own.get("dao") or mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
     own.update(older=[], being=_made(own))
+    if "rules" in own:  # what made them stands on the page of their house
+        return
     whose = ("", own["background"], dao.every()[own["dao"]]["key"])
     for stage, count in (("child", 1 if own["age"] < 15 else 2), ("young", own["age"] >= 15), ("grown", (own["age"] >= 24) + (own["age"] >= 38)), ("lately", 1)):
         every = {year["when"]: year for year in years() if year["age"] == stage and year["of"] in whose}
