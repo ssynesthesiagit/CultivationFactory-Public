@@ -15,10 +15,10 @@
    "effects": [
     {
      "type": "gain_resource",
+     "resource_id": "cp",
      "applies_to": "self",
      "flat": 0,
-     "formula": "pb",
-     "evidence": "regain CP"
+     "formula": "pb"
     }
    ],
    "options": null,

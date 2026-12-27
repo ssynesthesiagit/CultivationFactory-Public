@@ -2,8 +2,7 @@
 
 A typed effect row names its kind (``{"type": "end_effect", ...}``). The built-in blocks live in
 ``typed_executor.BLOCKS``; every other kind the engine resolves is listed in ``EFFECTS`` with the function
-that runs it (``handler(ctx, row)``). A kind in neither table is shown to the GM as a rider
-(``typed_executor.block_rider``).
+that runs it (``handler(ctx, row)``). A kind in neither table does nothing by itself: the module it is written for reads the row.
 
 ``HARMFUL`` is the harm a kind declares for ``effect_harm.classify_effect``: True harmful, False beneficial
 or harmless. A kind it does not list is unclassified (None) and the row's own words decide. No engine kind

@@ -174,7 +174,7 @@ def cast_all(engine: Any) -> None:
                 cast(engine, actor, bundle)
             except Exception as exc:  # noqa: BLE001 -- a buff that fails is the GM's, not the end of the fight
                 engine._append_event("GM_RIDER", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
-                                     payload={"rider": "A buff cast before the fight did not take effect; the GM applies it.",
+                                     payload={"rider": "A buff cast before the fight did not take effect.",
                                               "error_type": type(exc).__name__})
     finally:
         engine._ext_in_event = held

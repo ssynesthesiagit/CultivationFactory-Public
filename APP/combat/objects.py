@@ -1161,9 +1161,6 @@ def object_action(engine: Any, actor: Any, action: Any, obj: Any, candidate: Any
         engine._start_concentration(actor, action.source_definition_id)
     menus = [item for item in typed.get('effects') or [] if item.get('type') == 'menu']
     typed_executor.run_effects(ctx, [*menus, *effects])
-    riders = [" ".join(str(text).split()) for text in typed.get("riders") or [] if str(text).strip()]
-    if riders:
-        ctx.rider(" / ".join(riders)[:1200])
     from .paid_relocation import technique_completed
     technique_completed(ctx)
     return True

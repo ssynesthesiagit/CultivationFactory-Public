@@ -21,5 +21,5 @@ def seal_trigger_events(mechanics: dict[str, dict], readings: dict[tuple[str, st
         row = readings.get((key, trigger_hash))
         if row is not None:
             activation["trigger_events"] = copy.deepcopy(row.get("events") or [])
-            activation["trigger_qualifiers"] = trigger_qualifiers(activation.get("trigger"), activation.get("trigger"),
+            activation["trigger_qualifiers"] = trigger_qualifiers(activation.get("trigger"),
                                                                mechanic.get("use_limit"))

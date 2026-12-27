@@ -9716,6 +9716,7 @@
            "price": [
             {
              "type": "spend_resource",
+             "resource_id": "cp",
              "applies_to": "target",
              "formula": "pb"
             },

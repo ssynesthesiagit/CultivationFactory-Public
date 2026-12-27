@@ -2577,18 +2577,18 @@
      "type": "healing"
     },
     {
+     "type": "gain_resource",
+     "resource_id": "cp",
      "ability": "none",
      "applies_to": "self",
      "condition": "none",
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74",
      "flat": 1,
      "formula": "none",
      "on": "",
-     "origin": "model_v2",
-     "type": "gain_resource"
+     "origin": "model_v2"
     },
     {
      "ability": "none",
@@ -2619,22 +2619,7 @@
       "undead",
       "possessing spirit"
      ],
-     "effects": [
-      {
-       "ability": "none",
-       "applies_to": "self",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:74",
-       "flat": 1,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "spend_resource"
-      }
-     ]
+     "effects": []
     }
    ],
    "duration": {

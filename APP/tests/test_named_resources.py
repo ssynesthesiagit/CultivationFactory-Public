@@ -35,7 +35,7 @@ AUTHORITY = {
     "mechanics": {
         # A generator: free, own hit, once per round.
         "HUNGER": _mechanic("HUNGER", "Hunger", "no_action",
-                            [{"type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "gain 1 Devoured Essence"}],
+                            [{"type": "gain_resource", "applies_to": "self", "flat": 1, "resource_id": "resource:named.devoured_essence"}],
                             trigger="Once per round, after you hit a hostile creature"),
         # A cost in the named pool is paid, not dropped.
         "FEAST": _mechanic("FEAST", "Feast", "bonus_action", [{"type": "temp_hp", "applies_to": "self", "flat": 5, "evidence": "gain 5 temporary HP"}],
@@ -43,7 +43,7 @@ AUTHORITY = {
         # A later gain: "when it drops to 0 HP, gain 1 Devoured Essence" (Demon Mark).
         "MARK": _mechanic("MARK", "Demon Mark", "bonus_action",
                           [{"type": "gain_resource", "applies_to": "self", "flat": 1, "deferred": True,
-                            "evidence": "when it drops to 0 HP, gain 1 Devoured Essence"}]),
+                            "resource_id": "resource:named.devoured_essence"}]),
     },
 }
 ACTOR = "actor:factory.named_resources"

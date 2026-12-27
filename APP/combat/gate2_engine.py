@@ -1299,7 +1299,7 @@ class Gate2Engine:
         try:
             self._record_event("GM_RIDER", "system:combat.action",
                                actor_id=intent.actor_id, trigger_or_intent_id=intent.intent_id,
-                               payload={"rider": refused.diagnostic.explanation, "automated": True})
+                               payload={"rider": refused.diagnostic.explanation})
         finally:
             self._transaction_id, self._transaction_result_version = previous
 
@@ -3835,7 +3835,7 @@ class Gate2Engine:
         blocked_cp = amount > 0 and resource_id in CP_POOLS and regain_barred(self, actor, source_id)
         if blocked_cp:
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
-                               payload={"automated": True, "rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
+                               payload={"rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
             return
         if resource_id in CP_POOLS:
             amount = regained(actor, amount)

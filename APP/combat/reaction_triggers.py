@@ -372,16 +372,10 @@ _OTHERS_TOO = re.compile(r"\byou or\b|\ballies\b|\ban ally\b|\bwilling creature\
 _YOU_OR_ALLY = re.compile(r"\byou or (?:an? |another |one )?(?:ally|allies)\b", re.I)
 
 
-def trigger_qualifiers(trigger: str | None, printed: str | None, use_limit: str | None) -> dict[str, Any]:
-    """Shared compiler/builder fallback qualifiers, derived before presentation edits.
-
-    factory_compiler consumes these alongside reviewed events; the authority
-    sealer stores them for every reviewed trigger. Preserve the legacy split:
-    an evidence-derived generator cue supplies resource/zone and once gates,
-    while the printed trigger supplies self/movement/hearing qualifications.
-    """
+def trigger_qualifiers(trigger: str | None, use_limit: str | None) -> dict[str, Any]:
+    """What a trigger's words ask beside its event: the builder stores it with every reviewed trigger, the compiler reads it."""
     plain = classify_trigger(trigger)
-    text = str(printed or "")
+    text = str(trigger or "")
     limit = f"{trigger or ''} {use_limit or ''}"
     once = ("round" if re.search(r"\bonce (?:per|each) round\b|\bonce_per_round\b|\bthe first time each round\b", limit, re.I)
             else "turn" if re.search(r"\bonce (?:per|each|on each of your) turns?\b|\bonce_per_turn\b|\bthe first time each turn\b", limit, re.I)

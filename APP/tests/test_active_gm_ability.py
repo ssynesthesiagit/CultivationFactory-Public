@@ -1,5 +1,4 @@
-"""A lasting ability whose effects the GM applies leaves a marker on its user for its duration (owner 2026-09-29: Court of
-Measured Openings was cast and nothing showed it was up)."""
+"""A lasting ability that does nothing in the fight itself still shows on its user for as long as it lasts."""
 
 from combat import typed_executor
 from tests.test_effect_durations import _ctx, _end_turn, _fight
@@ -10,7 +9,7 @@ def _cast(engine, me, duration, effects=(), riders=("Court of Measured Openings 
     ctx.typed["riders"] = list(riders)
     ctx.typed["effects"] = list(effects)
     first = len(engine.events)
-    typed_executor._mark_lasting_gm_ability(ctx, first, list(riders))
+    typed_executor._mark_lasting_ability(ctx, first)
     return [c for c in me.conditions.values() if c.condition_id == typed_executor.ACTIVE_ABILITY]
 
 

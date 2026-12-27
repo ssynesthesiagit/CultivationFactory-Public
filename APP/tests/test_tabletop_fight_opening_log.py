@@ -167,15 +167,9 @@ def test_a_buff_cast_before_the_fight_still_says_what_it_cost_and_whether_it_wor
     sight_effect = next(effect for effect in authority["mechanics"][NIGHT_SIGHT]["effects"]
                         if effect["type"] == "advantage")
     assert [row["summary"] for row in warned] == [
-        f"{NAMES[ME]}'s Night-Sight Meridian on {NAMES[ME]}: additional effect reminder. "
-        "Resolve only effects that the recorded outcomes have not already applied. "
-        f"Rule reminder: Advantage on {sight_effect['on']}.",
-        f"{NAMES[FOE]}'s Prefight on {NAMES[FOE]}: additional effect reminder. "
-        "Resolve only effects that the recorded outcomes have not already applied. "
-        "Rule reminder: A buff cast before the fight did not take effect.",
+        f"Night-Sight Meridian: Advantage on {sight_effect['on']}",
+        "A buff cast before the fight did not take effect.",
     ]
-    assert all("Resolve only effects that the recorded outcomes have not already applied." in row["summary"]
-               for row in warned)
     failed = [event for event in genesis["initial_events"] if event.get("payload", {}).get("error_type")]
     assert len(failed) == 1 and failed[0]["payload"]["error_type"] == "CombatGate1Error"
     assert all("CombatGate1Error" not in row["summary"] for row in rows)

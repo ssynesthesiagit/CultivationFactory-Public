@@ -1036,9 +1036,6 @@
            "duration": "instant"
           }
          ]
-        },
-        {
-         "type": "rider"
         }
        ],
        "on_success": [

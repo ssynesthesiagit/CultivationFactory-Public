@@ -52,7 +52,6 @@ PALM = {
         ],
         "on_success": [{"type": "half_damage"}, {"type": "forced_movement", "distance_ft": 10, "direction": "away"}],
     }],
-    "riders": ["Temporary Barriers take double damage."],
     "numbers": {"pb": 6, "save_dc": 30, "attack_bonus": 9, "key_mod": 4},
     "duration": {"kind": "instant"},
 }
@@ -128,7 +127,6 @@ def test_a_typed_save_ability_runs_from_data():
     assert target.current_hp + target.temporary_hp < hp_before or not target.active
     assert any(c.condition_id == "condition:typed.prone" for c in target.conditions.values()) or not target.active
     assert target.position != position_before or not target.active
-    assert any(e.event_type == "GM_RIDER" and e.payload.get("rider") == "Temporary Barriers take double damage." for e in engine.events)
 
 
 def _condition_rule_actor(rule=None, *, instance="c", source="b", condition="condition:typed.synthetic"):
@@ -321,15 +319,7 @@ def test_the_history_feed_spells_out_typed_ability_events():
     rows = format_history_feed(events, [], post_state={}, actor_names={"a": "Lian Feng", "b": "Wu Yun"},
                                definition_names={"action:typed.x.palm": "Mountain Palm", "action:typed.x.mend": "Mend"})
     text = [row["summary"] for row in rows]
-    # Every expected word comes from this synthetic event and the renderer's
-    # fixed framing, rather than private source/rules prose. Keep the complete
-    # equality check while distinguishing that framing from the fixture rider.
-    expected_rider = events[0]["payload"]["rider"]
-    expected_summary = (
-        "Lian Feng's Mountain Palm on Wu Yun: additional effect reminder. "
-        "Resolve only effects that the recorded outcomes have not already applied. "
-        "Rule reminder: " + expected_rider)
-    assert text[0] == expected_summary
+    assert text[0] == "Mountain Palm: " + events[0]["payload"]["rider"]
     assert "healed Lian Feng for 7; HP 10 → 17" in text[1]
     assert "automatically failed the DEX save against Mountain Palm" in text[2]
     assert all("not recorded" not in line for line in text)

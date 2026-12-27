@@ -27753,9 +27753,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "target",
-       "formula": "pb",
-       "evidence": "cp"
+       "formula": "pb"
       }
      ],
      "by": "team",
@@ -27854,9 +27854,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "target",
-       "formula": "pb",
-       "evidence": "cp"
+       "formula": "pb"
       }
      ],
      "on": "team",
@@ -27956,9 +27956,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "target",
-       "formula": "pb",
-       "evidence": "cp"
+       "formula": "pb"
       }
      ],
      "by": "self",
@@ -27977,9 +27977,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "target",
-       "formula": "pb",
-       "evidence": "cp"
+       "formula": "pb"
       }
      ],
      "on": "team",
@@ -121194,6 +121194,7 @@
            "effects": [
             {
              "type": "spend_resource",
+             "resource_id": "cp",
              "applies_to": "target",
              "flat": 3
             },
@@ -180697,9 +180698,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "target",
-       "formula": "pb",
-       "evidence": "cp"
+       "formula": "pb"
       },
       {
        "type": "gain_resource",

@@ -18,9 +18,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "self",
-       "flat": 1,
-       "evidence": "cp"
+       "flat": 1
       }
      ]
     }
@@ -230,9 +230,9 @@
         "effects": [
          {
           "type": "gain_resource",
+          "resource_id": "cp",
           "applies_to": "self",
-          "flat": 2,
-          "evidence": "cp"
+          "flat": 2
          }
         ]
        },
@@ -251,9 +251,9 @@
         "effects": [
          {
           "type": "gain_resource",
+          "resource_id": "cp",
           "applies_to": "self",
-          "flat": 1,
-          "evidence": "cp"
+          "flat": 1
          }
         ]
        }
@@ -366,9 +366,9 @@
      "effects": [
       {
        "type": "gain_resource",
+       "resource_id": "cp",
        "applies_to": "self",
-       "flat": 1,
-       "evidence": "cp"
+       "flat": 1
       }
      ]
     },

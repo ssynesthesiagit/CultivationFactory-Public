@@ -176,13 +176,12 @@ def effect_kinds(value):
 
 
 def test_every_typed_effect_has_code_that_reads_it():
-    """An effect in neither table of handlers only prints its rule in a fight, and the ability must not claim more."""
+    """A kind in neither table of handlers does nothing in a fight, unless another module reads the row it stands in."""
     from combat.effect_kinds import EFFECTS
     from combat.typed_executor import BLOCKS
 
     # filled in when the character is built, or read by the row they stand in
-    elsewhere = {"same_effects", "area_talents", "general_skill_expertise", "move_through", "summon_takes", "$gain",
-                 "rider"}  # the printed rule and nothing else
+    elsewhere = {"same_effects", "area_talents", "general_skill_expertise", "move_through", "summon_takes", "$gain"}
     records = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]
     kinds = set(effect_kinds([record.get("effects") or [] for record in records.values()]))
     assert kinds - BLOCKS.keys() - EFFECTS.keys() == elsewhere
