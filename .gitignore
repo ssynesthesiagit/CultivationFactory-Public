@@ -74,7 +74,6 @@ browser_profiles/
 chromium-profile/
 downloads/
 screenshots/
-WindowsBuildOutput/
 *.log
 
 # The fixed bundled Lemonade runtime is source-controlled.  Its mutable
