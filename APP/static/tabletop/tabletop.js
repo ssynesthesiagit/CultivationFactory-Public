@@ -2176,15 +2176,23 @@ function pickObjectInSquare(object, clickedId) {
 // function so the two answers cannot drift apart (Shatter Earth on a character's square).
 function targetChoiceAt(cell) {
   const targeting = app.targeting;
-  const area = targeting.areas.find(option => option.area.center.x === cell.x && option.area.center.y === cell.y);
-  const destination = targeting.destinations.find(option => option.destination.x === cell.x && option.destination.y === cell.y);
+  const here = place => place.x === cell.x && place.y === cell.y;
+  const areas = targeting.areas.filter(option => here(option.area.center));
+  const destinations = targeting.destinations.filter(option => here(option.destination));
   const occupant = actors().find(actor => actor.active && actor.position.x === cell.x && actor.position.y === cell.y);
-  if (occupant && targeting.byTarget.has(occupant.entity_id) && !area) return {targetId: occupant.entity_id};
-  const object = !occupant && !area && !destination
+  if (occupant && targeting.byTarget.has(occupant.entity_id) && !areas.length) return {targetId: occupant.entity_id};
+  const object = !occupant && !areas.length && !destinations.length
     && (app.state?.objects || []).find(row => objectOn(row, cell.x, cell.y) && targeting.byTarget.has(row.id));
   if (object) return {object};
-  const option = area || destination;
-  return option ? {option, area: Boolean(area)} : null;
+  const options = areas.length ? areas : destinations;
+  return options.length ? {options, area: Boolean(areas.length)} : null;
+}
+
+// One square at several heights: which one is the player's to say.
+function atHeight(option) {
+  const {z} = option.area?.center || option.destination;
+  const reached = (option.reaches || []).map(id => actorById(id)?.display_name).filter(Boolean);
+  return {...option, label: (z ? `${z * 5} feet above ground` : "At ground level") + (reached.length ? `: reaches ${reached.join(", ")}` : "")};
 }
 
 // Commit the answer targetChoiceAt found. `clickedId` is the token the pointer landed on, when there was one,
@@ -2199,7 +2207,8 @@ function takeTargetChoice(choice, clickedId = null) {
   app.targeting = null;
   hint(null);
   closeChoice();
-  return targeting.resolve(act(choice.option.candidate_id));
+  return targeting.resolve(choice.options.length === 1 ? act(choice.options[0].candidate_id)
+    : chooseFromList(targeting.group, choice.options.map(atHeight)));
 }
 
 // A door says how it stands and offers what may be done with it. The menu lists only which door actions there are;

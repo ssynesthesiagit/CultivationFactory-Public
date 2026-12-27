@@ -250,6 +250,22 @@ test("an area aimed at an occupied square wins over the creature target there, a
   assert.equal(app.targeting, null);
 });
 
+// The map took the ground square under a flyer without a word, and the technique struck nobody.
+test("a square that may be aimed at several heights asks which one", async () => {
+  const {app, calls, context} = harness();
+  runInNewContext(declaration("atHeight"), context);
+  const at = (candidate_id, z, reaches) => ({candidate_id, target_ids: [], reaches, area: {center: {x: 5, y: 2, ...(z ? {z} : {})}}});
+  context.actorById = id => ({display_name: id});
+  let asked;
+  context.chooseFromList = async (group, options) => { asked = options; return true; };
+  app.targeting = {group: {label: "Toxic Cloud"}, hintText: "choose", byTarget: new Map(),
+    areas: [at("ground", 0, []), at("air", 3, ["Flyer"])], destinations: [], resolve: () => {}};
+  context.board = {cellAt: () => ({x: 5, y: 2})};
+  context.onTokenClick("Flyer", {clientX: 10, clientY: 20});
+  assert.deepEqual(Array.from(asked, row => row.label), ["At ground level", "15 feet above ground: reaches Flyer"]);
+  assert.deepEqual(calls, []);
+});
+
 test("roster selection invalidates a cached target while an untouched combo can retain it", () => {
   const {app, context} = harness();
   assert.deepEqual(Array.from(context.preferredTargets()), ["old-target"]);

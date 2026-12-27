@@ -102,6 +102,15 @@ def exhaustive():
         _QUERY.reset(token)
 
 
+def reaching(action, rows):
+    """An aim at a square is an aim at whoever is there, however high: a height that catches nobody is left out where another
+    height of the same square catches somebody. An area that stays may be laid at any height."""
+    if (action.parameters.get('typed') or {}).get('zone_spec'):
+        return rows
+    struck = {_spot(row.destination)[:2] for row in rows if row.metadata.get('creatures_in_area')}
+    return [row for row in rows if row.metadata.get('creatures_in_area') or _spot(row.destination)[:2] not in struck]
+
+
 def representative(engine, actor, action, candidate, *, intent=None):
     """Return a legal placeholder, or None; absent query preserves enumeration."""
     if not _QUERY.get() or intent is not None:
@@ -445,11 +454,14 @@ def resolve(engine, actor, action, root, intent):
                 raise ValueError('Choose a legal square to use this action')
     from .gate2_engine import whereabouts
 
+    def reached(row):
+        names = [engine.state.actors[who].display_name for who in row.metadata.get('creatures_in_area') or ()]
+        return f": reaches {', '.join(names)}" if names else ''
     selected = needle.ask(engine, intent, 'placement:' + intent.intent_id, actor,
         CHOICE, list(by_id), name=action.display_name,
         space_areas=area_previews(engine, actor, action, rows),
         preferred=preferred,
-        labels={key: whereabouts(actor, row.destination).capitalize()
+        labels={key: whereabouts(actor, row.destination).capitalize() + reached(row)
                 + (f' — {row.display_name.split(" — ", 1)[1]}' if ' — ' in row.display_name else '')
                 for key, row in by_id.items()},
         prompt=f'Choose a square for {actor.display_name} to use {action.display_name}.',
