@@ -5,9 +5,10 @@ from concurrent.futures import Future
 from pathlib import Path
 from threading import Lock
 
+from app.static_build import stamp_source
 from combat.busy import busy
 from fastapi import Body, FastAPI, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import gm, models, mortal, own, sect, slip, voice
@@ -56,7 +57,8 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.get("/story", include_in_schema=False)
     def page():
-        return FileResponse(STATIC / "index.html")
+        """The address of its code names the build, so that a page which is older than the game knows it (story.js, call)."""
+        return HTMLResponse(stamp_source((STATIC / "index.html").read_text(encoding="utf-8"), app.state.static_build.build, ".html"))
 
     @app.get("/api/story")
     def home() -> dict:

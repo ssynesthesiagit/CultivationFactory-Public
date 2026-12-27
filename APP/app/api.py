@@ -749,7 +749,7 @@ def create_app(
     app.include_router(match_routes(seats, route_class=fights.route_class()))
 
     # Per-deploy stamps on table pages and modules, and the build id every response carries (see app/static_build.py).
-    static_build = StaticBuild(settings.root_dir)
+    static_build = app.state.static_build = StaticBuild(settings.root_dir)
 
     @app.middleware("http")
     async def tabletop_revalidate(request: Request, call_next):

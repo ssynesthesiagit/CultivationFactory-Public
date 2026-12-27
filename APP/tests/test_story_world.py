@@ -188,7 +188,7 @@ def play(tmp_path, monkeypatch):
             return ""
         for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
@@ -367,7 +367,7 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
     play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
     assert not play.game.view(who["party"], who["player"])["you"].get("climb")
-    seen = play.act(who, "YES", "The first step.", "TIME | 3 days", text="I climb.")
+    seen = play.act(who, "BEGINS", "The first step.", "TIME | 3 days", text="I climb.")
     assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
 
 
@@ -602,6 +602,8 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     app = FastAPI()
     routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=None)
     call = TestClient(app)
+    app.state.static_build = SimpleNamespace(build="today")
+    assert '/story/static/story.js?v=today"' in call.get("/story").text  # a page with older code than the game loads again
     first, = call.get("/api/story").json()["worlds"]
     begun()
     book_read = [text for text in read if text.startswith("title: none | text: ") and text.removeprefix("title: none | text: ") in book.pages().values()]
@@ -2777,8 +2779,18 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
         powers._serves(world, "empire", by, home)
     assert powers._turned(world, "empire")["lords"] == {by: home}  # nobody serves whoever serves them
 
+    one, town = begins("friends"), next(town for town, each in powers.towns("empire").items() if not each["page"])
+    old, places = powers.ruler(world, "empire", town), lambda: len(world.things("kind='place'"))
     monkeypatch.setattr(powers, "goes_on", GOES_ON)
     monkeypatch.setattr(powers, "begins", lambda *_: None)
+    with world.saving():
+        powers._turn(world, "empire", "ties", powers._pair(one["data"]["home"], home), "war")  # nobody makes friends in the middle of a war
+        powers.sits(world, "empire", town)
+        many, [seated] = places(), world.things("kind='person' AND name=?", old["head"])
+        world.change(seated["id"], "Killed", state="dead")
+        powers.goes_on(world, empire, world.now)
+    new = powers.ruler(world, "empire", town)
+    assert world.thing(one["id"])["state"] == "failed" and new["head"] != old["head"] and new["wants"] == old["wants"] and world.things("kind='person' AND name=?", new["head"])[0]["place"] == seated["place"] and places() == many
     with world.saving():
         world.db.execute("DELETE FROM setting WHERE key='powers empire'")  # as it is for the first who come into this land
     play.game.world.bodies.goes = {"won": 0}  # the war that there is in every land

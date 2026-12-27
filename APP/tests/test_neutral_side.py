@@ -3,6 +3,7 @@
 import json
 
 from combat.gate2_runtime_models import ActionIntent
+from combat.gate3_reducer import Gate3EventReducer
 from combat.gate5_service import CombatService
 from combat.relation_models import NEUTRAL_TEAM, RelationChange
 from combat.relations import command_candidate, turn_sides
@@ -77,7 +78,11 @@ def test_a_friend_goes_over_when_the_hero_is_down_to_half_and_only_once(tmp_path
 
     assert side_as_a_turn_begins() == "team:factory"
     engine.state.actors[LEFT].current_hp = engine.state.actors[LEFT].maximum_hp // 2
+    before, first = engine.state.model_copy(deep=True), len(engine.events)
     assert side_as_a_turn_begins() == "team:opponents"
+    for event in engine.events[first:]:  # the fight played again from its events: over by themselves, and only this once
+        Gate3EventReducer().apply_event(before, event)
+    assert (before.actors[FRIEND].team_id, before.turns) == ("team:opponents", {})
     take_side(engine, FRIEND, "team:factory")
     assert side_as_a_turn_begins() == "team:factory"
 

@@ -4951,6 +4951,13 @@ def teleport_reach(engine: Any, actor: ActorState, action: ActionDefinition) -> 
     return shortened(actor, reach) or None
 
 
+def aim_at(ctx: Context, square: Any) -> None:
+    """The square this use was aimed at; an ability that only takes its user somewhere takes it there."""
+    ctx.damage_cache["_checkpoint_aim"] = square
+    if teleport_reach(ctx.engine, ctx.actor, ctx.action) is not None:
+        ctx.destination = square
+
+
 def _teleport(ctx: Context, destination: Any) -> None:
     """Move the user to the chosen square: no path, no opportunity attacks, no moving-through saves; entering an area
     there counts (combat/zones.py on_moved)."""
@@ -8142,9 +8149,7 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
     engine._typed_opened_before = None  # action-local guard bookkeeping
     ctx = Context(engine, actor, action, intent, typed, targets, targets[0] if len(targets) == 1 else None,
                   missed_target_ids=missed_target_ids)
-    ctx.damage_cache["_checkpoint_aim"] = candidate.destination
-    if action.target_kind == "SELF" and teleport_reach(engine, actor, action) is not None:
-        ctx.destination = candidate.destination
+    aim_at(ctx, candidate.destination)
     # Plug-ins may resolve an opted-in recipient decision here. The final
     # action-local roster must be known before target reactions are offered.
     from .recipient_choices import apply as choose_recipients
@@ -8168,9 +8173,7 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
             return
         cell_placement.record(engine, actor, action, candidate.destination)
         ctx.destination = candidate.destination
-    ctx.damage_cache["_checkpoint_aim"] = candidate.destination
-    if action.target_kind == "SELF" and teleport_reach(engine, actor, action) is not None:
-        ctx.destination = candidate.destination
+    aim_at(ctx, candidate.destination)
     if (typed.get("duration") or {}).get("concentration"):
         engine._start_concentration(actor, action.source_definition_id)
     first_event = len(engine.events)

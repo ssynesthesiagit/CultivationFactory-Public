@@ -24,14 +24,17 @@ replay and no lock file is touched.
 from __future__ import annotations
 
 import json
+import re
 from types import SimpleNamespace
 
 import pytest
 
 from combat import hover_text
+from combat.action_text import _outcomes
 from combat.factory_compiler import compile_character
 from combat.tabletop import auto_buttons
 from combat.tabletop_service import TabletopService
+from tests.foundation_fight import mechanics
 from tests.h1_support import ROOT, sheet
 
 RULES = ROOT / "authority" / "typed_mechanics" / "rules_text.json"
@@ -246,3 +249,10 @@ def test_the_material_brush_says_what_a_named_terrain_does(tmp_path):
     for name, entry in payload["ground"].items():
         for line in entry["lines"]:
             assert "heavyly" not in line, f"{name}: {line!r}"
+
+
+# Why: "for end of source next turn" tells a player nothing.
+def test_no_ability_says_how_long_it_lasts_in_the_engines_own_words():
+    numbers = {"pb": 4, "ability_mods": dict.fromkeys(("STR", "DEX", "CON", "INT", "WIS", "CHA"), 3), "key_mod": 4, "cl": 10, "key_ability": "INT", "dc": 16, "attack": 8}
+    said = [sentence for record in mechanics().values() for sentence in _outcomes(record.get("effects") or [], {"numbers": numbers, "duration": {}, "area": {}})]
+    assert said and not re.findall(r"\bfor (?:until|end of|start of|hours|scene|turn|none|temp hp|next (?:attack|save))\b[a-z ]*", " ".join(said))

@@ -1288,7 +1288,6 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
     })
 
 
-TEAM_MODES = ("MANUAL", "LOCAL_AUTO")
 _PROJECT_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,120}$")
 
 
@@ -1345,12 +1344,8 @@ class TeamPresetStore:
                 pid = str((member or {}).get("pid") or "")
                 if not _PROJECT_RE.match(pid):
                     raise TabletopError("TEAM_PRESET_INVALID", "Unknown fighter in the team setup.")
-                mode = str(member.get("mode") or "LOCAL_AUTO")
-                # Setup controller choices are persisted independently of the installed
-                # registry. The UI falls back to AI if that model is later removed.
-                model_choice = mode.startswith("MODEL:") and 0 < len(mode[6:]) <= 200
                 prefight = [str(item)[:200] for item in (member.get("prefight") or [])][:4] if member.get("prefight") is not None else None
-                members.append({"pid": pid, "mode": mode if mode in TEAM_MODES or model_choice else "LOCAL_AUTO", "prefight": prefight})
+                members.append({"pid": pid, "mode": member.get("mode") or "LOCAL_AUTO", "prefight": prefight})
             sides.append(members)
         arena = preset.get("arena_id")
         return {"name": name, "teams": sides, "arena_id": str(arena)[:200] if arena else None,

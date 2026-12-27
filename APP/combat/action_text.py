@@ -342,6 +342,11 @@ _WHEN = {"triggering_attack": "against the attack that sets it off", "until_star
          "until_start_of_source_next_turn": "until the start of your next turn",
          "until_end_of_its_next_turn": "until the end of its next turn",
          "until_start_of_its_next_turn": "until the start of its next turn",
+         "end_of_source_next_turn": "until the end of your next turn",
+         "until_end_of_current_turn": "until the end of the current turn",
+         "until_end_of_scene": "until the end of the scene", "end_of_scene": "until the end of the scene", "scene": "until the end of the scene",
+         "until_short_rest": "until the next Short Rest", "until_long_rest": "until the next Long Rest",
+         "temp_hp_gone": "while the Temporary Hit Points last", "next_attack": "for the next attack", "next_save": "for the next saving throw",
          "concentration": "while you maintain Concentration on this technique",
          "special": "",
          "instant": "immediately"}
@@ -398,6 +403,8 @@ def _when_once(effect: dict[str, Any], *, who: str = "it") -> str:
         "start_of_target_next_turn": f"until the start of {holder} next turn",
         "start_of_holder_next_turn": f"until the start of {holder} next turn",
         "end_of_holder_next_turn": f"until the end of {holder} next turn",
+        "end_of_target_next_turn": f"until the end of {holder} next turn",
+        "start_of_self_next_turn": f"until the start of {holder} next turn",
         "target_next_turn": f"until the end of {holder} next turn",
         "until_end_of_next_turn": f"until the end of {holder} next turn",
         "end_of_current_turn": "until the end of the current turn",
@@ -410,9 +417,9 @@ def _when_once(effect: dict[str, Any], *, who: str = "it") -> str:
             if stated:
                 return stated
         value = effect.get(key)
-        name = str(value.get("kind") if isinstance(value, dict) else value or "").strip().lower()
+        name = str((value.get("kind") if isinstance(value, dict) else value) or "").strip().lower()
         if name and name != "instant":
-            if isinstance(value, dict) and name in ("rounds", "minutes"):
+            if isinstance(value, dict) and name in ("rounds", "minutes", "hours"):
                 amount = value.get("amount") or 1
                 if amount in _FORMULAS:
                     return f"for a number of {name} equal to {_FORMULAS[amount]}"

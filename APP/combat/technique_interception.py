@@ -194,7 +194,7 @@ def _reshape(engine: Any, flight: Any, row: dict) -> None:
         engine._apply_condition(user, DELAYED, flight.source, user.entity_id, expires_on=when, unavoidable=True,
                                 data={'label': f'{flight.action.display_name} takes effect {words}', 'on_expire': typed.get('effects'),
                                       'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
-                                      'intent': flight.intent.model_dump(mode='json')})
+                                      'intent': flight.intent.model_dump(mode='json'), 'aim': aim and aim.model_dump()})
         engine._typed_countered = True
     elif row.get('shorter_ft'):
         feet = int(typed.get('range_ft') or flight.action.range_ft or 0) - row['shorter_ft']
@@ -215,14 +215,16 @@ def _half_areas(effects: list) -> list:
 
 def resume(engine: Any, user: Any, held: Any) -> None:
     """A delayed technique takes effect now, on whoever it was aimed at and still stands."""
-    from .gate2_runtime_models import ActionIntent
-    from .typed_executor import Context, run_effects
+    from .gate2_runtime_models import ActionIntent, Position
+    from .typed_executor import Context, aim_at, run_effects
 
     typed = held.data['technique']
     targets = [engine.state.actors[key] for key in held.data['targets'] if engine.state.actors[key].active]
     if targets or not held.data['targets']:
-        run_effects(Context(engine, user, engine.action_catalog[held.source_definition_id], ActionIntent(**held.data['intent']), typed,
-                            targets, targets[0] if targets else None, {}), typed.get('effects') or [])
+        ctx = Context(engine, user, engine.action_catalog[held.source_definition_id], ActionIntent(**held.data['intent']), typed,
+                      targets, targets[0] if targets else None)
+        aim_at(ctx, held.data['aim'] and Position(**held.data['aim']))
+        run_effects(ctx, typed.get('effects') or [])
 
 
 def give_back(engine: Any, payer: Any, action: Any, source_id: str) -> None:
