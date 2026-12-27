@@ -771,28 +771,31 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
     from .flight import remaining
     actor = view.state.actors[actor_id]
     foes = tuple(view.state.actors[other.entity_id] for other in foes)
-    own_attacks = attacks_of(view, actor, own=True)
-    enemy_attacks = {foe.entity_id: attacks_of(view, foe, own=False) for foe in foes}
     moves = [candidate for candidate in candidates
              if candidate.kind == CandidateKind.MOVE and candidate.destination is not None]
-    own_limits = tuple(maximum(view, actor, action) for action in own_attacks)
-    enemy_limits = {foe.entity_id: tuple(maximum(view, foe, action)
-                                         for action in enemy_attacks[foe.entity_id])
-                    for foe in foes}
-    safety = _movement_safety(view, actor, moves, budget=budget)
-    facts = {}
-    for candidate in moves:
-        if budget is None or budget.open():
-            basic = _geometric(view, actor, candidate.destination, foes, own_attacks, enemy_attacks,
-                               own_limits=own_limits, enemy_limits=enemy_limits)
-            facts[candidate.candidate_id] = {**basic, **safety[candidate.candidate_id]}
-        else:
-            # Skipped refinement makes the whole row unevaluated: route safety
-            # measured before the budget ran out must not re-mark it as evaluated.
-            facts[candidate.candidate_id] = {**_unassessed_geometry(view, candidate.destination, foes),
-                                             **_UNEVALUATED_ROUTE}
+    destinations = dict.fromkeys(c.destination for c in moves)
+    # Safety charges one checkpoint per distinct endpoint plus any other fly
+    # waypoints. If endpoints alone exhaust the budget, no verdict survives.
+    if budget is not None and len(destinations) >= budget.left:
+        budget.exhaust()
+    else:
+        safety = _movement_safety(view, actor, moves, budget=budget)
+    assessed = budget is None or budget.open()
+    if assessed:
+        own_attacks = attacks_of(view, actor, own=True)
+        enemy_attacks = {foe.entity_id: attacks_of(view, foe, own=False) for foe in foes}
+        own_limits = tuple(maximum(view, actor, action) for action in own_attacks)
+        enemy_limits = {foe.entity_id: tuple(maximum(view, foe, action)
+                                             for action in enemy_attacks[foe.entity_id])
+                        for foe in foes}
+        geometry = {at: _geometric(view, actor, at, foes, own_attacks, enemy_attacks,
+                                   own_limits=own_limits, enemy_limits=enemy_limits) for at in destinations}
+        facts = {c.candidate_id: {**geometry[c.destination], **safety[c.candidate_id]} for c in moves}
+    else:
+        geometry = {at: {**_unassessed_geometry(view, at, foes), **_UNEVALUATED_ROUTE} for at in destinations}
+        facts = {c.candidate_id: geometry[c.destination] for c in moves}
     air = actor.position if not supported(view, actor) else None
-    if air is None:
+    if air is None and assessed:
         for candidate in sorted(moves, key=lambda c: (c.destination.z, c.candidate_id)):
             if budget is not None and not budget.step():
                 break
@@ -825,7 +828,8 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
     else:
         here = _unassessed_geometry(view, actor.position, foes)
         here["supported"] = supported(view, actor)
-    for candidate in _selected_moves(moves, facts, ending=ending):
+    selected = _selected_moves(moves, facts, ending=ending) if budget is None or budget.open() else ()
+    for candidate in selected:
         if budget is not None and not budget.step():
             break
         projected, mover = project_at(view, actor_id, candidate)

@@ -649,28 +649,27 @@ def perceived_hazard_zones(engine, viewer):
 
 def movement_hazards(engine, viewer, candidates, frame):
     from .zones import hazard_test
-    hazards = tuple(Position(x=s.position[0], y=s.position[1], z=s.position[2])
-                    for s in frame.squares if s.hazard)
-    remembered = tuple(Position(x=p[0], y=p[1], z=p[2]) for h in frame.harms
-                       if h.position != frame.position for p in h.cells)
+    hazards = {s.position for s in frame.squares if s.hazard}
+    remembered = {p for h in frame.harms if h.position != frame.position for p in h.cells}
     # Native query omits occupied entry/start zones but keeps line crossing and
     # cumulative distance risks. It evaluates the creature's entire footprint.
     zone_risk = hazard_test(engine, viewer, zone_states=perceived_hazard_zones(engine, viewer))
     risk_by_cell = {}
-    def dangerous(p):
+    def danger(p):
         xyz = point(p)
         if xyz not in risk_by_cell:
-            risk_by_cell[xyz] = bool(zone_risk and zone_risk(p))
+            body = engine._actor_volume(viewer, p)
+            # Zone or remembered harm also counts as ordinary hazard exposure.
+            zone = bool(zone_risk and zone_risk(p)) or not remembered.isdisjoint(body)
+            risk_by_cell[xyz] = (zone or not hazards.isdisjoint(body), zone)
         return risk_by_cell[xyz]
     result = {}
     for candidate in candidates:
         if candidate.kind != 'MOVE':
             continue
-        path = candidate.canonical_path[1:]
-        zone_exposure = any(dangerous(p) or engine._footprint_intersects(viewer, remembered, position=p)
-                            for p in path)
-        exposure = zone_exposure or any(engine._footprint_intersects(viewer, hazards, position=p) for p in path)
-        result[candidate.candidate_id] = {'hazard_exposure': exposure, 'zone_hazard_exposure': zone_exposure}
+        path = candidate.canonical_path[1:] if zone_risk or remembered or hazards else ()
+        exposed, zone = max(map(danger, path), default=(False, False))
+        result[candidate.candidate_id] = {'hazard_exposure': exposed, 'zone_hazard_exposure': zone}
     return result
 
 

@@ -730,11 +730,13 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     from types import MappingProxyType
     selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
                              MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
+    # Every reached cell passed fits(). Only a different stopping rule needs another volume test.
+    check_stop = stand_grid is not movement_grid or endpoint_occupied != occupied
     result = {}
     for cell in sorted(parents):
         if crossing is not None and not crossing.accepts(cell[3]):
             continue
-        if not stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied):
+        if check_stop and not stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied):
             continue
         chain = projected_path(start, cell, predecessors, horizontal)
         if cell in selected:

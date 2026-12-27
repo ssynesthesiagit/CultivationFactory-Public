@@ -1917,12 +1917,12 @@ class Gate2Engine:
                 merge_modes(reachable, jumps, alternatives)
         out = []
         price_only = lazy_menu.active(self) and movement_menu.active()
-        tactical = not price_only and actor.entity_id in getattr(self, "typed_actor_ids", set())
-        observed = {} if price_only else {a.entity_id: a for a in actors_for(self, actor)}
-        hostiles = [a for a in observed.values() if a.active and relation(self, a, actor) == ENEMY] if tactical else []
+        typed = actor.entity_id in getattr(self, "typed_actor_ids", set())
+        observed = () if price_only else tuple(actors_for(self, actor))
+        hostiles = [a for a in observed if a.active and relation(self, a, actor) == ENEMY] if typed else []
         bar = approach_bar(self, actor)
-        reaction_cache = {}  # discarded after this one actor's movement query
-        opportunity_cache = {}  # projected eligibility, one unchanged actor/menu only
+        reaction_cache = {}  # one mover and roster for this query
+        endpoints = {}  # cover and adjacency do not depend on the route
         zone_hazard = None if price_only else hazard_test(self, actor)
         hazard_by_cell = {}  # one movement query, shared path prefixes only
         def dangerous(position):
@@ -1956,7 +1956,6 @@ class Gate2Engine:
                 continue
             metadata = {
                 "compressed_path": [saved_cell(p) for p in self.grid.compress_path(path)],
-                "reaction_exposure": self._movement_reaction_exposure(actor, path, cache=reaction_cache),
                 "hazard_exposure": self._path_intersects_cells(
                     actor, path[1:], self.grid.qi_hazard
                 ),
@@ -1974,15 +1973,17 @@ class Gate2Engine:
                 metadata.update(movement_mode=mode, altitude_ft=destination.z * 5)
             if can_jump_down:
                 metadata['can_jump_down'] = True
-            if actor.entity_id in getattr(self, 'typed_actor_ids', set()):
-                metadata.update(threat_metadata(self, actor, path, cache=opportunity_cache, reactors=tuple(observed.values())))
-                if 'expected_opportunity_attacks' in metadata:
-                    metadata['reaction_exposure'] = [r['actor_id'] for r in metadata['expected_opportunity_attacks']]
-            if tactical and hostiles:
-                # Factory fighters' AI weighs cover and being surrounded (fixture fights unchanged).
-                nearest = min(hostiles, key=lambda h: self.grid.distance_ft(destination, h.position))
-                metadata["cover_from_nearest_hostile"] = self.grid.cover_bonus(nearest.position, destination)
-                metadata["adjacent_hostiles"] = sum(1 for h in hostiles if self.grid.distance_ft(destination, h.position) <= 5)
+            if typed:
+                metadata.update(threat_metadata(self, actor, path, cache=reaction_cache, reactors=observed))
+            else:
+                metadata['reaction_exposure'] = self._movement_reaction_exposure(actor, path, cache=reaction_cache)
+            if hostiles:
+                if destination not in endpoints:
+                    distances = [self.grid.distance_ft(destination, h.position) for h in hostiles]
+                    nearest = hostiles[distances.index(min(distances))]
+                    endpoints[destination] = (self.grid.cover_bonus(nearest.position, destination),
+                                              sum(distance <= 5 for distance in distances))
+                metadata['cover_from_nearest_hostile'], metadata['adjacent_hostiles'] = endpoints[destination]
             out.append(self._candidate(
                 CandidateKind.MOVE, actor, SYSTEM_MOVE,
                 f"{mode.replace('_', ' ').title()} to {destination.x},{destination.y} at {destination.z * 5} ft." if mode != "walk" else f"Move to {destination.x},{destination.y}",
@@ -4606,6 +4607,19 @@ class Gate2Engine:
         except ValueError:return len(self.state.initiative_order)+1
     def _typed_opportunity_reach(self,actor:ActorState) -> int|None:
         return typed_reactions.opportunity_reach(self, actor)
+
+    def _opportunity_reactors(self, mover, reactors, cache):
+        """Who can react at all, and at what reach, for this unchanged movement query."""
+        if 'oa_reactors' not in cache:
+            typed = getattr(self, 'typed_actor_ids', set())
+            native = self.reaction_parameters.get('reaction:core.opportunity_attack', {}).get('reach_ft', 5)
+            cache['oa_reactors'] = [
+                (hostile, reach) for hostile in (self.state.actors.values() if reactors is None else reactors)
+                if hostile.active and relation(self, hostile, mover) == ENEMY
+                and typed_reactions._can_react(self, hostile, typed_reactions.opportunity_reaction_row(self, hostile))
+                and (reach := self._typed_opportunity_reach(hostile) if hostile.entity_id in typed else native) is not None]
+        return cache['oa_reactors']
+
     def opportunity_eligible(self, mover, previous, nxt, *, ignore_oa_from=(), free_ft=None, reactors=None, cache=None):
         """Pure shared leave-reach query at a projected mover position.
 
@@ -4621,18 +4635,11 @@ class Gate2Engine:
             return ()
         # The caller's cache belongs to one unchanged mover/menu query: who could react at all, and who reaches each square.
         cache = {} if cache is None else cache
-        if 'oa_reactors' not in cache:
-            typed = getattr(self, 'typed_actor_ids', set())
-            native = self.reaction_parameters.get('reaction:core.opportunity_attack', {}).get('reach_ft', 5)
-            cache['oa_reactors'] = [
-                (hostile, reach) for hostile in (self.state.actors.values() if reactors is None else reactors)
-                if hostile.active and relation(self, hostile, mover) == ENEMY
-                and typed_reactions._can_react(self, hostile, typed_reactions.opportunity_reaction_row(self, hostile))
-                and (reach := self._typed_opportunity_reach(hostile) if hostile.entity_id in typed else native) is not None]
+        ready = self._opportunity_reactors(mover, reactors, cache)
         def reached_by(position):
             key = ('oa_reached_by', position.x, position.y, position.z)
             if key not in cache:
-                cache[key] = {hostile.entity_id: hostile for hostile, reach in cache['oa_reactors']
+                cache[key] = {hostile.entity_id: hostile for hostile, reach in ready
                               if self._distance_actor_to_actor(mover, hostile, actor_position=position) <= reach}
             return cache[key]
         before = reached_by(previous)

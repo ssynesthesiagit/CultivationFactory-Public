@@ -20,6 +20,11 @@ class WorkBudget:
         """True while work remains. Does not consume a checkpoint."""
         return self.left > 0
 
+    def exhaust(self):
+        """Charge a batch known to use all remaining checkpoints."""
+        self.spent += self.left
+        self.left = 0
+
     def step(self):
         """Consume one checkpoint; False once the allowance is exhausted."""
         if self.left <= 0:

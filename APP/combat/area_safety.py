@@ -127,15 +127,16 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     risk = _risk(ctx, typed.get('effects'))
     direct_risk = dict(risk)
     spec = typed.get('zone_spec')
-    if spec:
+    if spec and spec.get("shapes"):
         # Runtime pays activation costs before it chooses affordable shaping.
         funded = actor.model_copy(update={'resources': dict(actor.resources)})
         for resource, cost in action.costs:
             funded.resources[resource] = funded.resources.get(resource, 0) - int(cost)
         spec, _ = zones.shaped_spec(engine, funded, spec)
+    if spec and (spec.get("triggers") or spec.get("move_through")):
         # Area recipients are not the explicit target of a self-targeted action.
         center_ctx = replace(ctx, targets=[actor]) if action.target_kind == 'SELF' else ctx
-        zone = zones.prospective_zone(ctx, spec, zones.zone_center(center_ctx, spec, destination))
+        zone = zones.prospective_zone(ctx, spec, zones.zone_center(center_ctx, spec, destination), preview=True)
         for subject in roster:
             if not subject.active or not zone_contains(engine, subject, zone):
                 continue
