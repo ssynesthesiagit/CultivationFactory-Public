@@ -58,7 +58,7 @@ from .movement_routes import merge_modes, native_selector, threat_metadata, trav
 from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
-from .placement_menu import foes_only, reaching, representative, squares
+from .placement_menu import aiming, foes_only, reaching, representative, squares
 from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
@@ -2010,7 +2010,7 @@ class Gate2Engine:
                 yield origin
 
     def _action_candidates_at_origin(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
-        with scope(self, actor, action):
+        with scope(self, actor, action), aiming(self, actor, action):
             return self._action_candidates_impl(actor, action, intent=intent)
 
     def _action_candidates_impl(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
@@ -2094,8 +2094,12 @@ class Gate2Engine:
             return deny(source, 'SUMMON_COMMAND', 'No active summon of this group is within command range and still able to receive this command.')
         if action.parameters.get("summon_group") and self._summons_called(actor, action.parameters["summon_group"]):
             return deny(source, 'SUMMON_PRESENT', 'A summon of this group is already present.')
-        if intent is None and candidate_knowledge.active(self) and action_vetoed(self, actor, action):
-            return []  # refused whatever it is aimed at: the computer looks at no square or target for it
+        if intent is None and candidate_knowledge.active(self):
+            from .effect_choose_from import all_effects_idle
+            if action_vetoed(self, actor, action):
+                return []
+            if action.target_kind == "CELL" and all_effects_idle(self, actor, action, (), action.radius_ft is not None):
+                return []
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self) and lazy_menu.defer(action):
             return [lazy_menu.header(self, actor, action, kind)]
@@ -2112,14 +2116,14 @@ class Gate2Engine:
             radius_cells = (action.radius_ft or 0) // self.grid.square_size_ft
             shaped = ((action.parameters.get("typed") or {}).get("area") or {}).get("size_ft")  # drawn in its own shape (area_projection)
             levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
+            needs_line = aim_requires_line_of_effect(action)
             for pos in squares(self.grid, intent, levels):
                 if intent is not None and pos != intent.destination:
                     continue
                 if (
-                    self.grid.distance_between_cell_sets(start, (pos,)) <= max_cells
-                    and (not aim_requires_line_of_effect(action)
-                         or line_of_effect(self, actor, destination=pos))
+                    any(self.grid.distance_cells(cell, pos) <= max_cells for cell in start)
                     and origin_allowed(self, actor, action, pos)
+                    and (not needs_line or line_of_effect(self, actor, destination=pos))
                 ):
                     area = None
                     if action.radius_ft is not None:
@@ -2674,9 +2678,6 @@ class Gate2Engine:
         forced_steps = 0  # route squares at the end the mover did not choose (a Deny Passage separation)
         # A separation during this walk is recorded by this walk's receipt alone (boundary_passage.separate skips its own record).
         from .creature_passage import finish, entered
-        occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor)
-        difficult = self._hostile_difficult_cells(actor) | extra_difficult
-        drag = self._drag_multiplier(actor)
         dragged: dict[str, list[Position]] = {}
         interruptions = []
         stop_sequence = int(actor.turn_flags.get("movement_interrupted_sequence", 0)) if interrupt_after is None else interrupt_after
@@ -2693,12 +2694,10 @@ class Gate2Engine:
                         payload={'log': f'{actor.display_name} stops here: they cannot jump that high with their current jump distance.'})
                     break
                 # Earlier movement hazards/reactions can move another creature too.
-                occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor)
-                difficult = self._hostile_difficult_cells(actor) | extra_difficult
-                if not flight.step_allowed(self, actor, previous, nxt, mode=mode):
+                step_cost, _ = flight.checked_step(self, actor, previous, nxt, mode)
+                if step_cost is None:
                     self._record_movement_collision(actor, nxt)
                     break
-                step_cost = flight.step_cost(self, actor, previous, nxt, mode, difficult)
                 if step_cost > budget(previous, nxt):
                     self._append_event("PASSIVE_TRIGGERED", grant_source or SYSTEM_MOVE, actor_id=actor.entity_id,
                         payload={"log": f"{actor.display_name} stops here: the next step costs {step_cost} feet of movement, "
@@ -2745,7 +2744,7 @@ class Gate2Engine:
                     break
                 if not self._voluntary_step_allowed(actor, previous, nxt):
                     break
-                occupied_cells, end_blocked, extra_difficult, passage = geometry(self, actor)
+                step_cost, end_blocked = flight.checked_step(self, actor, previous, nxt, mode)
                 # The step gate owns terrain legality, including material traversal.
                 # Only recheck the additional endpoint occupancy restriction here.
                 endpoint_legal = True
@@ -2755,13 +2754,9 @@ class Gate2Engine:
                     else:
                         from .creature_passage import endpoint_volumes
                         endpoint_legal = not (set(self._actor_volume(actor, nxt)) & endpoint_volumes(self, actor))
-                if (not flight.step_allowed(self, actor, previous, nxt, mode=mode)
-                        or not endpoint_legal):
+                if step_cost is None or not endpoint_legal:
                     self._record_movement_collision(actor, nxt)
                     break
-                difficult = self._hostile_difficult_cells(actor) | extra_difficult
-                drag = self._drag_multiplier(actor)
-                step_cost = flight.step_cost(self, actor, previous, nxt, mode, difficult)
                 if step_cost > budget(previous, nxt):
                     break
                 if mode == "climb" and not climb_checked:

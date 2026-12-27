@@ -113,6 +113,11 @@ def requires_seen_origin(engine, action):
     return bool(_binding(engine, ORIGIN_AUTHORITY, saved_origin_permissions).get(typed.get('source'), 1))
 
 
+def needs_sight(engine, action):
+    """A direction is not a point origin; a placed area may need a visible square."""
+    return not directional_area_aim(action) and enabled(engine) and requires_seen_origin(engine, action)
+
+
 def origin_allowed(engine, actor, action, destination):
     """A zone may require one of ``ground_state`` at the aim (["natural 0 wood"]) or one of ``own_ground`` on the user's square (["wielding staff"])."""
     from .event_filters import _in_state
@@ -123,10 +128,7 @@ def origin_allowed(engine, actor, action, destination):
         if not any(_in_state(engine, actor, aim, state) for state in zone["ground_state"]) and (
                 destination != actor.position or not any(_in_state(engine, actor, actor, state) for state in zone["own_ground"])):
             return False
-    if directional_area_aim(action):
-        return True  # its cell chooses a direction, not a point origin
-    return (not enabled(engine) or not requires_seen_origin(engine, action) or
-            perceives_cell(engine, actor, destination))
+    return not needs_sight(engine, action) or perceives_cell(engine, actor, destination)
 
 
 def preview_engine(engine, actor):
