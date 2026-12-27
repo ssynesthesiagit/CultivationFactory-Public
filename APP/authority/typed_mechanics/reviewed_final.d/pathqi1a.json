@@ -2506,9 +2506,8 @@
           }
          ],
          "who": "hostile",
-         "requires_state": "within 20",
          "choose": false,
-         "range_ft": 6000,
+         "range_ft": 20,
          "sight": false
         }
        ]
@@ -2620,9 +2619,8 @@
           }
          ],
          "who": "ally",
-         "requires_state": "within 20",
          "choose": false,
-         "range_ft": 6000,
+         "range_ft": 20,
          "sight": false
         }
        ]

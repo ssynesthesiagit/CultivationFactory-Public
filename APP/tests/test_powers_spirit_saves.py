@@ -98,10 +98,11 @@ def test_eyes_in_the_wings_presses_once_a_round(how):
 
 def test_burn_away_ends_the_chosen_affliction():
     f = spirit("seraphic_molter.feature.burn_away_the_lesser_self")
-    f.save(ME, "WIS", success=False, condition="frightened")
-    with picking("Frightened"):
+    f.save(ME, "WIS", success=False, condition="charmed")
+    f.foe.position = f.foe.position.model_copy(update={"x": 11})  # far from whoever caused it, who is marked all the same
+    with picking("Charmed"):
         press(f, "Burn Away the Lesser Self")
-    assert not has(f.me, "frightened") and f.me.resources[RES] == 25
+    assert not has(f.me, "charmed") and any("mark.resonance" in c.condition_id for c in f.foe.conditions.values()) and f.me.resources[RES] == 25
 
 
 def test_shielding_pinions_once_each_turn_and_only_three_types():

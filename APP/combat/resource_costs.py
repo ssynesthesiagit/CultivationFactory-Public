@@ -97,6 +97,7 @@ def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
 
 
 def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
+    """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies."""
     from .typed_executor import pool_of, run_effects
 
     holder = ctx.targets[0] if row.get("from") == "target" and ctx.targets else ctx.actor
@@ -105,10 +106,11 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     counted = int(row.get("counted_cost") or 0)
     bounded = "maximum" in row or row.get("maximum_formula")
     if bounded:
-        maximum = int(row.get("maximum") or 0)
+        maximum = row.get("maximum")
         if row.get("maximum_formula"):
-            maximum = int(ctx.formula(str(row["maximum_formula"])) or 0)
-        extra = _choose_extra(ctx, resource, max(0, min(maximum - counted, left)), str(ctx.action.display_name))
+            worth = int(ctx.formula(str(row["maximum_formula"])) or 0)
+            maximum = worth if maximum is None else min(maximum, worth)
+        extra = _choose_extra(ctx, resource, max(0, min(int(maximum or 0) - counted, left)), str(ctx.action.display_name))
     else:
         extra = left
     if extra > 0:

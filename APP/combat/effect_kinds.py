@@ -21,7 +21,7 @@ from types import SimpleNamespace
 from typing import Any, Callable
 
 from . import (
-    deferred_damage, borrowed_abilities, borrowed_traits, ability_checks, blessings, action_availability, action_text as escape_options,
+    action_geometry, deferred_damage, borrowed_abilities, borrowed_traits, ability_checks, blessings, action_availability, action_text as escape_options,
     area_safety, armour, attack_completion, attack_declaration, carry, concentration, condition_text, creature_attachment, creature_passage,
     creature_types, creatures, critical_attacks as attack_modifiers, chosen_system, d20_rewrite, deeds, defense_conversion, dynamic_size, effect_cover,
     effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings, falling, fight_setup,
@@ -617,6 +617,7 @@ def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = 
     "chooser": who makes it attack, with a weapon or unarmed, and whose enemies it is sent against; "anyone": at friends too)."""
     from .weapon_delivery import ready_weapons, triggered_melee_weapon
     from .attack_reach import current_reach
+    from .action_geometry import distance
     pairs = {}
     strike = triggered_melee_weapon(engine, actor, unarmed=True) if unarmed or chooser else None
     for key, weapon in {**({} if unarmed is True else ready_weapons(engine, actor)), **({"unarmed": strike} if strike else {})}.items():
@@ -627,7 +628,7 @@ def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = 
             continue
         for other in engine.state.actors.values():
             if (other.active and other is not actor and (anyone or other.team_id != (chooser or actor).team_id) and only in (None, other)
-                    and engine._distance_actor_to_actor(actor, other) <= reach
+                    and distance(engine, actor, other) <= reach
                     and engine._line_of_sight_actor_to_actor(actor, other)):
                 pairs[f"{key}|{other.entity_id}"] = (weapon, other)
     return pairs
@@ -645,6 +646,7 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     rolls, and "on_hit" is what a hit adds. "by": "target" makes the effect's target attack an enemy of the user, who chooses
     which; "nearest": it attacks the creature nearest to it, whoever that is. "floor_again": with the
     Dao Body's least damage although a hit had it this turn (combat/mythic.py at_least). "against": only creatures in this state (combat/event_filters.py).
+    "uses_up": the mark or area the strike came from (e.g. a footprint).
     """
     from .event_filters import _in_state
     from .typed_executor import block_attack
@@ -694,6 +696,9 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     typed['effects'] = [attack]
     block_attack(replace(ctx, actor=actor, action=attack_action(engine, actor, weapon, weapon), targets=[enemy], target=enemy,
                          typed=typed, damage_cache={}), attack)
+    if eff.get("uses_up"):
+        from .action_geometry import use_up
+        use_up(engine, actor, ctx.source, eff["uses_up"])
 
 
 # ---- Escape_option_attempt ----
@@ -948,13 +953,35 @@ def raise_maximum_hp(ctx: Any, row: dict[str, Any]) -> None:
 
 def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
     """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage"), or on "all"
-    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature is spent and leaves the map."""
+    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature is spent and leaves the map.
+    ``change_form`` ("Repaint"): another of its family in its place at the same Hit Points and for the time left.
+    ``together`` (3): the area in flight starts from all of them as well; its effects here reach only that many overlaps or more."""
     from .save_context import pick
-    from .summons import dismiss, nearest, owned_by
+    from .summons import dismiss, nearest, owned_by, summon
     from .typed_executor import run_effects
 
     one = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
     every = {row.entity_id: row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if row.active} if eff.get("all") or eff.get("choose") else {}
+    if eff.get("change_form") and one:
+        forms = {row.summon["group"]: row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if not row.active}
+        for group in pick(ctx.engine, ctx.actor, "choice:summon", eff["change_form"], list(forms), subject=one,
+                          labels={key: row.display_name for key, row in forms.items()}):
+            if summon(ctx.engine, ctx.actor, group, ctx.source, beside=(one.position, 0), held_by=one.summon["source"]):
+                forms[group].current_hp = one.current_hp
+                forms[group].summon.update({key: one.summon[key] for key in ("expires_on", "duration_text", "commanded")})
+        return
+    if eff.get("together"):
+        from collections import Counter
+        from .event_filters import in_flight
+
+        flight = in_flight(ctx.engine)
+        aim = flight.intent.destination if flight.typed["area"]["shape"] in ("cone", "line") else None
+        first = (action_geometry.record_for(ctx.engine, ctx.actor) or {}).get("id")
+        counts = Counter(other.entity_id for other in flight.targets)
+        counts.update(other.entity_id for body in every.values() if body.entity_id != first for other in borrowed_abilities._caught(
+            ctx.engine, ctx.actor, flight.action, {**borrowed_abilities._start(body.position), "id": body.entity_id}, body, aim))
+        flight.targets[:] = [ctx.engine.state.actors[key] for key in counts]
+        every = {key: ctx.engine.state.actors[key] for key in counts if counts[key] >= eff["together"]}
     if eff.get("choose") and every:
         every = {key: every[key] for key in pick(
             ctx.engine, ctx.actor, "choice:summon", ctx.action.display_name, list(every), subject=ctx.actor, preferred=[one.entity_id] if one else [], optional=True,
@@ -987,12 +1014,13 @@ def serve_as(ctx: Any, eff: dict[str, Any]) -> None:
 
 def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     """The effects once from each of the user's own areas of this name ("each Shield protects one creature within 5 feet");
-    "here": only from the one that just struck."""
+    "here": only from the one that just struck. "count": at most this many areas (e.g. 3)."""
     from . import zones
     from .action_geometry import _area_origin, activate, here
     from .typed_executor import run_effects
 
-    for zone in here(ctx.engine, ctx.actor) if eff["area"] == "here" else zones.owned(ctx.engine, ctx.actor, eff["area"].lower()):
+    areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else zones.owned(ctx.engine, ctx.actor, eff["area"].lower())
+    for zone in areas[:eff.get("count")]:
         with activate(ctx.engine, ctx.actor, ctx.source, _area_origin(zone, None), action=ctx.action):
             run_effects(ctx, eff["effects"])
 

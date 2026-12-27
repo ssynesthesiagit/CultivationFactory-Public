@@ -576,6 +576,11 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
         raise CheckpointError("object_damage_admission must return bool or None")
     if any(answer is False for answer in admitted):
         return {"total": 0, "packets": [], "notes": [], "destroyed": bool(obj.destroyed)}
+    if (instead := (object_interaction.bound(obj) or {}).get("instead")) and not (other := engine.state.objects[instead]).destroyed:
+        from .save_context import pick
+        owner = engine.state.actors[object_interaction.bound(other)["owner"]]
+        if pick(engine, owner, "instead", obj.component["name"], [other.component["name"]], subject=owner):
+            obj = other
     before_exposure = obj
     spent, packets, bypass = _with_marks(engine, actor, obj, packets, source)
     held = object_interaction.bound(obj) or {}
@@ -992,12 +997,18 @@ def _all_inside(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
+    """An owned "object" ("Ward") can take the triggering "hit"; "beside_ft": 5 moves its owner beside it first."""
     from . import object_interaction, object_rules, typed_executor, unmaking
 
     if eff.get("inside"):
         _all_inside(ctx, eff)
         return
     obj = ctx.damage_cache.get("_object")
+    if eff.get("object"):
+        from .terrain_materials import free_square
+        obj, = object_interaction.set_up(ctx.engine, ctx.actor, eff["object"], within_ft=eff["within_ft"], choose="one")
+        if eff.get("beside_ft") and (spot := free_square(ctx, {"name": eff["object"], "within_ft": eff["beside_ft"]}, obj.position)):
+            typed_executor.teleport_subject(ctx, ctx.actor, spot)
     if eff.get("bound"):  # the object that holds this creature ("deal damage to the Prison Anchor")
         obj = object_interaction.holding(ctx.engine, ctx.target)
     if obj is None:
@@ -1019,7 +1030,12 @@ def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
         hit, natural = attack_object_roll(ctx, obj, 0)
         if not hit:
             return
-    if eff.get("fixed_amount"):
+    if eff.get("hit"):
+        spec = ctx.typed["triggering_attack_spec"]
+        if not spec.get("damage"):
+            return
+        amount, kind = typed_executor._roll(ctx, spec["damage"], "DAMAGE"), spec["damage_type"]
+    elif eff.get("fixed_amount"):
         # A row whose printed clause gives a fixed amount rather than dice ("It takes 40 Force
         # or Necrotic damage"): no damage roll happens, so the once-per-activation potency
         # bonus (typed_executor.take_activation_bonus) has no roll to join. Dice rows are

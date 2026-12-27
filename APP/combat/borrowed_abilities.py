@@ -78,7 +78,7 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
 
 def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """The techniques of its own that this row lets the actor set aside: Qi ones of up to ``max_cp``, or (``realms``) a base
-    ability or a talent of those realms, whatever it costs."""
+    ability or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool."""
     from .event_filters import _names
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
@@ -90,6 +90,8 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
         action = engine.action_catalog[key]
         typed, costs = (action.parameters or {}).get("typed") or {}, dict(action.costs)
         lasts, aim = typed.get("duration") or {}, action.target_kind
+        if row.get("resource_id") and row["resource_id"] not in costs:
+            continue
         if row.get("of"):  # these abilities, whatever they cost ("consumable": the items it carries)
             source = str(typed.get("source") or "")
             if (_names(typed) & set(row["of"]) or "consumable" in row["of"] and source.startswith("consumable.")) and not action.parameters.get("inert"):
@@ -101,7 +103,7 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
             record = authority_mechanics().get(str(typed.get("source") or "")) or {}
             if not record.get("aspect_id") or _realm(record) not in row["realms"]:
                 continue
-        elif not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
+        elif not (typed.get("qi_powered") or costs.get(QI) or row.get("resource_id") or row["type"] == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
             continue
         if typed.get("weapon") and not (row.get("any") and typed.get("source") in authority_mechanics()) or action.parameters.get("basic") or not typed.get("effects") or not (typed.get("aspect") or row.get("any")) \
                 or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key and not row.get("any") \
@@ -111,6 +113,10 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
                                    or lasts.get("kind") == "minutes" and lasts["amount"] > 1 or aim == "SELF" and not typed.get("area")):
             continue
         out.append(action)
+    if row.get("exchange"):
+        held = next((one for one in actor.conditions.values() if one.condition_id.endswith(_bearing(row))), None)
+        previous = engine.action_catalog[held.data["ability"]].parameters["typed"]["aspect"] if held else authority_mechanics()[row["exchange"]]["aspect_id"]
+        return [one for one in out if one.parameters["typed"]["aspect"] != previous]
     return out
 
 
@@ -138,12 +144,13 @@ def set_aside(ctx: Any, row: dict[str, Any], name: str) -> str | None:
 
 
 def prepare(ctx: Any, row: dict[str, Any]) -> None:
+    """``exchange`` ("$pick"): replace this preparation with a known technique of a different Aspect, at its usual cost."""
     from .d20_rewrite import pool_id
     from .prefight import pick_creature
     from .typed_executor import run_effects
 
     engine, owner = ctx.engine, ctx.actor
-    pool, price = pool_id(owner, "cp"), row.get("price_cp") or 0
+    pool, price = (row["resource_id"], row["price"]) if row.get("resource_id") else (pool_id(owner, "cp"), row.get("price_cp") or 0)
     # "max 1 active per half your Proficiency Bonus" (``count``): that many are made, each for another creature
     for number in range(max(1, ctx.numbers["pb"] // 2) if row.get("count") == "half_pb" else 1):
         if price and owner.resources.get(pool, 0) < price:
@@ -153,6 +160,10 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
                        automatic=not price)  # a computer keeps its CP for the fight
         if action is None:
             return
+        if row.get("exchange"):
+            run_effects(ctx, [{"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)}])
+            if action.parameters["typed"]["source"] == row["exchange"]:
+                return
         if row.get("who") == "ally":
             free = [one for one in engine.state.actors.values() if one.active and one.team_id == owner.team_id and _bearing(row) not in _borne(one)]
             if not free:
@@ -163,14 +174,15 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
             engine._spend_resource(owner, pool, price, ctx.source)
         run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
             "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
-                "label": f"{row['name']}: {action.display_name}", "ability": _prepared(row, holder.entity_id, action)}}])
+                "label": f"{row['name']}: {action.display_name}", "ability": action.source_definition_id if row.get("exchange") else _prepared(row, holder.entity_id, action)}}])
 
 
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
-    """See the module text."""
+    """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim."""
     from . import action_geometry
     from .typed_executor import run_effects
 
+    ctx = ctx.on_hit_context(ctx.actor, actor=ctx.target) if row.get("by") == "target" else ctx
     engine, actor, casts = ctx.engine, ctx.actor, []
     while len(casts) < row.get("count", 1) and (cast := _aimed(ctx, row, casts)):
         casts.append(cast)
@@ -230,7 +242,7 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         used = {start["id"] for _action, start, *_ in before}
         starts = [{**action_geometry._area_origin(zone, None), "fixed": 1} for zone in zones.owned(engine, actor, row["places"]) if zone.zone_id not in used]
     used = _started_from(engine, actor) if row.get("another") else ()
-    for action in techniques(engine, actor, row):
+    for action in techniques(engine, ctx.target if row.get("by") == "target" else actor, row):
         if any(action.parameters["typed"].get("source") == other.parameters["typed"].get("source") for other, *_ in before) or row.get("places") and action.target_kind == "SELF":
             continue
         if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(action.parameters["typed"]["effects"])):
@@ -321,12 +333,17 @@ def go_off(ctx: Any, action: Any, start: dict[str, Any], targets: list[Any], spo
 
 
 def release(ctx: Any, row: dict[str, Any]) -> None:
-    """The technique this trap holds goes off there, at the creature that set it off."""
+    """The technique goes off at the triggering creature. ``fixed``: leave its areas here instead of moving with the caster."""
     from . import zones
     from .effect_kinds import republish
 
     engine, owner, zone, target = ctx.engine, ctx.actor, ctx.damage_cache["_delayed_zone"], ctx.target
     action = engine.action_catalog[row["technique"]]
+    if row.get("fixed"):
+        action = action.model_copy(deep=True)
+        for effect in action.parameters["typed"]["effects"]:
+            if effect["type"] == "zone":
+                effect["zone_spec"].pop("anchor_id")
     typed, source = action.parameters["typed"], action.source_definition_id
     keeps = bool((typed.get("duration") or {}).get("concentration"))
     if keeps:
@@ -378,7 +395,7 @@ def install(engine: Any) -> None:
         takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability"})
         for row in [*rows, *engine.typed_passive_rows.get(owner, ())]:
             for effect in _every_row(row.get("effects")):
-                if effect.get("type") == "prepare_technique":
+                if effect.get("type") == "prepare_technique" and not effect.get("exchange"):
                     _install_prepared(engine, engine.state.actors[owner], effect)
     for owner, (numbers, keeps) in takers.items():
         for action in actions:
@@ -395,16 +412,21 @@ def install(engine: Any) -> None:
 
 
 def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:
-    """Each technique this row may set aside, for each creature that may carry it: at no Cultivation Points, and gone once used."""
+    """Each technique this row may set aside, for each creature that may carry it: without its prepaid cost.
+    With ``spent_state`` ("empty") the copy stays but cannot be used again until that state ends."""
     holders = [owner] if row.get("who") != "ally" else [one for one in engine.state.actors.values() if one.team_id == owner.team_id]
     for action in techniques(engine, owner, row):
         for holder in holders:
             key = _prepared(row, holder.entity_id, action)
-            typed = {**action.parameters["typed"], "effects": [{"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)},
-                                                               *action.parameters["typed"]["effects"]]}
+            spend = {"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)}
+            parameters = action.parameters
+            if row.get("spent_state"):
+                spend = {"type": "state", "applies_to": "self", "name": row["spent_state"], "duration": "until_removed"}
+                parameters = {**parameters, "needs": [*(parameters.get("needs") or []), "not " + row["spent_state"]]}
+            typed = {**parameters["typed"], "prepared_by": [owner.entity_id, row["name"]] if row.get("resource_id") else None, "effects": [spend, *parameters["typed"]["effects"]]}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "owner_id": holder.entity_id, "display_name": f"{action.display_name} ({row['name']})", "variant": None,
-                "costs": () if row.get("realms") else tuple(cost for cost in action.costs if cost[0] != QI), "parameters": {**action.parameters, "typed": typed}})
+                "costs": () if row.get("realms") else tuple(cost for cost in action.costs if cost[0] != row.get("resource_id", QI)), "parameters": {**parameters, "typed": typed}})
 
 
 def offered(engine: Any, actor: Any) -> list[str]:

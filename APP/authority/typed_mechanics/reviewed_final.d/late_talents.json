@@ -7061,7 +7061,68 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "JESTER_BASE_SET_THE_SCENE"
+     ],
+     "by_label": {
+      "": {
+       "before": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": 1,
+         "exclude_self": true,
+         "range_ft": 60,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "The Understudy",
+           "count": 1,
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Play the Fool",
+             "costs": [
+              [
+               "cp",
+               4
+              ]
+             ],
+             "effects": [
+              {
+               "type": "state",
+               "name": "playing_the_fool",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn",
+               "rule": {
+                "stands_in_for": [
+                 "Foil: Come Closer",
+                 "Foil: Strike the Fool",
+                 "Foil: Ignore the Fool",
+                 "Banquet Escape"
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "rows": {
+      "mark": {
+       "by_stand_in": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.karma.a_kindness_passed_along": {
    "text_sha256": "378b723c253dc678c7f7436af72119f72abee956ce4d5df7fc0ac324ec27a9f9",
@@ -8893,7 +8954,30 @@
     "kind": "instant"
    },
    "effects": [],
-   "options": []
+   "options": [],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.protection.bulwark_succor",
+      "tianxia.talent.protection.punishment_aegis_succor"
+     ],
+     "rows": {
+      "spend_mark": {
+       "or_wall": {
+        "name": "Barrier Ward",
+        "formula": "2*cl",
+        "on_empty": [
+         {
+          "type": "temp_hp",
+          "applies_to": "allies_in_area",
+          "formula": "3*pb"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.protection.turn_the_ward_inside_out": {
    "text_sha256": "04e300600e3fbcbe9711a2b8a5dc163223d58bf19d9edf1927aa947d6ebb0eca",
@@ -10430,7 +10514,54 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "spend_pool_scaled",
+       "resource_id": "resource:named.merit_die",
+       "maximum": 3,
+       "effects": [
+        {
+         "type": "gain_resource",
+         "resource_id": "resource:named.sect_stores",
+         "applies_to": "self",
+         "dice": {
+          "count_formula": "pool_spent",
+          "sides": 10
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "ally",
+     "about": "actor",
+     "range_ft": 120,
+     "effects": [
+      {
+       "type": "spend_pool_scaled",
+       "resource_id": "resource:named.sect_stores",
+       "maximum": 5,
+       "maximum_formula": "trigger_damage",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "resource_id": "cp",
+         "applies_to": "target",
+         "formula": "pool_spent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.talent.shadow.hiding_under_one_skin": {
@@ -12376,19 +12507,52 @@
   "tianxia.talent.talismans.the_other_side_of_the_paper": {
    "text_sha256": "c46eccf8c4dde3865abb28cf4f5db17d0e4987f8f16a557bbee6535400940927",
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "source": "reviewed_final"
+    "economy": "reaction",
+    "trigger": "An ally within 90 feet activates one of your prepared paper talismans.",
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "allies": true,
+      "range_ft": 90,
+      "prepared_by_me": "Paper Talisman"
+     }
+    ]
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 90
+   },
    "area": null,
    "target": null,
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "cast_technique",
+     "name": "Emergency Stroke",
+     "of": [
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#message_talisman"
+     ],
+     "resource_id": "resource:named.prepared_talisman",
+     "by": "target",
+     "paid": true
+    }
+   ],
    "options": []
   },
   "tianxia.talent.the_hidden_eye.a_warning_without_a_sound": {
@@ -14340,7 +14504,26 @@
    "duration": {
     "kind": "instant"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "weapon": true,
+     "after_change": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "The Tool You Put Away",
+       "kinds": [
+        "major"
+       ],
+       "of_stowed": true
+      }
+     ]
+    }
+   ],
    "options": []
   },
   "tianxia.talent.weather.spend_the_season": {

@@ -388,7 +388,7 @@ _LATER = {2: "second", 3: "third", 4: "fourth"}
 
 def _when(effect: dict[str, Any], *, who: str = "it") -> str:
     when = _when_once(effect, who=who)
-    return when.replace("next turn", f"{_LATER[effect['turns']]} turn from now") if effect.get("turns", 1) > 1 else when
+    return when.replace("next turn", f"{_LATER.get(effect['turns'], str(effect['turns']) + 'th')} turn from now") if effect.get("turns", 1) > 1 else when
 
 
 def _when_once(effect: dict[str, Any], *, who: str = "it") -> str:

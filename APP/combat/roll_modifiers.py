@@ -659,7 +659,7 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
     """The held reductions on ``target`` against one damage type, as defense rows for typed_reactions._defenses."""
     return [{"kind": ("reduction_before_resistance" if data.get("before_resistance") else "reduction"),
              "amount": int(data.get("amount") or 0), "damage_types": [kind],
-             "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id,
+             "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id, "grantor": held.source_actor_id,
              **({"spends": held.instance_id} if data.get("next") else {})}
             for held in target.conditions.values() if held.condition_id == DEFENSE_RECORD
             for data in [held.data or {}] if not data.get("damage_types") or kind in data["damage_types"]]

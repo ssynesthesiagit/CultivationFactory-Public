@@ -904,21 +904,19 @@
        "type": "state",
        "name": "ground_rests",
        "applies_to": "ally",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
        "on_expire": [
         {
          "type": "state",
          "name": "ground_bears_it",
-         "applies_to": "self",
+         "applies_to": "target",
          "duration": {
           "kind": "hours",
           "amount": 1
          }
         }
-       ]
+       ],
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "turns": 10
       }
      ]
     }

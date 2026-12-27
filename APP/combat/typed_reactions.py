@@ -1139,6 +1139,7 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
             "resistance_next": [mid for mid, m in modifiers if m.target_field == "damage_resistance_next"
                                 and (m.source_definition_id, m.source_actor_id) in next_groups],
             "reduction": reduction, "floored": floored, "pre_reduction": pre_reduction,
+            "grants": {row["feature_id"]: row for row in rows if row.get("grantor") and row["grantor"] != target.entity_id},
             "reduction_sources": reduction_sources, "pre_reduction_sources": pre_reduction_sources,
             "per_round": [row["feature_id"] for row in rows
                           if row.get("kind") in ("reduction", "reduction_before_resistance") and row.get("once_per_round")],
@@ -1613,6 +1614,11 @@ def defend(engine: Any, target: Any, amount: int, damage_type: str, source_defin
         return amount, found
     if (found["reduction"] or found.get("pre_reduction")) and amount > 0:
         _spend_reductions(engine, target, found)
+        left = amount
+        for key, cut in found["reduction_sources"].items() if found["grants"] else ():
+            if left and cut and (row := found["grants"].get(key)):
+                _damage_reduced(engine, engine.state.actors[row["grantor"]], engine.state.actors.get(source_actor_id), left, max(0, left - cut), source_definition_id, row, target)
+            left = max(0, left - cut)
     for mid in found["once"]:  # "Vulnerability to the next ... damage it takes"
         modifier = target.modifiers.pop(mid, None)
         if modifier is not None:
@@ -1661,6 +1667,7 @@ def spend_reaction(engine: Any, actor: Any, row: dict[str, Any], *, notify: bool
     """
     from .paid_relocation import preserve_pending
     preserve_pending(engine, "_typed_reaction_waived")
+    actor = engine.state.actors[row["reacting_for"]] if row.get("reacting_for") else actor
     if row.get("free"):
         return bool(actor.active)
     key = (actor.entity_id, str(row.get("feature_id") or ""))
@@ -1810,6 +1817,7 @@ def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 
 def _can_react(engine: Any, actor: Any, row: dict[str, Any] | None = None, *, free: bool = False) -> bool:
+    actor = engine.state.actors[row["reacting_for"]] if row and row.get("reacting_for") else actor
     if row is not None and _row_refused(engine, actor, row):
         return False
     if row is not None and row.get("no_reaction"):  # it simply happens: nothing that forbids Reactions stops it
@@ -1920,6 +1928,7 @@ def publish_reaction_used(engine: Any, actor: Any, row: dict[str, Any]) -> None:
 
 def _open(engine: Any, row: dict[str, Any], actor: Any, target_ids: tuple[str, ...], checkpoint: str,
           extra: dict[str, Any] | None = None) -> None:
+    actor = engine.state.actors[row["reacting_for"]] if row.get("reacting_for") else actor
     if _row_refused(engine, actor, row):
         raise ValueError("This reaction is not available")
     from .paid_relocation import preserve_pending
@@ -1947,7 +1956,8 @@ def _open(engine: Any, row: dict[str, Any], actor: Any, target_ids: tuple[str, .
 # candidate fires per checkpoint per actor; reaction_available already caps it to one per round.
 def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]:
     """The creature's own answers, and those an ally's bond lends it (``lent_to``: the state words of combat/event_filters.py
-    the ally must be in towards the owner; it pays with its own Reaction and pools)."""
+    the ally must be in towards the owner; it pays with its own Reaction and pools).
+    ``stands_in_for``: the bearer answers for the giver on these marks, using the giver's Reaction."""
     from .event_filters import _in_state
 
     actor = engine.state.actors[actor_id]
@@ -1955,6 +1965,8 @@ def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]
             for row in _rows(engine, ally.entity_id, "generic") if row.get("lent_to") and _in_state(engine, ally, actor, row["lent_to"])]
     from .prepared_actions import MOMENTS, READIED
 
+    lent += [{**row, "reacting_for": held.source_actor_id} for held in actor.conditions.values()
+             if (marks := held.data.get("rule", {}).get("stands_in_for")) for row in _rows(engine, held.source_actor_id, "generic") if row.get("requires_mark") in marks]
     if kind in MOMENTS:
         lent += [held.data["answer"] for held in actor.conditions.values() if held.condition_id == READIED]
     # A "you or an ally" row (includes_self) answers the reactor's own event too, not only an ally's.
@@ -2123,6 +2135,9 @@ def _once_used(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 
 def _spend_once(engine: Any, actor: Any, row: dict[str, Any]) -> None:
+    """A shared answer ("shared": true) pays once for the whole active intent."""
+    if row.get("share_payment") and engine._active_intent:
+        engine._active_intent._shared_answers.add((actor.entity_id, row["feature_id"]))
     if _once_key(row) is not None:
         from .effect_eligibility import once_gate
         once_gate(engine, actor, _once_left(engine, actor, row) or _once_key(row), row["once"], spend=True)
@@ -3474,8 +3489,15 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
     """ally_damaged: another active fighter on the target's team spends its own
     Reaction to reduce the target's pending damage (e.g. "You or an ally within 30 feet takes
     damage" Guard/Ward reactions -- 19 of the shipped authority's reactions use this exact phrasing)."""
+    from .event_filters import _in_state
+
     for bystander in _ally_candidates(engine, target):
         for row in _ordered_generic_rows(engine, bystander.entity_id, "ally_damaged"):
+            taken_over = next((e for e in row.get("effects") or [] if e.get("type") == "redirect_damage_to_self"), None)
+            shared = taken_over and taken_over.get("shared") and engine._active_intent and _in_state(engine, bystander, target, taken_over["subject"])
+            paid = shared and (bystander.entity_id, row["feature_id"]) in engine._active_intent._shared_answers
+            if shared:
+                row = {**row, "free": True, "optional": True, "costs": [], "once": None, "where": taken_over["requires"]} if paid else {**row, "share_payment": True}
             if not _ally_row_ok(engine, bystander, attacker, target, row):
                 continue  # not this creature's reaction to make (team, mark, reach), or kept for a marked creature
             with _row_guard(engine, bystander, attacker, row):
@@ -3483,8 +3505,7 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
                     continue
                 if not _damage_ok(engine, bystander, row, attacker, target):
                     continue
-                taken_over = next((e for e in row.get("effects") or [] if e.get("type") == "redirect_damage_to_self"), None)
-                if taken_over and not _asking(engine, bystander, row) and bystander.current_hp <= target.current_hp:
+                if taken_over and not paid and not _asking(engine, bystander, row) and bystander.current_hp <= target.current_hp:
                     continue  # a computer fighter takes the blow for a weaker ally only
                 budget: list = []
                 reduced, rest = _generic_damage_reduction(engine, bystander, row, pending, protected=target, budget=budget, attacker=attacker, source_actor_id=source_actor_id)
@@ -3504,8 +3525,12 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
                                                              protected=target, source_actor_id=source_actor_id)
                     if reduced:
                         rest = [e for e in rest if not isinstance(e, dict) or not e.get("only_if_zero")]
-                    if taken_over:  # "redirect all damage to yourself", or half of it
+                    if taken_over:
                         share = pending // 2 if taken_over.get("half") else pending
+                        reduced = pending - share
+                    if paid:
+                        rest.extend(taken_over["instead"])
+                    elif taken_over:  # "redirect all damage to yourself", or half of it
                         hurt = share // 2 if taken_over.get("resisted") else share
                         if taken_over.get("leaves"):  # "cannot be dropped below 1 HP by it"
                             hurt = min(hurt, max(0, bystander.current_hp + bystander.temporary_hp - taken_over["leaves"]))
@@ -3514,7 +3539,6 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
                             return pending
                         engine._commit_damage(bearer, hurt, str(getattr(engine, "_typed_pending_damage_type", None) or "UNTYPED"),
                                               row["feature_id"], source_actor_id or bystander.entity_id, None, reaction_depth=reaction_depth + 1)
-                        reduced = pending - share
                     reduced, rest = _commit_damage_reduction_values(engine, bystander, target,
                         row, pending, reduced, budget, rest, attacker)
                     reduced = remember(engine, target, pending, reduced, budget, reactor_id=bystander.entity_id)
@@ -3599,7 +3623,7 @@ def _offer_drop_to_zero_or_bloodied(engine: Any, target: Any, attacker: Any, pen
     """drop_to_zero / bloodied: offered against the target's own current HP before
     Hit Points actually drop, e.g. a "refuse to fall" temp HP grant or damage reduction. bloodied only
     fires the turn it would newly cross the half-HP line, so it does not re-offer every hit once a
-    fighter is already below half."""
+    fighter is already below half. A stay at 1 HP gives before_recovery before it resolves."""
     denied = _death_prevention_denied(target)
     from .damage_allocation import available_temporary_hp
     from .event_filters import fits
@@ -3636,6 +3660,10 @@ def _offer_drop_to_zero_or_bloodied(engine: Any, target: Any, attacker: Any, pen
             if not selected_consented and not _consent(engine, row, target, "DAMAGE_APPLICATION", trigger={
                     "actor_id": source_actor_id, "target_id": target.entity_id, "damage_amount": pending}):
                 continue  # "Ask me": the player passed
+            if _keeps_above_zero(row):
+                on_event(engine, {"kind": "before_recovery", "actor": target, "subject": target, "source_id": row["feature_id"]})
+                if _death_prevention_denied(target):
+                    continue
             with _reaction_activation(engine, target, attacker, row) as permitted:
                 if not permitted:
                     continue
@@ -4760,14 +4788,15 @@ def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[
 
 
 def _with_lent(engine: Any, owner: Any, rows: list[dict[str, Any]]) -> Any:
-    """These rows for their owner, and each it lends (``lent_to``) for every ally in that state too."""
+    """These rows for their owner, and each it lends (``lent_to``) for every ally in that state too.
+    ``to_lender``: when the ally triggers it, the giver gets the effect with these limits ({"once": "round"})."""
     from .event_filters import _in_state
 
     for row in rows:
         yield owner, row
         for ally in engine.state.actors.values() if row.get("lent_to") else ():
             if ally.active and ally is not owner and ally.team_id == owner.team_id and _in_state(engine, owner, ally, row["lent_to"]):
-                yield ally, row
+                yield ally, {**row, **row["to_lender"], "lender": owner} if row.get("to_lender") else row
 
 
 def on_amount(engine: Any, event: dict[str, Any]) -> None:
@@ -4859,8 +4888,9 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                     before = getattr(engine, "_typed_trigger_damage", 0)
                     engine._typed_trigger_damage = int(event.get("amount") or 0) or before  # what "equal damage" reads, or the CP spent
                     typed = event.get("typed") or _typed(engine, event.get("via") or event.get("source_id"))
-                    _run_generic_effects(engine, owner, subject, row, _of_event(row.get("effects") or [], {**event, "typed": typed}),
+                    _run_generic_effects(engine, row.get("lender", owner), subject, row, _of_event(row.get("effects") or [], {**event, "typed": typed}),
                                          critical=bool(event.get("critical")) and owner is event.get("actor"),
+                                         protects=event.get("subject") if row.get("to") == "attacker" else None,
                                          attack_spec=event.get("attack_spec"), doer=event.get("attacker") or event.get("actor"))
                     engine._typed_trigger_damage = before
     finally:
@@ -5902,7 +5932,7 @@ def defend_components(engine, target, components, source_definition_id, source_a
     for kind,value,found,_ in defended:
         if value<=0:continue
         for key,amount in found['reduction_sources'].items():
-            entry=reductions.setdefault(key,{'amount':0,'kinds':set()})
+            entry=reductions.setdefault(key,{'amount':0,'kinds':set(),'grant':found["grants"].get(key)})
             entry['amount']=max(entry['amount'],amount)
             entry['kinds'].add(kind)
     remaining=dict(values_by_kind)
@@ -5915,6 +5945,9 @@ def defend_components(engine, target, components, source_definition_id, source_a
             remaining[kind]=remaining.get(kind,0)-used
             capacity-=used
             if not capacity:break
+        if capacity < row["amount"] and (grant := row["grant"]):
+            left = sum(remaining.values())
+            _damage_reduced(engine, engine.state.actors[grant["grantor"]], engine.state.actors.get(source_actor_id), left + row["amount"] - capacity, left, source_definition_id, grant, target)
     # One accounting pass, above: each source spends its own amount across the
     # components it covers and every source shares that component's capacity,
     # so a second capped recompute here would count the same reduction twice.

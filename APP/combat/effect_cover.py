@@ -649,7 +649,7 @@ def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str, k
 
 
 def mend(engine: Any, zone: Any, amount: int, section: Any = None) -> int:
-    """Give a wall back up to ``amount`` hit points, the worst section first (``section``: that one before the others)."""
+    """Give a wall back up to ``amount`` hit points (negative: spend shared HP), the worst section first (``section``: that one before the others)."""
     row, before = stats(zone), amount
     if row["scope"] == "wall":
         taken = int(zone.trigger_profile.get(WALL_KEY) or 0)

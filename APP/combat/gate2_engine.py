@@ -1086,6 +1086,8 @@ class Gate2Engine:
         target: ActorState,
     ) -> bool:
         from .shot_geometry import sight
+        if (origin := record_for(self, actor)) and origin.get('holder') == target.entity_id:
+            return self.grid.line_of_sight_between_cell_sets(self._actor_volume(actor), (Position(**origin['position']),))
         alternate = sight(self, actor, target)
         if alternate is not None:
             return alternate
@@ -3000,7 +3002,7 @@ class Gate2Engine:
                 from .typed_executor import Context
                 move_typed_area(Context(self, actor, action, intent, typed, [actor], actor, {}),
                                 {"area": "here", "free": True, "distance_ft": origin['moves_ft'], "choice": "hovering_weapon", "label": f"Move the {origin['label']}"})
-            if origin and origin.get('lent') in actor.conditions:
+            if origin and (origin.get('then') or origin.get('lent') in actor.conditions):
                 spend_lent(self, actor, action, origin, intent)
         return done
 
@@ -4331,6 +4333,7 @@ class Gate2Engine:
             failed = settled == "failure" if settled in ("success", "failure") else roll.total < dc
             if outcome_receipt is not None:
                 outcome_receipt["total_before_outcome"] = roll.total
+                outcome_receipt["heal_instead"] = self._d20_scopes[-1].get("heal_instead")
             self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"source_actor_id":source_actor_id,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
                 if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),
                 **({'save_bonus_contributions': contributions} if contributions else {}),

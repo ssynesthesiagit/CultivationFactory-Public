@@ -470,10 +470,18 @@ def holding(engine: Any, creature: Any) -> Any | None:
     return next((obj for obj in engine.state.objects.values() if not obj.destroyed and (bound(obj) or {}).get("holder") == creature.entity_id), None)
 
 
-def set_up(engine: Any, owner: Any, name: str) -> list[Any]:
-    """The bound objects of this name that ``owner`` made (one that just broke still marks its place)."""
-    return [obj for obj in engine.state.objects.values()
-            if (bound(obj) or {}).get("owner") == owner.entity_id and str(obj.component["name"]).lower() == name.lower()]
+def set_up(engine: Any, owner: Any, name: str, *, within_ft: int | None = None, holder: str = "", broken: bool = False, choose: str = "") -> list[Any]:
+    """Standing objects of the owner ("object": "Ward"), optionally within reach; ``broken`` includes their ruins."""
+    found = [obj for obj in engine.state.objects.values()
+             if (broken or not obj.destroyed) and (bound(obj) or {}).get("owner") == owner.entity_id and str(obj.component["name"]).lower() == name.lower()
+             and (not holder or bound(obj)["holder"] == holder) and (within_ft is None or engine._distance_actor_to_cell(owner, obj.position) <= within_ft)]
+    if not found or not choose:
+        return found
+    from .save_context import pick
+
+    labels = {obj.object_id: f"{name} ({obj.position.x},{obj.position.y}): {obj.current_hp} HP" for obj in found}
+    return [engine.state.objects[key] for key in pick(engine, owner, "object", name, list(labels), labels=labels, subject=owner,
+                                                      optional=choose == "many", maximum=len(found) if choose == "many" else 1)]
 
 
 def _newest_instances(holder: Any, names: list[str], source: str, owner_id: str) -> list[str]:
@@ -496,8 +504,10 @@ def _newest_zone(engine: Any, source: str, owner_id: str) -> Any | None:
 def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: list[str] = (), zone_ids: list[str] = (),
           position: Any = None) -> Any | None:
     """Make one bound object for ``spec`` (the typed row's shape) guarding the given condition instances on ``holder`` and
-    the given areas. Returns the object, or None when the printed numbers are missing or nothing is guarded."""
-    from . import object_rules
+    the given areas. "absorb": {"object": "Ward", "within_ft": 60} adds their remaining hit points and runs its effects for each.
+    "instead": {"object": "Ward"} may take its damage. "area_beside": {"kind": "post", "of": [...]} stands only as long as that post.
+    Returns the object, or None when the printed numbers are missing or nothing is guarded."""
+    from . import borrowed_abilities, object_rules, zones
     from .gate2_runtime_models import RuntimeObjectState
 
     numbers = dict(ctx.numbers)
@@ -506,12 +516,30 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
         return None
 
     engine = ctx.engine
+    if absorb := spec.get("absorb"):
+        from .condition_requirements import remove_instance
+        from .typed_executor import run_effects
+        for obj in set_up(engine, ctx.actor, absorb["object"], within_ft=absorb["within_ft"], choose="many"):
+            hp += obj.current_hp
+            for iid in bound(obj)["conditions"]:
+                remove_instance(engine, ctx.actor, iid, ctx.source)
+            run_effects(ctx, absorb["effects"])
     name = str(spec.get("name") or "Prison")
     immune = sorted({str(kind).upper() for kind in [*object_rules.rules().get("immune", []), *(spec.get("immune") or [])]})
     keep = {key: int(numbers[key]) for key in ("pb", "cl", "save_dc", "key_mod") if isinstance(numbers.get(key), int)}
     record = {"holder": getattr(holder, "entity_id", "") or "", "owner": ctx.actor.entity_id, "source": ctx.source,
               "conditions": sorted(instance_ids), "zones": sorted(zone_ids), "numbers": keep,
               "on_destroyed": list(spec.get("on_destroyed") or [])}
+    if spec.get("instead") and (others := set_up(engine, ctx.actor, spec["instead"]["object"], holder=record["holder"])):
+        record["instead"] = others[0].object_id
+    if (area := spec.get("area_beside")) and area["kind"] == spec["kind"]:
+        from dataclasses import replace
+
+        action = borrowed_abilities.techniques(engine, ctx.actor, area)[0]
+        typed = action.parameters["typed"]
+        nearby = engine.grid.cells_in_radius(position, area["within_ft"] // engine.grid.square_size_ft)
+        if spot := next((cell for cell in nearby if cell != position and zones.free_square(engine, cell)), None):
+            record["area"] = zones.create(replace(ctx, action=action, typed=typed, damage_cache={}), {**typed["zone_spec"], "duration": {}}, at=spot).zone_id
     if spec.get("native_lifecycle"):
         record["native_lifecycle"] = 1
     if zone_ids and holder is None:
@@ -580,7 +608,7 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
         if at == "beside":
             from .terrain_materials import free_square
 
-            position = free_square(ctx, {"name": row["name"], "within_ft": 5}, holder.position) or holder.position
+            position = free_square(ctx, {"name": row["name"], "within_ft": row.get("within_ft", 5)}, holder.position) or holder.position
         elif at in SIDES:
             position = _cardinal_points(zone)[SIDES.index(at)]
         else:
@@ -710,6 +738,9 @@ def _sweep(engine: Any, *, native_only: bool = False) -> None:
         return
     for obj in objects:
         record = bound(obj)
+        if record.get("area") and not record.get("ended") and (obj.destroyed or not _guarded_left(engine, record)):
+            from .zones import remove
+            remove(engine, engine.state.zones[record["area"]], "OBJECT_ENDED")
         if obj.destroyed:
             if not record.get("ended"):
                 # Destroyed by damage (objects.deal): end the effect once, and remember that it was done.
