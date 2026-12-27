@@ -87,6 +87,17 @@ def test_a_technique_delayed_to_the_end_of_the_turn():
     assert held and any(x.event_type == "ZONE_CREATED" for x in f.e.events)
 
 
+# Why: a charge held back still knows which square it was aimed at.
+def test_a_charge_delayed_to_the_end_of_the_turn():
+    f = rivals("#interrupting_point", "PRESSURE_POINTS_BASE_PRECISION_CONTACT", "PRESSURE_POINTS_BASE_TOUCH_THE_POINT", theirs=["secret_saber_manuals_gm_approval"], kit=DAO)
+    press(f, "Precision", ALLY, dice=[19], pick=["Touch"])
+    start = f.ally.position
+    press(f, "Red Gate Charge", by=ALLY, at=(start.x, start.y + 2), pick=["Interrupting"])
+    held = f.ally.position == start
+    end_turn(f)
+    assert held and (f.ally.position.x, f.ally.position.y) == (start.x, start.y + 2)
+
+
 # Why: Concentration about to be lost can be kept by a Reaction; without it the same blow ends it.
 @pytest.mark.parametrize("ids,kept", [(["SMOKE_BASE_SMOKE_VEIL"], False), (["SMOKE_BASE_SMOKE_VEIL", "#shield_soul_never_falls"], True)])
 def test_concentration_about_to_be_lost_is_a_moment(ids, kept):

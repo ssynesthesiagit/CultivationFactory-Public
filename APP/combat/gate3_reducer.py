@@ -359,6 +359,8 @@ class Gate3EventReducer:
             state.relations = Relations.model_validate(p['relations_after'])
         elif typ == 'ACTOR_SIDE_CHANGED':
             state.actors[event.actor_id].team_id = p['team_id']
+            if p.get('turned'):
+                state.turns.pop(event.actor_id, None)
         elif typ == 'TARGETS_OBSERVED':
             for side, entries in p['observations'].items():
                 state.observations.setdefault(side, {}).update({aid: Position.model_validate(position)

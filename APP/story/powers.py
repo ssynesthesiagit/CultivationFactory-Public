@@ -37,7 +37,7 @@ SERVES = " The {house} answer to the {lord} of {town} since they lost."
 OFFICE = " Of the offices of the state, {job} is in the hands of the {house}. {public} Secret: {secret}"
 TAKEN = " Of the offices of the state, {job} is in the hands of the {house} since lately, and nobody has announced it."
 SCHEME = "\nA SCHEME that is under way here, and that nobody has noticed: {truth} What anybody could have seen of it so far, each for itself: {signs} {name} knows {known}"
-NEWHEAD = "{head} has sat there since day {day}, when {old} was gone from one day to the next. Everything else has stayed as it was."
+NEWHEAD = "{head} has sat there since day {day}, {why}. Everything else has stayed as it was."
 OWES = "{head} owes that seat to the {house} of {town}, and wants to be rid of whoever could say so."
 FINDS = """({name} wonders about something that others in {town} only shake their heads at. People call it {title}: {about} After {hours} it is {when}. Write how {name} gets to the bottom of one thing in it, at this place: {place}. What it is like there, whom they have to talk to or get past, and then what they find out. This is it, and the reader has to learn all of it, plainly enough to draw a conclusion of their own: {clue}
 Nobody there says what it means, and neither do you.{more}{whole} Stop before {name}, who is "you", says or does anything about it.)"""
@@ -109,16 +109,16 @@ def open_(world, region: str, kind: str = "plot") -> list[dict]:
     return world.things("kind=? AND state='' AND region=?", kind, region)
 
 
-def _place(world, region: str, town: str) -> int:
-    """The town as a place of this world. Its people come into it with the first who go there (roads.there)."""
-    return next((one["id"] for one in world.things("kind='place' AND region=? AND name=?", region, town)), None) or world.add("place", town, region=region)
+def _place(world, region: str, name: str, about="", **more) -> int:
+    """A town as a place of this world, or the seat in it. The people of a town come into it with the first who go there (roads.there)."""
+    return next((one["id"] for one in world.things("kind='place' AND region=? AND name=?", region, name)), None) or world.add("place", name, about, region=region, **more)
 
 
 def sits(world, region: str, town: str) -> None:
     """Whoever rules a town that lives by no house with a page sits there from the day on which somebody comes."""
     if town not in towns(region) or (one := ruler(world, region, town))["page"] or world.things("kind='person' AND region=? AND name=?", region, one["head"]):
         return
-    seat = world.add("place", f"The Seat of the {one['house']}", f"From here the {one['house']} rule {town}. {towns(region)[town]['how']}", place=_place(world, region, town), region=region)
+    seat = _place(world, region, f"The Seat of the {one['house']}", f"From here the {one['house']} rule {town}. {towns(region)[town]['how']}", place=_place(world, region, town))
     world.add("person", one["head"], f"Rules {town}, at the head of the {one['house']}. {one['how']}", hidden=one["wants"], place=seat, region=region, data={"level": one["level"], "rules": True})
 
 
@@ -133,9 +133,15 @@ def goes_on(world, land: dict, at: int) -> None:
     for one in open_(world, key, "strife"):
         if one["data"]["next"] <= at and one["id"] not in fought:
             _battle(world, land, one, at)
+    lost = {one["name"]: one["state"] for one in world.things("kind='person' AND region=? AND state!='' AND json_extract(data,'$.rules')", key)}
+    for town, one in towns(key).items() if lost else ():
+        if not one["page"] and (old := ruler(world, key, town)["head"]) in lost:
+            world.happened(f"{town}: {old} is {lost[old]}.{_follows(world, land, town, at, f'because {old} is {lost[old]}')}", place=_place(world, key, town), region=key, reach="region", at=at)
     now = open_(world, key)
     for one in now:
-        if one["data"]["next"] <= at:
+        if not _fits(world, key, one["data"]["effect"], one["data"]["home"], one["data"]["town"]):  # something has come between the two
+            _ends(world, land, one, at, False)
+        elif one["data"]["next"] <= at:
             _goes_on(world, land, one, at)
     if there and mortal.chance.random() < 1 - len(now) / MOST:
         begins(world, land, _of(world, land, mortal.chance.choice(there)), at)
@@ -147,22 +153,28 @@ def _of(world, land: dict, one: dict) -> str:
     return name if name in towns(land["key"]) else mortal.region(house if (house := one["data"]["sect"]).startswith(land["key"]) else land["key"])["map"]["town"]
 
 
+def _fits(world, region: str, effect: str, by: str, town: str) -> bool:
+    """Whether that house could do this to that town, as things stand."""
+    (what, _, job), house = effect.partition(" "), towns(region)[by]
+    if what == "war" and len(open_(world, region, "strife")) >= WARS or what == "serves" and town in _turned(world, region)["lords"] or what == "head" and towns(region)[town]["page"]:
+        return False
+    return ties(world, region).get(_pair(town, by), "") in FITS[what] and not (job and (house["kind"] == "an office of the Throne" or holds(world, region, town) == (job, house["house"])))
+
+
 def begins(world, land: dict, start: str, at: int) -> int:
     """Somebody sets to work in some town, and the closer it is to this one, the sooner."""
     key, chance = land["key"], mortal.chance
-    every, tie, now = towns(key), ties(world, key), _turned(world, key)
+    every, tie = towns(key), ties(world, key)
     near = lambda town: sorted(every, key=lambda other: atlas.way(key, every[other]["at"], every[town]["at"]))
     busy = Counter(one["data"]["town"] for one in open_(world, key))
     among = [town for town in near(start) if busy[town] < EACH]
     town = chance.choices(among, [(1 + rank) ** -1.5 for rank in range(len(among))])[0]
     others = [other for rank, other in enumerate(near(town)) if every[other]["house"] != every[town]["house"] and (rank <= NEAR or tie.get(_pair(town, other)))]
 
+    @lru_cache(maxsize=None)
     def who(effect: str) -> list[str]:
         """Whoever could do this to that town."""
-        what, _, job = effect.partition(" ")
-        if what == "war" and len(open_(world, key, "strife")) >= WARS or what == "serves" and town in now["lords"] or what == "head" and every[town]["page"]:
-            return []
-        return [other for other in others if tie.get(_pair(town, other), "") in FITS[what] and not (job and (every[other]["kind"] == "an office of the Throne" or holds(world, key, town) == (job, every[other]["house"])))]
+        return [other for other in others if _fits(world, key, effect, other, town)]
 
     one = world.fresh.take(key, "plot", lambda one: who(one["effect"]))
     by = chance.choices(able := who(one["effect"]), [1 + (tie.get(_pair(town, other)) == "foe") for other in able])[0]
@@ -209,14 +221,20 @@ def _changes(world, land: dict, data: dict, at: int) -> str:
     elif what == "serves":
         return _serves(world, key, town, by)
     elif what == "head":
-        old, level = ruler(world, key, town), towns(key)[town]["level"]
-        head = "Prefect " * old["head"].startswith("Prefect ") + mortal.called(land, mortal.chance, mortal.chance.choice("fm"))["name"]
-        _turn(world, key, "heads", town, {"head": head, "level": max(5, level - mortal.chance.randrange(4)), "how": NEWHEAD.format(head=head, day=at // DAY + 1, old=old["head"]), "wants": OWES.format(head=head, house=data["one"], town=by)})
-        for one in world.things("kind='person' AND region=? AND name=? AND state=''", key, old["head"]):
-            world.change(one["id"], f"Was gone from one day to the next, and {head} sat there instead", state="gone", place=None)
-            sits(world, key, town)
-        return f" {head} is at the head of the {old['house']} now."
+        return _follows(world, land, town, at, f"when {ruler(world, key, town)['head']} was gone from one day to the next", by)
     return ""
+
+
+def _follows(world, land: dict, town: str, at: int, why: str, by: str = "") -> str:
+    """Somebody else sits at the head of a house, and may owe it to the house of another town. Returns what everybody hears of it."""
+    key, one, old = land["key"], towns(land["key"])[town], ruler(world, land["key"], town)["head"]
+    head = "Prefect " * old.startswith("Prefect ") + mortal.called(land, mortal.chance, mortal.chance.choice("fm"))["name"]
+    _turn(world, key, "heads", town, {"head": head, "level": max(5, one["level"] - mortal.chance.randrange(4)), "how": NEWHEAD.format(head=head, day=at // DAY + 1, why=why)} | ({"wants": OWES.format(head=head, house=towns(key)[by]["house"], town=by)} if by else {}))
+    for gone in world.things("kind='person' AND region=? AND name=?", key, old):
+        if not gone["state"]:
+            world.change(gone["id"], f"Was gone from one day to the next, and {head} sat there instead", state="gone", place=None)
+        sits(world, key, town)
+    return f" {head} is at the head of the {one['house']} now."
 
 
 def _serves(world, region: str, town: str, lord: str) -> str:

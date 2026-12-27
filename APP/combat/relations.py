@@ -117,12 +117,13 @@ def team_label(engine, team_id, *, exclude=None):
     return f"the side with {members[0].display_name}" if members else 'a new side'
 
 
-def apply_change(engine, change):
+def apply_change(engine, change, turned=False):
     """Apply one validated command inside the native recorded transaction.
 
     Existing effects and recipient lists remain intact. Actor pair overrides
     survive a side change; change those pairs explicitly when desired. The
-    creatures somebody commands change sides with them.
+    creatures somebody commands change sides with them. ``turned``: they go
+    over by themselves (turn_sides), which they do once.
     """
     validate_change(engine, change)
     if change.kind == 'SCENE_OPPOSITION':
@@ -139,7 +140,7 @@ def apply_change(engine, change):
         for one in (actor, *(a for a in actors if a.owner_id == actor.entity_id and a.team_id == previous)):
             one.team_id = change.other
             engine._append_event('ACTOR_SIDE_CHANGED', SOURCE, actor_id=one.entity_id,
-                payload={'team_id': one.team_id, 'previous_team_id': previous,
+                payload={'team_id': one.team_id, 'previous_team_id': previous, **({'turned': True} if turned else {}),
                          'log': f'{one.display_name} is neutral now and keeps out of the fight.' if change.other == NEUTRAL_TEAM
                          else f'{one.display_name} joins {side}.'})
     else:
@@ -174,7 +175,7 @@ def turn_sides(engine):
             other = state.actors[turn['when']]
             if can_act(state.actors[name]) and other.current_hp * 2 <= other.maximum_hp:
                 del state.turns[name]
-                apply_change(engine, RelationChange(kind='ACTOR_SIDE', subject=name, other=turn['team']))
+                apply_change(engine, RelationChange(kind='ACTOR_SIDE', subject=name, other=turn['team']), turned=True)
 
 
 def record_scene_opposition(engine, subject, other, opposition):

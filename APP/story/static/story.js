@@ -1,3 +1,4 @@
+import { checkBuild, ownBuild } from "/static/tabletop/build-check.js";
 import { createViewerStore } from "/static/tabletop/viewer-identity.js";
 
 const page = document.querySelector("#page");
@@ -42,6 +43,7 @@ async function call(path, body, method = "POST") {
   };
   let answer = await ask();
   if (answer.status === 403) { await session(); answer = await ask(); } // the game was restarted after this page loaded
+  if (body === undefined && ![...document.querySelectorAll("textarea")].some(one => one.value)) checkBuild(answer.headers.get("X-Factory-Build"), ownBuild(import.meta.url)); // after an update of the game the page loads again, but never while somebody writes
   const data = await answer.json().catch(() => ({}));
   if (!answer.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.detail?.message || "The Factory did not accept that. Reload the page and try again.");
   return data;

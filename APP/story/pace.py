@@ -39,14 +39,19 @@ SLEEPS = """You read what somebody in a story does next and answer one question:
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
     ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
-TRIES = "The trial: {is_}\nWhat they do: {does}\nAnswer:"
-STARTS = """Somebody has come to take a sect's trial. You read what it is and what they do, and answer one question: do they begin the trial with it, YES or NO?
+TRIES = "The trial: {is_}\nWhat goes on: {goes}\nWhat they do: {does}\nAnswer:"
+BELL, SHEET = "The bell has been struck. Whoever keeps the gate asks you: now, or tomorrow with the next ones?", "A washerwoman holds out one end of a wet sheet to you and asks you to wring it with her."
+LOFT, HORSE = "The innkeeper says that the loft is full, and that somebody up there has a knife.", "Two grooms want to know which of their horses limps, and ask you to sit on one after the other."
+STARTS = """Somebody has come to take a sect's trial and has not begun it yet. You read what the trial is, what goes on around them and what they do next. Answer with one word: BEGINS if they go into the trial itself with it. BEFORE if they only go to see the place, ask about it, get ready or wait for it. ELSE if it has to do with the people and things around them, even if they climb, stand, step or sit for that as one does in the trial.
 
-""" + "\n\n".join(f"{TRIES.format(is_=is_, does=does)} {answer}" for is_, does, answer in (
-    ("a climb up a long stair", "I climb", "YES"), ("a climb up a long stair", "I ask the porter what is at the top of the stair", "NO"),
-    ("a day's ride on a strange horse", "I sleep by the fire and go out to the horses with the first of them when the bell is struck", "YES"), ("a climb up a long stair", "I climb onto the wall to see better", "NO"),
-    ("a day and a night on a square of sand", "I step over the rope beside the girl with the burnt hand", "YES"), ("a day's ride on a strange horse", "I tell him that nobody comes back from the trial", "NO"),
-    ("questions that are asked in a river", "I walk down into the water and take my place in the row", "YES"), ("a day's ride on a strange horse", "I ride out to the well and count my money", "NO")))
+""" + "\n\n".join(f"{TRIES.format(is_=is_, goes=goes, does=does)} {answer}" for is_, goes, does, answer in (
+    ("a climb up a long stair", BELL, "I climb", "BEGINS"), ("a climb up a long stair", LOFT, "I climb to the loft and tell the one with the knife that there is room for two", "ELSE"),
+    ("a climb up a long stair", LOFT, "I go to the foot of the stair to see who climbs it before dawn", "BEFORE"), ("a day's ride on a strange horse", HORSE, "I sit on the first horse and ride it once around the well", "ELSE"),
+    ("a day's ride on a strange horse", HORSE, "I leave the grooms to it, take the horse that nobody wants and ride out with the first of them", "BEGINS"),
+    ("a day's ride on a strange horse", LOFT, "I sleep by the fire and go out to the horses with the first of them when the bell is struck", "BEGINS"),
+    ("a day and a night on a square of sand", BELL, "I step over the rope beside the girl with the burnt hand", "BEGINS"), ("a day and a night on a square of sand", BELL, "I ask what becomes of those who step off it, and say that tomorrow is soon enough", "BEFORE"),
+    ("questions that are asked in a river", SHEET, "I step into the water beside her and take the other end", "ELSE"), ("questions that are asked in a river", SHEET, "I wring it with her, then I walk down into the water and take my place in the row", "BEGINS"),
+    ("questions that are asked in a river", SHEET, "I pay her for what they ask down there", "BEFORE")))
 
 MEANT = "Also there: {there}\nHow it stands: {stands}\nWhat they do: {does}\nTo whom:"
 TEA, LOCK = "Wen Daiyu, woman of 20, Tea Picker. Small and quick, a scarf over her hair.", "Hu Tao, man of 33, Lock Diver. Broad and always wet, a rope over his shoulder."
@@ -114,7 +119,7 @@ AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3,
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words begin the trial. Whoever has companions leaves them by the button at the gate, and from another town it is out of reach."""
-    if not atlas.where(scene) and (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], does=words), 'root ::= "YES" | "NO"') == "YES":
+    if not atlas.where(scene) and (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], goes=" ".join(scene.last.split()[-60:]), does=words), 'root ::= "BEGINS" | "BEFORE" | "ELSE"') == "BEGINS":
         return "climb", ""
 
 
