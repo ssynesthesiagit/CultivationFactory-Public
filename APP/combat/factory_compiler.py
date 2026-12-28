@@ -897,7 +897,11 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
     unwrap_gates = not (mechanic.get("activation") or {}).get("trigger")
     side = target.get("kind") if isinstance(target, dict) else None
     # "Every enemy that ...", unasked: it finds them by itself, wherever they stand and whether they are seen, and is aimed at nobody.
-    finds = any(effect.get("type") == "extra_targets" and effect.get("choose") is False for effect in mechanic.get("effects") or [])
+    # An attack or gift beside them still needs its target, unless the trigger event names it.
+    rows = mechanic.get("effects") or []
+    finds = any(effect.get("type") == "extra_targets" and effect.get("choose") is False for effect in rows) and not (unwrap_gates and any(
+        effect.get("type") != "extra_targets" and (effect.get("applies_to") in ("target", "ally") or _aims_at_a_foe(effect, feet, True))
+        for effect in rows))
     harmful = side == "enemy" or side not in ("ally", "ally_or_self") and not finds and any(
         _aims_at_a_foe(effect, feet, unwrap_gates) for effect in mechanic.get("effects") or [])
     if not harmful and not (area and area.get("size_ft")) and any(_is_self_teleport(effect) for effect in mechanic.get("effects") or []):
@@ -3842,6 +3846,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             typed["source"] = part.get("form_of") or typed["source"]
         elif (part.get("activation") or {}).get("requires_state"):  # a printed "Requirement: Active X"
             row.parameters["requires_condition"] = "condition:typed.state." + part["activation"]["requires_state"]
+        if delay := (part.get("activation") or {}).get("delay"):
+            row.parameters["delay"] = delay
         for needs in ("needs", "needs_target"):  # states of combat/event_filters.py
             if state := (typed or {}).get(needs) or (part.get("activation") or {}).get(needs):
                 row.parameters[needs] = state

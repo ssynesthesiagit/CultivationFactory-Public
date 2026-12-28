@@ -795,8 +795,17 @@ def reposition(ctx, row):
             else:
                 places = [held.data["position"] for held in subject.conditions.values() if held.condition_id == "condition:typed." + saved]
                 cells = [cell for cell in cells if cell.model_dump() in places]
-        if row.get("nearest_center") and cells:
-            cells = [min(cells, key=lambda c: engine.grid.distance_ft(ctx.destination, c))]
+        if nearest := row.get("nearest_center"):
+            center = ctx.destination
+            if nearest == "outside":
+                boundary = next((zone for zone in zones.typed_zones(engine) if zones._inside(engine, subject, zone)), None)
+                if not boundary:
+                    continue
+                center = subject.position
+                cells = [cell for cell in cells if not zones._inside(engine, subject, boundary, cell)]
+            if cells:
+                closest = min(cells, key=lambda cell: engine.grid.distance_ft(center, cell))
+                cells = [closest] if not row.get("within_ft") or engine.grid.distance_ft(center, closest) <= ctx.formula(row["within_ft"]) else []
         if row.get("beside_center"):
             ends = zones.owned(engine, controller, row["beside_center"], inside=row.get("inside"), linked_from=subject if row.get("through") else None)
             cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
@@ -910,7 +919,7 @@ def reposition(ctx, row):
             forced = row.get("forced") if isinstance(row.get("forced"), bool) else None
             teleport_subject(ctx, subject, destination,
                              unwilling=unwilling, forced=forced)
-            if row.get("through") and subject.position == destination:
+            if row.get("through") is True and subject.position == destination:
                 from .effect_cover import hit_points_left
                 end = min(ends, key=lambda zone: engine.grid.distance_ft(destination, zone.center))
                 zones.remove(engine, end, "SPENT")

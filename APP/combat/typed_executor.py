@@ -8329,6 +8329,16 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
         cell_placement.record(engine, actor, action, candidate.destination)
         ctx.destination = candidate.destination
     aim_at(ctx, candidate.destination)
+    if delay := action.parameters.get("delay"):
+        from .technique_interception import defer
+        return defer(ctx, delay)
+    deliver(ctx)
+
+
+def deliver(ctx: Context) -> None:
+    """Resolve the paid, aimed technique, immediately or when its held moment arrives."""
+    engine, actor, action, typed = ctx.engine, ctx.actor, ctx.action, ctx.typed
+    missed_target_ids = ctx.missed_target_ids
     if (typed.get("duration") or {}).get("concentration"):
         engine._start_concentration(actor, action.source_definition_id)
     first_event = len(engine.events)
@@ -9188,7 +9198,7 @@ def place(ctx: Any, subject: Any, row: dict[str, Any]) -> None:
         label = f"{name}: the first {what} each round is {reduce} less."
     if row.get("save") or row.get("check"):
         label = name
-    terms = {key: row[key] for key in ("per_round", "contest", "dice", "check", "save", "collapse", "clock_only", "on_zero") if key in row}
+    terms = {key: row[key] for key in ("per_round", "contest", "dice", "check", "save", "collapse", "clock_only", "delay_collapse", "on_zero") if key in row}
     ctx.engine._apply_condition(subject, HEALING_RECORD, ctx.source, ctx.actor.entity_id,
                                 expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
                                 data={**terms, "reduce": reduce, "kinds": kinds, "each": int(each), "name": name, "label": label})
@@ -9210,10 +9220,12 @@ def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kin
         data = record.data
         if total == amount:
             break
+        stamp = f"once_per_round:healing:{record.instance_id}"
         if data.get("collapse") and data.get("failures", 0) >= data["collapse"]:
+            if data.get("delay_collapse") and target.turn_flags.get(stamp) == engine.state.round_number:
+                continue
             return amount
         if data.get("per_round"):
-            stamp = f"once_per_round:healing:{record.instance_id}"
             if target.turn_flags.get(stamp) == engine.state.round_number:
                 continue
             target.turn_flags[stamp] = engine.state.round_number
@@ -9239,7 +9251,7 @@ def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kin
                     continue
                 failures = data.get("failures", 0) + 1 + int(bool(data.get("clock_only") and roll and roll.total <= dc - 5))
                 engine._update_condition_data(target, record, {**data, "failures": failures}, ctx.source)
-                if failures >= data["collapse"]:
+                if failures >= data["collapse"] and not data.get("delay_collapse"):
                     return amount
                 if data.get("clock_only"):
                     continue

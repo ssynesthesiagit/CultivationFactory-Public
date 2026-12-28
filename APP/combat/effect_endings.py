@@ -1579,6 +1579,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         if holder is None or not holder.active:
             continue
         eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        if eff.get("copy_to"):
+            eligible = [row for row in eligible if parse_round(row[2].expires_on)]
         if eff.get("steps"):
             eligible = [row for row in eligible if parse_round(row[2].expires_on) or "TURN" in str(row[2].expires_on)]
         if retry:
@@ -1719,6 +1721,17 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if success and kind == "condition" and eff.get("on_success") == "take" and typed_executor.condition_immune(
                     ctx.engine, ctx.actor, item.condition_id.removeprefix(CONDITION_PREFIX)):
                 eff = {**eff, "on_success": "suppress", "success_rounds": 1, "until": "actor"}  # nothing to bear: held down for now
+            if success and eff.get("copy_to"):
+                recipient = ctx.engine.state.actors[item.source_actor_id] if eff["copy_to"] == "maker" else ctx.actor
+                if kind == "condition" and typed_executor.condition_immune(ctx.engine, recipient, item.condition_id.removeprefix(CONDITION_PREFIX)):
+                    continue
+                left = parse_round(item.expires_on)[0] - ctx.engine.state.round_number
+                if eff["on_success"] == "copy":  # a borrowed benefit leaves the original intact
+                    expiry = item.expires_on if eff.get("whole") else round_token(ctx.engine, left // 2)
+                    _bear(ctx.engine, recipient, kind, item, expiry)
+                    continue
+                expiry = item.expires_on if eff.get("whole") and left <= 10 else round_token(ctx.engine, 10 if eff.get("whole") else 1)
+                _bear(ctx.engine, recipient, kind, item, expiry)
             if success and eff.get("seal_as"):
                 _seal(ctx, kind, item, label, eff["seal_as"])
             if success and eff.get("on_success") == "take":
