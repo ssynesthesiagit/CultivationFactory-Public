@@ -518,6 +518,7 @@
   "water": ["shallows", "marsh"],
   "cold": ["ice", "snow", "snowfield", "mundane ice", "mundane snow"],
   "fire": ["fire terrain", "molten terrain", "lava lake"],
+  "support": ["tree", "structure", "wall", "bridge"],
   "metal": ["iron"]
  }
 }

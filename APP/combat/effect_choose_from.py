@@ -218,6 +218,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     if kind == "cast_technique" and effect.get("of") and not {"paid", "waive_charges", "again"} & set(effect):
         user = subject if effect.get("by") == "target" else actor
         return not any(engine._can_pay(user, one.costs, source_id=one.source_definition_id) for one in techniques(engine, user, effect))
+    if kind == "release" and not effect["effects"]:
+        return False  # Ending the held condition is itself the effect.
     if kind in {"with_reaction", "release"}:
         return not getattr(actor, effect.get("economy", "reaction") + "_available") or all(idle(engine, actor, subject, row) for row in effect["effects"])
     if kind == "gain_resource" and effect.get("applies_to") == "self":

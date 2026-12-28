@@ -127,6 +127,16 @@ def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):
     h1.use(engine, "Bite")
 
 
+def test_a_flyer_killed_outright_in_the_air_falls_dead_and_the_fight_goes_on(monkeypatch):
+    monkeypatch.setattr(h1, "sheet", lambda animal, **_: creatures.sheet({"animal": animal, "core": "base"}))
+    engine = h1.duel("giant_eagle")
+    engine.state.rules = {**engine.state.rules, "zero_hp": "dying_2024"}
+    eagle = engine.state.actors[h1.ME]
+    h1.use(engine, next(row.display_name for row in engine.legal_candidates() if row.display_name.startswith("Fly to") and row.display_name.endswith(" at 60 ft.")))
+    engine._commit_damage(eagle, 400, "SLASHING", "test:blow", h1.FOE, None, reaction_depth=0)
+    assert not eagle.active and eagle.position.z == 0
+
+
 def test_a_core_answers_with_what_serves_best(monkeypatch):
     """Auto keeps Stamina Guard for what the Imprint cannot stop whole; a gift costs what it mends; a pool with room is filled before a full one."""
     from tests import test_powers_path_body as body

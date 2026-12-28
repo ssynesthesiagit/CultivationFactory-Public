@@ -1034,7 +1034,10 @@ def save_subjects(ctx: Context, effect: dict[str, Any]) -> list[ActorState]:
                 save_effect = {**effect, "applies_to": "creatures_in_area"}
     if re.search(r"\b(?:creatures? other than you|each other creature)\b", phrase, re.I):
         save_effect = {**save_effect, "exclude_self": True}
-    return effect_subjects(ctx, save_effect, harmful=True)
+    subjects = effect_subjects(ctx, save_effect, harmful=True)
+    if state := effect.get("requires_state"):
+        subjects = [one for one in subjects if in_state_now(ctx, one, state)]
+    return subjects
 
 
 # ---- How long an effect lasts ----------------------------------------------------------------------
@@ -2394,7 +2397,7 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
     against |= causes
     typed_reactions.on_creature_event(ctx.engine, ctx.actor, "save_forced", target=subject, source_id=ctx.source,
                                       ability=choice.upper(), against=against)
-    shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "save", ability=choice, conditions=does)
+    shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "save", ability=choice, conditions=does, opponent=ctx.actor)
     from . import pressure
     if pressure.save_advantage(ctx.engine, subject, choice, against | does):
         shaped = {**shaped, "modes": [*shaped["modes"], "ADVANTAGE"]}  # Tempered Flesh, Meridian Reinforcement
@@ -2467,7 +2470,7 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
 
 
 def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: RollRecord | None, failed: bool,
-                      named: set[str], plug_in_named: set[str], against: set[str]) -> tuple[bool, RollRecord | None]:
+                      named: set[str], plug_in_named: set[str], against: set[str], *, after_failure=None) -> tuple[bool, RollRecord | None]:
     """Notify the staged save outcome, then settle any later reaction override.
 
     Return both the settled outcome and effective roll so downstream consequences
@@ -2489,8 +2492,12 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
     typed_reactions.after_d20(ctx.engine, subject, "save", success=not failed, natural=getattr(roll, "natural_result", None),
                               other=ctx.actor, ability=choice, conditions=plug_in_named)
     # The save's own source names the cause ("against your Beauty talent"): the on_event seam reads it.
+    pending = {"roll": roll, "dc": ctx.save_dc, "after_failure": after_failure} if failed and roll and not forced else None
     typed_reactions.on_creature_event(ctx.engine, subject, "creature_save_failed" if failed else "creature_save_succeeded",
-                                      source_id=ctx.source, via=ctx.damage_source, by=ctx.actor, ability=choice, against=against)
+                                      source_id=ctx.source, via=ctx.damage_source, by=ctx.actor, ability=choice, against=against, pending_save=pending)
+    if pending and pending["roll"] is not roll:
+        roll = pending["roll"]
+        failed = roll.total < ctx.save_dc
     if failed and ctx.typed.get("unarmed_option") and subject.active:
         open_guard(ctx, subject, damaged=False)  # Iron Fist: a failed save against the Grapple or Shove option Opens it
     override = (getattr(ctx.engine, "_typed_roll_outcome", None) or {}).pop(subject.entity_id, None)
@@ -2738,7 +2745,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState],
         # just as for later typed overrides and Concentration settlement.
         if not failed and outcome_receipt.get("total_before_outcome", roll.total) < dc - int(shaped["bonus"]):
             ctx.save_support_sources = []
-        failed, roll = settle_typed_save(replace(ctx, save_effect=effect, save_dc=dc - int(shaped["bonus"])), subject, choice, roll, failed, named, plug_in_named, against)
+        after_failure = []
+        failed, roll = settle_typed_save(replace(ctx, save_effect=effect, save_dc=dc - int(shaped["bonus"])), subject, choice, roll, failed, named, plug_in_named, against, after_failure=after_failure)
         if "grappled" in named:
             typed_reactions.on_grapple_outcome(ctx.engine, ctx.actor, subject, grabbed=failed)
 
@@ -2785,6 +2793,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState],
             if opposed(subject, ctx.actor):
                 typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_save_failed", source_id=ctx.source, via=ctx.damage_source)
             run_effects(inner, fail_effects)
+            for watcher, row, riders in after_failure:
+                typed_reactions._run_generic_effects(ctx.engine, watcher, subject, row, riders, ctx.intent)
             if failures is not None:
                 failures.append(inner)
             continue
@@ -3219,7 +3229,9 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 def before_attack_d20(engine, attacker, defender, resolved_spec):
                     from .roll_modifiers import roll_modifiers as held_roll_modifiers
 
-                    shaped = typed_reactions.on_d20_pending(engine, attacker, "attack", source_id=ctx.source)
+                    delivered = {e["condition"] for e in effect.get("on_hit") or [] if e.get("type") == "condition"}
+                    shaped = typed_reactions.on_d20_pending(engine, attacker, "attack", source_id=ctx.source,
+                                                            opponent=defender, conditions=delivered)
                     resolved_spec["attack_bonus"] += int(shaped["bonus"])
                     if len(set(shaped["modes"])) == 1:
                         add_strike_mode(shaped["modes"][0])
@@ -4017,7 +4029,10 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
             continue
         # condition_gained: offered before the condition actually lands, so a
         # resist/end reaction can prevent it outright rather than merely reacting after the fact.
-        if typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, name):
+        def transfer(recipient):
+            block_condition(replace(ctx, target=recipient, targets=[recipient]), {**effect, "applies_to": "target"})
+
+        if typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, name, transfer=transfer):
             continue
         # Condition state the row's own data asks for, attached without replacing condition save, immunity or
         # reaction handling: a charm bar's declaration DC and judged wound (combat/relations), a physical
@@ -4746,7 +4761,7 @@ def _push(ctx: Context, target: ActorState, distance_ft: int, *, pull: bool, cen
         distance_ft += push_farther(engine, actor, ctx.source)
     engine._push_direction = "toward" if pull else "away"
     if not willing:
-        distance_ft = typed_reactions.on_forced_movement(engine, target, actor, distance_ft)
+        distance_ft = typed_reactions.on_forced_movement(engine, target, actor, distance_ft, pushed=not pull)
     from .effect_cover import slowed_ft
 
     distance_ft = max(0, distance_ft - slowed_ft(engine, actor.position, target.position))
@@ -5574,7 +5589,11 @@ def block_healing(ctx: Context, effect: dict[str, Any]) -> None:
         amount = stored_healing_reductions(ctx.engine, subject, rolled, healer=ctx.actor, source=ctx.source,
                                            source_tags=sources)
         with healing_activation(ctx.engine, f"{id(getattr(ctx, 'intent', None))}:{ctx.source}"):
-            ctx.engine._heal(subject, amount, ctx.source, ctx.actor.entity_id, notify_healed=True)
+            restored = ctx.engine._heal(subject, amount, ctx.source, ctx.actor.entity_id, notify_healed=True)
+            if restored and effect.get("until_dash"):
+                ctx.engine._apply_condition(subject, "condition:typed.temporary_healing", ctx.source, ctx.actor.entity_id,
+                    expires_on=effect_expiry(ctx, {"duration": effect["until_dash"]}, subject, condition=True),
+                    data={"lost_on_dash": restored, "label": "Wound reopens on a Dash"})
 
 
 def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState, label: str = "HEALING") -> int:
@@ -5596,7 +5615,7 @@ def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState, l
     healed = _roll(ctx, dice, label, preserve_sign=True)
     if effect.get("reroll_ones") and healed == count + dice.modifier:  # every die shows a 1
         healed = _roll(ctx, dice, label, preserve_sign=True)
-    return healed
+    return max(healed, effect["minimum"]) if "minimum" in effect else healed
 
 
 @contextmanager
@@ -7001,7 +7020,8 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
         modes.update(m for m in (spec.get("mode"),) if m in ("ADVANTAGE", "DISADVANTAGE"))
         ctx.engine._check_pending = subject.entity_id
         try:
-            shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "check", ability=spec.get("ability"), source_id=ctx.source)
+            shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "check", ability=spec.get("ability"), source_id=ctx.source,
+                                                    opponent=opponent, conditions=set(spec.get("hazards") or ()))
         finally:
             ctx.engine._check_pending = None
         bonus += shaped["bonus"]
@@ -7235,11 +7255,19 @@ def block_reaction_move(ctx: Context, effect: dict[str, Any]) -> None:
     feet = movement_distance_ft(engine, actor, effect.get("distance_ft"), ctx.numbers)
     toward = effect.get("direction") == "toward"
     # The square nearest to (or farthest from) the triggering creature; ties keep the shorter path.
-    walks = reaction_walks(engine, actor, feet)
+    if effect.get("drag"):
+        from .granted_movement import resolve_path, routes
+        budget = feet * engine._drag_multiplier(actor)
+        walks = {actor.position: (actor.position,), **{cell: route for cell, (route, _, _) in routes(engine, actor, budget).items()}}
+    else:
+        walks = reaction_walks(engine, actor, feet)
     gap = lambda square: engine.grid.distance_ft(square, aim)  # noqa: E731
     best = min(walks, key=lambda square: (gap(square) if toward else -gap(square), len(walks[square]), square.x, square.y))
     if gap(best) < gap(actor.position) if toward else gap(best) > gap(actor.position):
-        commit_reaction_walk(engine, actor, ctx.source, walks[best], reaction=bool(effect.get("as_reaction", True)))
+        if effect.get("drag"):  # a held creature moves with the reactor on each step
+            resolve_path(engine, actor, walks[best], ctx.source, feet=budget, intent=ctx.intent, provokes=False)
+        else:
+            commit_reaction_walk(engine, actor, ctx.source, walks[best], reaction=bool(effect.get("as_reaction", True)))
 
 
 def block_save_damage_scale(ctx: Context, effect: dict[str, Any]) -> None:
@@ -9187,6 +9215,12 @@ def moved_out_of_reach(engine, event_type, kwargs):
     moved = kwargs.get("actor_id")
     for target in engine.state.actors.values():
         for iid, held in list(target.conditions.items()):
+            rule = (held.data or {}).get("rule") or {}
+            if moved == target.entity_id and rule.get("ends_on_move") or (
+                    rule.get("ends_beyond_ft") and moved in (target.entity_id, held.source_actor_id)
+                    and engine._distance_actor_to_actor(engine.state.actors[held.source_actor_id], target) > rule["ends_beyond_ft"]):
+                engine._remove_condition_instance(target, iid, held.source_definition_id)
+                continue
             if held.condition_id not in ("condition:typed.grappled", "condition:typed.pinned"):
                 continue
             reach = (held.data or {}).get("reach_ft")
@@ -9808,6 +9842,15 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
     name = str(eff.get("name") or ctx.action.display_name)
     condition_id = PREFIX + slug(name)
     payload = state_payload(ctx, eff)
+    if eff.get("weapon") == "triggering":
+        from .weapon_delivery import weapon_identity
+
+        source = (ctx.typed.get("triggering_attack_spec") or {}).get("source_definition_id")
+        params = getattr(engine.action_catalog.get(source), "parameters", None) or {}
+        weapon = weapon_identity(engine, source, params.get("typed") or {}, params) if source else None
+        if not weapon:
+            return
+        eff = {**eff, "weapon": weapon}
     if records := eff.get("records"):
         from .concentration import technique_of
         from .effect_endings import found
@@ -9894,6 +9937,7 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                                       **{key: feet for mode in MODES[1:] if eff.get(mode + "_speed_ft") == "walk"  # "equal to your Speed": in feet, as readers take it
                                          for key, feet in land_speed_grant(ctx.engine, subject, mode).items()},
                                       "numbers": {"pb": int(ctx.numbers.get("pb") or 0), "cl": int(ctx.numbers.get("cl") or 1),
+                                                  **({"save_dc": ctx.numbers["save_dc"]} if eff.get("on_expire") and "save_dc" in ctx.numbers else {}),
                                                   # what the event that put the state there measured: a delayed gain keeps its amount
                                                   **({"trigger_damage": ctx.numbers["trigger_damage"]} if "trigger_damage" in ctx.numbers else {})}})
         if eff.get("speed_delta"):  # on its own turn it can walk the feet gained at once

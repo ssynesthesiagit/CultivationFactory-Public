@@ -162,7 +162,7 @@ def _was_moved(engine, actor, by, source, distance_ft, **details):
     from .typed_reactions import on_event, on_forced_movement
 
     on_event(engine, {'kind': 'forced_moved', 'actor': by, 'subject': actor, 'source_id': source, 'amount': distance_ft, **details})
-    on_forced_movement(engine, actor, by, distance_ft, moved=True)
+    on_forced_movement(engine, actor, by, distance_ft, moved=True, pushed=details.get("pushed"))
 
 
 def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None):

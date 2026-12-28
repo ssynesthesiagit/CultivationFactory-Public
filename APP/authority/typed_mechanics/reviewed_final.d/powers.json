@@ -181343,6 +181343,8 @@
      {
       "kind": "moved",
       "at_step": true,
+      "toward": true,
+      "any_subject": true,
       "range_ft": 10,
       "where": {
        "by": "enemy",

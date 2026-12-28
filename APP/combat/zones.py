@@ -500,13 +500,14 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
 
 
 def _walked_cells(ctx: Any, spec: dict[str, Any]) -> tuple[Position, ...]:
-    """The last free squares its target walked over this turn (``squares`` of them, a formula) that lie in the owner's area ``within``."""
+    """The last free squares its target walked over this turn (``squares`` of them, a formula) optionally within an owned area ``within``."""
     from .event_filters import walked_routes
 
     engine = ctx.engine
-    ground = {(c.x, c.y) for zone in owned(engine, ctx.actor, spec["within"]) for c in zone.affected_cells} - {
-        (one.position.x, one.position.y) for one in engine.state.actors.values() if one.active}
-    way = dict.fromkeys((c.x, c.y) for route in walked_routes(engine, ctx.target) for c in reversed(route) if (c.x, c.y) in ground)
+    ground = {(c.x, c.y) for zone in owned(engine, ctx.actor, spec["within"]) for c in zone.affected_cells} if spec.get("within") else None
+    occupied = {xy for one in engine.state.actors.values() if one.active for xy in engine.grid.footprint_cells(one.position, engine._footprint(one))}
+    way = dict.fromkeys((c.x, c.y) for route in walked_routes(engine, ctx.target or ctx.actor) for c in reversed(route)
+                        if (c.x, c.y) not in occupied and (ground is None or (c.x, c.y) in ground))
     return tuple(Position(x=x, y=y) for x, y in list(way)[:ctx.formula(spec["squares"])])
 
 
@@ -723,6 +724,8 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
     zone_id = zone_id or f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 1}"
     duration = spec.get("duration") or {}
     wall = spec.get("wall")
+    if wall and wall.get("on_open"):
+        wall = {**wall, "aim": {"x": 2 * center.x - origin.x, "y": 2 * center.y - origin.y}}
     from .source_compilation import sees_own_areas
 
     source_profile = zone_sources.capture(spec.get("source_profile"), ctx.numbers)
@@ -1257,6 +1260,23 @@ def _more_dice(rows: Any, dice: dict[str, int]) -> Any:
     return out
 
 
+def _release_wall(engine, zone, wall):
+    """A breach lets a line out from the wall, away from its original maker."""
+    from . import action_geometry, typed_executor
+    from .event_filters import natural_ground
+
+    row = wall["on_open"]
+    if not any(natural_ground(engine, cell, row["ground"]) for cell in zone.affected_cells):
+        return
+    owner = engine.state.actors[zone.owner_id]
+    action = _area_action(zone, owner)
+    typed = {"numbers": zone.trigger_profile["numbers"], "area": row["area"], "effects": row["effects"], "duration": {"kind": "instant"}}
+    with action_geometry.activate(engine, owner, zone.source_definition_id, {**action_geometry._area_origin(zone, None), "fixed": 1}, action=action):
+        targets = typed_executor._area_targets(engine, owner, zone.center.model_copy(update=wall["aim"]), row["area"], typed=typed)
+        ctx = typed_executor.Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, targets, None, {})
+        typed_executor.run_effects(ctx, copy.deepcopy(row["effects"]))
+
+
 def remove(engine: Any, zone: ZoneState, reason: str) -> None:
     if not zone.active:
         return
@@ -1273,6 +1293,8 @@ def remove(engine: Any, zone: ZoneState, reason: str) -> None:
             record_zone_update(engine, row)
         others = []
     zone.active = False
+    if reason in ("DISPELLED", "DESTROYED") and (wall := zone.trigger_profile.get("wall")) and wall.get("on_open"):
+        _release_wall(engine, zone, wall)
     if zone.trigger_profile.get("maintains"):
         from .borrowed_abilities import let_go
 
@@ -2456,7 +2478,7 @@ def on_moved(engine: Any, mover: ActorState, start: Position, end: Position, *, 
             fire_trigger(engine, zone, mover, "leave")
         if not mover.active or mover.position != live_endpoint:
             continue
-        if zone.trigger_profile.get("shape") == "line" and _path_crosses_line(zone, mover, start, end):
+        if (zone.trigger_profile.get("shape") == "line" or (zone.trigger_profile.get("shape") == "wall" and (was or now))) and _path_crosses_line(zone, mover, start, end):
             fire_trigger(engine, zone, mover, "cross")
         rule = zone.trigger_profile.get("move_through")
         # "min_ft": "half_speed" -- Shadow Slick's "more than half its Speed"; "who": "any" -- every creature, not only foes.

@@ -29,11 +29,12 @@ def held(bearer: Any, state: str, giver: str | None = None) -> Any | None:
                  and giver in (None, row.source_actor_id)), None)
 
 
-def end(engine: Any, bearer: Any, row: Any) -> None:
+def end(engine: Any, bearer: Any, row: Any, *, reaction=True) -> None:
     """The blessing's Release: the bearer's Reaction, and the whole blessing ends."""
     from .concentration import end_recipient
 
-    bearer.reaction_available = False
+    if reaction:
+        bearer.reaction_available = False
     end_recipient(engine, engine.state.actors[row.source_actor_id], row.source_definition_id, bearer, "RELEASED",
                   applied_sequence=row.applied_sequence)
 
@@ -43,7 +44,7 @@ def install(engine: Any) -> None:
     options of one ability is one button."""
     made = set()
     typed_actions = [(action, typed) for action in engine.action_catalog.values() if (typed := (action.parameters or {}).get("typed"))]
-    for owner_id, rows in engine.typed_passive_rows.items():  # a passive that answers something gives buttons too: it borrows the frame of any action of its owner's
+    for owner_id, rows in (*engine.typed_passive_rows.items(), *engine.typed_reaction_rows.items()):
         frame = next(((action, typed) for action, typed in typed_actions if action.owner_id == owner_id), None)
         typed_actions += [(frame[0].model_copy(update={"source_definition_id": row["feature_id"]}), {**frame[1], "source": row["feature_id"], "effects": row["effects"], "numbers": row["numbers"]})
                           for row in rows if frame and row.get("effects") and "bearer_action" in {given.get("type") for given in row["effects"]}]
@@ -61,12 +62,12 @@ def install(engine: Any) -> None:
             own = {name: value for name, value in typed.items() if name not in ("zone_spec", "target")}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "display_name": row["name"], "owner_id": "*", "costs": (),
-                "economy": "NONE" if row.get("release") or row["economy"] == "no_action" else row["economy"].upper(),
+                "economy": "NONE" if row.get("economy", "no_action") == "no_action" else row["economy"].upper(),
                 "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
                                          "duration": {"kind": "instant"}, "riders": []},
                                "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": True, "free_primary": True,
-                               "description": "Your Reaction: end the blessing for this effect." if row.get("release") else ""}})
+                               "description": "Your Reaction: end the blessing for this effect." if row.get("release") and not row.get("economy") else ""}})
 
 
 def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
@@ -77,7 +78,7 @@ def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
     from .typed_reactions import _can_react
 
     state = row.get("state") and held(bearer, row["state"], row["giver"])
-    if row.get("state") and not state or row.get("release") and not _can_react(engine, bearer):
+    if row.get("state") and not state or row.get("release") and not row.get("economy") and not _can_react(engine, bearer):
         return False
     if row.get("while_grant"):
         from .temp_hp_terms import held_grant
@@ -105,8 +106,10 @@ def release(ctx: Any, row: dict[str, Any]) -> None:
     pressed = ctx.action is not None and ctx.action.source_definition_id.startswith(PREFIX)
     bearer = ctx.actor if pressed else ctx.target
     blessing = held(bearer, row["state"])
-    if blessing is None or not bearer.reaction_available:
+    reaction = not row.get("economy")
+    if blessing is None or reaction and not bearer.reaction_available:
         return
-    end(ctx.engine, bearer, blessing)
+    end(ctx.engine, bearer, blessing, reaction=reaction)
     run_effects(ctx, row["effects"])
-    bearer.reaction_available = False  # ending a condition that denied Reactions does not give this one back
+    if reaction:
+        bearer.reaction_available = False  # ending a condition that denied Reactions does not give this one back

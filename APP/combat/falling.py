@@ -239,6 +239,8 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None, safe
     from .paid_relocation import observe_falls, falling_scope
     observe_falls(engine)
     def due(actor):
+        if actor.current_hp == 0 and actor.life_state is None:
+            return False  # struck down this moment: it falls once its life state is settled (LIFE_STATE_CHANGED)
         if not required(engine, actor):
             return False
         rate, _, _ = settings(actor)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make Tianxia animals, Spirit Beasts, dragons, folds and Divine Aspect cards. Python 3.9+."""
+"""Make Tianxia animals, Spirit Beasts, dragons, sapient NPCs, folds and Divine Aspect cards. Python 3.9+."""
 import argparse
 import copy
 import json
@@ -15,10 +15,21 @@ DRAGONS = DRAGON_PACK['templates']
 SERPENT_PACK = json.loads((HERE / 'serpents.json').read_text(encoding='utf-8'))
 SERPENTS = SERPENT_PACK['templates']
 SPIRIT_PACKS = {'serpents': SERPENT_PACK, **json.loads((HERE / 'spirit_beasts.json').read_text(encoding='utf-8'))}
-SPIRITS = {key: dict(t, frame=pack['frame']) for pack in SPIRIT_PACKS.values()
-           for key, t in pack['templates'].items()}
-FAMILIES = {name: pack['templates'] for name, pack in SPIRIT_PACKS.items()}
-FAMILIES.update(dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS)
+PEOPLE_PACKS = json.loads((HERE / 'peoples.json').read_text(encoding='utf-8'))
+
+
+def _templates(packs):
+    return {key: dict(t, frame=pack['frame'], family=family) for family, pack in packs.items()
+            for key, t in pack['templates'].items()}
+
+
+SPIRITS = _templates(SPIRIT_PACKS)
+PEOPLES = _templates(PEOPLE_PACKS)
+PACKS = {**SPIRIT_PACKS, **PEOPLE_PACKS}
+BODIES = {**SPIRITS, **PEOPLES}
+FAMILIES = {name: pack['templates'] for name, pack in PACKS.items()}
+FAMILIES.update(dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
+                jambudvipa={k: t for k, t in PEOPLES.items() if t['origin'] == 'Jambudvipa'})
 DRAGON_DAOS = json.loads((HERE / 'dragon_mythic.json').read_text(encoding='utf-8'))
 TEMPLATES = json.loads((HERE / 'beast_templates.json').read_text(encoding='utf-8'))
 DIVINE = json.loads((HERE / 'divine.json').read_text(encoding='utf-8'))
@@ -29,8 +40,8 @@ ROWS = GRAPH['rows']
 COLUMNS = GRAPH['columns']
 WILD = json.loads((HERE / 'wild_daos.json').read_text(encoding='utf-8'))
 METHODS, DAOS = WILD['methods'], WILD['daos']
-SKILLS = {'STR': ('Athletics',), 'DEX': ('Acrobatics', 'Stealth'), 'WIS': ('Perception', 'Survival', 'Insight'),
-          'CHA': ('Deception', 'Persuasion')}
+SKILLS = {'STR': ('Athletics',), 'DEX': ('Acrobatics', 'Stealth'), 'WIS': ('Perception', 'Survival', 'Insight', 'Medicine'),
+          'CHA': ('Deception', 'Persuasion', 'Performance'), 'INT': ('Investigation', 'History'),}
 
 
 def bounds(p):
@@ -169,7 +180,7 @@ def dragon_body(key, *, adult=False):
 
 
 def spirit_body(key):
-    t = SPIRITS[key]
+    t = BODIES[key]
     body = _resolve_body(t['frame'], t, t['name'])
     body['anatomy'] = t['template']
     if 'sign' in t:
@@ -177,22 +188,18 @@ def spirit_body(key):
     return body
 
 
-def serpent_body(key):
-    return spirit_body(key)
-
-
 def _resolve_body(frame, t, name):
     """Resolve a family's natural rolls before applying any individual changes."""
     scores = t['scores']
     mods = {k: mod(v) for k, v in scores.items()}
     pb, hd = t['pb'], t['hd']
-    die = {'Small': 6, 'Medium': 8, 'Large': 10, 'Huge': 12, 'Gargantuan': 20}[t['size']]
+    die = {'Tiny': 4, 'Small': 6, 'Medium': 8, 'Large': 10, 'Huge': 12, 'Gargantuan': 20}[t['size']]
     flat = hd * mods['CON']
     attack = mods[t['attack_key']]
     dc_key = t.get('dc_key', frame['dc_key'])
     dc = 8 + pb + mods[dc_key]
     skills = {k: mods[v] + pb for k, v in {**frame['skills'], **t['skills']}.items()}
-    actions = ['Multiattack. ' + t['multiattack']]
+    actions = ['Multiattack. ' + t['multiattack']] if t.get('multiattack') else []
     for i, (strike, reach, dice, damage, rider) in enumerate(t['attacks']):
         if 'strikes' in t:
             reach, dice = t['strikes'][i]
@@ -205,10 +212,10 @@ def _resolve_body(frame, t, name):
     if 'breath' in t:
         actions.append('Breath (Action instead of Multiattack; Recharge 5–6). ' + t['breath'])
     body = dict(name=name,
-                kind=frame['kind'], cr=frame['cr'], languages=frame['languages'],
+                kind=t.get('kind', frame['kind']), cr=frame['cr'], languages=t.get('languages', frame['languages']),
                 size=t['size'], speed=t['speed'], pb=pb, ac=t['ac'], initiative=mods['DEX'],
                 scores=scores.copy(), hp=hd * (die + 1) // 2 + flat, hit_dice=f'{hd}d{die}{flat:+}',
-                saves={k: v + (pb if k in frame['saves'] else 0) for k, v in mods.items()},
+                saves={k: v + (pb if k in t.get('saves', frame['saves']) else 0) for k, v in mods.items()},
                 skills=skills, senses=t['senses'], passive=10 + skills['Perception'],
                 attack_key=t['attack_key'], dc_key=dc_key,
                 supports=frame['supports'] + t.get('supports', []),
@@ -218,18 +225,20 @@ def _resolve_body(frame, t, name):
             body[k] = t[k].format(dc=dc)
     if 'traits' in frame:
         body['traits'] = frame['traits'] + '\n\n' + body['traits']
+    if 'reaction' in frame:
+        body['reactions'] += '\n\n' + frame['reaction'].format(dc=dc)
     return body
 
 
 def _body_key(animal):
-    key = animal.lower().replace(' ', '_')
+    key = animal.lower().replace('ā', 'a').replace(' ', '_')
     return key if key in ANIMALS else key.replace('-', '_')
 
 
 def choices_for(animal):
     animal = _body_key(animal)
-    if animal in SPIRITS:
-        return SPIRITS[animal]['daos']
+    if animal in BODIES:
+        return BODIES[animal]['daos']
     if animal in DRAGONS:
         return DRAGONS[animal]['daos']
     if animal in FAMILIES:
@@ -557,19 +566,23 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
         animal = rng.choice(choices)
     if dragon:
         body = dragon_body(animal, adult=adult)
-    elif animal in SPIRITS:
+    elif animal in BODIES:
         body = spirit_body(animal)
     elif animal in ANIMALS:
         body = copy.deepcopy(ANIMALS[animal])
     else:
-        raise ValueError('Unknown body. See --list animals, --list spirit_beasts or --list dragons.')
-    supernatural = animal not in ANIMALS
-    if supernatural and not row and core is None:
+        raise ValueError('Unknown body. See --list animals, --list spirit_beasts, --list dragons or --list peoples.')
+    framed = animal not in ANIMALS
+    if framed and not row and core is None:
         core = 'base'
     kind = body['kind'].split(' (')[0]
     tags = ['Beast', 'Swarm'] if kind.startswith('Swarm') else [kind]
     sheet = {'animal': animal, 'body': body, 'creature_types': tags, 'name': name or body['name'],
              'attribution': FAUNA['attribution'], 'adaptation': FAUNA['adaptation']}
+    if animal in PEOPLES:
+        t = PEOPLES[animal]
+        sheet['sapient'] = True
+        sheet['people'] = {k: copy.deepcopy(t[k]) for k in ('family', 'origin', 'source', 'parley', 'nature') if k in t}
     if core == 'base':
         if row or column:
             raise ValueError('A base animal has no Imprint. Omit the row and column.')
@@ -581,8 +594,10 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
         power = imprint(row, column)
         if power['core'] == 'demonic':
             tags.append('Demon')
-            key = power['score']
-            sheet['change'] = _grow(body, key, min(30, body['scores'][key] + 4))
+            # Chapter 17: a person's Core is not the wild demonic animal overlay.
+            if animal not in PEOPLES:
+                key = power['score']
+                sheet['change'] = _grow(body, key, min(30, body['scores'][key] + 4))
         sheet['name'] = name or f"{body['name']} · {power['name']}"
         origin = power.pop('deed')
         sheet['deed'] = deed or origin
@@ -604,9 +619,9 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
     count, size = map(int, re.match(r'(\d+)d(\d+)', body['hit_dice']).groups())
     if 'imprint' in sheet:
         sheet['core_features'] = core_features(sheet['imprint']['core'], pb, size, body['scores']['CON'])
-    if supernatural:
+    if framed:
         sheet['reactions_per_round'] = 2 if cl >= 31 else 1
-    if cl or 'imprint' in sheet or supernatural:
+    if cl or 'imprint' in sheet or framed:
         sheet['hit_dice_available'] = count
         sheet['source_cl'] = cl
         if 'Swarm' in tags:
@@ -665,6 +680,13 @@ def card(sheet):
         out.append(budget)
     elif cultivated:
         out.append('One Reaction across all features.')
+    if 'people' in sheet:
+        person = sheet['people']
+        out += [f"**Sapient · negotiate, never Tame.** {person['origin']} · {person['source']}",
+                '**At the table.** ' + person['parley']]
+        if 'nature' in person:
+            n = person['nature']
+            out.append(f"**Spirit Nature · {n['name']}.** {', '.join(n['aspects'])} (not grants). Offering: {n['offering']}. Taboo: {n['taboo']}.")
     if 'deed' in sheet:
         out.append(sheet['deed'])
     if 'change' in sheet:
@@ -716,10 +738,10 @@ def card(sheet):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         'Examples: wolf | boar point brace | fox word keep | wolf --core base --divine fire | tiger --cl 10 --dao stalk'))
-    parser.add_argument('animal', nargs='?', help='body key, quoted name, family (e.g. foxes), spirit_beasts, dragon, or random')
+    parser.add_argument('animal', nargs='?', help='body key, quoted name, family (e.g. foxes), spirit_beasts, peoples, jambudvipa, dragon, or random')
     parser.add_argument('row', nargs='?', choices=ROWS, metavar='row', help='incident from --list graph')
     parser.add_argument('column', nargs='?', help='response in that row; omit for a natural fit')
-    parser.add_argument('--core', choices=['base', 'demonic', 'tennin'], help='default: demonic for animals, base for Spirit Beasts and dragons, or infer from row')
+    parser.add_argument('--core', choices=['base', 'demonic', 'tennin'], help='default: demonic for animals, base for other bodies, or infer from row')
     parser.add_argument('--adult', action='store_true', help='generate a full-grown dragon instead of a Young one')
     parser.add_argument('--template', choices=TEMPLATES, metavar='type',
                         type=lambda value: value.lower().replace('_', '-').replace(' ', '-'),
@@ -731,20 +753,21 @@ def main():
                         help='alone: a demiplane; with an animal or --from: its native origin')
     parser.add_argument('--from', dest='saved', type=Path, metavar='FILE',
                         help='read a saved JSON beast and optionally fit a template, plane or Divine Aspect')
-    parser.add_argument('--cl', type=int, default=0, help='CL 1–20 for animals and Spirit Beasts or 1–40 for dragons; omitted = uninitiated')
+    parser.add_argument('--cl', type=int, default=0, help='CL 1–20 for animals, peoples and Spirit Beasts or 1–40 for dragons; omitted = uninitiated')
     parser.add_argument('--dao', choices=DAOS, metavar='practice', help='one practiced act from ANIMAL --list daos')
     parser.add_argument('--seed', type=int, help='local encounter seed, not a formation roll')
     parser.add_argument('--name', help='individual name')
     parser.add_argument('--deed', help='replace the example origin with an actual deed')
-    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *SPIRIT_PACKS, 'spirit_beasts', 'dragons'], help='list pack choices')
+    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *PACKS, 'spirit_beasts', 'peoples', 'jambudvipa', 'dragons'], help='list pack choices')
     parser.add_argument('--json', action='store_true')
     args = vars(parser.parse_args())
     listing = args.pop('list')
     as_json = args.pop('json')
     saved = args.pop('saved')
-    if listing in SPIRIT_PACKS or listing == 'spirit_beasts':
+    if listing in PACKS or listing in ('spirit_beasts', 'peoples', 'jambudvipa'):
         if as_json:
-            print(json.dumps(SPIRIT_PACKS if listing == 'spirit_beasts' else SPIRIT_PACKS[listing],
+            groups = dict(spirit_beasts=SPIRIT_PACKS, peoples=PEOPLE_PACKS, jambudvipa=FAMILIES['jambudvipa'])
+            print(json.dumps(PACKS.get(listing, groups.get(listing)),
                              ensure_ascii=False, indent=2))
         else:
             for key, t in FAMILIES[listing].items():
@@ -795,7 +818,7 @@ def main():
     if listing == 'daos':
         keys = choices_for(args['animal'])
         if not keys:
-            parser.error('Unknown body. See --list animals, --list spirit_beasts or --list dragons.')
+            parser.error('Unknown body. See --list animals, --list spirit_beasts, --list dragons or --list peoples.')
         if as_json:
             print(json.dumps({k: DAOS[k] for k in keys}, ensure_ascii=False, indent=2))
         else:

@@ -12,7 +12,7 @@ which records unseen contact. Neither query mutates state or grants information.
 """
 from contextlib import contextmanager
 from typing import Any
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from collections.abc import Callable, Sequence
 from .relation_models import opposed
 from .gate2_runtime_models import LegalCandidate, Position
@@ -485,6 +485,9 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         ctx.typed["_area_aim"] = (aim.x, aim.y)
     ways = [getattr(aim, axis) - getattr(here, axis) for axis in "xyz"]
     steps = max(map(abs, ways))
+    if row.get("on_contact") and steps:
+        length = reach // grid.square_size_ft
+        ways, steps = [round(n * length / steps) for n in ways], length
     path, free, stopped = [here], 1, False
     shape, taken = engine._footprint(actor), engine._occupied_volumes_except(actor.entity_id)
     for number in range(1, steps + 1):
@@ -497,6 +500,17 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         if not grid.volume_step_legal(path[-1], cell, footprint=shape):
             stopped = True
             break
+        if row.get("on_contact"):
+            from .swimming import in_water
+            if cell.z or in_water(engine, actor, cell):
+                break
+            swept = set(engine._actor_volume(actor, cell))
+            for other in ctx.targets:
+                if swept.intersection(engine._actor_volume(other)):
+                    run_effects(replace(ctx, target=other, targets=[other]), row["on_contact"])
+            taken = engine._occupied_volumes_except(actor.entity_id)
+            if not grid.volume_legal(cell, footprint=shape, occupied_cells=taken):
+                break
         path.append(cell)
         if grid.volume_legal(cell, footprint=shape, occupied_cells=taken):
             free = len(path)
@@ -632,6 +646,21 @@ def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
 
     engine, walker, aim = ctx.engine, ctx.target, ctx.actor.position
     if condition_immune(engine, walker, "compelled_walk", int(ctx.numbers.get("cl") or 1), ctx.actor):
+        return
+    if row["direction"] == "back":
+        from .movement_history import _turn_paths
+
+        # Match a prefix of the reversed route, not a new path to the old origin.
+        feet = row["distance_ft"]
+        back = [walker.position]
+        for _, path in _turn_paths(engine, walker):
+            if path[-1] != back[-1]:
+                break
+            back.extend(reversed(path[:-1]))
+        choices = [c for c in engine._movement_candidates(walker, movement_grant_ft=feet)
+                   if not c.metadata["hazard_exposure"] and list(c.canonical_path) == back[:len(c.canonical_path)]]
+        if choices:
+            move(engine, walker, max(choices, key=lambda c: len(c.canonical_path)), ctx.intent, feet, [], nonprovoking=True)
         return
     if row.get("from") == "area" and ctx.typed.get("_area_centre"):
         aim = Position(x=ctx.typed["_area_centre"][0], y=ctx.typed["_area_centre"][1])
@@ -810,8 +839,9 @@ def reposition(ctx, row):
         if row.get("beside_center"):
             ends = zones.owned(engine, controller, row["beside_center"], inside=row.get("inside"), linked_from=subject if row.get("through") else None)
             cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
-        if row.get("beside_user"):  # pulled or carried to the user's side
-            cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
+        if row.get("beside_user") or row.get("within_user_ft"):
+            radius = row.get("within_user_ft", 5)
+            cells = [cell for cell in cells if engine._distance_actor_to_actor(controller, subject.model_copy(update={"position": cell})) <= radius]
         if row.get("toward_link"):
             ends = zones.owned(engine, controller, row["toward_link"], linked_from=subject)
             distance = engine.grid.distance_ft
@@ -828,6 +858,10 @@ def reposition(ctx, row):
         elif not teleport:
             around, body = engine._occupied_volumes_except(subject.entity_id), engine._footprint(subject)
             def fits(a, b):
+                if row.get("water_only"):
+                    from .swimming import in_water
+                    if not in_water(engine, subject, b):
+                        return False
                 return engine.grid.volume_step_legal(a, b, occupied_cells=around, footprint=body)
             if feet == engine.grid.square_size_ft:
                 routes = {(cell.x, cell.y, cell.z): (subject.position, cell) for cell in cells if fits(subject.position, cell)}

@@ -6,6 +6,7 @@ printed text; what the text means is a row of rules/creatures/*.json, by body ("
 printed name. A plain attack needs no row. A row is the parts of an ability record (range, area, target, cost, effects, blocks ...) and:
   "then": [...]           what a hit does besides the printed damage; in an art, what its one melee attack does ("$strike")
   "or": "bloodied"        the state in which the second printed damage is dealt instead of the first
+  "strike": "Bite"      use its printed attack as "$strike" with extra "then" effects
   "strikes": ["Bite", ...]  what it does in this one Action, one after the other: each attack after the first may go to another enemy in its reach
   "economy", "needs", "when", "button"  its activation: what it costs when the section does not say it, a state its user must be in, the trigger of a Reaction, a free
                           act of its own turn ("no_action")
@@ -42,16 +43,16 @@ FEATURES = {  # what a wild cultivator has of its Path, from which Cultivation L
     "Qi": {"qi_sensing": 1, "qi_technique_potency": 1, "qi_armor": 5, "golden_core_form": 10, "golden_core_efficiency": 11, "nascent_soul": 15, "perfected_golden_core": 17, "immortal_of_qi": 20},
     "Spirit": {"spiritual_sense": 1, "soulward_response": 1, "soul_armor": 11, "immortal_spirit": 20}}
 CHOICES = {"tianxia.path.body_refining.feature.core_tempering_expression": {"choice": "blood_furnace"}, "tianxia.path.qi_cultivation.feature.golden_core_form": {"choice": "stable"}}
-HEAD = re.compile(r"(?:(?:^|(?<=\n))([^.\n(—]{2,60}?)|(?<=[.!”] )([A-Z][\w’'-]*(?: (?:of|the|under|and|to|in|for|from|with|a|[A-Z][\w’'-]*))*))(?: \(([^)]*)\))?(?:\.| —)(?: |$)")
+HEAD = re.compile(r"(?:(?:^|(?<=\n))([^.\n(—]{2,60}?)|(?<=[.!”] )([A-Z][\w’'-]*(?: (?:of|the|under|and|to|in|for|from|with|a|[A-Z][\w’'-]*))*))(?: \(([^)]*)\))?(?:\.| —) ")
 ROLL = re.compile(r"(Melee|Ranged|Melee or Ranged) Attack Roll: \+(\d+)[^,]*, (?:reach (\d+))?(?:[^:]*?range (\d+)(?:/(\d+))?)?[^:]*Hit: ")
 TYPES = "Acid|Bludgeoning|Cold|Fire|Force|Lightning|Necrotic|Piercing|Poison|Psychic|Radiant|Slashing|Thunder"
 DICE = r"(\d+)d(\d+)(?: ?([+−–-]) ?(\d+))?"
-HURT = re.compile(rf"(?:(?:\d+ \()?{DICE}\)?|(\d+)(?= \w+ damage)) ({TYPES})\b")  # "7 (1d8 + 3) Slashing", "11d8 Bludgeoning", "1 Piercing damage"
+HURT = re.compile(rf"(?:(?:\d+ \()?{DICE}\)?|(\d+)(?= \w+ damage)) ({TYPES})\b(?: damage)?")  # "7 (1d8 + 3) Slashing", "11d8 Bludgeoning", "1 Piercing damage"
 
 
-def _card(body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None) -> dict[str, Any]:
+def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None) -> dict[str, Any]:
     """What the fighter picker shows of a creature. The bodies of the first pages have a Challenge Rating, the others the strength of a Cultivation Level."""
-    group = "Dragon" if body["kind"] == "Dragon" else "Spirit Beast" if body["cr"] == "—" else "Animal"
+    group = "Dragon" if animal in beast.DRAGONS else "Spirit Beast" if animal in beast.SPIRITS else "People" if animal in beast.PEOPLES else "Animal"
     least = 4 * body["pb"] - 7 if body["cr"] == "—" else max(1, int(Fraction(body["cr"])))
     strength = f"CL {least}–{least + 3}" if body["cr"] == "—" else f"CR {body['cr']}"
     if divine:
@@ -77,10 +78,10 @@ def kind_of(animal: str, adult: bool) -> str:
 @lru_cache(maxsize=1)
 def kinds() -> list[dict[str, Any]]:
     """Every body of the bestiary, for the fighter picker."""
-    bodies = [*((animal, False, body) for animal, body in beast.ANIMALS.items()), *((animal, False, beast.spirit_body(animal)) for animal in beast.SPIRITS),
+    bodies = [*((animal, False, body) for animal, body in beast.ANIMALS.items()), *((animal, False, beast.spirit_body(animal)) for animal in beast.BODIES),
               *((animal, adult, beast.dragon_body(animal, adult=adult)) for animal in beast.DRAGONS for adult in (False, True))]
     return [{"kind": kind_of(animal, adult), "animal": animal, "adult": adult, "display_name": body["name"], "token_url": _picture(kind_of(animal, adult)),
-             "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(body)}
+             "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(animal, body)}
             for animal, adult, body in sorted(bodies, key=lambda row: row[2]["name"])]
 
 
@@ -98,7 +99,7 @@ def divinities() -> dict[str, str]:
 def made(project_id: str, written: str) -> dict[str, Any]:
     """A creature among the fighters, for the fighter picker."""
     creature = beast.build(**json.loads(written)["beast"])
-    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
+    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
 
 
 @lru_cache(maxsize=None)
@@ -180,6 +181,7 @@ class _Body:
         self.own = {"pb": pb, "attack_bonus": pb + _mod(scores[strike]), "save_dc": 8 + pb + _mod(scores[against]), "key_mod": _mod(scores[strike])}
         found = [(economy, *ability) for section, economy in SECTIONS.items() for ability in printed(self.body.get(section) or "")]
         self.strikes, self.done = {}, {}
+        self.sense_when = {}
         for _, name, _, text in found:
             if strike := self.strike(name, text):
                 self.strikes[name] = strike
@@ -187,6 +189,8 @@ class _Body:
         self.arm = max((strike["reach_ft"] for strike in self.strikes.values()), default=0) or 5
         for economy, name, limit, text in found:
             self.add(name, text, economy, self.table.get(name) or {}, limit)
+            if other := self.table.get(name, {}).get("alternate"):
+                self.add(other["name"], text, economy, {k: v for k, v in other.items() if k != "name"})
         self.rest()
 
     def rest(self) -> None:
@@ -262,12 +266,16 @@ class _Body:
     def add(self, name: str, text: str, economy: str, row: dict[str, Any], limit: str = "", rule: str = "", cost: list[Any] = [], more: dict[str, Any] = {}) -> None:
         key, made = self.key(name), self.strikes.get(name)
         words = {"me": key, **self.done, **{f"hurt{number if number > 1 else ''}": damage for number, damage in enumerate(_damages(text), 1)}, **(_amount(*found[0]) if (found := re.findall(DICE, text)) else {}), **_said(rule or text, text), "hit_die": {"count": 1, "sides": int(self.body["hit_dice"].split("d")[1].split("+")[0].split("-")[0])}, **more}
-        if "then" in row and not made:
+        if base := row.get("strike"):
+            blow = self.done[base]
+            words["strike"] = {**blow, "on_hit": [*blow["on_hit"], *_filled(row["then"], words)]}
+        elif "then" in row and not made:
             words["strike"] = {"type": "attack", "attack_kind": "cultivation_melee", "count": 1, "name": name, "reach_ft": self.arm, "on_hit": [words["hurt"], *_filled(row["then"], words)], "on_miss": []}
-        parts = {word: value for word, value in _filled(row, words).items() if word not in ("then", "or", "strikes", "story")}
+        parts = {word: value for word, value in _filled(row, words).items() if word not in ("then", "or", "strike", "strikes", "story", "alternate")}
         effects, blocks, use = list(parts.pop("effects", [])), list(parts.pop("blocks", [])), parts.pop("use_limit", None)
+        self.sense_when.update(parts.pop("sense_when", {}))
         if "strike" in words:
-            parts.setdefault("range", {"kind": "feet", "feet": self.arm})
+            parts.setdefault("range", {"kind": "feet", "feet": words["strike"]["reach_ft"]})
         if made and made["reach_ft"] and not limit:
             economy = "passive"
             blocks.append({"block": "natural_weapon", **{word: made[word] for word in ("name", "reach_ft", "weapon", "average")}, "on_hit": made["then"]})
@@ -280,7 +288,8 @@ class _Body:
             effects = [self.done[first], *(self.again(one) for one in more), *effects]
         activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading"), ("button", "button")) if name in parts}}
         if shared := parts.pop("uses", None):
-            self.pools[shared.title()] = 1
+            count = re.search(rf"\b(one|two|three|four) {shared}\b", (self.body.get("traits") or "") + " " + text, re.I)
+            self.pools[shared.title()] = ("one", "two", "three", "four").index(count[1].lower()) + 1 if count else 1
             cost = [[*(parts.pop("cost", None) or [[]])[0], {"resource": shared, "amount": 1}]]
         if recharge := re.search(r"Recharge (\d)", limit):
             use = None if shared else "once_per_scene"
@@ -334,7 +343,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
             "skills": [{"skill": skill, "ability": SKILL_ABILITY[skill], "bonus": bonus, "proficiency": "proficient"} for skill, bonus in body["skills"].items()]},
         "path_and_subpath": {"path_feature_record_ids": features, "feature_build_choices": {feature: CHOICES[feature] for feature in features if feature in CHOICES}},
         "aspects_and_talents": {}, "equipment": [], "own_pools": abilities.pools, "own_abilities": abilities.records, "own_numbers": abilities.numbers,
-        "senses": [{"feature_id": "senses", "sense": sense.lower(), "range_ft": int(feet), "when": "always"} for sense, feet in re.findall(r"(Darkvision|Blindsight|Tremorsense|Truesight) (\d+) ft", body["senses"])],
+        "senses": [{"feature_id": "senses", "sense": sense.lower(), "range_ft": int(feet), "when": abilities.sense_when.get(sense.lower(), "always")} for sense, feet in re.findall(r"(Darkvision|Blindsight|Tremorsense|Truesight) (\d+) ft", body["senses"])],
         "nature": nature(made["animal"], cultivation), "instinct": made["animal"] in beast.ANIMALS and not cultivation, "creature": made}
 
 

@@ -1965,6 +1965,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "fades": effect_endings.fades,
     "unseal": effect_endings.unseal,
     "stop_movement": movement_steps.stop_movement,
+    "lose_movement": movement_steps.lose_movement,
     "loop_back": movement_steps.loop_back,
     "surface_translation": spatial_areas.move_surface,
     "move_zone": move_zone,

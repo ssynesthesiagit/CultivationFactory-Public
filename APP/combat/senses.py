@@ -184,6 +184,11 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
         if row.get("against_kinds") and (unrestricted_only or not matches(seen, row["against_kinds"])):  # Ghost Sight: only spirits and the dead
             continue
         when = row.get("when") or "always"
+        if when == "echolocation":
+            from .speech import silenced
+            from .typed_executor import cant_hear
+            if cant_hear(actor) or silenced(actor):
+                continue
         if when == "martial_focus" and actor.resources.get(MARTIAL_FOCUS, 0) < 1:
             continue
         sense, feet = str(row.get("sense") or ""), int(row.get("range_ft") or 0)

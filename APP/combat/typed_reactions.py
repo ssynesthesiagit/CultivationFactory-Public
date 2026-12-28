@@ -2630,6 +2630,11 @@ def _damage_ok(engine: Any, owner: Any, row: dict[str, Any], attacker: Any | Non
     kind = str(getattr(engine, "_typed_pending_damage_type", None) or kind).upper()
 
     hit = engine.damage_context()
+    for effect in row.get("effects") or []:
+        if name := effect.get("through_wall"):
+            from .effect_cover import in_way
+            if not hit or not attacker or not in_way(engine, owner, attacker, target, name):
+                return False
     melee = hit is not None and hit.kind == "melee"
     return not (melee and row.get("ranged_only")) and (not row.get("damage_types") or kind in row["damage_types"]) and (not row.get("where") or fits(
         engine, owner, row["where"], {"actor": attacker, "subject": target, "damage_type": kind,
@@ -3519,6 +3524,9 @@ def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pend
             # may narrow it (Swallow Hostile Power asks which one valid type it
             # reduces) and the committed budget must carry only that choice.
             _generic_amount(engine, actor, row, e, raw_terms=raw)
+            if name := e.get("through_wall"):
+                from .effect_cover import in_way, hit_points_left
+                raw[0] = min(raw[0], hit_points_left(*in_way(engine, actor, attacker, protected or actor, name)))
             types = tuple(str(kind).upper() for kind in e.get('only_damage_types') or [])
             groups[types] = groups.get(types, 0) + raw[0]
             if types and set(e.get('or_from') or ()) & _delivered_as(engine):
@@ -3603,6 +3611,10 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
     if reduced == 0:
         rest = [*rest, *(e for e in row.get('effects') or []
                          if isinstance(e, dict) and e.get('only_if_zero') and e not in rest)]
+    for effect in row.get("effects") or []:
+        if name := effect.get("through_wall"):
+            from .effect_cover import in_way, damage_section
+            damage_section(engine, *in_way(engine, actor, attacker, protected, name), pending - reduced, row["feature_id"], engine._typed_pending_damage_type)
     # "Return the damage prevented": take the actual, capped reduction, not another roll.
     rest = [{**e, "flat": (pending - reduced) // e["of_prevented"]} if e.get("of_prevented") else e for e in rest]
     taker = next((e for e in rest if isinstance(e, dict) and e.get("type") == "summon_takes"), None)
@@ -3614,12 +3626,12 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
         engine._commit_damage(nearest(engine, actor, taker["summon"], protected, taker.get("within_ft")), share,
                               str(getattr(engine, "_typed_pending_damage_type", None) or "UNTYPED"), row["feature_id"], actor.entity_id,
                               None, reaction_depth=1)
-    if reduced < pending and any(isinstance(e, dict) and e.get("type") == "defer_damage" for e in row.get("effects") or []):
+    if reduced < pending and (delay := next((e for e in row.get("effects") or [] if e.get("type") == "defer_damage"), None)):
         from .deferred_damage import defer
         if any(e.get("one_at_a_time") for e in row["effects"] if isinstance(e, dict)):  # what it held back before arrives first
             from .held_moments import release
             release(engine, row["feature_id"])
-        defer(engine, protected, pending - reduced, row["feature_id"], actor.entity_id, row["name"])
+        defer(engine, actor if delay.get("applies_to") == "self" else protected, pending - reduced, row["feature_id"], actor.entity_id, row["name"])
     elif reduced < pending:
         on_amount(engine, {"kind": "damage_reduced", "actor": actor, "subject": protected, "amount": pending - reduced, "left": reduced,
                            "accepted": any(isinstance(e, dict) and e.get("type") == "redirect_damage_to_self" for e in row.get("effects") or []),
@@ -5453,6 +5465,10 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                 answers = doer or target or subject
                 if bool(row.get("at_step")) != at_step:
                     continue
+                # A bonus to this failed saving throw is rolled only after the rescuer pays.
+                rescue = next((e for e in row.get("effects") or [] if e.get("this_save")), None) if kind == "creature_save_failed" else None
+                if rescue and (not (save := event.get("pending_save")) or save["roll"].total >= save["dc"]):
+                    continue
                 pending_heal = getattr(engine, "_pending_healing", None)
                 reduces_heal = any(pending_healing_effect(e) for e in row.get("effects") or [])
                 if kind in {"healed", "temp_hp_gained"} and reduces_heal and not pending_heal \
@@ -5510,6 +5526,14 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                         spend_reaction(engine, watcher, row)
                         reacted = True
                     effects = row.get("effects") or []
+                    if rescue:
+                        bonus = _generic_amount(engine, watcher, row, rescue)
+                        roll = save["roll"]
+                        save["roll"] = roll.model_copy(update={"modifier": roll.modifier + bonus, "total": roll.total + bonus})
+                        roll_adjusted(engine, watcher, subject, bonus, row["feature_id"])
+                        if save["after_failure"] is not None and (riders := [e for e in effects if e.get("only_if_failed")]):
+                            save["after_failure"].append((watcher, row, riders))
+                        effects = [e for e in effects if e is not rescue and not e.get("only_if_failed")]
                     if pending_heal and pending_heal["subject"] == subject.entity_id:
                         reductions = [e for e in effects if pending_healing_effect(e) and e.get("type") != "save"]
                         whole = pending_heal["amount"]
@@ -5562,7 +5586,7 @@ def _roll_limits_ok(row: dict[str, Any], roll_kind: str, ability: str | None, co
 
 
 def on_d20_pending(engine: Any, roller: Any, roll_kind: str, *, ability: str | None = None, conditions: set[str] | None = None,
-                   source_id: str | None = None) -> dict[str, Any]:
+                   source_id: str | None = None, opponent: Any = None) -> dict[str, Any]:
     """creature_d20 before the roll (R4: "a creature within 60 feet is about to resolve an attack roll or saving throw"): each
     Factory fighter with such a row in range may answer once. An enemy's roll takes the reaction's penalty and Disadvantage,
     an ally's (or the reactor's own) its bonus and Advantage. Returns {"bonus": int, "modes": [..]} for the roll."""
@@ -5570,6 +5594,9 @@ def on_d20_pending(engine: Any, roller: Any, roll_kind: str, *, ability: str | N
 
     result: dict[str, Any] = {"bonus": 0, "modes": []}
     conditions = set(conditions or ())
+    other = opponent or roller
+    causer, bearer = (roller, other) if roll_kind == "attack" else (other, roller)
+    event = {"actor": causer, "subject": bearer, "source_id": source_id}
     typed = getattr(engine, "typed_actor_ids", set())
     for watcher in list(engine.state.actors.values()):
         if not watcher.active or watcher.entity_id not in typed:
@@ -5589,7 +5616,7 @@ def on_d20_pending(engine: Any, roller: Any, roll_kind: str, *, ability: str | N
                     continue
                 if not _generic_in_range(engine, watcher, roller, row) or not _subject_ok(engine, watcher, roller, row):
                     continue
-                if row.get("where") and not fits(engine, watcher, row["where"], {"actor": roller, "subject": roller, "source_id": source_id}):
+                if row.get("where") and not fits(engine, watcher, row["where"], event):
                     continue
                 if not _consent(engine, row, watcher, "D20_PENDING", trigger={
                         "actor_id": roller.entity_id, "target_id": roller.entity_id,
@@ -5923,7 +5950,7 @@ def anchor_holds(engine: Any, holder: Any, source: Any, what: str) -> bool:
     return False
 
 
-def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft: int, *, moved: bool = False) -> int:
+def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft: int, *, moved: bool = False, pushed: bool | None = None) -> int:
     """Checkpoint FORCED_MOVEMENT: before a typed push or pull moves ``mover``, its own forced_moved reaction (and a "you or an ally" row), then
     a Factory ally's ally_forced_moved reaction within its range, may answer. Each reactor answers once; a forced_movement
     effect reduces the distance, every other effect runs. Returns the distance left. ``moved``: asked again once the move is
@@ -5958,7 +5985,7 @@ def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft:
                     continue
                 if not ally and not _subject_ok(engine, reactor, source, row):
                     continue
-                if row.get("where") and not fits(engine, reactor, row["where"], {"actor": source or mover, "subject": mover}):
+                if row.get("where") and not fits(engine, reactor, row["where"], {"actor": source or mover, "subject": mover, "pushed": pushed, "source_id": getattr(engine, "_active_action_source_id", None)}):
                     continue
                 if not _can_trigger(engine, reactor, row) or not _generic_affordable(engine, reactor, row):
                     continue
@@ -6025,7 +6052,7 @@ def _of_event(effects: Any, event: dict[str, Any], key: str = "") -> Any:
     return effects
 
 
-def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, condition_name: str, *, applied: bool = False) -> bool:
+def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, condition_name: str, *, applied: bool = False, transfer: Any = None) -> bool:
     """Generic before/after condition seam: typed after="condition_applied" rows
     run from the executor's condition_applied hook; prevention markers always
     answer CONDITION_ABOUT_TO_APPLY. No marker retains the legacy moment.
@@ -6115,6 +6142,8 @@ def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, 
                     engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(other.entity_id,),
                                          payload={"checkpoint": checkpoint, "condition": condition_name, "prevented": prevents})
                     if prevents:
+                        if any(e.get("take") for e in effects if e.get("type") == "prevent_condition"):
+                            transfer(bystander)
                         return True
                     break
     return False

@@ -41,6 +41,8 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
         "kind": zones.KIND, **ground_profile(zone_id, effect), "follows_owner": False, "shape": "sphere" if radius_ft else "square",
         "size_ft": radius_ft or 5, "talents": [], "numbers": dict(numbers),
     }
+    if wall := effect.get("wall"):
+        profile.update(shape="wall", wall=wall)
     if effect.get("opens_walls"):
         profile["opens_walls"] = effect["opens_walls"]
     if effect.get("only"):
@@ -65,7 +67,13 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
         engine.state.actors[owner_id].concentration.zone_id = zone_id
     engine._append_event("ZONE_CREATED", source, actor_id=owner_id,
                          payload={"zone": zone.model_dump(mode="json")})
-    if effect.get("opens_walls"):
+    if wall and wall.get("blocks_movement"):
+        from .movement_paths import to_nearest_space
+        avoid = {(cell.x, cell.y) for cell in zone.affected_cells}
+        for actor in engine.state.actors.values():
+            if actor.active and avoid.intersection(engine._actor_cells(actor)):
+                to_nearest_space(engine, actor, source, by=engine.state.actors[owner_id], avoid=avoid)
+    if wall or effect.get("opens_walls"):
         zones.sync_walls(engine)
     zones.sync_inside(engine, source)
     return zone
@@ -160,7 +168,7 @@ def select_terrain_enemies(ctx, row):
 terrain_repair_CLEAR = 'system:combat.repair_terrain'
 
 
-def terrain_repair_options(engine, actor):
+def terrain_repair_options(engine, actor, *, bare=False):
     from . import carry, senses, targeting
     items = (carry.carrying_of(engine, actor.entity_id) or {}).get('items') or []
     held = {item.get('item_id') for item in items if carry.holds(engine, actor, item['key'])}
@@ -168,7 +176,7 @@ def terrain_repair_options(engine, actor):
     for zone in engine.state.zones.values():
         profile = (zone.trigger_profile or {}).get('profile') or {}
         tools = profile.get('repair_tools') or []
-        if not zone.active or not tools or not held.intersection(tools):
+        if not zone.active or not tools or not bare and not held.intersection(tools):
             continue
         for cell in zone.affected_cells:
             if (engine._distance_actor_to_cell(actor, cell) <= 5
@@ -207,11 +215,11 @@ def repair_square(ctx, row):
     from .needle import ask, checkpoint_id
     from .state_events import record_zone_update
     from . import zones
-    pool = terrain_repair_options(ctx.engine, ctx.actor)
+    pool = terrain_repair_options(ctx.engine, ctx.actor, bare=row.get("bare"))
     chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, 'REPAIR_TERRAIN', ctx.actor.entity_id),
                  ctx.actor, 'choice:needle.repair_terrain', list(pool),
                  labels={key: f'Clear square {entry["cell"].x},{entry["cell"].y}' for key, entry in pool.items()},
-                 name='Clear broken ground', prompt='Choose one reachable square to clear with your tools and Action.')
+                 name='Clear broken ground', prompt='Choose one reachable square to clear.')
     if len(chosen) != 1 or chosen[0] not in pool:
         return
     entry = pool[chosen[0]]

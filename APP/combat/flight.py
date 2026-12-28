@@ -333,6 +333,11 @@ def begin_turn(engine, actor):
 
 
 def dash(engine, actor, *, typed=False):
+    from .gate2_engine import lose_hp
+    for key, held in list(actor.conditions.items()):
+        if amount := held.data.get("lost_on_dash"):
+            engine._remove_condition_instance(actor, key, held.source_definition_id, expected=held)
+            lose_hp(engine, actor, amount, held.source_definition_id)
     adjustment = engine._effective_speed(actor) - actor.speed_ft
     if adjustment:
         actor.turn_flags["movement_allowance_adjustment_ft"] = int(actor.turn_flags.get("movement_allowance_adjustment_ft", 0)) + adjustment
@@ -513,6 +518,11 @@ class Steps:
 
 
 def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=False, occupied=None, passage=None):
+    if mode in ("walk", "swim") and actor.conditions and in_water(engine, actor, destination):
+        from .typed_executor import condition_rules
+        from .motion import firm_ground
+        if any(rule.get("no_swim") for rule in condition_rules(actor)) and not firm_ground(engine, actor, "water"):
+            return False
     movement_grid = phasing.grid(engine, actor)
     # Every per-edge gate passes here, so the search, the jump routes and the committed step (which recheck
     # each step) all honour a source-owned boundary, including a vertical jump ascent.
@@ -895,8 +905,9 @@ def jump_times(actor):
 def standing_share(engine, actor, running):
     """What a jump keeps of its distance: half from a standing start, or all of it for one who doubles that (trait "jump")."""
     from .source_compilation import _traits
+    from .typed_executor import condition_rules
 
-    return 1 if running else max([1, *(row.get("standing_times", 1) for row in _traits(engine, actor, "jump"))]) / 2
+    return 1 if running else max([1, *(row.get("standing_times", 1) for row in (*_traits(engine, actor, "jump"), *condition_rules(actor)))]) / 2
 
 
 def leap_ft(engine, actor):

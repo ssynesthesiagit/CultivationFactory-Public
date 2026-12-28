@@ -926,8 +926,21 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
             _end_kinds(ctx, row, None, owner_id=owner_id)
         return
     if row.get("own"):  # the user takes down its own areas of that name
-        mine = zones.owned(ctx.engine, ctx.actor, row["own"])[-1 if row.get("newest") else 0:]
+        owner = ctx.engine.state.actors[ctx.typed["giver"]] if row.get("giver") else ctx.actor
+        mine = zones.owned(ctx.engine, owner, row["own"])[-1 if row.get("newest") else 0:]
         who = ctx.engine.state.actors.get(ctx.typed.get("protects")) or ctx.target or ctx.actor
+        if row.get("section"):
+            from .effect_cover import open_panel, panel
+            from .save_context import pick
+
+            parts = {f"{z.zone_id}:{cell.x},{cell.y}": (z, cell) for z in mine for cell in z.affected_cells}
+            labels = {key: f"{cell.x},{cell.y}" for key, (_, cell) in parts.items()}
+            chosen = pick(ctx.engine, ctx.actor, "open_section", ctx.action.display_name, list(parts), labels=labels,
+                          subject=ctx.actor, maximum=1, minimum=1, optional=False, choose="Choose a panel to open.")
+            for key in chosen:
+                zone, cell = parts[key]
+                open_panel(ctx.engine, zone, panel(zone, cell))
+            return
         if row.get("under_target"):  # only what the target stands in
             mine = [zone for zone in mine if zones._inside(ctx.engine, ctx.target, zone)]
         if row.get("touching"):  # one of those the triggering creature stands in ("destroy that Stone")

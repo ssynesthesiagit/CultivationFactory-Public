@@ -179,6 +179,8 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
         return int(row.get("range_ft") or 5)
 
     def entered(row: dict, watcher) -> bool:
+        if (row.get("where") or {}).get("descending") and walked[0].z <= nxt.z:
+            return False
         radius_ft = radius(row, watcher)
         if row.get("in_sight"):  # it steps out of cover within that range, or comes that near in the open
             def seen(cell) -> bool:
@@ -208,7 +210,8 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
             def feet(steps: list) -> int:
                 return inside(watcher, radius_ft, steps)
         if need <= 0:
-            return False
+            closer = not row.get("toward") or _feet(engine, nxt, watcher.position) < _feet(engine, previous, watcher.position)
+            return closer and not row.get("crosses") and engine._distance_actor_to_actor(watcher, mover) <= radius_ft
         key = f"step_reaction_distance:{row.get('feature_id')}:{watcher.entity_id}"
         prior = int(mover.turn_flags.get(key, 0) or 0)
         before, now = feet(walked[:-1]), feet(walked)
@@ -388,3 +391,13 @@ def held_at_distance_text(engine: Any, holder: Any, row: dict[str, Any], data: d
     mode = str(record.get("mode") or "closer")
     reading = str(record.get("reading") or _sentence(mode, who, name, str(record.get("until") or "")))
     return {"text": reading, "handling": "The table offers no step that would cross the line; forced movement and teleports are unaffected."}
+
+
+def lose_movement(ctx, row: dict) -> None:
+    """Spend feet from the current movement allowance, without changing Speed."""
+    from .flight import spend
+
+    mover = ctx.target
+    spend(mover, row["distance_ft"])
+    ctx.engine._append_event("MOVEMENT_GRANTED", ctx.source, actor_id=mover.entity_id,
+                             payload={"distance_ft": -row["distance_ft"], "remaining_ft": mover.movement_remaining_ft})
