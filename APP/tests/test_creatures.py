@@ -16,6 +16,14 @@ from tests.test_fighter_picker import _install
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_every_creature_has_a_picture(tmp_path):
+    """One without its picture would stand on the map as two letters."""
+    assert not [kind["kind"] for kind in creatures.kinds() if not (ROOT / kind["token_url"].lstrip("/")).is_file()]
+    combat = CombatService(ROOT, tmp_path)
+    grown = FACTORY_ACTOR_PREFIX + combat.add_creature({"animal": "sky_dragon", "adult": True, "core": "base"})
+    assert TabletopService(combat, tmp_path)._tokens_for([grown, f"{grown}.summon.wolf.1"]) == {grown: "/static/tabletop/creature_icons/sky_dragon.adult.webp"}
+
+
 def test_no_printed_power_is_silent():
     """A power with neither effects nor a row that calls it a matter of the Story would be a button that does nothing."""
     silent = []

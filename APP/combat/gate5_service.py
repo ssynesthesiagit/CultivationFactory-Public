@@ -1160,7 +1160,7 @@ class CombatService:
         """A creature of the bestiary among the fighters: its project id. ``build`` is what ``beast.build`` takes; the same build is the same fighter."""
         if build.get("seed") is None:  # its Imprint and practice are drawn once
             build = {**build, "seed": secrets.randbelow(1 << 31) if build.get("cl") or build.get("core") != "base" else 0}
-        project_id = f"{creatures.PREFIX}{build['animal']}.{canonical_sha256(build)[:12]}"
+        project_id = f"{creatures.PREFIX}{creatures.kind_of(build['animal'], build.get('adult', False))}.{canonical_sha256(build)[:12]}"
         file = self.characters_root / f"{project_id}.json"
         if not file.exists():
             creatures.beast.build(**build)  # only what the rules can make becomes a fighter

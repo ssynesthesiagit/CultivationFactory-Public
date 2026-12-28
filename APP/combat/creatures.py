@@ -30,7 +30,8 @@ from .gate2_runtime_models import DiceSpec
 from .summons import ABILITIES, _mod
 
 ROWS = Path(__file__).resolve().parent / "rules" / "creatures"
-PREFIX = "beast."  # a creature's id among the fighters
+PREFIX = "beast."  # a creature's id among the fighters: the prefix, its kind, what tells it from the others of its kind
+FIGHTER = re.compile(r"beast\.(.+)\.[0-9a-f]{12}")
 SECTIONS = {"traits": "passive", "actions": "action", "bonus_actions": "bonus_action", "reactions": "reaction"}
 SPEEDS = {"": "walking_ft", "Climb ": "climbing_ft", "Swim ": "swimming_ft", "Fly ": "flying_ft", "Burrow ": "burrowing_ft"}
 SKILL_ABILITY = {skill: ability for ability, skills in beast.SKILLS.items() for skill in skills}
@@ -59,12 +60,27 @@ def _card(body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = Non
             "line": " · ".join([strength, group, *([template["name"]] if template else []), body["size"], f"{body['hp']}\u00a0HP", *([f"cultivates at CL {cl}"] if cl else [])])}
 
 
+def _picture(kind: str) -> str:
+    return f"/static/tabletop/creature_icons/{kind}.webp"
+
+
+def picture(project_id: str) -> str | None:
+    """The picture of its kind, for its token; None for whoever is no creature of the bestiary."""
+    found = FIGHTER.fullmatch(project_id)
+    return _picture(found[1]) if found else None
+
+
+def kind_of(animal: str, adult: bool) -> str:
+    return f"{animal}.adult" if adult else animal
+
+
 @lru_cache(maxsize=1)
 def kinds() -> list[dict[str, Any]]:
     """Every body of the bestiary, for the fighter picker."""
     bodies = [*((animal, False, body) for animal, body in beast.ANIMALS.items()), *((animal, False, beast.spirit_body(animal)) for animal in beast.SPIRITS),
               *((animal, adult, beast.dragon_body(animal, adult=adult)) for animal in beast.DRAGONS for adult in (False, True))]
-    return [{"kind": f"{animal}{'.adult' if adult else ''}", "animal": animal, "adult": adult, "display_name": body["name"], "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(body)}
+    return [{"kind": kind_of(animal, adult), "animal": animal, "adult": adult, "display_name": body["name"], "token_url": _picture(kind_of(animal, adult)),
+             "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(body)}
             for animal, adult, body in sorted(bodies, key=lambda row: row[2]["name"])]
 
 
@@ -82,7 +98,7 @@ def divinities() -> dict[str, str]:
 def made(project_id: str, written: str) -> dict[str, Any]:
     """A creature among the fighters, for the fighter picker."""
     creature = beast.build(**json.loads(written)["beast"])
-    return {"project_id": project_id, "display_name": creature["name"], "creature": True, **_card(creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
+    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
 
 
 @lru_cache(maxsize=None)

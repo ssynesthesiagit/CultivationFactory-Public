@@ -122,7 +122,7 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "BREACH": 2}
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2}
 OFFERS = (*dao.WAYS, "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
@@ -221,18 +221,21 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     asked for, news and promises are picked from those there are, and where words like a promise or blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.world.news(scene.actor)], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
     law = sect.record(scene)
-    left_out = ["FIGHT", "COIN", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
+    left_out = ["FIGHT", "LIGHT", "COIN", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
     must = {}  # what the answer has to speak of, if only to say that there was none
     if PLEDGE.search(told):
         must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
     if fight.BLOWS.search(told) and fight.near(scene):
         must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
-    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third"), must.values()))
+    if "FIGHT" in must or "match" not in scene.party["data"].get("fight", {"match": ""}):
+        must["LIGHT"] = fight.LIGHT
+    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third", "fourth"), must.values()))
     if scene.away:
         question += f"\nThe {scene.away} days that went by before this passage are counted already. TIME counts only from there on"
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
     kinds["FIGHT"] = fight.SHAPE
+    kinds["LIGHT"] = '"LIGHT | " (' + " | ".join(f'"{light}"' for light in fight.LIGHTS) + ")"
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
     kinds["PROMISE"] = '"PROMISE | " cell " to " cell " | " cell " | " ("no day named" | "in " [1-9] [0-9]? " " ("hours" | "days" | "weeks") | ("today " | "tomorrow ") hour)'
     for key, names in known.items():
@@ -895,6 +898,10 @@ class Scene:
     def on_fight(self, marks, who, whom="", kind="", *_) -> None:
         if kind:
             fight.comes(self, who, whom, kind)
+
+    def on_light(self, marks, light, *_) -> None:
+        if (now := self.party["data"].get("fight")) and light in fight.LIGHTS:
+            now["light"] = light
 
     def stranger(self, what: str, level: int, age: int, home: int | None = None, **more) -> dict:
         """Somebody new, who stays in the world from now on."""
