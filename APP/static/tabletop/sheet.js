@@ -244,6 +244,7 @@ const TABS = {
 };
 if (isCreature) $("tab-grow").remove();
 const tabs = [...document.querySelectorAll("#tablist [role=tab]")];
+let drawn; // the sheet's first drawing: a tab pressed before it fills afterwards
 
 async function openTab(name, focus = false) {
   $("body").dataset.tab = name;
@@ -254,6 +255,7 @@ async function openTab(name, focus = false) {
     if (tab.dataset.tab !== "checks") $(`panel-${tab.dataset.tab}`).hidden = !on;
     if (on && focus) tab.focus();
   }
+  await drawn;
   if (TABS[name]) (await (opened[name] ||= TABS[name]()))();
 }
 
@@ -287,10 +289,10 @@ async function main() {
   $("back").addEventListener("click", goBack);
   if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=tablelook1")).showList(page,
     projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Choose a character:");
-  try { sheet = await fetchJson(url("sheet")); }
-  catch (error) { return (await import("./sheet-list.js?v=tablelook1")).showList(page, sheetLoadMessage(error)); }
-  draw();
+  drawn = fetchJson(url("sheet")).then(loaded => { sheet = loaded; draw(); });
   wireTabs();
+  try { await drawn; }
+  catch (error) { return (await import("./sheet-list.js?v=tablelook1")).showList(page, sheetLoadMessage(error)); }
   for (const type of ["pointerenter", "focusin", "dragenter"]) $("portrait").addEventListener(type, loadPictures, {once: true});
   $("portrait").addEventListener("click", event => { if (!picturesReady) void loadPictures().then(() => event.target.closest("button, #portrait").click()); }); // a press that came first
   connect();

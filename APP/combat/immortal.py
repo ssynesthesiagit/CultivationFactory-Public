@@ -267,6 +267,8 @@ def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str
             why.append(f"{name}: {source['name']} has nothing that could fill a place.")
         if "area" in does and not single and not (source.get("area") or {}).get("size_ft"):
             why.append(f"{name}: {source['name']} already reaches more than one.")
+        if "wall" in does and zones:
+            why.append(f"{name}: {source['name']} fills a place of its own.")
         if "again" in does and not lead:
             why.append(f"{name}: {source['name']} strikes nobody.")
         if "targets" in does and does["targets"] and "area" in {key for other in factors for key in other["does"]}:
@@ -522,7 +524,8 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
                             effect["duration"] = "concentration"
     sums = price(design, source, who)
     other_costs = [{"resource": "martial_focus", "amount": points}] if (points := focus(source)) else []
-    limit = f"once_per_{of_burdens['once']}" if "once" in of_burdens else source.get("use_limit")
+    once = next((row["does"]["once"] for row in [*factors, *burdens] if "once" in (row.get("does") or {})), None)
+    limit = f"once_per_{once}" if once else source.get("use_limit")
     return {**{name: value for name, value in source.items() if name not in NOT_ITS_OWN}, "mechanic_id": key, "kind": "immortal_art", "name": design["name"],
             "activation": activation, "cost": [[{"resource": "cp", "amount": sums["cp"], "amount_formula": None}, *other_costs]], "range": reach, "area": area, "target": target,
             "duration": duration, "use_limit": limit, "effects": _brief(effects) if "short" in of_burdens else effects, "options": [], "riders": [], "coverage": "FULL",
@@ -595,7 +598,7 @@ def _field(design: dict[str, Any], fields: list[dict[str, Any]], lead: dict[str,
         triggers = [{**trigger, "roster": "hostile"} if trigger.get("roster") == "any" else trigger for trigger in triggers]
         rule = {**rule, "difficult": "hostile"} if "difficult" in rule else rule
     inside = [part for row in fields for part in row.get("inside") or []]
-    spec = {"name": design["name"], "shape": "sphere", "size_ft": rule.get("feet", 20) + rule.get("wider", 0), "duration": dict(MINUTE), "triggers": triggers, "inside": copy.deepcopy(inside),
+    spec = {"name": design["name"], "mark": design["name"], "shape": "sphere", "size_ft": rule.get("feet", 20) + rule.get("wider", 0), "duration": dict(MINUTE), "triggers": triggers, "inside": copy.deepcopy(inside),
             **({"centered_on_self": True} if own else {"center": "impact"}), **{word: rule[word] for word in ("difficult", "obscured") if word in rule},
             **({"follows_owner": True} if rule.get("follows") else {})}
     return {"type": "zone", "applies_to": "self" if own else "target", "zone_spec": spec}

@@ -8044,13 +8044,30 @@
       "close",
       "sweep"
      ],
-     "says": "On a failed save, it loses up to {pb_mod} Temporary Hit Points.",
+     "says": "On a failed save, it loses up to {pb_mod} Temporary Hit Points. If it has none, its Armor Class is {pb} lower until your next turn.",
      "does": {
       "foe": [
        {
-        "type": "strip_temp_hp",
-        "applies_to": "target",
-        "formula": "pb+key_ability_modifier"
+        "type": "if_target_state",
+        "states": [
+         "temp_hp"
+        ],
+        "effects": [
+         {
+          "type": "strip_temp_hp",
+          "applies_to": "target",
+          "formula": "pb+key_ability_modifier"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "flat": "-pb",
+          "duration": "until_start_of_your_next_turn",
+          "harmful": true
+         }
+        ]
        }
       ]
      },
@@ -9866,34 +9883,18 @@
       "finish",
       "close"
      ],
-     "says": "Once per fight, regain your Action and one move this turn and lose your Reaction until your next turn.",
+     "says": "Regain your Action and one move this turn and lose your Reaction until your next turn. Use this Art only once per fight.",
      "does": {
+      "once": "scene",
       "self": [
        {
-        "type": "if_state",
+        "type": "another_action",
+        "applies_to": "self"
+       },
+       {
+        "type": "reaction_denied",
         "applies_to": "self",
-        "names": [
-         "used_extra_turn"
-        ],
-        "otherwise": [
-         {
-          "type": "another_action",
-          "applies_to": "self"
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "self",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "state",
-          "applies_to": "self",
-          "name": "used_extra_turn",
-          "label": "Spent: Extra Turn",
-          "rule": {},
-          "duration": "until_removed"
-         }
-        ]
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      },

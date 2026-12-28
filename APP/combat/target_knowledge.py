@@ -299,7 +299,6 @@ def movement_contact(engine: Any, viewer: Any, destination: Position) -> bool:
         # creature too. Physical contact confirms occupancy in every such case.
         if not concealed(target) and located(engine, viewer, target):
             continue
-        engine.state.observations.setdefault(viewer.team_id, {})[target.entity_id] = target.position.model_copy()
         # Until the next turn, don't offer another path through a square that
         # just physically blocked this mover. This avoids repeated zero-foot moves.
         viewer.turn_flags.setdefault('unseen_blockers', {})[target.entity_id] = target.position.model_dump(mode='json')
@@ -310,9 +309,7 @@ def movement_contact(engine: Any, viewer: Any, destination: Position) -> bool:
                    for p in viewer.turn_flags.get('unseen_contact_cells', [])}
         viewer.turn_flags['unseen_contact_cells'] = [
             encoded(cell) for cell in sorted(learned | contacted)]
-        engine._append_event('TARGETS_OBSERVED', 'system:combat.observation', actor_id=viewer.entity_id,
-            payload={'observations': {viewer.team_id: {target.entity_id: target.position.model_dump(mode='json')}},
-                     'contacted_cells': [encoded(cell) for cell in sorted(contacted)]})
+        learn(engine, [viewer], target, contacted_cells=[encoded(cell) for cell in sorted(contacted)])
         found = True
         all_concealed = all_concealed and concealed(target)
     if found:
@@ -506,6 +503,24 @@ def personal_target(engine, viewer, target):
 NOTHING = {'creatures': {}, 'harms': {}}
 
 
+def _known(engine, viewer, target, mode):
+    from .relations import relation
+    return {'entity_id': target.entity_id, 'name': target.display_name, 'position': list(point(target.position)),
+            'observed_sequence': engine.events[-1].sequence, 'mode': mode, 'relation': relation(engine, viewer, target)}
+
+
+def learn(engine, viewers, target, **found):
+    """These fighters find out where a creature stands that they do not see: it struck from there, or they ran into it."""
+    spot = target.position
+    for side in sorted({viewer.team_id for viewer in viewers}):
+        engine.state.observations.setdefault(side, {})[target.entity_id] = spot.model_copy()
+    engine._append_event('TARGETS_OBSERVED', 'system:combat.observation', actor_id=viewers[0].entity_id, payload={
+        'observations': {side: {target.entity_id: spot.model_dump(mode='json')} for side in sorted({viewer.team_id for viewer in viewers})}, **found})
+    memory = personal_memory(engine)[1]
+    write_personal_changes(engine, {viewer.entity_id: {'creatures': {target.entity_id: _known(engine, viewer, target, 'LAST_OBSERVED')},
+                                                       'harms': memory.get(viewer.entity_id, NOTHING)['harms']} for viewer in viewers})
+
+
 def personal_creatures(engine, viewer, previous, since):
     from .relations import relation, ENEMY
     memory = {cid: {**row, 'mode': 'LAST_OBSERVED', 'observed_sequence': since} if row['mode'] == 'DIRECT' else row
@@ -519,10 +534,7 @@ def personal_creatures(engine, viewer, previous, since):
                 memory.pop(target.entity_id, None)  # it sees that this enemy is gone: nothing left to look for or fight
             continue
         if direct:
-            memory[target.entity_id] = {'entity_id': target.entity_id,
-                'name': target.display_name, 'position': list(point(target.position)),
-                'observed_sequence': engine.events[-1].sequence, 'mode': 'DIRECT',
-                'relation': relation(engine, viewer, target)}
+            memory[target.entity_id] = _known(engine, viewer, target, 'DIRECT')
     return memory
 
 

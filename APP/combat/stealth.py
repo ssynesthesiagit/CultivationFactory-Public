@@ -32,6 +32,9 @@ def sees(engine: Any, viewer: ActorState, target: ActorState) -> bool:
     return senses.perceives(engine, viewer, target)
 
 
+EARSHOT_FT = 60  # as far as an ordinary noise carries (Dungeon Master's Guide 2024, audible distance)
+
+
 def foes(engine: Any, actor: ActorState) -> list[ActorState]:
     return [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
 
@@ -119,6 +122,20 @@ def reveal(engine: Any, actor: ActorState, source: str, why: str) -> None:
                          payload={"condition_id": condition.condition_id, "instance_id": iid, "reason": why})
 
 
+def listen(engine: Any, actor: ActorState, foe: ActorState) -> None:
+    """An enemy near by that does not hide is heard: its place is known, though it is not seen."""
+    from .target_knowledge import learn, personal_target
+    from .typed_executor import cant_hear
+    from .zones import muffled
+
+    if hidden(foe) is not None or veil(engine, actor, foe) or engine._distance_actor_to_actor(actor, foe) > EARSHOT_FT:
+        return
+    known = personal_target(engine, actor, foe)
+    if known and (known.mode == "DIRECT" or known.position == foe.position) or cant_hear(actor) or muffled(engine, actor) or muffled(engine, foe):
+        return
+    learn(engine, [actor], foe)
+
+
 def _detect(engine, observer, target, layer, bonus, source, searched=None):
     """One check against a veil: a step nearer, two by 5, bare by 10; from step 4 the observer can target the veiled one.
     ``searched``: the round of its own Search, of which it has one."""
@@ -158,9 +175,12 @@ def break_veil(engine, actor, when):
 
 
 def after_move(engine: Any, mover: ActorState) -> None:
-    """A hidden creature that ends a move where an enemy can see it is found (table ruling) -- not while it stays in the
-    area it hid in with Hide in Darkness."""
+    """Whoever is near hears a creature that moves without hiding, and it hears them. A hidden one that ends a move where an
+    enemy can see it is found (table ruling) -- not while it stays in the area it hid in with Hide in Darkness."""
     break_veil(engine, mover, "move")
+    for foe in foes(engine, mover):
+        listen(engine, foe, mover)
+        listen(engine, mover, foe)
     iid = hidden(mover)
     if iid is None or concealment_permission(engine, mover, (mover.conditions[iid].data or {}).get("inside")):
         return
@@ -169,20 +189,20 @@ def after_move(engine: Any, mover: ActorState) -> None:
 
 
 def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, source: str) -> None:
-    """An attack gives a hidden attacker away, unless a "hide_kept" rule holds: a miss ("on": "miss", once a turn), or a
+    """An attack gives away where it came from, out of hiding or out of the dark (a veil keeps its own secret), unless a "hide_kept"
+    rule holds: a miss ("on": "miss", once a turn), or a
     target it dropped ("on": "drop") when no other enemy's passive Perception reaches its Stealth,
     or a target bearing the attacker's mark ("on": "marked", "mark": "Quarry")."""
     from . import motion
     from .ability_checks import ordinary_check_bonus, passive_score
     from .event_filters import _names
+    from .target_knowledge import learn, located
     from .typed_executor import bears_mark
     from .typed_reactions import _typed
 
     break_veil(engine, actor, "hostile")
     iid = hidden(actor)
-    if iid is None:
-        return
-    for row in motion._active(engine, actor, "hide_kept"):
+    for row in motion._active(engine, actor, "hide_kept") if iid is not None else ():
         if row.get("of") and not _names(_typed(engine, source)) & set(row["of"]):
             continue
         if row["on"] == "marked" and bears_mark(target, actor.entity_id, row["mark"]):
@@ -196,6 +216,8 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
             actor.turn_flags["typed_once_turn:hide_kept"] = True
             return
     reveal(engine, actor, source, "attacked")
+    if blind := [foe for foe in foes(engine, actor) if not located(engine, foe, actor) and not veil(engine, foe, actor)]:
+        learn(engine, blind, actor)
 
 
 def _check(engine: Any, actor: ActorState, bonus: int, mode: str, source: str, skill: str, dc: int | None = None,
