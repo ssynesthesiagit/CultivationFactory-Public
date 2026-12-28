@@ -16,7 +16,7 @@ import random
 import re
 
 from . import afar, beasts, book, cores, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
-from .world import DAY, HOUR, World, plain
+from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
 PAST = 30  # days that a new world has had to itself before anybody is born in it
@@ -365,10 +365,10 @@ def between(world: World, promise: dict) -> dict | None:
     """The person a character has this promise with. Of the dead (manuals.py) nobody is left."""
     if "else" in promise["data"]:
         return None
-    words = plain(f"{promise['name']} {promise['about']}").split()
-    near = lambda one: len(set(plain(one["name"]).split()) & set(words))
-    best = max(world.things("kind='person' AND state='' AND region=?", promise["region"]), key=near)
-    return best if near(best) else None
+    for text in (promise[key].replace(world.thing(promise["holder"])["name"], "") for key in ("name", "about")):  # what was promised may speak of others as well
+        if there := [one for one in world.things("kind='person' AND state='' AND region=?", promise["region"]) if named(one["name"], text)]:
+            return max(there, key=lambda one: len(set(plain(one["name"]).split()) & set(plain(text).split())))
+    return None
 
 
 def due(scene) -> str:
@@ -389,9 +389,9 @@ def settled(world: World, promise: dict, how: str) -> None:
     player, one = world.thing(promise["holder"]), between(world, promise)
     world.change(promise["id"], f"Promise {how}", state=how)
     if one:
-        theirs = bool(set(plain(one["name"]).split()) & set(plain(promise["name"].partition(" to ")[0]).split()))
-        who, whom = (one, player) if theirs else (player, one)
-        if not theirs:
+        mine = own(player, promise)
+        who, whom = (player, one) if mine else (one, player)
+        if mine:
             world.feels(one["id"], player["id"], *((-3, f"did not keep a promise: {promise['about']}") if how == "broken" else (2, f"kept a promise: {promise['about']}")))
         if how == "broken":
             world.happened(f"{who['name']} did not keep a promise to {whom['name']}: {promise['about']}.", place=player["place"], region=promise["region"], reach="town", about=(one["id"], player["id"]))

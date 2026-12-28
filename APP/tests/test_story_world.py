@@ -1673,7 +1673,7 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
     mine["level"], art, falls = 4, mine["open"][0], lambda way: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high if way else low)
     data, told = lambda: world.thing(who["player"])["data"], ("Done.", "TIME | 1 minute")
     with world.saving():
-        world.add("promise", "Bring the lamp back", "It was sworn at the well", state="broken", holder=me["id"])
+        world.add("promise", "you to Ma Wen", "Bring the lamp back", state="broken", holder=me["id"])
         world.feels(world.add("person", "Ma Wen", "A porter.", region="empire"), me["id"], -3, "They let the cart roll.")
 
     def storm():
@@ -3200,7 +3200,7 @@ def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatc
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPROMISE | you | bring Old Shen his oar | in three days")
+    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in three days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
     world, shen = play.game.world, play.game.world.named("Old Shen", "person")
     play.act(who, "Rain.", "TIME | 3 days")
     assert "Time left: 3 days" in play.asked[-2] and "The time is up" not in play.asked[-2]
@@ -3208,4 +3208,6 @@ def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch)
     assert "The time is up for a promise. you: bring Old Shen his oar" in play.asked[-2]
     play.act(who, "Rain.", "TIME | 4 days")
     assert "The time is up" not in play.asked[-2]  # he came today
-    assert play.game.view(who["party"], who["player"])["promises"][0]["state"] == "broken" and world.bond(shen["id"], who["player"]) == -3
+    assert [one["state"] for one in play.game.view(who["party"], who["player"])["promises"]] == ["broken"] * 2 and world.bond(shen["id"], who["player"]) == -3
+    assert [one["about"].partition(" (")[0] for one in world.broke(world.thing(who["player"]))] == ["bring Old Shen his oar"]  # the meal that he did not give them is nothing that Heaven holds against them
+    assert any("Old Shen did not keep a promise to" in row["text"] for row in world.rows("SELECT text FROM event"))
