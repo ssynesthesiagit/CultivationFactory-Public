@@ -19,8 +19,8 @@ def read(file: Path) -> dict:
         kind, trade, head, level = line.split(" | ")
         rich[name] = {"kind": kind, "trade": trade, "head": head, "level": int(level), "about": about, "secret": secret.removeprefix("Secret: "),
                       "against": against.removeprefix("Against: ").split(" | "), "with": friend.removeprefix("With: ").split(" | ")}
-    for name, place, about, hidden, *wares in houses._rows(parts["People"]):
-        person = {"name": name, "at": place, "about": about, "hidden": hidden}
+    for name, place, about, wants, *wares in houses._rows(parts["People"]):
+        person = {"name": name, "at": place, "about": about, "wants": wants}
         if wares:
             person["wares"], person["grade"] = map(int, wares[0].removeprefix("wares ").split())
         people.append(person)
