@@ -222,7 +222,7 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
     if feet := effect.get("range_ft"):
         from .needle import CHOICE, ask, checkpoint_id
 
-        feet = spec.get("range_ft") if feet == "attack" else feet
+        feet = (spec.get("range_ft") or spec.get("reach_ft")) if feet == "attack" else feet
         foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
                                                  if opposed(foe, ctx.actor) and legal_target(engine, ctx.actor, foe, feet)}}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),
@@ -230,6 +230,8 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
                      prompt=f"{ctx.action.display_name}: choose who the attack strikes instead.") if len(foes) > 1 else []
         target = foes[(picked or [attacker.entity_id])[0]]
         ctx = replace(ctx, target=target, targets=[target])
+    elif effect.get("at") == "attacker":
+        ctx = replace(ctx, target=attacker, targets=[attacker])
     elif not effect.get("swap") and not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
         return  # (after a swap the user stands where the attack already reached)
     engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, hit.entity_id)}

@@ -83,6 +83,7 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """The techniques of its own that this row lets the actor set aside: Qi ones of up to ``max_cp``, or (``realms``) a base
     ability or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool. A trap’s ``holds`` has no effect type."""
     from .event_filters import _names
+    from .factory_compiler import _every_row
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
 
@@ -93,6 +94,8 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
         action = engine.action_catalog[key]
         typed, costs = (action.parameters or {}).get("typed") or {}, dict(action.costs)
         lasts, aim = typed.get("duration") or {}, action.target_kind
+        if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(typed.get("effects"))):
+            continue
         if row.get("resource_id") and row["resource_id"] not in costs:
             continue
         if row.get("of"):  # these abilities, whatever they cost ("consumable": the items it carries)
@@ -180,6 +183,21 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
                 "label": f"{row['name']}: {action.display_name}", "ability": action.source_definition_id if row.get("exchange") else _prepared(row, holder.entity_id, action)}}])
 
 
+def ready_casts(ctx: Any, triggers: list) -> None:
+    """Choose a field's attack at placement. Each trigger still checks aim and pays for the cast."""
+    for trigger in triggers:
+        for row in list(trigger.get("effects") or []):
+            if row.get("type") != "cast_technique" or row.get("readied") != "choose":
+                continue
+            choices = [a for a in techniques(ctx.engine, ctx.actor, {**row, "readied": None})
+                       if a.target_kind == "HOSTILE_ENTITY" and a.source_definition_id != ctx.source]
+            action = _pick(ctx, choices, row["name"])
+            if action:
+                row["readied"] = action.source_definition_id
+            else:
+                trigger["effects"].remove(row)
+
+
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
     ``claimant`` names a mark this cast places for the protected creature to claim (spend_mark.heal_claimant).
@@ -189,7 +207,12 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     from .save_context import pick
     from .typed_executor import run_effects
 
-    ctx = ctx.on_hit_context(ctx.actor, actor=ctx.target) if row.get("by") == "target" else ctx
+    from .typed_reactions import can_react, spend_reaction
+
+    if row.get("reaction") and not can_react(ctx.engine, ctx.target):
+        return
+    if row.get("by") == "target" or row.get("reaction"):
+        ctx = ctx.on_hit_context(ctx.actor, actor=ctx.target)
     engine, actor, casts = ctx.engine, ctx.actor, []
     pair = row.get("pair")
     if pair and len(areas := zones.owned(engine, actor, pair["area"])) == 2:
@@ -209,6 +232,8 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     twice = [other for other in reached[0] if opposed(other, actor) and all(other in some for some in reached[1:])] if len(reached) > 1 else []
     for action, start, target, spot in casts:
         if not target.active or not row.get("paid") and not engine._can_pay(actor, action.costs, source_id=action.source_definition_id):
+            continue
+        if row.get("reaction") and not spend_reaction(engine, actor, {"feature_id": action.source_definition_id, "name": action.display_name}):
             continue
         if not row.get("paid"):
             with action_geometry.activate(engine, actor, action.source_definition_id, start, action=action):
@@ -291,8 +316,6 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
     used = _started_from(engine, actor) if row.get("another") else ()
     for action in techniques(engine, ctx.target if row.get("by") == "target" else actor, row):
         if any(action.parameters["typed"].get("source") == other.parameters["typed"].get("source") for other, *_ in before) or row.get("places") and action.target_kind == "SELF":
-            continue
-        if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(action.parameters["typed"]["effects"])):
             continue
         source = action.source_definition_id
         if row.get("items") and not available.intersection(_names(action.parameters["typed"])):

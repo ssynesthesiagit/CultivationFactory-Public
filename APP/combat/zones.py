@@ -597,6 +597,8 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
     anchored = anchored_wall(zone, ctx)  # a wall placed against a surface or between solid anchors
     if anchored is not None:
         zone = anchored
+    from .borrowed_abilities import ready_casts
+    ready_casts(ctx, zone.trigger_profile["triggers"])
     if spec.get("facets"):
         joined_areas.dress(ctx, zone, spec)
     if (cells := joined_areas.followed(engine, actor.entity_id, spec)) is not None:

@@ -50,6 +50,10 @@ def distance(engine, actor, target):
         from .event_filters import _in_state
 
         return engine.grid.distance_ft(actor.position, actor.position.model_copy(update=row['position'])) if _in_state(engine, actor, target, row['stands_for']) else 10 ** 6
+    if row and row.get('inside'):
+        from .zones import _inside
+        if not _inside(engine, target, engine.state.zones[row['id']]):
+            return 10 ** 6
     if row and (row.get('moves_ft') or row.get('anywhere')):  # it goes to its target first: the distance is what is left after that
         return engine.grid.distance_between_cell_sets_ft({_xy(approach(engine, actor, row, target))}, engine._actor_cells(target))
     if not row:
@@ -127,7 +131,7 @@ def choices(engine, actor, action):
     return [*own, *origins(engine, actor, action)]
 
 
-def _lent(actor, action):
+def _lent(engine, actor, action):
     """The "origin_choice" row a state on the user ("lends_origin") gives a technique that is not Self only; one with an
     "aspect" gives it to that Aspect's techniques (or a list: Aspects, or the start of the ids of the abilities meant), "of" to those
     abilities (ids, tags, "path_feature", "weapon", "unarmed"), "weapons" to a weapon group. One that is "friendly" serves no technique aimed at an
@@ -139,9 +143,10 @@ def _lent(actor, action):
     if not typed or action.target_kind == 'SELF':
         return ()
     own = [row for row in typed.get('effects') or () if row.get('type') == 'origin_choice']
-    return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('uses_up') or (held.expires_on or '').startswith('END_OF_') else {})}
+    return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('uses_up') or row.get('once') or (held.expires_on or '').startswith('END_OF_') else {})}
             for key, held in actor.conditions.items()
             if (row := (held.data or {}).get('lends_origin')) and row.get('area_source') != typed.get('source') and _lent_to(row, action, typed)
+            and not (row.get('once') and (engine.state.current_actor_id != actor.entity_id or actor.turn_flags.get('typed_once_turn:' + key)))
             and not any(mine.get('only') or all(mine.get(place) == row.get(place) for place in ('area_source', 'area', 'summon', 'mark')) for mine in own)]
 
 
@@ -181,7 +186,7 @@ def origins(engine, actor, action):
     out = []
     typed = (action.parameters or {}).get('typed') or {}
     pair = None
-    for row in (*(typed.get('effects') or ()), *_lent(actor, action)):
+    for row in (*(typed.get('effects') or ()), *_lent(engine, actor, action)):
         if row.get('type') != 'origin_choice':
             continue
         maker = engine.state.actors.get(row.get('by'), actor)
@@ -215,7 +220,8 @@ def origins(engine, actor, action):
 
             areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
-            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere'), row.get('stands_for')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
+            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere'), row.get('stands_for')), **({'lent': row['lent']} if row.get('lent') else {}),
+                        **({'inside': True} if row.get('inside') else {})} for zone in areas
                        if in_leash(engine, zone, zone.center) and not suppressed(zone) and not (row.get('another') and zone.zone_id in struck)
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
@@ -272,6 +278,9 @@ def spend_lent(engine, actor, action, origin, intent):
         run_effects(Context(engine, actor, action, intent, action.parameters['typed'], [actor], actor, cache), origin['then'])
         return
     row = actor.conditions[origin['lent']].data['lends_origin']
+    if row.get('once'):
+        actor.turn_flags['typed_once_turn:' + origin['lent']] = True
+        return
     if row.get('uses_up'):
         source = actor.conditions[origin['lent']].source_definition_id
         typed = {**action.parameters['typed'], 'source': source, 'effects': row.get('then') or []}

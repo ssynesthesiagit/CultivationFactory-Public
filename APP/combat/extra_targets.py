@@ -378,7 +378,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         from .posture import _holds
         pool = [who for who, _ in _holds(engine, actor, one_hand=ctx.action.display_name)]
     from .target_selection import select_targets, spend_extras
-    relation = {key: row[key] for key in ("who", "requires_mark", "requires_condition") if key in row}
+    relation = {key: row[key] for key in ("who", "needs_target", "requires_mark", "requires_condition") if key in row}
     pool = select_targets(ctx, relation, pool)
 
     if row.get("covering_origins"):
@@ -484,6 +484,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
             run_effects(single, row["effects"])
     elif chosen:
         ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
+        if row.get("own_roster"):  # whoever the area of the ability is for
+            ctx = replace(ctx, typed={**ctx.typed, "area": None})
         before = {other.entity_id: other.current_hp + other.temporary_hp for other in chosen}
         for group in ([[other] for other in chosen] if row.get("each") else [chosen]):
             effects = row["overlap"] if row.get("overlap") and shape[group[0].position.x, group[0].position.y] > 1 else row.get("effects")

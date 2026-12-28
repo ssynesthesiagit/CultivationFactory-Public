@@ -1670,6 +1670,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
     if not ready(engine, owner, line, subject):
         return False
+    if check := line.get("reaction_check"):
+        row = engine._typed_answered_reaction["row"]
+        if not any(check in (effect.get("name"), effect.get("reduction_check")) for effect in row["effects"]):
+            return False
     if line.get("had_condition") and "condition:typed." + line["had_condition"] not in event["condition_ids_before"]:
         return False
     if line.get("approached_ft"):
@@ -1854,10 +1858,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if line.get("from_save") and not _failed_save(engine, subject, event.get("source_id"), line["from_save"]):
         return False
-    if line.get("area"):  # the technique in flight strikes an area
-        flight = getattr(engine, "_typed_pending_technique", None)
-        shape = (flight["context"].typed.get("area") or {}) if flight else {}
-        if not shape.get("size_ft") or line["area"] is not True and shape.get("shape") not in line["area"]:
+    if "area" in line:
+        flight = in_flight(engine)
+        shape = (flight.typed.get("area") or {}) if flight else {}
+        if bool(shape.get("size_ft")) != bool(line["area"]) or isinstance(line["area"], list) and shape.get("shape") not in line["area"]:
             return False
     if line.get("alone") is not None:  # only one creature is its target; a weapon attack never has more
         flight = in_flight(engine)

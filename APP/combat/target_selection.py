@@ -35,7 +35,7 @@ from typing import Any, Iterable
 from .relation_models import opposed
 
 SELECTOR_KEYS = frozenset({
-    "who", "requires_mark", "requires_condition", "within_ft", "within_ft_of_first", "count",
+    "who", "needs_target", "requires_mark", "requires_condition", "within_ft", "within_ft_of_first", "count",
 })
 
 
@@ -152,6 +152,8 @@ def select_targets(ctx: Any, spec: dict[str, Any], candidates: Iterable[Any]) ->
     ordered = list(candidates)
     if not has_spec(spec):
         return ordered
+    from .event_filters import _in_state
+
     actor = ctx.actor
     first = _anchor(ctx)
     who = spec.get("who", "any")
@@ -162,6 +164,8 @@ def select_targets(ctx: Any, spec: dict[str, Any], candidates: Iterable[Any]) ->
     picked: list[Any] = []
     for other in ordered:
         if not _matches_relation(actor, other, who):
+            continue
+        if spec.get("needs_target") and not _in_state(ctx.engine, actor, other, spec["needs_target"]):
             continue
         if mark is not None and not _bears_mark(actor, other, mark):
             continue

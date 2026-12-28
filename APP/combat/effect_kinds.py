@@ -1797,7 +1797,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "leaves_fight": leaves_fight,
     "free_interaction": free_interaction,
     "delay_push": held_moments.delay_push,
-    "release_delayed": lambda ctx, row: held_moments.release(ctx.engine, row.get("of") or ctx.source),  # what this ability, or "of", holds back arrives now
+    "release_delayed": held_moments.release,  # what this ability, or "of", holds back arrives now
     "round_image": held_moments.round_image,
     "round_return": held_moments.round_return,
     "soft_fall": falling.soft_fall,

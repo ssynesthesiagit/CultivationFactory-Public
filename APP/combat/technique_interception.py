@@ -182,6 +182,23 @@ def lessen(ctx: Any, row: dict) -> None:
 DELAYED = 'condition:typed.delayed_technique'
 
 
+def defer(flight: Any, delay: str) -> None:
+    from .effect_endings import round_token
+
+    engine, user, typed = flight.engine, flight.actor, flight.typed
+    aim = flight.damage_cache.get('_checkpoint_aim') or getattr(flight.intent, 'destination', None)
+    data = {'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
+            'intent': flight.intent.model_dump(mode='json'), 'aim': aim and aim.model_dump()}
+    condition = DELAYED
+    if delay in ('turn', 'next'):
+        when, words = ('END_OF_CURRENT_TURN', 'when this turn ends') if delay == 'turn' else ('START_OF_SOURCE_NEXT_TURN', 'at the start of its next turn')
+        data.update(label=f'{flight.action.display_name} takes effect {words}', on_expire=typed['effects'])
+    else:
+        condition, when = 'condition:typed.state.' + delay, round_token(engine, 10)
+        data['label'] = f'Temporal Mark: {flight.action.display_name}'
+    engine._apply_condition(user, condition, flight.source, user.entity_id, expires_on=when, unavoidable=True, data=data)
+
+
 def _reshape(engine: Any, flight: Any, row: dict) -> None:
     from .action_geometry import point
     from .typed_executor import in_area
@@ -190,11 +207,7 @@ def _reshape(engine: Any, flight: Any, row: dict) -> None:
     start = point(engine, user)
     aim = getattr(flight.intent, 'destination', None) or flight.damage_cache.get('_checkpoint_aim')
     if row.get('delay'):
-        when, words = ('END_OF_CURRENT_TURN', 'when this turn ends') if row['delay'] == 'turn' else ('START_OF_SOURCE_NEXT_TURN', 'at the start of its next turn')
-        engine._apply_condition(user, DELAYED, flight.source, user.entity_id, expires_on=when, unavoidable=True,
-                                data={'label': f'{flight.action.display_name} takes effect {words}', 'on_expire': typed.get('effects'),
-                                      'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
-                                      'intent': flight.intent.model_dump(mode='json'), 'aim': aim and aim.model_dump()})
+        defer(flight, 'turn' if row['delay'] == 'turn' else 'next')
         engine._typed_countered = True
     elif row.get('shorter_ft'):
         feet = int(typed.get('range_ft') or flight.action.range_ft or 0) - row['shorter_ft']
@@ -216,15 +229,15 @@ def _half_areas(effects: list) -> list:
 def resume(engine: Any, user: Any, held: Any) -> None:
     """A delayed technique takes effect now, on whoever it was aimed at and still stands."""
     from .gate2_runtime_models import ActionIntent, Position
-    from .typed_executor import Context, aim_at, run_effects
+    from .typed_executor import Context, aim_at, deliver
 
     typed = held.data['technique']
     targets = [engine.state.actors[key] for key in held.data['targets'] if engine.state.actors[key].active]
     if targets or not held.data['targets']:
         ctx = Context(engine, user, engine.action_catalog[held.source_definition_id], ActionIntent(**held.data['intent']), typed,
-                      targets, targets[0] if targets else None)
+                      targets, targets[0] if len(targets) == 1 else None)
         aim_at(ctx, held.data['aim'] and Position(**held.data['aim']))
-        run_effects(ctx, typed.get('effects') or [])
+        deliver(ctx)
 
 
 def give_back(engine: Any, payer: Any, action: Any, source_id: str) -> None:

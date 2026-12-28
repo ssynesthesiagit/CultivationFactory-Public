@@ -19,12 +19,17 @@ def delay_push(ctx: Any, row: dict[str, Any]) -> None:
                             data={"label": f"{ctx.action.display_name}: {feet} feet of push waiting", "on_expire": [push], "numbers": dict(ctx.numbers)})
 
 
-def release(engine: Any, source: str) -> None:
+def release(ctx: Any, row: dict[str, Any]) -> None:
     """What this ability holds back on anyone arrives now: its damage, its conditions, its push."""
     from . import deferred_damage
     from .effect_endings import SUPPRESSED_FLAG, restore_suppressed
     from .typed_executor import expired
 
+    engine, actor, source = ctx.engine, ctx.actor, row.get("of") or ctx.source
+    if state := row.get("state"):
+        held = next(c for c in actor.conditions.values() if c.condition_id == CONDITION_PREFIX + "state." + state)
+        engine._remove_condition_instance(actor, held.instance_id, source)
+        return expired(engine, actor, held)
     whose = source.split("#")[0]  # an ability and its other answers are one
     for holder in list(engine.state.actors.values()):
         for held in list(holder.conditions.values()):

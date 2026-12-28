@@ -621,7 +621,9 @@ def rewrite(engine: Any, roll: Any) -> Any:
             done.add(option)
             accepted = _accepts(engine, actor, row, roller, context, roll, price)
             if (held := row.get("held")) and (accepted or row.get("consume") == "next"):
-                if row.get("on"):  # a stored die on an independent mark or blessing
+                if row.get("upkeep"):
+                    engine._update_condition_data(roller, held, {**held.data, "rewrite": {**held.data["rewrite"], "ways": row["upkeep"]}}, row["feature_id"])
+                elif row.get("on"):  # a stored die on an independent mark or blessing
                     engine._update_condition_data(roller, held, {k: v for k, v in held.data.items() if k != "rewrite"}, row["feature_id"])
                 else:
                     engine._remove_condition_instance(roller, held.instance_id, row["feature_id"])

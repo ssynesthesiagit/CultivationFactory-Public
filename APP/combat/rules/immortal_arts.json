@@ -704,7 +704,24 @@
      "name": "Extended Anti-Recovery",
      "mandate": 2,
      "cp": 2,
-     "why": "A fight is over before the longer time matters."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Anti-Recovery lasts 10 minutes instead of 1 minute.",
+     "does": {
+      "after": [
+       "anti_recovery"
+      ],
+      "change": {
+       "intercept_healing": {
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      }
+     },
+     "turn": "A Lasting Wound"
     },
     {
      "id": "deny_temporary_hp",
@@ -5207,7 +5224,25 @@
      "name": "Commanded Aspect Use",
      "mandate": 5,
      "cp": 5,
-     "why": "Making another use one of its own techniques is open."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "One ally within 60 feet may spend its Reaction to use one of its own Action or Bonus Action techniques. It chooses the technique and pays its normal cost.",
+     "does": {
+      "ally": [
+       {
+        "type": "cast_technique",
+        "reaction": true,
+        "any": true,
+        "economies": [
+         "ACTION",
+         "BONUS_ACTION"
+        ],
+        "name": "Commanded Aspect Use"
+       }
+      ]
+     },
+     "turn": "Your Turn Now"
     },
     {
      "id": "extended_command_duration",
@@ -5536,7 +5571,62 @@
      "name": "Recall",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "Back to a place you prepared: for the Story."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "Mark your space for 1 hour. Use an Action to spend the point and return yourself or an ally within 5 feet to it or the nearest open space within {ten_pb} feet.",
+     "does": {
+      "self": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "Recall Point",
+         "shape": "sphere",
+         "size_ft": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 60
+         },
+         "mark": "Recall Point",
+         "centered_on_self": true,
+         "at_once": "1"
+        }
+       }
+      ],
+      "release": {
+       "name": "Return",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "spend_places": "Recall Point",
+         "endpoints_ft": 1000,
+         "then": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": "any",
+           "unwilling": false,
+           "nearest_center": true,
+           "within_ft": "10*pb"
+          }
+         ]
+        }
+       ],
+       "activation": {
+        "economy": "action",
+        "needs": "marked places 1 1000 Recall Point"
+       },
+       "range": {
+        "kind": "touch",
+        "feet": 5
+       },
+       "target": {
+        "kind": "ally_or_self"
+       }
+      }
+     },
+     "turn": "The Way Back"
     },
     {
      "id": "forced_transport",
@@ -5639,7 +5729,22 @@
      "name": "Ejection / Banish",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "Out of a domain, a vehicle or a body: for the Story."
+     "jobs": [
+      "hold"
+     ],
+     "says": "On a failed save, eject the target from the first field it occupies to the nearest legal space outside it. No exit, no movement.",
+     "does": {
+      "foe": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": "any",
+        "forced": true,
+        "nearest_center": "outside"
+       }
+      ]
+     },
+     "turn": "Beyond the Boundary"
     },
     {
      "id": "position_swap",
@@ -5706,7 +5811,103 @@
      "name": "Open Gate",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "Open a gate from here to a visible point within 60 feet for 1 minute. Each round the first creature entering either 5-foot radius may cross to the other end or beside it. Break the far anchor (AC equal to your save DC, {anchor_hp} Hit Points) to stop passage.",
+     "does": {
+      "self": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "Open Gate",
+         "shape": "sphere",
+         "size_ft": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "centered_on_self": true,
+         "triggers": [
+          {
+           "id": "cross",
+           "name": "Cross the Gate",
+           "on": [
+            "enter"
+           ],
+           "who": "any",
+           "roster": "any",
+           "first_each_round": true,
+           "all_areas": true,
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "target",
+             "distance_ft": "any",
+             "unwilling": false,
+             "beside_center": "nearest 60 Open Gate",
+             "through": "keep",
+             "chooser": "target"
+            }
+           ]
+          }
+         ],
+         "at_once": "2"
+        }
+       },
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "Open Gate",
+         "shape": "sphere",
+         "size_ft": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "ask_place": 60,
+         "visible": true,
+         "mark": "Exit",
+         "triggers": [
+          {
+           "id": "cross",
+           "name": "Cross the Gate",
+           "on": [
+            "enter"
+           ],
+           "who": "any",
+           "roster": "any",
+           "first_each_round": true,
+           "all_areas": true,
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "target",
+             "distance_ft": "any",
+             "unwilling": false,
+             "beside_center": "nearest 60 Open Gate",
+             "through": "keep",
+             "chooser": "target"
+            }
+           ]
+          }
+         ],
+         "at_once": "2"
+        }
+       },
+       {
+        "type": "bound_object",
+        "name": "Gate Anchor",
+        "ac": "save_dc",
+        "hp": "5*pb+5*key_mod",
+        "guards_zone": true,
+        "native_lifecycle": true
+       }
+      ]
+     },
+     "turn": "Between Two Doors"
     },
     {
      "id": "effect_transport",
@@ -5757,7 +5958,43 @@
      "name": "Mass Transport",
      "mandate": 5,
      "cp": 5,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "After your short teleport, make a Transport Check against your save DC. On success take up to {double_pb} allies within 5 feet of your departure beside you. On failure only you travel.",
+     "does": {
+      "after": [
+       "short_teleport"
+      ],
+      "self": [
+       {
+        "type": "aspect_check",
+        "name": "Transport Check",
+        "dc_of": "save_dc",
+        "on_success": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": "double_pb",
+          "range_ft": 35,
+          "beside_departure": true,
+          "exclude_self": true,
+          "each": true,
+          "effects": [
+           {
+            "type": "teleport",
+            "applies_to": "target",
+            "distance_ft": "any",
+            "unwilling": false,
+            "beside_user": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "turn": "A Company in One Step"
     },
     {
      "id": "emergency_transport",
@@ -6035,7 +6272,7 @@
      "jobs": [
       "answer"
      ],
-     "says": "When hit, use a Reaction to make a Reflection Check against the attack total. On success, turn the same roll against the attacker or a foe in the attack’s range.",
+     "says": "When hit, use a Reaction to make a Reflection Check against the attack total. On success, turn the same roll against the attacker.",
      "does": {
       "answer": {
        "on": [
@@ -6051,7 +6288,7 @@
          "on_success": [
           {
            "type": "redirect_hit",
-           "range_ft": "attack"
+           "at": "attacker"
           }
          ]
         }
@@ -6289,28 +6526,151 @@
      "name": "Effect Echo",
      "mandate": 4,
      "cp": 4,
-     "why": "Copying another's technique is open."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "Choose one ally within 60 feet and a bonus to its Speed or Armor Class counted in rounds. Make a Reflection Check against the effect’s DC. On success copy the bonus onto yourself for half the remaining rounds, rounded down (at least 1). Beat the DC by 5 for the full remaining time.",
+     "does": {
+      "ally": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "modifiers": [
+         "armor_class",
+         "speed_ft"
+        ],
+        "choose_instance": true,
+        "count": 1,
+        "check": {
+         "name": "Reflection Check"
+        },
+        "copy_to": "self",
+        "on_success": "copy",
+        "by_margin": [
+         [
+          5,
+          {
+           "whole": true
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "turn": "A Borrowed Grace"
     },
     {
      "id": "ongoing_effect_reflection",
      "name": "Ongoing Effect Reflection",
      "mandate": 4,
      "cp": 4,
-     "why": "Handing an ongoing effect to its maker is open."
+     "jobs": [
+      "shelter"
+     ],
+     "says": "Choose a hostile effect on yourself counted in rounds: blinded, deafened, frightened, poisoned, stunned, restrained, paralyzed or slowed. Make a Reflection Check against its DC. Success suppresses it and puts it on its maker until your next turn. Beat the DC by 5 to transfer it instead, for up to 1 minute of its remaining time.",
+     "does": {
+      "self": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "select": "hostile",
+        "conditions": [
+         "blinded",
+         "deafened",
+         "frightened",
+         "poisoned",
+         "stunned",
+         "restrained",
+         "paralyzed",
+         "slowed"
+        ],
+        "choose_instance": true,
+        "count": 1,
+        "check": {
+         "name": "Reflection Check"
+        },
+        "on_success": "suppress",
+        "until": "actor_start",
+        "copy_to": "maker",
+        "by_margin": [
+         [
+          5,
+          {
+           "on_success": "end",
+           "whole": true
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "turn": "Back to Its Maker"
     },
     {
      "id": "counter_reflection",
      "name": "Counter-Reflection",
      "mandate": 3,
      "cp": 3,
-     "why": "It answers only other reflections."
+     "jobs": [
+      "answer"
+     ],
+     "says": "When a foe within 60 feet uses a Reaction with a Reflection Check, spend your Reaction to make a Reflection Check against its save DC. Success cancels that Reaction. Beat the DC by 5 to deal {package} damage to that foe.",
+     "does": {
+      "answer": {
+       "on": [
+        {
+         "kind": "reaction_used",
+         "range_ft": 60,
+         "where": {
+          "reaction_check": "Reflection Check"
+         }
+        }
+       ],
+       "effects": [
+        {
+         "type": "aspect_check",
+         "name": "Reflection Check",
+         "dc_of": "target_save_dc",
+         "on_success": [
+          {
+           "type": "reaction_fails"
+          }
+         ],
+         "on_success_by_5": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": "package",
+           "damage_types": "source"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "turn": "Shatter the Mirror"
     },
     {
      "id": "redirect_to_third_target",
      "name": "Redirect to Third Target",
      "mandate": 2,
      "cp": 2,
-     "why": "A rebound at a third creature is open; Attack Reflection already chooses."
+     "jobs": [
+      "answer"
+     ],
+     "says": "When Attack Reflection succeeds, you can turn the same roll against a different foe you see within the attack’s range or reach.",
+     "does": {
+      "after": [
+       "attack_reflection"
+      ],
+      "change": {
+       "redirect_hit": {
+        "range_ft": "attack"
+       }
+      }
+     },
+     "turn": "Another Face in the Mirror"
     },
     {
      "id": "source_return",
@@ -6575,6 +6935,51 @@
      "does": {
       "once": "long_rest"
      }
+    },
+    {
+     "id": "no_area_effects",
+     "name": "No Area Effects",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You cannot answer an area effect.",
+     "does": {
+      "where": {
+       "area": false
+      }
+     }
+    },
+    {
+     "id": "short_window",
+     "name": "Short Window",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "React only before the roll resolves or before its effects land.",
+     "does": {
+      "window": [
+       "attacked",
+       "hit",
+       "technique_targets",
+       "damaged",
+       "condition_gained",
+       "forced_moved"
+      ]
+     }
     }
    ],
    "seen": "the air turns to still water and shows the attacker their own face"
@@ -6627,7 +7032,43 @@
      "name": "Additional Installed Effect",
      "mandate": 3,
      "cp": 3,
-     "why": "It needs a second source, and an Art built here has one."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Choose a single-target attack technique at installation. On each enemy’s first entry each round, use it against that enemy if legal and affordable, paying its normal cost.",
+     "does": {
+      "after": [
+       "aspect_installation"
+      ],
+      "field": {
+       "triggers": [
+        {
+         "id": "second",
+         "name": "Installed attack",
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "per_round": true,
+         "effects": [
+          {
+           "type": "cast_technique",
+           "readied": "choose",
+           "attack": true,
+           "at": "target",
+           "name": "Installed attack",
+           "economies": [
+            "ACTION",
+            "BONUS_ACTION"
+           ],
+           "any": true
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "turn": "A Second Guardian"
     },
     {
      "id": "domain_terrain",
@@ -6820,14 +7261,48 @@
      "name": "Domain Authority",
      "mandate": 3,
      "cp": 3,
-     "why": "Using any point of the domain as the origin of other techniques is open."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Once on your turn, use the installed ability from the nearest point in your domain, paying its normal action and cost.",
+     "does": {
+      "after": [
+       "aspect_installation"
+      ],
+      "needs": [
+       "single"
+      ],
+      "origin": {
+       "type": "origin_choice",
+       "anywhere": true,
+       "once": "turn"
+      }
+     },
+     "turn": "From Within the Boundary"
     },
     {
      "id": "domain_targeting",
      "name": "Domain Targeting",
      "mandate": 3,
      "cp": 3,
-     "why": "Targeting through the domain is open."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Use the installed ability on a creature in your domain from the nearest domain point, paying its normal action and cost.",
+     "does": {
+      "after": [
+       "aspect_installation"
+      ],
+      "needs": [
+       "single"
+      ],
+      "origin": {
+       "type": "origin_choice",
+       "anywhere": true,
+       "inside": true
+      }
+     },
+     "turn": "From Within the Boundary"
     },
     {
      "id": "exclusion",
@@ -7152,7 +7627,23 @@
      "name": "Domain Collapse Trigger",
      "mandate": 2,
      "cp": 2,
-     "why": "Something that happens when the domain ends is open."
+     "jobs": [
+      "hold"
+     ],
+     "says": "When the domain expires, loses Concentration or its anchor breaks, it leaves difficult ground for everyone for 1 round.",
+     "does": {
+      "field": {
+       "becomes": {
+        "name": "Lingering Terrain",
+        "difficult": "any",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
+       }
+      }
+     },
+     "turn": "The Ground Remembers"
     },
     {
      "id": "domain_sovereignty",
@@ -8735,6 +9226,42 @@
      "does": {
       "once": "scene"
      }
+    },
+    {
+     "id": "existing_damage_required",
+     "name": "Existing Damage Required",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Only creatures already below their maximum Hit Points can be targets.",
+     "does": {
+      "needs_target": "wounded"
+     }
+    },
+    {
+     "id": "delayed_collapse",
+     "name": "Delayed Collapse",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "A full Collapse Clock stops healing only from the start of the next round.",
+     "does": {
+      "delay_collapse": true
+     }
     }
    ],
    "seen": "color goes out of things, and metal flakes like old leaves"
@@ -9168,7 +9695,21 @@
      "name": "Ongoing Fate",
      "mandate": 2,
      "cp": 2,
-     "why": "A thread that pulls every round for more CP is open."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Extend Doom Thread to 10 minutes. Its penalty applies once per round. After the first penalty, each costs you 1 CP. If unpaid, skip it.",
+     "does": {
+      "after": [
+       "doom_thread"
+      ],
+      "upkeep": [
+       {
+        "cp": 1
+       }
+      ]
+     },
+     "turn": "The Thread Stays Taut"
     },
     {
      "id": "group_fate",
@@ -9358,6 +9899,24 @@
        "living"
       ]
      }
+    },
+    {
+     "id": "no_self_targeting",
+     "name": "No Self Targeting",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You cannot target yourself.",
+     "does": {
+      "needs_target": "not self"
+     }
     }
    ],
    "seen": "red threads show for a moment, and one is pulled"
@@ -9545,7 +10104,14 @@
      "name": "Store Effect",
      "mandate": 4,
      "cp": 4,
-     "why": "Keeping a technique for later is open."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Pay now and keep the aimed Art in a Temporal Mark for 1 minute. Release it once with the same action cost on the original targets. Removing the mark cancels it.",
+     "does": {
+      "delay": "store"
+     },
+     "turn": "A Moment in Hand"
     },
     {
      "id": "repeat_moment",
@@ -10200,6 +10766,42 @@
        "hp": "5*pb+5*key_mod",
        "native_lifecycle": true
       }
+     }
+    },
+    {
+     "id": "willing_target_only",
+     "name": "Willing Target Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You may target only yourself and your own side.",
+     "does": {
+      "needs_target": "team"
+     }
+    },
+    {
+     "id": "delayed_harm",
+     "name": "Delayed Harm",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "The Art takes effect at the start of your next turn. Removing the waiting effect cancels it.",
+     "does": {
+      "delay": "next"
      }
     }
    ],
@@ -11015,6 +11617,24 @@
      "says": "It comes once, then not again until you have finished a Long Rest.",
      "does": {
       "once": "long_rest"
+     }
+    },
+    {
+     "id": "willing_target_only",
+     "name": "Willing Target Only",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You may target only yourself and your own side.",
+     "does": {
+      "needs_target": "team"
      }
     }
    ],
@@ -12007,7 +12627,26 @@
      "name": "Scene Edict",
      "mandate": 8,
      "cp": 8,
-     "why": "No refinement before Void Realm can reach its price."
+     "jobs": [
+      "hold"
+     ],
+     "says": "Bind everyone in this fight, including yourself, for 1 minute. The first time each round each uses a Technique, it must make a Charisma save. Failure wastes the Technique and its cost. Success lets it proceed but gives it a Heaven Mark for the fight.",
+     "does": {
+      "instead": "heavenly_edict",
+      "self": [
+       {
+        "type": "extra_targets",
+        "who": "any",
+        "count": "any",
+        "choose": false,
+        "own_roster": true,
+        "range_ft": 0,
+        "sight": false,
+        "effects": "heavenly_edict"
+       }
+      ]
+     },
+     "turn": "All Under Heaven"
     },
     {
      "id": "realm_mandate",
